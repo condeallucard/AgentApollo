@@ -1,0 +1,376 @@
+"""Interface de linha de comando do engine.
+
+Saída humana por padrão; ``--json`` devolve o envelope
+``{"ok": bool, "errors": [...], "warnings": [...], "data": {...}}``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import __version__
+from . import calendar as cal_mod
+from . import canon as canon_mod
+from . import checks
+from . import dice as dice_mod
+from . import memory
+from . import rules as R
+from .apply import ValidationFailed, apply_turn, turn_rel
+from .campaign import Campaign
+from .errors import EngineError
+from .jsonio import dump_json, write_atomic
+from .knowledge import knowledge_of, who_knows
+from .newcamp import new_campaign
+from .universe import get_universe
+from .validate import validate_campaign
+
+
+def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) -> int:
+    errors = errors or []
+    warnings = warnings or []
+    if getattr(args, "json", False):
+        print(json.dumps({"ok": ok, "errors": errors, "warnings": warnings, "data": data}, ensure_ascii=False, indent=2))
+    else:
+        if text:
+            print(text)
+        for w in warnings:
+            print(f"⚠️  [{w.get('code')}] {w.get('message')}" + (f" ({w['where']})" if w.get("where") else ""))
+        for e in errors:
+            print(f"❌ [{e.get('code')}] {e.get('message')}" + (f" ({e['where']})" if e.get("where") else ""), file=sys.stderr)
+    return 0 if ok else 1
+
+
+# ---------------------------------------------------------------- comandos
+def cmd_new(args) -> int:
+    path = new_campaign(args.id, universe=args.universe, preset=args.preset, title=args.title, pc=args.pc)
+    return _out(args, True, {"path": path}, f"✅ campanha criada em {path}. Próximo: skill rpg-start-campaign (criar o PC no 1º turno).")
+
+
+def cmd_status(args) -> int:
+    c = Campaign.open(args.campaign)
+    data = memory.recap(c)
+    pc = data["pc"]
+    text = f"{data['campaign']['title']} · {data['date']} · rev {data['campaign']['revision']} · {pc['name']} em {pc['location']}"
+    return _out(args, True, data, text)
+
+
+def cmd_recap(args) -> int:
+    c = Campaign.open(args.campaign)
+    data = memory.recap(c)
+    return _out(args, True, data, memory.recap_text(data))
+
+
+def cmd_validate(args) -> int:
+    c = Campaign.open(args.campaign)
+    rep = validate_campaign(c)
+    text = "✅ campanha válida" if rep.ok else f"❌ {len(rep.errors)} erro(s)"
+    return _out(args, rep.ok, {"errors": len(rep.errors), "warnings": len(rep.warnings)}, text, rep.errors, rep.warnings)
+
+
+def cmd_turn_new(args) -> int:
+    c = Campaign.open(args.campaign)
+    meta = c.meta
+    tid = f"T{int(meta['counters']['turn']):06d}"
+    rel = f"turns/{tid}.json"
+    if c.exists(rel):
+        existing = c.load(rel)
+        if existing.get("status") == "proposed":
+            return _out(args, True, {"turn": tid, "file": str(c.path(rel)), "existing": True},
+                        f"↩️  {tid} já existe (proposto): {c.path(rel)}")
+        raise EngineError("TURN_ID", f"{rel} existe com status {existing.get('status')}")
+    clock = c.clock
+    turn = {
+        "turn": tid, "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed",
+        "applied": None, "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)},
+        "player_input": args.input or "", "intent": {"type": args.type or "", "actor": meta["player_character"], "targets": [], "summary": ""},
+        "relevant": True, "consulted": [], "rolls": [], "oracle": [], "resolution": "", "npc_decisions": [],
+        "state_changes": [], "knowledge_changes": [], "facts": [], "rumors": [], "events": [],
+        "memory": {"episodic": "", "persistent": [], "resolve_persistent": [], "chronicle": None},
+        "time": {"advance_minutes": 0}, "scene": {}, "menu": None, "mentions": [], "content_flags": [], "narrative": "",
+    }
+    write_atomic(c.path(rel), dump_json(turn))
+    return _out(args, True, {"turn": tid, "file": str(c.path(rel))}, f"📝 {tid} criado: {c.path(rel)}")
+
+
+def cmd_turn_discard(args) -> int:
+    c = Campaign.open(args.campaign)
+    rel = turn_rel(c, args.turn)
+    data = c.load_copy(rel)
+    if data.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", "só se descarta turno proposto")
+    data["status"] = "discarded"
+    meta = c.load_copy("campaign.json")
+    meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1
+    c.stage(rel, data)
+    c.stage("campaign.json", meta)
+    c.commit()
+    return _out(args, True, {"turn": data.get("turn")}, f"🗑️  {data.get('turn')} descartado")
+
+
+def cmd_apply(args) -> int:
+    c = Campaign.open(args.campaign)
+    try:
+        res = apply_turn(c, args.turn)
+    except ValidationFailed as exc:
+        return _out(args, False, None, "❌ turno recusado; nada foi gravado", exc.report.errors, exc.report.warnings)
+    if res.get("already_applied"):
+        return _out(args, True, dict(res), f"↩️  {res['turn']} já estava aplicado (idempotente)")
+    lines = [f"✅ {res['turn']} aplicado → revisão {res['revision']}", f"   arquivos: {', '.join(res['written'])}"]
+    a = res["assigned"]
+    if a["events"]:
+        lines.append(f"   eventos: {', '.join(a['events'])}")
+    if a["knowledge"]:
+        lines.append(f"   conhecimento: {', '.join(a['knowledge'])}")
+    tick = res.get("world_tick")
+    if tick:
+        lines += [f"   {r}" for r in tick["report"]]
+        lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
+    return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
+
+
+def cmd_check(args) -> int:
+    c = Campaign.open(args.campaign)
+    mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
+                           bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool)
+    return _out(args, True, res, f"{res['line']}\n{res['provenance']}")
+
+
+def cmd_roll(args) -> int:
+    c = Campaign.open(args.campaign) if args.campaign else None
+    mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    res = checks.run_roll(c, args.expr, mode=mode, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_oracle(args) -> int:
+    c = Campaign.open(args.campaign)
+    res = checks.run_oracle(c, args.likelihood, args.question, turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_time_advance(args) -> int:
+    c = Campaign.open(args.campaign)
+    minutes = int(args.minutes or 0) + int(args.hours or 0) * 60 + int(args.days or 0) * int(c.universe.calendar()["minutes_per_day"])
+    if minutes <= 0:
+        raise EngineError("BAD_ARGS", "informe --minutes, --hours ou --days positivo")
+    meta = c.meta
+    tid = f"T{int(meta['counters']['turn']):06d}"
+    rel = f"turns/{tid}.json"
+    if c.exists(rel):
+        raise EngineError("PENDING_TURN", f"{tid} já existe: aplique ou descarte antes de avançar o tempo")
+    clock = c.clock
+    turn = {
+        "turn": tid, "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed", "applied": None,
+        "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)}, "player_input": "",
+        "intent": {"type": args.kind, "actor": None, "targets": [], "summary": args.note or f"Passagem de tempo ({minutes} min)"},
+        "relevant": True, "rolls": [], "oracle": [], "npc_decisions": [], "state_changes": [], "knowledge_changes": [],
+        "facts": [], "rumors": [], "events": [], "memory": {"episodic": args.note or f"Passagem de tempo: {minutes // 1440} dia(s), {minutes % 1440} min"},
+        "time": {"advance_minutes": minutes}, "scene": {}, "menu": None, "mentions": [], "content_flags": [], "narrative": "",
+    }
+    write_atomic(c.path(rel), dump_json(turn))
+    c2 = Campaign.open(args.campaign)
+    try:
+        res = apply_turn(c2, tid)
+    except ValidationFailed as exc:
+        c2.path(rel).unlink(missing_ok=True)
+        return _out(args, False, None, "❌ tick recusado", exc.report.errors, exc.report.warnings)
+    tick = res.get("world_tick") or {"report": [], "pending": []}
+    clock_after = Campaign.open(args.campaign).clock
+    lines = [f"⏭️  {cal_mod.label(c.universe.calendar(), clock_after)} ({res['turn']}, rev {res['revision']})"]
+    lines += [f"   {r}" for r in tick["report"]] or ["   (nada venceu)"]
+    lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
+    return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
+
+
+def cmd_knows(args) -> int:
+    c = Campaign.open(args.campaign)
+    items = knowledge_of(c, args.holder)
+    text = "\n".join(f"{i.get('id')} [{i.get('source')}{'·via ' + i['via'] if i.get('via') else ''} · {i['_holder']}] {i.get('belief')}"
+                     + ("" if i.get("accurate", True) else "  (crença falsa)") for i in items) or "(nada)"
+    return _out(args, True, {"holder": args.holder, "items": items}, text)
+
+
+def cmd_who_knows(args) -> int:
+    c = Campaign.open(args.campaign)
+    found = who_knows(c, args.ref)
+    text = "\n".join(f"{f['holder']}: {f['item'].get('id')} {f['item'].get('belief')}" for f in found) or "(ninguém)"
+    return _out(args, True, {"ref": args.ref, "holders": found}, text)
+
+
+def cmd_session(args) -> int:
+    c = Campaign.open(args.campaign)
+    if args.action == "open":
+        res = memory.session_open(c)
+        return _out(args, True, res, f"▶️  sessão {res['session']} aberta")
+    res = memory.session_close(c, next_step=args.next)
+    return _out(args, True, res, f"⏹️  sessão {res['session']} fechada; RETOMAR.md atualizado")
+
+
+def cmd_retomar(args) -> int:
+    text = memory.write_retomar(args.mode, campaign=args.campaign, next_step=args.next or "")
+    return _out(args, True, {"text": text}, text)
+
+
+def cmd_canon(args) -> int:
+    u = get_universe(args.universe)
+    if args.action == "get":
+        rec = u.canon_get(args.id)
+        if rec is None:
+            raise EngineError("CANON_NOT_FOUND", f"id não está no cânone: {args.id}")
+        clean = {k: v for k, v in rec.items() if not k.startswith("_")}
+        clean["file"] = rec["_file"]
+        clean.setdefault("confidence", rec["_defaults"].get("confidence"))
+        divs = u.divergences()
+        clean["divergences_active_in_preset"] = [divs[d] for d in rec.get("adaptation", []) if d in divs]
+        return _out(args, True, clean, json.dumps(clean, ensure_ascii=False, indent=2))
+    if args.action == "index":
+        data = canon_mod.build_index(u)
+        return _out(args, True, {"count": data["count"]}, f"📚 índice com {data['count']} registros")
+    rep = canon_mod.lint(u)
+    return _out(args, rep.ok, {"errors": len(rep.errors)}, "✅ cânone íntegro" if rep.ok else "❌ cânone com problemas", rep.errors, rep.warnings)
+
+
+def cmd_dicepool(args) -> int:
+    c = Campaign.open(args.campaign)
+    dice_mod.generate_pool(c.root, args.lines)
+    return _out(args, True, {"lines": args.lines}, f"🎲 pool regenerado ({args.lines} linhas)")
+
+
+def cmd_price(args) -> int:
+    u = get_universe(args.universe)
+    value = R.price(u, args.item, args.region_kind or [])
+    return _out(args, True, {"item": args.item, "price_copper": value}, f"💰 {args.item}: {value} cobres (rules/economy.json)")
+
+
+# ---------------------------------------------------------------- parser
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="python3 -m engine", description="Engine do RPG persistente (agnóstico ao agente).")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def add(name, func, help_):
+        sp = sub.add_parser(name, help=help_)
+        if func is not None:
+            sp.add_argument("--json", action="store_true", help="saída em envelope JSON")
+            sp.set_defaults(func=func)
+        return sp
+
+    sp = add("new", cmd_new, "criar campanha")
+    sp.add_argument("id")
+    sp.add_argument("--universe", default="mushoku_tensei")
+    sp.add_argument("--preset", default="mundo_pleno_v7")
+    sp.add_argument("--title")
+    sp.add_argument("--pc", default="pc_jogador", help="id do personagem do jogador (criado no 1º turno)")
+
+    for name, func, help_ in (("status", cmd_status, "estado atual"), ("recap", cmd_recap, "bloco de retomada"),
+                              ("validate", cmd_validate, "auditar a campanha")):
+        add(name, func, help_).add_argument("campaign")
+
+    sp = add("turn", None, "turnos: new | discard")
+    tsub = sp.add_subparsers(dest="turn_cmd", required=True)
+    tn = tsub.add_parser("new", help="criar o próximo registro de turno")
+    tn.add_argument("campaign")
+    tn.add_argument("--input", help="texto do jogador")
+    tn.add_argument("--type", help="intent.type (ex.: social.persuade)")
+    tn.add_argument("--json", action="store_true")
+    tn.set_defaults(func=cmd_turn_new)
+    td = tsub.add_parser("discard", help="descartar turno proposto")
+    td.add_argument("campaign")
+    td.add_argument("turn")
+    td.add_argument("--json", action="store_true")
+    td.set_defaults(func=cmd_turn_discard)
+
+    sp = add("apply", cmd_apply, "validar e aplicar um turno")
+    sp.add_argument("campaign")
+    sp.add_argument("turn", help="T000004 ou caminho do arquivo")
+
+    sp = add("check", cmd_check, "teste com números da ficha e CD da tabela")
+    sp.add_argument("campaign")
+    sp.add_argument("--actor", required=True)
+    sp.add_argument("--attr", required=True)
+    sp.add_argument("--dc", required=True, help="threat:C[:boss] · social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · 15")
+    sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
+    sp.add_argument("--vs", help="alvo (resolução por escala)")
+    sp.add_argument("--vs-rank", dest="vs_rank", help="rank do alvo (rank ou rank de guilda)")
+    sp.add_argument("--adv", action="store_true")
+    sp.add_argument("--dis", action="store_true")
+    sp.add_argument("--bonus", type=int, default=0, help="bônus manual (aparece marcado)")
+    sp.add_argument("--purpose")
+    sp.add_argument("--turn", help="anexar a rolagem a este turno proposto")
+    sp.add_argument("--pool", action="store_true", help="usar o pool de dados da campanha")
+
+    sp = add("roll", cmd_roll, "rolar dados")
+    sp.add_argument("expr")
+    sp.add_argument("--campaign")
+    sp.add_argument("--adv", action="store_true")
+    sp.add_argument("--dis", action="store_true")
+    sp.add_argument("--purpose")
+    sp.add_argument("--turn")
+    sp.add_argument("--pool", action="store_true")
+
+    sp = add("oracle", cmd_oracle, "pergunta de oráculo")
+    sp.add_argument("campaign")
+    sp.add_argument("--likelihood", required=True, help="certo | provavel | incerto | improvavel | quase_impossivel")
+    sp.add_argument("--question", required=True)
+    sp.add_argument("--turn")
+
+    sp = add("time", None, "tempo: advance")
+    tsub2 = sp.add_subparsers(dest="time_cmd", required=True)
+    ta = tsub2.add_parser("advance", help="avançar o relógio e rodar o tick do mundo")
+    ta.add_argument("campaign")
+    ta.add_argument("--minutes", type=int)
+    ta.add_argument("--hours", type=int)
+    ta.add_argument("--days", type=int)
+    ta.add_argument("--note")
+    ta.add_argument("--kind", default="world.tick", help="world.tick | time.skip | time.travel | time.rest")
+    ta.add_argument("--json", action="store_true")
+    ta.set_defaults(func=cmd_time_advance)
+
+    sp = add("knows", cmd_knows, "o que alguém sabe")
+    sp.add_argument("campaign")
+    sp.add_argument("holder")
+    sp = add("who-knows", cmd_who_knows, "quem sabe de um fato/entidade")
+    sp.add_argument("campaign")
+    sp.add_argument("ref")
+
+    sp = add("session", cmd_session, "sessão: open | close")
+    sp.add_argument("action", choices=["open", "close"])
+    sp.add_argument("campaign")
+    sp.add_argument("--next", help="próximo passo (vai para RETOMAR.md)")
+
+    sp = add("retomar", cmd_retomar, "escrever RETOMAR.md")
+    sp.add_argument("--mode", required=True, choices=["jogo", "dev"])
+    sp.add_argument("--campaign")
+    sp.add_argument("--next")
+
+    sp = add("canon", cmd_canon, "cânone: get | index | lint")
+    sp.add_argument("action", choices=["get", "index", "lint"])
+    sp.add_argument("id", nargs="?")
+    sp.add_argument("--universe", default="mushoku_tensei")
+
+    sp = add("dicepool", cmd_dicepool, "regenerar o pool de dados")
+    sp.add_argument("campaign")
+    sp.add_argument("--lines", type=int, default=500)
+
+    sp = add("price", cmd_price, "preço de tabela (nunca depende do PC)")
+    sp.add_argument("item")
+    sp.add_argument("--region-kind", action="append", dest="region_kind")
+    sp.add_argument("--universe", default="mushoku_tensei")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if getattr(args, "func", None) is None:
+        parser.print_help()
+        return 2
+    try:
+        return args.func(args)
+    except ValidationFailed as exc:
+        return _out(args, False, None, "❌ validação falhou", exc.report.errors, exc.report.warnings)
+    except EngineError as exc:
+        return _out(args, False, None, "", [{"code": exc.code, "message": exc.message, "where": None}])

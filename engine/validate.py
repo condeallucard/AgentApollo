@@ -1,0 +1,380 @@
+"""Validação da campanha inteira (estado em disco ou em staging).
+
+Cada checagem cita a regra que protege (SM §N, invariante da auditoria, ou
+política). Erros bloqueiam o ``apply``; avisos não.
+"""
+
+from __future__ import annotations
+
+from pathlib import PurePosixPath
+
+from . import calendar as cal_mod
+from . import rules as R
+from .campaign import Campaign
+from .errors import EngineError, Report
+from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
+
+CHAR_STATUS = ("alive", "dead", "missing", "captive")
+ATTITUDES = ("hostile", "cold", "neutral", "friendly", "devoted")
+QUEST_STATUS = ("open", "accepted", "completed", "failed", "abandoned", "expired")
+THREAD_NATURE = ("politico", "pessoal", "economico", "aventura", "cosmico")
+THREAD_STATUS = ("active", "dormant", "resolved")
+MEMORY_KINDS = ("promise", "debt", "wound", "mystery", "decision", "consequence", "secret", "goal")
+EVENT_TYPES = ("social", "combat", "encounter", "travel", "trade", "discovery", "death", "faction", "world",
+               "npc_offscreen", "training", "rest", "quest", "clock", "creation", "retcon")
+TURN_STATUS = ("proposed", "applied", "discarded")
+
+
+def _rank_ok(c: Campaign, rank) -> bool:
+    try:
+        c.universe.rank_index(rank)
+        return True
+    except EngineError:
+        return False
+
+
+def validate_campaign(c: Campaign) -> Report:
+    rep = Report()
+    try:
+        meta = c.meta
+    except EngineError as exc:
+        rep.error(exc.code, exc.message, "campaign.json")
+        return rep
+    for key in ("schema_version", "id", "universe", "revision", "player_character", "config", "session", "counters"):
+        if key not in meta:
+            rep.error("SCHEMA", f"campaign.json sem '{key}'", "campaign.json")
+    if not rep.ok:
+        return rep
+    try:
+        u = c.universe
+    except EngineError as exc:
+        rep.error(exc.code, exc.message, "campaign.json")
+        return rep
+
+    _validate_clock(c, rep)
+    chars = _validate_characters(c, rep)
+    if meta["player_character"] not in chars:
+        if int(meta.get("revision", 0)) == 0:
+            rep.warn("NO_PC_YET", "sessão zero: o PC ainda não foi criado (skill rpg-start-campaign)", "campaign.json")
+        else:
+            rep.error("REF", f"PC {meta['player_character']} não existe", "campaign.json")
+    _validate_factions(c, rep, chars)
+    _validate_political_map(c, rep)
+    _validate_relationships(c, rep, chars)
+    _validate_knowledge(c, rep, chars)
+    _validate_agent_state(c, rep, chars)
+    _validate_quests(c, rep, chars)
+    _validate_threads(c, rep)
+    _validate_events(c, rep)
+    _validate_scene(c, rep)
+    _validate_memory(c, rep)
+    _validate_facts_rumors(c, rep)
+    _validate_turns(c, rep)
+    return rep
+
+
+# ---------------------------------------------------------------- pieces
+def _validate_clock(c: Campaign, rep: Report) -> None:
+    clock = c.load("world/clock.json", None)
+    if clock is None:
+        rep.error("SCHEMA", "world/clock.json ausente", "world/clock.json")
+        return
+    try:
+        expected = cal_mod.clock_absolute(c.universe.calendar(), clock)
+    except EngineError as exc:
+        rep.error(exc.code, exc.message, "world/clock.json")
+        return
+    if expected != clock.get("absolute_day"):
+        rep.error("CLOCK_MISMATCH", f"absolute_day {clock.get('absolute_day')} ≠ {expected} calculado", "world/clock.json")
+    if not 0 <= int(clock.get("minute", 0)) < int(c.universe.calendar()["minutes_per_day"]):
+        rep.error("CLOCK_MISMATCH", "minuto fora do dia", "world/clock.json")
+
+
+def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
+    u = c.universe
+    chars = {}
+    reincarnated = []
+    for rel in c.listdir("entities/characters"):
+        where = rel
+        ch = c.load(rel)
+        stem = PurePosixPath(rel).stem
+        chars[stem] = ch
+        for key in ("id", "kind", "status", "profile", "stats", "abilities", "inventory", "money", "location"):
+            if key not in ch:
+                rep.error("SCHEMA", f"personagem sem '{key}'", where)
+        if ch.get("id") != stem:
+            rep.error("SCHEMA", f"id '{ch.get('id')}' ≠ nome do arquivo '{stem}'", where)
+        if ch.get("kind") not in ("pc", "npc"):
+            rep.error("SCHEMA", "kind deve ser pc ou npc", where)
+        if ch.get("status") not in CHAR_STATUS:
+            rep.error("SCHEMA", f"status inválido: {ch.get('status')}", where)
+        prof = ch.get("profile", {})
+        for key in ("name", "race", "appearance"):
+            if not prof.get(key):
+                rep.error("SCHEMA", f"profile.{key} obrigatório (descrição física: SM §6)", where)
+        if prof.get("race") and u.race(prof["race"]) is None:
+            rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
+        if prof.get("origin") == "reincarnated":
+            reincarnated.append(stem)
+        if ch.get("canon_ref") and u.canon_get(ch["canon_ref"]) is None:
+            rep.error("CANON_REF", f"canon_ref inexistente: {ch['canon_ref']}", where)
+        stats = ch.get("stats", {})
+        attrs = stats.get("attributes", {})
+        for a in u.attributes:
+            if not isinstance(attrs.get(a), int):
+                rep.error("SCHEMA", f"atributo {a} ausente ou não inteiro", where)
+        for pool in ("hp", "mana"):
+            p = stats.get(pool, {})
+            if not isinstance(p.get("current"), (int, float)) or not isinstance(p.get("max"), (int, float)):
+                rep.error("SCHEMA", f"stats.{pool} precisa de current e max", where)
+                continue
+            if p["current"] > p["max"]:
+                rep.error("POOL_OVER_MAX", f"{pool} atual {p['current']} > máximo {p['max']}", where)
+            if pool == "mana" and p["current"] < 0:
+                rep.error("POOL_NEGATIVE", "mana negativa", where)
+            if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and "morrendo" not in [x.get("id") for x in ch.get("conditions", []) if isinstance(x, dict)]:
+                rep.warn("HP_ZERO", "PV ≤ 0 sem condição 'morrendo' (SM §34)", where)
+        money = ch.get("money", {}).get("copper")
+        if not isinstance(money, int):
+            rep.error("SCHEMA", "money.copper deve ser inteiro (cobres)", where)
+        elif money < 0:
+            rep.error("MONEY_NEGATIVE", "dinheiro negativo", where)
+        ab = ch.get("abilities", {})
+        for disc, rank in (ab.get("disciplines") or {}).items():
+            if not _rank_ok(c, rank):
+                rep.error("BAD_RANK", f"rank inválido em {disc}: {rank}", where)
+        sword = ab.get("sword") or {}
+        if sword.get("rank") is not None and not _rank_ok(c, sword["rank"]):
+            rep.error("BAD_RANK", f"rank de espada inválido: {sword['rank']}", where)
+        guild = ch.get("guild") or {}
+        if guild.get("rank") is not None and guild["rank"] not in u.guild_ranks:
+            rep.error("BAD_RANK", f"rank de guilda inválido: {guild['rank']}", where)
+        if ch.get("location") and c.location(ch["location"]) is None:
+            rep.error("REF", f"local inexistente: {ch['location']}", where)
+        if attrs.get("FOR") is not None:
+            weight = sum(float(i.get("weight_kg", 0)) * int(i.get("qty", 1)) for i in ch.get("inventory", {}).get("carried", []))
+            cap = R.carry_capacity_kg(u, attrs["FOR"])
+            if weight > cap:
+                rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)
+        for trait in ab.get("traits", []) or []:
+            if isinstance(trait, dict) and trait.get("last_relevant_turn") is None and ch.get("kind") == "pc":
+                rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
+    limit = int(u.manifest.get("max_reincarnated_per_campaign", 1))
+    if len(reincarnated) > limit:
+        rep.error("TOO_MANY_REINCARNATED", f"{len(reincarnated)} reencarnados (máx. {limit}, SM §5): {reincarnated}", "entities/characters")
+    return chars
+
+
+def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:
+    for fid, fac in c.factions().items():
+        where = f"entities/factions/{fid}.json"
+        for key in ("id", "name", "agenda", "clocks", "members"):
+            if key not in fac:
+                rep.error("SCHEMA", f"facção sem '{key}'", where)
+        for m in fac.get("members", []):
+            if m not in chars:
+                rep.error("REF", f"membro inexistente: {m}", where)
+        for clk in fac.get("clocks", []):
+            if int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
+                rep.error("CLOCK_OVERFLOW", f"relógio {clk.get('id')} além dos segmentos", where)
+
+
+def _validate_political_map(c: Campaign, rep: Report) -> None:
+    pm = c.load("world/political_map.json", {"powers": []})
+    for p in pm.get("powers", []):
+        for key in ("id", "name", "relation_to_pc", "agenda"):
+            if key not in p:
+                rep.error("SCHEMA", f"potência sem '{key}' (SM §30)", "world/political_map.json")
+
+
+def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
+    u = c.universe
+    for rel in c.listdir("relationships"):
+        data = c.load(rel)
+        src = data.get("from")
+        if src not in chars:
+            rep.error("REF", f"relação de entidade inexistente: {src}", rel)
+            continue
+        for e in data.get("edges", []):
+            tgt = e.get("to")
+            if tgt not in chars:
+                rep.error("REF", f"relação para entidade inexistente: {tgt}", rel)
+                continue
+            bond = e.get("bond")
+            if not isinstance(bond, int) or not 0 <= bond <= 5:
+                rep.error("BAD_BOND", f"bond fora de 0–5: {bond} (SM §32)", rel)
+            if e.get("attitude") not in ATTITUDES:
+                rep.error("SCHEMA", f"attitude inválida: {e.get('attitude')}", rel)
+            if e.get("romance"):
+                for who in (src, tgt):
+                    ok, why = R.romance_eligible(u, chars[who], c.age_of(chars[who]))
+                    if not ok:
+                        rep.error("CONTENT_POLICY", f"romance envolvendo {who}: {why} (policies/content.md)", rel)
+
+
+def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:
+    seen = set()
+    for rel in c.listdir("knowledge"):
+        data = c.load(rel)
+        holder = data.get("holder")
+        if PurePosixPath(rel).stem != holder:
+            rep.error("SCHEMA", f"holder '{holder}' ≠ nome do arquivo", rel)
+        if not holder or not holder_valid(c, holder):
+            rep.error("REF", f"holder inexistente: {holder}", rel)
+            continue
+        for item in data.get("items", []):
+            iid = item.get("id")
+            if not iid or iid in seen:
+                rep.error("SCHEMA", f"id de conhecimento ausente ou duplicado: {iid}", rel)
+            seen.add(iid)
+            if not item.get("belief"):
+                rep.error("SCHEMA", f"{iid}: belief obrigatório", rel)
+            if item.get("source") not in SOURCES:
+                rep.error("SCHEMA", f"{iid}: source inválida {item.get('source')}", rel)
+            if item.get("confidence", "high") not in CONFIDENCE:
+                rep.error("SCHEMA", f"{iid}: confidence inválida", rel)
+            if item.get("domain") == "earth":
+                ch = chars.get(holder)
+                if holder_kind(holder) != "entity" or ch is None or ch.get("profile", {}).get("origin") != "reincarnated":
+                    rep.error("EARTH_KNOWLEDGE", f"{iid}: conhecimento da Terra fora do PC reencarnado (SM §5-A)", rel)
+
+
+def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
+    for rel in c.listdir("agent_state"):
+        stem = PurePosixPath(rel).stem
+        if stem == "world":
+            continue
+        data = c.load(rel)
+        if data.get("npc") != stem or stem not in chars:
+            rep.error("REF", f"agent state de NPC inexistente: {stem}", rel)
+
+
+def _validate_quests(c: Campaign, rep: Report, chars: dict) -> None:
+    u = c.universe
+    for qid, q in c.quests().items():
+        where = f"quests/{qid}.json"
+        for key in ("id", "title", "type", "status", "objectives"):
+            if key not in q:
+                rep.error("SCHEMA", f"quest sem '{key}'", where)
+        if q.get("status") not in QUEST_STATUS:
+            rep.error("SCHEMA", f"status de quest inválido: {q.get('status')}", where)
+        if q.get("giver") and not c.entity_exists(q["giver"]):
+            rep.error("REF", f"quest de NPC inexistente: {q['giver']}", where)
+        holder = q.get("accepted_by")
+        if holder:
+            if holder not in chars:
+                rep.error("REF", f"quest aceita por inexistente: {holder}", where)
+            elif q.get("type") == "guild" and q.get("rank"):
+                adv_rank = (chars[holder].get("guild") or {}).get("rank")
+                if not R.can_accept_quest(u, adv_rank, q["rank"]):
+                    rep.error("QUEST_RANK", f"quest {q['rank']} acima de {adv_rank}+1 (SM §21)", where)
+
+
+def _validate_threads(c: Campaign, rep: Report) -> None:
+    data = c.load("threads.json", {"threads": []})
+    active = 0
+    for t in data.get("threads", []):
+        if t.get("nature") not in THREAD_NATURE:
+            rep.error("SCHEMA", f"fio {t.get('id')}: natureza inválida", "threads.json")
+        if t.get("status") not in THREAD_STATUS:
+            rep.error("SCHEMA", f"fio {t.get('id')}: status inválido", "threads.json")
+        if t.get("status") == "active":
+            active += 1
+        clk = t.get("clock") or {}
+        if clk and int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
+            rep.error("CLOCK_OVERFLOW", f"fio {t.get('id')}: relógio além dos segmentos", "threads.json")
+    if active < 3:
+        rep.warn("FEW_THREADS", f"{active} fios ativos; o mundo aberto pede 3–5 (SM §38)", "threads.json")
+
+
+def _validate_events(c: Campaign, rep: Report) -> None:
+    u = c.universe
+    pm_ids = {p["id"] for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+    today = c.today()
+    seen = set()
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            eid = ev.get("id")
+            if not eid or eid in seen:
+                rep.error("SCHEMA", f"evento sem id ou duplicado: {eid}", rel)
+            seen.add(eid)
+            if ev.get("type") not in EVENT_TYPES:
+                rep.error("SCHEMA", f"{eid}: tipo inválido {ev.get('type')}", rel)
+            if int(ev.get("day", 0)) > today:
+                rep.error("EVENT_FUTURE", f"{eid}: evento depois do relógio", rel)
+            for who in (ev.get("actors") or []) + (ev.get("witnesses") or []):
+                if not c.entity_exists(who):
+                    rep.error("REF", f"{eid}: entidade inexistente {who}", rel)
+            if ev.get("location") and c.location(ev["location"]) is None:
+                rep.error("REF", f"{eid}: local inexistente {ev['location']}", rel)
+            if ev.get("hostile_to") and ev.get("faction") and ev["faction"] not in pm_ids:
+                rep.error("POLITICAL_DISCIPLINE", f"{eid}: ação hostil de {ev['faction']}, ausente do mapa político (SM §30)", rel)
+            _fauna_check(c, u, ev, rep, rel)
+
+
+def _fauna_check(c: Campaign, u, ev: dict, rep: Report, where: str) -> None:
+    rank = ev.get("creature_rank")
+    if ev.get("type") != "encounter" or not rank or not ev.get("location"):
+        return
+    local = {}
+    for lid in c.location_chain(ev["location"]):
+        loc = c.location(lid) or {}
+        if loc.get("fauna_band"):
+            local[lid] = loc["fauna_band"]
+    lo, hi, src = R.fauna_band(u, c.location_chain(ev["location"]), local)
+    if hi is None and lo is None:
+        return
+    idx = R.fauna_rank_index(u, rank)
+    if hi is not None and idx > R.fauna_rank_index(u, hi) and not ev.get("cause"):
+        rep.error("FAUNA_BAND", f"{ev.get('id')}: monstro {rank} acima da faixa {lo}–{hi} de {src} sem causa (SM §45)", where)
+    if lo is not None and idx < R.fauna_rank_index(u, lo) and not ev.get("cause"):
+        rep.warn("FAUNA_BAND_LOW", f"{ev.get('id')}: monstro {rank} abaixo da faixa {lo}–{hi} de {src}", where)
+
+
+def _validate_scene(c: Campaign, rep: Report) -> None:
+    scene = c.load("scene.json", None)
+    if scene is None:
+        rep.error("SCHEMA", "scene.json ausente", "scene.json")
+        return
+    if scene.get("location") and c.location(scene["location"]) is None:
+        rep.error("REF", f"cena em local inexistente: {scene['location']}", "scene.json")
+    for who in scene.get("present", []):
+        if c.character(who) is None:
+            rep.error("REF", f"presente inexistente: {who}", "scene.json")
+    menu = scene.get("pending_menu")
+    if menu and len(menu.get("options", [])) != 5:
+        rep.warn("MENU_SHAPE", "menu deveria ter 5 opções + a livre (SM §38)", "scene.json")
+
+
+def _validate_memory(c: Campaign, rep: Report) -> None:
+    data = c.load("memory/persistent.json", {"items": []})
+    seen = set()
+    for item in data.get("items", []):
+        if item.get("id") in seen or not item.get("id"):
+            rep.error("SCHEMA", f"memória persistente com id inválido: {item.get('id')}", "memory/persistent.json")
+        seen.add(item.get("id"))
+        if item.get("kind") not in MEMORY_KINDS:
+            rep.error("SCHEMA", f"{item.get('id')}: kind inválido", "memory/persistent.json")
+        imp = item.get("importance")
+        if not isinstance(imp, int) or not 1 <= imp <= 10:
+            rep.error("SCHEMA", f"{item.get('id')}: importância fora de 1–10", "memory/persistent.json")
+
+
+def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
+    facts = c.load("world/facts.json", {"facts": []})
+    ids = [f.get("id") for f in facts.get("facts", [])]
+    if len(ids) != len(set(ids)):
+        rep.error("SCHEMA", "fatos com id duplicado", "world/facts.json")
+    for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
+        for reach in r.get("reach", []):
+            if c.location(reach.get("to")) is None:
+                rep.error("REF", f"rumor {r.get('id')}: local inexistente {reach.get('to')}", "world/rumors.json")
+
+
+def _validate_turns(c: Campaign, rep: Report) -> None:
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") not in TURN_STATUS:
+            rep.error("SCHEMA", f"status de turno inválido: {t.get('status')}", rel)
+        if t.get("status") == "proposed":
+            rep.warn("PENDING_TURN", f"turno {t.get('turn')} proposto e não aplicado: aplique ou descarte", rel)

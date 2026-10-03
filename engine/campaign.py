@@ -1,0 +1,209 @@
+"""Uma campanha = uma pasta de JSON. Leitura com camada de staging.
+
+Toda escrita passa por ``stage`` / ``stage_text`` e só chega ao disco em
+``commit``, que grava cada arquivo por tmp + rename e o ``campaign.json`` por
+último. Assim a validação enxerga o estado depois da mudança antes de
+qualquer byte ser gravado (tudo ou nada).
+"""
+
+from __future__ import annotations
+
+import copy
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from . import calendar as cal_mod
+from .errors import EngineError
+from .jsonio import dump_json, load_json, write_atomic
+from .paths import resolve_campaign
+from .universe import Universe, get_universe
+
+_MISSING = object()
+
+
+def safe_rel(rel: str) -> str:
+    """Normaliza um caminho relativo à campanha e recusa fuga da pasta."""
+    if not isinstance(rel, str) or not rel.strip():
+        raise EngineError("BAD_PATH", "caminho vazio")
+    p = PurePosixPath(rel.replace("\\", "/"))
+    if p.is_absolute() or ".." in p.parts:
+        raise EngineError("PATH_ESCAPE", f"caminho fora da campanha: {rel}")
+    return str(p)
+
+
+class Campaign:
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self._staged: dict[str, Any] = {}
+        self._staged_text: dict[str, str] = {}
+        self._cache: dict[str, Any] = {}
+
+    @classmethod
+    def open(cls, ref: str) -> "Campaign":
+        return cls(resolve_campaign(ref))
+
+    # ------------------------------------------------------------- reading
+    def path(self, rel: str) -> Path:
+        return self.root / safe_rel(rel)
+
+    def exists(self, rel: str) -> bool:
+        rel = safe_rel(rel)
+        return rel in self._staged or rel in self._staged_text or (self.root / rel).exists()
+
+    def load(self, rel: str, default: Any = _MISSING) -> Any:
+        rel = safe_rel(rel)
+        if rel in self._staged:
+            return self._staged[rel]
+        if rel not in self._cache:
+            path = self.root / rel
+            if not path.exists():
+                if default is _MISSING:
+                    raise EngineError("FILE_NOT_FOUND", f"{rel} não existe na campanha")
+                return copy.deepcopy(default)
+            self._cache[rel] = load_json(path)
+        return self._cache[rel]
+
+    def load_copy(self, rel: str, default: Any = _MISSING) -> Any:
+        return copy.deepcopy(self.load(rel, default))
+
+    def load_text(self, rel: str, default: str = "") -> str:
+        rel = safe_rel(rel)
+        if rel in self._staged_text:
+            return self._staged_text[rel]
+        path = self.root / rel
+        return path.read_text(encoding="utf-8") if path.exists() else default
+
+    def listdir(self, rel_dir: str, suffix: str = ".json") -> list[str]:
+        rel_dir = safe_rel(rel_dir)
+        names: set[str] = set()
+        base = self.root / rel_dir
+        if base.is_dir():
+            names.update(f"{rel_dir}/{p.name}" for p in base.iterdir() if p.is_file() and p.name.endswith(suffix) and not p.name.startswith("."))
+        names.update(k for k in list(self._staged) + list(self._staged_text) if k.startswith(rel_dir + "/") and k.endswith(suffix) and "/" not in k[len(rel_dir) + 1 :])
+        return sorted(names)
+
+    # ------------------------------------------------------------- staging
+    def stage(self, rel: str, data: Any) -> None:
+        self._staged[safe_rel(rel)] = data
+
+    def stage_text(self, rel: str, text: str) -> None:
+        self._staged_text[safe_rel(rel)] = text
+
+    def append_text(self, rel: str, text: str, header: str = "") -> None:
+        current = self.load_text(rel, header)
+        if current and not current.endswith("\n"):
+            current += "\n"
+        self.stage_text(rel, current + text)
+
+    def staged_files(self) -> list[str]:
+        return sorted(set(self._staged) | set(self._staged_text))
+
+    def discard(self) -> None:
+        self._staged.clear()
+        self._staged_text.clear()
+
+    def commit(self) -> list[str]:
+        written = []
+        order = sorted(k for k in self._staged if k != "campaign.json")
+        for rel in order:
+            write_atomic(self.root / rel, dump_json(self._staged[rel]))
+            written.append(rel)
+        for rel in sorted(self._staged_text):
+            write_atomic(self.root / rel, self._staged_text[rel])
+            written.append(rel)
+        if "campaign.json" in self._staged:
+            write_atomic(self.root / "campaign.json", dump_json(self._staged["campaign.json"]))
+            written.append("campaign.json")
+        for rel in list(self._staged):
+            self._cache[rel] = self._staged[rel]
+        self.discard()
+        return written
+
+    # ------------------------------------------------------------- helpers
+    @property
+    def meta(self) -> dict:
+        return self.load("campaign.json")
+
+    @property
+    def id(self) -> str:
+        return self.meta["id"]
+
+    @property
+    def universe(self) -> Universe:
+        return get_universe(self.meta["universe"])
+
+    @property
+    def clock(self) -> dict:
+        return self.load("world/clock.json")
+
+    def today(self) -> int:
+        return int(self.clock["absolute_day"])
+
+    def character_path(self, cid: str) -> str:
+        return f"entities/characters/{cid}.json"
+
+    def character(self, cid: str) -> dict | None:
+        rel = self.character_path(cid)
+        return self.load(rel) if self.exists(rel) else None
+
+    def characters(self) -> dict[str, dict]:
+        return {PurePosixPath(rel).stem: self.load(rel) for rel in self.listdir("entities/characters")}
+
+    def faction(self, fid: str) -> dict | None:
+        rel = f"entities/factions/{fid}.json"
+        return self.load(rel) if self.exists(rel) else None
+
+    def factions(self) -> dict[str, dict]:
+        return {PurePosixPath(rel).stem: self.load(rel) for rel in self.listdir("entities/factions")}
+
+    def quests(self) -> dict[str, dict]:
+        return {PurePosixPath(rel).stem: self.load(rel) for rel in self.listdir("quests")}
+
+    def location(self, lid: str) -> dict | None:
+        rel = f"world/locations/{lid}.json"
+        if self.exists(rel):
+            return self.load(rel)
+        rec = self.universe.canon_get(lid)
+        if rec and rec.get("type") == "location":
+            return rec
+        return None
+
+    def location_chain(self, lid: str | None) -> list[str]:
+        chain: list[str] = []
+        current = lid
+        while current and current not in chain:
+            loc = self.location(current)
+            if loc is None:
+                break
+            chain.append(current)
+            current = loc.get("parent")
+        return chain
+
+    def entity_exists(self, eid: str) -> bool:
+        """Personagem, facção, local, quest ou registro canônico."""
+        if not eid:
+            return False
+        if self.exists(self.character_path(eid)) or self.exists(f"entities/factions/{eid}.json"):
+            return True
+        if self.exists(f"quests/{eid}.json") or self.location(eid) is not None:
+            return True
+        threads = self.load("threads.json", {"threads": []}).get("threads", [])
+        if any(t.get("id") == eid for t in threads):
+            return True
+        return self.universe.canon_get(eid) is not None
+
+    def age_of(self, character: dict) -> int | None:
+        birth = character.get("profile", {}).get("birth")
+        if not birth:
+            return None
+        return cal_mod.age_years(self.universe.calendar(), birth, self.today())
+
+    def session_id(self) -> str:
+        return self.meta["session"]["current"]
+
+    def next_id(self, series: str, prefix: str, width: int) -> str:
+        meta = self.load_copy("campaign.json")
+        n = int(meta["counters"].get(series, 1))
+        meta["counters"][series] = n + 1
+        self.stage("campaign.json", meta)
+        return f"{prefix}{n:0{width}d}"

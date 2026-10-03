@@ -1,0 +1,1189 @@
+{
+  "universe": "mushoku_tensei",
+  "generated_by": "python3 -m engine canon index",
+  "count": 197,
+  "entries": {
+    "MT-CAN-01": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Mundo de seis faces",
+      "parent": null
+    },
+    "MT-CAN-02": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Capacidade de mana só cresce antes da maturação",
+      "parent": null
+    },
+    "MT-CAN-03": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Sete ranks por disciplina",
+      "parent": null
+    },
+    "MT-CAN-04": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Cura de membros e ressurreição no topo",
+      "parent": null
+    },
+    "MT-CAN-05": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Touki",
+      "parent": null
+    },
+    "MT-CAN-06": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Conjuração silenciosa é rara",
+      "parent": null
+    },
+    "MT-CAN-07": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Rank de aventureiro mede histórico",
+      "parent": null
+    },
+    "MT-CAN-08": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Sete Grandes Potências",
+      "parent": null
+    },
+    "MT-CAN-09": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "A tragédia Superd",
+      "parent": null
+    },
+    "MT-CAN-10": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Teleporte não é transporte",
+      "parent": null
+    },
+    "MT-CAN-11": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Sem mídia de massa",
+      "parent": null
+    },
+    "MT-CAN-12": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Laplace selado no ano zero",
+      "parent": null
+    },
+    "MT-CAN-13": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Asura a oeste, rico",
+      "parent": null
+    },
+    "MT-CAN-14": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Estrada da Espada Sagrada",
+      "parent": null
+    },
+    "MT-CAN-15": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Um só porto no Continente Demônio",
+      "parent": null
+    },
+    "MT-CAN-16": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Begaritt fora do Mar de Ringus",
+      "parent": null
+    },
+    "MT-CAN-17": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Mar de Ringus nasceu de um golpe",
+      "parent": null
+    },
+    "MT-CAN-18": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Raça Demônio é rótulo político",
+      "parent": null
+    },
+    "MT-CAN-19": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Cisma de Milis",
+      "parent": null
+    },
+    "MT-CAN-20": {
+      "file": "canon/invariants.json",
+      "type": "invariant",
+      "name": "Mundo sem ciência moderna",
+      "parent": null
+    },
+    "cal_dragao_blindado": {
+      "file": "canon/timeline/calendario.json",
+      "type": "calendar",
+      "name": "Calendário do Dragão Blindado (Kōryū-reki)",
+      "parent": null
+    },
+    "char_aldebaran": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Cavaleiro Dourado Aldebaran",
+      "parent": null
+    },
+    "char_ars": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Ars",
+      "parent": null
+    },
+    "char_atophe": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Atophe",
+      "parent": null
+    },
+    "char_badigadi": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Badigadi",
+      "parent": null
+    },
+    "char_bagurahagura": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Bagurahagura",
+      "parent": null
+    },
+    "char_deus_dragao": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Orsted, o Deus Dragão",
+      "parent": null
+    },
+    "char_deus_dragao_original": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "O primeiro Deus Dragão",
+      "parent": null
+    },
+    "char_gal_farion": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Gal Farion",
+      "parent": null
+    },
+    "char_giger": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Deus Besta Giger",
+      "parent": null
+    },
+    "char_hitogami": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Hitogami (Deus-Homem)",
+      "parent": null
+    },
+    "char_kalman_i": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Kalman I",
+      "parent": null
+    },
+    "char_kalman_ii": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Kalman II",
+      "parent": null
+    },
+    "char_kalman_iii": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Alexander Rybak (Kalman III)",
+      "parent": null
+    },
+    "char_kishirika": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Kishirika Kishirisu",
+      "parent": null
+    },
+    "char_laplace_demonio": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Laplace, o Deus Demônio",
+      "parent": null
+    },
+    "char_laplace_tecnica": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Laplace, o Deus Técnica",
+      "parent": null
+    },
+    "char_largon_hargon": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Largon-Hargon, o Subterrâneo",
+      "parent": null
+    },
+    "char_lunaria": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Lunaria",
+      "parent": null
+    },
+    "char_necross_lacross": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Necross Lacross",
+      "parent": null
+    },
+    "char_perugius": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Perugius Dola",
+      "parent": null
+    },
+    "char_randolph_marianne": {
+      "file": "canon/characters/sete_potencias.json",
+      "type": "character",
+      "name": "Randolph Marianne",
+      "parent": null
+    },
+    "char_reida_reia": {
+      "file": "canon/characters/topo_do_mundo.json",
+      "type": "character",
+      "name": "Reida Reia",
+      "parent": null
+    },
+    "char_santa_milis": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Santa Milis",
+      "parent": null
+    },
+    "char_urupen": {
+      "file": "canon/characters/historicos.json",
+      "type": "character",
+      "name": "Deus Dragão Urupen",
+      "parent": null
+    },
+    "creature_almond_anaconda": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Almond Anaconda",
+      "parent": null
+    },
+    "creature_behemoth": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Grande Behemoth",
+      "parent": null
+    },
+    "creature_dragao_azul": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Dragão Azul",
+      "parent": null
+    },
+    "creature_dragao_vermelho": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Dragão Vermelho",
+      "parent": null
+    },
+    "creature_executioner": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Executioner",
+      "parent": null
+    },
+    "creature_fiend": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Fiend",
+      "parent": null
+    },
+    "creature_goblin_monstro": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Goblin (monstro de pedido permanente)",
+      "parent": null
+    },
+    "creature_grande_tartaruga": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Grande Tartaruga",
+      "parent": null
+    },
+    "creature_king_dragon": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "King Dragon",
+      "parent": null
+    },
+    "creature_luster_grizzly": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Luster Grizzly",
+      "parent": null
+    },
+    "creature_pax_coyote": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Pax Coyote",
+      "parent": null
+    },
+    "creature_red_hood_cobra": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Red-Hood Cobra",
+      "parent": null
+    },
+    "creature_snow_drake": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Snow Drake",
+      "parent": null
+    },
+    "creature_sucubo_selvagem": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Súcubo selvagem",
+      "parent": null
+    },
+    "creature_tartaruga_pedra_gigante": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Tartaruga de Pedra Gigante",
+      "parent": null
+    },
+    "creature_treant_neve": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Treant de neve e gelo",
+      "parent": null
+    },
+    "creature_treant_pedra": {
+      "file": "canon/creatures/bestiario.json",
+      "type": "creature",
+      "name": "Treant de Pedra",
+      "parent": null
+    },
+    "cult_casamento": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Casamento e família",
+      "parent": null
+    },
+    "cult_educacao": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Educação",
+      "parent": null
+    },
+    "cult_escravidao": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Escravidão por região",
+      "parent": null
+    },
+    "cult_fe_milis": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "A fé de Milis no dia a dia",
+      "parent": null
+    },
+    "cult_lei_grande_floresta": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Lei da Grande Floresta e a Besta Sagrada",
+      "parent": null
+    },
+    "cult_nobreza_asura": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Nobreza de Asura",
+      "parent": null
+    },
+    "cult_tabus": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Tabus e superstições",
+      "parent": null
+    },
+    "cult_vida_cotidiana": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Vida cotidiana",
+      "parent": null
+    },
+    "era_1_deuses": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 1 — Idade dos Deuses",
+      "parent": null
+    },
+    "era_2_guerra_deuses": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 2 — Guerra dos Deuses",
+      "parent": null
+    },
+    "era_3_caos": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 3 — Idade do Caos",
+      "parent": null
+    },
+    "era_4_primeira_guerra": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 4 — Primeira Grande Guerra Humano-Demônio",
+      "parent": null
+    },
+    "era_4b_defesa_floresta": {
+      "file": "canon/history/eras.json",
+      "type": "event",
+      "name": "Defesa da Grande Floresta",
+      "parent": null
+    },
+    "era_5_segunda_guerra": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 5 — Segunda Grande Guerra Humano-Demônio",
+      "parent": null
+    },
+    "era_6_paz_segregacao": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 6 — Tempos de Paz e Segregação",
+      "parent": null
+    },
+    "era_7_unificacao": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 7 — Renascimento de Laplace e a Unificação Demônio",
+      "parent": null
+    },
+    "era_8_guerra_laplace": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 8 — Grande Guerra de Laplace",
+      "parent": null
+    },
+    "era_9_selamento": {
+      "file": "canon/history/eras.json",
+      "type": "era",
+      "name": "Era 9 — Selamento de Laplace e Ano Zero",
+      "parent": null
+    },
+    "evt_aceitacao_floresta": {
+      "file": "canon/history/eras.json",
+      "type": "event",
+      "name": "Paz da Aceitação com a Grande Floresta",
+      "parent": null
+    },
+    "evt_cisma_milis": {
+      "file": "canon/history/eras.json",
+      "type": "event",
+      "name": "Cisma dos Trezentos Anos",
+      "parent": null
+    },
+    "evt_rei_dragao_sul": {
+      "file": "canon/history/eras.json",
+      "type": "event",
+      "name": "Consolidação do Reino do Rei Dragão",
+      "parent": null
+    },
+    "item_armadura_deus_luta": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Armadura do Deus da Luta",
+      "parent": null
+    },
+    "item_chaos_breaker": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Chaos Breaker",
+      "parent": null
+    },
+    "item_colar_milis": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Colar de Milis",
+      "parent": null
+    },
+    "item_grimorio_desintoxicacao_deus": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Grimório de Desintoxicação rank Deus",
+      "parent": null
+    },
+    "item_lamina_gravidade": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Lâmina de gravidade de Kalman III",
+      "parent": null
+    },
+    "item_lancas_amaldicoadas": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Lanças amaldiçoadas de Laplace",
+      "parent": null
+    },
+    "item_sete_torres": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Sete Torres Mágicas de Millishion",
+      "parent": null
+    },
+    "item_tijolos_anti_mana": {
+      "file": "canon/items/relevantes.json",
+      "type": "item",
+      "name": "Tijolos anti-mana",
+      "parent": null
+    },
+    "loc_ars": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Ars",
+      "parent": "loc_regiao_do_rei"
+    },
+    "loc_asura": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Asura",
+      "parent": "loc_continente_central"
+    },
+    "loc_basherant": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Grão-Ducado de Basherant",
+      "parent": "loc_norte_central"
+    },
+    "loc_begaritt": {
+      "file": "canon/world/outros_continentes.json",
+      "type": "location",
+      "name": "Continente Begaritt",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_bigodes_do_dragao": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Bigodes do Dragão",
+      "parent": "loc_continente_central"
+    },
+    "loc_biheiril": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Biheiril",
+      "parent": "loc_norte_central"
+    },
+    "loc_caerleon": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Caerleon",
+      "parent": "loc_ranoa"
+    },
+    "loc_caverna_do_diabo": {
+      "file": "canon/world/outros_continentes.json",
+      "type": "location",
+      "name": "Caverna do Diabo",
+      "parent": "loc_mar_ringus"
+    },
+    "loc_caverna_ilbron": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Caverna de Ilbron",
+      "parent": "loc_basherant"
+    },
+    "loc_continente_central": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Continente Central",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_continente_demonio": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Continente Demônio",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_continente_divino": {
+      "file": "canon/world/outros_continentes.json",
+      "type": "location",
+      "name": "Continente Divino (Celeste)",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_continente_milis": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Continente Milis",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_cordilheira_dragao_azul": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Cordilheira do Dragão Azul",
+      "parent": "loc_continente_milis"
+    },
+    "loc_cordilheira_dragao_vermelho": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Cordilheira do Dragão Vermelho",
+      "parent": "loc_continente_central"
+    },
+    "loc_donati": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Donati",
+      "parent": "loc_asura"
+    },
+    "loc_estrada_espada_sagrada": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Estrada da Espada Sagrada",
+      "parent": "loc_continente_milis"
+    },
+    "loc_fittoa": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Fittoa",
+      "parent": "loc_asura"
+    },
+    "loc_floresta_granizo": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Floresta do Granizo",
+      "parent": "loc_ranoa"
+    },
+    "loc_floresta_trier": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Floresta de Trier",
+      "parent": "loc_basherant"
+    },
+    "loc_fortaleza_necross": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Fortaleza de Necross Lacross",
+      "parent": "loc_continente_demonio"
+    },
+    "loc_grande_floresta": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Grande Floresta",
+      "parent": "loc_continente_milis"
+    },
+    "loc_gyuranza": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Gyuranza",
+      "parent": "loc_neris"
+    },
+    "loc_hammerpolka": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "HammerPolka",
+      "parent": "loc_markien"
+    },
+    "loc_ilha_ogros": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Ilha dos Ogros",
+      "parent": "loc_continente_central"
+    },
+    "loc_kikka": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Kikka",
+      "parent": "loc_reino_rei_dragao"
+    },
+    "loc_kurasuma": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Kurasuma",
+      "parent": "loc_continente_demonio"
+    },
+    "loc_lago_cucuru": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Lago Cucuru",
+      "parent": "loc_basherant"
+    },
+    "loc_latakia": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Latakia",
+      "parent": "loc_shirone"
+    },
+    "loc_mar_ringus": {
+      "file": "canon/world/outros_continentes.json",
+      "type": "location",
+      "name": "Mar de Ringus",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_markien": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "País Mercenário de Markien",
+      "parent": "loc_zona_conflito"
+    },
+    "loc_milbots": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Milbots",
+      "parent": "loc_asura"
+    },
+    "loc_millishion": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Millishion",
+      "parent": "loc_reino_sagrado_milis"
+    },
+    "loc_montanha_rugido_dragao": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Montanha do Rugido do Dragão",
+      "parent": "loc_mundo_humano"
+    },
+    "loc_mundo_humano": {
+      "file": "canon/world/cosmologia.json",
+      "type": "location",
+      "name": "Mundo Humano",
+      "parent": "loc_mundo_seis_faces"
+    },
+    "loc_mundo_seis_faces": {
+      "file": "canon/world/cosmologia.json",
+      "type": "location",
+      "name": "Mundo de Seis Faces",
+      "parent": null
+    },
+    "loc_mundo_vazio": {
+      "file": "canon/world/cosmologia.json",
+      "type": "location",
+      "name": "Mundo Vazio",
+      "parent": "loc_mundo_seis_faces"
+    },
+    "loc_neris": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Ducado de Neris",
+      "parent": "loc_norte_central"
+    },
+    "loc_norte_central": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Territórios do Norte",
+      "parent": "loc_continente_central"
+    },
+    "loc_passo_sem_deslizamento": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Passo sem Deslizamento",
+      "parent": "loc_cordilheira_dragao_azul"
+    },
+    "loc_pipin": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Pipin",
+      "parent": "loc_basherant"
+    },
+    "loc_porto_do_vento": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Porto do Vento",
+      "parent": "loc_continente_demonio"
+    },
+    "loc_porto_leste": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Porto Leste",
+      "parent": "loc_continente_central"
+    },
+    "loc_porto_oeste": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Porto Oeste",
+      "parent": "loc_reino_sagrado_milis"
+    },
+    "loc_porto_zant": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Porto Zant",
+      "parent": "loc_continente_milis"
+    },
+    "loc_ranoa": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Ranoa",
+      "parent": "loc_norte_central"
+    },
+    "loc_rapan": {
+      "file": "canon/world/outros_continentes.json",
+      "type": "location",
+      "name": "Rapan, a Cidade-Labirinto",
+      "parent": "loc_begaritt"
+    },
+    "loc_regiao_do_rei": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Região do Rei",
+      "parent": "loc_asura"
+    },
+    "loc_reino_rei_dragao": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino do Rei Dragão",
+      "parent": "loc_sul_central"
+    },
+    "loc_reino_sagrado_milis": {
+      "file": "canon/world/continente_milis.json",
+      "type": "location",
+      "name": "Sagrado Reino de Milis",
+      "parent": "loc_continente_milis"
+    },
+    "loc_rikaris": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Rikaris",
+      "parent": "loc_continente_demonio"
+    },
+    "loc_roa": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Roa",
+      "parent": "loc_fittoa"
+    },
+    "loc_rosenburg": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Rosenburg",
+      "parent": "loc_basherant"
+    },
+    "loc_ruinas_galgua": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Ruínas de Galgua",
+      "parent": "loc_basherant"
+    },
+    "loc_sanakia": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Sanakia",
+      "parent": "loc_reino_rei_dragao"
+    },
+    "loc_sharia": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Sharia",
+      "parent": "loc_ranoa"
+    },
+    "loc_shirone": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Shirone",
+      "parent": "loc_reino_rei_dragao"
+    },
+    "loc_sul_central": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Sul do Central",
+      "parent": "loc_continente_central"
+    },
+    "loc_terra_sagrada_espadas": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Terra Sagrada das Espadas",
+      "parent": "loc_norte_central"
+    },
+    "loc_toile": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Reino de Toile",
+      "parent": "loc_norte_central"
+    },
+    "loc_vila_migurd": {
+      "file": "canon/world/continente_demonio.json",
+      "type": "location",
+      "name": "Vila Migurd",
+      "parent": "loc_continente_demonio"
+    },
+    "loc_wishiru": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Wishiru",
+      "parent": "loc_asura"
+    },
+    "loc_zona_conflito": {
+      "file": "canon/world/continente_central.json",
+      "type": "location",
+      "name": "Zona de Conflito",
+      "parent": "loc_sul_central"
+    },
+    "mag_circulos": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Círculos mágicos",
+      "parent": null
+    },
+    "mag_cura": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Magia de cura",
+      "parent": null
+    },
+    "mag_encantamento": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Encantamento e conjuração silenciosa",
+      "parent": null
+    },
+    "mag_magia_uivo": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Magia de uivo",
+      "parent": null
+    },
+    "mag_mana": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Mana",
+      "parent": null
+    },
+    "mag_miko": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Mikos (crianças abençoadas)",
+      "parent": null
+    },
+    "mag_olhos_magicos": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Olhos mágicos",
+      "parent": null
+    },
+    "mag_pressao": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Pressão de mana",
+      "parent": null
+    },
+    "mag_ranks": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Ranks de magia",
+      "parent": null
+    },
+    "mag_touki": {
+      "file": "canon/magic/sistema_magico.json",
+      "type": "magic",
+      "name": "Touki",
+      "parent": null
+    },
+    "org_casas_greyrat": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Casas Greyrat regionais",
+      "parent": null
+    },
+    "org_cla_doldia": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Clã Doldia",
+      "parent": null
+    },
+    "org_companhias_asura": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Companhias de Comércio de Asura",
+      "parent": null
+    },
+    "org_escola_deus_espada": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Escola Deus-Espada",
+      "parent": null
+    },
+    "org_escola_deus_norte": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Escola Deus-Norte",
+      "parent": null
+    },
+    "org_escola_deusa_agua": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Escola Deusa-Água",
+      "parent": null
+    },
+    "org_faccao_moderada": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Facção Moderada demônio",
+      "parent": null
+    },
+    "org_guilda_aventureiros": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Guilda de Aventureiros",
+      "parent": null
+    },
+    "org_guilda_magos": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Guilda dos Magos",
+      "parent": null
+    },
+    "org_guilda_mercenaria": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Guilda Mercenária",
+      "parent": null
+    },
+    "org_igreja_milis": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Igreja de Milis",
+      "parent": null
+    },
+    "org_markien_mercenarios": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Mercenários de Markien",
+      "parent": null
+    },
+    "org_oficina_neris": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Oficina de Implementos de Neris",
+      "parent": null
+    },
+    "org_ordem_igreja": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Ordem da Igreja (armadura branca)",
+      "parent": null
+    },
+    "org_ordem_instrucao": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Ordem da Instrução (armadura prateada)",
+      "parent": null
+    },
+    "org_ordem_templo": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Ordem do Templo (armadura azul)",
+      "parent": null
+    },
+    "org_sete_potencias": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Sete Grandes Potências (instituição)",
+      "parent": null
+    },
+    "org_triunvirato": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Triunvirato das Nações da Magia",
+      "parent": null
+    },
+    "org_universidade_magia": {
+      "file": "canon/organizations/organizacoes.json",
+      "type": "organization",
+      "name": "Universidade de Magia",
+      "parent": null
+    },
+    "race_anao": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Anões",
+      "parent": null
+    },
+    "race_bestial": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Raça Bestial (homens-fera)",
+      "parent": null
+    },
+    "race_celeste": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Raça Celeste",
+      "parent": null
+    },
+    "race_demonio_imortal": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Demônios Imortais",
+      "parent": null
+    },
+    "race_dragao": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Raça Dragão",
+      "parent": null
+    },
+    "race_elfo": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Elfos",
+      "parent": null
+    },
+    "race_halfling": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Halflings / povo pequeno",
+      "parent": null
+    },
+    "race_humano": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Humanos",
+      "parent": null
+    },
+    "race_mar": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Raça do Mar",
+      "parent": null
+    },
+    "race_mestico": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Mestiços",
+      "parent": null
+    },
+    "race_migurd": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Migurd",
+      "parent": null
+    },
+    "race_ogro_canonico": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Povo ogro (Ilha dos Ogros)",
+      "parent": null
+    },
+    "race_superd": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Superd",
+      "parent": null
+    },
+    "time_era_atual": {
+      "file": "canon/timeline/calendario.json",
+      "type": "timeline",
+      "name": "A era atual (K440–470)",
+      "parent": null
+    }
+  }
+}

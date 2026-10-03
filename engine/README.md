@@ -1,0 +1,81 @@
+# engine/ — o motor do RPG (Python, biblioteca padrão)
+
+O engine **guarda a verdade do jogo**: valida, aplica, rola, calcula e avança
+relógios. Ele **não** interpreta intenção, não decide motivo de NPC e não
+narra; isso é do agente de terminal ("guardrails, not a second game
+engine", como diz o RePoG). É o escritor padrão do estado: com Python
+disponível, o agente nunca edita JSON de estado à mão.
+
+```bash
+python3 -m engine --help
+python3 -m engine <comando> --json     # envelope {"ok","errors","warnings","data"}
+```
+
+Requisitos: Python 3.10+. Nenhuma dependência externa.
+
+## Módulos
+
+| Módulo | Responsabilidade |
+|---|---|
+| `cli.py` | comandos e envelope JSON |
+| `paths.py` | raiz do workspace, lida **na chamada** (`RPG_ROOT` isola testes) |
+| `jsonio.py` | leitura e escrita atômica (tmp + rename) |
+| `universe.py` | manifesto, regras (`rules/*.json`) e cânone do universo |
+| `campaign.py` | campanha com camada de staging (tudo ou nada; `campaign.json` por último) |
+| `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
+| `permissions.py` | permissão por papel (`agents/permissions.json`) |
+| `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
+| `validate.py` | validação da campanha inteira (invariantes do mundo) |
+| `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência), `roll`, `oracle` |
+| `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
+| `memory.py` | recap, sessões, `RETOMAR.md` |
+| `canon.py` | índice e lint do cânone (fonte e confiança obrigatórias) |
+| `newcamp.py` | campanha nova a partir de `campaigns/_template` + preset |
+| `rules.py` | regras genéricas lidas das tabelas (modificador, graus, escala, preço, fauna, conteúdo) |
+| `calendar.py` | calendário de estações fixas e dia absoluto |
+| `dice.py` | RNG do sistema, log verificável (`dice/log.jsonl`), pool pré-rolado |
+
+## Integridade
+
+- **Revisão + id de operação:** o turno declara `base_revision`; base velha
+  é recusada (`STALE_REVISION`). O id do turno é o id da operação: aplicar
+  de novo é no-op (idempotente).
+- **Tudo ou nada:** as mudanças vão para o staging, a campanha inteira é
+  revalidada sobre o estado resultante e só então tudo é gravado.
+- **Dado verificável:** rolagem `source: "engine"` precisa existir em
+  `dice/log.jsonl` com os mesmos valores; `pool#NNNN` é conferida contra o
+  pool; `tools/roll`/`manual` gera aviso (não verificável).
+- **Narrador não escreve; NPC só sabe o que sabe:** ver `apply.py`.
+
+## Chaves de regra que o engine lê (contrato com o módulo de universo)
+
+Um universo novo precisa fornecer, em `universes/<u>/`:
+
+- `universe.json`: `attributes`, `attribute_aliases`, `ranks`,
+  `guild_ranks`, `max_reincarnated_per_campaign`, `presets`.
+- `rules/attributes.json`: `modifier.base`, `modifier.divisor`,
+  `derived.carry_capacity_kg.kg_per_point`.
+- `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,
+  `scale_resolution.{narrative_if_rank_diff_at_least, advantage_if_rank_diff, guild_rank_to_rank}`.
+- `rules/checks.json`: `degrees.{critical_margin, natural_20, natural_1, names}`,
+  `threat_dc.<rank>.{standard, boss}`, `social_dc.<categoria>.range`,
+  opcional `oracle_likelihoods`.
+- `rules/magic.json`: `maturation_age`.
+- `rules/races.json`: `content_adult_age`, `races.<id>.childlike_appearance`.
+- `rules/guild.json`: `ranks`, `accept_above`.
+- `rules/fauna.json`: `rank_order`, `bands.<loc>.{min, max}`.
+- `rules/economy.json`: `items.<id>.base`, `regional_modifiers`.
+- `rules/social.json`: `rumor_propagation.*_days`.
+- `rules/calendar.json`: `id`, `seasons`, `season_labels`, `days_per_season`,
+  `days_per_year`, `minutes_per_day`.
+- `rules/swordsmanship.json`: `touki.levels.<nível>.effective_bonus`.
+- `canon/**/*.json`: `entries[]` com `id`, `type`, `name`, `summary`,
+  `source`, `confidence` (ou `defaults.confidence`).
+- `adaptation/divergences.json`, `adaptation/presets/*.json`.
+
+## Testes
+
+`python3 -m unittest discover -s tests -v`. Os testes conferem engine ×
+regra (nenhuma tabela duplicada em Python) e cada checagem tem um caso que
+reprova e um que passa.

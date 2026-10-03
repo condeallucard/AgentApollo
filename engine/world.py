@@ -1,0 +1,152 @@
+"""Tick determinístico do mundo.
+
+Avança relógios de facção e de fios pela cadência, dispara eventos agendados,
+entrega rumores às regiões e LISTA (sem decidir) o que pede decisão do agente:
+NPCs com iniciativa vencida, relógios cheios, prazos de quest, troca de
+estação. O significado ficcional dessas pendências é do agente (papéis World
+e NPC), nunca do engine.
+"""
+
+from __future__ import annotations
+
+import copy
+
+from . import calendar as cal_mod
+from .campaign import Campaign
+
+SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
+REGION_KINDS = {"regiao", "floresta", "lago", "montanha", "cordilheira", "ilha", "ermo"}
+REALM_KINDS = {"reino", "territorio"}
+CONTINENT_KINDS = {"continente", "mar"}
+
+
+def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
+    """Calcula o alcance de um rumor pela cadeia de locais (rules/social.json)."""
+    prop = c.universe.rules("social")["rumor_propagation"]
+    reach = []
+    for lid in c.location_chain(origin):
+        kind = (c.location(lid) or {}).get("kind", "")
+        if kind in SETTLEMENT_KINDS:
+            delay = prop["same_settlement_days"]
+        elif kind in REGION_KINDS:
+            delay = prop["same_region_days"]
+        elif kind in REALM_KINDS:
+            delay = prop["other_region_days"]
+        elif kind in CONTINENT_KINDS:
+            delay = prop["other_continent_days"]
+        else:
+            continue
+        reach.append({"to": lid, "day": int(start_day) + int(delay)})
+    return reach
+
+
+def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
+    """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
+    events: list[dict] = []
+    knowledge: list[dict] = []
+    report: list[str] = []
+    pending: list[str] = []
+
+    # relógios de facção
+    for fid, fac in c.factions().items():
+        new = copy.deepcopy(fac)
+        changed = False
+        for clk in new.get("clocks", []):
+            if clk.get("status") == "complete" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
+                continue
+            while int(clk["next_tick_day"]) <= end_abs and int(clk["filled"]) < int(clk["segments"]):
+                clk["filled"] = int(clk["filled"]) + 1
+                clk["next_tick_day"] = int(clk["next_tick_day"]) + int(clk["cadence_days"])
+                changed = True
+                report.append(f"⏰ {fac.get('name', fid)}: '{clk.get('name')}' {clk['filled']}/{clk['segments']}")
+            if int(clk["filled"]) >= int(clk["segments"]) and clk.get("status") != "complete":
+                clk["status"] = "complete"
+                changed = True
+                events.append({
+                    "type": "clock", "summary": f"Relógio cheio — {fac.get('name', fid)}: {clk.get('name')}. {clk.get('on_complete', '')}".strip(),
+                    "actors": [fid], "witnesses": [], "location": fac.get("base"), "importance": 6,
+                    "offscreen": True, "faction": fid, "auto_knowledge": False,
+                })
+                pending.append(f"Relógio cheio ({fid}/{clk.get('id')}): decidir o que isso muda na ficção (papel World)")
+        if changed:
+            c.stage(f"entities/factions/{fid}.json", new)
+
+    # relógios de fios
+    threads = c.load_copy("threads.json", {"threads": []})
+    tchanged = False
+    for t in threads.get("threads", []):
+        clk = t.get("clock") or {}
+        if t.get("status") != "active" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
+            continue
+        while int(clk["next_tick_day"]) <= end_abs and int(clk["filled"]) < int(clk["segments"]):
+            clk["filled"] = int(clk["filled"]) + 1
+            clk["next_tick_day"] = int(clk["next_tick_day"]) + int(clk["cadence_days"])
+            tchanged = True
+            report.append(f"🧵 fio '{t.get('title')}' {clk['filled']}/{clk['segments']}")
+        if int(clk["filled"]) >= int(clk["segments"]) and t.get("status") == "active":
+            t["status"] = "resolved"
+            t["resolved_by"] = "clock"
+            tchanged = True
+            events.append({
+                "type": "clock", "summary": f"Fio amadureceu sem o PC — {t.get('title')}: {t.get('on_complete', '')}".strip(),
+                "actors": [], "witnesses": [], "location": None, "importance": 6, "offscreen": True, "auto_knowledge": False,
+            })
+            pending.append(f"Fio {t.get('id')} completou: consequência natural, nunca punição (SM §38)")
+    if tchanged:
+        c.stage("threads.json", threads)
+
+    # eventos agendados
+    ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
+    for s in ws.get("scheduled", []):
+        if s.get("status") == "pending" and int(s.get("day", 10**9)) <= end_abs:
+            s["status"] = "done"
+            report.append(f"📅 agendado: {s.get('description')}")
+            if s.get("event"):
+                ev = dict(s["event"])
+                ev.setdefault("type", "world")
+                ev.setdefault("summary", s.get("description"))
+                ev.setdefault("offscreen", True)
+                ev["day"] = int(s["day"])
+                events.append(ev)
+    ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
+    c.stage("agent_state/world.json", ws)
+
+    # rumores
+    rumors = c.load_copy("world/rumors.json", {"rumors": []})
+    rchanged = False
+    for r in rumors.get("rumors", []):
+        delivered = r.setdefault("delivered", [])
+        for reach in r.get("reach", []):
+            if int(reach["day"]) <= end_abs and reach["to"] not in delivered:
+                delivered.append(reach["to"])
+                rchanged = True
+                knowledge.append({
+                    "holder": f"_region_{reach['to']}",
+                    "item": {"belief": r.get("statement"), "about": r.get("about", []), "source": "rumor", "via": r.get("id"),
+                             "accurate": bool(r.get("accurate", False)), "confidence": "low"},
+                })
+                report.append(f"🗣️ rumor {r.get('id')} chegou a {reach['to']}")
+    if rchanged:
+        c.stage("world/rumors.json", rumors)
+
+    # pendências que pedem decisão do agente
+    for rel in c.listdir("agent_state"):
+        data = c.load(rel)
+        if rel.endswith("/world.json"):
+            continue
+        nxt = (data.get("next_initiative") or {}).get("day")
+        if nxt is not None and int(nxt) <= end_abs:
+            pending.append(f"Iniciativa vencida: {data.get('npc')} age fora de cena (skill rpg-npc-act)")
+    for qid, q in c.quests().items():
+        if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
+            pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")
+    for cond in c.load("world/state.json", {"conditions": []}).get("conditions", []):
+        if cond.get("until_day") is not None and int(cond["until_day"]) <= end_abs and not cond.get("expired"):
+            pending.append(f"Condição terminou: {cond.get('id')} — marcar expired (papel World)")
+    cal = c.universe.calendar()
+    s_start = cal_mod.from_absolute(cal, start_abs)[1]
+    s_end = cal_mod.from_absolute(cal, end_abs)[1]
+    if s_start != s_end or end_abs - start_abs >= int(cal["days_per_season"]):
+        pending.append("Troca de estação: ciclo de domínio/economia (rules/domain.json#season_cycle)")
+
+    return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}

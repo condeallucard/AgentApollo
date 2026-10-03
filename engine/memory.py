@@ -1,0 +1,164 @@
+"""Retomada, sessões e cursor de retomada (RETOMAR.md).
+
+O recap é montado do ESTADO, nunca da memória do modelo. Sessão só abre ou
+fecha por declaração do jogador (narutorpg 49-3: chat novo ≠ sessão nova).
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from . import calendar as cal_mod
+from .campaign import Campaign
+from .errors import EngineError
+from .jsonio import write_atomic
+from .paths import repo_root
+
+SUMMARY_SECTIONS = ("## Aconteceu", "## Mudou no mundo", "## Fios abertos", "## Onde parou", "## Próximos ganchos")
+
+
+def recap(c: Campaign) -> dict:
+    meta = c.meta
+    u = c.universe
+    cal = u.calendar()
+    clock = c.clock
+    pc_id = meta["player_character"]
+    pc = c.character(pc_id) or {}
+    scene = c.load("scene.json", {})
+    persistent = sorted(
+        (i for i in c.load("memory/persistent.json", {"items": []}).get("items", []) if i.get("status") == "open"),
+        key=lambda i: -int(i.get("importance", 0)))
+    threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
+    quests = [q for q in c.quests().values() if q.get("status") in ("open", "accepted")]
+    pending_turns = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
+    due = []
+    for rel in c.listdir("agent_state"):
+        data = c.load(rel)
+        nxt = (data.get("next_initiative") or {}).get("day")
+        if data.get("npc") and nxt is not None and int(nxt) <= c.today():
+            due.append(data["npc"])
+    session = meta["session"]
+    last_summary = None
+    for rel in sorted(c.root.joinpath("memory/sessions").glob("S*.md"), reverse=True) if c.root.joinpath("memory/sessions").exists() else []:
+        last_summary = {"file": str(rel.relative_to(c.root)), "text": rel.read_text(encoding="utf-8")[:1500]}
+        break
+    ws = c.load("agent_state/world.json", {})
+    return {
+        "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
+                     "revision": meta["revision"], "session": session},
+        "date": cal_mod.label(cal, clock),
+        "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
+               "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
+               "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", [])},
+        "scene": scene,
+        "open_memory": persistent[:6],
+        "threads": threads,
+        "quests": quests,
+        "npc_initiative_due": due,
+        "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
+        "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
+        "pending_turns": pending_turns,
+        "last_session_summary": last_summary,
+    }
+
+
+def recap_text(data: dict) -> str:
+    cp = data["campaign"]
+    pc = data["pc"]
+    sc = data["scene"] or {}
+    lines = [
+        f"📜 {cp['title']} ({cp['id']}) · {cp['universe']} · revisão {cp['revision']} · sessão {cp['session']['current']}"
+        f"{' (aberta)' if cp['session'].get('open') else ' (fechada)'}",
+        f"📆 {data['date']}",
+        f"🧍 {pc['name']} ({pc['id']}) · PV {pc['hp']['current']}/{pc['hp']['max']} · mana {pc['mana']['current']}/{pc['mana']['max']}"
+        f" · {pc['money_copper']} cobres · em {pc['location']}" if pc.get("hp") and pc.get("mana") else f"🧍 {pc['id']}",
+        f"📍 Cena: {sc.get('location')} · {sc.get('time_label') or ''} · presentes: {', '.join(sc.get('present', []))}",
+        f"   {sc.get('situation') or ''}",
+    ]
+    if sc.get("last_image"):
+        lines.append(f"🎞️ Última imagem: {sc['last_image']}")
+    menu = sc.get("pending_menu")
+    if menu:
+        lines.append("⚠️ MENU EM ABERTO (servir igual, sem re-narrar):")
+        for i, opt in enumerate(menu.get("options", []), 1):
+            lines.append(f"   {i}. {opt}")
+        lines.append(f"   {menu.get('free', '6. Outra ação (descreva)')}")
+    if sc.get("pending_question"):
+        lines.append(f"❓ Pergunta pendente ao jogador: {sc['pending_question']}")
+    if data["open_memory"]:
+        lines.append("🤝 Pendências (memória persistente):")
+        lines += [f"   [{m['importance']}] {m['kind']}: {m['text']} ({m['id']})" for m in data["open_memory"]]
+    if data["threads"]:
+        lines.append("🧵 Fios vivos:")
+        for t in data["threads"]:
+            clk = t.get("clock") or {}
+            lines.append(f"   {t['title']} [{t['nature']}] {clk.get('filled', '?')}/{clk.get('segments', '?')} — {t.get('hook', '')}")
+    if data["quests"]:
+        lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
+    if data["npc_initiative_due"]:
+        lines.append("🎬 Iniciativa vencida: " + ", ".join(data["npc_initiative_due"]))
+    if data["turns_since_npc_initiative"] >= data["npc_initiative_every_turns"]:
+        lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
+    if data["pending_turns"]:
+        lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
+    if data["last_session_summary"]:
+        lines.append(f"📖 Último resumo: {data['last_session_summary']['file']}")
+    return "\n".join(lines)
+
+
+def session_open(c: Campaign) -> dict:
+    meta = c.load_copy("campaign.json")
+    session = meta["session"]
+    if session.get("open"):
+        raise EngineError("SESSION_OPEN", f"a sessão {session['current']} já está aberta; feche-a antes (/sair)")
+    num = int(session["current"][1:]) + 1
+    sid = f"S{num:04d}"
+    meta["session"] = {"current": sid, "open": True}
+    c.stage("campaign.json", meta)
+    c.stage(f"events/{sid}.json", {"session": sid, "events": []})
+    c.stage_text(f"memory/episodic/{sid}.md", f"# Memória episódica — sessão {sid}\n\n")
+    c.commit()
+    return {"session": sid}
+
+
+def session_close(c: Campaign, next_step: str | None = None) -> dict:
+    meta = c.load_copy("campaign.json")
+    sid = meta["session"]["current"]
+    summary_rel = f"memory/sessions/{sid}.md"
+    text = c.load_text(summary_rel, "")
+    missing = [s for s in SUMMARY_SECTIONS if s not in text]
+    if missing:
+        raise EngineError("SUMMARY_MISSING", f"escreva {summary_rel} com as seções {', '.join(missing)} antes de fechar")
+    pending = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
+    if pending:
+        raise EngineError("PENDING_TURN", f"aplique ou descarte os turnos propostos: {', '.join(pending)}")
+    meta["session"]["open"] = False
+    meta["last_checkpoint"] = {"revision": meta["revision"], "note": f"fim da sessão {sid}"}
+    c.stage("campaign.json", meta)
+    c.commit()
+    write_retomar("jogo", campaign=meta["id"], next_step=next_step or "retomar a cena de scene.json (servir o menu em aberto, se houver)")
+    return {"session": sid, "closed": True}
+
+
+def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -> str:
+    if mode not in ("jogo", "dev"):
+        raise EngineError("BAD_ARGS", "modo deve ser 'jogo' ou 'dev'")
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    body = [
+        "# RETOMAR — cursor de retomada",
+        "",
+        "> Escrito pelo engine ao encerrar (`session close` / `retomar`). Diz ao próximo agente em que",
+        "> MODO voltar e qual é o próximo passo. Vence a memória da conversa.",
+        "",
+        f"- **Modo:** {'JOGO' if mode == 'jogo' else 'DESENVOLVIMENTO'}",
+        f"- **Campanha:** {campaign or '—'}",
+        f"- **Próximo passo:** {next_step}",
+        f"- **Escrito em:** {now}",
+        "",
+        "Modo JOGO → skill `rpg-resume` (`python3 -m engine recap " + (campaign or "<id>") + "`).",
+        "Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.",
+        "",
+    ]
+    text = "\n".join(body)
+    write_atomic(repo_root() / "RETOMAR.md", text)
+    return text
