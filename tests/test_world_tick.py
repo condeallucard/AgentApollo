@@ -1,0 +1,118 @@
+"""O mundo evolui com o tempo e as consequências persistem.
+
+Regras: relógios de facção e fios avançam pela cadência (SM §30, §38);
+eventos agendados disparam; rumores viajam com atraso pelo tipo de local
+(rules/social.json#rumor_propagation); o engine LISTA o que pede decisão
+(iniciativa de NPC, prazos, estação) e nunca decide por eles
+(agents/world.md); o tempo não volta.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import PC, START_DAY, SandboxCase
+
+from engine import turns as turns_mod
+from engine.knowledge import knowledge_of
+
+DAY = 1440
+
+
+class TickTest(SandboxCase):
+    def advance(self, days, kind="world.tick"):
+        return turns_mod.advance_time(self.reopen(), days * DAY, kind=kind, note=f"{days} dias passam")
+
+    def test_five_days_move_clocks_schedule_and_list_pending(self):
+        res = self.advance(5)
+        c = self.reopen()
+        self.assertEqual(c.today(), START_DAY + 5)
+        guard = c.faction("fac_guarda")["clocks"][0]
+        self.assertEqual((guard["filled"], guard["next_tick_day"]), (1, START_DAY + 10))
+        wolves = next(t for t in c.load("threads.json")["threads"] if t["id"] == "th_lobos")
+        self.assertEqual(wolves["clock"]["filled"], 1)
+        sched = c.load("agent_state/world.json")["scheduled"][0]
+        self.assertEqual(sched["status"], "done")
+        tick = res["world_tick"]
+        self.assertTrue(any("Feira na vila" in r for r in tick["report"]))
+        fair = [e for e in c.load("events/S0001.json")["events"] if "feira" in e["summary"].lower()][0]
+        self.assertTrue(fair["offscreen"])
+        self.assertEqual(fair["day"], START_DAY + 2)
+        self.assertTrue(any("npc_bruno" in p for p in tick["pending"]))  # iniciativa vencida: o agente decide
+        self.assertFalse(any("quest_ratos" in p for p in tick["pending"]))
+
+    def test_thread_completes_without_the_pc(self):
+        self.advance(5)
+        res = self.advance(4)
+        c = self.reopen()
+        wolves = next(t for t in c.load("threads.json")["threads"] if t["id"] == "th_lobos")
+        self.assertEqual(wolves["status"], "resolved")
+        self.assertEqual(wolves["resolved_by"], "clock")
+        self.assertIn("Os lobos atacam a vila", c.load_text("memory/chronicle.md"))  # importância 6
+        pending = res["world_tick"]["pending"]
+        self.assertTrue(any("th_lobos" in p for p in pending))
+        self.assertTrue(any("Prazo vencido: quest quest_ratos" in p for p in pending))
+
+    def test_faction_clock_completion_is_an_offscreen_event(self):
+        self.advance(20)
+        c = self.reopen()
+        clk = c.faction("fac_guarda")["clocks"][0]
+        self.assertEqual((clk["filled"], clk["status"]), (4, "complete"))
+        ev = [e for e in c.load("events/S0001.json")["events"] if e["type"] == "clock" and e.get("faction") == "fac_guarda"]
+        self.assertEqual(len(ev), 1)
+        self.advance(20)  # relógio completo não avança de novo
+        self.assertEqual(self.reopen().faction("fac_guarda")["clocks"][0]["filled"], 4)
+
+    def test_rumors_travel_by_distance(self):
+        self.play(intent={"type": "combat.attack"}, events=[
+            {"type": "combat", "summary": "Ana vence um urso na praça", "actors": [PC], "location": "loc_vila", "importance": 5}],
+            rumors=[{"statement": "Ana matou TRÊS ursos com as mãos", "origin": "loc_vila", "about": [PC], "accurate": False}])
+        rumor = self.load("world/rumors.json")["rumors"][0]
+        reach = {r["to"]: r["day"] - START_DAY for r in rumor["reach"]}
+        self.assertEqual(reach["loc_vila"], 1)
+        self.assertEqual(reach["loc_fittoa"], 30)
+        self.assertEqual(reach["loc_asura"], 90)
+        text = "Ana matou TRÊS ursos com as mãos"
+
+        def knows(who):
+            return any(i["belief"] == text for i in knowledge_of(self.reopen(), who))
+
+        self.assertFalse(knows("npc_carla"))  # ainda não chegou nem à vila
+        self.advance(2)
+        self.assertTrue(knows("npc_carla"))  # mesma vila: 1 dia
+        self.assertFalse(knows("npc_davi"))  # Ars fica em outra região do reino
+        res = self.advance(89)  # dia 91: o rumor alcança o reino inteiro
+        self.assertTrue(knows("npc_davi"))
+        item = next(i for i in knowledge_of(self.c, "npc_davi") if i["belief"] == text)
+        self.assertEqual((item["source"], item["accurate"], item["confidence"]), ("rumor", False, "low"))
+        self.assertTrue(any("Troca de estação" in p for p in res["world_tick"]["pending"]))
+
+    def test_time_never_goes_backwards(self):
+        self.assert_refused("TIME_BACKWARDS", time={"advance_minutes": -60})
+
+    def test_world_tick_without_time_still_lists_pending(self):
+        self.play(intent={"type": "world.tick"})
+        self.assertEqual(self.load("agent_state/world.json")["last_tick"]["day"], START_DAY)
+
+    def test_consequences_of_ticks_survive_restart(self):
+        self.advance(5)
+        c = self.reopen()
+        from engine import memory
+
+        data = memory.recap(c)
+        self.assertIn("npc_bruno", data["npc_initiative_due"])
+        self.assertEqual(data["date"], "K450 Primavera 6, 08:00")
+
+    def test_tick_is_deterministic(self):
+        """Mesmo estado + mesmo intervalo = mesmo resultado (sem aleatoriedade escondida no tick)."""
+        from engine.world import compute_tick
+
+        c = self.reopen()
+        a = compute_tick(c, START_DAY, START_DAY + 30, {"minute": 480})
+        c.discard()
+        b = compute_tick(self.reopen(), START_DAY, START_DAY + 30, {"minute": 480})
+        self.assertEqual(a, b)
+
+
+if __name__ == "__main__":
+    unittest.main()

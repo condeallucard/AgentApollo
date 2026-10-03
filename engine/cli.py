@@ -17,10 +17,10 @@ from . import checks
 from . import dice as dice_mod
 from . import memory
 from . import rules as R
-from .apply import ValidationFailed, apply_turn, turn_rel
+from . import turns
+from .apply import ValidationFailed, apply_turn
 from .campaign import Campaign
 from .errors import EngineError
-from .jsonio import dump_json, write_atomic
 from .knowledge import knowledge_of, who_knows
 from .newcamp import new_campaign
 from .universe import get_universe
@@ -71,42 +71,17 @@ def cmd_validate(args) -> int:
 
 def cmd_turn_new(args) -> int:
     c = Campaign.open(args.campaign)
-    meta = c.meta
-    tid = f"T{int(meta['counters']['turn']):06d}"
-    rel = f"turns/{tid}.json"
-    if c.exists(rel):
-        existing = c.load(rel)
-        if existing.get("status") == "proposed":
-            return _out(args, True, {"turn": tid, "file": str(c.path(rel)), "existing": True},
-                        f"↩️  {tid} já existe (proposto): {c.path(rel)}")
-        raise EngineError("TURN_ID", f"{rel} existe com status {existing.get('status')}")
-    clock = c.clock
-    turn = {
-        "turn": tid, "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed",
-        "applied": None, "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)},
-        "player_input": args.input or "", "intent": {"type": args.type or "", "actor": meta["player_character"], "targets": [], "summary": ""},
-        "relevant": True, "consulted": [], "rolls": [], "oracle": [], "resolution": "", "npc_decisions": [],
-        "state_changes": [], "knowledge_changes": [], "facts": [], "rumors": [], "events": [],
-        "memory": {"episodic": "", "persistent": [], "resolve_persistent": [], "chronicle": None},
-        "time": {"advance_minutes": 0}, "scene": {}, "menu": None, "mentions": [], "content_flags": [], "narrative": "",
-    }
-    write_atomic(c.path(rel), dump_json(turn))
-    return _out(args, True, {"turn": tid, "file": str(c.path(rel))}, f"📝 {tid} criado: {c.path(rel)}")
+    tid, existed = turns.new_turn(c, args.input or "", args.type or "")
+    path = c.path(f"turns/{tid}.json")
+    if existed:
+        return _out(args, True, {"turn": tid, "file": str(path), "existing": True}, f"↩️  {tid} já existe (proposto): {path}")
+    return _out(args, True, {"turn": tid, "file": str(path)}, f"📝 {tid} criado: {path}")
 
 
 def cmd_turn_discard(args) -> int:
     c = Campaign.open(args.campaign)
-    rel = turn_rel(c, args.turn)
-    data = c.load_copy(rel)
-    if data.get("status") != "proposed":
-        raise EngineError("TURN_NOT_PROPOSED", "só se descarta turno proposto")
-    data["status"] = "discarded"
-    meta = c.load_copy("campaign.json")
-    meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1
-    c.stage(rel, data)
-    c.stage("campaign.json", meta)
-    c.commit()
-    return _out(args, True, {"turn": data.get("turn")}, f"🗑️  {data.get('turn')} descartado")
+    tid = turns.discard_turn(c, args.turn)
+    return _out(args, True, {"turn": tid}, f"🗑️  {tid} descartado")
 
 
 def cmd_apply(args) -> int:
@@ -154,32 +129,12 @@ def cmd_oracle(args) -> int:
 def cmd_time_advance(args) -> int:
     c = Campaign.open(args.campaign)
     minutes = int(args.minutes or 0) + int(args.hours or 0) * 60 + int(args.days or 0) * int(c.universe.calendar()["minutes_per_day"])
-    if minutes <= 0:
-        raise EngineError("BAD_ARGS", "informe --minutes, --hours ou --days positivo")
-    meta = c.meta
-    tid = f"T{int(meta['counters']['turn']):06d}"
-    rel = f"turns/{tid}.json"
-    if c.exists(rel):
-        raise EngineError("PENDING_TURN", f"{tid} já existe: aplique ou descarte antes de avançar o tempo")
-    clock = c.clock
-    turn = {
-        "turn": tid, "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed", "applied": None,
-        "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)}, "player_input": "",
-        "intent": {"type": args.kind, "actor": None, "targets": [], "summary": args.note or f"Passagem de tempo ({minutes} min)"},
-        "relevant": True, "rolls": [], "oracle": [], "npc_decisions": [], "state_changes": [], "knowledge_changes": [],
-        "facts": [], "rumors": [], "events": [], "memory": {"episodic": args.note or f"Passagem de tempo: {minutes // 1440} dia(s), {minutes % 1440} min"},
-        "time": {"advance_minutes": minutes}, "scene": {}, "menu": None, "mentions": [], "content_flags": [], "narrative": "",
-    }
-    write_atomic(c.path(rel), dump_json(turn))
-    c2 = Campaign.open(args.campaign)
     try:
-        res = apply_turn(c2, tid)
+        res = turns.advance_time(c, minutes, kind=args.kind, note=args.note)
     except ValidationFailed as exc:
-        c2.path(rel).unlink(missing_ok=True)
-        return _out(args, False, None, "❌ tick recusado", exc.report.errors, exc.report.warnings)
+        return _out(args, False, None, "❌ tick recusado; nada foi gravado", exc.report.errors, exc.report.warnings)
     tick = res.get("world_tick") or {"report": [], "pending": []}
-    clock_after = Campaign.open(args.campaign).clock
-    lines = [f"⏭️  {cal_mod.label(c.universe.calendar(), clock_after)} ({res['turn']}, rev {res['revision']})"]
+    lines = [f"⏭️  {cal_mod.label(c.universe.calendar(), c.clock)} ({res['turn']}, rev {res['revision']})"]
     lines += [f"   {r}" for r in tick["report"]] or ["   (nada venceu)"]
     lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
     return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
@@ -374,3 +329,6 @@ def main(argv: list[str] | None = None) -> int:
         return _out(args, False, None, "❌ validação falhou", exc.report.errors, exc.report.warnings)
     except EngineError as exc:
         return _out(args, False, None, "", [{"code": exc.code, "message": exc.message, "where": None}])
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        # registro de turno escrito à mão com tipo errado: erro legível, nada gravado
+        return _out(args, False, None, "", [{"code": "BAD_INPUT", "message": f"{type(exc).__name__}: {exc}", "where": None}])

@@ -42,6 +42,15 @@ def turn_rel(c: Campaign, ref: str) -> str:
 
 
 def apply_turn(c: Campaign, ref: str) -> ApplyResult:
+    """Tudo ou nada: qualquer falha descarta o que estava em staging."""
+    try:
+        return _apply_turn(c, ref)
+    except BaseException:
+        c.discard()
+        raise
+
+
+def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     rel = turn_rel(c, ref)
     turn = c.load_copy(rel)
     meta = c.load_copy("campaign.json")
@@ -283,16 +292,18 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
                 if (age is None or age >= u.maturation_age()) and not by_trait:
                     rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18)")
-            # tutor para Santo+ (SM §36)
+            # tutor para Santo+ (SM §36); rank inválido fica para o validador (BAD_RANK)
             santo = u.rank_index("santo")
             for disc, rank in ((after.get("abilities") or {}).get("disciplines") or {}).items():
                 old = ((b.get("abilities") or {}).get("disciplines") or {}).get(disc)
-                if before is not None and u.rank_index(rank) >= santo and u.rank_index(rank) > u.rank_index(old):
+                new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
+                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
                     if not _promotion_justified(c, reasons, disc, rank):
                         rep.error("TUTOR_REQUIRED", f"{rel}: {disc} → {rank} exige reason 'tutor:<id>' com rank acima ou 'marco:<feito>' (SM §36)")
             sw_new = ((after.get("abilities") or {}).get("sword") or {}).get("rank")
             sw_old = ((b.get("abilities") or {}).get("sword") or {}).get("rank")
-            if before is not None and sw_new and u.rank_index(sw_new) >= santo and u.rank_index(sw_new) > u.rank_index(sw_old):
+            new_i, old_i = _rank_or_none(u, sw_new), _rank_or_none(u, sw_old)
+            if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
                 if not _promotion_justified(c, reasons, "espada", sw_new):
                     rep.error("TUTOR_REQUIRED", f"{rel}: espada → {sw_new} exige tutor ou marco (SM §36)")
             # morte é permanente (SM §1, §15)
@@ -306,6 +317,13 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     rep.error("BOND_IN_SKIP", f"{rel}: vínculo com {e.get('to')} não sobe em time skip (SM §32)")
 
 
+def _rank_or_none(u, rank) -> int | None:
+    try:
+        return u.rank_index(rank)
+    except EngineError:
+        return None
+
+
 def _promotion_justified(c: Campaign, reasons: list[str], discipline: str, rank: str) -> bool:
     u = c.universe
     for r in reasons:
@@ -317,7 +335,7 @@ def _promotion_justified(c: Campaign, reasons: list[str], discipline: str, rank:
                 continue
             ab = tutor.get("abilities") or {}
             trank = (ab.get("sword") or {}).get("rank") if discipline == "espada" else (ab.get("disciplines") or {}).get(discipline)
-            if trank and u.rank_index(trank) > u.rank_index(rank):
+            if trank and (_rank_or_none(u, trank) or 0) > (_rank_or_none(u, rank) or 0):
                 return True
     return False
 

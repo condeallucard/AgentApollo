@@ -1,0 +1,230 @@
+"""Persistência, save/load, reinício e atomicidade.
+
+Regras: "o estado persistente é a fonte da verdade" (AGENTS.md §4);
+apply tudo-ou-nada com revisão-base (docs/architecture.md §5, §15);
+sessão só abre/fecha por declaração (narutorpg 49-3).
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from support import CID, PC, SandboxCase, op, snapshot
+
+from engine import memory
+from engine import turns as turns_mod
+from engine.apply import ValidationFailed, apply_turn
+from engine.campaign import Campaign
+from engine.errors import EngineError
+from engine.jsonio import dump_json
+from engine.validate import validate_campaign
+
+PCF = f"entities/characters/{PC}.json"
+
+
+class SaveLoadTest(SandboxCase):
+    def test_state_survives_restart(self):
+        self.play(state_changes=[op("rules", "inc", PCF, "money.copper", -250),
+                                 op("rules", "inc", PCF, "stats.hp.current", -3)],
+                  memory={"episodic": "Ana paga a multa e leva um soco"})
+        c = self.reopen()  # "fechar e reabrir o terminal"
+        pc = c.character(PC)
+        self.assertEqual(pc["money"]["copper"], 750)
+        self.assertEqual(pc["stats"]["hp"]["current"], 9)
+        self.assertEqual(c.meta["revision"], 2)
+        self.assertIn("Ana paga a multa", c.load_text("memory/episodic/S0001.md"))
+        self.assertTrue(validate_campaign(c).ok)
+
+    def test_recap_is_built_from_disk(self):
+        self.play(state_changes=[op("rules", "inc", PCF, "money.copper", 5)],
+                  menu={"options": ["um", "dois", "três", "quatro", "cinco"], "free": "6. Outra ação (descreva)"})
+        data = memory.recap(self.reopen())
+        self.assertEqual(data["pc"]["money_copper"], 1005)
+        self.assertEqual(data["scene"]["pending_menu"]["options"], ["um", "dois", "três", "quatro", "cinco"])
+        text = memory.recap_text(data)
+        self.assertIn("MENU EM ABERTO", text)
+        self.assertIn("1. um", text)
+
+    def test_relevant_turn_without_menu_clears_pending_menu(self):
+        self.play(menu=None)
+        self.assertIsNone(self.reopen().load("scene.json")["pending_menu"])
+
+    def test_json_is_written_canonically(self):
+        """Arquivos de estado são JSON legível e estável (indent 2, UTF-8 sem escapes)."""
+        c = self.reopen()
+        for rel in ("campaign.json", PCF, "world/clock.json", "scene.json"):
+            raw = c.path(rel).read_text(encoding="utf-8")
+            self.assertEqual(raw, dump_json(json.loads(raw)), rel)
+        self.assertIn("aparência de pc_ana", c.path(PCF).read_text(encoding="utf-8"))
+
+
+class AtomicityTest(SandboxCase):
+    def test_refused_turn_writes_nothing(self):
+        # primeira operação válida, segunda inválida: nenhuma das duas pode chegar ao disco
+        self.assert_refused("PATH_NOT_FOUND", state_changes=[
+            op("rules", "inc", PCF, "money.copper", -100),
+            op("rules", "inc", PCF, "stats.nao_existe", 1)])
+        self.assertEqual(self.char()["money"]["copper"], 1000)
+
+    def test_post_state_invariant_rolls_back_everything(self):
+        codes = self.assert_refused("POST_STATE_INVALID", state_changes=[
+            op("rules", "append", PCF, "titles", "Herói"),
+            op("rules", "inc", PCF, "money.copper", -5000)])
+        self.assertIn("MONEY_NEGATIVE", codes)
+        self.assertEqual(self.char()["titles"], [])
+
+    def test_failed_apply_discards_staging_on_same_instance(self):
+        tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", -5000)])
+        with self.assertRaises(ValidationFailed):
+            apply_turn(self.c, tid)
+        self.assertEqual(self.c.staged_files(), [])
+        self.assertEqual(self.c.character(PC)["money"]["copper"], 1000)
+
+    def test_reapply_is_idempotent(self):
+        tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", 10)])
+        first = apply_turn(self.c, tid)
+        before = snapshot(self.c.root)
+        second = apply_turn(self.reopen(), tid)
+        self.assertFalse(first["already_applied"])
+        self.assertTrue(second["already_applied"])
+        self.assertEqual(before, snapshot(self.c.root))
+        self.assertEqual(self.char()["money"]["copper"], 1010)
+
+    def test_stale_revision_is_refused(self):
+        tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", 10)])
+        rel = f"turns/{tid}.json"
+        turn = self.c.load_copy(rel)
+        turn["base_revision"] = 0  # escrito antes do turno de setup
+        self.c.write_now(rel, turn)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        self.assertIn("STALE_REVISION", ctx.exception.report.codes())
+
+    def test_turn_id_must_be_next_in_sequence(self):
+        tid = self.propose()
+        rel = f"turns/{tid}.json"
+        turn = self.c.load_copy(rel)
+        turn["turn"] = "T000009"
+        self.c.write_now("turns/T000009.json", turn)
+        self.c.remove_now(rel)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, "T000009")
+        self.assertIn("TURN_ID", ctx.exception.report.codes())
+
+    def test_discard_keeps_state_and_advances_counter(self):
+        tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", 10)])
+        turns_mod.discard_turn(self.c, tid)
+        c = self.reopen()
+        self.assertEqual(c.load(f"turns/{tid}.json")["status"], "discarded")
+        self.assertEqual(c.character(PC)["money"]["copper"], 1000)
+        self.assertNotEqual(turns_mod.next_turn_id(c), tid)
+        with self.assertRaises(EngineError):
+            apply_turn(c, tid)
+
+
+class SessionTest(SandboxCase):
+    SUMMARY = "\n".join(f"{s}\n- algo\n" for s in memory.SUMMARY_SECTIONS)
+
+    def test_close_requires_summary_with_all_sections(self):
+        with self.assertRaises(EngineError) as ctx:
+            memory.session_close(self.c)
+        self.assertEqual(ctx.exception.code, "SUMMARY_MISSING")
+        self.c.path("memory/sessions/S0001.md").write_text("## Aconteceu\n- só isso\n", encoding="utf-8")
+        with self.assertRaises(EngineError) as ctx:
+            memory.session_close(self.reopen())
+        self.assertIn("## Onde parou", ctx.exception.message)
+
+    def test_close_refuses_pending_turn(self):
+        self.c.path("memory/sessions/S0001.md").write_text(self.SUMMARY, encoding="utf-8")
+        self.propose()
+        with self.assertRaises(EngineError) as ctx:
+            memory.session_close(self.reopen())
+        self.assertEqual(ctx.exception.code, "PENDING_TURN")
+
+    def test_close_and_reopen_cycle(self):
+        self.c.path("memory/sessions/S0001.md").write_text(self.SUMMARY, encoding="utf-8")
+        memory.session_close(self.reopen(), next_step="voltar à praça")
+        c = self.reopen()
+        self.assertFalse(c.meta["session"]["open"])
+        retomar = (self.root / "RETOMAR.md").read_text(encoding="utf-8")
+        self.assertIn("**Modo:** JOGO", retomar)
+        self.assertIn(f"**Campanha:** {CID}", retomar)
+        self.assertIn("voltar à praça", retomar)
+        self.assertEqual(memory.recap(c)["last_session_summary"]["file"], "memory/sessions/S0001.md")
+
+        memory.session_open(c)
+        c = self.reopen()
+        self.assertEqual(c.meta["session"], {"current": "S0002", "open": True})
+        self.assertTrue(c.exists("events/S0002.json"))
+        self.play(memory={"episodic": "primeiro turno da sessão 2"})
+        self.assertIn("primeiro turno da sessão 2", self.reopen().load_text("memory/episodic/S0002.md"))
+
+    def test_turn_from_closed_session_is_refused(self):
+        tid = self.propose()
+        self.c.path("memory/sessions/S0001.md").write_text(self.SUMMARY, encoding="utf-8")
+        turns_mod.discard_turn(self.c, tid)
+        memory.session_close(self.reopen())
+        memory.session_open(self.reopen())
+        c = self.reopen()
+        tid = self.propose(c)
+        rel = f"turns/{tid}.json"
+        turn = c.load_copy(rel)
+        turn["session"] = "S0001"
+        c.write_now(rel, turn)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(c, tid)
+        self.assertIn("SESSION", ctx.exception.report.codes())
+
+    def test_session_cannot_open_twice(self):
+        with self.assertRaises(EngineError) as ctx:
+            memory.session_open(self.c)
+        self.assertEqual(ctx.exception.code, "SESSION_OPEN")
+
+
+class ConsequencesPersistTest(SandboxCase):
+    def test_consequences_survive_restart(self):
+        """Promessa, evento importante e fato continuam lá depois de reabrir."""
+        res = self.play(
+            intent={"type": "social.talk", "targets": ["npc_bruno"]},
+            events=[{"type": "social", "summary": "Ana jura a Bruno que trará o agiota à justiça", "actors": [PC, "npc_bruno"],
+                     "location": "loc_vila", "witnesses": ["npc_carla"], "importance": 7}],
+            facts=[{"statement": "O agiota da vila se chama Otto", "about": [], "by": "gm"}],
+            memory={"episodic": "Ana faz um juramento", "persistent": [
+                {"kind": "promise", "text": "Ana prometeu levar o agiota à justiça", "importance": 8, "related": ["npc_bruno"]}],
+                "resolve_persistent": [], "chronicle": None})
+        c = self.reopen()
+        promise = [m for m in c.load("memory/persistent.json")["items"] if m["kind"] == "promise"]
+        self.assertEqual(promise[0]["status"], "open")
+        self.assertEqual(promise[0]["events"], res["assigned"]["events"])
+        ev_id = res["assigned"]["events"][0]
+        self.assertIn(ev_id, c.load_text("memory/chronicle.md"))  # importância ≥ 6 vai para a crônica
+        self.assertIn("Otto", json.dumps(c.load("world/facts.json"), ensure_ascii=False))
+        self.assertIn("Ana prometeu", memory.recap_text(memory.recap(c)))
+
+        # resolver a promessa num turno posterior também persiste
+        mid = promise[0]["id"]
+        self.play(c, memory={"episodic": "promessa cumprida", "persistent": [], "resolve_persistent": [mid], "chronicle": None})
+        item = next(m for m in self.reopen().load("memory/persistent.json")["items"] if m["id"] == mid)
+        self.assertEqual(item["status"], "resolved")
+
+    def test_low_importance_event_stays_out_of_chronicle(self):
+        res = self.play(events=[{"type": "social", "summary": "Ana compra pão", "actors": [PC], "location": "loc_vila", "importance": 2}])
+        self.assertNotIn(res["assigned"]["events"][0], self.reopen().load_text("memory/chronicle.md"))
+
+
+class WorkspaceIsolationTest(SandboxCase):
+    with_campaign = False
+
+    def test_rpg_root_isolates_everything(self):
+        from engine.paths import campaigns_dir, repo_root
+
+        self.assertEqual(repo_root(), self.root.resolve())
+        self.assertEqual(campaigns_dir(), self.root.resolve() / "campaigns")
+        with self.assertRaises(EngineError) as ctx:
+            Campaign.open("demo_roa")  # existe no repo real, não na sandbox
+        self.assertEqual(ctx.exception.code, "CAMPAIGN_NOT_FOUND")
+
+
+if __name__ == "__main__":
+    unittest.main()

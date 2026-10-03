@@ -1,0 +1,176 @@
+"""Integridade do World State: invariantes que o engine não deixa quebrar.
+
+Cada classe cita a regra protegida (SM = Sistema Mestre v7.8,
+universes/mushoku_tensei/source/). Cada checagem tem o caso que reprova e
+o caso que passa.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine.campaign import Campaign
+from engine.validate import validate_campaign
+
+PCF = f"entities/characters/{PC}.json"
+
+
+class PoolsAndSheetTest(SandboxCase):
+    def test_pools_never_exceed_max_or_go_negative(self):
+        self.assert_refused("POOL_OVER_MAX", state_changes=[op("rules", "inc", PCF, "stats.hp.current", 5)])
+        self.assert_refused("POOL_NEGATIVE", state_changes=[op("rules", "inc", PCF, "stats.mana.current", -101)])
+        self.play(state_changes=[op("rules", "inc", PCF, "stats.mana.current", -100)])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 0)
+
+    def test_hp_zero_without_dying_condition_warns(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.hp.current", 0)])
+        self.assertIn("HP_ZERO", [w["code"] for w in res["warnings"]])
+        res = self.play(state_changes=[op("rules", "append", PCF, "conditions", {"id": "morrendo", "since_turn": "T000003"})])
+        self.assertNotIn("HP_ZERO", [w["code"] for w in res["warnings"]])
+
+    def test_ranks_and_locations_must_exist(self):
+        self.assert_refused("BAD_RANK", state_changes=[op("rules", "set", PCF, "abilities.disciplines.fogo", "lendario")])
+        self.assert_refused("BAD_RANK", state_changes=[op("rules", "set", PCF, "guild.rank", "Z")])
+        self.assert_refused("REF", state_changes=[op("rules", "set", PCF, "location", "loc_atlantida")])
+        self.play(state_changes=[op("rules", "set", PCF, "location", "loc_roa")])  # local canônico vale
+
+    def test_character_needs_physical_description(self):
+        bad = character("npc_sem_rosto")
+        bad["profile"]["appearance"] = ""
+        self.assert_refused("SCHEMA", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_sem_rosto.json", bad)])
+
+
+class ManaMaturationTest(SandboxCase):
+    """SM §18 / MT-CAN-02: a mana máxima trava na maturação (12 anos)."""
+
+    def test_adult_mana_is_locked(self):
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50)])
+
+    def test_registered_trait_can_justify_growth(self):
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
+                                    {"id": "trait_reservatorio", "name": "Reservatório desperto", "last_relevant_turn": None})])
+        self.play(state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_reservatorio")])
+        self.assertEqual(self.char()["stats"]["mana"]["max"], 150)
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_falso")])
+
+    def test_child_mana_still_grows(self):
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_crianca.json", character("npc_crianca", birth=(442, "verao", 1)))])
+        self.play(intent={"type": "train.magic"},
+                  state_changes=[op("rules", "inc", "entities/characters/npc_crianca.json", "stats.mana.max", 10)])
+
+
+class TutorTest(SandboxCase):
+    """SM §36: chegar a Santo ou acima exige tutor de rank superior ou marco."""
+
+    def setUp(self):
+        super().setUp()
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_rei_agua.json", character("npc_rei_agua", disciplines={"agua": "rei"})),
+            create("rules", "entities/characters/npc_santa_agua.json", character("npc_santa_agua", disciplines={"agua": "santo"}))])
+
+    def promote(self, reason=None):
+        extra = {"reason": reason} if reason else {}
+        return [op("rules", "set", PCF, "abilities.disciplines.agua", "santo", **extra)]
+
+    def test_promotion_without_tutor_is_refused(self):
+        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote())
+        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_santa_agua"))
+
+    def test_promotion_with_higher_tutor_or_milestone(self):
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_rei_agua"))
+        self.assertEqual(self.char()["abilities"]["disciplines"]["agua"], "santo")
+
+    def test_milestone_also_counts(self):
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:derrotou o Rei Hidra sozinha"))
+
+    def test_below_santo_needs_no_tutor(self):
+        self.play(intent={"type": "train.magic"}, state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "avancado")])
+
+
+class DeathTest(SandboxCase):
+    """SM §1, §15: a morte é permanente (salvo cura de rank Deus ou /retcon aprovado)."""
+
+    BRUNO = "entities/characters/npc_bruno.json"
+
+    def test_dead_stay_dead(self):
+        self.play(intent={"type": "combat.attack"}, state_changes=[op("rules", "set", self.BRUNO, "status", "dead")],
+                  events=[{"type": "death", "summary": "Bruno cai na ponte", "actors": ["npc_bruno"], "location": "loc_vila",
+                           "importance": 8}])
+        self.assert_refused("DEATH_PERMANENT", state_changes=[op("rules", "set", self.BRUNO, "status", "alive")])
+        self.play(intent={"type": "meta.retcon"},
+                  state_changes=[op("gm", "set", self.BRUNO, "status", "alive", reason="retcon:jogador aprovou desfazer a queda")])
+        self.assertEqual(self.char("npc_bruno")["status"], "alive")
+
+
+class QuestTest(SandboxCase):
+    """SM §21: aceitar quest até um rank acima do próprio."""
+
+    def test_accept_within_rank(self):
+        self.play(intent={"type": "quest.accept"}, state_changes=[
+            op("rules", "set", "quests/quest_ratos.json", "status", "accepted"),
+            op("rules", "set", "quests/quest_ratos.json", "accepted_by", PC)])
+        self.assertEqual(self.load("quests/quest_ratos.json")["accepted_by"], PC)
+
+    def test_accept_above_rank_is_refused(self):
+        self.play(intent={"type": "creation.quest"}, state_changes=[create("rules", "quests/quest_ogro.json", {
+            "id": "quest_ogro", "title": "Ogro na ponte", "type": "guild", "rank": "C", "giver": "npc_bruno", "status": "open",
+            "accepted_by": None, "objectives": [{"id": "o1", "text": "derrotar o ogro", "done": False}]})])
+        self.assert_refused("QUEST_RANK", state_changes=[op("rules", "set", "quests/quest_ogro.json", "accepted_by", PC)])
+
+    def test_quest_status_is_an_enum(self):
+        self.assert_refused("SCHEMA", state_changes=[op("rules", "set", "quests/quest_ratos.json", "status", "quase")])
+
+
+class PoliticsAndFaunaTest(SandboxCase):
+    def test_hostile_faction_must_be_on_the_political_map(self):
+        """SM §30: facção nova entra no mapa político antes de agir contra o PC."""
+        hostile = {"type": "faction", "summary": "Mercenários sem bandeira atacam Ana", "actors": [], "location": "loc_vila",
+                   "faction": "fac_mercenarios", "hostile_to": PC, "importance": 5}
+        self.assert_refused("POLITICAL_DISCIPLINE", events=[hostile])
+        self.play(events=[dict(hostile, faction="fac_guarda", summary="A guarda prende Ana por engano")])
+
+    def test_fauna_band(self):
+        """SM §45: monstro acima da faixa da região exige causa registrada."""
+        wolf = {"type": "encounter", "summary": "Um urso-coruja ataca", "actors": [PC], "location": "loc_vila", "importance": 4}
+        self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="C")])  # Asura: E–D
+        self.play(events=[dict(wolf, creature_rank="C", cause="fugiu de um circo ambulante")])
+        self.play(events=[dict(wolf, creature_rank="C", location="loc_mata")])  # faixa local E–C
+        self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
+
+
+class ValidatorOnDiskTest(SandboxCase):
+    """O validador também pega corrupção feita à mão (agente sem Python)."""
+
+    def corrupt(self, rel, mutate):
+        c = Campaign.open("teste")
+        data = c.load_copy(rel)
+        mutate(data)
+        c.write_now(rel, data)
+        return validate_campaign(self.reopen())
+
+    def test_clock_mismatch(self):
+        rep = self.corrupt("world/clock.json", lambda d: d.update(day=d["day"] + 1))
+        self.assertIn("CLOCK_MISMATCH", rep.codes())
+
+    def test_event_in_the_future(self):
+        rep = self.corrupt("events/S0001.json", lambda d: d["events"][0].update(day=999999))
+        self.assertIn("EVENT_FUTURE", rep.codes())
+
+    def test_duplicate_knowledge_id(self):
+        def dup(d):
+            d["items"].append(dict(d["items"][0]))
+        rep = self.corrupt("knowledge/npc_bruno.json", dup)
+        self.assertIn("SCHEMA", rep.codes())
+
+    def test_clean_campaign_validates(self):
+        rep = validate_campaign(self.reopen())
+        self.assertTrue(rep.ok, rep.errors)
+        self.assertEqual(rep.warning_codes(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,143 @@
+"""Conhecimento individual: cada personagem sabe só o que viu, ouviu ou já sabia.
+
+Regras: conhecimento efetivo = próprio ∪ região (cadeia de locais) ∪
+facções (engine/knowledge.py); NPC decide só com o que sabe e reage só ao
+que percebeu (agents/npc.md); testemunhas aprendem automaticamente;
+conhecimento da Terra só no reencarnado (SM §5-A); máximo de 1 reencarnado
+(SM §5).
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine.apply import ValidationFailed, apply_turn
+from engine.knowledge import knowledge_ids, knowledge_of, who_knows
+
+
+class KnowledgeTest(SandboxCase):
+    def kid(self, holder: str, text: str) -> str:
+        items = self.reopen().load(f"knowledge/{holder}.json")["items"]
+        return next(i["id"] for i in items if text in i["belief"])
+
+    def beliefs(self, who: str) -> list[str]:
+        return [i["belief"] for i in knowledge_of(self.reopen(), who)]
+
+    def test_effective_knowledge_composition(self):
+        bruno = self.beliefs("npc_bruno")
+        carla = self.beliefs("npc_carla")
+        davi = self.beliefs("npc_davi")
+        rumor, secret = "A estrada de Ars anda perigosa", "A patrulha passa pelo vau ao amanhecer"
+        self.assertIn("O moleiro deve dinheiro ao agiota", bruno)  # próprio
+        self.assertIn(rumor, bruno)  # região: a vila fica em Roa
+        self.assertNotIn(secret, bruno)  # não é da guarda
+        self.assertIn(secret, carla)  # membro da facção
+        self.assertNotIn(rumor, davi)  # Davi está em Ars, fora da cadeia de Roa
+        self.assertNotIn("O tesouro está enterrado sob o carvalho", bruno)  # segredo de outro
+
+    def test_knowledge_follows_location(self):
+        rumor = "A estrada de Ars anda perigosa"
+        self.assertNotIn(rumor, self.beliefs("npc_davi"))
+        self.play(intent={"type": "explore.travel", "actor": "npc_davi"},
+                  state_changes=[op("world", "set", "entities/characters/npc_davi.json", "location", "loc_vila")])
+        self.assertIn(rumor, self.beliefs("npc_davi"))
+
+    def test_witnesses_learn_and_absent_do_not(self):
+        res = self.play(events=[{"type": "discovery", "summary": "Ana encontra um mapa no poço", "actors": [PC],
+                                 "location": "loc_vila", "witnesses": ["npc_carla"], "importance": 4}])
+        ev = res["assigned"]["events"][0]
+        holders = {h["holder"] for h in who_knows(self.reopen(), ev)}
+        self.assertEqual(holders, {PC, "npc_carla"})
+        self.assertNotIn("Ana encontra um mapa no poço", self.beliefs("npc_bruno"))
+        self.assertNotIn("Ana encontra um mapa no poço", self.beliefs("npc_davi"))
+        item = next(i for i in knowledge_of(self.c, "npc_carla") if i.get("event") == ev)
+        self.assertEqual(item["source"], "witnessed")
+
+    def test_npc_cannot_use_unknown_knowledge(self):
+        secret = self.kid("_faction_fac_guarda", "patrulha")
+        self.assert_refused("NPC_UNKNOWN_KNOWLEDGE", npc_decisions=[
+            {"npc": "npc_bruno", "decision": "avisa os bandidos da patrulha", "uses_knowledge": [secret], "perceived": []}])
+        # Carla é da guarda: pode usar
+        self.play(npc_decisions=[{"npc": "npc_carla", "decision": "muda o horário da patrulha", "uses_knowledge": [secret],
+                                  "perceived": []}])
+        state = self.load("agent_state/npc_carla.json")
+        self.assertEqual(state["last_decision"]["uses_knowledge"], [secret])
+
+    def test_npc_reacts_only_to_what_it_perceived(self):
+        event = {"type": "social", "summary": "Ana xinga o prefeito em voz baixa", "actors": [PC], "location": "loc_vila",
+                 "witnesses": ["npc_bruno"], "importance": 2}
+        self.assert_refused("NPC_DID_NOT_PERCEIVE", events=[event], npc_decisions=[
+            {"npc": "npc_davi", "decision": "denuncia Ana", "uses_knowledge": [], "perceived": ["@0"]}])
+        self.play(events=[event], npc_decisions=[
+            {"npc": "npc_bruno", "decision": "finge não ouvir", "uses_knowledge": [], "perceived": ["@0"]}])
+
+    def test_learning_by_being_told(self):
+        self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, knowledge_changes=[
+            {"holder": PC, "item": {"belief": "O moleiro deve dinheiro ao agiota", "source": "told", "via": "npc_bruno",
+                                    "about": ["npc_bruno"], "confidence": "medium"}}])
+        self.assertIn("O moleiro deve dinheiro ao agiota", self.beliefs(PC))
+        self.assert_refused("REF", knowledge_changes=[
+            {"holder": PC, "item": {"belief": "fofoca sem fonte", "source": "told"}}])
+
+    def test_false_beliefs_are_kept_as_beliefs(self):
+        self.play(knowledge_changes=[{"holder": "npc_bruno", "item": {"belief": "Ana é espiã dos Boreas", "source": "deduced",
+                                                                        "accurate": False, "confidence": "low"}}])
+        item = next(i for i in knowledge_of(self.reopen(), "npc_bruno") if i["belief"] == "Ana é espiã dos Boreas")
+        self.assertFalse(item["accurate"])
+
+    def test_witnessed_knowledge_requires_presence(self):
+        res = self.play(events=[{"type": "combat", "summary": "Ana derruba um ladrão", "actors": [PC], "location": "loc_vila",
+                                 "witnesses": [], "importance": 3}])
+        ev = res["assigned"]["events"][0]
+        self.assert_refused("NPC_DID_NOT_PERCEIVE", knowledge_changes=[
+            {"holder": "npc_davi", "item": {"belief": "vi Ana derrubar um ladrão", "source": "witnessed", "event": ev}}])
+
+    def test_knowledge_writes_go_through_the_dedicated_field(self):
+        self.assert_refused("PERMISSION", state_changes=[
+            op("gm", "append", "knowledge/npc_bruno.json", "items", {"id": "K9999", "belief": "atalho", "source": "told"})])
+
+    def test_secret_survives_restart(self):
+        davi_secret = self.kid("npc_davi", "tesouro")
+        c = self.reopen()
+        self.assertIn(davi_secret, knowledge_ids(c, "npc_davi"))
+        for other in (PC, "npc_bruno", "npc_carla"):
+            self.assertNotIn(davi_secret, knowledge_ids(c, other))
+
+
+class EarthKnowledgeTest(SandboxCase):
+    def test_earth_knowledge_only_for_the_reincarnated(self):
+        earth = {"belief": "Pólvora é carvão, enxofre e salitre", "source": "canon", "domain": "earth"}
+        self.assert_refused("EARTH_KNOWLEDGE", knowledge_changes=[{"holder": PC, "item": earth}])
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_eva.json", character("npc_eva", origin="reincarnated"))])
+        self.play(knowledge_changes=[{"holder": "npc_eva", "item": earth}])
+
+    def test_at_most_one_reincarnated_per_campaign(self):
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_eva.json", character("npc_eva", origin="reincarnated"))])
+        self.assert_refused("TOO_MANY_REINCARNATED", intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_ivo.json", character("npc_ivo", origin="reincarnated"))])
+
+
+class NpcDecisionStateTest(SandboxCase):
+    def test_decision_updates_agent_state_and_world_counter(self):
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "vai ao moinho", "uses_knowledge": [], "perceived": [],
+                                  "initiative": True, "agent_state": {"mood": "decidido", "next_initiative": {"day": 162010}}}])
+        state = self.load("agent_state/npc_bruno.json")
+        self.assertEqual(state["mood"], "decidido")
+        self.assertEqual(state["last_decision"]["decision"], "vai ao moinho")
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 0)
+        self.play()
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 1)
+
+    def test_decision_by_unknown_or_player_character_is_refused(self):
+        tid = self.propose(npc_decisions=[{"npc": PC, "decision": "o jogador decide pelo PC, não o GM"}])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        self.assertIn("REF", ctx.exception.report.codes())
+
+
+if __name__ == "__main__":
+    unittest.main()

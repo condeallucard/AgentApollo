@@ -14,7 +14,6 @@ from . import dice as dice_mod
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
-from .jsonio import dump_json
 
 DEGREE_PT = {"critical_success": "SUCESSO CRÍTICO", "success": "SUCESSO", "failure": "FALHA",
              "critical_failure": "FALHA CRÍTICA", "auto_success": "SUCESSO AUTOMÁTICO (escala)"}
@@ -166,9 +165,7 @@ def attach_roll(c: Campaign, turn: str, record: dict) -> None:
     record = dict(record)
     record.setdefault("id", f"r{len(rolls) + 1}")
     rolls.append(record)
-    from .jsonio import write_atomic
-
-    write_atomic(c.path(rel), dump_json(data))
+    c.write_now(rel, data)
 
 
 def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: str = "", turn: str | None = None,
@@ -210,7 +207,6 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, turn: str | None 
     record = {"question": question, "likelihood": likelihood, "chance": chance, "roll": value, "answer": answer, "log_id": log["id"]}
     if turn:
         from .apply import turn_rel
-        from .jsonio import write_atomic
 
         rel = turn_rel(c, turn)
         data = c.load_copy(rel)
@@ -218,6 +214,6 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, turn: str | None 
             raise EngineError("TURN_NOT_PROPOSED", f"só se anexa oráculo a turno proposto ({turn})")
         data.setdefault("oracle", []).append(record)
         data.setdefault("facts", []).append({"statement": f"{question} → {answer}", "by": "oracle", "about": []})
-        write_atomic(c.path(rel), dump_json(data))
+        c.write_now(rel, data)
     line = f"🔮 Oráculo ({likelihood}, {chance}%): {question} → d100 = {value} → {answer}"
     return {"line": line, "oracle": record}

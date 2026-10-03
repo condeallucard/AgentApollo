@@ -69,11 +69,11 @@ def knowledge_ids(c: Campaign, character_id: str) -> set[str]:
 
 
 def who_knows(c: Campaign, ref: str) -> list[dict]:
-    """Quem tem item cujo fact == ref, ou cujo about contém ref (o 'mapa do segredo')."""
+    """Quem tem item ligado a ``ref`` — fato, evento, entidade em ``about`` ou id (o 'mapa do segredo')."""
     found = []
     for rel in c.listdir("knowledge"):
         data = c.load(rel)
         for item in data.get("items", []):
-            if item.get("fact") == ref or ref in (item.get("about") or []) or item.get("id") == ref:
+            if ref in (item.get("fact"), item.get("event"), item.get("id")) or ref in (item.get("about") or []):
                 found.append({"holder": data.get("holder"), "item": item})
     return found

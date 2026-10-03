@@ -95,6 +95,17 @@ class Campaign:
             current += "\n"
         self.stage_text(rel, current + text)
 
+    def write_now(self, rel: str, data: Any) -> None:
+        """Grava fora do ciclo de turno (rascunho de turno proposto) mantendo o cache coerente."""
+        rel = safe_rel(rel)
+        write_atomic(self.root / rel, dump_json(data))
+        self._cache[rel] = data
+
+    def remove_now(self, rel: str) -> None:
+        rel = safe_rel(rel)
+        (self.root / rel).unlink(missing_ok=True)
+        self._cache.pop(rel, None)
+
     def staged_files(self) -> list[str]:
         return sorted(set(self._staged) | set(self._staged_text))
 

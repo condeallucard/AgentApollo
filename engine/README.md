@@ -25,6 +25,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
+| `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente |
 | `checks.py` | `check` (números da ficha + CD da tabela + procedência), `roll`, `oracle` |
@@ -65,7 +66,8 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/races.json`: `content_adult_age`, `races.<id>.childlike_appearance`.
 - `rules/guild.json`: `ranks`, `accept_above`.
 - `rules/fauna.json`: `rank_order`, `bands.<loc>.{min, max}`.
-- `rules/economy.json`: `items.<id>.base`, `regional_modifiers`.
+- `rules/economy.json`: `items.<id>.base`, `items.<id>.category` (casa com
+  `regional_modifiers.<região>.<categoria>`).
 - `rules/social.json`: `rumor_propagation.*_days`.
 - `rules/calendar.json`: `id`, `seasons`, `season_labels`, `days_per_season`,
   `days_per_year`, `minutes_per_day`.
@@ -78,4 +80,18 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 
 `python3 -m unittest discover -s tests -v`. Os testes conferem engine ×
 regra (nenhuma tabela duplicada em Python) e cada checagem tem um caso que
-reprova e um que passa.
+reprova e um que passa. Mapa dos testes por requisito: `tests/README.md`.
+
+Uso como biblioteca (o que os testes fazem):
+
+```python
+from engine.campaign import Campaign
+from engine import turns, checks
+from engine.apply import apply_turn
+
+c = Campaign.open("demo_roa")
+tid, _ = turns.new_turn(c, "Peço à Hanna detalhes do moleiro", "social.talk")
+checks.run_check(c, "pc_rudi", "CAR", "social:profissional", turn=tid)
+# … preencher o registro (docs/state_format.md) e então:
+apply_turn(c, tid)          # ValidationFailed → nada foi gravado
+```

@@ -1,0 +1,243 @@
+"""Infra dos testes: sandbox isolada e um mundo mínimo construído por turno.
+
+Cada teste roda numa cópia temporária de ``universes/``, ``agents/`` e
+``campaigns/_template`` apontada por ``RPG_ROOT``: o workspace real nunca é
+tocado (lição L-18 do narutorpg). O mundo de teste é criado pelo MESMO
+caminho do jogo — um turno ``creation.setup`` aplicado pelo engine —, então
+cada teste exercita o protocolo de verdade, não um atalho.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from engine import turns as turns_mod  # noqa: E402
+from engine.apply import ValidationFailed, apply_turn  # noqa: E402
+from engine.campaign import Campaign  # noqa: E402
+from engine.newcamp import new_campaign  # noqa: E402
+from engine.universe import clear_cache, get_universe  # noqa: E402
+
+CID = "teste"
+PC = "pc_ana"
+START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
+
+
+# ---------------------------------------------------------------- fichas
+def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str = "race_humano",
+              birth: tuple[int, str, int] = (430, "primavera", 1), attrs: dict | None = None, hp: int = 10,
+              mana: tuple[int, int] = (50, 50), location: str = "loc_vila", disciplines: dict | None = None,
+              sword_rank: str | None = None, guild_rank: str | None = None, money: int = 100,
+              origin: str = "native", carried: list | None = None, traits: list | None = None,
+              faction_ids: list | None = None, status: str = "alive", canon_ref: str | None = None,
+              physically_adult: bool | None = None) -> dict:
+    base = {"FOR": 10, "AGI": 10, "VIT": 10, "INT": 10, "CON": 10, "CAR": 10}
+    base.update(attrs or {})
+    return {
+        "id": cid, "kind": kind, "canon_ref": canon_ref, "status": status,
+        "profile": {"name": name or cid, "race": race, "sex": "f",
+                    "birth": {"year": birth[0], "season": birth[1], "day": birth[2]},
+                    "physically_adult": physically_adult, "origin": origin,
+                    "appearance": f"aparência de {cid} (teste)", "personality": "", "voice": "", "background": "",
+                    "earth_background": None, "wants": "", "wound": ""},
+        "stats": {"attributes": base, "hp": {"current": hp, "max": hp},
+                  "mana": {"current": mana[0], "max": mana[1], "category": "media"}, "ac": 10, "physical_milestones": 0},
+        "abilities": {"disciplines": disciplines or {}, "silent_casting": [], "sword": {"school": None, "rank": sword_rank},
+                      "touki": None, "techniques": [], "traits": traits or [], "languages": ["lingua_humana"]},
+        "training": {}, "inventory": {"carried": carried or [], "equipped": {}}, "money": {"copper": money},
+        "location": location, "conditions": [], "injuries": [], "titles": [],
+        "guild": {"rank": guild_rank, "completed": {}, "consecutive": 0}, "faction_ids": faction_ids or [],
+    }
+
+
+def create(by: str, rel: str, value: dict) -> dict:
+    return {"by": by, "op": "create", "file": rel, "value": value}
+
+
+def setup_fields() -> dict:
+    """Mundo mínimo: uma vila em Roa, o PC, três NPCs, uma facção, fios, quest, conhecimento."""
+    today = START_DAY
+    pc = character(PC, "pc", name="Ana", birth=(432, "primavera", 1), attrs={"INT": 14, "CON": 15, "CAR": 12, "FOR": 8},
+                   hp=12, mana=(100, 100), disciplines={"agua": "intermediario"}, guild_rank="E", money=1000)
+    bruno = character("npc_bruno", name="Bruno", attrs={"FOR": 14}, hp=14, guild_rank="D", disciplines={"fogo": "iniciante"})
+    carla = character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario")
+    davi = character("npc_davi", name="Davi", location="loc_ars")
+    ops = [
+        create("world", "world/locations/loc_vila.json",
+               {"id": "loc_vila", "name": "Vila de Teste", "kind": "vila", "parent": "loc_roa", "fauna_band": None,
+                "description": "vila de teste junto a Roa"}),
+        create("world", "world/locations/loc_mata.json",
+               {"id": "loc_mata", "name": "Mata do Teste", "kind": "ermo", "parent": "loc_fittoa", "fauna_band": ["E", "C"],
+                "description": "mata com faixa de fauna declarada"}),
+        create("rules", f"entities/characters/{PC}.json", pc),
+        create("rules", "entities/characters/npc_bruno.json", bruno),
+        create("rules", "entities/characters/npc_carla.json", carla),
+        create("rules", "entities/characters/npc_davi.json", davi),
+        create("world", "entities/factions/fac_guarda.json",
+               {"id": "fac_guarda", "canon_ref": None, "name": "Guarda da Vila", "kind": "milicia", "base": "loc_vila",
+                "agenda": "manter a estrada segura", "members": ["npc_carla"],
+                "clocks": [{"id": "clk_patrulha", "name": "Patrulha da estrada", "segments": 4, "filled": 0,
+                            "cadence_days": 5, "next_tick_day": today + 5, "on_complete": "A estrada fica segura"}]}),
+        {"by": "world", "op": "set", "file": "world/political_map.json", "path": "powers", "value": [
+            {"id": "fac_guarda", "name": "Guarda da Vila", "scale": "vila", "capital": "loc_vila", "population": 30,
+             "relation_to_pc": "neutral", "agenda": "manter a estrada segura"}]},
+        {"by": "world", "op": "set", "file": "threads.json", "path": "threads", "value": [
+            {"id": "th_lobos", "title": "Lobos na mata", "nature": "aventura", "status": "active", "hook": "uivos à noite",
+             "clock": {"segments": 3, "filled": 0, "cadence_days": 3, "next_tick_day": today + 3}, "on_complete": "Os lobos atacam a vila",
+             "related": []},
+            {"id": "th_imposto", "title": "Imposto novo", "nature": "politico", "status": "active", "hook": "arautos na praça",
+             "clock": {"segments": 6, "filled": 0, "cadence_days": 30, "next_tick_day": today + 30}, "on_complete": "", "related": []},
+            {"id": "th_carla", "title": "Carla quer subir", "nature": "pessoal", "status": "active", "hook": "treina sozinha",
+             "clock": {"segments": 4, "filled": 0, "cadence_days": None, "next_tick_day": None}, "on_complete": "", "related": []}]},
+        {"by": "world", "op": "set", "file": "agent_state/world.json", "path": "scheduled", "value": [
+            {"id": "SCH0001", "day": today + 2, "status": "pending", "description": "Feira na vila",
+             "event": {"type": "world", "summary": "A feira mensal enche a praça da vila", "location": "loc_vila", "importance": 2}}]},
+        create("world", "agent_state/npc_bruno.json",
+               {"npc": "npc_bruno", "goals": [{"id": "G1", "text": "proteger a vila", "priority": 3, "status": "active"}],
+                "plan": None, "intentions": [], "mood": "calmo", "next_initiative": {"day": today + 4},
+                "last_decision": None, "reflections": []}),
+        create("rules", "relationships/npc_bruno.json",
+               {"from": "npc_bruno", "edges": [{"to": PC, "bond": 1, "attitude": "neutral", "romance": False, "wants": "",
+                                                "wound": "", "last_scene": None, "history": []}]}),
+        create("rules", f"relationships/{PC}.json",
+               {"from": PC, "edges": [{"to": "npc_bruno", "bond": 1, "attitude": "neutral", "romance": False, "wants": "",
+                                       "wound": "", "last_scene": None, "history": []}]}),
+        create("rules", "quests/quest_ratos.json",
+               {"id": "quest_ratos", "title": "Ratos no celeiro", "type": "guild", "rank": "E", "giver": "npc_bruno",
+                "status": "open", "accepted_by": None, "objectives": [{"id": "o1", "text": "limpar o celeiro", "done": False}],
+                "progress": {"segments": 2, "filled": 0}, "deadline_day": today + 6, "reward": {"copper": 200, "other": []},
+                "on_fail": "o celeiro perde a safra", "on_ignore": "outro aventureiro aceita"}),
+    ]
+    knowledge = [
+        {"holder": "npc_bruno", "item": {"belief": "O moleiro deve dinheiro ao agiota", "about": ["npc_bruno"], "source": "told",
+                                         "via": "npc_carla", "confidence": "medium"}},
+        {"holder": "_region_loc_roa", "item": {"belief": "A estrada de Ars anda perigosa", "about": [], "source": "rumor",
+                                               "confidence": "medium"}},
+        {"holder": "_faction_fac_guarda", "item": {"belief": "A patrulha passa pelo vau ao amanhecer", "about": ["fac_guarda"],
+                                                   "source": "witnessed", "confidence": "high", "secret": True}},
+        {"holder": "npc_davi", "item": {"belief": "O tesouro está enterrado sob o carvalho", "about": [], "source": "deduced",
+                                        "confidence": "low", "secret": True}},
+    ]
+    return {
+        "player_input": "sessão zero (teste)",
+        "intent": {"type": "creation.setup", "actor": None, "targets": [], "summary": "mundo de teste"},
+        "state_changes": ops,
+        "knowledge_changes": knowledge,
+        "events": [{"type": "creation", "summary": "Ana chega à vila de teste", "actors": [PC], "location": "loc_vila",
+                    "witnesses": ["npc_bruno"], "importance": 2}],
+        "scene": {"location": "loc_vila", "time_label": "manhã", "present": [PC, "npc_bruno", "npc_carla"],
+                  "situation": "praça da vila", "last_image": "o poço da praça"},
+        "menu": {"options": ["a", "b", "c", "d", "e"], "free": "6. Outra ação (descreva)"},
+        "memory": {"episodic": "Ana chega à vila", "persistent": [
+            {"kind": "goal", "text": "Ana quer o rank D", "importance": 5}], "resolve_persistent": [], "chronicle": None},
+        "mentions": [PC, "npc_bruno", "npc_carla", "loc_vila"],
+        "narrative": "A vila acorda.",
+    }
+
+
+# ---------------------------------------------------------------- sandbox
+class SandboxCase(unittest.TestCase):
+    """Cada teste ganha um workspace temporário (RPG_ROOT) e, por padrão, a campanha de teste."""
+
+    with_campaign = True
+    copy_demo = False
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.mkdtemp(prefix="rpg-test-")
+        self.root = Path(self._tmp)
+        shutil.copytree(REPO / "universes", self.root / "universes")
+        shutil.copytree(REPO / "agents", self.root / "agents")
+        (self.root / "campaigns").mkdir()
+        shutil.copytree(REPO / "campaigns" / "_template", self.root / "campaigns" / "_template")
+        if self.copy_demo:
+            shutil.copytree(REPO / "campaigns" / "demo_roa", self.root / "campaigns" / "demo_roa")
+        self._old_root = os.environ.get("RPG_ROOT")
+        os.environ["RPG_ROOT"] = str(self.root)
+        clear_cache()
+        if self.with_campaign:
+            new_campaign(CID, pc=PC, title="Teste", pool_lines=50)
+            self.c = Campaign.open(CID)
+            self.play(**setup_fields())
+
+    def tearDown(self) -> None:
+        if self._old_root is None:
+            os.environ.pop("RPG_ROOT", None)
+        else:
+            os.environ["RPG_ROOT"] = self._old_root
+        clear_cache()
+        shutil.rmtree(self._tmp, ignore_errors=True)
+
+    # ------------------------------------------------------------ turnos
+    def reopen(self) -> Campaign:
+        """Simula fechar e reabrir o jogo: instância nova, sem cache, lendo só o disco."""
+        clear_cache()
+        self.c = Campaign.open(CID)
+        return self.c
+
+    def propose(self, c: Campaign | None = None, **fields) -> str:
+        c = c or self.c
+        tid, _ = turns_mod.new_turn(c, fields.pop("player_input", "ação de teste"), "")
+        rel = f"turns/{tid}.json"
+        turn = c.load_copy(rel)
+        intent = fields.pop("intent", None)
+        turn["intent"] = {**turn["intent"], "type": "explore.search", "summary": "ação de teste", **(intent or {})}
+        for key, value in fields.items():
+            turn[key] = copy.deepcopy(value)
+        c.write_now(rel, turn)
+        return tid
+
+    def play(self, c: Campaign | None = None, **fields):
+        c = c or self.c
+        tid = self.propose(c, **fields)
+        return apply_turn(c, tid)
+
+    def assert_refused(self, code: str, c: Campaign | None = None, **fields) -> list[str]:
+        """O turno é recusado com ``code`` e NADA muda em disco (tudo ou nada)."""
+        c = c or self.c
+        tid = self.propose(c, **fields)
+        before = snapshot(c.root)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(c, tid)
+        codes = ctx.exception.report.codes()
+        self.assertIn(code, codes, f"esperava {code}, veio {codes}: {ctx.exception.report.errors}")
+        self.assertEqual(before, snapshot(c.root), "turno recusado alterou arquivos")
+        self.assertEqual(c.staged_files(), [], "staging não foi descartado")
+        turns_mod.discard_turn(c, tid)
+        return codes
+
+    # ------------------------------------------------------------ leitura
+    def char(self, cid: str = PC) -> dict:
+        return self.reopen().character(cid)
+
+    def load(self, rel: str, default=None):
+        return Campaign.open(CID).load(rel, default)
+
+    @property
+    def u(self):
+        return get_universe("mushoku_tensei")
+
+
+def snapshot(root: Path) -> dict[str, str]:
+    out = {}
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            out[str(p.relative_to(root))] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return out
+
+
+def op(by: str, kind: str, rel: str, path: str, value=None, **extra) -> dict:
+    d = {"by": by, "op": kind, "file": rel, "path": path}
+    if value is not None or kind in ("set",):
+        d["value"] = value
+    d.update(extra)
+    return d
