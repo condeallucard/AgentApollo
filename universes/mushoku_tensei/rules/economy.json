@@ -1,0 +1,86 @@
+{
+  "source": "SM §24, §25, §26, §27",
+  "unit": "copper",
+  "unit_note": "Todo dinheiro do estado é inteiro em cobres. Moedas menores que 1 cobre (pedra, ferro-sucata) são troco e arredondam",
+  "coins": {
+    "pedra": {"copper": 0.01, "feel": "esmola"},
+    "ferro_sucata": {"copper": 0.1, "feel": "pão duro"},
+    "ferro": {"copper": 1, "feel": "refeição pobre"},
+    "cobre_grande": {"copper": 10, "feel": "diária simples", "alias": "minério verde (Continente Demônio)"},
+    "prata": {"copper": 100, "feel": "semana modesta"},
+    "ouro_asura": {"copper": 2000, "feel": "o 'cheque alto' — meses de vida modesta"}
+  },
+  "regional_currencies": {
+    "nota_real_milis": "papel-moeda local, câmbio com deságio",
+    "shinsa_begaritt": "uma refeição ≈ 3 Shinsa; escambo é o padrão real (L-GEO §4)"
+  },
+  "exchange_between_continents": {"min": 0.05, "max": 0.15, "note": "deságio de câmbio"},
+  "purchasing_power_anchor": [
+    "1 Ouro = 20 pratas = 2.000 cobres = meses de vida modesta",
+    "100 Ouros para uma pessoa comum = anos de vida confortável de classe média",
+    "Se um preço novo não bate com a tabela, o preço está errado, não a tabela"
+  ],
+  "items": {
+    "dormitorio_guilda_noite": {"range": [2, 5], "base": 3},
+    "estalagem_com_jantar": {"range": [20, 40], "base": 30},
+    "refeicao_taberna": {"range": [5, 15], "base": 8},
+    "equipamento_inicial_usado": {"range": [100, 300], "base": 200},
+    "espada_boa": {"range": [500, 2000], "base": 1200},
+    "arma_armadura_mestre_anao": {"range": [2000, 20000], "base": 8000},
+    "equipamento_magico_labirinto": {"range": [100000, 1800000], "base": 400000},
+    "tutor_residente_mes": {"range": [200, 500], "base": 350},
+    "academia_mes": {"range": [100, 300], "base": 200},
+    "universidade_ano": {"range": [2000, 9000], "base": 5000},
+    "curador_santo_membro_com_ossos": {"range": [200000, 800000], "base": 400000},
+    "passagem_navio_continente": {"range": [2000, 10000], "base": 5000, "source": "rpg_adaptation"},
+    "passagem_navio_superd_multiplier": {"multiplier": 20, "note": "dezenas de vezes o normal (SM §43)"}
+  },
+  "price_rules": {
+    "inputs": ["item", "região", "condições globais/regionais (world/state.json)", "raridade real"],
+    "never_inputs": ["riqueza do PC", "poder do PC", "importância da cena"],
+    "anti_inflation": "Preços seguem o mercado da região — nunca a riqueza do PC. O GM registra preços praticados (world/prices.json) e os mantém",
+    "anti_misery": "Receita do PC se calcula com matemática real (praça × penetração × tíquete); suprimir retorno legítimo é a mesma violação ao contrário",
+    "penetration_references": {
+      "banco_em_capital": [0.05, 0.15],
+      "servico_essencial_sem_concorrente": [0.2, 0.4],
+      "produto_inedito_desejavel": "cresce por boca a boca até o limite de produção"
+    }
+  },
+  "regional_modifiers": {
+    "source": "rpg_adaptation (SM §24: variação legítima por região, evento e raridade)",
+    "porto": {"peixe": 0.5, "importados": 0.9},
+    "continente_demonio": {"comida": 1.5, "equipamento": 1.3},
+    "norte_central": {"comida": 1.2, "implementos_magicos": 0.8},
+    "begaritt": {"agua": 3.0, "vidraria": 0.7},
+    "asura_interior": {"cevada": 0.8, "vinho": 0.8}
+  },
+  "quest_rewards": {
+    "source": "SM §24",
+    "F": [0, 1], "E": [1, 5], "D": [10, 50], "C": [100, 500], "B": [1000, 5000], "A": [10000, 60000], "S": [100000, 600000],
+    "plus": "venda de materiais frequentemente vale mais que a recompensa"
+  },
+  "acquisitions_gold": {
+    "source": "SM §25 (em Ouros Asura)",
+    "casa_urbana_simples": [30, 80],
+    "casa_boa_capital": [100, 250],
+    "mansao_urbana_terreno": [400, 900],
+    "fazenda_produtiva": [300, 1500],
+    "mansao_nobre_solar": [1000, 3000],
+    "mini_castelo_forte_rural": [3000, 8000],
+    "castelo_regional": [10000, 30000],
+    "palacio_urbano_alta_nobreza": [25000, 60000],
+    "palacio_real": [80000, 200000],
+    "maintenance_per_year": [0.05, 0.10],
+    "note": "Palácio real não está à venda: adquirir é evento político. Mago de Terra Avançado+ corta custo de construção pela metade ou mais"
+  },
+  "business": {
+    "source": "SM §26",
+    "investment_gold": {
+      "banca_tenda": [5, 20], "loja_urbana": [50, 150], "oficina_artesaos": [100, 300], "taberna_estalagem": [150, 400],
+      "caravana_equipada": [200, 600], "companhia_mercante_multirrotas": [1000, null], "manufatura": [300, 1000]
+    },
+    "passive_income_per_month": [0.02, 0.05],
+    "absent_owner": "negócio sem dono definha; gestor é NPC com vontade própria",
+    "copies": "patente não existe; concorrente copiando é evento garantido"
+  }
+}

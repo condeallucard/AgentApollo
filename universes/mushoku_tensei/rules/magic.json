@@ -1,0 +1,109 @@
+{
+  "source": "SM §14–18",
+  "disciplines": {
+    "elementais": ["fogo", "agua", "terra", "vento"],
+    "cura": ["cura", "desintoxicacao", "golpe_divino", "barreira"],
+    "outras": ["invocacao"]
+  },
+  "rarity": "1 em 20 tem o dom; destes, 1 em 20 vira mago; destes, 1 em 100 chega a Avançado num elemento (SM §14)",
+  "casting": {
+    "three_decisions": ["forma", "potência (quanta mana)", "velocidade"],
+    "check": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
+    "creative_forms": "Feitiços não são pacotes fixos; criatividade na forma é recompensada (SM §14)"
+  },
+  "mana_categories": {
+    "source": "SM §18",
+    "pequena": 30, "media": 80, "grande": 200, "enorme": 500, "descomunal": 1500, "calamidade": 4000
+  },
+  "maturation_age": 12,
+  "maturation_source": "rpg_interpretation (SM §18: a capacidade trava na maturação, ~10–12 anos)",
+  "maturation_rule": "Adulto ganha eficiência e rank, nunca tanque. Treino precoce é a única expansão. Exceção só por bênção/dádiva registrada (origins.json)",
+  "recovery": {"full_sleep": 1.0, "light_rest": 0.25, "source": "SM §18"},
+  "depletion": "mana 0 = desmaio imediato, horas inconsciente; em combate, morte provável (SM §18)",
+  "overcharge": {
+    "source": "SM §18, §34",
+    "x2": {"cost_multiplier": 2, "effect": "+75% de dano/escala; a cor muda"},
+    "x3": {"cost_multiplier": 3, "effect": "+150%; categoria acima na prática"},
+    "x5": {"cost_multiplier": 5, "effect": "tratado como 1 rank acima"},
+    "x10": {"cost_multiplier": 10, "effect": "evento narrativo; só tanques Descomunal+; a fama viaja"}
+  },
+  "incantation": {
+    "source": "SM §17",
+    "action": "toma a ação inteira; ranks Santo+ levam rodadas",
+    "interrupt_check": {"attribute": "CON", "dc": "10 + dano sofrido"},
+    "on_interrupt_fail": "perde o feitiço e metade da mana gasta",
+    "announces": true
+  },
+  "silent_casting": {
+    "source": "SM §17",
+    "action_by_rank": {"iniciante": "bonus", "intermediario": "bonus", "avancado": "principal", "santo": "principal", "rei": "principal", "imperial": "principal", "deus": "principal"},
+    "properties": ["sem aviso", "ininterrompível por fala", "ajuste em tempo real", "sem cast time"],
+    "who": "Reencarnados com treino precoce (nativa); nativos só com décadas de prática ou genialidade"
+  },
+  "amplification_chant": {
+    "source": "SM §17 — silencioso que ESCOLHE encantar",
+    "nome_declarado": {"time": "nenhum", "effect": "+10% potência"},
+    "canto_curto": {"time": "ação bônus", "effect": "+50% potência OU precisão/alcance dobrados"},
+    "canto_pleno": {"time": "1 rodada, interrompível", "effect": "conta como sobrecarga x3 sem pagar a mana extra"},
+    "canto_ritual": {"time": "minutos, parado", "effect": "+1 rank efetivo (uma vez por cena)"},
+    "stacks_with_overcharge": true,
+    "price": "anuncia o feitiço e reabre a janela de interrupção"
+  },
+  "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "check": {"attribute": "CON", "dc": 15}, "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
+  "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro"},
+  "healing_table": {
+    "source": "SM §15 (o SM a declara 'canônica corrigida'; no cânone desta camada: secondary)",
+    "iniciante": "cortes, contusões, ferimentos superficiais",
+    "intermediario": "fraturas, ferimentos profundos, hemorragias",
+    "avancado": "lesões graves, órgãos danificados, recuperação acelerada plena",
+    "santo": "maioria das lesões; restaura membros perdidos SE os ossos do membro estiverem disponíveis",
+    "rei": "regenera membros perdidos independente da duração ou dos ossos",
+    "imperial": "reverte condições tidas como permanentes (cegueira antiga, paralisia, envenenamento degenerativo)",
+    "deus": "ressuscita indivíduos RECÉM-falecidos (corpo presente, custo massivo de mana)",
+    "rules": [
+      "Doenças mágicas e maldições NÃO respondem a cura comum",
+      "Curador Santo+ é raro e caro (100–400 Ouros e fila, economy.json)"
+    ]
+  },
+  "other_healing": {
+    "desintoxicacao": "veneno/doença — mesma escada de gravidade",
+    "golpe_divino": "dano a incorpóreos e mortos-vivos",
+    "barreira": "escudos; anti-magia localizada nos ranks altos (combat.json#barrier)"
+  },
+  "spells": {
+    "source": "SM §16 — exemplos, chão e não teto",
+    "fogo": [
+      {"name": "Bola de Fogo", "rank": "iniciante", "note": "sobrecarregada muda de cor: laranja → amarelo → branco → azul"},
+      {"name": "Lança Flamejante", "rank": "intermediario"},
+      {"name": "Pilar Ígneo", "rank": "avancado"},
+      {"name": "Chuva de Brasas", "rank": "santo"}
+    ],
+    "agua": [
+      {"name": "Bala d'Água", "rank": "iniciante"},
+      {"name": "Lâmina de Gelo", "rank": "intermediario"},
+      {"name": "Geada Expansiva", "rank": "avancado"},
+      {"name": "Cumulonimbus", "rank": "santo", "note": "feitiço-marco de Água Santa: um temporal sobre a área desenhada"},
+      {"name": "Absolute Zero", "rank": "rei"}
+    ],
+    "terra": [
+      {"name": "Bala de Pedra", "rank": "iniciante"},
+      {"name": "Muralha", "rank": "intermediario"},
+      {"name": "Pântano", "rank": "avancado"},
+      {"name": "Forja da Terra", "rank": "avancado", "note": "constrói de verdade; corta custo de obra civil pela metade ou mais"},
+      {"name": "Deslocamento Tectônico", "rank": "rei"}
+    ],
+    "vento": [
+      {"name": "Lâmina de Vento", "rank": "iniciante"},
+      {"name": "Rajada", "rank": "intermediario"},
+      {"name": "Voo Assistido", "rank": "avancado", "note": "voo pleno contínuo: Santo"},
+      {"name": "Som Roubado", "rank": "avancado"},
+      {"name": "Tornado", "rank": "santo"}
+    ],
+    "invocacao": [
+      {"name": "Familiar de Reconhecimento", "rank": "intermediario"},
+      {"name": "Contrato Espiritual", "rank": "avancado"},
+      {"name": "Invocação de Combate", "rank": "santo"}
+    ],
+    "rule": "Feitiço novo = elemento + rank + as três decisões; bem descrito é o espírito da obra"
+  }
+}

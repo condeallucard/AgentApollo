@@ -1,0 +1,9 @@
+{
+  "category": "world",
+  "defaults": {"confidence": "secondary"},
+  "entries": [
+    {"id": "loc_mundo_seis_faces", "type": "location", "kind": "mundo", "name": "Mundo de Seis Faces", "summary": "O mundo em forma de dado; a campanha se passa na face do Mundo Humano. No vazio interno do dado (o Mundo Vazio) habitam as entidades de topo.", "source": ["SM §2", "L-CRON Era 1-2"]},
+    {"id": "loc_mundo_humano", "type": "location", "kind": "face", "parent": "loc_mundo_seis_faces", "name": "Mundo Humano", "summary": "A única face que restou habitada; aqui vivem todas as raças desde a Guerra dos Deuses. Cinco continentes e o Mar de Ringus.", "source": ["L-CRON Era 2", "L-GEO §0"]},
+    {"id": "loc_mundo_vazio", "type": "location", "kind": "plano", "parent": "loc_mundo_seis_faces", "name": "Mundo Vazio", "summary": "Segundo a lenda, todos os mundos exceto o Humano foram destruídos, mas o Mundo Vazio, de onde vêm as entidades de topo, ainda existe.", "source": ["L-CRON Era 2"], "confidence": "uncertain", "confidence_note": "lenda"}
+  ]
+}

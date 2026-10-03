@@ -1,0 +1,14 @@
+{
+  "category": "items",
+  "defaults": {"confidence": "secondary"},
+  "entries": [
+    {"id": "item_armadura_deus_luta", "type": "item", "name": "Armadura do Deus da Luta", "summary": "Armadura com técnicas gravadas, usada por Aldebaran e depois por Badigadi; um golpe com ela partiu o Grande Continente. Destruída no processo, afundou no mar recém-formado.", "source": ["L-CRON Era 5"]},
+    {"id": "item_lancas_amaldicoadas", "type": "item", "name": "Lanças amaldiçoadas de Laplace", "summary": "Dadas aos guerreiros Superd no fim da Guerra de Laplace; enlouqueciam quem as aceitava.", "source": ["L-CRON Era 8"]},
+    {"id": "item_colar_milis", "type": "item", "name": "Colar de Milis", "summary": "Relíquia lendária da Santa — objeto de peregrinação, disputa e falsificação.", "source": ["L-CULT §1.3"]},
+    {"id": "item_tijolos_anti_mana", "type": "item", "name": "Tijolos anti-mana", "summary": "Repelem magia e aguentam ataque mágico de larga escala; monopólio da Guilda dos Magos; processo de fabricação é o segredo industrial mais bem guardado do mundo.", "source": ["L-GEO §1.3", "L-ORG §2"]},
+    {"id": "item_grimorio_desintoxicacao_deus", "type": "item", "name": "Grimório de Desintoxicação rank Deus", "summary": "Guardado na Grande Igreja de Millishion; acesso restrito a Arcebispo ou acima.", "source": ["L-GEO §2.3", "L-ORG §3"]},
+    {"id": "item_chaos_breaker", "type": "item", "name": "Chaos Breaker", "summary": "Castelo voador de Perugius.", "source": ["L-NPC §2.2"]},
+    {"id": "item_sete_torres", "type": "item", "name": "Sete Torres Mágicas de Millishion", "summary": "Ferramentas mágicas colossais que controlam o nível da água e projetam a barreira da cidade.", "source": ["L-GEO §2.3"]},
+    {"id": "item_lamina_gravidade", "type": "item", "name": "Lâmina de gravidade de Kalman III", "summary": "Lâmina lendária de manipulação de gravidade portada pelo Deus Norte da era da obra.", "source": ["L-NPC §1.6"]}
+  ]
+}

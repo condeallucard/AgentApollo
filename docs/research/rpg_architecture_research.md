@@ -22,12 +22,18 @@
   ficaram bloqueados pelo proxy desta sessão (arxiv.org,
   developers.openai.com, glama.ai, fandom.com). Nesses casos usei apenas o
   resumo do buscador e marquei a informação como **não lida na fonte**.
-- **RePoG** e **CodexGame**, citados no pedido: **não encontrei** projetos
-  com esses nomes em quatro buscas diferentes. Para não inventar
-  características, registro o fato e analiso os equivalentes mais próximos
-  que encontrei: *codex-questforge* (Codex como GM) e *Codex Game Studio* /
-  *Codex-Game-Studios* (Codex + AGENTS.md + skills em jogos). Se o usuário
-  tiver os links, a análise pode ser completada.
+- **RePoG**: as buscas na web não o encontraram. O endereço
+  (`github.com/tritonsan/RePoG`) veio do `REFERENCIAS.md` do projeto irmão
+  do usuário, `condeallucard/narutorpg`. Clonei e li o código (§3.9).
+- **CodexGame**: continua **não encontrado** com esse nome. Analiso os
+  equivalentes mais próximos: *codex-questforge* (Codex como GM) e *Codex
+  Game Studio* / *Codex-Game-Studios* (Codex + AGENTS.md + skills).
+- **Revisão 2** (depois de o usuário pedir JSON e indicar o narutorpg):
+  clonados e lidos, em profundidade rasa (`--depth 1`), os repositórios
+  `condeallucard/narutorpg`, `tritonsan/RePoG` (commit 2ed6077,
+  2026-09-17), `Sstobo/Claude-Code-Game-Master` (dea9931, 2026-08-16),
+  `216software/tabletop-dm` (57135ba, 2026-09-28) e `bunkerlab-net/vellum`
+  (fc2f0c5, 2026-08-11). Os arquivos abertos estão citados em §3.9.
 
 ---
 
@@ -132,7 +138,7 @@
 - **Adotar:** ofício universal separado do módulo de universo; carregar
   sob demanda; âncora de fonte em cada fato de conhecimento/relação.
 - **Diferente aqui:** Markdown solto é difícil de validar
-  automaticamente. Usamos **YAML para estado** (estruturado e ainda
+  automaticamente. Usamos **JSON para estado** (estruturado e ainda
   legível) e Markdown para memória e narrativa.
 
 ### 3.3 Quest Forge (KurtVogel) — "o LLM nunca rola dados"
@@ -217,27 +223,105 @@
   `.claude/skills` é um link simbólico para ela; `AGENTS.md` lista todas,
   para que agentes sem descoberta automática as encontrem pelo índice.
 
+### 3.9 Lidos no código (revisão 2)
+
+**`condeallucard/narutorpg`** — projeto do usuário, mesma tese em outro
+universo, "ainda com muita coisa errada" segundo ele, mas o melhor norte
+disponível. Abertos: `AGENTS.md` (187 linhas), `CLAUDE.md` (`@AGENTS.md`),
+`dev/ARQUITETURA.md`, `REFERENCIAS.md`, `state/SAVE-SCHEMA.md`,
+`skills/jogar/SKILL.md`, `dev/LICOES.md`, `_TEMPLATE/save/estado/*.json`,
+lista de funções de `engine/mesa.py`.
+- O que adotei: **modo JOGO × modo DESENVOLVIMENTO** descoberto antes de
+  agir; `RETOMAR.md` como cursor do `/fechar`; **estado em JSON escrito
+  só por comandos Python** ("o JSON nunca se edita à mão"); "você não rola,
+  você invoca" (o dado lê a ficha e a CD sai de tabela nomeada, com linha
+  de procedência ⚙️); **menu em aberto que atravessa o chat** (48-11);
+  sessão só por declaração do jogador; **invariantes de cânone com id**
+  (`CAN-NN` → aqui `MT-CAN-NN`); achados de engenharia em jogo descem para
+  arquivo na mesma resposta (L-17); toda checagem nasce provada nos dois
+  sentidos (L-08); teste que escreve isola a raiz lida **na chamada**
+  (L-18); tabelas não se duplicam em Python (lição C do E-9).
+- O que evitei: corpus de regra em prosa muito acima do estado de máquina
+  (o próprio `REFERENCIAS.md` reconhece que "regra que o modelo tem de
+  lembrar é o que quebrou"); números de seção como chave primária
+  espalhada (aqui as chaves são ids de dado).
+
+**`tritonsan/RePoG`** (Apache-2.0; Codex-first, Claude por ponte de 8
+linhas). Abertos: `AGENTS.md` (196 linhas), `campaign/mechanics_state.json`,
+assinaturas de `tools/rpg_state.py`, `tools/world_pulse.py`, árvore de
+`tools/`, `workflows/` e `tests/`.
+- "O modelo interpreta intenção, interpreta personagens, resolve sentido e
+  narra. Helpers determinísticos validam e aplicam mudanças **limitadas**;
+  helpers não viram um segundo motor narrativo" (sem extrair intenção,
+  inventar eventos, decidir motivo de NPC ou narrar).
+- Mudança durável = **uma transação** (`commit-durable`) com
+  `expected_revision`, `operation_id` estável, mutações exatas e
+  checkpoint; "nunca corrigir à mão um subconjunto"; esperar a persistência
+  antes de narrar; em falha, não narrar o resultado.
+- "Teste da perda no reinício": se um fato novo se perderia num reinício,
+  persistir antes de apresentá-lo.
+- "Nada roda com o workspace fechado"; só reage quem pôde perceber; NPCs
+  com motivos, rotinas e conhecimento próprios; turnos comuns em série,
+  com um agente só; subagentes só fazem propostas somente leitura.
+- `world_pulse.py`: envelope determinístico de incerteza (advance,
+  setback, opportunity, complication, stasis) para atualizar o mundo sob
+  demanda.
+- **Adotado:** revisão + id de operação + atomicidade; engine sem
+  semântica; persistir antes de narrar; percepção limita reação.
+
+**`Sstobo/Claude-Code-Game-Master`.** Abertos:
+`docs/conventions/persist-before-narrate.md`,
+`docs/conventions/tool-wrapper-contract.md`, árvore de `lib/` e `.claude/`.
+- Estado 100% JSON por campanha, escrito só por `tools/gm-*.sh → lib/*.py`;
+  envelope `--json`; "persist before narrate"; a própria documentação
+  admite que o hook de auditoria é **consultivo** (nada bloqueia um persist
+  esquecido).
+- Lição de isolamento: um gerenciador que lia o caminho padrão cru escreveu
+  campanhas inteiras no estado vivo durante testes. A raiz precisa ser
+  resolvida na chamada e sobreposta por variável de ambiente.
+- **Adotado:** envelope JSON, variável de isolamento (`RPG_ROOT`), escritor
+  único. **Melhorado:** aqui o `apply` bloqueia de fato (o estado só muda se
+  a validação passar).
+
+**`216software/tabletop-dm`** (Claude, ChatGPT e Codex como plugin). Árvore:
+`skills/tabletop-dm/SKILL.md`, `reference/*.md` sob demanda,
+`data/*.json`, um CLI `scripts/dm.py → dmlib/` (incluindo
+`io_campaign.py` e `party_ops.py`), testes com dado roteirizado.
+- `party.json` é a verdade; escrita atômica com lock; id de encontro para
+  que uma retentativa não pague XP duas vezes.
+- **Adotado:** dados de regra em JSON separados do código; escrita atômica;
+  testes com dado controlado.
+
+**`bunkerlab-net/vellum`.** Árvore: `AGENTS.md`, `.agents/skills/<op>/
+SKILL.md` (campaign-creation, session-start, session-end, combat, quest…),
+`scripts/roll.ts`, `server/agents/{claude,codex,opencode}.ts`.
+- Operação como skill no padrão aberto; um adaptador por agente;
+  `campaigns/<slug>/` com split por arquivo.
+- **Adotado:** `.agents/skills/` como fonte única. **Não adotado:**
+  depender de o modelo "saber 5e" — aqui a regra é própria e mora em
+  arquivo.
+
 ---
 
 ## 4. Matriz comparativa por tema
 
 | Tema | O que os projetos fazem | Decisão para este projeto |
 |---|---|---|
-| **Estado persistente** | JSON único (Questforge), Markdown (open-tabletop-gm), banco de dados (RPG_Agent, Quest Forge/Firebase) | **YAML, um arquivo por entidade**, em `campaigns/<id>/`. Legível, editável por qualquer agente e validável |
+| **Estado persistente** | JSON único (Questforge), Markdown (open-tabletop-gm), banco de dados (RPG_Agent, Quest Forge/Firebase), JSON por campanha escrito por CLI (CCGM, tabletop-dm, narutorpg, RePoG) | **JSON, um arquivo por entidade**, em `campaigns/<id>/`, escrito pelo engine Python (biblioteca padrão), com fallback manual documentado. *A revisão 1 usava YAML; mudou para JSON a pedido do usuário e alinhado ao narutorpg* |
 | **Memória** | Logs de sessão; cartões de callback; RAG; fluxo de memória com importância | **Camadas:** imediata (cena), episódica (por sessão), persistente (fatos e callbacks com importância), crônica histórica e resumos de sessão. Sem embeddings |
 | **NPCs** | Turnos de NPC sem LLM (RPG_Agent); agentes com plano e reflexão (Park) | Ficha canônica + estado de runtime + **AGENT STATE** separado (objetivos, plano, intenção); iniciativa a cada 2–3 turnos (SM §38) |
-| **Conhecimento individual** | Grafo com âncoras de fonte (open-tabletop-gm); propagação por conversa (Park) | `knowledge/<entidade>.yaml`: cada fato com fonte (testemunhou/ouviu/canon/rumor), data e confiança. NPC só age com o que sabe |
+| **Conhecimento individual** | Grafo com âncoras de fonte (open-tabletop-gm); propagação por conversa (Park) | `knowledge/<entidade>.json`: cada fato com fonte (testemunhou/ouviu/canon/rumor), data e confiança. NPC só age com o que sabe |
 | **Relações** | Grafo tipado | Arestas direcionais (A→B ≠ B→A) com vínculo 0–5 (SM §32), atitude e histórico |
 | **Facções** | Relógios de facção (Blades); "faction pressure" (Questforge) | Facção = entidade com agenda e **relógios segmentados**; só age se estiver no mapa político (SM §30) |
-| **Quests** | Votos com trilha (Ironsworn); flags (RPG_Agent) | `quests/<id>.yaml` com objetivos, trilha de progresso, prazo, consequências de falha/abandono; quests da guilda com rank |
-| **Combate** | Toolchain para iniciativa, PV e condições; d20 | d20 do SM §34 + adaptações da auditoria; estado de combate em `world/encounter.yaml` enquanto dura |
+| **Quests** | Votos com trilha (Ironsworn); flags (RPG_Agent) | `quests/<id>.json` com objetivos, trilha de progresso, prazo, consequências de falha/abandono; quests da guilda com rank |
+| **Combate** | Toolchain para iniciativa, PV e condições; d20 | d20 do SM §34 + adaptações da auditoria; estado de combate em `world/encounter.json` enquanto dura |
 | **Progressão** | XP (D&D) vs marcos | **Sem XP** (SM §36): horas de treino + marcos + tutor |
-| **Regras** | Módulo de sistema separado do ofício do GM | `engine/` universal + `universes/<u>/rules/` em YAML |
+| **Regras** | Módulo de sistema separado do ofício do GM | `engine/` universal + `universes/<u>/rules/` em JSON |
 | **Aleatoriedade** | Dados transparentes; cripto no cliente; oráculos (Mythic) | Dados **fora do modelo**: `tools/roll` (shell) → `tools/rpg.py roll` → pool pré-rolado. Toda rolagem é registrada. Oráculo para perguntas sem resposta no estado |
 | **Consequências** | "Consequências permanentes" (SM §1); flags | Eventos imutáveis num ledger; estado derivado; correção só por evento compensatório (*retcon* explícito) |
-| **Salvamento** | Manifesto por último; readback; bloqueio se malformado | Estado sempre em disco (salvar = consistência + checkpoint); `campaign.yaml` atualizado por último; validador bloqueia estado inválido |
-| **Recuperação** | Load lê tudo e repassa ao LLM | Protocolo de retomada lê **um índice** (`campaign.yaml` + `memory/immediate.md` + resumo da última sessão) e carrega o resto sob demanda |
-| **Narrativa vs estado** | Bloco JSON separado da prosa (Quest Forge); ferramenta obrigatória para mudar números (RPG_Agent) | **Registro de turno** (`turns/T*.yaml`): intenção, consultas, rolagens, resolução, mudanças, conhecimento, memória e só então a narrativa |
+| **Salvamento** | Manifesto por último; readback; bloqueio se malformado | Estado sempre em disco (salvar = consistência + checkpoint); `campaign.json` atualizado por último; validador bloqueia estado inválido |
+| **Recuperação** | Load lê tudo e repassa ao LLM | Protocolo de retomada lê **um índice** (`RETOMAR.md` + `campaign.json` + `scene.json` + resumo da última sessão) e carrega o resto sob demanda |
+| **Narrativa vs estado** | Bloco JSON separado da prosa (Quest Forge); ferramenta obrigatória para mudar números (RPG_Agent) | **Registro de turno** (`turns/T*.json`): intenção, consultas, rolagens, resolução, mudanças, conhecimento, memória e só então a narrativa |
 | **Uso de agentes** | Um LLM com ferramentas; papéis de estúdio | Um agente de terminal executa **papéis** (GM/Orquestrador, Mundo, NPC, Regras, Narrador) em sequência; ferramentas com subagentes podem delegar |
 | **Codex / terminal** | Questforge roda no Codex; skills + AGENTS.md | Workspace jogável por **qualquer** agente de terminal; nada específico de produto |
 
@@ -303,9 +387,11 @@
    nunca entrada de verdade).
 5. **Aleatoriedade auditável fora do modelo**, com três níveis de
    ferramenta e registro obrigatório da fonte de cada rolagem.
-6. **Python opcional:** valida invariantes, aplica turnos atomicamente,
-   rola dados e gera resumos. Jogar não exige Python; testar o projeto,
-   sim.
+6. **JSON + Python como engine:** o engine (`engine/`, biblioteca padrão)
+   é o escritor padrão do estado: valida invariantes, aplica turnos
+   atomicamente com revisão e id de operação, rola dados lendo a ficha e
+   avança o tempo. Jogar sem Python continua possível pelo fallback
+   manual; testar o projeto exige Python.
 7. **Núcleo universal + módulo de universo:** `engine/` não sabe o que é
    Mushoku Tensei; `universes/mushoku_tensei/` traz regras, cânone,
    adaptação e política de narração.
@@ -340,6 +426,13 @@ RPG com IA / agentes
 - [tibs245/mygamemaster](https://awesome.ecosyste.ms/projects/github.com%2Ftibs245%2Fmygamemaster) *(só resumo)*
 - [merlinhu1/codex-game-studio](https://github.com/merlinhu1/codex-game-studio)
 - [pa4uslf/Codex-Game-Studios](https://github.com/pa4uslf/Codex-Game-Studios/blob/main/README.md)
+
+Lidos no código (revisão 2)
+- [condeallucard/narutorpg](https://github.com/condeallucard/narutorpg)
+- [tritonsan/RePoG](https://github.com/tritonsan/RePoG)
+- [Sstobo/Claude-Code-Game-Master](https://github.com/Sstobo/Claude-Code-Game-Master)
+- [216software/tabletop-dm](https://github.com/216software/tabletop-dm)
+- [bunkerlab-net/vellum](https://github.com/bunkerlab-net/vellum)
 
 Padrões de agentes
 - [Agent instruction files: AGENTS.md, CLAUDE.md and cross-tool portability](https://codex.danielvaughan.com/2026/05/27/agent-instruction-files-agents-md-claude-md-cross-tool-portability-codex-cli/)

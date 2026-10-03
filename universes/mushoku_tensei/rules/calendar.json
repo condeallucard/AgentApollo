@@ -1,0 +1,17 @@
+{
+  "id": "k_armored_dragon",
+  "name": "Calendário do Dragão Blindado (Kōryū-reki)",
+  "source": "L-CRON (o ano zero e o nome: secondary); estações/meses = rpg_adaptation",
+  "year_zero": "selamento de Laplace (fim da Grande Guerra de Laplace)",
+  "notation": "K + ano (ex.: K450)",
+  "seasons": ["primavera", "verao", "outono", "inverno"],
+  "season_labels": {"primavera": "Primavera", "verao": "Verão", "outono": "Outono", "inverno": "Inverno"},
+  "days_per_season": 90,
+  "days_per_year": 360,
+  "minutes_per_day": 1440,
+  "absolute_day_formula": "year*360 + season_index*90 + (day-1)",
+  "suggested_campaign_start": {"min_year": 440, "max_year": 470, "source": "L-CRON ('qualquer ponto entre K440 e K470 funciona bem')"},
+  "regional_seasons": {
+    "grande_floresta": "três meses de chuva torrencial por ano (L-GEO §2.2); temporada de contrabandistas (L-CULT §4)"
+  }
+}

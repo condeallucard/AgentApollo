@@ -52,7 +52,7 @@ diretriz narrativa · **AUS** = ausente.
 
 | Item | Fonte | Status | Integração |
 |---|---|---|---|
-| Cinco pilares (vida inteira, esforço, duas faces, relações, consequências permanentes) | SM §1 | NARR | `policies/tone.yaml`; "consequências permanentes" vira invariante do engine (eventos são imutáveis) |
+| Cinco pilares (vida inteira, esforço, duas faces, relações, consequências permanentes) | SM §1 | NARR | `policies/content.md` e `policies/narration.md`; "consequências permanentes" vira invariante do engine (eventos são imutáveis) |
 | Justiça Absoluta: o mundo não escala contra o mérito | SM §35, §24 | IMPL (como invariante) | CD e preço **não recebem** o PC como entrada; teste dedicado |
 | Anti-Inflação / Anti-Miséria | SM §24 | IMPL | `engine/economy`: preço = f(item, região, eventos); receita = praça × penetração × tíquete |
 | POSTO ≠ NÍVEL | SM §4 | IMPL | Títulos são entidades separadas de ranks; monumento lê `titles`, nunca `stats` |
@@ -66,13 +66,13 @@ diretriz narrativa · **AUS** = ausente.
 
 | Item | Fonte | Status | Integração |
 |---|---|---|---|
-| 6 atributos (FOR, AGI, VIT, INT, CON, CAR); mod = (v−10)//2 | SM §6 | IMPL | `rules/attributes.yaml` |
+| 6 atributos (FOR, AGI, VIT, INT, CON, CAR); mod = (v−10)//2 | SM §6 | IMPL | `rules/attributes.json` |
 | Geração: point buy 27 (8–15) ou array 15/14/13/12/10/8 | SM §6 | IMPL | Criação de personagem |
 | PV = 10 + 2×mod VIT + 2/marco físico + Touki | SM §6 | IMPL | Derivada |
 | CA = 10 + mod AGI + armadura + escola; Iniciativa = mod AGI | SM §6 | IMPL | Derivada |
 | Escala de atributos (20 teto mortal, 21–25, 26–30, 31+) | SM §6 | IMPL (tabela) | Narrador recebe a faixa para descrever; resolução por escala |
 | Impacto cotidiano do atributo (16+ visível) | SM §6 | NARR | Política do Narrador |
-| Bônus raciais | SM §3, XI-6 | IMPL | `rules/races.yaml` (marcado como adaptação do RPG) |
+| Bônus raciais | SM §3, XI-6 | IMPL | `rules/races.json` (marcado como adaptação do RPG) |
 | Origem Nativo / Reencarnado (máx. 1 por campanha) | SM §5 | IMPL | Invariante: no máximo 1 entidade `origin=reincarnated` |
 | Pacote do Reencarnado (7 vantagens, antecedente obrigatório) | SM §5-A | PARCIAL | Flags de vantagem; "vantagem em testes" vira `advantage` em perícias do domínio do antecedente |
 | Bênçãos, maldições, Miko, olhos mágicos | SM §7, XI-4 | PARCIAL | Catálogo de `traits` com efeitos mecânicos quando definidos; resto é narrativo |
@@ -87,7 +87,7 @@ diretriz narrativa · **AUS** = ausente.
 | Ações: principal/movimento/bônus/reação | SM §34 | IMPL | Economia de ações |
 | Ataque físico d20 + FOR/AGI + bônus de rank vs CA | SM §34 | IMPL | |
 | Feitiço d20 + CON + rank vs CA/CD | SM §34 | IMPL | |
-| Bônus de rank +1/+2/+4/+6/+8/+10/narrativo | SM §34 | IMPL | `rules/ranks.yaml` |
+| Bônus de rank +1/+2/+4/+6/+8/+10/narrativo | SM §34 | IMPL | `rules/ranks.json` |
 | Dano de feitiço 1d8/2d8/4d8/8d8/12d8 | SM §34 | IMPL | |
 | **Dano de arma** | — | **AUS** | Adaptação proposta: dado da arma + mod + dados extras por rank de espada (paridade com a tabela de magia) |
 | **Ataque/dano de monstro** | SM §35 só traz CD e PV | **AUS** | Adaptação: ataque = CD − 8; dano por rank de guilda (tabela nova, marcada `rpg_adaptation`) |
@@ -145,7 +145,7 @@ diretriz narrativa · **AUS** = ausente.
 | Item | Fonte | Status | Integração |
 |---|---|---|---|
 | Moedas (pedra → ouro Asura), câmbio 5–15% | SM §24 | IMPL | `Money` em cobres (inteiro) |
-| Custo de vida, preços de equipamento, recompensas por rank | SM §24 | IMPL | `rules/economy.yaml` |
+| Custo de vida, preços de equipamento, recompensas por rank | SM §24 | IMPL | `rules/economy.json` |
 | Grandes aquisições + manutenção 5–10%/ano | SM §25 | IMPL | |
 | Negócios: investimento e renda 2–5%/mês | SM §26 | IMPL | |
 | PIB de domínio, faixas per capita | SM §30-B | IMPL | |
@@ -200,7 +200,7 @@ diretriz narrativa · **AUS** = ausente.
 | Load: confirmar o recuperado antes de narrar | SM §42 | IMPL | Comando `recap` gerado do estado, não de memória do LLM |
 | "Conflito save × chat: vale o mais recente" | SM §42 | IMPL | Log de eventos ordenado; o estado é derivado dele |
 | Busca em chats antigos (`conversation_search`) | SM §42, §42-A | **artefato de plataforma** | Substituído por memória episódica pesquisável |
-| DNA da narração | SM §42-A | PARCIAL | `narrative/style.yaml` por campanha |
+| DNA da narração | SM §42-A | PARCIAL | política `policies/narration.md` + estilo registrado na campanha |
 
 ### 2.12 Narrativa
 
@@ -245,7 +245,7 @@ sobrecarregada (SM §16), Cumulonimbus (SM §16), uso típico da Ministra
 | D7 | Superd (tragédia, tabu) | SM §3, §43; L-CRON Era 8; L-CULT §5 | Um registro de raça + um evento histórico |
 | D8 | Deus Dragão sem missão | SM §4-A, §39 erro 13, XI-3, XI-7 M9, L-NPC 1.2, L-CRON | Um registro de divergência + uma regra de aparição (raridade) |
 | D9 | Bloco CONFIG | SM §42 e §42-A | Um schema `CampaignConfig` |
-| D10 | Referência rápida | SM §40 inteira repete números das seções 15–37 | Gerada a partir dos YAML de regra (fonte única), não mantida à mão |
+| D10 | Referência rápida | SM §40 inteira repete números das seções 15–37 | Gerada a partir dos JSON de regra (fonte única), não mantida à mão |
 
 ---
 
@@ -300,8 +300,8 @@ reinterpretadas, não copiadas:
   episódica e log de eventos consultáveis.
 - "O DM gera o arquivo completo para o jogador substituir manualmente"
   (SM §42-A) → save atômico feito pelo próprio engine.
-- "Calibração de estilo" lendo chats → `narrative/style.yaml` versionado com
-  a campanha.
+- "Calibração de estilo" lendo chats → `policies/narration.md` e notas de estilo
+  versionadas com a campanha.
 - "Web search" na criação (SM XI-2, XI-5) → fica a cargo do agente de
   criação quando houver LLM; o engine aceita um `HeritageMapping` já
   documentado.
@@ -322,7 +322,7 @@ cima do canon**, nunca como fato canônico:
 
 | Divergência | Fonte | Camada |
 |---|---|---|
-| Hitogami removido do mundo | SM §4-A, XI-3; L-CRON | `adaptation/divergences.yaml` (o canon registra que, na obra, a entidade existe) |
+| Hitogami removido do mundo | SM §4-A, XI-3; L-CRON | `adaptation/divergences.json` (o canon registra que, na obra, a entidade existe) |
 | Deus Exterior como patrono do Reencarnado | SM XI-3 | Conteúdo criado para o RPG |
 | Deus Dragão original morre dos ferimentos; o herdeiro vai ao futuro sem missão | L-CRON Era 2 | Divergência |
 | Laplace (Técnica) busca "qualquer deus digno", não o Hitogami | L-CRON Era 5, L-NPC 1.1 | Divergência |
@@ -387,13 +387,13 @@ contrário, e há teste para isso.
 
 ```
 SISTEMA_MESTRE §1, §33, §38, §38-A        → universes/mushoku_tensei/policies/*.md (Narrator)
-SISTEMA_MESTRE §6, §15, §17-20, §34-36     → universes/mushoku_tensei/rules/*.yaml (Rules engine)
-SISTEMA_MESTRE §21-30-C                    → rules/economy.yaml, rules/guild.yaml
+SISTEMA_MESTRE §6, §15, §17-20, §34-36     → universes/mushoku_tensei/rules/*.json (Rules engine)
+SISTEMA_MESTRE §21-30-C                    → rules/economy.json, rules/guild.json
 SISTEMA_MESTRE §2-4-B, §43-45              → canon/ (fatos) + adaptation/ (escolhas)
-SISTEMA_MESTRE §42, §42-A                  → docs/architecture.md (persistência) — substituído pelo engine
-SISTEMA_MESTRE XI                          → rules/mundo_pleno.yaml + adaptation/
+SISTEMA_MESTRE §42, §42-A                  → engine/ + gm/save_and_resume.md (persistência pelo engine)
+SISTEMA_MESTRE XI                          → rules/origins.json + adaptation/
 LORE_*                                     → canon/** com metadados de fonte e confiança
-Arquivos originais                         → source/ (intocados, referência histórica)
+Arquivos originais                         → universes/mushoku_tensei/source/ (intocados)
 ```
 
 Os arquivos originais **não são apagados**: vão para `source/` como fonte

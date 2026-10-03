@@ -1,0 +1,24 @@
+{
+  "category": "creatures",
+  "description": "Núcleo canônico do bestiário (SM §45). O rank de guilda é a régua do RPG para cada espécie.",
+  "defaults": {"confidence": "secondary"},
+  "entries": [
+    {"id": "creature_pax_coyote", "type": "creature", "name": "Pax Coyote", "region": "loc_continente_demonio", "guild_rank": "D", "summary": "Canídeo de bando que caça viajantes na trilha; carne comestível de pobre.", "source": ["SM §45"]},
+    {"id": "creature_grande_tartaruga", "type": "creature", "name": "Grande Tartaruga", "region": "loc_continente_demonio", "guild_rank": "D", "summary": "Enorme, casco-fortaleza, lenta; a melhor carne do continente; casco vale material.", "source": ["SM §45"]},
+    {"id": "creature_tartaruga_pedra_gigante", "type": "creature", "name": "Tartaruga de Pedra Gigante", "region": "loc_continente_demonio", "guild_rank": "C", "summary": "Versão colossal; cascos viram telhado na Vila Migurd.", "source": ["SM §45"]},
+    {"id": "creature_treant_pedra", "type": "creature", "name": "Treant de Pedra", "region": "loc_continente_demonio", "guild_rank": "C", "summary": "Árvore-golem de emboscada; larvas no tronco servem de comida de emergência.", "source": ["SM §45"]},
+    {"id": "creature_almond_anaconda", "type": "creature", "name": "Almond Anaconda", "region": "loc_continente_demonio", "guild_rank": "B", "summary": "Constritora de floresta fechada; motivo de atalhos exigirem escolta.", "source": ["SM §45"]},
+    {"id": "creature_executioner", "type": "creature", "name": "Executioner", "region": "loc_continente_demonio", "guild_rank": "B", "summary": "Predador de emboscada letal de floresta.", "source": ["SM §45"]},
+    {"id": "creature_red_hood_cobra", "type": "creature", "name": "Red-Hood Cobra", "region": "loc_continente_demonio", "guild_rank": "A", "summary": "Rara, veneno de elite; encontro que mata party B inteira.", "source": ["SM §45"]},
+    {"id": "creature_luster_grizzly", "type": "creature", "name": "Luster Grizzly", "region": "loc_norte_central", "guild_rank": "B", "summary": "Urso branco de listra negra; bandos atacam assentamentos antes do inverno.", "source": ["SM §45"]},
+    {"id": "creature_dragao_vermelho", "type": "creature", "name": "Dragão Vermelho", "region": "loc_cordilheira_dragao_vermelho", "guild_rank": "S", "summary": "Ápice das cordilheiras do Central, descendentes dos dragões-serpente de Laplace; têm ninhos.", "source": ["SM §45", "L-GEO §1.1"]},
+    {"id": "creature_dragao_azul", "type": "creature", "name": "Dragão Azul", "region": "loc_cordilheira_dragao_azul", "guild_rank": "A", "summary": "Dragões da Cordilheira do Dragão Azul, fora da Estrada da Espada Sagrada (A/S).", "source": ["SM §45"]},
+    {"id": "creature_king_dragon", "type": "creature", "name": "King Dragon", "region": "loc_reino_rei_dragao", "guild_rank": "S", "summary": "Monstros de topo da Cordilheira do Rei Dragão.", "source": ["L-GEO §1.4"], "confidence": "uncertain", "confidence_note": "rank de guilda inferido (rpg_interpretation)"},
+    {"id": "creature_snow_drake", "type": "creature", "name": "Snow Drake", "region": "loc_ruinas_galgua", "guild_rank": "B", "summary": "Fazem ninho nas Ruínas de Galgua.", "source": ["L-GEO §1.3"], "confidence": "uncertain", "confidence_note": "rank de guilda inferido (rpg_interpretation)"},
+    {"id": "creature_treant_neve", "type": "creature", "name": "Treant de neve e gelo", "region": "loc_floresta_trier", "guild_rank": "C", "summary": "Habitam a Floresta de Trier.", "source": ["L-GEO §1.3"], "confidence": "uncertain", "confidence_note": "rank de guilda inferido (rpg_interpretation)"},
+    {"id": "creature_sucubo_selvagem", "type": "creature", "name": "Súcubo selvagem", "region": "loc_begaritt", "guild_rank": "B", "summary": "Cicatriz viva da guerra de Laplace contra Begaritt.", "source": ["L-GEO §4"], "confidence": "uncertain", "confidence_note": "rank de guilda inferido (rpg_interpretation)"},
+    {"id": "creature_behemoth", "type": "creature", "name": "Grande Behemoth", "region": "loc_begaritt", "guild_rank": "S", "summary": "A caixa torácica de um deles abriga Rapan.", "source": ["L-GEO §4"]},
+    {"id": "creature_fiend", "type": "creature", "name": "Fiend", "region": null, "guild_rank": null, "summary": "Monstro que desenvolve intelecto por gerações: pode falar, negociar, odiar; pode regredir.", "source": ["SM §45"]},
+    {"id": "creature_goblin_monstro", "type": "creature", "name": "Goblin (monstro de pedido permanente)", "region": "loc_reino_sagrado_milis", "guild_rank": "F", "summary": "A sede da Guilda em Millishion mantém um pedido permanente de subjugação de goblins aberto a qualquer rank.", "source": ["L-GEO §2.3"], "confidence": "uncertain", "confidence_note": "rank inferido"}
+  ]
+}

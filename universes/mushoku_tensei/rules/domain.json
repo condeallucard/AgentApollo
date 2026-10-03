@@ -1,0 +1,35 @@
+{
+  "source": "SM §24-A, §30, §30-A, §30-B, §30-C",
+  "population_floor": {
+    "source": "SM §24-A — fonte única (auditoria D1); piso obrigatório, na dúvida para cima",
+    "aldeia": [50, 500],
+    "vila_grande": [500, 3000],
+    "cidade_pequena": [5000, 20000],
+    "cidade_media": [20000, 80000],
+    "cidade_grande": [80000, 300000],
+    "capital_continental": [300000, null],
+    "ars": "topo absoluto — casa de milhão",
+    "reino_pequeno": [100000, 500000],
+    "reino_medio": [500000, 2000000],
+    "grande_reino": [2000000, 8000000],
+    "asura": [10000000, null]
+  },
+  "crowd_rule": "Evento público extraordinário em cidade grande atrai centenas a milhares; fama dentro da mesma cidade espalha em horas",
+  "domain_sheet_fields": ["nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao", "fontes", "militar", "conselho", "faccoes_internas", "vizinhos", "problemas_abertos"],
+  "season_cycle": {
+    "source": "SM §30",
+    "steps": ["renda − despesa = saldo", "≥ 1 evento de domínio por estação", "projetos avançam", "o conselho age com personalidade"],
+    "approved_budget_executes": "pasta com verba aprovada executa sozinha entre sessões (SM §30)"
+  },
+  "gdp": {
+    "source": "SM §30-B",
+    "per_capita_gold_per_year": {"pobre": [0.3, 0.8], "mediano": [0.8, 2], "prospero": [2, 5], "potencia": [5, 15]},
+    "tax_share": [0.10, 0.25],
+    "example": {"population": 30000, "per_capita": 3, "annual_production_gold": 90000}
+  },
+  "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio"},
+  "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
+  "political_discipline": {"source": "SM §30", "rule": "nenhuma retaliação de reino/facção que não conste no mapa político com relação e agenda"},
+  "throne_axes": ["economia", "militar", "legitimidade", "sentimento popular"],
+  "population_attraction": {"timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise"}
+}

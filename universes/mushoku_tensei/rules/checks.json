@@ -1,0 +1,58 @@
+{
+  "source": "SM §34, §35",
+  "check": {
+    "formula": "d20 + mod(atributo) + bônus de rank (se uma disciplina/arte se aplica) + outros",
+    "attribute_aliases": {"PER": "CON", "VONT": "CAR"},
+    "advantage": "rolar 2d20 e usar o maior; desvantagem usa o menor; não acumulam",
+    "advantage_sources": [
+      "domínio do antecedente do Reencarnado (origins.json)",
+      "guia regional de monstros estudado — primeiro encontro com cada espécie (SM §45)",
+      "1 rank acima do oponente (ranks.json#scale_resolution)"
+    ]
+  },
+  "degrees": {
+    "source": "rpg_adaptation",
+    "note": "Graus de sucesso inspirados no PF2e; o SM só usa sucesso/falha e 'margem 5+' no clash",
+    "critical_margin": 10,
+    "natural_20": 1,
+    "natural_1": -1,
+    "names": ["critical_failure", "failure", "success", "critical_success"],
+    "auto_success": "resolução por escala (2+ ranks acima): sem rolagem"
+  },
+  "threat_dc": {
+    "source": "SM §35 — CD fixa pelo rank de guilda da ameaça",
+    "F": {"standard": 8, "boss": null, "hp": [3, 8]},
+    "E": {"standard": 10, "boss": 12, "hp": [8, 20]},
+    "D": {"standard": 12, "boss": 15, "hp": [20, 45]},
+    "C": {"standard": 15, "boss": 18, "hp": [45, 90]},
+    "B": {"standard": 18, "boss": 21, "hp": [90, 160]},
+    "A": {"standard": 21, "boss": 25, "hp": [160, 300]},
+    "S": {"standard": 25, "boss": 30, "hp": [300, 600]}
+  },
+  "labyrinth_guardian_bonus": 2,
+  "people_rule": "Pessoas usam o rank da própria arte (bônus de ranks.json); um Espada-Rei é CD/ataque de Rei em qualquer lugar",
+  "social_dc": {
+    "source": "SM §35 — pela NATUREZA do NPC, nunca pela importância da cena",
+    "comum": {"range": [8, 10], "example": "camponês, vendedor, guarda"},
+    "profissional": {"range": [12, 14], "example": "mercador de carreira, oficial, burocrata sênior"},
+    "elite_mortal": {"range": [14, 16], "example": "conselheiro veterano, mestre de guilda, patriarca (TETO mortal)"},
+    "santo_mente_treinada": {"range": [16, 18], "example": "praticante Santo+, inquisidor, mestre-espião"},
+    "rei_entidade_menor": {"range": [18, 20], "example": "Rei de arte, entidade menor"},
+    "divino": {"range": [20, 30], "example": "entidade divina/cósmica (o SM diz 20+; 30 é o teto prático adotado)"}
+  },
+  "invariants": [
+    "A CD nunca depende do poder, da riqueza ou do sucesso anterior do PC (Justiça Absoluta, SM §35)",
+    "'A cena é importante' NUNCA sobe CD (SM §35)",
+    "Atributos sociais muito acima do alvo: vitória fácil, celebrada (SM §35)"
+  ],
+  "death_saves": {
+    "source": "SM §34 + rpg_adaptation (CD)",
+    "trigger": "PV 0 = caído, morrendo",
+    "attribute": "VIT",
+    "dc": 10,
+    "failures_to_die": 3,
+    "successes_to_stabilize": 3,
+    "natural_20": "recupera 1 PV",
+    "damage_while_dying": "conta 1 falha"
+  }
+}

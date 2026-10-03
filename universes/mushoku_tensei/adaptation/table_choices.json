@@ -1,0 +1,27 @@
+{
+  "category": "table_choices",
+  "description": "Escolhas de mesa para a era K440–470 (L-NPC). O POSTO é fato de mundo; o OCUPANTE nessa era é escolha da campanha. A campanha mantém, renomeia ou substitui e registra a escolha no seu estado (world/political_map.json e entities/).",
+  "level": "rpg_interpretation",
+  "seats": [
+    {"post": "Deus Técnica", "kind": "figura fixa", "default_occupant": "char_laplace_tecnica", "presence": "sombra distante até o fim da campanha"},
+    {"post": "Deus Dragão", "kind": "figura fixa", "default_occupant": "char_deus_dragao", "presence": "raríssimo; gatilhos: rank Rei+, peso político continental, território dele", "divergences": ["div_deus_dragao_herdeiro"]},
+    {"post": "Deus Luta", "kind": "figura fixa", "default_occupant": "char_badigadi", "presence": "convida para lutar, rindo"},
+    {"post": "Deus Demônio (assento selado)", "kind": "posição histórica", "default_occupant": "char_laplace_demonio", "presence": "um nome na pedra que não anda há 400 anos; se o selo enfraquecer, o monumento avisa o mundo"},
+    {"post": "Deus Morte", "kind": "posto disputável", "suggested_occupant": "char_randolph_marianne", "note": "ocupante sugerido do cânone da era da obra; datas em K440–470 não verificadas (auditoria C11)"},
+    {"post": "Deus Espada", "kind": "posto disputável", "suggested_occupant": "char_gal_farion", "note": "idem"},
+    {"post": "Deus Norte", "kind": "posto disputável", "suggested_occupant": "char_kalman_iii", "note": "idem"},
+    {"post": "Deusa-Água (sem assento)", "kind": "posto", "suggested_occupant": "char_reida_reia", "note": "idem"}
+  ],
+  "vacant_posts": [
+    {"post": "Papa (casa Grimoire)", "org": "org_igreja_milis", "occupant": null},
+    {"post": "Cardeal / candidato da Expulsão", "org": "org_igreja_milis", "occupant": null},
+    {"post": "Chefes Doldia, Dedoldia e Adoldia", "org": "org_cla_doldia", "occupant": null},
+    {"post": "Grão-Mestre da Guilda dos Magos, Reitor da Universidade, Mestre da Oficina de Neris", "org": "org_triunvirato", "occupant": null},
+    {"post": "Quarto vassalo do Reino do Rei Dragão", "org": null, "occupant": null, "note": "não nomeado nas fontes — vaga livre de mesa"}
+  ],
+  "usage_rules": [
+    "Rumor antes de rosto: todo nome do topo chega primeiro como história de taberna (L-NPC §3)",
+    "Um por arco: no máximo uma figura do topo em cena por arco",
+    "Registrar no estado da campanha ocupante escolhido, contato feito e impressão deixada"
+  ]
+}

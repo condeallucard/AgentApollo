@@ -1,0 +1,35 @@
+{
+  "source": "SM §21, §22, §23",
+  "ranks": ["F", "E", "D", "C", "B", "A", "S"],
+  "meaning": "Ranks medem confiabilidade burocrática (histórico), NÃO poder — um espadachim Santo recém-registrado é F",
+  "accept_above": 1,
+  "accept_rule": "Pode aceitar quest até 1 rank acima do seu (a recepcionista pode recusar solo suicida); abaixo, sempre",
+  "promotion": {
+    "F": {"to": "E", "quests_of_rank": 10},
+    "E": {"to": "D", "quests_of_rank": 25, "or_consecutive": 5},
+    "D": {"to": "C", "quests_of_rank": 40},
+    "C": {"to": "B", "rule": "dezenas de quests C + avaliação (evento)"},
+    "B": {"to": "A", "rule": "histórico + recomendação (evento)"},
+    "A": {"to": "S", "rule": "feito excepcional + sede mundial (evento)"},
+    "demotion": "existe (falhas repetidas)"
+  },
+  "quest_types": {
+    "F": "urbano: entregas, limpeza, achar gato (centavos)",
+    "E": "urbano: entregas, limpeza, achar gato (centavos)",
+    "D": "coleta fora dos muros, escolta curta, monstros menores",
+    "C": "coleta fora dos muros, escolta curta, monstros menores",
+    "B": "ameaças reais, escolta longa, exploração",
+    "A": "feras nomeadas, camadas fundas de labirinto",
+    "S": "ameaça regional; um cartão por ano, às vezes"
+  },
+  "conduct": "Quests F/E rodam em montagem; cena só para quest com história (SM §22)",
+  "party": {"named": true, "formations": ["vanguarda", "ataque", "meio", "retaguarda", "suporte", "batedor"], "loot_contract": "combinado ANTES (igual, por papel, por contribuição)"},
+  "services": ["quadro de pedidos", "pagamento", "compra de materiais", "mensageria intercidades (cara, meses)", "apostas em brigas"],
+  "labyrinths": {
+    "source": "SM §23",
+    "layers": "cada camada mais funda = pior ameaça, melhor tesouro",
+    "guardian": "no fundo, protegendo a relíquia (rank S típico em Begaritt)",
+    "lethality": "labirintos matam parties A inteiras; expedição séria = semanas de preparação",
+    "maps": "vendidos e falsificados"
+  }
+}

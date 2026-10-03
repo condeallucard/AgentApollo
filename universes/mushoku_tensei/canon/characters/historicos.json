@@ -1,0 +1,18 @@
+{
+  "category": "characters",
+  "description": "Figuras históricas e cósmicas citadas na cronologia. Vivas ou mortas conforme o cânone; o estado numa campanha mora na campanha.",
+  "defaults": {"confidence": "secondary"},
+  "entries": [
+    {"id": "char_deus_dragao_original", "type": "character", "name": "O primeiro Deus Dragão", "summary": "Deus do Mundo Dragão; declarou guerra a quatro mundos convencido de que tinham assassinado sua esposa, Lunaria; traído no fim por seus cinco Generais Dragões.", "facts": [{"claim": "Na obra, foi morto, já enfraquecido, por uma entidade que se apresentava como o Deus Humano (o Hitogami)", "source": "L-CRON Era 2"}], "source": ["L-CRON Era 2"], "relations": [{"to": "char_lunaria", "kind": "marido"}, {"to": "char_deus_dragao", "kind": "pai"}], "adaptation": ["div_hitogami_removido", "div_deus_dragao_herdeiro"]},
+    {"id": "char_lunaria", "type": "character", "name": "Lunaria", "summary": "Esposa do primeiro Deus Dragão; seu assassinato desencadeou a Guerra dos Deuses.", "source": ["L-CRON Era 2"]},
+    {"id": "char_hitogami", "type": "character", "name": "Hitogami (Deus-Homem)", "summary": "Na obra, entidade que usa a aparência do Deus Humano, matou o Deus Dragão original e age por conselhos em sonhos; antagonista cósmico do Deus Dragão.", "facts": [{"claim": "Aconselhou Badigadi em sonhos na Segunda Guerra (cânon original)", "source": "L-CRON Era 5"}], "source": ["L-CRON Era 2, 5", "SM §4-A"], "adaptation": ["div_hitogami_removido"]},
+    {"id": "char_ars", "type": "character", "name": "Ars", "summary": "Herói que, com seis companheiros, derrotou os cinco Lordes Demônios e a Imperatriz Kishirika na Primeira Grande Guerra Humano-Demônio; fundou o Reino de Asura, cuja capital leva seu nome.", "source": ["L-CRON Era 4", "L-GEO §1.2"]},
+    {"id": "char_santa_milis", "type": "character", "name": "Santa Milis", "summary": "Fundadora da religião Milis durante a Primeira Grande Guerra Humano-Demônio; a lenda diz que abriu a Estrada da Espada Sagrada com um único golpe.", "source": ["L-CULT §1.1", "L-CULT §1.3"]},
+    {"id": "char_giger", "type": "character", "name": "Deus Besta Giger", "summary": "Liderou a defesa da Grande Floresta há ~5.500 anos; herói fundador da raça bestial; o clã Doldia descende dele.", "source": ["L-CULT §4"]},
+    {"id": "char_aldebaran", "type": "character", "name": "Cavaleiro Dourado Aldebaran", "summary": "Portador da Armadura do Deus da Luta na Segunda Guerra; a lenda atribui a ele o golpe que partiu o Grande Continente, mas ele já havia morrido e abandonado a armadura antes disso. História e lenda o confundem com Badigadi.", "source": ["L-CRON Era 5"], "relations": [{"to": "item_armadura_deus_luta", "kind": "portador original"}]},
+    {"id": "char_kalman_i", "type": "character", "name": "Kalman I", "aliases": ["primeiro Deus Norte"], "summary": "Um dos três sobreviventes da batalha final contra Laplace; fundador da linhagem Kalman do Deus Norte.", "source": ["L-CRON Era 9", "L-NPC §1.6"]},
+    {"id": "char_urupen", "type": "character", "name": "Deus Dragão Urupen", "summary": "Um dos três sobreviventes da batalha final contra Laplace.", "source": ["L-CRON Era 9"]},
+    {"id": "char_kalman_ii", "type": "character", "name": "Kalman II", "summary": "A lenda local de Rapan diz que foi o Deus Norte Kalman II quem derrubou o Grande Behemoth onde a cidade nasceu.", "source": ["L-GEO §4"], "confidence": "uncertain", "confidence_note": "lenda local citada pela fonte"},
+    {"id": "char_largon_hargon", "type": "character", "name": "Largon-Hargon, o Subterrâneo", "summary": "Rei Demônio da Primeira Guerra que construiu a fortaleza subterrânea hoje chamada Ruínas de Galgua.", "source": ["L-GEO §1.3"]}
+  ]
+}

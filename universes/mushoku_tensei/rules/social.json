@@ -1,0 +1,51 @@
+{
+  "source": "SM §28, §29, §32",
+  "bond_levels": {
+    "source": "SM §32 (ficha de vínculo; auditoria D2 unificou as duas escalas)",
+    "0": "conhecido",
+    "1": "afinidade",
+    "2": "confiança",
+    "3": "íntimo",
+    "4": "declarado",
+    "5": "casa/família",
+    "none": "estranho = sem relação registrada"
+  },
+  "bond_rules": [
+    "Sobe por CENA (tempo real junto, promessa cumprida, vulnerabilidade, estar lá no pior dia) — nunca por presentes acumulados",
+    "Time skip mantém, não constrói: o nível NÃO sobe em skip",
+    "Regressão é possível e narrada com aviso (negligência, ferida tocada, promessa quebrada)",
+    "Nível 3+ = a intimidade existe nas cenas"
+  ],
+  "attitudes": ["hostile", "cold", "neutral", "friendly", "devoted"],
+  "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33)",
+  "fame": {
+    "source": "SM §28",
+    "no_mass_media": true,
+    "metrics": {"renome": [0, 100], "reputacao": [-100, 100]},
+    "scope": "por região — fama é local",
+    "epithets": "o mundo apelida; o PC não escolhe o próprio epíteto",
+    "global_exception": "entrar nas Sete Potências (monumentos se atualizam no mundo inteiro)"
+  },
+  "rumor_propagation": {
+    "source": "SM §28, §24-A (palavras); dias = rpg_interpretation",
+    "same_settlement_days": 1,
+    "neighbor_settlement_days": 7,
+    "same_region_days": 30,
+    "other_region_days": 90,
+    "other_continent_days": 365,
+    "distortion": "sempre distorcido ('ouvi que você matou VINTE' — foram três)"
+  },
+  "nobility": {
+    "source": "SM §29 (padrão Asura)",
+    "ladder": ["plebeu", "cidadão próspero", "cavaleiro", "baronete/barão", "visconde", "conde", "marquês", "duque", "rei"],
+    "ways_up": ["feito militar a serviço da coroa", "casamento", "serviço de corte", "compra disfarçada", "conquista/fundação na periferia"],
+    "new_house_rule": "Toda casa/facção criada nasce com soberania respondida: vassala (de quem?), mercante sem título, ou soberana (por que ninguém anexou?)",
+    "rule_scope": "toda regra de mesa carrega escopo: mundo, reino ou domínio do PC"
+  },
+  "seven_powers": {
+    "source": "SM §4",
+    "rule": "POSTO ≠ NÍVEL: o monumento registra títulos reivindicados e desafios formais vencidos, nunca poder bruto",
+    "disputable": ["deus_morte", "deus_espada", "deus_norte"],
+    "npc_reasoning": "NPCs raciocinam pela pedra, não pela verdade"
+  }
+}

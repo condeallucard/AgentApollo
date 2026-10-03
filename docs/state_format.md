@@ -1,0 +1,358 @@
+# Formato dos arquivos de estado (JSON)
+
+> Contrato entre o agente, o engine (`engine/`) e o validador.
+> `schema_version: 1`. Prosa (resumos, crônica, episódica) é Markdown;
+> **todo número e todo estado é JSON**.
+
+## Convenções
+
+- JSON UTF-8, indentação de 2 espaços, chaves em `snake_case`, texto em
+  português. Arquivos terminam com newline.
+- **IDs**: `pc_*`, `npc_*`, `fac_*`, `loc_*`, `quest_*`, `thread_*`,
+  `item_*` (livres, snake_case); séries do engine: `T000001` (turno),
+  `S0001` (sessão), `E000001` (evento), `K0001` (conhecimento), `F0001`
+  (fato), `R0001` (rumor), `M0001` (memória persistente), `SCH0001`
+  (agendado). No cânone: `char_*`, `race_*`, `loc_*`, `org_*`, `era_*`,
+  `evt_*`, `creature_*`, `item_*`, `MT-CAN-NN`.
+- **Ranks**: `iniciante`, `intermediario`, `avancado`, `santo`, `rei`,
+  `imperial`, `deus`. Rank de guilda: `F`…`S`.
+- **Dinheiro**: inteiro em **cobres** (1 prata = 100; 1 ouro Asura = 2.000).
+- **Tempo**: `day` = dia absoluto (`year*360 + season_index*90 + day-1`);
+  `minute` = 0–1439.
+- **Caminhos** em operações: relativos à raiz da campanha.
+- Arquivos **gerenciados pelo engine** (o agente não os altera por
+  operação): `campaign.json`, `world/clock.json`, `events/`, `turns/`
+  aplicados, `memory/episodic/`, `memory/chronicle.md`,
+  `memory/persistent.json`, `knowledge/`, `world/facts.json`,
+  `world/rumors.json`, `scene.json`. Eles mudam pelos campos dedicados do
+  turno (`events`, `knowledge_changes`, `facts`, `rumors`, `memory`,
+  `time`, `scene`).
+
+---
+
+## `campaign.json`
+
+```json
+{
+  "schema_version": 1,
+  "id": "demo_roa",
+  "title": "Cinzas de Fittoa",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "active_divergences": ["div_hitogami_removido", "div_fittoa_intacta"],
+  "status": "active",
+  "revision": 3,
+  "player_character": "pc_rudi",
+  "config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {"themes": {"slavery": "present", "violence": "present", "tragedy": "present"}},
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "session": {"current": "S0001", "open": true},
+  "current": {"turn": "T000003"},
+  "counters": {"turn": 4, "event": 5, "knowledge": 12, "fact": 4, "rumor": 2, "memory": 3, "schedule": 2},
+  "last_checkpoint": {"revision": 3, "note": "fim da cena na guilda"}
+}
+```
+
+`revision` sobe 1 a cada turno aplicado. `counters` guardam o próximo
+número livre de cada série.
+
+## `scene.json` — memória imediata
+
+```json
+{
+  "location": "loc_roa_guilda",
+  "time_label": "fim de tarde",
+  "present": ["pc_rudi", "npc_hanna"],
+  "situation": "Hanna estende o cartão da quest dos lobos; Lilia espera a resposta.",
+  "recent": ["Rudi pergunta pelos lobos", "Hanna explica o moinho"],
+  "last_image": "o cartão de madeira entre os dedos de Hanna",
+  "pending_menu": {
+    "options": ["Aceitar a quest", "Pedir detalhes do moleiro", "Convidar Lilia", "Ir ao ferreiro", "Recusar"],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000003"
+  },
+  "pending_question": null,
+  "updated_turn": "T000003"
+}
+```
+
+`pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
+serve igual (mesmos números, mesmas opções).
+
+---
+
+## `world/`
+
+```json
+// world/clock.json
+{"calendar": "k_armored_dragon", "year": 450, "season": "primavera", "day": 12, "minute": 540, "absolute_day": 162011}
+
+// world/state.json
+{"conditions": [{"id": "cond_chuvas", "kind": "clima", "scope": "loc_grande_floresta", "description": "Estação de chuvas", "since_day": 161990, "until_day": 162080, "price_modifiers": {}}]}
+
+// world/political_map.json  (SM §30)
+{"powers": [{"id": "fac_casa_boreas", "name": "Casa Boreas Greyrat", "scale": "regiao", "capital": "loc_roa", "population": 1500000, "prosperity": "prospero", "relation_to_pc": "neutral", "agenda": "…"}]}
+
+// world/facts.json
+{"facts": [{"id": "F0001", "statement": "Gorm compra metal roubado", "about": ["npc_gorm"], "tags": ["crime"], "domain": "world", "secret": true, "established": {"turn": "T000002", "day": 162011, "by": "oracle"}}]}
+
+// world/rumors.json
+{"rumors": [{"id": "R0001", "about_event": "E000003", "statement": "um mago matou VINTE bandidos", "accurate": false, "origin": "loc_roa", "started_day": 162011, "reach": [{"to": "loc_roa", "day": 162012}, {"to": "loc_fittoa", "day": 162041}], "delivered": ["loc_roa"]}]}
+
+// world/prices.json
+{"practiced": [{"item": "espada_boa", "region": "loc_roa", "price_copper": 1200, "turn": "T000002", "basis": "rules/economy.json#items.espada_boa"}]}
+
+// world/locations/<id>.json — local criado ou alterado pela campanha
+{"id": "loc_roa_guilda", "canon_ref": null, "name": "Filial da Guilda de Roa", "kind": "edificio", "parent": "loc_roa", "fauna_band": null, "state": "movimentada", "changes": [{"turn": "T000002", "description": "janela quebrada"}]}
+
+// world/encounter.json — só durante combate
+{"id": "enc_0001", "active": true, "round": 2, "order": ["pc_rudi", "npc_bandido_1"], "participants": [{"id": "pc_rudi", "side": "pc", "initiative": 17}], "log": []}
+```
+
+Locais canônicos não precisam de arquivo na campanha; `parent` liga a
+árvore (campanha → cânone). `fauna_band` nulo herda do pai
+(`rules/fauna.json#bands`).
+
+---
+
+## `entities/characters/<id>.json` (WORLD STATE)
+
+```json
+{
+  "id": "pc_rudi",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Rudi",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {"year": 433, "season": "inverno", "day": 3},
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Magro, cabelo castanho curto, olhos cinza, mãos manchadas de tinta",
+    "personality": "Metódico, curioso",
+    "voice": "Frases curtas; pergunta antes de afirmar",
+    "background": "Filho de escriba de Roa",
+    "earth_background": null,
+    "wants": "Chegar a Santo d'Água",
+    "wound": "A mãe vendida por dívida"
+  },
+  "stats": {
+    "attributes": {"FOR": 10, "AGI": 13, "VIT": 12, "INT": 15, "CON": 15, "CAR": 8},
+    "hp": {"current": 13, "max": 13},
+    "mana": {"current": 200, "max": 200, "category": "grande"},
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {"agua": "avancado", "terra": "intermediario"},
+    "silent_casting": [],
+    "sword": {"school": null, "rank": null},
+    "touki": null,
+    "techniques": [],
+    "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],
+    "languages": ["lingua_humana"]
+  },
+  "training": {"terra": {"hours": 40, "target_rank": "avancado", "tutor": null}},
+  "inventory": {
+    "carried": [{"id": "item_cajado", "name": "Cajado de carvalho", "qty": 1, "weight_kg": 2.0, "value_copper": 300, "tags": ["foco"]}],
+    "equipped": {"main_hand": "item_cajado"}
+  },
+  "money": {"copper": 1850},
+  "location": "loc_roa_guilda",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {"rank": "F", "completed": {"F": 3}, "consecutive": 3},
+  "faction_ids": []
+}
+```
+
+- Números de `stats` são do sistema do RPG, nunca afirmação canônica.
+- `stats.mana.max` só sobe com idade abaixo da maturação
+  (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
+  traço que o permita (`trait:<id>`).
+- `faction_ids` liga o personagem ao conhecimento interno de facções.
+
+## `entities/factions/<id>.json`
+
+```json
+{
+  "id": "fac_corvo_cinzento",
+  "canon_ref": null,
+  "name": "Bando do Corvo Cinzento",
+  "kind": "criminosa",
+  "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+  "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
+  "resources": ["~20 homens", "esconderijo nos Bigodes do Dragão"],
+  "members": ["npc_corvo"],
+  "clocks": [{"id": "clk_pedagio", "name": "Domínio da estrada", "segments": 6, "filled": 2, "cadence_days": 10, "next_tick_day": 162020, "on_complete": "Bando fecha a estrada"}]
+}
+```
+
+## `relationships/<id>.json`
+
+```json
+{"from": "npc_lilia", "edges": [{"to": "pc_rudi", "bond": 2, "attitude": "friendly", "romance": false, "wants": "…", "wound": "…", "last_scene": "T000003", "history": [{"turn": "T000003", "change": 1, "why": "ele a defendeu"}]}]}
+```
+
+`bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
+(nunca com `intent.type` começando por `time.`). `romance: true` exige os
+dois lados adultos (política de conteúdo).
+
+## `knowledge/<holder>.json`
+
+```json
+{
+  "holder": "npc_lilia",
+  "kind": "entity",
+  "items": [
+    {"id": "K0003", "belief": "Rudi conjura Água em rank Avançado", "fact": null, "about": ["pc_rudi"], "accurate": true,
+     "source": "witnessed", "via": null, "learned": {"day": 162011, "turn": "T000002"}, "confidence": "high", "secret": false, "domain": "world"}
+  ]
+}
+```
+
+`holder` = id de entidade, `_region_<loc>` ou `_faction_<fac>`. O que um
+NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
+facções de `faction_ids`.
+
+## `agent_state/<npc>.json` e `agent_state/world.json`
+
+```json
+{"npc": "npc_lilia", "goals": [{"id": "G1", "text": "Rank D antes do inverno", "priority": 4, "status": "active"}],
+ "plan": {"goal": "G1", "steps": [{"text": "3 quests E nesta semana", "status": "pending"}], "current_step": 0},
+ "intentions": ["Convidar Rudi para uma party"], "mood": "animada", "next_initiative": {"day": 162012},
+ "last_decision": {"turn": "T000003", "decision": "Aceita dividir a quest", "uses_knowledge": ["K0003"]},
+ "reflections": [{"day": 162011, "text": "Rudi é mais forte do que aparenta", "from_knowledge": ["K0003"]}]}
+```
+
+```json
+{"last_tick": {"day": 162011, "minute": 540, "turn": "T000003"}, "turns_since_npc_initiative": 1,
+ "scheduled": [{"id": "SCH0001", "day": 162030, "description": "Caravana de Ars chega a Roa", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
+```
+
+## `quests/<id>.json` e `threads.json`
+
+```json
+{"id": "quest_lobos_moinho", "title": "Lobos no moinho velho", "type": "guild", "rank": "D", "giver": "npc_hanna",
+ "status": "open", "accepted_by": null, "objectives": [{"id": "o1", "text": "Expulsar a matilha", "done": false}],
+ "progress": {"segments": 4, "filled": 0}, "deadline_day": 162025, "reward": {"copper": 3000, "other": []},
+ "on_fail": "O moleiro abandona o moinho", "on_ignore": "Outra party aceita em 5 dias"}
+```
+
+```json
+{"threads": [{"id": "thread_corvo", "title": "O bando da estrada", "nature": "aventura", "status": "active",
+  "hook": "Caravanas chegam com menos carga", "clock": {"segments": 6, "filled": 2, "cadence_days": 10, "next_tick_day": 162020},
+  "on_complete": "A estrada fecha", "related": ["fac_corvo_cinzento"]}]}
+```
+
+`nature`: `politico | pessoal | economico | aventura | cosmico`.
+
+---
+
+## `events/S<nnnn>.json` — LEDGER (append-only)
+
+```json
+{"session": "S0001", "events": [
+  {"id": "E000003", "turn": "T000002", "day": 162011, "minute": 600, "type": "combat",
+   "summary": "Rudi derruba um bandido com Bala de Pedra", "actors": ["pc_rudi", "npc_bandido_1"],
+   "location": "loc_estrada_roa", "witnesses": ["npc_lilia", "npc_bandido_2"], "importance": 6,
+   "offscreen": false, "faction": null, "hostile_to": null, "cause": null, "creature_rank": null}
+]}
+```
+
+`type`: `social | combat | encounter | travel | trade | discovery | death |
+faction | world | npc_offscreen | training | rest | quest | clock`.
+Encontro com monstro acima da faixa da região exige `cause`.
+
+## `turns/T<nnnnnn>.json` — registro do turno
+
+```json
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 3,
+  "status": "proposed",
+  "applied": null,
+  "clock_before": {"absolute_day": 162011, "minute": 600},
+  "player_input": "Eu ataco o bandido mais próximo com Bala de Pedra",
+  "intent": {"type": "combat.spell", "actor": "pc_rudi", "targets": ["npc_bandido_1"], "summary": "Bala de Pedra, Iniciante"},
+  "relevant": true,
+  "consulted": ["universes/mushoku_tensei/rules/combat.json"],
+  "rolls": [{"id": "r1", "actor": "pc_rudi", "purpose": "ataque mágico", "formula": "1d20+4", "dice": [15], "kept": 15,
+             "source": "engine", "total": 19, "dc": 12, "dc_basis": "CA do bandido", "margin": 7, "degree": "success"}],
+  "oracle": [],
+  "resolution": "Acerta; 1d8 = 6 de dano",
+  "npc_decisions": [{"npc": "npc_bandido_2", "decision": "Foge para a mata", "uses_knowledge": [], "perceived": ["E000005"]}],
+  "state_changes": [
+    {"by": "rules", "op": "inc", "file": "entities/characters/npc_bandido_1.json", "path": "stats.hp.current", "value": -6},
+    {"by": "rules", "op": "inc", "file": "entities/characters/pc_rudi.json", "path": "stats.mana.current", "value": -5}
+  ],
+  "knowledge_changes": [{"holder": "npc_lilia", "item": {"belief": "Rudi conjura sem hesitar", "about": ["pc_rudi"], "source": "witnessed", "confidence": "high"}}],
+  "facts": [],
+  "rumors": [],
+  "events": [{"type": "combat", "summary": "Rudi derruba bandido", "actors": ["pc_rudi", "npc_bandido_1"], "location": "loc_estrada_roa", "witnesses": ["npc_lilia", "npc_bandido_2"], "importance": 4}],
+  "memory": {"episodic": "Rudi derruba bandido; o outro foge.", "persistent": [], "resolve_persistent": [], "chronicle": null},
+  "time": {"advance_minutes": 1},
+  "scene": {"situation": "Um bandido caído, outro correndo para a mata", "present": ["pc_rudi", "npc_lilia"]},
+  "menu": {"options": ["Perseguir", "Revistar o caído", "Ajudar Lilia", "Voltar a Roa", "Interrogar"], "free": "6. Outra ação (descreva)"},
+  "mentions": ["pc_rudi", "npc_bandido_1", "npc_bandido_2", "npc_lilia"],
+  "content_flags": [],
+  "narrative": "A pedra sai da sua palma…"
+}
+```
+
+### Operações (`state_changes`)
+
+| `op` | Campos | Efeito |
+|---|---|---|
+| `set` | `path`, `value` | atribui |
+| `inc` | `path`, `value` (número) | soma (negativo subtrai) |
+| `merge` | `path`, `value` (objeto) | mescla rasa |
+| `append` | `path` (lista), `value` | acrescenta |
+| `remove` | `path` (lista), `match` (objeto) | remove os itens que casam |
+| `create` | `value` (documento) | cria arquivo novo (falha se existir) |
+
+Caminho: `stats.hp.current`, `inventory.carried[id=item_cajado].qty`,
+`edges[to=pc_rudi].bond`, `items[0]`. Campos opcionais: `reason`
+(ex.: `trait:manancial_sem_fundo`). `by`: `gm | rules | world | npc:<id>`
+(nunca `narrator`), com permissão em `agents/permissions.json`.
+
+---
+
+## `memory/`
+
+- `episodic/S<n>.md`: `- T000004 [K450 Primavera 12, 10:01 · loc_estrada_roa] Rudi derruba bandido (E000005)`.
+- `persistent.json`:
+
+```json
+{"items": [{"id": "M0001", "kind": "promise", "text": "Rudi prometeu ajudar Lilia a chegar ao rank D", "importance": 6, "status": "open",
+  "related": ["npc_lilia", "pc_rudi"], "events": ["E000004"], "created_turn": "T000003", "resolved_turn": null}]}
+```
+
+`kind`: `promise | debt | wound | mystery | decision | consequence | secret | goal`.
+
+- `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
+- `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios
+  abertos**, **Onde parou**, **Próximos ganchos**.
+
+## `dice/`
+
+`pool.txt`: `0001 d4=3 d6=5 d8=2 d10=7 d12=11 d20=14 d100=63` — cada linha
+dá um valor de cada dado; `3d6` consome três linhas. `cursor.json`:
+`{"next": 1}`. Fonte registrada como `pool#0001`.

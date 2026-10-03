@@ -1,0 +1,63 @@
+{
+  "category": "divergences",
+  "description": "Divergências declaradas desta linha de campanha (Mundo Pleno v7). Cada uma sobrepõe registros do cânone SEM editá-los.",
+  "entries": [
+    {
+      "id": "div_hitogami_removido",
+      "name": "Hitogami removido do mundo",
+      "overrides": ["char_hitogami", "char_deus_dragao_original", "char_deus_dragao", "era_2_guerra_deuses"],
+      "statement": "O Hitogami nunca existiu nesta campanha. Todo evento canônico que dependeria dele é adaptado ou não acontece. Não há antagonista cósmico de fundo, apóstolos nem 'dois lados do tabuleiro'. O Deus Dragão não carrega a maldição de medo instintivo (consequência do conflito com o Hitogami).",
+      "source": ["SM §4-A", "SM XI-3", "L-CRON"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_deus_dragao_herdeiro",
+      "name": "O Deus Dragão é herdeiro, sem missão",
+      "overrides": ["char_deus_dragao", "char_deus_dragao_original"],
+      "statement": "O Deus Dragão original sucumbiu aos ferimentos da derrota mútua contra os próprios generais. Antes de morrer, enviou o filho ao futuro como HERDEIRO, para a linhagem sobreviver. Esse herdeiro é o atual Deus Dragão: figura solo, neutra, sem missão, contato raríssimo. Os ciclos de vida dele são história pessoal, não plano em andamento. Sem nome pré-definido na campanha: a mesa nomeia se ele entrar em cena.",
+      "notes": "Auditoria C10: os 'mais de cem ciclos' ficam sem justificativa causal nesta linha; cabe à mesa explicar se surgir.",
+      "source": ["L-CRON Era 2", "SM §4-A", "L-NPC §1.2"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_laplace_tecnica_objetivo",
+      "name": "O Deus Técnica busca qualquer deus digno",
+      "overrides": ["char_laplace_tecnica", "era_3_caos"],
+      "statement": "Sem o Hitogami, a obsessão de Laplace é o conhecimento e o topo em si; o Deus Técnica busca QUALQUER oponente de rank divino digno de ser derrotado. Um PC acima da escala é boa notícia para ele (encontro de fim absoluto de campanha).",
+      "source": ["L-CRON Era 3, 5", "L-NPC §1.1"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_badigadi_ambicao",
+      "name": "Badigadi agiu por ambição própria",
+      "overrides": ["char_badigadi", "era_5_segunda_guerra"],
+      "statement": "Na Segunda Guerra, Badigadi agiu por ambição e cálculo próprios, não aconselhado em sonhos — o que o torna mais imprevisível.",
+      "source": ["L-CRON Era 5", "L-NPC §1.3"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_fittoa_intacta",
+      "name": "O Incidente de Teletransporte de Fittoa não aconteceu",
+      "overrides": ["loc_fittoa"],
+      "statement": "O evento que devasta Fittoa na linha do protagonista canônico NÃO aconteceu nesta campanha: Fittoa está de pé. Fica como gancho opcional de mesa (o SM §2 permite um evento dessa escala uma vez por campanha), nunca como fato dado.",
+      "source": ["L-GEO §1.2", "SM §2"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_sem_protagonista_canonico",
+      "name": "Campanha com personagens originais",
+      "overrides": [],
+      "statement": "A cronologia pessoal da família do protagonista canônico não é assumida. Eventos ligados à biografia dele só acontecem se a mesa decidir.",
+      "source": ["L-CRON nota de uso", "L-GEO nota de uso"],
+      "level": "rpg_created"
+    },
+    {
+      "id": "div_deus_exterior",
+      "name": "Deus Exterior como patrono do Reencarnado",
+      "overrides": [],
+      "statement": "No lugar do Hitogami, existe (se o jogador escolher) o Deus Exterior: entidade de fora do cosmos que reencarna o PC e concede bênçãos. Ver rpg_content/deus_exterior.json.",
+      "source": ["SM XI-3"],
+      "level": "rpg_created"
+    }
+  ]
+}

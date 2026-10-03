@@ -1,0 +1,15 @@
+{
+  "level": "rpg_created",
+  "source": ["SM XI-6"],
+  "description": "Raças de isekai clássico integradas como povos do Continente Demônio, da Zona de Conflito ou da Grande Floresta. Mecânica em rules/races.json. São ADIÇÕES minoritárias ao elenco canônico, nunca o substituem.",
+  "entries": [
+    {"id": "race_goblin", "name": "Goblins", "summary": "Povo tribal subestimado — pequenos, férteis, práticos."},
+    {"id": "race_hobgoblin", "name": "Hobgoblins", "summary": "O degrau marcial: altos, disciplinados, organizadores das tribos."},
+    {"id": "race_ogro", "name": "Ogros", "summary": "Grandes, honrados, tradição guerreira e ferreira própria; nação pequena de memória longa (precedente canônico: race_ogro_canonico)."},
+    {"id": "race_kijin", "name": "Kijin (ogro-nobre)", "summary": "Linhagem rara dos ogros: chifre discreto, porte nobre, talento marcial e mágico; cada Kijin carrega o peso da linhagem."},
+    {"id": "race_daemon", "name": "Daemon", "summary": "Entidades de mana densa encarnadas; longevidade extrema; frios por fora, intensos por dentro; a religião Milis os teme."},
+    {"id": "race_meio_daemon", "name": "Meio-Daemon", "summary": "Mestiço de Daemon: fração do dom e o problema social inteiro."}
+  ],
+  "cultural_note": "Vários desses povos têm cultura de contato físico normalizado, jogada como choque cultural com dignidade própria, sempre dentro de policies/content.md",
+  "discrimination": "Milis hostil, Continente Demônio casa, Asura pragmática com quem tem ouro ou poder"
+}

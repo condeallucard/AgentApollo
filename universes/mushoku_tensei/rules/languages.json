@@ -1,0 +1,17 @@
+{
+  "source": "rpg_interpretation — reconstrução da seção 2-A, citada 4 vezes e ausente no SM (auditoria L1)",
+  "common": {
+    "id": "lingua_humana",
+    "name": "Língua Humana",
+    "rule": "Todo PC fala fluente por padrão; vale em todos os continentes, com sotaque por raça/região — nunca barreira"
+  },
+  "racial": [
+    {"id": "lingua_deus_fera", "name": "Língua do Deus-Fera", "where": "Grande Floresta"},
+    {"id": "lingua_deus_demonio", "name": "Língua do Deus-Demônio", "where": "Continente Demônio"},
+    {"id": "lingua_deus_luta", "name": "Língua do Deus-Luta", "where": "Begaritt"},
+    {"id": "lingua_deus_ceu", "name": "Língua do Deus-Céu", "where": "Continente Divino"},
+    {"id": "lingua_deus_mar", "name": "Língua do Deus-Mar", "where": "Raça do Mar"}
+  ],
+  "racial_rule": "Opcionais, por INT/história; usadas em contexto cultural ou íntimo; não travam a comunicação básica (SM §8 passo 10)",
+  "literacy": "A plebe é analfabeta por padrão; quem sabe letras e contas tem profissão (L-CULT §7)"
+}

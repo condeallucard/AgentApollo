@@ -1,0 +1,32 @@
+{
+  "id": "mushoku_tensei",
+  "name": "Mushoku Tensei — Mundo de Seis Faces",
+  "module_version": 1,
+  "system": "Sistema Mestre v7.8, modularizado (ver source/)",
+  "language": "pt-BR",
+  "attributes": ["FOR", "AGI", "VIT", "INT", "CON", "CAR"],
+  "attribute_aliases": {"PER": "CON", "VONT": "CAR"},
+  "ranks": ["iniciante", "intermediario", "avancado", "santo", "rei", "imperial", "deus"],
+  "guild_ranks": ["F", "E", "D", "C", "B", "A", "S"],
+  "max_reincarnated_per_campaign": 1,
+  "rules_dir": "rules",
+  "policies": {
+    "narration": "policies/narration.md",
+    "content": "policies/content.md",
+    "conduct": "policies/gm_conduct.md"
+  },
+  "canon_dir": "canon",
+  "adaptation_dir": "adaptation",
+  "templates_dir": "templates",
+  "presets": {
+    "mundo_pleno_v7": "adaptation/presets/mundo_pleno_v7.json"
+  },
+  "source_documents": [
+    "source/MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md",
+    "source/MUSHOKU_TENSEI_LORE_CRONOLOGIA.md",
+    "source/MUSHOKU_TENSEI_LORE_GEOGRAFIA.md",
+    "source/MUSHOKU_TENSEI_LORE_CULTURA.md",
+    "source/MUSHOKU_TENSEI_LORE_ORGANIZACOES.md",
+    "source/MUSHOKU_TENSEI_LORE_NPCS_MUNDO.md"
+  ]
+}

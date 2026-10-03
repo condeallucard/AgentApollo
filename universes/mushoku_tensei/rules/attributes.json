@@ -1,0 +1,61 @@
+{
+  "source": "SM §6",
+  "attributes": {
+    "FOR": {"name": "Força", "governs": "dano físico, capacidade de carga"},
+    "AGI": {"name": "Agilidade", "governs": "velocidade, esquiva, iniciativa"},
+    "VIT": {"name": "Vitalidade", "governs": "PV, resistência, recuperação, testes de morte"},
+    "INT": {"name": "Inteligência", "governs": "teoria, aprendizado, análise"},
+    "CON": {"name": "Controle", "governs": "manipulação fina de mana, precisão corporal refinada, percepção"},
+    "CAR": {"name": "Carisma", "governs": "presença, negociação, liderança, vontade"}
+  },
+  "modifier": {"base": 10, "divisor": 2, "rounding": "floor", "formula": "floor((valor - 10) / 2)"},
+  "paths": {
+    "mago": "Capacidade de Mana (tanque) + rank de magia + CON (execução); INT acelera o aprendizado",
+    "espadachim": "FOR/AGI + rank de espada + Touki + VIT; CON para precisão e leitura do oponente",
+    "hibrido": "os dois motores, mais rasos (exceto Reencarnado — origins.json)"
+  },
+  "generation": {
+    "point_buy": {
+      "points": 27,
+      "min": 8,
+      "max": 15,
+      "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9},
+      "costs_source": "rpg_adaptation",
+      "costs_note": "O SM fixa 27 pontos (8–15) mas não a tabela de custo; usa-se a convenção d20 usual"
+    },
+    "standard_array": [15, 14, 13, 12, 10, 8],
+    "then": "somar o bônus racial (races.json)"
+  },
+  "derived": {
+    "hp_max": {"formula": "10 + 2*mod(VIT) + 2*marcos_fisicos + bonus_touki_pv", "source": "SM §6"},
+    "ac": {"formula": "10 + mod(AGI) + armadura + bonus_escola", "source": "SM §6"},
+    "initiative": {"formula": "mod(AGI) + bonus_escola", "source": "SM §6"},
+    "mana": "por categoria (magic.json), recurso separado",
+    "carry_capacity_kg": {
+      "per_point_of": "FOR",
+      "kg_per_point": 7,
+      "source": "rpg_adaptation",
+      "note": "SM §6 cita 'capacidade de carga' sem fórmula. Acima da capacidade: desvantagem em AGI e metade do deslocamento; acima do dobro, imóvel"
+    }
+  },
+  "growth": {"rule": "+1 por marco de treino físico focado, sem teto artificial", "source": "SM §6, §36"},
+  "scale_bands": [
+    {"min": 8, "max": 13, "category": "gente comum"},
+    {"min": 14, "max": 17, "category": "profissional treinado"},
+    {"min": 18, "max": 20, "category": "teto mortal (lendário humano)"},
+    {"min": 21, "max": 25, "category": "sobre-humano (herói de era)"},
+    {"min": 26, "max": 30, "category": "monstro vivo (nível das Sete Potências)"},
+    {"min": 31, "max": 40, "category": "divindade encarnada"},
+    {"min": 41, "max": null, "category": "além — narrar como fenômeno"}
+  ],
+  "scale_rules": [
+    "Teste contra tarefa de faixa inferior = narrativo, sem rolagem (SM §6)",
+    "Atributo 25+ narrado com feitos de faixa 18–20 é nerf: refazer (SM §6, §35)"
+  ],
+  "everyday_impact": {
+    "source": "SM §6 — Regra do Impacto Cotidiano (política do narrador)",
+    "16-17": "elite visível — quem observa nota",
+    "18-20": "assombro — a sala reage e comenta",
+    "21+": "a escala de feitos assume; lenda ambulante"
+  }
+}

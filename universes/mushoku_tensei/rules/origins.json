@@ -1,0 +1,124 @@
+{
+  "source": "SM §5, §5-A, §7, §8, XI-1 a XI-5",
+  "origins": {
+    "native": {"name": "Nativo", "rule": "nasceu no Mundo de Seis Faces; progressão normal; pode alcançar quase tudo com mais tempo"},
+    "reincarnated": {
+      "name": "Reencarnado",
+      "max_per_campaign": 1,
+      "starts_at_birth_by_default": true,
+      "package": [
+        {"id": "mente_adulta", "effect": "aprende idiomas/teoria em fração do tempo; treino infantil rende em dobro"},
+        {"id": "fator_laplace", "effect": "mana cresce sem teto prático na infância com treino: mínimo Enorme (500) ao chegar à vida adulta, até Descomunal (1500) ou o limiar de Calamidade"},
+        {"id": "silenciosa_nativa", "effect": "conjuração silenciosa já na infância em todos os ranks que domina"},
+        {"id": "duplo_caminho", "effect": "arte principal Avançado + secundária Intermediário ao chegar à vida adulta"},
+        {"id": "conhecimento_de_outro_mundo", "effect": "vantagem em empreitadas que dependem desse saber; exclusivo e irreplicável por nativos"},
+        {"id": "visao_de_jogo", "effect": "vantagem em testes de INT para análise de sistemas"},
+        {"id": "antecedente", "effect": "vida anterior obrigatória: domínios de vantagem plena, piso mental desde o berço, acelerador físico de artes praticadas", "required": true}
+      ],
+      "costs": ["a bagagem da vida anterior cobra aparições", "zero conhecimento nativo no início", "atenção rara do Deus Dragão se o poder crescer muito"],
+      "earth_knowledge_rule": "Conhecimento de domínio 'earth' é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica (SM §5-A)"
+    },
+    "heritage": {"name": "Herança de outra obra (XI-5)", "rule": "poderes de outra obra reexpressos pela física deste mundo: 7 ranks, mana, sobrecarga, treino; começa lacrado; intransferível"}
+  },
+  "world_knowledge_level": {
+    "source": "SM §5-A (rpg_interpretation do nível tecnológico)",
+    "absent": ["método científico", "física/química modernas", "germes e higiene sistemática", "matemática avançada", "contabilidade de partidas dobradas", "crédito/banco central"],
+    "present": ["teoria de mana madura", "metalurgia e artesanato de mestre", "agricultura tradicional", "medicina herbal e mágica", "arquitetura empírica", "astronomia observacional", "burocracia e direito consuetudinário"]
+  },
+  "mundo_pleno_dials": {
+    "source": "SM XI-1, §8 passo 0, §42",
+    "rule": "O MUNDO nunca é configurável; só o PERSONAGEM do jogador tem diais",
+    "origin": ["native", "reincarnated_with_patron", "reincarnated_no_patron", "heritage"],
+    "starting_power": ["overpower", "forte_escala_rapido", "definido_na_criacao", "canonico"],
+    "travel": ["canonico", "reduzido", "drasticamente_reduzido"],
+    "difficulty": ["narrativa", "alta"],
+    "pace": ["acelerado", "acelerado_total"],
+    "generous_interpretation": "zona cinzenta dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena"
+  },
+  "patron_dials": {
+    "source": "SM XI-3 — o Deus Exterior é conteúdo criado para o RPG (adaptation/rpg_content/deus_exterior.json)",
+    "presence": ["distante", "ativo", "presente"],
+    "counterpart": ["graca_livre", "investidor"],
+    "intervention": "material rara e calibrada pela personalidade; milagre de grande escala cobra do próprio patrono",
+    "binding": "o dial de presença é vinculante: patrono ativo mudo por arcos viola o mundo vivo"
+  },
+  "traits": {
+    "birth_blessings": {
+      "source": "SM §7 (Miko — criança abençoada)",
+      "social_rule": "Mikos plebeus são POSSE do reino onde nasceram; toda bênção tem um porém embutido + o porém social",
+      "examples": [
+        {"id": "forca_abencoada", "name": "Força Abençoada", "catch": "não se desliga"},
+        {"id": "memoria_absoluta", "name": "Memória Absoluta", "catch": "nunca esquece nada"},
+        {"id": "visao_parcial_futuro", "name": "Visão Parcial do Futuro", "catch": "flashes involuntários"},
+        {"id": "voz_da_verdade", "name": "Voz da Verdade", "catch": "sabe demais sobre todos"},
+        {"id": "afinidade_elemental_total", "name": "Afinidade Elemental Total", "effect": "um elemento custa metade da mana", "catch": "os outros custam mais"}
+      ]
+    },
+    "curses": {
+      "source": "SM §7",
+      "compensation": "+2 pontos de atributo OU um dom menor",
+      "removal": "quase impossível: rank Rei+ específico, artefato divino ou entidade — arco inteiro",
+      "examples": [
+        {"id": "repulsa_instintiva", "name": "Repulsa Instintiva"},
+        {"id": "dreno", "name": "Dreno", "effect": "capacidade de mana efetiva −50%"},
+        {"id": "marca_visivel", "name": "Marca Visível"},
+        {"id": "corpo_fraco", "name": "Corpo Fraco", "effect": "VIT travada baixa"},
+        {"id": "azar_dirigido", "name": "Azar Dirigido", "effect": "1x por sessão o GM transforma um sucesso em complicação"}
+      ]
+    },
+    "magic_eyes": {
+      "source": "SM §7",
+      "cost": "dreno passivo de mana enquanto aberto + semanas de adaptação",
+      "examples": [
+        {"id": "olho_previsao", "name": "Olho da Previsão", "effect": "+2 a +5 em CA e reações conforme domínio"},
+        {"id": "olho_identificacao", "name": "Olho da Identificação"},
+        {"id": "olho_visao_mana", "name": "Olho da Visão de Mana"},
+        {"id": "olho_distancia", "name": "Olho da Distância"},
+        {"id": "olho_atracao_magnetica", "name": "Olho da Atração Magnética"},
+        {"id": "olho_petrificacao", "name": "Olho da Petrificação", "note": "lendário — item de boss/campanha"}
+      ]
+    },
+    "origin_blessings": {
+      "source": "SM XI-4 — sem limite de slots; uso obrigatório (bênção registrada que nunca importa é violação do GM)",
+      "minor": [
+        {"id": "linguas_desatadas", "name": "Línguas Desatadas", "effect": "fala/lê todos os idiomas"},
+        {"id": "bolso_do_viajante", "name": "Bolso do Viajante", "effect": "inventário dimensional pessoal"},
+        {"id": "sono_do_justo", "name": "Sono do Justo", "effect": "qualquer descanso conta como pleno"},
+        {"id": "favor_pequenos_espiritos", "name": "Favor dos Pequenos Espíritos"},
+        {"id": "maos_abencoadas", "name": "Mãos Abençoadas", "effect": "ofícios um degrau acima do treino"},
+        {"id": "sorte_discreta", "name": "Sorte Discreta", "effect": "1x/sessão, falha normal vira sucesso raspado"}
+      ],
+      "major": [
+        {"id": "avaliacao", "name": "Avaliação"},
+        {"id": "crescimento_acelerado", "name": "Crescimento Acelerado", "effect": "tempos de rank pela metade"},
+        {"id": "corpo_abencoado", "name": "Corpo Abençoado", "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento"},
+        {"id": "corpo_de_lenda", "name": "Corpo de Lenda", "effect": "FOR/AGI/VIT 20 de nascença + Touki Refinado nato"},
+        {"id": "grimorio_da_alma", "name": "Grimório da Alma"},
+        {"id": "heranca_vida_anterior", "name": "Herança da Vida Anterior"},
+        {"id": "protecao_do_patrono", "name": "Proteção do Patrono", "effect": "1x/arco anula um golpe que mataria; o patrono silencia por meses"},
+        {"id": "voz_dos_contratos", "name": "Voz dos Contratos"}
+      ],
+      "supreme": [
+        {"id": "manancial_sem_fundo", "name": "Manancial sem Fundo", "effect": "mana Calamidade (4000+) desde a infância; para reencarnados é redundante com o Fator Laplace e não ocupa Suprema", "allows_mana_growth_after_maturation": true},
+        {"id": "mestre_de_todas_as_artes", "name": "Mestre de Todas as Artes"},
+        {"id": "poder_conceitual_heranca", "name": "Poder Conceitual da Herança"}
+      ],
+      "rules": ["bênção não substitui treino", "invisíveis a olho comum, mas olhos mágicos/Rei+/entidades percebem algo 'errado'", "intransferíveis"]
+    }
+  },
+  "character_creation_steps": {
+    "source": "SM §8 e XI-2 (Criação Express)",
+    "steps": [
+      "0. Sessão zero: tom/temas, origem, poder inicial, deslocamento, patrono",
+      "1. Origem (Reencarnado: máx. 1 por campanha)",
+      "2. Ponto de partida (nascimento | adolescência | vida adulta)",
+      "3. Raça e região", "4. Contexto social (família, classe)",
+      "5. Atributos (point buy 27 ou array) + bônus racial",
+      "6. Caminho (mago | espadachim | híbrido | não-combatente)",
+      "7. Ranks iniciais conforme ponto de partida",
+      "8. Capacidade de mana", "9. Dons/maldições", "10. Idiomas",
+      "11. Registro na guilda (opcional)", "12. Motivação e arrependimento"
+    ],
+    "express_rule": "o GM propõe o build completo em UMA mensagem, erra para cima, máximo 3–4 perguntas reais"
+  }
+}
