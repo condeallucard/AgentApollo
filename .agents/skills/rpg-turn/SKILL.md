@@ -14,7 +14,11 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 3. **Registro**: `python3 -m engine turn new <c> --input "<texto>" --type <categoria.sub>`.
 4. **Resolver**:
    - teste: `python3 -m engine check <c> --actor <id> --attr <ATR> [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
+   - feitiço: `python3 -m engine cast <c> --caster <id> --discipline <d> --rank <r> [--overcharge N] [--chant nome|curto|pleno|ritual] [--silent] --turn T…`
+     (custo de mana, rank efetivo e dano pela ficha e tabelas; grava o gasto de mana)
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
+   - 2+ ranks acima do alvo: narrativo, sem dado (`check --vs` resolve); PC muito
+     acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
    - lacuna factual: `python3 -m engine oracle <c> --likelihood <…> --question "…" --turn T…`
    - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
    - mundo vivo: se o `recap` acusar o contador, um NPC age (`"initiative": true`)
@@ -25,8 +29,10 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada gravado;
    corrija e aplique de novo, ou `turn discard`. Sem Python: checklist de
    `gm/state_changes.md` e `applied: manual`.
-7. **Narrar** (`agents/narrator.md`): só o aplicado; linhas 🎲 e ⚙️; parar
-   antes da decisão do PC; menu 5 + "6. Outra ação (descreva)".
+7. **Narrar** (`agents/narrator.md`, `policies/narration.md`): só o aplicado;
+   registro certo (vida · tensão · épico com decupagem); linhas 🎲 e ⚙️;
+   atributo 16+ aparece no cotidiano; feito NO rank da ficha; parar antes da
+   decisão do PC; menu 5 + "6. Outra ação (descreva)".
 8. Trate as pendências `▶` do tick, se houver (skill `rpg-world-tick`).
 
 Nunca: dado de cabeça; CD ou preço pelo poder/riqueza do PC; NPC usando o

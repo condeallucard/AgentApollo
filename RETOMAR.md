@@ -6,7 +6,7 @@
 - **Modo:** JOGO
 - **Campanha:** demo_roa
 - **Próximo passo:** Campanha de exemplo pronta: /continuar demo_roa serve o menu em aberto da guilda de Roa. Para campanha nova: /novo.
-- **Escrito em:** 2026-10-03 21:35 UTC
+- **Escrito em:** 2026-10-03 23:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap demo_roa`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

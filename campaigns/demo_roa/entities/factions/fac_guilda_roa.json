@@ -3,7 +3,11 @@
   "canon_ref": "org_guilda_aventureiros",
   "name": "Filial da Guilda de Roa",
   "kind": "guilda",
-  "sovereignty": "filial da Guilda de Aventureiros (neutra), sob a lei de Fittoa",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "org_guilda_aventureiros",
+    "note": "filial da Guilda mundial, neutra"
+  },
   "agenda": "Recuperar os contratos de escolta perdidos para mercenários",
   "resources": [
     "quadro de pedidos",

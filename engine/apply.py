@@ -17,6 +17,7 @@ from . import dice as dice_mod
 from . import rules as R
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
+from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
@@ -82,6 +83,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         rep.error("REF", f"ator inexistente: {intent['actor']}")
 
     _check_rolls(c, turn, rep)
+    check_casts(c, turn, rep)
     _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_file_invariants(c, turn, rep, original_docs)
@@ -599,9 +601,16 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     for m in turn.get("mentions", []) or []:
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
-    if "romance" in (turn.get("content_flags") or []):
+            continue
+        # rotação de elenco (SM §38): quem aparece em cena fica registrado
+        rel = f"agent_state/{m}.json"
+        if c.exists(rel):
+            state = c.load_copy(rel)
+            state["last_appearance_turn"] = turn["turn"]
+            c.stage(rel, state)
+    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
         intent = turn.get("intent") or {}
-        people = [intent.get("actor")] + list(intent.get("targets") or [])
+        people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         for who in filter(None, people):
             ch = c.character(who)
             if ch is None:

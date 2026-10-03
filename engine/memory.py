@@ -43,6 +43,23 @@ def recap(c: Campaign) -> dict:
         last_summary = {"file": str(rel.relative_to(c.root)), "text": rel.read_text(encoding="utf-8")[:1500]}
         break
     ws = c.load("agent_state/world.json", {})
+    # rotação de elenco (SM §38): NPC de vínculo ausente há muitos turnos
+    rot = u.rules("social").get("cast_rotation", {})
+    now = int(meta["counters"].get("turn", 1)) - 1
+    absent = []
+    for rel in c.listdir("relationships"):
+        data = c.load(rel)
+        src = data.get("from")
+        edge = next((e for e in data.get("edges", []) if e.get("to") == pc_id), None)
+        if not edge or src == pc_id or int(edge.get("bond", 0)) < int(rot.get("bond_at_least", 2)):
+            continue
+        last = c.load(f"agent_state/{src}.json", {}).get("last_appearance_turn")
+        gap = now - (int(str(last)[1:]) if last else 0)
+        if gap > int(rot.get("absent_turns_warning", 10)):
+            absent.append({"npc": src, "turns": gap})
+    cfg = meta.get("config") or {}
+    patron = cfg.get("patron") if isinstance(cfg.get("patron"), dict) else None
+    dna = c.load_text("memory/narration_dna.md", "")
     return {
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session},
@@ -59,6 +76,10 @@ def recap(c: Campaign) -> dict:
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
         "pending_turns": pending_turns,
         "last_session_summary": last_summary,
+        "absent_bond_npcs": absent,
+        "patron": patron,
+        "config": cfg,
+        "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
     }
 
 
@@ -101,6 +122,15 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
+    cfg = data.get("config") or {}
+    lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
+    if data.get("patron"):
+        p = data["patron"]
+        lines.append(f"🌌 Patrono: {p.get('name')} ({p.get('domain')}) · presença {p.get('presence')} · contrapartida {p.get('counterpart')} — é NPC do mundo vivo")
+    if data.get("absent_bond_npcs"):
+        lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} ({a['turns']} turnos)" for a in data["absent_bond_npcs"]))
+    if not data.get("narration_dna_filled"):
+        lines.append("🎬 memory/narration_dna.md ainda sem trechos-exemplo: preencha ao fim da sessão (SM §42-A)")
     if data["last_session_summary"]:
         lines.append(f"📖 Último resumo: {data['last_session_summary']['file']}")
     return "\n".join(lines)

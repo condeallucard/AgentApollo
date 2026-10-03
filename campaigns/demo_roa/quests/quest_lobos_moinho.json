@@ -19,10 +19,8 @@
   },
   "deadline_day": 162012,
   "reward": {
-    "copper": 2500,
-    "other": [
-      "500 cobres já adiantados (recibo assinado por Rudi no livro da guilda, T000002)"
-    ]
+    "copper": 40,
+    "other": []
   },
   "on_fail": "O moleiro abandona o moinho; a farinha encarece em Roa",
   "on_ignore": "Outra party aceita em 5 dias"

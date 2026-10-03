@@ -3,7 +3,9 @@
   "roles": {
     "gm": {
       "description": "Orquestrador: único que aplica; pode corrigir qualquer arquivo de estado não gerenciado.",
-      "write": ["*"]
+      "write": [
+        "*"
+      ]
     },
     "rules": {
       "description": "Motor de regras: consequências mecânicas.",
@@ -12,7 +14,8 @@
         "world/encounter.json",
         "world/prices.json",
         "quests/*.json",
-        "relationships/*.json"
+        "relationships/*.json",
+        "world/domains/*.json"
       ]
     },
     "world": {
@@ -26,7 +29,10 @@
         "entities/characters/*.json",
         "agent_state/*.json",
         "threads.json",
-        "quests/*.json"
+        "quests/*.json",
+        "world/fame.json",
+        "world/domains/*.json",
+        "world/table_rules.json"
       ]
     },
     "npc": {

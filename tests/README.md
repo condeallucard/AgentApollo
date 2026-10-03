@@ -25,4 +25,5 @@ checagem tem o caso que reprova e o caso que passa.
 | Mundo que evolui | `test_world_tick.py` | relógios por cadência, agendados, fios que amadurecem sem o PC, rumores que viajam pela distância, pendências listadas (não decididas), tick determinístico |
 | Cânone × campanha | `test_canon.py` | lint, fonte/confiança, índice atualizado, conteúdo do RPG fora do cânone, campanha diverge sem tocar o cânone |
 | Contrato do workspace | `test_project.py` | `AGENTS.md` enxuto, `CLAUDE.md` → `AGENTS.md`, skills no padrão aberto, só stdlib, CLI com envelope JSON, demo válida, outro universo funciona |
+| Fidelidade ao mundo do autor | `test_fidelity.py` | ordem das Potências = SM §4; Deus Dragão sem nome; nenhum Hitogami; camada e fonte em todo fato; obra que contradiz o projeto é recusada; âncoras de preço/recompensa; Criação Express; erros 1–43/M1–M18; patrono; soberania, escopo, fama, população, domínio; engine de magia; política de conteúdo; o jogo não depende de `source/` |
 | Ponta a ponta | `test_scenario.py` | combate pelo protocolo completo, fechar e reabrir, continuar |

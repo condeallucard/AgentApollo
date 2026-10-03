@@ -16,7 +16,7 @@ from .jsonio import load_json
 from .paths import universes_dir
 
 # Camadas de autoridade (a de cima sempre vence):
-#   project            — os arquivos do autor (universes/<u>/source/): o mundo e o RPG
+#   project            — o mundo e o RPG do autor (transpostos para canon/ e rules/)
 #   obra               — a obra original: só SOMA onde o projeto não fala, nunca contradiz
 #   rpg_interpretation — lacuna preenchida pelo sistema / outros RPGs, adaptada ao mundo
 #   rpg_created        — criação nova do sistema: NÃO pertence ao cânone

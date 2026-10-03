@@ -3,7 +3,11 @@
   "canon_ref": null,
   "name": "Bando do Corvo Cinzento",
   "kind": "criminosa",
-  "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "loc_fittoa",
+    "note": "bando fora da lei em território dos Boreas"
+  },
   "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
   "resources": [
     "~20 homens",

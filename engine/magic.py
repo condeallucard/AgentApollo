@@ -1,0 +1,159 @@
+"""Conjuração com procedência (SM §15–§18, §34).
+
+O GM declara a INTENÇÃO (disciplina, rank do feitiço, sobrecarga, canto);
+o engine lê o rank e a mana da ficha e as tabelas de ``rules/`` e devolve o
+custo, o rank efetivo e o dano — o mesmo princípio do ``check``: o número
+vem da ficha e da tabela, nunca do agente. Com ``turn``, grava o registro em
+``turn.casts`` e a operação de mana em ``state_changes``; o ``apply`` confere
+que o custo bate com a recomputação.
+
+Leitura do SM codificada aqui (o que é número fica em rules/):
+- só se conjura feitiço de rank ≤ ao da disciplina na ficha (SM §15);
+- custo = custo do rank × sobrecarga (SM §18);
+- efeito da sobrecarga: ×2 = +75 %, ×3 = +150 %, ×5 = 1 rank acima, ×10+ =
+  evento narrativo (SM §18, §34);
+- Canto de Amplificação só amplifica quem domina a disciplina EM SILÊNCIO
+  (SM §17): nome +10 %, curto +50 %, pleno = sobrecarga ×3 sem pagar a mana
+  extra (multiplica com a sobrecarga paga), ritual = +1 rank efetivo;
+- mana a 0 = desmaio (SM §18).
+"""
+
+from __future__ import annotations
+
+from .campaign import Campaign
+from .errors import EngineError
+
+CHANTS = ("nome", "curto", "pleno", "ritual")
+CHANT_POTENCY = {"nome": 1.10, "curto": 1.50}
+
+
+def silent_ranks(ch: dict) -> dict[str, str | None]:
+    """Disciplinas que o personagem conjura em silêncio. Aceita 'agua' (todos os ranks dominados) ou 'agua:avancado'."""
+    out: dict[str, str | None] = {}
+    for item in (ch.get("abilities") or {}).get("silent_casting", []) or []:
+        disc, _, rank = str(item).partition(":")
+        out[disc] = rank or None
+    return out
+
+
+def overcharge_effect(oc: float) -> tuple[float, int, bool]:
+    """(multiplicador de potência, ranks a mais, evento narrativo?) para a sobrecarga EFETIVA."""
+    if oc >= 10:
+        return 1.0, 0, True
+    if oc >= 5:
+        return 1.0, 1, False
+    if oc >= 3:
+        return 2.5, 0, False
+    if oc >= 2:
+        return 1.75, 0, False
+    return 1.0, 0, False
+
+
+def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
+              chant: str | None = None, silent: bool = False) -> dict:
+    u = c.universe
+    ch = c.character(caster)
+    if ch is None:
+        raise EngineError("REF", f"conjurador inexistente: {caster}")
+    if overcharge not in (1, 2, 3, 5) and overcharge < 10:
+        raise EngineError("BAD_OVERCHARGE", "sobrecarga válida: 1, 2, 3, 5 ou 10+ (SM §18)")
+    if chant is not None and chant not in CHANTS:
+        raise EngineError("BAD_CHANT", f"canto válido: {', '.join(CHANTS)} (SM §17)")
+    u.rank_index(spell_rank)
+    disc_rank = ((ch.get("abilities") or {}).get("disciplines") or {}).get(discipline)
+    if disc_rank is None or u.rank_index(disc_rank) < u.rank_index(spell_rank):
+        raise EngineError("RANK_TOO_LOW", f"{caster} tem {discipline}={disc_rank or '—'}; não conjura feitiço {spell_rank} (SM §15)")
+
+    silents = silent_ranks(ch)
+    can_silent = discipline in silents and (silents[discipline] is None or u.rank_index(silents[discipline]) >= u.rank_index(spell_rank))
+    if silent and not can_silent:
+        raise EngineError("SILENT_NOT_AVAILABLE", f"{caster} não conjura {discipline} {spell_rank} em silêncio (abilities.silent_casting; SM §17)")
+    amplifies = chant is not None and can_silent and not silent
+    if silent and chant:
+        raise EngineError("BAD_CHANT", "silencioso e canto são excludentes: escolha um")
+
+    base = int(u.rules("ranks")["mana_cost"][spell_rank])
+    cost = base * int(overcharge)
+    effective_oc = overcharge * (3 if amplifies and chant == "pleno" else 1)
+    potency, extra_ranks, narrative = overcharge_effect(effective_oc)
+    if amplifies and chant in CHANT_POTENCY:
+        potency *= CHANT_POTENCY[chant]
+    if amplifies and chant == "ritual":
+        extra_ranks += 1
+    order = u.ranks
+    eff_index = min(len(order) - 1, order.index(spell_rank) + extra_ranks)
+    effective_rank = order[eff_index]
+    damage = u.rules("ranks")["spell_damage"].get(effective_rank)
+    if narrative:
+        damage = "narrative"
+
+    mana = (ch.get("stats") or {}).get("mana") or {}
+    current = int(mana.get("current", 0))
+    if cost > current:
+        raise EngineError("MANA_INSUFFICIENT", f"custo {cost} > mana atual {current} (SM §18)")
+    after = current - cost
+    mode = "silenciosa" if silent else (f"canto de amplificação ({chant})" if amplifies
+                                         else "encantamento (anuncia; interrompível: CON CD 10 + dano)")
+    warnings = []
+    if after == 0:
+        warnings.append("mana a 0 = desmaio imediato, horas inconsciente (SM §18)")
+    elif after < 0.25 * int(mana.get("max", current) or 1):
+        warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
+    if chant and not can_silent:
+        warnings.append("quem não domina a disciplina em silêncio encanta por necessidade: o canto não amplifica (SM §17)")
+
+    rec = {"caster": caster, "discipline": discipline, "spell_rank": spell_rank, "caster_rank": disc_rank,
+           "overcharge": overcharge, "chant": chant, "silent": silent, "amplifies": amplifies,
+           "cost": cost, "mana_before": current, "mana_after": after,
+           "effective_rank": effective_rank, "potency_multiplier": round(potency, 3), "damage": damage,
+           "narrative_event": narrative, "mode": mode}
+    prov = [f"{discipline}={disc_rank} (ficha {caster})",
+            f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {cost}",
+            f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)"]
+    if damage and damage != "narrative":
+        prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
+    line = (f"✨ {discipline} {spell_rank}" + (f" ×{overcharge}" if overcharge > 1 else "") + (f" · {mode}") +
+            f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank}" +
+            (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else ""))
+    return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
+
+
+def attach_cast(c: Campaign, turn: str, rec: dict) -> dict:
+    from .apply import turn_rel
+
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    if data.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se anexa conjuração a turno proposto ({turn})")
+    casts = data.setdefault("casts", [])
+    rec = dict(rec)
+    rec["id"] = f"c{len(casts) + 1}"
+    casts.append(rec)
+    data.setdefault("state_changes", []).append({
+        "by": "rules", "op": "inc", "file": c.character_path(rec["caster"]), "path": "stats.mana.current",
+        "value": -int(rec["cost"]), "reason": f"cast:{rec['id']}"})
+    c.write_now(rel, data)
+    return rec
+
+
+def check_casts(c: Campaign, turn: dict, rep) -> None:
+    """Chamado pelo apply: recomputa cada conjuração e exige o gasto de mana correspondente."""
+    for i, rec in enumerate(turn.get("casts", []) or []):
+        where = f"casts[{i}]"
+        try:
+            fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
+                              chant=rec.get("chant"), silent=bool(rec.get("silent")))["cast"]
+        except EngineError as exc:
+            rep.error(exc.code, f"{where}: {exc.message}")
+            continue
+        except (KeyError, TypeError, ValueError) as exc:
+            rep.error("CAST_SCHEMA", f"{where}: registro incompleto ({exc})")
+            continue
+        for key in ("cost", "effective_rank", "damage"):
+            if fresh[key] != rec.get(key):
+                rep.error("CAST_MISMATCH", f"{where}: {key} declarado {rec.get(key)!r} ≠ {fresh[key]!r} pelas regras")
+        spent = [op for op in turn.get("state_changes", []) or []
+                 if op.get("file") == c.character_path(rec["caster"]) and op.get("path") == "stats.mana.current"
+                 and op.get("op") == "inc" and op.get("reason") == f"cast:{rec.get('id')}"]
+        if not spent or int(spent[0].get("value", 0)) != -int(fresh["cost"]):
+            rep.error("CAST_MANA_NOT_SPENT", f"{where}: falta 'inc stats.mana.current {-fresh['cost']}' com reason cast:{rec.get('id')}")

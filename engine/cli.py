@@ -113,6 +113,33 @@ def cmd_check(args) -> int:
     return _out(args, True, res, f"{res['line']}\n{res['provenance']}")
 
 
+def cmd_cast(args) -> int:
+    from . import magic
+
+    c = Campaign.open(args.campaign)
+    res = magic.plan_cast(c, args.caster, args.discipline, args.rank, overcharge=args.overcharge,
+                          chant=args.chant, silent=args.silent)
+    if args.turn:
+        res["cast"] = magic.attach_cast(c, args.turn, res["cast"])
+    warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
+    return _out(args, True, res, f"{res['line']}\n{res['provenance']}", warnings=warns)
+
+
+def cmd_domain(args) -> int:
+    from . import domain
+
+    c = Campaign.open(args.campaign)
+    r = domain.domain_report(c, args.domain)
+    return _out(args, True, r, domain.domain_text(r))
+
+
+def cmd_fame(args) -> int:
+    from . import domain
+
+    c = Campaign.open(args.campaign)
+    return _out(args, True, c.load("world/fame.json", {"regions": {}}), domain.fame_text(c))
+
+
 def cmd_roll(args) -> int:
     c = Campaign.open(args.campaign) if args.campaign else None
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
@@ -256,6 +283,22 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--purpose")
     sp.add_argument("--turn", help="anexar a rolagem a este turno proposto")
     sp.add_argument("--pool", action="store_true", help="usar o pool de dados da campanha")
+
+    sp = add("cast", cmd_cast, "conjurar: custo de mana, sobrecarga, canto, rank efetivo e dano pela ficha e tabelas")
+    sp.add_argument("campaign")
+    sp.add_argument("--caster", required=True)
+    sp.add_argument("--discipline", required=True, help="agua, fogo, terra, vento, cura…")
+    sp.add_argument("--rank", required=True, help="rank do feitiço (≤ rank da disciplina na ficha)")
+    sp.add_argument("--overcharge", type=int, default=1, help="1, 2, 3, 5 ou 10+ (SM §18)")
+    sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
+    sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
+    sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
+
+    sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30)")
+    sp.add_argument("campaign")
+    sp.add_argument("domain")
+    sp = add("fame", cmd_fame, "fama por região (SM §28)")
+    sp.add_argument("campaign")
 
     sp = add("roll", cmd_roll, "rolar dados")
     sp.add_argument("expr")

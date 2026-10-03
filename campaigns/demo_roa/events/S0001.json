@@ -25,7 +25,7 @@
     },
     {
       "type": "quest",
-      "summary": "Rudi aceita a quest dos lobos do moinho velho; Hanna adianta 500 cobres sob recibo",
+      "summary": "Rudi aceita a quest dos lobos do moinho velho; Hanna nega adiantamento",
       "actors": [
         "pc_rudi",
         "npc_hanna"

@@ -12,16 +12,17 @@
   "intentions": [
     "Empurrar a quest dos lobos para alguém competente"
   ],
-  "mood": "cansada, um pouco menos",
+  "mood": "cansada, mas aliviada por tirar o cartão do quadro",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
     "turn": "T000002",
-    "decision": "Adianta 500 cobres contra recibo, descontados da recompensa; avisa que lobo de celeiro não anda sozinho",
+    "decision": "Recusa o adiantamento; registra a quest; avisa que lobo de celeiro não anda sozinho",
     "uses_knowledge": [
       "K0004"
     ]
   },
-  "reflections": []
+  "reflections": [],
+  "last_appearance_turn": "T000002"
 }

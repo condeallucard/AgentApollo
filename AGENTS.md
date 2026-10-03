@@ -94,10 +94,13 @@ python3 -m engine recap    <c>            # bloco de retomada (cena, menu em abe
 python3 -m engine turn new <c>            # cria turns/T*.json já com id/revisão/relógio
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
 python3 -m engine check    <c> --actor <id> --attr CON --rank-of agua --dc threat:C
+python3 -m engine cast     <c> --caster <id> --discipline agua --rank santo [--overcharge 2] [--chant pleno]
 python3 -m engine roll     2d8+3          # dado do sistema
 python3 -m engine oracle   <c> --likelihood provavel --question "…"
 python3 -m engine time advance <c> --days 3   # tick determinístico do mundo
 python3 -m engine knows    <c> <holder>   # o que alguém sabe
+python3 -m engine domain   <c> <domínio>  # saldo da estação, PIB, sentimento (SM §30)
+python3 -m engine fame     <c>            # fama por região (SM §28)
 python3 -m engine validate <c>            # auditoria completa
 ```
 
@@ -175,11 +178,13 @@ Consultas não alteram estado. Sessão só abre ou fecha quando o jogador diz.
 
 ## 13. Limites invioláveis
 
-**Conteúdo** (`universes/mushoku_tensei/policies/content.md`, fixo): sem
-conteúdo sexual explícito (fade-to-black é o teto); romance e sensualidade
-**somente entre adultos**, nunca com menores ou corpo infantil, inclusive
-um reencarnado em corpo de criança; o "não" de NPC é "não"; temas pesados
-com peso e sem gratuidade.
+**Conteúdo** (`universes/mushoku_tensei/policies/content.md`): cena
+íntima entre adultos (18+, corpo adulto) sem corte, descritiva (decisão do
+autor sobre o SM §33); qualquer conteúdo romântico, sensual ou sexual
+**somente entre adultos** — **nunca** com menores, corpo infantil, raça de
+aparência infantil, ou reencarnado em corpo de criança, sob nenhum
+enquadramento (inviolável); o "não" de NPC é "não"; temas pesados com peso
+e sem gratuidade.
 
 **Agentes nunca:**
 1. alteram o estado pela narrativa, nem narram mudança não aplicada;
@@ -213,6 +218,12 @@ Fonte única: `.agents/skills/` (padrão aberto `SKILL.md`); `.claude/skills`
 | `rpg-npc-act` | decisão/reação de um NPC |
 | `rpg-world-tick` | passagem de tempo, mundo vivo, `/skip` |
 | `rpg-end-session` | `/salvar` e `/sair` |
+| `rpg-patron` | o Deus Exterior em cena: presença, bênção pedida, milagre |
+| `rpg-domain` | casa, título, mapa político, governo, ciclo da estação |
+
+Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
+`policies/narration.md`, `policies/content.md`, `policies/erros_canonicos.md`
+(SM §39 e XI-7, com a garantia de cada erro) e `gm/checklist.md` (SM §41).
 
 ## 16. Desenvolvimento
 
@@ -232,5 +243,8 @@ Fonte única: `.agents/skills/` (padrão aberto `SKILL.md`); `.claude/skills`
 - **Testes:** `python3 -m unittest discover -s tests -v` (biblioteca
   padrão). Todo teste cita a regra ou invariante que protege, e toda checagem
   nova nasce com um caso que reprova e um que passa.
-- Os arquivos originais ficam em `universes/mushoku_tensei/source/` e não
-  são editados. Commits de campanha e de desenvolvimento são separados.
+- Os arquivos do autor (`universes/mushoku_tensei/source/`) são
+  **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
+  os carrega. Não se editam; saem do projeto quando o mapa
+  `docs/source_coverage.md` estiver completo e o autor aprovar. Commits de
+  campanha e de desenvolvimento são separados.

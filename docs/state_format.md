@@ -48,6 +48,7 @@
     "starting_power": "definido_na_criacao",
     "travel": "canonico",
     "patron": null,
+    "_comment": "Reencarnado: background = {previous_life, profile: especialista|generalista, domains: [...]} (SM §5-A). Com patrono: patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention} (SM XI-3)",
     "supreme_gifts": [],
     "blessings": [],
     "heritage": "off",
@@ -116,6 +117,17 @@ serve igual (mesmos números, mesmas opções).
 
 // world/locations/<id>.json — local criado ou alterado pela campanha
 {"id": "loc_roa_guilda", "canon_ref": null, "name": "Filial da Guilda de Roa", "kind": "edificio", "parent": "loc_roa", "fauna_band": null, "state": "movimentada", "changes": [{"turn": "T000002", "description": "janela quebrada"}]}
+// assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)
+{"id": "loc_vila_nova", "name": "…", "kind": "vila", "parent": "loc_fittoa", "size": "aldeia", "population": 320}
+
+// world/fame.json  (SM §28) — por região, 0–100; epítetos escolhidos pelo MUNDO
+{"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}}}
+
+// world/table_rules.json  (SM §29) — toda regra de mesa com escopo
+{"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
+
+// world/domains/<id>.json  (SM §30–30-C) — ficha de domínio; ver gm/governance.md
+{"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}}
 
 // world/encounter.json — só durante combate
 {"id": "enc_0001", "active": true, "round": 2, "order": ["pc_rudi", "npc_bandido_1"], "participants": [{"id": "pc_rudi", "side": "pc", "initiative": 17}], "log": []}
@@ -195,13 +207,16 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   "canon_ref": null,
   "name": "Bando do Corvo Cinzento",
   "kind": "criminosa",
-  "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+  "sovereignty": {"kind": "subordinada", "of": "loc_fittoa", "note": "bando fora da lei em território de Fittoa"},
   "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
   "resources": ["~20 homens", "esconderijo nos Bigodes do Dragão"],
   "members": ["npc_corvo"],
   "clocks": [{"id": "clk_pedagio", "name": "Domínio da estrada", "segments": 6, "filled": 2, "cadence_days": 10, "next_tick_day": 162020, "on_complete": "Bando fecha a estrada"}]
 }
 ```
+
+`sovereignty.kind` (SM §29, conferido): `vassala` (+ `of`), `mercante_sem_titulo`,
+`soberana` (+ `justification`) ou `subordinada` (+ `of`: dentro de que poder opera).
 
 ## `relationships/<id>.json`
 
@@ -319,7 +334,13 @@ Encontro com monstro acima da faixa da região exige `cause`.
 Campos opcionais do turno: `config` (diais a mesclar em
 `campaign.json#config`; aceito só em `creation.*` ou `meta.config`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
-`npc_decisions[].agent_state` (mescla no agent state do NPC). O engine
+`npc_decisions[].agent_state` (mescla no agent state do NPC), `casts`
+(registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
+exige o `inc stats.mana.current` com `reason: cast:<id>`), `content_flags`
+(`romance` · `intimidade` · `sexual`) e `content_participants` (todos os
+envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
+`mentions` também registra a aparição de cada NPC com agent state
+(`last_appearance_turn`, rotação de elenco). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,
 `clock_after`, `assigned` (ids gerados) e `world_tick` (relatório do
 tick, se o dia mudou).

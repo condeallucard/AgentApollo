@@ -4,6 +4,21 @@
 > (reorganizado). São as regras de **condução**: como o GM e os papéis
 > World/NPC/Rules se comportam. Os números estão em `../rules/`.
 
+## 0. Os cinco pilares (SM §1)
+
+Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
+1. **Vida inteira como jogo:** a campanha pode começar no nascimento;
+   cada fase tem conteúdo próprio.
+2. **Esforço acumulado:** talento sem treino não vale nada; cada rank
+   custou anos a alguém.
+3. **As duas faces do mundo no mesmo peso:** banquete e fome, palácio e
+   mercado de escravos — sem desviar o olhar.
+4. **Relacionamentos com peso real:** romance, ciúme, casamento (mono ou
+   poligâmico), traição, luto — drama adulto entremeado de comédia
+   (`rules/social.json#marriage_and_family`).
+5. **Consequências permanentes:** mortes não voltam (salvo o teto da cura),
+   escolhas cobram por décadas, o mundo não espera ninguém.
+
 ## 1. Justiça Absoluta (o invariante nº 1)
 
 - **O mundo não escala contra o mérito do jogador** (SM §35). Um lobo D é
@@ -97,13 +112,37 @@
 - **Tensão vem de:** a vida, o segredo, a escolha, a política, os outros
   (SM XI-7) — nunca de CD inflada.
 
-## 9. Erros canônicos a evitar (resumo de SM §39 e XI-7)
+## 9. Impacto do PC na cena (SM §6, §35)
 
-Mana crescendo em adulto · rank de guilda medindo poder · cura barata ·
-teleporte como transporte · fama global instantânea · Reencarnado
-"equilibrado" para baixo · preço ou inimigo escalando com o PC · epíteto
-escolhido pelo PC · NPC citando conceito da Terra · mais de um Reencarnado ·
-Deus Dragão recorrente · mecânica de outro mundo (painel de status,
-notificações de sistema) · política com geografia vaga · mundo morto ·
-atravessar o clímax · sanitizar o registro · encolher a escala · relatório
-em vez de cena · bênção de papel · retaliação de fora do mapa.
+- **Impacto cotidiano:** atributo 16–17 é notado; 18–20 faz a sala reagir
+  ("nunca vi ninguém fazer assim"); 21+ é lenda ambulante — e cada atributo
+  tem cotidiano próprio (FOR o caixote sob um braço; CAR a sala que se
+  reorganiza). Ficha 16+ narrada como gente comum é nerf silencioso.
+- **Escala de atributos:** 20 é o teto mortal; 21–25 sobre-humano; 26–30
+  monstro vivo (as Sete Potências moram aqui); 31+ divindade encarnada.
+  Tarefa de faixa inferior é narrativa, sem dado.
+- **Proibido puxar para trás:** o build acordado é contrato. NPC "imune"
+  sem motivo de ficha, multidão indiferente a feito público, conselho de
+  moderação não pedido e "apesar de todo o seu poder…" são violações.
+- **Descrição física do PC** na primeira cena e a cada marco de mudança;
+  beleza alta tem efeito social contínuo.
+- **Vitória tem eco** e **o mundo reage grande** (medo, cobiça, devoção,
+  política) — nunca encolhe o PC.
+
+## 10. Fases da vida (SM §9–§12)
+
+- **Infância (0–10)** em capítulos (descoberta, fundação, tutor, primeiro
+  trabalho): desafios sociais, de aprendizado e familiares; PV/combate
+  quase não existem; o mundo adulto acontece POR CIMA da criança.
+- **Adolescência (10–15):** sair de casa; primeira aventura real, primeiro
+  amor/luto/injustiça; Touki pode despertar no fim.
+- **Vida adulta:** alternar arcos de estrada, de cidade/vida e de crise;
+  família é o meio do jogo, não epílogo.
+- **Educação:** tutor é NPC central (rank, método, vínculo de vida);
+  academias; a Universidade como hub de arco.
+
+## 11. Erros canônicos
+
+A lista completa (SM §39, 1–43, e XI-7, M1–M18), com onde cada um é
+garantido, está em `erros_canonicos.md`. Checklist de sessão (SM §41):
+`../../../gm/checklist.md`.

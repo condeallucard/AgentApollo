@@ -13,6 +13,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
+from .sm_rules import validate_sm
 
 CHAR_STATUS = ("alive", "dead", "missing", "captive")
 ATTITUDES = ("hostile", "cold", "neutral", "friendly", "devoted")
@@ -70,6 +71,7 @@ def validate_campaign(c: Campaign) -> Report:
     _validate_memory(c, rep)
     _validate_facts_rumors(c, rep)
     _validate_turns(c, rep)
+    validate_sm(c, rep, chars)
     return rep
 
 

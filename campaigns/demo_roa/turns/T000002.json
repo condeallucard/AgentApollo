@@ -20,6 +20,7 @@
   "relevant": true,
   "consulted": [
     "universes/mushoku_tensei/rules/checks.json#social_dc",
+    "universes/mushoku_tensei/rules/economy.json#quest_rewards",
     "campaigns/demo_roa/knowledge/npc_hanna.json",
     "campaigns/demo_roa/quests/quest_lobos_moinho.json"
   ],
@@ -34,13 +35,13 @@
       "formula": "1d20-1",
       "mode": "normal",
       "dice": [
-        14
+        10
       ],
-      "kept": 14,
+      "kept": 10,
       "modifier": -1,
-      "total": 13,
-      "margin": 0,
-      "degree": "success",
+      "total": 9,
+      "margin": -4,
+      "degree": "failure",
       "source": "engine",
       "log_id": "D000001",
       "provenance": "CAR 8 → mod -1 (ficha pc_rudi) · CD 13 = social 'profissional' (faixa 12–14, rules/checks.json#social_dc)",
@@ -48,11 +49,11 @@
     }
   ],
   "oracle": [],
-  "resolution": "Sucesso no limite (margem 0): Hanna adianta 500 cobres sob assinatura, descontados da recompensa (restam 2500 a receber). A quest fica registrada em nome de Rudi.",
+  "resolution": "Falha (margem −4): Hanna recusa o adiantamento — a filial não adianta pagamento para rank E —, mas registra a quest em nome de Rudi e avisa que a matilha é maior do que parece.",
   "npc_decisions": [
     {
       "npc": "npc_hanna",
-      "decision": "Adianta 500 cobres contra recibo, descontados da recompensa; avisa que lobo de celeiro não anda sozinho",
+      "decision": "Recusa o adiantamento; registra a quest; avisa que lobo de celeiro não anda sozinho",
       "uses_knowledge": [
         "K0004"
       ],
@@ -60,7 +61,7 @@
         "@0"
       ],
       "agent_state": {
-        "mood": "cansada, um pouco menos",
+        "mood": "cansada, mas aliviada por tirar o cartão do quadro",
         "next_initiative": {
           "day": 162003
         }
@@ -83,27 +84,6 @@
       "value": "pc_rudi"
     },
     {
-      "by": "rules",
-      "op": "set",
-      "file": "quests/quest_lobos_moinho.json",
-      "path": "reward.copper",
-      "value": 2500
-    },
-    {
-      "by": "rules",
-      "op": "append",
-      "file": "quests/quest_lobos_moinho.json",
-      "path": "reward.other",
-      "value": "500 cobres já adiantados (recibo assinado por Rudi no livro da guilda, T000002)"
-    },
-    {
-      "by": "rules",
-      "op": "inc",
-      "file": "entities/characters/pc_rudi.json",
-      "path": "money.copper",
-      "value": 500
-    },
-    {
       "by": "npc:npc_hanna",
       "op": "set",
       "file": "relationships/npc_hanna.json",
@@ -117,7 +97,7 @@
   "events": [
     {
       "type": "quest",
-      "summary": "Rudi aceita a quest dos lobos do moinho velho; Hanna adianta 500 cobres sob recibo",
+      "summary": "Rudi aceita a quest dos lobos do moinho velho; Hanna nega adiantamento",
       "actors": [
         "pc_rudi",
         "npc_hanna"
@@ -130,7 +110,7 @@
     }
   ],
   "memory": {
-    "episodic": "Rudi aceita a quest dos lobos; Hanna adianta 500 cobres (restam 2500 na entrega)",
+    "episodic": "Rudi aceita a quest dos lobos (40 cobres na entrega); Hanna nega adiantamento",
     "persistent": [],
     "resolve_persistent": [],
     "chronicle": null
@@ -139,16 +119,16 @@
     "advance_minutes": 15
   },
   "scene": {
-    "situation": "Recibo assinado, 500 cobres na bolsa; Lilia se desencosta da pilastra.",
-    "last_image": "a assinatura de Rudi, ainda úmida, ao lado do lobo de três traços no livro da guilda"
+    "situation": "Cartão da quest carimbado em nome de Rudi; a bolsa continua com 60 cobres; Lilia se desencosta da pilastra.",
+    "last_image": "o carimbo da guilda, ainda úmido, sobre o lobo de três traços"
   },
   "menu": {
     "options": [
       "Chamar Lilia para a quest",
-      "Ir à Forja Pedrafunda gastar o adiantamento",
+      "Ir à Forja Pedrafunda ver o que 60 cobres compram",
       "Perguntar a Hanna sobre o moleiro e o celeiro",
       "Partir para o moinho ao amanhecer, sozinho",
-      "Procurar uma estalagem e estudar o grimório"
+      "Dormir no dormitório da guilda e estudar o grimório"
     ],
     "free": "6. Outra ação (descreva)"
   },
@@ -160,7 +140,7 @@
     "loc_roa_forja_gorm"
   ],
   "content_flags": [],
-  "narrative": "— Aceito — você diz. — E preciso de um adiantamento. Corda, óleo, uma faca que corte. Não vou enfrentar lobo com cajado e boa vontade.\n\n🎲 CAR 1d20-1 = [14]-1 = 13 vs CD 13 → SUCESSO (margem +0)\n⚙️ CAR 8 → mod -1 (ficha pc_rudi) · CD 13 = social 'profissional' (faixa 12–14)\n\nHanna tamborila o lápis no balcão por um tempo longo demais. Depois abre o livro grosso da filial, molha a pena e vira o livro para você.\n\n— Quinhentos. Nem um cobre a mais. Sai da recompensa, e se você morrer a guilda cobra do seu espólio — ela empurra a pena. — E presta atenção: lobo que toma celeiro não é lobo sozinho. Os carroceiros voltaram mordidos dos dois lados.\n\nVocê assina ao lado do lobo de três traços. Ela conta as moedas em pilhas de cem, sem pressa, e as desliza pela madeira.\n\nAtrás de você, uma bota raspa a pedra. A Adoldia de cauda cor de cobre desencostou da pilastra.\n\n*+500 cobres (2300 na bolsa) · quest aceita · restam 2500 na entrega*\n\n1. Chamar Lilia para a quest\n2. Ir à Forja Pedrafunda gastar o adiantamento\n3. Perguntar a Hanna sobre o moleiro e o celeiro\n4. Partir para o moinho ao amanhecer, sozinho\n5. Procurar uma estalagem e estudar o grimório\n6. Outra ação (descreva)",
+  "narrative": "— Aceito — você diz. — E preciso de um adiantamento. Corda, óleo, uma faca que corte. Não vou enfrentar lobo com cajado e boa vontade.\n\n🎲 CAR 1d20-1 = [10]-1 = 9 vs CD 13 → FALHA (margem -4)\n⚙️ CAR 8 → mod -1 (ficha pc_rudi) · CD 13 = social 'profissional' (faixa 12–14)\n\nHanna nem levanta o lápis. — A filial não adianta pagamento pra placa E. Se adiantasse, metade de vocês sumia com o cobre e a outra metade com o cobre e a perna.\n\nEla pega o carimbo, sopra, e desce o martelo de madeira sobre o cartão. O lobo de três traços ganha seu nome escrito torto embaixo.\n\n— Quarenta na entrega. O couro é seu, se souber tirar. — Ela empurra o cartão de volta e, por um instante, a voz perde o tédio. — E presta atenção: lobo que toma celeiro não anda sozinho. Os carroceiros voltaram mordidos dos dois lados.\n\nA bolsa no seu cinto continua leve: sessenta cobres, o mesmo que de manhã.\n\nAtrás de você, uma bota raspa a pedra. A Adoldia de cauda cor de cobre desencostou da pilastra.\n\n*quest aceita · 40 cobres na entrega · bolsa: 60 cobres*\n\n1. Chamar Lilia para a quest\n2. Ir à Forja Pedrafunda ver o que 60 cobres compram\n3. Perguntar a Hanna sobre o moleiro e o celeiro\n4. Partir para o moinho ao amanhecer, sozinho\n5. Dormir no dormitório da guilda e estudar o grimório\n6. Outra ação (descreva)",
   "revision_after": 2,
   "clock_after": {
     "absolute_day": 162000,
@@ -180,5 +160,5 @@
     "rumors": [],
     "memory": []
   },
-  "applied_at": "2026-10-03T21:39:36+00:00"
+  "applied_at": "2026-10-03T23:48:22+00:00"
 }

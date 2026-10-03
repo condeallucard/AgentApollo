@@ -26,6 +26,9 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
 | `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
+| `magic.py` | `cast`: custo de mana × sobrecarga, Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); o apply confere (`CAST_MISMATCH`) |
+| `sm_rules.py` | estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, piso de população, patrono silencioso |
+| `domain.py` | `domain` (saldo da estação, PIB, sentimento, alertas — SM §30) e `fame` (SM §28) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente |
 | `checks.py` | `check` (números da ficha + CD da tabela + procedência), `roll`, `oracle` |
@@ -68,12 +71,18 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/fauna.json`: `rank_order`, `bands.<loc>.{min, max}`.
 - `rules/economy.json`: `items.<id>.base`, `items.<id>.category` (casa com
   `regional_modifiers.<região>.<categoria>`).
-- `rules/social.json`: `rumor_propagation.*_days`.
+- `rules/social.json`: `rumor_propagation.*_days`, `fame.metrics`, `cast_rotation`,
+  `seven_powers.seats`.
+- `rules/origins.json`: `mundo_pleno_dials`, `patron.dials`, `patron.silence_warning_turns`.
+- `rules/domain.json`: `population_floor`, `gdp.per_capita_gold_per_year`, `gdp.tax_share`,
+  `season_cycle`.
+- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres).
 - `rules/calendar.json`: `id`, `seasons`, `season_labels`, `days_per_season`,
   `days_per_year`, `minutes_per_day`.
 - `rules/swordsmanship.json`: `touki.levels.<nível>.effective_bonus`.
 - `canon/**/*.json`: `entries[]` com `id`, `type`, `name`, `summary`,
-  `source`, `confidence` (ou `defaults.confidence`).
+  `source`, `confidence` = camada (`project` | `obra` | `rpg_interpretation`;
+  ou `defaults.confidence`).
 - `universe.json#source_siglas` (siglas aceitas por camada), `adaptation/obra_original.json`
   (`blocked_patterns`), `adaptation/presets/*.json`.
 

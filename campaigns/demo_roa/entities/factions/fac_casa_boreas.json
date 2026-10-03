@@ -3,7 +3,11 @@
   "canon_ref": "org_casas_greyrat",
   "name": "Casa Boreas Greyrat",
   "kind": "nobre",
-  "sovereignty": "casa regional de Asura, senhora de Fittoa",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "loc_asura",
+    "note": "Lorde Regional de Fittoa"
+  },
   "agenda": "Esmagar o bando antes da estação das caravanas sem pagar do próprio bolso",
   "resources": [
     "cavaleiros de Roa",

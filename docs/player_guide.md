@@ -69,6 +69,7 @@ Comandos em linguagem natural também valem ("mostra minha ficha").
 
 ## Limites de conteúdo
 
-Tom adulto, com peso e humor. Sem conteúdo sexual explícito; romance só
-entre adultos. Na sessão zero você escolhe a exposição a temas pesados
+Tom adulto, com peso e humor. Cenas íntimas entre adultos (18+) são narradas
+sem corte. Qualquer conteúdo romântico ou sexual envolvendo menores, ou
+personagens de corpo infantil, é impossível — sem exceção. Na sessão zero você escolhe a exposição a temas pesados
 (escravidão, violência, tragédia).

@@ -1,5 +1,8 @@
 # Fidelidade aos arquivos do projeto — diagnóstico (2026-10-03)
 
+> **Estado: resolvido** no mesmo dia (commits "Mundo do projeto como
+> autoridade…" e seguintes). Cobertura seção a seção: `docs/source_coverage.md`.
+
 > Entrada do `/goal` de correção. Os 6 arquivos em
 > `universes/mushoku_tensei/source/` (`MUSHOKU_TENSEI_*`) são o RPG e o
 > mundo do autor: meses de trabalho construindo um mundo próprio em torno de

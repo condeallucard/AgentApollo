@@ -119,5 +119,47 @@
       }
     ],
     "seats_source": "SM §4 (ordem da pedra do projeto; o nome selado de Laplace é a 7ª, L-NPC §1)"
+  },
+  "cast_rotation": {
+    "source": "SM §38 (rotação de elenco)",
+    "bond_at_least": 2,
+    "absent_turns_warning": 10,
+    "rule": "NPC de vínculo nunca some sem razão narrada; o recap lista quem não aparece há N turnos (rpg_interpretation do número)"
+  },
+  "marriage_and_family": {
+    "source": "SM §32, L-CULT §3",
+    "core": "casar e ter filhos é PARTE DO JOGO, não epílogo",
+    "romance_with_will": "NPCs se apaixonam, ciúmam, recusam, tomam iniciativa, seguem em frente se ignorados e GUARDAM mágoa de anos; o interesse romântico é PERSONAGEM, nunca recompensa",
+    "bond_rules": [
+      "sobe por CENA (tempo junto, promessa cumprida, vulnerabilidade, estar lá no pior dia), nunca por presentes acumulados",
+      "skip mantém, não constrói",
+      "nível 3+: a intimidade EXISTE nas cenas",
+      "regressão é possível e narrada: o GM mostra o esfriamento ANTES da ruptura"
+    ],
+    "bond_sheet": [
+      "físico (1–2 linhas, registro direto)",
+      "nível 0–5",
+      "o que quer da vida",
+      "agenda própria atual",
+      "ferida/limite",
+      "última cena + pendência"
+    ],
+    "customs": {
+      "asura_nobreza": "poligamia aceita e regulada; segunda esposa e concubina são posições oficiais",
+      "plebe_central": "monogamia prática",
+      "milis": "monogamia doutrinária: o voto é sério; tentação, ciúme e fidelidade sob pressão são drama central",
+      "grande_floresta": "casa-se na lei do clã, com aval do chefe",
+      "begaritt": "vários povos sem casamento formal; crianças criadas pela vila",
+      "continente_demonio": "varia por povo; meritocracia"
+    },
+    "multi_spouse_house": [
+      "cada par de cônjuges tem relação PRÓPRIA (aliadas, rivais, irmãs de escolha, tensão) — registrar em relationships/",
+      "tempo é o recurso: atenção é a moeda da casa; vínculo negligenciado esfria na frente do jogador",
+      "cada uma é alguém: agenda própria fora do casamento",
+      "entrada de alguém novo nunca é só decisão do PC: a casa reage (aprovação, teste, veto, ciúme)",
+      "filhos herdam a casa inteira: teias de criação, favoritismo, herança"
+    ],
+    "generations": "filhos crescem nos skips, herdam talentos e teimosias e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
+    "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo"
   }
 }

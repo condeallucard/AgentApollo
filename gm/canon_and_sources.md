@@ -25,7 +25,7 @@ Cada registro traz `source` e a **camada** (`confidence`): `project`
 3. **Obra original** — só onde o projeto não fala e sem contradizê-lo.
    Antes de usar qualquer coisa que você "lembra da obra", confira
    `adaptation/obra_original.json`: o que está lá **não existe** neste mundo
-   (Hitogami; nome, missão e maldição do Deus Dragão; família do
+   (não existem: Hitogami; nome, missão e maldição do Deus Dragão; família do
    protagonista; a ordem da pedra da obra; a devastação de Fittoa).
 4. **Outros RPGs / interpretação** — mecânica e textura para lacunas,
    adaptadas à gramática do Mundo de Seis Faces (ranks, mana, treino,

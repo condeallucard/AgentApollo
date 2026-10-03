@@ -129,7 +129,7 @@
           }
         },
         "money": {
-          "copper": 1800
+          "copper": 60
         },
         "location": "loc_roa_guilda",
         "conditions": [],
@@ -228,7 +228,7 @@
           }
         },
         "money": {
-          "copper": 650
+          "copper": 90
         },
         "location": "loc_roa_guilda",
         "conditions": [],
@@ -585,7 +585,11 @@
         "canon_ref": null,
         "name": "Bando do Corvo Cinzento",
         "kind": "criminosa",
-        "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+        "sovereignty": {
+          "kind": "subordinada",
+          "of": "loc_fittoa",
+          "note": "bando fora da lei em território dos Boreas"
+        },
         "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
         "resources": [
           "~20 homens",
@@ -618,7 +622,11 @@
         "canon_ref": "org_guilda_aventureiros",
         "name": "Filial da Guilda de Roa",
         "kind": "guilda",
-        "sovereignty": "filial da Guilda de Aventureiros (neutra), sob a lei de Fittoa",
+        "sovereignty": {
+          "kind": "subordinada",
+          "of": "org_guilda_aventureiros",
+          "note": "filial da Guilda mundial, neutra"
+        },
         "agenda": "Recuperar os contratos de escolta perdidos para mercenários",
         "resources": [
           "quadro de pedidos",
@@ -650,7 +658,11 @@
         "canon_ref": "org_casas_greyrat",
         "name": "Casa Boreas Greyrat",
         "kind": "nobre",
-        "sovereignty": "casa regional de Asura, senhora de Fittoa",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "loc_asura",
+          "note": "Lorde Regional de Fittoa"
+        },
         "agenda": "Esmagar o bando antes da estação das caravanas sem pagar do próprio bolso",
         "resources": [
           "cavaleiros de Roa",
@@ -696,7 +708,7 @@
         },
         "deadline_day": 162012,
         "reward": {
-          "copper": 3000,
+          "copper": 40,
           "other": []
         },
         "on_fail": "O moleiro abandona o moinho; a farinha encarece em Roa",
@@ -1208,7 +1220,7 @@
     "quest_lobos_moinho"
   ],
   "content_flags": [],
-  "narrative": "A filial da guilda de Roa cheira a cera de vela e couro molhado. O sol baixo entra pelas janelas altas e corta o saguão em faixas laranja; no quadro de pedidos, seis cartões de madeira esperam dono.\n\nVocê — dezessete anos, magro, capa cinza remendada, dedos ainda manchados da tinta do seu pai — atravessa o salão até o balcão. Hanna Weiss ergue os olhos por cima dos óculos de latão, puxa um lápis do coque e bate um cartão na madeira: um lobo desenhado com três traços e a letra D queimada no canto.\n\n— Moinho velho, vale de Fittoa. Uma matilha tomou o celeiro e já mordeu dois carroceiros. Três mil cobres. Rank D — ela olha a sua placa E —, então você pode, se não for burro de ir sozinho.\n\nEncostada na pilastra, uma Adoldia de cauda cor de cobre finge examinar a própria espada. As orelhas, porém, estão viradas para você.",
+  "narrative": "A filial da guilda de Roa cheira a cera de vela e couro molhado. O sol baixo entra pelas janelas altas e corta o saguão em faixas laranja; no quadro de pedidos, seis cartões de madeira esperam dono.\n\nVocê — dezessete anos, magro, capa cinza remendada, dedos ainda manchados da tinta do seu pai — atravessa o salão até o balcão. Hanna Weiss ergue os olhos por cima dos óculos de latão, puxa um lápis do coque e bate um cartão na madeira: um lobo desenhado com três traços e a letra D queimada no canto.\n\n— Moinho velho, vale de Fittoa. Uma matilha tomou o celeiro e já mordeu dois carroceiros. Quarenta cobres e o que vocês arrancarem dos lobos — couro de lobo tem comprador. Rank D — ela olha a sua placa E —, então você pode, se não for burro de ir sozinho.\n\nEncostada na pilastra, uma Adoldia de cauda cor de cobre finge examinar a própria espada. As orelhas, porém, estão viradas para você.",
   "revision_after": 1,
   "clock_after": {
     "absolute_day": 162000,
@@ -1238,5 +1250,5 @@
       "M0002"
     ]
   },
-  "applied_at": "2026-10-03T21:38:51+00:00"
+  "applied_at": "2026-10-03T23:47:58+00:00"
 }

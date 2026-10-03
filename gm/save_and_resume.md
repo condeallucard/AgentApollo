@@ -41,3 +41,31 @@ em andamento. Por isso:
 | `STALE_REVISION` | `turn discard` + `turn new` (outro turno foi aplicado antes) |
 | arquivo JSON corrompido | `git diff`/`git checkout` do arquivo; nunca "reescrever de memória" |
 | jogador quer desfazer | `/retcon`: só com aprovação explícita, como evento compensatório (`type: retcon`), nunca apagando eventos |
+
+## Os blocos do save (SM §42-A) — onde cada um mora
+
+O save do SM era um arquivo único; aqui é a pasta da campanha, e cada bloco
+tem endereço. Nenhum bloco pode faltar; o que não existe registra-se vazio.
+
+| Bloco do SM §42-A | Onde está |
+|---|---|
+| ⚙️ CONFIG (origem, antecedente, poder, deslocamento, patrono com diais, dádivas com contornos, bênçãos, heranças com estágios, ritmo, dificuldade, registro) | `campaign.json#config` (o `recap` mostra) |
+| 📜 Regras de mesa ativas com escopo | `world/table_rules.json` |
+| 🧍 Ficha | `entities/characters/<pc>.json` |
+| 💰 Finanças e patrimônio | `money`, `inventory` do PC; negócios e propriedades em `world/` ou na ficha; preço nunca fixado = "a fixar no primeiro uso" |
+| 🏛️ Governança | `world/domains/<id>.json` ("não iniciado" = pasta vazia) |
+| 💞 Vínculos com ficha cheia | `relationships/<npc>.json` (nível, quer, ferida, última cena) + `profile` do NPC |
+| 🗣️ Vozes dos NPCs | `profile.voice` de cada NPC |
+| 🎬 DNA da narração | `memory/narration_dna.md` (com 2–3 trechos reais) |
+| 🤫 Mapa do segredo | `knowledge/` — `python3 -m engine who-knows <c> <pc>` |
+| 📢 Fama por região + epítetos | `world/fame.json` |
+| 🌍 Mapa político + ocupantes escolhidos | `world/political_map.json` |
+| 🧵 Fios vivos com relógios | `threads.json` + relógios das facções |
+| 🤝 Promessas e pendências com prazos | `memory/persistent.json` (kind promise/debt) + `quests/` |
+| 📆 Data, idade, estação | `world/clock.json` |
+| 📍 Onde parou + último menu | `scene.json` (`pending_menu`) |
+
+**Calibração de estilo (SM §42-A, 7.6):** numa conversa nova, antes da
+primeira narração, leia `memory/narration_dna.md` e as últimas linhas de
+`turns/` (campo `narrative`) para absorver COMO esta campanha é narrada.
+Abrir a retomada em estilo diferente é violação de load.

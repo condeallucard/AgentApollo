@@ -1,0 +1,115 @@
+# Nobreza, casas e governo — como mestrar
+
+> Fonte: SM §24-A, §29, §30, §30-A, §30-A-1, §30-A-2, §30-B, §30-C, §38
+> (arco-mestre). Números em `rules/domain.json`; contas pelo engine:
+> `python3 -m engine domain <c> <domínio>`.
+
+## Ascensão social (SM §29)
+
+Escada (padrão Asura): plebeu → cidadão próspero → **cavaleiro** (a porta
+plebeia) → baronete/barão → visconde → conde → marquês → duque → rei.
+Caminhos: feito a serviço da coroa · casamento (famílias PROPÕEM ao PC
+valioso) · serviço de corte · compra disfarçada (cara, malvista) ·
+conquista/fundação na periferia. O título dá terra, corte, imunidades,
+casamentos e ACESSO — e obrigações (impostos, leva militar, política).
+Corte é masmorra social: testes de CAR/INT; erro de etiqueta em Asura custa
+mais que erro de espada.
+
+**Toda casa, família ou organização criada em jogo nasce com soberania**
+(o engine exige `sovereignty` na facção): `vassala` (de quem — `of`),
+`mercante_sem_titulo`, `soberana` (com `justification`: por que ninguém a
+anexou) ou `subordinada` (opera dentro de outro poder — guilda local,
+bando, ordem — `of`). **Toda regra de mesa** registrada carrega escopo
+(`world/table_rules.json`: `mundo`, `reino:<id>` ou `dominio:<id>`).
+
+## Mapa político e disciplina (SM §30)
+
+Quando a campanha vira política, registre em `world/political_map.json`
+4–8 potências: nome, escala, capital, população (régua do §24-A),
+`relation_to_pc`, agenda (o que cada uma quer) e, para governo, os 4 eixos
+da régua entre tronos (economia, militar, legitimidade, sentimento popular).
+O mapa é FIXO: reino não muda de tamanho nem surge do nada. **Nenhuma
+retaliação de reino/facção fora do mapa** (o engine recusa evento hostil
+de facção ausente — `POLITICAL_DISCIPLINE`). Ameaça nova entra no mapa
+primeiro, nomeada e com motivo.
+
+## A ficha de domínio (SM §30)
+
+`world/domains/<id>.json` (o engine valida):
+
+```json
+{"id": "dom_vale", "nome": "Vale de …", "escala": "condado", "escala_populacao": "cidade_media",
+ "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero",
+ "tesouro_copper": 400000, "renda_estacao": 900000, "despesa_estacao": 600000,
+ "fontes": ["agricultura", "rota"], "militar": "…", "faccoes_internas": ["…"], "vizinhos": {"fac_…": "neutro"},
+ "problemas_abertos": ["…"], "projetos": [{"nome": "muralha", "custo": 0, "estacoes_restantes": 3}],
+ "ministros": [{"npc": "npc_…", "pasta": "fazenda", "traco": "avarento", "origem_da_confianca": "…"}],
+ "sentimento": {"loc_…": {"aprovacao": 60, "devocao": 40}}}
+```
+
+**Piso de população** (SM §24-A, fonte única): na dúvida, para cima; vila
+"com dezenas de habitantes" é erro (`POPULATION_FLOOR`).
+
+## Ciclo da estação (4x por ano)
+
+Num turno `world.domain` por estação (a troca de estação aparece nas
+pendências do tick):
+1. renda − despesa = saldo do tesouro (`engine domain` faz a conta);
+2. **um evento de domínio** no mínimo (colheita, disputa, proposta de
+   vizinho, bandidos, oportunidade);
+3. projetos avançam;
+4. o **conselho age com personalidade**; pasta com verba aprovada
+   **executa sozinha** e o relatório mostra o que foi feito (SM §30).
+Decisões de governante (conteúdo real): impostos, justiça, leis locais,
+diplomacia, sucessão. Guerra de domínio: estratégica → tática (1–2 batalhas
+em cena) → consequência (mapa, mortos com nome, tratados).
+
+## Ministros (SM §30-A)
+
+Toda pasta é uma **pessoa** introduzida e desenvolvida em cena ANTES de
+assumir; o critério de escolha é do PC. Nomeado = **confiável por padrão**:
+traição só como arco construído com sinais anteriores, nunca twist de
+bandeja. Continua NPC do mundo vivo (opina, discorda, tem limites).
+- **Inteligência** (§30-A-1): rede híbrida humana + mágica, velocidade-
+  espelho do dial de deslocamento do PC; proativa ("Enviado da Ministra:
+  …"); ordens resolvem **sem rolagem** por padrão — o risco é político
+  (exposição, incidente), não falha de dado. Vira cena jogada só contra
+  rede rival de porte comparável ou se o jogador quiser jogar.
+- **Fazenda** (§30-A-2): banco central, crédito estruturado, papel-moeda
+  com lastro, dívida pública são **monopólio** do PC (mundo
+  pré-científico); vizinhos só reagem (inveja, aliança, espionagem). Nunca
+  suprimir o ganho; colapso só com causa narrativa real.
+- **Delegação em circuito fechado** (opcional): gatilhos objetivos +
+  relatório periódico de 2–3 frases; o governante intervém só em mudança
+  estrutural.
+
+## PIB e régua entre tronos (SM §30-B)
+
+Produção anual ≈ população × per capita (faixa de prosperidade); tesouro é
+fração (impostos 10–25 %). Rodar a conta em momentos de decisão (guerra,
+tratado, bloqueio) e registrar no mapa político. Rotas comerciais são
+mecânica ativa: quem controla os pontos de passagem; cortar/abrir uma rota
+muda a faixa de prosperidade na estação seguinte. Proporcionalidade: casa
+pequena não banca exército de reino.
+
+## Governo vivo (SM §30-C)
+
+- **Órgãos com rosto:** ministérios, guarda com comandantes nomeados,
+  **guilda local** com aventureiros recorrentes, corte com cotidiano, o povo.
+- **Sentimento popular** por região (0–100): aprovação (o governo é bom?) e
+  devoção (amam o governante?). Atualize a cada decisão pública e estação
+  e **narre o nível na rua** sem o jogador pedir.
+- **Presença pública (regra dura):** toda cena do PC em espaço público do
+  próprio domínio mostra a reação do povo, proporcional à devoção; beleza
+  ou CAR 20+ é notada SEMPRE, em qualquer terra.
+- **Ritos do poder:** audiências (1 memorável por estação), cerimônias
+  (palco e alvo de conspiração), petições e delegações.
+- **Atração populacional:** rumor em dias-semanas, migrantes em semanas,
+  onda em meses; capacidade de absorção escala junto ou vira crise; reino
+  que perde gente reage.
+
+## Arco-mestre (SM §38): o Canto → a Casa → o Território → o Reino → o que o jogador perseguir
+
+O GM sabe em que escala está e PLANTA a seguinte desde cedo; cada escala
+contém as anteriores vivas; o jogador dita o ritmo. O inimigo final de uma
+campanha ascensional não ataca o poder do PC: ataca o que ele construiu.

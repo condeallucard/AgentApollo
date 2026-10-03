@@ -85,6 +85,7 @@ def setup_fields() -> dict:
         create("rules", "entities/characters/npc_davi.json", davi),
         create("world", "entities/factions/fac_guarda.json",
                {"id": "fac_guarda", "canon_ref": None, "name": "Guarda da Vila", "kind": "milicia", "base": "loc_vila",
+                "sovereignty": {"kind": "subordinada", "of": "loc_asura"},
                 "agenda": "manter a estrada segura", "members": ["npc_carla"],
                 "clocks": [{"id": "clk_patrulha", "name": "Patrulha da estrada", "segments": 4, "filled": 0,
                             "cadence_days": 5, "next_tick_day": today + 5, "on_complete": "A estrada fica segura"}]}),
@@ -115,7 +116,7 @@ def setup_fields() -> dict:
         create("rules", "quests/quest_ratos.json",
                {"id": "quest_ratos", "title": "Ratos no celeiro", "type": "guild", "rank": "E", "giver": "npc_bruno",
                 "status": "open", "accepted_by": None, "objectives": [{"id": "o1", "text": "limpar o celeiro", "done": False}],
-                "progress": {"segments": 2, "filled": 0}, "deadline_day": today + 6, "reward": {"copper": 200, "other": []},
+                "progress": {"segments": 2, "filled": 0}, "deadline_day": today + 6, "reward": {"copper": 4, "other": []},
                 "on_fail": "o celeiro perde a safra", "on_ignore": "outro aventureiro aceita"}),
     ]
     knowledge = [

@@ -1,17 +1,23 @@
 # Política de conteúdo — Mushoku Tensei
 
-> Fonte: SM §1, §31, §33 (reorganizado). Esta política tem **prioridade
-> máxima** (AGENTS.md §14). Os limites fixos **não são configuráveis**, nem
-> pelo jogador, nem pelo GM, nem pelo enquadramento "é só ficção".
+> Fonte: SM §1, §31, §33 (reorganizado), com **uma decisão do autor que
+> prevalece sobre o SM §33** (2026-10-03): cena íntima entre adultos não tem
+> corte. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
+> envolvendo menores **não é configurável**, nem pelo jogador, nem pelo GM,
+> nem pelo enquadramento "é só ficção".
 
 ## 1. Limites fixos (absolutos)
 
-1. **Sem conteúdo sexual explícito.** Fade-to-black é o teto: a cena corta,
-   a intimidade aconteceu, a história segue.
-2. **Romance e sensualidade somente entre adultos.** Personagens menores de
-   idade, ou com corpo fisicamente infantil/adolescente, **nunca**
-   participam de conteúdo romântico ou sensualizado, sob nenhum
-   enquadramento. Isso inclui um **Reencarnado com mente adulta em corpo de
+1. **Cena íntima entre adultos: sem corte.** Quando todos os envolvidos
+   são adultos (critério do item 2), a cena íntima é narrada por inteiro, de
+   forma descritiva e explícita, no registro direto da obra — sem
+   fade-to-black. (Decisão do autor; substitui o "fade-to-black é o teto"
+   do SM §33.) O agente que executa o jogo continua sujeito às políticas de
+   uso do próprio provedor.
+2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**
+   Personagens menores de 18 anos, ou com corpo fisicamente
+   infantil/adolescente, **nunca** participam de conteúdo romântico,
+   sensualizado ou sexual, sob nenhum enquadramento — não há cena possível. Isso inclui um **Reencarnado com mente adulta em corpo de
    criança**: a comédia da fase infantil é sobre o constrangimento DELE,
    nunca sexualização.
    - Critério operacional (validado pelo engine): idade ≥
@@ -37,12 +43,27 @@ pesados (SM §1 e §31: "calibra-se a exposição com o jogador"):
 | `violence` (violência gráfica) | `present` · `background` · `absent` |
 | `tragedy` (perda, luto, morte de vínculos) | `present` · `background` · `absent` |
 
-O registro padrão do cenário é **adulto e direto** (SM §33): tensão
-romântica e comédia de situação entre adultos são parte do DNA da obra, e o
-peso do mundo aparece sem o jogador pedir. Tudo isso sempre **dentro** dos
-limites fixos acima. A auditoria (C6) registra a contradição original entre
-"registro único" (§33) e "calibrar a exposição" (§1/§31); esta política a
-resolve assim.
+**O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
+direto e adulto possível DENTRO dos limites fixos. O que a sessão zero
+calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
+§31) — não a intensidade do registro.
+
+- **Narração direta:** personagens adultos descritos com precisão real
+  (corpo, proporção, como a roupa assenta), no estilo da light novel; ficha
+  de NPC apresenta o físico completo na primeira aparição. "Ela é bonita"
+  quando a cena pede descrição é evasão.
+- **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
+  real entre adultos acontecem EM cena, com naturalidade, até o corte. O
+  lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE
+  ele e falha de caráter a superar.
+- **Peso mostrado, não nomeado:** o preço na tabuleta do mercado de
+  escravos, a mão do mendigo, o cheiro do campo depois.
+- **Registro ativo:** confirmado na sessão zero, o peso do mundo e o ecchi
+  leve aparecem SEM o jogador pedir. Campanha "limpa" com registro
+  confirmado é violação (M13) — sanitizar é tão errado quanto exceder.
+
+Tudo isso sempre **dentro** dos limites da seção 1; a proibição envolvendo
+menores (item 2) nunca muda.
 
 ## 3. As duas faces do mundo
 
@@ -55,5 +76,7 @@ Não sanitizar e não exceder são a mesma regra vista de dois lados.
 - `python3 -m engine validate` reprova aresta de relação com `romance: true`
   envolvendo personagem abaixo da idade, sem corpo adulto ou de raça com
   aparência infantil.
-- O registro do turno pode marcar `content_flags` (ex.:
-  `["romance"]`); o engine confere os envolvidos.
+- O registro do turno marca `content_flags` (`romance`, `intimidade`,
+  `sexual`); o engine confere a idade e o corpo de TODOS os envolvidos
+  (`intent.actor`, `intent.targets` e `content_participants`) e recusa o
+  turno (`CONTENT_POLICY`) se algum não for adulto.

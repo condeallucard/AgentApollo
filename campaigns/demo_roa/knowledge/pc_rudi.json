@@ -22,7 +22,7 @@
       }
     },
     {
-      "belief": "Rudi aceita a quest dos lobos do moinho velho; Hanna adianta 500 cobres sob recibo",
+      "belief": "Rudi aceita a quest dos lobos do moinho velho; Hanna nega adiantamento",
       "about": [
         "pc_rudi",
         "npc_hanna"

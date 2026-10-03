@@ -422,7 +422,12 @@
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
     "knows_dragon_god": false,
     "no_patron": "Sem patrono, o poder vem só da origem e do treino — sem NPC guiando de fora",
-    "state": "campaign.json#config.patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention}; entidade em entities/characters/<id>.json (kind npc, sem location física: 'loc_mundo_seis_faces'); vínculo em relationships/; aparições contam em agent_state/<id>.json#last_appearance_turn"
+    "state": "campaign.json#config.patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention}; entidade em entities/characters/<id>.json (kind npc, sem location física: 'loc_mundo_seis_faces'); vínculo em relationships/; aparições contam em agent_state/<id>.json#last_appearance_turn",
+    "silence_warning_turns": {
+      "ativo": 15,
+      "presente": 8,
+      "source": "rpg_interpretation: o SM proíbe patrono ativo/presente mudo 'por arcos' (XI-3, M4); o engine avisa depois de N turnos de cena sem aparição"
+    }
   },
   "existing_character_paths": {
     "source": "SM XI-5-A",
