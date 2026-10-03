@@ -82,7 +82,7 @@ universes/<universo>/          MÓDULO DE UNIVERSO
   rules/*.json                 mecânica (fonte única dos números)
   policies/*.md                narração, conteúdo (limites fixos), condução do GM
   canon/**.json                cânone com fonte e confiança (IMUTÁVEL em jogo)
-  adaptation/**.json           divergências, conteúdo criado, escolhas de mesa, presets
+  adaptation/**.json           obra original ≠ este mundo, escolhas de mesa, presets
   templates/                   modelos de entidade
   source/*.md                  arquivos originais, intocados
 campaigns/_template/           esqueleto de campanha nova
@@ -321,23 +321,32 @@ tempo; entre inventar e perguntar, pergunta-se.
 
 ---
 
-## 12. Cânone, adaptação e campanha
+## 12. O mundo: projeto, obra e campanha
 
 ```
-canon/        o que a obra diz (fonte + confiança) ─── IMUTÁVEL em jogo
-   ↓ canon_ref
-adaptation/   divergências declaradas, conteúdo criado, escolhas de mesa, presets
-   ↓ aplicado na criação (preset)
-campaigns/<id>/  a realidade ATUAL do save — pode divergir de tudo acima
+source/       os arquivos do autor (Sistema Mestre + lores) ── a AUTORIDADE
+   ↓ registrados como
+canon/        o mundo do projeto (camada project) + aportes da obra (camada obra)
+              + lacunas marcadas (rpg_interpretation) ─── IMUTÁVEL em jogo
+adaptation/   obra_original.json (o que a obra diz e este mundo NÃO — não importar),
+              escolhas de mesa previstas pelo projeto, presets de campanha
+   ↓ canon_ref / preset
+campaigns/<id>/  a realidade ATUAL do save — o jogo pode mudar tudo isso
 ```
 
-Confiança: `canon_confirmed` (nenhum registro atual), `secondary` (padrão:
-os arquivos de lore se declaram paráfrase da Fandom Wiki), `uncertain`,
-`rpg_interpretation`, `rpg_created`. `canon/invariants.json` (MT-CAN-NN) é
-a lista fechada que uma regra de mesa não pode contradizer sem virar
-divergência. PV, mana e atributos de personagens canônicos são números **do
-RPG**. Se o jogador mata uma figura canônica, a entidade da campanha fica
-`status: dead` e o cânone continua dizendo o que a obra diz.
+Camadas (`confidence`): `project` > `obra` > `rpg_interpretation`;
+`rpg_created` não entra no cânone. O `canon lint` exige fonte compatível com
+a camada e recusa texto que reintroduza o que o projeto removeu
+(`blocked_patterns`). `canon/invariants.json` (MT-CAN-NN) é a lista fechada
+de leis do mundo. PV, mana e atributos de personagens do topo são números
+**do RPG**. Se o jogador mata uma figura do topo, a entidade da campanha
+fica `status: dead` e o cânone continua descrevendo o mundo inicial.
+
+**Engine × Sistema Mestre.** O SM foi escrito como projeto de mesa; aqui é
+código. Os números e procedimentos do SM entram em `rules/*.json` (fonte
+única), e onde o engine precisa de uma régua mais precisa (graus de
+sucesso, oráculo, relógios), ela é declarada como `rpg_interpretation` com
+nota — integrando o SM, nunca o substituindo em silêncio.
 
 ---
 
@@ -410,6 +419,6 @@ sem ele, pergunta-se.
 | Dados pelo engine/shell/pool | modelo "rola" | rolagem do modelo não é aleatória nem auditável |
 | Oráculo com probabilidade prévia | GM decide lacunas | evita viés dramático; Justiça Absoluta |
 | Ledger imutável | editar o passado | consequências permanentes; auditoria |
-| Cânone imutável + adaptação + campanha | editar o cânone conforme o jogo | separação pedida; divergência sem perder a base |
+| Mundo do projeto em camadas + campanha | wiki como árbitro; editar o cânone conforme o jogo | o autor é a autoridade; a obra só soma; o jogo muda a campanha, não o mundo-base |
 | Busca por id/tag/importância | RAG com embeddings | sem API obrigatória |
 | AGENTS.md magro, com teste de tamanho | instrução gigante | núcleo carregado em toda cena custa atenção (CCGM, RePoG, narutorpg) |

@@ -1,12 +1,97 @@
 {
   "category": "world",
-  "defaults": {"confidence": "secondary"},
+  "defaults": {
+    "confidence": "project"
+  },
   "entries": [
-    {"id": "loc_continente_demonio", "type": "location", "kind": "continente", "parent": "loc_mundo_humano", "name": "Continente Demônio", "summary": "Leste, além do Mar de Ringus. Terra dura, pobre, de mana densa, sem estradas — uma trilha principal liga os assentamentos. Monstros rank D+ por toda parte. ~30 Reis Demônios em feudos, sem império unificado. Aventureiro é O emprego.", "facts": [{"claim": "SM §2 situa o continente a 'nordeste'; L-GEO e SM §44 dizem 'leste' (auditoria C3)", "source": "SM §2", "confidence": "uncertain"}, {"claim": "Língua Humana funciona; Língua do Deus-Demônio é a língua racial local", "source": "SM §44"}, {"claim": "Moedas próprias de minério, câmbio com deságio", "source": "SM §44"}], "source": ["SM §44", "L-GEO §3"]},
-    {"id": "loc_rikaris", "type": "location", "kind": "cidade", "parent": "loc_continente_demonio", "name": "Rikaris", "summary": "Cidade grande do interior, crescida ao redor do antigo castelo de Kishirika numa cratera gigante. Governada pelo Rei Demônio Badigadi. Guilda forte e Guarda Especial (caçam monstros e criminosos) — hub clássico de rank D–B.", "source": ["SM §44", "L-GEO §3"]},
-    {"id": "loc_porto_do_vento", "type": "location", "kind": "porto", "parent": "loc_continente_demonio", "name": "Porto do Vento", "aliases": ["Wind Port"], "summary": "O único porto do continente, ligado ao Porto Zant; caro, cosmopolita, cheio de forasteiros.", "source": ["SM §44", "L-GEO §3"]},
-    {"id": "loc_kurasuma", "type": "location", "kind": "cidade", "parent": "loc_continente_demonio", "name": "Kurasuma", "summary": "Cidade de intercâmbio exclusivo com a Raça do Mar, governada pelo Rei Demônio Bagurahagura.", "source": ["L-GEO §3", "SM §44"]},
-    {"id": "loc_fortaleza_necross", "type": "location", "kind": "fortaleza", "parent": "loc_continente_demonio", "name": "Fortaleza de Necross Lacross", "summary": "Marco do continente; fortaleza do Rei Demônio imortal recluso.", "source": ["SM §44", "L-NPC §2.4"]},
-    {"id": "loc_vila_migurd", "type": "location", "kind": "vila", "parent": "loc_continente_demonio", "name": "Vila Migurd", "summary": "No deserto, com telhados de casco de Tartaruga de Pedra Gigante.", "source": ["SM §43", "SM §44"]}
+    {
+      "id": "loc_continente_demonio",
+      "type": "location",
+      "kind": "continente",
+      "parent": "loc_mundo_humano",
+      "name": "Continente Demônio",
+      "summary": "Leste, além do Mar de Ringus. Terra dura, pobre, de mana densa, sem estradas — uma trilha principal liga os assentamentos. Monstros rank D+ por toda parte. ~30 Reis Demônios em feudos, sem império unificado. Aventureiro é O emprego.",
+      "facts": [
+        {
+          "claim": "Posição: LESTE, além do Mar de Ringus (L-GEO §0 e §3, SM §44; o 'nordeste' de SM §2 é o resumo antigo)",
+          "source": "L-GEO §0"
+        },
+        {
+          "claim": "Língua Humana funciona; Língua do Deus-Demônio é a língua racial local",
+          "source": "SM §44"
+        },
+        {
+          "claim": "Moedas próprias de minério, câmbio com deságio",
+          "source": "SM §44"
+        }
+      ],
+      "source": [
+        "SM §44",
+        "L-GEO §3"
+      ]
+    },
+    {
+      "id": "loc_rikaris",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_continente_demonio",
+      "name": "Rikaris",
+      "summary": "Cidade grande do interior, crescida ao redor do antigo castelo de Kishirika numa cratera gigante. Governada pelo Rei Demônio Badigadi. Guilda forte e Guarda Especial (caçam monstros e criminosos) — hub clássico de rank D–B.",
+      "source": [
+        "SM §44",
+        "L-GEO §3"
+      ]
+    },
+    {
+      "id": "loc_porto_do_vento",
+      "type": "location",
+      "kind": "porto",
+      "parent": "loc_continente_demonio",
+      "name": "Porto do Vento",
+      "aliases": [
+        "Wind Port"
+      ],
+      "summary": "O único porto do continente, ligado ao Porto Zant; caro, cosmopolita, cheio de forasteiros.",
+      "source": [
+        "SM §44",
+        "L-GEO §3"
+      ]
+    },
+    {
+      "id": "loc_kurasuma",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_continente_demonio",
+      "name": "Kurasuma",
+      "summary": "Cidade de intercâmbio exclusivo com a Raça do Mar, governada pelo Rei Demônio Bagurahagura.",
+      "source": [
+        "L-GEO §3",
+        "SM §44"
+      ]
+    },
+    {
+      "id": "loc_fortaleza_necross",
+      "type": "location",
+      "kind": "fortaleza",
+      "parent": "loc_continente_demonio",
+      "name": "Fortaleza de Necross Lacross",
+      "summary": "Marco do continente; fortaleza do Rei Demônio imortal recluso.",
+      "source": [
+        "SM §44",
+        "L-NPC §2.4"
+      ]
+    },
+    {
+      "id": "loc_vila_migurd",
+      "type": "location",
+      "kind": "vila",
+      "parent": "loc_continente_demonio",
+      "name": "Vila Migurd",
+      "summary": "No deserto, com telhados de casco de Tartaruga de Pedra Gigante.",
+      "source": [
+        "SM §43",
+        "SM §44"
+      ]
+    }
   ]
 }

@@ -52,7 +52,7 @@
   "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "check": {"attribute": "CON", "dc": 15}, "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
   "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro"},
   "healing_table": {
-    "source": "SM §15 (o SM a declara 'canônica corrigida'; no cânone desta camada: secondary)",
+    "source": "SM §15 (tabela canônica corrigida e definitiva do projeto)",
     "iniciante": "cortes, contusões, ferimentos superficiais",
     "intermediario": "fraturas, ferimentos profundos, hemorragias",
     "avancado": "lesões graves, órgãos danificados, recuperação acelerada plena",

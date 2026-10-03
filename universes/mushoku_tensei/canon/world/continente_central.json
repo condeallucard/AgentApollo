@@ -1,46 +1,485 @@
 {
   "category": "world",
-  "defaults": {"confidence": "secondary"},
+  "defaults": {
+    "confidence": "project"
+  },
   "entries": [
-    {"id": "loc_continente_central", "type": "location", "kind": "continente", "parent": "loc_mundo_humano", "name": "Continente Central", "summary": "O maior continente, coração humano; partido em três regiões (Oeste, Norte, Sul) pela Cordilheira do Dragão Vermelho.", "source": ["L-GEO §1"]},
-    {"id": "loc_cordilheira_dragao_vermelho", "type": "location", "kind": "cordilheira", "parent": "loc_continente_central", "name": "Cordilheira do Dragão Vermelho", "summary": "Cadeia colossal que estrutura o continente. Laplace soltou dragões-serpente nela; os Dragões Vermelhos descendentes são os monstros mais fortes do continente. Anatomia: Mandíbula Superior (noroeste), Dragão Chorão (separa o Norte), Mandíbula Inferior (termina abrupta perto da costa sul, abrindo a passagem Oeste–Sul). Os vales das mandíbulas são funis de pedágio, banditismo e controle militar.", "source": ["L-GEO §1.1"]},
-    {"id": "loc_asura", "type": "location", "kind": "reino", "parent": "loc_continente_central", "name": "Reino de Asura", "summary": "Autonomia sobre todo o Oeste: planícies férteis, rios, quase nenhuma floresta grande. A maior potência nacional do mundo; ser rei de Asura é ser a pessoa mais rica do mundo. Monstros fracos e raros — péssimo para viver de quest, ótimo para corte, comércio e ascensão social.", "facts": [{"claim": "Perto da capital não existe pedido de subjugação acima de rank C", "source": "L-GEO §1.2"}, {"claim": "Grandes casas seguem a etimologia COR + ANIMAL (Greyrat, Redbat, Bluewolf...); as quatro Greyrat regionais levam os nomes dos ventos", "source": "L-GEO §1.2"}, {"claim": "Sucessão real é o esporte sangrento da elite, com facções de casas por herdeiro", "source": "L-GEO §1.2"}], "source": ["L-GEO §1.2", "SM §2"]},
-    {"id": "loc_ars", "type": "location", "kind": "cidade", "parent": "loc_regiao_do_rei", "name": "Ars", "summary": "Capital de Asura e maior cidade do mundo. Palácio de Prata no alto da colina, bulevares, coliseu, templos de Milis, aquedutos, sedes das maiores companhias de comércio e a sede da escola Deusa-Água.", "source": ["L-GEO §1.2", "L-CRON Era 4"]},
-    {"id": "loc_regiao_do_rei", "type": "location", "kind": "regiao", "parent": "loc_asura", "name": "Região do Rei", "summary": "Coração de Asura (família real): densidade alta, entreposto de tudo, vidraria fina exportada até Begaritt.", "source": ["L-GEO §1.2"]},
-    {"id": "loc_fittoa", "type": "location", "kind": "regiao", "parent": "loc_asura", "name": "Fittoa", "summary": "Nordeste do interior de Asura (família Boreas Greyrat): perfumes e flores, celeiro de cevada. Nobreza Boreas de temperamento famoso.", "source": ["L-GEO §1.2"], "adaptation": ["div_fittoa_intacta"]},
-    {"id": "loc_roa", "type": "location", "kind": "cidade", "parent": "loc_fittoa", "name": "Roa", "summary": "Capital regional de Fittoa; cidade-fortaleza de muralhas de 7–8 metros, último bastião nas guerras contra os demônios.", "source": ["L-GEO §1.2"]},
-    {"id": "loc_milbots", "type": "location", "kind": "regiao", "parent": "loc_asura", "name": "Milbots", "summary": "Família Notos Greyrat; a terra do álcool — cervejarias e o vinho das celebrações de Asura.", "source": ["L-GEO §1.2"]},
-    {"id": "loc_donati", "type": "location", "kind": "regiao", "parent": "loc_asura", "name": "Donati", "summary": "Família Zephirus Greyrat; açúcar e lã; exporta armas para aventureiros e mercenários do Norte.", "source": ["L-GEO §1.2"]},
-    {"id": "loc_wishiru", "type": "location", "kind": "regiao", "parent": "loc_asura", "name": "Wishiru", "summary": "Família Eurus Greyrat; portão dos mercadores que sobem do Sul.", "source": ["L-GEO §1.2"]},
-    {"id": "loc_porto_leste", "type": "location", "kind": "porto", "parent": "loc_continente_central", "name": "Porto Leste", "summary": "Costa sudeste do Central; elo marítimo com o Porto Oeste de Milis — a rota comercial mais movimentada do mundo.", "source": ["L-GEO §1.2", "L-GEO §7"]},
-    {"id": "loc_bigodes_do_dragao", "type": "location", "kind": "floresta", "parent": "loc_continente_central", "name": "Bigodes do Dragão", "summary": "Floresta entre o Norte e Asura, infestada de monstros e refúgio de bandidos foragidos do reino.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_norte_central", "type": "location", "kind": "regiao", "parent": "loc_continente_central", "name": "Territórios do Norte", "summary": "Frio, neve pesada, solo infértil, florestas extensas; nações pequenas e pobres em atrito. Monstros fortes e numerosos — destino de guerreiros em treino. Escravidão legal em boa parte.", "source": ["L-GEO §1.3", "SM §2"]},
-    {"id": "loc_ranoa", "type": "location", "kind": "reino", "parent": "loc_norte_central", "name": "Reino de Ranoa", "summary": "O ensino: sede da grande Universidade de Magia. Parte da Aliança das Nações da Magia.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_sharia", "type": "location", "kind": "cidade", "parent": "loc_ranoa", "name": "Sharia", "summary": "Construída de propósito na fronteira das três nações da magia: Universidade de Magia, sede da Guilda dos Magos e Oficina de Implementos de Neris. Caldeirão de raças; arquitetura para neve pesada.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_caerleon", "type": "location", "kind": "cidade", "parent": "loc_ranoa", "name": "Caerleon", "summary": "Cidade de fronteira de Ranoa.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_floresta_granizo", "type": "location", "kind": "floresta", "parent": "loc_ranoa", "name": "Floresta do Granizo", "summary": "Três dias ao norte de Sharia.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_neris", "type": "location", "kind": "reino", "parent": "loc_norte_central", "name": "Ducado de Neris", "summary": "A manufatura de implementos mágicos. Capital: Gyuranza, sede do clã Thunderbolt.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_gyuranza", "type": "location", "kind": "cidade", "parent": "loc_neris", "name": "Gyuranza", "summary": "Capital de Neris, sede do clã Thunderbolt.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_basherant", "type": "location", "kind": "reino", "parent": "loc_norte_central", "name": "Grão-Ducado de Basherant", "summary": "A pesquisa arcana.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_rosenburg", "type": "location", "kind": "cidade", "parent": "loc_basherant", "name": "Rosenburg", "summary": "O 'Portão dos Territórios do Norte', a dois meses de viagem da fronteira asurana; metade da renda vem da exportação de implementos mágicos para Asura.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_pipin", "type": "location", "kind": "cidade", "parent": "loc_basherant", "name": "Pipin", "summary": "Terceira maior cidade de Basherant.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_lago_cucuru", "type": "location", "kind": "lago", "parent": "loc_basherant", "name": "Lago Cucuru", "summary": "Três dias ao norte de Rosenburg.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_ruinas_galgua", "type": "location", "kind": "masmorra", "parent": "loc_basherant", "name": "Ruínas de Galgua", "summary": "Fortaleza subterrânea demônio da Primeira Guerra, obra de Largon-Hargon; hoje ninho de Snow Drakes, dois dias ao sul de Rosenburg.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_caverna_ilbron", "type": "location", "kind": "masmorra", "parent": "loc_basherant", "name": "Caverna de Ilbron", "summary": "Citada nos arredores de Rosenburg.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_floresta_trier", "type": "location", "kind": "floresta", "parent": "loc_basherant", "name": "Floresta de Trier", "summary": "Treants de neve e gelo; meio dia a oeste de Rosenburg.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_terra_sagrada_espadas", "type": "location", "kind": "territorio", "parent": "loc_norte_central", "name": "Terra Sagrada das Espadas", "summary": "Extremo noroeste, neve o ano inteiro; sede da escola Deus-Espada.", "source": ["L-GEO §1.3", "L-ORG §4"]},
-    {"id": "loc_biheiril", "type": "location", "kind": "reino", "parent": "loc_norte_central", "name": "Reino de Biheiril", "summary": "Extremo nordeste, cercado de montanhas e florestas; humanos e orcs convivem; refúgio discreto dos sobreviventes Superd.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_ilha_ogros", "type": "location", "kind": "ilha", "parent": "loc_continente_central", "name": "Ilha dos Ogros", "summary": "Arquipélago ao sul de Biheiril, onde vive o Deus Ogro com seu povo.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_toile", "type": "location", "kind": "reino", "parent": "loc_norte_central", "name": "Reino de Toile", "summary": "Reino pequeno, sem peso — cenário de intriga menor.", "source": ["L-GEO §1.3"]},
-    {"id": "loc_montanha_rugido_dragao", "type": "location", "kind": "montanha", "parent": "loc_mundo_humano", "name": "Montanha do Rugido do Dragão", "summary": "Lenda: o Deus Técnica habita o pico.", "source": ["L-NPC §1.1"], "confidence": "uncertain", "confidence_note": "lenda; localização não especificada"},
-    {"id": "loc_sul_central", "type": "location", "kind": "regiao", "parent": "loc_continente_central", "name": "Sul do Central", "summary": "Região fértil ao sul do Dragão Chorão, dividida ao meio pela Cordilheira do Rei Dragão (lar dos King Dragons).", "source": ["L-GEO §1.4"]},
-    {"id": "loc_zona_conflito", "type": "location", "kind": "regiao", "parent": "loc_sul_central", "name": "Zona de Conflito", "summary": "Metade norte do Sul: dezenas de nações pequenas guerreando em ciclo eterno; mercenário é profissão respeitável.", "facts": [{"claim": "Nações de referência: Reino de Dikuto, Império de Broze, Reino de Gardenia, Reino de Nekrina, Reino de Bista", "source": "L-GEO §1.4"}], "source": ["L-GEO §1.4", "SM §2"]},
-    {"id": "loc_markien", "type": "location", "kind": "reino", "parent": "loc_zona_conflito", "name": "País Mercenário de Markien", "summary": "Economia baseada em despachar mercenários às nações vizinhas.", "source": ["L-GEO §1.4", "L-ORG §5"]},
-    {"id": "loc_hammerpolka", "type": "location", "kind": "cidade", "parent": "loc_markien", "name": "HammerPolka", "summary": "Forja de armas e armaduras de Markien.", "source": ["L-GEO §1.4"]},
-    {"id": "loc_reino_rei_dragao", "type": "location", "kind": "reino", "parent": "loc_sul_central", "name": "Reino do Rei Dragão", "summary": "Metade sul do Sul: a terceira potência do mundo, com quatro estados vassalos. Consolidou soberania um século após o selamento de Laplace.", "source": ["L-GEO §1.4"]},
-    {"id": "loc_shirone", "type": "location", "kind": "reino", "parent": "loc_reino_rei_dragao", "name": "Reino de Shirone", "summary": "Vassalo com rei próprio, ~200 anos de história, colado na Zona de Conflito; sobreviveu por se aliar cedo ao Rei Dragão. Capital: Latakia.", "source": ["L-GEO §1.4"]},
-    {"id": "loc_latakia", "type": "location", "kind": "cidade", "parent": "loc_shirone", "name": "Latakia", "summary": "Capital de Shirone.", "source": ["L-GEO §1.4"]},
-    {"id": "loc_sanakia", "type": "location", "kind": "reino", "parent": "loc_reino_rei_dragao", "name": "Reino de Sanakia", "summary": "Vassalo; arroz.", "source": ["L-GEO §1.4"]},
-    {"id": "loc_kikka", "type": "location", "kind": "reino", "parent": "loc_reino_rei_dragao", "name": "Reino de Kikka", "summary": "Vassalo; óleos.", "source": ["L-GEO §1.4"], "facts": [{"claim": "O quarto vassalo não é nomeado nas fontes", "source": "L-GEO §1.4"}]}
+    {
+      "id": "loc_continente_central",
+      "type": "location",
+      "kind": "continente",
+      "parent": "loc_mundo_humano",
+      "name": "Continente Central",
+      "summary": "O maior continente, coração humano; partido em três regiões (Oeste, Norte, Sul) pela Cordilheira do Dragão Vermelho.",
+      "source": [
+        "L-GEO §1"
+      ]
+    },
+    {
+      "id": "loc_cordilheira_dragao_vermelho",
+      "type": "location",
+      "kind": "cordilheira",
+      "parent": "loc_continente_central",
+      "name": "Cordilheira do Dragão Vermelho",
+      "summary": "Cadeia colossal que estrutura o continente. Laplace soltou dragões-serpente nela; os Dragões Vermelhos descendentes são os monstros mais fortes do continente. Anatomia: Mandíbula Superior (noroeste), Dragão Chorão (separa o Norte), Mandíbula Inferior (termina abrupta perto da costa sul, abrindo a passagem Oeste–Sul). Os vales das mandíbulas são funis de pedágio, banditismo e controle militar.",
+      "source": [
+        "L-GEO §1.1"
+      ]
+    },
+    {
+      "id": "loc_asura",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_continente_central",
+      "name": "Reino de Asura",
+      "summary": "Autonomia sobre todo o Oeste: planícies férteis, rios, quase nenhuma floresta grande. A maior potência nacional do mundo; ser rei de Asura é ser a pessoa mais rica do mundo. Monstros fracos e raros — péssimo para viver de quest, ótimo para corte, comércio e ascensão social.",
+      "facts": [
+        {
+          "claim": "Perto da capital não existe pedido de subjugação acima de rank C",
+          "source": "L-GEO §1.2"
+        },
+        {
+          "claim": "Grandes casas seguem a etimologia COR + ANIMAL (Greyrat, Redbat, Bluewolf...); as quatro Greyrat regionais levam os nomes dos ventos",
+          "source": "L-GEO §1.2"
+        },
+        {
+          "claim": "Sucessão real é o esporte sangrento da elite, com facções de casas por herdeiro",
+          "source": "L-GEO §1.2"
+        }
+      ],
+      "source": [
+        "L-GEO §1.2",
+        "SM §2"
+      ]
+    },
+    {
+      "id": "loc_ars",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_regiao_do_rei",
+      "name": "Ars",
+      "summary": "Capital de Asura e maior cidade do mundo. Palácio de Prata no alto da colina, bulevares, coliseu, templos de Milis, aquedutos, sedes das maiores companhias de comércio e a sede da escola Deusa-Água.",
+      "source": [
+        "L-GEO §1.2",
+        "L-CRON Era 4"
+      ]
+    },
+    {
+      "id": "loc_regiao_do_rei",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_asura",
+      "name": "Região do Rei",
+      "summary": "Coração de Asura (família real): densidade alta, entreposto de tudo, vidraria fina exportada até Begaritt.",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "loc_fittoa",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_asura",
+      "name": "Fittoa",
+      "summary": "Nordeste do interior de Asura (família Boreas Greyrat): perfumes e flores, celeiro de cevada. Nobreza Boreas de temperamento famoso. Fittoa está DE PÉ: o Incidente de Teletransporte da obra não aconteceu neste mundo.",
+      "source": [
+        "L-GEO §1.2"
+      ],
+      "obra_notes": [
+        "obra_fittoa"
+      ]
+    },
+    {
+      "id": "loc_roa",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_fittoa",
+      "name": "Roa",
+      "summary": "Capital regional de Fittoa; cidade-fortaleza de muralhas de 7–8 metros, último bastião nas guerras contra os demônios.",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "loc_milbots",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_asura",
+      "name": "Milbots",
+      "summary": "Família Notos Greyrat; a terra do álcool — cervejarias e o vinho das celebrações de Asura.",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "loc_donati",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_asura",
+      "name": "Donati",
+      "summary": "Família Zephirus Greyrat; açúcar e lã; exporta armas para aventureiros e mercenários do Norte.",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "loc_wishiru",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_asura",
+      "name": "Wishiru",
+      "summary": "Família Eurus Greyrat; portão dos mercadores que sobem do Sul.",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "loc_porto_leste",
+      "type": "location",
+      "kind": "porto",
+      "parent": "loc_continente_central",
+      "name": "Porto Leste",
+      "summary": "Costa sudeste do Central; elo marítimo com o Porto Oeste de Milis — a rota comercial mais movimentada do mundo.",
+      "source": [
+        "L-GEO §1.2",
+        "L-GEO §7"
+      ]
+    },
+    {
+      "id": "loc_bigodes_do_dragao",
+      "type": "location",
+      "kind": "floresta",
+      "parent": "loc_continente_central",
+      "name": "Bigodes do Dragão",
+      "summary": "Floresta entre o Norte e Asura, infestada de monstros e refúgio de bandidos foragidos do reino.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_norte_central",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_continente_central",
+      "name": "Territórios do Norte",
+      "summary": "Frio, neve pesada, solo infértil, florestas extensas; nações pequenas e pobres em atrito. Monstros fortes e numerosos — destino de guerreiros em treino. Escravidão legal em boa parte.",
+      "source": [
+        "L-GEO §1.3",
+        "SM §2"
+      ]
+    },
+    {
+      "id": "loc_ranoa",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_norte_central",
+      "name": "Reino de Ranoa",
+      "summary": "O ensino: sede da grande Universidade de Magia. Parte da Aliança das Nações da Magia.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_sharia",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_ranoa",
+      "name": "Sharia",
+      "summary": "Construída de propósito na fronteira das três nações da magia: Universidade de Magia, sede da Guilda dos Magos e Oficina de Implementos de Neris. Caldeirão de raças; arquitetura para neve pesada.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_caerleon",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_ranoa",
+      "name": "Caerleon",
+      "summary": "Cidade de fronteira de Ranoa.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_floresta_granizo",
+      "type": "location",
+      "kind": "floresta",
+      "parent": "loc_ranoa",
+      "name": "Floresta do Granizo",
+      "summary": "Três dias ao norte de Sharia.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_neris",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_norte_central",
+      "name": "Ducado de Neris",
+      "summary": "A manufatura de implementos mágicos. Capital: Gyuranza, sede do clã Thunderbolt.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_gyuranza",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_neris",
+      "name": "Gyuranza",
+      "summary": "Capital de Neris, sede do clã Thunderbolt.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_basherant",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_norte_central",
+      "name": "Grão-Ducado de Basherant",
+      "summary": "A pesquisa arcana.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_rosenburg",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_basherant",
+      "name": "Rosenburg",
+      "summary": "O 'Portão dos Territórios do Norte', a dois meses de viagem da fronteira asurana; metade da renda vem da exportação de implementos mágicos para Asura.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_pipin",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_basherant",
+      "name": "Pipin",
+      "summary": "Terceira maior cidade de Basherant.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_lago_cucuru",
+      "type": "location",
+      "kind": "lago",
+      "parent": "loc_basherant",
+      "name": "Lago Cucuru",
+      "summary": "Três dias ao norte de Rosenburg.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_ruinas_galgua",
+      "type": "location",
+      "kind": "masmorra",
+      "parent": "loc_basherant",
+      "name": "Ruínas de Galgua",
+      "summary": "Fortaleza subterrânea demônio da Primeira Guerra, obra de Largon-Hargon; hoje ninho de Snow Drakes, dois dias ao sul de Rosenburg.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_caverna_ilbron",
+      "type": "location",
+      "kind": "masmorra",
+      "parent": "loc_basherant",
+      "name": "Caverna de Ilbron",
+      "summary": "Citada nos arredores de Rosenburg.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_floresta_trier",
+      "type": "location",
+      "kind": "floresta",
+      "parent": "loc_basherant",
+      "name": "Floresta de Trier",
+      "summary": "Treants de neve e gelo; meio dia a oeste de Rosenburg.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_terra_sagrada_espadas",
+      "type": "location",
+      "kind": "territorio",
+      "parent": "loc_norte_central",
+      "name": "Terra Sagrada das Espadas",
+      "summary": "Extremo noroeste, neve o ano inteiro; sede da escola Deus-Espada.",
+      "source": [
+        "L-GEO §1.3",
+        "L-ORG §4"
+      ]
+    },
+    {
+      "id": "loc_biheiril",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_norte_central",
+      "name": "Reino de Biheiril",
+      "summary": "Extremo nordeste, cercado de montanhas e florestas; humanos e orcs convivem; refúgio discreto dos sobreviventes Superd.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_ilha_ogros",
+      "type": "location",
+      "kind": "ilha",
+      "parent": "loc_continente_central",
+      "name": "Ilha dos Ogros",
+      "summary": "Arquipélago ao sul de Biheiril, onde vive o Deus Ogro com seu povo.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_toile",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_norte_central",
+      "name": "Reino de Toile",
+      "summary": "Reino pequeno, sem peso — cenário de intriga menor.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "loc_montanha_rugido_dragao",
+      "type": "location",
+      "kind": "montanha",
+      "parent": "loc_mundo_humano",
+      "name": "Montanha do Rugido do Dragão",
+      "summary": "Lenda: o Deus Técnica habita o pico.",
+      "source": [
+        "L-NPC §1.1"
+      ],
+      "in_world": "lenda; localização não especificada"
+    },
+    {
+      "id": "loc_sul_central",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_continente_central",
+      "name": "Sul do Central",
+      "summary": "Região fértil ao sul do Dragão Chorão, dividida ao meio pela Cordilheira do Rei Dragão (lar dos King Dragons).",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_zona_conflito",
+      "type": "location",
+      "kind": "regiao",
+      "parent": "loc_sul_central",
+      "name": "Zona de Conflito",
+      "summary": "Metade norte do Sul: dezenas de nações pequenas guerreando em ciclo eterno; mercenário é profissão respeitável.",
+      "facts": [
+        {
+          "claim": "Nações de referência: Reino de Dikuto, Império de Broze, Reino de Gardenia, Reino de Nekrina, Reino de Bista",
+          "source": "L-GEO §1.4"
+        }
+      ],
+      "source": [
+        "L-GEO §1.4",
+        "SM §2"
+      ]
+    },
+    {
+      "id": "loc_markien",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_zona_conflito",
+      "name": "País Mercenário de Markien",
+      "summary": "Economia baseada em despachar mercenários às nações vizinhas.",
+      "source": [
+        "L-GEO §1.4",
+        "L-ORG §5"
+      ]
+    },
+    {
+      "id": "loc_hammerpolka",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_markien",
+      "name": "HammerPolka",
+      "summary": "Forja de armas e armaduras de Markien.",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_reino_rei_dragao",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_sul_central",
+      "name": "Reino do Rei Dragão",
+      "summary": "Metade sul do Sul: a terceira potência do mundo, com quatro estados vassalos. Consolidou soberania um século após o selamento de Laplace.",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_shirone",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_reino_rei_dragao",
+      "name": "Reino de Shirone",
+      "summary": "Vassalo com rei próprio, ~200 anos de história, colado na Zona de Conflito; sobreviveu por se aliar cedo ao Rei Dragão. Capital: Latakia.",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_latakia",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_shirone",
+      "name": "Latakia",
+      "summary": "Capital de Shirone.",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_sanakia",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_reino_rei_dragao",
+      "name": "Reino de Sanakia",
+      "summary": "Vassalo; arroz.",
+      "source": [
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "loc_kikka",
+      "type": "location",
+      "kind": "reino",
+      "parent": "loc_reino_rei_dragao",
+      "name": "Reino de Kikka",
+      "summary": "Vassalo; óleos.",
+      "source": [
+        "L-GEO §1.4"
+      ],
+      "facts": [
+        {
+          "claim": "O quarto vassalo não é nomeado nas fontes",
+          "source": "L-GEO §1.4"
+        }
+      ]
+    }
   ]
 }

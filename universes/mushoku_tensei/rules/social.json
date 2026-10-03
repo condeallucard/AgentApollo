@@ -16,15 +16,33 @@
     "Regressão é possível e narrada com aviso (negligência, ferida tocada, promessa quebrada)",
     "Nível 3+ = a intimidade existe nas cenas"
   ],
-  "attitudes": ["hostile", "cold", "neutral", "friendly", "devoted"],
+  "attitudes": [
+    "hostile",
+    "cold",
+    "neutral",
+    "friendly",
+    "devoted"
+  ],
   "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33)",
   "fame": {
     "source": "SM §28",
     "no_mass_media": true,
-    "metrics": {"renome": [0, 100], "reputacao": [-100, 100]},
+    "metrics": {
+      "renome": [
+        0,
+        100
+      ],
+      "reputacao": [
+        0,
+        100
+      ]
+    },
     "scope": "por região — fama é local",
     "epithets": "o mundo apelida; o PC não escolhe o próprio epíteto",
-    "global_exception": "entrar nas Sete Potências (monumentos se atualizam no mundo inteiro)"
+    "global_exception": "entrar nas Sete Potências (monumentos se atualizam no mundo inteiro)",
+    "metrics_note": "SM §28: as duas métricas são 0–100 por região. Reputação 50 = neutra (rpg_interpretation); abaixo, falam mal; acima, falam bem",
+    "travel": "feito notável → rumor local em DIAS, regional em MESES, sempre distorcido; dentro dos muros de uma cidade grande, em HORAS (SM §24-A)",
+    "racial": "raças temidas carregam fama negativa DE NASCENÇA que feito nenhum apaga rápido"
   },
   "rumor_propagation": {
     "source": "SM §28, §24-A (palavras); dias = rpg_interpretation",
@@ -37,15 +55,69 @@
   },
   "nobility": {
     "source": "SM §29 (padrão Asura)",
-    "ladder": ["plebeu", "cidadão próspero", "cavaleiro", "baronete/barão", "visconde", "conde", "marquês", "duque", "rei"],
-    "ways_up": ["feito militar a serviço da coroa", "casamento", "serviço de corte", "compra disfarçada", "conquista/fundação na periferia"],
+    "ladder": [
+      "plebeu",
+      "cidadão próspero",
+      "cavaleiro",
+      "baronete/barão",
+      "visconde",
+      "conde",
+      "marquês",
+      "duque",
+      "rei"
+    ],
+    "ways_up": [
+      "feito militar a serviço da coroa",
+      "casamento",
+      "serviço de corte",
+      "compra disfarçada",
+      "conquista/fundação na periferia"
+    ],
     "new_house_rule": "Toda casa/facção criada nasce com soberania respondida: vassala (de quem?), mercante sem título, ou soberana (por que ninguém anexou?)",
     "rule_scope": "toda regra de mesa carrega escopo: mundo, reino ou domínio do PC"
   },
   "seven_powers": {
     "source": "SM §4",
     "rule": "POSTO ≠ NÍVEL: o monumento registra títulos reivindicados e desafios formais vencidos, nunca poder bruto",
-    "disputable": ["deus_morte", "deus_espada", "deus_norte"],
-    "npc_reasoning": "NPCs raciocinam pela pedra, não pela verdade"
+    "disputable": [
+      "deus_morte",
+      "deus_espada",
+      "deus_norte"
+    ],
+    "npc_reasoning": "NPCs raciocinam pela pedra, não pela verdade",
+    "seats": [
+      {
+        "seat": 1,
+        "post": "Deus Técnica"
+      },
+      {
+        "seat": 2,
+        "post": "Deus Dragão"
+      },
+      {
+        "seat": 3,
+        "post": "Deus Luta"
+      },
+      {
+        "seat": 4,
+        "post": "Deus Morte",
+        "disputable": true
+      },
+      {
+        "seat": 5,
+        "post": "Deus Espada",
+        "disputable": true
+      },
+      {
+        "seat": 6,
+        "post": "Deus Norte",
+        "disputable": true
+      },
+      {
+        "seat": 7,
+        "post": "posição histórica variável"
+      }
+    ],
+    "seats_source": "SM §4 (ordem da pedra do projeto; o nome selado de Laplace é a 7ª, L-NPC §1)"
   }
 }

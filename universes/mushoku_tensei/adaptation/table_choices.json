@@ -1,27 +1,94 @@
 {
   "category": "table_choices",
-  "description": "Escolhas de mesa para a era K440–470 (L-NPC). O POSTO é fato de mundo; o OCUPANTE nessa era é escolha da campanha. A campanha mantém, renomeia ou substitui e registra a escolha no seu estado (world/political_map.json e entities/).",
-  "level": "rpg_interpretation",
+  "description": "Escolhas de mesa definidas pelo próprio projeto (L-NPC, nota de uso): o POSTO é fato de mundo; o OCUPANTE na era K440–470 é sugestão que a mesa mantém, renomeia ou substitui sem quebrar nada, registrando no estado da campanha (world/political_map.json e entities/). Ordem dos assentos = SM §4.",
+  "level": "project",
   "seats": [
-    {"post": "Deus Técnica", "kind": "figura fixa", "default_occupant": "char_laplace_tecnica", "presence": "sombra distante até o fim da campanha"},
-    {"post": "Deus Dragão", "kind": "figura fixa", "default_occupant": "char_deus_dragao", "presence": "raríssimo; gatilhos: rank Rei+, peso político continental, território dele", "divergences": ["div_deus_dragao_herdeiro"]},
-    {"post": "Deus Luta", "kind": "figura fixa", "default_occupant": "char_badigadi", "presence": "convida para lutar, rindo"},
-    {"post": "Deus Demônio (assento selado)", "kind": "posição histórica", "default_occupant": "char_laplace_demonio", "presence": "um nome na pedra que não anda há 400 anos; se o selo enfraquecer, o monumento avisa o mundo"},
-    {"post": "Deus Morte", "kind": "posto disputável", "suggested_occupant": "char_randolph_marianne", "note": "ocupante sugerido do cânone da era da obra; datas em K440–470 não verificadas (auditoria C11)"},
-    {"post": "Deus Espada", "kind": "posto disputável", "suggested_occupant": "char_gal_farion", "note": "idem"},
-    {"post": "Deus Norte", "kind": "posto disputável", "suggested_occupant": "char_kalman_iii", "note": "idem"},
-    {"post": "Deusa-Água (sem assento)", "kind": "posto", "suggested_occupant": "char_reida_reia", "note": "idem"}
+    {
+      "seat": 1,
+      "post": "Deus Técnica",
+      "kind": "figura fixa",
+      "default_occupant": "char_laplace_tecnica",
+      "presence": "sombra distante até o fim da campanha (L-NPC §1.1)"
+    },
+    {
+      "seat": 2,
+      "post": "Deus Dragão",
+      "kind": "figura fixa",
+      "default_occupant": "char_deus_dragao",
+      "presence": "raríssimo; gatilhos: rank Rei+, peso político continental, território dele; sem nome até a mesa nomear (SM 4-A)"
+    },
+    {
+      "seat": 3,
+      "post": "Deus Luta",
+      "kind": "figura fixa",
+      "default_occupant": "char_badigadi",
+      "presence": "convida para lutar, rindo (L-NPC §1.3)"
+    },
+    {
+      "seat": 4,
+      "post": "Deus Morte",
+      "kind": "posto disputável",
+      "suggested_occupant": "char_randolph_marianne"
+    },
+    {
+      "seat": 5,
+      "post": "Deus Espada",
+      "kind": "posto disputável",
+      "suggested_occupant": "char_gal_farion"
+    },
+    {
+      "seat": 6,
+      "post": "Deus Norte",
+      "kind": "posto disputável",
+      "suggested_occupant": "char_kalman_iii"
+    },
+    {
+      "seat": 7,
+      "post": "posição histórica variável",
+      "kind": "histórica",
+      "default_occupant": "char_laplace_demonio",
+      "presence": "o nome selado; se o selo enfraquecer, o monumento avisa o mundo (L-NPC §1)"
+    },
+    {
+      "seat": null,
+      "post": "Deusa-Água (sem assento)",
+      "kind": "posto",
+      "suggested_occupant": "char_reida_reia"
+    }
   ],
   "vacant_posts": [
-    {"post": "Papa (casa Grimoire)", "org": "org_igreja_milis", "occupant": null},
-    {"post": "Cardeal / candidato da Expulsão", "org": "org_igreja_milis", "occupant": null},
-    {"post": "Chefes Doldia, Dedoldia e Adoldia", "org": "org_cla_doldia", "occupant": null},
-    {"post": "Grão-Mestre da Guilda dos Magos, Reitor da Universidade, Mestre da Oficina de Neris", "org": "org_triunvirato", "occupant": null},
-    {"post": "Quarto vassalo do Reino do Rei Dragão", "org": null, "occupant": null, "note": "não nomeado nas fontes — vaga livre de mesa"}
+    {
+      "post": "Papa (casa Grimoire)",
+      "org": "org_igreja_milis",
+      "occupant": null
+    },
+    {
+      "post": "Cardeal / candidato da Expulsão",
+      "org": "org_igreja_milis",
+      "occupant": null
+    },
+    {
+      "post": "Chefes Doldia, Dedoldia e Adoldia",
+      "org": "org_cla_doldia",
+      "occupant": null
+    },
+    {
+      "post": "Grão-Mestre da Guilda dos Magos, Reitor da Universidade, Mestre da Oficina de Neris",
+      "org": "org_triunvirato",
+      "occupant": null
+    },
+    {
+      "post": "Quarto vassalo do Reino do Rei Dragão",
+      "org": null,
+      "occupant": null,
+      "note": "não nomeado nas fontes — vaga livre de mesa"
+    }
   ],
   "usage_rules": [
-    "Rumor antes de rosto: todo nome do topo chega primeiro como história de taberna (L-NPC §3)",
-    "Um por arco: no máximo uma figura do topo em cena por arco",
-    "Registrar no estado da campanha ocupante escolhido, contato feito e impressão deixada"
+    "Rumor antes de rosto: todo nome do topo chega primeiro como história de taberna, distorcida e meses atrasada (L-NPC §3)",
+    "Um por arco: no máximo uma figura do topo em cena por arco; Deus Dragão e Perugius ainda mais raros (L-NPC §3)",
+    "POSTO ≠ NÍVEL em cena: NPCs medem o PC pela pedra e pelo rumor, nunca pela verdade (L-NPC §3)",
+    "O PC escolhe o jogo: desafiar um posto é sempre opção aberta, nunca sugerida pelo DM (L-NPC §3)",
+    "Registrar no estado da campanha: ocupante escolhido/renomeado, contato feito e impressão deixada (L-NPC §3)"
   ]
 }

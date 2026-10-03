@@ -15,7 +15,12 @@ from .errors import EngineError
 from .jsonio import load_json
 from .paths import universes_dir
 
-CONFIDENCE_LEVELS = ("canon_confirmed", "secondary", "uncertain", "rpg_interpretation", "rpg_created")
+# Camadas de autoridade (a de cima sempre vence):
+#   project            — os arquivos do autor (universes/<u>/source/): o mundo e o RPG
+#   obra               — a obra original: só SOMA onde o projeto não fala, nunca contradiz
+#   rpg_interpretation — lacuna preenchida pelo sistema / outros RPGs, adaptada ao mundo
+#   rpg_created        — criação nova do sistema: NÃO pertence ao cânone
+CONFIDENCE_LEVELS = ("project", "obra", "rpg_interpretation", "rpg_created")
 
 
 class Universe:
@@ -101,11 +106,16 @@ class Universe:
     def canon_get(self, cid: str) -> dict | None:
         return self.canon().get(cid)
 
-    def divergences(self) -> dict[str, dict]:
-        path = self.root / self.manifest.get("adaptation_dir", "adaptation") / "divergences.json"
+    def obra_notes(self) -> dict[str, dict]:
+        """Notas 'obra original ≠ este mundo' (adaptation/obra_original.json): o que NÃO importar."""
+        path = self.root / self.manifest.get("adaptation_dir", "adaptation") / "obra_original.json"
         if not path.exists():
             return {}
         return {d["id"]: d for d in load_json(path).get("entries", [])}
+
+    def source_siglas(self) -> dict[str, list[str]]:
+        """Siglas de fonte aceitas por camada (manifesto ``source_siglas``)."""
+        return {k: list(v) for k, v in self.manifest.get("source_siglas", {}).items()}
 
     def preset(self, name: str) -> dict:
         rel = self.manifest.get("presets", {}).get(name)

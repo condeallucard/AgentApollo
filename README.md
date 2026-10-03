@@ -58,5 +58,6 @@ Cinco camadas separadas por campanha: **WORLD STATE** (`world/`,
 Outro universo além de Mushoku Tensei: crie `universes/<novo>/` com as
 mesmas peças; engine, protocolos e skills não mudam.
 
-O material de lore é paráfrase de fontes de fãs (marcado como `secondary`
-no cânone) e conteúdo criado para o RPG é sempre identificado como tal.
+O mundo é o do autor: o Sistema Mestre e as lores em `universes/mushoku_tensei/source/`
+vencem sempre; a obra original só soma onde eles não falam, marcada como tal
+(`canon/README.md`).

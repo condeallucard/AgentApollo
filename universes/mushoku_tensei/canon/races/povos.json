@@ -1,20 +1,267 @@
 {
   "category": "races",
-  "description": "Povos do mundo (fatos de mundo). Bônus mecânicos ficam em rules/races.json (regra do RPG). Raças expandidas do Mundo Pleno ficam em adaptation/rpg_content/racas_expandidas.json.",
-  "defaults": {"confidence": "secondary"},
+  "description": "Povos do mundo do projeto. Bônus mecânicos ficam em rules/races.json. Raças jogáveis valem também para NPCs. Regra de elenco (SM §43): a rua mostra a demografia real do lugar; as raças expandidas (SM XI-6) são minorias que somam, nunca substituem.",
+  "defaults": {
+    "confidence": "project"
+  },
   "entries": [
-    {"id": "race_humano", "type": "race", "name": "Humanos", "summary": "Maioria dos continentes Central e Milis; presentes nos portos de todos os outros. Vida ~80 anos; civilização mais desenvolvida.", "source": ["SM §3", "SM §43"]},
-    {"id": "race_elfo", "type": "race", "name": "Elfos", "summary": "Longevos (centenas de anos), afinidade mágica, arcos; comunidades na Grande Floresta.", "source": ["SM §3", "SM §43", "L-GEO §2.2"]},
-    {"id": "race_anao", "type": "race", "name": "Anões", "summary": "Montanhas e forjas; os melhores ferreiros do mundo — item de mestre anão é referência mundial.", "source": ["SM §3", "SM §43"]},
-    {"id": "race_halfling", "type": "race", "name": "Halflings / povo pequeno", "summary": "Estatura de criança humana, ágeis e sociáveis; espalhados; sofrem desconfiança por parecerem crianças.", "source": ["SM §3", "SM §43"]},
-    {"id": "race_bestial", "type": "race", "name": "Raça Bestial (homens-fera)", "summary": "Orelhas e caudas animais, sentidos e físico aguçados. Lar: Grande Floresta (Dedoldia felinos, Adoldia caninos). Comuns como aventureiros e trabalhadores em todos os continentes. Contato físico é gramática normal de afeto.", "source": ["SM §43", "L-CULT §4", "L-GEO §2.2"]},
-    {"id": "race_migurd", "type": "race", "name": "Migurd", "summary": "Aparência de adolescente humano de cabelo e olhos azuis a vida inteira (~200 anos). Telepatia entre si. Vila no deserto do Continente Demônio com telhados de casco de Tartaruga de Pedra Gigante. Pacatos; caluniados por associação aos Superd.", "source": ["SM §3", "SM §43"]},
-    {"id": "race_superd", "type": "race", "name": "Superd", "summary": "Quase humanos de pele pálida e cabelo esmeralda, com joia vermelha na testa (terceiro olho que sente vida e mana). Nascem com cauda bifurcada que endurece, cai e vira a lança tridente pessoal. Vivem 500+ anos. O povo mais temido do mundo; sobreviventes refugiados em Biheiril.", "facts": [{"claim": "Passagem de navio para um Superd custa dezenas de vezes o normal", "source": "SM §43"}, {"claim": "Refúgio discreto no Reino de Biheiril", "source": "L-GEO §1.3"}], "source": ["SM §3", "SM §43", "L-CULT §5", "L-CRON Era 8"]},
-    {"id": "race_demonio_imortal", "type": "race", "name": "Demônios Imortais", "summary": "Linhagem do primeiro Deus Demônio; revivem mesmo obliterados. Raríssimos, antigos, excêntricos — individualidades (Reis Demônios clássicos), não povo de rua.", "source": ["SM §3", "SM §43"]},
-    {"id": "race_mar", "type": "race", "name": "Raça do Mar", "summary": "Povo aquático; o Mar de Ringus é domínio deles — a travessia existe porque eles toleram os navios. Comércio por cidades costeiras específicas (Kurasuma).", "source": ["SM §43", "L-GEO §6"]},
-    {"id": "race_celeste", "type": "race", "name": "Raça Celeste", "summary": "Humanoides alados de séculos de vida, no platô do Continente Divino; indiferença educada ao resto do mundo. Não lutaram na Guerra de Laplace e não carregam o tabu contra os Superd nem o medo de lanças.", "source": ["SM §43", "L-GEO §5", "L-CULT §5"]},
-    {"id": "race_dragao", "type": "race", "name": "Raça Dragão", "summary": "Praticamente extinta; indivíduos lendários, não elenco.", "source": ["SM §43"]},
-    {"id": "race_ogro_canonico", "type": "race", "name": "Povo ogro (Ilha dos Ogros)", "summary": "No arquipélago ao sul de Biheiril vive o Deus Ogro com seu povo — o precedente canônico usado pelas raças expandidas.", "source": ["L-GEO §1.3"]},
-    {"id": "race_mestico", "type": "race", "name": "Mestiços", "summary": "Comuns em toda parte (meio-elfo, meio-bestial, sangue demônio diluído); mestiços de demônio sofrem preconceito proporcional à visibilidade dos traços.", "source": ["SM §3", "SM §43"]}
+    {
+      "id": "race_humano",
+      "type": "race",
+      "name": "Humanos",
+      "summary": "Maioria dos continentes Central e Milis; presentes nos portos de todos os outros. Vida ~80 anos; civilização mais desenvolvida.",
+      "source": [
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_elfo",
+      "type": "race",
+      "name": "Elfos",
+      "summary": "Longevos (centenas de anos), afinidade mágica, arcos; comunidades na Grande Floresta.",
+      "source": [
+        "SM §3",
+        "SM §43",
+        "L-GEO §2.2"
+      ]
+    },
+    {
+      "id": "race_anao",
+      "type": "race",
+      "name": "Anões",
+      "summary": "Montanhas e forjas; os melhores ferreiros do mundo — item de mestre anão é referência mundial.",
+      "source": [
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_halfling",
+      "type": "race",
+      "name": "Halflings / povo pequeno",
+      "summary": "Estatura de criança humana, ágeis e sociáveis; espalhados; sofrem desconfiança por parecerem crianças. Na Grande Floresta também chamados de hobbits.",
+      "source": [
+        "SM §3",
+        "SM §43",
+        "L-GEO §2.2"
+      ]
+    },
+    {
+      "id": "race_bestial",
+      "type": "race",
+      "name": "Raça Bestial (homens-fera)",
+      "summary": "Orelhas e caudas animais, sentidos e físico aguçados. Lar: Grande Floresta (Dedoldia felinos, Adoldia caninos). Comuns como aventureiros e trabalhadores em todos os continentes. Contato físico é gramática normal de afeto.",
+      "source": [
+        "SM §43",
+        "L-CULT §4",
+        "L-GEO §2.2"
+      ],
+      "facts": [
+        {
+          "claim": "Vários povos (como os bestiais) têm cultura de contato físico normalizado — outra gramática de afeto, jogada como choque cultural com dignidade, sempre dentro de policies/content.md",
+          "source": "SM XI-6"
+        }
+      ]
+    },
+    {
+      "id": "race_migurd",
+      "type": "race",
+      "name": "Migurd",
+      "summary": "Aparência de adolescente humano de cabelo e olhos azuis a vida inteira (~200 anos). Telepatia entre si. Vila no deserto do Continente Demônio com telhados de casco de Tartaruga de Pedra Gigante. Pacatos; caluniados por associação aos Superd.",
+      "source": [
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_superd",
+      "type": "race",
+      "name": "Superd",
+      "summary": "Quase humanos de pele pálida e cabelo esmeralda, com joia vermelha na testa (terceiro olho que sente vida e mana). Nascem com cauda bifurcada que endurece, cai e vira a lança tridente pessoal. Vivem 500+ anos. O povo mais temido do mundo; sobreviventes refugiados em Biheiril.",
+      "facts": [
+        {
+          "claim": "Passagem de navio para um Superd custa dezenas de vezes o normal",
+          "source": "SM §43"
+        },
+        {
+          "claim": "Refúgio discreto no Reino de Biheiril",
+          "source": "L-GEO §1.3"
+        }
+      ],
+      "source": [
+        "SM §3",
+        "SM §43",
+        "L-CULT §5",
+        "L-CRON Era 8"
+      ]
+    },
+    {
+      "id": "race_demonio_imortal",
+      "type": "race",
+      "name": "Demônios Imortais",
+      "summary": "Linhagem do primeiro Deus Demônio; revivem mesmo obliterados. Raríssimos, antigos, excêntricos — individualidades (Reis Demônios clássicos), não povo de rua.",
+      "source": [
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_mar",
+      "type": "race",
+      "name": "Raça do Mar",
+      "summary": "Povo aquático; o Mar de Ringus é domínio deles — a travessia existe porque eles toleram os navios. Comércio por cidades costeiras específicas (Kurasuma).",
+      "source": [
+        "SM §43",
+        "L-GEO §6"
+      ]
+    },
+    {
+      "id": "race_celeste",
+      "type": "race",
+      "name": "Raça Celeste",
+      "summary": "Humanoides alados de séculos de vida, no platô do Continente Divino; indiferença educada ao resto do mundo. Não lutaram na Guerra de Laplace e não carregam o tabu contra os Superd nem o medo de lanças.",
+      "source": [
+        "SM §43",
+        "L-GEO §5",
+        "L-CULT §5"
+      ]
+    },
+    {
+      "id": "race_dragao",
+      "type": "race",
+      "name": "Raça Dragão",
+      "summary": "Praticamente extinta; indivíduos lendários, não elenco.",
+      "source": [
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_ogro_canonico",
+      "type": "race",
+      "name": "Povo ogro (Ilha dos Ogros)",
+      "summary": "No arquipélago ao sul de Biheiril vive o Deus Ogro com seu povo — o precedente canônico usado pelas raças expandidas.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "race_mestico",
+      "type": "race",
+      "name": "Mestiços",
+      "summary": "Comuns em toda parte (meio-elfo, meio-bestial, sangue demônio diluído); mestiços de demônio sofrem preconceito proporcional à visibilidade dos traços.",
+      "source": [
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "race_povos_demonio",
+      "type": "race",
+      "name": "Raça Demônio (rótulo político)",
+      "summary": "'Raça Demônio' (Majoku) é rótulo POLÍTICO-HISTÓRICO das DEZENAS de povos que lutaram ao lado dos demônios nas guerras antigas — fisiologias, vidas e aparências completamente variadas, a maioria humanoide (cor de cabelo/pele/olhos, marcas, longevidade, dons). Chifres e formas monstruosas existem, mas são a exceção do elenco de rua.",
+      "facts": [
+        {
+          "claim": "Discriminação: Milis hostil por doutrina; Central pragmático (ouro fala); no Continente Demônio os HUMANOS são a minoria olhada torto",
+          "source": "SM §43"
+        }
+      ],
+      "source": [
+        "SM §43",
+        "SM §3"
+      ],
+      "invariants": [
+        "MT-CAN-18"
+      ]
+    },
+    {
+      "id": "race_orc",
+      "type": "race",
+      "name": "Orcs",
+      "summary": "Convivem com humanos no Reino de Biheiril, no extremo nordeste do Central.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "race_goblin",
+      "type": "race",
+      "name": "Goblins",
+      "summary": "Povo tribal subestimado — pequenos, férteis, práticos; aptidão para emboscada e sobrevivência.",
+      "source": [
+        "SM XI-6"
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    },
+    {
+      "id": "race_hobgoblin",
+      "type": "race",
+      "name": "Hobgoblins",
+      "summary": "O degrau marcial dos goblins: altos, disciplinados, organizadores das tribos; aptidão tática.",
+      "source": [
+        "SM XI-6"
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    },
+    {
+      "id": "race_ogro",
+      "type": "race",
+      "name": "Ogros",
+      "summary": "Grandes, honrados, tradição guerreira e ferreira própria. NAÇÃO pequena de memória longa, não 'monstros' — precedente: o povo do Deus Ogro na Ilha dos Ogros.",
+      "source": [
+        "SM XI-6",
+        "L-GEO §1.3"
+      ],
+      "relations": [
+        {
+          "to": "race_ogro_canonico",
+          "kind": "mesmo povo"
+        }
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    },
+    {
+      "id": "race_kijin",
+      "type": "race",
+      "name": "Kijin (ogro-nobre)",
+      "summary": "Linhagem rara dos ogros: chifre discreto, porte nobre, talento marcial e mágico simultâneo; cada Kijin vivo carrega o peso da linhagem.",
+      "source": [
+        "SM XI-6"
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    },
+    {
+      "id": "race_daemon",
+      "type": "race",
+      "name": "Daemon",
+      "summary": "Entidades de mana densa encarnadas: longevidade extrema, afinidade profunda; frios por fora, intensos por dentro. A religião Milis os teme por princípio. Resistência inata a magia de rank inferior, por sangue.",
+      "source": [
+        "SM XI-6",
+        "SM §34"
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    },
+    {
+      "id": "race_meio_daemon",
+      "type": "race",
+      "name": "Meio-Daemon",
+      "summary": "Mestiço de Daemon: fração do dom e o problema social inteiro.",
+      "source": [
+        "SM XI-6"
+      ],
+      "obra_notes": [
+        "obra_racas"
+      ]
+    }
   ]
 }

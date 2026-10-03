@@ -1,74 +1,152 @@
 {
   "category": "characters",
   "description": "Topo do mundo fora da pedra (L-NPC §2). Postos vagos (Papa, Cardeal, chefes Doldia, cabeças do Triunvirato) ficam em organizations/ como posições sem ocupante canônico nomeado.",
-  "defaults": {"confidence": "secondary"},
+  "defaults": {
+    "confidence": "project"
+  },
   "entries": [
     {
       "id": "char_reida_reia",
       "type": "character",
       "name": "Reida Reia",
-      "aliases": ["Deusa-Água (era da obra)", "Water God"],
+      "aliases": [
+        "Deusa-Água (era da obra)",
+        "Water God"
+      ],
       "summary": "Deusa-Água da era da obra: anciã pequena, seca, impossível de acertar. Topo da escola defensiva, sede em Ars; figura de Estado de Asura.",
       "facts": [
-        {"claim": "A Deusa-Água não tem assento nas Sete Potências", "source": "L-NPC §2.1"},
-        {"claim": "Quer um sucessor à altura antes de o corpo ceder", "source": "L-NPC §2.1"}
+        {
+          "claim": "A Deusa-Água não tem assento nas Sete Potências",
+          "source": "L-NPC §2.1"
+        },
+        {
+          "claim": "Quer um sucessor à altura antes de o corpo ceder",
+          "source": "L-NPC §2.1"
+        }
       ],
-      "source": ["L-NPC §2.1"]
+      "source": [
+        "L-NPC §2.1"
+      ]
     },
     {
       "id": "char_perugius",
       "type": "character",
       "name": "Perugius Dola",
-      "aliases": ["Rei Dragão Blindado", "Armored Dragon King"],
+      "aliases": [
+        "Rei Dragão Blindado",
+        "Armored Dragon King"
+      ],
       "summary": "Um dos três heróis sobreviventes do selamento de Laplace. Sobrevoa o mundo no castelo voador Chaos Breaker, servido por espíritos-familiares mascarados. Majestade antiga, desprezo por Laplace.",
       "facts": [
-        {"claim": "Sobrevivente da batalha final contra Laplace, junto de Urupen e Kalman I", "source": "L-CRON Era 9"},
-        {"claim": "Testa pessoas com perguntas, não com lâminas; a resposta errada fecha o castelo para sempre", "source": "L-NPC §2.2"},
-        {"claim": "O calendário atual leva o nome dele (Dragão Blindado)", "source": "L-CRON Era 9"},
-        {"claim": "Aparição rara — presença é evento", "source": "L-NPC §2.2"}
+        {
+          "claim": "Sobrevivente da batalha final contra Laplace, junto de Urupen e Kalman I",
+          "source": "L-CRON Era 9"
+        },
+        {
+          "claim": "Testa pessoas com perguntas, não com lâminas; a resposta errada fecha o castelo para sempre",
+          "source": "L-NPC §2.2"
+        },
+        {
+          "claim": "O calendário atual leva o nome dele (Dragão Blindado)",
+          "source": "L-CRON Era 9"
+        },
+        {
+          "claim": "Aparição rara — presença é evento",
+          "source": "L-NPC §2.2"
+        }
       ],
-      "source": ["L-CRON Era 9", "L-NPC §2.2"],
-      "relations": [{"to": "item_chaos_breaker", "kind": "senhor do castelo"}]
+      "source": [
+        "L-CRON Era 9",
+        "L-NPC §2.2"
+      ],
+      "relations": [
+        {
+          "to": "item_chaos_breaker",
+          "kind": "senhor do castelo"
+        }
+      ]
     },
     {
       "id": "char_kishirika",
       "type": "character",
       "name": "Kishirika Kishirisu",
-      "aliases": ["Imperatriz Demônio"],
+      "aliases": [
+        "Imperatriz Demônio"
+      ],
       "summary": "A Imperatriz Demônio que morre e volta. Na era atual vaga como 'mendiga imperial' — poder de imperatriz, dignidade de moleca, fome eterna. Doze olhos mágicos, que às vezes concede.",
       "facts": [
-        {"claim": "Derrotada por Ars e seus companheiros na Primeira Grande Guerra Humano-Demônio", "source": "L-CRON Era 4"},
-        {"claim": "Ressuscitou e reacendeu a Segunda Guerra; morreu de novo pela mão de Badigadi", "source": "L-CRON Era 5"},
-        {"claim": "Morreu também perto do fim da Guerra de Laplace", "source": "L-CRON Era 8"},
-        {"claim": "Fonte canônica de olhos mágicos concedidos", "source": "L-NPC §2.3"}
+        {
+          "claim": "Derrotada por Ars e seus companheiros na Primeira Grande Guerra Humano-Demônio",
+          "source": "L-CRON Era 4"
+        },
+        {
+          "claim": "Ressuscitou e reacendeu a Segunda Guerra; morreu de novo pela mão de Badigadi",
+          "source": "L-CRON Era 5"
+        },
+        {
+          "claim": "Morreu também perto do fim da Guerra de Laplace",
+          "source": "L-CRON Era 8"
+        },
+        {
+          "claim": "Fonte canônica de olhos mágicos concedidos",
+          "source": "L-NPC §2.3"
+        }
       ],
-      "source": ["L-CRON Era 4-8", "L-NPC §2.3"],
-      "relations": [{"to": "char_badigadi", "kind": "noiva"}]
+      "source": [
+        "L-CRON Era 4-8",
+        "L-NPC §2.3"
+      ],
+      "relations": [
+        {
+          "to": "char_badigadi",
+          "kind": "noiva"
+        }
+      ]
     },
     {
       "id": "char_bagurahagura",
       "type": "character",
       "name": "Bagurahagura",
-      "aliases": ["Rei Demônio de Kurasuma"],
+      "aliases": [
+        "Rei Demônio de Kurasuma"
+      ],
       "summary": "Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.",
-      "source": ["L-GEO §3", "L-NPC §2.4"]
+      "source": [
+        "L-GEO §3",
+        "L-NPC §2.4"
+      ]
     },
     {
       "id": "char_necross_lacross",
       "type": "character",
       "name": "Necross Lacross",
-      "aliases": ["Rei Demônio imortal recluso"],
+      "aliases": [
+        "Rei Demônio imortal recluso"
+      ],
       "summary": "Rei Demônio imortal recluso; sua fortaleza é marco do Continente Demônio, muralha viva que nem Laplace removeu.",
-      "source": ["SM §44", "L-NPC §2.4"]
+      "source": [
+        "SM §44",
+        "L-NPC §2.4"
+      ]
     },
     {
       "id": "char_atophe",
       "type": "character",
       "name": "Atophe",
-      "aliases": ["Rei Demônio Imortal Atophe"],
+      "aliases": [
+        "Rei Demônio Imortal Atophe"
+      ],
       "summary": "Rei Demônio Imortal de fúria simples e lealdade mais simples ainda; avó de Kalman III.",
-      "source": ["L-NPC §1.6", "L-NPC §2.4"],
-      "relations": [{"to": "char_kalman_iii", "kind": "avó de"}]
+      "source": [
+        "L-NPC §1.6",
+        "L-NPC §2.4"
+      ],
+      "relations": [
+        {
+          "to": "char_kalman_iii",
+          "kind": "avó de"
+        }
+      ]
     }
   ]
 }

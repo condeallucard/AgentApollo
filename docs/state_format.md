@@ -39,7 +39,6 @@
   "title": "Cinzas de Fittoa",
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
-  "active_divergences": ["div_hitogami_removido", "div_fittoa_intacta"],
   "status": "active",
   "revision": 3,
   "player_character": "pc_rudi",

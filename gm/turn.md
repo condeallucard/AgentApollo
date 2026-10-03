@@ -30,7 +30,7 @@ precedido de um parágrafo de "anteriormente". Não re-narre a cena.
 python3 -m engine status <c>                 # onde, quando, quem
 cat campaigns/<c>/entities/characters/<id>.json   # fichas envolvidas
 python3 -m engine knows <c> <npc>            # o que o NPC sabe
-python3 -m engine canon get <id>             # fato canônico + divergências ativas
+python3 -m engine canon get <id>             # fato do mundo + notas 'obra ≠ este mundo'
 ```
 
 Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em

@@ -1,7 +1,7 @@
 {
   "id": "k_armored_dragon",
   "name": "Calendário do Dragão Blindado (Kōryū-reki)",
-  "source": "L-CRON (o ano zero e o nome: secondary); estações/meses = rpg_adaptation",
+  "source": "L-CRON (ano zero e nome); estações/meses = rpg_interpretation",
   "year_zero": "selamento de Laplace (fim da Grande Guerra de Laplace)",
   "notation": "K + ano (ex.: K450)",
   "seasons": ["primavera", "verao", "outono", "inverno"],

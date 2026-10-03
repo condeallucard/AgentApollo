@@ -131,17 +131,27 @@ Com subagentes, delegue entregando **só** os arquivos que o contrato
 permite (preferível para NPC). Quem grava é sempre o agente principal, pelo
 engine. Cada operação declara `by`; permissões em `agents/permissions.json`.
 
-## 10. Cânone, adaptação e campanha
+## 10. O mundo: hierarquia de fontes
 
-- `universes/<u>/canon/` é **imutável durante o jogo**; todo registro tem
-  `source` e `confidence`. Para afirmar que algo é cânone, cite o registro
-  ou o invariante (`MT-CAN-NN`).
-- **Nunca apresente como cânone algo criado pelo sistema.** A adaptação
-  (`adaptation/`) declara divergências (ex.: Hitogami removido) e conteúdo
-  criado.
-- A campanha pode divergir do cânone; divergência causada pelo jogo é
-  legítima e não se "corrige". PV, mana e atributos de personagens canônicos
-  são números **do RPG**.
+O mundo é o que o **autor** construiu em torno de Mushoku Tensei:
+`universes/mushoku_tensei/source/` (`MUSHOKU_TENSEI_*` — o Sistema Mestre e
+as lores). A camada de cima sempre vence:
+
+1. **Projeto** — os arquivos do autor, registrados em `canon/` (camada
+   `project`) e nas regras. Sem Hitogami; Deus Exterior; Deus Dragão sem nome
+   nem missão; mais povos que a obra; regras próprias.
+2. **Obra original** — pode somar onde o projeto não fala, **sem
+   contradizê-lo**, marcada `obra`. O que o projeto removeu ou redefiniu
+   (`adaptation/obra_original.json`) não volta pela obra, nem "de memória".
+3. **Outros RPGs / sistema** — preenchem lacunas, marcados, adaptados à
+   gramática do mundo (SM §39 erro 20).
+
+- `canon/` é **imutável durante o jogo**; todo registro tem `source` e
+  camada. Ao afirmar algo do mundo, cite o registro ou o invariante
+  (`MT-CAN-NN`). Nunca apresente invenção como fato do mundo.
+- A campanha diverge do mundo pelo que o jogo causa (é legítimo e não se
+  "corrige"). PV, mana e atributos de personagens do topo são números
+  **do RPG**. Protocolo: `gm/canon_and_sources.md`.
 
 ## 11. Memória, tempo e mundo vivo
 

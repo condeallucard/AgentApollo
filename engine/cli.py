@@ -178,8 +178,8 @@ def cmd_canon(args) -> int:
         clean = {k: v for k, v in rec.items() if not k.startswith("_")}
         clean["file"] = rec["_file"]
         clean.setdefault("confidence", rec["_defaults"].get("confidence"))
-        divs = u.divergences()
-        clean["divergences_active_in_preset"] = [divs[d] for d in rec.get("adaptation", []) if d in divs]
+        notes = u.obra_notes()
+        clean["obra_original"] = [notes[d] for d in rec.get("obra_notes", []) if d in notes]
         return _out(args, True, clean, json.dumps(clean, ensure_ascii=False, indent=2))
     if args.action == "index":
         data = canon_mod.build_index(u)

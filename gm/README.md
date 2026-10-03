@@ -14,7 +14,7 @@ Python, o mesmo protocolo é executado à mão sobre os mesmos JSON.
 | `time_and_world.md` | passagem de tempo, mundo vivo, time skip |
 | `combat.md` | combate estruturado |
 | `save_and_resume.md` | `/salvar`, `/sair`, `/continuar`, recuperação |
-| `canon_and_divergence.md` | consultar cânone, criar conteúdo, divergir |
+| `canon_and_sources.md` | consultar cânone, criar conteúdo, divergir |
 | `character_creation.md` | sessão zero e criação do PC |
 
 Contratos dos papéis que executam estes protocolos: `agents/`.

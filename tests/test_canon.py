@@ -35,11 +35,13 @@ class CanonIntegrityTest(SandboxCase):
         fresh = canon_mod.build_index(self.u)
         self.assertEqual(committed["entries"], fresh["entries"], "rode: python3 -m engine canon index")
 
-    def test_rpg_created_content_lives_in_adaptation_only(self):
-        rpg_dir = self.u.root / "adaptation" / "rpg_content"
-        for path in rpg_dir.glob("*.json"):
-            for entry in json.loads(path.read_text(encoding="utf-8")).get("entries", []):
-                self.assertIsNone(self.u.canon_get(entry["id"]), f"{entry['id']} (criado para o RPG) está no cânone")
+    def test_project_content_is_canon_not_adaptation(self):
+        """Deus Exterior e raças expandidas são do projeto (SM XI-3, XI-6), logo cânone."""
+        for cid in ("cosm_deus_exterior", "race_goblin", "race_kijin", "race_daemon"):
+            rec = self.u.canon_get(cid)
+            self.assertIsNotNone(rec, cid)
+            self.assertEqual(rec.get("confidence", rec["_defaults"]["confidence"]), "project", cid)
+        self.assertFalse((self.u.root / "adaptation" / "rpg_content").exists())
 
     def test_lint_catches_broken_entries(self):
         path = self.u.canon_dir() / "characters" / "historicos.json"
@@ -57,12 +59,11 @@ class CanonIntegrityTest(SandboxCase):
         for code in ("CANON_SOURCE", "CANON_CREATED", "CANON_REF"):
             self.assertIn(code, codes)
 
-    def test_divergences_referenced_by_preset_exist(self):
-        preset = self.u.preset("mundo_pleno_v7")
-        divs = self.u.divergences()
-        for d in preset["active_divergences"]:
-            self.assertIn(d, divs)
-            self.assertTrue(divs[d].get("summary") or divs[d].get("description") or divs[d].get("name"), d)
+    def test_obra_notes_state_the_project_version(self):
+        notes = self.u.obra_notes()
+        self.assertIn("obra_hitogami", notes)
+        for nid, note in notes.items():
+            self.assertTrue(note.get("project") and note.get("source"), nid)
 
 
 class CampaignVsCanonTest(SandboxCase):
@@ -95,10 +96,10 @@ class CampaignVsCanonTest(SandboxCase):
         self.assert_refused("CANON_REF", intent={"type": "creation.npc"},
                             state_changes=[create("rules", "entities/characters/npc_falso.json", npc)])
 
-    def test_campaign_records_its_preset_and_divergences(self):
+    def test_campaign_records_its_preset_and_no_world_toggles(self):
         meta = self.reopen().meta
         self.assertEqual(meta["preset"], "mundo_pleno_v7")
-        self.assertEqual(meta["active_divergences"], self.u.preset("mundo_pleno_v7")["active_divergences"])
+        self.assertNotIn("active_divergences", meta)  # o mundo não tem diais (SM XI-1)
 
     def test_canonical_locations_are_usable_without_copying(self):
         c = self.reopen()

@@ -4,15 +4,6 @@
   "title": "Cinzas de Fittoa",
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
-  "active_divergences": [
-    "div_hitogami_removido",
-    "div_deus_dragao_herdeiro",
-    "div_laplace_tecnica_objetivo",
-    "div_badigadi_ambicao",
-    "div_fittoa_intacta",
-    "div_sem_protagonista_canonico",
-    "div_deus_exterior"
-  ],
   "status": "active",
   "revision": 2,
   "player_character": "pc_rudi",

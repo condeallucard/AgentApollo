@@ -1,111 +1,130 @@
 {
   "category": "characters",
-  "description": "Ocupantes canônicos dos assentos das Sete Grandes Potências. Postos disputáveis têm o ocupante da era da obra; quem ocupa o posto numa campanha é escolha da mesa (adaptation/table_choices.json).",
-  "defaults": {"confidence": "secondary"},
+  "description": "Os assentos das Sete Grandes Potências na ordem da pedra do projeto (SM §4) e seus portadores. Figura fixa = fato de mundo. Posto disputável = o CARGO é fato de mundo; o ocupante na era K440–470 é sugestão do projeto que a mesa mantém, renomeia ou substitui (L-NPC, nota de uso; adaptation/table_choices.json).",
+  "defaults": {"confidence": "project"},
   "entries": [
     {
       "id": "char_laplace_tecnica",
       "type": "character",
-      "name": "Laplace, o Deus Técnica",
-      "aliases": ["Deus Técnica", "Technique God"],
-      "summary": "Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio. Herdou a obsessão pelo conhecimento e pelo topo. 1º assento.",
+      "seat": 1,
+      "post_kind": "figura fixa",
+      "name": "O Deus Técnica (Laplace)",
+      "aliases": ["Deus Técnica"],
+      "summary": "1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.",
       "facts": [
-        {"claim": "Um dos Generais Dragões do Deus Dragão original, encarregado de arquivar todas as técnicas e magias do mundo", "source": "L-CRON Era 2"},
-        {"claim": "Lenda: habita o pico da Montanha do Rugido do Dragão, servido por uma única pessoa", "source": "L-NPC §1.1"},
-        {"claim": "Paradeiro: desaparecido (wiki)", "source": "FW-7P"},
-        {"claim": "Foi o Deus Técnica quem cunhou o nome 'Sete Grandes Potências' e escolheu os outros seis", "source": "FW-7P"}
+        {"claim": "Um dos cinco Generais Dragões do Deus Dragão original, encarregado de reunir e arquivar todas as técnicas e magias do mundo como legado ao herdeiro", "source": "L-CRON Era 2"},
+        {"claim": "Paradeiro (lenda): o pico da Montanha do Rugido do Dragão, servido por uma única pessoa — ninguém confirma, ninguém volta para desmentir", "source": "L-NPC §1.1"},
+        {"claim": "Reação à anomalia: é o único ser para quem um PC acima da escala é BOA notícia; se a lenda do PC chegar ao pico, quem desce é o encontro de fim absoluto de campanha (SM 4-B, degrau 6). Até lá, no máximo sombra distante", "source": "L-NPC §1.1"},
+        {"claim": "Teria sido o Deus Técnica quem cunhou o nome 'Sete Grandes Potências' e escolheu os outros seis", "source": "FW-7P", "confidence": "obra"}
       ],
-      "source": ["L-CRON Era 2, 3, 5", "L-NPC §1.1", "FW-7P"],
-      "relations": [{"to": "char_laplace_demonio", "kind": "outra metade da mesma alma"}],
-      "adaptation": ["div_laplace_tecnica_objetivo"]
+      "source": ["L-CRON Era 2, 3, 5", "L-NPC §1.1", "SM §4"],
+      "relations": [{"to": "char_laplace_demonio", "kind": "outra metade da mesma alma"}, {"to": "loc_montanha_rugido_dragao", "kind": "paradeiro lendário"}],
+      "obra_notes": ["obra_laplace_tecnica"]
     },
     {
       "id": "char_deus_dragao",
       "type": "character",
-      "name": "Orsted, o Deus Dragão",
-      "aliases": ["Deus Dragão", "Dragon God", "Orsted"],
-      "summary": "O ser mais forte em atividade no plano mortal; 2º assento. Filho do Deus Dragão original, enviado ao futuro.",
+      "seat": 2,
+      "post_kind": "figura fixa",
+      "name": "O Deus Dragão",
+      "aliases": ["Deus Dragão"],
+      "summary": "2º assento: o ser mais forte em atividade no plano mortal. Filho e HERDEIRO do Deus Dragão original, enviado ao futuro para a linhagem sobreviver à era que o pai incendiou. Figura solo e neutra: sem missão, sem inimigo, sem apóstolos, sem plano de séculos. SEM nome pré-definido — a mesa o nomeia se ele algum dia entrar em cena.",
       "facts": [
-        {"claim": "Na obra, foi enviado ao futuro com a missão de derrotar o Hitogami", "source": "L-CRON Era 2"},
-        {"claim": "Vive em ciclos: reviveu o mundo mais de cem vezes", "source": "SM §4-A"},
-        {"claim": "Na obra, carrega uma maldição que causa medo instintivo nos outros", "source": "SM §4-A", "confidence": "secondary"},
-        {"claim": "Holder ativo do 2º assento (wiki)", "source": "FW-7P"}
+        {"claim": "Vive em ciclos — reviveu o mundo mais de cem vezes —, mas isso é história pessoal, não plano em andamento", "source": "SM §4-A"},
+        {"claim": "Pano de fundo raríssimo: a maioria das campanhas nunca o encontra, e isso é o padrão esperado", "source": "SM §4-A"},
+        {"claim": "Contato só se o PC chamar a atenção dele: poder de rank Rei+, peso político continental ou proximidade de um território que ele considera seu", "source": "SM §4-A"},
+        {"claim": "Quando aparece: curiosidade glacial — observa, às vezes testa (violento e direto), decide se o PC serve ou atrapalha e segue. Sem recrutamento, sem conselho-profecia, sem agenda envolvendo o PC", "source": "SM §4-A"},
+        {"claim": "Não amaldiçoa ninguém com medo instintivo: a presença intimida só pela escala de poder", "source": "SM §4-A"},
+        {"claim": "Não conhece o Deus Exterior (cosmos diferentes); um encontro seria curiosidade mútua, não rivalidade", "source": "SM XI-3"},
+        {"claim": "Nunca viu, em cem ciclos, uma variável como um PC de poder grande o bastante para chamar sua atenção", "source": "SM XI-3"}
       ],
-      "source": ["SM §4-A", "L-CRON Era 2", "L-NPC §1.2", "FW-7P"],
-      "adaptation": ["div_hitogami_removido", "div_deus_dragao_herdeiro"]
+      "source": ["SM §4", "SM §4-A", "L-CRON Era 2", "L-NPC §1.2", "SM XI-3"],
+      "relations": [{"to": "char_deus_dragao_original", "kind": "filho e herdeiro de"}],
+      "obra_notes": ["obra_deus_dragao", "obra_hitogami"]
     },
     {
       "id": "char_badigadi",
       "type": "character",
+      "seat": 3,
+      "post_kind": "figura fixa",
       "name": "Badigadi",
-      "aliases": ["Deus Luta", "Fighting God"],
-      "summary": "Rei Demônio imortal, colosso de pele negra e seis braços, riso fácil e teatral. 3º assento. Líder informal da Facção Moderada demônio, com corte em Rikaris.",
+      "aliases": ["Deus Luta"],
+      "summary": "3º assento. Rei Demônio imortal, colosso de pele negra e seis braços (Raça Demônio Imortal), riso fácil e teatralidade genuína. Corte em Rikaris, a cidade na cratera; líder informal da Facção Moderada demônio.",
       "facts": [
-        {"claim": "Dominou boa parte da humanidade na Segunda Grande Guerra Humano-Demônio", "source": "L-CRON Era 5"},
-        {"claim": "Encontrou e vestiu a Armadura do Deus da Luta, matou Kishirika com ela e partiu a alma de Laplace em duas", "source": "L-CRON Era 5"},
+        {"claim": "Na Segunda Grande Guerra Humano-Demônio dominou boa parte da humanidade por ambição e cálculo próprios", "source": "L-CRON Era 5"},
+        {"claim": "Encontrou e vestiu a Armadura do Deus da Luta, matou Kishirika com ela e, na batalha final contra Laplace, partiu a alma dele em duas", "source": "L-CRON Era 5"},
         {"claim": "Ficou fora da unificação de Laplace há ~1.000 anos (Facção Moderada)", "source": "L-CRON Era 7"},
-        {"claim": "Governa Rikaris, a cidade na cratera do antigo castelo de Kishirika", "source": "L-GEO §3"},
-        {"claim": "Noivo eterno de Kishirika", "source": "L-NPC §1.3"},
-        {"claim": "Status na wiki: desaparecido", "source": "FW-7P"}
+        {"claim": "Quer divertir-se através dos séculos; leva a sério só a Moderação e a noiva eterna, Kishirika", "source": "L-NPC §1.3"},
+        {"claim": "Reação à anomalia: CONVIDA PARA LUTAR, rindo, sem ódio. Perder custa só ossos; vencer o imortal não o mata — vira amizade escandalosa e o rumor mais barulhento do Continente Demônio", "source": "L-NPC §1.3"}
       ],
-      "source": ["L-CRON Era 5, 7", "L-NPC §1.3", "L-GEO §3", "FW-7P"],
-      "relations": [{"to": "char_kishirika", "kind": "noivo"}],
-      "adaptation": ["div_badigadi_ambicao"]
-    },
-    {
-      "id": "char_laplace_demonio",
-      "type": "character",
-      "name": "Laplace, o Deus Demônio",
-      "aliases": ["Deus Demônio", "Demon God"],
-      "summary": "Metade da alma de Laplace que herdou o ódio pela humanidade. Unificou o Continente Demônio, travou a Grande Guerra de Laplace e foi SELADO no ano K0. 4º assento (inativo).",
-      "facts": [
-        {"claim": "Renasceu há ~1.000 anos e unificou as tribos demônio", "source": "L-CRON Era 7"},
-        {"claim": "Deu lanças amaldiçoadas aos Superd perto do fim da guerra", "source": "L-CRON Era 8"},
-        {"claim": "Selado, não morto, pelos Sete Heróis", "source": "L-CRON Era 9"},
-        {"claim": "Ocupa o 4º assento, inativo por estar selado", "source": "FW-7P"}
-      ],
-      "source": ["L-CRON Era 7-9", "L-NPC §1", "FW-7P"],
-      "relations": [{"to": "char_laplace_tecnica", "kind": "outra metade da mesma alma"}]
+      "source": ["L-CRON Era 5, 7", "L-NPC §1.3", "L-GEO §3", "SM §4"],
+      "relations": [{"to": "char_kishirika", "kind": "noivo"}, {"to": "loc_rikaris", "kind": "corte"}, {"to": "org_faccao_moderada", "kind": "líder informal"}],
+      "obra_notes": ["obra_badigadi"]
     },
     {
       "id": "char_randolph_marianne",
       "type": "character",
+      "seat": 4,
+      "post_kind": "posto disputável — ocupante sugerido",
       "name": "Randolph Marianne",
-      "aliases": ["Deus Morte (era da obra)", "Death God"],
-      "summary": "Portador do posto de Deus Morte na era da obra; vive como cozinheiro de corte no sul do Central. Excêntrico, cortês, letal a curta distância. 5º assento.",
+      "aliases": ["Deus Morte (ocupante sugerido)"],
+      "summary": "4º assento (Deus Morte), ocupante sugerido para K440–470. Vive como COZINHEIRO de corte no sul do Central (Reino do Rei Dragão e órbita); excêntrico, cortês, letal em distâncias curtas demais para se contar. Quer paz para cozinhar; o título é fardo e seguro de vida.",
       "facts": [
-        {"claim": "O posto de Deus Morte se herda pela morte do portador; é a lâmina mais rápida em matar, não em duelar", "source": "L-NPC §1.4"},
-        {"claim": "Considerado mais fraco que Deus Espada, Deusa-Água e Deus Norte em luta aberta, e ainda assim acima deles na pedra", "source": "L-NPC §1.4"},
-        {"claim": "Holder ativo do 5º assento (wiki)", "source": "FW-7P"}
+        {"claim": "O CARGO: título herdado pela morte do portador — o assassino-mor do mundo, a lâmina mais rápida em matar, não em duelar", "source": "L-NPC §1.4"},
+        {"claim": "Ilustração viva de POSTO ≠ NÍVEL: considerado mais fraco que o Deus Espada, a Deusa-Água e o Deus Norte em luta aberta, e mesmo assim senta ACIMA deles na pedra", "source": "L-NPC §1.4"},
+        {"claim": "Reação à anomalia: nenhuma — finge que não soube, porque a anomalia não quer o título dele… espera ele", "source": "L-NPC §1.4"}
       ],
-      "source": ["L-NPC §1.4", "FW-7P"]
+      "source": ["L-NPC §1.4", "SM §4"]
     },
     {
       "id": "char_gal_farion",
       "type": "character",
+      "seat": 5,
+      "post_kind": "posto disputável — ocupante sugerido",
       "name": "Gal Farion",
-      "aliases": ["Deus Espada (era da obra)", "Sword God"],
-      "summary": "Deus Espada da era da obra: cara de lobo feroz, cicatriz sob o olho esquerdo, colecionador de espadas, pedagogo de verdade. 6º assento.",
+      "aliases": ["Deus Espada (ocupante sugerido)"],
+      "summary": "5º assento (Deus Espada), ocupante sugerido para K440–470: cara de lobo feroz, cicatriz sob o olho esquerdo, colecionador de espadas; calmo, arrogante na medida, PEDAGOGO de verdade.",
       "facts": [
-        {"claim": "O duelo que dá o título decide também quem controla a Terra Sagrada das Espadas", "source": "L-NPC §1.5"},
-        {"claim": "História pública: Santo-Espada teimoso que perdeu feio para um 'monstro de gente' e treinou até o topo", "source": "L-NPC §1.5"},
-        {"claim": "Holder ativo do 6º assento (wiki)", "source": "FW-7P"}
+        {"claim": "O CARGO: topo da escola Deus-Espada e senhor de fato da Terra Sagrada das Espadas; o duelo que dá o título decide quem controla o dojo-estado", "source": "L-NPC §1.5"},
+        {"claim": "História pública: Santo-Espada teimoso que perdeu feio para um monstro de gente, manteve os quatro membros e a lição, e treinou até o topo da geração", "source": "L-NPC §1.5"},
+        {"claim": "Quer formar a lâmina que supere a dele — e morrer no duelo certo, não na cama", "source": "L-NPC §1.5"},
+        {"claim": "Reação à anomalia: manda um Rei-Espada descer a montanha para TESTAR; conforme o relatório, vem o convite — ou ele mesmo desce", "source": "L-NPC §1.5"}
       ],
-      "source": ["L-NPC §1.5", "FW-7P"]
+      "source": ["L-NPC §1.5", "SM §4"]
     },
     {
       "id": "char_kalman_iii",
       "type": "character",
-      "name": "Alexander Rybak (Kalman III)",
-      "aliases": ["Deus Norte (era da obra)", "North God", "Alexander"],
-      "summary": "Deus Norte da era da obra; mestiço da Raça Demônio Imortal, neto do Rei Demônio Atophe; porta uma lâmina lendária que manipula a gravidade; faminto por ser herói de história. 7º assento.",
+      "seat": 6,
+      "post_kind": "posto disputável — ocupante sugerido",
+      "name": "Kalman III (Alexander)",
+      "aliases": ["Deus Norte (ocupante sugerido)", "Alexander"],
+      "summary": "6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.",
       "facts": [
-        {"claim": "A linhagem Kalman foi fundada pelo herói da Guerra de Laplace, Kalman I", "source": "L-NPC §1.6"},
-        {"claim": "Neto de Atophe", "source": "L-NPC §1.6"},
-        {"claim": "Holder ativo do 7º assento (wiki)", "source": "FW-7P"}
+        {"claim": "O CARGO: a linhagem Kalman, fundada por Kalman I, passa por desafio onde o portador estiver — a escola errante não tem trono, tem estrada", "source": "L-NPC §1.6"},
+        {"claim": "Quer a luta que vire lenda", "source": "L-NPC §1.6"},
+        {"claim": "Reação à anomalia: aparece SOZINHO, sem carta, no meio do caminho do PC — o desafiante aleatório canônico. Recusa não ofende; adia", "source": "L-NPC §1.6"},
+        {"claim": "Nome completo na obra: Alexander Carman Rybak", "source": "OBRA (wiki)", "confidence": "obra"}
       ],
-      "source": ["L-NPC §1.6", "FW-7P"],
-      "relations": [{"to": "char_atophe", "kind": "neto de"}, {"to": "char_kalman_i", "kind": "linhagem de"}]
+      "source": ["L-NPC §1.6", "SM §4"],
+      "relations": [{"to": "char_atophe", "kind": "neto de"}, {"to": "char_kalman_i", "kind": "linhagem de"}, {"to": "item_lamina_gravidade", "kind": "portador"}]
+    },
+    {
+      "id": "char_laplace_demonio",
+      "type": "character",
+      "seat": 7,
+      "post_kind": "posição histórica variável",
+      "name": "O Deus Demônio (Laplace)",
+      "aliases": ["Deus Demônio"],
+      "summary": "Metade da alma de Laplace que herdou o ódio pela humanidade. Renasceu há ~1.000 anos, unificou o Continente Demônio, travou a Grande Guerra de Laplace e foi SELADO (não morto) no ano K0. Na pedra, é a 7ª posição — 'histórica variável': um nome que não anda há 400 anos e que todo letrado sabe o que significa.",
+      "facts": [
+        {"claim": "Deu lanças amaldiçoadas aos guerreiros Superd perto do fim da guerra", "source": "L-CRON Era 8"},
+        {"claim": "Selado pelos Sete Heróis; pode retornar — gancho pronto de ameaça de fim de mundo", "source": "L-CRON Era 9; L-CRON (o calendário atual)"},
+        {"claim": "Se o selo enfraquecer, o monumento avisa o mundo antes de qualquer espião", "source": "L-NPC §1"}
+      ],
+      "source": ["L-CRON Era 5, 7, 8, 9", "L-NPC §1", "SM §4"],
+      "relations": [{"to": "char_laplace_tecnica", "kind": "outra metade da mesma alma"}],
+      "obra_notes": ["obra_sete_potencias"]
     }
   ]
 }

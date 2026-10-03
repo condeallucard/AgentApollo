@@ -1,23 +1,24 @@
-# Adaptação do RPG — Mushoku Tensei
+# adaptation/ — obra original × este mundo, e escolhas de mesa
 
-O que esta linha de campanha **muda** em relação ao cânone, e o que o RPG
-**cria** porque o cânone não tem. Nada aqui é apresentado como cânone.
+O mundo deste RPG é o do **projeto** (`../source/`, camada 1), registrado em
+`../canon/`. Esta pasta NÃO muda o mundo: ela guarda o que ajuda o Mestre a
+não errar a camada.
 
-| Arquivo | Conteúdo | Nível |
-|---|---|---|
-| `divergences.json` | divergências declaradas (ex.: Hitogami removido), cada uma apontando o registro canônico que sobrepõe | `rpg_created` |
-| `table_choices.json` | escolhas de mesa: ocupantes de postos em K440–470, vagas sem nome | `rpg_interpretation` / `rpg_created` |
-| `rpg_content/deus_exterior.json` | o Deus Exterior (patrono do Reencarnado), criado pelo SM XI-3 | `rpg_created` |
-| `rpg_content/racas_expandidas.json` | goblins, hobgoblins, ogros, kijin, daemons (SM XI-6) | `rpg_created` |
-| `presets/mundo_pleno_v7.json` | o pacote que uma campanha nova aplica: divergências ativas, ano inicial, diais padrão | — |
+| Arquivo | Para quê |
+|---|---|
+| `obra_original.json` | Onde a obra original difere deste mundo (Hitogami não existe; Deus Dragão sem nome nem missão; ordem da pedra do SM §4; Fittoa de pé; mais povos; Deus Exterior). **Não são opções**: o projeto vale sempre. Cada nota tem `blocked_patterns`, que o `canon lint` recusa no cânone. |
+| `table_choices.json` | Escolhas de mesa que o próprio projeto prevê (L-NPC): ocupantes sugeridos dos postos em K440–470, vagas sem nome. A campanha mantém, renomeia ou substitui e registra no seu estado. |
+| `presets/` | Ponto de partida de campanha nova (data inicial, diais padrão do PC). O mundo não tem diais (SM XI-1). |
 
-## Como uma campanha usa isto
+## Hierarquia de fontes
 
-1. `python3 -m engine new <id> --preset mundo_pleno_v7` copia
-   `campaigns/_template/` e registra no `campaign.json` o preset e as
-   divergências ativas.
-2. Durante o jogo, o GM consulta o cânone (`canon/`) e **depois** a
-   divergência que o sobrepõe (campo `adaptation` do registro canônico).
-3. Divergências **novas**, nascidas do jogo (o PC matou alguém, mudou a
-   história), não vêm para cá: ficam no estado da campanha. Esta pasta só
-   muda em modo de desenvolvimento.
+1. **Projeto** (`project`): os arquivos `MUSHOKU_TENSEI_*`. Vencem sempre.
+2. **Obra** (`obra`): pode somar onde o projeto não fala, sem contradizê-lo,
+   marcada com a fonte (`OBRA (wiki)`, `FW-…`).
+3. **Outros RPGs / sistema** (`rpg_interpretation`): lacunas, adaptadas à
+   física do mundo (SM §39 erro 20: nada de painel de status, Voz do Mundo,
+   skills de outro cenário).
+
+Conteúdo **novo criado em jogo** (o PC matou alguém, fundou uma casa) não vem
+para cá: fica no estado da campanha. Regra ou fato novo do mundo entra no
+projeto por decisão do autor.

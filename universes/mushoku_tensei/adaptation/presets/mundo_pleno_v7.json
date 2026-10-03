@@ -1,18 +1,17 @@
 {
   "id": "mundo_pleno_v7",
   "name": "Mundo Pleno v7.8",
-  "source": ["SM XI", "SM §42"],
-  "description": "Preset padrão: o mundo canônico em profundidade total, só o PC com diais; Hitogami removido; Deus Exterior opcional; campanha com personagens originais.",
-  "active_divergences": [
-    "div_hitogami_removido",
-    "div_deus_dragao_herdeiro",
-    "div_laplace_tecnica_objetivo",
-    "div_badigadi_ambicao",
-    "div_fittoa_intacta",
-    "div_sem_protagonista_canonico",
-    "div_deus_exterior"
+  "source": [
+    "SM XI",
+    "SM §42"
   ],
-  "start_date": {"year": 450, "season": "primavera", "day": 1, "minute": 480},
+  "description": "Preset padrão (SM XI): o MUNDO roda sempre em profundidade total e nunca é configurável; só o PC tem diais (origem, poder, deslocamento, patrono, herança, ritmo, dificuldade).",
+  "start_date": {
+    "year": 450,
+    "season": "primavera",
+    "day": 1,
+    "minute": 480
+  },
   "start_date_note": "L-CRON sugere K440–470; K450 é o meio da faixa",
   "default_config": {
     "origin": "native",
@@ -25,7 +24,13 @@
     "heritage": "off",
     "pace": "acelerado_total",
     "difficulty": "narrativa",
-    "content": {"themes": {"slavery": "present", "violence": "present", "tragedy": "present"}},
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
     "language": "pt-BR",
     "offline_time": "none",
     "npc_initiative_every_turns": 3

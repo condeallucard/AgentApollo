@@ -40,7 +40,6 @@ def new_campaign(cid: str, universe: str = "mushoku_tensei", preset: str | None 
         if preset:
             p = u.preset(preset)
             meta["preset"] = preset
-            meta["active_divergences"] = list(p.get("active_divergences", []))
             meta["config"] = copy.deepcopy(p.get("default_config", meta.get("config", {})))
             start = p.get("start_date")
         else:

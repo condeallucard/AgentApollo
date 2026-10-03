@@ -11,6 +11,25 @@
 
 ---
 
+
+## 0. Hierarquia de fontes (revisão de 2026-10-03)
+
+Esta auditoria tratou, na primeira versão, a wiki da obra como árbitro
+quando o Sistema Mestre divergia dela (item C4). **Isso estava errado.** Os
+arquivos `MUSHOKU_TENSEI_*` são o RPG e o mundo do autor, construído em
+torno de Mushoku Tensei com mudanças deliberadas. Hierarquia vigente:
+
+1. **Projeto** (os 6 arquivos) — vence sempre. Contradição interna se
+   resolve pelas regras deles (patch mais recente, fonte única declarada,
+   notas de reconciliação).
+2. **Obra original** — soma onde o projeto não fala, sem contradizê-lo.
+3. **Outros RPGs / sistema** — lacunas, adaptadas à física do mundo.
+
+Onde esta auditoria fala em "divergência" do projeto em relação à obra,
+leia: "fato do mundo do projeto que difere da obra" (registrado em
+`adaptation/obra_original.json` para o agente não importar a obra). O
+diagnóstico da correção está em `dev/fidelidade_fonte.md`.
+
 ## 1. Inventário
 
 | Arquivo | Linhas | Papel real | Destino |
@@ -256,14 +275,14 @@ sobrecarregada (SM §16), Cumulonimbus (SM §16), uso típico da Ministra
 | C1 | **Triunvirato**: "Guilda de Magia + Universidade + Guilda Mercenária" | SM §2 vs L-GEO §1.3 e L-ORG §2 ("Guilda dos Magos + Universidade de Ranoa + Oficina de Neris"; Mercenária é braço armado) | Prevalece a lore (mais específica e posterior) |
 | C2 | **Posição de Asura**: "ao sul" | SM §44 vs SM §2 e L-GEO §1.2 ("OESTE") | Oeste (maioria das fontes) |
 | C3 | **Continente Demônio**: "nordeste" | SM §2 vs L-GEO §0 ("leste"; Divino é "nordeste") e SM §44 ("leste") | Leste |
-| C4 | **4º assento das Sete Potências**: SM §4 põe Deus Morte em 4º e a "posição histórica variável" em 7º; L-NPC diz que no cânone o 4º é o Deus Demônio Laplace (selado) e que esse assento é a "posição variável" | SM §4 vs L-NPC §1 | Conferido na Fase 2 contra fonte secundária (resumo da Mushoku Tensei Fandom Wiki): 1 Técnica, 2 Dragão, 3 Luta, 4 Demônio (Laplace, selado), 5 Morte, 6 Espada, 7 Norte. L-NPC está certo; SM §4 desloca Morte/Espada/Norte uma posição para cima. O `canon/` registra a ordem da wiki (confiança `secondary`); a lista de SM §4 fica como nota de mesa na adaptação |
+| C4 | **4º assento das Sete Potências**: SM §4 põe Deus Morte em 4º e a "posição histórica variável" em 7º; L-NPC diz que na obra o 4º é o Deus Demônio Laplace (selado) | SM §4 vs L-NPC §1 | **Revisado (2026-10-03): vale o SM §4.** A própria nota de reconciliação de L-NPC §1 resolve: o nome selado de Laplace é a "posição histórica variável" da lista de mesa. A decisão anterior (seguir a wiki) inverteu a hierarquia de fontes e foi desfeita — ver §0 e `dev/fidelidade_fonte.md` |
 | C5 | **"Os três últimos são títulos vivos"**, mas a lista põe os disputáveis em 4–6 e a posição variável em 7 | SM §4 (contradição interna) | Disputáveis = Morte, Espada, Norte (pelo nome), qualquer que seja a posição |
 | C6 | **Calibragem do tom adulto**: SM §1 ("calibra-se a exposição"), §8 Passo 0 ("níveis de ecchi"), §31 ("calibragem na sessão zero") **vs** SM §33 ("NÃO EXISTE CALIBRAGEM DE NÍVEL") | Interna | Os **limites fixos** de §33 valem sempre e não são configuráveis. A *exposição a temas pesados* (escravidão, violência) é configurável (`content.themes`), como dizem §1/§31. O "registro único" fica como padrão do narrador |
 | C7 | **Quick save** obrigatório no bloco CONFIG vs "quick save descontinuado" | SM §42 vs §42-A | Descontinuado: todo save é completo e atômico |
 | C8 | **Atributos fantasmas**: testes de **VONT** e **PER** | SM §34 (pressão de mana, duelos, contramágica, alcance) vs SM §6 (só 6 atributos; CON inclui percepção) | PER → CON; VONT → CAR (a própria regra escreve "VONT/CAR"). Registrado como interpretação |
 | C9 | **CD de boss**: tabela mostra +2 a +5; referência rápida diz "+3~5" | SM §35 vs §40 | A tabela vale |
-| C10 | **Deus Dragão "reviveu o mundo mais de cem vezes"** sem o Hitogami, cujo conflito motivava os ciclos no cânone | SM §4-A vs L-CRON (herdeiro enviado ao futuro, sem missão) | Mantém-se como "história pessoal dele" (decisão do autor), mas marcado como **divergência sem justificativa causal** — cabe à mesa explicar se surgir |
-| C11 | **Ocupantes sugeridos e o ano da campanha**: os ocupantes de L-NPC são os "do cânone da era", mas a campanha sugerida é K440–470; L-CRON diz que K0 fica "~400 anos antes do início da história", o que põe a obra por volta de K400+ | L-NPC, L-CRON | O próprio arquivo já trata os ocupantes como sugestão de mesa. Registrar ocupante = escolha de campanha (`adaptation`), com confiança "incerta" quanto às datas do cânone |
+| C10 | **Deus Dragão "reviveu o mundo mais de cem vezes"** sem o Hitogami | SM §4-A, L-CRON Era 2 | Fato do projeto: é "história pessoal dele" (SM §4-A). A causa dos ciclos fica em aberto por decisão do autor; não se importa a da obra |
+| C11 | **Ocupantes sugeridos e o ano da campanha** | L-NPC, L-CRON | O projeto já resolve: o POSTO é fato de mundo e o ocupante em K440–470 é escolha de mesa (L-NPC, nota de uso; `adaptation/table_choices.json`). Não depende de datas da obra |
 | C12 | **Grafia**: Zant/Zanto, Millishion/Milishion | L-GEO vs SM §44 | Normalizar para "Porto Zant" e "Millishion", com aliases |
 | C13 | **Ordem das partes**: o índice põe a PARTE XII antes da XI, e o protocolo de save (42-A) fica dentro de "DATABASE DO MUNDO" | SM índice/corpo | Irrelevante para o engine; a modularização corrige |
 | C14 | **Referência quebrada**: §38-A manda "buscar antes de inventar, seção 7", mas §7 trata de Dons de Nascença | SM §38-A | Provavelmente aponta para §42/§42-A; a regra vira "consultar estado e memória antes de introduzir entidade" |

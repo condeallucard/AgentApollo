@@ -74,7 +74,8 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/swordsmanship.json`: `touki.levels.<nível>.effective_bonus`.
 - `canon/**/*.json`: `entries[]` com `id`, `type`, `name`, `summary`,
   `source`, `confidence` (ou `defaults.confidence`).
-- `adaptation/divergences.json`, `adaptation/presets/*.json`.
+- `universe.json#source_siglas` (siglas aceitas por camada), `adaptation/obra_original.json`
+  (`blocked_patterns`), `adaptation/presets/*.json`.
 
 ## Testes
 

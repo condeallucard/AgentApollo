@@ -1,6 +1,16 @@
-"""Cânone: índice, consulta e lint (fonte e confiança obrigatórias)."""
+"""Cânone: índice, consulta e lint.
+
+O cânone de um universo é o MUNDO DA MESA, em camadas (``universe.py``):
+``project`` (os arquivos do autor) vence sempre; ``obra`` (a obra original)
+só soma; ``rpg_interpretation`` preenche lacunas. O lint exige camada e fonte
+coerentes com a camada, recusa ``rpg_created`` no cânone e recusa texto que
+reintroduza o que o projeto removeu ou redefiniu (``adaptation/obra_original.json``,
+campo ``blocked_patterns``).
+"""
 
 from __future__ import annotations
+
+import re
 
 from .errors import Report
 from .jsonio import dump_json, load_json, write_atomic
@@ -17,10 +27,39 @@ def build_index(u: Universe) -> dict:
     return data
 
 
+def _sources(value) -> list[str]:
+    if value is None:
+        return []
+    return [value] if isinstance(value, str) else [str(v) for v in value]
+
+
+def _source_ok(source: str, layer: str, siglas: dict[str, list[str]]) -> bool:
+    allowed = siglas.get(layer)
+    if allowed is None:  # universo sem siglas declaradas: só exige fonte
+        return True
+    return any(source == s or source.startswith(s + " ") or source.startswith(s + "-") or source.startswith(s + ":")
+               for s in allowed)
+
+
+def _texts(entry: dict) -> list[tuple[str, str]]:
+    """(camada, texto) de tudo que o registro afirma."""
+    layer = entry.get("_layer")
+    out = [(layer, entry.get("name", "")), (layer, entry.get("summary", ""))]
+    out += [(layer, a) for a in entry.get("aliases", []) or []]
+    for f in entry.get("facts", []) or []:
+        out.append((f.get("confidence", layer), f.get("claim", "")))
+    return out
+
+
 def lint(u: Universe) -> Report:
     rep = Report()
     seen: dict[str, str] = {}
-    divergences = u.divergences()
+    notes = u.obra_notes()
+    siglas = u.source_siglas()
+    blocked = []
+    for nid, note in notes.items():
+        for pat in note.get("blocked_patterns", []) or []:
+            blocked.append((nid, re.compile(pat, re.IGNORECASE)))
     all_ids = set()
     files = u.canon_files()
     for path in files:
@@ -41,32 +80,49 @@ def lint(u: Universe) -> Report:
             for key in ("type", "name", "summary"):
                 if not e.get(key):
                     rep.error("CANON_SCHEMA", f"{cid}: '{key}' obrigatório", rel)
-            if not e.get("source"):
-                rep.error("CANON_SOURCE", f"{cid}: sem 'source' — todo registro de cânone cita a origem", rel)
             conf = e.get("confidence", defaults.get("confidence"))
             if conf not in CONFIDENCE_LEVELS:
-                rep.error("CANON_CONFIDENCE", f"{cid}: confiança inválida ou ausente ({conf})", rel)
+                rep.error("CANON_CONFIDENCE", f"{cid}: camada inválida ou ausente ({conf}); use {', '.join(CONFIDENCE_LEVELS[:-1])}", rel)
+                continue
             if conf == "rpg_created":
-                rep.error("CANON_CREATED", f"{cid}: conteúdo criado para o RPG não pertence ao cânone (mover para adaptation/)", rel)
+                rep.error("CANON_CREATED", f"{cid}: criação do sistema não pertence ao cânone (mover para adaptation/ ou para a campanha)", rel)
+            srcs = _sources(e.get("source"))
+            if not srcs:
+                rep.error("CANON_SOURCE", f"{cid}: sem 'source' — todo registro cita a origem", rel)
+            for s in srcs:
+                if not _source_ok(s, conf, siglas):
+                    rep.error("CANON_SOURCE", f"{cid}: fonte '{s}' não é da camada '{conf}' (siglas em universe.json#source_siglas)", rel)
             for f in e.get("facts", []) or []:
                 fc = f.get("confidence", conf)
-                if fc not in CONFIDENCE_LEVELS:
-                    rep.error("CANON_CONFIDENCE", f"{cid}: fato com confiança inválida", rel)
+                if fc not in CONFIDENCE_LEVELS or fc == "rpg_created":
+                    rep.error("CANON_CONFIDENCE", f"{cid}: fato com camada inválida ({fc})", rel)
                 if not f.get("claim"):
                     rep.error("CANON_SCHEMA", f"{cid}: fato sem 'claim'", rel)
+                fsrcs = _sources(f.get("source")) or srcs
+                for s in fsrcs:
+                    if fc in CONFIDENCE_LEVELS and not _source_ok(s, fc, siglas):
+                        rep.error("CANON_SOURCE", f"{cid}: fato com fonte '{s}' fora da camada '{fc}'", rel)
+            e["_layer"] = conf
+            for layer, text in _texts(e):
+                for nid, rx in blocked:
+                    if text and rx.search(text):
+                        rep.error("CANON_CONTRADICTS_PROJECT",
+                                  f"{cid}: '{rx.pattern}' reintroduz o que o projeto removeu/redefiniu ({nid}); camada {layer}", rel)
             for r in e.get("relations", []) or []:
                 if r.get("to") not in all_ids:
                     rep.error("CANON_REF", f"{cid}: relação para id inexistente {r.get('to')}", rel)
             if e.get("parent") and e["parent"] not in all_ids:
                 rep.error("CANON_REF", f"{cid}: parent inexistente {e['parent']}", rel)
-            for d in e.get("adaptation", []) or []:
-                if d not in divergences:
-                    rep.error("CANON_REF", f"{cid}: divergência inexistente {d}", rel)
+            for d in e.get("obra_notes", []) or []:
+                if d not in notes:
+                    rep.error("CANON_REF", f"{cid}: nota de obra inexistente {d}", rel)
             for inv in e.get("invariants", []) or []:
                 if inv not in all_ids:
                     rep.error("CANON_REF", f"{cid}: invariante inexistente {inv}", rel)
-    for did, d in divergences.items():
-        for target in d.get("overrides", []):
+    for nid, note in notes.items():
+        for target in note.get("applies_to", []) or []:
             if target not in all_ids:
-                rep.error("CANON_REF", f"divergência {did} sobrepõe id inexistente {target}", "adaptation/divergences.json")
+                rep.error("CANON_REF", f"nota {nid} aponta id inexistente {target}", "adaptation/obra_original.json")
+        if not note.get("project") or not note.get("source"):
+            rep.error("CANON_SCHEMA", f"nota {nid}: precisa de 'project' (como é neste mundo) e 'source'", "adaptation/obra_original.json")
     return rep

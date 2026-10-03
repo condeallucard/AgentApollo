@@ -1,7 +1,7 @@
 {
   "universe": "mushoku_tensei",
   "generated_by": "python3 -m engine canon index",
-  "count": 197,
+  "count": 206,
   "entries": {
     "MT-CAN-01": {
       "file": "canon/invariants.json",
@@ -162,7 +162,7 @@
     "char_deus_dragao": {
       "file": "canon/characters/sete_potencias.json",
       "type": "character",
-      "name": "Orsted, o Deus Dragão",
+      "name": "O Deus Dragão",
       "parent": null
     },
     "char_deus_dragao_original": {
@@ -183,12 +183,6 @@
       "name": "Deus Besta Giger",
       "parent": null
     },
-    "char_hitogami": {
-      "file": "canon/characters/historicos.json",
-      "type": "character",
-      "name": "Hitogami (Deus-Homem)",
-      "parent": null
-    },
     "char_kalman_i": {
       "file": "canon/characters/historicos.json",
       "type": "character",
@@ -204,7 +198,7 @@
     "char_kalman_iii": {
       "file": "canon/characters/sete_potencias.json",
       "type": "character",
-      "name": "Alexander Rybak (Kalman III)",
+      "name": "Kalman III (Alexander)",
       "parent": null
     },
     "char_kishirika": {
@@ -216,13 +210,13 @@
     "char_laplace_demonio": {
       "file": "canon/characters/sete_potencias.json",
       "type": "character",
-      "name": "Laplace, o Deus Demônio",
+      "name": "O Deus Demônio (Laplace)",
       "parent": null
     },
     "char_laplace_tecnica": {
       "file": "canon/characters/sete_potencias.json",
       "type": "character",
-      "name": "Laplace, o Deus Técnica",
+      "name": "O Deus Técnica (Laplace)",
       "parent": null
     },
     "char_largon_hargon": {
@@ -271,6 +265,18 @@
       "file": "canon/characters/historicos.json",
       "type": "character",
       "name": "Deus Dragão Urupen",
+      "parent": null
+    },
+    "cosm_deus_exterior": {
+      "file": "canon/world/cosmologia.json",
+      "type": "entity_class",
+      "name": "O Deus Exterior",
+      "parent": null
+    },
+    "cosm_deuses_mortos": {
+      "file": "canon/world/cosmologia.json",
+      "type": "entity_class",
+      "name": "Os deuses mortos das cinco faces",
       "parent": null
     },
     "creature_almond_anaconda": {
@@ -1119,6 +1125,12 @@
       "name": "Raça Celeste",
       "parent": null
     },
+    "race_daemon": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Daemon",
+      "parent": null
+    },
     "race_demonio_imortal": {
       "file": "canon/races/povos.json",
       "type": "race",
@@ -1137,10 +1149,22 @@
       "name": "Elfos",
       "parent": null
     },
+    "race_goblin": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Goblins",
+      "parent": null
+    },
     "race_halfling": {
       "file": "canon/races/povos.json",
       "type": "race",
       "name": "Halflings / povo pequeno",
+      "parent": null
+    },
+    "race_hobgoblin": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Hobgoblins",
       "parent": null
     },
     "race_humano": {
@@ -1149,10 +1173,22 @@
       "name": "Humanos",
       "parent": null
     },
+    "race_kijin": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Kijin (ogro-nobre)",
+      "parent": null
+    },
     "race_mar": {
       "file": "canon/races/povos.json",
       "type": "race",
       "name": "Raça do Mar",
+      "parent": null
+    },
+    "race_meio_daemon": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Meio-Daemon",
       "parent": null
     },
     "race_mestico": {
@@ -1167,10 +1203,28 @@
       "name": "Migurd",
       "parent": null
     },
+    "race_ogro": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Ogros",
+      "parent": null
+    },
     "race_ogro_canonico": {
       "file": "canon/races/povos.json",
       "type": "race",
       "name": "Povo ogro (Ilha dos Ogros)",
+      "parent": null
+    },
+    "race_orc": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Orcs",
+      "parent": null
+    },
+    "race_povos_demonio": {
+      "file": "canon/races/povos.json",
+      "type": "race",
+      "name": "Raça Demônio (rótulo político)",
       "parent": null
     },
     "race_superd": {
