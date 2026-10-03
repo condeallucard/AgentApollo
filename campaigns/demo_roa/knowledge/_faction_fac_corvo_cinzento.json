@@ -1,0 +1,24 @@
+{
+  "holder": "_faction_fac_corvo_cinzento",
+  "kind": "faction",
+  "items": [
+    {
+      "belief": "Gorm, o ferreiro anão de Roa, compra o metal das caravanas",
+      "about": [
+        "npc_gorm"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0006",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

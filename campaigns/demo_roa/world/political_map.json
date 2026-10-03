@@ -1,0 +1,34 @@
+{
+  "powers": [
+    {
+      "id": "fac_casa_boreas",
+      "name": "Casa Boreas Greyrat (Fittoa)",
+      "scale": "regiao",
+      "capital": "loc_roa",
+      "population": 1500000,
+      "prosperity": "prospero",
+      "relation_to_pc": "neutral",
+      "agenda": "Esmagar o bando sem pagar do próprio bolso"
+    },
+    {
+      "id": "fac_guilda_roa",
+      "name": "Filial da Guilda de Roa",
+      "scale": "cidade",
+      "capital": "loc_roa",
+      "population": null,
+      "prosperity": "mediano",
+      "relation_to_pc": "neutral",
+      "agenda": "Recuperar contratos de escolta"
+    },
+    {
+      "id": "fac_corvo_cinzento",
+      "name": "Bando do Corvo Cinzento",
+      "scale": "vila",
+      "capital": "loc_esconderijo_corvo",
+      "population": 20,
+      "prosperity": "pobre",
+      "relation_to_pc": "watching",
+      "agenda": "Fechar a estrada antes da campanha dos Boreas"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "from": "npc_hanna",
+  "edges": [
+    {
+      "to": "pc_rudi",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele não morra na primeira quest D",
+      "wound": "",
+      "last_scene": "T000002",
+      "history": []
+    }
+  ]
+}

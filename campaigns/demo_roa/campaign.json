@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "demo_roa",
+  "title": "Cinzas de Fittoa",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "active_divergences": [
+    "div_hitogami_removido",
+    "div_deus_dragao_herdeiro",
+    "div_laplace_tecnica_objetivo",
+    "div_badigadi_ambicao",
+    "div_fittoa_intacta",
+    "div_sem_protagonista_canonico",
+    "div_deus_exterior"
+  ],
+  "status": "active",
+  "revision": 2,
+  "player_character": "pc_rudi",
+  "config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000002"
+  },
+  "counters": {
+    "turn": 3,
+    "event": 3,
+    "knowledge": 12,
+    "fact": 2,
+    "rumor": 1,
+    "memory": 3,
+    "schedule": 1
+  },
+  "last_checkpoint": null
+}

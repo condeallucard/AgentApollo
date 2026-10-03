@@ -1,0 +1,35 @@
+{
+  "from": "pc_rudi",
+  "edges": [
+    {
+      "to": "npc_lilia",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_hanna",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gorm",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

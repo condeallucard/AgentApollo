@@ -1,0 +1,115 @@
+{
+  "id": "pc_rudi",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Rudi",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 432,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "17 anos, 1,72 m, magro de ombros estreitos, cabelo castanho cortado curto à navalha, olhos cinza atentos, dedos manchados de tinta e uma cicatriz pálida no queixo; usa capa de lã cinza remendada nos cotovelos",
+    "personality": "Metódico, curioso, desconfiado de nobres; fala pouco e repara em tudo",
+    "voice": "Frases curtas; pergunta antes de afirmar; ri pelo nariz",
+    "background": "Filho de um escriba de Roa. Aprendeu magia de Água com uma tutora aposentada que morreu no inverno passado.",
+    "earth_background": null,
+    "wants": "Chegar a Santo d'Água e descobrir para onde levaram a mãe",
+    "wound": "A mãe foi vendida por dívida a mercadores do Norte quando ele tinha dez anos"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 15,
+      "CAR": 8
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 200,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "agua": "avancado",
+      "terra": "intermediario"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_cajado",
+        "name": "Cajado de carvalho",
+        "qty": 1,
+        "weight_kg": 2.0,
+        "value_copper": 300,
+        "tags": [
+          "foco"
+        ]
+      },
+      {
+        "id": "item_grimorio_agua",
+        "name": "Grimório de Água (Iniciante–Intermediário)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 800,
+        "tags": [
+          "livro"
+        ]
+      },
+      {
+        "id": "item_mochila",
+        "name": "Mochila com cobertor, cantil e pederneira",
+        "qty": 1,
+        "weight_kg": 6.0,
+        "value_copper": 60,
+        "tags": []
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_cajado"
+    }
+  },
+  "money": {
+    "copper": 2300
+  },
+  "location": "loc_roa_guilda",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "E",
+    "completed": {
+      "F": 10,
+      "E": 2
+    },
+    "consecutive": 2
+  },
+  "faction_ids": []
+}

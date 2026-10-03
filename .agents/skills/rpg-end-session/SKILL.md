@@ -1,0 +1,33 @@
+---
+name: rpg-end-session
+description: Salva e encerra a sessão do RPG (checkpoint, reflexões de NPC, resumo da sessão, cursor RETOMAR.md). Use em "/salvar", "/sair", "vou fechar", "vou dar /clear" ou quando o jogador encerrar o jogo.
+---
+
+# Salvar / encerrar sessão
+
+Protocolo completo: `gm/save_and_resume.md`.
+
+## `/salvar`
+```bash
+python3 -m engine validate <c>
+```
+O estado já está em disco a cada `apply`. Opcional: commit git **de
+campanha** (`git add campaigns/<c>`), separado de commits de desenvolvimento.
+
+## `/sair`
+1. Aplique ou descarte turnos `proposed`.
+2. Reflexões de NPC com vínculo ou papel na sessão (`gm/memory.md`).
+3. Escreva `campaigns/<c>/memory/sessions/S<n>.md` com as seções
+   **Aconteceu**, **Mudou no mundo**, **Fios abertos**, **Onde parou**,
+   **Próximos ganchos**.
+4. Feche:
+   ```bash
+   python3 -m engine session close <c> --next "<próximo passo>"
+   ```
+   Isso grava `RETOMAR.md` (modo JOGO, campanha, próximo passo).
+   Sem Python: marque `session.open: false` em `campaign.json` e escreva
+   `RETOMAR.md` à mão no mesmo formato.
+5. Confirme ao jogador em uma linha onde a história parou.
+
+Se a sessão de trabalho foi de DESENVOLVIMENTO:
+`python3 -m engine retomar --mode dev --next "<próximo passo>"`.

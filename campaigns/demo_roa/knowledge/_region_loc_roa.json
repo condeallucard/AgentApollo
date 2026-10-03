@@ -1,0 +1,24 @@
+{
+  "holder": "_region_loc_roa",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Bandidos cobram pedágio no vau do Rio Cinza, na estrada de Ars",
+      "about": [
+        "fac_corvo_cinzento"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "id": "K0007",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

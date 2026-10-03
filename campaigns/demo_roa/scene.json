@@ -1,0 +1,28 @@
+{
+  "location": "loc_roa_guilda",
+  "time_label": "fim de tarde",
+  "present": [
+    "pc_rudi",
+    "npc_hanna",
+    "npc_lilia"
+  ],
+  "situation": "Recibo assinado, 500 cobres na bolsa; Lilia se desencosta da pilastra.",
+  "recent": [
+    "Sessão zero: Rudi chega à guilda de Roa atrás de uma quest D",
+    "Rudi aceita a quest dos lobos; Hanna adianta 500 cobres (restam 2500 na entrega)"
+  ],
+  "last_image": "a assinatura de Rudi, ainda úmida, ao lado do lobo de três traços no livro da guilda",
+  "pending_menu": {
+    "options": [
+      "Chamar Lilia para a quest",
+      "Ir à Forja Pedrafunda gastar o adiantamento",
+      "Perguntar a Hanna sobre o moleiro e o celeiro",
+      "Partir para o moinho ao amanhecer, sozinho",
+      "Procurar uma estalagem e estudar o grimório"
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000002"
+  },
+  "pending_question": null,
+  "updated_turn": "T000002"
+}

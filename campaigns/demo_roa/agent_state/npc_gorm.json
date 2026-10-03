@@ -1,0 +1,25 @@
+{
+  "npc": "npc_gorm",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Pagar o agiota antes do inverno",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Manter o segredo do metal",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "nervoso",
+  "next_initiative": {
+    "day": 162005
+  },
+  "last_decision": null,
+  "reflections": []
+}

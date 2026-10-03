@@ -1,0 +1,80 @@
+{
+  "id": "npc_hanna",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Hanna Weiss",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 424,
+      "season": "outono",
+      "day": 11
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "26 anos, baixa e cheia de corpo, cabelo preto preso num coque com dois lápis atravessados, óculos de aro de latão, avental da guilda sobre vestido azul",
+    "personality": "Organizada, irônica, protetora dos novatos",
+    "voice": "Formal no balcão, sarcástica fora dele",
+    "background": "Recepcionista da filial de Roa há oito anos; sabe de toda dívida e todo boato da cidade",
+    "earth_background": null,
+    "wants": "Ver o quadro limpo antes da estação das caravanas",
+    "wound": "Já enviou novatos para quests que os mataram"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 10,
+      "VIT": 11,
+      "INT": 14,
+      "CON": 11,
+      "CAR": 14
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 400
+  },
+  "location": "loc_roa_guilda",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_guilda_roa"
+  ]
+}

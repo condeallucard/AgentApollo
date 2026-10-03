@@ -317,6 +317,14 @@ Encontro com monstro acima da faixa da região exige `cause`.
 }
 ```
 
+Campos opcionais do turno: `config` (diais a mesclar em
+`campaign.json#config`; aceito só em `creation.*` ou `meta.config`),
+`npc_decisions[].initiative` (zera o contador do mundo vivo) e
+`npc_decisions[].agent_state` (mescla no agent state do NPC). O engine
+acrescenta ao aplicar: `status`, `applied`, `revision_after`,
+`clock_after`, `assigned` (ids gerados) e `world_tick` (relatório do
+tick, se o dia mudou).
+
 ### Operações (`state_changes`)
 
 | `op` | Campos | Efeito |

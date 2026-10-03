@@ -1,0 +1,15 @@
+{
+  "from": "npc_lilia",
+  "edges": [
+    {
+      "to": "pc_rudi",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele aguente o ritmo dela",
+      "wound": "Ser tratada como criança",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

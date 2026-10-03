@@ -1,0 +1,80 @@
+{
+  "id": "npc_corvo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Marek, o Corvo",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 415,
+      "season": "inverno",
+      "day": 30
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "35 anos, alto e magro, rosto marcado de varíola, capa de penas negras costuradas, duas facas na cintura e um arco curto",
+    "personality": "Calculista, cruel quando precisa, generoso com os seus",
+    "voice": "Voz baixa, nunca levanta o tom",
+    "background": "Ex-mercenário de Markien; desertou e montou o bando nos Bigodes do Dragão",
+    "earth_background": null,
+    "wants": "Controlar a estrada Roa–Ars",
+    "wound": "A companhia de Markien que o abandonou"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 15,
+      "VIT": 12,
+      "INT": 13,
+      "CON": 13,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 13,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 5000
+  },
+  "location": "loc_esconderijo_corvo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_corvo_cinzento"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "loc_roa_forja_gorm",
+  "canon_ref": null,
+  "name": "Forja Pedrafunda",
+  "kind": "edificio",
+  "parent": "loc_roa",
+  "fauna_band": null,
+  "state": "Forja acesa; estoque de metal estranhamente grande",
+  "changes": []
+}

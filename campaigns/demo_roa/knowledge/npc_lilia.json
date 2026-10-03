@@ -1,0 +1,63 @@
+{
+  "holder": "npc_lilia",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Rudi entra na filial da guilda de Roa no fim da tarde, procurando trabalho de rank D",
+      "about": [
+        "pc_rudi"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Rudi conjura Água sem esforço visível",
+      "about": [
+        "pc_rudi"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "id": "K0008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Rudi aceita a quest dos lobos do moinho velho; Hanna adianta 500 cobres sob recibo",
+      "about": [
+        "pc_rudi",
+        "npc_hanna"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0009",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

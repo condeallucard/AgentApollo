@@ -1,0 +1,20 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "Gorm compra metal roubado do Bando do Corvo Cinzento",
+      "about": [
+        "npc_gorm",
+        "fac_corvo_cinzento"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    }
+  ]
+}

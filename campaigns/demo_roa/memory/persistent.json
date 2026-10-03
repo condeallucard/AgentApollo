@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Rudi quer chegar a Santo d'Água",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_rudi"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "mystery",
+      "text": "Para onde os mercadores do Norte levaram a mãe de Rudi?",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_rudi"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    }
+  ]
+}

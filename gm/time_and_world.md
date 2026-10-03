@@ -1,0 +1,61 @@
+# Tempo e mundo vivo
+
+## Relógio
+
+- `world/clock.json` no calendário do universo (Mushoku: K + ano, 4
+  estações de 90 dias — divisão em estações = adaptação do RPG).
+- O tempo **só avança jogando**: cada turno declara `time.advance_minutes`.
+  Referência: conversa curta 5–15 min · cena 30–60 · descanso longo 480 ·
+  viagem pelos dias de `rules/travel.json` (com o dial de deslocamento do
+  PC; o resto do mundo segue o ritmo canônico).
+- Fechar a sessão não faz o tempo passar.
+
+## Tick do mundo (automático quando o dia muda)
+
+Qualquer turno que mude o dia roda o tick; para passar tempo sem ação:
+
+```bash
+python3 -m engine time advance <c> --days 3 --kind time.travel --note "Viagem até Ars"
+```
+
+O engine faz o determinístico e **lista** o que pede decisão:
+- ⏰ relógios de facção e 🧵 de fios avançam pela cadência; cheios viram
+  evento (`type: clock`) → **decida o que isso muda na ficção**;
+- 📅 eventos agendados vencidos disparam;
+- 🗣️ rumores chegam às regiões (viram conhecimento regional);
+- ▶ iniciativa vencida de NPCs, prazos de quest, condições que terminaram,
+  troca de estação.
+
+Para cada pendência: papel World (facções, condições, domínio) ou papel NPC
+(`rpg-npc-act`), registrado num turno `world.*` com eventos `offscreen: true`
+e testemunhas reais (quem estava lá).
+
+## Mundo vivo (SM §38)
+
+- A cada `config.npc_initiative_every_turns` turnos de cena, um NPC
+  estabelecido age por conta própria (o `recap` avisa quando passou).
+  Marque `"initiative": true` na decisão para zerar o contador.
+- Iniciativa tem tamanho: entra na altitude da cena e não abre arco
+  sozinha (narutorpg 45-C-2). Teste: "se o PC ignorar, isto some?"
+- Toda ação pública relevante do PC gera reação de ao menos uma facção ou
+  NPC no turno ou na sessão seguinte.
+- Fios: mantenha 3–5 ativos de naturezas diferentes (o `validate` avisa);
+  fio ignorado avança e gera **consequência natural**, nunca punição.
+- Facção nova ou ameaça política nova entra **primeiro** no mapa político
+  (`world/political_map.json`), com relação e agenda; só depois age.
+
+## Time skip (`/skip <período> foco <atividade>`, SM §13)
+
+1. Declare o período e o foco.
+2. Avance em passos (semana ou mês): `time advance … --kind time.skip`.
+   A cada passo, trate as pendências.
+3. Processe **todos os fluxos**: treino (`training.*.hours`, tempos de
+   `rules/progression.json`, tutor para Santo+), atributos por treino
+   físico, finanças (renda − custo de vida), vínculos (evoluem, mas o nível
+   **não sobe** em skip), família, mundo (política, guerras, preços,
+   mortes), fama (rumores).
+4. **Interrompa** se surgir: carta que muda tudo, morte próxima, catástrofe,
+   oportunidade única, decisão que é do jogador.
+5. Volte com uma cena que **mostre** o tempo passado.
+
+O skip acelera o relógio; nunca decide pelo jogador nem pula recompensas.

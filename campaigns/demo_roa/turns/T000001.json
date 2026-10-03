@@ -1,0 +1,1242 @@
+{
+  "turn": "T000001",
+  "session": "S0001",
+  "base_revision": 0,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero: Rudi, mago de Água nativo de Roa, 17 anos; começar na guilda de Roa",
+  "intent": {
+    "type": "creation.setup",
+    "actor": null,
+    "targets": [],
+    "summary": "Criação de Rudi e do ponto de partida em Roa (K450)"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/attributes.json",
+    "universes/mushoku_tensei/canon/world/continente_central.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Build nativo (point buy), mana Grande por treino precoce com tutora; Água Avançado, Terra Intermediário; guilda E",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/pc_rudi.json",
+      "value": {
+        "id": "pc_rudi",
+        "kind": "pc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rudi",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 432,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "17 anos, 1,72 m, magro de ombros estreitos, cabelo castanho cortado curto à navalha, olhos cinza atentos, dedos manchados de tinta e uma cicatriz pálida no queixo; usa capa de lã cinza remendada nos cotovelos",
+          "personality": "Metódico, curioso, desconfiado de nobres; fala pouco e repara em tudo",
+          "voice": "Frases curtas; pergunta antes de afirmar; ri pelo nariz",
+          "background": "Filho de um escriba de Roa. Aprendeu magia de Água com uma tutora aposentada que morreu no inverno passado.",
+          "earth_background": null,
+          "wants": "Chegar a Santo d'Água e descobrir para onde levaram a mãe",
+          "wound": "A mãe foi vendida por dívida a mercadores do Norte quando ele tinha dez anos"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 12,
+            "INT": 14,
+            "CON": 15,
+            "CAR": 8
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 200,
+            "max": 200,
+            "category": "grande"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "agua": "avancado",
+            "terra": "intermediario"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_cajado",
+              "name": "Cajado de carvalho",
+              "qty": 1,
+              "weight_kg": 2.0,
+              "value_copper": 300,
+              "tags": [
+                "foco"
+              ]
+            },
+            {
+              "id": "item_grimorio_agua",
+              "name": "Grimório de Água (Iniciante–Intermediário)",
+              "qty": 1,
+              "weight_kg": 1.5,
+              "value_copper": 800,
+              "tags": [
+                "livro"
+              ]
+            },
+            {
+              "id": "item_mochila",
+              "name": "Mochila com cobertor, cantil e pederneira",
+              "qty": 1,
+              "weight_kg": 6.0,
+              "value_copper": 60,
+              "tags": []
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_cajado"
+          }
+        },
+        "money": {
+          "copper": 1800
+        },
+        "location": "loc_roa_guilda",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "E",
+          "completed": {
+            "F": 10,
+            "E": 2
+          },
+          "consecutive": 2
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lilia.json",
+      "value": {
+        "id": "npc_lilia",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lilia Brand",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 430,
+            "season": "verao",
+            "day": 20
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "19 anos, 1,78 m, corpo de esgrimista, orelhas e cauda de lobo cor de cobre (Adoldia), cabelo ruivo trançado, olho esquerdo âmbar e o direito castanho; cota de couro gasta e uma espada longa de lâmina estreita",
+          "personality": "Impaciente, leal, orgulhosa; odeia ser subestimada",
+          "voice": "Fala alto, ri alto, chama todo mundo pelo sobrenome",
+          "background": "Saiu da Grande Floresta aos 15 para provar que um Adoldia sem clã também sobe na guilda",
+          "earth_background": null,
+          "wants": "Rank D antes do inverno",
+          "wound": "Ser tratada como criança ou como 'bicho de estimação' de humano"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 15,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_longa",
+              "name": "Espada longa",
+              "qty": 1,
+              "weight_kg": 1.6,
+              "value_copper": 1200,
+              "tags": [
+                "arma"
+              ]
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_espada_longa"
+          }
+        },
+        "money": {
+          "copper": 650
+        },
+        "location": "loc_roa_guilda",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "E",
+          "completed": {
+            "F": 10,
+            "E": 14
+          },
+          "consecutive": 3
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hanna.json",
+      "value": {
+        "id": "npc_hanna",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hanna Weiss",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 424,
+            "season": "outono",
+            "day": 11
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "26 anos, baixa e cheia de corpo, cabelo preto preso num coque com dois lápis atravessados, óculos de aro de latão, avental da guilda sobre vestido azul",
+          "personality": "Organizada, irônica, protetora dos novatos",
+          "voice": "Formal no balcão, sarcástica fora dele",
+          "background": "Recepcionista da filial de Roa há oito anos; sabe de toda dívida e todo boato da cidade",
+          "earth_background": null,
+          "wants": "Ver o quadro limpo antes da estação das caravanas",
+          "wound": "Já enviou novatos para quests que os mataram"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 11,
+            "INT": 14,
+            "CON": 11,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 400
+        },
+        "location": "loc_roa_guilda",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_guilda_roa"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gorm.json",
+      "value": {
+        "id": "npc_gorm",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gorm Pedrafunda",
+          "race": "race_anao",
+          "sex": "m",
+          "birth": {
+            "year": 370,
+            "season": "primavera",
+            "day": 2
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Anão de 80 anos, 1,35 m e largo como um barril, barba grisalha trançada com anéis de ferro, braços queimados de forja, um dente de ouro",
+          "personality": "Rabugento, generoso com quem paga em dia, com medo de perder a forja",
+          "voice": "Grunhe antes de responder; conta preço em voz alta",
+          "background": "Ferreiro de Roa; deve dinheiro a um agiota de Ars",
+          "earth_background": null,
+          "wants": "Pagar a dívida antes do inverno",
+          "wound": "Ser chamado de ladrão"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 9,
+            "VIT": 15,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 9
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 900
+        },
+        "location": "loc_roa_forja_gorm",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_corvo.json",
+      "value": {
+        "id": "npc_corvo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Marek, o Corvo",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 415,
+            "season": "inverno",
+            "day": 30
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "35 anos, alto e magro, rosto marcado de varíola, capa de penas negras costuradas, duas facas na cintura e um arco curto",
+          "personality": "Calculista, cruel quando precisa, generoso com os seus",
+          "voice": "Voz baixa, nunca levanta o tom",
+          "background": "Ex-mercenário de Markien; desertou e montou o bando nos Bigodes do Dragão",
+          "earth_background": null,
+          "wants": "Controlar a estrada Roa–Ars",
+          "wound": "A companhia de Markien que o abandonou"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 15,
+            "VIT": 12,
+            "INT": 13,
+            "CON": 13,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 13,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 5000
+        },
+        "location": "loc_esconderijo_corvo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_corvo_cinzento"
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_roa_guilda.json",
+      "value": {
+        "id": "loc_roa_guilda",
+        "canon_ref": null,
+        "name": "Filial da Guilda de Aventureiros de Roa",
+        "kind": "edificio",
+        "parent": "loc_roa",
+        "fauna_band": null,
+        "state": "Movimentada no fim de tarde; quadro com seis pedidos",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_roa_forja_gorm.json",
+      "value": {
+        "id": "loc_roa_forja_gorm",
+        "canon_ref": null,
+        "name": "Forja Pedrafunda",
+        "kind": "edificio",
+        "parent": "loc_roa",
+        "fauna_band": null,
+        "state": "Forja acesa; estoque de metal estranhamente grande",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_estrada_roa_ars.json",
+      "value": {
+        "id": "loc_estrada_roa_ars",
+        "canon_ref": null,
+        "name": "Estrada Roa–Ars",
+        "kind": "estrada",
+        "parent": "loc_fittoa",
+        "fauna_band": null,
+        "state": "Caravanas escassas; pedágio do bando no vau do Rio Cinza",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_moinho_velho.json",
+      "value": {
+        "id": "loc_moinho_velho",
+        "canon_ref": null,
+        "name": "Moinho velho do vale de Fittoa",
+        "kind": "ermo",
+        "parent": "loc_fittoa",
+        "fauna_band": null,
+        "state": "Moleiro fugiu; matilha de lobos ocupa o celeiro",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_esconderijo_corvo.json",
+      "value": {
+        "id": "loc_esconderijo_corvo",
+        "canon_ref": null,
+        "name": "Esconderijo do Corvo",
+        "kind": "ermo",
+        "parent": "loc_bigodes_do_dragao",
+        "fauna_band": [
+          "D",
+          "B"
+        ],
+        "state": "Acampamento em ruínas de uma torre de vigia",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_corvo_cinzento.json",
+      "value": {
+        "id": "fac_corvo_cinzento",
+        "canon_ref": null,
+        "name": "Bando do Corvo Cinzento",
+        "kind": "criminosa",
+        "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+        "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
+        "resources": [
+          "~20 homens",
+          "esconderijo nos Bigodes do Dragão",
+          "comprador de metal em Roa"
+        ],
+        "members": [
+          "npc_corvo"
+        ],
+        "base": "loc_esconderijo_corvo",
+        "clocks": [
+          {
+            "id": "clk_estrada",
+            "name": "Domínio da estrada",
+            "segments": 6,
+            "filled": 2,
+            "cadence_days": 10,
+            "next_tick_day": 162008,
+            "on_complete": "O bando fecha a estrada: caravanas pagam ou desviam; o preço do grão sobe em Roa"
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_guilda_roa.json",
+      "value": {
+        "id": "fac_guilda_roa",
+        "canon_ref": "org_guilda_aventureiros",
+        "name": "Filial da Guilda de Roa",
+        "kind": "guilda",
+        "sovereignty": "filial da Guilda de Aventureiros (neutra), sob a lei de Fittoa",
+        "agenda": "Recuperar os contratos de escolta perdidos para mercenários",
+        "resources": [
+          "quadro de pedidos",
+          "Hanna Weiss"
+        ],
+        "members": [
+          "npc_hanna"
+        ],
+        "base": "loc_roa_guilda",
+        "clocks": [
+          {
+            "id": "clk_escoltas",
+            "name": "Contratos de escolta perdidos",
+            "segments": 4,
+            "filled": 1,
+            "cadence_days": 20,
+            "next_tick_day": 162020,
+            "on_complete": "A filial perde as escoltas da estação; o quadro fica só com pedidos baratos"
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_casa_boreas.json",
+      "value": {
+        "id": "fac_casa_boreas",
+        "canon_ref": "org_casas_greyrat",
+        "name": "Casa Boreas Greyrat",
+        "kind": "nobre",
+        "sovereignty": "casa regional de Asura, senhora de Fittoa",
+        "agenda": "Esmagar o bando antes da estação das caravanas sem pagar do próprio bolso",
+        "resources": [
+          "cavaleiros de Roa",
+          "tributo regional"
+        ],
+        "members": [],
+        "base": "loc_roa",
+        "clocks": [
+          {
+            "id": "clk_campanha",
+            "name": "Campanha contra o bando",
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 15,
+            "next_tick_day": 162015,
+            "on_complete": "Cavaleiros de Roa varrem a estrada e cobram um tributo extra da cidade"
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_lobos_moinho.json",
+      "value": {
+        "id": "quest_lobos_moinho",
+        "title": "Lobos no moinho velho",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_hanna",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Expulsar ou eliminar a matilha do moinho velho",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 4,
+          "filled": 0
+        },
+        "deadline_day": 162012,
+        "reward": {
+          "copper": 3000,
+          "other": []
+        },
+        "on_fail": "O moleiro abandona o moinho; a farinha encarece em Roa",
+        "on_ignore": "Outra party aceita em 5 dias"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lilia.json",
+      "value": {
+        "npc": "npc_lilia",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Rank D antes do inverno",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "Achar parceiro para quests D",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        },
+        "intentions": [
+          "Testar Rudi numa quest de verdade"
+        ],
+        "mood": "inquieta",
+        "next_initiative": {
+          "day": 162001
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_hanna.json",
+      "value": {
+        "npc": "npc_hanna",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Limpar o quadro antes das caravanas",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Empurrar a quest dos lobos para alguém competente"
+        ],
+        "mood": "cansada",
+        "next_initiative": {
+          "day": 162003
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_gorm.json",
+      "value": {
+        "npc": "npc_gorm",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Pagar o agiota antes do inverno",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Manter o segredo do metal",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "nervoso",
+        "next_initiative": {
+          "day": 162005
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_corvo.json",
+      "value": {
+        "npc": "npc_corvo",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Fechar a estrada antes da campanha dos Boreas",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "Dobrar o pedágio no vau",
+              "status": "pending"
+            },
+            {
+              "text": "Comprar um informante na guilda",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        },
+        "intentions": [],
+        "mood": "frio",
+        "next_initiative": {
+          "day": 162004
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/pc_rudi.json",
+      "value": {
+        "from": "pc_rudi",
+        "edges": [
+          {
+            "to": "npc_lilia",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_hanna",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_gorm",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lilia.json",
+      "value": {
+        "from": "npc_lilia",
+        "edges": [
+          {
+            "to": "pc_rudi",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que ele aguente o ritmo dela",
+            "wound": "Ser tratada como criança",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_hanna.json",
+      "value": {
+        "from": "npc_hanna",
+        "edges": [
+          {
+            "to": "pc_rudi",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que ele não morra na primeira quest D",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gorm.json",
+      "value": {
+        "from": "npc_gorm",
+        "edges": [
+          {
+            "to": "pc_rudi",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Cliente que pague em dia",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads",
+      "value": [
+        {
+          "id": "thread_corvo",
+          "title": "O bando da estrada de Ars",
+          "nature": "aventura",
+          "status": "active",
+          "hook": "Caravanas chegam a Roa com menos carga e mais medo",
+          "clock": {
+            "segments": 6,
+            "filled": 2,
+            "cadence_days": 10,
+            "next_tick_day": 162008
+          },
+          "on_complete": "A estrada fecha",
+          "related": [
+            "fac_corvo_cinzento"
+          ]
+        },
+        {
+          "id": "thread_lilia",
+          "title": "Lilia quer o rank D",
+          "nature": "pessoal",
+          "status": "active",
+          "hook": "Lilia procura alguém que aguente o ritmo dela",
+          "clock": {
+            "segments": 4,
+            "filled": 0,
+            "cadence_days": 30,
+            "next_tick_day": 162030
+          },
+          "on_complete": "Lilia entra numa party de fora e parte para o Norte",
+          "related": [
+            "npc_lilia"
+          ]
+        },
+        {
+          "id": "thread_boreas",
+          "title": "A Casa Boreas cobra a conta",
+          "nature": "politico",
+          "status": "active",
+          "hook": "Arautos dos Boreas falam em 'tributo de segurança' na praça",
+          "clock": {
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 15,
+            "next_tick_day": 162015
+          },
+          "on_complete": "Tributo extra em Roa; a guilda e os comerciantes reclamam",
+          "related": [
+            "fac_casa_boreas"
+          ]
+        },
+        {
+          "id": "thread_metal",
+          "title": "Metal barato demais",
+          "nature": "economico",
+          "status": "active",
+          "hook": "A Forja Pedrafunda vende pregos e ferraduras abaixo do preço de qualquer outra",
+          "clock": {
+            "segments": 4,
+            "filled": 0,
+            "cadence_days": 20,
+            "next_tick_day": 162020
+          },
+          "on_complete": "Outro ferreiro denuncia Gorm aos cavaleiros",
+          "related": [
+            "npc_gorm"
+          ]
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": [
+        {
+          "id": "fac_casa_boreas",
+          "name": "Casa Boreas Greyrat (Fittoa)",
+          "scale": "regiao",
+          "capital": "loc_roa",
+          "population": 1500000,
+          "prosperity": "prospero",
+          "relation_to_pc": "neutral",
+          "agenda": "Esmagar o bando sem pagar do próprio bolso"
+        },
+        {
+          "id": "fac_guilda_roa",
+          "name": "Filial da Guilda de Roa",
+          "scale": "cidade",
+          "capital": "loc_roa",
+          "population": null,
+          "prosperity": "mediano",
+          "relation_to_pc": "neutral",
+          "agenda": "Recuperar contratos de escolta"
+        },
+        {
+          "id": "fac_corvo_cinzento",
+          "name": "Bando do Corvo Cinzento",
+          "scale": "vila",
+          "capital": "loc_esconderijo_corvo",
+          "population": 20,
+          "prosperity": "pobre",
+          "relation_to_pc": "watching",
+          "agenda": "Fechar a estrada antes da campanha dos Boreas"
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": [
+        {
+          "id": "SCH0001",
+          "day": 162018,
+          "description": "Caravana de Ars chega a Roa (se a estrada estiver aberta)",
+          "status": "pending",
+          "event": {
+            "type": "world",
+            "summary": "Uma caravana de Ars chega a Roa com notícias da capital",
+            "location": "loc_roa",
+            "importance": 3
+          }
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hanna",
+      "item": {
+        "belief": "A matilha do moinho velho já feriu dois carroceiros",
+        "about": [
+          "quest_lobos_moinho"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_gorm",
+      "item": {
+        "belief": "O metal que compro barato vem do Bando do Corvo",
+        "about": [
+          "npc_gorm",
+          "fac_corvo_cinzento"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "_faction_fac_corvo_cinzento",
+      "item": {
+        "belief": "Gorm, o ferreiro anão de Roa, compra o metal das caravanas",
+        "about": [
+          "npc_gorm"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "_region_loc_roa",
+      "item": {
+        "belief": "Bandidos cobram pedágio no vau do Rio Cinza, na estrada de Ars",
+        "about": [
+          "fac_corvo_cinzento"
+        ],
+        "source": "rumor",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_lilia",
+      "item": {
+        "belief": "Rudi conjura Água sem esforço visível",
+        "about": [
+          "pc_rudi"
+        ],
+        "source": "witnessed",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Gorm compra metal roubado do Bando do Corvo Cinzento",
+      "about": [
+        "npc_gorm",
+        "fac_corvo_cinzento"
+      ],
+      "secret": true,
+      "by": "setup"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Rudi entra na filial da guilda de Roa no fim da tarde, procurando trabalho de rank D",
+      "actors": [
+        "pc_rudi"
+      ],
+      "location": "loc_roa_guilda",
+      "witnesses": [
+        "npc_hanna",
+        "npc_lilia"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Sessão zero: Rudi chega à guilda de Roa atrás de uma quest D",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Rudi quer chegar a Santo d'Água",
+        "importance": 7,
+        "related": [
+          "pc_rudi"
+        ]
+      },
+      {
+        "kind": "mystery",
+        "text": "Para onde os mercadores do Norte levaram a mãe de Rudi?",
+        "importance": 8,
+        "related": [
+          "pc_rudi"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Começo da campanha: Rudi, mago de Água de Roa, procura uma quest D na guilda"
+  },
+  "time": {
+    "advance_minutes": 600
+  },
+  "scene": {
+    "location": "loc_roa_guilda",
+    "time_label": "fim de tarde",
+    "present": [
+      "pc_rudi",
+      "npc_hanna",
+      "npc_lilia"
+    ],
+    "situation": "Hanna bate o cartão da quest dos lobos no balcão; Lilia, encostada na pilastra, finge não ouvir.",
+    "last_image": "o cartão de madeira com o desenho tosco de um lobo, ainda com a marca do martelo"
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Hanna sobre os lobos e a recompensa",
+      "Chamar Lilia para fazer a quest junto",
+      "Pedir adiantamento para comprar equipamento",
+      "Ir à Forja Pedrafunda antes de decidir",
+      "Perguntar no balcão sobre o pedágio na estrada de Ars"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_rudi",
+    "npc_hanna",
+    "npc_lilia",
+    "loc_roa_guilda",
+    "quest_lobos_moinho"
+  ],
+  "content_flags": [],
+  "narrative": "A filial da guilda de Roa cheira a cera de vela e couro molhado. O sol baixo entra pelas janelas altas e corta o saguão em faixas laranja; no quadro de pedidos, seis cartões de madeira esperam dono.\n\nVocê — dezessete anos, magro, capa cinza remendada, dedos ainda manchados da tinta do seu pai — atravessa o salão até o balcão. Hanna Weiss ergue os olhos por cima dos óculos de latão, puxa um lápis do coque e bate um cartão na madeira: um lobo desenhado com três traços e a letra D queimada no canto.\n\n— Moinho velho, vale de Fittoa. Uma matilha tomou o celeiro e já mordeu dois carroceiros. Três mil cobres. Rank D — ela olha a sua placa E —, então você pode, se não for burro de ir sozinho.\n\nEncostada na pilastra, uma Adoldia de cauda cor de cobre finge examinar a própria espada. As orelhas, porém, estão viradas para você.",
+  "revision_after": 1,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1080,
+    "label": "K450 Primavera 1, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000001"
+    ],
+    "knowledge": [
+      "K0001",
+      "K0002",
+      "K0003",
+      "K0004",
+      "K0005",
+      "K0006",
+      "K0007",
+      "K0008"
+    ],
+    "facts": [
+      "F0001"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0001",
+      "M0002"
+    ]
+  },
+  "applied_at": "2026-10-03T21:38:51+00:00"
+}

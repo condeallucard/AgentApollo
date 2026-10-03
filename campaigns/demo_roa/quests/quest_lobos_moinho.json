@@ -1,0 +1,29 @@
+{
+  "id": "quest_lobos_moinho",
+  "title": "Lobos no moinho velho",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_hanna",
+  "status": "accepted",
+  "accepted_by": "pc_rudi",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Expulsar ou eliminar a matilha do moinho velho",
+      "done": false
+    }
+  ],
+  "progress": {
+    "segments": 4,
+    "filled": 0
+  },
+  "deadline_day": 162012,
+  "reward": {
+    "copper": 2500,
+    "other": [
+      "500 cobres já adiantados (recibo assinado por Rudi no livro da guilda, T000002)"
+    ]
+  },
+  "on_fail": "O moleiro abandona o moinho; a farinha encarece em Roa",
+  "on_ignore": "Outra party aceita em 5 dias"
+}

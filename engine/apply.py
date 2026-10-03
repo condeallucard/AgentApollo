@@ -73,6 +73,7 @@ def apply_turn(c: Campaign, ref: str) -> ApplyResult:
         rep.error("REF", f"ator inexistente: {intent['actor']}")
 
     _check_rolls(c, turn, rep)
+    _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_file_invariants(c, turn, rep, original_docs)
 
@@ -194,6 +195,31 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.warn("ROLL_UNVERIFIABLE", f"{where}: rolagem '{src}' não é verificável pelo engine")
         else:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
+
+
+# ---------------------------------------------------------------- diais
+CONFIG_ENUMS = {"origin": "origin", "starting_power": "starting_power", "travel": "travel",
+                "difficulty": "difficulty", "pace": "pace"}
+
+
+def _apply_config(c: Campaign, turn: dict, rep: Report) -> None:
+    cfg = turn.get("config")
+    if not cfg:
+        return
+    itype = (turn.get("intent") or {}).get("type") or ""
+    if not (itype.startswith("creation.") or itype == "meta.config"):
+        rep.error("CONFIG_LOCKED", "diais só mudam em turno creation.* ou meta.config (pedido do jogador)")
+        return
+    if not isinstance(cfg, dict):
+        rep.error("SCHEMA", "config deve ser objeto")
+        return
+    dials = c.universe.rules("origins").get("mundo_pleno_dials", {})
+    for key, enum in CONFIG_ENUMS.items():
+        if key in cfg and dials.get(enum) and cfg[key] not in dials[enum]:
+            rep.error("BAD_DIAL", f"config.{key}={cfg[key]!r} fora de {dials[enum]}")
+    meta = c.load_copy("campaign.json")
+    meta["config"] = {**meta.get("config", {}), **cfg}
+    c.stage("campaign.json", meta)
 
 
 # ---------------------------------------------------------------- operações

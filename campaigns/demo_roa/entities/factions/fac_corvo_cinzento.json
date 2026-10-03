@@ -1,0 +1,28 @@
+{
+  "id": "fac_corvo_cinzento",
+  "canon_ref": null,
+  "name": "Bando do Corvo Cinzento",
+  "kind": "criminosa",
+  "sovereignty": "sem título — bando fora da lei em território de Fittoa",
+  "agenda": "Controlar a estrada Roa–Ars cobrando pedágio",
+  "resources": [
+    "~20 homens",
+    "esconderijo nos Bigodes do Dragão",
+    "comprador de metal em Roa"
+  ],
+  "members": [
+    "npc_corvo"
+  ],
+  "base": "loc_esconderijo_corvo",
+  "clocks": [
+    {
+      "id": "clk_estrada",
+      "name": "Domínio da estrada",
+      "segments": 6,
+      "filled": 2,
+      "cadence_days": 10,
+      "next_tick_day": 162008,
+      "on_complete": "O bando fecha a estrada: caravanas pagam ou desviam; o preço do grão sobe em Roa"
+    }
+  ]
+}

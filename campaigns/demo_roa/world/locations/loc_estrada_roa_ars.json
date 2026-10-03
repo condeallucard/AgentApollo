@@ -1,0 +1,10 @@
+{
+  "id": "loc_estrada_roa_ars",
+  "canon_ref": null,
+  "name": "Estrada Roa–Ars",
+  "kind": "estrada",
+  "parent": "loc_fittoa",
+  "fauna_band": null,
+  "state": "Caravanas escassas; pedágio do bando no vau do Rio Cinza",
+  "changes": []
+}

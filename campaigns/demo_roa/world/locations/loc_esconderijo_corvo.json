@@ -1,0 +1,13 @@
+{
+  "id": "loc_esconderijo_corvo",
+  "canon_ref": null,
+  "name": "Esconderijo do Corvo",
+  "kind": "ermo",
+  "parent": "loc_bigodes_do_dragao",
+  "fauna_band": [
+    "D",
+    "B"
+  ],
+  "state": "Acampamento em ruínas de uma torre de vigia",
+  "changes": []
+}
