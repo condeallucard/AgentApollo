@@ -12,6 +12,21 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · romance, casamento e poligamia (Edric com
+  Mirabel Bluewolf e Sigrun pelo costume nobre de Asura; Clarice Latrea
+  pelo rito de Milis; o filho Aldric) · 10 travas faltavam (12 de 27
+  certas, com o efeito cascata): vínculo 1→4 numa cena e 5→1 sem aviso,
+  vínculo mudando sem porquê, casamento sem a decisão dela, só de um lado
+  ou com costume inventado, segunda esposa sem a casa reagir e sem relação
+  entre as duas, terceira esposa pelo rito monogâmico de Milis, filho de
+  pai inexistente. E um risco de conteúdo: `conjuge` sem `romance: true`
+  escaparia da checagem de idade. Corrigido: `BOND_JUMP` (±1,
+  `rpg_adaptation`), `BOND_UNSOURCED`, `MARRIAGE_CONSENT` (e
+  `CONSENT_IMPOSSIBLE` sob selo), `MARRIAGE_UNRECORDED`, `MARRIAGE_MUTUAL`,
+  `MARRIAGE_CUSTOM`, `HOUSE_REACTION`, `SPOUSE_PAIR`, `POLYGAMY_CUSTOM`,
+  aviso `JEALOUSY_UNPLAYED`, `CONTENT_POLICY` em casamento, `REF` e
+  `CHILD_PARENTS` nos filhos (`test_family.py`). Sandbox: 27/27.
+
 - 2026-10-04 · rodada 2 · guerra de domínio e atração populacional (Brisa
   × Casa Blackcrow; comandante Kurt Pedrafunda, Hilda morta no vau) · Não
   havia estrutura: guerra contra potência fora do mapa, tática sem o teste

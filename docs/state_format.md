@@ -274,8 +274,18 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 ```
 
 `bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
-(nunca com `intent.type` começando por `time.`). `romance: true` exige os
-dois lados adultos (política de conteúdo).
+(nunca com `intent.type` começando por `time.`), ±1 por turno
+(`BOND_JUMP`) e com a linha em `history` no mesmo turno (`BOND_UNSOURCED`).
+`romance: true` e `conjuge` exigem os dois lados adultos (política de
+conteúdo). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
+"desde_turn": "T…"}` nos DOIS lados (`MARRIAGE_MUTUAL`, `MARRIAGE_CUSTOM`),
+com `npc_decisions` do NPC com `consent: true` (`MARRIAGE_CONSENT`), evento
+com os dois (`MARRIAGE_UNRECORDED`), reação de cada cônjuge NPC que já está
+na casa (`HOUSE_REACTION`), relação registrada entre cada par de cônjuges
+(`SPOUSE_PAIR`) e mais de um cônjuge só por costume polígamo
+(`POLYGAMY_CUSTOM`). Romance novo de quem é casado sem reação da casa avisa
+(`JEALOUSY_UNPLAYED`). Filhos: `profile.parents` com personagens existentes,
+adultos no nascimento (`CHILD_PARENTS`).
 
 ## `knowledge/<holder>.json`
 

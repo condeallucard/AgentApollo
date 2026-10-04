@@ -97,6 +97,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
+    _check_marriages(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -627,6 +628,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 if m.get("npc") and m["npc"] not in old and c.character(m["npc"]) and not _appeared_before(c, m["npc"], turn["turn"]):
                     rep.error("MINISTER_UNINTRODUCED", f"{rel}: {m['npc']} assume a pasta {m.get('pasta')} sem ter sido apresentado em cena "
                                                        f"antes (SM §30-A: processo, não decreto — uma cena com ele primeiro)")
+        if rel.startswith("relationships/") and before is not None and isinstance(after, dict) \
+                and not intent_type.startswith(("creation.", "time.", "meta.retcon")):
+            _check_bond_steps(c, rep, rel, before, after)
         if rel.startswith("relationships/") and intent_type.startswith("time.") and isinstance(after, dict):
             old_edges = {e.get("to"): e.get("bond", 0) for e in (before or {}).get("edges", [])}
             for e in after.get("edges", []):
@@ -668,6 +672,75 @@ def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dic
         if stage.get("witnesses_fame") and witnessed and "world/fame.json" not in originals:
             rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
                                        f"— testemunhas = fama de anomalia (SM XI-5, §28)")
+
+
+def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict) -> None:
+    """SM §32: o vínculo sobe por CENA e esfria com aviso — ±1 por turno, com o porquê em history no mesmo turno."""
+    step = int(c.universe.rules("social").get("marriage_and_family", {}).get("bond_step_per_turn", 5))
+    old = {e.get("to"): e for e in before.get("edges", []) or []}
+    for e in after.get("edges", []) or []:
+        b = old.get(e.get("to"))
+        if b is None or not isinstance(e.get("bond"), int) or not 0 <= e["bond"] <= 5:
+            continue  # aresta nova ou fora de 0–5 (BAD_BOND)
+        delta = e["bond"] - int(b.get("bond", 0) or 0)
+        if abs(delta) > step:
+            rep.error("BOND_JUMP", f"{rel}: vínculo com {e.get('to')} {delta:+d} num turno (máx. ±{step}): sobe por cena, esfria com aviso "
+                                   f"antes da ruptura (SM §32)")
+        if delta and len(e.get("history", []) or []) <= len(b.get("history", []) or []):
+            rep.error("BOND_UNSOURCED", f"{rel}: vínculo com {e.get('to')} muda sem linha em history (turn, change, why) — "
+                                        f"o porquê fica na ficha de vínculo (SM §32)")
+
+
+def _check_marriages(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Casamento novo (SM §32): o NPC decide com consentimento, há cerimônia, e quem já está na casa reage."""
+    consent_rules = c.universe.rules("social").get("consent", {})
+    blocking = set(consent_rules.get("blocking_conditions", []))
+    decisions = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
+    events = turn.get("events", []) or []
+    seen = set()
+    for rel, before in originals.items():
+        if not rel.startswith("relationships/"):
+            continue
+        after = c.load(rel, {}) or {}
+        src = after.get("from")
+        old = {e.get("to") for e in (before or {}).get("edges", []) or [] if e.get("conjuge") is not None}
+        old_romance = {e.get("to") for e in (before or {}).get("edges", []) or [] if e.get("romance")}
+        for e in after.get("edges", []) or []:
+            tgt = e.get("to")
+            if e.get("romance") and tgt not in old_romance and e.get("conjuge") is None:
+                house = [x.get("to") for x in after.get("edges", []) or [] if x.get("conjuge") is not None and x.get("to") != tgt]
+                quiet = [x for x in house if (c.character(x) or {}).get("kind") == "npc" and x not in decisions]
+                if quiet:
+                    rep.warn("JEALOUSY_UNPLAYED", f"{src} começa romance com {tgt} sendo casado(a) com {', '.join(quiet)}: a casa reage "
+                                                  f"(ciúme, aprovação, teste) — decida por npc_decisions ou num turno próximo (SM §32)")
+            if e.get("conjuge") is None or tgt in old or frozenset((src, tgt)) in seen:
+                continue
+            seen.add(frozenset((src, tgt)))
+            for who in (src, tgt):
+                ch = c.character(who) or {}
+                if ch.get("kind") != "npc":
+                    continue
+                conds = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)}
+                if conds & blocking or ch.get("status") == "captive":
+                    rep.error("CONSENT_IMPOSSIBLE", f"casamento com {who}, sob {', '.join(sorted(conds & blocking)) or 'cativeiro'}: "
+                                                    f"não há consentimento possível (policies/content.md §1.3)")
+                elif not (decisions.get(who) or {}).get("consent"):
+                    rep.error("MARRIAGE_CONSENT", f"casamento com {who} sem npc_decisions dele/dela com consent: true — o NPC decide no "
+                                                  f"próprio turno, mesmo em casamento arranjado (SM §32; policies/content.md §1.3)")
+            if not any({src, tgt} <= set(ev.get("actors") or []) for ev in events):
+                rep.error("MARRIAGE_UNRECORDED", f"casamento {src}–{tgt} sem evento com os dois entre os actors (a cerimônia, o contrato, o rito) (SM §32)")
+            for person, newcomer in ((src, tgt), (tgt, src)):
+                prior = [x.get("to") for x in (c.load(f"relationships/{person}.json", {}) or {}).get("edges", []) or []
+                         if x.get("conjuge") is not None and x.get("to") != newcomer and x.get("to") not in _entering(seen, person)]
+                for spouse in prior:
+                    if (c.character(spouse) or {}).get("kind") == "npc" and spouse not in decisions:
+                        rep.error("HOUSE_REACTION", f"{newcomer} entra na casa de {person} sem a reação de {spouse} (npc_decisions: aprovação, "
+                                                    f"teste, veto, ciúme) — nunca só decisão do PC (SM §32)")
+
+
+def _entering(seen: set, person: str) -> set:
+    """Cônjuges que entram NESTE turno (não reagem a si mesmos)."""
+    return {x for pair in seen if person in pair for x in pair if x != person}
 
 
 def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:

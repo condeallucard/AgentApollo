@@ -290,6 +290,10 @@ def _validate_political_map(c: Campaign, rep: Report) -> None:
 
 def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
     u = c.universe
+    fam = u.rules("social").get("marriage_and_family", {})
+    customs = set(fam.get("customs", {}))
+    spouses: dict[str, dict[str, dict]] = {}
+    edges_of: dict[str, set] = {}
     for rel in c.listdir("relationships"):
         data = c.load(rel)
         src = data.get("from")
@@ -306,11 +310,57 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
                 rep.error("BAD_BOND", f"bond fora de 0–5: {bond} (SM §32)", rel)
             if e.get("attitude") not in ATTITUDES:
                 rep.error("SCHEMA", f"attitude inválida: {e.get('attitude')}", rel)
-            if e.get("romance"):
+            if e.get("romance") or e.get("conjuge") is not None:
                 for who in (src, tgt):
                     ok, why = R.romance_eligible(u, chars[who], c.age_of(chars[who]))
                     if not ok:
-                        rep.error("CONTENT_POLICY", f"romance envolvendo {who}: {why} (policies/content.md)", rel)
+                        rep.error("CONTENT_POLICY", f"{'casamento' if e.get('conjuge') is not None else 'romance'} envolvendo {who}: {why} "
+                                                    f"(policies/content.md)", rel)
+            edges_of.setdefault(src, set()).add(tgt)
+            if e.get("conjuge") is not None:
+                cj = e["conjuge"]
+                if not isinstance(cj, dict) or cj.get("costume") not in customs:
+                    rep.error("MARRIAGE_CUSTOM", f"casamento {src}–{tgt}: conjuge.costume ∈ {sorted(customs)} (SM §32, L-CULT §3)", rel)
+                    continue
+                spouses.setdefault(src, {})[tgt] = cj
+    _validate_family(c, rep, chars, spouses, edges_of, fam)
+
+
+def _validate_family(c: Campaign, rep: Report, chars: dict, spouses: dict, edges_of: dict, fam: dict) -> None:
+    """Casa com um ou mais cônjuges (SM §32): recíproca, costume que a aceita, relação própria entre os cônjuges; filhos de pais reais."""
+    poly = set(fam.get("polygamy_customs", []))
+    for a, sp in spouses.items():
+        rel = f"relationships/{a}.json"
+        for b in sp:
+            if a not in spouses.get(b, {}):
+                rep.error("MARRIAGE_MUTUAL", f"{a} casado com {b}, mas {b} não registra o casamento (edges[to={a}].conjuge) (SM §32)", rel)
+        if len(sp) > 1:
+            mono = sorted(b for b, cj in sp.items() if cj.get("costume") not in poly)
+            if mono:
+                rep.error("POLYGAMY_CUSTOM", f"{a} tem {len(sp)} cônjuges, mas o casamento com {', '.join(mono)} é de costume monogâmico "
+                                             f"(polígamos: {sorted(poly)}; SM §32 — o voto de Milis é sério)", rel)
+            names = sorted(sp)
+            for i, x in enumerate(names):
+                for y in names[i + 1:]:
+                    if y not in edges_of.get(x, set()) or x not in edges_of.get(y, set()):
+                        rep.error("SPOUSE_PAIR", f"casa de {a}: {x} e {y} sem relação própria registrada nos dois sentidos — "
+                                                 f"cada par de cônjuges é aliada, rival, irmã de escolha ou tensão (SM §32)", rel)
+    cal = c.universe.calendar()
+    for cid, ch in chars.items():
+        prof = ch.get("profile") or {}
+        birth = prof.get("birth") or {}
+        for parent in prof.get("parents") or []:
+            p = chars.get(parent)
+            where = c.character_path(cid)
+            if p is None:
+                rep.error("REF", f"{cid}: pai/mãe inexistente {parent} (rules/social.json#marriage_and_family.children)", where)
+                continue
+            pb = (p.get("profile") or {}).get("birth")
+            if pb and birth.get("year") is not None:
+                at = cal_mod.age_years(cal, pb, cal_mod.absolute_day(cal, int(birth["year"]), birth.get("season", "primavera"), int(birth.get("day", 1))))
+                if at < c.universe.content_adult_age():
+                    rep.error("CHILD_PARENTS", f"{cid}: {parent} tinha {at} anos no nascimento (< {c.universe.content_adult_age()}) — "
+                                               f"policies/content.md", where)
 
 
 def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:

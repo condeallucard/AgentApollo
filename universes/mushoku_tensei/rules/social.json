@@ -133,6 +133,13 @@
   },
   "marriage_and_family": {
     "source": "SM §32, L-CULT §3",
+    "bond_step_per_turn": 1,
+    "bond_step_source": "rpg_adaptation",
+    "bond_step_note": "SM §32: o nível sobe por CENA e a regressão vem com aviso antes da ruptura — ±1 por turno, com a linha em history (porquê) no mesmo turno (BOND_JUMP, BOND_UNSOURCED)",
+    "spouse_edge": "casamento = edges[].conjuge = {costume, desde_turn} nos DOIS lados (MARRIAGE_MUTUAL); costume ∈ customs (MARRIAGE_CUSTOM); só adultos (CONTENT_POLICY); o NPC decide no próprio turno (npc_decisions com consent: true — MARRIAGE_CONSENT), com cerimônia registrada (evento com os dois — MARRIAGE_UNRECORDED); cônjuge que entra numa casa com outros: cada cônjuge NPC reage no turno (HOUSE_REACTION) e cada par de cônjuges tem relação própria registrada (SPOUSE_PAIR)",
+    "polygamy_customs": ["asura_nobreza", "continente_demonio"],
+    "polygamy_note": "SM §32 e L-CULT §3: poligamia aceita e regulada na nobreza de Asura; no Continente Demônio varia por povo (rpg_interpretation: aceita). Quem tem mais de um cônjuge só pode tê-los por costume polígamo (POLYGAMY_CUSTOM) — o voto de Milis é monogâmico",
+    "children": "filho registra profile.parents (personagens existentes; adultos no nascimento — CHILD_PARENTS)",
     "core": "casar e ter filhos é PARTE DO JOGO, não epílogo",
     "romance_with_will": "NPCs se apaixonam, ciúmam, recusam, tomam iniciativa, seguem em frente se ignorados e GUARDAM mágoa de anos; o interesse romântico é PERSONAGEM, nunca recompensa",
     "bond_rules": [
