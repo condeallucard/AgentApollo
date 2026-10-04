@@ -40,6 +40,12 @@ class ContractFilesTest(unittest.TestCase):
         for must in ("python3 -m engine", "RETOMAR.md", "narrativa não é a fonte da verdade"):
             self.assertIn(must.lower(), text.lower(), must)
 
+    def test_explicit_play_request_beats_dev_cursor(self):
+        """AGENTS §2: /novo e /continuar <id> são MODO JOGO mesmo com RETOMAR.md em DESENVOLVIMENTO."""
+        text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Pedido explícito de jogo é **MODO JOGO** mesmo que `RETOMAR.md` diga", text)
+        self.assertIn("`/novo`", text)
+
     def test_claude_md_redirects_to_agents_md(self):
         first = (REPO / "CLAUDE.md").read_text(encoding="utf-8").splitlines()[0].strip()
         self.assertEqual(first, "@AGENTS.md")

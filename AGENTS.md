@@ -25,6 +25,9 @@ mesmos protocolos à mão (`gm/`). Mushoku Tensei é um módulo
   engenheiro. **Não edita estado de campanha** (exceto `campaigns/_template`
   e a campanha de exemplo, em commits próprios).
 
+Pedido explícito de jogo é **MODO JOGO** mesmo que `RETOMAR.md` diga
+DESENVOLVIMENTO: `/novo` ou "nova campanha" (skill `rpg-start-campaign`),
+`/continuar <id>`, ação de personagem. O cursor só desempata o ambíguo.
 "Vamos continuar" é ambíguo: leia `RETOMAR.md` (o último `/sair` escreveu o
 modo e o próximo passo). Sem ele, **pergunte** qual modo.
 
