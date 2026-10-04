@@ -38,7 +38,11 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
     if c.exists(rel):
         existing = c.load(rel)
         if existing.get("status") == "proposed":
-            return tid, True
+            if (existing.get("player_input") or "") != (player_input or ""):
+                n = len(existing.get("rolls") or []) + len(existing.get("casts") or [])
+                raise EngineError("PENDING_TURN", f"{tid} está proposto para outra ação ('{existing.get('player_input')}', {n} rolagem(ns)/feitiço(s)): "
+                                                  f"aplique ou descarte antes (`turn discard`) — nunca misture rolagens de duas ações")
+            return tid, True  # mesma ação: retomada idempotente
         raise EngineError("TURN_ID", f"{rel} existe com status {existing.get('status')}")
     c.write_now(rel, blank_turn(c, player_input, intent_type))
     return tid, False

@@ -12,6 +12,23 @@
 
 ## Resolvidos
 
+- 2026-10-04 · estresse overpower, segunda rodada (combate de topo, ouro,
+  domínio) · Espada rank Deus acertava por escala e causava só 1d8+mod (19),
+  um nerf, porque o extra "narrativo" era ignorado; "duelo de elite" aparecia
+  junto do sucesso automático; imóveis e negócios do SM §25–§26 estavam na
+  tabela, mas `price` mandava inventar (palácio por 10 cobres passaria);
+  domínio com renda 0 não disparava o alerta anti-miséria (`if renda and`);
+  `turn new` devolvia um turno pendente de outra ação, com as rolagens dela.
+  Corrigido: `attack` em Imperial/Deus vira evento narrativo sem PV
+  inventado, com a escala de impacto do rank; duelo de elite só sem
+  sucesso automático; `R.price_entry` cobre `acquisitions_gold` e
+  `business.investment_gold` (Ouros × 2000; `NOT_FOR_SALE` no palácio
+  real) e o `PRICE_RANGE` as confere; renda 0 alerta; `PENDING_TURN` para
+  ação diferente (mesma ação continua retomável). Nota em
+  `gm/save_and_resume.md`: depois de atualizar o engine, `validate` e
+  `meta.retcon` (`test_combat.py`, `test_inventory.py`, `test_fidelity.py`,
+  `test_persistence.py`).
+
 - 2026-10-04 · estresse com personagem overpower (Reencarnado + patrono,
   Dádiva, Herança, água Rei, Touki, 200 Ouros) · Aceitos sem erro: PV máximo
   500 e CA 40 sem fonte, disciplina inventada ("gravidade"), Touki inválido,

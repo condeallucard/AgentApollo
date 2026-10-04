@@ -234,6 +234,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     monster = att.get("monster")
     prov: list[str] = []
     fixed = 0
+    narrative = False
     if monster:
         rank = R.guild_rank_as_rank(u, monster["guild_rank"])
         table = combat["monster_by_rank"][monster["guild_rank"]]
@@ -264,6 +265,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
         extra = combat["sword_rank_extra_damage"].get(rank) if rank and "d" in die else None
         if extra == "narrative":
+            narrative = True
             prov.append(f"espada={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
         elif extra and extra != "0":
             dmg_parts.append((extra, f"extra espada {rank}"))
@@ -291,6 +293,19 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
              "⚙️ " + hit["provenance"]]
     damage = 0
+    santo = u.rank_index("santo")
+    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
+    if elite:
+        lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
+    if narrative and degree in ("success", "critical_success", "auto_success"):
+        impact = (u.rules("ranks").get("impact_scale") or {}).get(rank, "")
+        lines.append(f"🌋 dano narrativo no rank {rank}: o golpe resolve na escala da ficha, sem número — {impact} "
+                     f"(rules/ranks.json#impact_scale; o GM registra a consequência: queda, ferimento grave, morte ou fuga)")
+        out = {"line": "\n".join(lines), "degree": degree, "damage": None, "narrative_event": True, "rolls": records}
+        if turn:
+            for rec in records:
+                attach_roll(c, turn, rec)
+        return out
     if degree in ("success", "critical_success", "auto_success"):
         damage += fixed
         if fixed:

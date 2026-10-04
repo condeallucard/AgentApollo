@@ -129,6 +129,15 @@ class PracticedPriceTest(SandboxCase):
         code, env = self.price("equipamento_inicial_usado", "--campaign", "teste", "--region", "loc_continente_demonio")
         self.assertEqual((env["data"]["price_copper"], env["data"]["region_kinds"]), (260, ["continente_demonio"]))
 
+    def test_gold_tables_price_property_and_business(self):
+        """SM §25–§26: imóvel e negócio têm faixa em Ouros (×2.000 cobres); palácio real não se compra."""
+        code, env = self.price("casa_boa_capital")
+        self.assertEqual((code, env["data"]["price_copper"]), (0, 175 * 2000))
+        code, env = self.price("palacio_real")
+        self.assertEqual((code, env["errors"][0]["code"]), (1, "NOT_FOR_SALE"))
+        self.assert_refused("PRICE_RANGE", state_changes=[practiced("mansao_nobre_solar", 10)])
+        self.play(state_changes=[practiced("loja_urbana", 100 * 2000)])
+
     def test_practiced_region_must_exist(self):
         self.assert_refused("REF", state_changes=[practiced("adaga", 35, region="loc_atlantida")])
 

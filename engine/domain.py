@@ -53,7 +53,7 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
             out["alertas"].append(f"{region}: 'o rei é bom, os ministros são maus' (SM §30-C)")
     if not d.get("ministros"):
         out["alertas"].append("nenhum ministro: toda pasta é um NPC de confiança apresentado em cena (SM §30-A)")
-    if renda and int(renda) * 4 / COPPER_PER_GOLD < production[0] * tax_lo * 0.5:
+    if renda is not None and int(renda) * 4 / COPPER_PER_GOLD < production[0] * tax_lo * 0.5:
         out["alertas"].append("renda da estação muito abaixo da arrecadação esperada pela população: conferir (anti-miséria, SM §24/§30-B)")
     return out
 

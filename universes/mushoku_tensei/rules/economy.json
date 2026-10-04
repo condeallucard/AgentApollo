@@ -339,6 +339,7 @@
   },
   "acquisitions_gold": {
     "source": "SM §25 (em Ouros Asura)",
+    "not_for_sale": ["palacio_real"],
     "casa_urbana_simples": [
       30,
       80

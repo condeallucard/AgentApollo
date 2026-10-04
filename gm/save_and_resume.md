@@ -69,3 +69,13 @@ tem endereço. Nenhum bloco pode faltar; o que não existe registra-se vazio.
 primeira narração, leia `memory/narration_dna.md` e as últimas linhas de
 `turns/` (campo `narrative`) para absorver COMO esta campanha é narrada.
 Abrir a retomada em estilo diferente é violação de load.
+
+## Depois de atualizar o engine
+
+Regra nova pode reprovar estado antigo (ex.: PV que não bate com a fórmula
+do SM §6). Ao retomar uma campanha depois de atualizar o projeto, rode
+`python3 -m engine validate <c>` antes do primeiro turno. Se houver erro,
+nada se edita à mão: um turno `meta.retcon` (`relevant: false`, sem
+`player_input`, operações com `reason: retcon:<motivo>`) corrige a ficha,
+fica no ledger e preserva o menu em aberto. Conte ao jogador em uma linha
+(`/ooc`) o que mudou e por quê.

@@ -71,6 +71,21 @@ class SceneRecentTest(SandboxCase):
         self.assertIsNotNone(scene["pending_menu"])
 
 
+class PendingTurnTest(SandboxCase):
+    """Um turno proposto pertence a UMA ação: rolagens de duas ações nunca se misturam (AGENTS §8)."""
+
+    def test_new_turn_for_another_action_is_refused(self):
+        from engine import turns as turns_mod
+        from engine.errors import EngineError
+
+        tid, existed = turns_mod.new_turn(self.c, "ataco o lobo", "combat.attack")
+        self.assertFalse(existed)
+        self.assertEqual(turns_mod.new_turn(self.reopen(), "ataco o lobo", "combat.attack"), (tid, True))  # retomada
+        with self.assertRaises(EngineError) as ctx:
+            turns_mod.new_turn(self.reopen(), "compro pão", "trade.buy")
+        self.assertEqual(ctx.exception.code, "PENDING_TURN")
+
+
 class AtomicityTest(SandboxCase):
     def test_refused_turn_writes_nothing(self):
         # primeira operação válida, segunda inválida: nenhuma das duas pode chegar ao disco

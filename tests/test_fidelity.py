@@ -254,6 +254,9 @@ class WorldStructuresTest(SandboxCase):
         self.assertEqual(r["producao_anual_ouros"], [60000, 150000])  # 30.000 × 2–5 Ouros (SM §30-B)
         self.assertTrue(any("revolta" in a for a in r["alertas"]))
         self.assertTrue(any("anti-miséria" in a for a in r["alertas"]))
+        # renda 0 numa cidade de 30.000 é o caso mais grave de anti-miséria, não um caso ignorado
+        self.play(state_changes=[op("rules", "set", "world/domains/dom_vale.json", "renda_estacao", 0)])
+        self.assertTrue(any("anti-miséria" in a for a in domain_report(self.reopen(), "dom_vale")["alertas"]))
 
 
 class MagicEngineTest(SandboxCase):

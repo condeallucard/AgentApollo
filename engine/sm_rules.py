@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import PurePosixPath
 
 from .campaign import Campaign
-from .errors import Report
+from .errors import EngineError, Report
 
 BACKGROUND_PROFILES = ("especialista", "generalista")
 SOVEREIGNTY = ("vassala", "mercante_sem_titulo", "soberana", "subordinada")
@@ -156,11 +156,17 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
 # ---------------------------------------------------------------- preços praticados (SM §24)
 def price_bounds(u, item: str) -> tuple[float, float] | None:
     """Faixa da tabela alargada pelos modificadores regionais da categoria (variação legítima por região)."""
+    from . import rules as R
+
     econ = u.rules("economy")
-    entry = econ["items"].get(item) or {}
+    try:
+        entry = R.price_entry(u, item) or {}
+    except EngineError:
+        entry = {}
     if not isinstance(entry.get("range"), list):
         return None
     lo, hi = entry["range"]
+    hi = hi if hi is not None else float("inf")
     cat = entry.get("category", item)
     mults = [1.0] + [float(t[cat]) for t in econ.get("regional_modifiers", {}).values() if isinstance(t, dict) and cat in t]
     return float(lo) * min(mults), float(hi) * max(mults)

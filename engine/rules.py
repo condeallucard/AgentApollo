@@ -156,11 +156,36 @@ def carry_capacity_kg(u: Universe, strength: int) -> float:
     return float(strength) * float(rule["kg_per_point"])
 
 
+GOLD_TABLES = (("acquisitions_gold", "imoveis", "SM §25"), ("business.investment_gold", "negocio", "SM §26"))
+
+
+def price_entry(u: Universe, item: str) -> dict | None:
+    """Entrada de preço em cobres: rules/economy.json#items, ou as tabelas em Ouros de aquisições (SM §25) e
+    investimento em negócio (SM §26), convertidas pela moeda ouro_asura. Base = meio da faixa (ou o piso, sem teto)."""
+    econ = u.rules("economy")
+    entry = econ["items"].get(item)
+    if entry is not None and "base" in entry:
+        return {**entry, "table": f"items.{item}"}
+    gold = int(econ["coins"]["ouro_asura"]["copper"])
+    for path, category, source in GOLD_TABLES:
+        node = econ
+        for key in path.split("."):
+            node = node.get(key, {})
+        rng = node.get(item)
+        if isinstance(rng, list) and len(rng) == 2:
+            lo = int(rng[0]) * gold
+            hi = int(rng[1]) * gold if rng[1] is not None else None
+            if item in (node.get("not_for_sale") or []):
+                raise EngineError("NOT_FOR_SALE", f"{item} não está à venda: {node.get('note', 'adquirir é evento político')} ({source})")
+            return {"category": category, "range": [lo, hi], "base": (lo + hi) // 2 if hi else lo, "table": f"{path}.{item}"}
+    return None
+
+
 def price(u: Universe, item: str, region_kinds: list[str] | None = None, conditions: list[dict] | None = None) -> int:
     """Preço em cobres. Entradas: item, região e condições. NUNCA o PC."""
     econ = u.rules("economy")
-    entry = econ["items"].get(item)
-    if entry is None or "base" not in entry:
+    entry = price_entry(u, item)
+    if entry is None:
         raise EngineError("UNKNOWN_ITEM", f"item sem preço de tabela: {item}")
     value = float(entry["base"])
     mods = econ.get("regional_modifiers", {})

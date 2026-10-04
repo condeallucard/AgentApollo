@@ -97,6 +97,26 @@ class AttackTest(CombatCase):
         self.assertEqual(res["hp_after"], 0)  # Ana tem 12: 12 → 2 → 0
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
+    def test_god_rank_damage_is_narrative_not_a_small_number(self):
+        """Anti-nerf (SM §35; combat.json#sword_rank_extra_damage): espada Deus não vira '1d8+mod' — resolve na escala."""
+        god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_espada_deus.json", god)])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_espada_deus", "npc_lilia", weapon="espada", turn=tid, rng=scripted(10))
+        self.assertTrue(res["narrative_event"])
+        self.assertIsNone(res["damage"])
+        self.assertIn("impact_scale", res["line"])
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])  # nenhum PV inventado
+        self.assertNotIn("elite_duel", res["line"])  # Deus contra intermediário: a escala decide, não há duelo
+
+    def test_elite_duel_is_flagged(self):
+        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo")
+        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
+                                                                 create("rules", "entities/characters/npc_rei.json", rei)])
+        res = checks.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
+        self.assertIn("elite_duel", res["line"])
+
     def test_unknown_weapon_is_refused(self):
         from engine.errors import EngineError
 
