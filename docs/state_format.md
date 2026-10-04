@@ -219,6 +219,14 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço
   `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
   e `name`. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
+- `abilities.heritage[]` (Herança, SM XI-5) = `{name, effect, discipline,
+  stage}`; `discipline` tem rank na ficha (`HERITAGE_SCHEMA`); `stage` é o
+  estágio DESTRAVADO (`contida|inicial|total`) e só sobe com reason
+  `marco:<medio|maior|supremo>:<feito>` do nível de
+  `origins.json#heritage.release_stages.*.unlock_milestones`
+  (`RELEASE_UNLOCK`). Ficha de NPC nunca tem `heritage` nem a técnica pelo
+  nome (`HERITAGE_NOT_PC`); epíteto igual ao nome verdadeiro avisa
+  (`HERITAGE_NAME_LEAK`).
 - `stats.mana.max` só sobe com idade abaixo da maturação
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).

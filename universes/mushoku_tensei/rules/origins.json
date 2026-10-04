@@ -60,21 +60,29 @@
       "names_are_pc_vocabulary": "técnicas mantêm nome e estética da obra, vocabulário EXCLUSIVO do PC; o mundo apelida com palavras próprias",
       "release_stages": {
         "contida": {
-          "effect": "uso cotidiano, custo normal, discreto"
+          "effect": "uso cotidiano, custo normal, discreto",
+          "cost_multiplier": 1
         },
         "inicial": {
           "effect_multiplier": 2,
           "cost_multiplier": 2,
           "unlock": "marco MÉDIO (progression.json)",
+          "unlock_milestones": ["medio", "maior", "supremo"],
+          "witnesses_fame": true,
           "note": "o poder declara a própria natureza; testemunhas = fama de anomalia"
         },
         "total": {
           "rank_bonus": 1,
           "cost_multiplier": 5,
           "unlock": "marco MAIOR/SUPREMO numa cena que mereça",
+          "unlock_milestones": ["maior", "supremo"],
+          "witnesses_fame": true,
+          "exhaustion_condition": "esgotamento_severo",
           "note": "+ técnica exclusiva do estágio; esgotamento severo ao fim (horas de vulnerabilidade real)"
         }
       },
+      "release_enforcement": "o estágio na ficha é o DESTRAVADO; subir exige reason 'marco:<medio|maior|supremo>:<feito>' do nível pedido (RELEASE_UNLOCK). Usar: engine cast --release <estágio> (custo × cost_multiplier, efeito × effect_multiplier, +rank_bonus; RELEASE_LOCKED acima do destravado). Liberação total grava a condição de exaustão no mesmo turno (RELEASE_EXHAUSTION); liberação vista por testemunha muda world/fame.json no mesmo turno (HERITAGE_FAME). Ficha de NPC nunca tem abilities.heritage nem a técnica pelo nome (HERITAGE_NOT_PC)",
+      "max_overcharge_with_release": 10,
       "stacking": "liberação acumula com sobrecarga E canto; teto de cena: liberação total + canto pleno + sobrecarga ×10",
       "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado",
       "translation_cases": {

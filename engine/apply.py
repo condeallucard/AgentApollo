@@ -92,6 +92,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_death_saves(c, turn, rep, original_docs)
     _check_laws(c, turn, rep, original_docs)
     _check_seal_transfers(c, turn, rep, original_docs)
+    _check_heritage_release(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -485,6 +486,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
                 if not _promotion_justified(c, reasons, "espada", sw_new):
                     rep.error("TUTOR_REQUIRED", f"{rel}: espada → {sw_new} exige tutor ou marco (SM §36)")
+            # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5)
+            if before is not None and not intent_type.startswith("creation."):
+                _check_release_unlock(c, rep, rel, b, after, reasons)
             # morte é permanente (SM §1, §15)
             if b.get("status") == "dead" and after.get("status") != "dead":
                 if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):
@@ -500,6 +504,42 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             for e in after.get("edges", []):
                 if int(e.get("bond", 0)) > int(old_edges.get(e.get("to"), 0)):
                     rep.error("BOND_IN_SKIP", f"{rel}: vínculo com {e.get('to')} não sobe em time skip (SM §32)")
+
+
+def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, after: dict, reasons: list[str]) -> None:
+    from .magic import RELEASES
+
+    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    old = {p.get("name"): p.get("stage") for p in (before.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict)}
+    tiers = {r.split(":")[1] for r in reasons if r.startswith("marco:") and r.count(":") >= 2 and r.split(":", 2)[2]}
+    for p in (after.get("abilities") or {}).get("heritage", []) or []:
+        new = p.get("stage") if isinstance(p, dict) else None
+        if new not in RELEASES:
+            continue
+        prev = old.get(p.get("name"), "contida")
+        if RELEASES.index(new) > RELEASES.index(prev if prev in RELEASES else "contida"):
+            need = stages[new].get("unlock_milestones", [])
+            if not tiers & set(need):
+                rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
+                                            f"({stages[new].get('unlock')}; SM XI-5, §36)")
+
+
+def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Liberação total cobra o esgotamento no mesmo turno; liberação vista vira fama de anomalia (SM XI-5)."""
+    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    witnessed = any(set(e.get("witnesses") or []) - set(e.get("actors") or []) for e in turn.get("events", []) or [])
+    for i, rec in enumerate(turn.get("casts", []) or []):
+        stage = stages.get(rec.get("release") or "", {})
+        cond = stage.get("exhaustion_condition")
+        if cond:
+            conds = {x.get("id") for x in (c.load(c.character_path(rec.get("caster", "")), {}) or {}).get("conditions", []) or []
+                     if isinstance(x, dict)}
+            if cond not in conds:
+                rep.error("RELEASE_EXHAUSTION", f"casts[{i}]: liberação total de {rec.get('heritage_power')} sem a condição '{cond}' "
+                                                f"no caster — o preço que mantém o drama (SM XI-5)")
+        if stage.get("witnesses_fame") and witnessed and "world/fame.json" not in originals:
+            rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
+                                       f"— testemunhas = fama de anomalia (SM XI-5, §28)")
 
 
 def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:

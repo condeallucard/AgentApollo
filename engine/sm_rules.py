@@ -72,6 +72,32 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
             if not all(p.get(k) for k in ("name", "effect", "discipline")) or p.get("stage") not in RELEASE_STAGES:
                 rep.error("HERITAGE_SCHEMA", f"poder herdado precisa de name, effect, discipline e stage ({'/'.join(RELEASE_STAGES)}) (SM XI-5)",
                           c.character_path(pc["id"]))
+            elif p["discipline"] not in ((pc.get("abilities") or {}).get("disciplines") or {}):
+                rep.error("HERITAGE_SCHEMA", f"{p['name']}: disciplina {p['discipline']} sem rank na ficha — o poder herdado É magia deste "
+                                             f"mundo, com rank atual documentado (SM XI-5)", c.character_path(pc["id"]))
+    _heritage_exclusive(c, rep, chars, pc)
+
+
+def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:
+    """Intransferível por alma (SM XI-5, 5-A): nativo nenhum carrega o poder nem a técnica pelo nome; o mundo apelida."""
+    names = {str(p.get("name", "")).strip().lower() for p in (pc.get("abilities") or {}).get("heritage", []) or []
+             if isinstance(p, dict) and p.get("name")}
+    for cid, ch in chars.items():
+        if ch.get("kind") == "pc":
+            continue
+        ab = ch.get("abilities") or {}
+        if ab.get("heritage"):
+            rep.error("HERITAGE_NOT_PC", f"{cid}: abilities.heritage em ficha de NPC — a Herança é da alma do Reencarnado, intransferível (SM XI-5)",
+                      c.character_path(cid))
+        techs = {str(t.get("name") if isinstance(t, dict) else t).strip().lower() for t in ab.get("techniques", []) or []}
+        for leak in sorted(techs & names):
+            rep.error("HERITAGE_NOT_PC", f"{cid} conhece a técnica herdada '{leak}': nativo nenhum aprende, mesmo ensinado (SM XI-5)",
+                      c.character_path(cid))
+    for loc, rec in (c.load("world/fame.json", {"regions": {}}).get("regions") or {}).items():
+        for ep in rec.get("epithets", []) or []:
+            if str(ep).strip().lower() in names:
+                rep.warn("HERITAGE_NAME_LEAK", f"epíteto '{ep}' em {loc} é o nome verdadeiro do poder: o mundo apelida com palavras "
+                                               f"próprias (SM XI-5)", "world/fame.json")
 
 
 # ---------------------------------------------------------------- fama (SM §28)

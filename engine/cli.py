@@ -119,7 +119,7 @@ def cmd_cast(args) -> int:
 
     c = Campaign.open(args.campaign)
     res = magic.plan_cast(c, args.caster, args.discipline, args.rank, overcharge=args.overcharge,
-                          chant=args.chant, silent=args.silent)
+                          chant=args.chant, silent=args.silent, release=args.release)
     if args.turn:
         res["cast"] = magic.attach_cast(c, args.turn, res["cast"])
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
@@ -348,6 +348,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--overcharge", type=int, default=1, help="1, 2, 3, 5 ou 10+ (SM §18)")
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
+    sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 
     sp = add("narration", cmd_narration, "auditoria da narração (menu, rolagens, ids, agência, registro, Terra, consequência, 1ª aparição)")

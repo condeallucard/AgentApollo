@@ -15,7 +15,11 @@ Leitura do SM codificada aqui (o que é número fica em rules/):
 - Canto de Amplificação só amplifica quem domina a disciplina EM SILÊNCIO
   (SM §17): nome +10 %, curto +50 %, pleno = sobrecarga ×3 sem pagar a mana
   extra (multiplica com a sobrecarga paga), ritual = +1 rank efetivo;
-- mana a 0 = desmaio (SM §18).
+- mana a 0 = desmaio (SM §18);
+- Herança (SM XI-5): ``release`` usa um poder herdado no estágio pedido, até o
+  DESTRAVADO na ficha — custo × ``cost_multiplier``, efeito ×
+  ``effect_multiplier``, +``rank_bonus`` (rules/origins.json#heritage); com
+  liberação, a sobrecarga para em ×10 (teto de cena).
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ from .campaign import Campaign
 from .errors import EngineError
 
 CHANTS = ("nome", "curto", "pleno", "ritual")
+RELEASES = ("contida", "inicial", "total")
 CHANT_POTENCY = {"nome": 1.10, "curto": 1.50}
 
 
@@ -49,8 +54,16 @@ def overcharge_effect(oc: float) -> tuple[float, int, bool]:
     return 1.0, 0, False
 
 
+def heritage_power(ch: dict, discipline: str) -> dict | None:
+    """Poder herdado (abilities.heritage) que se expressa nesta disciplina."""
+    for p in (ch.get("abilities") or {}).get("heritage", []) or []:
+        if isinstance(p, dict) and p.get("discipline") == discipline:
+            return p
+    return None
+
+
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
-              chant: str | None = None, silent: bool = False) -> dict:
+              chant: str | None = None, silent: bool = False, release: str | None = None) -> dict:
     u = c.universe
     ch = c.character(caster)
     if ch is None:
@@ -72,14 +85,38 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if silent and chant:
         raise EngineError("BAD_CHANT", "silencioso e canto são excludentes: escolha um")
 
+    conds = u.rules("combat").get("conditions", {})
+    for cond in ch.get("conditions", []) or []:
+        blocks = set((conds.get(cond.get("id")) or {}).get("blocks", [])) if isinstance(cond, dict) else set()
+        if ("release" in blocks and release in ("inicial", "total")) or ("overcharge" in blocks and overcharge > 1):
+            raise EngineError("EXHAUSTED", f"{caster} está '{cond['id']}': sem liberação nem sobrecarga até se recuperar "
+                                           f"(rules/combat.json#conditions; SM XI-5)")
+    stage = {}
+    if release is not None:
+        her = u.rules("origins")["origins"]["heritage"]
+        if release not in RELEASES:
+            raise EngineError("BAD_RELEASE", f"estágio de liberação válido: {', '.join(RELEASES)} (SM XI-5)")
+        power = heritage_power(ch, discipline)
+        if power is None:
+            raise EngineError("RELEASE_LOCKED", f"{caster} não tem poder herdado em {discipline} (abilities.heritage; SM XI-5)")
+        if RELEASES.index(release) > RELEASES.index(power.get("stage", "contida")):
+            raise EngineError("RELEASE_LOCKED", f"{power.get('name')}: estágio destravado é '{power.get('stage')}', não '{release}' "
+                                                f"(destrave por marco, rules/origins.json#heritage.release_stages)")
+        if overcharge > int(her.get("max_overcharge_with_release", 10)):
+            raise EngineError("BAD_OVERCHARGE", f"com liberação a sobrecarga para em ×{her.get('max_overcharge_with_release', 10)}: "
+                                                f"teto absoluto de cena (SM XI-5)")
+        stage = her["release_stages"][release]
+
     base = int(u.rules("ranks")["mana_cost"][spell_rank])
-    cost = base * int(overcharge)
+    cost = base * int(overcharge) * int(stage.get("cost_multiplier", 1))
     effective_oc = overcharge * (3 if amplifies and chant == "pleno" else 1)
     potency, extra_ranks, narrative = overcharge_effect(effective_oc)
     if amplifies and chant in CHANT_POTENCY:
         potency *= CHANT_POTENCY[chant]
     if amplifies and chant == "ritual":
         extra_ranks += 1
+    potency *= float(stage.get("effect_multiplier", 1))
+    extra_ranks += int(stage.get("rank_bonus", 0))
     order = u.ranks
     eff_index = min(len(order) - 1, order.index(spell_rank) + extra_ranks)
     effective_rank = order[eff_index]
@@ -101,18 +138,31 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
     if chant and not can_silent:
         warnings.append("quem não domina a disciplina em silêncio encanta por necessidade: o canto não amplifica (SM §17)")
+    if stage.get("exhaustion_condition"):
+        warnings.append(f"liberação total: grave a condição '{stage['exhaustion_condition']}' no caster neste turno "
+                        f"(horas de vulnerabilidade real, SM XI-5)")
+    if stage.get("witnesses_fame"):
+        warnings.append("liberação visível: testemunhas = fama de anomalia (world/fame.json no mesmo turno, SM XI-5)")
 
     rec = {"caster": caster, "discipline": discipline, "spell_rank": spell_rank, "caster_rank": disc_rank,
            "overcharge": overcharge, "chant": chant, "silent": silent, "amplifies": amplifies,
            "cost": cost, "mana_before": current, "mana_after": after,
            "effective_rank": effective_rank, "potency_multiplier": round(potency, 3), "damage": damage,
            "narrative_event": narrative, "mode": mode}
+    if release is not None:
+        rec["release"] = release
+        rec["heritage_power"] = heritage_power(ch, discipline).get("name")
     prov = [f"{discipline}={disc_rank} (ficha {caster})",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {cost}",
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)"]
+    if release is not None:
+        prov.insert(1, f"liberação {release} de {rec['heritage_power']}: custo ×{stage.get('cost_multiplier', 1)}, "
+                       f"efeito ×{stage.get('effect_multiplier', 1)}, +{stage.get('rank_bonus', 0)} rank "
+                       f"(rules/origins.json#heritage.release_stages.{release})")
     if damage and damage != "narrative":
         prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
-    line = (f"✨ {discipline} {spell_rank}" + (f" ×{overcharge}" if overcharge > 1 else "") + (f" · {mode}") +
+    line = (f"✨ {discipline} {spell_rank}" + (f" ×{overcharge}" if overcharge > 1 else "") +
+            (f" · liberação {release}" if release else "") + (f" · {mode}") +
             f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank}" +
             (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else ""))
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
@@ -142,7 +192,7 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         where = f"casts[{i}]"
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
-                              chant=rec.get("chant"), silent=bool(rec.get("silent")))["cast"]
+                              chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"))["cast"]
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue

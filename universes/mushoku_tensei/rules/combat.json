@@ -43,7 +43,8 @@
     "sangrando": {"per_turn": "1d4", "end": "cura ou torniquete; VIT testa", "per_turn_source": "rpg_adaptation"},
     "atordoado": {"effect": "perde a próxima ação"},
     "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
-    "medo": {"effect": "não avança; foge se piorar"}
+    "medo": {"effect": "não avança; foge se piorar"},
+    "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"}
   },
   "death": {
     "rule": "PV 0 = caído, morrendo; 3 falhas de VIT = morte (checks.json#death_saves)",

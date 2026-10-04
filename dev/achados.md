@@ -12,6 +12,20 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · Herança em liberação total (Edric Whitestag,
+  Reencarnado overpower, fogo Imperial, "Chama Negra do Fim") · O estágio
+  da Herança subia de contida para total sem marco; `cast` não conhecia
+  liberação (custo ×2/×5, efeito ×2, +1 rank viravam conta de cabeça e
+  `CAST_MISMATCH`); nada cobrava o esgotamento severo, nem a fama de
+  anomalia das testemunhas, nem impedia NPC de carregar o poder ou a
+  técnica pelo nome; esgotado podia liberar de novo. Corrigido: `cast
+  --release` lendo `origins.json#heritage.release_stages`
+  (`RELEASE_LOCKED`, teto ×10 com liberação), `RELEASE_UNLOCK`
+  (`marco:<nível>:<feito>`), `RELEASE_EXHAUSTION` + condição
+  `esgotamento_severo` que bloqueia liberação e sobrecarga (`EXHAUSTED`),
+  `HERITAGE_FAME`, `HERITAGE_NOT_PC`, `HERITAGE_SCHEMA` (disciplina com
+  rank) e aviso `HERITAGE_NAME_LEAK` (`test_heritage.py`). Sandbox: 20/20.
+
 - 2026-10-04 · rodada 2 do Mundo Pleno (achado aberto do teste de vilão) ·
   A venda de escravo não transferia o `owner` do selo: o GM fazia à mão, e
   nada impedia o selo de seguir com o vendedor, apontar para um dono
