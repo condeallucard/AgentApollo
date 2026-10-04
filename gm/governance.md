@@ -95,7 +95,21 @@ torna crime no domínio o que é legal no reino ao redor (e vice-versa,
 `rules/laws.json`); a partir daí o engine exige evento `crime` para o ato ali.
 Decisões de governante (conteúdo real): impostos, justiça, leis locais,
 diplomacia, sucessão. Guerra de domínio: estratégica → tática (1–2 batalhas
-em cena) → consequência (mapa, mortos com nome, tratados).
+em cena) → consequência (mapa, mortos com nome, tratados). Na ficha,
+`guerras: {<id>: {contra, casus_belli, fase, estrategica: {comandante, roll},
+batalhas: [{id, local, pc_presente, moral_roll, resultado}], consequencia:
+{mortos_com_nome, mapa|tratado}}}` — `contra` no mapa político
+(`POLITICAL_DISCIPLINE`); a fase só avança com a camada anterior feita
+(`WAR_LAYERS`): INT do comandante rolado (`check`, log_id) e moral 2d6 +
+liderança (`roll`) por batalha (`WAR_ROLL`); encerrar exige mortos com nome
+(status `dead`) e mapa ou tratado (`WAR_CONSEQUENCE`).
+
+**Atração populacional** (SM §30): `campanhas_atracao: {<id>: {alvo,
+mensagem, inicio_day}}`; população sobe com `reason: migracao:<id>` — nada
+antes de 14 dias, onda (> 10 %) só depois de 60 (`ATTRACTION_TOO_FAST`);
+sem causa, acima de 2 % num turno é `POPULATION_JUMP`; mirar quem tem
+tratado com o domínio é `ATTRACTION_ALLY`. O tick lembra a reação do alvo
+até existir fio com ele e o domínio em `related`.
 
 ## Ministros (SM §30-A)
 

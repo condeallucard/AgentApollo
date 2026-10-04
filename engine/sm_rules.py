@@ -209,12 +209,83 @@ def _domains(c: Campaign, rep: Report, chars: dict) -> None:
                     rep.error("SENTIMENT_RANGE", f"{region}.{metric}={v} fora de 0–100 (SM §30-C)", rel)
         if "banco" in d:
             _bank(c, d["banco"], rep, rel, chars)
+        _wars(c, d, rep, rel, chars)
+        _attraction(c, d, rep, rel)
         for m in d.get("ministros", []) or []:
             if m.get("npc") not in chars:
                 rep.error("MINISTER_REF", f"ministro precisa ser NPC estabelecido: {m.get('npc')} (SM §30-A)", rel)
             for key in ("pasta", "traco", "origem_da_confianca"):
                 if not m.get(key):
                     rep.error("SCHEMA", f"ministro {m.get('npc')} sem '{key}' (SM §30-A)", rel)
+
+
+def _powers(c: Campaign) -> set:
+    return {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+
+
+def _wars(c: Campaign, d: dict, rep: Report, rel: str, chars: dict) -> None:
+    """Guerra de domínio em 3 camadas (SM §30, §34; rules/domain.json#war): estratégica → tática → consequência."""
+    from .dice import read_log
+
+    wars = d.get("guerras")
+    if not wars:
+        return
+    rules = c.universe.rules("domain")["war"]
+    phases = rules["phases"]
+    if not isinstance(wars, dict):
+        rep.error("WAR_SCHEMA", "guerras é objeto {<id>: {...}} (rules/domain.json#war.sheet)", rel)
+        return
+    log = read_log(c.root)
+    powers = _powers(c)
+    for wid, w in wars.items():
+        where = f"guerras.{wid}"
+        if not isinstance(w, dict) or w.get("fase") not in phases or not isinstance(w.get("batalhas", []), list):
+            rep.error("WAR_SCHEMA", f"{where}: fase ∈ {phases} e batalhas lista (rules/domain.json#war.sheet)", rel)
+            continue
+        if w.get("contra") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"{where}: guerra contra {w.get('contra')}, que não está no mapa político (SM §30)", rel)
+        stage = phases.index(w["fase"])
+        strat = w.get("estrategica") or {}
+        if stage >= 1:
+            roll = log.get(str(strat.get("roll")))
+            if not strat.get("comandante") or strat["comandante"] not in chars:
+                rep.error("WAR_LAYERS", f"{where}: camada estratégica sem comandante (personagem) — INT dos comandantes define as condições (SM §34)", rel)
+            elif roll is None or roll.get("actor") != strat["comandante"]:
+                rep.error("WAR_ROLL", f"{where}: estratégica cita rolagem {strat.get('roll')} que não é do comandante {strat['comandante']} "
+                                      f"no dice/log (o dado nunca sai da imaginação)", rel)
+        if stage >= 2 and not w.get("batalhas"):
+            rep.error("WAR_LAYERS", f"{where}: consequência sem batalha jogada — a camada tática são 1–2 batalhas em cena (SM §30)", rel)
+        for b in w.get("batalhas", []):
+            roll = log.get(str((b or {}).get("moral_roll")))
+            if roll is None or not str(roll.get("expr", "")).startswith(rules.get("morale_expr_prefix", "2d6")):
+                rep.error("WAR_ROLL", f"{where}: batalha {(b or {}).get('id')} sem moral rolada (2d6 + liderança, log_id do dado; SM §34)", rel)
+        if w["fase"] == "encerrada":
+            cons = w.get("consequencia") or {}
+            dead = cons.get("mortos_com_nome") or []
+            alive = [x for x in dead if (chars.get(x) or {}).get("status") != "dead"]
+            if not dead or alive or not (cons.get("mapa") or cons.get("tratado")):
+                rep.error("WAR_CONSEQUENCE", f"{where}: guerra encerrada exige mortos com nome (status dead{': ' + ', '.join(alive) if alive else ''}) "
+                                             f"e mapa ou tratado — guerra deixa fatura narrativa SEMPRE (SM §34)", rel)
+
+
+def _attraction(c: Campaign, d: dict, rep: Report, rel: str) -> None:
+    camps = d.get("campanhas_atracao")
+    if not camps:
+        return
+    if not isinstance(camps, dict):
+        rep.error("SCHEMA", "campanhas_atracao é objeto {<id>: {alvo, mensagem, inicio_day}} (rules/domain.json#population_attraction)", rel)
+        return
+    powers = _powers(c)
+    allies = {t.get("com") for t in d.get("tratados", []) or []}
+    for cid, camp in camps.items():
+        if not isinstance(camp, dict) or not isinstance(camp.get("inicio_day"), int) or not camp.get("mensagem"):
+            rep.error("SCHEMA", f"campanhas_atracao.{cid}: alvo, mensagem e inicio_day (inteiro) (rules/domain.json#population_attraction)", rel)
+            continue
+        if camp.get("alvo") != "sem_reino" and camp.get("alvo") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"campanhas_atracao.{cid}: alvo {camp.get('alvo')} fora do mapa político (ou 'sem_reino')", rel)
+        if camp.get("alvo") in allies:
+            rep.error("ATTRACTION_ALLY", f"campanhas_atracao.{cid}: recrutar população de {camp['alvo']}, com quem há tratado, destrói o tratado — "
+                                         f"rompa-o no mesmo turno (SM §30)", rel)
 
 
 def bank_reserve_need(bank: dict) -> int:

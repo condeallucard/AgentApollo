@@ -43,7 +43,17 @@
   "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
   "political_discipline": {"source": "SM §30", "rule": "nenhuma retaliação de reino/facção que não conste no mapa político com relação e agenda"},
   "throne_axes": ["economia", "militar", "legitimidade", "sentimento popular"],
-  "population_attraction": {"timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise"},
+  "population_attraction": {"source": "SM §30 (campanha de atração populacional)", "timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise",
+    "sheet": "campanhas_atracao: {<id>: {alvo (poder do mapa político ou 'sem_reino'), mensagem, inicio_day}}",
+    "first_migrants_days": 14, "wave_days": 60, "wave_share": 0.1, "organic_share_per_turn": 0.02, "days_source": "rpg_adaptation",
+    "days_note": "SM: primeiros migrantes em SEMANAS (≥ 14 dias), onda real em MESES (≥ 60 dias); acima de 10% num turno é onda; crescimento sem causa acima de 2% num turno é decreto",
+    "enforcement": "população sobe com reason 'migracao:<campanha>' respeitando os prazos (ATTRACTION_TOO_FAST) ou outra causa (conquista:, crescimento:, retcon:); acima de 2% sem reason é POPULATION_JUMP. Campanha mirando poder com tratado no domínio exige romper o tratado no mesmo turno (ATTRACTION_ALLY — recrutar de aliado destrói o tratado). O tick lembra a reação garantida do alvo até existir fio com ele e o domínio",
+    "reaction": "reino que perde gente: 'traição', fechamento de fronteira, criminalização da saída; o receptor responde com asilo; vizinho neutro observa"},
+  "war": {"source": "SM §30 (guerra de domínio), §34 (batalha em massa)",
+    "sheet": "guerras: {<id>: {contra (poder do mapa político), casus_belli, fase: estrategica|tatica|consequencia|encerrada, estrategica: {comandante, roll, condicoes}, batalhas: [{id, local, pc_presente, moral_roll, resultado}], consequencia: {mortos_com_nome, mapa|tratado}}}",
+    "phases": ["estrategica", "tatica", "consequencia", "encerrada"],
+    "layers": "estratégica: teste de INT do comandante (roll = log_id do dado, actor = comandante) antes da tática; tática: 1–2 batalhas em cena com moral rolada (2d6 + liderança) antes da consequência; consequência: mortos com nome (personagens com status dead), mapa ou tratado — guerra deixa fatura narrativa SEMPRE (WAR_LAYERS, WAR_ROLL, WAR_CONSEQUENCE)",
+    "morale_expr_prefix": "2d6"},
   "delegation": {
     "source": "SM §30 (execução autônoma de verba aprovada; delegação em circuito fechado)",
     "modes": {

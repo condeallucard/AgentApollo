@@ -96,6 +96,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_heritage_release(c, turn, rep, original_docs)
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
+    _check_population(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -420,6 +421,36 @@ def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
             if not any(r.startswith("causa:") for r in reasons) or not (events or mismanaged):
                 rep.error("BANK_RUN_UNCAUSED", f"{rel}: confiança do banco {b_conf}→{a_conf} sem reason 'causa:<…>' e causa real "
                                                f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
+
+
+def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Gente não aparece por decreto (SM §30, §24-A): migração respeita semanas e meses; sem causa, só crescimento orgânico."""
+    rules = c.universe.rules("domain").get("population_attraction", {})
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        old, new = int(before.get("populacao", 0) or 0), int(after.get("populacao", 0) or 0)
+        if new <= old or old <= 0:
+            continue
+        share = (new - old) / old
+        reasons = _reasons_for(turn, rel)
+        migr = [r.split(":", 1)[1] for r in reasons if r.startswith("migracao:")]
+        if migr:
+            camp = (after.get("campanhas_atracao") or {}).get(migr[0])
+            if not isinstance(camp, dict):
+                rep.error("REF", f"{rel}: reason migracao:{migr[0]} sem campanha em campanhas_atracao")
+                continue
+            elapsed = c.today() - int(camp.get("inicio_day", c.today()))
+            if elapsed < int(rules.get("first_migrants_days", 14)) or (share > float(rules.get("wave_share", 0.1))
+                                                                      and elapsed < int(rules.get("wave_days", 60))):
+                rep.error("ATTRACTION_TOO_FAST", f"{rel}: +{share:.0%} de gente {elapsed} dia(s) após a campanha {migr[0]}: primeiros migrantes em "
+                                                 f"semanas, onda em meses — nunca instantâneo (SM §30)")
+        elif not any(":" in r for r in reasons) and share > float(rules.get("organic_share_per_turn", 0.02)):
+            rep.error("POPULATION_JUMP", f"{rel}: população {old}→{new} (+{share:.0%}) sem causa (migracao:, conquista:, crescimento:) — "
+                                         f"crescimento orgânico é lento (SM §30)")
 
 
 def _dying_saves(doc: dict | None) -> dict | None:

@@ -12,6 +12,20 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · guerra de domínio e atração populacional (Brisa
+  × Casa Blackcrow; comandante Kurt Pedrafunda, Hilda morta no vau) · Não
+  havia estrutura: guerra contra potência fora do mapa, tática sem o teste
+  de INT do comandante, encerrada sem batalha nem mortos com nome, moral
+  inventada, população de 2.500 para 20.000 num turno, migrantes chegando
+  no dia da campanha e recrutamento no aliado passavam calados (10 de 17).
+  Corrigido: `rules/domain.json#war` e `#population_attraction` como
+  ficha (`guerras`, `campanhas_atracao`), `WAR_LAYERS`, `WAR_ROLL` (log_id
+  do comandante; moral 2d6), `WAR_CONSEQUENCE`, `POLITICAL_DISCIPLINE` na
+  guerra e no alvo, `POPULATION_JUMP`, `ATTRACTION_TOO_FAST` (14/60 dias,
+  `rpg_adaptation`), `ATTRACTION_ALLY`, pendência de tick da reação do alvo
+  (`test_war.py`). Sandbox: 17/17. Aberto para depois: capacidade de
+  absorção (moradia e comida acompanhando a onda) ainda é só conduta.
+
 - 2026-10-04 · rodada 2 · banco e papel-moeda do Reencarnado (Edric,
   antecedente em finanças, Banco de Brisa com Brunhild na Fazenda; espião
   Varek a serviço da Casa Blackcrow) · 7 de 14 travas faltavam: tesouro

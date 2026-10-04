@@ -68,6 +68,20 @@ def monopoly_reaction_due(c: Campaign) -> list[str]:
     return out
 
 
+def attraction_reaction_due(c: Campaign) -> list[str]:
+    """Campanha de atração: a reação do alvo é garantida (SM §30) — o tick lembra até existir fio com o alvo e o domínio."""
+    threads = [set(t.get("related") or []) for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
+    out = []
+    for rel in c.listdir("world/domains"):
+        d = c.load(rel)
+        for cid, camp in (d.get("campanhas_atracao") or {}).items():
+            alvo = (camp or {}).get("alvo")
+            if alvo and alvo != "sem_reino" and not any({d.get("id"), alvo} <= rel_ for rel_ in threads):
+                out.append(f"Atração populacional {cid} ({d.get('id')}): {alvo} perde gente — 'traição', fronteira fechada, saída "
+                           f"criminalizada; registre o fio com {alvo} e {d.get('id')} em related (SM §30)")
+    return out
+
+
 def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
     """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age."""
     present = set(c.load("scene.json", {}).get("present", []))
@@ -202,6 +216,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, bef
         pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")
     pending += anomaly_reaction_due(c)
     pending += monopoly_reaction_due(c)
+    pending += attraction_reaction_due(c)
     for qid, q in c.quests().items():
         if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
             pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")
