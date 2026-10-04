@@ -12,6 +12,15 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 do Mundo Pleno (achado aberto do teste de vilão) ·
+  A venda de escravo não transferia o `owner` do selo: o GM fazia à mão, e
+  nada impedia o selo de seguir com o vendedor, apontar para um dono
+  inexistente ou trocar de dono sem causa. Corrigido: preço praticado de
+  pessoa leva `subject` e `buyer` (REF), o owner passa ao comprador no mesmo
+  turno (`SEAL_OWNER`), dono trocado sem venda exige evento com o novo dono
+  e o owner do selo precisa existir (`rules/laws.json#transfer`,
+  `test_laws.py`).
+
 - 2026-10-04 · medição da narração (`dev/medicao_narracao.md`) · A
   abertura da demo não traz o menu 5+1 no texto (fica registrado; turno
   aplicado não se reescreve); o tick lembrava recuperação de ferimento

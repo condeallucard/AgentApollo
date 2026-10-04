@@ -149,6 +149,11 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("DEATH_SAVES", f"{saves['failures']} falhas no teste de morte: status 'dead' e evento death (checks.json#death_saves)", where)
             elif int(saves.get("successes", 0)) >= int(ds.get("successes_to_stabilize", 3)):
                 rep.warn("STABILIZED", "3 sucessos no teste de morte: troque 'morrendo' por 'estabilizado' (checks.json#death_saves)", where)
+        for cond in ch.get("conditions", []) or []:
+            owner = cond.get("owner") if isinstance(cond, dict) else None
+            if isinstance(cond, dict) and "owner" in cond and not (owner and (c.character(owner) or c.faction(owner))):
+                rep.error("REF", f"condição {cond.get('id')}: owner inexistente ({owner}) — quem detém o selo é personagem ou facção "
+                                 f"(rules/laws.json#transfer)", where)
         money = ch.get("money", {}).get("copper")
         if not isinstance(money, int):
             rep.error("SCHEMA", "money.copper deve ser inteiro (cobres)", where)

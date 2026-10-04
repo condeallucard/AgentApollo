@@ -119,6 +119,12 @@ serve igual (mesmos números, mesmas opções).
                {"item": "espada_boa", "region": "loc_roa", "price_copper": 1600, "turn": "T000040", "basis": "último praticado",
                 "variation": {"kind": "evento", "note": "ferro racionado pela campanha dos Boreas"}}]}
 
+// venda de pessoa (rules/laws.json#transfer): "subject" (quem é vendido) e "buyer" (personagem ou facção);
+// no mesmo turno o selo da ficha passa a ter owner = buyer (SEAL_OWNER). Na ficha: conditions[] =
+// {"id": "selo_obediencia", "owner": "<personagem|facção>", "since_turn": "T…"}
+{"practiced": [{"item": "escravo_adulto", "region": "loc_basherant", "price_copper": 6000, "turn": "T000012", "basis": "mercado de Basherant",
+                "tags": ["escravo"], "subject": "npc_brann", "buyer": "npc_garrick"}]}
+
 // world/locations/<id>.json — local criado ou alterado pela campanha
 {"id": "loc_roa_guilda", "canon_ref": null, "name": "Filial da Guilda de Roa", "kind": "edificio", "parent": "loc_roa", "fauna_band": null, "state": "movimentada", "changes": [{"turn": "T000002", "description": "janela quebrada"}]}
 // assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)

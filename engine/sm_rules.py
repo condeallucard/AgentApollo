@@ -300,6 +300,10 @@ def _prices(c: Campaign, rep: Report) -> None:
             continue
         if c.location(p["region"]) is None:
             rep.error("REF", f"{tag}: local inexistente: {p['region']}", where)
+        if p.get("subject") and c.character(p["subject"]) is None:
+            rep.error("REF", f"{tag}: subject inexistente (a pessoa vendida): {p['subject']}", where)
+        if p.get("subject") and not (p.get("buyer") and (c.character(p["buyer"]) or c.faction(p["buyer"]))):
+            rep.error("REF", f"{tag}: venda de pessoa exige buyer existente (personagem ou facção): {p.get('buyer')}", where)
         var = p.get("variation")
         justified = isinstance(var, dict) and var.get("kind") in kinds and bool(var.get("note"))
         if var is not None and not justified:

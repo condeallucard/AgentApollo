@@ -91,6 +91,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
     _check_laws(c, turn, rep, original_docs)
+    _check_seal_transfers(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -294,6 +295,45 @@ def _check_laws(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
             if status == "crime" and not has_crime:
                 rep.error("CRIME_UNRECORDED", f"{what} em {loc}: {theme} é crime ali ({source}) — registre o evento type crime "
                                               f"(testemunhas, rumor, lei) no mesmo turno")
+
+
+def _seal_owners(doc: dict | None) -> dict[str, str]:
+    return {x["id"]: x.get("owner") for x in (doc or {}).get("conditions", []) or []
+            if isinstance(x, dict) and x.get("id") and "owner" in x}
+
+
+def _check_seal_transfers(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quem detém o selo manda na pessoa (L-CULT): a venda passa o owner ao comprador no mesmo turno, e dono trocado
+    sem venda nem evento com o novo dono é mudança só narrada (rules/laws.json#transfer; AGENTS.md §4)."""
+    sales: dict[str, dict] = {}
+    if "world/prices.json" in originals:
+        n = len((originals["world/prices.json"] or {}).get("practiced", []) or [])
+        for p in (c.load("world/prices.json", {}).get("practiced") or [])[n:]:
+            if isinstance(p, dict) and p.get("subject"):
+                sales[p["subject"]] = p
+    for subject, p in sales.items():
+        doc = c.load(c.character_path(subject), None)
+        buyer = p.get("buyer")
+        if doc is None or not buyer or not (c.character(buyer) or c.faction(buyer)):
+            continue  # REF do preço praticado (sm_rules._prices) já reprova
+        owners = _seal_owners(doc)
+        if not owners:
+            rep.error("SEAL_OWNER", f"venda de {subject}, que não está sob selo com owner: escravizar e vender são atos "
+                                    f"registrados (condição com owner) (rules/laws.json#transfer)")
+        elif any(o != buyer for o in owners.values()):
+            stale = ", ".join(f"{k}→{o}" for k, o in owners.items() if o != buyer)
+            rep.error("SEAL_OWNER", f"{subject} vendido a {buyer}, mas o selo segue com {stale}: a venda passa o owner ao "
+                                    f"comprador no mesmo turno (rules/laws.json#transfer)")
+    actors = {a for e in turn.get("events", []) or [] for a in (e.get("actors") or [])}
+    for rel, before in originals.items():
+        if not rel.startswith("entities/characters/") or before is None:
+            continue
+        after = c.load(rel, None)
+        old, new = _seal_owners(before), _seal_owners(after)
+        for cond, owner in new.items():
+            if cond in old and old[cond] != owner and (after or {}).get("id") not in sales and owner not in actors:
+                rep.error("SEAL_OWNER", f"{(after or {}).get('id')}: {cond} passou de {old[cond]} para {owner} sem venda "
+                                        f"(preço praticado com subject/buyer) nem evento com o novo dono (rules/laws.json#transfer)")
 
 
 def _dying_saves(doc: dict | None) -> dict | None:

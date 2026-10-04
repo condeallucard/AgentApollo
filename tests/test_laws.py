@@ -50,6 +50,35 @@ class LawsTest(SandboxCase):
         self.assert_refused("CRIME_UNRECORDED", state_changes=[op("rules", "append", "world/prices.json", "practiced", sale)])
         self.play(state_changes=[op("rules", "append", "world/prices.json", "practiced", sale)], events=[crime("loc_millishion")])
 
+    def test_sale_transfers_the_seal_owner(self):
+        """A venda de uma pessoa sob selo muda quem manda nela: o owner do selo passa ao comprador no mesmo turno
+        (L-CULT: o selo de obediência obedece a quem o detém; achado do teste de vilão de 2026-10-04)."""
+        north = self.person("npc_brann", "loc_basherant")
+        self.play(state_changes=[op("rules", "append", north, "conditions", SEAL)])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_garrick.json",
+                                                                         character("npc_garrick", name="Garrick", location="loc_basherant"))])
+        sale = {"item": "escravo_adulto", "region": "loc_basherant", "price_copper": 6000, "turn": "T000005",
+                "basis": "venda no mercado de Basherant", "tags": ["escravo"], "subject": "npc_brann", "buyer": "npc_garrick"}
+        self.assert_refused("SEAL_OWNER", state_changes=[op("rules", "append", "world/prices.json", "practiced", sale)])
+        moved = dict(SEAL, owner="npc_garrick", since_turn="T000005")
+        self.assert_refused("REF", state_changes=[op("rules", "append", "world/prices.json", "practiced", dict(sale, buyer="npc_ninguem")),
+                                                  op("rules", "set", north, "conditions", [dict(moved, owner="npc_ninguem")])])
+        self.play(state_changes=[op("rules", "append", "world/prices.json", "practiced", sale),
+                                 op("rules", "set", north, "conditions", [moved])])
+
+    def test_seal_owner_must_exist_and_change_has_cause(self):
+        """Selo sem dono existente é mundo quebrado; dono trocado sem venda nem evento é mudança só narrada (AGENTS.md §4)."""
+        north = self.person("npc_brann", "loc_basherant")
+        self.assert_refused("REF", state_changes=[op("rules", "append", north, "conditions", dict(SEAL, owner="npc_fantasma"))])
+        self.play(state_changes=[op("rules", "append", north, "conditions", SEAL)])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_garrick.json",
+                                                                         character("npc_garrick", name="Garrick", location="loc_basherant"))])
+        moved = [dict(SEAL, owner="npc_garrick")]
+        self.assert_refused("SEAL_OWNER", state_changes=[op("rules", "set", north, "conditions", moved)])
+        gift = {"type": "trade", "summary": "Ana cede o selo de Brann a Garrick", "actors": [PC, "npc_garrick"],
+                "location": "loc_basherant", "witnesses": [], "importance": 4}
+        self.play(state_changes=[op("rules", "set", north, "conditions", moved)], events=[gift])
+
     def test_ruler_abolishes_in_own_domain(self):
         """SM §31: abolir custa a economia de quem te sustenta — e vale só no escopo do domínio (SM §29)."""
         dom = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "populacao": 2500, "capital": "loc_vila",
