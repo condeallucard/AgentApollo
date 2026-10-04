@@ -12,6 +12,15 @@
 
 ## Resolvidos
 
+- 2026-10-04 · medição da narração (`dev/medicao_narracao.md`) · A
+  abertura da demo não traz o menu 5+1 no texto (fica registrado; turno
+  aplicado não se reescreve); o tick lembrava recuperação de ferimento
+  feito depois da noite que o próprio turno atravessou. Corrigido: tick usa
+  a ficha de antes do turno (`test_world_tick.py`); auditoria
+  `engine narration` + rubrica `gm/narration_review.md` no `/salvar`
+  (`test_narration.py`); conduta (abrir pelo mundo, não inventar traço
+  físico) na política de narração.
+
 - 2026-10-04 · medição da narração (turno de combate na cópia da demo) ·
   `initiative` rolou Rudi e Lilia, anexou ao turno e só então falhou no
   lobo (criado no próprio `combat.start`, invisível aos comandos); rodar de

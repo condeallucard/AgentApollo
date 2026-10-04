@@ -121,6 +121,11 @@ class TickTest(SandboxCase):
         self.assertEqual(len(rec), 1)
         self.assertIn(f"{PC} PV 7/12", rec[0])
 
+    def test_wound_at_the_end_of_the_turn_is_not_recovered_by_that_night(self):
+        res = self.play(state_changes=[{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current", "value": -5}],
+                        time={"advance_minutes": 2 * DAY})
+        self.assertFalse([p for p in res["world_tick"]["pending"] if p.startswith("Recuperação")])
+
     def test_dead_npc_has_no_initiative(self):
         """SM §1: morte é permanente — morto não age fora de cena."""
         self.play(state_changes=[{"by": "rules", "op": "set", "file": "entities/characters/npc_bruno.json", "path": "status", "value": "dead"}])

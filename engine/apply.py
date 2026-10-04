@@ -115,7 +115,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
-        tick = compute_tick(c, start_abs, end_abs, clock_after)
+        tick = compute_tick(c, start_abs, end_abs, clock_after, original_docs)
         tick_events = [dict(e, auto_knowledge=e.get("auto_knowledge", False)) for e in tick["events"]]
         tick_ids = _append_events(c, turn, rep, tick_events, end_abs, clock_after)
         turn.pop("_auto_knowledge", None)

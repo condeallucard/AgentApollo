@@ -33,6 +33,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
 | `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, opera o PV no turno), `roll`, `oracle` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
+| `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md` |
 | `memory.py` | recap, sessões, `RETOMAR.md` |
 | `canon.py` | índice e lint do cânone (fonte e confiança obrigatórias) |
 | `newcamp.py` | campanha nova a partir de `campaigns/_template` + preset |

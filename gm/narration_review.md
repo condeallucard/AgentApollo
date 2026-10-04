@@ -1,0 +1,56 @@
+# Medir a narração do Mestre
+
+> Duas camadas. A máquina mede o que é verificável; a rubrica mede o que só
+> leitura mede. Fonte das regras: `universes/<u>/policies/narration.md`
+> (SM §6, §16, §38, §38-A, §5-A) e `policies/content.md`.
+
+## 1. Auditoria automática (não bloqueia o jogo)
+
+```bash
+python3 -m engine narration <c>              # todos os turnos aplicados
+python3 -m engine narration <c> --last 5     # a sessão
+python3 -m engine narration <c> --turn T…
+```
+
+| Critério | O que confere |
+|---|---|
+| `MENU` | as 5 opções do registro, numeradas, + "6. Outra ação" no texto |
+| `ROLLS` | cada rolagem com linha 🎲 (o total) e ⚙️ quando há CD |
+| `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa (as linhas 🎲/⚙️ podem citar a ficha) |
+| `AGENCY` | nada de sentir, pensar ou decidir pelo PC (`rules/narration.json#agency_patterns`) |
+| `REGISTER` | parágrafos de prosa na faixa do registro — vida 2–4, tensão 3–5, épico 5–8 (sem teto rígido: tolera +2) |
+| `NO_RECAP` | o primeiro parágrafo não repete o que o jogador escreveu |
+| `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`) |
+| `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
+| `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
+
+🟢 ≥ 90 % · 🟡 70–89 % · 🔴 < 70 %.
+
+## 2. Rubrica (leitura de 2–3 turnos por sessão)
+
+Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 16.
+
+1. **Agência** — nada dito, sentido ou decidido pelo PC; o clímax para
+   antes da escolha.
+2. **Densidade** — cada parágrafo traz movimento, imagem ou informação; sem
+   recapitular o jogador nem a cena anterior (paráfrase também conta).
+3. **Registro** — vida, tensão ou épico no lugar certo; no épico, a
+   decupagem (instante antes, nome, manifestação, impacto, corte de reação,
+   o depois).
+4. **Escala** — o rank e os atributos da ficha aparecem (16+ notado, 21+
+   lenda); nada narrado abaixo do rank (anti-nerf).
+5. **Mundo vivo** — NPC com a voz e o conhecimento da ficha dele; o lugar
+   reage; quem não está na cena não sabe.
+6. **Fidelidade ao registro** — nada além do aplicado: nenhum traço físico,
+   nome, preço ou fato inventado na hora.
+7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão
+   e sem espetáculo; o banquete e a fome no mesmo peso.
+8. **Menu** — as 5 opções saem do estado: próximo passo, desejo de quem está
+   na cena, capacidade viva do PC, o que vem, o que o lugar oferece.
+
+## 3. Rotina
+
+No `/salvar` (skill `rpg-end-session`): rode a auditoria da sessão, leia 2–3
+turnos pela rubrica e registre no resumo da sessão uma linha
+`📏 narração: auditoria N % · rubrica N/16 · corrigir: …`. O que se repetir
+vira regra em `memory/narration_dna.md` da campanha.

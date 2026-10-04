@@ -107,6 +107,7 @@ python3 -m engine knows    <c> <holder>   # o que alguém sabe
 python3 -m engine domain   <c> <domínio> [--season --turn <T>]  # PIB e alertas; --season fecha a estação (SM §30)
 python3 -m engine fame     <c>            # fama por região (SM §28)
 python3 -m engine validate <c>            # auditoria completa
+python3 -m engine narration <c> --last 5  # medir a narração (gm/narration_review.md)
 ```
 
 `--json` em qualquer comando devolve `{"ok","errors","warnings","data"}`.

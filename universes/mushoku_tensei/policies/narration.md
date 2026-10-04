@@ -22,7 +22,9 @@
 - Sem teto rígido: o tamanho vem da função da cena (transição curta, cena de
   jogo média, marco longa).
 - Cada parágrafo traz movimento, imagem ou informação nova.
-- Proibido recapitular o que o jogador escreveu ou resumir a cena anterior.
+- Proibido recapitular o que o jogador escreveu ou resumir a cena anterior —
+  paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
+  consequência), não pela ação do PC (dev/medicao_narracao.md).
 - Toda resposta é **cena** (sensorial, com voz de NPC e consequência), não
   relatório em tom de ata.
 
@@ -97,6 +99,9 @@ parágrafo de "anteriormente", sem re-narrar a cena.
 
 - Narrar o que não está no registro do turno ou no estado.
 - Expor nomes de arquivo, IDs ou ferramentas dentro da prosa.
+- Inventar traço físico, nome ou detalhe que a ficha não tem: se a cena
+  precisa distinguir dois NPCs iguais, registre a diferença antes de
+  narrá-la.
 - Atravessar o clímax; resumir um marco ("você lança o feitiço e o inimigo
   morre"); pular o corte de reação.
 - Conselho de moderação não pedido ("talvez seja demais") ou "apesar de todo

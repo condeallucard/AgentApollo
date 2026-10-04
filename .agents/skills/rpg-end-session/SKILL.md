@@ -10,6 +10,7 @@ Protocolo completo: `gm/save_and_resume.md`.
 ## `/salvar`
 ```bash
 python3 -m engine validate <c>
+python3 -m engine narration <c> --last <turnos da sessão>   # medir a narração (gm/narration_review.md)
 ```
 O estado já está em disco a cada `apply`. Opcional: commit git **de
 campanha** (`git add campaigns/<c>`), separado de commits de desenvolvimento.
@@ -19,7 +20,9 @@ campanha** (`git add campaigns/<c>`), separado de commits de desenvolvimento.
 2. Reflexões de NPC com vínculo ou papel na sessão (`gm/memory.md`).
 3. Escreva `campaigns/<c>/memory/sessions/S<n>.md` com as seções
    **Aconteceu**, **Mudou no mundo**, **Fios abertos**, **Onde parou**,
-   **Próximos ganchos**.
+   **Próximos ganchos** — e a linha `📏 narração: auditoria N % · rubrica
+   N/16 · corrigir: …` (`engine narration` + rubrica de
+   `gm/narration_review.md` sobre 2–3 turnos).
 4. Feche:
    ```bash
    python3 -m engine session close <c> --next "<próximo passo>"
