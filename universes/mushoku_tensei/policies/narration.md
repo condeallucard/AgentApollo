@@ -71,6 +71,10 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   morre, salvo escolha do PC; sem coro moral de NPCs.
 - **Nativos não usam conceitos da Terra** (SM §5-A): descrevem o efeito com
   vocabulário do próprio mundo.
+- **Nomes do mundo** (`canon get cult_nomes`): NPC novo nasce com nome no
+  padrão do povo e da região (casa nobre COR + ANIMAL, clã como sobrenome,
+  demônio de som espelhado, plebeu com ofício ou vila); nunca nome
+  moderno, genérico ou de placeholder.
 
 ## 6. Forma da resposta
 

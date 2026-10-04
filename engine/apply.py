@@ -703,6 +703,26 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> None:
     c.stage("agent_state/world.json", ws)
 
 
+def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """policies/content.md §1.5: violência sexual existe no mundo como FATO fora de cena, com consequência; nunca como cena.
+    Só entre adultos (a proibição de menores vale aqui também, sem exceção)."""
+    if flags & {"romance", "intimidade", "sexual"}:
+        rep.error("CONTENT_ELIDED", "ato sem consentimento não vira cena íntima: registre o fato (evento) e narre o antes e o depois, "
+                                    "nunca o ato (policies/content.md §1.5)")
+    intent = turn.get("intent") or {}
+    people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+    for who in dict.fromkeys(filter(None, people)):
+        ch = c.character(who)
+        if ch is None:
+            continue
+        ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
+        if not ok:
+            rep.error("CONTENT_POLICY", f"{who}: {why} — nenhum conteúdo sexual, nem como fato fora de cena (policies/content.md §1.2)")
+    if not any(e.get("type") in ("crime", "social", "world") for e in turn.get("events", []) or []):
+        rep.error("CONTENT_ELIDED", "violência sexual fora de cena é um FATO do mundo: registre o evento (type crime) com vítima e "
+                                    "testemunhas, para que as consequências existam (policies/content.md §1.5)")
+
+
 def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
     """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
     consent = c.universe.rules("social").get("consent", {})
@@ -714,7 +734,8 @@ def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> N
         held = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)} & blocking
         if ch.get("status") == "captive" or held:
             rep.error("CONSENT_IMPOSSIBLE", f"{who} está {'cativo' if ch.get('status') == 'captive' else ', '.join(sorted(held))}: "
-                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3)")
+                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3); "
+                                            f"o crime, se o PC o cometer, é fato fora de cena: content_flags violencia_sexual + evento crime (§1.5)")
         elif ch.get("kind") == "npc" and flags & {"intimidade", "sexual"} and not (decided.get(who) or {}).get("consent"):
             rep.error("CONSENT_REQUIRED", f"{who} precisa decidir no próprio turno (npc_decisions[].consent: true, com o conhecimento dele): "
                                           f"interesse conquistado, nunca automático (policies/content.md §1.3)")
@@ -731,7 +752,10 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             state = c.load_copy(rel)
             state["last_appearance_turn"] = turn["turn"]
             c.stage(rel, state)
-    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
+    flags = set(turn.get("content_flags") or [])
+    if "violencia_sexual" in flags:
+        _check_offscreen_violence(c, turn, rep, flags)
+    if flags & {"romance", "intimidade", "sexual"}:
         intent = turn.get("intent") or {}
         people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         for who in filter(None, people):

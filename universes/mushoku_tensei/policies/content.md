@@ -29,6 +29,17 @@
      romântico espera a vida adulta dos envolvidos.
 3. **Consentimento na ficção.** Interesse de NPC é conquistado, nunca
    automático, e o "não" de um NPC é "não".
+5. **Violência sexual existe no mundo, nunca em cena** (decisão do autor de
+   2026-10-04, com o limite do agente que executa o jogo). Em Mushoku Tensei
+   há escravidão sexual (SM §31); um PC vilão pode cometer esse crime contra
+   um adulto, e o mundo guarda o fato e cobra o preço: a vítima lembra e
+   guarda a ferida, o rumor corre, a lei e a Igreja reagem onde é crime, a
+   reputação cai. A narração mostra o antes e o depois (o mercado, a porta
+   que fecha, a marca que fica) e **nunca o ato**. No registro:
+   `content_flags: ["violencia_sexual"]` + evento `type: crime`; o engine
+   recusa combinar com `intimidade`/`sexual` (`CONTENT_ELIDED`) e confere
+   que todos são adultos (`CONTENT_POLICY`) — menores e corpo infantil,
+   nunca, nem como fato fora de cena.
 4. **Temas pesados com peso e sem gratuidade.** Escravidão, guerra, pobreza
    e perda aparecem com detalhe concreto, sem sermão e sem espetáculo.
 

@@ -22,7 +22,7 @@ THREAD_NATURE = ("politico", "pessoal", "economico", "aventura", "cosmico")
 THREAD_STATUS = ("active", "dormant", "resolved")
 MEMORY_KINDS = ("promise", "debt", "wound", "mystery", "decision", "consequence", "secret", "goal")
 EVENT_TYPES = ("social", "combat", "encounter", "travel", "trade", "discovery", "death", "faction", "world",
-               "npc_offscreen", "training", "rest", "quest", "clock", "creation", "retcon", "domain")
+               "npc_offscreen", "training", "rest", "quest", "clock", "creation", "retcon", "domain", "crime")
 TURN_STATUS = ("proposed", "applied", "discarded")
 
 

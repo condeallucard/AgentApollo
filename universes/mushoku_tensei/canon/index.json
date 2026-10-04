@@ -1,7 +1,7 @@
 {
   "universe": "mushoku_tensei",
   "generated_by": "python3 -m engine canon index",
-  "count": 206,
+  "count": 207,
   "entries": {
     "MT-CAN-01": {
       "file": "canon/invariants.json",
@@ -415,6 +415,12 @@
       "file": "canon/culture/costumes.json",
       "type": "culture",
       "name": "Nobreza de Asura",
+      "parent": null
+    },
+    "cult_nomes": {
+      "file": "canon/culture/costumes.json",
+      "type": "culture",
+      "name": "Como as pessoas se chamam",
       "parent": null
     },
     "cult_tabus": {

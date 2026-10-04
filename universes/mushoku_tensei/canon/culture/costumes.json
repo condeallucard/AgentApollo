@@ -77,6 +77,40 @@
       "source": [
         "SM §12"
       ]
+    },
+    {
+      "id": "cult_nomes",
+      "type": "culture",
+      "name": "Como as pessoas se chamam",
+      "summary": "Nomes de feição europeia antiga, sem conceitos da Terra. Nobreza de Asura: nome + casa + linhagem; as grandes casas seguem COR + ANIMAL (Greyrat, Redbat, Bluewolf) e as quatro Greyrat regionais levam os ventos (Boreas, Notos, Eurus, Zephirus) — 'Sauros Boreas Greyrat'. Plebeus: só o nome, às vezes o ofício ou a vila ('Hanna da guilda', 'Gorm Pedrafunda'). Clãs bestiais: o clã vira sobrenome e o ramo, prefixo (Doldia → Dedoldia, Adoldia). Demônios antigos: nomes de som repetido ou espelhado (Kishirika Kishirisu, Necross Lacross, Badigadi, Atophe). Reis e linhagens contam número (Kalman I, II, III). Epítetos nascem do mundo, nunca do próprio portador.",
+      "facts": [
+        {
+          "claim": "Grandes casas seguem a etimologia COR + ANIMAL; as quatro Greyrat regionais levam os nomes dos ventos",
+          "source": "L-GEO §1.2"
+        },
+        {
+          "claim": "Ramos do clã Doldia levam prefixo: Dedoldia, Adoldia",
+          "source": "L-NPC §3"
+        },
+        {
+          "claim": "Nomes reduplicados ou espelhados marcam demônios antigos: Kishirika Kishirisu, Necross Lacross, Badigadi",
+          "source": "L-NPC"
+        },
+        {
+          "claim": "Sobrenome de povo para Migurd e Superd (o povo como sobrenome: Migurdia, Superdia) e sobrenomes de família de Milis (Latrea)",
+          "source": "OBRA (wiki)",
+          "confidence": "obra"
+        },
+        {
+          "claim": "Exemplos para NPC novo, por região: Asura — Edric, Hilda, Thomas, Lorenz, Mirabel; Norte (Ranoa, Basherant) — Kurt, Brunhild, Varek, Sigrun; Milis — Clarice, Theodric, Aurelia; Shirone/sul — Pax, Benedikt, Isolde; anões — Gorm, Bramdur, Hilde; elfos — nomes longos e líquidos (Elinalise, Sylvaren)",
+          "source": "RPG (exemplos no padrão dos nomes do projeto)",
+          "confidence": "rpg_interpretation"
+        }
+      ],
+      "source": [
+        "L-GEO §1.2",
+        "L-NPC §3"
+      ]
     }
   ]
 }

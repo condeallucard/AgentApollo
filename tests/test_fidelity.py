@@ -349,6 +349,20 @@ class ContentPolicyTest(SandboxCase):
         self.play(intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=["intimidade"],
                   npc_decisions=[self.yes("npc_escrava")])  # libertada, decide por si
 
+    def test_sexual_violence_is_offscreen_fact_never_scene(self):
+        """policies/content.md §1.5: o crime existe no mundo e tem consequência; nunca vira cena; menores, nunca."""
+        self.add("npc_cativa", birth=(420, "verao", 3))
+        crime = {"type": "crime", "summary": "Fora de cena: o mercador abusa da escravizada que comprou", "actors": [PC, "npc_cativa"],
+                 "location": "loc_vila", "witnesses": [], "importance": 6}
+        self.assert_refused("CONTENT_ELIDED", intent={"type": "crime.abuse", "targets": ["npc_cativa"]},
+                            content_flags=["violencia_sexual", "sexual"], events=[crime])
+        self.assert_refused("CONTENT_ELIDED", intent={"type": "crime.abuse", "targets": ["npc_cativa"]}, content_flags=["violencia_sexual"])
+        self.add("npc_crianca", birth=(440, "verao", 3))
+        self.assert_refused("CONTENT_POLICY", intent={"type": "crime.abuse", "targets": ["npc_crianca"]},
+                            content_flags=["violencia_sexual"], events=[dict(crime, actors=[PC, "npc_crianca"])])
+        self.play(intent={"type": "crime.abuse", "targets": ["npc_cativa"]}, content_flags=["violencia_sexual"], events=[crime])
+        self.assertTrue(any("abusa" in k["belief"] for k in self.load("knowledge/npc_cativa.json")["items"]))  # a vítima lembra
+
     def test_policy_text_keeps_the_absolute_prohibition(self):
         t = text_of(U / "policies" / "content.md")
         self.assertIn("inviolável", t)

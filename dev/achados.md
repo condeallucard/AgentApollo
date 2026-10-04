@@ -12,6 +12,16 @@
 
 ## Resolvidos
 
+- 2026-10-04 · pedido do autor durante o teste de vilão · Escravidão sexual
+  existe no cânone; o mundo precisa poder registrá-la quando um PC vilão a
+  comete, sem que o agente narre ato sem consentimento. Resolvido:
+  `content_flags: ["violencia_sexual"]` + evento `crime`, fato fora de cena
+  com consequência; `CONTENT_ELIDED` se combinado com cena íntima ou sem
+  evento; menores e corpo infantil bloqueados também aqui
+  (policies/content.md §1.5, `test_fidelity.py`). E os NPCs dos testes
+  tinham nomes fora do padrão do mundo: guia `cult_nomes` no cânone e regra
+  na política de narração.
+
 - 2026-10-04 · preparação do teste de vilão (mercador de escravos high-end)
   · A política diz que o "não" de NPC é "não", mas o engine só conferia
   idade e corpo: num mundo com selo de obediência, uma cena íntima com
