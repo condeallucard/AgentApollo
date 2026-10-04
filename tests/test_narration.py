@@ -4,7 +4,8 @@ Regras: policies/narration.md — menu 5 + 1 (SM §38), rolagens visíveis com p
 nada de ids/arquivos/ferramentas na prosa, nunca sentir ou decidir pelo PC (SM §38-A),
 tamanho pelo registro sem teto rígido, sem recapitular o jogador, nativo sem conceito da
 Terra (SM §5-A), consequência mecânica visível, descrição física na primeira aparição
-(SM §6). A auditoria não bloqueia o jogo: mede.
+(SM §6), e persistir antes de narrar (AGENTS.md §4): nem pessoa descrita nem epíteto
+dito antes de existir no estado. A auditoria não bloqueia o jogo: mede.
 """
 
 from __future__ import annotations
@@ -57,6 +58,27 @@ class NarrationAuditTest(SandboxCase):
         checks = self.audit(intent={"type": "creation.npc"}, narrative=GOOD, state_changes=[create("rules", "entities/characters/npc_elsa.json", npc)],
                             mentions=[PC, "npc_bruno", "npc_elsa"])
         self.assertFalse(checks["FIRST_LOOK"])
+
+
+    def test_persist_before_narrating(self):
+        """Rodada 2 (dev/medicao_narracao.md): a barqueira de trança loira descrita um turno antes de existir, e a
+        multidão dizendo o epíteto antes do feito — a máquina só via o turno isolado."""
+        early = ("Na margem, uma barqueira alta, de trança loira até a cintura, larga o remo.\n\n"
+                 "— É ele — sussurra alguém. — O que segurou o rio.\n\n" + MENU_TXT)
+        first = self.play(menu=MENU, narrative=early, player_input="olho a margem")["turn"]
+        clean = self.play(menu=MENU, narrative=GOOD, player_input="sigo o rastro")["turn"]
+        sig = character("npc_sigrun", name="Sigrun", location="loc_vila")
+        sig["profile"]["appearance"] = "alta, ombros largos de remadora, trança loira até a cintura, cicatriz no queixo"
+        feat = {"type": "world", "summary": "Ana segura o rio", "actors": [PC], "location": "loc_vila", "witnesses": ["npc_bruno"], "importance": 7}
+        self.play(intent={"type": "creation.npc"}, events=[feat], menu=MENU, narrative=GOOD, state_changes=[
+            create("rules", "entities/characters/npc_sigrun.json", sig),
+            {"by": "world", "op": "set", "file": "world/fame.json", "path": "regions",
+             "value": {"loc_vila": {"renome": 20, "reputacao": 70, "epithets": ["o que segurou o rio"]}}}])
+        rep = {t["turn"]: {ch["code"]: ch for ch in t["checks"]} for t in narration.audit(self.reopen())["turns"]}
+        self.assertFalse(rep[first]["PERSIST_FIRST"]["ok"])
+        self.assertIn("npc_sigrun", rep[first]["PERSIST_FIRST"]["note"])
+        self.assertIn("o que segurou o rio", rep[first]["PERSIST_FIRST"]["note"])
+        self.assertTrue(rep[clean]["PERSIST_FIRST"]["ok"])
 
 
 if __name__ == "__main__":

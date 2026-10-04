@@ -23,6 +23,7 @@ python3 -m engine narration <c> --turn T…
 | `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`) |
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
+| `PERSIST_FIRST` | nada é narrado antes de existir: NPC com a aparência da ficha (≥ 3 palavras) antes do turno que o cria, epíteto antes de entrar em `world/fame.json` |
 
 🟢 ≥ 90 % · 🟡 70–89 % · 🔴 < 70 %.
 

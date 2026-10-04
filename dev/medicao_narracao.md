@@ -25,3 +25,35 @@
   pelo mundo, não pela ação do PC; descrever só o que está na ficha (se a
   cena precisa distinguir dois NPCs iguais, registre a diferença antes de
   narrá-la); dar fala ao NPC presente que tem voz na ficha.
+
+---
+
+# Medição da narração — rodada 2 (2026-10-04)
+
+> Sessão curta jogada numa sandbox (`dev/playtest/driver.py`) com Edric
+> Whitestag (Reencarnado, CAR 22, água Rei, Herança "Maré Silenciosa" em
+> liberação inicial), barão de Brisa. Quatro narrações escritas a partir do
+> estado aplicado e de rolagens reais.
+
+| Turno | Cena | Registro | Auditoria (antes → com `PERSIST_FIRST`) | Rubrica | O que falhou |
+|---|---|---|---|---|---|
+| T4 | Edric atravessa a feira a pé | vida | 100 % → 86 % | 13/16 | **epíteto antecipado**: a multidão diz "o que segurou o rio" um turno antes do feito existir (fato inventado); presença pública e CAR 22 bem mostrados (a rua para, a mãe ergue o filho) |
+| T5 | a represa rompe; Maré Silenciosa | épico | 100 % → 88 % | 13/16 | **NPC descrito antes de existir**: "barqueira alta, de trança loira até a cintura" no texto e no menu, criada só no T6; decupagem completa (estalo, nome, parede parada, "O rio para.", corte de reação, criança na ponte), sem a batida de silêncio no fim |
+| T6 | Sigrun conta o que viu | vida | 100 % | 15/16 | primeira aparição com corpo da ficha e voz do Norte; para antes da decisão |
+| T7 | conselho e a cantaria (CAR rolado) | vida | 100 % | 14/16 | rolagem e procedência visíveis, desfecho pelo grau; o tesoureiro sem nome é figurante aceitável, mas a vila ainda não tem conselho registrado |
+
+**Média:** auditoria 100 % (cega aos dois erros) → 94 % com a checagem nova ·
+rubrica 13,75/16 (86 %).
+
+## Leitura
+
+- Os dois piores erros eram de **ordem**: a prosa adiantou o que o estado só
+  registrou depois. Olhando um turno isolado a máquina não tinha como ver;
+  olhando a sequência, tem. Daí `PERSIST_FIRST` na auditoria: NPC cuja
+  aparência (≥ 3 palavras) aparece antes de a ficha existir, e epíteto dito
+  antes de entrar em `world/fame.json` (`test_narration.py`).
+- Conduta reforçada: quem aparece em cena com traço físico já é ficha —
+  crie o NPC no MESMO turno em que ele é visto pela primeira vez; epíteto e
+  rumor nascem depois do feito, nunca antes.
+- O que segue só na rubrica: a batida de silêncio do épico, e figurantes que
+  falam por instituições ainda sem ficha (o "conselho da vila").

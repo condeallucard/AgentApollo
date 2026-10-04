@@ -12,6 +12,14 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · medição da narração (4 turnos reais na sandbox
+  de Brisa; `dev/medicao_narracao.md`) · A auditoria deu 100 % em tudo,
+  mas a rubrica achou dois erros de ordem: a multidão dizia o epíteto
+  "o que segurou o rio" um turno antes do feito, e a barqueira Sigrun era
+  descrita (trança loira até a cintura) um turno antes de existir na ficha.
+  Corrigido: `PERSIST_FIRST` na auditoria, olhando a sequência dos turnos
+  (`test_narration.py`); conduta na rubrica.
+
 - 2026-10-04 · rodada 2 · romance, casamento e poligamia (Edric com
   Mirabel Bluewolf e Sigrun pelo costume nobre de Asura; Clarice Latrea
   pelo rito de Milis; o filho Aldric) · 10 travas faltavam (12 de 27

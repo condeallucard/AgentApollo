@@ -93,16 +93,63 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             "checks": [{"code": k, "ok": ok, "note": n} for k, ok, n in checks]}
 
 
+def _epithets_in(value) -> list[str]:
+    if isinstance(value, dict):
+        return [e for k, v in value.items() for e in (v if k == "epithets" and isinstance(v, list) else _epithets_in(v))]
+    if isinstance(value, list):
+        return [e for v in value for e in _epithets_in(v)]
+    return []
+
+
+def _registered_later(applied: list[dict]) -> dict[str, list[tuple[str, str, set | str]]]:
+    """Por turno: o que só passou a existir no estado DEPOIS dele — NPC com aparência e epíteto (persistir antes de narrar)."""
+    intro: list[tuple[str, str, str, set | str]] = []  # (turno, tipo, quem, palavras|frase)
+    for t in applied:
+        for o in t.get("state_changes", []) or []:
+            v = o.get("value")
+            if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") and isinstance(v, dict):
+                look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance", ""))}
+                if len(look) >= 3:
+                    intro.append((t["turn"], "npc", v.get("id"), look))
+            if o.get("file") == "world/fame.json":
+                eps = _epithets_in(v) + ([x for x in v] if str(o.get("path", "")).endswith("epithets") and isinstance(v, list) else [])
+                intro += [(t["turn"], "epiteto", str(e), str(e)) for e in eps]
+    first: dict[tuple[str, str], tuple[str, set | str]] = {}
+    for tid, kind, who, data in intro:
+        first.setdefault((kind, who), (tid, data))
+    out: dict[str, list] = {}
+    for t in applied:
+        out[t["turn"]] = [(kind, who, data) for (kind, who), (tid, data) in first.items() if tid > t["turn"]]
+    return out
+
+
+def _persist_first(turn: dict, later: list) -> tuple[bool, str]:
+    text = turn.get("narrative") or ""
+    words = {w.lower() for w in WORD.findall(text)}
+    leaks = []
+    for kind, who, data in later:
+        if kind == "npc" and len(data & words) >= 3:
+            leaks.append(f"{who} descrito antes de existir na ficha")
+        elif kind == "epiteto" and len(data) >= 6 and data.lower() in text.lower():
+            leaks.append(f"epíteto '{data}' antes de registrado")
+    return not leaks, "; ".join(leaks)
+
+
 def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = None) -> dict:
-    turns = []
-    for rel in c.listdir("turns"):
-        t = c.load(rel)
-        if t.get("status") == "applied" and t.get("narrative") and (not turn_ids or t.get("turn") in turn_ids):
-            turns.append(t)
-    turns.sort(key=lambda t: t.get("turn"))
+    applied = sorted((c.load(rel) for rel in c.listdir("turns")), key=lambda t: t.get("turn"))
+    applied = [t for t in applied if t.get("status") == "applied"]
+    later = _registered_later(applied)
+    turns = [t for t in applied if t.get("narrative") and (not turn_ids or t.get("turn") in turn_ids)]
     if last:
         turns = turns[-last:]
-    results = [audit_turn(c, t) for t in turns]
+    results = []
+    for t in turns:
+        r = audit_turn(c, t)
+        ok, note = _persist_first(t, later.get(t["turn"], []))
+        r["checks"].append({"code": "PERSIST_FIRST", "ok": ok, "note": note})
+        passed = sum(1 for ch in r["checks"] if ch["ok"])
+        r["score"] = round(100 * passed / len(r["checks"]))
+        results.append(r)
     scored = [r["score"] for r in results if r["score"] is not None]
     fails: dict[str, int] = {}
     for r in results:
