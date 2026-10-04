@@ -1,0 +1,80 @@
+{
+  "id": "npc_mirabel",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mirabel Valdric",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 430,
+      "season": "inverno",
+      "day": 9
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "20 anos, 1,78 m, corpo forte de espadachim e de curvas fartas sob um vestido carmesim de corte militar; cabelo negro preso em trança alta; olhos âmbar escuros; cicatriz fina no antebraço direito que ela não esconde",
+    "personality": "Orgulhosa, seca, ferozmente competente; odeia ser moeda de troca",
+    "voice": "Responde curto; olha nos olhos; ironia sem sorriso",
+    "background": "Filha de Lorenz Valdric; espadachim Avançada do Deus-Espada, subestimada pela casa por ter pouca mana; soube do noivado na véspera",
+    "earth_background": null,
+    "wants": "Ser dona da própria espada e do próprio nome",
+    "wound": "A casa a tratar como moeda"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 16,
+      "VIT": 14,
+      "INT": 13,
+      "CON": 14,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 20,
+      "max": 20
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 13,
+    "physical_milestones": 2
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": "desperto",
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 3000
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_valdric"
+  ]
+}

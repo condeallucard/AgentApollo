@@ -1,0 +1,15 @@
+{
+  "from": "npc_mirabel",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Saber se ele é mais um que vai decidir por ela",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

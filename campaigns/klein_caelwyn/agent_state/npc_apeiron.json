@@ -1,0 +1,26 @@
+{
+  "npc": "npc_apeiron",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ver o que o infinito faz dentro de um mundo finito",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Assistir à política como quem assiste a uma peça ruim"
+  ],
+  "mood": "divertido",
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000002",
+    "decision": "Assiste à cerimônia sentado no ar sobre o lustre e comenta só para Klein",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

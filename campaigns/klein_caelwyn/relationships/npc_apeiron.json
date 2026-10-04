@@ -1,0 +1,15 @@
+{
+  "from": "npc_apeiron",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ver o que ele faz com o infinito",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

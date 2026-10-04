@@ -1,0 +1,45 @@
+{
+  "npc": "npc_gerhardt",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Selar o noivado com os Valdric antes do verão",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Trazer Klein para o conselho, sob controle",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "Anunciar o noivado na apresentação",
+        "status": "done"
+      },
+      {
+        "text": "Reunir o conselho e fixar os termos",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1
+  },
+  "intentions": [
+    "Fixar os termos do casamento na reunião do conselho"
+  ],
+  "mood": "satisfeito",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000002",
+    "decision": "Anuncia o noivado de Klein com Mirabel Valdric no fim da apresentação, sem consultá-lo",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

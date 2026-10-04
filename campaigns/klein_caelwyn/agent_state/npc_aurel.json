@@ -1,0 +1,22 @@
+{
+  "npc": "npc_aurel",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Manter a casa inteira e o filho vivo",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Explicar ao filho por que assinou"
+  ],
+  "mood": "culpado",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": null,
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

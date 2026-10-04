@@ -1,0 +1,15 @@
+{
+  "from": "npc_gorm",
+  "edges": [
+    {
+      "to": "pc_rudi",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Cliente que pague em dia",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

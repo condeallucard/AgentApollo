@@ -1,0 +1,15 @@
+{
+  "from": "npc_aurel",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele salve a casa sem odiá-lo",
+      "wound": "O medo que sente do filho",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

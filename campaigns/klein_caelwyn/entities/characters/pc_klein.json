@@ -1,0 +1,235 @@
+{
+  "id": "pc_klein",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Klein Caelwyn",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 432,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": null,
+    "origin": "reincarnated",
+    "appearance": "18 anos, 1,90 m, esguio-atlético de ombros largos e uma preguiça elegante no jeito de ficar de pé; cabelo branco liso e longo até o meio das costas (flutua e brilha quando o Infinito absorve golpe pesado; fio cortado vira nada e cresce de novo na hora); cílios brancos, pele clara; os Seis Olhos — íris azul-celeste com brilho próprio — quase sempre sob uma faixa preta ou óculos de lente escura; túnica larga sem brasão, gola aberta, mangas arregaçadas, botas gastas",
+    "personality": "Confiança folgada, humor provocador, a certeza tranquila de ser o mais forte da sala; temperado pela vida de professor: paciente com quem quer aprender, impaciente com quem manda sem saber",
+    "voice": "Leve e provocadora; apelidos para todo mundo; explica o impossível como quem dá aula para calouros",
+    "background": "Herdeiro da Casa Caelwyn (marquesado de Asura). Nasceu com os Seis Olhos e mana de Calamidade; sobreviveu a duas tentativas de assassinato na infância. Registrado na guilda de Ars com o nome falso 'Wyn'.",
+    "earth_background": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e o conceito de infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
+    "wants": "Independência da Casa Caelwyn (dinheiro, nome e o direito de recusar noivados); depois, uma escola de magia aberta a nobre e plebeu",
+    "wound": "O melhor amigo da vida passada seguiu por um caminho escuro e ele não foi atrás"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 18,
+      "VIT": 14,
+      "INT": 20,
+      "CON": 18,
+      "CAR": 18
+    },
+    "hp": {
+      "current": 20,
+      "max": 20
+    },
+    "mana": {
+      "current": 4000,
+      "max": 4000,
+      "category": "calamidade"
+    },
+    "ac": 15,
+    "physical_milestones": 2
+  },
+  "abilities": {
+    "disciplines": {
+      "barreira": "rei",
+      "terra": "santo",
+      "vento": "santo",
+      "cura": "santo",
+      "fogo": "avancado",
+      "agua": "avancado",
+      "desintoxicacao": "avancado",
+      "golpe_divino": "avancado",
+      "invocacao": "avancado"
+    },
+    "silent_casting": [
+      "barreira",
+      "terra",
+      "vento",
+      "cura",
+      "fogo",
+      "agua",
+      "desintoxicacao",
+      "golpe_divino",
+      "invocacao"
+    ],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "avancado"
+    },
+    "touki": "desperto",
+    "techniques": [],
+    "traits": [
+      {
+        "id": "seis_olhos",
+        "kind": "heritage",
+        "name": "Seis Olhos (Rikugan)",
+        "effect": "visão absoluta de mana; parte da alma: arrancados viram vidro morto e a Técnica Reversa os refaz; quem tenta roubá-los toca o Vazio e Apeiron reage",
+        "mechanics": {
+          "CON": 4,
+          "heritage_cost_multiplier": 0.2
+        },
+        "last_relevant_turn": "T000002"
+      },
+      {
+        "id": "poder_conceitual_heranca",
+        "kind": "supreme",
+        "name": "Fragmento do Vazio",
+        "effect": "Infinito sempre ligado (inclusive dormindo/inconsciente, sem custo de manutenção); conceitual: barra tudo que precisa atravessar espaço até ele, e o que ele autoriza passa; nunca quebra, só custa (golpe ≤ rank do Infinito = 0 mana; acima = mana do rank do ataque; cai quando a mana acaba)",
+        "limitation": "separa o espaço, não o interior: não barra efeito mental/de alma, o que nasce dentro do corpo, nem o que o envolve por inteiro (círculo de selamento, barreira que o prende)",
+        "mechanics": {
+          "CAR": 4
+        },
+        "last_relevant_turn": "T000002"
+      },
+      {
+        "id": "mestre_de_todas_as_artes",
+        "kind": "supreme",
+        "name": "Mestre de Todas as Artes",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "auge_eterno",
+        "kind": "major",
+        "name": "Auge Eterno",
+        "effect": "envelhece até o auge e a aparência congela entre 25 e 27; a idade segue no calendário; o mundo atribui à Técnica Reversa",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "bolso_do_viajante",
+        "kind": "minor",
+        "name": "Bolso do Vazio",
+        "effect": "inventário dimensional pessoal (variante do Bolso do Viajante)",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "protecao_do_patrono",
+        "kind": "major",
+        "name": "Proteção do Patrono",
+        "last_relevant_turn": null
+      }
+    ],
+    "heritage": [
+      {
+        "name": "Mukagen Jujutsu",
+        "discipline": "barreira",
+        "stage": "contida",
+        "effect": "o Ilimitado: a técnica inteira, manipulação do espaço e do infinito"
+      },
+      {
+        "name": "Mugen",
+        "discipline": "barreira",
+        "stage": "contida",
+        "effect": "o Infinito: o que se aproxima desacelera sem nunca chegar"
+      },
+      {
+        "name": "Jutsushiki Junten: Ao",
+        "discipline": "terra",
+        "stage": "contida",
+        "effect": "Azul — atração/gravidade: puxa, esmaga, prende; autopropulsão"
+      },
+      {
+        "name": "Jutsushiki Hanten: Aka",
+        "discipline": "vento",
+        "stage": "contida",
+        "effect": "Vermelho — repulsão: arremessa, explode"
+      },
+      {
+        "name": "Hanten Jujutsu",
+        "discipline": "cura",
+        "stage": "contida",
+        "effect": "Técnica Reversa — regeneração do próprio corpo pelo rank"
+      },
+      {
+        "name": "Kyoshiki: Murasaki",
+        "discipline": "terra",
+        "stage": "contida",
+        "effect": "Púrpura Oca (mista terra+vento) — apagamento; técnica da liberação total; encantamento completo = canto pleno"
+      },
+      {
+        "name": "Ryōiki Tenkai: Muryōkūsho",
+        "discipline": "barreira",
+        "stage": "contida",
+        "effect": "domínio: informação infinita paralisa; técnica da liberação total"
+      }
+    ],
+    "languages": [
+      "lingua_humana",
+      "lingua_deus_demonio",
+      "lingua_deus_fera",
+      "japones"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_faixa_preta",
+        "name": "Faixa preta de seda",
+        "qty": 1,
+        "weight_kg": 0.05,
+        "value_copper": 40,
+        "tags": [
+          "vestuario"
+        ]
+      },
+      {
+        "id": "item_oculos_escuros",
+        "name": "Óculos de lente escura (vidraria fina da Região do Rei, sob encomenda)",
+        "qty": 1,
+        "weight_kg": 0.1,
+        "value_copper": 2400,
+        "tags": [
+          "vestuario"
+        ]
+      },
+      {
+        "id": "item_placa_guilda_wyn",
+        "name": "Placa da guilda rank F em nome de 'Wyn'",
+        "qty": 1,
+        "weight_kg": 0.05,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      }
+    ],
+    "equipped": {
+      "eyes": "item_faixa_preta"
+    }
+  },
+  "money": {
+    "copper": 900
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "Herdeiro da Casa Caelwyn"
+  ],
+  "guild": {
+    "rank": "F",
+    "completed": {
+      "F": 4
+    },
+    "consecutive": 4,
+    "alias": "Wyn"
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

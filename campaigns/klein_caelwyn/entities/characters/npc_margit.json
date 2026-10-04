@@ -1,0 +1,80 @@
+{
+  "id": "npc_margit",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Margit",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 392,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "58 anos, baixa e larga, cabelo grisalho preso sob touca, mãos grossas, avental sobre a libré azul-celeste",
+    "personality": "Prática, brava, terna sem admitir; criou Klein",
+    "voice": "Ralha primeiro, abraça depois; chama Klein de 'menino'",
+    "background": "Aia da casa desde antes de Klein nascer; amarrou a primeira faixa nos olhos dele aos 4 anos",
+    "earth_background": null,
+    "wants": "Ver o menino feliz e vestido direito",
+    "wound": "Não ter estado no quarto na primeira tentativa de assassinato"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 9,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 13,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 1500
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

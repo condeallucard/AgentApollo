@@ -1,0 +1,94 @@
+{
+  "threads": [
+    {
+      "id": "thread_noivado",
+      "title": "Prometido sem ser consultado",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "Gerhardt anunciou o noivado de Klein com Mirabel Valdric diante da corte",
+      "clock": {
+        "segments": 4,
+        "filled": 1,
+        "cadence_days": 15,
+        "next_tick_day": 162015
+      },
+      "on_complete": "Os dois conselhos fixam a data do casamento e a anunciam à corte",
+      "related": [
+        "npc_mirabel",
+        "npc_gerhardt",
+        "fac_casa_valdric"
+      ]
+    },
+    {
+      "id": "thread_independencia",
+      "title": "Dinheiro, nome e direito de recusar",
+      "nature": "economico",
+      "status": "active",
+      "hook": "Tudo o que Klein tem de seu são 900 cobres ganhos como 'Wyn'",
+      "clock": {
+        "segments": 6,
+        "filled": 0,
+        "cadence_days": 30,
+        "next_tick_day": 162030
+      },
+      "on_complete": "Gerhardt corta a mesada e põe um vigia oficial ao lado de Klein",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt"
+      ]
+    },
+    {
+      "id": "thread_urso",
+      "title": "O Urso na toca da Coruja",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Os Valdric aceitaram o noivado rápido demais",
+      "clock": {
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 20,
+        "next_tick_day": 162020
+      },
+      "on_complete": "Os Valdric conseguem o comando da guarda de uma ala do Palácio de Prata",
+      "related": [
+        "fac_casa_valdric",
+        "npc_lorenz"
+      ]
+    },
+    {
+      "id": "thread_assassinos",
+      "title": "Quem quis a criança de olhos azuis morta?",
+      "nature": "aventura",
+      "status": "active",
+      "hook": "Duas tentativas de assassinato na infância de Klein, nenhuma provada",
+      "clock": {
+        "segments": 8,
+        "filled": 0,
+        "cadence_days": 45,
+        "next_tick_day": 162045
+      },
+      "on_complete": "Uma terceira tentativa, agora contra quem Klein ama",
+      "related": [
+        "pc_klein",
+        "fac_casa_valdric"
+      ]
+    },
+    {
+      "id": "thread_atencao",
+      "title": "Uma mana grande demais",
+      "nature": "cosmico",
+      "status": "active",
+      "hook": "Mana de Calamidade aos 18 não passa despercebida para tudo o que é antigo",
+      "clock": {
+        "segments": 8,
+        "filled": 0,
+        "cadence_days": 60,
+        "next_tick_day": 162060
+      },
+      "on_complete": "Algo antigo volta os olhos para Ars",
+      "related": [
+        "pc_klein"
+      ]
+    }
+  ]
+}

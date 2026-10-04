@@ -1,0 +1,72 @@
+{
+  "threads": [
+    {
+      "id": "thread_corvo",
+      "title": "O bando da estrada de Ars",
+      "nature": "aventura",
+      "status": "active",
+      "hook": "Caravanas chegam a Roa com menos carga e mais medo",
+      "clock": {
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 10,
+        "next_tick_day": 162008
+      },
+      "on_complete": "A estrada fecha",
+      "related": [
+        "fac_corvo_cinzento"
+      ]
+    },
+    {
+      "id": "thread_lilia",
+      "title": "Lilia quer o rank D",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "Lilia procura alguém que aguente o ritmo dela",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": 30,
+        "next_tick_day": 162030
+      },
+      "on_complete": "Lilia entra numa party de fora e parte para o Norte",
+      "related": [
+        "npc_lilia"
+      ]
+    },
+    {
+      "id": "thread_boreas",
+      "title": "A Casa Boreas cobra a conta",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Arautos dos Boreas falam em 'tributo de segurança' na praça",
+      "clock": {
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 15,
+        "next_tick_day": 162015
+      },
+      "on_complete": "Tributo extra em Roa; a guilda e os comerciantes reclamam",
+      "related": [
+        "fac_casa_boreas"
+      ]
+    },
+    {
+      "id": "thread_metal",
+      "title": "Metal barato demais",
+      "nature": "economico",
+      "status": "active",
+      "hook": "A Forja Pedrafunda vende pregos e ferraduras abaixo do preço de qualquer outra",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": 20,
+        "next_tick_day": 162020
+      },
+      "on_complete": "Outro ferreiro denuncia Gorm aos cavaleiros",
+      "related": [
+        "npc_gorm"
+      ]
+    }
+  ]
+}

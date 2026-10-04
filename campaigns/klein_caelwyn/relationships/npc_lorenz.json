@@ -1,0 +1,15 @@
+{
+  "from": "npc_lorenz",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Medir a força dele",
+      "wound": "O dia em que ele nasceu",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

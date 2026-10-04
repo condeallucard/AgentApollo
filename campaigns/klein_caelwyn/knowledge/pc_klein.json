@@ -1,0 +1,62 @@
+{
+  "holder": "pc_klein",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein Caelwyn é apresentado à corte no Palácio de Prata e Gerhardt anuncia, sem consultá-lo, o noivado com Mirabel Valdric",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0007",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "O conselho e a coroa andaram sondando noivados para mim",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "id": "K0015",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Margit sabe que eu sou o 'Wyn' da guilda",
+      "about": [
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

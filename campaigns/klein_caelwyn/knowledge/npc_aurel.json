@@ -1,0 +1,45 @@
+{
+  "holder": "npc_aurel",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein Caelwyn é apresentado à corte no Palácio de Prata e Gerhardt anuncia, sem consultá-lo, o noivado com Mirabel Valdric",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0001",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Assinei o compromisso de noivado do meu filho sob pressão do conselho",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

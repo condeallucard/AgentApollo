@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "klein_caelwyn",
+  "title": "O Ilimitado de Ars",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "status": "active",
+  "revision": 1,
+  "player_character": "pc_klein",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; moletom e doces na aula; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
+      "profile": "especialista",
+      "domains": [
+        "física",
+        "matemática avançada",
+        "método científico",
+        "didática"
+      ]
+    },
+    "starting_power": "overpower",
+    "travel": "drasticamente_reduzido",
+    "patron": {
+      "id": "npc_apeiron",
+      "name": "Apeiron, o Ilimitado",
+      "domain": "o Vazio, o espaço entre as coisas, o infinito",
+      "personality": "brincalhão, sábio, erudito, provocador; eterno sem ser solene; responde pergunta com pergunta",
+      "why_this_soul": "ver o que o infinito faz dentro de um mundo finito — o físico que estudou o infinito chamou a atenção dele",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "sinais pequenos (tudo para por um batimento, um som some, a sombra cai do lado errado); milagre só na morte verdadeira ou no clímax, cobrando dele"
+    },
+    "supreme_gifts": [
+      "poder_conceitual_heranca",
+      "mestre_de_todas_as_artes"
+    ],
+    "blessings": [
+      "auge_eterno",
+      "bolso_do_viajante",
+      "protecao_do_patrono",
+      "seis_olhos"
+    ],
+    "heritage": "on",
+    "pace": "acelerado",
+    "difficulty": "alta",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000002"
+  },
+  "counters": {
+    "turn": 3,
+    "event": 2,
+    "knowledge": 19,
+    "fact": 4,
+    "rumor": 1,
+    "memory": 6,
+    "schedule": 1
+  },
+  "last_checkpoint": null
+}

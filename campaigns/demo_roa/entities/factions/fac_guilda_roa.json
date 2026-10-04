@@ -1,0 +1,31 @@
+{
+  "id": "fac_guilda_roa",
+  "canon_ref": "org_guilda_aventureiros",
+  "name": "Filial da Guilda de Roa",
+  "kind": "guilda",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "org_guilda_aventureiros",
+    "note": "filial da Guilda mundial, neutra"
+  },
+  "agenda": "Recuperar os contratos de escolta perdidos para mercenários",
+  "resources": [
+    "quadro de pedidos",
+    "Hanna Weiss"
+  ],
+  "members": [
+    "npc_hanna"
+  ],
+  "base": "loc_roa_guilda",
+  "clocks": [
+    {
+      "id": "clk_escoltas",
+      "name": "Contratos de escolta perdidos",
+      "segments": 4,
+      "filled": 1,
+      "cadence_days": 20,
+      "next_tick_day": 162020,
+      "on_complete": "A filial perde as escoltas da estação; o quadro fica só com pedidos baratos"
+    }
+  ]
+}

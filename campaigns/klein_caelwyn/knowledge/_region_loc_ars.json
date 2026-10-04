@@ -1,0 +1,43 @@
+{
+  "holder": "_region_loc_ars",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Dizem que os olhos do herdeiro Caelwyn são divinos — por isso ele os cobre",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "id": "K0017",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Os Valdric perderam peso na corte no dia em que o herdeiro Caelwyn nasceu",
+      "about": [
+        "fac_casa_valdric",
+        "fac_casa_caelwyn"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0018",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "npc": "npc_margit",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Cuidar do menino",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Guardar o segredo do 'Wyn'"
+  ],
+  "mood": "aflita",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": null,
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

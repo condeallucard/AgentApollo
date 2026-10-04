@@ -1,0 +1,28 @@
+{
+  "npc": "npc_hanna",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Limpar o quadro antes das caravanas",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Empurrar a quest dos lobos para alguém competente"
+  ],
+  "mood": "cansada, mas aliviada por tirar o cartão do quadro",
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000002",
+    "decision": "Recusa o adiantamento; registra a quest; avisa que lobo de celeiro não anda sozinho",
+    "uses_knowledge": [
+      "K0004"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

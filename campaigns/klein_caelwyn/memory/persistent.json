@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Klein quer independência da Casa Caelwyn: dinheiro próprio, nome próprio, direito de recusar noivados",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000002",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "goal",
+      "text": "Klein quer fundar uma escola de magia aberta a nobre e plebeu, fora do controle das casas antigas",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000002",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "wound",
+      "text": "Klein não foi atrás do melhor amigo da vida passada quando ele se perdeu; recusa-se a deixar alguém que ama se perder sozinho",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000002",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "secret",
+      "text": "Klein é 'Wyn', aventureiro rank F da guilda de Ars; só Margit sabe",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000002",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0005",
+      "kind": "mystery",
+      "text": "Quem mandou as duas tentativas de assassinato contra Klein criança?",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "fac_casa_valdric"
+      ],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000002",
+      "resolved_turn": null
+    }
+  ]
+}

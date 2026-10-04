@@ -1,0 +1,92 @@
+{
+  "id": "npc_gorm",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Gorm Pedrafunda",
+    "race": "race_anao",
+    "sex": "m",
+    "birth": {
+      "year": 370,
+      "season": "primavera",
+      "day": 2
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Anão de 80 anos, 1,35 m e largo como um barril, barba grisalha trançada com anéis de ferro, braços queimados de forja, um dente de ouro",
+    "personality": "Rabugento, generoso com quem paga em dia, com medo de perder a forja",
+    "voice": "Grunhe antes de responder; conta preço em voz alta",
+    "background": "Ferreiro de Roa; deve dinheiro a um agiota de Ars",
+    "earth_background": null,
+    "wants": "Pagar a dívida antes do inverno",
+    "wound": "Ser chamado de ladrão"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 9,
+      "VIT": 15,
+      "INT": 12,
+      "CON": 13,
+      "CAR": 9
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_avental_forja",
+        "name": "Avental de couro de forja",
+        "qty": 1,
+        "weight_kg": 4.0,
+        "value_copper": 80,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      }
+    ],
+    "equipped": {
+      "body": "item_avental_forja"
+    }
+  },
+  "money": {
+    "copper": 900
+  },
+  "location": "loc_roa_forja_gorm",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

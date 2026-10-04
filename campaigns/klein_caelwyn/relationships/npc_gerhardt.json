@@ -1,0 +1,15 @@
+{
+  "from": "npc_gerhardt",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Um herdeiro obediente e vestido direito",
+      "wound": "A túnica sem brasão",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

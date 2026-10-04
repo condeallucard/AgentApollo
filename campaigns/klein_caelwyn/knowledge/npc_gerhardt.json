@@ -1,0 +1,45 @@
+{
+  "holder": "npc_gerhardt",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein Caelwyn é apresentado à corte no Palácio de Prata e Gerhardt anuncia, sem consultá-lo, o noivado com Mirabel Valdric",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "O noivado com Mirabel Valdric ata os Valdric à Casa Caelwyn e encerra a rixa",
+      "about": [
+        "npc_mirabel",
+        "fac_casa_valdric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0009",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

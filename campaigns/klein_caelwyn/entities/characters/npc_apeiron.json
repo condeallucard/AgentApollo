@@ -1,0 +1,74 @@
+{
+  "id": "npc_apeiron",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Apeiron, o Ilimitado",
+    "race": "deus_exterior",
+    "sex": "m",
+    "birth": null,
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Visto só pelos Seis Olhos: um homem alto de contorno incerto, como se fosse feito do espaço entre as coisas; senta no ar vazio de pernas cruzadas; onde deveria haver rosto há uma calma que sorri",
+    "personality": "Brincalhão, sábio, erudito, provocador; eterno sem ser solene; responde pergunta com pergunta; ri quando Klein o imita",
+    "voice": "Corrige a gramática de Klein no meio da luta; fala como um professor velho que acha tudo divertido",
+    "background": "Deus Exterior do Vazio e do infinito, de fora do cosmos; reencarnou o físico que estudou o infinito para ver o que o infinito faz dentro de um mundo finito",
+    "earth_background": null,
+    "wants": "Ver o que o infinito faz dentro de um mundo finito",
+    "wound": "Nenhuma que admita"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 20,
+      "AGI": 20,
+      "VIT": 20,
+      "INT": 20,
+      "CON": 20,
+      "CAR": 20
+    },
+    "hp": {
+      "current": 20,
+      "max": 20
+    },
+    "mana": {
+      "current": 4000,
+      "max": 4000,
+      "category": "calamidade"
+    },
+    "ac": 15,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_mundo_seis_faces",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

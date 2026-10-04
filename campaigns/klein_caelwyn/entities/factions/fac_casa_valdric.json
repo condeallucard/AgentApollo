@@ -1,0 +1,42 @@
+{
+  "id": "fac_casa_valdric",
+  "canon_ref": null,
+  "name": "Casa Valdric",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "loc_asura",
+    "note": "marquesado militar; ligado à escola Deus-Espada"
+  },
+  "heraldry": {
+    "animal": "urso negro",
+    "color": "carmesim",
+    "secondary": "negro",
+    "blazon": "campo carmesim; urso negro erguido nas patas de trás segurando uma espada longa de lâmina para cima",
+    "motto": "A lâmina decide.",
+    "livery": "negro com faixa carmesim no peito",
+    "court_nickname": "os Ursos"
+  },
+  "agenda": "Voltar ao peso que tinham antes de Klein nascer — de preferência por dentro da Casa Caelwyn",
+  "resources": [
+    "escola de espada da casa",
+    "oficiais no exército de Asura",
+    "Lorenz, Santo da Espada"
+  ],
+  "members": [
+    "npc_lorenz",
+    "npc_mirabel"
+  ],
+  "base": "loc_feudo_valdric",
+  "clocks": [
+    {
+      "id": "clk_peso_corte",
+      "name": "O Urso na toca da Coruja",
+      "segments": 6,
+      "filled": 1,
+      "cadence_days": 20,
+      "next_tick_day": 162020,
+      "on_complete": "Os Valdric conseguem o comando da guarda de uma ala do Palácio de Prata"
+    }
+  ]
+}

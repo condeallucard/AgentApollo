@@ -1,0 +1,54 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "Gerhardt Caelwyn e Lorenz Valdric firmaram o compromisso de noivado entre Klein e Mirabel; o Marquês Aurel assinou",
+      "about": [
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_aurel",
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000002",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0002",
+      "statement": "Costume da Casa Caelwyn: o herdeiro é apresentado à corte aos 18 anos e ganha assento no conselho da casa",
+      "about": [
+        "fac_casa_caelwyn"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000002",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0003",
+      "statement": "Duas tentativas de assassinato contra Klein na infância; nenhuma provada contra ninguém",
+      "about": [
+        "pc_klein",
+        "fac_casa_valdric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000002",
+        "day": 162000,
+        "by": "setup"
+      }
+    }
+  ]
+}

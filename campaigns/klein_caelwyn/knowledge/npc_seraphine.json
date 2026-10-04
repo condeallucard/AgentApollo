@@ -1,0 +1,45 @@
+{
+  "holder": "npc_seraphine",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein Caelwyn é apresentado à corte no Palácio de Prata e Gerhardt anuncia, sem consultá-lo, o noivado com Mirabel Valdric",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Gerhardt ia anunciar o noivado sem consultar Klein; discuti com Aurel de manhã e perdi",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0011",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

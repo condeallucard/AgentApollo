@@ -1,0 +1,33 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein Caelwyn é apresentado à corte no Palácio de Prata e Gerhardt anuncia, sem consultá-lo, o noivado com Mirabel Valdric",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000001",
+      "turn": "T000002",
+      "day": 162000,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

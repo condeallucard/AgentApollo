@@ -1,0 +1,15 @@
+{
+  "from": "npc_margit",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele coma, durma e use a gola fechada",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

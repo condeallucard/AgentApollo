@@ -1,0 +1,18 @@
+{
+  "last_tick": null,
+  "turns_since_npc_initiative": 1,
+  "scheduled": [
+    {
+      "id": "SCH0001",
+      "day": 162007,
+      "description": "O conselho da Casa Caelwyn se reúne para fixar os termos do noivado",
+      "status": "pending",
+      "event": {
+        "type": "faction",
+        "summary": "O conselho Caelwyn se reúne no solar para fixar os termos do noivado com os Valdric",
+        "location": "loc_solar_caelwyn",
+        "importance": 5
+      }
+    }
+  ]
+}

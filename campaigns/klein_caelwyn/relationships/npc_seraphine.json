@@ -1,0 +1,15 @@
+{
+  "from": "npc_seraphine",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele escolha a própria vida",
+      "wound": "Não ter conseguido impedir o noivado",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "npc_gerhardt",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Gerhardt Caelwyn",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 378,
+      "season": "inverno",
+      "day": 21
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "72 anos, magro e reto como uma lança, barba branca aparada em ponta, olhos azul-claros duros; manto azul-celeste com debrum de prata e o anel do conselho",
+    "personality": "Tradicionalista, controlador, orgulhoso da casa acima de tudo; atrito, não vilão",
+    "voice": "Formal, frases longas e perfeitas; nunca levanta a voz e nunca pergunta",
+    "background": "Tio-avô de Klein e chefe do conselho da Casa Caelwyn; atravessou três gerações de declínio",
+    "earth_background": null,
+    "wants": "Devolver a Casa Caelwyn ao topo da corte",
+    "wound": "Ter visto a casa ser motivo de pena"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 9,
+      "VIT": 10,
+      "INT": 16,
+      "CON": 15,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 500,
+      "max": 500,
+      "category": "enorme"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "barreira": "santo"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 120000
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "npc_aurel",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Aurel Caelwyn",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 404,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "46 anos, alto e curvado, cabelo castanho-acinzentado ralo, olheiras fundas; gibão azul-celeste com a Coruja Branca bordada em prata no peito",
+    "personality": "Político cauteloso e cansado; vê no filho a salvação da casa e o teme por isso; amor pouco dito",
+    "voice": "Fala baixo e devagar, mede cada frase; suspira antes das más notícias",
+    "background": "Marquês Caelwyn; segura uma casa em declínio na corte desde jovem",
+    "earth_background": null,
+    "wants": "Que a casa sobreviva a ele",
+    "wound": "Ter assinado o noivado do filho sem perguntar a ele"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 11,
+      "INT": 15,
+      "CON": 14,
+      "CAR": 14
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 200,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "barreira": "avancado"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 50000
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

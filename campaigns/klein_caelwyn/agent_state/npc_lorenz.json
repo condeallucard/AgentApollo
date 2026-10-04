@@ -1,0 +1,28 @@
+{
+  "npc": "npc_lorenz",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Pôr Mirabel dentro da Casa Caelwyn",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Medir de perto o herdeiro dos Seis Olhos",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Observar a reação de Klein ao anúncio"
+  ],
+  "mood": "frio",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": null,
+  "reflections": [],
+  "last_appearance_turn": "T000002"
+}

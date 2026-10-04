@@ -1,0 +1,29 @@
+{
+  "id": "fac_casa_boreas",
+  "canon_ref": "org_casas_greyrat",
+  "name": "Casa Boreas Greyrat",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "loc_asura",
+    "note": "Lorde Regional de Fittoa"
+  },
+  "agenda": "Esmagar o bando antes da estação das caravanas sem pagar do próprio bolso",
+  "resources": [
+    "cavaleiros de Roa",
+    "tributo regional"
+  ],
+  "members": [],
+  "base": "loc_roa",
+  "clocks": [
+    {
+      "id": "clk_campanha",
+      "name": "Campanha contra o bando",
+      "segments": 6,
+      "filled": 1,
+      "cadence_days": 15,
+      "next_tick_day": 162015,
+      "on_complete": "Cavaleiros de Roa varrem a estrada e cobram um tributo extra da cidade"
+    }
+  ]
+}

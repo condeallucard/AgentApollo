@@ -1,0 +1,10 @@
+{
+  "id": "loc_feudo_caelwyn",
+  "canon_ref": null,
+  "name": "Feudo Caelwyn",
+  "kind": "feudo",
+  "parent": "loc_regiao_do_rei",
+  "fauna_band": null,
+  "state": "Pequeno e rico, a meio dia de Ars; vinhedos e vidrarias",
+  "changes": []
+}

@@ -1,0 +1,11 @@
+{
+  "id": "loc_palacio_de_prata",
+  "canon_ref": null,
+  "name": "Palácio de Prata",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "source_layer": "obra",
+  "state": "Salão Grande iluminado para as apresentações de primavera; proteções de barreira dos Caelwyn em toda a muralha",
+  "changes": []
+}

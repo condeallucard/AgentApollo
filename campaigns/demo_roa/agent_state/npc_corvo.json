@@ -1,0 +1,32 @@
+{
+  "npc": "npc_corvo",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Fechar a estrada antes da campanha dos Boreas",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "Dobrar o pedágio no vau",
+        "status": "pending"
+      },
+      {
+        "text": "Comprar um informante na guilda",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
+  "intentions": [],
+  "mood": "frio",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": null,
+  "reflections": []
+}

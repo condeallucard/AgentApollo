@@ -1,0 +1,46 @@
+{
+  "id": "fac_casa_caelwyn",
+  "canon_ref": null,
+  "name": "Casa Caelwyn",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "loc_asura",
+    "note": "marquesado vassalo direto da coroa; assento na corte"
+  },
+  "heraldry": {
+    "animal": "coruja branca",
+    "color": "azul-celeste",
+    "secondary": "prata",
+    "blazon": "campo azul-celeste; coruja branca de frente, asas abertas, dentro de um anel de prata que não toca nela",
+    "motto": "Nada passa.",
+    "livery": "azul-celeste com debrum prata",
+    "court_nickname": "os Corujas"
+  },
+  "agenda": "Recuperar o peso na corte usando o herdeiro dos Seis Olhos — e atar os Valdric por casamento",
+  "resources": [
+    "ofício hereditário: magos de barreira do Palácio de Prata",
+    "feudo rico na Região do Rei",
+    "o herdeiro"
+  ],
+  "members": [
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_gerhardt",
+    "npc_liese",
+    "npc_margit",
+    "pc_klein"
+  ],
+  "base": "loc_solar_caelwyn",
+  "clocks": [
+    {
+      "id": "clk_casamento",
+      "name": "Termos do casamento Caelwyn–Valdric",
+      "segments": 4,
+      "filled": 1,
+      "cadence_days": 15,
+      "next_tick_day": 162015,
+      "on_complete": "Os dois conselhos fixam a data do casamento e a anunciam à corte"
+    }
+  ]
+}

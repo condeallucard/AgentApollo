@@ -1,0 +1,10 @@
+{
+  "id": "loc_roa_guilda",
+  "canon_ref": null,
+  "name": "Filial da Guilda de Aventureiros de Roa",
+  "kind": "edificio",
+  "parent": "loc_roa",
+  "fauna_band": null,
+  "state": "Movimentada no fim de tarde; quadro com seis pedidos",
+  "changes": []
+}

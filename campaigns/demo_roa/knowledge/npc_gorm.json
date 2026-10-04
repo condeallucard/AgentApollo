@@ -1,0 +1,25 @@
+{
+  "holder": "npc_gorm",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O metal que compro barato vem do Bando do Corvo",
+      "about": [
+        "npc_gorm",
+        "fac_corvo_cinzento"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

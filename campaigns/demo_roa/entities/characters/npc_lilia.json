@@ -1,0 +1,106 @@
+{
+  "id": "npc_lilia",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lilia Brand",
+    "race": "race_bestial",
+    "sex": "f",
+    "birth": {
+      "year": 430,
+      "season": "verao",
+      "day": 20
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "19 anos, 1,78 m, corpo de esgrimista, orelhas e cauda de lobo cor de cobre (Adoldia), cabelo ruivo trançado, olho esquerdo âmbar e o direito castanho; cota de couro gasta e uma espada longa de lâmina estreita",
+    "personality": "Impaciente, leal, orgulhosa; odeia ser subestimada",
+    "voice": "Fala alto, ri alto, chama todo mundo pelo sobrenome",
+    "background": "Saiu da Grande Floresta aos 15 para provar que um Adoldia sem clã também sobe na guilda",
+    "earth_background": null,
+    "wants": "Rank D antes do inverno",
+    "wound": "Ser tratada como criança ou como 'bicho de estimação' de humano"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 15,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 12,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_espada_longa",
+        "name": "Espada longa",
+        "qty": 1,
+        "weight_kg": 1.6,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ]
+      },
+      {
+        "id": "item_cota_couro",
+        "name": "Cota de couro gasta",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 150,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_longa",
+      "body": "item_cota_couro"
+    }
+  },
+  "money": {
+    "copper": 90
+  },
+  "location": "loc_roa_guilda",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "E",
+    "completed": {
+      "F": 10,
+      "E": 14
+    },
+    "consecutive": 3
+  },
+  "faction_ids": []
+}

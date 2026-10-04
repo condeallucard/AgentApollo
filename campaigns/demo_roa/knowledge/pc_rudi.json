@@ -1,0 +1,45 @@
+{
+  "holder": "pc_rudi",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Rudi entra na filial da guilda de Roa no fim da tarde, procurando trabalho de rank D",
+      "about": [
+        "pc_rudi"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Rudi aceita a quest dos lobos do moinho velho; Hanna nega adiantamento",
+      "about": [
+        "pc_rudi",
+        "npc_hanna"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    }
+  ]
+}

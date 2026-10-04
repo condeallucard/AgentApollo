@@ -1,0 +1,82 @@
+{
+  "id": "npc_seraphine",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Seraphine Caelwyn",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 410,
+      "season": "outono",
+      "day": 4
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "40 anos, cabelo loiro-claro preso em coque baixo, olhos cinza risonhos, vestido azul-celeste simples demais para a corte",
+    "personality": "Leve, afiada, protetora; a única que trata os olhos de Klein como olhos de filho",
+    "voice": "Ri com facilidade; chama o filho de 'meu bem' em público só para irritar Gerhardt",
+    "background": "Marquesa Caelwyn, de casa menor de Asura; de quem Klein herdou a leveza",
+    "earth_background": null,
+    "wants": "Que o filho escolha a própria vida",
+    "wound": "A noite em que viu o primeiro assassino caído ao lado do berço"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "cura": "intermediario"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 8000
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

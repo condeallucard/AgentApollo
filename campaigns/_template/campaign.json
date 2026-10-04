@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "_template",
+  "title": "Nova campanha",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "status": "active",
+  "revision": 0,
+  "player_character": "pc_jogador",
+  "config": {},
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": null
+  },
+  "counters": {
+    "turn": 1,
+    "event": 1,
+    "knowledge": 1,
+    "fact": 1,
+    "rumor": 1,
+    "memory": 1,
+    "schedule": 1
+  },
+  "last_checkpoint": null
+}

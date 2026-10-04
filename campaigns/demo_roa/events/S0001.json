@@ -1,0 +1,49 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Rudi entra na filial da guilda de Roa no fim da tarde, procurando trabalho de rank D",
+      "actors": [
+        "pc_rudi"
+      ],
+      "location": "loc_roa_guilda",
+      "witnesses": [
+        "npc_hanna",
+        "npc_lilia"
+      ],
+      "importance": 2,
+      "id": "E000001",
+      "turn": "T000001",
+      "day": 162000,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    },
+    {
+      "type": "quest",
+      "summary": "Rudi aceita a quest dos lobos do moinho velho; Hanna nega adiantamento",
+      "actors": [
+        "pc_rudi",
+        "npc_hanna"
+      ],
+      "location": "loc_roa_guilda",
+      "witnesses": [
+        "npc_lilia"
+      ],
+      "importance": 3,
+      "id": "E000002",
+      "turn": "T000002",
+      "day": 162000,
+      "minute": 1095,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    }
+  ]
+}

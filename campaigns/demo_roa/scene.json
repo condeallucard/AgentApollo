@@ -1,0 +1,28 @@
+{
+  "location": "loc_roa_guilda",
+  "time_label": "fim de tarde",
+  "present": [
+    "pc_rudi",
+    "npc_hanna",
+    "npc_lilia"
+  ],
+  "situation": "Cartão da quest carimbado em nome de Rudi; a bolsa continua com 60 cobres; Lilia se desencosta da pilastra.",
+  "recent": [
+    "Sessão zero: Rudi chega à guilda de Roa atrás de uma quest D",
+    "Rudi aceita a quest dos lobos (40 cobres na entrega); Hanna nega adiantamento"
+  ],
+  "last_image": "o carimbo da guilda, ainda úmido, sobre o lobo de três traços",
+  "pending_menu": {
+    "options": [
+      "Chamar Lilia para a quest",
+      "Ir à Forja Pedrafunda ver o que 60 cobres compram",
+      "Perguntar a Hanna sobre o moleiro e o celeiro",
+      "Partir para o moinho ao amanhecer, sozinho",
+      "Dormir no dormitório da guilda e estudar o grimório"
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000002"
+  },
+  "pending_question": null,
+  "updated_turn": "T000003"
+}
