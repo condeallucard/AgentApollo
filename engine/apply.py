@@ -90,6 +90,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
+    _check_laws(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -248,6 +249,34 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
         if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
             rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação; "
                                   f"só um recurso que para em 0 grava menos)")
+
+
+def _check_laws(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Onde o tema é crime (rules/laws.json, world/table_rules.json), o ato exige evento crime no mesmo turno."""
+    from .sm_rules import law_status
+
+    laws = c.universe.rules("laws").get("themes", {}) if (c.universe.root / "rules" / "laws.json").exists() else {}
+    has_crime = any(e.get("type") == "crime" for e in turn.get("events", []) or [])
+    for theme, t in laws.items():
+        conds = set(t.get("conditions", []))
+        acts: list[tuple[str, str]] = []
+        for rel, before in originals.items():
+            after = c.load(rel, None)
+            if rel.startswith("entities/characters/") and isinstance(after, dict):
+                old = {x.get("id") for x in (before or {}).get("conditions", []) or [] if isinstance(x, dict)}
+                new = {x.get("id") for x in after.get("conditions", []) or [] if isinstance(x, dict)}
+                if (new - old) & conds:
+                    acts.append((after.get("location"), f"{after.get('id')} sob {', '.join(sorted((new - old) & conds))}"))
+            if rel == "world/prices.json" and isinstance(after, dict):
+                n = len((before or {}).get("practiced", []) or [])
+                for p in (after.get("practiced") or [])[n:]:
+                    if t.get("price_tag") in (p.get("tags") or []):
+                        acts.append((p.get("region"), f"venda de {p.get('item')}"))
+        for loc, what in acts:
+            status, source = law_status(c, theme, loc)
+            if status == "crime" and not has_crime:
+                rep.error("CRIME_UNRECORDED", f"{what} em {loc}: {theme} é crime ali ({source}) — registre o evento type crime "
+                                              f"(testemunhas, rumor, lei) no mesmo turno")
 
 
 def _dying_saves(doc: dict | None) -> dict | None:

@@ -89,6 +89,10 @@ linha em `domain_reports` (`{"domain", "pasta", "ministro", "relatorio"}` —
 3. projetos avançam;
 4. o **conselho age com personalidade**; pasta com verba aprovada
    **executa sozinha** e o relatório mostra o que foi feito (SM §30).
+**Leis locais** com efeito mecânico: `world/table_rules.json` com
+`scope: dominio:<id>` e `lei: {"tema": "escravidao", "status": "crime"}`
+torna crime no domínio o que é legal no reino ao redor (e vice-versa,
+`rules/laws.json`); a partir daí o engine exige evento `crime` para o ato ali.
 Decisões de governante (conteúdo real): impostos, justiça, leis locais,
 diplomacia, sucessão. Guerra de domínio: estratégica → tática (1–2 batalhas
 em cena) → consequência (mapa, mortos com nome, tratados).

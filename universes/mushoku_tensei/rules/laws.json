@@ -1,0 +1,14 @@
+{
+  "source": "L-CULT (canon cult_escravidao) + SM §31 — o que é crime onde; a campanha sobrescreve por world/table_rules.json",
+  "themes": {
+    "escravidao": {
+      "conditions": ["escravizado", "selo_obediencia"],
+      "price_tag": "escravo",
+      "crime_in": ["loc_reino_sagrado_milis"],
+      "legal_in": ["loc_norte_central", "loc_asura", "loc_continente_demonio"],
+      "note": "Norte do Central: legal e banal, selo de obediência, escravidão por dívida. Milis: ilegal na doutrina (o mercado escondido de Millishion é crime). Asura: serviçal com dívida impagável. Continente Demônio: prisioneiro de guerra vira mercadoria (L-CULT)."
+    }
+  },
+  "campaign_override": "world/table_rules.json: {\"id\", \"text\", \"scope\": \"dominio:<id>|reino:<local>\", \"lei\": {\"tema\": \"escravidao\", \"status\": \"crime|legal\"}} — o escopo mais específico vence; empate, vence a campanha",
+  "enforcement": "escravizar alguém (condição do tema) ou registrar preço praticado com a etiqueta do tema onde é crime exige evento type crime no mesmo turno (CRIME_UNRECORDED): testemunhas, rumor e lei passam a existir"
+}

@@ -191,12 +191,12 @@ class Campaign:
         return chain
 
     def entity_exists(self, eid: str) -> bool:
-        """Personagem, facção, local, quest ou registro canônico."""
+        """Personagem, facção, local, quest, domínio, fio ou registro canônico."""
         if not eid:
             return False
         if self.exists(self.character_path(eid)) or self.exists(f"entities/factions/{eid}.json"):
             return True
-        if self.exists(f"quests/{eid}.json") or self.location(eid) is not None:
+        if self.exists(f"quests/{eid}.json") or self.location(eid) is not None or self.exists(f"world/domains/{eid}.json"):
             return True
         threads = self.load("threads.json", {"threads": []}).get("threads", [])
         if any(t.get("id") == eid for t in threads):

@@ -196,9 +196,44 @@ def _table_rules(c: Campaign, rep: Report) -> None:
         head, _, target = scope.partition(":")
         if head == "mundo" and not target:
             continue
-        if head in ("reino", "dominio") and target and c.entity_exists(target):
+        if head == "reino" and target and c.entity_exists(target):
+            continue
+        if head == "dominio" and target and c.exists(f"world/domains/{target}.json"):
             continue
         rep.error("SCOPE_REQUIRED", f"regra de mesa {r.get('id')} sem escopo válido (mundo | reino:<id> | dominio:<id>) (SM §29)", "world/table_rules.json")
+
+
+# ---------------------------------------------------------------- leis por região (rules/laws.json + world/table_rules.json)
+def law_status(c: Campaign, theme: str, location: str | None) -> tuple[str | None, str]:
+    """Situação do tema no local: 'crime' | 'legal' | None, e de onde veio. O escopo mais específico da cadeia vence."""
+    chain = c.location_chain(location)
+    best: tuple[int, int, str, str] | None = None  # (posição na cadeia, prioridade, status, fonte)
+
+    def consider(lid: str, status: str, source: str, prio: int) -> None:
+        nonlocal best
+        if lid in chain:
+            cand = (chain.index(lid), prio, status, source)
+            if best is None or cand[:2] < best[:2]:
+                best = cand
+
+    rules = c.universe.rules("laws") if (c.universe.root / "rules" / "laws.json").exists() else {}
+    t = (rules.get("themes") or {}).get(theme) or {}
+    for lid in t.get("crime_in", []):
+        consider(lid, "crime", f"rules/laws.json#{theme}", 1)
+    for lid in t.get("legal_in", []):
+        consider(lid, "legal", f"rules/laws.json#{theme}", 1)
+    for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []):
+        lei = r.get("lei") or {}
+        if lei.get("tema") != theme or lei.get("status") not in ("crime", "legal"):
+            continue
+        head, _, target = str(r.get("scope", "")).partition(":")
+        if head == "reino":
+            consider(target, lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+        elif head == "dominio" and c.exists(f"world/domains/{target}.json"):
+            consider(c.load(f"world/domains/{target}.json").get("capital"), lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+        elif head == "mundo":
+            consider(chain[-1] if chain else "", lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+    return (best[2], best[3]) if best else (None, "")
 
 
 # ---------------------------------------------------------------- soberania de casa/facção nova (SM §29)

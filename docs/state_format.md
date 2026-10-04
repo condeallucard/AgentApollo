@@ -127,7 +127,8 @@ serve igual (mesmos números, mesmas opções).
 // world/fame.json  (SM §28) — por região, 0–100; epítetos escolhidos pelo MUNDO
 {"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}}}
 
-// world/table_rules.json  (SM §29) — toda regra de mesa com escopo
+// world/table_rules.json  (SM §29) — toda regra de mesa com escopo; "lei": {"tema", "status": crime|legal} sobrescreve rules/laws.json no escopo
+// (ex.: escravidão abolida no domínio do PC). Onde o tema é crime, o ato exige evento type crime no turno (CRIME_UNRECORDED)
 {"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
 
 // world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md

@@ -12,6 +12,15 @@
 
 ## Resolvidos
 
+- 2026-10-04 · preparação do teste de vilão · O lore diz onde a escravidão
+  é legal e onde é crime, mas o engine não sabia: escravizar alguém em
+  Millishion não deixava rastro de crime, e um governante que abolisse a
+  escravidão no domínio não tinha efeito. E o escopo `dominio:<id>` das
+  regras de mesa era sempre recusado (`entity_exists` não conhecia
+  domínios). Corrigido: `rules/laws.json` + lei com escopo em
+  `table_rules.json`, `law_status` e `CRIME_UNRECORDED`; domínio passa a
+  existir como entidade (`test_laws.py`).
+
 - 2026-10-04 · pedido do autor durante o teste de vilão · Escravidão sexual
   existe no cânone; o mundo precisa poder registrá-la quando um PC vilão a
   comete, sem que o agente narre ato sem consentimento. Resolvido:
