@@ -95,6 +95,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
     _check_fame_and_devotion(c, turn, rep, original_docs)
+    _check_treasury(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -242,9 +243,9 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
     for i, op in enumerate(turn.get("state_changes", []) or []):
         where = f"state_changes[{i}]"
         reason = str(op.get("reason") or "")
-        if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") == "inc"
+        if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") in ("inc", "set")
                 and isinstance(op.get("value"), (int, float)) and op["value"] > 0 and not reason):
-            rep.warn("MONEY_UNSOURCED", f"{where}: PC ganha {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
+            rep.warn("MONEY_UNSOURCED", f"{where}: dinheiro do PC {'vira' if op.get('op') == 'set' else 'ganha'} {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
                                         f"negocio:<id>, roll:<id>…) — anti-inflação e anti-miséria pedem a conta (SM §24)")
         if not reason.startswith("roll:"):
             if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")
@@ -386,6 +387,39 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
             if delta and not season and not _place_sourced(c, turn, region, public=True):
                 rep.error("DEVOTION_UNSOURCED", f"{rel}: devoção em {region} muda sem cena pública ali (evento com testemunhas), "
                                                 f"lenda que chegou (rumor) nem evento da estação (SM §30-C)")
+
+
+def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Fazenda (SM §24, §30-A-2; rules/domain.json#fazenda): tesouro e reservas mudam com causa; emissão exige reserva;
+    confiança do banco só cai por causa real."""
+    from .sm_rules import bank_reserve_need
+
+    events = bool(turn.get("events"))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        reasons = _reasons_for(turn, rel)
+        b_bank, a_bank = before.get("banco") or {}, after.get("banco") or {}
+        moved = [k for k, old, new in (("tesouro_copper", before.get("tesouro_copper"), after.get("tesouro_copper")),
+                                       ("banco.reservas_copper", b_bank.get("reservas_copper", 0), a_bank.get("reservas_copper", 0)))
+                 if old != new]
+        if moved and not reasons:
+            rep.error("TREASURY_UNSOURCED", f"{rel}: {', '.join(moved)} muda sem reason (domain_season:, banco:, causa:, tributo:…) — "
+                                            f"ouro não nasce de decreto (SM §24, §30-A-2)")
+        if not isinstance(a_bank, dict) or not a_bank:
+            continue
+        b_out = int((b_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(b_bank.get("depositos_copper", 0) or 0)
+        a_out = int((a_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(a_bank.get("depositos_copper", 0) or 0)
+        if a_out > b_out and int(a_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(a_bank):
+            rep.error("BANK_RESERVE", f"{rel}: notas/depósitos sobem para {a_out} com reservas {a_bank.get('reservas_copper')} < "
+                                      f"{bank_reserve_need(a_bank)} (reserva_minima × emitido+depósitos; rules/domain.json#fazenda)")
+        b_conf, a_conf = b_bank.get("confianca"), a_bank.get("confianca")
+        if isinstance(b_conf, int) and isinstance(a_conf, int) and a_conf < b_conf:
+            mismanaged = int(b_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(b_bank)
+            if not any(r.startswith("causa:") for r in reasons) or not (events or mismanaged):
+                rep.error("BANK_RUN_UNCAUSED", f"{rel}: confiança do banco {b_conf}→{a_conf} sem reason 'causa:<…>' e causa real "
+                                               f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
 
 
 def _dying_saves(doc: dict | None) -> dict | None:

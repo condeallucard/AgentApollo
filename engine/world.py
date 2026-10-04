@@ -55,6 +55,19 @@ def anomaly_reaction_due(c: Campaign) -> list[str]:
             for org in rule.get("reactors", []) if not any(org in (t.get("related") or []) for t in threads)]
 
 
+def monopoly_reaction_due(c: Campaign) -> list[str]:
+    """Domínio com banco: os vizinhos do mapa político notam e reagem (SM §30-A-2) até existir fio ativo ligando os dois."""
+    powers = {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+    threads = [set(t.get("related") or []) for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
+    out = []
+    for rel in c.listdir("world/domains"):
+        d = c.load(rel)
+        if d.get("banco") and not any(d.get("id") in rel_ and rel_ & powers for rel_ in threads):
+            out.append(f"Monopólio da Fazenda em {d.get('id')}: vizinhos notam o banco (inveja, aliança, espionagem — roubar o segredo, "
+                       f"sequestrar o ministro); registre o fio com o domínio e um poder do mapa político em related (SM §30-A-2)")
+    return out
+
+
 def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
     """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age."""
     present = set(c.load("scene.json", {}).get("present", []))
@@ -188,6 +201,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, bef
         where = "age em cena (está presente)" if in_scene else "age fora de cena"
         pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")
     pending += anomaly_reaction_due(c)
+    pending += monopoly_reaction_due(c)
     for qid, q in c.quests().items():
         if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
             pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")

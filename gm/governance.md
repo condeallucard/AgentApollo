@@ -115,6 +115,15 @@ bandeja. Continua NPC do mundo vivo (opina, discorda, tem limites).
   com lastro, dívida pública são **monopólio** do PC (mundo
   pré-científico); vizinhos só reagem (inveja, aliança, espionagem). Nunca
   suprimir o ganho; colapso só com causa narrativa real.
+  Na ficha: `banco` = `{nome, moeda: {nome, emitido_copper, lastro},
+  reservas_copper, reserva_minima, depositos_copper, emprestimos_copper,
+  juros_estacao, confianca}` (`BANK_SCHEMA`). Só com PC reencarnado; facção
+  nativa com banco é `MONOPOLY_REPLICATED`. Tesouro e reservas mudam com
+  `reason` (`TREASURY_UNSOURCED`); notas e depósitos sobem só com reservas ≥
+  mínimo (`BANK_RESERVE`); confiança cai com `causa:<…>` e causa real no
+  turno ou reserva já abaixo do mínimo (`BANK_RUN_UNCAUSED`). O tick lembra a
+  reação dos vizinhos até existir fio com o domínio e um poder do mapa
+  político em `related`.
 - **Delegação em circuito fechado** (opcional): gatilhos objetivos +
   relatório periódico de 2–3 frases; o governante intervém só em mudança
   estrutural.

@@ -27,6 +27,16 @@
     "tax_share": [0.10, 0.25],
     "example": {"population": 30000, "per_capita": 3, "annual_production_gold": 90000}
   },
+  "fazenda": {
+    "source": "SM §30-A-2 (Ministério da Fazenda: banco central, crédito, papel-moeda com lastro, dívida pública)",
+    "bank_fields": {"nome": "texto", "moeda": "{nome, emitido_copper ≥ 0, lastro}", "reservas_copper": "≥ 0", "reserva_minima": "0–1",
+                    "depositos_copper": "≥ 0", "emprestimos_copper": "≥ 0", "juros_estacao": "0–1", "confianca": "0–100"},
+    "monopoly": "mundo pré-científico: só o PC reencarnado cria banco central, crédito estruturado e papel-moeda; facção ou domínio nativo nunca replica o princípio, só vê o resultado (MONOPOLY_REPLICATED; SM §5-A, §30-A-2)",
+    "money_trail": "tesouro e reservas mudam com reason (domain_season:, banco:, causa:, tributo:…) — ouro não nasce de decreto (TREASURY_UNSOURCED; SM §24 anti-inflação)",
+    "reserve_rule": "emitir notas ou captar depósitos exige reservas ≥ reserva_minima × (emitido + depósitos) no fim do turno (BANK_RESERVE); reserva abaixo disso é má gestão — causa legítima de corrida (aviso BANK_UNDER_RESERVED)",
+    "run_rule": "confiança só cai com reason 'causa:<…>' e causa real no turno (evento) ou reserva já abaixo do mínimo — corrida bancária nunca é punição por prosperar (BANK_RUN_UNCAUSED)",
+    "neighbors_react": "domínio com banco: os vizinhos do mapa político notam (inveja, aliança, espionagem — roubar o segredo, sequestrar o ministro); o tick lembra até existir fio ativo ligando o domínio a um vizinho"
+  },
   "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio",
     "devotion": {"rule": "devoção é amor ao governante como pessoa/símbolo: sobe por feito testemunhado, presença, beleza, lenda — mais lenta que a aprovação e mais difícil de derrubar; mudar exige cena pública na região (evento com testemunhas), lenda que chegou (rumor entregue ou nascido ali) ou o evento da estação do domínio (DEVOTION_UNSOURCED)",
       "max_step_per_turn": 10, "step_source": "rpg_adaptation", "note": "SM §30-C diz 'mais lento pra subir'; o passo de 10 por turno (DEVOTION_JUMP) é a régua de mesa"}},

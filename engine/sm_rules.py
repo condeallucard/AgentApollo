@@ -207,12 +207,40 @@ def _domains(c: Campaign, rep: Report, chars: dict) -> None:
                 v = s.get(metric)
                 if not isinstance(v, int) or not 0 <= v <= 100:
                     rep.error("SENTIMENT_RANGE", f"{region}.{metric}={v} fora de 0–100 (SM §30-C)", rel)
+        if "banco" in d:
+            _bank(c, d["banco"], rep, rel, chars)
         for m in d.get("ministros", []) or []:
             if m.get("npc") not in chars:
                 rep.error("MINISTER_REF", f"ministro precisa ser NPC estabelecido: {m.get('npc')} (SM §30-A)", rel)
             for key in ("pasta", "traco", "origem_da_confianca"):
                 if not m.get(key):
                     rep.error("SCHEMA", f"ministro {m.get('npc')} sem '{key}' (SM §30-A)", rel)
+
+
+def bank_reserve_need(bank: dict) -> int:
+    moeda = bank.get("moeda") or {}
+    return round(float(bank.get("reserva_minima", 0) or 0) * (int(moeda.get("emitido_copper", 0) or 0) + int(bank.get("depositos_copper", 0) or 0)))
+
+
+def _bank(c: Campaign, bank: dict, rep: Report, rel: str, chars: dict) -> None:
+    """Banco do domínio (SM §30-A-2): campos de rules/domain.json#fazenda.bank_fields; só o PC reencarnado o cria."""
+    moeda = bank.get("moeda") if isinstance(bank, dict) else None
+    ints = ("reservas_copper", "depositos_copper", "emprestimos_copper")
+    ok = isinstance(bank, dict) and bank.get("nome") and isinstance(moeda, dict) and moeda.get("nome") and moeda.get("lastro") \
+        and isinstance(moeda.get("emitido_copper"), int) and moeda["emitido_copper"] >= 0 \
+        and all(isinstance(bank.get(k), int) and bank[k] >= 0 for k in ints) \
+        and all(isinstance(bank.get(k), (int, float)) and 0 <= bank[k] <= 1 for k in ("reserva_minima", "juros_estacao")) \
+        and isinstance(bank.get("confianca"), int) and 0 <= bank["confianca"] <= 100
+    if not ok:
+        rep.error("BANK_SCHEMA", "banco exige nome, moeda {nome, emitido_copper ≥ 0, lastro}, reservas/depósitos/empréstimos inteiros ≥ 0, "
+                                 "reserva_minima e juros_estacao 0–1, confianca 0–100 (rules/domain.json#fazenda)", rel)
+        return
+    pc = chars.get(c.meta.get("player_character")) or {}
+    if (pc.get("profile") or {}).get("origin") != "reincarnated":
+        rep.error("MONOPOLY_REPLICATED", "banco central e papel-moeda são conceito da Terra: só o PC reencarnado os cria (SM §5-A, §30-A-2)", rel)
+    if bank["reservas_copper"] < bank_reserve_need(bank):
+        rep.warn("BANK_UNDER_RESERVED", f"reservas {bank['reservas_copper']} < {bank_reserve_need(bank)} (reserva mínima × notas e depósitos): "
+                                        f"má gestão é causa legítima de corrida (SM §30-A-2)", rel)
 
 
 # ---------------------------------------------------------------- escopo de regra (SM §29)
@@ -275,6 +303,9 @@ def _sovereignty(c: Campaign, rep: Report) -> None:
             rep.error("FACTION_SOVEREIGNTY", f"'{s['kind']}' exige 'of' com o reino/território/organização acima (SM §29)", where)
         if s["kind"] == "soberana" and not s.get("justification"):
             rep.error("FACTION_SOVEREIGNTY", "soberana exige 'justification': por que nenhum vizinho a anexou (SM §29)", where)
+        if "banco" in fac:
+            rep.error("MONOPOLY_REPLICATED", "facção nativa com banco central/papel-moeda: o mundo vê o resultado, nunca replica o princípio "
+                                             "(SM §5-A, §30-A-2 — roubar o segredo é gancho, copiar é impossível)", where)
         if "venerates" in fac and c.character(fac.get("venerates") or "") is None:
             rep.error("REF", f"culto venera quem não existe: {fac.get('venerates')} (personagem da campanha)", where)
 

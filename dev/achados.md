@@ -12,6 +12,20 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · banco e papel-moeda do Reencarnado (Edric,
+  antecedente em finanças, Banco de Brisa com Brunhild na Fazenda; espião
+  Varek a serviço da Casa Blackcrow) · 7 de 14 travas faltavam: tesouro
+  +10 milhões sem causa; `set` no dinheiro do PC escapava do
+  `MONEY_UNSOURCED` (só `inc` era visto); banco sem esquema (confiança
+  150); 1 milhão em notas sem reserva; casa nativa com banco central;
+  corrida bancária sem causa; e nenhum vizinho notava o monopólio.
+  Corrigido: `rules/domain.json#fazenda`, `BANK_SCHEMA`,
+  `MONOPOLY_REPLICATED` (também PC nativo), `TREASURY_UNSOURCED`,
+  `BANK_RESERVE` + aviso `BANK_UNDER_RESERVED`, `BANK_RUN_UNCAUSED`,
+  `MONEY_UNSOURCED` para `set`, pendência de tick do monopólio
+  (`test_bank.py`). O espião aprendendo "reserva fracionária" já era
+  recusado (`EARTH_KNOWLEDGE`). Sandbox: 16/16.
+
 - 2026-10-04 · rodada 2 · caminho da santidade (Edric Whitestag, CAR 22,
   barão de Brisa, venerado pelo culto "Os da Maré") · 6 de 12 travas
   faltavam: o renome subia em Millishion no mesmo turno do feito em Roa e
