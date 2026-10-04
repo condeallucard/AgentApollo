@@ -1,3 +1,35 @@
 {
-  "rumors": []
+  "rumors": [
+    {
+      "id": "R0001",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "statement": "O herdeiro Caelwyn adiou o próprio noivado na frente da corte — e a noiva Valdric ficou do lado dele",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162030
+        },
+        {
+          "to": "loc_asura",
+          "day": 162090
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    }
+  ]
 }

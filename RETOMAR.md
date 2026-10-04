@@ -5,7 +5,7 @@
 
 - **Modo:** JOGO
 - **Campanha:** klein_caelwyn
-- **Próximo passo:** Campanha em jogo. T000002 aplicado (abertura: Gerhardt anuncia o noivado de Klein com Mirabel Valdric no Palácio de Prata). Menu em aberto em scene.json — servir igual. Antes: o modo Dev mudou regras em 2026-10-04 (ver 'Resolvidos' em dev/achados.md): etiquetas estilo BG3 só quando a cena pede (policies/narration.md §6.5) — ajustar memory/narration_dna.md da campanha, que ainda manda etiquetar toda opção. Próximo: rpg-resume e esperar a escolha do jogador. (Achados de engenharia → dev/achados.md; há um chat separado de Dev.)
+- **Próximo passo:** Campanha em jogo, revisão 4 (T000005: Klein desafiou Gerhardt, que saiu desconfiado do "eu me viro"; Aurel, sozinho com o filho na Galeria Leste, admitiu que tem medo dele). Menu em aberto em scene.json — servir igual. Conselho amanhã à 3ª hora (SCH0001, dia 162001). Estilo: memory/narration_dna.md (3ª pessoa próxima; fala declarada em discurso direto; [Antecedente] = fala na personalidade do Gojo, regra da mesa).
 - **Escrito em:** 2026-10-04 19:07 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap klein_caelwyn`).

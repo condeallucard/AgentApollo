@@ -10,13 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Explicar ao filho por que assinou"
+    "Falar com o filho de verdade, pela primeira vez em anos"
   ],
-  "mood": "culpado",
+  "mood": "exausto, aberto",
   "next_initiative": {
     "day": 162002
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000005",
+    "decision": "Fica na galeria depois que o tio sai e admite ao filho que todos têm medo dele, inclusive ele",
+    "uses_knowledge": [
+      "K0010"
+    ]
+  },
   "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_appearance_turn": "T000005"
 }

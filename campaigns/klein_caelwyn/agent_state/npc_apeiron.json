@@ -17,10 +17,10 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000002",
-    "decision": "Assiste à cerimônia sentado no ar sobre o lustre e comenta só para Klein",
+    "turn": "T000005",
+    "decision": "Comenta que Gerhardt guardou o 'eu me viro'",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_appearance_turn": "T000005"
 }

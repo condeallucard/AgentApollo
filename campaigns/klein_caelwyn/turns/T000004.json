@@ -1,0 +1,269 @@
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1180
+  },
+  "player_input": "Escolho a opção 4: deixar Mirabel por ora e ir atrás de Gerhardt antes que ele saia do salão",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt"
+    ],
+    "summary": "Deixar Mirabel sem resposta e alcançar Gerhardt na Galeria Leste antes que ele saia"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_gerhardt/npc_aurel/npc_mirabel",
+    "agent_state/npc_gerhardt.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência para alcançar Gerhardt (sem teste). Klein ouve Aurel admitir que assinou sob pressão; Gerhardt marca o conselho para amanhã à terceira hora e ameaça cortar o dinheiro da casa",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Deixa Klein ir sem segui-lo; registra que ele saiu sem responder",
+      "uses_knowledge": [
+        "K0026"
+      ],
+      "perceived": [
+        "E000003"
+      ],
+      "agent_state": {
+        "mood": "irritada",
+        "intentions": [
+          "Cobrar a resposta de Klein no conselho de amanhã"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Intercepta Mirabel e lhe oferece vinho e conversa, cobrindo a saída do filho",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000003"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Conhecer Mirabel antes do conselho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Cobra Gerhardt por não ter falado com Klein antes e admite que assinou sob pressão",
+      "uses_knowledge": [
+        "K0010"
+      ],
+      "perceived": [
+        "E000004"
+      ]
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Percebe Klein pelas proteções da galeria; marca o conselho para amanhã e ameaça cortar o dinheiro da casa",
+      "uses_knowledge": [
+        "K0009"
+      ],
+      "perceived": [
+        "E000004"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "frio",
+        "intentions": [
+          "Dobrar Klein no conselho de amanhã pelo dinheiro e pela etiqueta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta a técnica de Gerhardt, divertido",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000004"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0001].day",
+      "value": 162001
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0001].description",
+      "value": "O conselho da Casa Caelwyn se reúne no solar à terceira hora para ouvir o herdeiro e a noiva sobre o noivado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Gerhardt avisou: herdeiro que recusa a casa não vive do dinheiro da casa; Klein só tem 900 cobres de seus, ganhos como 'Wyn'"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Meu pai assinou o noivado sob pressão de Gerhardt e não gosta disso",
+        "about": [
+          "npc_aurel",
+          "npc_gerhardt"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "As proteções novas da Galeria Leste têm a assinatura de Gerhardt; ele sente quem pisa nelas",
+        "about": [
+          "npc_gerhardt",
+          "loc_palacio_de_prata"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "Klein saiu sem me responder e foi atrás do tio-avô",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein deixa Mirabel sem resposta; Seraphine a intercepta e oferece vinho e conversa",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_seraphine"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na Galeria Leste, Klein ouve Aurel admitir que assinou o noivado sob pressão; Gerhardt marca o conselho para amanhã e ameaça cortar o dinheiro da casa",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Klein deixa Mirabel e alcança Gerhardt na Galeria Leste: conselho amanhã à terceira hora; ameaça de cortar o dinheiro",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "text": "Gerhardt ameaçou cortar o dinheiro da casa se Klein recusar o noivado; conselho amanhã à terceira hora",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "noite, Galeria Leste",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_aurel",
+      "npc_apeiron"
+    ],
+    "situation": "Gerhardt acabou de marcar o conselho para amanhã e de ameaçar cortar o dinheiro da casa; espera a resposta de Klein. Aurel, atrás dele, não conseguiu dizer nada.",
+    "last_image": "os olhos azul-claros de Gerhardt fixos na faixa preta, e o anel de Aurel parado no dedo"
+  },
+  "menu": {
+    "options": [
+      "\"Gola fechada e brasão no peito… Tio, você está pedindo para eu ir fantasiado de você.\"",
+      "[Persuasão · CAR] \"Me dá o motivo de verdade. Não o da corte. O seu.\"",
+      "Virar-se para Aurel: \"Pai. Você assinou?\"",
+      "[Antecedente: Professor] \"Já enfrentei conselho pior que o seu, tio. Amanhã eu chego com a aula pronta.\"",
+      "\"Pode cortar o dinheiro. Eu me viro.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_seraphine",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_apeiron",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "Klein passou por Mirabel sem responder.\n\nNão foi grosseria calculada. Foi um passo largo e despreocupado, com as mãos nos bolsos da túnica e o cabelo branco balançando nas costas, como quem lembrou de algo no forno. Ela teve de girar o corpo para acompanhar.\n\n— Foi o que eu pensei — disse Mirabel às costas dele, sem levantar a voz.\n\nTrês passos depois, o perfume de lavanda da mãe cruzou o caminho dele no sentido contrário. Seraphine não parou o filho. Parou a noiva.\n\n— Ele é assim desde os quatro anos, querida — Klein ouviu, já de costas. — Foge antes de responder e volta com a resposta pronta. Vinho?\n\n— Não bebo em noite de leilão — respondeu Mirabel.\n\nA risada de Seraphine subiu limpa por cima da música.\n\n— Ah. Então você vai gostar de mim.\n\nA porta lateral dava na Galeria Leste. Ali o barulho do salão morria de repente, como água entrando no ouvido. Era um corredor comprido de pedra clara, com janelas altas, e embaixo delas Ars se espalhava em milhares de luzes até o rio. Pela faixa, os Seis Olhos mostravam as paredes vivas: fios de barreira em prata trançados na pedra por mãos Caelwyn havia três gerações. Alguns eram antigos e gastos. Outros eram novos, firmes e precisos, com a assinatura seca de um único mago.\n\nNo fim da galeria, perto da última janela, dois homens discutiam baixo.\n\n— Você podia ter falado com ele antes, tio. — Era Aurel, girando o anel de marquês no dedo.\n\n— E ouvido o quê? Uma piada. — Gerhardt não se virou para o sobrinho; olhava a cidade. — Ele responde tudo com piada desde que aprendeu a falar.\n\n— Hoje ele respondeu com etiqueta. Na frente de metade de Asura.\n\n— Por isso mesmo. — O polegar de Gerhardt apertou o anel do conselho. — Um herdeiro que vence o próprio conselho no salão ensina à corte que o conselho pode perder. Os Valdric viram. Metade de Ars viu.\n\nAurel baixou a cabeça e ficou ainda mais curvado.\n\n— Eu assinei, Gerhardt. Assinei porque você pediu, e pediu do jeito que você pede. Não me peça para gostar.\n\n— Não peço. — Gerhardt finalmente virou o rosto anguloso, branco de vela. — Peço que você se lembre de onde estávamos antes de ele nascer.\n\nEntão, sem olhar para a porta:\n\n— Pode sair da sombra, Klein. Fui eu que teci as proteções desta galeria. Sei quando alguém pisa nela.\n\nAurel se virou de uma vez. Ao ver o filho, a culpa passou pelo rosto comprido dele antes que conseguisse escondê-la. O anel parou de girar.\n\nGerhardt se aproximou devagar, as costas retas e o manto azul-celeste arrastando sem ruído na pedra. Parou a dois passos de Klein e precisou erguer os olhos para encarar a faixa, coisa que fazia sem pressa nenhuma.\n\n— Você venceu no salão. Parabéns, foi bem-feito. — A voz era perfeita, sem uma nota fora do lugar. — Amanhã, à terceira hora, no solar, o conselho se reúne. Lá ninguém bebe e ninguém aplaude. Venha de gola fechada e com o brasão no peito.\n\nFez uma pausa do tamanho exato de uma ameaça educada.\n\n— E lembre-se de uma coisa, menino: um herdeiro que recusa a casa não vive do dinheiro da casa. Nem os óculos de vidro da Região do Rei.\n\nLá em cima, encostado de lado no ar entre duas vigas, Apeiron assobiou baixinho, um som que só Klein ouviu.\n\n— Ele é bom. Ameaçou você sem levantar a voz e ainda elogiou primeiro. — Cruzou as pernas no vazio. — Tome nota. Isso é técnica.\n\nGerhardt esperava, imóvel, com os olhos azul-claros fixos na faixa preta. Atrás dele, Aurel abriu a boca e não disse nada.",
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1190,
+    "label": "K450 Primavera 1, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000003",
+      "E000004"
+    ],
+    "knowledge": [
+      "K0029",
+      "K0030",
+      "K0031",
+      "K0032",
+      "K0033",
+      "K0034",
+      "K0035",
+      "K0036",
+      "K0037",
+      "K0038",
+      "K0039"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0007"
+    ]
+  },
+  "applied_at": "2026-10-04T19:29:43+00:00"
+}

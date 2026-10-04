@@ -5,7 +5,7 @@
       "title": "Prometido sem ser consultado",
       "nature": "pessoal",
       "status": "active",
-      "hook": "Gerhardt anunciou o noivado de Klein com Mirabel Valdric diante da corte",
+      "hook": "O noivado com Mirabel Valdric ficou em suspenso diante da corte: os conselhos vão ouvir a noiva antes de fixar os termos",
       "clock": {
         "segments": 4,
         "filled": 1,
@@ -24,10 +24,10 @@
       "title": "Dinheiro, nome e direito de recusar",
       "nature": "economico",
       "status": "active",
-      "hook": "Tudo o que Klein tem de seu são 900 cobres ganhos como 'Wyn'",
+      "hook": "Gerhardt avisou: herdeiro que recusa a casa não vive do dinheiro da casa; Klein só tem 900 cobres de seus, ganhos como 'Wyn'",
       "clock": {
         "segments": 6,
-        "filled": 0,
+        "filled": 1,
         "cadence_days": 30,
         "next_tick_day": 162030
       },

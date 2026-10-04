@@ -4,8 +4,8 @@
   "scheduled": [
     {
       "id": "SCH0001",
-      "day": 162007,
-      "description": "O conselho da Casa Caelwyn se reúne para fixar os termos do noivado",
+      "day": 162001,
+      "description": "O conselho da Casa Caelwyn se reúne no solar à terceira hora para ouvir o herdeiro e a noiva sobre o noivado",
       "status": "pending",
       "event": {
         "type": "faction",

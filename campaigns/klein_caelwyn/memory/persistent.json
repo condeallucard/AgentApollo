@@ -76,6 +76,56 @@
       ],
       "created_turn": "T000002",
       "resolved_turn": null
+    },
+    {
+      "id": "M0006",
+      "kind": "decision",
+      "text": "Klein recusou em público que decidissem o casamento sem a noiva; Gerhardt vai cobrar isso no conselho",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_mirabel"
+      ],
+      "events": [
+        "E000002"
+      ],
+      "created_turn": "T000003",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0007",
+      "kind": "consequence",
+      "text": "Gerhardt ameaçou cortar o dinheiro da casa se Klein recusar o noivado; conselho amanhã à terceira hora",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "events": [
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000004",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0008",
+      "kind": "secret",
+      "text": "Gerhardt desconfia que Klein tem um meio próprio de ganhar dinheiro — o 'Wyn' corre risco",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "events": [
+        "E000005"
+      ],
+      "created_turn": "T000005",
+      "resolved_turn": null
     }
   ]
 }

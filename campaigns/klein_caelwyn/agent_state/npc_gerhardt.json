@@ -29,17 +29,21 @@
     "current_step": 1
   },
   "intentions": [
-    "Fixar os termos do casamento na reunião do conselho"
+    "Descobrir se Klein tem dinheiro ou meio próprio fora da casa",
+    "Dobrar Klein no conselho de amanhã"
   ],
-  "mood": "satisfeito",
+  "mood": "frio, desconfiado",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000002",
-    "decision": "Anuncia o noivado de Klein com Mirabel Valdric no fim da apresentação, sem consultá-lo",
-    "uses_knowledge": []
+    "turn": "T000005",
+    "decision": "Não cede à provocação: responde que Klein é o risco da casa, não a sorte; guarda o 'eu me viro' para investigar e sai",
+    "uses_knowledge": [
+      "K0009",
+      "K0035"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_appearance_turn": "T000005"
 }

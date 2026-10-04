@@ -16,13 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Observar a reação de Klein ao anúncio"
+    "Descobrir o que o herdeiro Caelwyn quer de verdade"
   ],
-  "mood": "frio",
+  "mood": "frio, atento",
   "next_initiative": {
     "day": 162002
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000003",
+    "decision": "Aceita o prazo com um sorriso de boca; passa a medir o herdeiro como problema, não como peça",
+    "uses_knowledge": [
+      "K0014"
+    ]
+  },
   "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_appearance_turn": "T000003"
 }

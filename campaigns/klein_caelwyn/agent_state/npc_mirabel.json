@@ -16,13 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Descobrir se o herdeiro Caelwyn também foi pego de surpresa"
+    "Cobrar a resposta de Klein no conselho de amanhã"
   ],
-  "mood": "tensa",
+  "mood": "irritada",
   "next_initiative": {
     "day": 162001
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000004",
+    "decision": "Deixa Klein ir sem segui-lo; registra que ele saiu sem responder",
+    "uses_knowledge": [
+      "K0026"
+    ]
+  },
   "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_appearance_turn": "T000004"
 }

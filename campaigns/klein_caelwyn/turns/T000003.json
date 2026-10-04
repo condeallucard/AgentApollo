@@ -1,0 +1,391 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 1,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1140
+  },
+  "player_input": "[Persuasão · CAR] Pedir a palavra com etiqueta impecável e propor adiar o noivado até que a noiva também seja consultada, trazendo Mirabel para o seu lado. Tenho certeza que ela não quer, nem eu.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_mirabel"
+    ],
+    "summary": "Pedir à corte que o noivado espere a noiva ser consultada"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json#social_dc",
+    "knowledge npc_gerhardt/npc_mirabel/npc_lorenz"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "persuadir a corte a adiar o noivado diante de Gerhardt",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc)",
+      "manual": false,
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 6,
+      "total": 20,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000001",
+      "provenance": "CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc) · escala: — vs santo → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão CAR 20 vs CD 15 (Gerhardt, elite mortal): sucesso. A corte acha o pedido justo; Mirabel o sustenta; Gerhardt concede o adiamento para não parecer tirano e leva o assunto ao conselho",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Sustenta o pedido em público ('a noiva pede o mesmo prazo') e, depois do brinde, vai direto a Klein cobrar que ele também falou por ela",
+      "uses_knowledge": [
+        "K0013",
+        "K0004"
+      ],
+      "perceived": [
+        "E000002"
+      ],
+      "agent_state": {
+        "mood": "desconfiada, intrigada",
+        "intentions": [
+          "Saber se o herdeiro Caelwyn é aliado ou só outro que decide por ela"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Concede o adiamento diante da corte para não parecer tirano; marca o assunto para o conselho da casa",
+      "uses_knowledge": [
+        "K0009"
+      ],
+      "perceived": [
+        "E000002"
+      ],
+      "agent_state": {
+        "mood": "ofendido, controlado",
+        "intentions": [
+          "Pôr Klein no lugar na reunião do conselho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Aceita o prazo com um sorriso de boca; passa a medir o herdeiro como problema, não como peça",
+      "uses_knowledge": [
+        "K0014"
+      ],
+      "perceived": [
+        "E000002"
+      ],
+      "agent_state": {
+        "mood": "frio, atento",
+        "intentions": [
+          "Descobrir o que o herdeiro Caelwyn quer de verdade"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Atravessa o salão na direção do filho assim que o brinde termina",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000002"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta a jogada de Klein, divertido",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000002"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerhardt.json",
+      "path": "profile.appearance",
+      "value": "72 anos, 1,80 m, magro e reto como uma lança, ombros que não cedem; rosto anguloso de pele fina como pergaminho, maçãs altas, nariz aquilino; cabelo branco penteado para trás e barba branca aparada em ponta; olhos azul-claros duros; dedos longos, um deles sempre sobre o anel do conselho (prata, com a coruja gravada); manto azul-celeste com debrum de prata"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aurel.json",
+      "path": "profile.appearance",
+      "value": "46 anos, 1,85 m mas curvado como quem carrega peso; rosto comprido e bondoso, gasto antes da hora; cabelo castanho-acinzentado ralo, olheiras fundas, barba curta mal aparada; gibão azul-celeste com a Coruja Branca bordada em prata no peito; gira o anel de marquês quando está nervoso"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_seraphine.json",
+      "path": "profile.appearance",
+      "value": "40 anos, 1,65 m, rosto redondo e vivo, sardas claras no nariz e uma covinha do lado esquerdo; cabelo loiro-claro em coque baixo com fios sempre soltos; olhos cinza risonhos; vestido azul-celeste simples demais para a corte, sem joia além da aliança"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lorenz.json",
+      "path": "profile.appearance",
+      "value": "52 anos, 1,88 m, largo como um urso; rosto quadrado, nariz quebrado duas vezes, barba negra grisalha nas bordas, cicatriz atravessando a sobrancelha esquerda; mãos enormes e calejadas; gibão negro com faixa carmesim e o Urso Negro no fecho do manto; espada longa à cintura mesmo na corte; anda como quem mede a distância de cada pessoa até a própria lâmina"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mirabel.json",
+      "path": "profile.appearance",
+      "value": "20 anos, 1,78 m; rosto de traços fortes, maxilar marcado, sobrancelhas retas e escuras, boca séria; pele morena-clara de quem treina ao sol; cabelo negro em trança alta até a cintura; olhos âmbar escuros; corpo de espadachim, ombros largos e braços definidos, busto e quadris fartos que o vestido carmesim de corte militar não tenta esconder; cicatriz fina no antebraço direito que ela não esconde; a mão esquerda sempre perto de onde a espada estaria"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_noivado].hook",
+      "value": "O noivado com Mirabel Valdric ficou em suspenso diante da corte: os conselhos vão ouvir a noiva antes de fixar os termos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].history",
+      "value": {
+        "turn": "T000003",
+        "change": 1,
+        "why": "ele pediu à corte que a noiva fosse ouvida"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].last_scene",
+      "value": "T000003"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/pc_klein.json",
+      "path": "edges[to=npc_mirabel].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_klein.json",
+      "path": "edges[to=npc_mirabel].history",
+      "value": {
+        "turn": "T000003",
+        "change": 1,
+        "why": "ela sustentou o adiamento em público"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/pc_klein.json",
+      "path": "edges[to=npc_mirabel].last_scene",
+      "value": "T000003"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_gerhardt.json",
+      "path": "edges[to=pc_klein].bond",
+      "value": -1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerhardt.json",
+      "path": "edges[to=pc_klein].history",
+      "value": {
+        "turn": "T000003",
+        "change": -1,
+        "why": "o herdeiro o contradisse diante da corte"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_gerhardt.json",
+      "path": "edges[to=pc_klein].last_scene",
+      "value": "T000003"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro Caelwyn também não quer o noivado — ou finge muito bem",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_gerhardt",
+      "item": {
+        "belief": "Klein vai resistir ao noivado no conselho, e a corte gostou dele por isso",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro Caelwyn não é peça de Gerhardt",
+        "about": [
+          "pc_klein",
+          "npc_gerhardt"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro Caelwyn adiou o próprio noivado na frente da corte — e a noiva Valdric ficou do lado dele",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "accurate": true,
+      "origin": "loc_ars"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein pede a palavra e propõe que o noivado espere a noiva ser consultada; Mirabel o sustenta e Gerhardt concede o adiamento diante da corte",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Klein pede que o noivado espere a noiva ser ouvida; Mirabel o apoia; Gerhardt cede diante da corte e leva o assunto ao conselho",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Klein recusou em público que decidissem o casamento sem a noiva; Gerhardt vai cobrar isso no conselho",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt",
+          "npc_mirabel"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Klein adia o próprio noivado diante da corte; Mirabel Valdric fica do lado dele"
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "noite, Salão Grande, depois do brinde",
+    "present": [
+      "pc_klein",
+      "npc_mirabel",
+      "npc_seraphine",
+      "npc_lorenz",
+      "npc_apeiron"
+    ],
+    "situation": "A música voltou; Mirabel parou na sua frente e cobrou: ele também falou por ela sem perguntar. Seraphine vem atravessando o salão; Lorenz observa de longe.",
+    "last_image": "a trança negra de Mirabel ainda balançando do passo firme, e a mão esquerda dela fechada onde a espada estaria"
+  },
+  "menu": {
+    "options": [
+      "Admitir que ela tem razão e perguntar, de verdade, o que ela quer",
+      "Chamar Mirabel para a varanda, longe dos dois conselhos",
+      "[Seis Olhos · CON] Ler a mana de Lorenz Valdric, que observa vocês dois do outro lado do salão sem piscar",
+      "Deixar Mirabel por ora e ir atrás de Gerhardt antes que ele saia do salão",
+      "Esperar Seraphine chegar e deixar a sua mãe entrar na conversa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "Você pede a palavra.\n\nNão grita nem avança. Faz a meia reverência exata que Margit ensinou aos seis anos, a que nunca usa, e o salão inteiro estranha justamente por isso. Trezentas taças param no ar.\n\nEntão você fala com todas as fórmulas da corte. Agradece ao conselho da casa, honra a Casa Valdric pelo nome e pelo estandarte e se diz lisonjeado pela confiança. No fim, com a mesma cortesia, propõe que o compromisso espere *\"até que a noiva também seja consultada\"*. Dita assim, a frase não soa como recusa. Soa como boa educação, e ninguém naquele salão quer ser visto contra a boa educação.\n\nPela faixa, os Seis Olhos mostram o salão mudando de cor. A mana das damas mais velhas se acalma, a dos rapazes da guarda ri por dentro e a de um conde gordo perto da coluna fica verde de prazer com o escândalo. A corte está do seu lado antes de saber disso.\n\nGerhardt não se mexe.\n\nVocê o vê de verdade pela primeira vez na noite. Setenta e dois anos, um metro e oitenta de lança. O rosto é todo ângulo, com a pele fina como pergaminho esticada sobre as maçãs altas e o nariz aquilino. O cabelo branco está penteado para trás, e a barba, branca e aparada em ponta, não tem um fio fora do lugar. Os olhos azul-claros são duros como gelo de inverno. Os dedos longos descansam sobre o anel do conselho, de prata e com a coruja gravada, e você vê o polegar apertar o anel uma vez.\n\nAntes que ele responda, alguém responde por ele.\n\nDo outro lado do corredor, Mirabel Valdric dá um passo à frente. De perto e iluminada, ela é muito mais do que o vestido. Tem um metro e setenta e oito, ombros largos e braços definidos de quem passa as manhãs com uma espada de treino, e um corpo de curvas fartas que o carmesim de corte militar não tenta esconder. A pele é morena-clara, de sol de pátio, e o maxilar é marcado. As sobrancelhas são retas e escuras, a boca é séria, e a trança negra desce até a cintura. No antebraço direito há uma cicatriz fina que ela não se deu ao trabalho de cobrir com luva. A mão esquerda está fechada no lugar exato onde a espada estaria.\n\n— A noiva agradece ser lembrada — diz ela, alto e seco. — E pede o mesmo prazo.\n\nO salão respira de uma vez. Alguém na galeria ri e disfarça com tosse.\n\nAo lado dela, Lorenz Valdric sorri só com a boca. Ele é largo como o urso do próprio estandarte, um metro e oitenta e oito de ombros. O rosto é quadrado, o nariz foi quebrado duas vezes, e a barba negra começa a ficar grisalha nas bordas. Uma cicatriz atravessa a sobrancelha esquerda. As mãos são enormes e calejadas, e uma delas descansa no punho da espada longa que ele trouxe para a corte, porque ninguém teve coragem de pedir que a deixasse na porta.\n\n— Os Valdric esperam — diz ele. — Somos bons nisso.\n\nGerhardt baixa a taça um dedo, o suficiente para todos verem.\n\n— O conselho ouvirá a noiva — diz, com a voz perfeita. — E ouvirá o herdeiro. Amanhã.\n\nA última palavra é para você.\n\nA música volta. A corte se desfaz em grupos, cochichando, e você sabe o que eles vão contar em Ars antes do amanhecer.\n\nPerto do estrado, o Marquês Aurel continua sentado. Ele tem um metro e oitenta e cinco, mas está curvado como quem carrega o peso do salão nas costas. O rosto é comprido e bondoso, envelhecido antes da hora, com olheiras fundas e uma barba curta mal aparada. Sobre o gibão azul-celeste, a coruja bordada em prata reflete as velas. Ele gira o anel de marquês no dedo sem parar e não olha para ninguém.\n\nQuem olha é a sua mãe. Lady Seraphine já atravessa o salão na sua direção. Tem um metro e sessenta e cinco, o rosto redondo e vivo, sardas claras no nariz e uma covinha do lado esquerdo. O coque loiro-claro solta fios por todo lado, e o vestido azul-celeste é simples demais para a corte, sem nenhuma joia além da aliança. Os olhos cinza estão rindo. A mana dela, que meia hora atrás estava vermelha de raiva, agora brilha.\n\nLá em cima, Apeiron aplaude devagar, sem fazer som.\n\n— Que bonito. Você usou a gramática deles contra eles. — Ele inclina a cabeça. — Mas repare: seu tio-avô disse \"amanhã\" como quem fecha uma porta.\n\nMirabel chega primeiro.\n\nEla para na sua frente, perto o bastante para você ouvir o couro das botas sob o vestido de corte. Precisa erguer um pouco o queixo para encarar uma faixa preta, e encara.\n\n— Bonito discurso, Caelwyn. — Os olhos âmbar não piscam. — Você também falou por mim sem me perguntar.\n\nA trança ainda balança do passo firme.",
+  "revision_after": 2,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1180,
+    "label": "K450 Primavera 1, 19:40"
+  },
+  "assigned": {
+    "events": [
+      "E000002"
+    ],
+    "knowledge": [
+      "K0019",
+      "K0020",
+      "K0021",
+      "K0022",
+      "K0023",
+      "K0024",
+      "K0025",
+      "K0026",
+      "K0027",
+      "K0028"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0001"
+    ],
+    "memory": [
+      "M0006"
+    ]
+  },
+  "applied_at": "2026-10-04T19:17:09+00:00"
+}

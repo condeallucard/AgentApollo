@@ -39,6 +39,67 @@
         "day": 162000,
         "turn": "T000002"
       }
+    },
+    {
+      "belief": "Klein pede a palavra e propõe que o noivado espere a noiva ser consultada; Mirabel o sustenta e Gerhardt concede o adiamento diante da corte",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0021",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn não é peça de Gerhardt",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0028",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Klein deixa Mirabel sem resposta; Seraphine a intercepta e oferece vinho e conversa",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
     }
   ]
 }

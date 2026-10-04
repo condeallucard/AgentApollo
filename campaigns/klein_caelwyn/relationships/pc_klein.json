@@ -73,13 +73,19 @@
     },
     {
       "to": "npc_mirabel",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "",
       "wound": "",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000003",
+      "history": [
+        {
+          "turn": "T000003",
+          "change": 1,
+          "why": "ela sustentou o adiamento em público"
+        }
+      ]
     }
   ]
 }

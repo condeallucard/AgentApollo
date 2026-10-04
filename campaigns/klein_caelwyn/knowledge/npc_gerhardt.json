@@ -40,6 +40,105 @@
         "day": 162000,
         "turn": "T000002"
       }
+    },
+    {
+      "belief": "Klein pede a palavra e propõe que o noivado espere a noiva ser consultada; Mirabel o sustenta e Gerhardt concede o adiamento diante da corte",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Klein vai resistir ao noivado no conselho, e a corte gostou dele por isso",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0027",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Na Galeria Leste, Klein ouve Aurel admitir que assinou o noivado sob pressão; Gerhardt marca o conselho para amanhã e ameaça cortar o dinheiro da casa",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000004",
+      "confidence": "high",
+      "id": "K0035",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Klein desafia Gerhardt ('podem me tirar da casa; como vocês se viram sem mim?'); Gerhardt responde que ele é o risco da casa, guarda o 'eu me viro' e sai; Aurel admite ao filho que tem medo",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0042",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Klein diz que se vira sem o dinheiro da casa: talvez tenha algum meio próprio",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "low",
+      "id": "K0044",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
     }
   ]
 }

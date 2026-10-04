@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "Saber se ele é mais um que vai decidir por ela",
       "wound": "",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000003",
+      "history": [
+        {
+          "turn": "T000003",
+          "change": 1,
+          "why": "ele pediu à corte que a noiva fosse ouvida"
+        }
+      ]
     }
   ]
 }

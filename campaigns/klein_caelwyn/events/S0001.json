@@ -28,6 +28,105 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein pede a palavra e propõe que o noivado espere a noiva ser consultada; Mirabel o sustenta e Gerhardt concede o adiamento diante da corte",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000002",
+      "turn": "T000003",
+      "day": 162000,
+      "minute": 1180,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein deixa Mirabel sem resposta; Seraphine a intercepta e oferece vinho e conversa",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_seraphine"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 3,
+      "id": "E000003",
+      "turn": "T000004",
+      "day": 162000,
+      "minute": 1190,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Galeria Leste, Klein ouve Aurel admitir que assinou o noivado sob pressão; Gerhardt marca o conselho para amanhã e ameaça cortar o dinheiro da casa",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000004",
+      "turn": "T000004",
+      "day": 162000,
+      "minute": 1190,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein desafia Gerhardt ('podem me tirar da casa; como vocês se viram sem mim?'); Gerhardt responde que ele é o risco da casa, guarda o 'eu me viro' e sai; Aurel admite ao filho que tem medo",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000005",
+      "turn": "T000005",
+      "day": 162000,
+      "minute": 1195,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

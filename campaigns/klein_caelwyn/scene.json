@@ -1,31 +1,30 @@
 {
   "location": "loc_palacio_de_prata",
-  "time_label": "noite, Salão Grande",
+  "time_label": "noite, Galeria Leste",
   "present": [
     "pc_klein",
-    "npc_gerhardt",
     "npc_aurel",
-    "npc_seraphine",
-    "npc_lorenz",
-    "npc_mirabel",
     "npc_apeiron"
   ],
-  "situation": "Gerhardt acabou de anunciar o noivado diante da corte; o salão inteiro se vira para Klein, esperando o brinde. Mirabel Valdric não ergueu a taça.",
+  "situation": "Gerhardt saiu; Aurel, sozinho com o filho diante da janela, acabou de admitir que tem medo dele — como todos.",
   "recent": [
-    "Apresentação de maioridade de Klein no Palácio de Prata; Gerhardt anuncia o noivado com Mirabel Valdric"
+    "Apresentação de maioridade de Klein no Palácio de Prata; Gerhardt anuncia o noivado com Mirabel Valdric",
+    "Klein pede que o noivado espere a noiva ser ouvida; Mirabel o apoia; Gerhardt cede diante da corte e leva o assunto ao conselho",
+    "Klein deixa Mirabel e alcança Gerhardt na Galeria Leste: conselho amanhã à terceira hora; ameaça de cortar o dinheiro",
+    "Klein desafia Gerhardt na Galeria Leste; Gerhardt o chama de risco da casa e desconfia do 'eu me viro'; Aurel confessa medo"
   ],
-  "last_image": "a taça de Gerhardt erguida no ar, e a de Mirabel parada, cheia, na mão dela",
+  "last_image": "Aurel de costas para Klein, diante de Ars iluminada, o anel parado no dedo",
   "pending_menu": {
     "options": [
-      "[Antecedente: Professor] Tirar a faixa, sorrir para o salão e dizer: \"Relaxem. Eu sou o mais forte desta sala — e ninguém aqui casa ninguém sem perguntar ao aluno.\"",
-      "[Intimidação · CAR] Recusar o noivado diante de toda a corte, encarando Gerhardt até ele baixar a taça",
-      "[Persuasão · CAR] Pedir a palavra com etiqueta impecável e propor adiar o noivado \"até que a noiva também seja consultada\", trazendo Mirabel para o seu lado",
-      "[Seis Olhos · CON] Ler pela faixa a mana de Mirabel e de Lorenz antes de dizer qualquer coisa: o que cada um sente de verdade",
-      "[Social] Erguer a taça por ora e procurar Mirabel a sós na varanda depois da cerimônia"
+      "\"Medo de mim, pai? Ou por mim?\"",
+      "[Antecedente] Parar ao lado dele na janela, mãos nos bolsos: \"Relaxa. Eu sou o mais forte. O problema nunca vai ser eu dar conta — é vocês aguentarem.\"",
+      "\"Por que você assinou?\"",
+      "Ficar em silêncio ao lado dele e deixar o pai falar",
+      "\"A gente conversa amanhã, pai. Tem uma pergunta que eu deixei no ar lá no salão.\" — e voltar atrás de Mirabel"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000002"
+    "served_turn": "T000005"
   },
   "pending_question": null,
-  "updated_turn": "T000002"
+  "updated_turn": "T000005"
 }

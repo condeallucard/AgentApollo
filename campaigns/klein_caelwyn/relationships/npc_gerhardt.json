@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 0,
       "attitude": "neutral",
       "romance": false,
       "wants": "Um herdeiro obediente e vestido direito",
       "wound": "A túnica sem brasão",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000003",
+      "history": [
+        {
+          "turn": "T000003",
+          "change": -1,
+          "why": "o herdeiro o contradisse diante da corte"
+        }
+      ]
     }
   ]
 }
