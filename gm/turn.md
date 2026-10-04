@@ -108,4 +108,7 @@ spell, defend, flee) · `explore.*` (search, travel, investigate) ·
 | `NPC_UNKNOWN_KNOWLEDGE` | NPC usou algo que não sabe | refaça a decisão com `knows` |
 | `MENTION_UNREGISTERED` | a narrativa cita entidade não registrada | crie a entidade (`create`) no mesmo turno |
 | `ROLL_UNVERIFIED` | rolagem "engine" sem log | role pelo engine com `--turn` |
+| `ROLL_REF` | a operação grava número diferente da rolagem que cita | grave o total rolado (`reason: roll:<id>`) |
+| `PRICE_DRIFT` / `PRICE_RANGE` | preço praticado muda sem causa ou sai da tabela | mantenha o registrado ou declare `variation` (SM §24) |
+| `MONSTER_STATS` | PV/CA/ataque/dano do monstro fora do rank | números de `monster_by_rank`/`threat_dc`, ou `monster.stats_reason` |
 | `POST_STATE_INVALID` | o estado resultante quebraria uma invariante | leia o erro seguinte e ajuste |

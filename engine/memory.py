@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from . import calendar as cal_mod
 from .campaign import Campaign
+from .world import initiative_due
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import repo_root
@@ -31,12 +32,8 @@ def recap(c: Campaign) -> dict:
     threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
     quests = [q for q in c.quests().values() if q.get("status") in ("open", "accepted")]
     pending_turns = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
-    due = []
-    for rel in c.listdir("agent_state"):
-        data = c.load(rel)
-        nxt = (data.get("next_initiative") or {}).get("day")
-        if data.get("npc") and nxt is not None and int(nxt) <= c.today():
-            due.append(data["npc"])
+    due_pairs = initiative_due(c, c.today())
+    due = [npc for npc, _ in due_pairs]
     session = meta["session"]
     last_summary = None
     for rel in sorted(c.root.joinpath("memory/sessions").glob("S*.md"), reverse=True) if c.root.joinpath("memory/sessions").exists() else []:
@@ -72,6 +69,7 @@ def recap(c: Campaign) -> dict:
         "threads": threads,
         "quests": quests,
         "npc_initiative_due": due,
+        "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
         "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
         "pending_turns": pending_turns,
@@ -117,7 +115,8 @@ def recap_text(data: dict) -> str:
     if data["quests"]:
         lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
     if data["npc_initiative_due"]:
-        lines.append("🎬 Iniciativa vencida: " + ", ".join(data["npc_initiative_due"]))
+        lines.append("🎬 Iniciativa vencida: " + ", ".join(
+            n + (" (em cena)" if n in data["npc_initiative_in_scene"] else "") for n in data["npc_initiative_due"]))
     if data["turns_since_npc_initiative"] >= data["npc_initiative_every_turns"]:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:

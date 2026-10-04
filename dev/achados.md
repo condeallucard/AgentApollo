@@ -12,6 +12,28 @@
 
 ## Resolvidos
 
+- 2026-10-04 · playtest da demo numa cópia isolada (T3–T8) · Preço
+  praticado nunca era conferido (a mesma faca a 20 e depois a 5 cobres; item
+  de tabela muito abaixo da faixa). Corrigido: `PRICE_RANGE` e
+  `PRICE_DRIFT` em `engine/sm_rules.py` (mudança legítima declara
+  `variation`, SM §24); `price --campaign --region` mostra o preço já
+  praticado e, sem tabela nem registro, aponta a régua de moedas; bens
+  miúdos (adaga, corda, óleo, ração…) entraram em `rules/economy.json` como
+  `rpg_adaptation` (`test_inventory.py`).
+- 2026-10-04 · playtest · Monstro sem lugar para a espécie (exigia raça) e
+  com PV/CA/ataque/dano livres (lobo D com 100 PV). Corrigido: bloco
+  `monster.{guild_rank, species}` dispensa raça; `MONSTER_STATS` (números de
+  `threat_dc`/`monster_by_rank`) e `MONSTER_RANK` (espécie do bestiário
+  mantém o rank), exceção só com `monster.stats_reason` (SM §35, §45;
+  `test_world_state.py`).
+- 2026-10-04 · playtest · Dano gravado diferente da rolagem citada.
+  Corrigido: `reason: roll:<id>` (com `+` e `/N`) obriga o valor exato
+  (`ROLL_REF`); dano sem rolagem em turno de combate avisa
+  (`DAMAGE_UNSOURCED`) (`test_dice_integrity.py`).
+- 2026-10-04 · playtest · Tick mandava NPC presente agir "fora de cena" e
+  daria iniciativa a NPC morto. Corrigido: `world.initiative_due` (cena do
+  próprio turno, aplicada antes do tick) e `recap` com
+  `npc_initiative_in_scene` (`test_world_tick.py`).
 - 2026-10-03 · desenvolvimento · A primeira versão deixou a wiki vencer o
   Sistema Mestre (ordem das Potências, nome do Deus Dragão, Hitogami como
   entidade) e tratou as decisões do autor como "divergências". Corrigido com

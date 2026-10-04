@@ -68,5 +68,61 @@ class InventoryTest(SandboxCase):
         self.assert_refused("BAD_OP", state_changes=[op("rules", "append", PCF, "money.copper", 1)])
 
 
+PRICES = "world/prices.json"
+
+
+def practiced(item, price, turn="T000002", region="loc_roa", **extra):
+    return op("rules", "append", PRICES, "practiced",
+              {"item": item, "region": region, "price_copper": price, "turn": turn, "basis": "teste", **extra})
+
+
+class PracticedPriceTest(SandboxCase):
+    """SM §24: preço segue o mercado da região; o GM registra o praticado e o mantém coerente."""
+
+    def test_table_item_outside_its_range_is_refused(self):
+        self.assert_refused("PRICE_RANGE", state_changes=[practiced("equipamento_inicial_usado", 30)])
+        self.play(state_changes=[practiced("equipamento_inicial_usado", 200)])
+
+    def test_regional_modifier_widens_the_range(self):
+        # continente_demonio: equipamento × 1.3 → teto de 300 vira 390 (rules/economy.json#regional_modifiers)
+        self.play(state_changes=[practiced("equipamento_inicial_usado", 380, region="loc_continente_demonio")])
+
+    def test_registered_price_cannot_drift_without_cause(self):
+        self.play(state_changes=[practiced("faca_de_cozinha", 20)])
+        self.assert_refused("PRICE_DRIFT", state_changes=[practiced("faca_de_cozinha", 5, turn="T000003")])
+        self.play(state_changes=[practiced("faca_de_cozinha", 20, turn="T000003")])  # mesmo preço: coerente
+        self.play(state_changes=[practiced("faca_de_cozinha", 30, turn="T000004",
+                                           variation={"kind": "evento", "note": "ferro racionado pela guerra"})])
+        self.play(state_changes=[practiced("faca_de_cozinha", 15, region="loc_ars")])  # outra região, outro mercado
+
+    def test_variation_needs_a_legitimate_kind(self):
+        self.assert_refused("SCHEMA", state_changes=[practiced("adaga", 35, variation={"kind": "pc_rico", "note": "pode pagar"})])
+        self.assert_refused("SCHEMA", state_changes=[practiced("adaga", None)])
+
+    def test_price_command_reads_table_and_practiced(self):
+        self.play(state_changes=[practiced("faca_de_cozinha", 20)])
+        code, env = self.price("faca_de_cozinha", "--campaign", "teste", "--region", "loc_roa")
+        self.assertEqual((code, env["data"]["price_copper"], env["data"]["table_copper"]), (0, 20, None))
+        code, env = self.price("item_que_nao_existe", "--campaign", "teste")
+        self.assertEqual((code, env["errors"][0]["code"]), (1, "UNKNOWN_ITEM"))  # ancorar e registrar (SM §24)
+        code, env = self.price("corda_15m")
+        self.assertEqual((code, env["data"]["price_copper"]), (0, 12))  # bem miúdo da tabela (rpg_adaptation)
+
+    def test_practiced_region_must_exist(self):
+        self.assert_refused("REF", state_changes=[practiced("adaga", 35, region="loc_atlantida")])
+
+    @staticmethod
+    def price(*argv):
+        import contextlib
+        import io
+        import json
+
+        from engine import cli
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = cli.main(["price", *argv, "--json"])
+        return code, json.loads(buf.getvalue())
+
 if __name__ == "__main__":
     unittest.main()

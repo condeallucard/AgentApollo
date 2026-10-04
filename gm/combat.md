@@ -20,9 +20,12 @@ Turno `combat.start` com:
 - `create` de `world/encounter.json` (`by: world`): participantes, lados,
   ordem;
 - NPCs inimigos registrados (`entities/characters/*.json`, `kind: npc`).
-  Para monstros, `"monster": {"guild_rank": "D", "species": "creature_pax_coyote"}`
-  e números de `combat.json#monster_by_rank` + PV de
-  `checks.json#threat_dc`;
+  Para monstros, `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`
+  (sem raça: `profile.race` pode ser `null`), CA/ataque/dano de
+  `combat.json#monster_by_rank` e PV máximo na faixa de
+  `checks.json#threat_dc` — o engine confere (`MONSTER_STATS`; espécie do
+  bestiário mantém o rank dela, `MONSTER_RANK`). Chefe ou guardião:
+  `monster.stats_reason`;
 - evento `encounter` com `creature_rank` e `location` (o engine confere a
   **faixa de fauna**; acima dela exige `cause`).
 
@@ -41,8 +44,10 @@ Para cada ação:
    `sword_rank_extra_damage`), monstro (`monster_by_rank.damage`).
    Touki Pleno: metade do dano de magia de rank inferior.
 4. **Interromper conjurador:** dano durante encantamento → CON CD 10 + dano.
-5. **Aplicar:** `inc stats.hp.current` (negativo), condições (`append`
-   em `conditions`), log em `world/encounter.json`.
+5. **Aplicar:** `inc stats.hp.current` (negativo) com `reason: roll:<id>`
+   da rolagem de dano (o engine confere o valor; `roll:r2+r3` soma,
+   `roll:r2/2` divide), condições (`append` em `conditions`), log em
+   `world/encounter.json`.
 
 Um turno do engine pode cobrir uma rodada inteira (várias rolagens e
 operações) — o que importa é persistir antes de narrar.

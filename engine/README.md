@@ -27,10 +27,10 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
 | `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
 | `magic.py` | `cast`: custo de mana × sobrecarga, Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); o apply confere (`CAST_MISMATCH`) |
-| `sm_rules.py` | estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, piso de população, patrono silencioso |
+| `sm_rules.py` | estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (saldo da estação, PIB, sentimento, alertas — SM §30) e `fame` (SM §28) |
-| `validate.py` | validação da campanha inteira (invariantes do mundo) |
-| `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente |
+| `validate.py` | validação da campanha inteira (invariantes do mundo; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
+| `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
 | `checks.py` | `check` (números da ficha + CD da tabela + procedência), `roll`, `oracle` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
 | `memory.py` | recap, sessões, `RETOMAR.md` |
@@ -49,7 +49,8 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
   revalidada sobre o estado resultante e só então tudo é gravado.
 - **Dado verificável:** rolagem `source: "engine"` precisa existir em
   `dice/log.jsonl` com os mesmos valores; `pool#NNNN` é conferida contra o
-  pool; `tools/roll`/`manual` gera aviso (não verificável).
+  pool; `tools/roll`/`manual` gera aviso (não verificável). Operação com
+  `reason: roll:<id>` grava exatamente o total rolado (`ROLL_REF`).
 - **Narrador não escreve; NPC só sabe o que sabe:** ver `apply.py`.
 
 ## Chaves de regra que o engine lê (contrato com o módulo de universo)
@@ -76,7 +77,11 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/origins.json`: `mundo_pleno_dials`, `patron.dials`, `patron.silence_warning_turns`.
 - `rules/domain.json`: `population_floor`, `gdp.per_capita_gold_per_year`, `gdp.tax_share`,
   `season_cycle`.
-- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres).
+- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres);
+  `items.<id>.range` e `price_rules.variation_kinds.kinds` (preço praticado);
+  `coins.<id>.{copper, feel}` (âncora de item sem tabela).
+- `rules/checks.json`: `threat_dc.<rank>.hp`; `rules/combat.json`:
+  `monster_by_rank.<rank>.{ac, attack, damage}` (números de monstro).
 - `rules/calendar.json`: `id`, `seasons`, `season_labels`, `days_per_season`,
   `days_per_year`, `minutes_per_day`.
 - `rules/swordsmanship.json`: `touki.levels.<nível>.effective_bonus`.

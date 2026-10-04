@@ -144,6 +144,106 @@
     "passagem_navio_superd_multiplier": {
       "multiplier": 20,
       "note": "dezenas de vezes o normal (SM §43)"
+    },
+    "adaga": {
+      "category": "equipamento",
+      "range": [
+        20,
+        60
+      ],
+      "base": 35,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "corda_15m": {
+      "category": "equipamento",
+      "range": [
+        8,
+        20
+      ],
+      "base": 12,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "oleo_lamparina_frasco": {
+      "category": "equipamento",
+      "range": [
+        2,
+        5
+      ],
+      "base": 3,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "tocha": {
+      "category": "equipamento",
+      "range": [
+        1,
+        2
+      ],
+      "base": 1,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "racao_viagem_dia": {
+      "category": "comida",
+      "range": [
+        3,
+        8
+      ],
+      "base": 5,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cantil": {
+      "category": "equipamento",
+      "range": [
+        5,
+        12
+      ],
+      "base": 8,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "mochila": {
+      "category": "equipamento",
+      "range": [
+        15,
+        40
+      ],
+      "base": 25,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cobertor": {
+      "category": "equipamento",
+      "range": [
+        10,
+        25
+      ],
+      "base": 15,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "passagem_carroca_dia": {
+      "category": "transporte",
+      "range": [
+        5,
+        15
+      ],
+      "base": 10,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cavalo_comum": {
+      "category": "transporte",
+      "range": [
+        800,
+        2500
+      ],
+      "base": 1500,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
     }
   },
   "price_rules": {
@@ -170,6 +270,16 @@
         0.4
       ],
       "produto_inedito_desejavel": "cresce por boca a boca até o limite de produção"
+    },
+    "variation_kinds": {
+      "source": "SM §24: variação legítima por REGIÃO, por EVENTO e por RARIDADE real; 'negociacao' é rpg_adaptation (teste social rolado no turno)",
+      "kinds": [
+        "regiao",
+        "evento",
+        "raridade",
+        "negociacao"
+      ],
+      "rule": "Preço praticado fora da faixa da tabela, ou diferente do último praticado para o mesmo item e região, exige 'variation': {kind, note} em world/prices.json — senão o engine recusa (PRICE_RANGE, PRICE_DRIFT)"
     }
   },
   "regional_modifiers": {

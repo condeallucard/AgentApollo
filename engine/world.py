@@ -40,6 +40,24 @@ def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
     return reach
 
 
+def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
+    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age."""
+    present = set(c.load("scene.json", {}).get("present", []))
+    due = []
+    for rel in c.listdir("agent_state"):
+        if rel.endswith("/world.json"):
+            continue
+        data = c.load(rel)
+        npc = data.get("npc")
+        nxt = (data.get("next_initiative") or {}).get("day")
+        if not npc or nxt is None or int(nxt) > day:
+            continue
+        if (c.character(npc) or {}).get("status") == "dead":
+            continue
+        due.append((npc, npc in present))
+    return due
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -130,13 +148,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
-    for rel in c.listdir("agent_state"):
-        data = c.load(rel)
-        if rel.endswith("/world.json"):
-            continue
-        nxt = (data.get("next_initiative") or {}).get("day")
-        if nxt is not None and int(nxt) <= end_abs:
-            pending.append(f"Iniciativa vencida: {data.get('npc')} age fora de cena (skill rpg-npc-act)")
+    for npc, in_scene in initiative_due(c, end_abs):
+        where = "age em cena (está presente)" if in_scene else "age fora de cena"
+        pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")
     for qid, q in c.quests().items():
         if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
             pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")

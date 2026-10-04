@@ -19,8 +19,17 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
    recusa custo divergente — `CAST_MISMATCH`).
 5. Converte o resultado em operações (`by: rules`): PV, mana, dinheiro,
    itens, condições, ferimentos, progresso de quest, relações mecânicas.
-6. Preço: tabela + região + condições (`python3 -m engine price`), e
-   registra o preço praticado em `world/prices.json`.
+6. Preço: tabela + região + condições, e o já praticado
+   (`python3 -m engine price <item> --campaign <c> --region <loc>`); registra
+   o preço praticado em `world/prices.json`. Item sem tabela nem registro:
+   ancora pela régua de moedas (SM §24) e registra no primeiro uso. Preço
+   registrado se mantém: mudar exige `variation` (região, evento, raridade
+   ou negociação rolada) — o engine recusa `PRICE_RANGE` e `PRICE_DRIFT`.
+7. Dano e outros números rolados: a operação cita a rolagem
+   (`reason: roll:<id>`) e grava exatamente o valor dela (`ROLL_REF`).
+8. Monstro: bloco `monster` (espécie e rank de guilda) com PV, CA, ataque e
+   dano da tabela do rank (`MONSTER_STATS`); exceção só com
+   `monster.stats_reason`.
 
 ## Produz
 `rolls` e `casts` (via engine), `resolution`, `state_changes` com `by: rules`.

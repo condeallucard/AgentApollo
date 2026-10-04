@@ -17,6 +17,7 @@ from . import checks
 from . import dice as dice_mod
 from . import memory
 from . import rules as R
+from . import sm_rules
 from . import turns
 from .apply import ValidationFailed, apply_turn
 from .campaign import Campaign
@@ -222,9 +223,32 @@ def cmd_dicepool(args) -> int:
 
 
 def cmd_price(args) -> int:
-    u = get_universe(args.universe)
-    value = R.price(u, args.item, args.region_kind or [])
-    return _out(args, True, {"item": args.item, "price_copper": value}, f"💰 {args.item}: {value} cobres (rules/economy.json)")
+    """Tabela (item, região, condições) e, com --campaign, o preço já praticado (SM §24: registrado se mantém)."""
+    c = Campaign.open(args.campaign) if args.campaign else None
+    u = c.universe if c else get_universe(args.universe)
+    try:
+        table = R.price(u, args.item, args.region_kind or [])
+    except EngineError as exc:
+        if exc.code != "UNKNOWN_ITEM":
+            raise
+        table = None
+    practiced = sm_rules.practiced_prices(c, args.item, args.region) if c else []
+    if table is None and not practiced:
+        coins = u.rules("economy").get("coins", {})
+        anchor = " · ".join(f"{v['copper']:g} cobres ≈ {v['feel']}" for v in coins.values() if v.get("copper", 0) >= 1)
+        raise EngineError("UNKNOWN_ITEM", f"{args.item} sem preço de tabela nem praticado{' nesta campanha' if c else ''}: "
+                                          f"ancore pela régua ({anchor}) e registre em world/prices.json (SM §24)")
+    lines = []
+    if table is not None:
+        lines.append(f"💰 {args.item}: {table} cobres (rules/economy.json)")
+    for p in practiced:
+        lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} cobres ({p.get('turn')}; {p.get('basis')})"
+                     + (f" · variação {p['variation'].get('kind')}" if isinstance(p.get("variation"), dict) else ""))
+    current = practiced[-1]["price_copper"] if practiced and (args.region or table is None) else table
+    if practiced and args.region:
+        lines.append(f"➡️ preço vigente em {args.region}: {current} cobres (o registrado se mantém; mudar exige 'variation')")
+    data = {"item": args.item, "price_copper": current, "table_copper": table, "practiced": practiced}
+    return _out(args, True, data, "\n".join(lines))
 
 
 # ---------------------------------------------------------------- parser
@@ -356,6 +380,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("price", cmd_price, "preço de tabela (nunca depende do PC)")
     sp.add_argument("item")
     sp.add_argument("--region-kind", action="append", dest="region_kind")
+    sp.add_argument("--campaign", help="mostra também os preços praticados (world/prices.json)")
+    sp.add_argument("--region", help="local do preço praticado (ex.: loc_roa)")
     sp.add_argument("--universe", default="mushoku_tensei")
     return p
 

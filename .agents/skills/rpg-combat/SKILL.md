@@ -11,7 +11,7 @@ Protocolo completo: `gm/combat.md`.
    sucesso automático, narrativo, sem combate estruturado.
 2. **Abrir** (turno `combat.start`): `create world/encounter.json`
    (`by: world`), inimigos em `entities/characters/` (monstros com
-   `monster.guild_rank`), evento `encounter` com `creature_rank` e
+   `monster.{guild_rank, species}` e números da tabela do rank), evento `encounter` com `creature_rank` e
    `location` (faixa de fauna conferida pelo engine).
 3. **Iniciativa**: `check --attr AGI --dc 0 --purpose iniciativa` para cada
    lado; ordem decrescente em `encounter.json#order`.
@@ -19,7 +19,7 @@ Protocolo completo: `gm/combat.md`.
    - ataque: `check --attr FOR|AGI --rank-of espada --dc ac:<alvo> --vs <alvo> --turn T…`
    - feitiço: `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --turn T…` + `inc stats.mana.current`
    - dano: `roll <dado> --campaign <c> --turn T…` (tabelas em `rules/ranks.json` e `rules/combat.json`)
-   - `inc stats.hp.current`, condições, log no encontro
+   - `inc stats.hp.current` com `reason: roll:<id>` (valor exato do dado), condições, log no encontro
 5. **Morte/ferimento**: PV 0 → `morrendo` e testes de morte (VIT CD 10);
    inimigo derrotado morre salvo escolha do PC; ferimento grave em `injuries`.
 6. **Fechar** (turno `combat.end`): encontro inativo, loot como economia,

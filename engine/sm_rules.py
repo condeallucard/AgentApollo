@@ -26,6 +26,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _table_rules(c, rep)
     _sovereignty(c, rep)
     _quest_rewards(c, rep)
+    _prices(c, rep)
     _population(c, rep)
     _cast_rotation(c, rep, chars)
 
@@ -150,6 +151,53 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
         if not lo <= paid <= hi and not q.get("reward_reason"):
             rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
                                       f"(SM §24; justificar em 'reward_reason')", f"quests/{qid}.json")
+
+
+# ---------------------------------------------------------------- preços praticados (SM §24)
+def price_bounds(u, item: str) -> tuple[float, float] | None:
+    """Faixa da tabela alargada pelos modificadores regionais da categoria (variação legítima por região)."""
+    econ = u.rules("economy")
+    entry = econ["items"].get(item) or {}
+    if not isinstance(entry.get("range"), list):
+        return None
+    lo, hi = entry["range"]
+    cat = entry.get("category", item)
+    mults = [1.0] + [float(t[cat]) for t in econ.get("regional_modifiers", {}).values() if isinstance(t, dict) and cat in t]
+    return float(lo) * min(mults), float(hi) * max(mults)
+
+
+def _prices(c: Campaign, rep: Report) -> None:
+    """O GM registra preços praticados e os mantém coerentes; mudança só por causa legítima (SM §24)."""
+    u = c.universe
+    kinds = u.rules("economy").get("price_rules", {}).get("variation_kinds", {}).get("kinds", [])
+    where = "world/prices.json"
+    last: dict[tuple[str, str], int] = {}
+    for i, p in enumerate(c.load(where, {"practiced": []}).get("practiced", [])):
+        tag = f"practiced[{i}]"
+        if not isinstance(p, dict) or any(not p.get(k) for k in ("item", "region", "basis")) or not isinstance(p.get("price_copper"), int) \
+                or p["price_copper"] < 0:
+            rep.error("SCHEMA", f"{tag}: preço praticado exige item, region, price_copper (inteiro ≥ 0) e basis", where)
+            continue
+        if c.location(p["region"]) is None:
+            rep.error("REF", f"{tag}: local inexistente: {p['region']}", where)
+        var = p.get("variation")
+        justified = isinstance(var, dict) and var.get("kind") in kinds and bool(var.get("note"))
+        if var is not None and not justified:
+            rep.error("SCHEMA", f"{tag}: variation exige kind ∈ {kinds} e note", where)
+        bounds = price_bounds(u, p["item"])
+        if bounds and not bounds[0] <= p["price_copper"] <= bounds[1] and not justified:
+            rep.error("PRICE_RANGE", f"{tag}: {p['item']} a {p['price_copper']} cobres fora da faixa {bounds[0]:g}–{bounds[1]:g} "
+                                     f"(rules/economy.json; SM §24 — justificar em 'variation')", where)
+        key = (p["item"], p["region"])
+        if key in last and last[key] != p["price_copper"] and not justified:
+            rep.error("PRICE_DRIFT", f"{tag}: {p['item']} em {p['region']} mudou de {last[key]} para {p['price_copper']} cobres "
+                                     f"sem causa (SM §24: preço registrado se mantém; região, evento ou raridade vão em 'variation')", where)
+        last[key] = p["price_copper"]
+
+
+def practiced_prices(c: Campaign, item: str, region: str | None = None) -> list[dict]:
+    return [p for p in c.load("world/prices.json", {"practiced": []}).get("practiced", [])
+            if isinstance(p, dict) and p.get("item") == item and (region is None or p.get("region") == region)]
 
 
 # ---------------------------------------------------------------- piso de população (SM §24-A)

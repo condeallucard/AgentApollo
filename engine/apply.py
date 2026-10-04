@@ -83,6 +83,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         rep.error("REF", f"ator inexistente: {intent['actor']}")
 
     _check_rolls(c, turn, rep)
+    _check_roll_refs(turn, rep)
     check_casts(c, turn, rep)
     _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
@@ -107,6 +108,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     f_ids = _apply_facts(c, turn, rep, end_abs)
     r_ids = _apply_rumors(c, turn, rep, end_abs)
 
+    _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
         tick = compute_tick(c, start_abs, end_abs, clock_after)
@@ -118,7 +120,6 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
-    _apply_scene(c, turn, relevant)
     _update_world_counters(c, turn, relevant)
     _check_mentions_and_content(c, turn, rep)
 
@@ -206,6 +207,32 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.warn("ROLL_UNVERIFIABLE", f"{where}: rolagem '{src}' não é verificável pelo engine")
         else:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
+
+
+def _check_roll_refs(turn: dict, rep: Report) -> None:
+    """Operação que cita rolagem (reason 'roll:r2', 'roll:r2+r3', 'roll:r2/2') grava exatamente o valor rolado (AGENTS §8)."""
+    totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
+    itype = (turn.get("intent") or {}).get("type") or ""
+    for i, op in enumerate(turn.get("state_changes", []) or []):
+        where = f"state_changes[{i}]"
+        reason = str(op.get("reason") or "")
+        if not reason.startswith("roll:"):
+            if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")
+                    and isinstance(op.get("value"), (int, float)) and op["value"] < 0 and not reason):
+                rep.warn("DAMAGE_UNSOURCED", f"{where}: dano sem rolagem citada (reason 'roll:<id>' liga o PV ao dado)")
+            continue
+        spec = reason[len("roll:"):]
+        spec, _, div = spec.partition("/")
+        ids = [x for x in spec.split("+") if x]
+        missing = [x for x in ids if totals.get(x) is None]
+        if not ids or missing or (div and not div.isdigit()) or div == "0":
+            rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
+                                  f"use roll:<id>[+<id>][/N])")
+            continue
+        expected = sum(int(totals[x]) for x in ids) // (int(div) if div else 1)
+        value = op.get("value")
+        if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
+            rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação)")
 
 
 # ---------------------------------------------------------------- diais

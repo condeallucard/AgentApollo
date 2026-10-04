@@ -142,6 +142,49 @@ class PoliticsAndFaunaTest(SandboxCase):
         self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
 
 
+class MonsterTest(SandboxCase):
+    """SM §35 (Justiça Absoluta) e §45: monstro tem espécie, não raça; PV, CA, ataque e dano saem do rank de guilda."""
+
+    def wolf(self, **monster):
+        w = character("npc_lobo", name="Lobo cinzento", hp=30, mana=(0, 0), location="loc_mata")
+        w["profile"]["race"] = None
+        w["stats"]["ac"] = 13
+        w["monster"] = {"guild_rank": "D", "species": "lobo_cinzento", "attack": 4, "damage": "1d8+2", **monster}
+        return w
+
+    def spawn(self, w, cid="npc_lobo"):
+        w = dict(w, id=cid)
+        return {"intent": {"type": "combat.start"}, "state_changes": [create("world", f"entities/characters/{cid}.json", w)]}
+
+    def test_monster_needs_species_not_race(self):
+        res = self.play(**self.spawn(self.wolf()))
+        self.assertNotIn("UNKNOWN_RACE", [w["code"] for w in res["warnings"]])
+        self.assert_refused("SCHEMA", **self.spawn(self.wolf(species=None), "npc_lobo_2"))
+
+    def test_hp_outside_the_rank_band_is_refused(self):
+        big = self.wolf()
+        big["stats"]["hp"] = {"current": 100, "max": 100}
+        self.assert_refused("MONSTER_STATS", **self.spawn(big))  # D: 20–45
+        big["monster"]["stats_reason"] = "alfa da matilha, guardião do celeiro (chefe)"
+        self.play(**self.spawn(big))
+
+    def test_ac_attack_and_damage_come_from_the_table(self):
+        self.assert_refused("MONSTER_STATS", **self.spawn(self.wolf(attack=9)))
+        self.assert_refused("MONSTER_STATS", **self.spawn(self.wolf(damage="3d10")))
+        soft = self.wolf()
+        soft["stats"]["ac"] = 8
+        self.assert_refused("MONSTER_STATS", **self.spawn(soft))
+
+    def test_canonical_species_keeps_its_rank(self):
+        coyote = self.wolf(species="creature_pax_coyote")  # bestiário: D
+        self.play(**self.spawn(coyote))
+        tougher = self.wolf(species="creature_pax_coyote", guild_rank="C", attack=7, damage="2d8+3")
+        tougher["stats"]["ac"] = 15
+        tougher["stats"]["hp"] = {"current": 60, "max": 60}
+        self.assert_refused("MONSTER_RANK", **self.spawn(tougher, "npc_coiote_2"))
+        self.assert_refused("CANON_REF", **self.spawn(self.wolf(species="creature_inexistente"), "npc_lobo_3"))
+
+
 class ValidatorOnDiskTest(SandboxCase):
     """O validador também pega corrupção feita à mão (agente sem Python)."""
 

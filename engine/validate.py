@@ -111,9 +111,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         if ch.get("status") not in CHAR_STATUS:
             rep.error("SCHEMA", f"status inválido: {ch.get('status')}", where)
         prof = ch.get("profile", {})
-        for key in ("name", "race", "appearance"):
+        monster = ch.get("monster")
+        for key in ("name", "appearance") if monster else ("name", "race", "appearance"):
             if not prof.get(key):
                 rep.error("SCHEMA", f"profile.{key} obrigatório (descrição física: SM §6)", where)
+        if monster is not None:
+            _validate_monster(c, ch, rep, where)
         if prof.get("race") and u.race(prof["race"]) is None:
             rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
         if prof.get("origin") == "reincarnated":
@@ -165,6 +168,37 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     if len(reincarnated) > limit:
         rep.error("TOO_MANY_REINCARNATED", f"{len(reincarnated)} reencarnados (máx. {limit}, SM §5): {reincarnated}", "entities/characters")
     return chars
+
+
+def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:
+    """Monstro: espécie no lugar de raça; números fixos pelo rank de guilda (SM §35 Justiça Absoluta, §45)."""
+    u = c.universe
+    m = ch["monster"]
+    if not isinstance(m, dict) or not m.get("species") or m.get("guild_rank") not in u.guild_ranks:
+        rep.error("SCHEMA", f"monster exige species e guild_rank ∈ {u.guild_ranks} (SM §45)", where)
+        return
+    rank = m["guild_rank"]
+    if str(m["species"]).startswith("creature_"):
+        entry = u.canon_get(m["species"])
+        if entry is None:
+            rep.error("CANON_REF", f"espécie inexistente no bestiário: {m['species']}", where)
+        elif entry.get("guild_rank") and entry["guild_rank"] != rank and not m.get("stats_reason"):
+            rep.error("MONSTER_RANK", f"{m['species']} é rank {entry['guild_rank']} no bestiário, não {rank} "
+                                      f"(SM §45; variação exige 'monster.stats_reason')", where)
+    if m.get("stats_reason"):
+        return
+    hp_range = (u.rules("checks")["threat_dc"].get(rank) or {}).get("hp")
+    hp_max = ((ch.get("stats") or {}).get("hp") or {}).get("max")
+    if isinstance(hp_range, list) and isinstance(hp_max, (int, float)) and not hp_range[0] <= hp_max <= hp_range[1]:
+        rep.error("MONSTER_STATS", f"PV máximo {hp_max} fora da faixa {hp_range[0]}–{hp_range[1]} de uma ameaça {rank} "
+                                   f"(SM §35; chefe, guardião ou espécime fora do comum vão em 'monster.stats_reason')", where)
+    table = u.rules("combat")["monster_by_rank"].get(rank) or {}
+    checks = (("CA", (ch.get("stats") or {}).get("ac"), table.get("ac")), ("ataque", m.get("attack"), table.get("attack")),
+              ("dano", m.get("damage"), table.get("damage")))
+    for label, have, want in checks:
+        if have is not None and want is not None and have != want:
+            rep.error("MONSTER_STATS", f"{label} {have} ≠ {want} de uma ameaça {rank} (rules/combat.json#monster_by_rank; "
+                                       f"exceção em 'monster.stats_reason')", where)
 
 
 def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:

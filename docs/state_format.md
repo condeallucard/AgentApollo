@@ -112,8 +112,12 @@ serve igual (mesmos números, mesmas opções).
 // world/rumors.json
 {"rumors": [{"id": "R0001", "about_event": "E000003", "statement": "um mago matou VINTE bandidos", "accurate": false, "origin": "loc_roa", "started_day": 162011, "reach": [{"to": "loc_roa", "day": 162012}, {"to": "loc_fittoa", "day": 162041}], "delivered": ["loc_roa"]}]}
 
-// world/prices.json
-{"practiced": [{"item": "espada_boa", "region": "loc_roa", "price_copper": 1200, "turn": "T000002", "basis": "rules/economy.json#items.espada_boa"}]}
+// world/prices.json  (SM §24) — item da tabela fica na faixa (alargada pelos modificadores regionais: PRICE_RANGE);
+// o mesmo item na mesma região mantém o preço registrado (PRICE_DRIFT). Mudança legítima declara
+// "variation": {"kind": "regiao|evento|raridade|negociacao", "note": "…"} (rules/economy.json#price_rules.variation_kinds)
+{"practiced": [{"item": "espada_boa", "region": "loc_roa", "price_copper": 1200, "turn": "T000002", "basis": "rules/economy.json#items.espada_boa"},
+               {"item": "espada_boa", "region": "loc_roa", "price_copper": 1600, "turn": "T000040", "basis": "último praticado",
+                "variation": {"kind": "evento", "note": "ferro racionado pela campanha dos Boreas"}}]}
 
 // world/locations/<id>.json — local criado ou alterado pela campanha
 {"id": "loc_roa_guilda", "canon_ref": null, "name": "Filial da Guilda de Roa", "kind": "edificio", "parent": "loc_roa", "fauna_band": null, "state": "movimentada", "changes": [{"turn": "T000002", "description": "janela quebrada"}]}
@@ -198,6 +202,16 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).
 - `faction_ids` liga o personagem ao conhecimento interno de facções.
+- **Monstro** (SM §35, §45): bloco `monster` no lugar de `profile.race`
+  (que pode ser `null`):
+  `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`.
+  `species` é um id do bestiário (`creature_*`, cujo `guild_rank` precisa
+  bater — `MONSTER_RANK`) ou o nome de uma espécie não canônica.
+  `stats.hp.max` fica na faixa de `checks.json#threat_dc.<rank>.hp`;
+  `stats.ac`, `attack` e `damage` são os de `combat.json#monster_by_rank`
+  (`MONSTER_STATS`). Chefe, guardião ou espécime fora do comum declara
+  `monster.stats_reason`, e os números ficam a critério do GM com a
+  justificativa registrada.
 
 ## `entities/factions/<id>.json`
 
@@ -309,12 +323,14 @@ Encontro com monstro acima da faixa da região exige `cause`.
   "relevant": true,
   "consulted": ["universes/mushoku_tensei/rules/combat.json"],
   "rolls": [{"id": "r1", "actor": "pc_rudi", "purpose": "ataque mágico", "formula": "1d20+4", "dice": [15], "kept": 15,
-             "source": "engine", "total": 19, "dc": 12, "dc_basis": "CA do bandido", "margin": 7, "degree": "success"}],
+             "source": "engine", "total": 19, "dc": 12, "dc_basis": "CA do bandido", "margin": 7, "degree": "success"},
+            {"id": "r2", "actor": "pc_rudi", "purpose": "dano", "formula": "1d8", "dice": [6], "kept": 6, "modifier": 0,
+             "source": "engine", "total": 6}],
   "oracle": [],
   "resolution": "Acerta; 1d8 = 6 de dano",
   "npc_decisions": [{"npc": "npc_bandido_2", "decision": "Foge para a mata", "uses_knowledge": [], "perceived": ["E000005"]}],
   "state_changes": [
-    {"by": "rules", "op": "inc", "file": "entities/characters/npc_bandido_1.json", "path": "stats.hp.current", "value": -6},
+    {"by": "rules", "op": "inc", "file": "entities/characters/npc_bandido_1.json", "path": "stats.hp.current", "value": -6, "reason": "roll:r2"},
     {"by": "rules", "op": "inc", "file": "entities/characters/pc_rudi.json", "path": "stats.mana.current", "value": -5}
   ],
   "knowledge_changes": [{"holder": "npc_lilia", "item": {"belief": "Rudi conjura sem hesitar", "about": ["pc_rudi"], "source": "witnessed", "confidence": "high"}}],
@@ -358,7 +374,11 @@ tick, se o dia mudou).
 
 Caminho: `stats.hp.current`, `inventory.carried[id=item_cajado].qty`,
 `edges[to=pc_rudi].bond`, `items[0]`. Campos opcionais: `reason`
-(ex.: `trait:manancial_sem_fundo`). `by`: `gm | rules | world | npc:<id>`
+(ex.: `trait:manancial_sem_fundo`). `reason: roll:<id>` liga um `inc` a uma
+rolagem do turno e o valor gravado tem de ser exatamente o rolado
+(`roll:r2+r3` soma; `roll:r2/2` divide com arredondamento para baixo —
+Touki Pleno, barreira); divergência é `ROLL_REF`. Dano em turno
+`combat.*` sem `reason` gera o aviso `DAMAGE_UNSOURCED`. `by`: `gm | rules | world | npc:<id>`
 (nunca `narrator`), com permissão em `agents/permissions.json`.
 
 ---

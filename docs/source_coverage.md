@@ -28,7 +28,7 @@
 | §14–§18 Magia, ranks, cura, feitiços, conjuração, canto, mana, sobrecarga | `rules/magic.json`, `rules/ranks.json`; `engine cast` (`CAST_MISMATCH`, `MANA_LOCKED`) | ✅ |
 | §19–§20 Escolas, Touki, técnicas | `rules/swordsmanship.json` | ✅ |
 | §21–§23 Guilda, quests, labirintos | `rules/guild.json`; engine (`QUEST_RANK`) | ✅ |
-| §24, §24-A Moedas, custo de vida, anti-inflação/anti-miséria, régua de escala | `rules/economy.json`, `rules/domain.json#population_floor`; engine (`price`, `QUEST_REWARD`, `POPULATION_FLOOR`) | ✅ |
+| §24, §24-A Moedas, custo de vida, anti-inflação/anti-miséria, régua de escala | `rules/economy.json`, `rules/domain.json#population_floor`; engine (`price`, `QUEST_REWARD`, `PRICE_RANGE`, `PRICE_DRIFT`, `POPULATION_FLOOR`) | ✅ |
 | §25–§27 Aquisições, negócios, formas de ganhar | `rules/economy.json#acquisitions_gold`, `#business`, `#income_sources` | ✅ |
 | §28 Fama | `rules/social.json#fame`, `world/fame.json`; engine (rumores, `FAME_RANGE`) | ✅ |
 | §29 Nobreza, soberania, escopo | `gm/governance.md`, `rules/social.json#nobility`; engine (`FACTION_SOVEREIGNTY`, `SCOPE_REQUIRED`) | ✅ |
@@ -36,7 +36,7 @@
 | §31 Religião, escravidão, duas faces | `policies/content.md`, `canon/culture/costumes.json`, `canon/organizations` | ✅ |
 | §32 Romance, casamento, poligamia, família | `rules/social.json#bond_levels`, `#marriage_and_family`; engine (bond 0–5) | ✅ |
 | §33 Tom adulto | `policies/content.md` (com a decisão do autor de 2026-10-03 sobre cenas íntimas entre adultos); engine (`CONTENT_POLICY`) | ✅ |
-| §34–§35 Combate, CD, Justiça Absoluta, escala de impacto | `rules/combat.json`, `rules/checks.json`, `rules/ranks.json`, `gm/combat.md`; `engine check` | ✅ |
+| §34–§35 Combate, CD, Justiça Absoluta, escala de impacto | `rules/combat.json`, `rules/checks.json`, `rules/ranks.json`, `gm/combat.md`; `engine check`; engine (`MONSTER_STATS`, `ROLL_REF`) | ✅ |
 | §36 Progressão | `rules/progression.json`; engine (`TUTOR_REQUIRED`) | ✅ |
 | §37 Viagem, ritmo de arco | `rules/travel.json`, `policies/gm_conduct.md` §7 | ✅ |
 | §38, §38-A Guia do Mestre, mundo vivo/aberto, registros, anime, arco-mestre | `policies/gm_conduct.md`, `policies/narration.md`, `gm/governance.md`; engine (iniciativa, `FEW_THREADS`, rotação de elenco) | ✅ |
@@ -46,7 +46,7 @@
 | §42, §42-A Load e save | `gm/save_and_resume.md` (os blocos do save mapeados para arquivos), `memory/narration_dna.md` | ✅ |
 | §43 Povos | `canon/races/povos.json` | ✅ |
 | §44 Geografia viva | `canon/world/*` | ✅ |
-| §45 Bestiário e faixas de fauna | `canon/creatures/bestiario.json`, `rules/fauna.json`; engine (`FAUNA_BAND`) | ✅ |
+| §45 Bestiário e faixas de fauna | `canon/creatures/bestiario.json`, `rules/fauna.json`; engine (`FAUNA_BAND`, `MONSTER_RANK`) | ✅ |
 | XI-1 Contrato do Mundo Pleno | `policies/gm_conduct.md` §8, `rules/origins.json#mundo_pleno_dials` | ✅ |
 | XI-2 Criação Express | `gm/character_creation.md`, skill `rpg-start-campaign` | ✅ |
 | XI-3 Deus Exterior | `gm/patron.md`, `rules/origins.json#patron`, `canon/world/cosmologia.json#cosm_deus_exterior`; engine (`PATRON_INCOMPLETE`, `PATRON_SILENT`), skill `rpg-patron` | ✅ |

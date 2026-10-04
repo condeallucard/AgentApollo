@@ -92,6 +92,53 @@ class RollAuditTest(SandboxCase):
         self.assertEqual(ids, ["D000001", "D000002", "D000003"])
 
 
+class RollRefTest(SandboxCase):
+    """AGENTS §8: operação que cita a rolagem (reason 'roll:<id>') grava exatamente o que o dado deu."""
+
+    def damage_turn(self, *values, expr="2d8"):
+        tid = self.propose(intent={"type": "combat.attack"})
+        c = self.reopen()
+        for v in values:
+            checks.run_roll(c, expr, turn=tid, purpose="dano", rng=scripted(v))
+        return tid
+
+    def hit(self, tid, value, reason):
+        rel = f"turns/{tid}.json"
+        c = self.reopen()
+        turn = c.load_copy(rel)
+        turn["state_changes"] = [{"by": "rules", "op": "inc", "file": "entities/characters/npc_bruno.json",
+                                  "path": "stats.hp.current", "value": value, **({"reason": reason} if reason else {})}]
+        c.write_now(rel, turn)
+        return tid
+
+    def refused(self, tid):
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        return ctx.exception.report.codes()
+
+    def test_damage_must_match_the_cited_roll(self):
+        tid = self.hit(self.damage_turn(3), -12, "roll:r1")  # 2d8 = 3+3 = 6
+        self.assertIn("ROLL_REF", self.refused(tid))
+        self.hit(tid, -6, "roll:r1")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char("npc_bruno")["stats"]["hp"]["current"], 8)
+
+    def test_sum_and_halving(self):
+        tid = self.hit(self.damage_turn(2, 4), -5, "roll:r1+r2/2")  # (4 + 8) / 2 = 6
+        self.assertIn("ROLL_REF", self.refused(tid))
+        self.hit(tid, -6, "roll:r1+r2/2")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_citing_a_missing_roll_is_refused(self):
+        tid = self.hit(self.damage_turn(3), -6, "roll:r9")
+        self.assertIn("ROLL_REF", self.refused(tid))
+
+    def test_unsourced_damage_in_combat_only_warns(self):
+        tid = self.hit(self.damage_turn(3), -6, None)
+        res = apply_turn(self.reopen(), tid)
+        self.assertIn("DAMAGE_UNSOURCED", [w["code"] for w in res["warnings"]])
+
+
 class PortableRollerTest(unittest.TestCase):
     """tools/roll: rolador POSIX para jogar sem Python."""
 

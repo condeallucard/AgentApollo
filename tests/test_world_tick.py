@@ -103,6 +103,23 @@ class TickTest(SandboxCase):
         self.assertIn("npc_bruno", data["npc_initiative_due"])
         self.assertEqual(data["date"], "K450 Primavera 6, 08:00")
 
+    def test_initiative_says_whether_the_npc_is_in_scene(self):
+        """agents/world.md: NPC presente reage em cena; o tick não o manda agir 'fora de cena'."""
+        res = self.advance(5)  # setup: npc_bruno está na cena, iniciativa no dia +4
+        self.assertIn("Iniciativa vencida: npc_bruno age em cena (está presente) (skill rpg-npc-act)", res["world_tick"]["pending"])
+        self.play(scene={"present": [PC]})
+        res = self.advance(1)
+        self.assertIn("Iniciativa vencida: npc_bruno age fora de cena (skill rpg-npc-act)", res["world_tick"]["pending"])
+
+    def test_dead_npc_has_no_initiative(self):
+        """SM §1: morte é permanente — morto não age fora de cena."""
+        self.play(state_changes=[{"by": "rules", "op": "set", "file": "entities/characters/npc_bruno.json", "path": "status", "value": "dead"}])
+        res = self.advance(5)
+        self.assertFalse([p for p in res["world_tick"]["pending"] if "npc_bruno" in p])
+        from engine import memory
+
+        self.assertNotIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
+
     def test_tick_is_deterministic(self):
         """Mesmo estado + mesmo intervalo = mesmo resultado (sem aleatoriedade escondida no tick)."""
         from engine.world import compute_tick
