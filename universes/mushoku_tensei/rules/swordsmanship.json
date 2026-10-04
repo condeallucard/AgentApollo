@@ -1,0 +1,52 @@
+{
+  "source": "SM §19, §20",
+  "schools": {
+    "deus_espada": {
+      "name": "Estilo Deus-Espada",
+      "focus": "ofensa pura — velocidade, o primeiro golpe decisivo",
+      "mechanics": {"initiative": 2, "damage": 2, "ac": -1},
+      "mechanics_source": "rpg_adaptation (SM §19: '+iniciativa, +dano; penalidade defensiva')"
+    },
+    "deus_agua": {
+      "name": "Estilo Deus-Água",
+      "focus": "defesa e contra-ataque — ler, aparar, devolver",
+      "mechanics": {"ac": 2, "parry_advantage": true, "counter_on_parry": true},
+      "mechanics_source": "rpg_adaptation (SM §19: '+CA, aparar com vantagem, contra-ataque em sucesso')"
+    },
+    "deus_norte": {
+      "name": "Estilo Deus-Norte",
+      "focus": "pragmatismo — ambiente, truques, qualquer arma, guerra psicológica",
+      "mechanics": {"improvised_weapon_penalty": 0, "feint_disarm_bonus": 2},
+      "mechanics_source": "rpg_adaptation (SM §19: 'sem penalidade de arma improvisada, +fintas/desarmes')"
+    }
+  },
+  "ranks": "a mesma escada de ranks.json por escola; o 'Deus' de cada escola é o titular do posto nas Sete Potências (disputável)",
+  "touki": {
+    "source": "SM §20",
+    "description": "revestimento interno e inconsciente de mana que amplifica o corpo",
+    "awakens": "talento marcial + combate real, rank Avançado+ de espada; não se aprende em livro",
+    "levels": {
+      "desperto": {"effective_bonus": {"FOR": 2, "AGI": 2, "VIT": 2}},
+      "refinado": {"effective_bonus": {"FOR": 4, "AGI": 4, "VIT": 4}},
+      "pleno": {"effective_bonus": {"FOR": 6, "AGI": 6, "VIT": 6}, "magic_resistance": "metade do dano de magia de rank inferior ao do portador"}
+    },
+    "hard_rule": "magos de gabinete tipicamente não têm Touki; um mago que treinou espada de verdade pode despertá-lo"
+  },
+  "techniques": {
+    "source": "SM §20",
+    "deus_espada": [
+      {"name": "Golpe da Luz", "rank": "avancado", "effect": "ataque com vantagem que ignora reação de alvo de rank inferior", "uses": "1x/combate por nível acima de Avançado"},
+      {"name": "Corte Celeste", "rank": "santo", "effect": "Golpe da Luz vertical; racha escudo, elmo e o chão atrás"}
+    ],
+    "deus_agua": [
+      {"name": "Fluxo", "rank": "avancado", "effect": "aparar redirecionando; sucesso pleno deixa o inimigo exposto"},
+      {"name": "Espelho d'Água", "rank": "santo", "effect": "sequência de aparas que devolve uma rajada inteira, contra múltiplos"},
+      {"name": "Quebra de Feitiço", "rank": "santo", "effect": "projéteis mágicos de rank igual/inferior podem ser defendidos com a lâmina"}
+    ],
+    "deus_norte": [
+      {"name": "Roubo de Ritmo", "rank": "avancado", "effect": "finta composta; próximo ataque com vantagem dupla"},
+      {"name": "Arsenal do Mundo", "rank": "avancado", "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa"},
+      {"name": "Xeque Sujo", "rank": "santo", "effect": "1x/combate, ataque 'impossível' que ignora a CA de escola do alvo"}
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "SM §45",
+  "rank_order": ["F", "E", "D", "C", "B", "A", "S"],
+  "bands": {
+    "loc_asura": {"min": "E", "max": "D", "exception": "C (evento — vira notícia regional)"},
+    "loc_norte_central": {"min": "C", "max": "B", "exception": "Dragão Vermelho S nas cordilheiras"},
+    "loc_cordilheira_dragao_vermelho": {"min": "C", "max": "S", "exception": "ninhos de Dragão Vermelho"},
+    "loc_zona_conflito": {"min": "C", "max": "A", "exception": "campos de batalha antigos: mortos-vivos e pior"},
+    "loc_reino_rei_dragao": {"min": "D", "max": "B", "exception": "King Dragons na cordilheira", "source": "rpg_interpretation"},
+    "loc_reino_sagrado_milis": {"min": "E", "max": "D", "exception": "bem patrulhado"},
+    "loc_grande_floresta": {"min": "C", "max": "B", "exception": "profundezas: A"},
+    "loc_cordilheira_dragao_azul": {"min": "A", "max": "S", "exception": "fora da Estrada da Espada Sagrada"},
+    "loc_estrada_espada_sagrada": {"min": null, "max": null, "exception": "ZERO monstros, sempre"},
+    "loc_continente_demonio": {"min": "D", "max": "B", "exception": "Red-Hood Cobra A; ermos profundos: A"},
+    "loc_begaritt": {"min": "D", "max": "B", "exception": "tempestades de areia com fauna A"},
+    "loc_mar_ringus": {"min": "C", "max": "A", "exception": "serpentes colossais"},
+    "labirinto": {"min": "D", "max": "S", "rule": "sobe por andar; guardião do fundo: S"}
+  },
+  "rules": [
+    "A faixa é GEOGRAFIA, não dificuldade: vale igual para qualquer PC",
+    "Monstro acima da faixa é EVENTO com causa registrada (fugiu de labirinto? seca?), notícia e bounty — nunca spawn casual",
+    "Monstro abaixo da faixa para poupar PC fraco também é violação",
+    "Toda região nova declara a faixa na primeira cena e a registra (world/locations/<id>.json#fauna_band)"
+  ],
+  "ecology": [
+    "Monstros prosperam em mana: mana densa = mais fortes e numerosos",
+    "Monstro que desenvolve intelecto vira FIEND (pode falar, negociar, odiar)",
+    "Guias regionais de monstros existem: estudar = vantagem no primeiro encontro com cada espécie",
+    "Encontro nasce da ecologia (ninho, seca, carcaça), nunca '3 lobos aparecem' sem causa"
+  ],
+  "hunting": {
+    "loot_is_economy": "partes têm comprador; prova de caça obrigatória para bounty",
+    "variety": "nunca o mesmo monstro 3 caçadas seguidas",
+    "adaptation": "Continente Demônio: adaptação é só COMPORTAMENTO do mesmo bando; nunca aumenta rank, CD, dano ou stats; não se espalha"
+  }
+}

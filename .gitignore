@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.tmp-*
+
+# junção local para .agents/skills (o git a seguiria e duplicaria as skills).
+# Recriar no Windows: mklink /J .claude\skills .agents\skills
+.claude/skills
+.claude/settings.local.json

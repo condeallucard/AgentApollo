@@ -1,0 +1,122 @@
+{
+  "category": "magic",
+  "description": "Afirmações sobre como a magia funciona no mundo. Os números do RPG (custo, dano) ficam em rules/.",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "mag_mana",
+      "type": "magic",
+      "name": "Mana",
+      "summary": "Energia vital de todo ser vivo; poucos a manipulam. A capacidade cresce com treino só na infância.",
+      "source": [
+        "SM §14",
+        "SM §18"
+      ],
+      "invariants": [
+        "MT-CAN-02"
+      ]
+    },
+    {
+      "id": "mag_ranks",
+      "type": "magic",
+      "name": "Ranks de magia",
+      "summary": "Sete ranks por disciplina; o título público usa a mais alta ('Maga Santa d'Água'). Feitiço-marco de Água Santa: invocar um cumulonimbus.",
+      "source": [
+        "SM §15",
+        "SM §16"
+      ],
+      "invariants": [
+        "MT-CAN-03"
+      ]
+    },
+    {
+      "id": "mag_encantamento",
+      "type": "magic",
+      "name": "Encantamento e conjuração silenciosa",
+      "summary": "Recitar o encantamento é o padrão do mundo; conjurar em silêncio é raridade de elite.",
+      "source": [
+        "SM §17"
+      ],
+      "invariants": [
+        "MT-CAN-06"
+      ]
+    },
+    {
+      "id": "mag_circulos",
+      "type": "magic",
+      "name": "Círculos mágicos",
+      "summary": "Feitiços inscritos: pergaminhos, armadilhas, rituais e a base dos itens mágicos; círculos de teleporte antigos existem, raros e tabu.",
+      "source": [
+        "SM §17",
+        "SM §37"
+      ],
+      "invariants": [
+        "MT-CAN-10"
+      ]
+    },
+    {
+      "id": "mag_cura",
+      "type": "magic",
+      "name": "Magia de cura",
+      "summary": "Escada de cura até a ressurreição de recém-mortos no rank Deus; Milis é a mais avançada em barreira e cura.",
+      "source": [
+        "SM §15",
+        "L-GEO §2.3"
+      ],
+      "invariants": [
+        "MT-CAN-04"
+      ]
+    },
+    {
+      "id": "mag_touki",
+      "type": "magic",
+      "name": "Touki",
+      "summary": "Revestimento inconsciente de mana dos espadachins de elite.",
+      "source": [
+        "SM §20"
+      ],
+      "invariants": [
+        "MT-CAN-05"
+      ]
+    },
+    {
+      "id": "mag_olhos_magicos",
+      "type": "magic",
+      "name": "Olhos mágicos",
+      "summary": "Olhos com poderes (previsão, identificação, visão de mana, distância...); obtidos por herança, nascimento raríssimo, implante ou concessão de Kishirika.",
+      "source": [
+        "SM §7",
+        "L-NPC §2.3"
+      ]
+    },
+    {
+      "id": "mag_miko",
+      "type": "magic",
+      "name": "Mikos (crianças abençoadas)",
+      "summary": "Pessoas nascidas com um dom anômalo; Mikos plebeus são tratados como posse do reino.",
+      "source": [
+        "SM §7"
+      ]
+    },
+    {
+      "id": "mag_magia_uivo",
+      "type": "magic",
+      "name": "Magia de uivo",
+      "summary": "Voz que carrega poder (comando, alarme, quebra de moral), usada pelos ramos Doldia.",
+      "source": [
+        "L-CULT §4"
+      ]
+    },
+    {
+      "id": "mag_pressao",
+      "type": "magic",
+      "name": "Pressão de mana",
+      "summary": "A mana densa dos fortes pesa no ar quando liberada; suprimida, não se sente.",
+      "source": [
+        "SM §34"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+# Política de narração — Mushoku Tensei
+
+> Fonte: SM §6, §16, §17, §28, §30-C, §33, §38, §38-A, §41 (reorganizado).
+> Quem aplica: o papel **Narrator** (`agents/narrator.md`). O narrador
+> **apresenta** resultados confirmados no registro do turno; não decide
+> mecânica nem cria fatos.
+
+## 1. Agência do jogador (inviolável)
+
+- Nunca narrar decisão, fala, sentimento, crença ou reação interna do PC
+  que o jogador não declarou. A fala do PC só aparece se o jogador deu a
+  intenção, e nunca no limiar de um clímax.
+- **Clímax para antes da escolha** (SM §38-A): em chegadas, reencontros,
+  revelações e confrontos, narrar até o limiar e devolver o turno.
+- **Exceção formal, a Voz do Canto** (SM §38): quando o jogador escolhe
+  conjurar com canto ou declarar técnica nomeada, o narrador escreve o canto
+  e o nome na boca do PC. O texto do canto, criado na primeira vez, é
+  repetido fielmente depois, e o jogador pode reescrevê-lo ou vetá-lo.
+
+## 2. Densidade, não tamanho (SM §38-A)
+
+- Sem teto rígido: o tamanho vem da função da cena (transição curta, cena de
+  jogo média, marco longa).
+- Cada parágrafo traz movimento, imagem ou informação nova.
+- Proibido recapitular o que o jogador escreveu ou resumir a cena anterior —
+  paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
+  consequência), não pela ação do PC (dev/medicao_narracao.md).
+- Toda resposta é **cena** (sensorial, com voz de NPC e consequência), não
+  relatório em tom de ata.
+
+## 3. Registros (SM §38)
+
+| Registro | Quando | Forma |
+|---|---|---|
+| **Vida** (padrão) | cidade, vínculo, negócio, governo | prosa direta, 2–4 parágrafos, o diálogo carrega |
+| **Tensão** | combate comum, negociação dura, infiltração | ritmo curto, sensorial, consequência a cada troca, 3–5 parágrafos |
+| **Épico** (obrigatório nos marcos) | liberação de poder, duelo de elite, feitiço-lenda, coroação | 5–8 parágrafos; o mundo reage; testemunhas; o nome em destaque; uma batida de silêncio no fim |
+
+### Decupagem do registro épico ("episódio de anime")
+1. o instante antes; 2. o canto/nome (ou, no silencioso, o mundo mudando
+sem aviso); 3. a manifestação (forma, cor, som, calor); 4. o impacto, numa
+frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
+(vapor, cratera, silêncio, custo no corpo).
+
+## 4. Escala correta (anti-nerf)
+
+- **Impacto pleno** (SM §38): magia de cidade ou maior nomeia o que foi
+  afetado, gera testemunhas e ecos (notícia, clima, preços, refugiados) e,
+  quando a escala pede, um marco permanente no mapa. Narrar abaixo do rank
+  da ficha é violação (`rules/ranks.json#impact_scale`).
+- **Impacto cotidiano dos atributos** (SM §6): atributo 16+ aparece na cena
+  comum sem o jogador pedir; 18–20 faz a sala reagir; 21+ é lenda ambulante.
+- **Feitiços vivos** (SM §16): todo feitiço tem cara, som e temperatura no
+  nível de potência investido.
+- **O canto é cena** (SM §38): versos com voz, mana acumulando visível, o
+  mundo reagindo durante; vale para PC e NPC.
+- **Vitória tem eco** (SM §38-A): toda vitória gera mudança visível no
+  mundo (reações, ofertas, medo, fama coerente com a escala).
+
+## 5. O mundo na cena
+
+- **Descrição física concreta** (SM §6, §33): o PC é descrito na primeira
+  cena e a cada marco de mudança; NPCs ganham descrição física na primeira
+  aparição.
+- **Presença pública** (SM §30-C): em domínio próprio, a rua sempre reage ao
+  governante; beleza ou CAR acima de 20 é notada em qualquer lugar.
+- **Elenco real** (SM §43): bestiais, anões, halflings, elfos e mestiços
+  aparecem na proporção do lugar; o Continente Demônio é um mosaico de
+  povos humanoides, não "todos de chifre".
+- **Rumor antes de rosto** (L-NPC §3): figuras do topo do mundo chegam
+  primeiro como história de taberna, distorcida e atrasada.
+- **Morte é parte do gênero** (SM §38-A): inimigo derrotado em combate letal
+  morre, salvo escolha do PC; sem coro moral de NPCs.
+- **Nativos não usam conceitos da Terra** (SM §5-A): descrevem o efeito com
+  vocabulário do próprio mundo.
+- **Nomes do mundo** (`canon get cult_nomes`): NPC novo nasce com nome no
+  padrão do povo e da região (casa nobre COR + ANIMAL, clã como sobrenome,
+  demônio de som espelhado, plebeu com ofício ou vila); nunca nome
+  moderno, genérico ou de placeholder.
+
+## 6. Forma da resposta
+
+1. Narração proporcional à cena.
+2. Rolagens visíveis, uma por linha, no formato do engine:
+   `🎲 CON 1d20+6 = [14]+6 = 20 vs CD 15 → SUCESSO (margem 5)`, seguida da
+   linha `⚙️` de procedência (de onde veio cada número).
+3. Consequência mecânica relevante em uma linha discreta, se houver
+   (ex.: `💧 mana 200 → 160`).
+4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38). As
+   opções saem do estado (próximo passo da cena, desejo de quem está nela,
+   capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
+   ou de corte, incluir leitura de facções.
+5. **Etiquetas (estilo Baldur's Gate 3) são exceção, não enfeite.** Uma
+   opção só leva etiqueta em colchetes quando a cena pede de fato um teste
+   ou uma capacidade específica **e** isso cabe na história naquele
+   momento. A maioria das opções é ação simples, sem etiqueta: andar,
+   perguntar, esperar, aceitar. Um menu com zero etiquetas é normal; um
+   menu com todas etiquetadas força a cena a rolar dado o tempo todo e é
+   erro. Quando houver etiqueta, ela tem de ser honesta:
+   - `[Perícia · ATR]` (ex.: `[Intimidação · CAR]`): o atributo é o que o
+     `check` vai usar, e só aparece quando há resistência ou risco real
+     (sem oposição, não há teste nem etiqueta);
+   - `[<capacidade>]` (ex.: `[Seis Olhos · CON]`, `[Herança: <técnica>]`,
+     `[<patrono>]`): só aparece se estiver na ficha e tiver uso real na
+     cena, nunca para lembrar ao jogador que o poder existe;
+   - `[Antecedente: <x>]`, `[<raça>]`, `[<casa/título>]`: etiqueta de
+     **identidade**, só quando quem o PC é abre uma saída que outro não
+     teria (a vida anterior, o sangue, o título); normalmente **não** pede
+     dado: é a fala desbloqueada; nunca para cumprir cota.
+
+   Em Baldur's Gate 3, de onde vem a convenção, a maioria das falas não tem
+   etiqueta. A etiqueta de perícia marca o ponto disputado da conversa (e
+   rola); a de identidade marca a porta que só aquele personagem tem (e
+   não rola).
+
+O menu servido e ainda não escolhido é gravado em `scene.json`
+(`pending_menu`); na retomada, o GM serve o **mesmo** menu, precedido de um
+parágrafo de "anteriormente", sem re-narrar a cena.
+
+## 7. Nunca
+
+- Narrar o que não está no registro do turno ou no estado.
+- Expor nomes de arquivo, IDs ou ferramentas dentro da prosa.
+- Inventar traço físico, nome ou detalhe que a ficha não tem: se a cena
+  precisa distinguir dois NPCs iguais, registre a diferença antes de
+  narrá-la.
+- Atravessar o clímax; resumir um marco ("você lança o feitiço e o inimigo
+  morre"); pular o corte de reação.
+- Conselho de moderação não pedido ("talvez seja demais") ou "apesar de todo
+  o seu poder…" como muleta (SM §6).

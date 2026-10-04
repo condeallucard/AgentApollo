@@ -1,0 +1,39 @@
+{
+  "category": "timeline",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "cal_dragao_blindado",
+      "type": "calendar",
+      "name": "Calendário do Dragão Blindado (Kōryū-reki)",
+      "summary": "Conta os anos 'K + número' a partir do selamento de Laplace (K0), batizado em homenagem ao Rei Dragão Blindado Perugius.",
+      "facts": [
+        {
+          "claim": "K0 fica ~400 anos antes do início da história da obra",
+          "source": "L-CRON"
+        },
+        {
+          "claim": "O nome homenageia o Rei Dragão Blindado Perugius, herói do selamento",
+          "source": "OBRA (wiki)",
+          "confidence": "obra"
+        }
+      ],
+      "source": [
+        "L-CRON (o calendário atual)"
+      ]
+    },
+    {
+      "id": "time_era_atual",
+      "type": "timeline",
+      "name": "A era atual (K440–470)",
+      "summary": "Faixa sugerida para campanhas com personagens originais: paz relativa, Guerra de Laplace como história, figuras daquele conflito ainda vivas.",
+      "source": [
+        "L-CRON (o calendário atual)"
+      ],
+      "confidence": "rpg_interpretation",
+      "confidence_note": "sugestão de mesa; os ocupantes de postos nessa faixa são escolha de campanha (auditoria C11)"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+#!/bin/sh
+# Dados em shell POSIX — fallback para quem não tem Python.
+# Uso: tools/roll 1d20+3 | tools/roll 2d6 | tools/roll d20 adv | tools/roll d20 dis
+# Fonte: /dev/urandom com amostragem por rejeição (sem viés de módulo).
+# Registre no turno com "source": "tools/roll" (o engine marca como não verificável).
+set -eu
+
+usage() { echo "uso: tools/roll NdS[+M|-M] [adv|dis]" >&2; exit 2; }
+[ $# -ge 1 ] || usage
+expr_in=$(printf '%s' "$1" | tr -d ' ' | tr 'D' 'd')
+mode=${2:-normal}
+
+case "$expr_in" in
+  *d*) ;;
+  *) usage ;;
+esac
+count=${expr_in%%d*}
+rest=${expr_in#*d}
+[ -n "$count" ] || count=1
+case "$rest" in
+  *+*) sides=${rest%%+*}; mod=${rest#*+} ;;
+  *-*) sides=${rest%%-*}; mod=-${rest#*-} ;;
+  *)   sides=$rest; mod=0 ;;
+esac
+case "$count$sides" in *[!0-9]*) usage ;; esac
+case "${mod#-}" in ''|*[!0-9]*) usage ;; esac
+[ "$sides" -ge 2 ] && [ "$count" -ge 1 ] && [ "$count" -le 100 ] || usage
+
+modtxt=""; [ "$mod" -ne 0 ] && modtxt=$(printf '%+d' "$mod")
+
+rand_u32() { od -An -N4 -tu4 /dev/urandom | tr -d ' \n'; }
+die_roll() {
+  s=$1
+  limit=$(( 4294967296 / s * s ))
+  while :; do
+    r=$(rand_u32)
+    if [ "$r" -lt "$limit" ]; then echo $(( r % s + 1 )); return; fi
+  done
+}
+
+if [ "$mode" = "adv" ] || [ "$mode" = "dis" ]; then
+  [ "$count" -eq 1 ] && [ "$sides" -eq 20 ] || { echo "vantagem/desvantagem só em 1d20" >&2; exit 2; }
+  a=$(die_roll 20); b=$(die_roll 20)
+  if [ "$mode" = "adv" ]; then kept=$(( a > b ? a : b )); else kept=$(( a < b ? a : b )); fi
+  total=$(( kept + mod ))
+  echo "🎲 1d20${modtxt} ($mode) = [$a, $b]→${kept}${modtxt} = $total  (fonte: tools/roll)"
+  exit 0
+fi
+
+dice=""; sum=0; i=0
+while [ "$i" -lt "$count" ]; do
+  v=$(die_roll "$sides"); sum=$(( sum + v ))
+  dice="${dice:+$dice, }$v"; i=$(( i + 1 ))
+done
+total=$(( sum + mod ))
+echo "🎲 ${count}d${sides}${modtxt} = [$dice]${modtxt} = $total  (fonte: tools/roll)"

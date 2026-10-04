@@ -1,0 +1,391 @@
+"""Fidelidade ao mundo do autor (universes/mushoku_tensei/source/).
+
+Hierarquia: projeto (os arquivos MUSHOKU_TENSEI_*) > obra original (só soma)
+> outros RPGs/sistema. Estes testes protegem os pontos onde a obra ou a wiki
+já contaminaram o projeto uma vez (dev/fidelidade_fonte.md) e as estruturas
+do Sistema Mestre que viraram estado e checagem no engine.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+
+from support import PC, REPO, SandboxCase, character, create, op
+
+from engine import canon as canon_mod
+from engine import magic, memory
+from engine.apply import ValidationFailed, apply_turn
+from engine.errors import EngineError
+from engine.universe import clear_cache, get_universe
+
+U = REPO / "universes" / "mushoku_tensei"
+SM_SEATS = ["Deus Técnica", "Deus Dragão", "Deus Luta", "Deus Morte", "Deus Espada", "Deus Norte", "posição histórica variável"]
+PCF = f"entities/characters/{PC}.json"
+
+
+def text_of(path):
+    return path.read_text(encoding="utf-8")
+
+
+HAS_SOURCE = (U / "source").is_dir()
+
+
+class SourceAuthorityTest(unittest.TestCase):
+    """O que a obra/wiki já contaminou uma vez não pode voltar."""
+
+    @unittest.skipUnless(HAS_SOURCE, "source/ já retirado (docs/source_coverage.md)")
+    def test_source_files_are_the_six_originals(self):
+        names = sorted(p.name for p in (U / "source").glob("*.md"))
+        self.assertEqual(len(names), 6)
+        self.assertTrue(all(n.startswith("MUSHOKU_TENSEI_") for n in names))
+
+    def test_seven_powers_follow_sm_section_4(self):
+        if HAS_SOURCE:
+            sm = text_of(U / "source" / "MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md")
+            block = sm[sm.index("AS SETE GRANDES POTÊNCIAS"):sm.index("Os três últimos são TÍTULOS VIVOS")]
+            for i, post in enumerate(SM_SEATS[:6], 1):
+                self.assertRegex(block, rf"{i}\.\s+{post}")
+        u = get_universe("mushoku_tensei")
+        seats = u.canon_get("org_sete_potencias")["seats"]
+        self.assertEqual([s["post"] for s in seats], SM_SEATS)
+        self.assertEqual([s["post"] for s in u.rules("social")["seven_powers"]["seats"]], SM_SEATS)
+        table = json.loads(text_of(U / "adaptation" / "table_choices.json"))["seats"]
+        self.assertEqual([s["post"] for s in table if s.get("seat")], SM_SEATS)
+        holders = {s["holder"]: s["seat"] for s in seats}
+        for cid, seat in holders.items():
+            self.assertEqual(u.canon_get(cid).get("seat"), seat, cid)
+
+    def test_dragon_god_has_no_name_and_no_mission(self):
+        rec = get_universe("mushoku_tensei").canon_get("char_deus_dragao")
+        self.assertEqual(rec["name"], "O Deus Dragão")
+        self.assertIn("sem nome pré-definido", rec["summary"].lower())
+        self.assertIn("sem missão", rec["summary"].lower())
+
+    def test_no_hitogami_and_no_obra_names_anywhere_the_agent_reads(self):
+        banned = re.compile(r"(?<![_\w])(hitogami|orsted|rudeus|roxy|sylphiette)\b", re.IGNORECASE)
+        roots = [U / "canon", U / "rules", U / "policies", U / "templates", REPO / "gm", REPO / "agents", REPO / ".agents"]
+        for root in roots:
+            for path in root.rglob("*"):
+                if path.is_file() and path.suffix in (".json", ".md"):
+                    for line in text_of(path).splitlines():
+                        negation = re.search(r"(?i)sem hitogami|não existe|removid|nunca existiu|obra_original|blocked_patterns", line)
+                        if banned.search(line) and not negation:
+                            self.fail(f"{path.relative_to(REPO)}: {line.strip()[:120]}")
+        self.assertIsNone(get_universe("mushoku_tensei").canon_get("char_hitogami"))
+
+    def test_every_canon_record_has_layer_and_source(self):
+        u = get_universe("mushoku_tensei")
+        for cid, rec in u.canon().items():
+            layer = rec.get("confidence", rec["_defaults"].get("confidence"))
+            self.assertIn(layer, ("project", "obra", "rpg_interpretation"), cid)
+            self.assertTrue(rec.get("source"), cid)
+            for f in rec.get("facts", []) or []:
+                self.assertIn(f.get("confidence", layer), ("project", "obra", "rpg_interpretation"), cid)
+
+    def test_author_decisions_are_world_facts_not_toggles(self):
+        u = get_universe("mushoku_tensei")
+        preset = u.preset("mundo_pleno_v7")
+        self.assertNotIn("active_divergences", preset)
+        for cid in ("cosm_deus_exterior", "race_goblin", "race_hobgoblin", "race_ogro", "race_kijin", "race_daemon", "race_meio_daemon"):
+            self.assertEqual(u.canon_get(cid).get("confidence", "project"), "project", cid)
+        self.assertIn("Fittoa está DE PÉ", u.canon_get("loc_fittoa")["summary"])
+
+
+class LayerLintTest(SandboxCase):
+    with_campaign = False
+
+    def lint_with(self, entry):
+        path = self.root / "universes/mushoku_tensei/canon/characters/historicos.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["entries"].append(entry)
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        clear_cache()
+        return canon_mod.lint(get_universe("mushoku_tensei")).codes()
+
+    def test_obra_fact_contradicting_the_project_is_refused(self):
+        codes = self.lint_with({"id": "char_teste", "type": "character", "name": "Teste", "summary": "x", "source": "SM §4",
+                                "facts": [{"claim": "O Deus Dragão se chama Orsted", "source": "FW-7P", "confidence": "obra"}]})
+        self.assertIn("CANON_CONTRADICTS_PROJECT", codes)
+
+    def test_obra_that_only_adds_is_accepted(self):
+        codes = self.lint_with({"id": "char_teste", "type": "character", "name": "Teste", "summary": "x", "source": "SM §4",
+                                "facts": [{"claim": "Detalhe que o projeto não cobre", "source": "OBRA (wiki)", "confidence": "obra"}]})
+        self.assertEqual(codes, [])
+
+    def test_source_must_match_the_layer(self):
+        codes = self.lint_with({"id": "char_teste", "type": "character", "name": "Teste", "summary": "x", "source": "FW-7P"})
+        self.assertIn("CANON_SOURCE", codes)  # camada project (padrão) citando a wiki
+        codes = self.lint_with({"id": "char_teste2", "type": "character", "name": "Teste", "summary": "x", "source": "SM §4",
+                                "facts": [{"claim": "c", "source": "SM §2", "confidence": "obra"}]})
+        self.assertIn("CANON_SOURCE", codes)  # camada obra citando o projeto
+
+
+class EconomyAnchorsTest(SandboxCase):
+    def test_sm_24_anchors(self):
+        econ = self.u.rules("economy")
+        self.assertEqual(econ["coins"]["ouro_asura"]["copper"], 2000)
+        self.assertEqual(econ["coins"]["prata"]["copper"], 100)
+        self.assertEqual(econ["quest_rewards"]["D"], [10, 50])
+        self.assertEqual(econ["quest_rewards"]["E"], [1, 5])
+        self.assertEqual(econ["items"]["espada_boa"]["range"], [500, 2000])
+
+    def test_quest_reward_must_fit_the_rank(self):
+        self.assert_refused("QUEST_REWARD", state_changes=[op("rules", "set", "quests/quest_ratos.json", "reward.copper", 3000)])
+        self.play(state_changes=[op("rules", "set", "quests/quest_ratos.json", "reward.copper", 3000),
+                                 op("rules", "set", "quests/quest_ratos.json", "reward_reason", "contrato especial do burgomestre")])
+
+    def test_demo_economy_respects_the_sm(self):
+        quest = json.loads((REPO / "campaigns/demo_roa/quests/quest_lobos_moinho.json").read_text(encoding="utf-8"))
+        lo, hi = self.u.rules("economy")["quest_rewards"][quest["rank"]]
+        self.assertTrue(lo <= quest["reward"]["copper"] <= hi)
+
+
+class ModularizationTest(unittest.TestCase):
+    """Os arquivos do autor são matéria-prima: o jogo não depende deles em tempo de execução."""
+
+    def test_engine_never_reads_source(self):
+        for path in (REPO / "engine").glob("*.py"):
+            self.assertNotIn("source/", text_of(path).replace("source/`", ""), path.name)
+            self.assertNotIn("MUSHOKU_TENSEI", text_of(path), path.name)
+
+    def test_play_protocols_do_not_load_source(self):
+        for root in (REPO / "gm", REPO / ".agents" / "skills", REPO / "agents"):
+            for path in root.rglob("*.md"):
+                self.assertNotRegex(text_of(path), r"(cat|leia|abra|read)\s+[^\n]*source/", path.name)
+
+    def test_coverage_map_lists_every_sm_section(self):
+        t = text_of(REPO / "docs" / "source_coverage.md")
+        for sec in ["§1 ", "§4-B", "§5, §5-A", "§13", "§24, §24-A", "§29", "§30–§30-C", "§32", "§33", "§38, §38-A", "§39", "§41",
+                    "§42, §42-A", "§45", "XI-1", "XI-2", "XI-3", "XI-4", "XI-5", "XI-6", "XI-7"]:
+            self.assertIn(sec, t, sec)
+
+
+class CreationExpressTest(unittest.TestCase):
+    def test_skill_and_protocol_state_the_express_flow(self):
+        for rel in (".agents/skills/rpg-start-campaign/SKILL.md", "gm/character_creation.md"):
+            t = text_of(REPO / rel)
+            self.assertRegex(t, r"(?i)uma mensagem")
+            self.assertIn("3–4 perguntas", t)
+            self.assertIn("PROIBIDO", t)
+            self.assertRegex(t, r"(?i)erra(ndo)? para cima")
+        self.assertTrue((REPO / "gm/patron.md").exists())
+        self.assertTrue((REPO / ".agents/skills/rpg-patron/SKILL.md").exists())
+
+    def test_sm_errors_are_all_listed(self):
+        t = text_of(U / "policies" / "erros_canonicos.md")
+        for n in range(1, 44):
+            self.assertRegex(t, rf"\n\| {n} \|", n)
+        for n in range(1, 19):
+            self.assertIn(f"| M{n} |", t)
+
+
+class CreationStateTest(SandboxCase):
+    def test_reincarnated_needs_background_and_patron_profile(self):
+        self.assert_refused("BACKGROUND_REQUIRED", intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron"})
+        bg = {"previous_life": "bibliotecária em Lisboa", "profile": "especialista", "domains": ["pesquisa", "línguas"]}
+        self.assert_refused("PATRON_INCOMPLETE", intent={"type": "meta.config"},
+                            config={"origin": "reincarnated_with_patron", "background": bg, "patron": {"name": "X"}})
+        patron = {"id": "npc_patrono", "name": "A Que Arquiva", "domain": "memória", "personality": "curiosa e severa",
+                  "why_this_soul": "ela catalogava mundos", "presence": "ativo", "counterpart": "graca_livre",
+                  "intervention": "um cheiro de papel velho; raramente mais"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json",
+                                        character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 op("rules", "set", PCF, "profile.origin", "reincarnated")])
+        self.assertEqual(self.reopen().meta["config"]["patron"]["presence"], "ativo")
+        self.assertIn("Patrono", memory.recap_text(memory.recap(self.c)))
+
+    def test_patron_needs_no_race(self):
+        # SM XI-3: o patrono é o Deus Exterior, fora de rules/races.json; NPC comum segue avisando
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "investidor", "intervention": "i"}
+        res = self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                        state_changes=[create("gm", "entities/characters/npc_patrono.json",
+                                              character("npc_patrono", race=None, location="loc_mundo_seis_faces")),
+                                       create("gm", "entities/characters/npc_eco.json",
+                                              character("npc_eco", race="deus_exterior", location="loc_mundo_seis_faces"))])
+        self.assertEqual(["entities/characters/npc_eco.json"],
+                         [w["where"] for w in res["warnings"] if w["code"] == "UNKNOWN_RACE"])
+        self.assert_refused("SCHEMA", state_changes=[create("gm", "entities/characters/npc_sem_raca.json",
+                                                            character("npc_sem_raca", race=None))])
+
+    def test_silent_patron_is_flagged(self):
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "investidor", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
+                                                                               "mood": None, "next_initiative": None, "last_decision": None,
+                                                                               "reflections": []})],
+                  mentions=[PC, "npc_patrono"])
+        for _ in range(9):
+            res = self.play()
+        self.assertIn("PATRON_SILENT", [w["code"] for w in res["warnings"]])
+        res = self.play(mentions=["npc_patrono"])
+        self.assertNotIn("PATRON_SILENT", [w["code"] for w in res["warnings"]])
+
+
+class WorldStructuresTest(SandboxCase):
+    def test_faction_sovereignty(self):
+        fac = {"id": "fac_nova", "name": "Casa Nova", "agenda": "subir", "clocks": [], "members": []}
+        self.assert_refused("FACTION_SOVEREIGNTY", state_changes=[create("world", "entities/factions/fac_nova.json", fac)])
+        self.assert_refused("FACTION_SOVEREIGNTY", state_changes=[create("world", "entities/factions/fac_nova.json",
+                                                                        dict(fac, sovereignty={"kind": "soberana"}))])
+        self.play(state_changes=[create("world", "entities/factions/fac_nova.json",
+                                        dict(fac, sovereignty={"kind": "vassala", "of": "loc_asura"}))])
+
+    def test_table_rules_need_scope(self):
+        self.assert_refused("SCOPE_REQUIRED", state_changes=[op("world", "set", "world/table_rules.json", "rules",
+                                                                [{"id": "TR1", "text": "sem escravidão"}])])
+        self.play(state_changes=[op("world", "set", "world/table_rules.json", "rules",
+                                    [{"id": "TR1", "text": "sem escravidão", "scope": "reino:loc_asura"}])])
+
+    def test_fame_is_regional_and_bounded(self):
+        feat = {"type": "world", "summary": "Ana seca o poço envenenado", "actors": [PC], "location": "loc_vila",
+                "witnesses": ["npc_bruno"], "importance": 4}  # fama viaja por boca: nasce de um feito ali (SM §28)
+        self.assert_refused("FAME_RANGE", events=[feat], state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                                           {"loc_roa": {"renome": 120, "reputacao": 50}})])
+        self.play(events=[feat], state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                   {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["a das águas"]}})])
+
+    def test_population_floor(self):
+        loc = {"id": "loc_burgo", "name": "Burgo", "kind": "vila", "parent": "loc_fittoa", "size": "vila_grande", "population": 80}
+        self.assert_refused("POPULATION_FLOOR", state_changes=[create("world", "world/locations/loc_burgo.json", loc)])
+        self.play(state_changes=[create("world", "world/locations/loc_burgo.json", dict(loc, population=900))])
+
+    def test_domain_sheet_and_report(self):
+        dom = {"id": "dom_vale", "nome": "Vale", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000,
+               "capital": "loc_vila", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 100, "despesa_estacao": 50,
+               "ministros": [{"npc": "npc_fantasma", "pasta": "fazenda", "traco": "x", "origem_da_confianca": "y"}],
+               "sentimento": {"loc_vila": {"aprovacao": 20, "devocao": 10}}}
+        self.assert_refused("MINISTER_REF", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        dom["ministros"][0]["npc"] = "npc_carla"  # existe, mas nunca esteve em cena (SM §30-A)
+        self.assert_refused("MINISTER_UNINTRODUCED", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        dom["ministros"][0]["npc"] = "npc_bruno"  # testemunhou a chegada de Ana na sessão zero
+        self.play(state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        from engine.domain import domain_report
+
+        r = domain_report(self.reopen(), "dom_vale")
+        self.assertEqual(r["producao_anual_ouros"], [60000, 150000])  # 30.000 × 2–5 Ouros (SM §30-B)
+        self.assertTrue(any("revolta" in a for a in r["alertas"]))
+        self.assertTrue(any("anti-miséria" in a for a in r["alertas"]))
+        # renda 0 numa cidade de 30.000 é o caso mais grave de anti-miséria, não um caso ignorado
+        self.play(state_changes=[op("rules", "set", "world/domains/dom_vale.json", "renda_estacao", 0)])
+        self.assertTrue(any("anti-miséria" in a for a in domain_report(self.reopen(), "dom_vale")["alertas"]))
+
+
+class MagicEngineTest(SandboxCase):
+    def setUp(self):
+        super().setUp()
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_maga.json",
+                   dict(character("npc_maga", disciplines={"agua": "santo", "fogo": "avancado"}, mana=(1500, 1500)),
+                        abilities={"disciplines": {"agua": "santo", "fogo": "avancado"}, "silent_casting": ["agua"],
+                                   "sword": {"school": None, "rank": None}, "touki": None, "techniques": [], "traits": [],
+                                   "languages": ["lingua_humana"]}))])
+
+    def test_cost_and_overcharge_follow_sm_18(self):
+        c = self.reopen()
+        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2)["cast"]
+        self.assertEqual((r["cost"], r["effective_rank"], r["damage"], r["potency_multiplier"]), (200, "santo", "8d8", 1.75))
+        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", overcharge=5)["cast"]
+        self.assertEqual((r["cost"], r["effective_rank"]), (200, "santo"))  # ×5 = 1 rank acima
+        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=10)["cast"]
+        self.assertTrue(r["narrative_event"])
+
+    def test_amplification_chant_only_for_silent_casters(self):
+        c = self.reopen()
+        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", chant="pleno")["cast"]
+        self.assertEqual((r["cost"], r["potency_multiplier"]), (40, 2.5))  # pleno = ×3 sem pagar
+        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", chant="ritual")["cast"]
+        self.assertEqual(r["effective_rank"], "santo")  # ritual = +1 rank efetivo
+        r = magic.plan_cast(c, "npc_maga", "fogo", "avancado", chant="pleno")["cast"]
+        self.assertFalse(r["amplifies"])  # fogo não é silencioso: o canto é só encantamento
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, "npc_maga", "fogo", "avancado", silent=True)
+        self.assertEqual(ctx.exception.code, "SILENT_NOT_AVAILABLE")
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, "npc_maga", "fogo", "santo")
+        self.assertEqual(ctx.exception.code, "RANK_TOO_LOW")
+
+    def test_apply_checks_the_cast(self):
+        tid = self.propose()
+        c = self.reopen()
+        rec = magic.attach_cast(c, tid, magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2)["cast"])
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char("npc_maga")["stats"]["mana"]["current"], 1300)
+        tid = self.propose()
+        c = self.reopen()
+        magic.attach_cast(c, tid, dict(rec, cost=10))
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("CAST_MISMATCH", ctx.exception.report.codes())
+
+
+class ContentPolicyTest(SandboxCase):
+    """Decisão do autor: cena íntima entre adultos sem corte; menores, nunca (policies/content.md)."""
+
+    def add(self, cid, **kw):
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
+
+    def test_intimate_scene_only_between_adults(self):
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
+                  npc_decisions=[self.yes("npc_adulta")])
+        self.add("npc_menor", birth=(434, "inverno", 1))
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_menor"]}, content_flags=["sexual"])
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_adulta"]},
+                            content_flags=["intimidade"], content_participants=["npc_menor"])
+        self.add("npc_migurd", race="race_migurd", birth=(380, "outono", 9))
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_migurd"]}, content_flags=["sexual"])
+
+    @staticmethod
+    def yes(npc):
+        return {"npc": npc, "decision": "quer, e diz que quer", "consent": True, "uses_knowledge": [], "perceived": []}
+
+    def test_npc_no_means_no(self):
+        """policies/content.md §1.3: interesse conquistado, nunca automático — o NPC decide no próprio turno."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"])
+        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
+                            npc_decisions=[dict(self.yes("npc_adulta"), consent=False, decision="recusa")])
+
+    def test_no_consent_under_seal_or_captivity(self):
+        """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
+        self.add("npc_escrava", birth=(420, "verao", 3))
+        self.play(state_changes=[op("rules", "append", "entities/characters/npc_escrava.json", "conditions",
+                                    {"id": "selo_obediencia", "owner": "pc_ana", "since_turn": "T000003"})])
+        for flags in (["romance"], ["intimidade"], ["sexual"]):
+            self.assert_refused("CONSENT_IMPOSSIBLE", intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=flags,
+                                npc_decisions=[self.yes("npc_escrava")])
+        self.play(state_changes=[op("rules", "remove", "entities/characters/npc_escrava.json", "conditions", match={"id": "selo_obediencia"})])
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=["intimidade"],
+                  npc_decisions=[self.yes("npc_escrava")])  # libertada, decide por si
+
+    def test_sexual_violence_is_offscreen_fact_never_scene(self):
+        """policies/content.md §1.5: o crime existe no mundo e tem consequência; nunca vira cena; menores, nunca."""
+        self.add("npc_cativa", birth=(420, "verao", 3))
+        crime = {"type": "crime", "summary": "Fora de cena: o mercador abusa da escravizada que comprou", "actors": [PC, "npc_cativa"],
+                 "location": "loc_vila", "witnesses": [], "importance": 6}
+        self.assert_refused("CONTENT_ELIDED", intent={"type": "crime.abuse", "targets": ["npc_cativa"]},
+                            content_flags=["violencia_sexual", "sexual"], events=[crime])
+        self.assert_refused("CONTENT_ELIDED", intent={"type": "crime.abuse", "targets": ["npc_cativa"]}, content_flags=["violencia_sexual"])
+        self.add("npc_crianca", birth=(440, "verao", 3))
+        self.assert_refused("CONTENT_POLICY", intent={"type": "crime.abuse", "targets": ["npc_crianca"]},
+                            content_flags=["violencia_sexual"], events=[dict(crime, actors=[PC, "npc_crianca"])])
+        self.play(intent={"type": "crime.abuse", "targets": ["npc_cativa"]}, content_flags=["violencia_sexual"], events=[crime])
+        self.assertTrue(any("abusa" in k["belief"] for k in self.load("knowledge/npc_cativa.json")["items"]))  # a vítima lembra
+
+    def test_policy_text_keeps_the_absolute_prohibition(self):
+        t = text_of(U / "policies" / "content.md")
+        self.assertIn("inviolável", t)
+        self.assertIn("menores de 18", t)
+        self.assertIn("sem corte", t)
+
+
+if __name__ == "__main__":
+    unittest.main()

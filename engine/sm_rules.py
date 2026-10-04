@@ -1,0 +1,507 @@
+"""Estruturas do Sistema Mestre que o estado da campanha precisa respeitar.
+
+Cada checagem cita a seção do SM. Chamado por ``validate.validate_campaign``
+(e portanto pelo ``apply``, sobre o estado resultante). Erros bloqueiam;
+avisos são auditoria de condução (o GM decide).
+"""
+
+from __future__ import annotations
+
+from pathlib import PurePosixPath
+
+from .campaign import Campaign
+from .errors import EngineError, Report
+
+BACKGROUND_PROFILES = ("especialista", "generalista")
+SOVEREIGNTY = ("vassala", "mercante_sem_titulo", "soberana", "subordinada")
+RELEASE_STAGES = ("contida", "inicial", "total")
+
+
+def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
+    meta = c.meta
+    revision = int(meta.get("revision", 0))
+    _config_and_origin(c, rep, chars, revision)
+    _fame(c, rep)
+    _domains(c, rep, chars)
+    _table_rules(c, rep)
+    _sovereignty(c, rep)
+    _quest_rewards(c, rep)
+    _prices(c, rep)
+    _population(c, rep)
+    _cast_rotation(c, rep, chars)
+
+
+# ---------------------------------------------------------------- criação (SM §5-A, §8, XI-1..XI-5)
+def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> None:
+    u = c.universe
+    meta = c.meta
+    cfg = meta.get("config") or {}
+    pc = chars.get(meta.get("player_character"))
+    if pc is None or revision == 0:
+        return
+    where = "campaign.json#config"
+    origin = cfg.get("origin")
+    pc_origin = (pc.get("profile") or {}).get("origin")
+    reincarnated = origin in ("reincarnated_with_patron", "reincarnated_no_patron") or pc_origin == "reincarnated"
+    if reincarnated:
+        bg = cfg.get("background")
+        if not isinstance(bg, dict) or not bg.get("previous_life") or bg.get("profile") not in BACKGROUND_PROFILES or not bg.get("domains"):
+            rep.error("BACKGROUND_REQUIRED",
+                      "Reencarnado exige antecedente: config.background = {previous_life, profile: especialista|generalista, domains: [...]} (SM §5-A item 7)",
+                      where)
+    patron = cfg.get("patron")
+    dials = u.rules("origins").get("patron", {}).get("dials", {})
+    if origin == "reincarnated_with_patron":
+        need = ("id", "name", "domain", "personality", "why_this_soul", "presence", "counterpart", "intervention")
+        if not isinstance(patron, dict) or any(not patron.get(k) for k in need):
+            rep.error("PATRON_INCOMPLETE", f"origem com patrono exige config.patron com {', '.join(need)} — desenhado na Criação Express (SM XI-3)", where)
+        else:
+            if patron["presence"] not in [k for k in dials.get("presence", {}) if k != "binding"]:
+                rep.error("PATRON_DIAL", f"patron.presence inválido: {patron['presence']} (SM XI-3)", where)
+            if patron["counterpart"] not in [k for k in dials.get("counterpart", {}) if k != "lock"]:
+                rep.error("PATRON_DIAL", f"patron.counterpart inválido: {patron['counterpart']} (SM XI-3)", where)
+            if c.character(patron["id"]) is None:
+                rep.error("REF", f"o patrono {patron['id']} precisa existir como entidade (entities/characters/) — é NPC do mundo vivo (SM XI-3)", where)
+    elif patron:
+        rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
+    if cfg.get("heritage") == "on":
+        powers = (pc.get("abilities") or {}).get("heritage") or []
+        if not powers:
+            rep.error("HERITAGE_SCHEMA", "Herança ativa exige abilities.heritage com os poderes mapeados (SM XI-5)", c.character_path(pc["id"]))
+        for p in powers:
+            if not all(p.get(k) for k in ("name", "effect", "discipline")) or p.get("stage") not in RELEASE_STAGES:
+                rep.error("HERITAGE_SCHEMA", f"poder herdado precisa de name, effect, discipline e stage ({'/'.join(RELEASE_STAGES)}) (SM XI-5)",
+                          c.character_path(pc["id"]))
+            elif p["discipline"] not in ((pc.get("abilities") or {}).get("disciplines") or {}):
+                rep.error("HERITAGE_SCHEMA", f"{p['name']}: disciplina {p['discipline']} sem rank na ficha — o poder herdado É magia deste "
+                                             f"mundo, com rank atual documentado (SM XI-5)", c.character_path(pc["id"]))
+    _heritage_exclusive(c, rep, chars, pc)
+
+
+def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:
+    """Intransferível por alma (SM XI-5, 5-A): nativo nenhum carrega o poder nem a técnica pelo nome; o mundo apelida."""
+    names = {str(p.get("name", "")).strip().lower() for p in (pc.get("abilities") or {}).get("heritage", []) or []
+             if isinstance(p, dict) and p.get("name")}
+    for cid, ch in chars.items():
+        if ch.get("kind") == "pc":
+            continue
+        ab = ch.get("abilities") or {}
+        if ab.get("heritage"):
+            rep.error("HERITAGE_NOT_PC", f"{cid}: abilities.heritage em ficha de NPC — a Herança é da alma do Reencarnado, intransferível (SM XI-5)",
+                      c.character_path(cid))
+        techs = {str(t.get("name") if isinstance(t, dict) else t).strip().lower() for t in ab.get("techniques", []) or []}
+        for leak in sorted(techs & names):
+            rep.error("HERITAGE_NOT_PC", f"{cid} conhece a técnica herdada '{leak}': nativo nenhum aprende, mesmo ensinado (SM XI-5)",
+                      c.character_path(cid))
+    for loc, rec in (c.load("world/fame.json", {"regions": {}}).get("regions") or {}).items():
+        for ep in rec.get("epithets", []) or []:
+            if str(ep).strip().lower() in names:
+                rep.warn("HERITAGE_NAME_LEAK", f"epíteto '{ep}' em {loc} é o nome verdadeiro do poder: o mundo apelida com palavras "
+                                               f"próprias (SM XI-5)", "world/fame.json")
+
+
+# ---------------------------------------------------------------- fama (SM §28)
+def _fame(c: Campaign, rep: Report) -> None:
+    data = c.load("world/fame.json", {"regions": {}})
+    lo_hi = c.universe.rules("social")["fame"]["metrics"]
+    for loc, rec in (data.get("regions") or {}).items():
+        if c.location(loc) is None:
+            rep.error("REF", f"fama em região inexistente: {loc}", "world/fame.json")
+        for metric in ("renome", "reputacao"):
+            v = rec.get(metric)
+            lo, hi = lo_hi[metric]
+            if not isinstance(v, int) or not lo <= v <= hi:
+                rep.error("FAME_RANGE", f"{loc}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
+
+
+# ---------------------------------------------------------------- governo do domínio (SM §29, §30, §30-A, §30-A-2, §30-B)
+def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict) -> None:
+    rules = c.universe.rules("domain")
+    modes = list(rules.get("delegation", {}).get("modes", {}))
+    pop = int(d.get("populacao", 0) or 0)
+    verbas = 0
+    pastas = [m.get("pasta") for m in d.get("ministros", []) or []]
+    for dup in sorted({p for p in pastas if pastas.count(p) > 1}):
+        rep.error("SCHEMA", f"pasta '{dup}' com mais de um titular: cada pasta é UMA pessoa (SM §30-A)", rel)
+    for m in d.get("ministros", []) or []:
+        if (chars.get(m.get("npc")) or {}).get("kind") == "pc":
+            rep.error("MINISTER_REF", f"o governante não ocupa pasta: ministro é NPC de confiança (SM §30-A): {m.get('npc')}", rel)
+        v = m.get("verba_estacao_copper", 0)
+        if not isinstance(v, int) or v < 0:
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: verba_estacao_copper deve ser inteiro ≥ 0", rel)
+            continue
+        verbas += v
+        mode = m.get("delegacao", "verba")
+        if mode not in modes:
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: delegacao ∈ {modes} (SM §30)", rel)
+        if mode == "circuito_fechado" and not m.get("gatilhos"):
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: circuito fechado exige 'gatilhos' objetivos (SM §30)", rel)
+        if (chars.get(m.get("npc")) or {}).get("status") not in (None, "alive"):
+            rep.error("MINISTER_REF", f"ministro {m.get('npc')} não está vivo e presente: a pasta precisa de novo titular (SM §30-A)", rel)
+    if isinstance(d.get("despesa_estacao"), int) and verbas > d["despesa_estacao"]:
+        rep.error("DOMAIN_BUDGET", f"verbas das pastas somam {verbas} > despesa da estação {d['despesa_estacao']}: a verba aprovada é parte da despesa (SM §30)", rel)
+    tax = d.get("imposto")
+    if tax is not None:
+        lo, hi = rules["gdp"]["tax_share"]
+        if not isinstance(tax, (int, float)) or not 0 <= tax <= 1:
+            rep.error("SCHEMA", "imposto é fração da produção entre 0 e 1 (SM §30-B)", rel)
+        elif not lo <= tax <= hi:
+            rep.warn("TAX_OUT_OF_BAND", f"imposto {tax:.0%} fora de {lo:.0%}–{hi:.0%}: alto = ouro e rancor; baixo = amor e cofre vazio (SM §30) — refletir no sentimento", rel)
+    debt = 0
+    for x in d.get("divida", []) or []:
+        if not x.get("credor") or not isinstance(x.get("principal_copper"), int) or x["principal_copper"] < 0 \
+                or not isinstance(x.get("juros_estacao", 0), (int, float)) or not 0 <= x.get("juros_estacao", 0) <= 1:
+            rep.error("SCHEMA", "dívida exige credor, principal_copper (inteiro ≥ 0) e juros_estacao (0–1) (SM §30-A-2)", rel)
+            continue
+        debt += x["principal_copper"]
+    if isinstance(d.get("tesouro_copper"), (int, float)) and d["tesouro_copper"] < 0 and debt < -d["tesouro_copper"]:
+        rep.error("DEBT_UNREGISTERED", f"tesouro {d['tesouro_copper']} sem dívida registrada que o cubra ({debt}) (SM §30-A-2)", rel)
+    for p in d.get("projetos", []) or []:
+        if not (p.get("nome") or p.get("id")) or not isinstance(p.get("estacoes_restantes", 0), int) or p.get("estacoes_restantes", 0) < 0 \
+                or not isinstance(p.get("custo_estacao_copper", 0), int) or p.get("status", "andamento") not in ("andamento", "concluido", "suspenso"):
+            rep.error("SCHEMA", "projeto exige nome, custo_estacao_copper e estacoes_restantes inteiros ≥ 0, status andamento|concluido|suspenso (SM §30)", rel)
+    mil = d.get("militar")
+    if isinstance(mil, dict) and pop and not mil.get("reason"):
+        prop = rules.get("military_proportionality", {})
+        standing = int(mil.get("guarda", 0) or 0) + int(mil.get("cavaleiros", 0) or 0)
+        if standing > pop * float(prop.get("standing_max_share", 1)):
+            rep.error("MILITARY_PROPORTION", f"tropa permanente {standing} > {prop['standing_max_share']:.0%} de {pop} habitantes: casa pequena não banca exército de reino (SM §30-B)", rel)
+        if int(mil.get("leva", 0) or 0) > pop * float(prop.get("levy_max_share", 1)):
+            rep.error("MILITARY_PROPORTION", f"leva {mil['leva']} > {prop['levy_max_share']:.0%} de {pop} habitantes (SM §30-B)", rel)
+    if d.get("regente"):
+        if (chars.get(d["regente"]) or {}).get("status") != "alive":
+            rep.error("REF", f"regente precisa ser NPC vivo estabelecido: {d['regente']} (SM §30: governar à distância)", rel)
+    if d.get("suserano") and not c.entity_exists(d["suserano"]):
+        rep.error("REF", f"suserano inexistente: {d['suserano']} (SM §29)", rel)
+    if d.get("tributo") is not None:
+        lo, hi = rules.get("vassal_obligations", {}).get("tribute_share", [0, 1])
+        if not isinstance(d["tributo"], (int, float)) or not 0 <= d["tributo"] <= 1:
+            rep.error("SCHEMA", "tributo é fração da renda da estação entre 0 e 1 (SM §29)", rel)
+        elif not lo <= d["tributo"] <= hi:
+            rep.warn("TRIBUTE_OUT_OF_BAND", f"tributo {d['tributo']:.0%} fora de {lo:.0%}–{hi:.0%} (rules/domain.json#vassal_obligations)", rel)
+    casa = c.faction(d["casa"]) if d.get("casa") else None
+    if casa and (casa.get("sovereignty") or {}).get("kind") == "vassala" and (not d.get("suserano") or d.get("tributo") is None):
+        rep.warn("VASSAL_OBLIGATIONS", "domínio de casa vassala sem 'suserano' e 'tributo': o título traz impostos à coroa e leva (SM §29)", rel)
+    powers = {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+    for t in d.get("tratados", []) or []:
+        if t.get("com") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"tratado com {t.get('com')}, que não está no mapa político (SM §30)", rel)
+    if d.get("estacao_processada") is not None:
+        from .domain import season_index
+
+        idx, label = season_index(c)
+        if idx - int(d["estacao_processada"]) >= 2:
+            rep.warn("DOMAIN_SEASON_OPEN", f"estação anterior a {label} não foi fechada: renda, projetos e pastas pararam (SM §30)", rel)
+
+
+# ---------------------------------------------------------------- domínio (SM §30–30-C)
+def _domains(c: Campaign, rep: Report, chars: dict) -> None:
+    for rel in c.listdir("world/domains"):
+        d = c.load(rel)
+        for key in ("id", "nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao"):
+            if key not in d:
+                rep.error("SCHEMA", f"ficha de domínio sem '{key}' (SM §30)", rel)
+        _domain_governance(c, d, rep, rel, chars)
+        for region, s in (d.get("sentimento") or {}).items():
+            for metric in ("aprovacao", "devocao"):
+                v = s.get(metric)
+                if not isinstance(v, int) or not 0 <= v <= 100:
+                    rep.error("SENTIMENT_RANGE", f"{region}.{metric}={v} fora de 0–100 (SM §30-C)", rel)
+        if "banco" in d:
+            _bank(c, d["banco"], rep, rel, chars)
+        _wars(c, d, rep, rel, chars)
+        _attraction(c, d, rep, rel)
+        for m in d.get("ministros", []) or []:
+            if m.get("npc") not in chars:
+                rep.error("MINISTER_REF", f"ministro precisa ser NPC estabelecido: {m.get('npc')} (SM §30-A)", rel)
+            for key in ("pasta", "traco", "origem_da_confianca"):
+                if not m.get(key):
+                    rep.error("SCHEMA", f"ministro {m.get('npc')} sem '{key}' (SM §30-A)", rel)
+
+
+def _powers(c: Campaign) -> set:
+    return {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+
+
+def _wars(c: Campaign, d: dict, rep: Report, rel: str, chars: dict) -> None:
+    """Guerra de domínio em 3 camadas (SM §30, §34; rules/domain.json#war): estratégica → tática → consequência."""
+    from .dice import read_log
+
+    wars = d.get("guerras")
+    if not wars:
+        return
+    rules = c.universe.rules("domain")["war"]
+    phases = rules["phases"]
+    if not isinstance(wars, dict):
+        rep.error("WAR_SCHEMA", "guerras é objeto {<id>: {...}} (rules/domain.json#war.sheet)", rel)
+        return
+    log = read_log(c.root)
+    powers = _powers(c)
+    for wid, w in wars.items():
+        where = f"guerras.{wid}"
+        if not isinstance(w, dict) or w.get("fase") not in phases or not isinstance(w.get("batalhas", []), list):
+            rep.error("WAR_SCHEMA", f"{where}: fase ∈ {phases} e batalhas lista (rules/domain.json#war.sheet)", rel)
+            continue
+        if w.get("contra") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"{where}: guerra contra {w.get('contra')}, que não está no mapa político (SM §30)", rel)
+        stage = phases.index(w["fase"])
+        strat = w.get("estrategica") or {}
+        if stage >= 1:
+            roll = log.get(str(strat.get("roll")))
+            if not strat.get("comandante") or strat["comandante"] not in chars:
+                rep.error("WAR_LAYERS", f"{where}: camada estratégica sem comandante (personagem) — INT dos comandantes define as condições (SM §34)", rel)
+            elif roll is None or roll.get("actor") != strat["comandante"]:
+                rep.error("WAR_ROLL", f"{where}: estratégica cita rolagem {strat.get('roll')} que não é do comandante {strat['comandante']} "
+                                      f"no dice/log (o dado nunca sai da imaginação)", rel)
+        if stage >= 2 and not w.get("batalhas"):
+            rep.error("WAR_LAYERS", f"{where}: consequência sem batalha jogada — a camada tática são 1–2 batalhas em cena (SM §30)", rel)
+        for b in w.get("batalhas", []):
+            roll = log.get(str((b or {}).get("moral_roll")))
+            if roll is None or not str(roll.get("expr", "")).startswith(rules.get("morale_expr_prefix", "2d6")):
+                rep.error("WAR_ROLL", f"{where}: batalha {(b or {}).get('id')} sem moral rolada (2d6 + liderança, log_id do dado; SM §34)", rel)
+        if w["fase"] == "encerrada":
+            cons = w.get("consequencia") or {}
+            dead = cons.get("mortos_com_nome") or []
+            alive = [x for x in dead if (chars.get(x) or {}).get("status") != "dead"]
+            if not dead or alive or not (cons.get("mapa") or cons.get("tratado")):
+                rep.error("WAR_CONSEQUENCE", f"{where}: guerra encerrada exige mortos com nome (status dead{': ' + ', '.join(alive) if alive else ''}) "
+                                             f"e mapa ou tratado — guerra deixa fatura narrativa SEMPRE (SM §34)", rel)
+
+
+def _attraction(c: Campaign, d: dict, rep: Report, rel: str) -> None:
+    camps = d.get("campanhas_atracao")
+    if not camps:
+        return
+    if not isinstance(camps, dict):
+        rep.error("SCHEMA", "campanhas_atracao é objeto {<id>: {alvo, mensagem, inicio_day}} (rules/domain.json#population_attraction)", rel)
+        return
+    powers = _powers(c)
+    allies = {t.get("com") for t in d.get("tratados", []) or []}
+    for cid, camp in camps.items():
+        if not isinstance(camp, dict) or not isinstance(camp.get("inicio_day"), int) or not camp.get("mensagem"):
+            rep.error("SCHEMA", f"campanhas_atracao.{cid}: alvo, mensagem e inicio_day (inteiro) (rules/domain.json#population_attraction)", rel)
+            continue
+        if camp.get("alvo") != "sem_reino" and camp.get("alvo") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"campanhas_atracao.{cid}: alvo {camp.get('alvo')} fora do mapa político (ou 'sem_reino')", rel)
+        if camp.get("alvo") in allies:
+            rep.error("ATTRACTION_ALLY", f"campanhas_atracao.{cid}: recrutar população de {camp['alvo']}, com quem há tratado, destrói o tratado — "
+                                         f"rompa-o no mesmo turno (SM §30)", rel)
+
+
+def bank_reserve_need(bank: dict) -> int:
+    moeda = bank.get("moeda") or {}
+    return round(float(bank.get("reserva_minima", 0) or 0) * (int(moeda.get("emitido_copper", 0) or 0) + int(bank.get("depositos_copper", 0) or 0)))
+
+
+def _bank(c: Campaign, bank: dict, rep: Report, rel: str, chars: dict) -> None:
+    """Banco do domínio (SM §30-A-2): campos de rules/domain.json#fazenda.bank_fields; só o PC reencarnado o cria."""
+    moeda = bank.get("moeda") if isinstance(bank, dict) else None
+    ints = ("reservas_copper", "depositos_copper", "emprestimos_copper")
+    ok = isinstance(bank, dict) and bank.get("nome") and isinstance(moeda, dict) and moeda.get("nome") and moeda.get("lastro") \
+        and isinstance(moeda.get("emitido_copper"), int) and moeda["emitido_copper"] >= 0 \
+        and all(isinstance(bank.get(k), int) and bank[k] >= 0 for k in ints) \
+        and all(isinstance(bank.get(k), (int, float)) and 0 <= bank[k] <= 1 for k in ("reserva_minima", "juros_estacao")) \
+        and isinstance(bank.get("confianca"), int) and 0 <= bank["confianca"] <= 100
+    if not ok:
+        rep.error("BANK_SCHEMA", "banco exige nome, moeda {nome, emitido_copper ≥ 0, lastro}, reservas/depósitos/empréstimos inteiros ≥ 0, "
+                                 "reserva_minima e juros_estacao 0–1, confianca 0–100 (rules/domain.json#fazenda)", rel)
+        return
+    pc = chars.get(c.meta.get("player_character")) or {}
+    if (pc.get("profile") or {}).get("origin") != "reincarnated":
+        rep.error("MONOPOLY_REPLICATED", "banco central e papel-moeda são conceito da Terra: só o PC reencarnado os cria (SM §5-A, §30-A-2)", rel)
+    if bank["reservas_copper"] < bank_reserve_need(bank):
+        rep.warn("BANK_UNDER_RESERVED", f"reservas {bank['reservas_copper']} < {bank_reserve_need(bank)} (reserva mínima × notas e depósitos): "
+                                        f"má gestão é causa legítima de corrida (SM §30-A-2)", rel)
+
+
+# ---------------------------------------------------------------- escopo de regra (SM §29)
+def _table_rules(c: Campaign, rep: Report) -> None:
+    for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []):
+        scope = str(r.get("scope", ""))
+        head, _, target = scope.partition(":")
+        if head == "mundo" and not target:
+            continue
+        if head == "reino" and target and c.entity_exists(target):
+            continue
+        if head == "dominio" and target and c.exists(f"world/domains/{target}.json"):
+            continue
+        rep.error("SCOPE_REQUIRED", f"regra de mesa {r.get('id')} sem escopo válido (mundo | reino:<id> | dominio:<id>) (SM §29)", "world/table_rules.json")
+
+
+# ---------------------------------------------------------------- leis por região (rules/laws.json + world/table_rules.json)
+def law_status(c: Campaign, theme: str, location: str | None) -> tuple[str | None, str]:
+    """Situação do tema no local: 'crime' | 'legal' | None, e de onde veio. O escopo mais específico da cadeia vence."""
+    chain = c.location_chain(location)
+    best: tuple[int, int, str, str] | None = None  # (posição na cadeia, prioridade, status, fonte)
+
+    def consider(lid: str, status: str, source: str, prio: int) -> None:
+        nonlocal best
+        if lid in chain:
+            cand = (chain.index(lid), prio, status, source)
+            if best is None or cand[:2] < best[:2]:
+                best = cand
+
+    rules = c.universe.rules("laws") if (c.universe.root / "rules" / "laws.json").exists() else {}
+    t = (rules.get("themes") or {}).get(theme) or {}
+    for lid in t.get("crime_in", []):
+        consider(lid, "crime", f"rules/laws.json#{theme}", 1)
+    for lid in t.get("legal_in", []):
+        consider(lid, "legal", f"rules/laws.json#{theme}", 1)
+    for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []):
+        lei = r.get("lei") or {}
+        if lei.get("tema") != theme or lei.get("status") not in ("crime", "legal"):
+            continue
+        head, _, target = str(r.get("scope", "")).partition(":")
+        if head == "reino":
+            consider(target, lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+        elif head == "dominio" and c.exists(f"world/domains/{target}.json"):
+            consider(c.load(f"world/domains/{target}.json").get("capital"), lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+        elif head == "mundo":
+            consider(chain[-1] if chain else "", lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+    return (best[2], best[3]) if best else (None, "")
+
+
+# ---------------------------------------------------------------- soberania de casa/facção nova (SM §29)
+def _sovereignty(c: Campaign, rep: Report) -> None:
+    for fid, fac in c.factions().items():
+        where = f"entities/factions/{fid}.json"
+        s = fac.get("sovereignty")
+        if not isinstance(s, dict) or s.get("kind") not in SOVEREIGNTY:
+            rep.error("FACTION_SOVEREIGNTY",
+                      f"facção sem soberania: sovereignty.kind ∈ {SOVEREIGNTY} (SM §29 — respondida na primeira aparição)", where)
+            continue
+        if s["kind"] in ("vassala", "subordinada") and not (s.get("of") and c.entity_exists(s["of"])):
+            rep.error("FACTION_SOVEREIGNTY", f"'{s['kind']}' exige 'of' com o reino/território/organização acima (SM §29)", where)
+        if s["kind"] == "soberana" and not s.get("justification"):
+            rep.error("FACTION_SOVEREIGNTY", "soberana exige 'justification': por que nenhum vizinho a anexou (SM §29)", where)
+        if "banco" in fac:
+            rep.error("MONOPOLY_REPLICATED", "facção nativa com banco central/papel-moeda: o mundo vê o resultado, nunca replica o princípio "
+                                             "(SM §5-A, §30-A-2 — roubar o segredo é gancho, copiar é impossível)", where)
+        if "venerates" in fac and c.character(fac.get("venerates") or "") is None:
+            rep.error("REF", f"culto venera quem não existe: {fac.get('venerates')} (personagem da campanha)", where)
+
+
+# ---------------------------------------------------------------- recompensa de quest (SM §24)
+def _quest_rewards(c: Campaign, rep: Report) -> None:
+    table = c.universe.rules("economy").get("quest_rewards", {})
+    for qid, q in c.quests().items():
+        if q.get("type") != "guild" or q.get("rank") not in table:
+            continue
+        copper = (q.get("reward") or {}).get("copper")
+        if copper is None:
+            continue
+        paid = int(copper) + int(q.get("advance_paid_copper", 0) or 0)
+        lo, hi = table[q["rank"]]
+        if not lo <= paid <= hi and not q.get("reward_reason"):
+            rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
+                                      f"(SM §24; justificar em 'reward_reason')", f"quests/{qid}.json")
+
+
+# ---------------------------------------------------------------- preços praticados (SM §24)
+def price_bounds(u, item: str) -> tuple[float, float] | None:
+    """Faixa da tabela alargada pelos modificadores regionais da categoria (variação legítima por região)."""
+    from . import rules as R
+
+    econ = u.rules("economy")
+    try:
+        entry = R.price_entry(u, item) or {}
+    except EngineError:
+        entry = {}
+    if not isinstance(entry.get("range"), list):
+        return None
+    lo, hi = entry["range"]
+    hi = hi if hi is not None else float("inf")
+    cat = entry.get("category", item)
+    mults = [1.0] + [float(t[cat]) for t in econ.get("regional_modifiers", {}).values() if isinstance(t, dict) and cat in t]
+    return float(lo) * min(mults), float(hi) * max(mults)
+
+
+def _prices(c: Campaign, rep: Report) -> None:
+    """O GM registra preços praticados e os mantém coerentes; mudança só por causa legítima (SM §24)."""
+    u = c.universe
+    kinds = u.rules("economy").get("price_rules", {}).get("variation_kinds", {}).get("kinds", [])
+    where = "world/prices.json"
+    last: dict[tuple[str, str], int] = {}
+    for i, p in enumerate(c.load(where, {"practiced": []}).get("practiced", [])):
+        tag = f"practiced[{i}]"
+        if not isinstance(p, dict) or any(not p.get(k) for k in ("item", "region", "basis")) or not isinstance(p.get("price_copper"), int) \
+                or p["price_copper"] < 0:
+            rep.error("SCHEMA", f"{tag}: preço praticado exige item, region, price_copper (inteiro ≥ 0) e basis", where)
+            continue
+        if c.location(p["region"]) is None:
+            rep.error("REF", f"{tag}: local inexistente: {p['region']}", where)
+        if p.get("subject") and c.character(p["subject"]) is None:
+            rep.error("REF", f"{tag}: subject inexistente (a pessoa vendida): {p['subject']}", where)
+        if p.get("subject") and not (p.get("buyer") and (c.character(p["buyer"]) or c.faction(p["buyer"]))):
+            rep.error("REF", f"{tag}: venda de pessoa exige buyer existente (personagem ou facção): {p.get('buyer')}", where)
+        var = p.get("variation")
+        justified = isinstance(var, dict) and var.get("kind") in kinds and bool(var.get("note"))
+        if var is not None and not justified:
+            rep.error("SCHEMA", f"{tag}: variation exige kind ∈ {kinds} e note", where)
+        bounds = price_bounds(u, p["item"])
+        if bounds and not bounds[0] <= p["price_copper"] <= bounds[1] and not justified:
+            rep.error("PRICE_RANGE", f"{tag}: {p['item']} a {p['price_copper']} cobres fora da faixa {bounds[0]:g}–{bounds[1]:g} "
+                                     f"(rules/economy.json; SM §24 — justificar em 'variation')", where)
+        key = (p["item"], p["region"])
+        if key in last and last[key] != p["price_copper"] and not justified:
+            rep.error("PRICE_DRIFT", f"{tag}: {p['item']} em {p['region']} mudou de {last[key]} para {p['price_copper']} cobres "
+                                     f"sem causa (SM §24: preço registrado se mantém; região, evento ou raridade vão em 'variation')", where)
+        last[key] = p["price_copper"]
+
+
+def market(c: Campaign, region: str) -> tuple[list[str], list[dict]]:
+    """Mercado de um local: modificadores regionais que casam com a cadeia de locais (id sem 'loc_' ou kind)
+    e condições ativas do mundo cujo escopo está na cadeia (SM §24: região e evento, nunca o PC)."""
+    mods = c.universe.rules("economy").get("regional_modifiers", {})
+    chain = c.location_chain(region)
+    kinds = []
+    for lid in chain:
+        for key in (lid[4:] if lid.startswith("loc_") else lid, (c.location(lid) or {}).get("kind")):
+            if key in mods and key not in kinds and key != "source":
+                kinds.append(key)
+    today = c.today()
+    conds = [x for x in c.load("world/state.json", {"conditions": []}).get("conditions", [])
+             if isinstance(x, dict) and x.get("price_modifiers") and not x.get("expired")
+             and (x.get("scope") in chain or x.get("scope") in ("mundo", None))
+             and int(x.get("since_day", today)) <= today <= int(x.get("until_day", today))]
+    return kinds, conds
+
+
+def practiced_prices(c: Campaign, item: str, region: str | None = None) -> list[dict]:
+    return [p for p in c.load("world/prices.json", {"practiced": []}).get("practiced", [])
+            if isinstance(p, dict) and p.get("item") == item and (region is None or p.get("region") == region)]
+
+
+# ---------------------------------------------------------------- piso de população (SM §24-A)
+def _population(c: Campaign, rep: Report) -> None:
+    floors = c.universe.rules("domain")["population_floor"]
+    for rel in c.listdir("world/locations"):
+        loc = c.load(rel)
+        pop, size = loc.get("population"), loc.get("size")
+        if pop is None:
+            continue
+        band = floors.get(size)
+        if not isinstance(band, list):
+            rep.error("SCHEMA", f"população declarada exige 'size' ∈ rules/domain.json#population_floor (SM §24-A)", rel)
+            continue
+        if int(pop) < int(band[0]):
+            rep.error("POPULATION_FLOOR", f"{size} com {pop} habitantes < piso {band[0]} (SM §24-A: na dúvida, para cima)", rel)
+
+
+# ---------------------------------------------------------------- rotação de elenco e patrono (SM §38, XI-3)
+def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
+    meta = c.meta
+    now = int(meta["counters"].get("turn", 1)) - 1
+    cfg = meta.get("config") or {}
+    patron = cfg.get("patron") if isinstance(cfg.get("patron"), dict) else None
+    limits = c.universe.rules("origins").get("patron", {}).get("silence_warning_turns", {})
+    for rel in c.listdir("agent_state"):
+        stem = PurePosixPath(rel).stem
+        if stem == "world":
+            continue
+        last = c.load(rel).get("last_appearance_turn")
+        if patron and stem == patron.get("id"):
+            limit = limits.get(patron.get("presence"))
+            gap = now - int(str(last or "T0")[1:] or 0)
+            if limit and gap > int(limit):
+                rep.warn("PATRON_SILENT", f"patrono '{patron.get('presence')}' sem aparecer há {gap} turnos: o dial de presença é vinculante (SM XI-3, M4)", rel)

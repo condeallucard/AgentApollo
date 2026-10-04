@@ -1,0 +1,39 @@
+{
+  "id": "mundo_pleno_v7",
+  "name": "Mundo Pleno v7.8",
+  "source": [
+    "SM XI",
+    "SM §42"
+  ],
+  "description": "Preset padrão (SM XI): o MUNDO roda sempre em profundidade total e nunca é configurável; só o PC tem diais (origem, poder, deslocamento, patrono, herança, ritmo, dificuldade).",
+  "start_date": {
+    "year": 450,
+    "season": "primavera",
+    "day": 1,
+    "minute": 480
+  },
+  "start_date_note": "L-CRON sugere K440–470; K450 é o meio da faixa",
+  "default_config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "table_choices": "adaptation/table_choices.json"
+}

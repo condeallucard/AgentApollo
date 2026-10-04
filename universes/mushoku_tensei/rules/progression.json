@@ -1,0 +1,162 @@
+{
+  "source": "SM §36, §13, §9–11",
+  "xp": false,
+  "rule": "Progressão = treino narrado + marcos. Subir rank exige tempo de prática + geralmente tutor do rank acima + feito de demonstração",
+  "training_days": {
+    "source": "SM §36 (faixas em palavras); números em dias = rpg_interpretation",
+    "intermediario": {
+      "min": 60,
+      "typical": 180,
+      "label": "meses"
+    },
+    "avancado": {
+      "min": 365,
+      "typical": 730,
+      "label": "1–3 anos"
+    },
+    "santo": {
+      "min": 1095,
+      "typical": 2555,
+      "label": "3–10 anos ou marco extraordinário"
+    },
+    "rei": {
+      "min": 3650,
+      "typical": 7300,
+      "label": "décadas ou eventos únicos"
+    },
+    "imperial": {
+      "min": null,
+      "typical": null,
+      "label": "campanha inteira"
+    },
+    "deus": {
+      "min": null,
+      "typical": null,
+      "label": "campanha inteira"
+    }
+  },
+  "tutor": {
+    "required_from_rank": "santo",
+    "without_tutor_ceiling": "avancado",
+    "exception": "marco extraordinário registrado (genialidade)",
+    "source": "SM §36"
+  },
+  "milestones": {
+    "menor": [
+      "técnica nova",
+      "+1 atributo por treino físico focado"
+    ],
+    "medio": [
+      "rank baixo sobe",
+      "Touki desperta",
+      "silenciosa num rank já dominado (nativos)"
+    ],
+    "maior": [
+      "Santo em qualquer arte",
+      "olho mágico",
+      "círculo de elite"
+    ],
+    "supremo": [
+      "Rei+",
+      "desafiar uma Potência",
+      "peça do jogo cósmico"
+    ],
+    "validation": "'matei 50 lobos' não é marco; 'sobrevivi dois anos no Continente Demônio' é"
+  },
+  "multipliers": {
+    "reencarnado_infancia": {
+      "factor": 2,
+      "note": "todo treino da infância rende em dobro (SM §5-A)"
+    },
+    "crescimento_acelerado": {
+      "factor": 0.5,
+      "applies_to": "training_days",
+      "note": "bênção maior: tempos de rank pela metade (SM XI-4)"
+    }
+  },
+  "life_phases": {
+    "infancia": {
+      "ages": [
+        0,
+        10
+      ],
+      "note": "fase que define o teto; mana só cresce aqui; capítulos, não dias (SM §9)"
+    },
+    "adolescencia": {
+      "ages": [
+        10,
+        15
+      ],
+      "note": "o mundo se abre (SM §10)"
+    },
+    "adulta": {
+      "ages": [
+        15,
+        null
+      ],
+      "note": "aventura, carreira, família (SM §11)"
+    }
+  },
+  "time_skip": {
+    "source": "SM §13",
+    "steps": [
+      "declarar período e foco",
+      "processar todos os fluxos",
+      "parar em eventos de interrupção",
+      "retornar com cena que mostre o tempo"
+    ],
+    "flows": [
+      "rank/técnicas",
+      "atributos por treino físico",
+      "finanças (renda − custo de vida)",
+      "vínculos (evoluem, mas o nível não sobe em skip)",
+      "família",
+      "mundo (política, guerras, preços, mortes)",
+      "fama"
+    ],
+    "interruptions": [
+      "carta que muda tudo",
+      "morte próxima",
+      "catástrofe regional",
+      "oportunidade única",
+      "decisão que é do jogador"
+    ],
+    "rule": "o skip acelera o relógio, nunca decide pelo jogador nem pula recompensas"
+  },
+  "paths_to_top": {
+    "source": "SM §4-B",
+    "rule": "nenhum degrau é dado — cada um custa arcos de treino, aliados, perdas e escolhas; NENHUM é vetado: se o jogador construir o caminho, o mundo entrega o topo",
+    "steps": [
+      {
+        "n": 1,
+        "name": "Mestre de arte (Santo → Rei → Imperial)",
+        "how": "décadas de treino + tutores lendários + feitos; Rei já é lenda de geração; Imperial é figura histórica"
+      },
+      {
+        "n": 2,
+        "name": "Grande Potência (títulos disputáveis)",
+        "how": "chegar a Imperial/Deus numa escola e DESAFIAR o portador (Morte, Espada, Norte): nome nos monumentos, fama global instantânea e a fila de desafiantes"
+      },
+      {
+        "n": 3,
+        "name": "Poder de Calamidade",
+        "how": "mana Calamidade (4000+) + rank alto: enfrenta exércitos e monstros históricos — o caminho natural do Reencarnado de treino precoce"
+      },
+      {
+        "n": 4,
+        "name": "Vínculo com o Deus Exterior",
+        "how": "se essa origem foi escolhida: poder e orientação pelo vínculo, conforme os diais (gm/patron.md)"
+      },
+      {
+        "n": 5,
+        "name": "Remanescentes de outros deuses",
+        "how": "herdeiro/campeão de um legado morto das cinco faces (campeões adormecidos, artefatos com vontade, legados raciais) — missão antiga própria, por acordo com o GM"
+      },
+      {
+        "n": 6,
+        "name": "Semi-divindade (teto absoluto, narrativo)",
+        "how": "Calamidade + arte nível Deus + artefatos de era divina + feito que rivalize com entidade cósmica: ranks e CDs deixam de medi-lo; enredo de fim absoluto"
+      }
+    ]
+  }
+}

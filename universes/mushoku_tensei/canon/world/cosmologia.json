@@ -1,0 +1,85 @@
+{
+  "category": "world",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "loc_mundo_seis_faces",
+      "type": "location",
+      "kind": "mundo",
+      "name": "Mundo de Seis Faces",
+      "summary": "O mundo em forma de dado; a campanha se passa na face do Mundo Humano. No vazio interno do dado (o Mundo Vazio) habitam as entidades de topo.",
+      "source": [
+        "SM §2",
+        "L-CRON Era 1-2"
+      ]
+    },
+    {
+      "id": "loc_mundo_humano",
+      "type": "location",
+      "kind": "face",
+      "parent": "loc_mundo_seis_faces",
+      "name": "Mundo Humano",
+      "summary": "A única face que restou habitada; aqui vivem todas as raças desde a Guerra dos Deuses. Cinco continentes e o Mar de Ringus.",
+      "source": [
+        "L-CRON Era 2",
+        "L-GEO §0"
+      ]
+    },
+    {
+      "id": "loc_mundo_vazio",
+      "type": "location",
+      "kind": "plano",
+      "parent": "loc_mundo_seis_faces",
+      "name": "Mundo Vazio",
+      "summary": "Segundo a lenda, todos os mundos exceto o Humano foram destruídos, mas o Mundo Vazio, de onde vêm as entidades de topo, ainda existe.",
+      "source": [
+        "L-CRON Era 2"
+      ],
+      "in_world": "lenda"
+    },
+    {
+      "id": "cosm_deus_exterior",
+      "type": "entity_class",
+      "name": "O Deus Exterior",
+      "summary": "Entidade de FORA do cosmos de Mushoku Tensei — de outro dado —, que enxerga o Mundo de Seis Faces mas não pertence a ele. Reencarna o PC neste mundo e concede as bênçãos iniciais quando o jogador escolhe ter um patrono; por isso precisa de um CAMPEÃO: o PC é o único portal dele para dentro.",
+      "facts": [
+        {
+          "claim": "Não é NPC pré-pronto: é desenhado pelo jogador junto com o personagem, na Criação Express (nome, domínio, personalidade, motivo de ter escolhido esta alma e três diais)",
+          "source": "SM XI-3"
+        },
+        {
+          "claim": "Intervenção direta de poder no mundo é difícil e raríssima para um deus de fora — por isso o campeão existe",
+          "source": "SM XI-3"
+        },
+        {
+          "claim": "Não conhece o Deus Dragão (cosmos diferentes)",
+          "source": "SM XI-3"
+        },
+        {
+          "claim": "Só UM Reencarnado existe por campanha; a anomalia única é o que a torna preciosa para o Deus Exterior",
+          "source": "SM XI-1"
+        }
+      ],
+      "source": [
+        "SM XI-3",
+        "SM §4-B",
+        "SM XI-1"
+      ],
+      "obra_notes": [
+        "obra_deus_exterior"
+      ]
+    },
+    {
+      "id": "cosm_deuses_mortos",
+      "type": "entity_class",
+      "name": "Os deuses mortos das cinco faces",
+      "summary": "Os deuses das outras cinco faces estão mortos ou selados, mas deixaram HERANÇAS — campeões adormecidos, artefatos com vontade, legados raciais. Um PC pode tornar-se herdeiro de um legado morto, com missão antiga própria.",
+      "source": [
+        "SM §4-B",
+        "SM §4"
+      ]
+    }
+  ]
+}

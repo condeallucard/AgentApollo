@@ -1,0 +1,132 @@
+{
+  "category": "characters",
+  "description": "Figuras históricas e cósmicas citadas na cronologia. Vivas ou mortas conforme o cânone; o estado numa campanha mora na campanha.",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "char_deus_dragao_original",
+      "type": "character",
+      "name": "O primeiro Deus Dragão",
+      "summary": "Deus do Mundo Dragão. Convencido de que uma conspiração entre os mundos assassinara sua esposa, Lunaria, declarou a Guerra dos Deuses e devastou os mundos Fera, Mar, Céu e Demônio. Quando anunciou que invadiria também o Mundo Humano, seus cinco Generais Dragões o traíram; a batalha terminou em derrota mútua e ele SUCUMBIU AOS FERIMENTOS. Antes de morrer, enviou o filho ao futuro como herdeiro e confiou a Laplace o arquivo de todo o conhecimento.",
+      "facts": [
+        {
+          "claim": "Em cada mundo invadido, duelava e matava o deus local enquanto os generais massacravam a população",
+          "source": "L-CRON Era 2"
+        }
+      ],
+      "source": [
+        "L-CRON Era 2"
+      ],
+      "relations": [
+        {
+          "to": "char_lunaria",
+          "kind": "marido"
+        },
+        {
+          "to": "char_deus_dragao",
+          "kind": "pai"
+        }
+      ],
+      "obra_notes": [
+        "obra_deus_dragao",
+        "obra_hitogami"
+      ]
+    },
+    {
+      "id": "char_lunaria",
+      "type": "character",
+      "name": "Lunaria",
+      "summary": "Esposa do primeiro Deus Dragão; seu assassinato desencadeou a Guerra dos Deuses.",
+      "source": [
+        "L-CRON Era 2"
+      ]
+    },
+    {
+      "id": "char_ars",
+      "type": "character",
+      "name": "Ars",
+      "summary": "Herói que, com seis companheiros, derrotou os cinco Lordes Demônios e a Imperatriz Kishirika na Primeira Grande Guerra Humano-Demônio; fundou o Reino de Asura, cuja capital leva seu nome.",
+      "source": [
+        "L-CRON Era 4",
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "char_santa_milis",
+      "type": "character",
+      "name": "Santa Milis",
+      "summary": "Fundadora da religião Milis durante a Primeira Grande Guerra Humano-Demônio; a lenda diz que abriu a Estrada da Espada Sagrada com um único golpe.",
+      "source": [
+        "L-CULT §1.1",
+        "L-CULT §1.3"
+      ]
+    },
+    {
+      "id": "char_giger",
+      "type": "character",
+      "name": "Deus Besta Giger",
+      "summary": "Liderou a defesa da Grande Floresta há ~5.500 anos; herói fundador da raça bestial; o clã Doldia descende dele.",
+      "source": [
+        "L-CULT §4"
+      ]
+    },
+    {
+      "id": "char_aldebaran",
+      "type": "character",
+      "name": "Cavaleiro Dourado Aldebaran",
+      "summary": "Portador da Armadura do Deus da Luta na Segunda Guerra; a lenda atribui a ele o golpe que partiu o Grande Continente, mas ele já havia morrido e abandonado a armadura antes disso. História e lenda o confundem com Badigadi.",
+      "source": [
+        "L-CRON Era 5"
+      ],
+      "relations": [
+        {
+          "to": "item_armadura_deus_luta",
+          "kind": "portador original"
+        }
+      ]
+    },
+    {
+      "id": "char_kalman_i",
+      "type": "character",
+      "name": "Kalman I",
+      "aliases": [
+        "primeiro Deus Norte"
+      ],
+      "summary": "Um dos três sobreviventes da batalha final contra Laplace; fundador da linhagem Kalman do Deus Norte.",
+      "source": [
+        "L-CRON Era 9",
+        "L-NPC §1.6"
+      ]
+    },
+    {
+      "id": "char_urupen",
+      "type": "character",
+      "name": "Deus Dragão Urupen",
+      "summary": "Deus Dragão Urupen: um dos três heróis sobreviventes da batalha final contra Laplace (com Kalman I e Perugius).",
+      "source": [
+        "L-CRON Era 9"
+      ]
+    },
+    {
+      "id": "char_kalman_ii",
+      "type": "character",
+      "name": "Kalman II",
+      "summary": "A lenda local de Rapan diz que foi o Deus Norte Kalman II quem derrubou o Grande Behemoth onde a cidade nasceu.",
+      "source": [
+        "L-GEO §4"
+      ],
+      "in_world": "lenda local de Rapan"
+    },
+    {
+      "id": "char_largon_hargon",
+      "type": "character",
+      "name": "Largon-Hargon, o Subterrâneo",
+      "summary": "Rei Demônio da Primeira Guerra que construiu a fortaleza subterrânea hoje chamada Ruínas de Galgua.",
+      "source": [
+        "L-GEO §1.3"
+      ]
+    }
+  ]
+}

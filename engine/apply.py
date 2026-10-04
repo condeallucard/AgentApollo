@@ -1,0 +1,1095 @@
+"""Aplicação atômica de um registro de turno.
+
+Fluxo: identidade (id, revisão-base, sessão) → rolagens auditáveis →
+operações com permissão por papel → invariantes por arquivo → decisões de
+NPC limitadas ao conhecimento deles → eventos, conhecimento, fatos, rumores,
+memória → tempo e tick do mundo → cena e menu → validação do estado
+resultante → commit (tudo ou nada; ``campaign.json`` por último).
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from datetime import datetime, timezone
+
+from . import calendar as cal_mod
+from . import dice as dice_mod
+from . import rules as R
+from .campaign import Campaign, safe_rel
+from .errors import EngineError, Report
+from .domain import check_seasons
+from .magic import check_casts
+from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
+from .ops import apply_op
+from .permissions import check as perm_check, load_permissions
+from .validate import EVENT_TYPES, MEMORY_KINDS, validate_campaign
+from .world import compute_tick, rumor_reach
+
+DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
+                 "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
+DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
+
+
+class ApplyResult(dict):
+    pass
+
+
+def turn_rel(c: Campaign, ref: str) -> str:
+    ref = ref.replace("\\", "/")
+    if "/turns/" in ref:
+        ref = "turns/" + ref.split("/turns/")[-1]
+    elif not ref.startswith("turns/"):
+        ref = f"turns/{ref}" if ref.endswith(".json") else f"turns/{ref}.json"
+    return safe_rel(ref)
+
+
+def apply_turn(c: Campaign, ref: str) -> ApplyResult:
+    """Tudo ou nada: qualquer falha descarta o que estava em staging."""
+    try:
+        return _apply_turn(c, ref)
+    except BaseException:
+        c.discard()
+        raise
+
+
+def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
+    rel = turn_rel(c, ref)
+    turn = c.load_copy(rel)
+    meta = c.load_copy("campaign.json")
+    if turn.get("status") == "applied":
+        return ApplyResult(ok=True, already_applied=True, turn=turn.get("turn"), written=[], warnings=[])
+    if turn.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"turno {turn.get('turn')} está '{turn.get('status')}'")
+
+    rep = Report()
+    u = c.universe
+    perms = load_permissions()
+    expected = f"T{int(meta['counters']['turn']):06d}"
+    if turn.get("turn") != expected:
+        rep.error("TURN_ID", f"id {turn.get('turn')} ≠ próximo esperado {expected} (use `turn new`)")
+    if rel != f"turns/{turn.get('turn')}.json":
+        rep.error("TURN_ID", f"arquivo {rel} não corresponde ao id {turn.get('turn')}")
+    if turn.get("base_revision") != meta["revision"]:
+        rep.error("STALE_REVISION", f"turno escrito sobre a revisão {turn.get('base_revision')}, campanha está na {meta['revision']}")
+    if turn.get("session") != meta["session"]["current"]:
+        rep.error("SESSION", f"sessão {turn.get('session')} ≠ atual {meta['session']['current']}")
+    if not rep.ok:
+        raise _fail(rep)
+
+    intent = turn.get("intent") or {}
+    relevant = bool(turn.get("relevant", True))
+    if relevant and not intent.get("type"):
+        rep.error("SCHEMA", "turno relevante sem intent.type")
+    if intent.get("actor") and not c.entity_exists(intent["actor"]):
+        rep.error("REF", f"ator inexistente: {intent['actor']}")
+
+    _check_rolls(c, turn, rep)
+    check_casts(c, turn, rep)
+    check_seasons(c, turn, rep)
+    _apply_config(c, turn, rep)
+    original_docs = _apply_ops(c, turn, rep, perms)
+    _check_roll_refs(c, turn, rep)
+    _check_death_saves(c, turn, rep, original_docs)
+    _check_laws(c, turn, rep, original_docs)
+    _check_seal_transfers(c, turn, rep, original_docs)
+    _check_heritage_release(c, turn, rep, original_docs)
+    _check_fame_and_devotion(c, turn, rep, original_docs)
+    _check_treasury(c, turn, rep, original_docs)
+    _check_population(c, turn, rep, original_docs)
+    _check_marriages(c, turn, rep, original_docs)
+    _check_file_invariants(c, turn, rep, original_docs)
+
+    # tempo (o relógio do fim do turno data eventos e conhecimento)
+    cal = u.calendar()
+    clock_before = c.load_copy("world/clock.json")
+    start_abs = int(clock_before["absolute_day"])
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    if minutes < 0:
+        rep.error("TIME_BACKWARDS", "advance_minutes negativo")
+        minutes = 0
+    clock_after = cal_mod.advance(cal, clock_before, minutes) if minutes else clock_before
+    if minutes:
+        c.stage("world/clock.json", clock_after)
+    end_abs = int(clock_after["absolute_day"])
+
+    event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
+    _check_npc_decisions(c, turn, rep, event_ids)
+    k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
+    f_ids = _apply_facts(c, turn, rep, end_abs)
+    r_ids = _apply_rumors(c, turn, rep, end_abs)
+
+    _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
+    tick = None
+    if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
+        tick = compute_tick(c, start_abs, end_abs, clock_after, original_docs)
+        tick_events = [dict(e, auto_knowledge=e.get("auto_knowledge", False)) for e in tick["events"]]
+        tick_ids = _append_events(c, turn, rep, tick_events, end_abs, clock_after)
+        turn.pop("_auto_knowledge", None)
+        event_ids.extend(tick_ids)
+        k_ids += _apply_knowledge(c, tick["knowledge"], rep, turn, end_abs, [])
+        turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
+
+    m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
+    _update_world_counters(c, turn, relevant)
+    _check_mentions_and_content(c, turn, rep)
+
+    if not rep.ok:
+        c.discard()
+        raise _fail(rep)
+
+    # finalizar registro e índice
+    new_rev = int(meta["revision"]) + 1
+    turn["status"] = "applied"
+    turn["applied"] = "tool"
+    turn["revision_after"] = new_rev
+    turn["clock_before"] = {"absolute_day": start_abs, "minute": clock_before.get("minute", 0)}
+    turn["clock_after"] = {"absolute_day": end_abs, "minute": clock_after.get("minute", 0), "label": cal_mod.label(cal, clock_after)}
+    turn["assigned"] = {"events": event_ids, "knowledge": k_ids, "facts": f_ids, "rumors": r_ids, "memory": m_ids}
+    turn["applied_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    c.stage(rel, turn)
+    staged_meta = c.load_copy("campaign.json")
+    staged_meta["revision"] = new_rev
+    staged_meta["current"]["turn"] = turn["turn"]
+    staged_meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1
+    c.stage("campaign.json", staged_meta)
+
+    post = validate_campaign(c)
+    if not post.ok:
+        c.discard()
+        post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
+        raise _fail(post)
+    written = c.commit()
+    return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
+                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + post.warnings)
+
+
+class ValidationFailed(EngineError):
+    def __init__(self, report: Report):
+        super().__init__("VALIDATION_FAILED", "; ".join(f"[{e['code']}] {e['message']}" for e in report.errors))
+        self.report = report
+
+
+def _fail(rep: Report) -> ValidationFailed:
+    return ValidationFailed(rep)
+
+
+# ---------------------------------------------------------------- rolagens
+def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
+    u = c.universe
+    log = None
+    pool = None
+    for i, roll in enumerate(turn.get("rolls", []) or []):
+        where = f"rolls[{i}]"
+        src = str(roll.get("source", ""))
+        if roll.get("degree") == "auto_success":
+            continue
+        dice = roll.get("dice") or []
+        if not dice:
+            rep.error("ROLL_SCHEMA", f"{where}: rolagem sem dados")
+            continue
+        kept = roll.get("kept", sum(dice))
+        mod = roll.get("modifier", 0)
+        if roll.get("total") is not None and int(roll["total"]) != int(kept) + int(mod):
+            rep.error("ROLL_MATH", f"{where}: total {roll['total']} ≠ {kept} + {mod}")
+        if roll.get("dc") is not None and roll.get("degree"):
+            natural = kept if roll.get("formula", "").lower().startswith(("1d20", "d20")) else None
+            expected = R.degree(u, int(roll["total"]), int(roll["dc"]), natural)
+            if expected != roll["degree"]:
+                rep.error("ROLL_DEGREE", f"{where}: grau '{roll['degree']}' ≠ '{expected}' pelas regras")
+        if src == "engine":
+            log = log if log is not None else dice_mod.read_log(c.root)
+            rec = log.get(roll.get("log_id"))
+            if rec is None or rec.get("dice") != dice:
+                rep.error("ROLL_UNVERIFIED", f"{where}: rolagem 'engine' sem registro correspondente em dice/log.jsonl")
+        elif src.startswith("pool#"):
+            pool = pool if pool is not None else dice_mod.read_pool(c.root)
+            try:
+                _, sides, _ = dice_mod.parse(roll.get("formula", "d20"))
+                first = int(src.split("#", 1)[1])
+            except (EngineError, ValueError):
+                rep.error("ROLL_SCHEMA", f"{where}: fonte de pool inválida {src}")
+                continue
+            for k, value in enumerate(dice):
+                line = pool.get(first + k, {})
+                if line.get(sides) != value:
+                    rep.error("ROLL_UNVERIFIED", f"{where}: valor {value} não confere com pool#{first + k:04d}")
+        elif src in ("tools/roll", "manual", "player"):
+            rep.warn("ROLL_UNVERIFIABLE", f"{where}: rolagem '{src}' não é verificável pelo engine")
+        else:
+            rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
+    # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
+    log = log if log is not None else dice_mod.read_log(c.root)
+    shown = {r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
+    hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
+    if hidden:
+        rep.error("ROLL_HIDDEN", f"rolagens feitas para {turn.get('turn')} e ausentes do registro: {', '.join(hidden)} — "
+                                 f"todo dado rolado vale; para refazer a ação, descarte o turno")
+    seen: dict[str, int] = {}
+    for roll in turn.get("rolls", []) or []:
+        if roll.get("initiative"):
+            seen[roll.get("actor")] = seen.get(roll.get("actor"), 0) + 1
+    for actor, n in seen.items():
+        if n > 1:
+            rep.error("ROLL_DUPLICATE", f"iniciativa de {actor} rolada {n} vezes no mesmo turno: vale a primeira; descarte o turno para recomeçar")
+
+
+def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
+    """Operação que cita rolagem (reason 'roll:r2', 'roll:r2+r3', 'roll:r2/2') grava exatamente o valor rolado (AGENTS §8).
+
+    Exceção: o recurso para em 0 ("PV 0 = caído", checks.json#death_saves) — o excesso do dano se perde.
+    """
+    totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
+    itype = (turn.get("intent") or {}).get("type") or ""
+    pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
+    for i, op in enumerate(turn.get("state_changes", []) or []):
+        where = f"state_changes[{i}]"
+        reason = str(op.get("reason") or "")
+        if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") in ("inc", "set")
+                and isinstance(op.get("value"), (int, float)) and op["value"] > 0 and not reason):
+            rep.warn("MONEY_UNSOURCED", f"{where}: dinheiro do PC {'vira' if op.get('op') == 'set' else 'ganha'} {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
+                                        f"negocio:<id>, roll:<id>…) — anti-inflação e anti-miséria pedem a conta (SM §24)")
+        if not reason.startswith("roll:"):
+            if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")
+                    and isinstance(op.get("value"), (int, float)) and op["value"] < 0 and not reason):
+                rep.warn("DAMAGE_UNSOURCED", f"{where}: dano sem rolagem citada (reason 'roll:<id>' liga o PV ao dado)")
+            continue
+        spec = reason[len("roll:"):]
+        spec, _, div = spec.partition("/")
+        ids = [x for x in spec.split("+") if x]
+        missing = [x for x in ids if totals.get(x) is None]
+        if not ids or missing or (div and not div.isdigit()) or div == "0":
+            rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
+                                  f"use roll:<id>[+<id>][/N])")
+            continue
+        expected = max(0, sum(int(totals[x]) for x in ids)) // (int(div) if div else 1)
+        value = op.get("value")
+        if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \
+                and _staged_value(c, op) == 0:
+            continue  # parou em 0: o excesso se perde
+        if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
+            rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação; "
+                                  f"só um recurso que para em 0 grava menos)")
+
+
+def _check_laws(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Onde o tema é crime (rules/laws.json, world/table_rules.json), o ato exige evento crime no mesmo turno."""
+    from .sm_rules import law_status
+
+    laws = c.universe.rules("laws").get("themes", {}) if (c.universe.root / "rules" / "laws.json").exists() else {}
+    has_crime = any(e.get("type") == "crime" for e in turn.get("events", []) or [])
+    for theme, t in laws.items():
+        conds = set(t.get("conditions", []))
+        acts: list[tuple[str, str]] = []
+        for rel, before in originals.items():
+            after = c.load(rel, None)
+            if rel.startswith("entities/characters/") and isinstance(after, dict):
+                old = {x.get("id") for x in (before or {}).get("conditions", []) or [] if isinstance(x, dict)}
+                new = {x.get("id") for x in after.get("conditions", []) or [] if isinstance(x, dict)}
+                if (new - old) & conds:
+                    acts.append((after.get("location"), f"{after.get('id')} sob {', '.join(sorted((new - old) & conds))}"))
+                elif new & conds and before and before.get("location") != after.get("location") \
+                        and law_status(c, theme, before.get("location"))[0] != "crime":
+                    acts.append((after.get("location"), f"{after.get('id')} levado sob {', '.join(sorted(new & conds))} para onde é crime"))
+            if rel == "world/prices.json" and isinstance(after, dict):
+                n = len((before or {}).get("practiced", []) or [])
+                for p in (after.get("practiced") or [])[n:]:
+                    if t.get("price_tag") in (p.get("tags") or []):
+                        acts.append((p.get("region"), f"venda de {p.get('item')}"))
+        for loc, what in acts:
+            status, source = law_status(c, theme, loc)
+            if status == "crime" and not has_crime:
+                rep.error("CRIME_UNRECORDED", f"{what} em {loc}: {theme} é crime ali ({source}) — registre o evento type crime "
+                                              f"(testemunhas, rumor, lei) no mesmo turno")
+
+
+def _seal_owners(doc: dict | None) -> dict[str, str]:
+    return {x["id"]: x.get("owner") for x in (doc or {}).get("conditions", []) or []
+            if isinstance(x, dict) and x.get("id") and "owner" in x}
+
+
+def _check_seal_transfers(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quem detém o selo manda na pessoa (L-CULT): a venda passa o owner ao comprador no mesmo turno, e dono trocado
+    sem venda nem evento com o novo dono é mudança só narrada (rules/laws.json#transfer; AGENTS.md §4)."""
+    sales: dict[str, dict] = {}
+    if "world/prices.json" in originals:
+        n = len((originals["world/prices.json"] or {}).get("practiced", []) or [])
+        for p in (c.load("world/prices.json", {}).get("practiced") or [])[n:]:
+            if isinstance(p, dict) and p.get("subject"):
+                sales[p["subject"]] = p
+    for subject, p in sales.items():
+        doc = c.load(c.character_path(subject), None)
+        buyer = p.get("buyer")
+        if doc is None or not buyer or not (c.character(buyer) or c.faction(buyer)):
+            continue  # REF do preço praticado (sm_rules._prices) já reprova
+        owners = _seal_owners(doc)
+        if not owners:
+            rep.error("SEAL_OWNER", f"venda de {subject}, que não está sob selo com owner: escravizar e vender são atos "
+                                    f"registrados (condição com owner) (rules/laws.json#transfer)")
+        elif any(o != buyer for o in owners.values()):
+            stale = ", ".join(f"{k}→{o}" for k, o in owners.items() if o != buyer)
+            rep.error("SEAL_OWNER", f"{subject} vendido a {buyer}, mas o selo segue com {stale}: a venda passa o owner ao "
+                                    f"comprador no mesmo turno (rules/laws.json#transfer)")
+    actors = {a for e in turn.get("events", []) or [] for a in (e.get("actors") or [])}
+    for rel, before in originals.items():
+        if not rel.startswith("entities/characters/") or before is None:
+            continue
+        after = c.load(rel, None)
+        old, new = _seal_owners(before), _seal_owners(after)
+        for cond, owner in new.items():
+            if cond in old and old[cond] != owner and (after or {}).get("id") not in sales and owner not in actors:
+                rep.error("SEAL_OWNER", f"{(after or {}).get('id')}: {cond} passou de {old[cond]} para {owner} sem venda "
+                                        f"(preço praticado com subject/buyer) nem evento com o novo dono (rules/laws.json#transfer)")
+
+
+def _in_place(c: Campaign, region: str | None, loc: str | None) -> bool:
+    return bool(region and loc) and (region in c.location_chain(loc) or loc in c.location_chain(region) or region == loc)
+
+
+def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False) -> bool:
+    """Algo aconteceu ali neste turno (evento; com testemunhas se ``public``) ou a notícia chegou (rumor nascido neste
+    turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto."""
+    for e in turn.get("events", []) or []:
+        if (e.get("witnesses") or not public) and _in_place(c, region, e.get("location")):
+            return True
+    if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or []):
+        return True
+    chain = set(c.location_chain(region)) | {region}
+    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []))
+
+
+def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Renome e reputação mudam por feito no lugar ou rumor que chegou (SM §28); devoção sobe devagar e por cena
+    pública, lenda ou estação (SM §30-C) — rules/social.json#fame.sourcing, rules/domain.json#popular_sentiment.devotion."""
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
+        before = (originals["world/fame.json"] or {}).get("regions") or {}
+        for region, rec in (c.load("world/fame.json", {}).get("regions") or {}).items():
+            b = before.get(region) or {"renome": 0, "reputacao": 50}
+            grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
+            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region):
+                rep.error("FAME_UNSOURCED", f"fama em {region} muda sem feito ali nem rumor que tenha chegado: fama viaja por boca, "
+                                            f"local em dias, regional em meses (SM §28; exceção: reason sete_potencias:<assento>)")
+    dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
+    step = int(dev.get("max_step_per_turn", 100))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        season = any(e.get("domain") == after.get("id") for e in turn.get("events", []) or [])
+        old = before.get("sentimento") or {}
+        for region, sent in (after.get("sentimento") or {}).items():
+            if region not in old:
+                continue
+            delta = int(sent.get("devocao", 0) or 0) - int(old[region].get("devocao", 0) or 0)
+            if abs(delta) > step:
+                rep.error("DEVOTION_JUMP", f"{rel}: devoção em {region} {delta:+d} num turno (máx. ±{step}): amor ao governante "
+                                           f"é mais lento que a aprovação (SM §30-C; rules/domain.json#popular_sentiment.devotion)")
+            if delta and not season and not _place_sourced(c, turn, region, public=True):
+                rep.error("DEVOTION_UNSOURCED", f"{rel}: devoção em {region} muda sem cena pública ali (evento com testemunhas), "
+                                                f"lenda que chegou (rumor) nem evento da estação (SM §30-C)")
+
+
+def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Fazenda (SM §24, §30-A-2; rules/domain.json#fazenda): tesouro e reservas mudam com causa; emissão exige reserva;
+    confiança do banco só cai por causa real."""
+    from .sm_rules import bank_reserve_need
+
+    events = bool(turn.get("events"))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        reasons = _reasons_for(turn, rel)
+        b_bank, a_bank = before.get("banco") or {}, after.get("banco") or {}
+        moved = [k for k, old, new in (("tesouro_copper", before.get("tesouro_copper"), after.get("tesouro_copper")),
+                                       ("banco.reservas_copper", b_bank.get("reservas_copper", 0), a_bank.get("reservas_copper", 0)))
+                 if old != new]
+        if moved and not reasons:
+            rep.error("TREASURY_UNSOURCED", f"{rel}: {', '.join(moved)} muda sem reason (domain_season:, banco:, causa:, tributo:…) — "
+                                            f"ouro não nasce de decreto (SM §24, §30-A-2)")
+        if not isinstance(a_bank, dict) or not a_bank:
+            continue
+        b_out = int((b_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(b_bank.get("depositos_copper", 0) or 0)
+        a_out = int((a_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(a_bank.get("depositos_copper", 0) or 0)
+        if a_out > b_out and int(a_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(a_bank):
+            rep.error("BANK_RESERVE", f"{rel}: notas/depósitos sobem para {a_out} com reservas {a_bank.get('reservas_copper')} < "
+                                      f"{bank_reserve_need(a_bank)} (reserva_minima × emitido+depósitos; rules/domain.json#fazenda)")
+        b_conf, a_conf = b_bank.get("confianca"), a_bank.get("confianca")
+        if isinstance(b_conf, int) and isinstance(a_conf, int) and a_conf < b_conf:
+            mismanaged = int(b_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(b_bank)
+            if not any(r.startswith("causa:") for r in reasons) or not (events or mismanaged):
+                rep.error("BANK_RUN_UNCAUSED", f"{rel}: confiança do banco {b_conf}→{a_conf} sem reason 'causa:<…>' e causa real "
+                                               f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
+
+
+def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Gente não aparece por decreto (SM §30, §24-A): migração respeita semanas e meses; sem causa, só crescimento orgânico."""
+    rules = c.universe.rules("domain").get("population_attraction", {})
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        old, new = int(before.get("populacao", 0) or 0), int(after.get("populacao", 0) or 0)
+        if new <= old or old <= 0:
+            continue
+        share = (new - old) / old
+        reasons = _reasons_for(turn, rel)
+        migr = [r.split(":", 1)[1] for r in reasons if r.startswith("migracao:")]
+        if migr:
+            camp = (after.get("campanhas_atracao") or {}).get(migr[0])
+            if not isinstance(camp, dict):
+                rep.error("REF", f"{rel}: reason migracao:{migr[0]} sem campanha em campanhas_atracao")
+                continue
+            elapsed = c.today() - int(camp.get("inicio_day", c.today()))
+            if elapsed < int(rules.get("first_migrants_days", 14)) or (share > float(rules.get("wave_share", 0.1))
+                                                                      and elapsed < int(rules.get("wave_days", 60))):
+                rep.error("ATTRACTION_TOO_FAST", f"{rel}: +{share:.0%} de gente {elapsed} dia(s) após a campanha {migr[0]}: primeiros migrantes em "
+                                                 f"semanas, onda em meses — nunca instantâneo (SM §30)")
+        elif not any(":" in r for r in reasons) and share > float(rules.get("organic_share_per_turn", 0.02)):
+            rep.error("POPULATION_JUMP", f"{rel}: população {old}→{new} (+{share:.0%}) sem causa (migracao:, conquista:, crescimento:) — "
+                                         f"crescimento orgânico é lento (SM §30)")
+
+
+def _dying_saves(doc: dict | None) -> dict | None:
+    for cond in (doc or {}).get("conditions", []) or []:
+        if isinstance(cond, dict) and cond.get("id") == "morrendo":
+            return {"successes": 0, "failures": 0, **(cond.get("saves") or {})}
+    return None
+
+
+def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Teste de morte rolado entra na ficha: +1 sucesso ou +1 falha em conditions[morrendo].saves (checks.json#death_saves)."""
+    want: dict[str, dict] = {}
+    for roll in turn.get("rolls", []) or []:
+        if roll.get("death_save"):
+            w = want.setdefault(roll.get("actor"), {"successes": 0, "failures": 0, "nat20": False})
+            if roll.get("degree") in ("success", "critical_success"):
+                w["successes"] += 1
+            else:
+                w["failures"] += 1
+            w["nat20"] = w["nat20"] or roll.get("kept") == 20
+    for actor, w in want.items():
+        rel = f"entities/characters/{actor}.json"
+        before = _dying_saves(originals.get(rel) if rel in originals else c.load(rel, {}))
+        if before is None:
+            rep.error("DEATH_SAVE", f"teste de morte de {actor}, que não está 'morrendo' (gm/combat.md §3)")
+            continue
+        after_doc = c.load(rel, {})
+        after = _dying_saves(after_doc)
+        conds = {x.get("id") for x in after_doc.get("conditions", []) or [] if isinstance(x, dict)}
+        if after is None and (after_doc.get("status") == "dead" or "estabilizado" in conds
+                              or int(((after_doc.get("stats") or {}).get("hp") or {}).get("current", 0)) >= 1):
+            continue  # saiu de 'morrendo' no mesmo turno: morto, estabilizado ou de pé
+        if w["nat20"] and int(((after_doc.get("stats") or {}).get("hp") or {}).get("current", 0)) >= 1:
+            continue  # 20 natural: recupera 1 PV (checks.json#death_saves)
+        expected = {k: before[k] + w[k] for k in ("successes", "failures")}
+        got = {k: (after or {}).get(k) for k in ("successes", "failures")}
+        if got != expected:
+            rep.error("DEATH_SAVE", f"{actor}: teste de morte rolado não registrado — conditions[id=morrendo].saves deveria ser "
+                                    f"{expected}, está {got} (checks.json#death_saves)")
+
+
+def _staged_value(c: Campaign, op: dict):
+    try:
+        doc = c.load(safe_rel(op.get("file", "")))
+        for key in str(op.get("path", "")).split("."):
+            doc = doc[key]
+        return doc
+    except (EngineError, KeyError, TypeError):
+        return None
+
+
+# ---------------------------------------------------------------- diais
+CONFIG_ENUMS = {"origin": "origin", "starting_power": "starting_power", "travel": "travel",
+                "difficulty": "difficulty", "pace": "pace"}
+
+
+def _apply_config(c: Campaign, turn: dict, rep: Report) -> None:
+    cfg = turn.get("config")
+    if not cfg:
+        return
+    itype = (turn.get("intent") or {}).get("type") or ""
+    if not (itype.startswith("creation.") or itype == "meta.config"):
+        rep.error("CONFIG_LOCKED", "diais só mudam em turno creation.* ou meta.config (pedido do jogador)")
+        return
+    if not isinstance(cfg, dict):
+        rep.error("SCHEMA", "config deve ser objeto")
+        return
+    dials = c.universe.rules("origins").get("mundo_pleno_dials", {})
+    for key, enum in CONFIG_ENUMS.items():
+        if key in cfg and dials.get(enum) and cfg[key] not in dials[enum]:
+            rep.error("BAD_DIAL", f"config.{key}={cfg[key]!r} fora de {dials[enum]}")
+    meta = c.load_copy("campaign.json")
+    meta["config"] = {**meta.get("config", {}), **cfg}
+    c.stage("campaign.json", meta)
+
+
+# ---------------------------------------------------------------- operações
+def _apply_ops(c: Campaign, turn: dict, rep: Report, perms: dict) -> dict[str, object]:
+    originals: dict[str, object] = {}
+    for i, op in enumerate(turn.get("state_changes", []) or []):
+        where = f"state_changes[{i}]"
+        try:
+            rel = safe_rel(op.get("file", ""))
+        except EngineError as exc:
+            rep.error(exc.code, f"{where}: {exc.message}")
+            continue
+        if not rel.endswith(".json"):
+            rep.error("BAD_PATH", f"{where}: só arquivos .json de estado")
+            continue
+        if str(op.get("by", "")).startswith("narrator"):
+            rep.error("NARRATOR_WRITE", f"{where}: o narrador nunca altera o estado")
+            continue
+        reason = perm_check(op.get("by"), rel, perms) if op.get("by") else "operação sem 'by'"
+        if reason:
+            rep.error("PERMISSION", f"{where}: {reason}")
+            continue
+        try:
+            if op.get("op") == "create":
+                if c.exists(rel):
+                    rep.error("EXISTS", f"{where}: {rel} já existe")
+                    continue
+                if not isinstance(op.get("value"), dict):
+                    rep.error("BAD_OP", f"{where}: create exige objeto em 'value'")
+                    continue
+                originals.setdefault(rel, None)
+                c.stage(rel, copy.deepcopy(op["value"]))
+            else:
+                doc = c.load_copy(rel)
+                originals.setdefault(rel, copy.deepcopy(doc))
+                new, _, _ = apply_op(doc, op)
+                c.stage(rel, new)
+        except EngineError as exc:
+            rep.error(exc.code, f"{where}: {exc.message}")
+    return originals
+
+
+def _reasons_for(turn: dict, rel: str) -> list[str]:
+    return [str(op.get("reason", "")) for op in turn.get("state_changes", []) or [] if op.get("file") == rel and op.get("reason")]
+
+
+def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    u = c.universe
+    intent_type = (turn.get("intent") or {}).get("type") or ""
+    for rel, before in originals.items():
+        after = c.load(rel)
+        reasons = _reasons_for(turn, rel)
+        if rel.startswith("entities/characters/") and isinstance(after, dict):
+            b = before or {}
+            # mana trava na maturação (SM §18, MT-CAN-02)
+            bmax = ((b.get("stats") or {}).get("mana") or {}).get("max")
+            amax = ((after.get("stats") or {}).get("mana") or {}).get("max")
+            if before is not None and isinstance(bmax, (int, float)) and isinstance(amax, (int, float)) and amax > bmax:
+                age = c.age_of(after)
+                traits = {t.get("id") for t in (after.get("abilities") or {}).get("traits", []) if isinstance(t, dict)}
+                by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
+                if (age is None or age >= u.maturation_age()) and not by_trait:
+                    rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18)")
+            # tutor para Santo+ (SM §36); rank inválido fica para o validador (BAD_RANK)
+            santo = u.rank_index("santo")
+            for disc, rank in ((after.get("abilities") or {}).get("disciplines") or {}).items():
+                old = ((b.get("abilities") or {}).get("disciplines") or {}).get(disc)
+                new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
+                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
+                    if not _promotion_justified(c, reasons, disc, rank):
+                        rep.error("TUTOR_REQUIRED", f"{rel}: {disc} → {rank} exige reason 'tutor:<id>' com rank acima ou 'marco:<feito>' (SM §36)")
+            sw_new = ((after.get("abilities") or {}).get("sword") or {}).get("rank")
+            sw_old = ((b.get("abilities") or {}).get("sword") or {}).get("rank")
+            new_i, old_i = _rank_or_none(u, sw_new), _rank_or_none(u, sw_old)
+            if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
+                if not _promotion_justified(c, reasons, "espada", sw_new):
+                    rep.error("TUTOR_REQUIRED", f"{rel}: espada → {sw_new} exige tutor ou marco (SM §36)")
+            # título é concedido, nunca autoproclamado (SM §29)
+            if before is not None and not intent_type.startswith("creation."):
+                old_titles = {json.dumps(t, sort_keys=True, ensure_ascii=False) for t in b.get("titles", []) or []}
+                for t in after.get("titles", []) or []:
+                    if json.dumps(t, sort_keys=True, ensure_ascii=False) in old_titles:
+                        continue
+                    granted = any(r.split(":", 1)[0] in ("concedido", "conquista") and c.entity_exists(r.split(":", 1)[1].strip())
+                                  for r in reasons if ":" in r)
+                    if not granted:
+                        label = t.get("name") if isinstance(t, dict) else t
+                        rep.error("TITLE_UNGRANTED", f"{rel}: título '{label}' sem reason 'concedido:<quem concede>' ou "
+                                                     f"'conquista:<domínio|local>' existente — título se recebe, não se proclama (SM §29)")
+            # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5)
+            if before is not None and not intent_type.startswith("creation."):
+                _check_release_unlock(c, rep, rel, b, after, reasons)
+            # morte é permanente (SM §1, §15)
+            if b.get("status") == "dead" and after.get("status") != "dead":
+                if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):
+                    rep.error("DEATH_PERMANENT", f"{rel}: morto não volta sem 'ressurreicao:<cura rank deus>' ou /retcon (SM §15)")
+        if rel.startswith("world/domains/") and isinstance(after, dict):
+            old = {m.get("npc") for m in (before or {}).get("ministros", []) or []}
+            for m in after.get("ministros", []) or []:
+                if m.get("npc") and m["npc"] not in old and c.character(m["npc"]) and not _appeared_before(c, m["npc"], turn["turn"]):
+                    rep.error("MINISTER_UNINTRODUCED", f"{rel}: {m['npc']} assume a pasta {m.get('pasta')} sem ter sido apresentado em cena "
+                                                       f"antes (SM §30-A: processo, não decreto — uma cena com ele primeiro)")
+        if rel.startswith("relationships/") and before is not None and isinstance(after, dict) \
+                and not intent_type.startswith(("creation.", "time.", "meta.retcon")):
+            _check_bond_steps(c, rep, rel, before, after)
+        if rel.startswith("relationships/") and intent_type.startswith("time.") and isinstance(after, dict):
+            old_edges = {e.get("to"): e.get("bond", 0) for e in (before or {}).get("edges", [])}
+            for e in after.get("edges", []):
+                if int(e.get("bond", 0)) > int(old_edges.get(e.get("to"), 0)):
+                    rep.error("BOND_IN_SKIP", f"{rel}: vínculo com {e.get('to')} não sobe em time skip (SM §32)")
+
+
+def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, after: dict, reasons: list[str]) -> None:
+    from .magic import RELEASES
+
+    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    old = {p.get("name"): p.get("stage") for p in (before.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict)}
+    tiers = {r.split(":")[1] for r in reasons if r.startswith("marco:") and r.count(":") >= 2 and r.split(":", 2)[2]}
+    for p in (after.get("abilities") or {}).get("heritage", []) or []:
+        new = p.get("stage") if isinstance(p, dict) else None
+        if new not in RELEASES:
+            continue
+        prev = old.get(p.get("name"), "contida")
+        if RELEASES.index(new) > RELEASES.index(prev if prev in RELEASES else "contida"):
+            need = stages[new].get("unlock_milestones", [])
+            if not tiers & set(need):
+                rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
+                                            f"({stages[new].get('unlock')}; SM XI-5, §36)")
+
+
+def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Liberação total cobra o esgotamento no mesmo turno; liberação vista vira fama de anomalia (SM XI-5)."""
+    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    witnessed = any(set(e.get("witnesses") or []) - set(e.get("actors") or []) for e in turn.get("events", []) or [])
+    for i, rec in enumerate(turn.get("casts", []) or []):
+        stage = stages.get(rec.get("release") or "", {})
+        cond = stage.get("exhaustion_condition")
+        if cond:
+            conds = {x.get("id") for x in (c.load(c.character_path(rec.get("caster", "")), {}) or {}).get("conditions", []) or []
+                     if isinstance(x, dict)}
+            if cond not in conds:
+                rep.error("RELEASE_EXHAUSTION", f"casts[{i}]: liberação total de {rec.get('heritage_power')} sem a condição '{cond}' "
+                                                f"no caster — o preço que mantém o drama (SM XI-5)")
+        if stage.get("witnesses_fame") and witnessed and "world/fame.json" not in originals:
+            rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
+                                       f"— testemunhas = fama de anomalia (SM XI-5, §28)")
+
+
+def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict) -> None:
+    """SM §32: o vínculo sobe por CENA e esfria com aviso — ±1 por turno, com o porquê em history no mesmo turno."""
+    step = int(c.universe.rules("social").get("marriage_and_family", {}).get("bond_step_per_turn", 5))
+    old = {e.get("to"): e for e in before.get("edges", []) or []}
+    for e in after.get("edges", []) or []:
+        b = old.get(e.get("to"))
+        if b is None or not isinstance(e.get("bond"), int) or not 0 <= e["bond"] <= 5:
+            continue  # aresta nova ou fora de 0–5 (BAD_BOND)
+        delta = e["bond"] - int(b.get("bond", 0) or 0)
+        if abs(delta) > step:
+            rep.error("BOND_JUMP", f"{rel}: vínculo com {e.get('to')} {delta:+d} num turno (máx. ±{step}): sobe por cena, esfria com aviso "
+                                   f"antes da ruptura (SM §32)")
+        if delta and len(e.get("history", []) or []) <= len(b.get("history", []) or []):
+            rep.error("BOND_UNSOURCED", f"{rel}: vínculo com {e.get('to')} muda sem linha em history (turn, change, why) — "
+                                        f"o porquê fica na ficha de vínculo (SM §32)")
+
+
+def _check_marriages(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Casamento novo (SM §32): o NPC decide com consentimento, há cerimônia, e quem já está na casa reage."""
+    consent_rules = c.universe.rules("social").get("consent", {})
+    blocking = set(consent_rules.get("blocking_conditions", []))
+    decisions = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
+    events = turn.get("events", []) or []
+    seen = set()
+    for rel, before in originals.items():
+        if not rel.startswith("relationships/"):
+            continue
+        after = c.load(rel, {}) or {}
+        src = after.get("from")
+        old = {e.get("to") for e in (before or {}).get("edges", []) or [] if e.get("conjuge") is not None}
+        old_romance = {e.get("to") for e in (before or {}).get("edges", []) or [] if e.get("romance")}
+        for e in after.get("edges", []) or []:
+            tgt = e.get("to")
+            if e.get("romance") and tgt not in old_romance and e.get("conjuge") is None:
+                house = [x.get("to") for x in after.get("edges", []) or [] if x.get("conjuge") is not None and x.get("to") != tgt]
+                quiet = [x for x in house if (c.character(x) or {}).get("kind") == "npc" and x not in decisions]
+                if quiet:
+                    rep.warn("JEALOUSY_UNPLAYED", f"{src} começa romance com {tgt} sendo casado(a) com {', '.join(quiet)}: a casa reage "
+                                                  f"(ciúme, aprovação, teste) — decida por npc_decisions ou num turno próximo (SM §32)")
+            if e.get("conjuge") is None or tgt in old or frozenset((src, tgt)) in seen:
+                continue
+            seen.add(frozenset((src, tgt)))
+            for who in (src, tgt):
+                ch = c.character(who) or {}
+                if ch.get("kind") != "npc":
+                    continue
+                conds = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)}
+                if conds & blocking or ch.get("status") == "captive":
+                    rep.error("CONSENT_IMPOSSIBLE", f"casamento com {who}, sob {', '.join(sorted(conds & blocking)) or 'cativeiro'}: "
+                                                    f"não há consentimento possível (policies/content.md §1.3)")
+                elif not (decisions.get(who) or {}).get("consent"):
+                    rep.error("MARRIAGE_CONSENT", f"casamento com {who} sem npc_decisions dele/dela com consent: true — o NPC decide no "
+                                                  f"próprio turno, mesmo em casamento arranjado (SM §32; policies/content.md §1.3)")
+            if not any({src, tgt} <= set(ev.get("actors") or []) for ev in events):
+                rep.error("MARRIAGE_UNRECORDED", f"casamento {src}–{tgt} sem evento com os dois entre os actors (a cerimônia, o contrato, o rito) (SM §32)")
+            for person, newcomer in ((src, tgt), (tgt, src)):
+                prior = [x.get("to") for x in (c.load(f"relationships/{person}.json", {}) or {}).get("edges", []) or []
+                         if x.get("conjuge") is not None and x.get("to") != newcomer and x.get("to") not in _entering(seen, person)]
+                for spouse in prior:
+                    if (c.character(spouse) or {}).get("kind") == "npc" and spouse not in decisions:
+                        rep.error("HOUSE_REACTION", f"{newcomer} entra na casa de {person} sem a reação de {spouse} (npc_decisions: aprovação, "
+                                                    f"teste, veto, ciúme) — nunca só decisão do PC (SM §32)")
+
+
+def _entering(seen: set, person: str) -> set:
+    """Cônjuges que entram NESTE turno (não reagem a si mesmos)."""
+    return {x for pair in seen if person in pair for x in pair if x != person}
+
+
+def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:
+    """O NPC esteve em cena (ator ou testemunha de evento) num turno anterior a este."""
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            if str(ev.get("turn", "")) < turn_id and npc in (ev.get("actors") or []) + (ev.get("witnesses") or []):
+                return True
+    return False
+
+
+def _rank_or_none(u, rank) -> int | None:
+    try:
+        return u.rank_index(rank)
+    except EngineError:
+        return None
+
+
+def _promotion_justified(c: Campaign, reasons: list[str], discipline: str, rank: str) -> bool:
+    u = c.universe
+    for r in reasons:
+        if r.startswith("marco:") and len(r) > len("marco:"):
+            return True
+        if r.startswith("tutor:"):
+            tutor = c.character(r.split(":", 1)[1])
+            if not tutor:
+                continue
+            ab = tutor.get("abilities") or {}
+            trank = (ab.get("sword") or {}).get("rank") if discipline == "espada" else (ab.get("disciplines") or {}).get(discipline)
+            if trank and (_rank_or_none(u, trank) or 0) > (_rank_or_none(u, rank) or 0):
+                return True
+    return False
+
+
+# ---------------------------------------------------------------- eventos
+def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
+    ids = []
+    rel = f"events/{turn['session']}.json"
+    data = c.load_copy(rel, {"session": turn["session"], "events": []})
+    for i, raw in enumerate(events):
+        ev = dict(raw)
+        if ev.get("type") not in EVENT_TYPES:
+            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')}")
+            continue
+        if not ev.get("summary"):
+            rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        eid = c.next_id("event", "E", 6)
+        ev["id"] = eid
+        ev["turn"] = turn["turn"]
+        ev.setdefault("day", end_abs)
+        ev.setdefault("minute", clock.get("minute", 0))
+        ev.setdefault("actors", [])
+        ev.setdefault("witnesses", [])
+        ev.setdefault("importance", 3)
+        ev.setdefault("offscreen", False)
+        for key in ("faction", "hostile_to", "cause", "creature_rank", "location", "domain"):
+            ev.setdefault(key, None)
+        auto = ev.pop("auto_knowledge", True)
+        data["events"].append(ev)
+        ids.append(eid)
+        if auto:
+            for who in dict.fromkeys(ev["witnesses"] + ev["actors"]):
+                if c.character(who) is not None:
+                    turn.setdefault("_auto_knowledge", []).append({
+                        "holder": who,
+                        "item": {"belief": ev["summary"], "about": ev["actors"], "source": "witnessed", "event": eid, "confidence": "high"},
+                    })
+    c.stage(rel, data)
+    return ids
+
+
+def _apply_events(c: Campaign, turn: dict, rep: Report, end_abs: int, clock: dict) -> tuple[list[str], list[str]]:
+    ids = _append_events(c, turn, rep, turn.get("events", []) or [], end_abs, clock)
+    auto = turn.pop("_auto_knowledge", [])
+    k_ids = _apply_knowledge(c, auto, rep, turn, end_abs, ids) if auto else []
+    return ids, k_ids
+
+
+def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> dict | None:
+    if isinstance(ref, str) and ref.startswith("@"):
+        try:
+            idx = int(ref[1:])
+            ev = dict((turn.get("events") or [])[idx])
+            ev["id"] = event_ids[idx] if idx < len(event_ids) else None
+            return ev
+        except (ValueError, IndexError):
+            return None
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            if ev.get("id") == ref:
+                return ev
+    return None
+
+
+def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str]) -> None:
+    for i, d in enumerate(turn.get("npc_decisions", []) or []):
+        where = f"npc_decisions[{i}]"
+        npc = d.get("npc")
+        ch = c.character(npc) if npc else None
+        if ch is None or ch.get("kind") != "npc":
+            rep.error("REF", f"{where}: NPC inexistente {npc}")
+            continue
+        known = knowledge_ids(c, npc)
+        for kid in d.get("uses_knowledge", []) or []:
+            if kid not in known:
+                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele (knows)")
+        for ref in d.get("perceived", []) or []:
+            ev = _resolve_event(turn, ref, event_ids, c)
+            if ev is None:
+                rep.error("REF", f"{where}: evento percebido inexistente {ref}")
+            elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
+                rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
+        rel = f"agent_state/{npc}.json"
+        state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
+                                   "next_initiative": None, "last_decision": None, "reflections": []})
+        if isinstance(d.get("agent_state"), dict):
+            state.update(d["agent_state"])
+        state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
+        c.stage(rel, state)
+
+
+# ---------------------------------------------------------------- conhecimento, fatos, rumores
+def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, end_abs: int, event_ids: list[str]) -> list[str]:
+    ids = []
+    for i, kc in enumerate(changes or []):
+        where = f"knowledge_changes[{i}]"
+        holder = kc.get("holder")
+        item = dict(kc.get("item") or {})
+        if not holder or not holder_valid(c, holder):
+            rep.error("REF", f"{where}: holder inexistente {holder}")
+            continue
+        if not item.get("belief"):
+            rep.error("SCHEMA", f"{where}: belief obrigatório")
+            continue
+        if item.get("source") not in SOURCES:
+            rep.error("SCHEMA", f"{where}: source inválida {item.get('source')}")
+            continue
+        if item["source"] == "told" and not (item.get("via") and c.entity_exists(item["via"])):
+            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou")
+        if item.get("domain") == "earth":
+            ch = c.character(holder)
+            if ch is None or ch.get("profile", {}).get("origin") != "reincarnated":
+                rep.error("EARTH_KNOWLEDGE", f"{where}: conhecimento da Terra só no PC reencarnado (SM §5-A)")
+                continue
+        ev_ref = item.get("event")
+        if item["source"] == "witnessed" and ev_ref and holder_kind(holder) == "entity":
+            ev = _resolve_event(turn, ev_ref, event_ids, c)
+            if ev is not None and holder not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
+                rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {holder} não testemunhou {ev_ref}")
+            elif ev is not None and isinstance(ev_ref, str) and ev_ref.startswith("@"):
+                item["event"] = ev.get("id")
+        kid = c.next_id("knowledge", "K", 4)
+        item.update({"id": kid})
+        item.setdefault("fact", None)
+        item.setdefault("about", [])
+        item.setdefault("accurate", True)
+        item.setdefault("via", None)
+        item.setdefault("confidence", "high")
+        item.setdefault("secret", False)
+        item.setdefault("domain", "world")
+        item["learned"] = {"day": end_abs, "turn": turn["turn"]}
+        rel = holder_path(holder)
+        data = c.load_copy(rel, {"holder": holder, "kind": holder_kind(holder), "items": []})
+        data["items"].append(item)
+        c.stage(rel, data)
+        ids.append(kid)
+    return ids
+
+
+def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
+    ids = []
+    facts = turn.get("facts", []) or []
+    if not facts:
+        return ids
+    data = c.load_copy("world/facts.json", {"facts": []})
+    for i, f in enumerate(facts):
+        if not f.get("statement"):
+            rep.error("SCHEMA", f"facts[{i}]: statement obrigatório")
+            continue
+        fid = c.next_id("fact", "F", 4)
+        rec = {"id": fid, "statement": f["statement"], "about": f.get("about", []), "tags": f.get("tags", []),
+               "domain": f.get("domain", "world"), "secret": bool(f.get("secret", False)),
+               "established": {"turn": turn["turn"], "day": end_abs, "by": f.get("by", "event")}}
+        data["facts"].append(rec)
+        ids.append(fid)
+    c.stage("world/facts.json", data)
+    return ids
+
+
+def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
+    ids = []
+    rumors = turn.get("rumors", []) or []
+    if not rumors:
+        return ids
+    data = c.load_copy("world/rumors.json", {"rumors": []})
+    for i, r in enumerate(rumors):
+        if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
+            rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
+            continue
+        rid = c.next_id("rumor", "R", 4)
+        rec = {"id": rid, "about_event": r.get("about_event"), "about": r.get("about", []), "statement": r["statement"],
+               "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": end_abs,
+               "reach": r.get("reach") or rumor_reach(c, r["origin"], end_abs), "delivered": []}
+        data["rumors"].append(rec)
+        ids.append(rid)
+    c.stage("world/rumors.json", data)
+    return ids
+
+
+# ---------------------------------------------------------------- memória, cena, contadores
+def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], clock: dict) -> list[str]:
+    u = c.universe
+    cal = u.calendar()
+    mem = turn.get("memory") or {}
+    intent = turn.get("intent") or {}
+    session = turn["session"]
+    text = mem.get("episodic") or intent.get("summary") or (turn.get("player_input") or "")[:160]
+    scene_loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", DEFAULT_SCENE).get("location") or "?"
+    if text:
+        evs = f" ({', '.join(event_ids)})" if event_ids else ""
+        c.append_text(f"memory/episodic/{session}.md", f"- {turn['turn']} [{cal_mod.label(cal, clock)} · {scene_loc}] {text}{evs}\n",
+                      header=f"# Memória episódica — sessão {session}\n\n")
+    ids = []
+    persist = mem.get("persistent", []) or []
+    resolve = mem.get("resolve_persistent", []) or []
+    if persist or resolve:
+        data = c.load_copy("memory/persistent.json", {"items": []})
+        for i, p in enumerate(persist):
+            if p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
+                rep.error("SCHEMA", f"memory.persistent[{i}]: kind, text e importance (1–10) obrigatórios")
+                continue
+            mid = c.next_id("memory", "M", 4)
+            data["items"].append({"id": mid, "kind": p["kind"], "text": p["text"], "importance": p["importance"],
+                                  "status": p.get("status", "open"), "related": p.get("related", []),
+                                  "events": p.get("events", event_ids), "created_turn": turn["turn"], "resolved_turn": None})
+            ids.append(mid)
+        for mid in resolve:
+            target = next((x for x in data["items"] if x.get("id") == mid), None)
+            if target is None:
+                rep.error("REF", f"memória persistente inexistente: {mid}")
+                continue
+            target["status"] = "resolved"
+            target["resolved_turn"] = turn["turn"]
+        c.stage("memory/persistent.json", data)
+    # crônica: eventos de importância >= 6 (e texto explícito)
+    lines = []
+    ev_rel = f"events/{session}.json"
+    for ev in c.load(ev_rel, {"events": []}).get("events", []):
+        if ev.get("id") in event_ids and int(ev.get("importance", 0)) >= 6:
+            year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
+            when = f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            off = " [fora de cena]" if ev.get("offscreen") else ""
+            lines.append(f"- {when}{off}: {ev['summary']} ({ev['id']})")
+    if mem.get("chronicle"):
+        lines.append(f"- {cal_mod.label(cal, clock)}: {mem['chronicle']}")
+    if lines:
+        c.append_text("memory/chronicle.md", "\n".join(lines) + "\n", header="# Crônica da campanha\n\n")
+    return ids
+
+
+def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
+    scene = c.load_copy("scene.json", DEFAULT_SCENE)
+    upd = turn.get("scene") or {}
+    for key in ("location", "time_label", "present", "situation", "recent", "last_image", "pending_question"):
+        if key in upd:
+            scene[key] = upd[key]
+    if "recent" not in upd and relevant:  # turno de mesa (retcon, config) não vira lembrança de cena
+        line = (turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
+        if line:
+            scene["recent"] = (scene.get("recent") or [])[-4:] + [line]
+    menu = turn.get("menu")
+    if menu and menu.get("options"):
+        scene["pending_menu"] = {"options": menu["options"], "free": menu.get("free", "6. Outra ação (descreva)"), "served_turn": turn["turn"]}
+    elif relevant or turn.get("player_input"):
+        scene["pending_menu"] = None
+    scene["updated_turn"] = turn["turn"]
+    c.stage("scene.json", scene)
+
+
+def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> None:
+    ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
+    initiative = any(d.get("initiative") for d in turn.get("npc_decisions", []) or [])
+    if initiative or (turn.get("intent") or {}).get("type", "").startswith("world."):
+        ws["turns_since_npc_initiative"] = 0
+    elif relevant:
+        ws["turns_since_npc_initiative"] = int(ws.get("turns_since_npc_initiative", 0)) + 1
+    c.stage("agent_state/world.json", ws)
+
+
+def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """policies/content.md §1.5: violência sexual existe no mundo como FATO fora de cena, com consequência; nunca como cena.
+    Só entre adultos (a proibição de menores vale aqui também, sem exceção)."""
+    if flags & {"romance", "intimidade", "sexual"}:
+        rep.error("CONTENT_ELIDED", "ato sem consentimento não vira cena íntima: registre o fato (evento) e narre o antes e o depois, "
+                                    "nunca o ato (policies/content.md §1.5)")
+    intent = turn.get("intent") or {}
+    people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+    for who in dict.fromkeys(filter(None, people)):
+        ch = c.character(who)
+        if ch is None:
+            continue
+        ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
+        if not ok:
+            rep.error("CONTENT_POLICY", f"{who}: {why} — nenhum conteúdo sexual, nem como fato fora de cena (policies/content.md §1.2)")
+    if not any(e.get("type") in ("crime", "social", "world") for e in turn.get("events", []) or []):
+        rep.error("CONTENT_ELIDED", "violência sexual fora de cena é um FATO do mundo: registre o evento (type crime) com vítima e "
+                                    "testemunhas, para que as consequências existam (policies/content.md §1.5)")
+
+
+def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
+    """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
+    consent = c.universe.rules("social").get("consent", {})
+    blocking = set(consent.get("blocking_conditions", []))
+    flags = set(turn.get("content_flags") or [])
+    decided = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
+    for who in people:
+        ch = c.character(who) or {}
+        held = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)} & blocking
+        if ch.get("status") == "captive" or held:
+            rep.error("CONSENT_IMPOSSIBLE", f"{who} está {'cativo' if ch.get('status') == 'captive' else ', '.join(sorted(held))}: "
+                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3); "
+                                            f"o crime, se o PC o cometer, é fato fora de cena: content_flags violencia_sexual + evento crime (§1.5)")
+        elif ch.get("kind") == "npc" and flags & {"intimidade", "sexual"} and not (decided.get(who) or {}).get("consent"):
+            rep.error("CONSENT_REQUIRED", f"{who} precisa decidir no próprio turno (npc_decisions[].consent: true, com o conhecimento dele): "
+                                          f"interesse conquistado, nunca automático (policies/content.md §1.3)")
+
+
+def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
+    for m in turn.get("mentions", []) or []:
+        if not c.entity_exists(m):
+            rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
+            continue
+        # rotação de elenco (SM §38): quem aparece em cena fica registrado
+        rel = f"agent_state/{m}.json"
+        if c.exists(rel):
+            state = c.load_copy(rel)
+            state["last_appearance_turn"] = turn["turn"]
+            c.stage(rel, state)
+    flags = set(turn.get("content_flags") or [])
+    if "violencia_sexual" in flags:
+        _check_offscreen_violence(c, turn, rep, flags)
+    if flags & {"romance", "intimidade", "sexual"}:
+        intent = turn.get("intent") or {}
+        people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+        for who in filter(None, people):
+            ch = c.character(who)
+            if ch is None:
+                continue
+            ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
+            if not ok:
+                rep.error("CONTENT_POLICY", f"conteúdo romântico com {who}: {why} (policies/content.md)")
+        _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

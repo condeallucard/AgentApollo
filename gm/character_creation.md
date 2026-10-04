@@ -1,0 +1,131 @@
+# Sessão zero e criação de personagem — Criação Express
+
+> Fonte: SM §5, §5-A, §6, §7, §8, XI-1, XI-2, XI-4, XI-5, XI-5-A
+> (números e listas em `universes/mushoku_tensei/rules/origins.json`).
+> Mundo Pleno usa **Criação Express**: o formato pergunta-a-pergunta é
+> **PROIBIDO** (SM XI-2, M8). O GM propõe o build completo em UMA mensagem,
+> **erra para cima** e faz no máximo **3–4 perguntas** de decisão real em
+> toda a criação (SM XI-2, M5).
+
+## 1. Campanha
+
+```bash
+python3 -m engine new <id> --preset mundo_pleno_v7 --pc pc_<nome> --title "<título>"
+```
+
+O MUNDO não tem diais (SM XI-1): política, economia, distância e tom rodam
+sempre em profundidade total. Só o **personagem** tem diais.
+
+## 2. O fluxo (SM XI-2)
+
+1. **O jogador declara o conceito em 1 mensagem** (livre: "quero um
+   reencarnado com poderes de [obra/estilo], personalidade X, que vai
+   construir Y"). Se ele ainda não disse nada, abra com **uma** mensagem
+   convidando o conceito e listando o que ele PODE (não precisa) dizer:
+   origem, ponto de partida, poder inicial, deslocamento, patrono, herança,
+   exposição a temas pesados.
+2. **Pesquisa**: se houver Herança de outra obra (XI-5), personagem
+   existente (XI-5-A) ou patrono inspirado em figura existente (XI-3), o
+   GM pesquisa a obra-fonte ANTES de propor (habilidades, custos, limites,
+   estágios, filosofia, voz). Sem acesso à web, use o que o jogador disser
+   e marque o que é suposição.
+3. **O GM propõe O BUILD COMPLETO EM UMA MENSAGEM:**
+   - origem e início (nascimento · adolescência · vida adulta);
+   - **antecedente** da vida anterior, se Reencarnado (SM §5-A item 7):
+     profissão/treino, perfil **especialista** ou **generalista**, domínios
+     de vantagem em 1 linha, como viveu e como morreu;
+   - raça e região (idiomas, cultura, como o mundo o trata) e contexto
+     social (família, classe, ofício dos pais — berço importa, SM §8);
+   - atributos (point buy 27 ou array 15/14/13/12/10/8 + bônus racial) —
+     ou o patamar que o dial de poder pede (até "já overpower"); PV e CA
+     **saem** deles (PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; CA =
+     10 + mod(AGI efetiva) + escola + armadura) — overpower se escreve com
+     atributos, marcos, Touki e bênçãos com `mechanics`, nunca com número
+     solto (o engine confere: `HP_DERIVED`, `AC_UNSOURCED`);
+   - caminho (mago · espadachim com escola · híbrido · não-combatente) e
+     ranks iniciais; capacidade de mana (Fator Laplace do Reencarnado:
+     mínimo Enorme 500 ao chegar à vida adulta);
+   - **Herança mapeada por disciplina** (XI-5), com estágio inicial;
+   - **Dádiva Suprema recomendada** com 1 linha de porquê + alternativas em
+     1 linha cada; bênçãos sugeridas (XI-4) — sem limite de slots;
+   - dons e maldições de nascença (SM §7), se o conceito pedir (maldição na
+     criação = +2 atributo ou um dom menor);
+   - **contornos** dos poderes conceituais, já com a leitura generosa
+     (os únicos pontos que PRECISAM de acordo);
+   - **perfil do patrono esboçado** (se houver): nome, domínio,
+     personalidade, motivo de ter escolhido esta alma, três diais
+     (`gm/patron.md`);
+   - **descrição física concreta** do PC (SM §6: obrigatória);
+   - motivação e arrependimento (o que quer; o que se recusa a repetir).
+4. **O jogador ajusta por cima.** O que não comentar está aceito.
+5. Qualquer coisa além das 3–4 perguntas o GM **decide** com a leitura mais
+   generosa e documenta na ficha — ajustável depois sem cerimônia.
+
+**Regra de ouro:** na proposta, o GM erra para CIMA. Propor contido e
+esperar o jogador reclamar é o anti-padrão que este fluxo existe para matar.
+
+**Personagem de obra real** (SM XI-5-A): a única pergunta obrigatória é o
+caminho — 1) Herança de alma, 2) Recriação nativa (a essência, nascida
+aqui), 3) Híbrido (nativo + bênção que emula um traço). Depois, proposta em
+1 mensagem explicando a equivalência mecânica.
+
+## 3. O pacote do Reencarnado (SM §5-A) — deliberadamente forte
+
+Máximo **1 por campanha** (o engine confere). Começa no nascimento por
+padrão. Vantagens: mente adulta (treino infantil rende em dobro) · Fator
+Laplace (mana explosiva na infância) · conjuração silenciosa nativa · duplo
+caminho (principal Avançado + secundária Intermediário na vida adulta) ·
+conhecimento de outro mundo (exclusivo, irreplicável; nenhum NPC cita
+conceito da Terra) · visão de jogo · **antecedente obrigatório**. Custos:
+a bagagem cobra aparições; zero conhecimento nativo no início; atenção rara
+do Deus Dragão se o poder crescer muito. O ecchi da fase infantil é comédia
+sobre ELE — nunca sexualização de crianças (`policies/content.md`).
+
+O **antecedente é lente permanente**: o GM o traz à narração sem ser pedido
+(o ex-agente repara na saída de serviço da taberna). Antecedente esquecido
+por arcos é violação igual a patrono mudo.
+
+## 4. Bênçãos de origem (SM XI-4)
+
+Sem limite de slots — o conceito manda. Tiers: Menor (conveniência forte) ·
+Maior (vantagem definidora) · Dádiva Suprema (quebra deliberada de uma regra
+do mundo, uma ou mais por PC). O d6 de sorte da alma é **opção**, nunca teto.
+**Regra do slot:** para Reencarnados, dádiva que é só capacidade de mana é
+redundante com o Fator Laplace e não ocupa Suprema.
+**Uso obrigatório:** toda bênção registrada importa em cena; um arco sem
+aparecer é violação do GM; bênção fraca demais é renegociada para cima na
+hora. Registre cada uma em `abilities.traits` com `last_relevant_turn`
+(o `validate` avisa `UNUSED_TRAIT`).
+
+## 5. O primeiro turno (registra tudo antes de narrar)
+
+`turn new … --type creation.setup`, com `intent.actor: null`:
+
+- `create` do PC (`entities/characters/<pc>.json`; template em
+  `universes/<u>/templates/character.json`) — descrição física obrigatória;
+  `abilities.silent_casting` (Reencarnado com treino precoce: as disciplinas
+  dominadas), `abilities.traits` (bênçãos), `abilities.heritage` (se XI-5);
+- campo **`config`** do turno com o BLOCO DE CONFIG (SM §42): `origin`,
+  `background` (`{previous_life, profile, domains}` — obrigatório para
+  Reencarnado), `starting_power`, `travel`, `patron` (objeto completo, ou
+  `null`), `supreme_gifts`, `blessings`, `heritage`, `pace`, `difficulty`,
+  `content.themes`. O engine mescla em `campaign.json#config` e confere
+  (`BACKGROUND_REQUIRED`, `PATRON_INCOMPLETE`, `HERITAGE_SCHEMA`);
+- o **patrono** como entidade (`create entities/characters/<id>.json`,
+  kind `npc`, `location: loc_mundo_seis_faces`), com `relationships/` e
+  `agent_state/` — ele é NPC do mundo vivo;
+- NPCs iniciais (família, tutor, rival), locais criados (com `fauna_band` e,
+  se tiver população, `size` + `population` acima do piso do SM §24-A),
+  facções com **soberania** (SM §29), 3–5 fios de naturezas diferentes, mapa
+  político se houver política, quests locais (recompensa na faixa do rank,
+  SM §24), conhecimento inicial, agent states, memória persistente
+  (motivação, arrependimento);
+- `scene` + `menu`; `narrative` com a descrição concreta do PC.
+
+```bash
+python3 -m engine apply <c> T000001
+python3 -m engine validate <c>
+```
+
+Depois, preencha `memory/narration_dna.md` com o estilo que a mesa quer
+(SM §42-A) e narre a abertura.

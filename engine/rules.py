@@ -1,0 +1,244 @@
+"""Regras genéricas que leem as tabelas do universo.
+
+Nenhuma função aqui recebe a riqueza ou o poder do PC como entrada de CD ou
+de preço: é a Justiça Absoluta / Anti-inflação expressa na assinatura.
+"""
+
+from __future__ import annotations
+
+import math
+
+from .errors import EngineError
+from .universe import Universe
+
+
+def modifier(u: Universe, value: int) -> int:
+    m = u.rules("attributes")["modifier"]
+    return math.floor((int(value) - int(m["base"])) / int(m["divisor"]))
+
+
+def attack_bonus(u: Universe, rank: str | None) -> int | str:
+    if rank is None:
+        return 0
+    val = u.rules("ranks")["attack_bonus"][rank]
+    return val
+
+
+def spell_damage(u: Universe, rank: str) -> str:
+    return u.rules("ranks")["spell_damage"][rank]
+
+
+def mana_cost(u: Universe, rank: str, overcharge: int = 1) -> int:
+    return int(u.rules("ranks")["mana_cost"][rank]) * int(overcharge)
+
+
+def threat_dc(u: Universe, guild_rank: str, boss: bool = False) -> int:
+    table = u.rules("checks")["threat_dc"]
+    if guild_rank not in table or guild_rank == "source":
+        raise EngineError("BAD_RANK", f"rank de ameaça desconhecido: {guild_rank}")
+    row = table[guild_rank]
+    value = row["boss"] if boss else row["standard"]
+    if value is None:
+        raise EngineError("BAD_DC", f"ameaça {guild_rank} não tem CD de chefe")
+    return int(value)
+
+
+def social_dc(u: Universe, category: str, value: int | None = None) -> int:
+    table = u.rules("checks")["social_dc"]
+    if category not in table or category == "source":
+        raise EngineError("BAD_DC", f"categoria social desconhecida: {category}")
+    lo, hi = table[category]["range"]
+    if value is None:
+        return lo + (hi - lo + 1) // 2
+    if not lo <= int(value) <= hi:
+        raise EngineError("DC_OUT_OF_RANGE", f"CD {value} fora da faixa {lo}–{hi} de '{category}'")
+    return int(value)
+
+
+def degree(u: Universe, total: int, dc: int, natural: int | None = None) -> str:
+    d = u.rules("checks")["degrees"]
+    names = d["names"]  # [critical_failure, failure, success, critical_success]
+    margin = int(total) - int(dc)
+    crit = int(d["critical_margin"])
+    if margin >= crit:
+        idx = 3
+    elif margin >= 0:
+        idx = 2
+    elif margin <= -crit:
+        idx = 0
+    else:
+        idx = 1
+    if natural == 20:
+        idx = min(3, idx + int(d["natural_20"]))
+    elif natural == 1:
+        idx = max(0, idx + int(d["natural_1"]))
+    return names[idx]
+
+
+def scale_resolution(u: Universe, actor_rank: str | None, target_rank: str | None) -> str:
+    """auto_success | advantage | normal | disadvantage."""
+    if actor_rank is None or target_rank is None:
+        return "normal"
+    sr = u.rules("ranks")["scale_resolution"]
+    diff = u.rank_index(actor_rank) - u.rank_index(target_rank)
+    if diff >= int(sr["narrative_if_rank_diff_at_least"]):
+        return "auto_success"
+    if diff >= int(sr["advantage_if_rank_diff"]):
+        return "advantage"
+    if diff <= -1:
+        return "disadvantage"
+    return "normal"
+
+
+def guild_rank_as_rank(u: Universe, guild_rank: str) -> str:
+    return u.rules("ranks")["scale_resolution"]["guild_rank_to_rank"][guild_rank]
+
+
+def guild_rank_index(u: Universe, guild_rank: str | None) -> int:
+    if guild_rank is None:
+        return 0
+    order = u.guild_ranks
+    if guild_rank not in order:
+        raise EngineError("BAD_RANK", f"rank de guilda desconhecido: {guild_rank}")
+    return order.index(guild_rank) + 1
+
+
+def can_accept_quest(u: Universe, adventurer_rank: str | None, quest_rank: str) -> bool:
+    above = int(u.rules("guild")["accept_above"])
+    return guild_rank_index(u, quest_rank) <= guild_rank_index(u, adventurer_rank or u.guild_ranks[0]) + above
+
+
+def trait_catalog(u: Universe) -> dict[str, dict]:
+    """Traços do universo por id (rules/origins.json#traits, qualquer grupo/tier)."""
+    out: dict[str, dict] = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("id") and node.get("name"):
+                out[node["id"]] = node
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(u.rules("origins").get("traits", {}))
+    return out
+
+
+def trait_mechanics(u: Universe, trait: dict) -> dict:
+    """Mecânica do traço: a do catálogo, sobrescrita pela registrada na ficha."""
+    base = (trait_catalog(u).get(trait.get("id")) or {}).get("mechanics") or {}
+    return {**base, **(trait.get("mechanics") or {})}
+
+
+def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str]]:
+    """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência."""
+    value = int(ch["stats"]["attributes"][attr])
+    notes = []
+    touki = (ch.get("abilities") or {}).get("touki")
+    if touki and attr in ("FOR", "AGI", "VIT"):
+        bonus = int(((u.rules("swordsmanship")["touki"]["levels"].get(touki) or {}).get("effective_bonus") or {}).get(attr, 0))
+        if bonus:
+            value += bonus
+            notes.append(f"+{bonus} Touki {touki}")
+    for t in (ch.get("abilities") or {}).get("traits", []) or []:
+        if isinstance(t, dict):
+            bonus = int(trait_mechanics(u, t).get(attr, 0) or 0)
+            if bonus:
+                value += bonus
+                notes.append(f"{bonus:+d} {t.get('id')}")
+    return value, notes
+
+
+def carry_capacity_kg(u: Universe, strength: int) -> float:
+    rule = u.rules("attributes")["derived"]["carry_capacity_kg"]
+    return float(strength) * float(rule["kg_per_point"])
+
+
+GOLD_TABLES = (("acquisitions_gold", "imoveis", "SM §25"), ("business.investment_gold", "negocio", "SM §26"))
+
+
+def price_entry(u: Universe, item: str) -> dict | None:
+    """Entrada de preço em cobres: rules/economy.json#items, ou as tabelas em Ouros de aquisições (SM §25) e
+    investimento em negócio (SM §26), convertidas pela moeda ouro_asura. Base = meio da faixa (ou o piso, sem teto)."""
+    econ = u.rules("economy")
+    entry = econ["items"].get(item)
+    if entry is not None and "base" in entry:
+        return {**entry, "table": f"items.{item}"}
+    gold = int(econ["coins"]["ouro_asura"]["copper"])
+    for path, category, source in GOLD_TABLES:
+        node = econ
+        for key in path.split("."):
+            node = node.get(key, {})
+        rng = node.get(item)
+        if isinstance(rng, list) and len(rng) == 2:
+            lo = int(rng[0]) * gold
+            hi = int(rng[1]) * gold if rng[1] is not None else None
+            if item in (node.get("not_for_sale") or []):
+                raise EngineError("NOT_FOR_SALE", f"{item} não está à venda: {node.get('note', 'adquirir é evento político')} ({source})")
+            return {"category": category, "range": [lo, hi], "base": (lo + hi) // 2 if hi else lo, "table": f"{path}.{item}"}
+    return None
+
+
+def price(u: Universe, item: str, region_kinds: list[str] | None = None, conditions: list[dict] | None = None) -> int:
+    """Preço em cobres. Entradas: item, região e condições. NUNCA o PC."""
+    econ = u.rules("economy")
+    entry = price_entry(u, item)
+    if entry is None:
+        raise EngineError("UNKNOWN_ITEM", f"item sem preço de tabela: {item}")
+    value = float(entry["base"])
+    mods = econ.get("regional_modifiers", {})
+    category = entry.get("category", item)
+    for kind in region_kinds or []:
+        table = mods.get(kind, {})
+        if category in table:
+            value *= float(table[category])
+    for cond in conditions or []:
+        mult = cond.get("price_modifiers", {}).get(category)
+        if mult:
+            value *= float(mult)
+    return max(0, round(value))
+
+
+def fauna_band(u: Universe, location_chain: list[str], local_bands: dict[str, list] | None = None) -> tuple[str | None, str | None, str | None]:
+    """(min, max, de_onde) da primeira localização da cadeia com faixa declarada."""
+    bands = u.rules("fauna")["bands"]
+    for loc in location_chain:
+        if local_bands and local_bands.get(loc):
+            lo, hi = local_bands[loc]
+            return lo, hi, loc
+        if loc in bands:
+            b = bands[loc]
+            return b.get("min"), b.get("max"), loc
+    return None, None, None
+
+
+def fauna_rank_index(u: Universe, rank: str) -> int:
+    order = u.rules("fauna")["rank_order"]
+    return order.index(rank) + 1
+
+
+def oracle_chance(u: Universe, likelihood: str) -> int:
+    table = u.rules("checks").get("oracle_likelihoods") or DEFAULT_ORACLE
+    if likelihood not in table:
+        raise EngineError("BAD_LIKELIHOOD", f"probabilidade desconhecida: {likelihood} ({', '.join(table)})")
+    return int(table[likelihood])
+
+
+DEFAULT_ORACLE = {"certo": 90, "provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10}
+
+
+def romance_eligible(u: Universe, character: dict, age: int | None) -> tuple[bool, str]:
+    """Política de conteúdo: só adultos, de corpo adulto, de raça sem aparência infantil."""
+    profile = character.get("profile", {})
+    race = u.race(profile.get("race", "")) or {}
+    if race.get("childlike_appearance"):
+        return False, f"raça {profile.get('race')} tem aparência infantil (policies/content.md)"
+    if profile.get("physically_adult") is False:
+        return False, "corpo não adulto"
+    if age is None:
+        return False, "idade desconhecida"
+    if age < u.content_adult_age():
+        return False, f"idade {age} < {u.content_adult_age()}"
+    return True, "ok"

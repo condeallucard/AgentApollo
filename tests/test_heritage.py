@@ -1,0 +1,148 @@
+"""Herança de outra obra em liberação (SM XI-5).
+
+Regras: rules/origins.json#heritage.release_stages — contida (custo normal), inicial
+(×2 efeito, ×2 custo, destrave por marco MÉDIO, testemunhas = fama de anomalia), total
+(+1 rank, ×5 custo, destrave por marco MAIOR/SUPREMO, esgotamento severo ao fim);
+teto de cena = total + canto pleno + sobrecarga ×10; intransferível por alma (nativo
+nenhum aprende, o mundo apelida com palavras próprias). Achados da rodada 2 do Mundo
+Pleno (dev/achados.md): o estágio subia sem marco, o `cast` não conhecia liberação, e
+nada impedia um NPC de carregar o poder ou a técnica pelo nome. Criação do Klein Caelwyn
+(dev/achados.md, 2026-10-04): o traço de eficiência da obra-fonte (os Seis Olhos) não tinha
+como baratear o custo herdado — rules/origins.json#heritage.cost_reduction.
+"""
+
+from __future__ import annotations
+
+import copy
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine import magic
+from engine import turns as turns_mod
+from engine.apply import ValidationFailed, apply_turn
+from engine.errors import EngineError
+
+PCF = f"entities/characters/{PC}.json"
+POWER = {"name": "Maré do Fim", "effect": "água que dissolve o que toca (mapeada por efeito)", "discipline": "agua",
+         "cost": "custo do rank", "rank": "intermediario", "stage": "contida"}
+WITNESSED = [{"type": "combat", "summary": "Ana libera a Maré do Fim na praça", "actors": [PC], "location": "loc_vila",
+              "witnesses": ["npc_bruno"], "importance": 6}]
+EXHAUSTED = {"id": "esgotamento_severo", "since_turn": "T", "until": "horas"}
+
+
+def stage(name: str) -> list[dict]:
+    return [dict(POWER, stage=name)]
+
+
+class HeritageTest(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.config"}, config={"heritage": "on"},
+                  state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
+
+    def cast_turn(self, release: str | None, rank: str = "intermediario", extra=(), events=(), **kw) -> str:
+        tid = self.propose(events=list(events))
+        c = self.reopen()
+        magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, **kw)["cast"])
+        if extra:
+            turn = c.load_copy(f"turns/{tid}.json")
+            turn["state_changes"] += list(extra)
+            c.write_now(f"turns/{tid}.json", turn)
+        return tid
+
+    def applied(self, tid: str) -> dict:
+        return apply_turn(self.reopen(), tid)
+
+    def refused(self, code: str, tid: str) -> None:
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn(code, ctx.exception.report.codes())
+        turns_mod.discard_turn(self.reopen(), tid)
+
+    def test_stage_unlocks_only_by_milestone_of_the_tier(self):
+        self.assert_refused("RELEASE_UNLOCK", state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("inicial"))])
+        self.assert_refused("RELEASE_UNLOCK", state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("inicial"),
+                                                                reason="marco:sobreviveu")])  # sem o nível do marco
+        self.assert_refused("RELEASE_UNLOCK", state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"),
+                                                                reason="marco:medio:sobreviveu ao cerco")])
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("inicial"), reason="marco:medio:sobreviveu ao cerco")])
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
+        self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "total")
+
+    def test_release_costs_and_ceiling(self):
+        c = self.reopen()
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "agua", "intermediario", release="inicial")
+        self.assertEqual(ctx.exception.code, "RELEASE_LOCKED")
+        normal = magic.plan_cast(c, PC, "agua", "intermediario", release="contida")["cast"]
+        self.assertEqual(normal["cost"], 15)
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:supremo:desafiou uma Potência")])
+        c = self.reopen()
+        first = magic.plan_cast(c, PC, "agua", "intermediario", release="inicial")["cast"]
+        self.assertEqual((first["cost"], first["potency_multiplier"], first["effective_rank"]), (30, 2.0, "intermediario"))
+        total = magic.plan_cast(c, PC, "agua", "intermediario", release="total")["cast"]
+        self.assertEqual((total["cost"], total["effective_rank"]), (75, "avancado"))
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "agua", "iniciante", release="total", overcharge=20)
+        self.assertEqual(ctx.exception.code, "BAD_OVERCHARGE")
+        with self.assertRaises(EngineError) as ctx:  # ×10 é o teto aceito: o limite agora é a mana (5 × 10 × 5 = 250 > 100)
+            magic.plan_cast(c, PC, "agua", "iniciante", release="total", overcharge=10)
+        self.assertEqual(ctx.exception.code, "MANA_INSUFFICIENT")
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.disciplines.fogo", "iniciante")])
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(self.reopen(), PC, "fogo", "iniciante", release="contida")  # fogo nativo: sem poder herdado
+        self.assertEqual(ctx.exception.code, "RELEASE_LOCKED")
+
+    def test_trait_reduces_inherited_cost_only(self):
+        eyes = {"id": "seis_olhos", "name": "Seis Olhos", "last_relevant_turn": None, "mechanics": {"heritage_cost_multiplier": 0.2}}
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", eyes),
+                                 op("rules", "set", PCF, "abilities.disciplines.fogo", "iniciante"),
+                                 op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
+        c = self.reopen()
+        self.assertEqual(magic.plan_cast(c, PC, "agua", "intermediario")["cast"]["cost"], 3)  # 15 × 0,2
+        plan = magic.plan_cast(c, PC, "agua", "intermediario", release="total")
+        self.assertEqual(plan["cast"]["cost"], 15)  # 15 × 5 × 0,2: os Seis Olhos pagam a liberação total
+        self.assertIn("seis_olhos: custo herdado 75 × 0.2 → 15", plan["provenance"])
+        self.assertEqual(magic.plan_cast(c, PC, "agua", "iniciante")["cast"]["cost"], 1)  # 5 × 0,2 = 1, nunca 0
+        self.assertEqual(magic.plan_cast(c, PC, "fogo", "iniciante")["cast"]["cost"], 5)  # fogo nativo: sem redutor
+        self.assertTrue(self.applied(self.cast_turn("contida"))["ok"])  # o apply recomputa o mesmo custo
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.traits", [dict(eyes, mechanics={"heritage_cost_multiplier": 1.5})])])
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(self.reopen(), PC, "agua", "intermediario")
+        self.assertEqual(ctx.exception.code, "BAD_COST_MULTIPLIER")
+
+    def test_total_release_exhausts_and_blocks_the_next(self):
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
+        self.refused("RELEASE_EXHAUSTION", self.cast_turn("total"))
+        self.assertTrue(self.applied(self.cast_turn("total", extra=[op("rules", "append", PCF, "conditions", EXHAUSTED)]))["ok"])
+        c = self.reopen()
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "agua", "iniciante", release="inicial")
+        self.assertEqual(ctx.exception.code, "EXHAUSTED")
+        self.assertEqual(magic.plan_cast(c, PC, "agua", "iniciante")["cast"]["cost"], 5)  # magia comum segue possível
+
+    def test_witnessed_release_is_anomaly_fame(self):
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("inicial"), reason="marco:medio:sobreviveu ao cerco")])
+        self.refused("HERITAGE_FAME", self.cast_turn("inicial", events=WITNESSED))
+        fame = op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 25, "reputacao": 40, "epithets": ["a da maré"]}})
+        self.assertTrue(self.applied(self.cast_turn("inicial", events=WITNESSED, extra=[fame]))["ok"])
+        self.assertTrue(self.applied(self.cast_turn("inicial"))["ok"])  # sem testemunha, sem fama
+
+    def test_heritage_is_intransferable(self):
+        npc = character("npc_varek", name="Varek")
+        self.assert_refused("HERITAGE_NOT_PC", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_varek.json", dict(npc, abilities=dict(npc["abilities"], heritage=[POWER])))])
+        taught = copy.deepcopy(npc)
+        taught["abilities"]["techniques"] = ["maré do fim"]
+        self.assert_refused("HERITAGE_NOT_PC", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_varek.json", taught)])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_varek.json", npc)])
+        self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, discipline="terra")])])
+        res = self.play(events=WITNESSED, state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                            {"loc_vila": {"renome": 10, "reputacao": 50, "epithets": ["Maré do Fim"]}})])
+        self.assertIn("HERITAGE_NAME_LEAK", [w["code"] for w in res["warnings"]])
+
+
+if __name__ == "__main__":
+    unittest.main()

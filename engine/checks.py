@@ -1,0 +1,423 @@
+"""Testes com procedência: o número vem da ficha e da tabela, não do agente.
+
+"Você não rola, você invoca" (narutorpg): atributo e rank são lidos do
+arquivo do personagem; a CD sai de uma tabela nomeada; a saída tem a linha
+🎲 (resultado) e a linha ⚙️ (de onde veio cada número). Override manual
+aparece marcado, nunca escondido.
+"""
+
+from __future__ import annotations
+
+from typing import Callable
+
+from . import dice as dice_mod
+from . import rules as R
+from .campaign import Campaign
+from .errors import EngineError
+
+DEGREE_PT = {"critical_success": "SUCESSO CRÍTICO", "success": "SUCESSO", "failure": "FALHA",
+             "critical_failure": "FALHA CRÍTICA", "auto_success": "SUCESSO AUTOMÁTICO (escala)"}
+
+
+def actor_rank(ch: dict, rank_of: str | None) -> str | None:
+    if not rank_of or rank_of == "none":
+        return None
+    ab = ch.get("abilities") or {}
+    if rank_of in ("espada", "sword"):
+        return (ab.get("sword") or {}).get("rank")
+    return (ab.get("disciplines") or {}).get(rank_of)
+
+
+def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | None) -> str | None:
+    u = c.universe
+    if explicit:
+        if explicit in u.guild_ranks:
+            return R.guild_rank_as_rank(u, explicit)
+        u.rank_index(explicit)
+        return explicit
+    monster = target.get("monster") or {}
+    if monster.get("guild_rank"):
+        return R.guild_rank_as_rank(u, monster["guild_rank"])
+    same = actor_rank(target, rank_of)
+    if same:
+        return same
+    ab = target.get("abilities") or {}
+    ranks = [r for r in (ab.get("disciplines") or {}).values()] + ([ab["sword"]["rank"]] if (ab.get("sword") or {}).get("rank") else [])
+    return max(ranks, key=u.rank_index) if ranks else None
+
+
+def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
+    """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora)."""
+    ch = c.character(cid)
+    if ch is not None or not turn:
+        return ch
+    from .apply import turn_rel
+
+    data = c.load(turn_rel(c, turn), {})
+    for o in data.get("state_changes", []) or []:
+        if o.get("op") == "create" and o.get("file") == f"entities/characters/{cid}.json" and isinstance(o.get("value"), dict):
+            return o["value"]
+    return None
+
+
+def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, str, bool]:
+    """(cd, procedência, manual?)."""
+    u = c.universe
+    parts = str(spec).split(":")
+    head = parts[0]
+    if head.isdigit() or head == "fixed":
+        value = int(parts[-1])
+        return value, f"CD {value} ⚠️ À MÃO (sem tabela)", True
+    if head == "threat":
+        boss = len(parts) > 2 and parts[2] == "boss"
+        value = R.threat_dc(u, parts[1], boss)
+        return value, f"CD {value} = ameaça {parts[1]}{' chefe' if boss else ' padrão'} (rules/checks.json#threat_dc)", False
+    if head == "social":
+        value = R.social_dc(u, parts[1], int(parts[2]) if len(parts) > 2 else None)
+        lo, hi = u.rules("checks")["social_dc"][parts[1]]["range"]
+        return value, f"CD {value} = social '{parts[1]}' (faixa {lo}–{hi}, rules/checks.json#social_dc)", False
+    if head == "death":
+        ds = u.rules("checks")["death_saves"]
+        return int(ds["dc"]), f"CD {ds['dc']} = teste de morte {ds['attribute']} (rules/checks.json#death_saves)", False
+    if head == "rule":
+        ref = spec.split(":", 1)[1]
+        file, _, path = ref.partition("#")
+        node = u.rules(file)
+        try:
+            for key in path.split("."):
+                node = node[key]
+            value = int(node)
+        except (KeyError, TypeError, ValueError):
+            raise EngineError("BAD_DC", f"rule:{ref} não aponta para uma CD numérica em rules/{file}.json")
+        return value, f"CD {value} = rules/{file}.json#{path}", False
+    if head == "ac":
+        target = _who(c, parts[1], turn)
+        if target is None:
+            raise EngineError("REF", f"alvo inexistente: {parts[1]}")
+        value = int(target["stats"]["ac"])
+        return value, f"CD {value} = CA de {parts[1]} (ficha)", False
+    if head == "passive":
+        target = _who(c, parts[1], turn)
+        if target is None:
+            raise EngineError("REF", f"alvo inexistente: {parts[1]}")
+        attr = u.attribute(parts[2])
+        value = 10 + R.modifier(u, target["stats"]["attributes"][attr])
+        return value, f"CD {value} = 10 + mod {attr} de {parts[1]} (ficha)", False
+    raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (threat:C · social:profissional · ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
+
+
+def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
+              vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
+              turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False) -> dict:
+    u = c.universe
+    ch = _who(c, actor, turn)
+    if ch is None:
+        raise EngineError("REF", f"ator inexistente: {actor}")
+    attr = u.attribute(attr)
+    base_value = int(ch["stats"]["attributes"][attr])
+    value, notes = R.effective_attribute(u, ch, attr)
+    touki_bonus = value - base_value
+    mod = R.modifier(u, value)
+    rank = actor_rank(ch, rank_of)
+    rank_bonus = R.attack_bonus(u, rank) if rank else 0
+    if rank_bonus == "narrative":
+        rank_bonus = 0
+    dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+
+    prov = [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
+    if rank:
+        prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
+    if bonus:
+        prov.append(f"bônus {bonus:+d} ⚠️ À MÃO")
+    prov.append(dc_note)
+
+    scale = "normal"
+    if vs:
+        target = _who(c, vs, turn)
+        if target is None:
+            raise EngineError("REF", f"alvo inexistente: {vs}")
+        trank = target_rank(c, target, rank_of, vs_rank)
+        scale = R.scale_resolution(u, rank, trank)
+        prov.append(f"escala: {rank or '—'} vs {trank or '—'} → {scale} (rules/ranks.json#scale_resolution)")
+
+    total_mod = mod + int(rank_bonus) + int(bonus)
+    record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus)}
+    if str(dc_spec).split(":")[0] == "death":
+        record["death_save"] = True
+    if scale == "auto_success":
+        record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
+                       "degree": "auto_success", "source": "scale"})
+        line = f"🎲 {attr}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc}"
+    else:
+        if scale == "advantage":
+            mode = "adv" if mode != "dis" else "normal"
+        elif scale == "disadvantage":
+            mode = "dis" if mode != "adv" else "normal"
+        expr = f"1d20{total_mod:+d}"
+        finish = None
+        source = "engine"
+        if use_pool:
+            rng, finish = dice_mod.pool_rng(c.root)
+        res = dice_mod.roll(expr, mode=mode, rng=rng)
+        if finish:
+            used = finish()
+            source = f"pool#{used[0]:04d}"
+        degree = R.degree(u, res["total"], dc, res["natural"])
+        margin = res["total"] - dc
+        record.update({"formula": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": total_mod,
+                       "total": res["total"], "margin": margin, "degree": degree, "source": source})
+        dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
+        adv = {"adv": " (vantagem)", "dis": " (desvantagem)"}.get(mode, "")
+        line = f"🎲 {attr} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
+        if source == "engine":
+            log = dice_mod.append_log(c.root, {"expr": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"],
+                                               "modifier": total_mod, "total": res["total"], "source": "engine",
+                                               "purpose": purpose, "turn": turn, "actor": actor})
+            record["log_id"] = log["id"]
+    record["provenance"] = " · ".join(prov)
+    out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record}
+    if turn:
+        attach_roll(c, turn, record)
+    return out
+
+
+def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
+    """(valor da ficha, bônus efetivo) — Touki em FOR/AGI/VIT e traços com mecânica (rules.effective_attribute)."""
+    base = int(ch["stats"]["attributes"][attr])
+    value, _ = R.effective_attribute(u, ch, attr)
+    return base, value - base
+
+
+def _school(u, ch: dict) -> tuple[str | None, dict]:
+    school = ((ch.get("abilities") or {}).get("sword") or {}).get("school")
+    return school, (u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics", {}) if school else {}
+
+
+def _engine_roll(c: Campaign, expr: str, purpose: str, turn: str | None, actor: str | None, rng, mode: str = "normal") -> dict:
+    res = dice_mod.roll(expr, mode=mode, rng=rng)
+    rec = {"formula": res["expr"], "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": res["modifier"],
+           "total": res["total"], "source": "engine", "purpose": purpose, "actor": actor}
+    log = dice_mod.append_log(c.root, {"expr": res["expr"], "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": res["modifier"],
+                                       "total": res["total"], "source": "engine", "purpose": purpose, "turn": turn, "actor": actor})
+    rec["log_id"] = log["id"]
+    rec["_natural"] = res["natural"]
+    return rec
+
+
+def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
+    """d20 + mod(AGI, com Touki) + bônus de escola (rules/combat.json#initiative, swordsmanship.json#schools)."""
+    u = c.universe
+    results, lines = [], []
+    missing = [a for a in actors if _who(c, a, turn) is None]
+    if missing:  # valida tudo antes de rolar: comando que falha não deixa dado pela metade no turno
+        raise EngineError("REF", f"ator inexistente: {', '.join(missing)}")
+    for actor in actors:
+        ch = _who(c, actor, turn)
+        base, touki = _effective_attr(u, ch, "AGI")
+        mod = R.modifier(u, base + touki)
+        school, mech = _school(u, ch)
+        sbonus = int(mech.get("initiative", 0))
+        prov = [f"AGI {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
+        if sbonus:
+            prov.append(f"escola {school} {sbonus:+d} (rules/swordsmanship.json#schools)")
+        rec = _engine_roll(c, f"1d20{mod + sbonus:+d}", "iniciativa", turn, actor, rng)
+        rec.pop("_natural")
+        rec.update({"initiative": True, "provenance": " · ".join(prov)})
+        if turn:
+            attach_roll(c, turn, rec)
+        results.append(rec)
+        lines.append(f"🎲 iniciativa {actor}: {rec['formula']} = [{rec['dice'][0]}]{rec['modifier']:+d} = {rec['total']}  ⚙️ {rec['provenance']}")
+    order = [r["actor"] for r in sorted(results, key=lambda r: (-r["total"], -r["modifier"]))]
+    lines.append("➡️ ordem: " + " → ".join(order))
+    return {"line": "\n".join(lines), "order": order, "rolls": results}
+
+
+LIGHT_WEAPONS = ("adaga", "arco", "espada_curta")
+
+
+def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
+               mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
+    """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
+
+    Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0)."""
+    u = c.universe
+    att, tgt = _who(c, attacker, turn), _who(c, target, turn)
+    if att is None or tgt is None:
+        raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
+    combat = u.rules("combat")
+    ac = int(tgt["stats"]["ac"])
+    monster = att.get("monster")
+    prov: list[str] = []
+    fixed = 0
+    narrative = False
+    if monster:
+        rank = R.guild_rank_as_rank(u, monster["guild_rank"])
+        table = combat["monster_by_rank"][monster["guild_rank"]]
+        hit_mod = int(monster.get("attack", table["attack"]))
+        dmg_parts = [(monster.get("damage", table["damage"]), "dano do monstro")]
+        prov.append(f"monstro {monster['guild_rank']}: ataque {hit_mod:+d}, dano {dmg_parts[0][0]} (rules/combat.json#monster_by_rank)")
+    else:
+        if not weapon or weapon not in combat["weapon_damage"] or weapon in ("source", "note", "plus"):
+            raise EngineError("BAD_WEAPON", f"--weapon ∈ {[k for k in combat['weapon_damage'] if k not in ('source', 'note', 'plus')]}")
+        attr = u.attribute(attr or ("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
+        base, touki = _effective_attr(u, att, attr)
+        mod = R.modifier(u, base + touki)
+        rank = actor_rank(att, "espada")
+        rbonus = R.attack_bonus(u, rank) if rank else 0
+        rbonus = 0 if rbonus == "narrative" else int(rbonus)
+        school, mech = _school(u, att)
+        sdmg = int(mech.get("damage", 0))
+        hit_mod = mod + rbonus
+        prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
+        if rank:
+            prov.append(f"espada={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
+        die = combat["weapon_damage"][weapon]
+        flat = mod + sdmg
+        if "d" in die:
+            dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
+        else:
+            dmg_parts = []
+            fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
+        extra = combat["sword_rank_extra_damage"].get(rank) if rank and "d" in die else None
+        if extra == "narrative":
+            narrative = True
+            prov.append(f"espada={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
+        elif extra and extra != "0":
+            dmg_parts.append((extra, f"extra espada {rank}"))
+        prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
+                    + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "") + " (rules/combat.json)")
+    trank = target_rank(c, tgt, "espada", None)
+    scale = R.scale_resolution(u, rank, trank)
+    prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
+    records = []
+    if scale == "auto_success":
+        hit = {"actor": attacker, "purpose": f"ataque em {target}", "dc": ac, "dc_basis": f"CA de {target} (ficha)", "formula": None,
+               "dice": [], "kept": None, "modifier": hit_mod, "total": None, "margin": None, "degree": "auto_success", "source": "scale"}
+        degree = "auto_success"
+    else:
+        if scale == "advantage":
+            mode = "adv" if mode != "dis" else "normal"
+        elif scale == "disadvantage":
+            mode = "dis" if mode != "adv" else "normal"
+        hit = _engine_roll(c, f"1d20{hit_mod:+d}", f"ataque em {target}", turn, attacker, rng, mode)
+        natural = hit.pop("_natural")
+        degree = R.degree(u, hit["total"], ac, natural)
+        hit.update({"dc": ac, "dc_basis": f"CA de {target} (ficha)", "margin": hit["total"] - ac, "degree": degree})
+    hit.update({"attack": True, "provenance": " · ".join(prov)})
+    records.append(hit)
+    lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
+             "⚙️ " + hit["provenance"]]
+    damage = 0
+    santo = u.rank_index("santo")
+    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
+    if elite:
+        lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
+    if narrative and degree in ("success", "critical_success", "auto_success"):
+        impact = (u.rules("ranks").get("impact_scale") or {}).get(rank, "")
+        lines.append(f"🌋 dano narrativo no rank {rank}: o golpe resolve na escala da ficha, sem número — {impact} "
+                     f"(rules/ranks.json#impact_scale; o GM registra a consequência: queda, ferimento grave, morte ou fuga)")
+        out = {"line": "\n".join(lines), "degree": degree, "damage": None, "narrative_event": True, "rolls": records}
+        if turn:
+            for rec in records:
+                attach_roll(c, turn, rec)
+        return out
+    if degree in ("success", "critical_success", "auto_success"):
+        damage += fixed
+        if fixed:
+            lines.append(f"🎲 dano fixo {weapon}: {fixed} (rules/combat.json#weapon_damage)")
+        for expr, purpose in dmg_parts:
+            rec = _engine_roll(c, expr, purpose, turn, attacker, rng)
+            rec.pop("_natural")
+            records.append(rec)
+            damage += max(0, rec["total"])
+            lines.append(f"🎲 {purpose}: {rec['formula']} = [{', '.join(map(str, rec['dice']))}]{rec['modifier']:+d} = {rec['total']}")
+    out = {"line": "\n".join(lines), "degree": degree, "damage": damage, "rolls": records}
+    if turn:
+        from .apply import turn_rel
+
+        ids = []
+        for rec in records:
+            attach_roll(c, turn, rec)
+            ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
+        if damage:
+            rel = turn_rel(c, turn)
+            data = c.load_copy(rel)
+            file = f"entities/characters/{target}.json"
+            hp_now = int(tgt["stats"]["hp"]["current"]) + sum(
+                int(o.get("value", 0)) for o in data.get("state_changes", []) or []
+                if o.get("file") == file and o.get("path") == "stats.hp.current" and o.get("op") == "inc")
+            value = -min(damage, max(0, hp_now))
+            if value:
+                reason = "roll:" + "+".join(ids[1:]) if len(ids) > 1 else f"fixo:{weapon}"
+                data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current",
+                                                             "value": value, "reason": reason})
+                c.write_now(rel, data)
+            out["hp_after"] = hp_now + value
+            lines.append(f"💥 {target}: PV {hp_now} → {hp_now + value}" + (" — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)" if hp_now + value == 0 else ""))
+            out["line"] = "\n".join(lines)
+    return out
+
+
+def attach_roll(c: Campaign, turn: str, record: dict) -> None:
+    from .apply import turn_rel
+
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    if data.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se anexa rolagem a turno proposto ({turn})")
+    rolls = data.setdefault("rolls", [])
+    record = dict(record)
+    record.setdefault("id", f"r{len(rolls) + 1}")
+    rolls.append(record)
+    c.write_now(rel, data)
+
+
+def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: str = "", turn: str | None = None,
+             rng: Callable[[int], int] | None = None, use_pool: bool = False) -> dict:
+    finish = None
+    source = "engine"
+    if use_pool:
+        if c is None:
+            raise EngineError("BAD_ARGS", "--pool exige campanha")
+        rng, finish = dice_mod.pool_rng(c.root)
+    res = dice_mod.roll(expr, mode=mode, rng=rng)
+    if finish:
+        source = f"pool#{finish()[0]:04d}"
+    record = {"formula": res["expr"], "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": res["modifier"],
+              "total": res["total"], "source": source, "purpose": purpose}
+    if c is not None and source == "engine":
+        log = dice_mod.append_log(c.root, {**{k: record[k] for k in ("mode", "dice", "kept", "modifier", "total", "source", "purpose")},
+                                           "expr": res["expr"], "turn": turn})
+        record["log_id"] = log["id"]
+    line = f"🎲 {res['expr']} = [{', '.join(map(str, res['dice']))}]{res['modifier']:+d} = {res['total']}" if res["modifier"] else \
+        f"🎲 {res['expr']} = [{', '.join(map(str, res['dice']))}] = {res['total']}"
+    out = {"line": line, "roll": record}
+    if turn and c is not None:
+        attach_roll(c, turn, record)
+    return out
+
+
+def run_oracle(c: Campaign, likelihood: str, question: str, *, turn: str | None = None,
+               rng: Callable[[int], int] | None = None) -> dict:
+    u = c.universe
+    chance = R.oracle_chance(u, likelihood)
+    res = dice_mod.roll("1d100", rng=rng)
+    value = res["total"]
+    yes = value <= chance
+    exceptional = value <= max(1, chance // 5) if yes else value > 100 - max(1, (100 - chance) // 5)
+    answer = ("SIM" if yes else "NÃO") + (" (excepcional)" if exceptional else "")
+    log = dice_mod.append_log(c.root, {"expr": "1d100", "mode": "oracle", "dice": res["dice"], "kept": value, "modifier": 0,
+                                       "total": value, "source": "engine", "purpose": f"oráculo: {question}", "turn": turn})
+    record = {"question": question, "likelihood": likelihood, "chance": chance, "roll": value, "answer": answer, "log_id": log["id"]}
+    if turn:
+        from .apply import turn_rel
+
+        rel = turn_rel(c, turn)
+        data = c.load_copy(rel)
+        if data.get("status") != "proposed":
+            raise EngineError("TURN_NOT_PROPOSED", f"só se anexa oráculo a turno proposto ({turn})")
+        data.setdefault("oracle", []).append(record)
+        data.setdefault("facts", []).append({"statement": f"{question} → {answer}", "by": "oracle", "about": []})
+        c.write_now(rel, data)
+    line = f"🔮 Oráculo ({likelihood}, {chance}%): {question} → d100 = {value} → {answer}"
+    return {"line": line, "oracle": record}

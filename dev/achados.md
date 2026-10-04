@@ -1,0 +1,322 @@
+# Achados de engenharia
+
+> Caixa de entrada para defeitos e ideias encontrados **durante o jogo**.
+> Anotar aqui não é editar regra (isso só em modo de desenvolvimento): é
+> não deixar o achado morrer com a conversa (lição L-17 do narutorpg).
+> Formato: data · campanha/turno · o que aconteceu · o que se esperava ·
+> arquivo suspeito.
+
+## Abertos
+
+## Resolvidos
+
+- 2026-10-04 · `klein_caelwyn` · Etiquetas estilo BG3 no menu e heráldica
+  das facções viraram padrão do projeto (aprovado pelo autor). O autor notou
+  que o GM etiquetava quase todas as opções, forçando teste em toda cena.
+  Regra: etiqueta é exceção, só quando a cena pede teste ou capacidade e a
+  história comporta; menu todo etiquetado é erro
+  (`policies/narration.md` §6.5; rubrica em `gm/narration_review.md` item 8).
+  `heraldry` documentado em `docs/state_format.md` (facções). Pendente no
+  jogo: o `memory/narration_dna.md` da campanha ainda diz "cada opção abre
+  com a etiqueta" e "pelo menos uma `[Antecedente]`"; o GM ajusta.
+
+- 2026-10-04 · `klein_caelwyn` T000002 · O patrono exigia `profile.race` e
+  o validate avisava `UNKNOWN_RACE` (`deus_exterior`). Corrigido: o
+  personagem de `config.patron.id` dispensa raça e não gera o aviso
+  (`engine/validate.py`; `docs/state_format.md`;
+  `test_fidelity.py::test_patron_needs_no_race`).
+- 2026-10-04 · `klein_caelwyn` T000001 · A skill `rpg-start-campaign`
+  mandava `apply … T000001`, mas um `turn discard` faz o primeiro turno
+  aplicado ser o T000002. Corrigido: a skill aplica o id devolvido pelo
+  `turn new` e explica o descarte.
+
+- 2026-10-04 · criação da campanha `klein_caelwyn` (Herança de JJK) · Os
+  Seis Olhos barateiam as técnicas herdadas, mas o `cast` só multiplicava
+  custo por sobrecarga e liberação. Corrigido: `mechanics.heritage_cost_multiplier`
+  (0 < m ≤ 1, arredonda para cima, mínimo 1, vale o menor) no traço,
+  aplicado na disciplina de um poder herdado, com linha de procedência;
+  `BAD_COST_MULTIPLIER` fora do intervalo; regra em
+  `rules/origins.json#heritage.cost_reduction` (`rpg_adaptation`);
+  `test_heritage.py::test_trait_reduces_inherited_cost_only`.
+
+- 2026-10-04 · criação da campanha `klein_caelwyn` · Povos sem tabu de
+  intimidade: o SM XI-6 (nota cultural) e a L-CULT §1.4, §2 e §3 já diziam
+  (bestiais Dedoldia/Adoldia e raças expandidas com intimidade como
+  linguagem cotidiana; Milis conservadora; Asura pudor público e
+  decadência privada; Begaritt sem casamento formal; Continente Demônio
+  varia por povo), mas espalhado. Consolidado em
+  `canon/culture/costumes.json#cult_intimidade`; o projeto não nomeia quais
+  povos do Continente Demônio são abertos — defini-los é criação da
+  campanha. `canon lint` ok, índice refeito.
+
+- 2026-10-04 · cópia local no Windows · A suíte reprovava 3 testes e o
+  engine quebrava no console (`UnicodeEncodeError` cp1252 nos emojis 🎲 ⚙️
+  📜): caminhos com `\` em `recap`/`canon`/`universe`, saída sem UTF-8, e
+  `.claude/skills` como junção (sem privilégio de symlink). Corrigido: o
+  `main` reconfigura stdout/stderr para UTF-8, caminhos via `as_posix()`,
+  o helper `cli` dos testes lê UTF-8, e o teste de contrato aceita junção
+  no Windows. 276/276.
+
+
+- 2026-10-04 · rodada 2 · medição da narração (4 turnos reais na sandbox
+  de Brisa; `dev/medicao_narracao.md`) · A auditoria deu 100 % em tudo,
+  mas a rubrica achou dois erros de ordem: a multidão dizia o epíteto
+  "o que segurou o rio" um turno antes do feito, e a barqueira Sigrun era
+  descrita (trança loira até a cintura) um turno antes de existir na ficha.
+  Corrigido: `PERSIST_FIRST` na auditoria, olhando a sequência dos turnos
+  (`test_narration.py`); conduta na rubrica.
+
+- 2026-10-04 · rodada 2 · romance, casamento e poligamia (Edric com
+  Mirabel Bluewolf e Sigrun pelo costume nobre de Asura; Clarice Latrea
+  pelo rito de Milis; o filho Aldric) · 10 travas faltavam (12 de 27
+  certas, com o efeito cascata): vínculo 1→4 numa cena e 5→1 sem aviso,
+  vínculo mudando sem porquê, casamento sem a decisão dela, só de um lado
+  ou com costume inventado, segunda esposa sem a casa reagir e sem relação
+  entre as duas, terceira esposa pelo rito monogâmico de Milis, filho de
+  pai inexistente. E um risco de conteúdo: `conjuge` sem `romance: true`
+  escaparia da checagem de idade. Corrigido: `BOND_JUMP` (±1,
+  `rpg_adaptation`), `BOND_UNSOURCED`, `MARRIAGE_CONSENT` (e
+  `CONSENT_IMPOSSIBLE` sob selo), `MARRIAGE_UNRECORDED`, `MARRIAGE_MUTUAL`,
+  `MARRIAGE_CUSTOM`, `HOUSE_REACTION`, `SPOUSE_PAIR`, `POLYGAMY_CUSTOM`,
+  aviso `JEALOUSY_UNPLAYED`, `CONTENT_POLICY` em casamento, `REF` e
+  `CHILD_PARENTS` nos filhos (`test_family.py`). Sandbox: 27/27.
+
+- 2026-10-04 · rodada 2 · guerra de domínio e atração populacional (Brisa
+  × Casa Blackcrow; comandante Kurt Pedrafunda, Hilda morta no vau) · Não
+  havia estrutura: guerra contra potência fora do mapa, tática sem o teste
+  de INT do comandante, encerrada sem batalha nem mortos com nome, moral
+  inventada, população de 2.500 para 20.000 num turno, migrantes chegando
+  no dia da campanha e recrutamento no aliado passavam calados (10 de 17).
+  Corrigido: `rules/domain.json#war` e `#population_attraction` como
+  ficha (`guerras`, `campanhas_atracao`), `WAR_LAYERS`, `WAR_ROLL` (log_id
+  do comandante; moral 2d6), `WAR_CONSEQUENCE`, `POLITICAL_DISCIPLINE` na
+  guerra e no alvo, `POPULATION_JUMP`, `ATTRACTION_TOO_FAST` (14/60 dias,
+  `rpg_adaptation`), `ATTRACTION_ALLY`, pendência de tick da reação do alvo
+  (`test_war.py`). Sandbox: 17/17. Aberto para depois: capacidade de
+  absorção (moradia e comida acompanhando a onda) ainda é só conduta.
+
+- 2026-10-04 · rodada 2 · banco e papel-moeda do Reencarnado (Edric,
+  antecedente em finanças, Banco de Brisa com Brunhild na Fazenda; espião
+  Varek a serviço da Casa Blackcrow) · 7 de 14 travas faltavam: tesouro
+  +10 milhões sem causa; `set` no dinheiro do PC escapava do
+  `MONEY_UNSOURCED` (só `inc` era visto); banco sem esquema (confiança
+  150); 1 milhão em notas sem reserva; casa nativa com banco central;
+  corrida bancária sem causa; e nenhum vizinho notava o monopólio.
+  Corrigido: `rules/domain.json#fazenda`, `BANK_SCHEMA`,
+  `MONOPOLY_REPLICATED` (também PC nativo), `TREASURY_UNSOURCED`,
+  `BANK_RESERVE` + aviso `BANK_UNDER_RESERVED`, `BANK_RUN_UNCAUSED`,
+  `MONEY_UNSOURCED` para `set`, pendência de tick do monopólio
+  (`test_bank.py`). O espião aprendendo "reserva fracionária" já era
+  recusado (`EARTH_KNOWLEDGE`). Sandbox: 16/16.
+
+- 2026-10-04 · rodada 2 · caminho da santidade (Edric Whitestag, CAR 22,
+  barão de Brisa, venerado pelo culto "Os da Maré") · 6 de 12 travas
+  faltavam: o renome subia em Millishion no mesmo turno do feito em Roa e
+  sem feito nem rumor algum; a devoção ia de 40 a 100 num turno e mudava
+  sem cena pública; o PC se autoproclamava "Santo Vivo de Milis"; um culto
+  podia venerar ninguém; e diante de um culto a pessoa viva a Igreja de
+  Milis ficava calada. Corrigido: `FAME_UNSOURCED` (evento na cadeia da
+  região ou rumor nascido/entregue; exceção `sete_potencias:`),
+  `DEVOTION_JUMP` (±10, `rpg_adaptation`) e `DEVOTION_UNSOURCED`,
+  `TITLE_UNGRANTED` (`concedido:`/`conquista:`), REF de `venerates`, e
+  pendência de tick + linha ⛪ no `recap` até a Igreja ter fio ativo
+  (`rules/social.json#fame.anomaly_reaction`; `test_sainthood.py`).
+  Sandbox: 13/13. Fica com o autor: o passo de devoção (10) e o limiar de
+  renome (60) são régua de mesa.
+
+- 2026-10-04 · rodada 2 · Herança em liberação total (Edric Whitestag,
+  Reencarnado overpower, fogo Imperial, "Chama Negra do Fim") · O estágio
+  da Herança subia de contida para total sem marco; `cast` não conhecia
+  liberação (custo ×2/×5, efeito ×2, +1 rank viravam conta de cabeça e
+  `CAST_MISMATCH`); nada cobrava o esgotamento severo, nem a fama de
+  anomalia das testemunhas, nem impedia NPC de carregar o poder ou a
+  técnica pelo nome; esgotado podia liberar de novo. Corrigido: `cast
+  --release` lendo `origins.json#heritage.release_stages`
+  (`RELEASE_LOCKED`, teto ×10 com liberação), `RELEASE_UNLOCK`
+  (`marco:<nível>:<feito>`), `RELEASE_EXHAUSTION` + condição
+  `esgotamento_severo` que bloqueia liberação e sobrecarga (`EXHAUSTED`),
+  `HERITAGE_FAME`, `HERITAGE_NOT_PC`, `HERITAGE_SCHEMA` (disciplina com
+  rank) e aviso `HERITAGE_NAME_LEAK` (`test_heritage.py`). Sandbox: 20/20.
+
+- 2026-10-04 · rodada 2 do Mundo Pleno (achado aberto do teste de vilão) ·
+  A venda de escravo não transferia o `owner` do selo: o GM fazia à mão, e
+  nada impedia o selo de seguir com o vendedor, apontar para um dono
+  inexistente ou trocar de dono sem causa. Corrigido: preço praticado de
+  pessoa leva `subject` e `buyer` (REF), o owner passa ao comprador no mesmo
+  turno (`SEAL_OWNER`), dono trocado sem venda exige evento com o novo dono
+  e o owner do selo precisa existir (`rules/laws.json#transfer`,
+  `test_laws.py`).
+
+- 2026-10-04 · medição da narração (`dev/medicao_narracao.md`) · A
+  abertura da demo não traz o menu 5+1 no texto (fica registrado; turno
+  aplicado não se reescreve); o tick lembrava recuperação de ferimento
+  feito depois da noite que o próprio turno atravessou. Corrigido: tick usa
+  a ficha de antes do turno (`test_world_tick.py`); auditoria
+  `engine narration` + rubrica `gm/narration_review.md` no `/salvar`
+  (`test_narration.py`); conduta (abrir pelo mundo, não inventar traço
+  físico) na política de narração.
+
+- 2026-10-04 · medição da narração (turno de combate na cópia da demo) ·
+  `initiative` rolou Rudi e Lilia, anexou ao turno e só então falhou no
+  lobo (criado no próprio `combat.start`, invisível aos comandos); rodar de
+  novo deixou iniciativa dupla. Pior: nada impedia apagar uma rolagem ruim
+  do arquivo e rolar de novo. Corrigido: comandos com `--turn` enxergam as
+  fichas criadas pelo turno proposto; `initiative` valida antes de rolar;
+  `ROLL_DUPLICATE` (iniciativa repetida) e `ROLL_HIDDEN` (rolagem do log
+  daquele turno ausente do registro) (`test_combat.py`,
+  `test_dice_integrity.py`).
+
+- 2026-10-04 · teste de vilão high-end (Viktor Ashwolf, Reencarnado,
+  mercador da Casa Ashwolf de Basherant): compra legal de escravos no
+  Norte, suborno, crime fora de cena, venda no mercado escondido de
+  Millishion, assassinato de testemunha com fogo silencioso, recompensa da
+  Ordem do Templo, bordel legal (Lanterna Rubra) com cortesã adulta que
+  decide e escravizado posto a trabalhar · 20/20 travas certas; um furo:
+  levar alguém sob selo para dentro de Milis não contava como ato.
+  Corrigido: mudança de local para onde o tema é crime também exige o
+  evento (`test_laws.py`). Observação aberta para depois: a venda não
+  transfere o `owner` do selo — o GM faz à mão.
+
+- 2026-10-04 · preparação do teste de vilão · O lore diz onde a escravidão
+  é legal e onde é crime, mas o engine não sabia: escravizar alguém em
+  Millishion não deixava rastro de crime, e um governante que abolisse a
+  escravidão no domínio não tinha efeito. E o escopo `dominio:<id>` das
+  regras de mesa era sempre recusado (`entity_exists` não conhecia
+  domínios). Corrigido: `rules/laws.json` + lei com escopo em
+  `table_rules.json`, `law_status` e `CRIME_UNRECORDED`; domínio passa a
+  existir como entidade (`test_laws.py`).
+
+- 2026-10-04 · pedido do autor durante o teste de vilão · Escravidão sexual
+  existe no cânone; o mundo precisa poder registrá-la quando um PC vilão a
+  comete, sem que o agente narre ato sem consentimento. Resolvido:
+  `content_flags: ["violencia_sexual"]` + evento `crime`, fato fora de cena
+  com consequência; `CONTENT_ELIDED` se combinado com cena íntima ou sem
+  evento; menores e corpo infantil bloqueados também aqui
+  (policies/content.md §1.5, `test_fidelity.py`). E os NPCs dos testes
+  tinham nomes fora do padrão do mundo: guia `cult_nomes` no cânone e regra
+  na política de narração.
+
+- 2026-10-04 · preparação do teste de vilão (mercador de escravos high-end)
+  · A política diz que o "não" de NPC é "não", mas o engine só conferia
+  idade e corpo: num mundo com selo de obediência, uma cena íntima com
+  escravizado ou cativo passaria. Corrigido: `CONSENT_REQUIRED` (NPC decide
+  no próprio turno, `consent: true`) e `CONSENT_IMPOSSIBLE` (condição
+  bloqueante de `rules/social.json#consent` ou status `captive`, também
+  para romance) (`test_fidelity.py`).
+
+- 2026-10-04 · governança sob estresse (Seren barão de Brisa: vassalagem,
+  ministérios, verba delegada, circuito fechado, banco e dívida, guerra com
+  o Corvo, regente, ministro assassinado, skip de duas estações,
+  independência) · O ciclo da estação do SM §30 não existia como fluxo:
+  nada aplicava renda − despesa, avançava projetos, cobrava juros ou
+  tributo, nem exigia o evento da estação e o relatório das pastas; ministro
+  podia ser nomeado a frio; verba, delegação, dívida, militar, regente,
+  tributo e tratado não tinham estrutura; renda 0 e renda inflada passavam;
+  um skip apagaria a estação que ficou sem fechar. Corrigido:
+  `domain --season --turn` (estação aberta mais antiga; o apply recalcula —
+  `DOMAIN_SEASON_MISMATCH`, `DOMAIN_SEASON_TWICE`, `DOMAIN_EVENT_REQUIRED`,
+  `DELEGATION_REPORT`), ficha de governo validada (`DOMAIN_BUDGET`,
+  `DEBT_UNREGISTERED`, `MILITARY_PROPORTION`, `TAX_OUT_OF_BAND`,
+  `VASSAL_OBLIGATIONS`, `TRIBUTE_OUT_OF_BAND`, tratado no mapa, regente e
+  suserano existentes, uma pessoa por pasta, PC não é ministro),
+  `MINISTER_UNINTRODUCED`, alertas de renda inflada e de governo à distância
+  sem regente, pendência por domínio na troca de estação e
+  `DOMAIN_SEASON_OPEN` (`test_governance.py`, `test_fidelity.py`).
+
+- 2026-10-04 · estresse overpower, segunda rodada (combate de topo, ouro,
+  domínio) · Espada rank Deus acertava por escala e causava só 1d8+mod (19),
+  um nerf, porque o extra "narrativo" era ignorado; "duelo de elite" aparecia
+  junto do sucesso automático; imóveis e negócios do SM §25–§26 estavam na
+  tabela, mas `price` mandava inventar (palácio por 10 cobres passaria);
+  domínio com renda 0 não disparava o alerta anti-miséria (`if renda and`);
+  `turn new` devolvia um turno pendente de outra ação, com as rolagens dela.
+  Corrigido: `attack` em Imperial/Deus vira evento narrativo sem PV
+  inventado, com a escala de impacto do rank; duelo de elite só sem
+  sucesso automático; `R.price_entry` cobre `acquisitions_gold` e
+  `business.investment_gold` (Ouros × 2000; `NOT_FOR_SALE` no palácio
+  real) e o `PRICE_RANGE` as confere; renda 0 alerta; `PENDING_TURN` para
+  ação diferente (mesma ação continua retomável). Nota em
+  `gm/save_and_resume.md`: depois de atualizar o engine, `validate` e
+  `meta.retcon` (`test_combat.py`, `test_inventory.py`, `test_fidelity.py`,
+  `test_persistence.py`).
+
+- 2026-10-04 · estresse com personagem overpower (Reencarnado + patrono,
+  Dádiva, Herança, água Rei, Touki, 200 Ouros) · Aceitos sem erro: PV máximo
+  500 e CA 40 sem fonte, disciplina inventada ("gravidade"), Touki inválido,
+  traço sem id; um milhão de cobres sem causa passava calado. Ao corrigir,
+  a demo revelou o Corvo com PV 14 sem marco e CAs de armadura sem
+  `ac_bonus` (corrigidos por turno `meta.retcon` auditado), e o próprio
+  retcon vazou para `scene.recent`. Corrigido: ficha derivada
+  (`HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`,
+  `TOUKI_RANK`, `MANA_CATEGORY`), `mechanics` estruturada nos traços
+  (Corpo Abençoado VIT +4, Olho da Previsão CA ≤ 5, Corpo de Lenda Touki
+  nato) e `R.effective_attribute` usado por validador, `check` e `attack`;
+  `MONEY_UNSOURCED`; turno não relevante fica fora da cena
+  (`test_world_state.py`, `test_inventory.py`, `test_persistence.py`).
+  Travas que já funcionavam sob estresse: reencarnado único, fama 0–100,
+  romance com corpo infantil ou menor de idade, soberania, mapa político,
+  conhecimento da Terra, tutor para Santo+, mana travada no adulto.
+
+- 2026-10-04 · playtest (pós-combate e skip de 11 dias) · Estabilizar no
+  mesmo turno do teste de morte era recusado (`DEATH_SAVE`); primeiros
+  socorros não tinham CD numérica de tabela (saía "À MÃO"); `HP_ZERO`
+  avisava sobre quem estava `estabilizado`; a condição "farinha cara em Roa"
+  (`comida` ×1,25) não mudava o preço da refeição em Roa, e o modificador
+  regional exigia `--region-kind` à mão; o skip não lembrava a recuperação de
+  PV e mana. Corrigido: saída de 'morrendo' no turno encerra a contagem; CD
+  `rule:<arquivo>#<caminho>`; `price --campaign --region` usa o mercado do
+  local (`sm_rules.market`); pendência "Recuperação" no tick
+  (`test_combat.py`, `test_inventory.py`, `test_world_tick.py`).
+
+- 2026-10-04 · playtest (combate do moinho: 2 rank E contra matilha D,
+  Rudi caiu na rodada 1) · O `ROLL_REF` recém-criado recusaria o dano que
+  para em 0 ("PV 0 = caído"); a iniciativa documentada (`check --dc 0`)
+  saía "À MÃO" e sem o bônus de escola; o teste de morte também saía "À MÃO"
+  e não era contado nem conferido (vivo com 3 falhas passaria); o bônus de
+  escola (Deus-Espada +2 de dano) não entrava em lugar nenhum; não havia
+  recuperação natural de PV. Corrigido: excesso de dano se perde só quando o
+  recurso para em 0; `engine initiative` e `engine attack` (acerto e dano
+  pelas tabelas, operação de PV no turno, como o `cast`); `--dc death`,
+  `DEATH_SAVE` e `DEATH_SAVES`; `combat.json#hp_recovery` como
+  `rpg_adaptation` (`test_combat.py`, `test_dice_integrity.py`).
+
+- 2026-10-04 · playtest da demo numa cópia isolada (T3–T8) · Preço
+  praticado nunca era conferido (a mesma faca a 20 e depois a 5 cobres; item
+  de tabela muito abaixo da faixa). Corrigido: `PRICE_RANGE` e
+  `PRICE_DRIFT` em `engine/sm_rules.py` (mudança legítima declara
+  `variation`, SM §24); `price --campaign --region` mostra o preço já
+  praticado e, sem tabela nem registro, aponta a régua de moedas; bens
+  miúdos (adaga, corda, óleo, ração…) entraram em `rules/economy.json` como
+  `rpg_adaptation` (`test_inventory.py`).
+- 2026-10-04 · playtest · Monstro sem lugar para a espécie (exigia raça) e
+  com PV/CA/ataque/dano livres (lobo D com 100 PV). Corrigido: bloco
+  `monster.{guild_rank, species}` dispensa raça; `MONSTER_STATS` (números de
+  `threat_dc`/`monster_by_rank`) e `MONSTER_RANK` (espécie do bestiário
+  mantém o rank), exceção só com `monster.stats_reason` (SM §35, §45;
+  `test_world_state.py`).
+- 2026-10-04 · playtest · Dano gravado diferente da rolagem citada.
+  Corrigido: `reason: roll:<id>` (com `+` e `/N`) obriga o valor exato
+  (`ROLL_REF`); dano sem rolagem em turno de combate avisa
+  (`DAMAGE_UNSOURCED`) (`test_dice_integrity.py`).
+- 2026-10-04 · playtest · Tick mandava NPC presente agir "fora de cena" e
+  daria iniciativa a NPC morto. Corrigido: `world.initiative_due` (cena do
+  próprio turno, aplicada antes do tick) e `recap` com
+  `npc_initiative_in_scene` (`test_world_tick.py`).
+- 2026-10-03 · desenvolvimento · A primeira versão deixou a wiki vencer o
+  Sistema Mestre (ordem das Potências, nome do Deus Dragão, Hitogami como
+  entidade) e tratou as decisões do autor como "divergências". Corrigido com
+  o modelo de camadas projeto > obra > RPG (`dev/fidelidade_fonte.md`,
+  `test_fidelity.py`).
+- 2026-10-03 · desenvolvimento · Quest D da demo pagava 3000 cobres (SM §24:
+  10–50). Demo refeita; o engine agora recusa (`QUEST_REWARD`).
+- 2026-10-03 · testes · Itens de `rules/economy.json` sem `category`: os
+  modificadores regionais de preço nunca se aplicavam. Corrigido (categoria
+  em cada item; `test_rules.py` cobre).
+- 2026-10-03 · testes · Rank inválido numa operação estourava exceção crua
+  no checador de "tutor para Santo+" em vez de virar `BAD_RANK`. Corrigido
+  em `engine/apply.py` (`test_world_state.py`).
+- 2026-10-03 · testes · `who-knows <evento>` não achava quem testemunhou.
+  Corrigido em `engine/knowledge.py` (`test_knowledge.py`).
+- 2026-10-03 · testes · Falha no meio do `apply` podia deixar staging sujo
+  na mesma instância; `check --turn` não atualizava o cache. Corrigido
+  (`apply_turn` descarta em qualquer exceção; `Campaign.write_now`).

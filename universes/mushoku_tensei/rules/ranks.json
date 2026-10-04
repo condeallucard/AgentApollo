@@ -1,0 +1,59 @@
+{
+  "source": "SM §15, §17, §34, §35, §36",
+  "order": ["iniciante", "intermediario", "avancado", "santo", "rei", "imperial", "deus"],
+  "labels": {
+    "iniciante": "Iniciante",
+    "intermediario": "Intermediário",
+    "avancado": "Avançado",
+    "santo": "Santo",
+    "rei": "Rei",
+    "imperial": "Imperial",
+    "deus": "Deus"
+  },
+  "scope": "Por disciplina (magia) e por escola (espada); o título público usa a mais alta (SM §15)",
+  "attack_bonus": {
+    "source": "SM §34 (espada e magia)",
+    "iniciante": 1, "intermediario": 2, "avancado": 4, "santo": 6, "rei": 8, "imperial": 10, "deus": "narrative"
+  },
+  "spell_damage": {
+    "source": "SM §34 (rank do feitiço conjurado)",
+    "iniciante": "1d8", "intermediario": "2d8", "avancado": "4d8", "santo": "8d8", "rei": "12d8",
+    "imperial": "narrative", "deus": "narrative"
+  },
+  "mana_cost": {
+    "source": "SM §18",
+    "iniciante": 5, "intermediario": 15, "avancado": 40, "santo": 100, "rei": 250, "imperial": 600, "deus": 1500
+  },
+  "scale_resolution": {
+    "source": "SM §34 — Resolução por Escala",
+    "narrative_if_rank_diff_at_least": 2,
+    "advantage_if_rank_diff": 1,
+    "same_rank": "combate pleno",
+    "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
+    "guild_rank_to_rank": {"F": "iniciante", "E": "iniciante", "D": "intermediario", "C": "avancado", "B": "avancado", "A": "santo", "S": "rei"},
+    "guild_rank_to_rank_source": "rpg_interpretation"
+  },
+  "impact_scale": {
+    "source": "SM §35 — narrar NO rank da ficha, nunca abaixo",
+    "iniciante": "fere uma pessoa; utilidade doméstica",
+    "intermediario": "derruba um grupo; incendeia uma casa",
+    "avancado": "devastação: varre uma praça, derruba muralha de vila, dizima esquadrão",
+    "santo": "campo de batalha: centenas atingidas, fortaleza rachada, clima local alterado",
+    "rei": "escala de cidade: decide um cerco, o distrito some",
+    "imperial": "escala de região: exército nacional varrido, vale remodelado",
+    "deus": "escala continental: geografia redesenhada; teto da arte (Cura Deus ressuscita morte recente)",
+    "rule": "Cada rank é ~uma ordem de grandeza acima do anterior; sobrecarga e canto empilham por cima"
+  },
+  "work_scale": {
+    "source": "SM §17 — obra mágica (terra/utilitário), com mana suficiente",
+    "avancado": {"instant": "muralha, cômodo, poço", "continuous": "casa: horas"},
+    "santo": {"instant": "casa inteira, torre pequena", "continuous": "trecho de estrada 100m+: minutos"},
+    "rei": {"instant": "trecho de muralha de cidade, ponte de pedra", "continuous": "estrada urbana inteira: minutos"},
+    "imperial": {"instant": "distrito, fortaleza", "continuous": "estrada entre cidades: horas"},
+    "deus": {"instant": "palácio, colina, desvio de rio", "continuous": "rota entre reinos: horas a 1 dia"},
+    "rules": [
+      "Silenciosa: zero tempo de encantamento; o tempo vem da escala da obra",
+      "Precedente narrativo de velocidade vira PISO; nunca regredir capacidade demonstrada"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+# engine/ — o motor do RPG (Python, biblioteca padrão)
+
+O engine **guarda a verdade do jogo**: valida, aplica, rola, calcula e avança
+relógios. Ele **não** interpreta intenção, não decide motivo de NPC e não
+narra; isso é do agente de terminal ("guardrails, not a second game
+engine", como diz o RePoG). É o escritor padrão do estado: com Python
+disponível, o agente nunca edita JSON de estado à mão.
+
+```bash
+python3 -m engine --help
+python3 -m engine <comando> --json     # envelope {"ok","errors","warnings","data"}
+```
+
+Requisitos: Python 3.10+. Nenhuma dependência externa.
+
+## Módulos
+
+| Módulo | Responsabilidade |
+|---|---|
+| `cli.py` | comandos e envelope JSON |
+| `paths.py` | raiz do workspace, lida **na chamada** (`RPG_ROOT` isola testes) |
+| `jsonio.py` | leitura e escrita atômica (tmp + rename) |
+| `universe.py` | manifesto, regras (`rules/*.json`) e cânone do universo |
+| `campaign.py` | campanha com camada de staging (tudo ou nada; `campaign.json` por último) |
+| `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
+| `permissions.py` | permissão por papel (`agents/permissions.json`) |
+| `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
+| `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
+| `magic.py` | `cast`: custo de mana × sobrecarga, Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`) |
+| `sm_rules.py` | leis por região (`law_status`: `rules/laws.json` + `world/table_rules.json`, escopo mais específico vence; `CRIME_UNRECORDED` no apply); estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
+| `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
+| `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
+| `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, opera o PV no turno), `roll`, `oracle` |
+| `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
+| `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md` |
+| `memory.py` | recap, sessões, `RETOMAR.md` |
+| `canon.py` | índice e lint do cânone (fonte e confiança obrigatórias) |
+| `newcamp.py` | campanha nova a partir de `campaigns/_template` + preset |
+| `rules.py` | regras genéricas lidas das tabelas (modificador, graus, escala, preço, fauna, conteúdo) |
+| `calendar.py` | calendário de estações fixas e dia absoluto |
+| `dice.py` | RNG do sistema, log verificável (`dice/log.jsonl`), pool pré-rolado |
+
+## Integridade
+
+- **Revisão + id de operação:** o turno declara `base_revision`; base velha
+  é recusada (`STALE_REVISION`). O id do turno é o id da operação: aplicar
+  de novo é no-op (idempotente).
+- **Tudo ou nada:** as mudanças vão para o staging, a campanha inteira é
+  revalidada sobre o estado resultante e só então tudo é gravado.
+- **Dado verificável:** rolagem `source: "engine"` precisa existir em
+  `dice/log.jsonl` com os mesmos valores; `pool#NNNN` é conferida contra o
+  pool; `tools/roll`/`manual` gera aviso (não verificável). Operação com
+  `reason: roll:<id>` grava exatamente o total rolado (`ROLL_REF`).
+- **Narrador não escreve; NPC só sabe o que sabe:** ver `apply.py`.
+
+## Chaves de regra que o engine lê (contrato com o módulo de universo)
+
+Um universo novo precisa fornecer, em `universes/<u>/`:
+
+- `universe.json`: `attributes`, `attribute_aliases`, `ranks`,
+  `guild_ranks`, `max_reincarnated_per_campaign`, `presets`.
+- `rules/attributes.json`: `modifier.base`, `modifier.divisor`,
+  `derived.carry_capacity_kg.kg_per_point`.
+- `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,
+  `scale_resolution.{narrative_if_rank_diff_at_least, advantage_if_rank_diff, guild_rank_to_rank}`.
+- `rules/checks.json`: `degrees.{critical_margin, natural_20, natural_1, names}`,
+  `threat_dc.<rank>.{standard, boss}`, `social_dc.<categoria>.range`,
+  opcional `oracle_likelihoods`.
+- `rules/magic.json`: `maturation_age`.
+- `rules/races.json`: `content_adult_age`, `races.<id>.childlike_appearance`.
+- `rules/guild.json`: `ranks`, `accept_above`.
+- `rules/fauna.json`: `rank_order`, `bands.<loc>.{min, max}`.
+- `rules/economy.json`: `items.<id>.base`, `items.<id>.category` (casa com
+  `regional_modifiers.<região>.<categoria>`).
+- `rules/social.json`: `rumor_propagation.*_days`, `fame.metrics`, `cast_rotation`,
+  `seven_powers.seats`.
+- `rules/origins.json`: `mundo_pleno_dials`, `patron.dials`, `patron.silence_warning_turns`.
+- `rules/domain.json`: `population_floor`, `gdp.per_capita_gold_per_year`, `gdp.tax_share`,
+  `season_cycle`.
+- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres);
+  `items.<id>.range` e `price_rules.variation_kinds.kinds` (preço praticado);
+  `coins.<id>.{copper, feel}` (âncora de item sem tabela).
+- `rules/checks.json`: `threat_dc.<rank>.hp`; `rules/combat.json`:
+  `monster_by_rank.<rank>.{ac, attack, damage}` (números de monstro).
+- `rules/calendar.json`: `id`, `seasons`, `season_labels`, `days_per_season`,
+  `days_per_year`, `minutes_per_day`.
+- `rules/swordsmanship.json`: `touki.levels.<nível>.effective_bonus`.
+- `canon/**/*.json`: `entries[]` com `id`, `type`, `name`, `summary`,
+  `source`, `confidence` = camada (`project` | `obra` | `rpg_interpretation`;
+  ou `defaults.confidence`).
+- `universe.json#source_siglas` (siglas aceitas por camada), `adaptation/obra_original.json`
+  (`blocked_patterns`), `adaptation/presets/*.json`.
+
+## Testes
+
+`python3 -m unittest discover -s tests -v`. Os testes conferem engine ×
+regra (nenhuma tabela duplicada em Python) e cada checagem tem um caso que
+reprova e um que passa. Mapa dos testes por requisito: `tests/README.md`.
+
+Uso como biblioteca (o que os testes fazem):
+
+```python
+from engine.campaign import Campaign
+from engine import turns, checks
+from engine.apply import apply_turn
+
+c = Campaign.open("demo_roa")
+tid, _ = turns.new_turn(c, "Peço à Hanna detalhes do moleiro", "social.talk")
+checks.run_check(c, "pc_rudi", "CAR", "social:profissional", turn=tid)
+# … preencher o registro (docs/state_format.md) e então:
+apply_turn(c, tid)          # ValidationFailed → nada foi gravado
+```

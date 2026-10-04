@@ -1,0 +1,110 @@
+{
+  "source": "SM §34",
+  "initiative": "d20 + mod(AGI) + bônus de escola",
+  "actions": ["principal", "movimento", "bonus", "reacao"],
+  "physical_attack": "d20 + mod(FOR ou AGI) + bônus de rank da escola/arte vs CA",
+  "spell_attack": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
+  "weapon_damage": {
+    "source": "rpg_adaptation",
+    "note": "O SM define dano de feitiço mas não de arma (auditoria L2)",
+    "desarmado": "1",
+    "adaga": "1d4",
+    "espada_curta": "1d6",
+    "cajado": "1d6",
+    "arco": "1d6",
+    "espada": "1d8",
+    "lanca": "1d8",
+    "machado": "1d10",
+    "montante": "2d6",
+    "plus": "mod(FOR) (ou AGI em arma leve/à distância)"
+  },
+  "sword_rank_extra_damage": {
+    "source": "rpg_adaptation",
+    "note": "Paridade com a tabela de dano de feitiço (SM §34): dado da arma + extra ≈ dano do feitiço do mesmo rank",
+    "iniciante": "0", "intermediario": "1d8", "avancado": "3d8", "santo": "7d8", "rei": "11d8", "imperial": "narrative", "deus": "narrative"
+  },
+  "monster_by_rank": {
+    "source": "rpg_adaptation",
+    "note": "O SM dá CD e PV por rank (checks.json#threat_dc) mas não ataque/dano. Ataque = CD padrão − 8",
+    "F": {"attack": 0, "damage": "1d4", "ac": 10},
+    "E": {"attack": 2, "damage": "1d6", "ac": 11},
+    "D": {"attack": 4, "damage": "1d8+2", "ac": 13},
+    "C": {"attack": 7, "damage": "2d8+3", "ac": 15},
+    "B": {"attack": 10, "damage": "3d10+4", "ac": 17},
+    "A": {"attack": 13, "damage": "5d10+5", "ac": 19},
+    "S": {"attack": 17, "damage": "8d10+8", "ac": 22}
+  },
+  "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
+  "interrupt_caster": {"attribute": "CON", "dc": "10 + dano", "on_fail": "perde o feitiço e metade da mana"},
+  "parry": "reação, teste oposto; Deus-Água com vantagem",
+  "conditions": {
+    "queimando": {"per_turn": "1d6", "end": "ação para apagar; fogo Rei+ não apaga por meios comuns", "per_turn_source": "rpg_adaptation"},
+    "congelando": {"per_turn": "-1 AGI", "end": "AGI 0 = imobilizado"},
+    "sangrando": {"per_turn": "1d4", "end": "cura ou torniquete; VIT testa", "per_turn_source": "rpg_adaptation"},
+    "atordoado": {"effect": "perde a próxima ação"},
+    "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
+    "medo": {"effect": "não avança; foge se piorar"},
+    "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"}
+  },
+  "death": {
+    "rule": "PV 0 = caído, morrendo; 3 falhas de VIT = morte (checks.json#death_saves)",
+    "grave_wounds": "crítico brutal pode custar cicatriz, dedo, olho, mão — cura comum fecha, não restaura (magic.json#healing_table)",
+    "permanence": "morte é permanente; só Cura rank Deus em morte recente a reverte"
+  },
+  "mana_pressure": {
+    "source": "SM §34",
+    "who": "Santo+ (magia) ou Touki Refinado+ (espada)",
+    "suppressed": "ninguém sente nada",
+    "released": {
+      "1_rank_below": "desconforto e respeito",
+      "2_ranks_below": "teste de CAR (VONT) CD 12 + 2 por rank de diferença, ou recua/hesita",
+      "3_plus_below": "civis fogem, soldados comuns largam armas, animais fogem antes"
+    },
+    "cost": "assinatura: sensores de mana num raio de quilômetros sabem onde você está",
+    "reading": "sentir pressão = CON (PER); medir rank exato de quem suprime exige rank igual ou superior"
+  },
+  "elite_duel": {
+    "source": "SM §34",
+    "phases": ["leitura (CON/INT oposto)", "abertura", "escalada", "decisão (clash final)"],
+    "clash_margin_through": 5,
+    "clash_below_margin": "anulação mútua e onda de choque (a área paga)",
+    "decision_is_final": true
+  },
+  "mass_battle": {
+    "source": "SM §34",
+    "layers": ["estratégica (INT dos comandantes)", "tática (1–2 momentos em cena)", "consequência (mortos com nome, mapa, tratados)"],
+    "morale": {"roll": "2d6 + liderança", "vs": "pressão/baixas", "broken": "debandada"}
+  },
+  "barrier": {
+    "source": "SM §34",
+    "hp_per_rank_index": 10,
+    "rank_index": {"iniciante": 1, "intermediario": 2, "avancado": 3, "santo": 4, "rei": 5, "imperial": 6, "deus": 7},
+    "min_rank": "avancado",
+    "shatters_if_attack_rank_diff": 2
+  },
+  "counterspell": {"min_rank": "santo", "check": "CON oposto (perceber antes, CON)", "success": "o feitiço morre no ar", "tie": "detonação prematura entre os dois"},
+  "range_by_rank": {"iniciante": "dezenas de metros", "avancado": "centenas de metros", "santo": "quilômetros (com CON para mirar)"},
+  "flight": "Avançado sustentado curto; Santo+ contínuo; quem voa dita o alcance; voo é feitiço — interrompeu, caiu",
+  "composite_turn": {
+    "source": "SM §34 — turno composto",
+    "allowed_when": "todas as sub-ações são de baixo risco relativo ao PC e nenhuma contém decisão em aberto",
+    "stops_when": ["uma sub-ação revela informação que muda as outras", "surge decisão moral/estratégica real ou cena de vínculo", "a CD se aproxima do patamar real do PC"]
+  },
+  "legitimate_threats_to_top_pc": [
+    "As Sete Potências e entidades do patamar delas",
+    "Armas/artefatos divinos",
+    "Maldições de rank equivalente",
+    "Veneno ou armadilha conceitual em labirinto profundo",
+    "Números com qualidade (5 Santos coordenados contra 1 Rei)",
+    "O que poder nenhum resolve: refém, escolha entre dois salvamentos, política, tempo"
+  ],
+  "hp_recovery": {
+    "source": "rpg_adaptation",
+    "note": "O SM dá recuperação de mana (magic.json#recovery) e cura mágica (magic.json#healing_table), mas não recuperação natural de PV; números de outros sistemas, na escala do PV do SM §6",
+    "full_sleep": "1 + mod(VIT) PV (mínimo 1) por noite de sono pleno",
+    "full_day_rest": "o dobro do sono pleno por dia inteiro de repouso acamado",
+    "first_aid": {"attribute": "INT", "dc": 10, "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV", "check": "--dc rule:combat#hp_recovery.first_aid.dc"},
+    "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
+    "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)"
+  }
+}

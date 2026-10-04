@@ -1,0 +1,143 @@
+{
+  "category": "culture",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "cult_fe_milis",
+      "type": "culture",
+      "name": "A fé de Milis no dia a dia",
+      "summary": "A escritura antiga prega que 'todos os demônios devem ser destruídos' e também que 'todas as raças são iguais sob Milis' — a contradição gerou o cisma. Lendas vivas: a Estrada da Espada Sagrada aberta num golpe, o Passo sem Deslizamento, o Colar de Milis. Fora de Milis a fé é mais frouxa.",
+      "source": [
+        "L-CULT §1"
+      ]
+    },
+    {
+      "id": "cult_nobreza_asura",
+      "type": "culture",
+      "name": "Nobreza de Asura",
+      "summary": "Etiqueta como arma (precedência, cor de selo, quem visita quem); decadência conhecida; concubinato oficial com posto; guarda-criadas no palácio; facções por herdeiro; cavaleiros de casta e cavaleiros de vila no interior.",
+      "source": [
+        "L-CULT §2"
+      ]
+    },
+    {
+      "id": "cult_casamento",
+      "type": "culture",
+      "name": "Casamento e família",
+      "summary": "Asura e reinos do Central (nobreza): poligamia aceita e regulada; plebe pratica monogamia. Milis: monogamia doutrinária. Grande Floresta: casa-se dentro da lei do clã, com aval do chefe. Begaritt: vários povos sem casamento formal, crianças criadas pela vila. Continente Demônio: costume varia por povo; meritocracia.",
+      "source": [
+        "L-CULT §3",
+        "SM §32"
+      ]
+    },
+    {
+      "id": "cult_intimidade",
+      "type": "culture",
+      "name": "Intimidade e pudor por povo",
+      "summary": "Milis: moral sexual conservadora, voto sagrado, adultério é arma social. Asura: pudor público e decadência privada que o dinheiro blinda; concubinato com posto. Raça bestial (Dedoldia, Adoldia) e vários povos das raças expandidas: contato físico e intimidade como linguagem social cotidiana, sem o pudor de Milis/Asura — choque cultural com dignidade, nunca convite gratuito. Begaritt: vários povos sem casamento formal, criação comunal. Continente Demônio: varia por povo (dezenas), sob a régua da meritocracia.",
+      "source": [
+        "SM XI-6",
+        "L-CULT §1.4",
+        "L-CULT §2",
+        "L-CULT §3"
+      ],
+      "facts": [
+        {
+          "claim": "Vários povos — como a raça bestial canônica — têm culturas de contato físico normalizado: afeto e intimidade como linguagem social cotidiana, sem o pudor de Milis/Asura; jogar como choque cultural rico (comédia nos dois sentidos), sempre dentro de policies/content.md",
+          "source": "SM XI-6"
+        },
+        {
+          "claim": "Na Grande Floresta o contato físico é gramática normal de afeto — escandaliza o viajante de Milis e diverte o de Asura; a lealdade é à matilha antes do par",
+          "source": "L-CULT §3"
+        },
+        {
+          "claim": "O projeto não nomeia QUAIS povos do Continente Demônio são abertos: cada povo novo que a campanha definir assim é criação da campanha (marcar como tal), nunca afirmação do cânone",
+          "source": "L-CULT §3 (costume varia por povo)",
+          "confidence": "rpg_interpretation"
+        }
+      ]
+    },
+    {
+      "id": "cult_lei_grande_floresta",
+      "type": "culture",
+      "name": "Lei da Grande Floresta e a Besta Sagrada",
+      "summary": "Lei tribal literal e desconfiada: julgamento rápido, cela primeiro. A Besta Sagrada nasce uma vez a cada poucos séculos e, crê-se, só quando o mundo caminha para uma crise; adulta, partiria com um herói.",
+      "source": [
+        "L-CULT §4"
+      ]
+    },
+    {
+      "id": "cult_tabus",
+      "type": "culture",
+      "name": "Tabus e superstições",
+      "summary": "Cabelo verde e lanças são os dois grandes tabus visuais (herança do trauma Superd); exceção: a Raça Celeste e povos isolados. O terceiro olho Superd alimenta o terror. Superstições de estrada: mana densa é 'terra assombrada', labirinto é 'boca do mundo', monumento das Sete Potências é ponto de juramento.",
+      "source": [
+        "L-CULT §5"
+      ]
+    },
+    {
+      "id": "cult_escravidao",
+      "type": "culture",
+      "name": "Escravidão por região",
+      "summary": "Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões nobres. Asura: serviçal com dívida impagável. Zona de Conflito e Continente Demônio: prisioneiro de guerra vira mercadoria.",
+      "source": [
+        "L-CULT §6",
+        "SM §31"
+      ]
+    },
+    {
+      "id": "cult_vida_cotidiana",
+      "type": "culture",
+      "name": "Vida cotidiana",
+      "summary": "Plebe analfabeta por padrão; aventureiro é quase vagabundo em Asura, profissional no Norte, trabalhador em Milis, O emprego no Demônio; a taberna é a praça; a mesa conta a região (cevada de Fittoa, vinho de Milbots, açúcar de Donati, arroz de Sanakia, óleos de Kikka, carne de monstro no Demônio); vila pequena tranca a porta ao anoitecer.",
+      "source": [
+        "L-CULT §7"
+      ]
+    },
+    {
+      "id": "cult_educacao",
+      "type": "culture",
+      "name": "Educação",
+      "summary": "Não há escola pública: tutores particulares, academias pagas nas cidades grandes e a Universidade de Magia no Norte.",
+      "source": [
+        "SM §12"
+      ]
+    },
+    {
+      "id": "cult_nomes",
+      "type": "culture",
+      "name": "Como as pessoas se chamam",
+      "summary": "Nomes de feição europeia antiga, sem conceitos da Terra. Nobreza de Asura: nome + casa + linhagem; as grandes casas seguem COR + ANIMAL (Greyrat, Redbat, Bluewolf) e as quatro Greyrat regionais levam os ventos (Boreas, Notos, Eurus, Zephirus) — 'Sauros Boreas Greyrat'. Plebeus: só o nome, às vezes o ofício ou a vila ('Hanna da guilda', 'Gorm Pedrafunda'). Clãs bestiais: o clã vira sobrenome e o ramo, prefixo (Doldia → Dedoldia, Adoldia). Demônios antigos: nomes de som repetido ou espelhado (Kishirika Kishirisu, Necross Lacross, Badigadi, Atophe). Reis e linhagens contam número (Kalman I, II, III). Epítetos nascem do mundo, nunca do próprio portador.",
+      "facts": [
+        {
+          "claim": "Grandes casas seguem a etimologia COR + ANIMAL; as quatro Greyrat regionais levam os nomes dos ventos",
+          "source": "L-GEO §1.2"
+        },
+        {
+          "claim": "Ramos do clã Doldia levam prefixo: Dedoldia, Adoldia",
+          "source": "L-NPC §3"
+        },
+        {
+          "claim": "Nomes reduplicados ou espelhados marcam demônios antigos: Kishirika Kishirisu, Necross Lacross, Badigadi",
+          "source": "L-NPC"
+        },
+        {
+          "claim": "Sobrenome de povo para Migurd e Superd (o povo como sobrenome: Migurdia, Superdia) e sobrenomes de família de Milis (Latrea)",
+          "source": "OBRA (wiki)",
+          "confidence": "obra"
+        },
+        {
+          "claim": "Exemplos para NPC novo, por região: Asura — Edric, Hilda, Thomas, Lorenz, Mirabel; Norte (Ranoa, Basherant) — Kurt, Brunhild, Varek, Sigrun; Milis — Clarice, Theodric, Aurelia; Shirone/sul — Pax, Benedikt, Isolde; anões — Gorm, Bramdur, Hilde; elfos — nomes longos e líquidos (Elinalise, Sylvaren)",
+          "source": "RPG (exemplos no padrão dos nomes do projeto)",
+          "confidence": "rpg_interpretation"
+        }
+      ],
+      "source": [
+        "L-GEO §1.2",
+        "L-NPC §3"
+      ]
+    }
+  ]
+}

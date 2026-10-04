@@ -1,0 +1,60 @@
+"""Criação de campanha a partir de ``campaigns/_template`` + preset do universo."""
+
+from __future__ import annotations
+
+import copy
+import re
+import shutil
+
+from . import calendar as cal_mod
+from . import dice as dice_mod
+from .errors import EngineError
+from .jsonio import dump_json, load_json, write_atomic
+from .paths import campaigns_dir
+from .universe import get_universe
+
+ID_RE = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
+
+
+def new_campaign(cid: str, universe: str = "mushoku_tensei", preset: str | None = "mundo_pleno_v7", title: str | None = None,
+                 pc: str = "pc_jogador", pool_lines: int = 500) -> str:
+    if not ID_RE.match(cid) or cid.startswith("_"):
+        raise EngineError("BAD_ID", "id de campanha: minúsculas, números e _ (ex.: minha_campanha)")
+    template = campaigns_dir() / "_template"
+    target = campaigns_dir() / cid
+    if target.exists():
+        raise EngineError("EXISTS", f"campanha já existe: {cid}")
+    if not template.exists():
+        raise EngineError("FILE_NOT_FOUND", "campaigns/_template não existe")
+    u = get_universe(universe)
+    shutil.copytree(template, target)
+    (target / "README.md").unlink(missing_ok=True)
+    try:
+        meta = load_json(target / "campaign.json")
+        meta["id"] = cid
+        meta["title"] = title or cid
+        meta["universe"] = universe
+        if not ID_RE.match(pc) or not pc.startswith("pc_"):
+            raise EngineError("BAD_ID", "id do PC deve começar com pc_ (ex.: pc_rudi)")
+        meta["player_character"] = pc
+        if preset:
+            p = u.preset(preset)
+            meta["preset"] = preset
+            meta["config"] = copy.deepcopy(p.get("default_config", meta.get("config", {})))
+            start = p.get("start_date")
+        else:
+            meta["preset"] = None
+            start = None
+        cal = u.calendar()
+        clock = load_json(target / "world" / "clock.json")
+        if start:
+            clock.update({"year": start["year"], "season": start["season"], "day": start["day"], "minute": start.get("minute", 480)})
+        clock["calendar"] = cal["id"]
+        clock["absolute_day"] = cal_mod.clock_absolute(cal, clock)
+        write_atomic(target / "world" / "clock.json", dump_json(clock))
+        write_atomic(target / "campaign.json", dump_json(meta))
+        dice_mod.generate_pool(target, pool_lines)
+    except BaseException:
+        shutil.rmtree(target, ignore_errors=True)
+        raise
+    return str(target)

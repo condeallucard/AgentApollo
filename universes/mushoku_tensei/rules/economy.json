@@ -1,0 +1,439 @@
+{
+  "source": "SM §24, §25, §26, §27",
+  "unit": "copper",
+  "unit_note": "Todo dinheiro do estado é inteiro em cobres. Moedas menores que 1 cobre (pedra, ferro-sucata) são troco e arredondam",
+  "coins": {
+    "pedra": {
+      "copper": 0.01,
+      "feel": "esmola"
+    },
+    "ferro_sucata": {
+      "copper": 0.1,
+      "feel": "pão duro"
+    },
+    "ferro": {
+      "copper": 1,
+      "feel": "refeição pobre"
+    },
+    "cobre_grande": {
+      "copper": 10,
+      "feel": "diária simples",
+      "alias": "minério verde (Continente Demônio)"
+    },
+    "prata": {
+      "copper": 100,
+      "feel": "semana modesta"
+    },
+    "ouro_asura": {
+      "copper": 2000,
+      "feel": "o 'cheque alto' — meses de vida modesta"
+    }
+  },
+  "regional_currencies": {
+    "nota_real_milis": "papel-moeda local, câmbio com deságio",
+    "shinsa_begaritt": "uma refeição ≈ 3 Shinsa; escambo é o padrão real (L-GEO §4)"
+  },
+  "exchange_between_continents": {
+    "min": 0.05,
+    "max": 0.15,
+    "note": "deságio de câmbio"
+  },
+  "purchasing_power_anchor": [
+    "1 Ouro = 20 pratas = 2.000 cobres = meses de vida modesta",
+    "100 Ouros para uma pessoa comum = anos de vida confortável de classe média",
+    "Se um preço novo não bate com a tabela, o preço está errado, não a tabela"
+  ],
+  "items": {
+    "dormitorio_guilda_noite": {
+      "category": "hospedagem",
+      "range": [
+        2,
+        5
+      ],
+      "base": 3
+    },
+    "estalagem_com_jantar": {
+      "category": "hospedagem",
+      "range": [
+        20,
+        40
+      ],
+      "base": 30
+    },
+    "refeicao_taberna": {
+      "category": "comida",
+      "range": [
+        5,
+        15
+      ],
+      "base": 8
+    },
+    "equipamento_inicial_usado": {
+      "category": "equipamento",
+      "range": [
+        100,
+        300
+      ],
+      "base": 200
+    },
+    "espada_boa": {
+      "category": "equipamento",
+      "range": [
+        500,
+        2000
+      ],
+      "base": 1200
+    },
+    "arma_armadura_mestre_anao": {
+      "category": "equipamento",
+      "range": [
+        2000,
+        20000
+      ],
+      "base": 8000
+    },
+    "equipamento_magico_labirinto": {
+      "category": "implementos_magicos",
+      "range": [
+        100000,
+        1800000
+      ],
+      "base": 400000
+    },
+    "tutor_residente_mes": {
+      "category": "servico",
+      "range": [
+        200,
+        500
+      ],
+      "base": 350
+    },
+    "academia_mes": {
+      "category": "educacao",
+      "range": [
+        100,
+        300
+      ],
+      "base": 200
+    },
+    "universidade_ano": {
+      "category": "educacao",
+      "range": [
+        2000,
+        9000
+      ],
+      "base": 5000
+    },
+    "curador_santo_membro_com_ossos": {
+      "category": "servico",
+      "range": [
+        200000,
+        800000
+      ],
+      "base": 400000
+    },
+    "passagem_navio_continente": {
+      "category": "transporte",
+      "range": [
+        2000,
+        10000
+      ],
+      "base": 5000,
+      "source": "rpg_adaptation"
+    },
+    "passagem_navio_superd_multiplier": {
+      "multiplier": 20,
+      "note": "dezenas de vezes o normal (SM §43)"
+    },
+    "adaga": {
+      "category": "equipamento",
+      "range": [
+        20,
+        60
+      ],
+      "base": 35,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "corda_15m": {
+      "category": "equipamento",
+      "range": [
+        8,
+        20
+      ],
+      "base": 12,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "oleo_lamparina_frasco": {
+      "category": "equipamento",
+      "range": [
+        2,
+        5
+      ],
+      "base": 3,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "tocha": {
+      "category": "equipamento",
+      "range": [
+        1,
+        2
+      ],
+      "base": 1,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "racao_viagem_dia": {
+      "category": "comida",
+      "range": [
+        3,
+        8
+      ],
+      "base": 5,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cantil": {
+      "category": "equipamento",
+      "range": [
+        5,
+        12
+      ],
+      "base": 8,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "mochila": {
+      "category": "equipamento",
+      "range": [
+        15,
+        40
+      ],
+      "base": 25,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cobertor": {
+      "category": "equipamento",
+      "range": [
+        10,
+        25
+      ],
+      "base": 15,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "passagem_carroca_dia": {
+      "category": "transporte",
+      "range": [
+        5,
+        15
+      ],
+      "base": 10,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "cavalo_comum": {
+      "category": "transporte",
+      "range": [
+        800,
+        2500
+      ],
+      "base": 1500,
+      "source": "rpg_adaptation",
+      "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    }
+  },
+  "price_rules": {
+    "inputs": [
+      "item",
+      "região",
+      "condições globais/regionais (world/state.json)",
+      "raridade real"
+    ],
+    "never_inputs": [
+      "riqueza do PC",
+      "poder do PC",
+      "importância da cena"
+    ],
+    "anti_inflation": "Preços seguem o mercado da região — nunca a riqueza do PC. O GM registra preços praticados (world/prices.json) e os mantém",
+    "anti_misery": "Receita do PC se calcula com matemática real (praça × penetração × tíquete); suprimir retorno legítimo é a mesma violação ao contrário",
+    "penetration_references": {
+      "banco_em_capital": [
+        0.05,
+        0.15
+      ],
+      "servico_essencial_sem_concorrente": [
+        0.2,
+        0.4
+      ],
+      "produto_inedito_desejavel": "cresce por boca a boca até o limite de produção"
+    },
+    "variation_kinds": {
+      "source": "SM §24: variação legítima por REGIÃO, por EVENTO e por RARIDADE real; 'negociacao' é rpg_adaptation (teste social rolado no turno)",
+      "kinds": [
+        "regiao",
+        "evento",
+        "raridade",
+        "negociacao"
+      ],
+      "rule": "Preço praticado fora da faixa da tabela, ou diferente do último praticado para o mesmo item e região, exige 'variation': {kind, note} em world/prices.json — senão o engine recusa (PRICE_RANGE, PRICE_DRIFT)"
+    }
+  },
+  "regional_modifiers": {
+    "source": "rpg_adaptation (SM §24: variação legítima por região, evento e raridade)",
+    "porto": {
+      "peixe": 0.5,
+      "importados": 0.9
+    },
+    "continente_demonio": {
+      "comida": 1.5,
+      "equipamento": 1.3
+    },
+    "norte_central": {
+      "comida": 1.2,
+      "implementos_magicos": 0.8
+    },
+    "begaritt": {
+      "agua": 3.0,
+      "vidraria": 0.7
+    },
+    "asura_interior": {
+      "cevada": 0.8,
+      "vinho": 0.8
+    }
+  },
+  "quest_rewards": {
+    "source": "SM §24",
+    "F": [
+      0,
+      1
+    ],
+    "E": [
+      1,
+      5
+    ],
+    "D": [
+      10,
+      50
+    ],
+    "C": [
+      100,
+      500
+    ],
+    "B": [
+      1000,
+      5000
+    ],
+    "A": [
+      10000,
+      60000
+    ],
+    "S": [
+      100000,
+      600000
+    ],
+    "plus": "venda de materiais frequentemente vale mais que a recompensa"
+  },
+  "acquisitions_gold": {
+    "source": "SM §25 (em Ouros Asura)",
+    "not_for_sale": ["palacio_real"],
+    "casa_urbana_simples": [
+      30,
+      80
+    ],
+    "casa_boa_capital": [
+      100,
+      250
+    ],
+    "mansao_urbana_terreno": [
+      400,
+      900
+    ],
+    "fazenda_produtiva": [
+      300,
+      1500
+    ],
+    "mansao_nobre_solar": [
+      1000,
+      3000
+    ],
+    "mini_castelo_forte_rural": [
+      3000,
+      8000
+    ],
+    "castelo_regional": [
+      10000,
+      30000
+    ],
+    "palacio_urbano_alta_nobreza": [
+      25000,
+      60000
+    ],
+    "palacio_real": [
+      80000,
+      200000
+    ],
+    "maintenance_per_year": [
+      0.05,
+      0.1
+    ],
+    "note": "Palácio real não está à venda: adquirir é evento político. Mago de Terra Avançado+ corta custo de construção pela metade ou mais"
+  },
+  "business": {
+    "source": "SM §26",
+    "investment_gold": {
+      "banca_tenda": [
+        5,
+        20
+      ],
+      "loja_urbana": [
+        50,
+        150
+      ],
+      "oficina_artesaos": [
+        100,
+        300
+      ],
+      "taberna_estalagem": [
+        150,
+        400
+      ],
+      "caravana_equipada": [
+        200,
+        600
+      ],
+      "companhia_mercante_multirrotas": [
+        1000,
+        null
+      ],
+      "manufatura": [
+        300,
+        1000
+      ]
+    },
+    "passive_income_per_month": [
+      0.02,
+      0.05
+    ],
+    "absent_owner": "negócio sem dono definha; gestor é NPC com vontade própria",
+    "copies": "patente não existe; concorrente copiando é evento garantido"
+  },
+  "income_sources": {
+    "source": "SM §27, §26",
+    "quests_e_materiais": "o arroz-com-feijão; venda de materiais frequentemente vale mais que a recompensa",
+    "tutoria": "tutor residente de família nobre: pratas/mês + moradia; tutor de prodígio nobre: Ouros; exige Avançado+ ou credencial — a porta canônica para o mundo nobre",
+    "comercio": "comprar onde sobra, vender onde falta; rotas, caravanas, sociedade",
+    "criacao_invencao": "ciclo: ideia → protótipo (anões são sócios ideais) → sociedade (contrato!) → produção → renda passiva; patente não existe: cópia é evento garantido",
+    "construcao_magica": "mago de Terra em obra civil corta o custo pela metade ou mais (muralha, ponte, moradia pós-desastre)",
+    "escrita_arte": "livros copiados à mão são caros; escultura e ilustração têm mercado nobre e religioso; bardo vive de palco e mecenas",
+    "arena_duelos": "coliseus com bolsa; apostas da guilda",
+    "servico_nobre": "guarda-costas, mago de corte, cavaleiro juramentado: salário alto, liberdade baixa, política sempre",
+    "caca_de_recompensa": "criminosos com prêmio",
+    "passive_income": "negócio estabelecido e bem gerido rende ~2–5% do capital por mês; MENOS se o dono some sem gestor de confiança (gestor é NPC com vontade)",
+    "nobility_and_trade": "nobre de sangue 'não faz comércio' (usa testas-de-ferro): o PC plebeu rico é cobiçado como sócio oculto",
+    "money_has_weight": "mostrar o custo de tudo — a pressão econômica é conteúdo, principalmente nos arcos iniciais"
+  }
+}

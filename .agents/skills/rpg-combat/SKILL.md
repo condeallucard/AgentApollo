@@ -1,0 +1,31 @@
+---
+name: rpg-combat
+description: Conduz combate estruturado no RPG (iniciativa, ataques, feitiços, dano, condições, morte) com números das tabelas e dados do engine. Use quando uma luta começar e o oponente não estiver 2+ ranks abaixo do PC.
+---
+
+# Combate
+
+Protocolo completo: `gm/combat.md`.
+
+1. **Escala primeiro**: `check … --vs <alvo>`; 2+ ranks acima →
+   sucesso automático, narrativo, sem combate estruturado.
+2. **Abrir** (turno `combat.start`): `create world/encounter.json`
+   (`by: world`), inimigos em `entities/characters/` (monstros com
+   `monster.{guild_rank, species}` e números da tabela do rank), evento `encounter` com `creature_rank` e
+   `location` (faixa de fauna conferida pelo engine).
+3. **Iniciativa**: `initiative <c> --actors a,b,c --turn T…` (com bônus de
+   escola); a ordem vai para `encounter.json#order`.
+4. **Rodada** (um turno do engine por rodada ou por ação):
+   - ataque físico ou de monstro: `attack <c> --attacker <id> --target <id> [--weapon espada] --turn T…`
+     (acerto + dano das tabelas; o `inc stats.hp.current` com `reason: roll:<ids>` já entra no turno)
+   - feitiço: `cast … --turn T…` + `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --vs <alvo> --turn T…`
+     + `roll <dano do cast> --turn T…` e `inc stats.hp.current` com `reason: roll:<id>`
+   - condições, log no encontro
+5. **Morte/ferimento**: PV 0 → `morrendo`; `check --attr VIT --dc death --turn T…`
+   e `set conditions[id=morrendo].saves` no mesmo turno (3 falhas = morte);
+   inimigo derrotado morre salvo escolha do PC; ferimento grave em `injuries`.
+6. **Fechar** (turno `combat.end`): encontro inativo, loot como economia,
+   rumor, reações.
+
+Narração: registro de tensão; registro épico nos marcos
+(`policies/narration.md`).

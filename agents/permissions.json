@@ -1,0 +1,62 @@
+{
+  "description": "Quem pode propor escrita em quê. Toda operação de estado declara 'by'. O narrador nunca escreve. Arquivos engine_managed só mudam pelos campos dedicados do turno (events, knowledge_changes, facts, rumors, memory, time, scene). Conferido por engine/permissions.py.",
+  "roles": {
+    "gm": {
+      "description": "Orquestrador: único que aplica; pode corrigir qualquer arquivo de estado não gerenciado.",
+      "write": [
+        "*"
+      ]
+    },
+    "rules": {
+      "description": "Motor de regras: consequências mecânicas.",
+      "write": [
+        "entities/characters/*.json",
+        "world/encounter.json",
+        "world/prices.json",
+        "quests/*.json",
+        "relationships/*.json",
+        "world/domains/*.json"
+      ]
+    },
+    "world": {
+      "description": "Mundo: tempo, facções, eventos, locais, condições globais.",
+      "write": [
+        "world/state.json",
+        "world/political_map.json",
+        "world/locations/*.json",
+        "world/encounter.json",
+        "entities/factions/*.json",
+        "entities/characters/*.json",
+        "agent_state/*.json",
+        "threads.json",
+        "quests/*.json",
+        "world/fame.json",
+        "world/domains/*.json",
+        "world/table_rules.json"
+      ]
+    },
+    "npc": {
+      "description": "Um NPC só altera o próprio agent state e as próprias relações.",
+      "write": [
+        "agent_state/{self}.json",
+        "relationships/{self}.json"
+      ]
+    },
+    "narrator": {
+      "description": "Apresenta resultados. Nunca escreve estado.",
+      "write": []
+    }
+  },
+  "engine_managed": [
+    "campaign.json",
+    "scene.json",
+    "world/clock.json",
+    "world/facts.json",
+    "world/rumors.json",
+    "events/*",
+    "turns/*",
+    "memory/*",
+    "knowledge/*",
+    "dice/*"
+  ]
+}

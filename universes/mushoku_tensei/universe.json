@@ -1,0 +1,38 @@
+{
+  "id": "mushoku_tensei",
+  "name": "Mushoku Tensei — Mundo de Seis Faces",
+  "module_version": 1,
+  "system": "Sistema Mestre v7.8, modularizado (ver source/)",
+  "language": "pt-BR",
+  "attributes": ["FOR", "AGI", "VIT", "INT", "CON", "CAR"],
+  "attribute_aliases": {"PER": "CON", "VONT": "CAR"},
+  "ranks": ["iniciante", "intermediario", "avancado", "santo", "rei", "imperial", "deus"],
+  "guild_ranks": ["F", "E", "D", "C", "B", "A", "S"],
+  "max_reincarnated_per_campaign": 1,
+  "rules_dir": "rules",
+  "policies": {
+    "narration": "policies/narration.md",
+    "content": "policies/content.md",
+    "conduct": "policies/gm_conduct.md"
+  },
+  "canon_dir": "canon",
+  "adaptation_dir": "adaptation",
+  "templates_dir": "templates",
+  "presets": {
+    "mundo_pleno_v7": "adaptation/presets/mundo_pleno_v7.json"
+  },
+  "authority": "Hierarquia de fontes: 1) project = os arquivos do autor em source/ (o RPG e o mundo; vencem sempre); 2) obra = a obra original, só soma onde o projeto não fala e nunca o contradiz; 3) rpg_interpretation = lacunas preenchidas pelo sistema ou por outros RPGs, adaptadas à física do mundo (SM §39 erro 20).",
+  "source_siglas": {
+    "project": ["SM", "L-CRON", "L-GEO", "L-CULT", "L-ORG", "L-NPC"],
+    "obra": ["OBRA", "FW"],
+    "rpg_interpretation": ["SM", "L-CRON", "L-GEO", "L-CULT", "L-ORG", "L-NPC", "OBRA", "FW", "RPG", "PF2e", "D&D", "GURPS", "Blades", "Ironsworn", "Mythic"]
+  },
+  "source_documents": [
+    "source/MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md",
+    "source/MUSHOKU_TENSEI_LORE_CRONOLOGIA.md",
+    "source/MUSHOKU_TENSEI_LORE_GEOGRAFIA.md",
+    "source/MUSHOKU_TENSEI_LORE_CULTURA.md",
+    "source/MUSHOKU_TENSEI_LORE_ORGANIZACOES.md",
+    "source/MUSHOKU_TENSEI_LORE_NPCS_MUNDO.md"
+  ]
+}

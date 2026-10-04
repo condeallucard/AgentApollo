@@ -1,0 +1,79 @@
+"""KNOWLEDGE STATE: o que cada entidade sabe.
+
+O conhecimento efetivo de um personagem = arquivo próprio ∪ conhecimento
+comum das regiões da cadeia de localização dele ∪ conhecimento interno das
+facções de que é membro.
+"""
+
+from __future__ import annotations
+
+from .campaign import Campaign
+
+SOURCES = ("witnessed", "told", "rumor", "canon", "deduced", "document", "magic")
+CONFIDENCE = ("high", "medium", "low")
+
+
+def holder_path(holder: str) -> str:
+    return f"knowledge/{holder}.json"
+
+
+def holder_kind(holder: str) -> str:
+    if holder.startswith("_region_"):
+        return "region"
+    if holder.startswith("_faction_"):
+        return "faction"
+    return "entity"
+
+
+def holder_valid(c: Campaign, holder: str) -> bool:
+    kind = holder_kind(holder)
+    if kind == "region":
+        return c.location(holder[len("_region_") :]) is not None
+    if kind == "faction":
+        return c.faction(holder[len("_faction_") :]) is not None
+    return c.character(holder) is not None
+
+
+def own_items(c: Campaign, holder: str) -> list[dict]:
+    return list(c.load(holder_path(holder), {"items": []}).get("items", []))
+
+
+def sources_for(c: Campaign, character_id: str) -> list[str]:
+    """Holders cujo conhecimento o personagem compartilha (incluindo ele)."""
+    holders = [character_id]
+    ch = c.character(character_id)
+    if ch is None:
+        return holders
+    for loc in c.location_chain(ch.get("location")):
+        holders.append(f"_region_{loc}")
+    for fid in ch.get("faction_ids", []) or []:
+        holders.append(f"_faction_{fid}")
+    for fid, fac in c.factions().items():
+        if character_id in (fac.get("members") or []) and f"_faction_{fid}" not in holders:
+            holders.append(f"_faction_{fid}")
+    return holders
+
+
+def knowledge_of(c: Campaign, character_id: str) -> list[dict]:
+    out = []
+    for holder in sources_for(c, character_id):
+        for item in own_items(c, holder):
+            rec = dict(item)
+            rec["_holder"] = holder
+            out.append(rec)
+    return out
+
+
+def knowledge_ids(c: Campaign, character_id: str) -> set[str]:
+    return {i["id"] for i in knowledge_of(c, character_id) if "id" in i}
+
+
+def who_knows(c: Campaign, ref: str) -> list[dict]:
+    """Quem tem item ligado a ``ref`` — fato, evento, entidade em ``about`` ou id (o 'mapa do segredo')."""
+    found = []
+    for rel in c.listdir("knowledge"):
+        data = c.load(rel)
+        for item in data.get("items", []):
+            if ref in (item.get("fact"), item.get("event"), item.get("id")) or ref in (item.get("about") or []):
+                found.append({"holder": data.get("holder"), "item": item})
+    return found

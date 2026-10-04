@@ -1,0 +1,212 @@
+"""Combate pelas tabelas: iniciativa, ataque, dano e teste de morte.
+
+Regras: iniciativa = d20 + mod(AGI) + bônus de escola (rules/combat.json#initiative,
+swordsmanship.json#schools); ataque físico = d20 + mod + bônus de rank vs CA e dano
+da arma + mod + escola + extra do rank (SM §34; combat.json); monstro usa a tabela do
+rank (combat.json#monster_by_rank); PV 0 = 'morrendo' e testes de morte VIT CD 10
+contados na ficha, 3 falhas = morte (checks.json#death_saves). Nenhum número sai do
+agente: tudo vem da ficha, da tabela e do dado do engine.
+"""
+
+from __future__ import annotations
+
+import itertools
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine import checks
+from engine.apply import ValidationFailed, apply_turn
+
+PCF = f"entities/characters/{PC}.json"
+
+
+def scripted(*values):
+    it = itertools.cycle(values)
+    return lambda sides: next(it)
+
+
+def wolf(cid="npc_lobo"):
+    w = character(cid, name="Lobo cinzento", hp=30, mana=(0, 0), location="loc_vila", attrs={"AGI": 14})
+    w["profile"]["race"] = None
+    w["stats"]["ac"] = 13
+    w["monster"] = {"guild_rank": "D", "species": "lobo_cinzento", "attack": 4, "damage": "1d8+2"}
+    return w
+
+
+class CombatCase(SandboxCase):
+    def setUp(self):
+        super().setUp()
+        lilia = character("npc_lilia", name="Lilia", attrs={"FOR": 15, "AGI": 15}, hp=12, sword_rank="intermediario")
+        lilia["abilities"]["sword"]["school"] = "deus_espada"
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_lilia.json", lilia),
+            create("world", "entities/characters/npc_lobo.json", wolf())])
+
+    def refused(self, tid):
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        return ctx.exception.report.codes()
+
+
+class InitiativeTest(CombatCase):
+    def test_school_bonus_enters_initiative(self):
+        tid = self.propose(intent={"type": "combat.start"})
+        res = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))
+        rolls = {r["actor"]: r for r in res["rolls"]}
+        self.assertEqual(rolls["npc_lilia"]["total"], 10 + 2 + 2)  # AGI 15 → +2; Deus-Espada +2
+        self.assertEqual(rolls["npc_lobo"]["total"], 10 + 2)
+        self.assertEqual(res["order"], ["npc_lilia", "npc_lobo"])
+        self.assertNotIn("À MÃO", rolls["npc_lilia"]["provenance"])
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+
+class SameTurnCreationTest(CombatCase):
+    def test_monster_created_in_combat_start_can_roll_at_once(self):
+        """gm/combat.md §1: combat.start cria o monstro e já rola iniciativa e ataque no mesmo turno."""
+        tid = self.propose(intent={"type": "combat.start"}, state_changes=[create("world", "entities/characters/npc_lobo_2.json", wolf("npc_lobo_2"))])
+        res = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo_2"], turn=tid, rng=scripted(10))
+        self.assertEqual(len(res["order"]), 2)
+        checks.run_attack(self.reopen(), "npc_lobo_2", PC, turn=tid, rng=scripted(10))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+
+class InitiativeIntegrityTest(CombatCase):
+    def test_failed_command_rolls_nothing_and_rerolls_are_refused(self):
+        from engine.errors import EngineError
+
+        tid = self.propose(intent={"type": "combat.start"})
+        with self.assertRaises(EngineError):
+            checks.run_initiative(self.reopen(), ["npc_lilia", "npc_fantasma"], turn=tid)
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json").get("rolls"))  # nada pela metade
+        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(2))
+        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("ROLL_DUPLICATE", ctx.exception.report.codes())
+
+
+class AttackTest(CombatCase):
+    def test_weapon_damage_comes_from_the_tables(self):
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(15))
+        # acerto: 15 + mod FOR 2 + intermediário 2 = 19 vs CA 13; dano 1d8+2(FOR)+2(escola) = 19 e extra 1d8 = 15 → 34
+        self.assertEqual(res["degree"], "success")
+        self.assertEqual(res["damage"], 34)
+        self.assertEqual(res["hp_after"], 0)  # 30 PV: para em 0
+        turn = self.reopen().load(f"turns/{tid}.json")
+        dmg = [o for o in turn["state_changes"] if o["path"] == "stats.hp.current"]
+        self.assertEqual(dmg, [{"by": "rules", "op": "inc", "file": "entities/characters/npc_lobo.json", "path": "stats.hp.current",
+                                "value": -30, "reason": "roll:r2+r3"}])
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_miss_rolls_no_damage(self):
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(2))
+        self.assertEqual((res["degree"], res["damage"]), ("failure", 0))
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
+
+    def test_monster_uses_its_rank_table(self):
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(6))
+        hit = res["rolls"][0]
+        self.assertEqual(hit["formula"], "1d20+4")  # combat.json#monster_by_rank.D.attack
+        self.assertEqual(res["rolls"][1]["formula"], "1d8+2")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_two_hits_on_the_same_target_stop_at_zero(self):
+        tid = self.propose(intent={"type": "combat.attack"})
+        c = self.reopen()
+        checks.run_attack(c, "npc_lobo", PC, turn=tid, rng=scripted(8))   # 8+4 vs CA 10; dano 8+2 = 10
+        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(8))
+        self.assertEqual(res["hp_after"], 0)  # Ana tem 12: 12 → 2 → 0
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_god_rank_damage_is_narrative_not_a_small_number(self):
+        """Anti-nerf (SM §35; combat.json#sword_rank_extra_damage): espada Deus não vira '1d8+mod' — resolve na escala."""
+        god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_espada_deus.json", god)])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_espada_deus", "npc_lilia", weapon="espada", turn=tid, rng=scripted(10))
+        self.assertTrue(res["narrative_event"])
+        self.assertIsNone(res["damage"])
+        self.assertIn("impact_scale", res["line"])
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])  # nenhum PV inventado
+        self.assertNotIn("elite_duel", res["line"])  # Deus contra intermediário: a escala decide, não há duelo
+
+    def test_elite_duel_is_flagged(self):
+        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo")
+        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
+                                                                 create("rules", "entities/characters/npc_rei.json", rei)])
+        res = checks.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
+        self.assertIn("elite_duel", res["line"])
+
+    def test_unknown_weapon_is_refused(self):
+        from engine.errors import EngineError
+
+        with self.assertRaises(EngineError):
+            checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="bazuca")
+
+
+class DeathSaveTest(CombatCase):
+    def fall(self):
+        self.play(state_changes=[op("rules", "set", PCF, "stats.hp.current", 0),
+                                 op("rules", "append", PCF, "conditions", {"id": "morrendo", "since_turn": "T000003"})])
+
+    def save(self, value):
+        tid = self.propose(intent={"type": "combat.attack"})
+        rec = checks.run_check(self.reopen(), PC, "VIT", "death", turn=tid, rng=scripted(value))["roll"]
+        return tid, rec
+
+    def test_death_dc_comes_from_the_table(self):
+        self.fall()
+        tid, rec = self.save(12)
+        self.assertEqual(rec["dc"], 10)
+        self.assertFalse(rec["manual"])
+        self.assertIn("checks.json#death_saves", rec["provenance"])
+
+    def test_rolled_save_must_be_recorded(self):
+        self.fall()
+        tid, _ = self.save(12)  # sucesso
+        self.assertIn("DEATH_SAVE", self.refused(tid))
+        c = self.reopen()
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [op("rules", "set", PCF, "conditions[id=morrendo].saves", {"successes": 1, "failures": 0})]
+        c.write_now(f"turns/{tid}.json", turn)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_save_of_someone_not_dying_is_refused(self):
+        tid, _ = self.save(12)
+        self.assertIn("DEATH_SAVE", self.refused(tid))
+
+    def test_stabilized_in_the_same_turn_closes_the_count(self):
+        """combat.json#hp_recovery.first_aid: estabilizar no turno do teste encerra 'morrendo'."""
+        self.fall()
+        tid, _ = self.save(1)  # falha crítica
+        c = self.reopen()
+        aid = checks.run_check(c, "npc_lilia", "INT", "rule:combat#hp_recovery.first_aid.dc", turn=tid, rng=scripted(15))["roll"]
+        self.assertEqual((aid["dc"], aid["manual"]), (10, False))
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [op("rules", "remove", PCF, "conditions", match={"id": "morrendo"}),
+                                 op("rules", "append", PCF, "conditions", {"id": "estabilizado", "since_turn": tid})]
+        c.write_now(f"turns/{tid}.json", turn)
+        res = apply_turn(self.reopen(), tid)
+        self.assertNotIn("HP_ZERO", [w["code"] for w in res["warnings"]])  # estabilizado a 0 PV é legítimo
+
+    def test_rule_dc_must_point_to_a_number(self):
+        from engine.errors import EngineError
+
+        with self.assertRaises(EngineError):
+            checks.run_check(self.reopen(), PC, "INT", "rule:combat#hp_recovery.first_aid.effect")
+
+    def test_three_failures_is_death(self):
+        self.fall()
+        self.assert_refused("DEATH_SAVES", state_changes=[
+            op("rules", "set", PCF, "conditions[id=morrendo].saves", {"successes": 0, "failures": 3})])
+        self.play(state_changes=[op("rules", "set", PCF, "conditions[id=morrendo].saves", {"successes": 0, "failures": 3}),
+                                 op("rules", "set", PCF, "status", "dead")])
+
+
+if __name__ == "__main__":
+    unittest.main()

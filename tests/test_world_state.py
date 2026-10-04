@@ -1,0 +1,255 @@
+"""Integridade do World State: invariantes que o engine não deixa quebrar.
+
+Cada classe cita a regra protegida (SM = Sistema Mestre v7.8,
+universes/mushoku_tensei/source/). Cada checagem tem o caso que reprova e
+o caso que passa.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine.campaign import Campaign
+from engine.validate import validate_campaign
+
+PCF = f"entities/characters/{PC}.json"
+
+
+class PoolsAndSheetTest(SandboxCase):
+    def test_pools_never_exceed_max_or_go_negative(self):
+        self.assert_refused("POOL_OVER_MAX", state_changes=[op("rules", "inc", PCF, "stats.hp.current", 5)])
+        self.assert_refused("POOL_NEGATIVE", state_changes=[op("rules", "inc", PCF, "stats.mana.current", -101)])
+        self.play(state_changes=[op("rules", "inc", PCF, "stats.mana.current", -100)])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 0)
+
+    def test_hp_zero_without_dying_condition_warns(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.hp.current", 0)])
+        self.assertIn("HP_ZERO", [w["code"] for w in res["warnings"]])
+        res = self.play(state_changes=[op("rules", "append", PCF, "conditions", {"id": "morrendo", "since_turn": "T000003"})])
+        self.assertNotIn("HP_ZERO", [w["code"] for w in res["warnings"]])
+
+    def test_ranks_and_locations_must_exist(self):
+        self.assert_refused("BAD_RANK", state_changes=[op("rules", "set", PCF, "abilities.disciplines.fogo", "lendario")])
+        self.assert_refused("BAD_RANK", state_changes=[op("rules", "set", PCF, "guild.rank", "Z")])
+        self.assert_refused("REF", state_changes=[op("rules", "set", PCF, "location", "loc_atlantida")])
+        self.play(state_changes=[op("rules", "set", PCF, "location", "loc_roa")])  # local canônico vale
+
+    def test_character_needs_physical_description(self):
+        bad = character("npc_sem_rosto")
+        bad["profile"]["appearance"] = ""
+        self.assert_refused("SCHEMA", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_sem_rosto.json", bad)])
+
+
+class ManaMaturationTest(SandboxCase):
+    """SM §18 / MT-CAN-02: a mana máxima trava na maturação (12 anos)."""
+
+    def test_adult_mana_is_locked(self):
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50)])
+
+    def test_registered_trait_can_justify_growth(self):
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
+                                    {"id": "trait_reservatorio", "name": "Reservatório desperto", "last_relevant_turn": None})])
+        self.play(state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_reservatorio")])
+        self.assertEqual(self.char()["stats"]["mana"]["max"], 150)
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_falso")])
+
+    def test_child_mana_still_grows(self):
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_crianca.json", character("npc_crianca", birth=(442, "verao", 1)))])
+        self.play(intent={"type": "train.magic"},
+                  state_changes=[op("rules", "inc", "entities/characters/npc_crianca.json", "stats.mana.max", 10)])
+
+
+class TutorTest(SandboxCase):
+    """SM §36: chegar a Santo ou acima exige tutor de rank superior ou marco."""
+
+    def setUp(self):
+        super().setUp()
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_rei_agua.json", character("npc_rei_agua", disciplines={"agua": "rei"})),
+            create("rules", "entities/characters/npc_santa_agua.json", character("npc_santa_agua", disciplines={"agua": "santo"}))])
+
+    def promote(self, reason=None):
+        extra = {"reason": reason} if reason else {}
+        return [op("rules", "set", PCF, "abilities.disciplines.agua", "santo", **extra)]
+
+    def test_promotion_without_tutor_is_refused(self):
+        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote())
+        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_santa_agua"))
+
+    def test_promotion_with_higher_tutor_or_milestone(self):
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_rei_agua"))
+        self.assertEqual(self.char()["abilities"]["disciplines"]["agua"], "santo")
+
+    def test_milestone_also_counts(self):
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:derrotou o Rei Hidra sozinha"))
+
+    def test_below_santo_needs_no_tutor(self):
+        self.play(intent={"type": "train.magic"}, state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "avancado")])
+
+
+class DeathTest(SandboxCase):
+    """SM §1, §15: a morte é permanente (salvo cura de rank Deus ou /retcon aprovado)."""
+
+    BRUNO = "entities/characters/npc_bruno.json"
+
+    def test_dead_stay_dead(self):
+        self.play(intent={"type": "combat.attack"}, state_changes=[op("rules", "set", self.BRUNO, "status", "dead")],
+                  events=[{"type": "death", "summary": "Bruno cai na ponte", "actors": ["npc_bruno"], "location": "loc_vila",
+                           "importance": 8}])
+        self.assert_refused("DEATH_PERMANENT", state_changes=[op("rules", "set", self.BRUNO, "status", "alive")])
+        self.play(intent={"type": "meta.retcon"},
+                  state_changes=[op("gm", "set", self.BRUNO, "status", "alive", reason="retcon:jogador aprovou desfazer a queda")])
+        self.assertEqual(self.char("npc_bruno")["status"], "alive")
+
+
+class QuestTest(SandboxCase):
+    """SM §21: aceitar quest até um rank acima do próprio."""
+
+    def test_accept_within_rank(self):
+        self.play(intent={"type": "quest.accept"}, state_changes=[
+            op("rules", "set", "quests/quest_ratos.json", "status", "accepted"),
+            op("rules", "set", "quests/quest_ratos.json", "accepted_by", PC)])
+        self.assertEqual(self.load("quests/quest_ratos.json")["accepted_by"], PC)
+
+    def test_accept_above_rank_is_refused(self):
+        self.play(intent={"type": "creation.quest"}, state_changes=[create("rules", "quests/quest_ogro.json", {
+            "id": "quest_ogro", "title": "Ogro na ponte", "type": "guild", "rank": "C", "giver": "npc_bruno", "status": "open",
+            "accepted_by": None, "objectives": [{"id": "o1", "text": "derrotar o ogro", "done": False}]})])
+        self.assert_refused("QUEST_RANK", state_changes=[op("rules", "set", "quests/quest_ogro.json", "accepted_by", PC)])
+
+    def test_quest_status_is_an_enum(self):
+        self.assert_refused("SCHEMA", state_changes=[op("rules", "set", "quests/quest_ratos.json", "status", "quase")])
+
+
+class PoliticsAndFaunaTest(SandboxCase):
+    def test_hostile_faction_must_be_on_the_political_map(self):
+        """SM §30: facção nova entra no mapa político antes de agir contra o PC."""
+        hostile = {"type": "faction", "summary": "Mercenários sem bandeira atacam Ana", "actors": [], "location": "loc_vila",
+                   "faction": "fac_mercenarios", "hostile_to": PC, "importance": 5}
+        self.assert_refused("POLITICAL_DISCIPLINE", events=[hostile])
+        self.play(events=[dict(hostile, faction="fac_guarda", summary="A guarda prende Ana por engano")])
+
+    def test_fauna_band(self):
+        """SM §45: monstro acima da faixa da região exige causa registrada."""
+        wolf = {"type": "encounter", "summary": "Um urso-coruja ataca", "actors": [PC], "location": "loc_vila", "importance": 4}
+        self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="C")])  # Asura: E–D
+        self.play(events=[dict(wolf, creature_rank="C", cause="fugiu de um circo ambulante")])
+        self.play(events=[dict(wolf, creature_rank="C", location="loc_mata")])  # faixa local E–C
+        self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
+
+
+class DerivedSheetTest(SandboxCase):
+    """SM §6 (rules/attributes.json#derived): PV e CA saem da ficha; disciplinas, Touki e traços existem nas tabelas.
+    Personagem overpower é overpower pela ficha (atributos, marcos, bênçãos), nunca por número solto."""
+
+    def test_hp_follows_the_formula(self):
+        self.assert_refused("HP_DERIVED", state_changes=[op("rules", "set", PCF, "stats.hp.max", 500)])
+        # +1 marco físico registrado → 10 + 0 + 2×2 = 14
+        self.play(state_changes=[op("rules", "set", PCF, "stats.physical_milestones", 2), op("rules", "set", PCF, "stats.hp.max", 14)])
+
+    def test_blessing_raises_effective_vit_and_hp(self):
+        """origins.json#corpo_abencoado: VIT efetiva +4 entra na fórmula do PV."""
+        self.assert_refused("HP_DERIVED", state_changes=[
+            op("rules", "append", PCF, "abilities.traits", {"id": "corpo_abencoado", "name": "Corpo Abençoado", "last_relevant_turn": None})])
+        self.play(state_changes=[
+            op("rules", "append", PCF, "abilities.traits", {"id": "corpo_abencoado", "name": "Corpo Abençoado", "last_relevant_turn": None}),
+            op("rules", "set", PCF, "stats.hp.max", 16)])  # VIT 14 efetiva → mod 2 → 10 + 4 + 2 (1 marco)
+
+    def test_ac_needs_a_source(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.ac", 40)])
+        self.assertIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
+        armor = {"id": "item_cota", "name": "Cota de malha", "qty": 1, "weight_kg": 10, "value_copper": 900, "ac_bonus": 3, "tags": ["armadura"]}
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.ac", 13), op("rules", "append", PCF, "inventory.carried", armor),
+                                       op("rules", "set", PCF, "inventory.equipped.body", "item_cota")])
+        self.assertNotIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
+
+    def test_disciplines_touki_and_traits_must_exist(self):
+        self.assert_refused("BAD_DISCIPLINE", state_changes=[op("rules", "set", PCF, "abilities.disciplines.gravidade", "iniciante")])
+        self.assert_refused("BAD_TOUKI", state_changes=[op("rules", "set", PCF, "abilities.touki", "absoluto")])
+        self.assert_refused("TOUKI_RANK", state_changes=[op("rules", "set", PCF, "abilities.touki", "desperto")])  # Ana não tem espada
+        self.assert_refused("SCHEMA", state_changes=[op("rules", "append", PCF, "abilities.traits", {"name": "sem id"})])
+
+    def test_mana_category_matches_the_pool(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "calamidade")])
+        self.assertIn("MANA_CATEGORY", [w["code"] for w in res["warnings"]])
+
+
+class MonsterTest(SandboxCase):
+    """SM §35 (Justiça Absoluta) e §45: monstro tem espécie, não raça; PV, CA, ataque e dano saem do rank de guilda."""
+
+    def wolf(self, **monster):
+        w = character("npc_lobo", name="Lobo cinzento", hp=30, mana=(0, 0), location="loc_mata")
+        w["profile"]["race"] = None
+        w["stats"]["ac"] = 13
+        w["monster"] = {"guild_rank": "D", "species": "lobo_cinzento", "attack": 4, "damage": "1d8+2", **monster}
+        return w
+
+    def spawn(self, w, cid="npc_lobo"):
+        w = dict(w, id=cid)
+        return {"intent": {"type": "combat.start"}, "state_changes": [create("world", f"entities/characters/{cid}.json", w)]}
+
+    def test_monster_needs_species_not_race(self):
+        res = self.play(**self.spawn(self.wolf()))
+        self.assertNotIn("UNKNOWN_RACE", [w["code"] for w in res["warnings"]])
+        self.assert_refused("SCHEMA", **self.spawn(self.wolf(species=None), "npc_lobo_2"))
+
+    def test_hp_outside_the_rank_band_is_refused(self):
+        big = self.wolf()
+        big["stats"]["hp"] = {"current": 100, "max": 100}
+        self.assert_refused("MONSTER_STATS", **self.spawn(big))  # D: 20–45
+        big["monster"]["stats_reason"] = "alfa da matilha, guardião do celeiro (chefe)"
+        self.play(**self.spawn(big))
+
+    def test_ac_attack_and_damage_come_from_the_table(self):
+        self.assert_refused("MONSTER_STATS", **self.spawn(self.wolf(attack=9)))
+        self.assert_refused("MONSTER_STATS", **self.spawn(self.wolf(damage="3d10")))
+        soft = self.wolf()
+        soft["stats"]["ac"] = 8
+        self.assert_refused("MONSTER_STATS", **self.spawn(soft))
+
+    def test_canonical_species_keeps_its_rank(self):
+        coyote = self.wolf(species="creature_pax_coyote")  # bestiário: D
+        self.play(**self.spawn(coyote))
+        tougher = self.wolf(species="creature_pax_coyote", guild_rank="C", attack=7, damage="2d8+3")
+        tougher["stats"]["ac"] = 15
+        tougher["stats"]["hp"] = {"current": 60, "max": 60}
+        self.assert_refused("MONSTER_RANK", **self.spawn(tougher, "npc_coiote_2"))
+        self.assert_refused("CANON_REF", **self.spawn(self.wolf(species="creature_inexistente"), "npc_lobo_3"))
+
+
+class ValidatorOnDiskTest(SandboxCase):
+    """O validador também pega corrupção feita à mão (agente sem Python)."""
+
+    def corrupt(self, rel, mutate):
+        c = Campaign.open("teste")
+        data = c.load_copy(rel)
+        mutate(data)
+        c.write_now(rel, data)
+        return validate_campaign(self.reopen())
+
+    def test_clock_mismatch(self):
+        rep = self.corrupt("world/clock.json", lambda d: d.update(day=d["day"] + 1))
+        self.assertIn("CLOCK_MISMATCH", rep.codes())
+
+    def test_event_in_the_future(self):
+        rep = self.corrupt("events/S0001.json", lambda d: d["events"][0].update(day=999999))
+        self.assertIn("EVENT_FUTURE", rep.codes())
+
+    def test_duplicate_knowledge_id(self):
+        def dup(d):
+            d["items"].append(dict(d["items"][0]))
+        rep = self.corrupt("knowledge/npc_bruno.json", dup)
+        self.assertIn("SCHEMA", rep.codes())
+
+    def test_clean_campaign_validates(self):
+        rep = validate_campaign(self.reopen())
+        self.assertTrue(rep.ok, rep.errors)
+        self.assertEqual(rep.warning_codes(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,225 @@
+"""Contrato do workspace: qualquer agente compatível descobre e joga.
+
+Regras: AGENTS.md é o contrato agnóstico e CLAUDE.md só o importa;
+skills no padrão aberto (.agents/skills, .claude/skills é link); o engine
+usa só a biblioteca padrão; a CLI fala JSON; a campanha de exemplo é
+válida; o engine não depende de Mushoku Tensei (outro universo funciona).
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+
+from support import REPO, SandboxCase
+
+from engine import memory
+from engine.campaign import Campaign
+from engine.newcamp import new_campaign
+from engine.validate import validate_campaign
+
+
+def cli(*args, root=None):
+    env = dict(os.environ)
+    if root:
+        env["RPG_ROOT"] = str(root)
+    out = subprocess.run([sys.executable, "-m", "engine", *args], cwd=REPO, env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    return out
+
+
+class ContractFilesTest(unittest.TestCase):
+    def test_agents_md_is_the_lean_contract(self):
+        text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertLessEqual(len(text.splitlines()), 320, "AGENTS.md deve continuar enxuto (detalhe vai para gm/ e docs/)")
+        for must in ("python3 -m engine", "RETOMAR.md", "narrativa não é a fonte da verdade"):
+            self.assertIn(must.lower(), text.lower(), must)
+
+    def test_explicit_play_request_beats_dev_cursor(self):
+        """AGENTS §2: /novo e /continuar <id> são MODO JOGO mesmo com RETOMAR.md em DESENVOLVIMENTO."""
+        text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Pedido explícito de jogo é **MODO JOGO** mesmo que `RETOMAR.md` diga", text)
+        self.assertIn("`/novo`", text)
+
+    def test_claude_md_redirects_to_agents_md(self):
+        first = (REPO / "CLAUDE.md").read_text(encoding="utf-8").splitlines()[0].strip()
+        self.assertEqual(first, "@AGENTS.md")
+
+    def test_skills_follow_the_open_standard(self):
+        skills_dir = REPO / ".agents" / "skills"
+        link = REPO / ".claude" / "skills"
+        # no Windows sem privilégio de symlink, a junção de diretório é o link equivalente
+        is_link = link.is_symlink() or (hasattr(link, "is_junction") and link.is_junction())
+        self.assertTrue(is_link, ".claude/skills deve ser link (ou junção, no Windows) para .agents/skills")
+        self.assertEqual(link.resolve(), skills_dir.resolve())
+        names = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())
+        self.assertGreaterEqual(len(names), 5)
+        for name in names:
+            text = (skills_dir / name / "SKILL.md").read_text(encoding="utf-8")
+            m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+            self.assertIsNotNone(m, f"{name}: sem frontmatter")
+            front = dict(line.split(":", 1) for line in m.group(1).splitlines() if ":" in line)
+            self.assertEqual(front.get("name", "").strip(), name)
+            self.assertGreater(len(front.get("description", "").strip()), 30, name)
+
+    def test_every_skill_named_in_agents_md_exists(self):
+        text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+        for name in set(re.findall(r"\brpg-[a-z-]+[a-z]\b", text)):
+            self.assertTrue((REPO / ".agents" / "skills" / name / "SKILL.md").exists(), name)
+
+    def test_documents_referenced_by_the_goal_exist(self):
+        for rel in ("docs/system_audit.md", "docs/research/rpg_architecture_research.md", "docs/architecture.md",
+                    "docs/state_format.md", "docs/player_guide.md", "gm/turn.md", "gm/state_changes.md",
+                    "agents/narrator.md", "agents/npc.md", "agents/world.md", "agents/rules.md", "agents/gm_orchestrator.md"):
+            self.assertTrue((REPO / rel).is_file(), rel)
+
+    def test_all_json_parses(self):
+        for base in ("universes", "agents", "campaigns", "templates"):
+            for path in (REPO / base).rglob("*.json") if (REPO / base).exists() else []:
+                with self.subTest(path=str(path.relative_to(REPO))):
+                    json.loads(path.read_text(encoding="utf-8"))
+
+    def test_permissions_contract(self):
+        perms = json.loads((REPO / "agents" / "permissions.json").read_text(encoding="utf-8"))
+        self.assertEqual(perms["roles"]["narrator"]["write"], [])
+        for managed in ("campaign.json", "knowledge/*", "events/*", "turns/*", "memory/*", "dice/*"):
+            self.assertIn(managed, perms["engine_managed"])
+
+    def test_engine_uses_only_the_standard_library(self):
+        stdlib = set(sys.stdlib_module_names)
+        for path in (REPO / "engine").glob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    mods = [a.name.split(".")[0] for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                    mods = [(node.module or "").split(".")[0]]
+                else:
+                    continue
+                for mod in mods:
+                    self.assertIn(mod, stdlib | {"__future__"}, f"{path.name}: import {mod} fora da biblioteca padrão")
+
+    def test_rules_stay_campaign_agnostic(self):
+        for path in (REPO / "universes" / "mushoku_tensei" / "rules").glob("*.json"):
+            self.assertNotIn("demo_roa", path.read_text(encoding="utf-8"), path.name)
+
+
+class DemoCampaignTest(SandboxCase):
+    with_campaign = False
+    copy_demo = True
+
+    def test_demo_is_valid_and_resumable(self):
+        c = Campaign.open("demo_roa")
+        rep = validate_campaign(c)
+        self.assertTrue(rep.ok, rep.errors)
+        data = memory.recap(c)
+        self.assertEqual(len(data["scene"]["pending_menu"]["options"]), 5)
+        self.assertEqual(data["pending_turns"], [])
+        for rel in c.listdir("turns"):
+            turn = c.load(rel)
+            self.assertEqual(turn["status"], "applied", rel)
+            self.assertNotIn("(narrativa gerada", turn["narrative"], f"{rel}: narrativa de placeholder")
+
+    def test_demo_rolls_are_verifiable(self):
+        from engine import dice as dice_mod
+
+        c = Campaign.open("demo_roa")
+        log = dice_mod.read_log(c.root)
+        for rel in c.listdir("turns"):
+            for roll in c.load(rel).get("rolls", []):
+                if roll.get("source") == "engine":
+                    self.assertEqual(log[roll["log_id"]]["dice"], roll["dice"], rel)
+
+
+class CliTest(SandboxCase):
+    with_campaign = False
+
+    def test_cli_end_to_end_with_json_envelope(self):
+        out = cli("new", "via_cli", "--pc", "pc_zed", "--json", root=self.root)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertTrue(json.loads(out.stdout)["ok"])
+        out = cli("validate", "via_cli", "--json", root=self.root)
+        env = json.loads(out.stdout)
+        self.assertTrue(env["ok"])
+        self.assertIn("NO_PC_YET", [w["code"] for w in env["warnings"]])
+        out = cli("turn", "new", "via_cli", "--input", "olho em volta", "--type", "explore.search", "--json", root=self.root)
+        self.assertEqual(json.loads(out.stdout)["data"]["turn"], "T000001")
+        out = cli("apply", "via_cli", "T000001", "--json", root=self.root)
+        env = json.loads(out.stdout)
+        self.assertFalse(env["ok"])  # ator pc_zed ainda não existe: recusado, nada gravado
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("REF", [e["code"] for e in env["errors"]])
+        self.assertEqual(Campaign.open("via_cli").meta["revision"], 0)
+        out = cli("turn", "discard", "via_cli", "T000001", root=self.root)
+        self.assertEqual(out.returncode, 0, out.stderr)
+
+    def test_cli_errors_are_envelopes_not_tracebacks(self):
+        out = cli("status", "nao_existe", "--json", root=self.root)
+        env = json.loads(out.stdout)
+        self.assertEqual((env["ok"], env["errors"][0]["code"]), (False, "CAMPAIGN_NOT_FOUND"))
+        self.assertNotIn("Traceback", out.stderr)
+
+    def test_cli_broken_turn_json_is_reported(self):
+        new_campaign("quebrada", pc="pc_q")
+        cli("turn", "new", "quebrada", root=self.root)
+        (self.root / "campaigns/quebrada/turns/T000001.json").write_text("{ isto não é json", encoding="utf-8")
+        out = cli("apply", "quebrada", "T000001", "--json", root=self.root)
+        self.assertEqual(json.loads(out.stdout)["errors"][0]["code"], "BAD_JSON")
+
+    def test_cli_rules_queries(self):
+        out = cli("price", "espada_boa", "--region-kind", "continente_demonio", "--json", root=self.root)
+        self.assertEqual(json.loads(out.stdout)["data"]["price_copper"], 1560)
+        out = cli("canon", "get", "char_perugius", "--json", root=self.root)
+        self.assertEqual(json.loads(out.stdout)["data"]["id"], "char_perugius")
+        out = cli("roll", "3d6", "--json", root=self.root)
+        self.assertTrue(3 <= json.loads(out.stdout)["data"]["roll"]["total"] <= 18)
+
+    def test_time_advance_needs_a_created_pc(self):
+        new_campaign("tempo", pc="pc_t")
+        out = cli("time", "advance", "tempo", "--days", "3", "--json", root=self.root)
+        self.assertIn("POST_STATE_INVALID", [e["code"] for e in json.loads(out.stdout)["errors"]])
+        self.assertFalse((self.root / "campaigns/tempo/turns/T000001.json").exists())  # tick recusado não deixa turno
+
+
+class CliOnLiveCampaignTest(SandboxCase):
+    def test_time_advance_and_recap(self):
+        out = cli("time", "advance", "teste", "--days", "3", "--note", "viagem curta", "--kind", "time.travel", "--json",
+                  root=self.root)
+        env = json.loads(out.stdout)
+        self.assertTrue(env["ok"], env)
+        self.assertEqual(Campaign.open("teste").today(), 162003)
+        out = cli("recap", "teste", root=self.root)
+        self.assertIn("K450 Primavera 4", out.stdout)
+        out = cli("knows", "teste", "npc_carla", "--json", root=self.root)
+        beliefs = [i["belief"] for i in json.loads(out.stdout)["data"]["items"]]
+        self.assertIn("A patrulha passa pelo vau ao amanhecer", beliefs)
+
+
+class OtherUniverseTest(SandboxCase):
+    """O engine é genérico: um universo novo com as mesmas peças funciona sem mudar código."""
+
+    with_campaign = False
+
+    def test_engine_runs_a_universe_without_mushoku_canon(self):
+        src = self.root / "universes" / "mushoku_tensei"
+        dst = self.root / "universes" / "fantasia_generica"
+        shutil.copytree(src / "rules", dst / "rules")
+        (dst / "canon").mkdir()
+        manifest = json.loads((src / "universe.json").read_text(encoding="utf-8"))
+        manifest.update({"id": "fantasia_generica", "name": "Fantasia genérica (teste)", "presets": {}, "source_documents": []})
+        (dst / "universe.json").write_text(json.dumps(manifest), encoding="utf-8")
+        new_campaign("outro_mundo", universe="fantasia_generica", preset=None, pc="pc_o")
+        c = Campaign.open("outro_mundo")
+        self.assertEqual(c.universe.id, "fantasia_generica")
+        self.assertEqual(c.universe.canon(), {})
+        rep = validate_campaign(c)
+        self.assertTrue(rep.ok, rep.errors)
+
+
+if __name__ == "__main__":
+    unittest.main()

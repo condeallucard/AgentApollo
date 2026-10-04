@@ -1,0 +1,34 @@
+{
+  "source": "SM §37; L-GEO §7",
+  "scale_days": {
+    "source": "SM §37 (palavras); dias = rpg_interpretation",
+    "cidade_vizinha": [2, 6],
+    "regiao": [14, 30],
+    "atravessar_continente": [90, 180],
+    "entre_continentes": [300, 400]
+  },
+  "teleport": "círculos antigos existem: raros, tabu, imprevisíveis — evento de história, nunca transporte (SM §37)",
+  "pc_travel_dial": {
+    "source": "SM §37, XI-1 (multiplicadores = rpg_adaptation)",
+    "canonico": 1.0,
+    "reduzido": 0.25,
+    "drasticamente_reduzido": 0.05,
+    "rule": "Só o PC viaja mais rápido; cartas, exércitos, notícias e mercadores seguem no ritmo canônico"
+  },
+  "conduct": "Viagem longa = montagem com 2–4 eventos que MUDAM algo + resumo; nem tédio, nem teletransporte disfarçado",
+  "routes": {
+    "source": "L-GEO onde houver distância citada; demais = rpg_interpretation",
+    "list": [
+      {"from": "loc_porto_leste", "to": "loc_porto_oeste", "mode": "navio", "days": 30, "days_source": "rpg_interpretation", "note": "rota comercial mais movimentada do mundo"},
+      {"from": "loc_porto_zant", "to": "loc_porto_do_vento", "mode": "navio", "days": 30, "days_source": "rpg_interpretation", "note": "único funil marítimo do Continente Demônio"},
+      {"from": "loc_porto_oeste", "to": "loc_millishion", "mode": "estrada_sagrada", "days": 20, "days_source": "rpg_interpretation"},
+      {"from": "loc_millishion", "to": "loc_porto_zant", "mode": "estrada_sagrada", "days": 40, "days_source": "rpg_interpretation"},
+      {"from": "loc_asura", "to": "loc_rosenburg", "mode": "terra", "days": 60, "days_source": "project (L-GEO §1.3: 'dois meses de viagem da fronteira asurana')"},
+      {"from": "loc_rosenburg", "to": "loc_ruinas_galgua", "mode": "terra", "days": 2, "days_source": "project (L-GEO §1.3)"},
+      {"from": "loc_rosenburg", "to": "loc_lago_cucuru", "mode": "terra", "days": 3, "days_source": "project (L-GEO §1.3)"},
+      {"from": "loc_rosenburg", "to": "loc_floresta_trier", "mode": "terra", "days": 0.5, "days_source": "project (L-GEO §1.3)"},
+      {"from": "loc_sharia", "to": "loc_floresta_granizo", "mode": "terra", "days": 3, "days_source": "project (L-GEO §1.3)"},
+      {"from": "loc_ars", "to": "loc_roa", "mode": "terra", "days": 12, "days_source": "rpg_interpretation"}
+    ]
+  }
+}

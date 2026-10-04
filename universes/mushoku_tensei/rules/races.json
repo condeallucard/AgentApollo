@@ -1,0 +1,230 @@
+{
+  "source": "SM §3, §43, XI-6",
+  "content_adult_age": 18,
+  "content_rule": "Romance e sensualidade exigem idade >= content_adult_age E corpo fisicamente adulto. Raças com aparência infantil/adolescente na vida adulta (childlike_appearance) ficam fora de qualquer conteúdo romântico/sensual (policies/content.md)",
+  "bonus_note": "Bônus raciais são regra do RPG (SM), não afirmação canônica",
+  "individual_variation": "Altura, compleição, proporções e beleza variam por indivíduo; a raça dá fisiologia e cultura, não molde de corpo (SM §43)",
+  "races": {
+    "race_humano": {
+      "name": "Humano",
+      "bonuses": {},
+      "lifespan_years": 80,
+      "childlike_appearance": false,
+      "source": "SM §3",
+      "pc_availability": "comum"
+    },
+    "race_elfo": {
+      "name": "Elfo",
+      "bonuses": {
+        "AGI": 1
+      },
+      "special": "+1 em testes de magia; envelhece devagar",
+      "lifespan_years": 500,
+      "childlike_appearance": false,
+      "source": "SM §3",
+      "pc_availability": "comum"
+    },
+    "race_anao": {
+      "name": "Anão",
+      "bonuses": {
+        "FOR": 1,
+        "VIT": 1
+      },
+      "special": "talento nato de ofício (ferraria/mineração)",
+      "lifespan_years": 250,
+      "childlike_appearance": false,
+      "source": "SM §3",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_halfling": {
+      "name": "Halfling (povo pequeno)",
+      "bonuses": {
+        "AGI": 2,
+        "FOR": -1
+      },
+      "lifespan_years": 100,
+      "childlike_appearance": true,
+      "source": "SM §3, §43",
+      "lifespan_source": "rpg_interpretation",
+      "childlike_note": "estatura de criança humana (SM §43): por segurança, fora de conteúdo romântico/sensual",
+      "pc_availability": "comum"
+    },
+    "race_bestial": {
+      "name": "Raça Bestial (homens-fera)",
+      "bonuses": {
+        "FOR": 1
+      },
+      "special": "+1 em percepção natural (olfato/audição)",
+      "lifespan_years": 80,
+      "childlike_appearance": false,
+      "source": "SM §3",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_migurd": {
+      "name": "Migurd",
+      "bonuses": {},
+      "special": "telepatia racial entre si",
+      "lifespan_years": 200,
+      "childlike_appearance": true,
+      "source": "SM §3, §43",
+      "childlike_note": "aparência de adolescente a vida inteira: fora de conteúdo romântico/sensual",
+      "pc_availability": "comum"
+    },
+    "race_superd": {
+      "name": "Superd",
+      "bonuses": {},
+      "special": "terceiro olho: sente vida e fluxo de mana (impossível emboscar); fama negativa de nascença em todo lugar",
+      "lifespan_years": 500,
+      "childlike_appearance": false,
+      "source": "SM §3, §43",
+      "pc_availability": "comum"
+    },
+    "race_demonio_imortal": {
+      "name": "Demônio Imortal",
+      "bonuses": {},
+      "special": "regenera de quase tudo; raríssimo; poder de Lorde",
+      "lifespan_years": null,
+      "childlike_appearance": false,
+      "source": "SM §3, §43",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_mar": {
+      "name": "Raça do Mar (Seafolk)",
+      "bonuses": {},
+      "lifespan_years": null,
+      "childlike_appearance": false,
+      "source": "SM §43",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_celeste": {
+      "name": "Raça Celeste",
+      "bonuses": {},
+      "special": "alados, séculos de vida",
+      "lifespan_years": 300,
+      "childlike_appearance": false,
+      "source": "SM §43",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_dragao": {
+      "name": "Raça Dragão",
+      "bonuses": {},
+      "lifespan_years": null,
+      "childlike_appearance": false,
+      "note": "praticamente extinta — indivíduos lendários, não elenco",
+      "source": "SM §43",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_mestico": {
+      "name": "Mestiço",
+      "bonuses": "customizar com o GM a partir das duas origens",
+      "lifespan_years": null,
+      "childlike_appearance": false,
+      "source": "SM §3",
+      "pc_availability": "comum"
+    },
+    "race_goblin": {
+      "name": "Goblin",
+      "bonuses": {
+        "AGI": 1,
+        "FOR": -1
+      },
+      "special": "emboscada e sobrevivência",
+      "lifespan_years": 50,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_hobgoblin": {
+      "name": "Hobgoblin",
+      "bonuses": {
+        "FOR": 1,
+        "VIT": 1
+      },
+      "special": "aptidão tática",
+      "lifespan_years": 70,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_ogro": {
+      "name": "Ogro",
+      "bonuses": {
+        "FOR": 2,
+        "VIT": 1,
+        "AGI": -1
+      },
+      "special": "nação pequena de memória longa (precedente canônico do povo ogro)",
+      "lifespan_years": 150,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_kijin": {
+      "name": "Kijin (ogro-nobre)",
+      "bonuses": {
+        "FOR": 1,
+        "CON": 1
+      },
+      "special": "Touki um estágio mais cedo",
+      "lifespan_years": 200,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_daemon": {
+      "name": "Daemon",
+      "bonuses": {
+        "CON": 2,
+        "VIT": -1
+      },
+      "special": "mana um degrau acima do rolado; Milis os teme",
+      "lifespan_years": 1000,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "raro — acordo com o GM"
+    },
+    "race_meio_daemon": {
+      "name": "Meio-Daemon",
+      "bonuses": {
+        "CON": 1
+      },
+      "special": "mana meio degrau acima",
+      "lifespan_years": 300,
+      "childlike_appearance": false,
+      "origin": "rpg_created",
+      "source": "SM XI-6",
+      "lifespan_source": "rpg_interpretation",
+      "pc_availability": "comum"
+    },
+    "race_orc": {
+      "name": "Orc",
+      "bonuses": {},
+      "lifespan_years": 80,
+      "childlike_appearance": false,
+      "pc_availability": "comum",
+      "source": "L-GEO §1.3 (convivem com humanos em Biheiril)",
+      "bonus_source": "rpg_interpretation: sem bônus definido pelo projeto; usar o padrão humano até o autor decidir"
+    }
+  },
+  "cast_rule": "A rua mostra a demografia real do lugar; raças expandidas (XI-6) são adições minoritárias, nunca substituem os povos canônicos (SM §43)",
+  "discrimination": {
+    "milis": "hostil a demônios por doutrina",
+    "central": "pragmático (ouro fala)",
+    "continente_demonio": "casa — lá os humanos são a minoria olhada torto",
+    "superd": "temidos por todos, em toda parte"
+  },
+  "playability": "Toda raça do mundo vale para PC e para NPC. 'pc_availability' só indica raridade para o PC: 'comum' ou 'raro — acordo com o GM' (SM §3, §43, XI-6)"
+}

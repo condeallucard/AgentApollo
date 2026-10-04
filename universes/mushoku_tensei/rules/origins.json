@@ -1,0 +1,460 @@
+{
+  "source": "SM §5, §5-A, §7, §8, XI-1 a XI-5",
+  "origins": {
+    "native": {
+      "name": "Nativo",
+      "rule": "nasceu no Mundo de Seis Faces; progressão normal; pode alcançar quase tudo com mais tempo"
+    },
+    "reincarnated": {
+      "name": "Reencarnado",
+      "max_per_campaign": 1,
+      "starts_at_birth_by_default": true,
+      "package": [
+        {
+          "id": "mente_adulta",
+          "effect": "aprende idiomas/teoria em fração do tempo; treino infantil rende em dobro"
+        },
+        {
+          "id": "fator_laplace",
+          "effect": "mana cresce sem teto prático na infância com treino: mínimo Enorme (500) ao chegar à vida adulta, até Descomunal (1500) ou o limiar de Calamidade"
+        },
+        {
+          "id": "silenciosa_nativa",
+          "effect": "conjuração silenciosa já na infância em todos os ranks que domina"
+        },
+        {
+          "id": "duplo_caminho",
+          "effect": "arte principal Avançado + secundária Intermediário ao chegar à vida adulta"
+        },
+        {
+          "id": "conhecimento_de_outro_mundo",
+          "effect": "vantagem em empreitadas que dependem desse saber; exclusivo e irreplicável por nativos"
+        },
+        {
+          "id": "visao_de_jogo",
+          "effect": "vantagem em testes de INT para análise de sistemas"
+        },
+        {
+          "id": "antecedente",
+          "effect": "vida anterior obrigatória: domínios de vantagem plena, piso mental desde o berço, acelerador físico de artes praticadas",
+          "required": true
+        }
+      ],
+      "costs": [
+        "a bagagem da vida anterior cobra aparições",
+        "zero conhecimento nativo no início",
+        "atenção rara do Deus Dragão se o poder crescer muito"
+      ],
+      "earth_knowledge_rule": "Conhecimento de domínio 'earth' é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica (SM §5-A)"
+    },
+    "heritage": {
+      "name": "Herança de outra obra (XI-5)",
+      "rule": "a alma carrega os PODERES de uma obra externa, reexpressos pela física deste mundo: 7 ranks, custo de mana, sobrecarga e canto valem normalmente; nunca sistema paralelo isento",
+      "protocol": [
+        "pesquisar o cânone da obra-fonte (habilidades, custos, limites, estágios, filosofia)",
+        "traduzir cada grande poder em UMA disciplina deste sistema",
+        "mapear por EFEITO, não por nome",
+        "documentar na ficha: nome → efeito → custo → rank atual → estágio destravado"
+      ],
+      "starts_sealed": "a alma lembra o teto; o corpo começa perto do chão — reaprender o próprio auge",
+      "names_are_pc_vocabulary": "técnicas mantêm nome e estética da obra, vocabulário EXCLUSIVO do PC; o mundo apelida com palavras próprias",
+      "release_stages": {
+        "contida": {
+          "effect": "uso cotidiano, custo normal, discreto",
+          "cost_multiplier": 1
+        },
+        "inicial": {
+          "effect_multiplier": 2,
+          "cost_multiplier": 2,
+          "unlock": "marco MÉDIO (progression.json)",
+          "unlock_milestones": ["medio", "maior", "supremo"],
+          "witnesses_fame": true,
+          "note": "o poder declara a própria natureza; testemunhas = fama de anomalia"
+        },
+        "total": {
+          "rank_bonus": 1,
+          "cost_multiplier": 5,
+          "unlock": "marco MAIOR/SUPREMO numa cena que mereça",
+          "unlock_milestones": ["maior", "supremo"],
+          "witnesses_fame": true,
+          "exhaustion_condition": "esgotamento_severo",
+          "note": "+ técnica exclusiva do estágio; esgotamento severo ao fim (horas de vulnerabilidade real)"
+        }
+      },
+      "release_enforcement": "o estágio na ficha é o DESTRAVADO; subir exige reason 'marco:<medio|maior|supremo>:<feito>' do nível pedido (RELEASE_UNLOCK). Usar: engine cast --release <estágio> (custo × cost_multiplier, efeito × effect_multiplier, +rank_bonus; RELEASE_LOCKED acima do destravado). Liberação total grava a condição de exaustão no mesmo turno (RELEASE_EXHAUSTION); liberação vista por testemunha muda world/fame.json no mesmo turno (HERITAGE_FAME). Ficha de NPC nunca tem abilities.heritage nem a técnica pelo nome (HERITAGE_NOT_PC)",
+      "max_overcharge_with_release": 10,
+      "stacking": "liberação acumula com sobrecarga E canto; teto de cena: liberação total + canto pleno + sobrecarga ×10",
+      "cost_reduction": {
+        "source": "rpg_adaptation",
+        "note": "SM XI-5 manda o custo de mana valer normalmente, mas a obra-fonte pode trazer um traço cujo efeito É eficiência (ex.: os Seis Olhos de Jujutsu Kaisen). O valor é do traço, negociado na criação, não da regra.",
+        "field": "abilities.traits[].mechanics.heritage_cost_multiplier",
+        "rule": "0 < m ≤ 1; multiplica o custo (já com sobrecarga e liberação) de feitiços na disciplina de um poder herdado, com ou sem liberação; arredonda para cima, mínimo 1; vários traços: vale o menor. Fora do intervalo: BAD_COST_MULTIPLIER"
+      },
+      "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado",
+      "translation_cases": {
+        "cura_ofensiva": "Cura invertida: dano do rank que ignora armadura física; Touki resiste normal",
+        "fogo_absoluto": "Fogo cujo teto não se extingue por meios de rank abaixo; liberação total = colateral real",
+        "passo_espiritual": "técnica de movimento da escola de espada (Touki + Vento)",
+        "pressao_espiritual": "Pressão de Mana (combat.json) com estética própria"
+      }
+    }
+  },
+  "world_knowledge_level": {
+    "source": "SM §5-A (rpg_interpretation do nível tecnológico)",
+    "absent": [
+      "método científico",
+      "física/química modernas",
+      "germes e higiene sistemática",
+      "matemática avançada",
+      "contabilidade de partidas dobradas",
+      "crédito/banco central"
+    ],
+    "present": [
+      "teoria de mana madura",
+      "metalurgia e artesanato de mestre",
+      "agricultura tradicional",
+      "medicina herbal e mágica",
+      "arquitetura empírica",
+      "astronomia observacional",
+      "burocracia e direito consuetudinário"
+    ]
+  },
+  "mundo_pleno_dials": {
+    "source": "SM XI-1, §8 passo 0, §42",
+    "rule": "O MUNDO nunca é configurável; só o PERSONAGEM do jogador tem diais",
+    "origin": [
+      "native",
+      "reincarnated_with_patron",
+      "reincarnated_no_patron",
+      "heritage"
+    ],
+    "starting_power": [
+      "overpower",
+      "forte_escala_rapido",
+      "definido_na_criacao",
+      "canonico"
+    ],
+    "travel": [
+      "canonico",
+      "reduzido",
+      "drasticamente_reduzido"
+    ],
+    "difficulty": [
+      "narrativa",
+      "alta"
+    ],
+    "pace": [
+      "acelerado",
+      "acelerado_total"
+    ],
+    "generous_interpretation": "zona cinzenta dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena"
+  },
+  "traits": {
+    "birth_blessings": {
+      "source": "SM §7 (Miko — criança abençoada)",
+      "social_rule": "Mikos plebeus são POSSE do reino onde nasceram; toda bênção tem um porém embutido + o porém social",
+      "examples": [
+        {
+          "id": "forca_abencoada",
+          "name": "Força Abençoada",
+          "catch": "não se desliga"
+        },
+        {
+          "id": "memoria_absoluta",
+          "name": "Memória Absoluta",
+          "catch": "nunca esquece nada"
+        },
+        {
+          "id": "visao_parcial_futuro",
+          "name": "Visão Parcial do Futuro",
+          "catch": "flashes involuntários"
+        },
+        {
+          "id": "voz_da_verdade",
+          "name": "Voz da Verdade",
+          "catch": "sabe demais sobre todos"
+        },
+        {
+          "id": "afinidade_elemental_total",
+          "name": "Afinidade Elemental Total",
+          "effect": "um elemento custa metade da mana",
+          "catch": "os outros custam mais"
+        }
+      ]
+    },
+    "curses": {
+      "source": "SM §7",
+      "compensation": "+2 pontos de atributo OU um dom menor",
+      "removal": "quase impossível: rank Rei+ específico, artefato divino ou entidade — arco inteiro",
+      "examples": [
+        {
+          "id": "repulsa_instintiva",
+          "name": "Repulsa Instintiva"
+        },
+        {
+          "id": "dreno",
+          "name": "Dreno",
+          "effect": "capacidade de mana efetiva −50%"
+        },
+        {
+          "id": "marca_visivel",
+          "name": "Marca Visível"
+        },
+        {
+          "id": "corpo_fraco",
+          "name": "Corpo Fraco",
+          "effect": "VIT travada baixa"
+        },
+        {
+          "id": "azar_dirigido",
+          "name": "Azar Dirigido",
+          "effect": "1x por sessão o GM transforma um sucesso em complicação"
+        }
+      ]
+    },
+    "magic_eyes": {
+      "source": "SM §7",
+      "cost": "dreno passivo de mana enquanto aberto + semanas de adaptação",
+      "examples": [
+        {
+          "id": "olho_previsao",
+          "name": "Olho da Previsão",
+          "effect": "+2 a +5 em CA e reações conforme domínio",
+          "mechanics": {"ac_max": 5},
+          "mechanics_note": "teto do bônus de CA aceito pelo engine; o valor atual vai em abilities.traits[].mechanics.ac"
+        },
+        {
+          "id": "olho_identificacao",
+          "name": "Olho da Identificação"
+        },
+        {
+          "id": "olho_visao_mana",
+          "name": "Olho da Visão de Mana"
+        },
+        {
+          "id": "olho_distancia",
+          "name": "Olho da Distância"
+        },
+        {
+          "id": "olho_atracao_magnetica",
+          "name": "Olho da Atração Magnética"
+        },
+        {
+          "id": "olho_petrificacao",
+          "name": "Olho da Petrificação",
+          "note": "lendário — item de boss/campanha"
+        }
+      ]
+    },
+    "origin_blessings": {
+      "source": "SM XI-4",
+      "minor": [
+        {
+          "id": "linguas_desatadas",
+          "name": "Línguas Desatadas",
+          "effect": "fala/lê todos os idiomas"
+        },
+        {
+          "id": "bolso_do_viajante",
+          "name": "Bolso do Viajante",
+          "effect": "inventário dimensional pessoal"
+        },
+        {
+          "id": "sono_do_justo",
+          "name": "Sono do Justo",
+          "effect": "qualquer descanso conta como pleno"
+        },
+        {
+          "id": "favor_pequenos_espiritos",
+          "name": "Favor dos Pequenos Espíritos",
+          "effect": "criaturas menores e animais simpatizam por padrão; domesticar vira talento natural"
+        },
+        {
+          "id": "maos_abencoadas",
+          "name": "Mãos Abençoadas",
+          "effect": "ofícios um degrau acima do treino"
+        },
+        {
+          "id": "sorte_discreta",
+          "name": "Sorte Discreta",
+          "effect": "1x/sessão, falha normal vira sucesso raspado"
+        }
+      ],
+      "major": [
+        {
+          "id": "avaliacao",
+          "name": "Avaliação",
+          "effect": "olhar revela natureza/qualidade/condição de itens e criaturas; o detalhe cresce com o uso"
+        },
+        {
+          "id": "crescimento_acelerado",
+          "name": "Crescimento Acelerado",
+          "effect": "tempos de rank pela metade"
+        },
+        {
+          "id": "corpo_abencoado",
+          "name": "Corpo Abençoado",
+          "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento",
+          "mechanics": {"VIT": 4}
+        },
+        {
+          "id": "corpo_de_lenda",
+          "name": "Corpo de Lenda",
+          "effect": "FOR/AGI/VIT 20 de nascença + Touki Refinado nato",
+          "mechanics": {"touki_nato": true}
+        },
+        {
+          "id": "grimorio_da_alma",
+          "name": "Grimório da Alma",
+          "effect": "memoriza todo feitiço/técnica que VÊ (aprender ainda exige treino — mas nunca falta o manual)"
+        },
+        {
+          "id": "heranca_vida_anterior",
+          "name": "Herança da Vida Anterior",
+          "effect": "a maestria suprema de UMA disciplina da vida passada vem junto, aplicada ao corpo novo desde a infância"
+        },
+        {
+          "id": "protecao_do_patrono",
+          "name": "Proteção do Patrono",
+          "effect": "1x/arco anula um golpe que mataria; o patrono silencia por meses"
+        },
+        {
+          "id": "voz_dos_contratos",
+          "name": "Voz dos Contratos",
+          "effect": "espíritos e entidades menores atendem invocação com afinidade dobrada"
+        }
+      ],
+      "supreme": [
+        {
+          "id": "manancial_sem_fundo",
+          "name": "Manancial sem Fundo",
+          "effect": "mana Calamidade (4000+) desde a infância; para reencarnados é redundante com o Fator Laplace e não ocupa Suprema",
+          "allows_mana_growth_after_maturation": true
+        },
+        {
+          "id": "mestre_de_todas_as_artes",
+          "name": "Mestre de Todas as Artes",
+          "effect": "vida adulta em AVANÇADO em todas as disciplinas + uma escola de espada + conjuração silenciosa; Santo+ ainda é jornada"
+        },
+        {
+          "id": "poder_conceitual_heranca",
+          "name": "Poder Conceitual da Herança",
+          "effect": "se XI-5 ativa: efeito que quebra a física do mundo (roubo, futuro, negação…) com UMA limitação clara negociada na criação"
+        }
+      ],
+      "rules": [
+        "bênção não substitui treino",
+        "invisíveis a olho comum, mas olhos mágicos/Rei+/entidades percebem algo 'errado'",
+        "intransferíveis"
+      ],
+      "no_slot_limit": "o CONCEITO manda, não uma cota; o GM organiza em tiers e propõe para CIMA",
+      "luck_option": {
+        "die": "d6",
+        "1-3": "uma Maior",
+        "4-5": "Maior + Menor",
+        "6": "Maior + duas Menores + Traço do Patrono",
+        "note": "opção de sorte da alma para quem quiser aleatoriedade — nunca teto"
+      },
+      "tiers": {
+        "minor": "conveniência forte",
+        "major": "vantagem definidora",
+        "supreme": "quebra deliberada de uma regra do mundo; uma OU MAIS por PC, cada uma com contorno negociado; o custo de ter várias é narrativo"
+      },
+      "mandatory_use": "toda bênção registrada é obrigação narrativa do GM: um arco inteiro sem importar = violação do GM; bênção fraca demais = renegociar para cima na hora, sem custo; registrar a última vez que importou (last_relevant_turn) — 'nunca' é sinal vermelho",
+      "slot_rule": "para REENCARNADOS, dádiva cujo efeito é só capacidade de mana é redundante com o Fator Laplace e NUNCA ocupa Suprema (é calibragem do dial de poder, de graça); Manancial segue legítima para nativos"
+    }
+  },
+  "character_creation_steps": {
+    "source": "SM §8 e XI-2 (Criação Express)",
+    "steps": [
+      "0. Sessão zero: tom/temas, origem, poder inicial, deslocamento, patrono",
+      "1. Origem (Reencarnado: máx. 1 por campanha)",
+      "2. Ponto de partida (nascimento | adolescência | vida adulta)",
+      "3. Raça e região",
+      "4. Contexto social (família, classe)",
+      "5. Atributos (point buy 27 ou array) + bônus racial",
+      "6. Caminho (mago | espadachim | híbrido | não-combatente)",
+      "7. Ranks iniciais conforme ponto de partida",
+      "8. Capacidade de mana",
+      "9. Dons/maldições",
+      "10. Idiomas",
+      "11. Registro na guilda (opcional)",
+      "12. Motivação e arrependimento"
+    ],
+    "express_rule": "o GM propõe o build completo em UMA mensagem, erra para cima, máximo 3–4 perguntas reais",
+    "express_flow": [
+      "1. O jogador declara o conceito em 1 mensagem (livre)",
+      "2. O GM pesquisa a obra-fonte se houver Herança ou patrono inspirado em figura existente",
+      "3. O GM propõe o BUILD COMPLETO EM UMA MENSAGEM: origem e início; antecedente (perfil e domínios); Herança mapeada; Dádiva Suprema recomendada (+ alternativas em 1 linha); bênçãos; escola; atributos; contornos dos poderes já com a leitura generosa; perfil do patrono esboçado",
+      "4. O jogador ajusta por cima; o que não comentar está aceito",
+      "5. Máximo 3–4 perguntas de decisão real em toda a criação; o resto o GM decide com a leitura mais generosa e documenta na ficha"
+    ],
+    "forbidden": "formato pergunta-a-pergunta; proposta contida esperando reclamação (SM XI-2, M5, M8)",
+    "golden_rule": "na proposta, o GM erra para CIMA"
+  },
+  "patron": {
+    "source": "SM XI-3, XI-1, §4-B item 4",
+    "what": "O Deus Exterior: entidade de fora do cosmos que reencarna o PC e concede as bênçãos iniciais, se o jogador escolher ter patrono (dial de origem). O PC é o único portal dele para dentro do mundo.",
+    "design": {
+      "when": "na Criação Express, JUNTO com o personagem, na mesma mensagem de proposta — nunca depois, nunca como módulo separado",
+      "who": "o JOGADOR propõe (descrição solta, inspiração em obra/mitologia, conceito abstrato); o GM incorpora ajustando só a consistência de mundo",
+      "fields": [
+        "name",
+        "domain",
+        "personality",
+        "why_this_soul",
+        "presence",
+        "counterpart",
+        "intervention"
+      ],
+      "personality_governs_dials": true,
+      "inspired_by_existing_figure": "o GM pesquisa a figura-fonte e respeita o cânone da inspiração (mesma disciplina da Herança, XI-5)"
+    },
+    "dials": {
+      "presence": {
+        "distante": "só em marcos e quase-morte; o resto é fé",
+        "ativo": "sonhos e voz em momentos relevantes; comentário ocasional não solicitado",
+        "presente": "conversável quando invocado, dentro da paciência e personalidade dele; opina, provoca, aconselha",
+        "binding": true
+      },
+      "counterpart": {
+        "graca_livre": "dá porque quer (pai, torcedor, devedor); sem fatura — escolha legítima",
+        "investidor": "bênçãos grandes vêm com a agenda dele, negociada EM CENA na hora do pedido, nunca retroativa",
+        "lock": "contrapartida NUNCA vira side quest obrigatória nem prende o ritmo: direção, informação, pedido que cabe no caminho já escolhido, ou custo pago pelo próprio patrono"
+      },
+      "intervention": {
+        "rule": "intervenção direta de poder é difícil e raríssima para um deus de fora; aparição material em cenas que encaixem é permitida e calibrada por personalidade × força × conexão",
+        "examples": {
+          "pai_forte_proximo": "aparece no casamento, segura o ombro no luto — presença SEM resolver os problemas",
+          "distante_fraco": "um reflexo, um cheiro, uma moeda que cai do lado certo"
+        },
+        "great_miracle": "raríssimo: a morte verdadeira do PC ou o clímax da campanha — e sempre COBRA do próprio patrono (silêncio de meses, enfraquecimento, atenção indesejada)"
+      }
+    },
+    "asked_blessings": {
+      "small": "informação, empurrão de sorte, objeto menor, apresentação — concedidas com naturalidade, na personalidade dele",
+      "large": "poder novo, artefato, salvamento, segredo do cosmos — conceder, negociar ou 'ainda não' com razão verdadeira (nunca 'não' arbitrário), conforme contrapartida e intervenção",
+      "artifacts": "podem carregar fragmento/espírito do patrono (voz, vontade, opinião), a critério do perfil",
+      "every_request_is_a_bond_scene": true
+    },
+    "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
+    "knows_dragon_god": false,
+    "no_patron": "Sem patrono, o poder vem só da origem e do treino — sem NPC guiando de fora",
+    "state": "campaign.json#config.patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention}; entidade em entities/characters/<id>.json (kind npc, sem location física: 'loc_mundo_seis_faces'); vínculo em relationships/; aparições contam em agent_state/<id>.json#last_appearance_turn",
+    "silence_warning_turns": {
+      "ativo": 15,
+      "presente": 8,
+      "source": "rpg_interpretation: o SM proíbe patrono ativo/presente mudo 'por arcos' (XI-3, M4); o engine avisa depois de N turnos de cena sem aparição"
+    }
+  },
+  "existing_character_paths": {
+    "source": "SM XI-5-A",
+    "rule": "personagem de obra real: o GM pesquisa a obra-fonte, PERGUNTA qual caminho (a única pergunta obrigatória), propõe o build em 1 mensagem e explica a equivalência mecânica",
+    "paths": {
+      "1_heranca_de_alma": "Reencarnado cuja alma era esse personagem (XI-5): PODER + jornada de reaprender",
+      "2_recriacao_nativa": "nasce no Mundo de Seis Faces com a ESSÊNCIA dele (personalidade, filosofia, estilo) reconstruída com raça, treino e sistema daqui",
+      "3_hibrido": "alma nativa + bênção/dádiva que emula UM traço"
+    },
+    "golden_rule": "priorizar a essência sobre conveniência mecânica; nunca encaixar automaticamente"
+  }
+}

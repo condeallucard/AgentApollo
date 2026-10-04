@@ -1,0 +1,401 @@
+{
+  "category": "organizations",
+  "description": "Estrutura, agenda de era e reação à anomalia (L-ORG — ferramentas de condução do Mundo Pleno). Postos sem ocupante nomeado ficam em 'posts' com holder null — a campanha nomeia quando a cena pedir.",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "org_guilda_aventureiros",
+      "type": "organization",
+      "name": "Guilda de Aventureiros",
+      "summary": "Organização mundial; sede em Millishion; filiais em quase toda cidade relevante. Ranks F–S medem histórico. Cadeia: recepcionista → mestre de filial → mestre regional → Conselho da Sede.",
+      "facts": [
+        {
+          "claim": "Neutralidade é o ativo político: opera em reinos inimigos, no Continente Demônio e em Milis; dentro do balcão não há viés racial",
+          "source": "L-ORG §1"
+        },
+        {
+          "claim": "Não aceita contrato militar entre reinos (isso é da Guilda Mercenária); lista negra para quem quebra contrato ou mata colega",
+          "source": "L-ORG §1"
+        },
+        {
+          "claim": "Placa de rank é o documento mais aceito do mundo",
+          "source": "L-ORG §1"
+        }
+      ],
+      "agenda_era": {
+        "text": "Expandir filiais na Zona de Conflito; conter a erosão dos contratos de escolta para mercenários e companhias",
+        "source": "L-ORG §1"
+      },
+      "reaction_to_anomaly": {
+        "text": "Percebe primeiro; promove rápido, oferece as exclusivas mais caras e retém o cliente; teme o incidente que a force a escolher entre o PC e a neutralidade",
+        "source": "L-ORG §1, §6"
+      },
+      "posts": [
+        {
+          "post": "Conselho da Sede",
+          "holder": null
+        }
+      ],
+      "source": [
+        "L-ORG §1",
+        "SM §21",
+        "L-GEO §2.3"
+      ]
+    },
+    {
+      "id": "org_triunvirato",
+      "type": "organization",
+      "name": "Triunvirato das Nações da Magia",
+      "summary": "Guilda dos Magos + Universidade de Magia de Ranoa + Oficina de Neris, sede conjunta em Sharia: 'o quarto poder oculto do mundo'. Braço armado: Guilda Mercenária associada.",
+      "facts": [
+        {
+          "claim": "Monopólio dos tijolos anti-mana (repelem magia de larga escala); tão caros que só a capital de Asura os usa",
+          "source": "L-ORG §2, L-GEO §1.3"
+        },
+        {
+          "claim": "Decisões grandes saem de acordo entre as três cabeças — lento e cheio de veto; rivalidade interna permanente",
+          "source": "L-ORG §2"
+        },
+        {
+          "claim": "SM §2 resume o Triunvirato como Guilda de Magia + Universidade + Guilda Mercenária; L-ORG §2 detalha: Guilda dos Magos + Universidade + Oficina de Neris, com a Guilda Mercenária como braço armado. Vale o detalhamento de L-ORG, que contém o resumo",
+          "source": "L-ORG §2"
+        }
+      ],
+      "agenda_era": {
+        "text": "Proteger o segredo dos tijolos; atrair os talentos da geração antes de Asura; debate sobre pesquisa de invocação de outra-coisa",
+        "source": "L-ORG §2"
+      },
+      "reaction_to_anomaly": {
+        "text": "Bolsa e convite de pesquisa; se recusado, observação via ex-alunos; se ameaça o monopólio, sabotagem silenciosa. Nunca ataca o que não entende — cataloga",
+        "source": "L-ORG §2, §6"
+      },
+      "posts": [
+        {
+          "post": "Grão-Mestre da Guilda dos Magos",
+          "holder": null
+        },
+        {
+          "post": "Reitor da Universidade",
+          "holder": null
+        },
+        {
+          "post": "Mestre da Oficina de Neris",
+          "holder": null
+        }
+      ],
+      "members_orgs": [
+        "org_guilda_magos",
+        "org_universidade_magia",
+        "org_oficina_neris"
+      ],
+      "source": [
+        "L-ORG §2",
+        "L-GEO §1.3",
+        "L-NPC §2.7"
+      ]
+    },
+    {
+      "id": "org_guilda_magos",
+      "type": "organization",
+      "name": "Guilda dos Magos",
+      "summary": "Perna do Triunvirato que quer controle e sigilo; detém o monopólio dos tijolos anti-mana.",
+      "source": [
+        "L-ORG §2",
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "org_universidade_magia",
+      "type": "organization",
+      "name": "Universidade de Magia",
+      "summary": "Em Sharia (Ranoa); ensina todas as disciplinas, inclusive invocação; aceita todas as raças; cara, com bolsas por talento ou apadrinhamento.",
+      "source": [
+        "SM §12",
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "org_oficina_neris",
+      "type": "organization",
+      "name": "Oficina de Implementos de Neris",
+      "summary": "Perna do Triunvirato que quer produção e lucro.",
+      "source": [
+        "L-ORG §2",
+        "L-GEO §1.3"
+      ]
+    },
+    {
+      "id": "org_igreja_milis",
+      "type": "organization",
+      "name": "Igreja de Milis",
+      "summary": "A maior fé organizada do mundo, fundada por Santa Milis. Hierarquia: Papa (casa Grimoire, Aceitação) → Cardeal (gestor da Ordem do Templo, Expulsão) → Arcebispos → clero territorial. O trono de Milis assiste.",
+      "facts": [
+        {
+          "claim": "Cisma de ~300 anos: Aceitação × Expulsão da raça demônio; as duas facções usam assassinato como ferramenta política",
+          "source": "L-CULT §1.2"
+        },
+        {
+          "claim": "Entrega caridade genuína (orfanatos, escolas de 5 anos, hospital com cura Intermediária) e cobra doutrina conservadora",
+          "source": "L-CULT §1.4"
+        },
+        {
+          "claim": "Grimório de Desintoxicação rank Deus guardado na Grande Igreja; acesso de Arcebispo para cima",
+          "source": "L-GEO §2.3"
+        }
+      ],
+      "agenda_era": {
+        "text": "O próximo conclave: o Papa envelhece, cada facção tem candidato, e a tradição inclui assassino de aluguel",
+        "source": "L-ORG §3, L-CULT §8"
+      },
+      "reaction_to_anomaly": {
+        "text": "Teológica antes de política: a Aceitação corteja e canoniza informalmente; a Expulsão investiga, isola e, no limite, aciona a Inquisição — ao mesmo tempo",
+        "source": "L-ORG §3, §6"
+      },
+      "posts": [
+        {
+          "post": "Papa",
+          "holder": null,
+          "house": "Grimoire"
+        },
+        {
+          "post": "Cardeal / candidato da Expulsão",
+          "holder": null
+        }
+      ],
+      "source": [
+        "L-CULT §1",
+        "L-ORG §3",
+        "L-GEO §2.3",
+        "SM §31"
+      ]
+    },
+    {
+      "id": "org_ordem_igreja",
+      "type": "organization",
+      "name": "Ordem da Igreja (armadura branca)",
+      "summary": "Defesa e policiamento de Millishion; neutra entre facções. Entrada por escola da Igreja ou serviço comprovado.",
+      "source": [
+        "L-GEO §2.3",
+        "L-ORG §3"
+      ]
+    },
+    {
+      "id": "org_ordem_instrucao",
+      "type": "organization",
+      "name": "Ordem da Instrução (armadura prateada)",
+      "summary": "Expedições às zonas de conflito para experiência e missão; porta aberta a forasteiro competente.",
+      "source": [
+        "L-GEO §2.3",
+        "L-ORG §3"
+      ]
+    },
+    {
+      "id": "org_ordem_templo",
+      "type": "organization",
+      "name": "Ordem do Templo (armadura azul)",
+      "summary": "Os Inquisidores, caçadores de heresia, alinhados à Expulsão; entra-se por convite que investiga a família por três gerações.",
+      "source": [
+        "L-GEO §2.3",
+        "L-ORG §3"
+      ]
+    },
+    {
+      "id": "org_escola_deus_espada",
+      "type": "organization",
+      "name": "Escola Deus-Espada",
+      "summary": "Dojo-Estado na Terra Sagrada das Espadas: o Deus Espada reina, os Reis-Espada são a corte; o duelo pelo topo decide também quem controla a Terra Sagrada.",
+      "reaction_to_anomaly": {
+        "text": "Alguém desce a montanha para testar",
+        "source": "L-ORG §4"
+      },
+      "source": [
+        "L-ORG §4",
+        "SM §19"
+      ]
+    },
+    {
+      "id": "org_escola_deusa_agua",
+      "type": "organization",
+      "name": "Escola Deusa-Água",
+      "summary": "Escola institucional, sede em Ars; treina os cavaleiros de Asura e vive de contrato de corte.",
+      "reaction_to_anomaly": {
+        "text": "Oferta de emprego (instrutor, campeão de casa nobre) — Asura compra o que não pode vencer",
+        "source": "L-ORG §4"
+      },
+      "source": [
+        "L-ORG §4",
+        "SM §19"
+      ]
+    },
+    {
+      "id": "org_escola_deus_norte",
+      "type": "organization",
+      "name": "Escola Deus-Norte",
+      "summary": "Escola errante, sem sede: linhagens de mestre e discípulo pela estrada; o título passa por desafio onde o portador estiver.",
+      "reaction_to_anomaly": {
+        "text": "Um Norte aparece sozinho, sem aviso, querendo a luta pela glória",
+        "source": "L-ORG §4"
+      },
+      "source": [
+        "L-ORG §4",
+        "SM §19"
+      ]
+    },
+    {
+      "id": "org_guilda_mercenaria",
+      "type": "organization",
+      "name": "Guilda Mercenária",
+      "summary": "Braço do Triunvirato para contrato militar legítimo: guerra entre reinos, escolta de Estado, guarnição.",
+      "source": [
+        "L-ORG §5"
+      ]
+    },
+    {
+      "id": "org_markien_mercenarios",
+      "type": "organization",
+      "name": "Mercenários de Markien",
+      "summary": "Estado-mercenário que exporta exércitos inteiros; temidos como instituição.",
+      "location": "loc_markien",
+      "source": [
+        "L-ORG §5",
+        "L-GEO §1.4"
+      ]
+    },
+    {
+      "id": "org_companhias_asura",
+      "type": "organization",
+      "name": "Companhias de Comércio de Asura",
+      "summary": "As maiores do mundo, sede em Ars: caravanas, navios, crédito informal e diplomacia paralela. Para um PC empresário: sócias, rivais ou compradoras — nunca neutras.",
+      "source": [
+        "L-ORG §5",
+        "L-GEO §1.2"
+      ]
+    },
+    {
+      "id": "org_cla_doldia",
+      "type": "organization",
+      "name": "Clã Doldia",
+      "summary": "Realeza da Grande Floresta, descendente do Deus Besta Giger; dois ramos (Dedoldia felinos, Adoldia caninos); guardiões da Besta Sagrada; usam a magia de uivo. Lei tribal dura e desconfiada, sobretudo na estação das chuvas (temporada de contrabandistas de crianças bestiais).",
+      "posts": [
+        {
+          "post": "Chefe Doldia da geração",
+          "holder": null
+        },
+        {
+          "post": "Chefe Dedoldia",
+          "holder": null
+        },
+        {
+          "post": "Chefe Adoldia",
+          "holder": null
+        }
+      ],
+      "source": [
+        "L-CULT §4",
+        "L-NPC §2.5"
+      ]
+    },
+    {
+      "id": "org_faccao_moderada",
+      "type": "organization",
+      "name": "Facção Moderada demônio",
+      "summary": "Demônios que não aceitaram a unificação de Laplace (Badigadi e Kishirika); endereço em Rikaris.",
+      "source": [
+        "L-CRON Era 7",
+        "L-GEO §3"
+      ]
+    },
+    {
+      "id": "org_sete_potencias",
+      "type": "organization",
+      "name": "Sete Grandes Potências (instituição)",
+      "summary": "Ranking dos sete seres mais fortes, gravado em MONUMENTOS de pedra pelo mundo que se atualizam magicamente quando o ranking muda. É uma INSTITUIÇÃO, não um medidor: registra o jogo dos postos (títulos reivindicados e desafios formais vencidos), nunca poder bruto (POSTO ≠ NÍVEL). Morte, Espada e Norte são títulos vivos, disputáveis; vencer põe o nome nos monumentos do mundo inteiro — a única fama global instantânea.",
+      "facts": [
+        {
+          "claim": "Quem nunca reivindicou posto é INVISÍVEL para a pedra, por mais alto que seja o nível real; entrar é escolha com preço (desafio público, fila de desafiantes, fim do anonimato)",
+          "source": "SM §4"
+        },
+        {
+          "claim": "Para o mundo, 'mais forte' = o que os monumentos dizem; NPCs raciocinam pela pedra, não pela verdade",
+          "source": "SM §4"
+        },
+        {
+          "claim": "Teria surgido após a Segunda Grande Guerra Humano-Demônio, com o nome cunhado pelo Deus Técnica",
+          "source": "FW-7P",
+          "confidence": "obra"
+        },
+        {
+          "claim": "Monumento é ponto de juramento ('juro diante da pedra')",
+          "source": "L-CULT §5"
+        },
+        {
+          "claim": "POSTO ≠ NÍVEL: o monumento registra o jogo dos postos, nunca poder bruto",
+          "source": "SM §4"
+        }
+      ],
+      "source": [
+        "SM §4",
+        "L-NPC §1",
+        "L-CULT §5"
+      ],
+      "seats": [
+        {
+          "seat": 1,
+          "post": "Deus Técnica",
+          "kind": "figura fixa",
+          "holder": "char_laplace_tecnica"
+        },
+        {
+          "seat": 2,
+          "post": "Deus Dragão",
+          "kind": "figura fixa",
+          "holder": "char_deus_dragao"
+        },
+        {
+          "seat": 3,
+          "post": "Deus Luta",
+          "kind": "figura fixa",
+          "holder": "char_badigadi"
+        },
+        {
+          "seat": 4,
+          "post": "Deus Morte",
+          "kind": "disputável",
+          "holder": "char_randolph_marianne"
+        },
+        {
+          "seat": 5,
+          "post": "Deus Espada",
+          "kind": "disputável",
+          "holder": "char_gal_farion"
+        },
+        {
+          "seat": 6,
+          "post": "Deus Norte",
+          "kind": "disputável",
+          "holder": "char_kalman_iii"
+        },
+        {
+          "seat": 7,
+          "post": "posição histórica variável",
+          "kind": "histórica",
+          "holder": "char_laplace_demonio"
+        }
+      ],
+      "obra_notes": [
+        "obra_sete_potencias"
+      ]
+    },
+    {
+      "id": "org_casas_greyrat",
+      "type": "organization",
+      "name": "Casas Greyrat regionais",
+      "summary": "As quatro casas Greyrat regionais de Asura levam os nomes dos ventos: Boreas (Fittoa), Notos (Milbots), Zephirus (Donati), Eurus (Wishiru).",
+      "source": [
+        "L-GEO §1.2"
+      ]
+    }
+  ]
+}

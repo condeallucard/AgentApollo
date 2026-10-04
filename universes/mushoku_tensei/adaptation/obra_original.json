@@ -1,0 +1,87 @@
+{
+  "category": "obra_original",
+  "description": "Onde a obra original difere DESTE mundo. Não são opções nem 'divergências' a ativar: o mundo do projeto (source/) é o que vale, sempre. Estas notas existem para o agente NÃO importar da obra o que o autor removeu ou redefiniu. O lint do cânone recusa qualquer registro que case com 'blocked_patterns'.",
+  "entries": [
+    {
+      "id": "obra_hitogami",
+      "name": "Não existe Hitogami",
+      "project": "O Hitogami (Deus-Homem) não existe neste mundo, nem existiu. Nenhum evento depende dele; não há antagonista cósmico de fundo, apóstolos, conselhos em sonho nem 'dois lados do tabuleiro'. No lugar dele, o Reencarnado pode ter um Deus Exterior (SM XI-3).",
+      "obra": "Na obra, uma entidade com a aparência do Deus Humano mata o Deus Dragão original e manipula pessoas por sonhos.",
+      "source": ["SM §4-A", "SM XI-3", "L-CRON Era 2, 3, 5"],
+      "applies_to": ["char_deus_dragao_original", "char_deus_dragao", "char_badigadi", "char_laplace_tecnica", "era_2_guerra_deuses", "era_5_segunda_guerra"],
+      "blocked_patterns": ["hitogami", "deus[- ]homem"]
+    },
+    {
+      "id": "obra_deus_dragao",
+      "name": "O Deus Dragão é herdeiro, sem nome, sem missão",
+      "project": "O Deus Dragão original sucumbiu aos ferimentos da derrota mútua contra os próprios generais e, antes de morrer, enviou o filho ao futuro como HERDEIRO. Esse herdeiro é o Deus Dragão atual: figura solo e neutra, sem missão, sem inimigo, sem apóstolos, contato raríssimo. Não amaldiçoa ninguém com medo instintivo. NÃO tem nome pré-definido: a mesa o nomeia se ele algum dia entrar em cena.",
+      "obra": "Na obra, ele tem nome próprio, foi enviado ao futuro para caçar o assassino do pai e carrega uma maldição de medo.",
+      "source": ["L-CRON Era 2", "SM §4-A", "L-NPC §1.2", "SM XI-3"],
+      "applies_to": ["char_deus_dragao", "char_deus_dragao_original"],
+      "blocked_patterns": ["orsted", "miss[ãa]o de (derrotar|matar|ca[çc]ar)"]
+    },
+    {
+      "id": "obra_laplace_tecnica",
+      "name": "O Deus Técnica busca qualquer deus digno",
+      "project": "A obsessão de Laplace é o conhecimento e o topo em si; o Deus Técnica busca QUALQUER oponente de rank divino digno de ser derrotado. Um PC acima da escala é boa notícia para ele.",
+      "obra": "Na obra, o objetivo declarado tinha um alvo cósmico específico.",
+      "source": ["L-CRON Era 3, 5", "L-NPC §1.1"],
+      "applies_to": ["char_laplace_tecnica", "era_3_caos"],
+      "blocked_patterns": []
+    },
+    {
+      "id": "obra_badigadi",
+      "name": "Badigadi agiu por ambição própria",
+      "project": "Na Segunda Guerra, Badigadi agiu por ambição e cálculo próprios — o que o torna mais imprevisível. Hoje tem corte em Rikaris e lidera informalmente a Facção Moderada.",
+      "obra": "Na obra, agia aconselhado em sonhos.",
+      "source": ["L-CRON Era 5", "L-NPC §1.3", "L-GEO §3"],
+      "applies_to": ["char_badigadi", "era_5_segunda_guerra"],
+      "blocked_patterns": []
+    },
+    {
+      "id": "obra_sete_potencias",
+      "name": "A ordem da pedra é a do SM §4",
+      "project": "Lista de mesa (SM §4): 1 Deus Técnica, 2 Deus Dragão, 3 Deus Luta, 4 Deus Morte, 5 Deus Espada, 6 Deus Norte, 7 posição histórica variável. O nome selado de Laplace na pedra é essa 7ª posição: 'um nome que não anda há 400 anos' (L-NPC §1, nota de reconciliação).",
+      "obra": "Na obra, o nome selado de Laplace ocupa o 4º assento e Morte/Espada/Norte vêm uma posição abaixo.",
+      "source": ["SM §4", "L-NPC §1"],
+      "applies_to": ["org_sete_potencias", "char_laplace_demonio"],
+      "blocked_patterns": ["4[ºo°]? assento[^.]*laplace", "laplace[^.]*4[ºo°]? assento"]
+    },
+    {
+      "id": "obra_fittoa",
+      "name": "Fittoa está de pé",
+      "project": "O Incidente de Teletransporte que devasta Fittoa na linha do protagonista da obra NÃO aconteceu. Um evento dessa escala fica como gancho opcional de mesa (SM §2: no máximo 1x por campanha), nunca como fato dado.",
+      "obra": "Na obra, Fittoa é apagada por uma calamidade de mana.",
+      "source": ["L-GEO §1.2", "SM §2"],
+      "applies_to": ["loc_fittoa"],
+      "blocked_patterns": []
+    },
+    {
+      "id": "obra_protagonista",
+      "name": "Sem a família do protagonista da obra",
+      "project": "As campanhas usam personagens originais. A cronologia pessoal do protagonista da obra e da família dele não é assumida nem citada; eventos de mundo ficam, biografia não.",
+      "obra": "A obra acompanha um protagonista específico e sua família.",
+      "source": ["L-CRON (nota de uso)", "L-GEO (nota de uso)"],
+      "applies_to": [],
+      "blocked_patterns": ["\\brudeus\\b", "\\broxy\\b", "\\beris\\b", "sylphiette", "\\bzenith\\b", "paul greyrat", "\\bnanahoshi\\b"]
+    },
+    {
+      "id": "obra_deus_exterior",
+      "name": "O Deus Exterior é deste mundo do projeto",
+      "project": "Existe o Deus Exterior: entidade de fora do cosmos que reencarna o PC (se o jogador escolher patrono) e é desenhada junto com o personagem. Não conhece o Deus Dragão.",
+      "obra": "A obra não tem Deus Exterior.",
+      "source": ["SM XI-3", "SM §4-B"],
+      "applies_to": ["cosm_deus_exterior"],
+      "blocked_patterns": []
+    },
+    {
+      "id": "obra_racas",
+      "name": "Mais povos que a obra",
+      "project": "Além dos povos da obra, o mundo tem goblins, hobgoblins, ogros, kijin, daemons e meio-daemons como povos do Continente Demônio, da Zona de Conflito e da Grande Floresta — minoritários, nunca substituindo o elenco base. Raças jogáveis valem igualmente para NPCs.",
+      "obra": "A obra não tem esses povos com essa forma.",
+      "source": ["SM XI-6", "SM §43"],
+      "applies_to": ["race_goblin", "race_hobgoblin", "race_ogro", "race_kijin", "race_daemon", "race_meio_daemon"],
+      "blocked_patterns": []
+    }
+  ]
+}

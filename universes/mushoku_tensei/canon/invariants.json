@@ -1,0 +1,214 @@
+{
+  "category": "invariants",
+  "description": "Leis do mundo do projeto: lista fechada do que nenhuma regra de mesa, aporte da obra ou interpretação pode contradizer. Cite o id ao afirmar algo sobre o mundo.",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "MT-CAN-01",
+      "type": "invariant",
+      "name": "Mundo de seis faces",
+      "summary": "O mundo tem formato de dado: seis faces, cada uma originalmente um mundo regido por um deus (Humano, Dragão, Demônio, Besta, Céu, Mar). Na Guerra dos Deuses, cinco caíram e os sobreviventes fugiram para o Mundo Humano.",
+      "source": [
+        "SM §2",
+        "L-CRON Era 1-2"
+      ]
+    },
+    {
+      "id": "MT-CAN-02",
+      "type": "invariant",
+      "name": "Capacidade de mana só cresce antes da maturação",
+      "summary": "A capacidade de mana cresce com treino na infância e trava na maturação; adultos ganham eficiência e rank, não tanque.",
+      "source": [
+        "SM §18",
+        "SM §39 erro 1"
+      ]
+    },
+    {
+      "id": "MT-CAN-03",
+      "type": "invariant",
+      "name": "Sete ranks por disciplina",
+      "summary": "Iniciante → Intermediário → Avançado → Santo → Rei → Imperial → Deus, por disciplina mágica e por escola de espada.",
+      "source": [
+        "SM §15",
+        "SM §19"
+      ]
+    },
+    {
+      "id": "MT-CAN-04",
+      "type": "invariant",
+      "name": "Cura de membros e ressurreição no topo",
+      "summary": "Cura Santo restaura a maioria das lesões e membros perdidos com os ossos disponíveis; Rei regenera membros sem os ossos; Imperial reverte condições 'permanentes'; Deus ressuscita recém-falecidos. Curadores Santo+ são raros e caros.",
+      "source": [
+        "SM §15"
+      ]
+    },
+    {
+      "id": "MT-CAN-05",
+      "type": "invariant",
+      "name": "Touki",
+      "summary": "Espadachins de elite têm um revestimento inconsciente de mana (Touki/Espírito de Batalha) que amplifica o corpo; magos de gabinete tipicamente não o têm.",
+      "source": [
+        "SM §20"
+      ]
+    },
+    {
+      "id": "MT-CAN-06",
+      "type": "invariant",
+      "name": "Conjuração silenciosa é rara",
+      "summary": "Conjurar sem encantamento é raridade de elite entre nativos.",
+      "source": [
+        "SM §17"
+      ]
+    },
+    {
+      "id": "MT-CAN-07",
+      "type": "invariant",
+      "name": "Rank de aventureiro mede histórico",
+      "summary": "Os ranks F–S da Guilda de Aventureiros medem confiabilidade/histórico, não poder.",
+      "source": [
+        "SM §21",
+        "SM §39 erro 2"
+      ]
+    },
+    {
+      "id": "MT-CAN-08",
+      "type": "invariant",
+      "name": "Sete Grandes Potências",
+      "summary": "Ranking dos sete mais fortes em monumentos que se atualizam magicamente. Ordem da pedra (SM §4): 1 Deus Técnica, 2 Deus Dragão, 3 Deus Luta, 4 Deus Morte, 5 Deus Espada, 6 Deus Norte, 7 posição histórica variável (o nome selado de Laplace). POSTO ≠ NÍVEL.",
+      "source": [
+        "SM §4",
+        "L-NPC §1"
+      ],
+      "obra_notes": [
+        "obra_sete_potencias"
+      ]
+    },
+    {
+      "id": "MT-CAN-09",
+      "type": "invariant",
+      "name": "A tragédia Superd",
+      "summary": "Os Superd são temidos no mundo inteiro por causa de um massacre na Guerra de Laplace, causado por lanças amaldiçoadas dadas por Laplace; a maioria das pessoas não sabe da maldição.",
+      "source": [
+        "L-CRON Era 8",
+        "SM §3",
+        "SM §43"
+      ]
+    },
+    {
+      "id": "MT-CAN-10",
+      "type": "invariant",
+      "name": "Teleporte não é transporte",
+      "summary": "Círculos de teleporte antigos existem, mas são raros, tabu e imprevisíveis.",
+      "source": [
+        "SM §37"
+      ]
+    },
+    {
+      "id": "MT-CAN-11",
+      "type": "invariant",
+      "name": "Sem mídia de massa",
+      "summary": "Fama viaja por boca, meses atrás dos fatos, distorcida; a exceção global são os monumentos das Sete Potências.",
+      "source": [
+        "SM §28"
+      ]
+    },
+    {
+      "id": "MT-CAN-12",
+      "type": "invariant",
+      "name": "Laplace selado no ano zero",
+      "summary": "O Deus Demônio Laplace foi selado (não morto) no fim da Grande Guerra de Laplace; o selamento marca o ano 0 do Calendário do Dragão Blindado.",
+      "source": [
+        "L-CRON Era 9"
+      ]
+    },
+    {
+      "id": "MT-CAN-13",
+      "type": "invariant",
+      "name": "Asura a oeste, rico",
+      "summary": "O Reino de Asura governa o Oeste do Continente Central e é a nação mais rica do mundo.",
+      "source": [
+        "L-GEO §1.2",
+        "SM §2"
+      ],
+      "facts": [
+        {
+          "claim": "SM §44 escreve 'Asura ao sul' no resumo de jogo; SM §2 e L-GEO §1.2 detalham OESTE — vale o oeste",
+          "source": "L-GEO §1.2"
+        }
+      ]
+    },
+    {
+      "id": "MT-CAN-14",
+      "type": "invariant",
+      "name": "Estrada da Espada Sagrada",
+      "summary": "A estrada de Milis é saturada de mana: seca na enchente e nenhum monstro pisa nela.",
+      "source": [
+        "L-GEO §2.1",
+        "L-CULT §1.3",
+        "SM §2"
+      ]
+    },
+    {
+      "id": "MT-CAN-15",
+      "type": "invariant",
+      "name": "Um só porto no Continente Demônio",
+      "summary": "O Porto do Vento é o único porto do Continente Demônio e liga-se ao Porto Zant (Milis); não há rota marítima direta Central ↔ Demônio.",
+      "source": [
+        "L-GEO §3",
+        "L-GEO §7",
+        "SM §44"
+      ]
+    },
+    {
+      "id": "MT-CAN-16",
+      "type": "invariant",
+      "name": "Begaritt fora do Mar de Ringus",
+      "summary": "Begaritt é o único continente que não toca o Mar de Ringus; chega-se por terra pelo oeste do Central.",
+      "source": [
+        "L-GEO §0",
+        "L-GEO §4"
+      ]
+    },
+    {
+      "id": "MT-CAN-17",
+      "type": "invariant",
+      "name": "Mar de Ringus nasceu de um golpe",
+      "summary": "O Mar de Ringus nasceu quando o Grande Continente foi partido ao meio no fim da Segunda Grande Guerra Humano-Demônio.",
+      "source": [
+        "L-CRON Era 5",
+        "L-GEO §6"
+      ]
+    },
+    {
+      "id": "MT-CAN-18",
+      "type": "invariant",
+      "name": "Raça Demônio é rótulo político",
+      "summary": "'Raça Demônio' designa dezenas de povos variados que lutaram ao lado dos demônios nas guerras antigas; a maioria é humanoide.",
+      "source": [
+        "SM §43"
+      ]
+    },
+    {
+      "id": "MT-CAN-19",
+      "type": "invariant",
+      "name": "Cisma de Milis",
+      "summary": "A Igreja de Milis divide-se entre a facção da Aceitação (Papa) e a da Expulsão (Cardeal) da raça demônio.",
+      "source": [
+        "L-CULT §1.2",
+        "L-GEO §2.3",
+        "L-ORG §3"
+      ]
+    },
+    {
+      "id": "MT-CAN-20",
+      "type": "invariant",
+      "name": "Mundo sem ciência moderna",
+      "summary": "O mundo não conhece método científico, física/química/biologia modernas nem finanças estruturadas; tem teoria de mana madura e artesanato de mestre.",
+      "source": [
+        "SM §5-A"
+      ]
+    }
+  ]
+}

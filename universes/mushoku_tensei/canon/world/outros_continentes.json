@@ -1,0 +1,86 @@
+{
+  "category": "world",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "loc_begaritt",
+      "type": "location",
+      "kind": "continente",
+      "parent": "loc_mundo_humano",
+      "name": "Continente Begaritt",
+      "summary": "Sudoeste; único continente fora do Mar de Ringus (chega-se por terra pelo deserto a oeste de Asura). Mana densíssima, monstros de nível Continente Demônio, deserto brutal com selvas no centro. Não existem países, só cidades e zonas seguras; a maioria é aventureiro ou ex-aventureiro. Moeda Shinsa, escambo real. Exporta vidraria melhor que a de Asura.",
+      "facts": [
+        {
+          "claim": "Laplace produziu súcubos em massa para quebrar os guerreiros de Begaritt; súcubos selvagens no deserto são cicatriz dessa guerra",
+          "source": "L-GEO §4"
+        }
+      ],
+      "source": [
+        "L-GEO §4",
+        "SM §2",
+        "SM §44"
+      ]
+    },
+    {
+      "id": "loc_rapan",
+      "type": "location",
+      "kind": "cidade",
+      "parent": "loc_begaritt",
+      "name": "Rapan, a Cidade-Labirinto",
+      "summary": "Metrópole construída dentro da caixa torácica de um Behemoth colossal; meca mundial dos aventureiros de elite e dos labirintos antigos.",
+      "source": [
+        "L-GEO §4"
+      ]
+    },
+    {
+      "id": "loc_continente_divino",
+      "type": "location",
+      "kind": "continente",
+      "parent": "loc_mundo_humano",
+      "name": "Continente Divino (Celeste)",
+      "summary": "Extremo nordeste: platô a 3.000 m, sem estradas de acesso; Raça Celeste em cidades protegidas por barreiras. Inacessível em jogo comum — destino de arco tardio.",
+      "facts": [
+        {
+          "claim": "Na borda com o Central, a face do penhasco tem escadas e apoios; há um santuário a ~200 m de subida",
+          "source": "L-GEO §5"
+        },
+        {
+          "claim": "Um dos três maiores labirintos do mundo fica neste continente",
+          "source": "L-GEO §5"
+        },
+        {
+          "claim": "Existe uma rota de apoios precários contornando até o Continente Demônio",
+          "source": "L-GEO §5"
+        }
+      ],
+      "source": [
+        "L-GEO §5",
+        "SM §2"
+      ]
+    },
+    {
+      "id": "loc_mar_ringus",
+      "type": "location",
+      "kind": "mar",
+      "parent": "loc_mundo_humano",
+      "name": "Mar de Ringus",
+      "summary": "Mar interior cercado pelos continentes, nascido da partição do Grande Continente. Domínio da Raça do Mar; piratas nas rotas.",
+      "source": [
+        "L-GEO §6"
+      ]
+    },
+    {
+      "id": "loc_caverna_do_diabo",
+      "type": "location",
+      "kind": "masmorra",
+      "parent": "loc_mar_ringus",
+      "name": "Caverna do Diabo",
+      "summary": "Labirinto lendário no meio do mar: chegar é brutal, reabastecer é impossível; objetivo de fim de carreira.",
+      "source": [
+        "L-GEO §6"
+      ]
+    }
+  ]
+}
