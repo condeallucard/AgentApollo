@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Desenvolvimento. Último commit: playtest da demo numa cópia isolada (RPG_ROOT) corrigiu preço praticado (PRICE_RANGE/PRICE_DRIFT, SM §24), monstro com espécie e números do rank (MONSTER_STATS/MONSTER_RANK, SM §35/§45), dano preso ao dado (ROLL_REF) e iniciativa em cena/morto no tick. Próximos passos possíveis: (1) o autor revisa docs/source_coverage.md e aprova a retirada de universes/mushoku_tensei/source/; (2) continuar o playtest em cópia isolada (combate até o fim, quest concluída com recompensa, time skip, domínio) e anotar achados em dev/achados.md; (3) abrir PR da branch claude/brave-einstein-yjjczk para main. Antes de mexer: AGENTS.md → docs/architecture.md → dev/achados.md; testes: python3 -m unittest discover -s tests -v
-- **Escrito em:** 2026-10-04 00:16 UTC
+- **Próximo passo:** Desenvolvimento. Playtest e estresse do Mundo Pleno concluídos nesta sessão (ver dev/achados.md, Resolvidos de 2026-10-04): combate pelas tabelas (initiative, attack, teste de morte), ficha derivada, governo de território (domain --season, ministérios, delegação, dívida, leis), vilão high-end (leis por região, consentimento, violência sexual só como fato fora de cena), bordel legal, integridade do dado (ROLL_HIDDEN) e medição da narração (engine narration + gm/narration_review.md). PR aberto: condeallucard/AgentApolo#2. Próximos passos possíveis: (1) o autor revisa as faixas rpg_adaptation novas (bens miúdos, recuperação de PV, militar, tributo) e o guia de nomes cult_nomes; (2) jogar uma campanha nova (/novo) e medir a narração no /salvar; (3) estressar o caminho da santidade/devoção popular e o de Herança em liberação total; (4) aberto: venda de escravo não transfere o owner do selo. Testes: python3 -m unittest discover -s tests -v
+- **Escrito em:** 2026-10-04 01:18 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
