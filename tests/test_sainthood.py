@@ -1,0 +1,92 @@
+"""Caminho da santidade: fama, devoção, culto próprio, título e a reação da Igreja.
+
+Regras: SM §28 (fama viaja por boca — local em dias, regional em meses; exceção global
+única: as Sete Potências), SM §30-C (devoção é amor ao governante, mais lenta que a
+aprovação, nasce de feito testemunhado, presença e lenda), SM §29 (título se recebe),
+L-ORG §3/§6 e canon org_igreja_milis (reação teológica à anomalia: a Aceitação corteja,
+a Expulsão investiga — ao mesmo tempo). Achados da rodada 2 do Mundo Pleno
+(dev/achados.md): Millishion "ouvia" o feito de Roa no mesmo turno, a devoção ia de
+40 a 100 num turno sem ninguém ver, o PC se autoproclamava Santo Vivo, um culto podia
+venerar ninguém e o mundo seguia calado diante de um culto a pessoa viva.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import PC, SandboxCase, create, op
+
+from engine import memory
+from engine.campaign import Campaign
+from engine.world import anomaly_reaction_due
+
+PCF = f"entities/characters/{PC}.json"
+FAME = "world/fame.json"
+DOM = "world/domains/dom_vale.json"
+FEAT = {"type": "world", "summary": "Ana ergue a represa rompida diante da vila", "actors": [PC], "location": "loc_vila",
+        "witnesses": ["npc_bruno", "npc_carla"], "importance": 7}
+PRIVATE = dict(FEAT, summary="Ana reza sozinha no santuário", witnesses=[])
+CULT = {"id": "fac_os_da_mare", "canon_ref": None, "name": "Os da Maré", "kind": "culto", "base": "loc_vila", "venerates": PC,
+        "sovereignty": {"kind": "subordinada", "of": "loc_asura"}, "agenda": "erguer um santuário a Ana",
+        "members": ["npc_bruno"], "clocks": []}
+
+
+class FameTest(SandboxCase):
+    def test_fame_travels_by_mouth(self):
+        self.play(events=[FEAT], state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 20, "reputacao": 70}})])
+        self.assert_refused("FAME_UNSOURCED", events=[FEAT],  # Millishion não ouve no mesmo turno
+                            state_changes=[op("world", "set", FAME, "regions.loc_millishion", {"renome": 60, "reputacao": 80})])
+        self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_roa.renome", 45)])
+        self.play(state_changes=[op("world", "set", FAME, "regions.loc_roa.renome", 15)])  # esquecer não precisa de causa
+        self.play(state_changes=[op("world", "set", FAME, "regions.loc_millishion", {"renome": 90, "reputacao": 60},
+                                    reason="sete_potencias:assento 7")])  # monumentos: exceção global (SM §28)
+
+    def test_rumor_that_arrived_carries_fame(self):
+        self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio com as mãos", "origin": "loc_vila"}])
+        self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 40 * 24 * 60})  # regional em meses: 30 dias
+        self.play(state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
+
+
+class DevotionTest(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        dom = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "populacao": 2500, "capital": "loc_vila", "tesouro_copper": 0,
+               "renda_estacao": 250000, "despesa_estacao": 100000, "prosperidade": "mediano",
+               "sentimento": {"loc_vila": {"aprovacao": 50, "devocao": 40}}}
+        self.play(intent={"type": "world.domain"}, state_changes=[create("rules", DOM, dom)])
+
+    def test_devotion_is_slow_and_needs_a_public_scene(self):
+        self.assert_refused("DEVOTION_JUMP", events=[FEAT], state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 100)])
+        self.assert_refused("DEVOTION_UNSOURCED", state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
+        self.assert_refused("DEVOTION_UNSOURCED", events=[PRIVATE], state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
+        self.play(events=[FEAT], state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
+        self.play(state_changes=[op("world", "set", DOM, "sentimento.loc_vila.aprovacao", 35)])  # aprovação segue decisão, sem passo
+        self.assertEqual(self.reopen().load(DOM)["sentimento"]["loc_vila"], {"aprovacao": 35, "devocao": 48})
+
+
+class SainthoodTest(SandboxCase):
+    def test_title_is_granted_never_proclaimed(self):
+        self.assert_refused("TITLE_UNGRANTED", state_changes=[op("rules", "append", PCF, "titles", "Santa Viva de Milis")])
+        self.assert_refused("TITLE_UNGRANTED", state_changes=[op("rules", "append", PCF, "titles", "Santa Viva de Milis",
+                                                                 reason="concedido:npc_fantasma")])
+        self.play(state_changes=[op("rules", "append", PCF, "titles", "Bem-aventurada de Roa", reason="concedido:org_igreja_milis")])
+        self.play(state_changes=[op("rules", "append", PCF, "titles", "Senhora do Vau", reason="conquista:loc_vila")])
+
+    def test_cult_venerates_someone_real_and_the_church_reacts(self):
+        self.assert_refused("REF", state_changes=[create("world", "entities/factions/fac_x.json", dict(CULT, id="fac_x", venerates="npc_fantasma"))])
+        self.assertEqual(anomaly_reaction_due(Campaign.open("teste")), [])
+        res = self.play(intent={"type": "world.faction"}, events=[FEAT],
+                        state_changes=[create("world", "entities/factions/fac_os_da_mare.json", CULT)])
+        self.assertTrue(any("org_igreja_milis" in p for p in res["world_tick"]["pending"]))
+        self.assertIn("⛪", memory.recap_text(memory.recap(self.reopen())))  # e na retomada
+        thread = {"id": "th_igreja", "title": "A Igreja pergunta o que Ana significa", "nature": "politico", "status": "active",
+                  "hook": "um padre da Aceitação e um inquisidor chegam no mesmo dia",
+                  "clock": {"segments": 6, "filled": 0, "cadence_days": 10, "next_tick_day": None}, "on_complete": "",
+                  "related": ["org_igreja_milis", "fac_os_da_mare"]}
+        res = self.play(intent={"type": "world.thread"}, state_changes=[op("world", "append", "threads.json", "threads", thread)])
+        self.assertFalse(any("org_igreja_milis" in p for p in res["world_tick"]["pending"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

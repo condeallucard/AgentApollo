@@ -27,6 +27,10 @@ nunca são alvo de operação.
 | mana máxima sobe após a maturação | `trait:<id do traço>` presente na ficha |
 | disciplina ou espada sobe a Santo+ | `tutor:<id>` (tutor de rank acima) ou `marco:<feito>` |
 | morto volta à vida | `ressurreicao:<cura rank deus>` ou `retcon:<motivo aprovado>` |
+| estágio da Herança sobe (SM XI-5) | `marco:<medio\|maior\|supremo>:<feito>` do nível do estágio |
+| título novo na ficha (SM §29) | `concedido:<quem concede>` ou `conquista:<domínio\|local>` |
+| fama sobe longe de qualquer feito ou rumor | só `sete_potencias:<assento>` (monumentos, SM §28) |
+| selo de obediência muda de dono | venda (`subject`/`buyer` no preço praticado) ou evento com o novo dono |
 
 ## Checklist de validação (obrigatória no modo manual; o engine faz sozinho)
 

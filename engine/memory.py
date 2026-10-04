@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from . import calendar as cal_mod
 from .campaign import Campaign
-from .world import initiative_due
+from .world import anomaly_reaction_due, initiative_due
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import repo_root
@@ -78,6 +78,7 @@ def recap(c: Campaign) -> dict:
         "patron": patron,
         "config": cfg,
         "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
+        "anomaly_reaction": anomaly_reaction_due(c),
     }
 
 
@@ -121,6 +122,8 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
+    for line in data.get("anomaly_reaction") or []:
+        lines.append(f"⛪ {line}")
     cfg = data.get("config") or {}
     lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
     if data.get("patron"):

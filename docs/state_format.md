@@ -130,7 +130,10 @@ serve igual (mesmos números, mesmas opções).
 // assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)
 {"id": "loc_vila_nova", "name": "…", "kind": "vila", "parent": "loc_fittoa", "size": "aldeia", "population": 320}
 
-// world/fame.json  (SM §28) — por região, 0–100; epítetos escolhidos pelo MUNDO
+// world/fame.json  (SM §28) — por região, 0–100; epítetos escolhidos pelo MUNDO. Renome que sobe ou reputação que muda
+// exige, no mesmo turno, evento na cadeia da região ou rumor nascido/entregue ali (FAME_UNSOURCED; exceção: reason
+// sete_potencias:<assento>). Devoção do domínio (sentimento.<região>.devocao) muda no máx. ±10 por turno (DEVOTION_JUMP) e
+// só com cena pública ali, lenda que chegou ou o evento da estação (DEVOTION_UNSOURCED). Facção-culto: "venerates": "<personagem>"
 {"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}}}
 
 // world/table_rules.json  (SM §29) — toda regra de mesa com escopo; "lei": {"tema", "status": crime|legal} sobrescreve rules/laws.json no escopo

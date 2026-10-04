@@ -27,7 +27,9 @@
     "tax_share": [0.10, 0.25],
     "example": {"population": 30000, "per_capita": 3, "annual_production_gold": 90000}
   },
-  "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio"},
+  "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio",
+    "devotion": {"rule": "devoção é amor ao governante como pessoa/símbolo: sobe por feito testemunhado, presença, beleza, lenda — mais lenta que a aprovação e mais difícil de derrubar; mudar exige cena pública na região (evento com testemunhas), lenda que chegou (rumor entregue ou nascido ali) ou o evento da estação do domínio (DEVOTION_UNSOURCED)",
+      "max_step_per_turn": 10, "step_source": "rpg_adaptation", "note": "SM §30-C diz 'mais lento pra subir'; o passo de 10 por turno (DEVOTION_JUMP) é a régua de mesa"}},
   "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
   "political_discipline": {"source": "SM §30", "rule": "nenhuma retaliação de reino/facção que não conste no mapa político com relação e agenda"},
   "throne_axes": ["economia", "militar", "legitimidade", "sentimento popular"],

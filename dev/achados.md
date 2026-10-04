@@ -12,6 +12,21 @@
 
 ## Resolvidos
 
+- 2026-10-04 · rodada 2 · caminho da santidade (Edric Whitestag, CAR 22,
+  barão de Brisa, venerado pelo culto "Os da Maré") · 6 de 12 travas
+  faltavam: o renome subia em Millishion no mesmo turno do feito em Roa e
+  sem feito nem rumor algum; a devoção ia de 40 a 100 num turno e mudava
+  sem cena pública; o PC se autoproclamava "Santo Vivo de Milis"; um culto
+  podia venerar ninguém; e diante de um culto a pessoa viva a Igreja de
+  Milis ficava calada. Corrigido: `FAME_UNSOURCED` (evento na cadeia da
+  região ou rumor nascido/entregue; exceção `sete_potencias:`),
+  `DEVOTION_JUMP` (±10, `rpg_adaptation`) e `DEVOTION_UNSOURCED`,
+  `TITLE_UNGRANTED` (`concedido:`/`conquista:`), REF de `venerates`, e
+  pendência de tick + linha ⛪ no `recap` até a Igreja ter fio ativo
+  (`rules/social.json#fame.anomaly_reaction`; `test_sainthood.py`).
+  Sandbox: 13/13. Fica com o autor: o passo de devoção (10) e o limiar de
+  renome (60) são régua de mesa.
+
 - 2026-10-04 · rodada 2 · Herança em liberação total (Edric Whitestag,
   Reencarnado overpower, fogo Imperial, "Chama Negra do Fim") · O estágio
   da Herança subia de contida para total sem marco; `cast` não conhecia

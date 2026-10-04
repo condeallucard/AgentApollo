@@ -275,6 +275,8 @@ def _sovereignty(c: Campaign, rep: Report) -> None:
             rep.error("FACTION_SOVEREIGNTY", f"'{s['kind']}' exige 'of' com o reino/território/organização acima (SM §29)", where)
         if s["kind"] == "soberana" and not s.get("justification"):
             rep.error("FACTION_SOVEREIGNTY", "soberana exige 'justification': por que nenhum vizinho a anexou (SM §29)", where)
+        if "venerates" in fac and c.character(fac.get("venerates") or "") is None:
+            rep.error("REF", f"culto venera quem não existe: {fac.get('venerates')} (personagem da campanha)", where)
 
 
 # ---------------------------------------------------------------- recompensa de quest (SM §24)

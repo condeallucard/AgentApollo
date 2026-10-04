@@ -119,8 +119,8 @@ class HeritageTest(SandboxCase):
                             state_changes=[create("rules", "entities/characters/npc_varek.json", taught)])
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_varek.json", npc)])
         self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, discipline="terra")])])
-        res = self.play(state_changes=[op("world", "set", "world/fame.json", "regions",
-                                          {"loc_vila": {"renome": 10, "reputacao": 50, "epithets": ["Maré do Fim"]}})])
+        res = self.play(events=WITNESSED, state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                            {"loc_vila": {"renome": 10, "reputacao": 50, "epithets": ["Maré do Fim"]}})])
         self.assertIn("HERITAGE_NAME_LEAK", [w["code"] for w in res["warnings"]])
 
 

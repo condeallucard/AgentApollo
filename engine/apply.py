@@ -10,6 +10,7 @@ resultante → commit (tudo ou nada; ``campaign.json`` por último).
 from __future__ import annotations
 
 import copy
+import json
 from datetime import datetime, timezone
 
 from . import calendar as cal_mod
@@ -93,6 +94,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_laws(c, turn, rep, original_docs)
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
+    _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -337,6 +339,55 @@ def _check_seal_transfers(c: Campaign, turn: dict, rep: Report, originals: dict)
                                         f"(preço praticado com subject/buyer) nem evento com o novo dono (rules/laws.json#transfer)")
 
 
+def _in_place(c: Campaign, region: str | None, loc: str | None) -> bool:
+    return bool(region and loc) and (region in c.location_chain(loc) or loc in c.location_chain(region) or region == loc)
+
+
+def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False) -> bool:
+    """Algo aconteceu ali neste turno (evento; com testemunhas se ``public``) ou a notícia chegou (rumor nascido neste
+    turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto."""
+    for e in turn.get("events", []) or []:
+        if (e.get("witnesses") or not public) and _in_place(c, region, e.get("location")):
+            return True
+    if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or []):
+        return True
+    chain = set(c.location_chain(region)) | {region}
+    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []))
+
+
+def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Renome e reputação mudam por feito no lugar ou rumor que chegou (SM §28); devoção sobe devagar e por cena
+    pública, lenda ou estação (SM §30-C) — rules/social.json#fame.sourcing, rules/domain.json#popular_sentiment.devotion."""
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
+        before = (originals["world/fame.json"] or {}).get("regions") or {}
+        for region, rec in (c.load("world/fame.json", {}).get("regions") or {}).items():
+            b = before.get(region) or {"renome": 0, "reputacao": 50}
+            grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
+            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region):
+                rep.error("FAME_UNSOURCED", f"fama em {region} muda sem feito ali nem rumor que tenha chegado: fama viaja por boca, "
+                                            f"local em dias, regional em meses (SM §28; exceção: reason sete_potencias:<assento>)")
+    dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
+    step = int(dev.get("max_step_per_turn", 100))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        season = any(e.get("domain") == after.get("id") for e in turn.get("events", []) or [])
+        old = before.get("sentimento") or {}
+        for region, sent in (after.get("sentimento") or {}).items():
+            if region not in old:
+                continue
+            delta = int(sent.get("devocao", 0) or 0) - int(old[region].get("devocao", 0) or 0)
+            if abs(delta) > step:
+                rep.error("DEVOTION_JUMP", f"{rel}: devoção em {region} {delta:+d} num turno (máx. ±{step}): amor ao governante "
+                                           f"é mais lento que a aprovação (SM §30-C; rules/domain.json#popular_sentiment.devotion)")
+            if delta and not season and not _place_sourced(c, turn, region, public=True):
+                rep.error("DEVOTION_UNSOURCED", f"{rel}: devoção em {region} muda sem cena pública ali (evento com testemunhas), "
+                                                f"lenda que chegou (rumor) nem evento da estação (SM §30-C)")
+
+
 def _dying_saves(doc: dict | None) -> dict | None:
     for cond in (doc or {}).get("conditions", []) or []:
         if isinstance(cond, dict) and cond.get("id") == "morrendo":
@@ -486,6 +537,18 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
                 if not _promotion_justified(c, reasons, "espada", sw_new):
                     rep.error("TUTOR_REQUIRED", f"{rel}: espada → {sw_new} exige tutor ou marco (SM §36)")
+            # título é concedido, nunca autoproclamado (SM §29)
+            if before is not None and not intent_type.startswith("creation."):
+                old_titles = {json.dumps(t, sort_keys=True, ensure_ascii=False) for t in b.get("titles", []) or []}
+                for t in after.get("titles", []) or []:
+                    if json.dumps(t, sort_keys=True, ensure_ascii=False) in old_titles:
+                        continue
+                    granted = any(r.split(":", 1)[0] in ("concedido", "conquista") and c.entity_exists(r.split(":", 1)[1].strip())
+                                  for r in reasons if ":" in r)
+                    if not granted:
+                        label = t.get("name") if isinstance(t, dict) else t
+                        rep.error("TITLE_UNGRANTED", f"{rel}: título '{label}' sem reason 'concedido:<quem concede>' ou "
+                                                     f"'conquista:<domínio|local>' existente — título se recebe, não se proclama (SM §29)")
             # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5)
             if before is not None and not intent_type.startswith("creation."):
                 _check_release_unlock(c, rep, rel, b, after, reasons)

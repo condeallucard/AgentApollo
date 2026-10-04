@@ -42,7 +42,11 @@
     "global_exception": "entrar nas Sete Potências (monumentos se atualizam no mundo inteiro)",
     "metrics_note": "SM §28: as duas métricas são 0–100 por região. Reputação 50 = neutra (rpg_interpretation); abaixo, falam mal; acima, falam bem",
     "travel": "feito notável → rumor local em DIAS, regional em MESES, sempre distorcido; dentro dos muros de uma cidade grande, em HORAS (SM §24-A)",
-    "racial": "raças temidas carregam fama negativa DE NASCENÇA que feito nenhum apaga rápido"
+    "racial": "raças temidas carregam fama negativa DE NASCENÇA que feito nenhum apaga rápido",
+    "sourcing": "renome que sobe ou reputação que muda numa região exige, no mesmo turno, evento ali (o local do evento está na cadeia da região ou ela na dele) ou rumor nascido ou entregue na cadeia da região (FAME_UNSOURCED); exceção global: reason 'sete_potencias:<assento>' (monumentos)",
+    "anomaly_reaction": {"source": "L-ORG §3, §6; canon org_igreja_milis#reaction_to_anomaly", "renome_threshold": 60, "threshold_source": "rpg_adaptation",
+      "reactors": ["org_igreja_milis"],
+      "rule": "culto a pessoa viva (facção com 'venerates') ou renome ≥ limiar numa região: o tick lembra a reação da Igreja (Aceitação corteja e canoniza informalmente; Expulsão investiga e isola — ao mesmo tempo) até existir um fio ativo com o reator em 'related'"}
   },
   "rumor_propagation": {
     "source": "SM §28, §24-A (palavras); dias = rpg_interpretation",
@@ -74,7 +78,8 @@
       "conquista/fundação na periferia"
     ],
     "new_house_rule": "Toda casa/facção criada nasce com soberania respondida: vassala (de quem?), mercante sem título, ou soberana (por que ninguém anexou?)",
-    "rule_scope": "toda regra de mesa carrega escopo: mundo, reino ou domínio do PC"
+    "rule_scope": "toda regra de mesa carrega escopo: mundo, reino ou domínio do PC",
+    "grant": "título é concedido, nunca autoproclamado: título novo na ficha exige reason 'concedido:<quem concede>' (personagem, facção, domínio ou organização do cânone) ou 'conquista:<domínio ou local>' (TITLE_UNGRANTED; SM §29 ways_up)"
   },
   "seven_powers": {
     "source": "SM §4",

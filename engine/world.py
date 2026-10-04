@@ -40,6 +40,21 @@ def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
     return reach
 
 
+def anomaly_reaction_due(c: Campaign) -> list[str]:
+    """Culto a pessoa viva ou renome alto: os reatores da anomalia agem até existir fio ativo com eles (L-ORG §3, §6)."""
+    rule = c.universe.rules("social").get("fame", {}).get("anomaly_reaction") or {}
+    cults = sorted(fid for fid, f in c.factions().items() if f.get("venerates"))
+    hot = sorted(r for r, rec in (c.load("world/fame.json", {"regions": {}}).get("regions") or {}).items()
+                 if int(rec.get("renome", 0) or 0) >= int(rule.get("renome_threshold", 101)))
+    if not rule or not (cults or hot):
+        return []
+    threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
+    why = "; ".join(x for x in (f"culto: {', '.join(cults)}" if cults else "", f"renome alto: {', '.join(hot)}" if hot else "") if x)
+    return [f"Reação à anomalia: {org} sem fio ativo ({why}) — Aceitação corteja e canoniza informalmente, Expulsão investiga "
+            f"e isola, ao mesmo tempo (L-ORG §3, §6; registre o fio com '{org}' em related)"
+            for org in rule.get("reactors", []) if not any(org in (t.get("related") or []) for t in threads)]
+
+
 def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
     """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age."""
     present = set(c.load("scene.json", {}).get("present", []))
@@ -172,6 +187,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, bef
     for npc, in_scene in initiative_due(c, end_abs):
         where = "age em cena (está presente)" if in_scene else "age fora de cena"
         pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")
+    pending += anomaly_reaction_due(c)
     for qid, q in c.quests().items():
         if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
             pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")

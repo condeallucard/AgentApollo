@@ -230,10 +230,12 @@ class WorldStructuresTest(SandboxCase):
                                     [{"id": "TR1", "text": "sem escravidão", "scope": "reino:loc_asura"}])])
 
     def test_fame_is_regional_and_bounded(self):
-        self.assert_refused("FAME_RANGE", state_changes=[op("world", "set", "world/fame.json", "regions",
-                                                            {"loc_roa": {"renome": 120, "reputacao": 50}})])
-        self.play(state_changes=[op("world", "set", "world/fame.json", "regions",
-                                    {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["a das águas"]}})])
+        feat = {"type": "world", "summary": "Ana seca o poço envenenado", "actors": [PC], "location": "loc_vila",
+                "witnesses": ["npc_bruno"], "importance": 4}  # fama viaja por boca: nasce de um feito ali (SM §28)
+        self.assert_refused("FAME_RANGE", events=[feat], state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                                           {"loc_roa": {"renome": 120, "reputacao": 50}})])
+        self.play(events=[feat], state_changes=[op("world", "set", "world/fame.json", "regions",
+                                                   {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["a das águas"]}})])
 
     def test_population_floor(self):
         loc = {"id": "loc_burgo", "name": "Burgo", "kind": "vila", "parent": "loc_fittoa", "size": "vila_grande", "population": 80}

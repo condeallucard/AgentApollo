@@ -96,7 +96,7 @@ class AtomicityTest(SandboxCase):
 
     def test_post_state_invariant_rolls_back_everything(self):
         codes = self.assert_refused("POST_STATE_INVALID", state_changes=[
-            op("rules", "append", PCF, "titles", "Herói"),
+            op("rules", "append", PCF, "titles", "Herói", reason="concedido:npc_bruno"),
             op("rules", "inc", PCF, "money.copper", -5000)])
         self.assertIn("MONEY_NEGATIVE", codes)
         self.assertEqual(self.char()["titles"], [])
