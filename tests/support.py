@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
 import os
 import shutil
 import sys
@@ -43,6 +44,19 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
               physically_adult: bool | None = None) -> dict:
     base = {"FOR": 10, "AGI": 10, "VIT": 10, "INT": 10, "CON": 10, "CAR": 10}
     base.update(attrs or {})
+    # PV máximo = 10 + 2×mod(VIT) + 2×marcos físicos (SM §6): o PV pedido vira marcos registrados
+    milestones = max(0, (hp - (10 + 2 * ((base["VIT"] - 10) // 2))) // 2)
+    sheet = _character(cid, kind, name, race, birth, base, hp, mana, location, disciplines, sword_rank, guild_rank, money,
+                       origin, carried, traits, faction_ids, status, canon_ref, physically_adult)
+    sheet["stats"]["physical_milestones"] = milestones
+    cats = json.loads((REPO / "universes/mushoku_tensei/rules/magic.json").read_text(encoding="utf-8"))["mana_categories"]
+    fit = [k for k, v in cats.items() if isinstance(v, int) and v <= mana[1]] or ["pequena"]
+    sheet["stats"]["mana"]["category"] = max(fit, key=lambda k: cats.get(k, 0))  # coerente com o máximo
+    return sheet
+
+
+def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplines, sword_rank, guild_rank, money,
+               origin, carried, traits, faction_ids, status, canon_ref, physically_adult) -> dict:
     return {
         "id": cid, "kind": kind, "canon_ref": canon_ref, "status": status,
         "profile": {"name": name or cid, "race": race, "sex": "f",

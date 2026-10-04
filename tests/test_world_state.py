@@ -142,6 +142,42 @@ class PoliticsAndFaunaTest(SandboxCase):
         self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
 
 
+class DerivedSheetTest(SandboxCase):
+    """SM §6 (rules/attributes.json#derived): PV e CA saem da ficha; disciplinas, Touki e traços existem nas tabelas.
+    Personagem overpower é overpower pela ficha (atributos, marcos, bênçãos), nunca por número solto."""
+
+    def test_hp_follows_the_formula(self):
+        self.assert_refused("HP_DERIVED", state_changes=[op("rules", "set", PCF, "stats.hp.max", 500)])
+        # +1 marco físico registrado → 10 + 0 + 2×2 = 14
+        self.play(state_changes=[op("rules", "set", PCF, "stats.physical_milestones", 2), op("rules", "set", PCF, "stats.hp.max", 14)])
+
+    def test_blessing_raises_effective_vit_and_hp(self):
+        """origins.json#corpo_abencoado: VIT efetiva +4 entra na fórmula do PV."""
+        self.assert_refused("HP_DERIVED", state_changes=[
+            op("rules", "append", PCF, "abilities.traits", {"id": "corpo_abencoado", "name": "Corpo Abençoado", "last_relevant_turn": None})])
+        self.play(state_changes=[
+            op("rules", "append", PCF, "abilities.traits", {"id": "corpo_abencoado", "name": "Corpo Abençoado", "last_relevant_turn": None}),
+            op("rules", "set", PCF, "stats.hp.max", 16)])  # VIT 14 efetiva → mod 2 → 10 + 4 + 2 (1 marco)
+
+    def test_ac_needs_a_source(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.ac", 40)])
+        self.assertIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
+        armor = {"id": "item_cota", "name": "Cota de malha", "qty": 1, "weight_kg": 10, "value_copper": 900, "ac_bonus": 3, "tags": ["armadura"]}
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.ac", 13), op("rules", "append", PCF, "inventory.carried", armor),
+                                       op("rules", "set", PCF, "inventory.equipped.body", "item_cota")])
+        self.assertNotIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
+
+    def test_disciplines_touki_and_traits_must_exist(self):
+        self.assert_refused("BAD_DISCIPLINE", state_changes=[op("rules", "set", PCF, "abilities.disciplines.gravidade", "iniciante")])
+        self.assert_refused("BAD_TOUKI", state_changes=[op("rules", "set", PCF, "abilities.touki", "absoluto")])
+        self.assert_refused("TOUKI_RANK", state_changes=[op("rules", "set", PCF, "abilities.touki", "desperto")])  # Ana não tem espada
+        self.assert_refused("SCHEMA", state_changes=[op("rules", "append", PCF, "abilities.traits", {"name": "sem id"})])
+
+    def test_mana_category_matches_the_pool(self):
+        res = self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "calamidade")])
+        self.assertIn("MANA_CATEGORY", [w["code"] for w in res["warnings"]])
+
+
 class MonsterTest(SandboxCase):
     """SM §35 (Justiça Absoluta) e §45: monstro tem espécie, não raça; PV, CA, ataque e dano saem do rank de guilda."""
 

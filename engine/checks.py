@@ -101,11 +101,8 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
         raise EngineError("REF", f"ator inexistente: {actor}")
     attr = u.attribute(attr)
     base_value = int(ch["stats"]["attributes"][attr])
-    touki_bonus = 0
-    touki = (ch.get("abilities") or {}).get("touki")
-    if touki and attr in ("FOR", "AGI", "VIT"):
-        touki_bonus = int(u.rules("swordsmanship")["touki"]["levels"][touki]["effective_bonus"].get(attr, 0))
-    value = base_value + touki_bonus
+    value, notes = R.effective_attribute(u, ch, attr)
+    touki_bonus = value - base_value
     mod = R.modifier(u, value)
     rank = actor_rank(ch, rank_of)
     rank_bonus = R.attack_bonus(u, rank) if rank else 0
@@ -113,7 +110,7 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
         rank_bonus = 0
     dc, dc_note, manual_dc = resolve_dc(c, dc_spec)
 
-    prov = [f"{attr} {base_value}{f' +{touki_bonus} Touki {touki}' if touki_bonus else ''} → mod {mod:+d} (ficha {actor})"]
+    prov = [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if rank:
         prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
     if bonus:
@@ -171,11 +168,10 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
 
 
 def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
-    """(valor da ficha, bônus de Touki) — Touki soma em FOR/AGI/VIT (rules/swordsmanship.json#touki)."""
+    """(valor da ficha, bônus efetivo) — Touki em FOR/AGI/VIT e traços com mecânica (rules.effective_attribute)."""
     base = int(ch["stats"]["attributes"][attr])
-    touki = (ch.get("abilities") or {}).get("touki")
-    bonus = int(u.rules("swordsmanship")["touki"]["levels"][touki]["effective_bonus"].get(attr, 0)) if touki and attr in ("FOR", "AGI", "VIT") else 0
-    return base, bonus
+    value, _ = R.effective_attribute(u, ch, attr)
+    return base, value - base
 
 
 def _school(u, ch: dict) -> tuple[str | None, dict]:
@@ -206,7 +202,7 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         mod = R.modifier(u, base + touki)
         school, mech = _school(u, ch)
         sbonus = int(mech.get("initiative", 0))
-        prov = [f"AGI {base}{f' +{touki} Touki' if touki else ''} → mod {mod:+d} (ficha {actor})"]
+        prov = [f"AGI {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
         if sbonus:
             prov.append(f"escola {school} {sbonus:+d} (rules/swordsmanship.json#schools)")
         rec = _engine_roll(c, f"1d20{mod + sbonus:+d}", "iniciativa", turn, actor, rng)
@@ -256,7 +252,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         school, mech = _school(u, att)
         sdmg = int(mech.get("damage", 0))
         hit_mod = mod + rbonus
-        prov.append(f"{attr} {base}{f' +{touki} Touki' if touki else ''} → mod {mod:+d} (ficha {attacker})")
+        prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
         if rank:
             prov.append(f"espada={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
         die = combat["weapon_damage"][weapon]

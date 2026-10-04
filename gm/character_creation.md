@@ -37,7 +37,11 @@ sempre em profundidade total. Só o **personagem** tem diais.
    - raça e região (idiomas, cultura, como o mundo o trata) e contexto
      social (família, classe, ofício dos pais — berço importa, SM §8);
    - atributos (point buy 27 ou array 15/14/13/12/10/8 + bônus racial) —
-     ou o patamar que o dial de poder pede (até "já overpower");
+     ou o patamar que o dial de poder pede (até "já overpower"); PV e CA
+     **saem** deles (PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; CA =
+     10 + mod(AGI efetiva) + escola + armadura) — overpower se escreve com
+     atributos, marcos, Touki e bênçãos com `mechanics`, nunca com número
+     solto (o engine confere: `HP_DERIVED`, `AC_UNSOURCED`);
    - caminho (mago · espadachim com escola · híbrido · não-combatente) e
      ranks iniciais; capacidade de mana (Fator Laplace do Reencarnado:
      mínimo Enorme 500 ao chegar à vida adulta);

@@ -198,6 +198,19 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 ```
 
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
+- **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
+  engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`
+  (`HP_DERIVED`); `stats.ac` ≤ 10 + mod(AGI efetiva) + escola + `ac_bonus`
+  dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso);
+  `stats.mana.category` = maior categoria de `magic.json#mana_categories`
+  que cabe no máximo (`MANA_CATEGORY`, aviso). **Atributo efetivo** = ficha
+  + Touki (FOR/AGI/VIT) + `mechanics` do traço (do catálogo
+  `origins.json#traits`, sobrescrito pela ficha) — o mesmo valor que
+  `check`/`attack` usam. Disciplinas (inclusive as da Herança) existem em
+  `magic.json#disciplines` (`BAD_DISCIPLINE`); Touki ∈ níveis de
+  `swordsmanship.json#touki` e exige espada Avançado+ ou traço
+  `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
+  e `name`. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
 - `stats.mana.max` só sobe com idade abaixo da maturação
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).

@@ -59,6 +59,18 @@ class SaveLoadTest(SandboxCase):
         self.assertIn("aparência de pc_ana", c.path(PCF).read_text(encoding="utf-8"))
 
 
+class SceneRecentTest(SandboxCase):
+    """scene.json é a memória imediata da cena: turno de mesa (relevant: false) não entra em 'recent' nem apaga o menu."""
+
+    def test_table_turn_does_not_leak_into_the_scene(self):
+        self.play(intent={"summary": "Ana olha o poço"}, memory={"episodic": "Ana olha o poço", "persistent": [], "resolve_persistent": [], "chronicle": None},
+                  menu={"options": ["a", "b", "c", "d", "e"], "free": "6. Outra ação (descreva)"})
+        self.play(relevant=False, player_input="", intent={"type": "meta.retcon", "summary": "correção de ficha"}, menu=None)
+        scene = self.load("scene.json")
+        self.assertEqual(scene["recent"][-1], "Ana olha o poço")
+        self.assertIsNotNone(scene["pending_menu"])
+
+
 class AtomicityTest(SandboxCase):
     def test_refused_turn_writes_nothing(self):
         # primeira operação válida, segunda inválida: nenhuma das duas pode chegar ao disco

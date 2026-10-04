@@ -108,6 +108,49 @@ def can_accept_quest(u: Universe, adventurer_rank: str | None, quest_rank: str) 
     return guild_rank_index(u, quest_rank) <= guild_rank_index(u, adventurer_rank or u.guild_ranks[0]) + above
 
 
+def trait_catalog(u: Universe) -> dict[str, dict]:
+    """Traços do universo por id (rules/origins.json#traits, qualquer grupo/tier)."""
+    out: dict[str, dict] = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("id") and node.get("name"):
+                out[node["id"]] = node
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(u.rules("origins").get("traits", {}))
+    return out
+
+
+def trait_mechanics(u: Universe, trait: dict) -> dict:
+    """Mecânica do traço: a do catálogo, sobrescrita pela registrada na ficha."""
+    base = (trait_catalog(u).get(trait.get("id")) or {}).get("mechanics") or {}
+    return {**base, **(trait.get("mechanics") or {})}
+
+
+def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str]]:
+    """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência."""
+    value = int(ch["stats"]["attributes"][attr])
+    notes = []
+    touki = (ch.get("abilities") or {}).get("touki")
+    if touki and attr in ("FOR", "AGI", "VIT"):
+        bonus = int(((u.rules("swordsmanship")["touki"]["levels"].get(touki) or {}).get("effective_bonus") or {}).get(attr, 0))
+        if bonus:
+            value += bonus
+            notes.append(f"+{bonus} Touki {touki}")
+    for t in (ch.get("abilities") or {}).get("traits", []) or []:
+        if isinstance(t, dict):
+            bonus = int(trait_mechanics(u, t).get(attr, 0) or 0)
+            if bonus:
+                value += bonus
+                notes.append(f"{bonus:+d} {t.get('id')}")
+    return value, notes
+
+
 def carry_capacity_kg(u: Universe, strength: int) -> float:
     rule = u.rules("attributes")["derived"]["carry_capacity_kg"]
     return float(strength) * float(rule["kg_per_point"])

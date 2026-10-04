@@ -29,7 +29,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `magic.py` | `cast`: custo de mana × sobrecarga, Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); o apply confere (`CAST_MISMATCH`) |
 | `sm_rules.py` | estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (saldo da estação, PIB, sentimento, alertas — SM §30) e `fame` (SM §28) |
-| `validate.py` | validação da campanha inteira (invariantes do mundo; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
+| `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
 | `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, opera o PV no turno), `roll`, `oracle` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |

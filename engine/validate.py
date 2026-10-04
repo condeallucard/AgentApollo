@@ -172,12 +172,62 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if weight > cap:
                 rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)
         for trait in ab.get("traits", []) or []:
-            if isinstance(trait, dict) and trait.get("last_relevant_turn") is None and ch.get("kind") == "pc":
+            if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
+                rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
+                continue
+            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc":
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
+        if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(a), int) for a in ("VIT", "AGI")):
+            _validate_derived(c, ch, rep, where)
     limit = int(u.manifest.get("max_reincarnated_per_campaign", 1))
     if len(reincarnated) > limit:
         rep.error("TOO_MANY_REINCARNATED", f"{len(reincarnated)} reencarnados (máx. {limit}, SM §5): {reincarnated}", "entities/characters")
     return chars
+
+
+def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
+    """Números derivados da ficha (SM §6, rules/attributes.json#derived): PV pela fórmula, CA com fonte, disciplinas,
+    Touki e categoria de mana coerentes. Personagem forte é forte pela ficha, não por número solto."""
+    u = c.universe
+    stats, ab = ch["stats"], ch.get("abilities") or {}
+    known = {d for group in u.rules("magic")["disciplines"].values() if isinstance(group, list) for d in group}
+    for disc in list((ab.get("disciplines") or {})) + [p.get("discipline") for p in ab.get("heritage") or [] if isinstance(p, dict)]:
+        if disc and disc not in known:
+            rep.error("BAD_DISCIPLINE", f"disciplina fora de rules/magic.json#disciplines: {disc} (Herança mapeia por EFEITO numa delas, SM XI-5)", where)
+    touki = ab.get("touki")
+    levels = u.rules("swordsmanship")["touki"]["levels"]
+    if touki is not None and touki not in levels:
+        rep.error("BAD_TOUKI", f"Touki '{touki}' fora de {list(levels)} (rules/swordsmanship.json#touki)", where)
+    sword = (ab.get("sword") or {}).get("rank")
+    natural = any(R.trait_mechanics(u, t).get("touki_nato") for t in ab.get("traits", []) or [] if isinstance(t, dict))
+    if touki in levels and not natural and (sword is None or (_rank_ok(c, sword) and u.rank_index(sword) < u.rank_index("avancado"))):
+        rep.error("TOUKI_RANK", "Touki desperta com espada Avançado+ e combate real (SM §20); traço de Touki nato declara mechanics.touki_nato", where)
+    vit, _ = R.effective_attribute(u, ch, "VIT")
+    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
+    if stats["hp"].get("max") != expected:
+        rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = 10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos "
+                                f"({stats.get('physical_milestones', 0)}) (SM §6; rules/attributes.json#derived.hp_max)", where)
+    agi, _ = R.effective_attribute(u, ch, "AGI")
+    school = (ab.get("sword") or {}).get("school")
+    school_ac = int(((u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics") or {}).get("ac", 0)) if school else 0
+    equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
+    armor = sum(int(i.get("ac_bonus", 0) or 0) for i in (ch.get("inventory") or {}).get("carried", []) if i.get("id") in equipped)
+    traits_ac = 0
+    for t in ab.get("traits", []) or []:
+        if isinstance(t, dict):
+            m = R.trait_mechanics(u, t)
+            traits_ac += int(m.get("ac", m.get("ac_max", 0)) or 0)
+    ceiling = 10 + R.modifier(u, agi) + school_ac + armor + traits_ac
+    if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
+        rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi}) + escola {school_ac:+d} + armadura equipada "
+                                 f"(ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)", where)
+    cats = u.rules("magic")["mana_categories"]
+    mana = stats.get("mana") or {}
+    if isinstance(mana.get("max"), (int, float)) and mana.get("category"):
+        fit = [k for k, v in cats.items() if isinstance(v, (int, float)) and v <= mana["max"]]
+        best = max(fit, key=lambda k: cats[k]) if fit else min((k for k, v in cats.items() if isinstance(v, (int, float))), key=lambda k: cats[k])
+        if mana["category"] != best:
+            rep.warn("MANA_CATEGORY", f"mana {mana['max']} é categoria '{best}', não '{mana['category']}' (rules/magic.json#mana_categories)", where)
 
 
 def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:

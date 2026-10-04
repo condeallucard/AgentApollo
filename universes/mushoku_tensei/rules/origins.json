@@ -205,7 +205,9 @@
         {
           "id": "olho_previsao",
           "name": "Olho da Previsão",
-          "effect": "+2 a +5 em CA e reações conforme domínio"
+          "effect": "+2 a +5 em CA e reações conforme domínio",
+          "mechanics": {"ac_max": 5},
+          "mechanics_note": "teto do bônus de CA aceito pelo engine; o valor atual vai em abilities.traits[].mechanics.ac"
         },
         {
           "id": "olho_identificacao",
@@ -278,12 +280,14 @@
         {
           "id": "corpo_abencoado",
           "name": "Corpo Abençoado",
-          "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento"
+          "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento",
+          "mechanics": {"VIT": 4}
         },
         {
           "id": "corpo_de_lenda",
           "name": "Corpo de Lenda",
-          "effect": "FOR/AGI/VIT 20 de nascença + Touki Refinado nato"
+          "effect": "FOR/AGI/VIT 20 de nascença + Touki Refinado nato",
+          "mechanics": {"touki_nato": true}
         },
         {
           "id": "grimorio_da_alma",

@@ -217,9 +217,14 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
     """
     totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
     itype = (turn.get("intent") or {}).get("type") or ""
+    pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
     for i, op in enumerate(turn.get("state_changes", []) or []):
         where = f"state_changes[{i}]"
         reason = str(op.get("reason") or "")
+        if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") == "inc"
+                and isinstance(op.get("value"), (int, float)) and op["value"] > 0 and not reason):
+            rep.warn("MONEY_UNSOURCED", f"{where}: PC ganha {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
+                                        f"negocio:<id>, roll:<id>…) — anti-inflação e anti-miséria pedem a conta (SM §24)")
         if not reason.startswith("roll:"):
             if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")
                     and isinstance(op.get("value"), (int, float)) and op["value"] < 0 and not reason):
@@ -658,7 +663,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     for key in ("location", "time_label", "present", "situation", "recent", "last_image", "pending_question"):
         if key in upd:
             scene[key] = upd[key]
-    if "recent" not in upd:
+    if "recent" not in upd and relevant:  # turno de mesa (retcon, config) não vira lembrança de cena
         line = (turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
         if line:
             scene["recent"] = (scene.get("recent") or [])[-4:] + [line]

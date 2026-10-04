@@ -12,6 +12,23 @@
 
 ## Resolvidos
 
+- 2026-10-04 · estresse com personagem overpower (Reencarnado + patrono,
+  Dádiva, Herança, água Rei, Touki, 200 Ouros) · Aceitos sem erro: PV máximo
+  500 e CA 40 sem fonte, disciplina inventada ("gravidade"), Touki inválido,
+  traço sem id; um milhão de cobres sem causa passava calado. Ao corrigir,
+  a demo revelou o Corvo com PV 14 sem marco e CAs de armadura sem
+  `ac_bonus` (corrigidos por turno `meta.retcon` auditado), e o próprio
+  retcon vazou para `scene.recent`. Corrigido: ficha derivada
+  (`HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`,
+  `TOUKI_RANK`, `MANA_CATEGORY`), `mechanics` estruturada nos traços
+  (Corpo Abençoado VIT +4, Olho da Previsão CA ≤ 5, Corpo de Lenda Touki
+  nato) e `R.effective_attribute` usado por validador, `check` e `attack`;
+  `MONEY_UNSOURCED`; turno não relevante fica fora da cena
+  (`test_world_state.py`, `test_inventory.py`, `test_persistence.py`).
+  Travas que já funcionavam sob estresse: reencarnado único, fama 0–100,
+  romance com corpo infantil ou menor de idade, soberania, mapa político,
+  conhecimento da Terra, tutor para Santo+, mana travada no adulto.
+
 - 2026-10-04 · playtest (pós-combate e skip de 11 dias) · Estabilizar no
   mesmo turno do teste de morte era recusado (`DEATH_SAVE`); primeiros
   socorros não tinham CD numérica de tabela (saía "À MÃO"); `HP_ZERO`

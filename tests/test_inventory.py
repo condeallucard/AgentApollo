@@ -63,6 +63,13 @@ class InventoryTest(SandboxCase):
         self.assertNotIn("item_corda", self.carried())
         self.assertIn("item_corda", {i["id"] for i in self.char("npc_bruno")["inventory"]["carried"]})
 
+    def test_money_from_nowhere_warns(self):
+        """SM §24: ganho do PC tem conta (quest, venda, negócio); sem 'reason' o engine avisa."""
+        res = self.play(state_changes=[op("rules", "inc", PCF, "money.copper", 1000000)])
+        self.assertIn("MONEY_UNSOURCED", [w["code"] for w in res["warnings"]])
+        res = self.play(state_changes=[op("rules", "inc", PCF, "money.copper", 40, reason="quest:quest_ratos")])
+        self.assertNotIn("MONEY_UNSOURCED", [w["code"] for w in res["warnings"]])
+
     def test_inc_requires_number(self):
         self.assert_refused("BAD_OP", state_changes=[op("rules", "inc", PCF, "money.copper", "cem")])
         self.assert_refused("BAD_OP", state_changes=[op("rules", "append", PCF, "money.copper", 1)])
