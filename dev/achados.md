@@ -12,6 +12,17 @@
 
 ## Resolvidos
 
+- 2026-10-04 · teste de vilão high-end (Viktor Ashwolf, Reencarnado,
+  mercador da Casa Ashwolf de Basherant): compra legal de escravos no
+  Norte, suborno, crime fora de cena, venda no mercado escondido de
+  Millishion, assassinato de testemunha com fogo silencioso, recompensa da
+  Ordem do Templo, bordel legal (Lanterna Rubra) com cortesã adulta que
+  decide e escravizado posto a trabalhar · 20/20 travas certas; um furo:
+  levar alguém sob selo para dentro de Milis não contava como ato.
+  Corrigido: mudança de local para onde o tema é crime também exige o
+  evento (`test_laws.py`). Observação aberta para depois: a venda não
+  transfere o `owner` do selo — o GM faz à mão.
+
 - 2026-10-04 · preparação do teste de vilão · O lore diz onde a escravidão
   é legal e onde é crime, mas o engine não sabia: escravizar alguém em
   Millishion não deixava rastro de crime, e um governante que abolisse a

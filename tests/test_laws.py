@@ -37,6 +37,13 @@ class LawsTest(SandboxCase):
         self.assert_refused("CRIME_UNRECORDED", state_changes=[op("rules", "append", milis, "conditions", SEAL)])
         self.play(state_changes=[op("rules", "append", milis, "conditions", SEAL)], events=[crime("loc_millishion")])
 
+    def test_bringing_an_enslaved_person_into_milis(self):
+        """Manter alguém sob selo onde é crime também é ato: o fato precisa existir, mesmo sem testemunha."""
+        north = self.person("npc_brann", "loc_basherant")
+        self.play(state_changes=[op("rules", "append", north, "conditions", SEAL)])
+        self.assert_refused("CRIME_UNRECORDED", state_changes=[op("rules", "set", north, "location", "loc_millishion")])
+        self.play(state_changes=[op("rules", "set", north, "location", "loc_millishion")], events=[crime("loc_millishion")])
+
     def test_selling_a_slave_where_it_is_crime(self):
         sale = {"item": "escravo_adulto", "region": "loc_millishion", "price_copper": 6000, "turn": "T000002",
                 "basis": "mercado escondido", "tags": ["escravo"]}

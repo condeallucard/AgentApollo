@@ -267,6 +267,9 @@ def _check_laws(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
                 new = {x.get("id") for x in after.get("conditions", []) or [] if isinstance(x, dict)}
                 if (new - old) & conds:
                     acts.append((after.get("location"), f"{after.get('id')} sob {', '.join(sorted((new - old) & conds))}"))
+                elif new & conds and before and before.get("location") != after.get("location") \
+                        and law_status(c, theme, before.get("location"))[0] != "crime":
+                    acts.append((after.get("location"), f"{after.get('id')} levado sob {', '.join(sorted(new & conds))} para onde é crime"))
             if rel == "world/prices.json" and isinstance(after, dict):
                 n = len((before or {}).get("practiced", []) or [])
                 for p in (after.get("practiced") or [])[n:]:
