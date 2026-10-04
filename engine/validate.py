@@ -139,6 +139,15 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("POOL_NEGATIVE", "mana negativa", where)
             if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and "morrendo" not in [x.get("id") for x in ch.get("conditions", []) if isinstance(x, dict)]:
                 rep.warn("HP_ZERO", "PV ≤ 0 sem condição 'morrendo' (SM §34)", where)
+        ds = u.rules("checks").get("death_saves", {})
+        for cond in ch.get("conditions", []) or []:
+            saves = cond.get("saves") if isinstance(cond, dict) and cond.get("id") == "morrendo" else None
+            if not isinstance(saves, dict) or ch.get("status") != "alive":
+                continue
+            if int(saves.get("failures", 0)) >= int(ds.get("failures_to_die", 3)):
+                rep.error("DEATH_SAVES", f"{saves['failures']} falhas no teste de morte: status 'dead' e evento death (checks.json#death_saves)", where)
+            elif int(saves.get("successes", 0)) >= int(ds.get("successes_to_stabilize", 3)):
+                rep.warn("STABILIZED", "3 sucessos no teste de morte: troque 'morrendo' por 'estabilizado' (checks.json#death_saves)", where)
         money = ch.get("money", {}).get("copper")
         if not isinstance(money, int):
             rep.error("SCHEMA", "money.copper deve ser inteiro (cobres)", where)

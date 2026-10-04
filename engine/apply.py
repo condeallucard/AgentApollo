@@ -83,10 +83,11 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         rep.error("REF", f"ator inexistente: {intent['actor']}")
 
     _check_rolls(c, turn, rep)
-    _check_roll_refs(turn, rep)
     check_casts(c, turn, rep)
     _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
+    _check_roll_refs(c, turn, rep)
+    _check_death_saves(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -209,8 +210,11 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
 
 
-def _check_roll_refs(turn: dict, rep: Report) -> None:
-    """Operação que cita rolagem (reason 'roll:r2', 'roll:r2+r3', 'roll:r2/2') grava exatamente o valor rolado (AGENTS §8)."""
+def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
+    """Operação que cita rolagem (reason 'roll:r2', 'roll:r2+r3', 'roll:r2/2') grava exatamente o valor rolado (AGENTS §8).
+
+    Exceção: o recurso para em 0 ("PV 0 = caído", checks.json#death_saves) — o excesso do dano se perde.
+    """
     totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
     itype = (turn.get("intent") or {}).get("type") or ""
     for i, op in enumerate(turn.get("state_changes", []) or []):
@@ -229,10 +233,59 @@ def _check_roll_refs(turn: dict, rep: Report) -> None:
             rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
                                   f"use roll:<id>[+<id>][/N])")
             continue
-        expected = sum(int(totals[x]) for x in ids) // (int(div) if div else 1)
+        expected = max(0, sum(int(totals[x]) for x in ids)) // (int(div) if div else 1)
         value = op.get("value")
+        if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \
+                and _staged_value(c, op) == 0:
+            continue  # parou em 0: o excesso se perde
         if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
-            rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação)")
+            rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação; "
+                                  f"só um recurso que para em 0 grava menos)")
+
+
+def _dying_saves(doc: dict | None) -> dict | None:
+    for cond in (doc or {}).get("conditions", []) or []:
+        if isinstance(cond, dict) and cond.get("id") == "morrendo":
+            return {"successes": 0, "failures": 0, **(cond.get("saves") or {})}
+    return None
+
+
+def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Teste de morte rolado entra na ficha: +1 sucesso ou +1 falha em conditions[morrendo].saves (checks.json#death_saves)."""
+    want: dict[str, dict] = {}
+    for roll in turn.get("rolls", []) or []:
+        if roll.get("death_save"):
+            w = want.setdefault(roll.get("actor"), {"successes": 0, "failures": 0, "nat20": False})
+            if roll.get("degree") in ("success", "critical_success"):
+                w["successes"] += 1
+            else:
+                w["failures"] += 1
+            w["nat20"] = w["nat20"] or roll.get("kept") == 20
+    for actor, w in want.items():
+        rel = f"entities/characters/{actor}.json"
+        before = _dying_saves(originals.get(rel) if rel in originals else c.load(rel, {}))
+        if before is None:
+            rep.error("DEATH_SAVE", f"teste de morte de {actor}, que não está 'morrendo' (gm/combat.md §3)")
+            continue
+        after_doc = c.load(rel, {})
+        after = _dying_saves(after_doc)
+        if w["nat20"] and int(((after_doc.get("stats") or {}).get("hp") or {}).get("current", 0)) >= 1:
+            continue  # 20 natural: recupera 1 PV (checks.json#death_saves)
+        expected = {k: before[k] + w[k] for k in ("successes", "failures")}
+        got = {k: (after or {}).get(k) for k in ("successes", "failures")}
+        if got != expected:
+            rep.error("DEATH_SAVE", f"{actor}: teste de morte rolado não registrado — conditions[id=morrendo].saves deveria ser "
+                                    f"{expected}, está {got} (checks.json#death_saves)")
+
+
+def _staged_value(c: Campaign, op: dict):
+    try:
+        doc = c.load(safe_rel(op.get("file", "")))
+        for key in str(op.get("path", "")).split("."):
+            doc = doc[key]
+        return doc
+    except (EngineError, KeyError, TypeError):
+        return None
 
 
 # ---------------------------------------------------------------- diais

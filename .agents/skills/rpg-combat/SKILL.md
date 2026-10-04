@@ -13,14 +13,16 @@ Protocolo completo: `gm/combat.md`.
    (`by: world`), inimigos em `entities/characters/` (monstros com
    `monster.{guild_rank, species}` e números da tabela do rank), evento `encounter` com `creature_rank` e
    `location` (faixa de fauna conferida pelo engine).
-3. **Iniciativa**: `check --attr AGI --dc 0 --purpose iniciativa` para cada
-   lado; ordem decrescente em `encounter.json#order`.
+3. **Iniciativa**: `initiative <c> --actors a,b,c --turn T…` (com bônus de
+   escola); a ordem vai para `encounter.json#order`.
 4. **Rodada** (um turno do engine por rodada ou por ação):
-   - ataque: `check --attr FOR|AGI --rank-of espada --dc ac:<alvo> --vs <alvo> --turn T…`
-   - feitiço: `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --turn T…` + `inc stats.mana.current`
-   - dano: `roll <dado> --campaign <c> --turn T…` (tabelas em `rules/ranks.json` e `rules/combat.json`)
-   - `inc stats.hp.current` com `reason: roll:<id>` (valor exato do dado), condições, log no encontro
-5. **Morte/ferimento**: PV 0 → `morrendo` e testes de morte (VIT CD 10);
+   - ataque físico ou de monstro: `attack <c> --attacker <id> --target <id> [--weapon espada] --turn T…`
+     (acerto + dano das tabelas; o `inc stats.hp.current` com `reason: roll:<ids>` já entra no turno)
+   - feitiço: `cast … --turn T…` + `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --vs <alvo> --turn T…`
+     + `roll <dano do cast> --turn T…` e `inc stats.hp.current` com `reason: roll:<id>`
+   - condições, log no encontro
+5. **Morte/ferimento**: PV 0 → `morrendo`; `check --attr VIT --dc death --turn T…`
+   e `set conditions[id=morrendo].saves` no mesmo turno (3 falhas = morte);
    inimigo derrotado morre salvo escolha do PC; ferimento grave em `injuries`.
 6. **Fechar** (turno `combat.end`): encontro inativo, loot como economia,
    rumor, reações.

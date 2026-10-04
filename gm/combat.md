@@ -29,13 +29,17 @@ Turno `combat.start` com:
 - evento `encounter` com `creature_rank` e `location` (o engine confere a
   **faixa de fauna**; acima dela exige `cause`).
 
-Iniciativa: `python3 -m engine check <c> --actor <id> --attr AGI --dc 0 --purpose iniciativa`
-(use o total; ordem decrescente) — ou `roll 1d20+N` para monstros.
+Iniciativa: `python3 -m engine initiative <c> --actors pc_x,npc_y,npc_lobo_1 --turn T…`
+(d20 + mod AGI com Touki + bônus de escola; devolve a ordem para
+`encounter.json#order`).
 
 ## 2. Cada rodada
 
 Para cada ação:
-1. **Ataque físico:** `check --attr FOR|AGI --rank-of espada --dc ac:<alvo> --vs <alvo>`.
+1. **Ataque físico ou de monstro:** `attack <c> --attacker <id> --target <id> [--weapon espada] --turn T…`
+   rola o acerto (mod + rank, escala por rank) e, se acertar, o dano (arma
+   + mod + escola + extra do rank; monstro pela tabela do rank) e já põe no
+   turno o `inc stats.hp.current` com `reason: roll:<ids>`, parando em 0.
 2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|threat:<rank>`.
    Custo de mana: `ranks.json#mana_cost` × sobrecarga (`inc` em
    `stats.mana.current`, `by: rules`).
@@ -54,8 +58,17 @@ operações) — o que importa é persistir antes de narrar.
 
 ## 3. Morte e ferimento
 
-- PV 0 → condição `morrendo`; testes de morte VIT CD 10, 3 falhas = morte
-  (`checks.json#death_saves`).
+- PV 0 → condição `morrendo`; teste de morte a cada rodada:
+  `check <c> --actor <id> --attr VIT --dc death --turn T…` (CD da tabela).
+  O resultado entra na ficha no mesmo turno:
+  `set conditions[id=morrendo].saves {"successes": n, "failures": n}` — o
+  engine recusa teste rolado e não registrado (`DEATH_SAVE`) e personagem
+  vivo com 3 falhas (`DEATH_SAVES`: `status dead` + evento `death`). 20
+  natural devolve 1 PV; dano enquanto morrendo conta 1 falha; 3 sucessos →
+  `estabilizado` (`checks.json#death_saves`).
+- Recuperação natural de PV (sono, repouso, primeiros socorros):
+  `combat.json#hp_recovery` (adaptação marcada); ferimento grave só fecha com
+  cura do rank da tabela.
 - Inimigo derrotado em combate letal **morre**, salvo escolha do PC
   (`status: dead` + evento `death`).
 - Ferimento grave deixa marca (`injuries`); o que a cura remove depende do

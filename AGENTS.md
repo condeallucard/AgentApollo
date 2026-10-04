@@ -98,6 +98,8 @@ python3 -m engine turn new <c>            # cria turns/T*.json já com id/revis�
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
 python3 -m engine check    <c> --actor <id> --attr CON --rank-of agua --dc threat:C
 python3 -m engine cast     <c> --caster <id> --discipline agua --rank santo [--overcharge 2] [--chant pleno]
+python3 -m engine attack   <c> --attacker <id> --target <id> [--weapon espada] --turn <T>
+python3 -m engine initiative <c> --actors <id>,<id> --turn <T>
 python3 -m engine roll     2d8+3          # dado do sistema
 python3 -m engine oracle   <c> --likelihood provavel --question "…"
 python3 -m engine time advance <c> --days 3   # tick determinístico do mundo

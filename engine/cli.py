@@ -126,6 +126,19 @@ def cmd_cast(args) -> int:
     return _out(args, True, res, f"{res['line']}\n{res['provenance']}", warnings=warns)
 
 
+def cmd_initiative(args) -> int:
+    c = Campaign.open(args.campaign)
+    res = checks.run_initiative(c, [a.strip() for a in args.actors.split(",") if a.strip()], turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_attack(args) -> int:
+    c = Campaign.open(args.campaign)
+    mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    res = checks.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
 def cmd_domain(args) -> int:
     from . import domain
 
@@ -317,6 +330,21 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
+
+    sp = add("initiative", cmd_initiative, "iniciativa: d20 + mod AGI (com Touki) + bônus de escola, ordem decrescente")
+    sp.add_argument("campaign")
+    sp.add_argument("--actors", required=True, help="ids separados por vírgula")
+    sp.add_argument("--turn", help="anexar as rolagens ao turno proposto")
+
+    sp = add("attack", cmd_attack, "ataque físico ou de monstro: acerto vs CA e dano pelas tabelas (opera o PV no turno)")
+    sp.add_argument("campaign")
+    sp.add_argument("--attacker", required=True)
+    sp.add_argument("--target", required=True)
+    sp.add_argument("--weapon", help="chave de rules/combat.json#weapon_damage (monstro usa a tabela do rank)")
+    sp.add_argument("--attr", help="FOR ou AGI (padrão: FOR; AGI em arma leve/à distância)")
+    sp.add_argument("--adv", action="store_true")
+    sp.add_argument("--dis", action="store_true")
+    sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
     sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30)")
     sp.add_argument("campaign")

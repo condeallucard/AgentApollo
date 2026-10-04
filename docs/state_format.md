@@ -202,6 +202,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).
 - `faction_ids` liga o personagem ao conhecimento interno de facções.
+- **Morrendo** (`checks.json#death_saves`): `{"id": "morrendo", "since_turn": "T…", "saves": {"successes": 0, "failures": 0}}`;
+  todo teste de morte rolado (`--dc death`) atualiza `saves` no mesmo turno
+  (`DEATH_SAVE`), e 3 falhas exigem `status: dead` (`DEATH_SAVES`).
 - **Monstro** (SM §35, §45): bloco `monster` no lugar de `profile.race`
   (que pode ser `null`):
   `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`.

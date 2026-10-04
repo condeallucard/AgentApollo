@@ -12,6 +12,18 @@
 
 ## Resolvidos
 
+- 2026-10-04 · playtest (combate do moinho: 2 rank E contra matilha D,
+  Rudi caiu na rodada 1) · O `ROLL_REF` recém-criado recusaria o dano que
+  para em 0 ("PV 0 = caído"); a iniciativa documentada (`check --dc 0`)
+  saía "À MÃO" e sem o bônus de escola; o teste de morte também saía "À MÃO"
+  e não era contado nem conferido (vivo com 3 falhas passaria); o bônus de
+  escola (Deus-Espada +2 de dano) não entrava em lugar nenhum; não havia
+  recuperação natural de PV. Corrigido: excesso de dano se perde só quando o
+  recurso para em 0; `engine initiative` e `engine attack` (acerto e dano
+  pelas tabelas, operação de PV no turno, como o `cast`); `--dc death`,
+  `DEATH_SAVE` e `DEATH_SAVES`; `combat.json#hp_recovery` como
+  `rpg_adaptation` (`test_combat.py`, `test_dice_integrity.py`).
+
 - 2026-10-04 · playtest da demo numa cópia isolada (T3–T8) · Preço
   praticado nunca era conferido (a mesma faca a 20 e depois a 5 cobres; item
   de tabela muito abaixo da faixa). Corrigido: `PRICE_RANGE` e

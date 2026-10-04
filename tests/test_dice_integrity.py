@@ -129,6 +129,15 @@ class RollRefTest(SandboxCase):
         self.hit(tid, -6, "roll:r1+r2/2")
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
+    def test_damage_beyond_zero_is_lost(self):
+        """checks.json#death_saves: PV 0 = caído; o excesso do dano não vira PV negativo."""
+        tid = self.hit(self.damage_turn(8), -14, "roll:r1")  # 2d8 = 16; Bruno tem 14 PV
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char("npc_bruno")["stats"]["hp"]["current"], 0)
+        self.play(state_changes=[{"by": "rules", "op": "set", "file": "entities/characters/npc_bruno.json", "path": "stats.hp.current", "value": 14}])
+        tid = self.hit(self.damage_turn(8), -10, "roll:r1")  # para em 4, não em 0: menos que o dado é invenção
+        self.assertIn("ROLL_REF", self.refused(tid))
+
     def test_citing_a_missing_roll_is_refused(self):
         tid = self.hit(self.damage_turn(3), -6, "roll:r9")
         self.assertIn("ROLL_REF", self.refused(tid))

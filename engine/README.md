@@ -31,7 +31,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `domain.py` | `domain` (saldo da estação, PIB, sentimento, alertas — SM §30) e `fame` (SM §28) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
-| `checks.py` | `check` (números da ficha + CD da tabela + procedência), `roll`, `oracle` |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, opera o PV no turno), `roll`, `oracle` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
 | `memory.py` | recap, sessões, `RETOMAR.md` |
 | `canon.py` | índice e lint do cânone (fonte e confiança obrigatórias) |
