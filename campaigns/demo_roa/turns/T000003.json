@@ -1,0 +1,148 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1095
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [
+      "npc_corvo",
+      "npc_gorm",
+      "npc_lilia"
+    ],
+    "summary": "Correção de desenvolvimento: fichas da demo passam a derivar PV e CA da fonte (SM §6)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon de desenvolvimento: o PV 14 do Corvo vem de 1 marco físico; a CA de Corvo, Gorm e Lilia vem de armadura de couro equipada (ac_bonus 1). Nada muda na ficção: as armaduras já estavam descritas.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_corvo.json",
+      "path": "stats.physical_milestones",
+      "value": 1,
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_corvo.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_gibao_couro",
+        "name": "Gibão de couro batido",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 150,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      },
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_corvo.json",
+      "path": "inventory.equipped.body",
+      "value": "item_gibao_couro",
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_gorm.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_avental_forja",
+        "name": "Avental de couro de forja",
+        "qty": 1,
+        "weight_kg": 4.0,
+        "value_copper": 80,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      },
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gorm.json",
+      "path": "inventory.equipped.body",
+      "value": "item_avental_forja",
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_lilia.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_cota_couro",
+        "name": "Cota de couro gasta",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 150,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      },
+      "reason": "retcon:fichas derivadas (SM §6)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_lilia.json",
+      "path": "inventory.equipped.body",
+      "value": "item_cota_couro",
+      "reason": "retcon:fichas derivadas (SM §6)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1095,
+    "label": "K450 Primavera 1, 18:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-04T00:41:51+00:00"
+}

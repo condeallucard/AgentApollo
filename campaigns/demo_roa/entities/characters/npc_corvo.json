@@ -41,7 +41,7 @@
       "category": "pequena"
     },
     "ac": 13,
-    "physical_milestones": 0
+    "physical_milestones": 1
   },
   "abilities": {
     "disciplines": {},
@@ -59,8 +59,22 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
-    "equipped": {}
+    "carried": [
+      {
+        "id": "item_gibao_couro",
+        "name": "Gibão de couro batido",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 150,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      }
+    ],
+    "equipped": {
+      "body": "item_gibao_couro"
+    }
   },
   "money": {
     "copper": 5000

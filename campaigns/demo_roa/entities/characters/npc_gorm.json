@@ -59,8 +59,22 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
-    "equipped": {}
+    "carried": [
+      {
+        "id": "item_avental_forja",
+        "name": "Avental de couro de forja",
+        "qty": 1,
+        "weight_kg": 4.0,
+        "value_copper": 80,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
+      }
+    ],
+    "equipped": {
+      "body": "item_avental_forja"
+    }
   },
   "money": {
     "copper": 900

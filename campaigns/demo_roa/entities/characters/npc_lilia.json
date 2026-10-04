@@ -69,10 +69,22 @@
         "tags": [
           "arma"
         ]
+      },
+      {
+        "id": "item_cota_couro",
+        "name": "Cota de couro gasta",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 150,
+        "ac_bonus": 1,
+        "tags": [
+          "armadura"
+        ]
       }
     ],
     "equipped": {
-      "main_hand": "item_espada_longa"
+      "main_hand": "item_espada_longa",
+      "body": "item_cota_couro"
     }
   },
   "money": {
