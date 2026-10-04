@@ -246,7 +246,9 @@ class WorldStructuresTest(SandboxCase):
                "ministros": [{"npc": "npc_fantasma", "pasta": "fazenda", "traco": "x", "origem_da_confianca": "y"}],
                "sentimento": {"loc_vila": {"aprovacao": 20, "devocao": 10}}}
         self.assert_refused("MINISTER_REF", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
-        dom["ministros"][0]["npc"] = "npc_carla"
+        dom["ministros"][0]["npc"] = "npc_carla"  # existe, mas nunca esteve em cena (SM §30-A)
+        self.assert_refused("MINISTER_UNINTRODUCED", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        dom["ministros"][0]["npc"] = "npc_bruno"  # testemunhou a chegada de Ana na sessão zero
         self.play(state_changes=[create("world", "world/domains/dom_vale.json", dom)])
         from engine.domain import domain_report
 

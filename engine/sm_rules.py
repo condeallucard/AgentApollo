@@ -88,6 +88,86 @@ def _fame(c: Campaign, rep: Report) -> None:
                 rep.error("FAME_RANGE", f"{loc}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
 
 
+# ---------------------------------------------------------------- governo do domínio (SM §29, §30, §30-A, §30-A-2, §30-B)
+def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict) -> None:
+    rules = c.universe.rules("domain")
+    modes = list(rules.get("delegation", {}).get("modes", {}))
+    pop = int(d.get("populacao", 0) or 0)
+    verbas = 0
+    pastas = [m.get("pasta") for m in d.get("ministros", []) or []]
+    for dup in sorted({p for p in pastas if pastas.count(p) > 1}):
+        rep.error("SCHEMA", f"pasta '{dup}' com mais de um titular: cada pasta é UMA pessoa (SM §30-A)", rel)
+    for m in d.get("ministros", []) or []:
+        if (chars.get(m.get("npc")) or {}).get("kind") == "pc":
+            rep.error("MINISTER_REF", f"o governante não ocupa pasta: ministro é NPC de confiança (SM §30-A): {m.get('npc')}", rel)
+        v = m.get("verba_estacao_copper", 0)
+        if not isinstance(v, int) or v < 0:
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: verba_estacao_copper deve ser inteiro ≥ 0", rel)
+            continue
+        verbas += v
+        mode = m.get("delegacao", "verba")
+        if mode not in modes:
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: delegacao ∈ {modes} (SM §30)", rel)
+        if mode == "circuito_fechado" and not m.get("gatilhos"):
+            rep.error("SCHEMA", f"ministro {m.get('npc')}: circuito fechado exige 'gatilhos' objetivos (SM §30)", rel)
+        if (chars.get(m.get("npc")) or {}).get("status") not in (None, "alive"):
+            rep.error("MINISTER_REF", f"ministro {m.get('npc')} não está vivo e presente: a pasta precisa de novo titular (SM §30-A)", rel)
+    if isinstance(d.get("despesa_estacao"), int) and verbas > d["despesa_estacao"]:
+        rep.error("DOMAIN_BUDGET", f"verbas das pastas somam {verbas} > despesa da estação {d['despesa_estacao']}: a verba aprovada é parte da despesa (SM §30)", rel)
+    tax = d.get("imposto")
+    if tax is not None:
+        lo, hi = rules["gdp"]["tax_share"]
+        if not isinstance(tax, (int, float)) or not 0 <= tax <= 1:
+            rep.error("SCHEMA", "imposto é fração da produção entre 0 e 1 (SM §30-B)", rel)
+        elif not lo <= tax <= hi:
+            rep.warn("TAX_OUT_OF_BAND", f"imposto {tax:.0%} fora de {lo:.0%}–{hi:.0%}: alto = ouro e rancor; baixo = amor e cofre vazio (SM §30) — refletir no sentimento", rel)
+    debt = 0
+    for x in d.get("divida", []) or []:
+        if not x.get("credor") or not isinstance(x.get("principal_copper"), int) or x["principal_copper"] < 0 \
+                or not isinstance(x.get("juros_estacao", 0), (int, float)) or not 0 <= x.get("juros_estacao", 0) <= 1:
+            rep.error("SCHEMA", "dívida exige credor, principal_copper (inteiro ≥ 0) e juros_estacao (0–1) (SM §30-A-2)", rel)
+            continue
+        debt += x["principal_copper"]
+    if isinstance(d.get("tesouro_copper"), (int, float)) and d["tesouro_copper"] < 0 and debt < -d["tesouro_copper"]:
+        rep.error("DEBT_UNREGISTERED", f"tesouro {d['tesouro_copper']} sem dívida registrada que o cubra ({debt}) (SM §30-A-2)", rel)
+    for p in d.get("projetos", []) or []:
+        if not (p.get("nome") or p.get("id")) or not isinstance(p.get("estacoes_restantes", 0), int) or p.get("estacoes_restantes", 0) < 0 \
+                or not isinstance(p.get("custo_estacao_copper", 0), int) or p.get("status", "andamento") not in ("andamento", "concluido", "suspenso"):
+            rep.error("SCHEMA", "projeto exige nome, custo_estacao_copper e estacoes_restantes inteiros ≥ 0, status andamento|concluido|suspenso (SM §30)", rel)
+    mil = d.get("militar")
+    if isinstance(mil, dict) and pop and not mil.get("reason"):
+        prop = rules.get("military_proportionality", {})
+        standing = int(mil.get("guarda", 0) or 0) + int(mil.get("cavaleiros", 0) or 0)
+        if standing > pop * float(prop.get("standing_max_share", 1)):
+            rep.error("MILITARY_PROPORTION", f"tropa permanente {standing} > {prop['standing_max_share']:.0%} de {pop} habitantes: casa pequena não banca exército de reino (SM §30-B)", rel)
+        if int(mil.get("leva", 0) or 0) > pop * float(prop.get("levy_max_share", 1)):
+            rep.error("MILITARY_PROPORTION", f"leva {mil['leva']} > {prop['levy_max_share']:.0%} de {pop} habitantes (SM §30-B)", rel)
+    if d.get("regente"):
+        if (chars.get(d["regente"]) or {}).get("status") != "alive":
+            rep.error("REF", f"regente precisa ser NPC vivo estabelecido: {d['regente']} (SM §30: governar à distância)", rel)
+    if d.get("suserano") and not c.entity_exists(d["suserano"]):
+        rep.error("REF", f"suserano inexistente: {d['suserano']} (SM §29)", rel)
+    if d.get("tributo") is not None:
+        lo, hi = rules.get("vassal_obligations", {}).get("tribute_share", [0, 1])
+        if not isinstance(d["tributo"], (int, float)) or not 0 <= d["tributo"] <= 1:
+            rep.error("SCHEMA", "tributo é fração da renda da estação entre 0 e 1 (SM §29)", rel)
+        elif not lo <= d["tributo"] <= hi:
+            rep.warn("TRIBUTE_OUT_OF_BAND", f"tributo {d['tributo']:.0%} fora de {lo:.0%}–{hi:.0%} (rules/domain.json#vassal_obligations)", rel)
+    casa = c.faction(d["casa"]) if d.get("casa") else None
+    if casa and (casa.get("sovereignty") or {}).get("kind") == "vassala" and (not d.get("suserano") or d.get("tributo") is None):
+        rep.warn("VASSAL_OBLIGATIONS", "domínio de casa vassala sem 'suserano' e 'tributo': o título traz impostos à coroa e leva (SM §29)", rel)
+    powers = {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+    for t in d.get("tratados", []) or []:
+        if t.get("com") not in powers:
+            rep.error("POLITICAL_DISCIPLINE", f"tratado com {t.get('com')}, que não está no mapa político (SM §30)", rel)
+    if d.get("estacao_processada") is not None:
+        from .domain import season_index
+
+        idx, label = season_index(c)
+        if idx - int(d["estacao_processada"]) >= 2:
+            rep.warn("DOMAIN_SEASON_OPEN", f"estação anterior a {label} não foi fechada: renda, projetos e pastas pararam (SM §30)", rel)
+
+
 # ---------------------------------------------------------------- domínio (SM §30–30-C)
 def _domains(c: Campaign, rep: Report, chars: dict) -> None:
     for rel in c.listdir("world/domains"):
@@ -95,8 +175,7 @@ def _domains(c: Campaign, rep: Report, chars: dict) -> None:
         for key in ("id", "nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao"):
             if key not in d:
                 rep.error("SCHEMA", f"ficha de domínio sem '{key}' (SM §30)", rel)
-        if isinstance(d.get("tesouro_copper"), (int, float)) and d["tesouro_copper"] < 0:
-            rep.warn("TREASURY_NEGATIVE", "tesouro negativo: dívida precisa estar registrada (SM §30-A-2)", rel)
+        _domain_governance(c, d, rep, rel, chars)
         for region, s in (d.get("sentimento") or {}).items():
             for metric in ("aprovacao", "devocao"):
                 v = s.get(metric)

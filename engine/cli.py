@@ -143,6 +143,11 @@ def cmd_domain(args) -> int:
     from . import domain
 
     c = Campaign.open(args.campaign)
+    if args.season:
+        plan = domain.season_plan(c, args.domain)
+        if args.turn:
+            domain.attach_season(c, args.turn, plan)
+        return _out(args, True, plan, domain.season_text(plan))
     r = domain.domain_report(c, args.domain)
     return _out(args, True, r, domain.domain_text(r))
 
@@ -352,9 +357,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--dis", action="store_true")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
-    sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30)")
+    sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30); --season fecha a estação")
     sp.add_argument("campaign")
     sp.add_argument("domain")
+    sp.add_argument("--season", action="store_true", help="fechamento da estação: renda − despesa (+juros, tributo, projetos)")
+    sp.add_argument("--turn", help="com --season: anexar a conta e as operações ao turno proposto")
     sp = add("fame", cmd_fame, "fama por região (SM §28)")
     sp.add_argument("campaign")
 

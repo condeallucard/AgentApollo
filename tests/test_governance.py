@@ -1,0 +1,157 @@
+"""Governo de território: ficha de domínio, ministérios, delegação e o ciclo da estação.
+
+Regras: SM §29 (vassalagem, tributo), §30 (ficha, ciclo da estação: renda − despesa,
+≥ 1 evento de domínio, projetos avançam, verba aprovada executa sozinha com relatório;
+delegação em circuito fechado com gatilhos; regente para governar à distância), §30-A
+(ministro é NPC apresentado em cena antes, uma pessoa por pasta), §30-A-2 (dívida pública
+registrada, juros), §30-B (imposto 10–25 %, proporcionalidade militar, PIB) e §30-C
+(sentimento). Números em rules/domain.json; contas em engine/domain.py.
+"""
+
+from __future__ import annotations
+
+import copy
+import unittest
+
+from support import PC, START_DAY, SandboxCase, create, op
+
+from engine import domain as dom_mod
+from engine import turns as turns_mod
+from engine.apply import ValidationFailed, apply_turn
+from engine.errors import EngineError
+
+DOM = "world/domains/dom_vale.json"
+DAY = 1440
+
+
+def sheet(**over):
+    d = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "escala_populacao": "vila_grande", "populacao": 2500,
+         "capital": "loc_vila", "prosperidade": "mediano", "tesouro_copper": 100000, "renda_estacao": 250000,
+         "despesa_estacao": 180000, "imposto": 0.15,
+         "projetos": [{"id": "prj_muro", "nome": "Muro", "custo_estacao_copper": 40000, "estacoes_restantes": 2, "status": "andamento"}],
+         "ministros": [{"npc": "npc_bruno", "pasta": "inteligencia", "traco": "calado", "origem_da_confianca": "viu Ana chegar",
+                        "verba_estacao_copper": 30000, "delegacao": "verba"}],
+         "militar": {"guarda": 40, "leva": 200},
+         "sentimento": {"loc_vila": {"aprovacao": 55, "devocao": 40}}}
+    d.update(over)
+    return d
+
+
+EVENT = {"type": "domain", "summary": "Colheita boa no vale", "actors": [PC], "location": "loc_vila", "importance": 4, "domain": "dom_vale"}
+REPORT = {"domain": "dom_vale", "pasta": "inteligencia", "ministro": "npc_bruno", "relatorio": "Dois informantes na estrada."}
+
+
+class GovernanceCase(SandboxCase):
+    def found(self, **over):
+        return self.play(intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(**over))])
+
+    def season_turn(self, events=(EVENT,), reports=(REPORT,), tamper=None):
+        tid = self.propose(intent={"type": "world.domain"})
+        c = self.reopen()
+        dom_mod.attach_season(c, tid, dom_mod.season_plan(c, "dom_vale"))
+        c = self.reopen()
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["events"] = [dict(e) for e in events]
+        turn["domain_reports"] = [dict(r) for r in reports]
+        if tamper:
+            tamper(turn)
+        c.write_now(f"turns/{tid}.json", turn)
+        return tid
+
+    def refused(self, tid):
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        turns_mod.discard_turn(self.reopen(), tid)
+        return ctx.exception.report.codes()
+
+
+class SeasonCloseTest(GovernanceCase):
+    def test_season_math_and_projects(self):
+        """SM §30: renda − (despesa + tributo + projetos) = saldo; projeto avança uma estação."""
+        self.found(tributo=0.1)
+        tid = self.season_turn()
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        d = self.load(DOM)
+        self.assertEqual(d["tesouro_copper"], 100000 + 250000 - (180000 + 25000 + 40000))
+        self.assertEqual(d["projetos"][0]["estacoes_restantes"], 1)
+        self.assertEqual(d["historico"][0]["saldo"], 5000)
+
+    def test_close_requires_event_and_reports(self):
+        self.found()
+        self.assertIn("DOMAIN_EVENT_REQUIRED", self.refused(self.season_turn(events=())))
+        self.assertIn("DELEGATION_REPORT", self.refused(self.season_turn(reports=())))
+
+    def test_hand_edited_treasury_is_refused(self):
+        def inflate(turn):
+            for o in turn["state_changes"]:
+                if o["path"] == "tesouro_copper":
+                    o["value"] += 999999
+        self.found()
+        self.assertIn("DOMAIN_SEASON_MISMATCH", self.refused(self.season_turn(tamper=inflate)))
+
+    def test_one_close_per_season_and_skips_catch_up(self):
+        """Skip não apaga estação: fecha a mais antiga em aberto, uma por vez (SM §30)."""
+        self.found()
+        tid = self.season_turn()
+        apply_turn(self.reopen(), tid)
+        with self.assertRaises(EngineError) as ctx:
+            dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertEqual(ctx.exception.code, "DOMAIN_SEASON_TWICE")
+        res = turns_mod.advance_time(self.reopen(), 180 * DAY)
+        self.assertIn("DOMAIN_SEASON_OPEN", [w["code"] for w in res["warnings"]])
+        self.assertTrue(any("Estação nova em dom_vale" in p for p in res["world_tick"]["pending"]))
+        first = dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertEqual(first["record"]["label"], "Verão de 450")
+        self.assertTrue(first["pending"][0].startswith("atraso"))
+        tid = self.season_turn()
+        apply_turn(self.reopen(), tid)
+        self.assertEqual(dom_mod.season_plan(self.reopen(), "dom_vale")["record"]["label"], "Outono de 450")
+
+    def test_debt_interest_enters_the_season(self):
+        """SM §30-A-2: tesouro negativo só com dívida registrada; juros por estação são despesa."""
+        self.assert_refused("DEBT_UNREGISTERED", intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(tesouro_copper=-50000))])
+        self.found(tesouro_copper=-50000, divida=[{"id": "d1", "credor": "Banco do Vale", "principal_copper": 100000, "juros_estacao": 0.05}])
+        plan = dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertEqual(plan["record"]["juros"], 5000)
+
+
+class DomainSheetTest(GovernanceCase):
+    def refuse(self, code, **over):
+        self.assert_refused(code, intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(**over))])
+
+    def test_budget_delegation_and_ministries(self):
+        base = sheet()["ministros"][0]
+        self.refuse("DOMAIN_BUDGET", ministros=[dict(base, verba_estacao_copper=900000)])
+        self.refuse("SCHEMA", ministros=[dict(base, delegacao="circuito_fechado")])  # sem gatilhos
+        self.refuse("SCHEMA", ministros=[base, dict(base, traco="outro")])  # pasta com dois titulares
+        self.refuse("MINISTER_REF", ministros=[dict(base, npc=PC)])  # o governante não é ministro
+        self.found(ministros=[dict(base, delegacao="circuito_fechado", gatilhos=["a cada 100 depositantes, rever reservas"])])
+
+    def test_military_is_proportional(self):
+        self.refuse("MILITARY_PROPORTION", militar={"guarda": 1000})
+        self.refuse("MILITARY_PROPORTION", militar={"leva": 2000})
+        self.found(militar={"guarda": 1000, "reason": "mercenários pagos pelo Banco do Vale"})
+
+    def test_treaty_regent_and_suzerain_exist(self):
+        self.refuse("POLITICAL_DISCIPLINE", tratados=[{"com": "fac_fantasma", "tipo": "comercio"}])
+        self.refuse("REF", regente="npc_inexistente")
+        self.refuse("REF", suserano="fac_fantasma")
+        self.found(tratados=[{"com": "fac_guarda", "tipo": "defesa"}], regente="npc_bruno")
+
+    def test_tax_outside_band_warns(self):
+        res = self.found(imposto=0.4)
+        self.assertIn("TAX_OUT_OF_BAND", [w["code"] for w in res["warnings"]])
+
+    def test_dead_minister_leaves_the_post_empty(self):
+        self.found()
+        self.assert_refused("MINISTER_REF", state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "status", "dead")])
+
+    def test_report_alerts(self):
+        self.found(renda_estacao=5_000_000, capital="loc_ars")
+        alerts = dom_mod.domain_report(self.reopen(), "dom_vale")["alertas"]
+        self.assertTrue(any("anti-inflação" in a for a in alerts))
+        self.assertTrue(any("regente" in a for a in alerts))  # Ana está na vila, a capital é Ars
+
+
+if __name__ == "__main__":
+    unittest.main()

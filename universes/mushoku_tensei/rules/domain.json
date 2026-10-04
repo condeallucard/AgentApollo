@@ -31,5 +31,36 @@
   "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
   "political_discipline": {"source": "SM §30", "rule": "nenhuma retaliação de reino/facção que não conste no mapa político com relação e agenda"},
   "throne_axes": ["economia", "militar", "legitimidade", "sentimento popular"],
-  "population_attraction": {"timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise"}
+  "population_attraction": {"timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise"},
+  "delegation": {
+    "source": "SM §30 (execução autônoma de verba aprovada; delegação em circuito fechado)",
+    "modes": {
+      "verba": "padrão: pasta com verba aprovada executa sozinha entre sessões; o fechamento da estação mostra o que foi feito",
+      "circuito_fechado": "opcional de campanha: pares de pastas operam com gatilhos objetivos; o governante só intervém em mudança estrutural"
+    },
+    "structural_changes": ["tratado", "cidade_nova", "guerra", "mudanca_de_escala"],
+    "report": "2–3 frases por pasta com verba, a cada estação — o ministério continua presente em cena"
+  },
+  "debt": {
+    "source": "SM §30-A-2 (dívida pública) + §30-A-2 (tesouro negativo exige dívida registrada)",
+    "rule": "tesouro abaixo de zero só com dívida registrada que o cubra; juros por estação entram na despesa do fechamento"
+  },
+  "vassal_obligations": {
+    "source": "SM §29 (impostos à coroa, leva militar)",
+    "tribute_share": [0.05, 0.2],
+    "tribute_share_source": "rpg_adaptation",
+    "tribute_share_note": "O SM cita o imposto à coroa sem número; faixa de referência, fração da renda da estação"
+  },
+  "military_proportionality": {
+    "source": "SM §30-B (proporcionalidade de casa/domínio: militar proporcional ao porte)",
+    "standing_max_share": 0.02,
+    "levy_max_share": 0.1,
+    "shares_source": "rpg_adaptation",
+    "shares_note": "O SM exige proporcionalidade sem número; tetos de referência de sociedades pré-industriais (tropa permanente ≤ 2% da população, leva ≤ 10%)"
+  },
+  "season_close": {
+    "source": "SM §30, §30-C",
+    "requires": ["≥ 1 evento de domínio (evento com 'domain')", "relatório de cada pasta com verba (domain_reports)", "uma vez por estação"],
+    "reminders": ["1 audiência memorável por estação (SM §30-C)", "atualizar sentimento popular por região", "o conselho age com personalidade"]
+  }
 }

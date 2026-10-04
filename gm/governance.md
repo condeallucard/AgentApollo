@@ -50,11 +50,40 @@ primeiro, nomeada e com motivo.
 **Piso de população** (SM §24-A, fonte única): na dúvida, para cima; vila
 "com dezenas de habitantes" é erro (`POPULATION_FLOOR`).
 
+Campos de governo que o engine confere (todos opcionais, exceto onde dito):
+`imposto` (fração; fora de 10–25 % avisa `TAX_OUT_OF_BAND`) · `ministros[]`
+com `verba_estacao_copper` e `delegacao` (`verba` | `circuito_fechado` +
+`gatilhos`) — a soma das verbas cabe na `despesa_estacao` (`DOMAIN_BUDGET`),
+uma pessoa por pasta, nunca o PC · `projetos[]` (`nome`,
+`custo_estacao_copper`, `estacoes_restantes`, `status`) · `divida[]`
+(`credor`, `principal_copper`, `juros_estacao`) — tesouro negativo exige
+dívida que o cubra (`DEBT_UNREGISTERED`) · `militar` (`guarda`,
+`cavaleiros`, `leva`) proporcional à população (`MILITARY_PROPORTION`,
+exceção com `reason`) · `regente` (NPC vivo) · `casa` (facção), `suserano` e
+`tributo` (vassalo sem eles avisa `VASSAL_OBLIGATIONS`) · `tratados[]`
+(`com` no mapa político) · `estacao_processada` e `historico` (escritos pelo
+fechamento da estação).
+
 ## Ciclo da estação (4x por ano)
 
 Num turno `world.domain` por estação (a troca de estação aparece nas
-pendências do tick):
-1. renda − despesa = saldo do tesouro (`engine domain` faz a conta);
+pendências do tick como "Estação nova em <domínio>"):
+
+```bash
+python3 -m engine turn new <c> --input "" --type world.domain
+python3 -m engine domain <c> <domínio> --season --turn T…   # conta + operações no turno
+```
+
+O engine fecha a estação **aberta mais antiga** (skip não apaga estação:
+feche uma por vez, em ordem; `DOMAIN_SEASON_OPEN` avisa o atraso) e recusa
+fechar a mesma duas vezes (`DOMAIN_SEASON_TWICE`). O `apply` recalcula a
+conta (`DOMAIN_SEASON_MISMATCH` se alguém mexeu) e exige ≥ 1 evento com
+`"domain": "<id>"` (`DOMAIN_EVENT_REQUIRED`) e, para cada pasta com verba, a
+linha em `domain_reports` (`{"domain", "pasta", "ministro", "relatorio"}` —
+`DELEGATION_REPORT`). Passos:
+1. renda − (despesa declarada + juros da dívida + tributo + custo dos
+   projetos) = saldo do tesouro; projetos avançam e os concluídos viram
+   evento;
 2. **um evento de domínio** no mínimo (colheita, disputa, proposta de
    vizinho, bandidos, oportunidade);
 3. projetos avançam;
@@ -67,7 +96,10 @@ em cena) → consequência (mapa, mortos com nome, tratados).
 ## Ministros (SM §30-A)
 
 Toda pasta é uma **pessoa** introduzida e desenvolvida em cena ANTES de
-assumir; o critério de escolha é do PC. Nomeado = **confiável por padrão**:
+assumir (o engine exige um evento anterior com o NPC como ator ou
+testemunha — `MINISTER_UNINTRODUCED`); o critério de escolha é do PC.
+Ministro morto deixa a pasta órfã: o mesmo turno remove-o da ficha e, se
+houver, nomeia um sucessor já apresentado (`MINISTER_REF`). Nomeado = **confiável por padrão**:
 traição só como arco construído com sinais anteriores, nunca twist de
 bandeja. Continua NPC do mundo vivo (opina, discorda, tem limites).
 - **Inteligência** (§30-A-1): rede híbrida humana + mágica, velocidade-

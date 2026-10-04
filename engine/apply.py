@@ -17,6 +17,7 @@ from . import dice as dice_mod
 from . import rules as R
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
+from .domain import check_seasons
 from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
 from .ops import apply_op
@@ -84,6 +85,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
 
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
+    check_seasons(c, turn, rep)
     _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_roll_refs(c, turn, rep)
@@ -401,11 +403,26 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             if b.get("status") == "dead" and after.get("status") != "dead":
                 if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):
                     rep.error("DEATH_PERMANENT", f"{rel}: morto não volta sem 'ressurreicao:<cura rank deus>' ou /retcon (SM §15)")
+        if rel.startswith("world/domains/") and isinstance(after, dict):
+            old = {m.get("npc") for m in (before or {}).get("ministros", []) or []}
+            for m in after.get("ministros", []) or []:
+                if m.get("npc") and m["npc"] not in old and c.character(m["npc"]) and not _appeared_before(c, m["npc"], turn["turn"]):
+                    rep.error("MINISTER_UNINTRODUCED", f"{rel}: {m['npc']} assume a pasta {m.get('pasta')} sem ter sido apresentado em cena "
+                                                       f"antes (SM §30-A: processo, não decreto — uma cena com ele primeiro)")
         if rel.startswith("relationships/") and intent_type.startswith("time.") and isinstance(after, dict):
             old_edges = {e.get("to"): e.get("bond", 0) for e in (before or {}).get("edges", [])}
             for e in after.get("edges", []):
                 if int(e.get("bond", 0)) > int(old_edges.get(e.get("to"), 0)):
                     rep.error("BOND_IN_SKIP", f"{rel}: vínculo com {e.get('to')} não sobe em time skip (SM §32)")
+
+
+def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:
+    """O NPC esteve em cena (ator ou testemunha de evento) num turno anterior a este."""
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            if str(ev.get("turn", "")) < turn_id and npc in (ev.get("actors") or []) + (ev.get("witnesses") or []):
+                return True
+    return False
 
 
 def _rank_or_none(u, rank) -> int | None:
@@ -452,7 +469,7 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         ev.setdefault("witnesses", [])
         ev.setdefault("importance", 3)
         ev.setdefault("offscreen", False)
-        for key in ("faction", "hostile_to", "cause", "creature_rank", "location"):
+        for key in ("faction", "hostile_to", "cause", "creature_rank", "location", "domain"):
             ev.setdefault(key, None)
         auto = ev.pop("auto_knowledge", True)
         data["events"].append(ev)

@@ -181,5 +181,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     s_end = cal_mod.from_absolute(cal, end_abs)[1]
     if s_start != s_end or end_abs - start_abs >= int(cal["days_per_season"]):
         pending.append("Troca de estação: ciclo de domínio/economia (rules/domain.json#season_cycle)")
+        for rel in c.listdir("world/domains"):
+            dom = c.load(rel)
+            pending.append(f"Estação nova em {dom.get('id')}: fechar a estação que terminou "
+                           f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
 
     return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}

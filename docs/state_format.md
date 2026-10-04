@@ -130,7 +130,8 @@ serve igual (mesmos números, mesmas opções).
 // world/table_rules.json  (SM §29) — toda regra de mesa com escopo
 {"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
 
-// world/domains/<id>.json  (SM §30–30-C) — ficha de domínio; ver gm/governance.md
+// world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md
+// turno de fechamento: "domain_seasons" (escrito por `domain --season --turn`) + "domain_reports": [{"domain", "pasta", "ministro", "relatorio"}]
 {"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}}
 
 // world/encounter.json — só durante combate

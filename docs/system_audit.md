@@ -190,7 +190,7 @@ diretriz narrativa · **AUS** = ausente.
 | Ficha de vínculo (nível 0–5, quer, agenda, ferida, última cena) | SM §32 | IMPL | `Relationship` + `NPCAgentState` |
 | Vínculo sobe por cena, nunca por skip; regressão com aviso | SM §32 | IMPL (invariante) | Time skip não aumenta `bond_level` |
 | Mundo vivo: NPC age a cada 2–3 turnos | SM §38 | IMPL | Orchestrator agenda turnos de NPC Agent |
-| Ministros (protocolo de confiança) | SM §30-A | PARCIAL | NPC precisa ter cena prévia antes de virar ministro (validador) |
+| Ministros (protocolo de confiança) | SM §30-A | IMPL | `MINISTER_UNINTRODUCED` (cena prévia), uma pessoa por pasta, ministro morto deixa a pasta órfã (`MINISTER_REF`); verba delegada com relatório na estação (`DELEGATION_REPORT`) |
 | Reação à anomalia por organização | L-ORG §6, L-NPC | IMPL (tabela) | Política padrão do NPC/Faction agent |
 | Vozes de NPC | SM §42-A | PARCIAL | Campo `voice` no perfil |
 | Mapa do segredo (quem sabe o quê sobre o PC) | SM §42-A | IMPL | **É exatamente o KNOWLEDGE STATE** |

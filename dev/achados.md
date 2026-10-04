@@ -12,6 +12,25 @@
 
 ## Resolvidos
 
+- 2026-10-04 · governança sob estresse (Seren barão de Brisa: vassalagem,
+  ministérios, verba delegada, circuito fechado, banco e dívida, guerra com
+  o Corvo, regente, ministro assassinado, skip de duas estações,
+  independência) · O ciclo da estação do SM §30 não existia como fluxo:
+  nada aplicava renda − despesa, avançava projetos, cobrava juros ou
+  tributo, nem exigia o evento da estação e o relatório das pastas; ministro
+  podia ser nomeado a frio; verba, delegação, dívida, militar, regente,
+  tributo e tratado não tinham estrutura; renda 0 e renda inflada passavam;
+  um skip apagaria a estação que ficou sem fechar. Corrigido:
+  `domain --season --turn` (estação aberta mais antiga; o apply recalcula —
+  `DOMAIN_SEASON_MISMATCH`, `DOMAIN_SEASON_TWICE`, `DOMAIN_EVENT_REQUIRED`,
+  `DELEGATION_REPORT`), ficha de governo validada (`DOMAIN_BUDGET`,
+  `DEBT_UNREGISTERED`, `MILITARY_PROPORTION`, `TAX_OUT_OF_BAND`,
+  `VASSAL_OBLIGATIONS`, `TRIBUTE_OUT_OF_BAND`, tratado no mapa, regente e
+  suserano existentes, uma pessoa por pasta, PC não é ministro),
+  `MINISTER_UNINTRODUCED`, alertas de renda inflada e de governo à distância
+  sem regente, pendência por domínio na troca de estação e
+  `DOMAIN_SEASON_OPEN` (`test_governance.py`, `test_fidelity.py`).
+
 - 2026-10-04 · estresse overpower, segunda rodada (combate de topo, ouro,
   domínio) · Espada rank Deus acertava por escala e causava só 1d8+mod (19),
   um nerf, porque o extra "narrativo" era ignorado; "duelo de elite" aparecia
