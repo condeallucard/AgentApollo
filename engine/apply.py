@@ -211,6 +211,20 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.warn("ROLL_UNVERIFIABLE", f"{where}: rolagem '{src}' não é verificável pelo engine")
         else:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
+    # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
+    log = log if log is not None else dice_mod.read_log(c.root)
+    shown = {r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
+    hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
+    if hidden:
+        rep.error("ROLL_HIDDEN", f"rolagens feitas para {turn.get('turn')} e ausentes do registro: {', '.join(hidden)} — "
+                                 f"todo dado rolado vale; para refazer a ação, descarte o turno")
+    seen: dict[str, int] = {}
+    for roll in turn.get("rolls", []) or []:
+        if roll.get("initiative"):
+            seen[roll.get("actor")] = seen.get(roll.get("actor"), 0) + 1
+    for actor, n in seen.items():
+        if n > 1:
+            rep.error("ROLL_DUPLICATE", f"iniciativa de {actor} rolada {n} vezes no mesmo turno: vale a primeira; descarte o turno para recomeçar")
 
 
 def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:

@@ -1,0 +1,17 @@
+{
+  "source": "policies/narration.md (SM §6, §38, §38-A, §5-A) — critérios verificáveis da auditoria de narração; o resto é a rubrica de gm/narration_review.md",
+  "registers": {
+    "source": "SM §38 (registros de narração)",
+    "vida": {"paragraphs": [2, 4]},
+    "tensao": {"paragraphs": [3, 5]},
+    "epico": {"paragraphs": [5, 8], "epic_if_importance_at_least": 7}
+  },
+  "earth_terms": {
+    "source": "SM §5-A (nativos não usam conceitos da Terra) — lista de referência, rpg_adaptation; cresce com o jogo",
+    "terms": ["celular", "telefone", "internet", "computador", "carro", "avião", "trem", "televisão", "rádio", "eletricidade", "elétrico", "bactéria", "vírus", "germe", "DNA", "oxigênio", "átomo", "molécula", "gravidade newtoniana", "pistola", "revólver", "fuzil", "metralhadora", "dinamite", "plástico", "petróleo", "foguete", "fotografia", "segundo-feira", "minuto exato", "quilômetro", "metro por segundo", "porcentagem", "estatística", "capitalismo", "democracia", "Japão", "Tóquio", "Terra"]
+  },
+  "agency_patterns": {
+    "source": "SM §38-A, policies/narration.md §1 — sentir, pensar ou decidir pelo PC",
+    "patterns": ["\\bvocê (sente|pensa|decide|resolve|acha|teme|odeia|ama|deseja|lembra-se|se arrepende|se apaixona)\\b", "\\b(seu|teu) coração (dispara|aperta|acelera)\\b", "\\bvocê não consegue evitar\\b", "\\bvocê sabe que\\b"]
+  }
+}

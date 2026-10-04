@@ -75,6 +75,17 @@ class RollAuditTest(SandboxCase):
         self.tamper(tid, dice=[fake], kept=fake, total=fake + 2, margin=None, degree=None)
         self.assertIn("ROLL_UNVERIFIED", self.refused(tid))
 
+    def test_hidden_roll_is_refused(self):
+        """AGENTS §8: rolar, não gostar, apagar e rolar de novo é escolher o dado — o log denuncia."""
+        tid = self.rolled_turn(rng=scripted(2))
+        checks.run_check(self.reopen(), PC, "INT", "threat:D", turn=tid, rng=scripted(19))
+        rel = f"turns/{tid}.json"
+        c = self.reopen()
+        turn = c.load_copy(rel)
+        turn["rolls"] = turn["rolls"][1:]  # some com o 2 e fica o 19
+        c.write_now(rel, turn)
+        self.assertIn("ROLL_HIDDEN", self.refused(tid))
+
     def test_unverifiable_sources_only_warn(self):
         tid = self.propose(rolls=[{"actor": PC, "formula": "1d20+2", "dice": [12], "kept": 12, "modifier": 2, "total": 14,
                                    "dc": 12, "degree": "success", "source": "tools/roll"}])

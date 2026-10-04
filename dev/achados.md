@@ -12,6 +12,16 @@
 
 ## Resolvidos
 
+- 2026-10-04 · medição da narração (turno de combate na cópia da demo) ·
+  `initiative` rolou Rudi e Lilia, anexou ao turno e só então falhou no
+  lobo (criado no próprio `combat.start`, invisível aos comandos); rodar de
+  novo deixou iniciativa dupla. Pior: nada impedia apagar uma rolagem ruim
+  do arquivo e rolar de novo. Corrigido: comandos com `--turn` enxergam as
+  fichas criadas pelo turno proposto; `initiative` valida antes de rolar;
+  `ROLL_DUPLICATE` (iniciativa repetida) e `ROLL_HIDDEN` (rolagem do log
+  daquele turno ausente do registro) (`test_combat.py`,
+  `test_dice_integrity.py`).
+
 - 2026-10-04 · teste de vilão high-end (Viktor Ashwolf, Reencarnado,
   mercador da Casa Ashwolf de Basherant): compra legal de escravos no
   Norte, suborno, crime fora de cena, venda no mercado escondido de

@@ -61,6 +61,31 @@ class InitiativeTest(CombatCase):
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
 
+class SameTurnCreationTest(CombatCase):
+    def test_monster_created_in_combat_start_can_roll_at_once(self):
+        """gm/combat.md §1: combat.start cria o monstro e já rola iniciativa e ataque no mesmo turno."""
+        tid = self.propose(intent={"type": "combat.start"}, state_changes=[create("world", "entities/characters/npc_lobo_2.json", wolf("npc_lobo_2"))])
+        res = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo_2"], turn=tid, rng=scripted(10))
+        self.assertEqual(len(res["order"]), 2)
+        checks.run_attack(self.reopen(), "npc_lobo_2", PC, turn=tid, rng=scripted(10))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+
+class InitiativeIntegrityTest(CombatCase):
+    def test_failed_command_rolls_nothing_and_rerolls_are_refused(self):
+        from engine.errors import EngineError
+
+        tid = self.propose(intent={"type": "combat.start"})
+        with self.assertRaises(EngineError):
+            checks.run_initiative(self.reopen(), ["npc_lilia", "npc_fantasma"], turn=tid)
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json").get("rolls"))  # nada pela metade
+        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(2))
+        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("ROLL_DUPLICATE", ctx.exception.report.codes())
+
+
 class AttackTest(CombatCase):
     def test_weapon_damage_comes_from_the_tables(self):
         tid = self.propose(intent={"type": "combat.attack"})

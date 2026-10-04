@@ -46,7 +46,21 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     return max(ranks, key=u.rank_index) if ranks else None
 
 
-def resolve_dc(c: Campaign, spec: str) -> tuple[int, str, bool]:
+def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
+    """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora)."""
+    ch = c.character(cid)
+    if ch is not None or not turn:
+        return ch
+    from .apply import turn_rel
+
+    data = c.load(turn_rel(c, turn), {})
+    for o in data.get("state_changes", []) or []:
+        if o.get("op") == "create" and o.get("file") == f"entities/characters/{cid}.json" and isinstance(o.get("value"), dict):
+            return o["value"]
+    return None
+
+
+def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, str, bool]:
     """(cd, procedência, manual?)."""
     u = c.universe
     parts = str(spec).split(":")
@@ -77,13 +91,13 @@ def resolve_dc(c: Campaign, spec: str) -> tuple[int, str, bool]:
             raise EngineError("BAD_DC", f"rule:{ref} não aponta para uma CD numérica em rules/{file}.json")
         return value, f"CD {value} = rules/{file}.json#{path}", False
     if head == "ac":
-        target = c.character(parts[1])
+        target = _who(c, parts[1], turn)
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
         value = int(target["stats"]["ac"])
         return value, f"CD {value} = CA de {parts[1]} (ficha)", False
     if head == "passive":
-        target = c.character(parts[1])
+        target = _who(c, parts[1], turn)
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
         attr = u.attribute(parts[2])
@@ -96,7 +110,7 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False) -> dict:
     u = c.universe
-    ch = c.character(actor)
+    ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
     attr = u.attribute(attr)
@@ -108,7 +122,7 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
     rank_bonus = R.attack_bonus(u, rank) if rank else 0
     if rank_bonus == "narrative":
         rank_bonus = 0
-    dc, dc_note, manual_dc = resolve_dc(c, dc_spec)
+    dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
 
     prov = [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if rank:
@@ -119,7 +133,7 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
 
     scale = "normal"
     if vs:
-        target = c.character(vs)
+        target = _who(c, vs, turn)
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {vs}")
         trank = target_rank(c, target, rank_of, vs_rank)
@@ -194,10 +208,11 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
     """d20 + mod(AGI, com Touki) + bônus de escola (rules/combat.json#initiative, swordsmanship.json#schools)."""
     u = c.universe
     results, lines = [], []
+    missing = [a for a in actors if _who(c, a, turn) is None]
+    if missing:  # valida tudo antes de rolar: comando que falha não deixa dado pela metade no turno
+        raise EngineError("REF", f"ator inexistente: {', '.join(missing)}")
     for actor in actors:
-        ch = c.character(actor)
-        if ch is None:
-            raise EngineError("REF", f"ator inexistente: {actor}")
+        ch = _who(c, actor, turn)
         base, touki = _effective_attr(u, ch, "AGI")
         mod = R.modifier(u, base + touki)
         school, mech = _school(u, ch)
@@ -226,7 +241,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0)."""
     u = c.universe
-    att, tgt = c.character(attacker), c.character(target)
+    att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
     combat = u.rules("combat")

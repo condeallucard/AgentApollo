@@ -139,6 +139,14 @@ def cmd_attack(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+def cmd_narration(args) -> int:
+    from . import narration
+
+    c = Campaign.open(args.campaign)
+    rep = narration.audit(c, [args.turn] if args.turn else None, args.last)
+    return _out(args, True, rep, narration.audit_text(rep))
+
+
 def cmd_domain(args) -> int:
     from . import domain
 
@@ -341,6 +349,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
+
+    sp = add("narration", cmd_narration, "auditoria da narração (menu, rolagens, ids, agência, registro, Terra, consequência, 1ª aparição)")
+    sp.add_argument("campaign")
+    sp.add_argument("--turn", help="só este turno")
+    sp.add_argument("--last", type=int, help="só os N últimos turnos aplicados")
 
     sp = add("initiative", cmd_initiative, "iniciativa: d20 + mod AGI (com Touki) + bônus de escola, ordem decrescente")
     sp.add_argument("campaign")
