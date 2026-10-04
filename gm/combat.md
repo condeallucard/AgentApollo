@@ -66,7 +66,9 @@ operações) — o que importa é persistir antes de narrar.
   vivo com 3 falhas (`DEATH_SAVES`: `status dead` + evento `death`). 20
   natural devolve 1 PV; dano enquanto morrendo conta 1 falha; 3 sucessos →
   `estabilizado` (`checks.json#death_saves`).
-- Recuperação natural de PV (sono, repouso, primeiros socorros):
+- Primeiros socorros: `check --attr INT --dc rule:combat#hp_recovery.first_aid.dc`;
+  sucesso troca `morrendo` por `estabilizado` no mesmo turno.
+- Recuperação natural de PV (sono, repouso):
   `combat.json#hp_recovery` (adaptação marcada); ferimento grave só fecha com
   cura do rank da tabela.
 - Inimigo derrotado em combate letal **morre**, salvo escolha do PC

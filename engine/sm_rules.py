@@ -195,6 +195,24 @@ def _prices(c: Campaign, rep: Report) -> None:
         last[key] = p["price_copper"]
 
 
+def market(c: Campaign, region: str) -> tuple[list[str], list[dict]]:
+    """Mercado de um local: modificadores regionais que casam com a cadeia de locais (id sem 'loc_' ou kind)
+    e condições ativas do mundo cujo escopo está na cadeia (SM §24: região e evento, nunca o PC)."""
+    mods = c.universe.rules("economy").get("regional_modifiers", {})
+    chain = c.location_chain(region)
+    kinds = []
+    for lid in chain:
+        for key in (lid[4:] if lid.startswith("loc_") else lid, (c.location(lid) or {}).get("kind")):
+            if key in mods and key not in kinds and key != "source":
+                kinds.append(key)
+    today = c.today()
+    conds = [x for x in c.load("world/state.json", {"conditions": []}).get("conditions", [])
+             if isinstance(x, dict) and x.get("price_modifiers") and not x.get("expired")
+             and (x.get("scope") in chain or x.get("scope") in ("mundo", None))
+             and int(x.get("since_day", today)) <= today <= int(x.get("until_day", today))]
+    return kinds, conds
+
+
 def practiced_prices(c: Campaign, item: str, region: str | None = None) -> list[dict]:
     return [p for p in c.load("world/prices.json", {"practiced": []}).get("practiced", [])
             if isinstance(p, dict) and p.get("item") == item and (region is None or p.get("region") == region)]

@@ -239,8 +239,12 @@ def cmd_price(args) -> int:
     """Tabela (item, região, condições) e, com --campaign, o preço já praticado (SM §24: registrado se mantém)."""
     c = Campaign.open(args.campaign) if args.campaign else None
     u = c.universe if c else get_universe(args.universe)
+    kinds, conds = list(args.region_kind or []), []
+    if c and args.region:
+        auto_kinds, conds = sm_rules.market(c, args.region)
+        kinds += [k for k in auto_kinds if k not in kinds]
     try:
-        table = R.price(u, args.item, args.region_kind or [])
+        table = R.price(u, args.item, kinds, conds)
     except EngineError as exc:
         if exc.code != "UNKNOWN_ITEM":
             raise
@@ -253,14 +257,16 @@ def cmd_price(args) -> int:
                                           f"ancore pela régua ({anchor}) e registre em world/prices.json (SM §24)")
     lines = []
     if table is not None:
-        lines.append(f"💰 {args.item}: {table} cobres (rules/economy.json)")
+        why = ([f"região {k}" for k in kinds] + [f"condição {x.get('id')}" for x in conds])
+        lines.append(f"💰 {args.item}: {table} cobres (rules/economy.json" + (f"; {', '.join(why)}" if why else "") + ")")
     for p in practiced:
         lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} cobres ({p.get('turn')}; {p.get('basis')})"
                      + (f" · variação {p['variation'].get('kind')}" if isinstance(p.get("variation"), dict) else ""))
     current = practiced[-1]["price_copper"] if practiced and (args.region or table is None) else table
     if practiced and args.region:
         lines.append(f"➡️ preço vigente em {args.region}: {current} cobres (o registrado se mantém; mudar exige 'variation')")
-    data = {"item": args.item, "price_copper": current, "table_copper": table, "practiced": practiced}
+    data = {"item": args.item, "price_copper": current, "table_copper": table, "practiced": practiced,
+            "region_kinds": kinds, "conditions": [x.get("id") for x in conds]}
     return _out(args, True, data, "\n".join(lines))
 
 

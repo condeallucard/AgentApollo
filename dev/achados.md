@@ -12,6 +12,17 @@
 
 ## Resolvidos
 
+- 2026-10-04 · playtest (pós-combate e skip de 11 dias) · Estabilizar no
+  mesmo turno do teste de morte era recusado (`DEATH_SAVE`); primeiros
+  socorros não tinham CD numérica de tabela (saía "À MÃO"); `HP_ZERO`
+  avisava sobre quem estava `estabilizado`; a condição "farinha cara em Roa"
+  (`comida` ×1,25) não mudava o preço da refeição em Roa, e o modificador
+  regional exigia `--region-kind` à mão; o skip não lembrava a recuperação de
+  PV e mana. Corrigido: saída de 'morrendo' no turno encerra a contagem; CD
+  `rule:<arquivo>#<caminho>`; `price --campaign --region` usa o mercado do
+  local (`sm_rules.market`); pendência "Recuperação" no tick
+  (`test_combat.py`, `test_inventory.py`, `test_world_tick.py`).
+
 - 2026-10-04 · playtest (combate do moinho: 2 rank E contra matilha D,
   Rudi caiu na rodada 1) · O `ROLL_REF` recém-criado recusaria o dano que
   para em 0 ("PV 0 = caído"); a iniciativa documentada (`check --dc 0`)

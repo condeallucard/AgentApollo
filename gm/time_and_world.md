@@ -23,8 +23,10 @@ O engine faz o determinístico e **lista** o que pede decisão:
   evento (`type: clock`) → **decida o que isso muda na ficção**;
 - 📅 eventos agendados vencidos disparam;
 - 🗣️ rumores chegam às regiões (viram conhecimento regional);
-- ▶ iniciativa vencida de NPCs, prazos de quest, condições que terminaram,
-  troca de estação.
+- ▶ iniciativa vencida de NPCs (dizendo se o NPC está em cena), prazos de
+  quest, condições que terminaram, troca de estação e **recuperação**: quem
+  (PC e presentes) passou dias abaixo do máximo de PV ou mana — aplique o
+  repouso do período (`combat.json#hp_recovery`, `magic.json#recovery`).
 
 Para cada pendência: papel World (facções, condições, domínio) ou papel NPC
 (`rpg-npc-act`), registrado num turno `world.*` com eventos `offscreen: true`

@@ -65,6 +65,17 @@ def resolve_dc(c: Campaign, spec: str) -> tuple[int, str, bool]:
     if head == "death":
         ds = u.rules("checks")["death_saves"]
         return int(ds["dc"]), f"CD {ds['dc']} = teste de morte {ds['attribute']} (rules/checks.json#death_saves)", False
+    if head == "rule":
+        ref = spec.split(":", 1)[1]
+        file, _, path = ref.partition("#")
+        node = u.rules(file)
+        try:
+            for key in path.split("."):
+                node = node[key]
+            value = int(node)
+        except (KeyError, TypeError, ValueError):
+            raise EngineError("BAD_DC", f"rule:{ref} não aponta para uma CD numérica em rules/{file}.json")
+        return value, f"CD {value} = rules/{file}.json#{path}", False
     if head == "ac":
         target = c.character(parts[1])
         if target is None:
@@ -78,7 +89,7 @@ def resolve_dc(c: Campaign, spec: str) -> tuple[int, str, bool]:
         attr = u.attribute(parts[2])
         value = 10 + R.modifier(u, target["stats"]["attributes"][attr])
         return value, f"CD {value} = 10 + mod {attr} de {parts[1]} (ficha)", False
-    raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (threat:C · social:profissional · ac:<id> · passive:<id>:ATR · death · 15)")
+    raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (threat:C · social:profissional · ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
 
 
 def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",

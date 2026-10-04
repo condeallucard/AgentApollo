@@ -102,7 +102,7 @@
     "note": "O SM dá recuperação de mana (magic.json#recovery) e cura mágica (magic.json#healing_table), mas não recuperação natural de PV; números de outros sistemas, na escala do PV do SM §6",
     "full_sleep": "1 + mod(VIT) PV (mínimo 1) por noite de sono pleno",
     "full_day_rest": "o dobro do sono pleno por dia inteiro de repouso acamado",
-    "first_aid": "teste de INT CD 10 (sem rank) estabiliza quem está 'morrendo'; não devolve PV",
+    "first_aid": {"attribute": "INT", "dc": 10, "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV", "check": "--dc rule:combat#hp_recovery.first_aid.dc"},
     "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
     "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)"
   }

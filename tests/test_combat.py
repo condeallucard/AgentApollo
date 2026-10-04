@@ -135,6 +135,26 @@ class DeathSaveTest(CombatCase):
         tid, _ = self.save(12)
         self.assertIn("DEATH_SAVE", self.refused(tid))
 
+    def test_stabilized_in_the_same_turn_closes_the_count(self):
+        """combat.json#hp_recovery.first_aid: estabilizar no turno do teste encerra 'morrendo'."""
+        self.fall()
+        tid, _ = self.save(1)  # falha crítica
+        c = self.reopen()
+        aid = checks.run_check(c, "npc_lilia", "INT", "rule:combat#hp_recovery.first_aid.dc", turn=tid, rng=scripted(15))["roll"]
+        self.assertEqual((aid["dc"], aid["manual"]), (10, False))
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [op("rules", "remove", PCF, "conditions", match={"id": "morrendo"}),
+                                 op("rules", "append", PCF, "conditions", {"id": "estabilizado", "since_turn": tid})]
+        c.write_now(f"turns/{tid}.json", turn)
+        res = apply_turn(self.reopen(), tid)
+        self.assertNotIn("HP_ZERO", [w["code"] for w in res["warnings"]])  # estabilizado a 0 PV é legítimo
+
+    def test_rule_dc_must_point_to_a_number(self):
+        from engine.errors import EngineError
+
+        with self.assertRaises(EngineError):
+            checks.run_check(self.reopen(), PC, "INT", "rule:combat#hp_recovery.first_aid.effect")
+
     def test_three_failures_is_death(self):
         self.fall()
         self.assert_refused("DEATH_SAVES", state_changes=[

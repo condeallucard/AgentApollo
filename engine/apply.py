@@ -269,6 +269,10 @@ def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) ->
             continue
         after_doc = c.load(rel, {})
         after = _dying_saves(after_doc)
+        conds = {x.get("id") for x in after_doc.get("conditions", []) or [] if isinstance(x, dict)}
+        if after is None and (after_doc.get("status") == "dead" or "estabilizado" in conds
+                              or int(((after_doc.get("stats") or {}).get("hp") or {}).get("current", 0)) >= 1):
+            continue  # saiu de 'morrendo' no mesmo turno: morto, estabilizado ou de pé
         if w["nat20"] and int(((after_doc.get("stats") or {}).get("hp") or {}).get("current", 0)) >= 1:
             continue  # 20 natural: recupera 1 PV (checks.json#death_saves)
         expected = {k: before[k] + w[k] for k in ("successes", "failures")}

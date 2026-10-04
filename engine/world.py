@@ -58,6 +58,23 @@ def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
     return due
 
 
+def recovery_due(c: Campaign, days: int) -> list[str]:
+    """Quem passou dias abaixo do máximo: PC e presentes na cena (combat.json#hp_recovery, magic.json#recovery)."""
+    who = [c.meta.get("player_character")] + list(c.load("scene.json", {}).get("present", []))
+    out = []
+    for cid in dict.fromkeys(w for w in who if w):
+        ch = c.character(cid) or {}
+        if ch.get("status") != "alive" or ch.get("monster"):
+            continue
+        st = ch.get("stats") or {}
+        low = [f"{label} {p['current']}/{p['max']}" for label, p in (("PV", st.get("hp") or {}), ("mana", st.get("mana") or {}))
+               if isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) and p["current"] < p["max"]]
+        if low:
+            out.append(f"Recuperação em {days} dia(s): {cid} {', '.join(low)} — aplicar pelo repouso do período "
+                       f"(rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)")
+    return out
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -148,6 +165,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
+    if end_abs > start_abs:
+        pending += recovery_due(c, end_abs - start_abs)
     for npc, in_scene in initiative_due(c, end_abs):
         where = "age em cena (está presente)" if in_scene else "age fora de cena"
         pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")

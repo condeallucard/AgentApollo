@@ -137,8 +137,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("POOL_OVER_MAX", f"{pool} atual {p['current']} > máximo {p['max']}", where)
             if pool == "mana" and p["current"] < 0:
                 rep.error("POOL_NEGATIVE", "mana negativa", where)
-            if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and "morrendo" not in [x.get("id") for x in ch.get("conditions", []) if isinstance(x, dict)]:
-                rep.warn("HP_ZERO", "PV ≤ 0 sem condição 'morrendo' (SM §34)", where)
+            down = {x.get("id") for x in ch.get("conditions", []) if isinstance(x, dict)} & {"morrendo", "estabilizado"}
+            if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and not down:
+                rep.warn("HP_ZERO", "PV ≤ 0 sem condição 'morrendo' ou 'estabilizado' (SM §34; combat.json#hp_recovery)", where)
         ds = u.rules("checks").get("death_saves", {})
         for cond in ch.get("conditions", []) or []:
             saves = cond.get("saves") if isinstance(cond, dict) and cond.get("id") == "morrendo" else None

@@ -12,7 +12,9 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
 2. Resolução por escala (`ranks.json#scale_resolution`): 2+ ranks acima →
    automático.
 3. CD pela **natureza** do alvo: `threat:<rank>`, `social:<categoria>`,
-   `ac:<id>`, `passive:<id>:<ATR>` (`checks.json`).
+   `ac:<id>`, `passive:<id>:<ATR>` (`checks.json`), `death` (teste de morte)
+   ou qualquer CD numérica de tabela com `rule:<arquivo>#<caminho>` (ex.:
+   `rule:combat#hp_recovery.first_aid.dc`) — nunca um número solto.
 4. Rola pelo engine (`check`, `roll`) com `--turn`; nunca de cabeça.
    Feitiço: `engine cast` (custo de mana × sobrecarga, Canto de Amplificação,
    rank efetivo e dano pela ficha e por `ranks.json`/`magic.json`; o `apply`
@@ -20,7 +22,9 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
 5. Converte o resultado em operações (`by: rules`): PV, mana, dinheiro,
    itens, condições, ferimentos, progresso de quest, relações mecânicas.
 6. Preço: tabela + região + condições, e o já praticado
-   (`python3 -m engine price <item> --campaign <c> --region <loc>`); registra
+   (`python3 -m engine price <item> --campaign <c> --region <loc>`, que já
+   aplica o modificador regional do local e as condições ativas de
+   `world/state.json` com `price_modifiers`); registra
    o preço praticado em `world/prices.json`. Item sem tabela nem registro:
    ancora pela régua de moedas (SM §24) e registra no primeiro uso. Preço
    registrado se mantém: mudar exige `variation` (região, evento, raridade

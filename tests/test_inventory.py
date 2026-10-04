@@ -108,6 +108,20 @@ class PracticedPriceTest(SandboxCase):
         code, env = self.price("corda_15m")
         self.assertEqual((code, env["data"]["price_copper"]), (0, 12))  # bem miúdo da tabela (rpg_adaptation)
 
+    def test_price_follows_the_local_market(self):
+        """SM §24: evento (condição do mundo) e região mudam o preço; o PC nunca."""
+        code, env = self.price("refeicao_taberna", "--campaign", "teste", "--region", "loc_vila")
+        self.assertEqual(env["data"]["price_copper"], 8)
+        self.play(state_changes=[op("world", "append", "world/state.json", "conditions",
+                                    {"id": "cond_farinha", "kind": "economia", "scope": "loc_roa", "description": "farinha cara",
+                                     "since_day": 162000, "until_day": 162060, "price_modifiers": {"comida": 1.25}})])
+        code, env = self.price("refeicao_taberna", "--campaign", "teste", "--region", "loc_vila")  # loc_vila fica em Roa
+        self.assertEqual((env["data"]["price_copper"], env["data"]["conditions"]), (10, ["cond_farinha"]))
+        code, env = self.price("refeicao_taberna", "--campaign", "teste", "--region", "loc_ars")
+        self.assertEqual(env["data"]["price_copper"], 8)  # fora do escopo
+        code, env = self.price("equipamento_inicial_usado", "--campaign", "teste", "--region", "loc_continente_demonio")
+        self.assertEqual((env["data"]["price_copper"], env["data"]["region_kinds"]), (260, ["continente_demonio"]))
+
     def test_practiced_region_must_exist(self):
         self.assert_refused("REF", state_changes=[practiced("adaga", 35, region="loc_atlantida")])
 
