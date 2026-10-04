@@ -13,3 +13,6 @@ escreva narrações reais e rode `E("narration", camp)` + a rubrica de
 `gm/narration_review.md`.
 
 Depois de mudar engine ou regras no repo: `refresh_engine()`.
+
+Rodadas jogadas: `rodada2/` (2026-10-04 — santidade, Herança, banco, guerra, família,
+narração), com o placar de cada roteiro no README da pasta.

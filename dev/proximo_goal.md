@@ -1,23 +1,29 @@
-# Próximo /goal — estresse do Mundo Pleno, rodada 2
+# Próximo /goal — estresse do Mundo Pleno, rodada 3
 
-> Pronto para colar. A rodada 1 (2026-10-04) está em `dev/achados.md`
-> (Resolvidos) e no PR condeallucard/AgentApolo#2.
+> Pronto para colar. A rodada 1 e a rodada 2 (2026-10-04) estão em `dev/achados.md`
+> (Resolvidos) e no PR condeallucard/AgentApolo#2; os roteiros da rodada 2 em
+> `dev/playtest/rodada2/`.
 
 ```
-/goal Modo desenvolvimento. Leia AGENTS.md, RETOMAR.md, dev/achados.md e dev/playtest/README.md. Continue o estresse do Mundo Pleno SEMPRE em cópias isoladas (dev/playtest/driver.py — nunca a demo nem o workspace real), com personagens high-end/overpower e nomes no padrão de `python3 -m engine canon get cult_nomes`:
-1) caminho da santidade: PC venerado pela população até virar quase um Santo/Deus (devoção, fama, Igreja de Milis, culto próprio, presença pública);
-2) Herança em liberação total (estágios contida → inicial → total, custo, testemunhas, fama de anomalia);
-3) Reencarnado criando banco e papel-moeda (Fazenda, monopólio, espionagem de vizinhos, corrida bancária com causa);
-4) guerra de domínio nas 3 camadas (estratégica, tática, consequência) e campanha de atração populacional;
-5) romance, casamento e poligamia com vínculo 0–5, ciúme e família;
-6) corrigir o achado aberto: venda de escravo não transfere o owner do selo.
+/goal Modo desenvolvimento. Leia AGENTS.md, RETOMAR.md, dev/achados.md e dev/playtest/README.md. Continue o estresse do Mundo Pleno SEMPRE em cópias isoladas (dev/playtest/driver.py e dev/playtest/rodada2/base.py — nunca a demo nem o workspace real), com personagens high-end/overpower e nomes no padrão de `python3 -m engine canon get cult_nomes`:
+1) fechamento da estação com banco: juros dos empréstimos, lucro e prejuízo do banco, dívida pública financiando projeto, e a capacidade de absorção da onda migratória (moradia, comida, trabalho) virando crise quando não acompanha;
+2) recuperação do esgotamento severo da Herança e das condições com prazo pelo tick;
+3) campanha geracional: filhos crescendo no skip, educação, herança da casa entre filhos de mães diferentes, pais do PC envelhecendo;
+4) desafio de posto nas Sete Potências (monumento, fama global, fila de desafiantes) e duelo de elite em 4 fases;
+5) o Deus Exterior em milagre e contrapartida sob estresse (presença, custo, quase-morte).
 Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit e push na branch claude/brave-einstein-yjjczk (o PR #2 acompanha). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, atualize RETOMAR.md (`python3 -m engine retomar --mode dev --next "…"`) e a descrição do PR.
 ```
 
 ## Fica com o autor (fora do /goal)
 
-- Revisar as faixas `rpg_adaptation` novas: bens miúdos (`rules/economy.json#items`),
+- Revisar as faixas `rpg_adaptation` da rodada 1: bens miúdos (`rules/economy.json#items`),
   `rules/combat.json#hp_recovery`, `rules/domain.json#military_proportionality` e
   `#vassal_obligations`, `rules/narration.json#earth_terms`.
+- Revisar as réguas de mesa da rodada 2: passo de devoção ±10 por turno
+  (`rules/domain.json#popular_sentiment.devotion`), limiar de renome 60 para a reação da
+  Igreja (`rules/social.json#fame.anomaly_reaction`), vínculo ±1 por turno
+  (`#marriage_and_family.bond_step_per_turn`), prazos de migração 14/60 dias e faixas 10 %/2 %
+  (`rules/domain.json#population_attraction`), e a leitura de que o Continente Demônio aceita
+  poligamia (`#marriage_and_family.polygamy_customs`).
 - Revisar o guia de nomes (`canon/culture/costumes.json#cult_nomes`) e a decisão
   de `policies/content.md` §1.5.
