@@ -60,7 +60,8 @@ Preencha o registro do turno (formato em `docs/state_format.md`):
 `intent`, `resolution`, `state_changes` (com `by`), `npc_decisions`,
 `knowledge_changes`, `facts`, `rumors`, `events` (com `witnesses`),
 `memory`, `time.advance_minutes`, `scene`, `menu`, `mentions`,
-`content_flags` e a `narrative` (escrita **a partir** da resolução).
+`content_flags` e a `narrative` (escrita **a partir** da resolução; é o
+texto inteiro mostrado ao jogador, com 🎲/⚙️ e o menu — `agents/narrator.md`).
 
 ```bash
 python3 -m engine apply <c> T…
@@ -106,6 +107,7 @@ spell, defend, flee) · `explore.*` (search, travel, investigate) ·
 | `STALE_REVISION` | o turno foi escrito antes de outro ser aplicado | `turn discard` e `turn new` |
 | `PERMISSION` | papel escrevendo fora do contrato | troque o `by` ou o canal (ex.: conhecimento vai em `knowledge_changes`) |
 | `NPC_UNKNOWN_KNOWLEDGE` | NPC usou algo que não sabe | refaça a decisão com `knows` |
+| `RETRACT_RETCON_ONLY` | `retract` de conhecimento fora de `meta.retcon` | esquecer na ficção é item novo; anular só por `/retcon` aprovado |
 | `MENTION_UNREGISTERED` | a narrativa cita entidade não registrada | crie a entidade (`create`) no mesmo turno |
 | `ROLL_UNVERIFIED` | rolagem "engine" sem log | role pelo engine com `--turn` |
 | `ROLL_REF` | a operação grava número diferente da rolagem que cita | grave o total rolado (`reason: roll:<id>`) |

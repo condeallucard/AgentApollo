@@ -35,7 +35,8 @@ def holder_valid(c: Campaign, holder: str) -> bool:
 
 
 def own_items(c: Campaign, holder: str) -> list[dict]:
-    return list(c.load(holder_path(holder), {"items": []}).get("items", []))
+    """Itens vigentes; o retirado por /retcon fica no arquivo, mas ninguém sabe dele."""
+    return [i for i in c.load(holder_path(holder), {"items": []}).get("items", []) if not i.get("retracted")]
 
 
 def sources_for(c: Campaign, character_id: str) -> list[str]:
@@ -74,6 +75,8 @@ def who_knows(c: Campaign, ref: str) -> list[dict]:
     for rel in c.listdir("knowledge"):
         data = c.load(rel)
         for item in data.get("items", []):
+            if item.get("retracted"):
+                continue
             if ref in (item.get("fact"), item.get("event"), item.get("id")) or ref in (item.get("about") or []):
                 found.append({"holder": data.get("holder"), "item": item})
     return found

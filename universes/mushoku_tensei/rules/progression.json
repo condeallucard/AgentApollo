@@ -1,7 +1,7 @@
 {
   "source": "SM §36, §13, §9–11",
   "xp": false,
-  "rule": "Progressão = treino narrado + marcos. Subir rank exige tempo de prática + geralmente tutor do rank acima + feito de demonstração",
+  "rule": "Progressão = treino narrado + marcos. Subir rank exige tempo de prática + feito de demonstração; o tutor do rank acima acelera (ver #tutor)",
   "training_days": {
     "source": "SM §36 (faixas em palavras); números em dias = rpg_interpretation",
     "intermediario": {
@@ -36,10 +36,14 @@
     }
   },
   "tutor": {
-    "required_from_rank": "santo",
-    "without_tutor_ceiling": "avancado",
-    "exception": "marco extraordinário registrado (genialidade)",
-    "source": "SM §36"
+    "source": "rpg_adaptation",
+    "note": "SM §36 diz 'geralmente tutor' e 'sem mestre, teto prático = Avançado'. Decisão do autor (2026-10-04): o tutor acelera, não bloqueia — ninguém fica preso no teto, e Rei+ sem ninguém acima no mundo continua subindo",
+    "from_rank": "santo",
+    "feat_required": "sempre: reason 'marco:<feito de demonstração>' (engine PROMOTION_FEAT), com ou sem tutor",
+    "without_tutor_days_factor": 1.5,
+    "self_taught": "traço com mechanics.self_taught (catálogo ou ficha) anula o fator: o autodidata pesquisa, experimenta e demonstra no tempo normal",
+    "tutor_bonus": ["tempo normal de treino (sem o fator)", "vantagem no teste do feito de demonstração", "técnicas nomeadas da escola (são transmitidas)"],
+    "tutor_rank": "tutor citado ('tutor:<id>') precisa ter a disciplina acima do rank alvo (engine TUTOR_RANK)"
   },
   "milestones": {
     "menor": [

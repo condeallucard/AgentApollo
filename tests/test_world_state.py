@@ -64,7 +64,7 @@ class ManaMaturationTest(SandboxCase):
 
 
 class TutorTest(SandboxCase):
-    """SM §36: chegar a Santo ou acima exige tutor de rank superior ou marco."""
+    """SM §36 + decisão do autor (rules/progression.json#tutor): Santo+ exige feito de demonstração; tutor é bônus."""
 
     def setUp(self):
         super().setUp()
@@ -76,18 +76,20 @@ class TutorTest(SandboxCase):
         extra = {"reason": reason} if reason else {}
         return [op("rules", "set", PCF, "abilities.disciplines.agua", "santo", **extra)]
 
-    def test_promotion_without_tutor_is_refused(self):
-        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote())
-        self.assert_refused("TUTOR_REQUIRED", intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_santa_agua"))
+    def test_promotion_needs_a_feat_even_with_tutor(self):
+        self.assert_refused("PROMOTION_FEAT", intent={"type": "train.magic"}, state_changes=self.promote())
+        self.assert_refused("PROMOTION_FEAT", intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_rei_agua"))
 
-    def test_promotion_with_higher_tutor_or_milestone(self):
-        self.play(intent={"type": "train.magic"}, state_changes=self.promote("tutor:npc_rei_agua"))
+    def test_self_taught_feat_is_enough(self):
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:derrotou o Rei Hidra sozinha"))
         self.assertEqual(self.char()["abilities"]["disciplines"]["agua"], "santo")
 
-    def test_milestone_also_counts(self):
-        self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:derrotou o Rei Hidra sozinha"))
+    def test_cited_tutor_must_be_above(self):
+        self.assert_refused("TUTOR_RANK", intent={"type": "train.magic"},
+                            state_changes=self.promote("marco:feito diante da banca; tutor:npc_santa_agua"))
+        self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:feito diante da banca; tutor:npc_rei_agua"))
 
-    def test_below_santo_needs_no_tutor(self):
+    def test_below_santo_needs_no_feat(self):
         self.play(intent={"type": "train.magic"}, state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "avancado")])
 
 

@@ -33,7 +33,7 @@
 
 ## Time skip / marco
 - [ ] Protocolo do SM §13 completo (`gm/time_and_world.md`)
-- [ ] Treino justifica o rank novo (tutor? anos? feito?)
+- [ ] Treino justifica o rank novo (anos — ×1,5 sem tutor nem `self_taught` —, e o feito de demonstração)
 - [ ] Corpo, idade e família atualizados; descrição física refeita
 - [ ] O mundo mudou no intervalo (política, mortes, preços regionais)
 - [ ] Patrono com vínculo ativo seguiu o dial de presença (nem mudo, nem onipresente)

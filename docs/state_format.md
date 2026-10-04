@@ -313,6 +313,13 @@ adultos no nascimento (`CHILD_PARENTS`).
 NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
 facções de `faction_ids`.
 
+Item com `retracted: {"turn", "reason"}` foi anulado por `/retcon`: fica no
+arquivo, mas sai do `knows`, do `who-knows` e das decisões de NPC
+(`NPC_UNKNOWN_KNOWLEDGE`). Só um turno `meta.retcon` retira, com
+`knowledge_changes: [{"holder": "npc_x", "retract": "K0012", "reason": "retcon:<motivo>"}]`
+(`RETRACT_RETCON_ONLY`). Quem esquece ou muda de ideia na ficção ganha
+item novo; o antigo não se retira.
+
 ## `agent_state/<npc>.json` e `agent_state/world.json`
 
 ```json

@@ -25,7 +25,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
    `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
    `events` (com `witnesses`), `memory`, `time`, `scene`, `menu`,
-   `mentions`, `narrative` (escrita a partir da resolução).
+   `mentions`, `narrative` (escrita a partir da resolução; o texto inteiro
+   que o jogador vê, com 🎲/⚙️ e o menu 5 + 1).
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada gravado;
    corrija e aplique de novo, ou `turn discard`. Sem Python: checklist de
    `gm/state_changes.md` e `applied: manual`.

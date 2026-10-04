@@ -14,12 +14,12 @@ python3 -m engine narration <c> --turn T…
 
 | Critério | O que confere |
 |---|---|
-| `MENU` | as 5 opções do registro, numeradas, + "6. Outra ação" no texto |
+| `MENU` | as 5 opções do registro, numeradas, + "6. Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
 | `ROLLS` | cada rolagem com linha 🎲 (o total) e ⚙️ quando há CD |
 | `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa (as linhas 🎲/⚙️ podem citar a ficha) |
 | `AGENCY` | nada de sentir, pensar ou decidir pelo PC (`rules/narration.json#agency_patterns`) |
-| `REGISTER` | parágrafos de prosa na faixa do registro — vida 2–4, tensão 3–5, épico 5–8 (sem teto rígido: tolera +2) |
-| `NO_RECAP` | o primeiro parágrafo não repete o que o jogador escreveu |
+| `REGISTER` | piso de parágrafos do registro — vida 2, tensão 3, épico 5; sem teto (diálogo abre um parágrafo por fala; o inchado é a dimensão Densidade da rubrica) |
+| `NO_RECAP` | a narração do primeiro parágrafo não repete o que o jogador escreveu (falas em travessão ou aspas não contam: fala declarada em discurso direto é cena) |
 | `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`) |
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |

@@ -25,7 +25,7 @@ nunca são alvo de operação.
 | Situação | `reason` exigido |
 |---|---|
 | mana máxima sobe após a maturação | `trait:<id do traço>` presente na ficha |
-| disciplina ou espada sobe a Santo+ | `tutor:<id>` (tutor de rank acima) ou `marco:<feito>` |
+| disciplina ou espada sobe a Santo+ | `marco:<feito de demonstração>`, sempre; com tutor, `marco:<feito>; tutor:<id>` (rank acima) |
 | morto volta à vida | `ressurreicao:<cura rank deus>` ou `retcon:<motivo aprovado>` |
 | estágio da Herança sobe (SM XI-5) | `marco:<medio\|maior\|supremo>:<feito>` do nível do estágio |
 | título novo na ficha (SM §29) | `concedido:<quem concede>` ou `conquista:<domínio\|local>` |
@@ -49,7 +49,7 @@ Antes de aplicar, confirme **todos**:
 6. **Conhecimento:** `told` tem `via`; conhecimento de domínio `earth` só
    no PC reencarnado (SM §5-A).
 7. **Mana:** máximo não sobe após os `maturation_age` anos sem traço (SM §18).
-8. **Progressão:** Santo+ só com tutor de rank acima ou marco (SM §36).
+8. **Progressão:** Santo+ só com feito de demonstração; tutor é bônus, não porta (SM §36, `rules/progression.json#tutor`).
 9. **Vínculo:** `bond` não sobe em turno `time.*` (SM §32).
 10. **Quest:** aceitar no máximo 1 rank acima do rank de guilda (SM §21).
 11. **Política:** ação hostil de facção (`hostile_to` + `faction`) só se a

@@ -334,7 +334,8 @@
         {
           "id": "mestre_de_todas_as_artes",
           "name": "Mestre de Todas as Artes",
-          "effect": "vida adulta em AVANÇADO em todas as disciplinas + uma escola de espada + conjuração silenciosa; Santo+ ainda é jornada"
+          "effect": "vida adulta em AVANÇADO em todas as disciplinas + uma escola de espada + conjuração silenciosa; Santo+ ainda é jornada, mas autodidata (treina sem tutor no tempo normal)",
+          "mechanics": {"self_taught": true}
         },
         {
           "id": "poder_conceitual_heranca",

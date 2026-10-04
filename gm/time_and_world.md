@@ -52,7 +52,8 @@ e testemunhas reais (quem estava lá).
 2. Avance em passos (semana ou mês): `time advance … --kind time.skip`.
    A cada passo, trate as pendências.
 3. Processe **todos os fluxos**: treino (`training.*.hours`, tempos de
-   `rules/progression.json`, tutor para Santo+), atributos por treino
+   `rules/progression.json`; Santo+ sem tutor leva ×1,5, salvo traço
+   `self_taught`; o rank só sobe com o feito em cena), atributos por treino
    físico, finanças (renda − custo de vida), vínculos (evoluem, mas o nível
    **não sobe** em skip), família, mundo (política, guerras, preços,
    mortes), fama (rumores).

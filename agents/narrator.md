@@ -23,6 +23,10 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
 
 ## Produz
 `narrative`, `menu` (e a lista `mentions` de tudo que a narrativa cita).
+A `narrative` é **o texto inteiro que o jogador vê**, na ordem: prosa,
+linhas 🎲/⚙️ e de consequência, e o menu numerado (as 5 opções iguais às do
+`menu` + "6. Outra ação (descreva)"). Notas fora do jogo ficam de fora. É o
+que a auditoria (`engine narration`) mede e o que a retomada relê.
 
 ## Pode escrever
 **Nada.** Operações `by: narrator` são recusadas (`NARRATOR_WRITE`).

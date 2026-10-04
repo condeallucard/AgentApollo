@@ -60,6 +60,10 @@ sempre em profundidade total. Só o **personagem** tem diais.
 4. **O jogador ajusta por cima.** O que não comentar está aceito.
 5. Qualquer coisa além das 3–4 perguntas o GM **decide** com a leitura mais
    generosa e documenta na ficha — ajustável depois sem cerimônia.
+   O que o GM decide sozinho é **ficha** (números, contornos, retrato).
+   **Passado com fato referenciável** — missões já feitas, quem sabe de um
+   segredo, dívidas, inimigos — só entra no primeiro turno se o jogador
+   declarou ou viu na proposta; senão vira gancho em aberto.
 
 **Regra de ouro:** na proposta, o GM erra para CIMA. Propor contido e
 esperar o jogador reclamar é o anti-padrão que este fluxo existe para matar.

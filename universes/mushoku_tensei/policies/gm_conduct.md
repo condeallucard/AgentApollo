@@ -47,6 +47,9 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Rotação de elenco:** NPC de vínculo nunca some sem razão narrada.
 - **Relógios de facção:** cada facção ativa tem uma agenda que avança com ou
   sem o PC olhando; o jogador fica sabendo pelos efeitos.
+- **Segmento é progresso concreto:** o relógio enche quando a facção acha,
+  consegue ou faz algo (prova, aliado, ato). Suspeita, pergunta sem resposta
+  ou intenção não enchem segmento; viram iniciativa de NPC até darem fruto.
 - **Iniciativa reativa:** toda ação pública relevante do PC gera reação de
   pelo menos uma facção ou NPC no turno ou na sessão seguinte.
 - **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e

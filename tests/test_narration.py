@@ -39,6 +39,16 @@ class NarrationAuditTest(SandboxCase):
         for code in ("MENU", "AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):
             self.assertFalse(checks[code], code)
 
+    def test_declared_speech_is_not_recap_and_dialogue_has_no_ceiling(self):
+        # policies/narration.md §1 (fala declarada em discurso direto) × §2 (não recapitular; sem teto rígido)
+        said = "Pode cortar o dinheiro, tio. Eu me viro sozinho."
+        talk = "\n\n".join(f"— Fala {i} de Bruno, curta e seca." for i in range(12))
+        speech = f"— {said} — Ana cruza os braços.\n\n{talk}\n\n" + GOOD
+        checks = self.audit(narrative=speech, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
+        self.assertTrue(checks["NO_RECAP"] and checks["REGISTER"], checks)
+        recap = f"Ana diz ao tio que ele pode cortar o dinheiro, que ela se vira sozinho.\n\n" + GOOD
+        self.assertFalse(self.audit(narrative=recap, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])["NO_RECAP"])
+
     def test_rolls_and_consequence_must_show(self):
         from engine import checks as ck
 

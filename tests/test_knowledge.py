@@ -73,6 +73,19 @@ class KnowledgeTest(SandboxCase):
         self.play(events=[event], npc_decisions=[
             {"npc": "npc_bruno", "decision": "finge não ouvir", "uses_knowledge": [], "perceived": ["@0"]}])
 
+    def test_retract_only_in_retcon(self):
+        # AGENTS.md §4 e §13 item 7: conhecimento aplicado só some por /retcon aprovado; fica no arquivo, sai do knows
+        kid = self.kid("npc_bruno", "moleiro")
+        retract = [{"holder": "npc_bruno", "retract": kid, "reason": "retcon:inventado_na_criacao"}]
+        self.assert_refused("RETRACT_RETCON_ONLY", knowledge_changes=retract)
+        self.play(intent={"type": "meta.retcon"}, relevant=False, knowledge_changes=retract)
+        self.assertNotIn("O moleiro deve dinheiro ao agiota", self.beliefs("npc_bruno"))
+        self.assertNotIn(kid, knowledge_ids(self.reopen(), "npc_bruno"))
+        item = next(i for i in self.load("knowledge/npc_bruno.json")["items"] if i["id"] == kid)
+        self.assertEqual(item["retracted"]["reason"], "retcon:inventado_na_criacao")
+        self.assert_refused("NPC_UNKNOWN_KNOWLEDGE", npc_decisions=[
+            {"npc": "npc_bruno", "decision": "cobra o moleiro", "uses_knowledge": [kid], "perceived": []}])
+
     def test_learning_by_being_told(self):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, knowledge_changes=[
             {"holder": PC, "item": {"belief": "O moleiro deve dinheiro ao agiota", "source": "told", "via": "npc_bruno",

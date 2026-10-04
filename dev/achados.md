@@ -8,7 +8,48 @@
 
 ## Abertos
 
+- 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" foi citado
+  na fala de Liese sem ficha; o `MENTION_UNREGISTERED` não pegou porque a
+  lista `mentions` é declarada pelo próprio GM e o omitiu. Esperado: nome
+  próprio de pessoa na `narrative` que não bate com nenhuma ficha, local,
+  facção ou cânone vira aviso na auditoria (`engine narration`). Risco:
+  ruído com nomes de lugar e de cânone. Pendência de jogo: registrar o Tobi
+  se ele voltar. Arquivos: `engine/narration.py`, `engine/apply.py`
+  (`_check_mentions_and_content`).
+
 ## Resolvidos
+
+- 2026-10-04 · `klein_caelwyn` T000008 (`meta.retcon`) · O retcon não tinha
+  como anular conhecimento (K0012 de Margit e K0016 de Klein sobre o Wyn
+  ficaram no `knows`). Corrigido: `knowledge_changes: [{"holder", "retract":
+  "K…", "reason": "retcon:<motivo>"}]`, só em `meta.retcon`
+  (`RETRACT_RETCON_ONLY`); o item fica no arquivo com `retracted` e sai do
+  `knows`, do `who-knows` e das decisões de NPC (`engine/apply.py`,
+  `engine/knowledge.py`, `docs/state_format.md`, `gm/save_and_resume.md`;
+  `test_knowledge.py::test_retract_only_in_retcon`). Lição de condução
+  transposta: relógio só enche com progresso concreto, suspeita não
+  (`policies/gm_conduct.md` §3), e passado com fato referenciável (missões
+  feitas, quem sabe de um segredo) só entra na criação se o jogador
+  declarou ou viu na proposta (`gm/character_creation.md` passo 5).
+  Pendência de jogo: um turno `meta.retcon` retirando K0012 e K0016.
+- 2026-10-04 · `klein_caelwyn` · Tutor deixou de ser porta (decisão do
+  autor sobre o SM §36): Santo+ sobe sempre por feito de demonstração
+  (`PROMOTION_FEAT`); o tutor é bônus (tempo normal, vantagem no teste do
+  feito, técnicas da escola) e, se citado, tem rank acima (`TUTOR_RANK`);
+  sem tutor o treino leva ×1,5, salvo traço `mechanics.self_taught`
+  (Mestre de Todas as Artes já o tem no catálogo); Rei+ sem ninguém acima
+  continua subindo (`rules/progression.json#tutor` como `rpg_adaptation`,
+  `rules/origins.json`, `gm/state_changes.md`, `gm/time_and_world.md`,
+  `test_world_state.py::TutorTest`).
+- 2026-10-04 · `klein_caelwyn` T000007 · Auditoria da narração em 57 %.
+  Decidido: (1) fala declarada pode abrir a cena e não é recapitulação; o
+  `NO_RECAP` só compara a narração, sem as falas em travessão ou aspas
+  (`policies/narration.md` §2); (2) faixa de parágrafos é piso e ritmo, não
+  teto: `REGISTER` só reprova o ralo, e o inchado fica na rubrica de
+  Densidade (§3); (3) a `narrative` é o texto inteiro que o jogador vê, com
+  🎲/⚙️ e o menu 5 + 1 (`agents/narrator.md`, `gm/turn.md`, skill
+  `rpg-turn`). T000002–T000007 ficam reprovando `MENU` (e T000003 `ROLLS`):
+  turno aplicado não se reescreve (`test_narration.py`).
 
 - 2026-10-04 · `klein_caelwyn` T000003 · Fala declarada do PC saía em
   resumo indireto. Virou regra do projeto: fala declarada = discurso

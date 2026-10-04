@@ -152,7 +152,7 @@ diretriz narrativa · **AUS** = ausente.
 |---|---|---|---|
 | Sem XP: treino narrado + marcos | SM §36 | IMPL | `engine/progression`: horas de treino acumuladas por disciplina + marcos |
 | Tempos de referência por rank | SM §36 | IMPL | Iniciante→Interm. meses; →Avançado 1–3 anos; →Santo 3–10; Santo→Rei décadas |
-| Sem tutor, teto prático = Avançado | SM §36 | IMPL (invariante) | Promoção a Santo+ exige `tutor_id` de rank superior ou marco extraordinário |
+| Tutor acelera, não bloqueia (decisão do autor sobre o SM §36) | SM §36 + `rpg_adaptation` | IMPL (invariante) | Promoção a Santo+ exige `marco:<feito>` (`PROMOTION_FEAT`); tutor citado precisa de rank acima (`TUTOR_RANK`); sem tutor ×1,5 dias, salvo `self_taught` |
 | Marcos menor/médio/maior/supremo | SM §36 | IMPL | |
 | +1 atributo por marco de treino físico | SM §6, §36 | IMPL | |
 | Reencarnado: treino infantil rende em dobro | SM §5-A | IMPL | Multiplicador |
@@ -385,8 +385,8 @@ contrário, e há teste para isso.
 5. No máximo 1 Reencarnado por campanha (SM §5).
 6. Conhecimento de domínio `earth` só existe no PC reencarnado; o NPC Agent
    não pode recebê-lo nem emiti-lo (SM §5-A).
-7. Promoção a Santo+ exige tutor de rank superior ou marco extraordinário
-   (SM §36).
+7. Promoção a Santo+ exige feito de demonstração; o tutor, se houver, tem
+   rank superior (SM §36, `rules/progression.json#tutor`).
 8. Time skip não aumenta nível de vínculo (SM §32).
 9. Ação hostil de facção exige facção registrada com agenda no mapa
    político (SM §30).

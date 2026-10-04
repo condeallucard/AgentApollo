@@ -32,6 +32,10 @@
 - Proibido recapitular o que o jogador escreveu ou resumir a cena anterior —
   paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
   consequência), não pela ação do PC (dev/medicao_narracao.md).
+- **Fala declarada pode abrir a cena.** Ela não é recapitulação: é o PC
+  agindo em discurso direto (§1). Se é a fala que move a cena, o turno abre
+  por ela, com o mundo reagindo no mesmo parágrafo ou no seguinte; o que
+  não se faz é narrar de novo, em resumo, a ação ou a fala.
 - Toda resposta é **cena** (sensorial, com voz de NPC e consequência), não
   relatório em tom de ata.
 
@@ -42,6 +46,10 @@
 | **Vida** (padrão) | cidade, vínculo, negócio, governo | prosa direta, 2–4 parágrafos, o diálogo carrega |
 | **Tensão** | combate comum, negociação dura, infiltração | ritmo curto, sensorial, consequência a cada troca, 3–5 parágrafos |
 | **Épico** (obrigatório nos marcos) | liberação de poder, duelo de elite, feitiço-lenda, coroação | 5–8 parágrafos; o mundo reage; testemunhas; o nome em destaque; uma batida de silêncio no fim |
+
+As faixas de parágrafos são piso e ritmo típico, não teto: cena de
+diálogo abre um parágrafo por fala e passa da faixa sem erro. O que mede o
+excesso é a densidade (§2), não a contagem.
 
 ### Decupagem do registro épico ("episódio de anime")
 1. o instante antes; 2. o canto/nome (ou, no silencioso, o mundo mudando

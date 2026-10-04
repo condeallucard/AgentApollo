@@ -589,20 +589,16 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
                 if (age is None or age >= u.maturation_age()) and not by_trait:
                     rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18)")
-            # tutor para Santo+ (SM §36); rank inválido fica para o validador (BAD_RANK)
+            # Santo+ sobe por feito de demonstração; tutor é bônus (SM §36, rules/progression.json#tutor);
+            # rank inválido fica para o validador (BAD_RANK)
             santo = u.rank_index("santo")
-            for disc, rank in ((after.get("abilities") or {}).get("disciplines") or {}).items():
-                old = ((b.get("abilities") or {}).get("disciplines") or {}).get(disc)
+            ab_new, ab_old = after.get("abilities") or {}, b.get("abilities") or {}
+            promotions = [(d, r, (ab_old.get("disciplines") or {}).get(d)) for d, r in (ab_new.get("disciplines") or {}).items()]
+            promotions.append(("espada", (ab_new.get("sword") or {}).get("rank"), (ab_old.get("sword") or {}).get("rank")))
+            for disc, rank, old in promotions:
                 new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
                 if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
-                    if not _promotion_justified(c, reasons, disc, rank):
-                        rep.error("TUTOR_REQUIRED", f"{rel}: {disc} → {rank} exige reason 'tutor:<id>' com rank acima ou 'marco:<feito>' (SM §36)")
-            sw_new = ((after.get("abilities") or {}).get("sword") or {}).get("rank")
-            sw_old = ((b.get("abilities") or {}).get("sword") or {}).get("rank")
-            new_i, old_i = _rank_or_none(u, sw_new), _rank_or_none(u, sw_old)
-            if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
-                if not _promotion_justified(c, reasons, "espada", sw_new):
-                    rep.error("TUTOR_REQUIRED", f"{rel}: espada → {sw_new} exige tutor ou marco (SM §36)")
+                    _check_promotion(c, rep, rel, reasons, disc, rank)
             # título é concedido, nunca autoproclamado (SM §29)
             if before is not None and not intent_type.startswith("creation."):
                 old_titles = {json.dumps(t, sort_keys=True, ensure_ascii=False) for t in b.get("titles", []) or []}
@@ -759,20 +755,22 @@ def _rank_or_none(u, rank) -> int | None:
         return None
 
 
-def _promotion_justified(c: Campaign, reasons: list[str], discipline: str, rank: str) -> bool:
+def _check_promotion(c: Campaign, rep: Report, rel: str, reasons: list[str], discipline: str, rank: str) -> None:
+    """Santo+: o feito de demonstração é obrigatório; o tutor, se citado, tem rank acima (é bônus, não porta).
+    Uma reason pode juntar os dois: 'marco:<feito>; tutor:<id>'."""
     u = c.universe
-    for r in reasons:
-        if r.startswith("marco:") and len(r) > len("marco:"):
-            return True
-        if r.startswith("tutor:"):
-            tutor = c.character(r.split(":", 1)[1])
-            if not tutor:
-                continue
-            ab = tutor.get("abilities") or {}
-            trank = (ab.get("sword") or {}).get("rank") if discipline == "espada" else (ab.get("disciplines") or {}).get(discipline)
-            if trank and (_rank_or_none(u, trank) or 0) > (_rank_or_none(u, rank) or 0):
-                return True
-    return False
+    parts = [p.strip() for r in reasons for p in r.split(";")]
+    if not any(p.startswith("marco:") and len(p) > len("marco:") for p in parts):
+        rep.error("PROMOTION_FEAT", f"{rel}: {discipline} → {rank} exige reason 'marco:<feito de demonstração>' "
+                                    f"(SM §36; o tutor dá vantagem no teste do feito, não o substitui)")
+    for p in parts:
+        if not p.startswith("tutor:"):
+            continue
+        tutor = c.character(p.split(":", 1)[1].strip())
+        ab = (tutor or {}).get("abilities") or {}
+        trank = (ab.get("sword") or {}).get("rank") if discipline == "espada" else (ab.get("disciplines") or {}).get(discipline)
+        if not trank or (_rank_or_none(u, trank) or 0) <= (_rank_or_none(u, rank) or 0):
+            rep.error("TUTOR_RANK", f"{rel}: {p} não tem {discipline} acima de {rank} — tutor ensina o rank que já tem")
 
 
 # ---------------------------------------------------------------- eventos
@@ -872,6 +870,9 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         if not holder or not holder_valid(c, holder):
             rep.error("REF", f"{where}: holder inexistente {holder}")
             continue
+        if kc.get("retract"):
+            _retract_knowledge(c, rep, where, holder, kc, turn)
+            continue
         if not item.get("belief"):
             rep.error("SCHEMA", f"{where}: belief obrigatório")
             continue
@@ -908,6 +909,27 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         c.stage(rel, data)
         ids.append(kid)
     return ids
+
+
+def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: dict, turn: dict) -> None:
+    """Anula um conhecimento que nunca deveria ter existido. Só em /retcon aprovado: o item fica
+    no arquivo (o ledger não se reescreve), marcado, e sai do `knows` e das decisões de NPC."""
+    kid = kc["retract"]
+    if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+        rep.error("RETRACT_RETCON_ONLY", f"{where}: retirar {kid} só em turno meta.retcon (/retcon aprovado); "
+                                         f"quem esquece ou muda de ideia ganha conhecimento novo, não apaga o antigo")
+        return
+    if not kc.get("reason"):
+        rep.error("SCHEMA", f"{where}: retract exige reason")
+        return
+    rel = holder_path(holder)
+    data = c.load_copy(rel, {"items": []})
+    item = next((i for i in data.get("items", []) if i.get("id") == kid), None)
+    if item is None or item.get("retracted"):
+        rep.error("REF", f"{where}: {holder} não tem {kid} ativo para retirar")
+        return
+    item["retracted"] = {"turn": turn["turn"], "reason": kc["reason"]}
+    c.stage(rel, data)
 
 
 def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:

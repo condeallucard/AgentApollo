@@ -42,7 +42,7 @@ em andamento. Por isso:
 | turno `proposed` sobrando | aplicar (se completo e ainda válido) ou `turn discard` |
 | `STALE_REVISION` | `turn discard` + `turn new` (outro turno foi aplicado antes) |
 | arquivo JSON corrompido | `git diff`/`git checkout` do arquivo; nunca "reescrever de memória" |
-| jogador quer desfazer | `/retcon`: só com aprovação explícita, como evento compensatório (`type: retcon`), nunca apagando eventos |
+| jogador quer desfazer | `/retcon`: só com aprovação explícita, como evento compensatório (`type: retcon`), nunca apagando eventos; conhecimento que não deveria existir sai por `knowledge_changes: [{"holder", "retract": "K…", "reason": "retcon:<motivo>"}]` |
 
 ## Os blocos do save (SM §42-A) — onde cada um mora
 

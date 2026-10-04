@@ -27,6 +27,12 @@ def _prose(narrative: str) -> list[str]:
     return paras
 
 
+def _narration_only(paragraph: str) -> str:
+    """Tira as falas (entre travessões ou aspas): a fala declarada do PC em discurso direto não é recapitular."""
+    p = re.sub(r"[\"“][^\"”]*[\"”]", " ", paragraph)
+    return " ".join(p.split("—")[0::2])  # narração — fala — narração — fala: os trechos pares são narração
+
+
 def register_of(turn: dict, rules: dict) -> str:
     if turn.get("register") in rules["registers"]:
         return turn["register"]
@@ -68,11 +74,11 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if turn.get("relevant", True) and text:
         reg = register_of(turn, rules)
         lo, hi = rules["registers"][reg]["paragraphs"]
-        # sem teto rígido (policies/narration.md §2): reprova o ralo e o inchado, não a cena que pediu um parágrafo a mais
-        add("REGISTER", lo <= len(paras) <= hi + 2, f"registro {reg}: {len(paras)} parágrafo(s), esperado {lo}–{hi} (tolera +2)")
+        # sem teto (policies/narration.md §2–§3): diálogo abre um parágrafo por fala; o inchado é densidade, vai na rubrica
+        add("REGISTER", lo <= len(paras), f"registro {reg}: {len(paras)} parágrafo(s), mínimo {lo} (ritmo típico {lo}–{hi})")
     pin = set(w.lower() for w in WORD.findall(turn.get("player_input") or ""))
     if pin and paras:
-        first = set(w.lower() for w in WORD.findall(paras[0]))
+        first = set(w.lower() for w in WORD.findall(_narration_only(paras[0])))
         add("NO_RECAP", len(pin & first) / len(pin) < 0.7, "o primeiro parágrafo repete o que o jogador escreveu")
     dialogue = " ".join(ln for ln in text.splitlines() if "—" in ln or "\"" in ln or "“" in ln)
     earth = [t for t in rules["earth_terms"]["terms"] if re.search(rf"\b{re.escape(t)}\b", dialogue, re.I)]
