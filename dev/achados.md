@@ -10,6 +10,16 @@
 
 ## Resolvidos
 
+- 2026-10-04 · `klein_caelwyn` T000003 · Fala declarada do PC saía em
+  resumo indireto. Virou regra do projeto: fala declarada = discurso
+  direto, NPCs conversam entre si, pessoa narrativa é escolha da mesa
+  registrada no `narration_dna.md` (`policies/narration.md` §1;
+  `agents/narrator.md`; rubrica item 1 em `gm/narration_review.md`).
+- 2026-10-04 · git · O app pedia commit a cada sessão: o `apply` grava em
+  disco, mas nada commitava a campanha (era "opcional"), e o Write/Edit no
+  Windows trocava LF por CRLF, sujando arquivos sem mudança real. Agora
+  `/salvar` e `/sair` commitam a campanha (`rpg-end-session`,
+  `gm/save_and_resume.md`) e `.gitattributes` fixa LF.
 - 2026-10-04 · `klein_caelwyn` · Etiquetas estilo BG3 no menu e heráldica
   das facções viraram padrão do projeto (aprovado pelo autor). O autor notou
   que o GM etiquetava quase todas as opções, forçando teste em toda cena.

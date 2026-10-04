@@ -5,9 +5,11 @@
 Cada `apply` grava atomicamente. Não existe "jogo não salvo" além do turno
 em andamento. Por isso:
 
-- **`/salvar`** = `python3 -m engine validate <c>` + checkpoint (opcional:
-  commit git **de campanha**, separado de commits de desenvolvimento:
-  `git add campaigns/<c> && git commit -m "campanha <c>: …"`).
+- **`/salvar`** = `python3 -m engine validate <c>` + commit git **de
+  campanha**, separado de commits de desenvolvimento:
+  `git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: …"`.
+  Disco não é git: sem esse commit, o app mostra as mudanças como
+  pendentes. O `/sair` faz o mesmo commit depois do `session close`.
 - O GM **não oferece** salvar por iniciativa própria (quebra a imersão;
   narutorpg 48).
 

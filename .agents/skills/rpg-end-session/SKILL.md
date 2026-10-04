@@ -12,8 +12,11 @@ Protocolo completo: `gm/save_and_resume.md`.
 python3 -m engine validate <c>
 python3 -m engine narration <c> --last <turnos da sessão>   # medir a narração (gm/narration_review.md)
 ```
-O estado já está em disco a cada `apply`. Opcional: commit git **de
-campanha** (`git add campaigns/<c>`), separado de commits de desenvolvimento.
+O estado já está em disco a cada `apply`, mas o git só guarda o que é
+commitado. Feche com o commit **de campanha**, separado de desenvolvimento:
+```bash
+git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: até T<n>"
+```
 
 ## `/sair`
 1. Aplique ou descarte turnos `proposed`.
@@ -30,7 +33,8 @@ campanha** (`git add campaigns/<c>`), separado de commits de desenvolvimento.
    Isso grava `RETOMAR.md` (modo JOGO, campanha, próximo passo).
    Sem Python: marque `session.open: false` em `campaign.json` e escreva
    `RETOMAR.md` à mão no mesmo formato.
-5. Confirme ao jogador em uma linha onde a história parou.
+5. Commit de campanha (o mesmo do `/salvar`).
+6. Confirme ao jogador em uma linha onde a história parou.
 
 Se a sessão de trabalho foi de DESENVOLVIMENTO:
 `python3 -m engine retomar --mode dev --next "<próximo passo>"`.

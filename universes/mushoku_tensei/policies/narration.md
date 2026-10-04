@@ -10,6 +10,13 @@
 - Nunca narrar decisão, fala, sentimento, crença ou reação interna do PC
   que o jogador não declarou. A fala do PC só aparece se o jogador deu a
   intenção, e nunca no limiar de um clímax.
+- **Fala declarada = discurso direto.** Quando o jogador escolhe uma fala
+  ou dá a intenção dela, o PC a diz em cena, com travessão, na voz dele;
+  nunca em resumo ou discurso indireto ("você agradece e propõe…"). NPCs
+  também conversam entre si, não só com o PC.
+- **A pessoa narrativa é escolha da mesa** (2ª, 3ª próxima ou 1ª): fica
+  registrada no `memory/narration_dna.md` da campanha e não muda sem o
+  jogador pedir.
 - **Clímax para antes da escolha** (SM §38-A): em chegadas, reencontros,
   revelações e confrontos, narrar até o limiar e devolver o turno.
 - **Exceção formal, a Voz do Canto** (SM §38): quando o jogador escolhe

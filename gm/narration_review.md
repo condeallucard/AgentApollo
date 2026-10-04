@@ -31,8 +31,9 @@ python3 -m engine narration <c> --turn T…
 
 Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 16.
 
-1. **Agência** — nada dito, sentido ou decidido pelo PC; o clímax para
-   antes da escolha.
+1. **Agência** — nada dito, sentido ou decidido pelo PC sem o jogador
+   declarar; fala declarada em discurso direto, nunca resumida; o clímax
+   para antes da escolha.
 2. **Densidade** — cada parágrafo traz movimento, imagem ou informação; sem
    recapitular o jogador nem a cena anterior (paráfrase também conta).
 3. **Registro** — vida, tensão ou épico no lugar certo; no épico, a
