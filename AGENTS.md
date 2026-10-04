@@ -217,6 +217,8 @@ Fonte única: `.agents/skills/` (padrão aberto `SKILL.md`); `.claude/skills`
 
 | Skill | Quando |
 |---|---|
+| `fechar` | `/fechar`: deixa o `RETOMAR.md` pronto antes de fechar ou dar `/clear` (jogo ou desenvolvimento) |
+| `retomar` | `/retomar`: continua do `RETOMAR.md`, no modo que ele indica |
 | `rpg-start-campaign` | `/novo`: sessão zero, criação de personagem, primeira cena |
 | `rpg-resume` | `/continuar`, início de sessão |
 | `rpg-turn` | toda ação relevante |

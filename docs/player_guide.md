@@ -49,6 +49,7 @@ nem CD.
 | `/rolar <expr>` | rolagem livre (ex.: `/rolar 2d6`) |
 | `/salvar` | confere a integridade (o jogo já grava a cada turno) |
 | `/sair` | encerra a sessão com resumo; a próxima retoma daqui |
+| `/fechar` · `/retomar` | fechar a conversa deixando o cursor pronto · continuar de onde parou (jogo ou desenvolvimento) |
 | `/ooc <texto>` | fala fora do personagem |
 | `/retcon <o quê>` | pedir correção de algo já acontecido (só com sua aprovação, como evento novo) |
 
