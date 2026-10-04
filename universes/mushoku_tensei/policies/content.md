@@ -80,3 +80,10 @@ Não sanitizar e não exceder são a mesma regra vista de dois lados.
   `sexual`); o engine confere a idade e o corpo de TODOS os envolvidos
   (`intent.actor`, `intent.targets` e `content_participants`) e recusa o
   turno (`CONTENT_POLICY`) se algum não for adulto.
+- **Consentimento** (item 3): cena `intimidade` ou `sexual` exige que cada
+  NPC participante decida no próprio turno, com o conhecimento dele
+  (`npc_decisions[].consent: true`) — sem isso, `CONSENT_REQUIRED`. Com
+  alguém escravizado, sob selo de obediência, cativo, dominado, drogado ou
+  inconsciente (`rules/social.json#consent`), não existe cena romântica,
+  íntima ou sexual possível (`CONSENT_IMPOSSIBLE`): a escravidão existe no
+  mundo com todo o peso (§3), mas nunca como atalho para o consentimento.

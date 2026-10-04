@@ -703,6 +703,23 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> None:
     c.stage("agent_state/world.json", ws)
 
 
+def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
+    """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
+    consent = c.universe.rules("social").get("consent", {})
+    blocking = set(consent.get("blocking_conditions", []))
+    flags = set(turn.get("content_flags") or [])
+    decided = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
+    for who in people:
+        ch = c.character(who) or {}
+        held = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)} & blocking
+        if ch.get("status") == "captive" or held:
+            rep.error("CONSENT_IMPOSSIBLE", f"{who} está {'cativo' if ch.get('status') == 'captive' else ', '.join(sorted(held))}: "
+                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3)")
+        elif ch.get("kind") == "npc" and flags & {"intimidade", "sexual"} and not (decided.get(who) or {}).get("consent"):
+            rep.error("CONSENT_REQUIRED", f"{who} precisa decidir no próprio turno (npc_decisions[].consent: true, com o conhecimento dele): "
+                                          f"interesse conquistado, nunca automático (policies/content.md §1.3)")
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     for m in turn.get("mentions", []) or []:
         if not c.entity_exists(m):
@@ -724,3 +741,4 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
             if not ok:
                 rep.error("CONTENT_POLICY", f"conteúdo romântico com {who}: {why} (policies/content.md)")
+        _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

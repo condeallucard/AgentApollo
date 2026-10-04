@@ -12,6 +12,14 @@
 
 ## Resolvidos
 
+- 2026-10-04 · preparação do teste de vilão (mercador de escravos high-end)
+  · A política diz que o "não" de NPC é "não", mas o engine só conferia
+  idade e corpo: num mundo com selo de obediência, uma cena íntima com
+  escravizado ou cativo passaria. Corrigido: `CONSENT_REQUIRED` (NPC decide
+  no próprio turno, `consent: true`) e `CONSENT_IMPOSSIBLE` (condição
+  bloqueante de `rules/social.json#consent` ou status `captive`, também
+  para romance) (`test_fidelity.py`).
+
 - 2026-10-04 · governança sob estresse (Seren barão de Brisa: vassalagem,
   ministérios, verba delegada, circuito fechado, banco e dívida, guerra com
   o Corvo, regente, ministro assassinado, skip de duas estações,

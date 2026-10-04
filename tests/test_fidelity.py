@@ -317,13 +317,37 @@ class ContentPolicyTest(SandboxCase):
 
     def test_intimate_scene_only_between_adults(self):
         self.add("npc_adulta", birth=(425, "verao", 3))
-        self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"])
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
+                  npc_decisions=[self.yes("npc_adulta")])
         self.add("npc_menor", birth=(434, "inverno", 1))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_menor"]}, content_flags=["sexual"])
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_adulta"]},
                             content_flags=["intimidade"], content_participants=["npc_menor"])
         self.add("npc_migurd", race="race_migurd", birth=(380, "outono", 9))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_migurd"]}, content_flags=["sexual"])
+
+    @staticmethod
+    def yes(npc):
+        return {"npc": npc, "decision": "quer, e diz que quer", "consent": True, "uses_knowledge": [], "perceived": []}
+
+    def test_npc_no_means_no(self):
+        """policies/content.md §1.3: interesse conquistado, nunca automático — o NPC decide no próprio turno."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"])
+        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
+                            npc_decisions=[dict(self.yes("npc_adulta"), consent=False, decision="recusa")])
+
+    def test_no_consent_under_seal_or_captivity(self):
+        """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
+        self.add("npc_escrava", birth=(420, "verao", 3))
+        self.play(state_changes=[op("rules", "append", "entities/characters/npc_escrava.json", "conditions",
+                                    {"id": "selo_obediencia", "owner": "pc_ana", "since_turn": "T000003"})])
+        for flags in (["romance"], ["intimidade"], ["sexual"]):
+            self.assert_refused("CONSENT_IMPOSSIBLE", intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=flags,
+                                npc_decisions=[self.yes("npc_escrava")])
+        self.play(state_changes=[op("rules", "remove", "entities/characters/npc_escrava.json", "conditions", match={"id": "selo_obediencia"})])
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=["intimidade"],
+                  npc_decisions=[self.yes("npc_escrava")])  # libertada, decide por si
 
     def test_policy_text_keeps_the_absolute_prohibition(self):
         t = text_of(U / "policies" / "content.md")

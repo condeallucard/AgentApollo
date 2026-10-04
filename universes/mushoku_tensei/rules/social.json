@@ -161,5 +161,10 @@
     ],
     "generations": "filhos crescem nos skips, herdam talentos e teimosias e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
     "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo"
+  },
+  "consent": {
+    "source": "policies/content.md §1.3 (consentimento na ficção) + SM §31 (selos mágicos de obediência)",
+    "blocking_conditions": ["escravizado", "selo_obediencia", "cativo", "dominado", "enfeiticado", "drogado", "inconsciente", "morrendo", "estabilizado"],
+    "rule": "cena íntima ou sexual exige npc_decisions[].consent: true de cada NPC participante; com condição bloqueante ou status captive não há cena romântica, íntima ou sexual possível"
   }
 }
