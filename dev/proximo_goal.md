@@ -1,7 +1,7 @@
 # Próximo /goal — estresse do Mundo Pleno, rodada 3
 
 > Pronto para colar. A rodada 1 e a rodada 2 (2026-10-04) estão em `dev/achados.md`
-> (Resolvidos) e no PR condeallucard/AgentApolo#2; os roteiros da rodada 2 em
+> (Resolvidos); os roteiros da rodada 2 em
 > `dev/playtest/rodada2/`.
 
 ```
@@ -11,7 +11,7 @@
 3) campanha geracional: filhos crescendo no skip, educação, herança da casa entre filhos de mães diferentes, pais do PC envelhecendo;
 4) desafio de posto nas Sete Potências (monumento, fama global, fila de desafiantes) e duelo de elite em 4 fases;
 5) o Deus Exterior em milagre e contrapartida sob estresse (presença, custo, quase-morte).
-Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit e push na branch claude/brave-einstein-yjjczk (o PR #2 acompanha). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, atualize RETOMAR.md (`python3 -m engine retomar --mode dev --next "…"`) e a descrição do PR.
+Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (repositório local, sem remoto; só arquivos de dev, nunca campaigns/ nem RETOMAR.md). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, NÃO mude o RETOMAR.md se a campanha estiver em jogo (ele fica em JOGO); registre o resultado neste arquivo.
 ```
 
 ## Fica com o autor (fora do /goal)
