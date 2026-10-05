@@ -4,6 +4,17 @@
   "actions": ["principal", "movimento", "bonus", "reacao"],
   "physical_attack": "d20 + mod(FOR ou AGI) + bônus de rank da escola/arte vs CA",
   "spell_attack": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
+  "critical": {
+    "source": "rpg_adaptation",
+    "note": "O SM não define crítico de arma; padrão d20 (decisão do autor 2026-10-04). Ferimento grave por crítico brutal segue em #death.grave_wounds",
+    "rule": "ataque com grau critical_success (checks.json#degrees): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base"
+  },
+  "nonlethal": {
+    "source": "rpg_adaptation",
+    "note": "Golpe para derrubar sem matar (decisão do autor 2026-10-04)",
+    "rule": "engine attack --nonlethal: o dano conta normal; no PV 0 o alvo fica 'estabilizado' (inconsciente; acorda com 1 PV em 1d4 horas, #hp_recovery.stabilized), não 'morrendo'",
+    "blade_penalty": "arma de lâmina ou ponta (tudo fora de desarmado e cajado) ataca de chapa: desvantagem"
+  },
   "weapon_damage": {
     "source": "rpg_adaptation",
     "note": "O SM define dano de feitiço mas não de arma (auditoria L2)",

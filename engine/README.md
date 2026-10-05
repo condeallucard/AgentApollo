@@ -31,7 +31,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
-| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, opera o PV no turno), `roll`, `oracle` |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, crítico com dados em dobro, `--nonlethal` = PV 0 estabilizado; opera o PV no turno), `roll`, `oracle` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
 | `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md` |
 | `memory.py` | recap, sessões, `RETOMAR.md` |

@@ -36,10 +36,19 @@ Iniciativa: `python3 -m engine initiative <c> --actors pc_x,npc_y,npc_lobo_1 --t
 ## 2. Cada rodada
 
 Para cada ação:
-1. **Ataque físico ou de monstro:** `attack <c> --attacker <id> --target <id> [--weapon espada] --turn T…`
+1. **Ataque físico ou de monstro:** `attack <c> --attacker <id> --target <id> [--weapon espada] [--nonlethal] --turn T…`
    rola o acerto (mod + rank, escala por rank) e, se acertar, o dano (arma
    + mod + escola + extra do rank; monstro pela tabela do rank) e já põe no
    turno o `inc stats.hp.current` com `reason: roll:<ids>`, parando em 0.
+   - **Desarmado** é 1 + mod; escola que trata o corpo como arma (Deus-Norte,
+     `unarmed_as_weapon`) soma o extra do rank de espada.
+   - **Crítico** (margem 10+ ou 20 natural): dados de dano em dobro, sem
+     dobrar o modificador (`combat.json#critical`). Efeito extra (atordoar,
+     derrubar) não vem do crítico: é manobra declarada, com teste próprio.
+   - **Não letal** (`--nonlethal`, quando o jogador quer derrubar sem
+     matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com
+     1 PV em 1d4 horas), não `morrendo`; com lâmina, ataque de chapa com
+     desvantagem (`combat.json#nonlethal`).
 2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|threat:<rank>`.
    Custo de mana: `ranks.json#mana_cost` × sobrecarga (`inc` em
    `stats.mana.current`, `by: rules`).

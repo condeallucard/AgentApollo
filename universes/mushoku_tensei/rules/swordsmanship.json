@@ -16,8 +16,8 @@
     "deus_norte": {
       "name": "Estilo Deus-Norte",
       "focus": "pragmatismo — ambiente, truques, qualquer arma, guerra psicológica",
-      "mechanics": {"improvised_weapon_penalty": 0, "feint_disarm_bonus": 2},
-      "mechanics_source": "rpg_adaptation (SM §19: 'sem penalidade de arma improvisada, +fintas/desarmes')"
+      "mechanics": {"improvised_weapon_penalty": 0, "feint_disarm_bonus": 2, "unarmed_as_weapon": true},
+      "mechanics_source": "rpg_adaptation (SM §19: 'sem penalidade de arma improvisada, +fintas/desarmes'; 'qualquer arma' inclui o corpo: o desarmado ganha o extra do rank de espada — decisão do autor 2026-10-04)"
     }
   },
   "ranks": "a mesma escada de ranks.json por escola; o 'Deus' de cada escola é o titular do posto nas Sete Potências (disputável)",

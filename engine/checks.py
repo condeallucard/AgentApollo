@@ -8,6 +8,7 @@ aparece marcado, nunca escondido.
 
 from __future__ import annotations
 
+import re
 from typing import Callable
 
 from . import dice as dice_mod
@@ -233,13 +234,21 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
 
 
 LIGHT_WEAPONS = ("adaga", "arco", "espada_curta")
+BLUNT_WEAPONS = ("desarmado", "cajado")  # batem sem cortar: não letal sem desvantagem (combat.json#nonlethal)
+
+
+def _double_dice(expr: str) -> str:
+    """Crítico: dados em dobro, modificador não (combat.json#critical)."""
+    return re.sub(r"(\d+)d(\d+)", lambda m: f"{2 * int(m.group(1))}d{m.group(2)}", expr)
 
 
 def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
-               mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
+               mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
+               nonlethal: bool = False) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
-    Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0)."""
+    Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
+    ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem."""
     u = c.universe
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
@@ -273,19 +282,27 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             prov.append(f"espada={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
         die = combat["weapon_damage"][weapon]
         flat = mod + sdmg
+        # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
+        body = "d" not in die and bool(mech.get("unarmed_as_weapon"))
+        extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) else None
         if "d" in die:
             dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
+        elif extra and extra not in ("0", "narrative"):
+            dmg_parts, extra = [(f"{extra}{int(die) + flat:+d}", f"dano {weapon} + extra espada {rank} (escola {school})")], None
         else:
             dmg_parts = []
             fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
-        extra = combat["sword_rank_extra_damage"].get(rank) if rank and "d" in die else None
         if extra == "narrative":
             narrative = True
             prov.append(f"espada={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
         elif extra and extra != "0":
             dmg_parts.append((extra, f"extra espada {rank}"))
         prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
-                    + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "") + " (rules/combat.json)")
+                    + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "")
+                    + (f" + extra {rank} (corpo como arma, escola {school})" if body and dmg_parts else "") + " (rules/combat.json)")
+        if nonlethal and weapon not in BLUNT_WEAPONS:
+            mode = "dis" if mode != "adv" else "normal"
+            prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
     trank = target_rank(c, tgt, "espada", None)
     scale = R.scale_resolution(u, rank, trank)
     prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
@@ -322,9 +339,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 attach_roll(c, turn, rec)
         return out
     if degree in ("success", "critical_success", "auto_success"):
+        if degree == "critical_success":  # dados em dobro, modificador não (rules/combat.json#critical)
+            dmg_parts = [(_double_dice(e), p + " (crítico: dados em dobro)") for e, p in dmg_parts]
+            if fixed:
+                fixed += int(combat["weapon_damage"][weapon])
         damage += fixed
         if fixed:
-            lines.append(f"🎲 dano fixo {weapon}: {fixed} (rules/combat.json#weapon_damage)")
+            lines.append(f"🎲 dano fixo {weapon}: {fixed}{' (crítico: base em dobro)' if degree == 'critical_success' else ''} (rules/combat.json#weapon_damage)")
         for expr, purpose in dmg_parts:
             rec = _engine_roll(c, expr, purpose, turn, attacker, rng)
             rec.pop("_natural")
@@ -353,7 +374,15 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                                                              "value": value, "reason": reason})
                 c.write_now(rel, data)
             out["hp_after"] = hp_now + value
-            lines.append(f"💥 {target}: PV {hp_now} → {hp_now + value}" + (" — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)" if hp_now + value == 0 else ""))
+            down = hp_now + value == 0
+            if down and nonlethal and value:
+                data = c.load_copy(rel)
+                data["state_changes"].append({"by": "rules", "op": "append", "file": file, "path": "conditions",
+                                              "value": {"id": "estabilizado", "cause": "nao_letal"}, "reason": "nao_letal:" + attacker})
+                c.write_now(rel, data)
+            lines.append(f"💥 {target}: PV {hp_now} → {hp_now + value}"
+                         + ((" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
+                             else " — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)") if down else ""))
             out["line"] = "\n".join(lines)
     return out
 

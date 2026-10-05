@@ -19,6 +19,18 @@
 
 ## Resolvidos
 
+- 2026-10-04 · `klein_caelwyn` T000018 · Soco crítico de Klein (Deus-Norte
+  Avançado) deu 4 de dano: desarmado era fixo (1 + FOR), o crítico não
+  mudava nada e não havia golpe não letal. Decidido com o autor e
+  corrigido: escola com `unarmed_as_weapon` (Deus-Norte, "qualquer arma")
+  soma o extra do rank de espada ao soco (Avançado: 1 + mod + 3d8); crítico
+  rola os dados de dano em dobro, sem dobrar o modificador
+  (`combat.json#critical`); `attack --nonlethal` deixa o alvo
+  `estabilizado` no PV 0 em vez de `morrendo`, e lâmina bate de chapa com
+  desvantagem (`combat.json#nonlethal`). Efeito como atordoar não sai do
+  crítico: é manobra declarada (`gm/combat.md` §2;
+  `test_combat.py::AttackTest`).
+
 - 2026-10-04 · `klein_caelwyn` T000008 (`meta.retcon`) · O retcon não tinha
   como anular conhecimento (K0012 de Margit e K0016 de Klein sobre o Wyn
   ficaram no `knows`). Corrigido: `knowledge_changes: [{"holder", "retract":

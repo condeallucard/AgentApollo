@@ -122,6 +122,44 @@ class AttackTest(CombatCase):
         self.assertEqual(res["hp_after"], 0)  # Ana tem 12: 12 → 2 → 0
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
+    def north(self):
+        norte = character("npc_norte", name="Kurt", attrs={"FOR": 15, "AGI": 15}, hp=20, sword_rank="intermediario")
+        norte["abilities"]["sword"]["school"] = "deus_norte"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_norte.json", norte)])
+
+    def test_north_god_punch_scales_other_schools_do_not(self):
+        """swordsmanship.json#deus_norte.unarmed_as_weapon: 'qualquer arma' inclui o corpo; Deus-Espada desarmado fica no fixo."""
+        self.north()
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
+        self.assertEqual(res["rolls"][1]["formula"], "1d8+3")  # extra intermediário 1d8 + (1 + FOR 2)
+        self.assertEqual(res["damage"], 13)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
+        self.assertEqual((res["damage"], len(res["rolls"])), (5, 1))  # 1 + FOR 2 + escola 2, sem dado
+
+    def test_critical_doubles_the_dice_not_the_modifier(self):
+        """combat.json#critical: margem 10+ ou 20 natural rola os dados de dano em dobro."""
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(20, 3))
+        self.assertEqual(res["degree"], "critical_success")
+        self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["2d8+4", "2d8"])
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_nonlethal_knocks_out_and_blade_hits_with_disadvantage(self):
+        """combat.json#nonlethal: PV 0 = 'estabilizado' (inconsciente), não 'morrendo'; lâmina de chapa com desvantagem."""
+        self.north()
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lilia", weapon="desarmado", nonlethal=True, turn=tid, rng=scripted(10))
+        self.assertEqual(res["hp_after"], 0)
+        self.assertEqual(res["rolls"][0]["mode"], "normal")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual([x["id"] for x in self.char("npc_lilia")["conditions"]], ["estabilizado"])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="espada", nonlethal=True, turn=tid, rng=scripted(10))
+        self.assertEqual(res["rolls"][0]["mode"], "dis")
+
     def test_god_rank_damage_is_narrative_not_a_small_number(self):
         """Anti-nerf (SM §35; combat.json#sword_rank_extra_damage): espada Deus não vira '1d8+mod' — resolve na escala."""
         god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus")
