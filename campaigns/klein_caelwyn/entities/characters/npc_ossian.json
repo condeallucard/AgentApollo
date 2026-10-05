@@ -1,0 +1,74 @@
+{
+  "id": "npc_ossian",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "missing",
+  "profile": {
+    "name": "Ossian",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": null,
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Ainda não descrito em cena (registro de T000046); a primeira aparição fixa a aparência aqui antes de narrar (FIRST_LOOK)",
+    "personality": "",
+    "voice": "",
+    "background": "Flecheiro da Rua dos Cordoeiros, oficina penúltima antes do cais; fornecia flechas ao balcão da guilda de Ars. A flecha da tentativa do jardim (K439) tinha penas de ganso cinzento e o entalhe dele. No 9º dia de outono de K439 cancelou o fornecimento e devolveu 3 pratas de adiantamento por 'uma encomenda particular de uma casa de cima, paga em ouro'; três dias depois saiu uma noite e não voltou, deixando a forja acesa. Destino desconhecido",
+    "earth_background": null,
+    "wants": "",
+    "wound": ""
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_rua_cordoeiros",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [],
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "notes": "Atributos de gente comum (rules/attributes.json#scale_bands, 8–13) como base; ajustar quando a cena estabelecer o ofício"
+}

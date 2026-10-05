@@ -1,0 +1,248 @@
+{
+  "turn": "T000046",
+  "session": "S0002",
+  "base_revision": 43,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 930
+  },
+  "player_input": "OOC: ajuste pedido pelo desenvolvimento (TIME_LABEL_CLOCK e NAME_UNREGISTERED), sem re-narrar",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Ajuste de registro (S0002): relógio até o começo da noite do dia 3 e fichas/locais de nomes já citados em cena"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Relógio de 15:30 para 18:30 (Thomas voltou ao pôr do sol, T000044); fichas de Ossian e Benedikt Arnholt e locais Rua do Malte e Casa dos Tecidos só com o que as cenas e os fatos já estabeleceram; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_ossian.json",
+      "value": {
+        "id": "npc_ossian",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "missing",
+        "profile": {
+          "name": "Ossian",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": null,
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Ainda não descrito em cena (registro de T000046); a primeira aparição fixa a aparência aqui antes de narrar (FIRST_LOOK)",
+          "personality": "",
+          "voice": "",
+          "background": "Flecheiro da Rua dos Cordoeiros, oficina penúltima antes do cais; fornecia flechas ao balcão da guilda de Ars. A flecha da tentativa do jardim (K439) tinha penas de ganso cinzento e o entalhe dele. No 9º dia de outono de K439 cancelou o fornecimento e devolveu 3 pratas de adiantamento por 'uma encomenda particular de uma casa de cima, paga em ouro'; três dias depois saiu uma noite e não voltou, deixando a forja acesa. Destino desconhecido",
+          "earth_background": null,
+          "wants": "",
+          "wound": ""
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_rua_cordoeiros",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "notes": "Atributos de gente comum (rules/attributes.json#scale_bands, 8–13) como base; ajustar quando a cena estabelecer o ofício"
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_benedikt_arnholt.json",
+      "value": {
+        "id": "npc_benedikt_arnholt",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Benedikt Arnholt",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": null,
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Ainda não descrito em cena (registro de T000046); a primeira aparição fixa a aparência aqui antes de narrar (FIRST_LOOK)",
+          "personality": "",
+          "voice": "",
+          "background": "Mestre da Casa dos Tecidos, na Rua Larga (fachada vermelha), em Ars. Pôs na guilda um pedido privado de tutor de magia de Água para o filho de 14 anos: Avançado demonstrado, 4 pratas por mês com refeições",
+          "earth_background": null,
+          "wants": "Um tutor de Água para o filho de 14 anos",
+          "wound": ""
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_casa_dos_tecidos",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "notes": "Atributos de gente comum (rules/attributes.json#scale_bands, 8–13) como base; ajustar quando a cena estabelecer o ofício"
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_rua_do_malte.json",
+      "value": {
+        "id": "loc_rua_do_malte",
+        "canon_ref": null,
+        "name": "Rua do Malte",
+        "kind": "rua",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Cidade baixa de Ars, perto do cais; no fim dela, a Cervejaria Três Barris, de Dona Greta",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_casa_dos_tecidos.json",
+      "value": {
+        "id": "loc_casa_dos_tecidos",
+        "canon_ref": null,
+        "name": "Casa dos Tecidos",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa de comércio do Mestre Benedikt Arnholt na Rua Larga, fachada vermelha",
+        "changes": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 44,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 1110,
+    "label": "K450 Primavera 3, 18:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T22:00:18+00:00"
+}
