@@ -35,3 +35,5 @@
 - K450 Primavera 3, 14:45: Klein retece a ala leste do Palácio de Prata numa tarde; a coroa oferece-lhe o ofício de Guardião a dezesseis ouros
 - K450 Primavera 3: Klein aceita o ofício de Guardião das Proteções do Palácio de Prata depois de Gerhardt dizer que é bom para a casa; pega o convite da Condessa Orsen e sai (E000068)
 - K450 Primavera 3, 15:30: Klein aceita o ofício de Guardião das Proteções do Palácio de Prata
+- K450 Primavera 3: Klein elogia o voto do pai contra Gerhardt e promete sair da casa se ela decidir a vida de alguém, mesmo de um empregado; Aurel admite ter assinado o noivado sem perguntar, diz que foi a última vez e aceita a promessa (E000075)
+- K450 Primavera 3, 22:10: Klein promete ao pai sair da casa se ela decidir a vida de alguém; Aurel aceita: 'do nosso jeito'

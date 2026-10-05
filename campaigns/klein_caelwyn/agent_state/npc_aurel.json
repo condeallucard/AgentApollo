@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
+    "Não assinar mais a vida de ninguém da casa sem perguntar",
     "Ser pai em voz alta, mesmo que ninguém veja"
   ],
-  "mood": "tímido, decidido",
+  "mood": "aliviado, envergonhado, firme",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000049",
-    "decision": "Iniciativa: vai ao pátio com uma lanterna chamar o filho para o jantar e diz, em voz alta, que viu o duelo e que foi bem feito",
+    "turn": "T000050",
+    "decision": "Ouve a promessa do filho, admite que assinou o noivado sem perguntar e diz que foi a última vez que assinou a vida de alguém nesta casa; aceita a promessa e o 'do nosso jeito'",
     "uses_knowledge": [
-      "K0156",
-      "K0149"
+      "K0149",
+      "K0156"
     ]
   },
   "reflections": [
@@ -34,5 +35,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000049"
+  "last_appearance_turn": "T000050"
 }

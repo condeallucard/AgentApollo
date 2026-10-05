@@ -122,6 +122,75 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein elogia o voto do pai contra Gerhardt e promete sair da casa se ela decidir a vida de alguém, mesmo de um empregado; Aurel admite ter assinado o noivado sem perguntar, diz que foi a última vez e aceita a promessa",
+      "actors": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000075",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 1330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Jantar na cozinha com Aurel e Seraphine; ela manda o filho levar capa e voltar antes do galo",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2,
+      "id": "E000076",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 1330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Do telhado do solar, Klein vê a noite de Ars: Coliseu, Três Barris, Rua das Lanternas (casas com e sem selo de obediência), Jardim Âmbar e uma casa de banhos noturna na cidade alta, a do cisne de mármore",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000077",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 1330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

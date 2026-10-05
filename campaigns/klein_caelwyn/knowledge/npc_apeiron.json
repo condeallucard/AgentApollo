@@ -953,6 +953,66 @@
         "day": 162002,
         "turn": "T000049"
       }
+    },
+    {
+      "belief": "Klein elogia o voto do pai contra Gerhardt e promete sair da casa se ela decidir a vida de alguém, mesmo de um empregado; Aurel admite ter assinado o noivado sem perguntar, diz que foi a última vez e aceita a promessa",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0386",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Jantar na cozinha com Aurel e Seraphine; ela manda o filho levar capa e voltar antes do galo",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000076",
+      "confidence": "high",
+      "id": "K0389",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Do telhado do solar, Klein vê a noite de Ars: Coliseu, Três Barris, Rua das Lanternas (casas com e sem selo de obediência), Jardim Âmbar e uma casa de banhos noturna na cidade alta, a do cisne de mármore",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000077",
+      "confidence": "high",
+      "id": "K0393",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
     }
   ]
 }

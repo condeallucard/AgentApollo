@@ -12,13 +12,13 @@
   "intentions": [
     "Ficar do lado do filho no conselho"
   ],
-  "mood": "divertida, cansada",
+  "mood": "contente, atenta",
   "next_initiative": {
     "day": 162001
   },
   "last_decision": {
-    "turn": "T000036",
-    "decision": "Iniciativa em cena: aconselha o filho a ir à reunião, lembrando que Gerhardt já escreveu o futuro antes e que ele não precisa assinar nada no mesmo dia",
+    "turn": "T000050",
+    "decision": "Iniciativa no jantar: percebe que pai e filho conversaram, não pergunta; manda o filho levar capa e voltar antes do galo",
     "uses_knowledge": [
       "K0020"
     ]
@@ -33,5 +33,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000038"
+  "last_appearance_turn": "T000050"
 }

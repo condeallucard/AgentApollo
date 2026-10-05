@@ -17,10 +17,10 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000044",
-    "decision": "Observa que Lorenz procura ou vigia quem procura",
+    "turn": "T000050",
+    "decision": "Acompanha do telhado o panorama da noite e lembra que a noite é curta e o esgoto é cedo",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000049"
+  "last_appearance_turn": "T000050"
 }

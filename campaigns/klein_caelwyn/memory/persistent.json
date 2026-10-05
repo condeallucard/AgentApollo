@@ -457,6 +457,25 @@
       ],
       "created_turn": "T000049",
       "resolved_turn": null
+    },
+    {
+      "id": "M0028",
+      "kind": "promise",
+      "text": "Klein prometeu a Aurel: se a Casa Caelwyn decidir a vida de alguém, nem que seja de um empregado, ele sai; Aurel aceitou e disse que não assina mais a vida de ninguém sem perguntar ('do nosso jeito')",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_aurel",
+        "fac_casa_caelwyn"
+      ],
+      "events": [
+        "E000075",
+        "E000076",
+        "E000077"
+      ],
+      "created_turn": "T000050",
+      "resolved_turn": null
     }
   ]
 }

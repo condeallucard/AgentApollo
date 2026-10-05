@@ -482,6 +482,19 @@
         "day": 162002,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0031",
+      "statement": "Existe em Ars, na cidade alta, uma casa de banhos aberta à noite, frequentada por adultos de dinheiro, com salas reservadas para mais do que o banho? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000050",
+        "day": 162002,
+        "by": "oracle"
+      }
     }
   ]
 }

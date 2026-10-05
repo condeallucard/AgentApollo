@@ -412,6 +412,66 @@
         "day": 162002,
         "turn": "T000049"
       }
+    },
+    {
+      "belief": "Klein elogia o voto do pai contra Gerhardt e promete sair da casa se ela decidir a vida de alguém, mesmo de um empregado; Aurel admite ter assinado o noivado sem perguntar, diz que foi a última vez e aceita a promessa",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0388",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Jantar na cozinha com Aurel e Seraphine; ela manda o filho levar capa e voltar antes do galo",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000076",
+      "confidence": "high",
+      "id": "K0391",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Klein prometeu sair da casa se ela decidir a vida de alguém, nem que seja de um empregado; e quer fazer as coisas 'do nosso jeito'",
+      "about": [
+        "pc_klein",
+        "fac_casa_caelwyn"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0397",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
     }
   ]
 }
