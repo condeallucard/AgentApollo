@@ -29,17 +29,19 @@
     "current_step": 0
   },
   "intentions": [
-    "Descobrir o que os homens do Urso procuram na Rua dos Cordoeiros"
+    "Seguir os homens do Urso na Rua dos Cordoeiros até onde dormem e de quem recebem ordem"
   ],
-  "mood": "frustrado, alerta",
+  "mood": "alerta, com uma ponta para puxar",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000044",
-    "decision": "Espera o herdeiro sem reclamar e relata: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros",
+    "turn": "T000049",
+    "decision": "Eco do duelo: depois de ver o herdeiro treinar, dá a ele a segunda chave do arsenal, que só o mestre de armas tinha — queria vê-lo lutar de verdade e viu",
     "uses_knowledge": [
-      "K0228"
+      "K0166",
+      "K0182",
+      "K0194"
     ]
   },
   "reflections": [
@@ -52,5 +54,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000044"
+  "last_appearance_turn": "T000049"
 }

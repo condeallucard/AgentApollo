@@ -104,7 +104,7 @@
         "id": "mestre_de_todas_as_artes",
         "kind": "supreme",
         "name": "Mestre de Todas as Artes",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000049"
       },
       {
         "id": "auge_eterno",
@@ -178,7 +178,13 @@
       "japones"
     ]
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 2,
+      "target_rank": "rei",
+      "tutor": null
+    }
+  },
   "inventory": {
     "carried": [
       {
@@ -243,6 +249,17 @@
           "documento",
           "convite"
         ]
+      },
+      {
+        "id": "item_chave_arsenal",
+        "name": "Chave de ferro do arsenal do solar (a segunda; a outra é de Sir Thomas)",
+        "qty": 1,
+        "weight_kg": 0.1,
+        "value_copper": 0,
+        "tags": [
+          "chave",
+          "presente"
+        ]
       }
     ],
     "equipped": {
@@ -250,7 +267,7 @@
     }
   },
   "money": {
-    "copper": 976
+    "copper": 4976
   },
   "location": "loc_solar_caelwyn",
   "conditions": [],

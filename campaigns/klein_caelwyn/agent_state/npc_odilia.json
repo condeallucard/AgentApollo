@@ -17,12 +17,12 @@
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000020",
-    "decision": "Informa o custo: a parte do herdeiro (2 ouros por estação) passa pelo tesouro e a investigação a consome em um mês",
+    "turn": "T000049",
+    "decision": "Confere o selo e a letra de Gerhardt, paga os 2 ouros da estação, faz o herdeiro assinar o livro-caixa e lembra que a investigação sai da parte do marquês",
     "uses_knowledge": [
-      "K0131"
+      "K0319"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000041"
+  "last_appearance_turn": "T000049"
 }

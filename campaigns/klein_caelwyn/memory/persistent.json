@@ -415,6 +415,48 @@
       ],
       "created_turn": "T000044",
       "resolved_turn": null
+    },
+    {
+      "id": "M0026",
+      "kind": "mystery",
+      "text": "Pela conta de Thomas, a 'casa de cima' pagou Ossian em ouro DEPOIS da flecha do jardim (4 dias depois): pagamento pelo feito ou pelo silêncio",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "npc_ossian",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "events": [
+        "E000070",
+        "E000071",
+        "E000072",
+        "E000073",
+        "E000074"
+      ],
+      "created_turn": "T000049",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0027",
+      "kind": "promise",
+      "text": "Thomas vai seguir, no dia 4, os homens do Urso que vigiam a Rua dos Cordoeiros, para ver onde dormem e de quem recebem ordem",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "npc_thomas",
+        "npc_lorenz",
+        "loc_rua_cordoeiros"
+      ],
+      "events": [
+        "E000070",
+        "E000071",
+        "E000072",
+        "E000073",
+        "E000074"
+      ],
+      "created_turn": "T000049",
+      "resolved_turn": null
     }
   ]
 }

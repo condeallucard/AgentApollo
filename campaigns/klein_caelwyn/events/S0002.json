@@ -1,4 +1,127 @@
 {
   "session": "S0002",
-  "events": []
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein conta a Thomas a linha do livro-caixa da guilda; Thomas deduz que a 'casa de cima' pagou Ossian depois da flecha e decide seguir amanhã os homens do Urso",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000070",
+      "turn": "T000049",
+      "day": 162002,
+      "minute": 1265,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Odília paga a Klein a mesada da estação, 2 ouros, pela ordem de Gerhardt; ele assina o livro-caixa",
+      "actors": [
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000071",
+      "turn": "T000049",
+      "day": 162002,
+      "minute": 1265,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina duas horas de espada Deus-Norte no pátio do solar, sozinho, à luz das tochas",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 2,
+      "id": "E000072",
+      "turn": "T000049",
+      "day": 162002,
+      "minute": 1265,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Eco do duelo: Sir Thomas dá a Klein a segunda chave do arsenal do solar, que só o mestre de armas tinha",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "echo_of": [
+        "E000027",
+        "E000028",
+        "E000029"
+      ],
+      "echo_kind": "presente",
+      "id": "E000073",
+      "turn": "T000049",
+      "day": 162002,
+      "minute": 1265,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aurel vai ao pátio chamar o filho para o jantar e diz, pela primeira vez, que viu o duelo e que foi bem feito",
+      "actors": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000074",
+      "turn": "T000049",
+      "day": 162002,
+      "minute": 1265,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
 }

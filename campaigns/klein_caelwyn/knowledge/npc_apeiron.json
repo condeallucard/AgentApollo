@@ -854,6 +854,105 @@
         "day": 162002,
         "turn": "T000044"
       }
+    },
+    {
+      "belief": "Klein conta a Thomas a linha do livro-caixa da guilda; Thomas deduz que a 'casa de cima' pagou Ossian depois da flecha e decide seguir amanhã os homens do Urso",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000070",
+      "confidence": "high",
+      "id": "K0366",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
+    },
+    {
+      "belief": "Odília paga a Klein a mesada da estação, 2 ouros, pela ordem de Gerhardt; ele assina o livro-caixa",
+      "about": [
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0369",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
+    },
+    {
+      "belief": "Klein treina duas horas de espada Deus-Norte no pátio do solar, sozinho, à luz das tochas",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000072",
+      "confidence": "high",
+      "id": "K0373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
+    },
+    {
+      "belief": "Eco do duelo: Sir Thomas dá a Klein a segunda chave do arsenal do solar, que só o mestre de armas tinha",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000073",
+      "confidence": "high",
+      "id": "K0375",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
+    },
+    {
+      "belief": "Aurel vai ao pátio chamar o filho para o jantar e diz, pela primeira vez, que viu o duelo e que foi bem feito",
+      "about": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000074",
+      "confidence": "high",
+      "id": "K0379",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
     }
   ]
 }

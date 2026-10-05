@@ -12,15 +12,16 @@
   "intentions": [
     "Ser pai em voz alta, mesmo que ninguém veja"
   ],
-  "mood": "decidido",
+  "mood": "tímido, decidido",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000036",
-    "decision": "Fora de cena: vai a Odília e manda que a investigação de Thomas seja paga da parte do marquês, não da do filho",
+    "turn": "T000049",
+    "decision": "Iniciativa: vai ao pátio com uma lanterna chamar o filho para o jantar e diz, em voz alta, que viu o duelo e que foi bem feito",
     "uses_knowledge": [
-      "K0010"
+      "K0156",
+      "K0149"
     ]
   },
   "reflections": [
@@ -33,5 +34,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000041"
+  "last_appearance_turn": "T000049"
 }

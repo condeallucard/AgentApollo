@@ -1,31 +1,31 @@
 {
   "location": "loc_solar_caelwyn",
-  "time_label": "começo da noite do dia 3, pátio do solar",
+  "time_label": "noite do dia 3, pátio de armas do solar",
   "present": [
     "pc_klein",
-    "npc_thomas",
+    "npc_aurel",
     "npc_apeiron"
   ],
-  "situation": "Thomas relatou: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros. Ele ainda não sabe da linha do livro-caixa da guilda.",
+  "situation": "Klein acabou de treinar; tem 2 ouros e 976 cobres e a chave do arsenal. Aurel, com uma lanterna, chamou para o jantar e disse que o duelo foi bem feito; espera a resposta. Amanhã cedo, os esgotos; Thomas vai seguir os homens do Urso.",
   "recent": [
-    "Bilhete de Mirabel (aula amanhã à terceira hora); Gerhardt oferece o ofício de Guardião das Proteções do palácio, com 6 ouros por estação no nome de Klein",
     "Gerhardt explica o ofício, solta a mesada de Klein e conta o preço da recusa para a casa",
     "Contraproposta de Klein não convence Gerhardt: o chamado está nos 12 ouros; a corte precisa ver o herdeiro tecer antes de negociar",
     "Klein retece a ala leste do palácio numa tarde; o camareiro-mor aceita 16 ouros e 1 inspeção por semana; a Condessa Orsen o convida ao salão",
-    "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros"
+    "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros",
+    "Thomas deduz que o ouro veio depois da flecha; mesada de 2 ouros buscada com Odília; 2 h de espada; Thomas dá a chave do arsenal; Aurel chama para o jantar e elogia o duelo"
   ],
-  "last_image": "a cicatriz branca no canto da boca de Thomas, de pé no pátio escuro, e as botas sujas de lama de rio",
+  "last_image": "a lanterna na mão de Aurel e o anel de marquês girando no dedo dele, devagar",
   "pending_menu": {
     "options": [
-      "Contar a Thomas a linha do livro-caixa da guilda: Ossian largou tudo por 'uma encomenda de uma casa de cima, paga em ouro'",
-      "\"Os homens do Lorenz? Ótimo. Amanhã eu pergunto a ele pessoalmente o que ele está procurando.\"",
-      "\"Deixa os homens dele lá. Se o Urso está vigiando, quem mexer na rua vai aparecer pra eles também.\"",
-      "\"Thomas, você sabe quem eram os guardas do jardim naquele dia? Os dois que você pôs lá?\"",
-      "Mandar Thomas descansar e ir jantar: amanhã cedo é dia de esgoto"
+      "\"Pai, você votou contra o tio no conselho, pela primeira vez em vinte e dois anos. Isso também foi bem feito.\"",
+      "Ir jantar com o pai e a mãe e dormir cedo: amanhã de manhã é o esgoto",
+      "Depois do jantar, sair para a noite de Ars: a Três Barris, onde Greta prometeu cerveja de graça enquanto a casa estiver de pé",
+      "Depois do jantar, ir ao Coliseu ver as lutas da noite e as apostas",
+      "Depois do jantar, andar a pé pela cidade baixa, sem destino, para ver o que Ars faz depois que escurece"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000047"
+    "served_turn": "T000049"
   },
   "pending_question": null,
-  "updated_turn": "T000048"
+  "updated_turn": "T000049"
 }

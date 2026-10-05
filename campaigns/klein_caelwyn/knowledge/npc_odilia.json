@@ -211,6 +211,44 @@
         "day": 162002,
         "turn": "T000036"
       }
+    },
+    {
+      "belief": "Odília paga a Klein a mesada da estação, 2 ouros, pela ordem de Gerhardt; ele assina o livro-caixa",
+      "about": [
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0370",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
+    },
+    {
+      "belief": "O herdeiro buscou a mesada da estação (2 ouros) pela ordem de Gerhardt e assinou o livro-caixa",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0385",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
     }
   ]
 }

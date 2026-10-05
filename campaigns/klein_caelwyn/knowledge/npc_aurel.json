@@ -392,6 +392,26 @@
         "day": 162002,
         "turn": "T000036"
       }
+    },
+    {
+      "belief": "Aurel vai ao pátio chamar o filho para o jantar e diz, pela primeira vez, que viu o duelo e que foi bem feito",
+      "about": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000074",
+      "confidence": "high",
+      "id": "K0380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000049"
+      }
     }
   ]
 }

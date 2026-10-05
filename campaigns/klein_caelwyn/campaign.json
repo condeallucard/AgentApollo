@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 46,
+  "revision": 47,
   "player_character": "pc_klein",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -60,15 +60,15 @@
     "open": true
   },
   "current": {
-    "turn": "T000048"
+    "turn": "T000049"
   },
   "counters": {
-    "turn": 49,
-    "event": 70,
-    "knowledge": 366,
+    "turn": 50,
+    "event": 75,
+    "knowledge": 386,
     "fact": 31,
     "rumor": 7,
-    "memory": 26,
+    "memory": 28,
     "schedule": 1
   },
   "last_checkpoint": {
