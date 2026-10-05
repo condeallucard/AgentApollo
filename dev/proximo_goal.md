@@ -27,3 +27,5 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
   poligamia (`#marriage_and_family.polygamy_customs`).
 - Revisar o guia de nomes (`canon/culture/costumes.json#cult_nomes`) e a decisão
   de `policies/content.md` §1.5.
+- Revisar as diárias de escolta (`rules/economy.json#escort.daily`, 2026-10-05): derivadas
+  da faixa da quest ÷ dias típicos (curta ≈ 5, longa ≈ 25), sem número no SM.
