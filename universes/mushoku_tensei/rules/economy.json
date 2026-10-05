@@ -307,6 +307,7 @@
   },
   "quest_rewards": {
     "source": "SM §24",
+    "unit": "copper — o SM em moeda: F pedra~ferro, E 1-5 ferros, D 10-50 cobres, C 1-5 pratas, B 10-50 pratas, A 5-30 Ouros, S 50-300 Ouros (1 prata = 100, 1 Ouro = 2000)",
     "F": [
       0,
       1

@@ -19,6 +19,13 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000023 (guilda de Ars) · Dúvida sobre a
+  unidade de `economy.json#quest_rewards`. É cobre, e a tabela é o SM §24
+  convertido sem desvio (D 10–50 cobres, C 1–5 pratas, A 5–30 Ouros); o
+  validador estava certo. O erro era o exemplo de `docs/state_format.md`
+  (quest D com 3000 cobres, sobra da demo antiga): virou 30, com a unidade
+  e a faixa explicadas; `unit` anotado na tabela.
+
 - 2026-10-04 · `klein_caelwyn` T000018 · Soco crítico de Klein (Deus-Norte
   Avançado) deu 4 de dano: desarmado era fixo (1 + FOR), o crítico não
   mudava nada e não havia golpe não letal. Decidido com o autor e

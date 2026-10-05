@@ -340,9 +340,14 @@ item novo; o antigo não se retira.
 ```json
 {"id": "quest_lobos_moinho", "title": "Lobos no moinho velho", "type": "guild", "rank": "D", "giver": "npc_hanna",
  "status": "open", "accepted_by": null, "objectives": [{"id": "o1", "text": "Expulsar a matilha", "done": false}],
- "progress": {"segments": 4, "filled": 0}, "deadline_day": 162025, "reward": {"copper": 3000, "other": []},
+ "progress": {"segments": 4, "filled": 0}, "deadline_day": 162025, "reward": {"copper": 30, "other": []},
  "on_fail": "O moleiro abandona o moinho", "on_ignore": "Outra party aceita em 5 dias"}
 ```
+
+`reward.copper` é em **cobres**, na faixa do rank de `rules/economy.json#quest_rewards`
+(SM §24: D = 10–50 cobres, C = 1–5 pratas, A = 5–30 Ouros; fora da faixa só com
+`reward_reason`, senão `QUEST_REWARD`). O dinheiro de rank baixo vem da venda de
+materiais, não da quest.
 
 ```json
 {"threads": [{"id": "thread_corvo", "title": "O bando da estrada", "nature": "aventura", "status": "active",
