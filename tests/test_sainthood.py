@@ -47,6 +47,14 @@ class FameTest(SandboxCase):
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 40 * 24 * 60})  # regional em meses: 30 dias
         self.play(state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
 
+    def test_rumor_about_the_pc_without_fame_line_warns(self):
+        # achado klein_caelwyn T000027: 26 turnos de rumor entregue em Ars sem fama registrada ali
+        def warns(res):
+            return "FAME_NOT_RECORDED" in {w["code"] for w in res["warnings"]}
+        self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])
+        self.assertTrue(warns(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})))
+        self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})])))
+
 
 class DevotionTest(SandboxCase):
     def setUp(self) -> None:

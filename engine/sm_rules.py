@@ -112,6 +112,15 @@ def _fame(c: Campaign, rep: Report) -> None:
             lo, hi = lo_hi[metric]
             if not isinstance(v, int) or not lo <= v <= hi:
                 rep.error("FAME_RANGE", f"{loc}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
+    # rumor sobre o PC que já chegou numa região sem linha de fama: o GM esqueceu de registrar o efeito (SM §28)
+    pc, regions = c.meta.get("player_character"), set(data.get("regions") or {})
+    for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
+        if pc not in (r.get("about") or []):
+            continue
+        for loc in r.get("delivered") or []:
+            if not regions & set(c.location_chain(loc)):
+                rep.warn("FAME_NOT_RECORDED", f"{r.get('id')} sobre o PC chegou a {loc}, que não tem linha em world/fame.json: "
+                                              f"registrar renome/reputação ali (SM §28)", "world/fame.json")
 
 
 # ---------------------------------------------------------------- governo do domínio (SM §29, §30, §30-A, §30-A-2, §30-B)
@@ -392,6 +401,10 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
             continue
         paid = int(copper) + int(q.get("advance_paid_copper", 0) or 0)
         lo, hi = table[q["rank"]]
+        days = q.get("escort_days")
+        daily = (c.universe.rules("economy").get("escort", {}).get("daily") or {}).get(q["rank"])
+        if days and daily:  # escolta: diária × dias (economy.json#escort)
+            hi = max(hi, daily[1] * days)
         if not lo <= paid <= hi and not q.get("reward_reason"):
             rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
                                       f"(SM §24; justificar em 'reward_reason')", f"quests/{qid}.json")

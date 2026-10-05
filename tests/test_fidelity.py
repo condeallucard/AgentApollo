@@ -136,6 +136,15 @@ class EconomyAnchorsTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", "quests/quest_ratos.json", "reward.copper", 3000),
                                  op("rules", "set", "quests/quest_ratos.json", "reward_reason", "contrato especial do burgomestre")])
 
+    def test_long_escort_pays_daily_times_days(self):
+        # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
+        def escort(days):
+            return [op("rules", "set", "quests/quest_ratos.json", "rank", "C"),
+                    op("rules", "set", "quests/quest_ratos.json", "escort_days", days),
+                    op("rules", "set", "quests/quest_ratos.json", "reward.copper", 1200)]
+        self.assert_refused("QUEST_REWARD", state_changes=escort(2))
+        self.play(state_changes=escort(12))
+
     def test_demo_economy_respects_the_sm(self):
         quest = json.loads((REPO / "campaigns/demo_roa/quests/quest_lobos_moinho.json").read_text(encoding="utf-8"))
         lo, hi = self.u.rules("economy")["quest_rewards"][quest["rank"]]

@@ -19,6 +19,18 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000027 · Escolta longa não pagava o tempo
+  fora (faixa fixa por rank, sem diária nem custeio). **Resolvido:**
+  `rules/economy.json#escort` — quest de escolta grava `escort_days` e o teto
+  vira `daily[rank]` × dias (D 2–10, C 20–100, B 40–200 cobres/dia…);
+  comida, pousada e montaria são do contratante, à parte; o cartão paga
+  pelo rank da quest, e contratar alguém pelo nome paga pela fama dele
+  (contrato privado ou `reward_reason`); a estrada roda em montagem
+  (`travel.json#conduct`). Engine: `QUEST_REWARD` aceita o teto da diária.
+- 2026-10-05 · `klein_caelwyn` T000027 · Fama esquecida por 26 turnos.
+  **Resolvido:** aviso `FAME_NOT_RECORDED` (no `apply` e no `validate`)
+  quando um rumor com o PC em `about` foi entregue numa região sem linha
+  em `world/fame.json`.
 - 2026-10-05 · `klein_caelwyn` (T000017 duelo; pergunta do jogador) · O
   PC "overpower" não parecia overpower: o Infinito do contorno ("sempre
   ligado, barra o que atravessa o espaço; golpe ≤ rank = 0 mana") não

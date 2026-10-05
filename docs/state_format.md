@@ -347,7 +347,8 @@ item novo; o antigo não se retira.
 `reward.copper` é em **cobres**, na faixa do rank de `rules/economy.json#quest_rewards`
 (SM §24: D = 10–50 cobres, C = 1–5 pratas, A = 5–30 Ouros; fora da faixa só com
 `reward_reason`, senão `QUEST_REWARD`). O dinheiro de rank baixo vem da venda de
-materiais, não da quest.
+materiais, não da quest. Escolta grava `escort_days`: o teto passa a ser
+`economy.json#escort.daily[rank]` × dias, e comida e pousada são do contratante.
 
 ```json
 {"threads": [{"id": "thread_corvo", "title": "O bando da estrada", "nature": "aventura", "status": "active",

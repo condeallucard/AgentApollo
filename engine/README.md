@@ -78,7 +78,8 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/origins.json`: `mundo_pleno_dials`, `patron.dials`, `patron.silence_warning_turns`.
 - `rules/domain.json`: `population_floor`, `gdp.per_capita_gold_per_year`, `gdp.tax_share`,
   `season_cycle`.
-- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres);
+- `rules/economy.json`: `quest_rewards.<rank>` (faixa em cobres), `escort.daily.<rank>`
+  (teto × `escort_days` da quest);
   `items.<id>.range` e `price_rules.variation_kinds.kinds` (preço praticado);
   `coins.<id>.{copper, feel}` (âncora de item sem tabela).
 - `rules/checks.json`: `threat_dc.<rank>.hp`; `rules/combat.json`:

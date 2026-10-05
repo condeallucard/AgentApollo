@@ -338,6 +338,20 @@
     ],
     "plus": "venda de materiais frequentemente vale mais que a recompensa"
   },
+  "escort": {
+    "source": "rpg_adaptation",
+    "note": "O SM §22 só diz 'escolta curta' (D/C) e 'escolta longa' (B) e §36 que a faixa de fauna define o preço da escolta. A diária sai da faixa da quest dividida pelos dias típicos (rules/travel.json#scale_days: curta ≈ 5 dias de cidade vizinha, longa ≈ 25 dias de região)",
+    "daily": {
+      "D": [2, 10],
+      "C": [20, 100],
+      "B": [40, 200],
+      "A": [400, 2400],
+      "S": [4000, 24000]
+    },
+    "rule": "Quest de escolta grava 'escort_days'; a recompensa pode ir até daily[rank] × dias (a faixa de quest_rewards continua valendo para a curta). Comida, pousada e lugar na carroça ou montaria são do contratante, à parte da recompensa, e não mexem no dinheiro do PC",
+    "hired_by_name": "O cartão paga pelo rank da quest, não pelo rank ou pelo poder de quem aceita (ranks medem histórico, AGENTS §13.5). Quem contrata alguém pelo nome paga pela fama dele na região (world/fame.json): contrato privado ou quest com 'reward_reason'",
+    "travel": "Os dias na estrada rodam como montagem (rules/travel.json#conduct): time advance pelos dias, 2–4 eventos que mudam algo e resumo"
+  },
   "acquisitions_gold": {
     "source": "SM §25 (em Ouros Asura)",
     "not_for_sale": ["palacio_real"],
