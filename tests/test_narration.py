@@ -90,6 +90,20 @@ class NarrationAuditTest(SandboxCase):
         self.assertIn("o que segurou o rio", rep[first]["PERSIST_FIRST"]["note"])
         self.assertTrue(rep[clean]["PERSIST_FIRST"]["ok"])
 
+    def test_unregistered_name_in_prose(self):
+        """Achado klein_caelwyn T000007: "Tobi da estrebaria" citado sem ficha; o MENTION_UNREGISTERED só lê a lista
+        'mentions' que o GM declara. Agora a prosa é lida: nome com maiúscula fora do começo de frase e sem registro."""
+        tobi = ("O vento traz cheiro de chuva e de fumaça de lenha.\n\n"
+                "Bruno aponta o estábulo. — Quem viu foi o Tobi, da estrebaria. Pergunte a Carla também.\n\n"
+                "A trilha some na lama perto da cerca velha.\n\n" + MENU_TXT)
+        res = self.play(menu=MENU, narrative=tobi, player_input="pergunto quem viu")
+        warned = [w["message"] for w in res["warnings"] if w["code"] == "NAME_UNREGISTERED"]
+        self.assertTrue(warned and "Tobi" in warned[0] and "Carla" not in warned[0], warned)
+        clean = ("Ninguém responde. A Excelência da vila manda chamar Bruno, e Lady Carla espera na porta.\n\n"
+                 "Bruno dá de ombros. — Amanhã, então.\n\nA chuva engrossa.\n\n" + MENU_TXT)
+        res = self.play(menu=MENU, narrative=clean, player_input="espero")
+        self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
+
     def test_persist_first_ignores_loose_words(self):
         """Achado klein_caelwyn S0001: 33 turnos acusados porque 3 palavras soltas ("olhos", "cabelo", "veludo") de uma ficha
         futura apareciam em qualquer narração longa. Só a sequência descreve alguém, e não atravessa pontuação."""

@@ -8,16 +8,20 @@
 
 ## Abertos
 
-- 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" foi citado
-  na fala de Liese sem ficha; o `MENTION_UNREGISTERED` não pegou porque a
-  lista `mentions` é declarada pelo próprio GM e o omitiu. Esperado: nome
-  próprio de pessoa na `narrative` que não bate com nenhuma ficha, local,
-  facção ou cânone vira aviso na auditoria (`engine narration`). Risco:
-  ruído com nomes de lugar e de cânone. Pendência de jogo: registrar o Tobi
-  se ele voltar. Arquivos: `engine/narration.py`, `engine/apply.py`
-  (`_check_mentions_and_content`).
+(nenhum)
 
 ## Resolvidos
+
+- 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" citado sem
+  ficha passou porque o `MENTION_UNREGISTERED` só lê a lista `mentions`.
+  **Resolvido:** a prosa é lida (`engine/narration.py#unregistered_names`):
+  palavra com maiúscula fora do começo de frase ou fala, que não é nome de
+  ficha (nem `guild.alias`), facção, local ou cânone, que não aparece com
+  maiúscula nas regras do universo nem em minúscula no universo ou nas
+  narrações, e não é pronome de tratamento (`narration.json#honorifics`).
+  Aviso `NAME_UNREGISTERED` no `apply` e checagem `NAMES` no `engine
+  narration`. Na campanha achou só casos reais: Ossian (o flecheiro, sem
+  ficha), Benedikt Arnholt, Rua do Malte e Rua dos Tecidos (sem local).
 
 - 2026-10-05 · `klein_caelwyn` fim da S0001 · `PERSIST_FIRST` acusava 33
   turnos. Causa: 3 palavras soltas de 5+ letras da ficha futura ("cabelo",

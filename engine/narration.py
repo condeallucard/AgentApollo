@@ -99,6 +99,60 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             "checks": [{"code": k, "ok": ok, "note": n} for k, ok, n in checks]}
 
 
+NAME = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}")
+LOWER = re.compile(r"(?<![A-Za-zÀ-ÿ])[a-zà-ÿ]{3,}")
+
+
+def _words(text) -> set[str]:
+    return {w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{3,}", text or "")}
+
+
+def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
+    """(conhecidos, minúsculas). Conhecido: nome de ficha (com apelido e alias de guilda), facção, local, cânone, palavra
+    com maiúscula nos arquivos do universo (ranks, títulos, termos de regra) e pronome de tratamento. Minúscula: toda
+    palavra que aparece minúscula no universo ou nas narrações — nome próprio de verdade nunca aparece assim."""
+    known: set[str] = set()
+    for ch in c.characters().values():
+        p = ch.get("profile") or {}
+        known |= _words(p.get("name")) | _words(" ".join(p.get("aliases") or [])) | _words((ch.get("guild") or {}).get("alias"))
+    for f in c.factions().values():
+        known |= _words(f.get("name"))
+    for rel in c.listdir("world/locations"):
+        known |= _words(c.load(rel).get("name"))
+    for rec in c.universe.canon().values():
+        known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
+    known |= _words(" ".join(c.universe.rules("narration").get("honorifics", {}).get("terms", [])))
+    lower: set[str] = set()
+    for f in c.universe.root.rglob("*"):
+        if f.suffix in (".json", ".md") and "source" not in f.parts:
+            txt = f.read_text(encoding="utf-8")
+            lower |= set(LOWER.findall(txt))
+            known |= {w.lower() for w in NAME.findall(txt)}
+    for rel in c.listdir("turns"):
+        lower |= set(LOWER.findall(c.load(rel).get("narrative") or ""))
+    return known, lower
+
+
+def unregistered_names(text: str, vocab: tuple[set[str], set[str]]) -> list[str]:
+    """Nomes próprios na prosa (maiúscula fora do começo de frase ou de fala) sem ficha, local, facção nem cânone.
+    ponytail: heurística de maiúscula; nome que coincide com palavra comum ("Rosa") passa despercebido."""
+    known, lower = vocab
+    found: dict[str, None] = {}
+    for ln in (text or "").splitlines():
+        if re.match(r"^\s*(🎲|⚙️|\d\.\s)", ln.strip()):
+            continue
+        for m in NAME.finditer(ln):
+            pre = ln[:m.start()].rstrip()
+            w = m.group(0)
+            if not pre or pre[-1] in ".!?—“\"«:…(*":
+                continue
+            low = w.lower()
+            if low in known or low in lower or (low.endswith("s") and low[:-1] in known):
+                continue
+            found[w] = None
+    return list(found)
+
+
 def _epithets_in(value) -> list[str]:
     if isinstance(value, dict):
         return [e for k, v in value.items() for e in (v if k == "epithets" and isinstance(v, list) else _epithets_in(v))]
@@ -161,6 +215,7 @@ def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = Non
     applied = sorted((c.load(rel) for rel in c.listdir("turns")), key=lambda t: t.get("turn"))
     applied = [t for t in applied if t.get("status") == "applied"]
     later = _registered_later(applied, c)
+    vocab = name_vocab(c)
     turns = [t for t in applied if t.get("narrative") and (not turn_ids or t.get("turn") in turn_ids)]
     if last:
         turns = turns[-last:]
@@ -169,6 +224,8 @@ def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = Non
         r = audit_turn(c, t)
         ok, note = _persist_first(t, later.get(t["turn"], []))
         r["checks"].append({"code": "PERSIST_FIRST", "ok": ok, "note": note})
+        names = unregistered_names(t.get("narrative") or "", vocab)
+        r["checks"].append({"code": "NAMES", "ok": not names, "note": f"nome sem registro: {', '.join(names)}" if names else ""})
         passed = sum(1 for ch in r["checks"] if ch["ok"])
         r["score"] = round(100 * passed / len(r["checks"]))
         results.append(r)

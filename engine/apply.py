@@ -1127,6 +1127,12 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             state = c.load_copy(rel)
             state["last_appearance_turn"] = turn["turn"]
             c.stage(rel, state)
+    from .narration import name_vocab, unregistered_names
+
+    names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []
+    if names:
+        rep.warn("NAME_UNREGISTERED", f"a narrativa cita {', '.join(names)} sem ficha, local, facção nem cânone: registre "
+                                      f"(ou ponha o alias na ficha) antes de narrar de novo")
     flags = set(turn.get("content_flags") or [])
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)

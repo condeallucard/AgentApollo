@@ -24,6 +24,7 @@ python3 -m engine narration <c> --turn T…
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
 | `PERSIST_FIRST` | nada é narrado antes de existir: NPC com a aparência da ficha (≥ 2 pares de palavras em sequência, sem pares que 2+ fichas compartilham) antes do turno que o cria, epíteto antes de entrar em `world/fame.json` |
+| `NAMES` | nome próprio na prosa (maiúscula fora do começo de frase ou fala) tem ficha, local, facção, cânone ou alias; no `apply` vira o aviso `NAME_UNREGISTERED` |
 
 🟢 ≥ 90 % · 🟡 70–89 % · 🔴 < 70 %.
 
