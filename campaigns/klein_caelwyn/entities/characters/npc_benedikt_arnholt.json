@@ -10,7 +10,7 @@
     "birth": null,
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Ainda não descrito em cena (registro de T000046); a primeira aparição fixa a aparência aqui antes de narrar (FIRST_LOOK)",
+    "appearance": null,
     "personality": "",
     "voice": "",
     "background": "Mestre da Casa dos Tecidos, na Rua Larga (fachada vermelha), em Ars. Pôs na guilda um pedido privado de tutor de magia de Água para o filho de 14 anos: Avançado demonstrado, 4 pratas por mês com refeições",
@@ -49,26 +49,7 @@
     "consecutive": 0
   },
   "faction_ids": [],
-  "stats": {
-    "attributes": {
-      "FOR": 10,
-      "AGI": 10,
-      "VIT": 10,
-      "INT": 10,
-      "CON": 10,
-      "CAR": 10
-    },
-    "hp": {
-      "current": 10,
-      "max": 10
-    },
-    "mana": {
-      "current": 30,
-      "max": 30,
-      "category": "pequena"
-    },
-    "ac": 10,
-    "physical_milestones": 0
-  },
-  "notes": "Atributos de gente comum (rules/attributes.json#scale_bands, 8–13) como base; ajustar quando a cena estabelecer o ofício"
+  "stats": null,
+  "notes": "Atributos de gente comum (rules/attributes.json#scale_bands, 8–13) como base; ajustar quando a cena estabelecer o ofício",
+  "stub": true
 }
