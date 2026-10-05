@@ -29,3 +29,6 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
   de `policies/content.md` §1.5.
 - Revisar as diárias de escolta (`rules/economy.json#escort.daily`, 2026-10-05): derivadas
   da faixa da quest ÷ dias típicos (curta ≈ 5, longa ≈ 25), sem número no SM.
+- Revisar o oráculo (`rules/checks.json#oracle`, 2026-10-05): faixa do "mas" (5 pontos),
+  âncoras das probabilidades e a lista `ability_words` (20/24 fatos legítimos passam; furos em
+  `known_gaps`); e a escala implícita de `threat:<rank>` com `--rank-of` no `check`.
