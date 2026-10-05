@@ -8,6 +8,16 @@
 
 ## Abertos
 
+- 2026-10-05 · `klein_caelwyn` fim da S0001 · `engine narration --last 44`
+  acusa `PERSIST_FIRST` em 33 turnos, listando NPCs (Osric, Odília,
+  Bertram, Thomas, Hilda, Greta, Tobi, Konrad, Ulrich, Hilde Orsen) como
+  "descritos antes de existir na ficha" em turnos onde nem aparecem — ex.:
+  T000002–T000010 citados por NPCs criados só em T000012–T000043. Provável
+  falso positivo: a checagem parece casar trechos da aparência atual com a
+  narrativa de turnos antigos. Esperado: comparar só com NPCs mencionados
+  no turno (mentions) e com a ficha no estado daquele turno. Arquivo:
+  `engine/narration.py` (ou equivalente), `test_narration.py`.
+
 - 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" foi citado
   na fala de Liese sem ficha; o `MENTION_UNREGISTERED` não pegou porque a
   lista `mentions` é declarada pelo próprio GM e o omitiu. Esperado: nome
