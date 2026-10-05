@@ -425,7 +425,15 @@
   "income_sources": {
     "source": "SM §27, §26",
     "quests_e_materiais": "o arroz-com-feijão; venda de materiais frequentemente vale mais que a recompensa",
-    "tutoria": "tutor residente de família nobre: pratas/mês + moradia; tutor de prodígio nobre: Ouros; exige Avançado+ ou credencial — a porta canônica para o mundo nobre",
+    "tutoria": {
+      "source": "SM §12, §24, §27",
+      "comum_copper_per_month": [200, 500],
+      "comum": "2–5 pratas/MÊS + moradia (ou refeições, se não reside) — família rica, mercador ou baixa nobreza",
+      "santo": "até Ouros/mês — tutor de rank Santo, raríssimo aceitar",
+      "prodigio_nobre": "Ouros — casa alta disputando um mestre",
+      "requisito": "exige Avançado+ demonstrado ou credencial; é contrato privado (o pedido pode estar pregado no quadro da guilda, mas não é quest e não olha rank de guilda)",
+      "porta": "a porta canônica para o mundo nobre"
+    },
     "comercio": "comprar onde sobra, vender onde falta; rotas, caravanas, sociedade",
     "criacao_invencao": "ciclo: ideia → protótipo (anões são sócios ideais) → sociedade (contrato!) → produção → renda passiva; patente não existe: cópia é evento garantido",
     "construcao_magica": "mago de Terra em obra civil corta o custo pela metade ou mais (muralha, ponte, moradia pós-desastre)",

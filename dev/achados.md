@@ -19,6 +19,16 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000023 · O pedido de tutor no quadro da
+  guilda ofereceu 3 pratas por SEMANA (~12/mês); o SM §12 dá 2–5 pratas por
+  MÊS + moradia ao tutor comum (Ouros só para tutor Santo ou prodígio de
+  casa alta). A regra `economy.json#income_sources.tutoria` era só texto,
+  sem número, e o GM improvisou. Corrigido: faixa
+  `comum_copper_per_month` [200, 500] e a nota de que o pedido é contrato
+  privado (pode estar no quadro, mas não é quest e não olha rank de
+  guilda). Pendência de jogo: o fato F do pedido grava 3 pratas/semana; o
+  jogador decide se corrige por retcon.
+
 - 2026-10-05 · `klein_caelwyn` T000023 (guilda de Ars) · Dúvida sobre a
   unidade de `economy.json#quest_rewards`. É cobre, e a tabela é o SM §24
   convertido sem desvio (D 10–50 cobres, C 1–5 pratas, A 5–30 Ouros); o
