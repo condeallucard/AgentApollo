@@ -86,6 +86,22 @@
           "why": "ela sustentou o adiamento em público"
         }
       ]
+    },
+    {
+      "to": "npc_thomas",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000021",
+      "history": [
+        {
+          "turn": "T000021",
+          "change": 1,
+          "why": "Thomas aceitou ser aliado; os Seis Olhos não viram mentira nele"
+        }
+      ]
     }
   ]
 }

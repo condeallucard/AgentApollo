@@ -118,6 +118,469 @@
         "day": 162000,
         "turn": "T000004"
       }
+    },
+    {
+      "belief": "Lady Seraphine disse que o filho sempre foge — e sempre volta",
+      "about": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "source": "told",
+      "via": "npc_seraphine",
+      "confidence": "high",
+      "id": "K0072",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Mirabel Valdric chega ao solar uma hora antes do pai e pede para falar a sós com Klein antes do conselho",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0083",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Klein espera esparramado com pão doce; Seraphine manda Mirabel entrar, ouve o pedido de falar a sós e leva Liese e Margit",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0090",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Mirabel, a sós com Klein na sala do café, propõe que ele aceite no conselho um duelo de honra pelo costume Valdric: se ela vencer, o noivado cai",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0093",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn é um mago; de perto, numa luta de espada, eu ganho",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "accurate": false,
+      "id": "K0095",
+      "fact": null,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Klein provoca Mirabel ('desafio até o seu pai'); ela recusa que ele lute com Lorenz por ela e exige que aceite o duelo dela",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0099",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn diz que desafiaria até o meu pai: é arrogante ou louco — ou sabe algo que eu não sei",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "id": "K0100",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Klein aceita o duelo de Mirabel com a mesma aposta dos dois lados; ela aceita e sai para esperar o pai",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0104",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Pacto com Klein: duelo de verdade; quem vencer, o casamento não acontece",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0112",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Klein espera na cadeira de Gerhardt, pés na mesa, comendo bolinhos; o conselho e os Valdric entram; Gerhardt senta no lugar do herdeiro e o põe para presidir a reunião sobre o noivado",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Klein preside de botas na mesa: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta para investigar as tentativas de assassinato e quem tenta controlá-lo; Gerhardt admite o valete; Sir Thomas vota pela investigação",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0125",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Mirabel invoca a lei da lâmina diante dos dois conselhos: duelo de honra com Klein; Lorenz não pode recusar e pergunta se Klein aceita",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0139",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "No conselho, Klein aceita o duelo com condição e pede a investigação; o conselho aprova 4×2 — Aurel vota contra Gerhardt pela primeira vez em 22 anos",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_thomas",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0163",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn desviou do meu primeiro corte inclinando a cabeça, de mãos nos bolsos: não é só mago",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0165",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Os olhos do herdeiro Caelwyn são azul-céu com luz própria, e quando caem sobre mim eu me sinto lida por inteiro; ele é mais rápido que qualquer pessoa que já vi",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0180",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0193",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn me derrubou sem ferir, me ergueu do chão e me disse para não deixar que a vontade de provar algo vencesse por mim",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Lorenz conta a Klein, em particular, a pista da flecha do jardim: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0208",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Klein agradece a Lorenz, que parte com Mirabel; chama Sir Thomas, lê o núcleo dele com os Seis Olhos e o ganha como aliado na investigação",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0215",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Mirabel manda ao solar um bilhete marcando a aula de trabalho de pés para amanhã à terceira hora",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0314",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+      }
     }
   ]
 }

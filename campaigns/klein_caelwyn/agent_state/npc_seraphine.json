@@ -10,17 +10,28 @@
   ],
   "plan": null,
   "intentions": [
-    "Conhecer Mirabel antes do conselho"
+    "Ficar do lado do filho no conselho"
   ],
-  "mood": "furiosa por dentro",
+  "mood": "divertida, cansada",
   "next_initiative": {
     "day": 162001
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Intercepta Mirabel e lhe oferece vinho e conversa, cobrindo a saída do filho",
-    "uses_knowledge": []
+    "turn": "T000036",
+    "decision": "Iniciativa em cena: aconselha o filho a ir à reunião, lembrando que Gerhardt já escreveu o futuro antes e que ele não precisa assinar nada no mesmo dia",
+    "uses_knowledge": [
+      "K0020"
+    ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000004"
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "Meu filho aprendeu a vencer sem quebrar ninguém; Gerhardt, pela primeira vez, perdeu e agradeceu.",
+      "from_knowledge": [
+        "K0020",
+        "K0071"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000038"
 }

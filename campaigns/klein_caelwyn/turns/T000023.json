@@ -1,0 +1,341 @@
+{
+  "turn": "T000023",
+  "session": "S0001",
+  "base_revision": 21,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 626
+  },
+  "player_input": "Opção 3: ir como ele mesmo, sem disfarce, com uma camisa folgada, sem armadura nem nada, e os óculos escuros. [Antecedente: Satoru Gojo]",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Ir à guilda como 'Wyn' sem disfarce, de camisa folgada, sem armadura e de óculos escuros"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/guild.json (ranks, accept_above, quest_types)",
+    "rules/economy.json#quest_rewards, #income_sources.tutoria",
+    "canon org_guilda_aventureiros",
+    "canon loc_ars"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Klein sai pelo portão e vai à filial da guilda (meio caminho entre a cidade alta e o rio). Os aventureiros o reconhecem e não dizem nada. Hilda, a recepcionista, finge aceitar o 'Wyn' e explica: F pega até E, quest F/E paga cobre pequeno, 10 F para subir; dinheiro de verdade é material de fora dos muros. No quadro, um pedido fora da guilda: tutor de magia para o filho de um mercador (Avançado demonstrado, 3 pratas/semana)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Reconhece o herdeiro Caelwyn pelo cabelo e finge aceitar o 'Wyn'; explica com franqueza as regras do rank F e onde está o dinheiro de verdade",
+      "uses_knowledge": [
+        "K0017"
+      ],
+      "perceived": [
+        "E000034"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped",
+      "value": {
+        "eyes": "item_oculos_escuros"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_guilda_ars.json",
+      "value": {
+        "id": "loc_guilda_ars",
+        "canon_ref": "org_guilda_aventureiros",
+        "name": "Filial da Guilda de Aventureiros de Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Prédio de três andares de pedra cinzenta escurecida, numa praça de chafariz seco entre a cidade alta e o rio; placa de ferro com espada e cajado cruzados sobre um mapa; quadro de pedidos de cortiça, balcão de carvalho gasto, mesas compridas ao fundo; balcão de compra de material nos fundos",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_guilda_ars.json",
+      "value": {
+        "id": "fac_guilda_ars",
+        "canon_ref": "org_guilda_aventureiros",
+        "name": "Filial da Guilda de Aventureiros de Ars",
+        "kind": "guilda",
+        "sovereignty": {
+          "kind": "subordinada",
+          "of": "org_guilda_aventureiros",
+          "note": "filial da Guilda mundial, neutra"
+        },
+        "agenda": "Manter o quadro girando e os novatos vivos",
+        "resources": [
+          "quadro de pedidos",
+          "balcão de compra de material",
+          "Hilda"
+        ],
+        "members": [
+          "npc_hilda"
+        ],
+        "base": "loc_guilda_ars",
+        "clocks": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hilda.json",
+      "value": {
+        "id": "npc_hilda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hilda",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "outono",
+            "day": 7
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "30 anos, estatura média, corpo firme de quem carrega caixas sem pedir ajuda; cabelo castanho-escuro em rabo alto frouxo, com uma pena esquecida atravessada; rosto sério de sobrancelhas grossas e nariz reto, sardas sem método, um corte velho e fino no queixo; olhos verde-garrafa; avental de couro da guilda sobre blusa cinza, mangas presas acima dos cotovelos",
+          "personality": "Seca, prática, irônica; protege os novatos dizendo verdades desagradáveis",
+          "voice": "Fala baixo e direto; aponta com a pena; nunca se surpreende em voz alta",
+          "background": "Recepcionista da filial da Guilda de Aventureiros de Ars há oito anos",
+          "earth_background": null,
+          "wants": "Que os F parem de morrer em quest acima do que aguentam",
+          "wound": "Ter carimbado a quest de um novato que não voltou"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 14,
+            "CON": 14,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 800
+        },
+        "location": "loc_guilda_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_guilda_ars"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_hilda.json",
+      "value": {
+        "npc": "npc_hilda",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Manter os F vivos e o quadro limpo",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Ver o que o 'senhor Wyn' faz com o quadro"
+        ],
+        "mood": "divertida por dentro",
+        "next_initiative": {
+          "day": 162004
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Klein entrou na guilda como 'Wyn' (rank F, zero quests): F/E pagam cobre pequeno; dinheiro real vem de material de fora dos muros ou de trabalho fora da guilda (cartão de tutor de magia, 3 pratas/semana); a investigação consome a parte de 2 ouros em um mês"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O 'senhor Wyn', rank F sem nenhuma quest, é o herdeiro Caelwyn de cabelo branco, de óculos escuros",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "_faction_fac_guilda_ars",
+      "item": {
+        "belief": "Regras de rank: F aceita F e E; F/E pagam em cobre; 10 quests F para subir a E; o balcão de material dos fundos compra couro, presa e erva",
+        "about": [
+          "fac_guilda_ars"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Quadro da guilda: entregas F, gato no telhado do templo de Milis (F), ratos grandes no porão de uma cervejaria da cidade baixa (E), escolta até Fittoa (D, fora do alcance) e um pedido de tutor de magia para o filho de 14 anos do Mestre Benedikt Arnholt, Casa dos Tecidos, Rua Larga (Avançado demonstrado, 3 pratas/semana com refeições)",
+        "about": [
+          "fac_guilda_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na filial da guilda de Ars há um pedido de tutor de magia (Água) para o filho de 14 anos do Mestre Benedikt Arnholt, mercador da Casa dos Tecidos, Rua Larga: exige demonstrar rank Avançado; paga 3 pratas por semana com refeições",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein sai do solar sem disfarce, de camisa folgada e óculos escuros, e apresenta na guilda de Ars a placa de 'Wyn'; os aventureiros o reconhecem calados e Hilda finge aceitar o nome",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Klein vai à guilda como Wyn, sem disfarce; Hilda explica o rank F; no quadro, um pedido de tutor de magia",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "Klein entra pela primeira vez na guilda de Ars como 'Wyn'"
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "fim da manhã, guilda de Ars",
+    "present": [
+      "pc_klein",
+      "npc_hilda"
+    ],
+    "situation": "Hilda explicou o rank F (cobre pequeno, 10 quests para subir, dinheiro real no material de fora dos muros) e notou os óculos escuros parados no cartão de tutor de magia.",
+    "last_image": "a sobrancelha grossa de Hilda erguida, e o cartão de papel do tutor pregado no canto do quadro"
+  },
+  "menu": {
+    "options": [
+      "Arrancar o cartão do tutor: \"Isso aqui. Ensinar é comigo.\"",
+      "Pegar o cartão dos ratos da cervejaria (rank E) e ir agora",
+      "Pegar uma pilha de quests F de uma vez: \"Me dá as dez. Volto antes do almoço.\"",
+      "Perguntar a Hilda onde ficam os bosques mais perto dos muros e o que o balcão de material paga melhor",
+      "Debruçar no balcão: \"Hilda, você já viu um príncipe se registrar como João Ninguém. E um herdeiro, já viu?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_hilda",
+    "loc_guilda_ars",
+    "loc_solar_caelwyn",
+    "loc_ars",
+    "fac_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "Klein tirou a túnica do brasão e a jogou na cama. Vestiu uma camisa de linho branca, folgada e sem bordado nenhum, de mangas largas que arregaçou até os cotovelos, calças escuras de montaria e as botas gastas. Nem armadura, nem espada, nem capa. Trocou a faixa preta pelos óculos de lente escura da Região do Rei, de aro fino de prata, e as lentes redondas e negras engoliram os olhos de céu.\n\nOlhou-se no espelho. Continuava sendo um homem de um metro e noventa com cabelo de neve até o meio das costas.\n\nEnfiou a placa do Wyn no bolso de trás e saiu pelo portão principal.\n\nOs dois guardas de libré azul-celeste ficaram tão espantados que esqueceram de bater os calcanhares.\n\n---\n\nA filial da Guilda de Aventureiros de Ars ficava a meio caminho entre a cidade alta e o rio, numa praça de chafariz seco, onde as ruas boas começavam a virar ruas de trabalho. Era um prédio largo de três andares, de pedra cinzenta escurecida por fumaça de séculos, com uma placa de ferro sobre a porta dupla: uma espada e um cajado cruzados sobre um mapa. Lá dentro havia barulho de taverna e cheiro de couro molhado, cerveja do dia anterior e graxa de bota. Mesas compridas ocupavam o fundo. À esquerda, o quadro de pedidos, uma parede inteira de cortiça coberta de cartões de madeira pregados. À direita, o balcão comprido de carvalho, gasto no meio por cinquenta anos de cotovelos.\n\nKlein entrou com as mãos nos bolsos.\n\nO barulho não parou, mas mudou de tom. Numa das mesas do fundo, um homem enorme de barba ruiva e cota de malha remendada parou a caneca a meio caminho da boca. Ao lado dele, uma arqueira magra de trança castanha lhe deu uma cotovelada e sussurrou alguma coisa em que a palavra \"Caelwyn\" apareceu duas vezes. Um rapaz de cajado, sentado perto da porta, se encolheu como se o recém-chegado fosse cobrar uma dívida.\n\nNinguém disse nada em voz alta. Em Ars, até os aventureiros sabem que não se aponta para cabelo de nobre.\n\nKlein foi direto ao balcão.\n\nA recepcionista levantou os olhos de um livro de registros. Tinha uns trinta anos e era de estatura média e corpo firme, de quem carrega caixas de material para os fundos sem pedir ajuda. O cabelo castanho-escuro estava preso num rabo alto, frouxo de um dia inteiro de trabalho. O rosto era sério, de sobrancelhas grossas e nariz reto, com sardas espalhadas sem método e um corte velho e fino atravessando o queixo. Usava o avental de couro da guilda por cima de uma blusa cinza, com as mangas presas acima dos cotovelos. Uma pena atravessava o rabo de cavalo, esquecida ali desde a manhã.\n\nOs olhos dela, de um verde de garrafa, subiram devagar: a camisa folgada, os ombros, o cabelo branco, os óculos escuros. Pararam nos óculos.\n\nKlein pôs a placa de madeira no balcão. \"Wyn\". Rank F.\n\nEla olhou para a placa. Olhou para ele. Olhou para a placa de novo.\n\n— Wyn — disse, sem expressão nenhuma.\n\n— Wyn — confirmou ele.\n\n— Registrado há... — Ela puxou um livro de baixo do balcão e correu o dedo por uma coluna. — Três estações. Nenhuma quest feita. Nenhuma. — Fechou o livro. — Bem-vindo de volta, senhor Wyn. Eu sou Hilda, recepcionista desta filial há oito anos, e já vi um príncipe de Shirone se registrar como \"João Ninguém\". Não me surpreendo com nome.\n\nInclinou-se um pouco sobre o balcão e baixou a voz.\n\n— Mas vou dizer o que digo a todo F, senhor Wyn, porque o senhor tem cara de quem veio atrás de dinheiro. — Apontou com a pena para o quadro, sem olhar para ele. — Rank F pega quest F e E, nada acima. F é entrega, limpeza, gato no telhado: paga em cobre, e cobre pequeno. E não é muito melhor. Para subir para E, são dez quests F, uma por uma. A guilda não mede quanto o senhor é forte. Mede quantas vezes o senhor apareceu e fez o que prometeu.\n\nEndireitou-se e bateu a pena na cortiça mais próxima.\n\n— Quem ganha dinheiro de verdade com rank baixo não ganha com a quest. Ganha com o que traz de fora dos muros: couro, presa, erva. O balcão de compra de material fica nos fundos. — Uma pausa. — E de vez em quando aparece pedido que não é quest.\n\nO quadro de pedidos estava ali, ao alcance da mão. Os Seis Olhos o leram por trás das lentes escuras sem esforço, cartão por cartão. Havia entregas na cidade alta, um gato branco perdido no telhado do templo de Milis e um porão infestado de ratos do tamanho de cachorros, rank E, numa cervejaria da cidade baixa. Mais acima, fora do alcance dele, uma escolta de caravana até Fittoa, rank D.\n\nE, pregado no canto, um cartão diferente, sem rank gravado, de papel em vez de madeira, escrito em letra caprichada:\n\n*Procura-se tutor de magia para filho de mercador, catorze anos, talento em Água. Exige demonstração de rank Avançado diante do pai. Três pratas por semana, com refeições. Tratar com Mestre Benedikt Arnholt, Casa dos Tecidos, Rua Larga.*\n\nHilda acompanhou para onde os óculos escuros tinham parado e ergueu uma sobrancelha grossa.\n\n💰 Rank F: quests F e E pagam em cobre. Dez quests F para subir. O dinheiro está no material de fora dos muros, ou fora da guilda.\n\n1. Arrancar o cartão do tutor: \"Isso aqui. Ensinar é comigo.\"\n2. Pegar o cartão dos ratos da cervejaria (rank E) e ir agora\n3. Pegar uma pilha de quests F de uma vez: \"Me dá as dez. Volto antes do almoço.\"\n4. Perguntar a Hilda onde ficam os bosques mais perto dos muros e o que o balcão de material paga melhor\n5. Debruçar no balcão: \"Hilda, você já viu um príncipe se registrar como João Ninguém. E um herdeiro, já viu?\"\n6. Outra ação (descreva)",
+  "revision_after": 22,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 676,
+    "label": "K450 Primavera 2, 11:16"
+  },
+  "assigned": {
+    "events": [
+      "E000034"
+    ],
+    "knowledge": [
+      "K0229",
+      "K0230",
+      "K0231",
+      "K0232",
+      "K0233"
+    ],
+    "facts": [
+      "F0017"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T03:01:49+00:00"
+}

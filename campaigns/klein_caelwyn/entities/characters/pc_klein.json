@@ -14,7 +14,7 @@
     },
     "physically_adult": null,
     "origin": "reincarnated",
-    "appearance": "18 anos, 1,90 m, esguio-atlético de ombros largos e uma preguiça elegante no jeito de ficar de pé; cabelo branco liso e longo até o meio das costas (flutua e brilha quando o Infinito absorve golpe pesado; fio cortado vira nada e cresce de novo na hora); cílios brancos, pele clara; os Seis Olhos — íris azul-celeste com brilho próprio — quase sempre sob uma faixa preta ou óculos de lente escura; túnica larga sem brasão, gola aberta, mangas arregaçadas, botas gastas",
+    "appearance": "18 anos, 1,90 m, esguio-atlético de ombros largos e uma preguiça elegante no jeito de ficar de pé; cabelo branco liso e longo até o meio das costas (flutua e brilha quando o Infinito absorve golpe pesado; fio cortado vira nada e cresce de novo na hora); cílios brancos, pele clara; os Seis Olhos — íris azul-celeste com brilho próprio — quase sempre sob uma faixa preta ou óculos de lente escura; no dia a dia, túnica larga sem brasão, gola aberta, mangas arregaçadas, botas gastas; no conselho, a túnica azul-celeste da casa com a Coruja Branca de prata, aberta até o meio do peito e de mangas arregaçadas",
     "personality": "Confiança folgada, humor provocador, a certeza tranquila de ser o mais forte da sala; temperado pela vida de professor: paciente com quem quer aprender, impaciente com quem manda sem saber",
     "voice": "Leve e provocadora; apelidos para todo mundo; explica o impossível como quem dá aula para calouros",
     "background": "Herdeiro da Casa Caelwyn (marquesado de Asura). Nasceu com os Seis Olhos e mana de Calamidade; sobreviveu a duas tentativas de assassinato na infância. Registrado na guilda de Ars com o nome falso 'Wyn'.",
@@ -36,7 +36,7 @@
       "max": 20
     },
     "mana": {
-      "current": 4000,
+      "current": 3850,
       "max": 4000,
       "category": "calamidade"
     },
@@ -49,11 +49,11 @@
       "terra": "santo",
       "vento": "santo",
       "cura": "santo",
-      "fogo": "avancado",
-      "agua": "avancado",
-      "desintoxicacao": "avancado",
-      "golpe_divino": "avancado",
-      "invocacao": "avancado"
+      "fogo": "santo",
+      "agua": "santo",
+      "desintoxicacao": "santo",
+      "golpe_divino": "santo",
+      "invocacao": "santo"
     },
     "silent_casting": [
       "barreira",
@@ -68,7 +68,7 @@
     ],
     "sword": {
       "school": "deus_norte",
-      "rank": "avancado"
+      "rank": "santo"
     },
     "touki": "desperto",
     "techniques": [],
@@ -82,7 +82,7 @@
           "CON": 4,
           "heritage_cost_multiplier": 0.2
         },
-        "last_relevant_turn": "T000002"
+        "last_relevant_turn": "T000027"
       },
       {
         "id": "poder_conceitual_heranca",
@@ -91,9 +91,14 @@
         "effect": "Infinito sempre ligado (inclusive dormindo/inconsciente, sem custo de manutenção); conceitual: barra tudo que precisa atravessar espaço até ele, e o que ele autoriza passa; nunca quebra, só custa (golpe ≤ rank do Infinito = 0 mana; acima = mana do rank do ataque; cai quando a mana acaba)",
         "limitation": "separa o espaço, não o interior: não barra efeito mental/de alma, o que nasce dentro do corpo, nem o que o envolve por inteiro (círculo de selamento, barreira que o prende)",
         "mechanics": {
-          "CAR": 4
+          "CAR": 4,
+          "always_on_barrier": "barreira",
+          "heritage_strike": [
+            "terra",
+            "vento"
+          ]
         },
-        "last_relevant_turn": "T000002"
+        "last_relevant_turn": "T000028"
       },
       {
         "id": "mestre_de_todas_as_artes",
@@ -113,7 +118,7 @@
         "kind": "minor",
         "name": "Bolso do Vazio",
         "effect": "inventário dimensional pessoal (variante do Bolso do Viajante)",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000022"
       },
       {
         "id": "protecao_do_patrono",
@@ -198,7 +203,7 @@
       },
       {
         "id": "item_placa_guilda_wyn",
-        "name": "Placa da guilda rank F em nome de 'Wyn'",
+        "name": "Placa da guilda rank D em nome de 'Wyn'",
         "qty": 1,
         "weight_kg": 0.05,
         "value_copper": 0,
@@ -206,27 +211,61 @@
           "documento",
           "segredo"
         ]
+      },
+      {
+        "id": "item_caixa_doces",
+        "name": "Caixa de doces sortidos da Favo de Ouro (5 restantes)",
+        "qty": 1,
+        "weight_kg": 0.6,
+        "value_copper": 12,
+        "tags": [
+          "comida",
+          "doce"
+        ]
+      },
+      {
+        "id": "item_ordem_mesada",
+        "name": "Ordem de Gerhardt à Odília: entregar em mão ao herdeiro a parte da estação (2 ouros), e assim nas próximas",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento"
+        ]
+      },
+      {
+        "id": "item_convite_orsen",
+        "name": "Convite da Condessa Hilde Orsen ao salão de primavera (cartão de borda dourada, selo lilás)",
+        "qty": 1,
+        "weight_kg": 0.02,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "convite"
+        ]
       }
     ],
     "equipped": {
-      "eyes": "item_faixa_preta"
+      "eyes": "item_oculos_escuros"
     }
   },
   "money": {
-    "copper": 900
+    "copper": 976
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_solar_caelwyn",
   "conditions": [],
   "injuries": [],
   "titles": [
-    "Herdeiro da Casa Caelwyn"
+    "Herdeiro da Casa Caelwyn",
+    "Guardião das Proteções do Palácio de Prata"
   ],
   "guild": {
-    "rank": "F",
+    "rank": "D",
     "completed": {
-      "F": 4
+      "F": 10,
+      "E": 1
     },
-    "consecutive": 4,
+    "consecutive": 10,
     "alias": "Wyn"
   },
   "faction_ids": [

@@ -1,0 +1,533 @@
+{
+  "turn": "T000025",
+  "session": "S0001",
+  "base_revision": 23,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 676
+  },
+  "player_input": "Pegar uma pilha de missões F de uma vez. Fazer cara de preguiça e se espreguiçar como Gojo: \"Me dá as dez. Volto antes do almoço.\"",
+  "intent": {
+    "type": "quest.montage",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Pegar dez quests F de uma vez, com preguiça, e voltar antes do almoço"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/guild.json#conduct (F/E em montagem)",
+    "rules/economy.json#quest_rewards.F",
+    "rules/origins.json#heritage (Ao no cotidiano)",
+    "policies/narration.md §4 (Herança contida não é fraca)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem, sem teste (tarefas muito abaixo do PC). Ao (terra, iniciante, silencioso) usado para atravessar a cidade pelos telhados: 10 conjurações a 1 mana cada (custo herdado × 0,2). 10 quests F assinadas antes do sino do meio-dia; 6 cobres no total. Klein volta à guilda e Hilda confere os dez cartões",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Entrega dez cartões F sem escolher e exige assinatura; na volta, confere um por um e puxa o livro de registros",
+      "uses_knowledge": [
+        "K0231",
+        "K0232"
+      ],
+      "perceived": [
+        "E000037"
+      ],
+      "agent_state": {
+        "mood": "impressionada, sem mostrar",
+        "intentions": [
+          "Registrar as dez quests do 'Wyn'"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta a ironia do anel de noivado no aqueduto",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000036"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c5"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c6"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c7"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c8"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c9"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c10"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed",
+      "value": {
+        "F": 10
+      },
+      "reason": "10 quests F em montagem (SM §22; rules/guild.json#conduct)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 10
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 6,
+      "reason": "10 quests F (faixa 0–1 cobre cada, rules/economy.json#quest_rewards.F): 6 pagaram 1 cobre; 4 pagaram 0 (pão, beijo, pastel, agradecimento)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].clock.filled",
+      "value": 1,
+      "reason": "Klein ganhou o primeiro dinheiro próprio como Wyn e completou o rank F — progresso concreto rumo à independência"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed",
+      "value": {
+        "F": 10
+      },
+      "reason": "10 quests F em montagem (SM §22; rules/guild.json#conduct)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 10
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 6,
+      "reason": "10 quests F (faixa 0–1 cobre cada, rules/economy.json#quest_rewards.F): 6 pagaram 1 cobre; 4 pagaram 0 (pão, beijo, pastel, agradecimento)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].clock.filled",
+      "value": 1,
+      "reason": "Klein ganhou o primeiro dinheiro próprio como Wyn e completou o rank F — progresso concreto rumo à independência"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O 'Wyn' fez dez quests F em menos de uma hora, inclusive o gato do templo de Milis, que ninguém pegava; todas assinadas",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A Casa dos Tecidos de B. Arnholt fica na Rua Larga, fachada vermelha",
+        "about": [
+          "fac_guilda_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Um homem de cabelo branco atravessou a cidade baixa pulando de telhado em telhado mais alto que as árvores do cais, fazendo serviço de guilda",
+      "about": [
+        "pc_klein"
+      ],
+      "accurate": true,
+      "origin": "loc_ars"
+    }
+  ],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein, como 'Wyn', faz dez quests F pela cidade usando Ao para cruzar os telhados: cartas, pães, o gato do templo, um anel no aqueduto, cartas de uma lavadeira, farinha, pombos, um remédio na Rua Larga, um poço, três cães",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "quest",
+      "summary": "Klein volta à guilda ao sino do meio-dia com os dez cartões F assinados; Hilda confere e puxa o livro de registros",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Montagem: dez quests F em menos de uma hora com Ao; Klein volta à guilda ao meio-dia",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "O 'Wyn' faz dez quests F numa manhã, pulando pelos telhados de Ars"
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "meio-dia, guilda de Ars",
+    "present": [
+      "pc_klein",
+      "npc_hilda"
+    ],
+    "situation": "Klein largou dez cartões F assinados no balcão ao sino do meio-dia; Hilda conferiu todos e puxou o livro de registros sem dizer nada. O salão inteiro observa.",
+    "last_image": "a pilha de dez cartões alinhada no balcão, e Hilda abrindo o livro de registros"
+  },
+  "menu": {
+    "options": [
+      "\"E aí, cheguei antes do almoço ou não?\"",
+      "\"Dez. Isso dá E, né? Ou tem papelada?\"",
+      "Tirar do bolso um segundo pastel de creme e pôr na frente dela: \"Trouxe sobremesa. Pagamento de remédio.\"",
+      "\"Agora o cartão dos ratos da cervejaria.\"",
+      "\"E o tutor da Rua Larga. Passei pela Casa dos Tecidos agora há pouco. Parece gente boa.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_hilda",
+    "npc_apeiron",
+    "loc_guilda_ars",
+    "loc_ars"
+  ],
+  "content_flags": [],
+  "narrative": "Klein se espreguiçou no balcão. Ergueu os braços acima da cabeça até os ombros estalarem, bocejou sem cobrir a boca, deixou os braços caírem e apoiou um cotovelo no carvalho gasto, com a cara de quem ia pedir para alguém fazer a lição por ele.\n\n— Me dá as dez. Volto antes do almoço.\n\nHilda olhou para ele por cima das sobrancelhas grossas.\n\n— O almoço é na sexta hora, senhor Wyn. Daqui a menos de uma hora.\n\n— Então eu chego antes.\n\nEla soltou o ar pelo nariz, o mais perto que chegava de uma risada em horário de trabalho, foi até o quadro e arrancou dez cartões F, um atrás do outro, sem escolher. Bateu-os no balcão como quem dá cartas num jogo que vai perder.\n\n— Assinatura de quem pediu em cada um. Sem assinatura não conta.\n\nNa mesa do fundo, o homem de barba ruiva disse alguma coisa à arqueira, e os dois riram.\n\n---\n\nO primeiro cartão era uma carta selada para um ourives da cidade alta, três ruas acima. Klein saiu pela porta andando e, assim que dobrou a esquina, deixou de andar.\n\nAo.\n\nNão houve brilho nem palavra. O mundo à frente dele simplesmente se *dobrou para dentro*, um ponto no ar a vinte metros, e o corpo dele foi puxado para lá como se a cidade inteira tivesse decidido cair na direção dele. Os pés tocaram a beira de um telhado de ardósia, o ponto já estava mais à frente, e ele caiu de novo para a frente, para cima, de telhado em telhado, o cabelo branco riscando o céu de Ars feito um fio de seda puxado com força.\n\nNa rua lá embaixo, uma vendedora de nabos largou o cesto.\n\nO ourives recebeu a carta, assinou o cartão e ficou olhando para a janela por onde o mensageiro tinha saído, porque a porta continuava fechada.\n\nO cesto de pães da padaria do chafariz chegou ao asilo das viúvas ainda quente. O gato branco do telhado do templo de Milis, que três aventureiros tinham tentado pegar em duas semanas, desceu flutuando nos braços de um homem que não tinha subido escada nenhuma. Um sacerdote de túnica branca fez o sinal de Milis e esqueceu de assinar; Klein esperou, sorrindo, até ele lembrar. No canal do aqueduto, um anel de noivado jogado ali por uma moça arrependida na véspera subiu do fundo lodoso sozinho, devagar, puxado pelo nada até a palma aberta dele.\n\n— Ironia — disse Apeiron, sentado na borda do aqueduto. — Pura ironia.\n\nNa cidade baixa, uma lavadeira de setenta anos que não sabia ler pediu que ele lesse as cartas do filho, soldado na fronteira, e depois que escrevesse a resposta. Foi a quest mais demorada da manhã: ele sentou no degrau, escreveu tudo o que ela ditou, leu de volta duas vezes e acrescentou no fim, por conta própria, \"sua mãe está bem e reclama de você com carinho\". Ela pagou com um cobre e um beijo na testa.\n\nOs sacos de farinha do armazém do cais foram para o segundo andar sem ninguém carregá-los. Os pombos do sino da torre do mercado foram embora todos ao mesmo tempo, como se o ar em volta do sino tivesse ficado pesado demais. O boticário mandou um remédio para um velho da Rua Larga, e, ao subir a rua, Klein passou por uma fachada pintada de vermelho com uma placa de madeira: CASA DOS TECIDOS — B. ARNHOLT. O velho pagou o remédio com um pastel de creme. Klein achou um ótimo negócio.\n\nO poço entupido de um pátio de cortiço cuspiu, de uma vez, onze anos de lixo, dois baldes, uma bota e um esqueleto de rato, e voltou a dar água. A viúva dos três cachorros, que queria alguém para levá-los ao rio, viu os três voltarem cansados, felizes e molhados, depois de perseguir um homem de cabelo branco que pulava mais alto do que as árvores do cais.\n\nPor toda a cidade baixa, naquela manhã, gente olhou para cima.\n\n---\n\nOs sinos do meio-dia começaram a tocar quando a porta dupla da guilda se abriu.\n\nKlein entrou com as mãos nos bolsos, o pastel de creme pela metade entre os dentes e o cabelo um pouco despenteado de vento. Atravessou o salão, onde o barulho tinha morrido de novo, e soltou dez cartões de madeira no balcão, na frente de Hilda. Todos assinados.\n\nO homem de barba ruiva tinha parado de rir.\n\nHilda olhou para os cartões. Pegou o primeiro e conferiu a assinatura do ourives. Depois o do templo, com a marca do sacerdote. Depois o da lavadeira, que não sabia escrever e tinha feito um \"X\" ao lado da letra caprichada de Klein. Passou um por um, devagar, e a pena atrás da orelha subiu e desceu cada vez que ela respirava.\n\nNo sexto cartão, parou e olhou para cima.\n\n— O gato do templo — disse. — Ninguém pega aquele gato.\n\nKlein engoliu o último pedaço do pastel.\n\nHilda conferiu os outros quatro. Depois juntou os dez numa pilha, alinhou as bordas com duas batidas no balcão e puxou o livro de registros de baixo do balcão, sem dizer nada.\n\n✨ Ao (terra iniciante, silencioso) ×10 → 1 mana cada (custo 5 × 0,2 dos Seis Olhos) · 💧 mana 4000 → 3990\n💰 +6 cobres (10 quests F: seis pagaram 1 cobre, quatro pagaram em pão, beijo e pastel) · 🪪 quests F concluídas: 10/10\n\n1. \"E aí, cheguei antes do almoço ou não?\"\n2. \"Dez. Isso dá E, né? Ou tem papelada?\"\n3. Tirar do bolso um segundo pastel de creme e pôr na frente dela: \"Trouxe sobremesa. Pagamento de remédio.\"\n4. \"Agora o cartão dos ratos da cervejaria.\"\n5. \"E o tutor da Rua Larga. Passei pela Casa dos Tecidos agora há pouco. Parece gente boa.\"\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c2"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c3"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c4"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c5"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c6"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c7"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c8"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c9"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 4000,
+      "mana_after": 3999,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c10"
+    }
+  ],
+  "revision_after": 24,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 721,
+    "label": "K450 Primavera 2, 12:01"
+  },
+  "assigned": {
+    "events": [
+      "E000036",
+      "E000037"
+    ],
+    "knowledge": [
+      "K0235",
+      "K0236",
+      "K0237",
+      "K0238",
+      "K0239",
+      "K0240"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0004"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T11:59:21+00:00"
+}

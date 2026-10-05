@@ -1,0 +1,41 @@
+{
+  "id": "quest_esgotos_cidade_baixa",
+  "title": "O que empurra os bichos dos esgotos velhos",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_konrad",
+  "status": "accepted",
+  "accepted_by": "pc_klein",
+  "exclusive_for": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Descer aos esgotos velhos da cidade baixa (ralo da Três Barris, bocas sob as pontes)",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Achar o que empurra bicho grande para cima há um mês",
+      "done": false
+    },
+    {
+      "id": "o3",
+      "text": "Resolver",
+      "done": false
+    }
+  ],
+  "progress": {
+    "segments": 4,
+    "filled": 0
+  },
+  "deadline_day": 162030,
+  "reward": {
+    "copper": 50,
+    "other": [
+      "tudo o que trouxer de lá embaixo"
+    ],
+    "reclassify": "se o achado for maior que D, a guilda reclassifica a quest para o rank verdadeiro e paga pela faixa nova (regra do mestre Konrad, escrita no cartão)"
+  },
+  "on_fail": "Mais bichos sobem pelos ralos da cidade baixa; alguém morre",
+  "on_ignore": "Em vinte dias o mestre manda uma party C, e a cidade baixa paga o atraso"
+}

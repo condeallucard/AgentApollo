@@ -1,0 +1,137 @@
+{
+  "turn": "T000040",
+  "session": "S0001",
+  "base_revision": 37,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 640
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [],
+    "summary": "/retcon aprovado: Mirabel nunca pediu para aprender o trabalho de pés (conhecimento da Terra) e não mandou bilhete marcando aula"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de mesa aprovada pelo jogador; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mirabel.json",
+      "path": "intentions",
+      "value": [
+        "Voltar ao treino na escola de espada da casa",
+        "Entender como o herdeiro Caelwyn a derrubou"
+      ],
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "retract": "K0328",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    },
+    {
+      "holder": "pc_klein",
+      "retract": "K0333",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    },
+    {
+      "holder": "npc_margit",
+      "retract": "K0313",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    },
+    {
+      "holder": "npc_margit",
+      "retract": "K0320",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    },
+    {
+      "holder": "npc_margit",
+      "retract": "K0327",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    },
+    {
+      "holder": "npc_mirabel",
+      "retract": "K0314",
+      "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Retcon aprovado: Mirabel não pediu a Klein que lhe ensinasse o trabalho de pés (boxe da Terra, exclusivo do Reencarnado — SM §5-A) e não mandou bilhete marcando aula; a fala dela no T000020 ('e me ensina aquilo dos pés') e o bilhete do T000036/T000038 ficam ANULADOS",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "secret": false,
+      "by": "retcon"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado: o pedido de Mirabel para aprender o trabalho de pés e o bilhete da aula ficam anulados (conhecimento da Terra não se replica)",
+      "actors": [],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0016"
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "\"Aceito o ofício. Com condições minhas.\" — e dizê-las",
+      "\"Não. Eu não nasci pra ser parede do palácio de ninguém.\"",
+      "\"Vou pensar, tio. Te respondo depois.\" — e pegar o pergaminho para ler com calma",
+      "[Persuasão · CAR] Negociar: os doze ouros inteiros no nome dele, sem a metade da casa, e ninguém respondendo ao palácio por ele",
+      "[Antecedente] \"Tio, você tá me oferecendo um emprego? Eu vim preparado pra levar bronca.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel"
+  ],
+  "content_flags": [],
+  "narrative": "(Correção de mesa: o pedido de Mirabel e o bilhete da aula ficam anulados.)\n\n1. \"Aceito o ofício. Com condições minhas.\" — e dizê-las\n2. \"Não. Eu não nasci pra ser parede do palácio de ninguém.\"\n3. \"Vou pensar, tio. Te respondo depois.\" — e pegar o pergaminho para ler com calma\n4. [Persuasão · CAR] Negociar: os doze ouros inteiros no nome dele, sem a metade da casa, e ninguém respondendo ao palácio por ele\n5. [Antecedente] \"Tio, você tá me oferecendo um emprego? Eu vim preparado pra levar bronca.\"\n6. Outra ação (descreva)",
+  "revision_after": 38,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 640,
+    "label": "K450 Primavera 3, 10:40"
+  },
+  "assigned": {
+    "events": [
+      "E000063"
+    ],
+    "knowledge": [],
+    "facts": [
+      "F0027"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T17:21:59+00:00"
+}

@@ -1,0 +1,238 @@
+{
+  "turn": "T000037",
+  "session": "S0001",
+  "base_revision": 34,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 500
+  },
+  "player_input": "Aceitar a exclusiva dos esgotos e dizer que só pode ir amanhã. Perguntar se ele sabe de Ossian, da Rua dos Cordoeiros, que sumiu há onze anos.",
+  "intent": {
+    "type": "quest.accept",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad"
+    ],
+    "summary": "Aceitar a exclusiva dos esgotos para amanhã e perguntar ao mestre da filial pelo flecheiro Ossian"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/guild.json",
+    "rules/economy.json#quest_rewards.D",
+    "oráculo sobre registros da guilda"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A guilda de Ars tem algum registro útil sobre o flecheiro Ossian (fornecedor, contrato, pedido) de onze anos atrás?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "roll": 46,
+      "answer": "SIM",
+      "log_id": "D000011"
+    }
+  ],
+  "resolution": "Sem teste. Konrad aceita a exclusiva para amanhã e escreve no cartão a regra dele: se o achado for maior que D, a guilda reclassifica e paga pela faixa nova. Oráculo (incerto 50%, d100 = 46, SIM): o livro-caixa da filial registra que Ossian, fornecedor de flechas do balcão, cancelou o fornecimento e devolveu 3 pratas de adiantamento no 9º dia de outono de K439, por 'encomenda particular de uma casa de cima, paga em ouro' — três dias antes de sumir",
+  "npc_decisions": [
+    {
+      "npc": "npc_konrad",
+      "decision": "Aceita a exclusiva para amanhã, promete reclassificar e pagar pelo rank verdadeiro se o achado for maior que D, e mostra no livro-caixa o registro de Ossian",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000060"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Ver o que o Wyn acha nos esgotos",
+          "Não perguntar ao herdeiro Caelwyn o que ele já sabe"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Para de sorrir diante do registro de Ossian",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000060"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "status",
+      "value": "accepted"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "accepted_by",
+      "value": "pc_klein"
+    },
+    {
+      "by": "world",
+      "op": "merge",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward",
+      "value": {
+        "reclassify": "se o achado for maior que D, a guilda reclassifica a quest para o rank verdadeiro e paga pela faixa nova (regra do mestre Konrad, escrita no cartão)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_konrad.json",
+      "path": "stats.ac",
+      "value": 9,
+      "reason": "AC_UNSOURCED: 10 + mod AGI 0 − 1 (escola Deus-Espada)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "_faction_fac_guilda_ars",
+      "item": {
+        "belief": "Livro-caixa K439: Ossian, flecheiro da Rua dos Cordoeiros, fornecedor do balcão, cancelou o fornecimento e devolveu 3 pratas de adiantamento no 9º dia de outono, por 'encomenda particular de uma casa de cima, paga em ouro'",
+        "about": [
+          "loc_rua_cordoeiros"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Três dias antes de sumir (9º dia de outono de K439), Ossian cancelou o fornecimento de flechas à guilda e devolveu o adiantamento: tinha 'uma encomenda particular de uma casa de cima, paga em ouro' — 'casa de cima' é como a cidade baixa chama as casas nobres",
+        "about": [
+          "loc_rua_cordoeiros",
+          "fac_guilda_ars"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Regra de Konrad na exclusiva dos esgotos: se o achado for maior que D, a guilda reclassifica e paga pela faixa nova",
+        "about": [
+          "npc_konrad",
+          "quest_esgotos_cidade_baixa"
+        ],
+        "source": "told",
+        "via": "npc_konrad",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Livro-caixa da guilda de Ars: no 9º dia de outono de K439, o flecheiro Ossian cancelou o fornecimento de flechas e devolveu 3 pratas de adiantamento por 'uma encomenda particular de uma casa de cima, paga em ouro'; sumiu três dias depois",
+      "about": [
+        "loc_rua_cordoeiros",
+        "pc_klein"
+      ],
+      "secret": true,
+      "by": "oracle"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein aceita a exclusiva dos esgotos para amanhã; Konrad promete reclassificar pelo achado e mostra no livro-caixa que Ossian cancelou o fornecimento por uma encomenda de 'uma casa de cima', paga em ouro, três dias antes de sumir",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Exclusiva aceita para amanhã (reclassifica pelo achado); o livro da guilda liga Ossian a uma encomenda de 'casa de cima' paga em ouro",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Ossian largou a guilda por uma encomenda de 'uma casa de cima' (casa nobre) paga em ouro, três dias antes de sumir",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "loc_rua_cordoeiros"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "O livro-caixa da guilda aponta uma casa nobre por trás do flecheiro da flecha do jardim"
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "fim da manhã do dia 3, escritório do mestre da filial",
+    "present": [
+      "pc_klein",
+      "npc_konrad",
+      "npc_apeiron"
+    ],
+    "situation": "Exclusiva aceita para amanhã. Konrad mostrou o registro de Ossian: encomenda de 'uma casa de cima', paga em ouro, três dias antes de sumir. Reunião com Gerhardt depois do almoço; Thomas ao pôr do sol.",
+    "last_image": "a linha de tinta desbotada no livro-caixa: 'encomenda particular de uma casa de cima, paga em ouro'"
+  },
+  "menu": {
+    "options": [
+      "Voltar ao solar para o almoço e ir à reunião com Gerhardt",
+      "\"Mestre, posso copiar essa linha? Quero mostrar a alguém.\" — e levá-la para Thomas ao pôr do sol",
+      "Perguntar a Konrad se o livro diz quem mais comprava flechas de Ossian naquele outono",
+      "Ir direto à Rua dos Cordoeiros perguntar aos vizinhos se alguém viu carruagem de nobre na porta do Ossian antes de ele sumir",
+      "Passar na Confeitaria Favo de Ouro antes da reunião — reunião de família pede açúcar"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_konrad",
+    "npc_apeiron",
+    "loc_guilda_ars",
+    "loc_rua_cordoeiros",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "Klein pegou a placa nova da mesa, olhou o \"D\" ainda morno e a guardou no bolso de trás.\n\n— Fechado. Mas só posso ir amanhã. Hoje tenho reunião de família. — Fez uma careta como quem fala de dentista. — E já que estou aqui: o senhor sabe de um tal de Ossian? Flecheiro, da Rua dos Cordoeiros. Sumiu há onze anos.\n\nKonrad marcou a exclusiva num caderno de capa preta com os três dedos da mão esquerda e só então ergueu o olho de ferro.\n\n— Amanhã serve. A grade não vai a lugar nenhum. — Fechou o caderno. — E uma coisa sobre a exclusiva, porque o senhor tem cara de quem vai perguntar e eu prefiro dizer antes. Quest de investigação é bicho traiçoeiro: o cartão diz D, e lá embaixo pode ser outra coisa. Se o que estiver empurrando esses bichos for maior que D, o senhor sobe, me conta o que viu e a guilda reclassifica a quest para o rank verdadeiro, e paga pela faixa nova. Ninguém nesta filial manda um D descer para morrer por cinquenta cobres e chama isso de contrato. — Bateu o dedo na mesa. — Isso é regra minha, e eu escrevo no cartão.\n\nPegou a pena e escreveu, com letra torta, no canto do cartão da exclusiva: *reclassifica pelo achado — K.*\n\n— Quanto ao Ossian. — Levantou-se, atravessou o escritório mancando de leve da perna esquerda, abriu um armário alto de madeira escura cheio de livros-caixa de lombada numerada e correu o dedo pelos anos até achar o que queria. — Lembro o nome. Fornecia flecha para o balcão desta filial. Penas de ganso cinzento, entalhe na haste. As melhores da cidade baixa, e não era pouca coisa.\n\nFolheou, achou a página e virou o livro para Klein.\n\nEra uma linha de tinta desbotada, de onze anos antes:\n\n*Ossian, flecheiro, R. dos Cordoeiros: cancela fornecimento. Devolve adiantamento de 3 pratas. Motivo declarado: \"encomenda particular de uma casa de cima, paga em ouro\". 9º dia de outono, K439.*\n\n— Três dias antes de sumir, se o senhor contou certo — disse Konrad, olhando a data. — Flecheiro da cidade baixa não devolve adiantamento à guilda. Esse devolveu, porque alguém da cidade alta pagava mais. Em ouro. — Fechou o livro devagar. — \"Casa de cima\" é como a cidade baixa chama as casas nobres, Wyn. Todas elas.\n\nO olho de ferro ficou um instante parado no cabelo branco de Klein. Konrad não disse mais nada sobre isso.\n\nApeiron, que olhava o mapa de Begaritt, virou-se devagar.\n\n— Agora ficou interessante de verdade — disse, e dessa vez não sorria.\n\n🎲 Oráculo (incerto, 50%): a guilda tem registro útil de Ossian? → d100 = 46 → SIM\n⚙️ probabilidade fixada antes da rolagem (gm/dice_and_oracle.md)\n\n📜 Exclusiva aceita (amanhã) — reclassifica e paga pelo rank verdadeiro se o achado for maior que D · 🔎 Pista: 'uma casa de cima, paga em ouro'\n\n1. Voltar ao solar para o almoço e ir à reunião com Gerhardt\n2. \"Mestre, posso copiar essa linha? Quero mostrar a alguém.\" — e levá-la para Thomas ao pôr do sol\n3. Perguntar a Konrad se o livro diz quem mais comprava flechas de Ossian naquele outono\n4. Ir direto à Rua dos Cordoeiros perguntar aos vizinhos se alguém viu carruagem de nobre na porta do Ossian antes de ele sumir\n5. Passar na Confeitaria Favo de Ouro antes da reunião — reunião de família pede açúcar\n6. Outra ação (descreva)",
+  "revision_after": 35,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 520,
+    "label": "K450 Primavera 3, 08:40"
+  },
+  "assigned": {
+    "events": [
+      "E000060"
+    ],
+    "knowledge": [
+      "K0321",
+      "K0322",
+      "K0323",
+      "K0324",
+      "K0325",
+      "K0326"
+    ],
+    "facts": [
+      "F0025"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0022"
+    ]
+  },
+  "applied_at": "2026-10-05T17:00:04+00:00"
+}

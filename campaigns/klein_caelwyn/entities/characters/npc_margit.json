@@ -14,7 +14,7 @@
     },
     "physically_adult": null,
     "origin": "native",
-    "appearance": "58 anos, baixa e larga, cabelo grisalho preso sob touca, mãos grossas, avental sobre a libré azul-celeste",
+    "appearance": "58 anos, baixa e larga como uma porta de carvalho; rosto redondo e enrugado de quem ralhou a vida inteira e riu escondido metade das vezes; olhos castanhos; cabelo grisalho preso sob touca branca; mãos grossas e vermelhas de água quente; avental sobre a libré azul-celeste",
     "personality": "Prática, brava, terna sem admitir; criou Klein",
     "voice": "Ralha primeiro, abraça depois; chama Klein de 'menino'",
     "background": "Aia da casa desde antes de Klein nascer; amarrou a primeira faixa nos olhos dele aos 4 anos",
@@ -65,7 +65,7 @@
   "money": {
     "copper": 1500
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_solar_caelwyn",
   "conditions": [],
   "injuries": [],
   "titles": [],

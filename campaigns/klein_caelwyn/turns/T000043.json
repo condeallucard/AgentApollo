@@ -1,0 +1,579 @@
+{
+  "turn": "T000043",
+  "session": "S0001",
+  "base_revision": 40,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 675
+  },
+  "player_input": "[Antecedente] Encostar na cadeira: \"Quarenta e uma vezes de graça, tio? Agora eu entendi por que você é tão mal-humorado. Até eu ficaria, ter que ficar controlando escândalo de nobre. Muita coisa faz sentido agora.\" \"Então me leva ao palácio uma vez. Eu restauro a ala leste numa tarde, o camareiro vê, e aí VOCÊ negocia; pela primeira vez e pelo bem da casa eu deixo o senhor me vender. Eu vou ser o melhor em tecer e eles vão perceber, e você melhora o valor para mim e para a casa. Mas eu inspeciono uma vez, não três. O de ser chamado, o senhor negocia lá na hora. Vamos?\"",
+  "intent": {
+    "type": "magic.ritual",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt"
+    ],
+    "summary": "Ir ao palácio com Gerhardt, restaurar a trama da ala leste numa tarde diante do camareiro-mor e deixar Gerhardt negociar: 1 inspeção por semana, chamado negociado na hora"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/ranks.json#mana_cost[rei]",
+    "rules/origins.json#heritage.cost_reduction",
+    "rules/social.json#victory_echo",
+    "knowledge npc_gerhardt"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Klein é Rei em barreira e o trabalho não tem oposição. 3 tecidos de barreira rank Rei (galeria, salas de guarda, janelas), silenciosos, 250 × 0,2 = 50 mana cada (150). O camareiro-mor Ulrich Varn vê a ala restaurada; Gerhardt negocia: 1 inspeção/semana, chamado no ofício, serviço fora das proteções por contrato à parte, ofício de 12 → 16 ouros (8 para Klein, 8 para a casa). ECO de E000002 (convite): a Condessa Hilde Orsen, que viu Klein pedir que a noiva fosse ouvida, manda pelo camareiro um convite ao salão de primavera dela",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Aceita levar Klein ao palácio hoje; assiste à restauração em silêncio; negocia com o camareiro 1 inspeção por semana, contrato à parte e 16 ouros (8 e 8)",
+      "uses_knowledge": [
+        "K0205"
+      ],
+      "perceived": [
+        "E000066"
+      ],
+      "agent_state": {
+        "mood": "comovido, contido",
+        "intentions": [
+          "Ver o herdeiro aceitar o ofício"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Vê a ala leste retecida e aceita os termos de Gerhardt (16 ouros, 1 inspeção, contrato à parte); entrega o convite da Condessa Orsen e pergunta se o Guardião aceita",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000066"
+      ]
+    },
+    {
+      "npc": "npc_hilde_orsen",
+      "decision": "Fora de cena (eco de E000002): pediu ao camareiro-mor que entregasse ao herdeiro um convite ao salão de primavera, porque ele pediu a palavra para que outra pessoa falasse",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que este comprador viu a mercadoria",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000066"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ulrich.json",
+      "value": {
+        "id": "npc_ulrich",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Conde Ulrich Varn",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 396,
+            "season": "inverno",
+            "day": 2
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Cinquenta e poucos anos, magro e alto, cabelo grisalho curto, barba fina aparada a régua; rosto comprido, nariz e lábios finos, olhos castanhos pequenos e rápidos que parecem fazer contas; gibão de veludo cinza-chumbo com a torre branca da casa real no peito; bengala de prata que não usa para andar",
+          "personality": "Seco, cortês, calculista; respeita resultado e odeia surpresa",
+          "voice": "Bate a bengala no chão para fechar uma frase",
+          "background": "Camareiro-mor do Palácio de Prata; responde pelas proteções e pela casa do palácio diante da coroa",
+          "earth_background": null,
+          "wants": "Um palácio seguro que custe o mínimo",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 16,
+            "CON": 15,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 200000
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "Camareiro-mor do Palácio de Prata"
+        ],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hilde_orsen.json",
+      "value": {
+        "id": "npc_hilde_orsen",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Condessa Hilde Orsen",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 405,
+            "season": "primavera",
+            "day": 30
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "45 anos; ainda não vista por Klein em cena (estava no Salão Grande na apresentação); selo de cera lilás",
+          "personality": "Observadora; reúne no salão de primavera a corte que manda de verdade",
+          "voice": "Escreve convites com frases que viram citação",
+          "background": "Condessa da corte de Asura; dona do salão de primavera onde a corte conversa sem plateia",
+          "earth_background": null,
+          "wants": "Ter à mesa quem vai pesar na corte",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 15,
+            "CON": 13,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300000
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "Condessa"
+        ],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_ulrich.json",
+      "value": {
+        "npc": "npc_ulrich",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Fechar com o herdeiro Caelwyn o ofício de Guardião",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Ouvir o sim do novo Guardião"
+        ],
+        "mood": "impressionado, contido",
+        "next_initiative": {
+          "day": 162006
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_convite_orsen",
+        "name": "Convite da Condessa Hilde Orsen ao salão de primavera (cartão de borda dourada, selo lilás)",
+        "qty": 1,
+        "weight_kg": 0.02,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "convite"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped",
+      "value": {
+        "eyes": "item_oculos_escuros"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerhardt.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_palacio_de_prata.json",
+      "path": "changes",
+      "value": [
+        {
+          "turn": "T000043",
+          "description": "a trama de barreira da ala leste (galeria, três salas de guarda, janelas) foi desfeita e retecida inteira por Klein numa tarde; o buraco da janela do meio fechou"
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Oferta do camareiro-mor (negociada por Gerhardt): Guardião das Proteções com 1 inspeção por semana, chamado incluído, serviço fora das proteções por contrato à parte pago como trabalho de mestre, ofício a 16 ouros por estação — 8 no nome de Klein, 8 para a casa; falta o sim de Klein"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilde_orsen",
+      "item": {
+        "belief": "No Salão Grande, o herdeiro Caelwyn pediu à corte que a noiva também fosse ouvida",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ulrich",
+      "item": {
+        "belief": "O herdeiro Caelwyn retece numa tarde a ala leste que Gerhardt remendava havia anos; é Rei de barreira ou perto disso",
+        "about": [
+          "pc_klein",
+          "npc_gerhardt"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Oferta do camareiro-mor Ulrich Varn: Guardião das Proteções com 1 inspeção por semana, chamado incluído, contrato à parte para o que não for proteção do palácio, 16 ouros por estação (8 meus, 8 da casa)",
+        "about": [
+          "npc_ulrich",
+          "npc_gerhardt",
+          "loc_palacio_de_prata"
+        ],
+        "source": "told",
+        "via": "npc_ulrich",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Klein reteceu numa tarde a trama de barreira inteira da ala leste do Palácio de Prata (galeria, três salas de guarda, janelas), diante de Gerhardt e do camareiro-mor",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "As janelas da ala leste do Palácio de Prata brilham diferente desde ontem: o herdeiro Caelwyn reteceu as proteções numa tarde",
+      "about": [
+        "pc_klein"
+      ],
+      "accurate": true,
+      "origin": "loc_palacio_de_prata"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein restaura numa tarde a trama de barreira da ala leste do Palácio de Prata, diante de Gerhardt e do camareiro-mor Ulrich Varn; Gerhardt negocia o ofício a 16 ouros, 1 inspeção por semana",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "feat": true
+    },
+    {
+      "type": "social",
+      "summary": "Eco do pedido de Klein diante da corte: a Condessa Hilde Orsen manda pelo camareiro-mor um convite ao salão de primavera dela",
+      "actors": [
+        "npc_hilde_orsen",
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_gerhardt"
+      ],
+      "importance": 5,
+      "echo_of": "E000002",
+      "echo_kind": "convite"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein retece a ala leste do palácio numa tarde; o camareiro-mor aceita 16 ouros e 1 inspeção por semana; a Condessa Orsen o convida ao salão",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "Klein retece a ala leste do Palácio de Prata numa tarde; a coroa oferece-lhe o ofício de Guardião a dezesseis ouros"
+  },
+  "time": {
+    "advance_minutes": 210
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "fim da tarde do dia 3, Galeria Leste",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_ulrich",
+      "npc_apeiron"
+    ],
+    "situation": "Ala leste retecida. O camareiro-mor ofereceu: 1 inspeção por semana, chamado incluído, contrato à parte, 16 ouros (8 de Klein); estende o convite da Condessa Orsen e pergunta: 'Aceita, Guardião?'. Thomas espera no solar ao pôr do sol.",
+    "last_image": "o cartão de borda dourada com selo lilás na mão estendida do camareiro-mor, e as janelas da galeria brilhando prata sobre prata"
+  },
+  "menu": {
+    "options": [
+      "\"Aceito, Excelência.\" — e pegar o convite da Condessa",
+      "[Antecedente] Pegar o convite e girá-lo entre os dedos: \"Aceito. Mas o tesoureiro que chore baixinho, eu tenho ouvido sensível.\"",
+      "\"Aceito o ofício. O convite eu vou pensar.\"",
+      "Olhar para Gerhardt antes de responder: \"Tio. É bom pra casa?\"",
+      "\"Me dá até amanhã, Excelência. Tenho um cavaleiro me esperando ao pôr do sol.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_ulrich",
+    "npc_hilde_orsen",
+    "npc_apeiron",
+    "loc_palacio_de_prata",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "Klein escorregou de novo na cadeira até ficar meio deitado nela.\n\n— Quarenta e uma vezes de graça, tio? — Assobiou baixo. — Agora eu entendi por que você é tão mal-humorado. Até eu ficaria, tendo que segurar escândalo de nobre a vida inteira. Muita coisa faz sentido agora.\n\nGerhardt não respondeu, mas também não negou.\n\n— Então me leva ao palácio uma vez. — Klein se endireitou. — Eu restauro a ala leste numa tarde, o camareiro vê, e aí *você* negocia. Pela primeira vez, e pelo bem da casa, eu deixo o senhor me vender. Eu vou ser o melhor tecelão que eles já viram, eles vão perceber, e o senhor melhora o valor, para mim e para a casa. Mas eu inspeciono uma vez, não três. E o chamado o senhor negocia lá, na hora. — Ficou de pé. — Vamos?\n\nGerhardt olhou para ele por um longo momento. Depois pegou o pergaminho da torre, guardou-o dentro do manto e se levantou.\n\n— A carruagem leva meia hora até a colina — disse. — O camareiro-mor faz a ronda da ala leste no fim da tarde. Se vamos fazer isso, é hoje.\n\n---\n\nO Palácio de Prata de dia era outra coisa. Branco, imenso, com as torres furando o céu limpo da primavera e as bandeiras de Asura batendo no vento da colina. Os guardas da porta leste conheciam Gerhardt e o deixaram passar sem uma palavra. Para o rapaz de cabelo branco, camisa folgada e óculos escuros que vinha atrás dele com as mãos nos bolsos, olharam duas vezes.\n\nA Galeria Leste era a mesma da noite da apresentação, comprida, de pedra clara, com janelas altas para a cidade. De dia, pelos Seis Olhos, Klein a via inteira, por dentro.\n\nO tecido de barreira estava em toda parte: fios de prata trançados na pedra, nas vigas, no vidro das janelas, centenas deles, camada sobre camada, nove gerações de mãos Caelwyn. E estava gasto. Em alguns pontos, as camadas antigas tinham afinado até virar teia, e os fios novos de Gerhardt, firmes e secos, estavam costurados por cima como remendo em pano velho, segurando tudo no lugar à força. Numa das janelas do meio, o tecido tinha um buraco do tamanho de uma mão aberta, por onde qualquer flecha passaria.\n\nKlein tirou os óculos.\n\nNão houve palavra nem gesto largo. Ele parou no meio da galeria com os olhos de céu abertos e começou.\n\nO ar da galeria ficou mais pesado, como antes de uma tempestade. Os fios gastos ganharam brilho um por um, primeiro os mais finos, depois as camadas inteiras, como brasas sopradas. Klein não remendou. Desfez as linhas mortas com a mesma delicadeza com que se desfaz um nó de cabelo e teceu de novo, da pedra para fora, uma trama inteira, contínua, sem costura nem emenda. Onde havia teia, ficou uma malha densa e uniforme, como água parada. O buraco da janela do meio fechou devagar, de fora para dentro, como uma pupila que se contrai.\n\nA primeira hora levou a galeria. A segunda levou as três salas de guarda da ala. Na terceira, as janelas altas já não refletiam mais o sol do mesmo jeito: havia um brilho levíssimo no vidro, prata sobre prata, que só olhos treinados viam.\n\nGerhardt viu.\n\nFicou parado junto à porta da galeria a tarde inteira, sem falar. Quando o primeiro buraco fechou, apoiou a mão na parede. Na segunda hora, tirou o anel do conselho e o girou entre os dedos, coisa que Klein nunca o tinha visto fazer. Na terceira, quando a trama inteira da ala leste se acendeu de uma vez e se assentou, uniforme e nova como no dia em que o primeiro Caelwyn a teceu, o velho fechou os olhos e ficou assim muito tempo.\n\nFoi nessa hora que o camareiro-mor chegou.\n\nO Conde Ulrich Varn tinha cinquenta e poucos anos e era magro e alto, de cabelo grisalho cortado curto e barba fina aparada com régua. O rosto era comprido, de nariz fino e lábios finos, e os olhos castanhos, pequenos e rápidos, pareciam fazer contas o tempo todo. Vestia gibão de veludo cinza-chumbo com a torre branca da casa real bordada no peito e trazia na mão uma bengala de prata que não usava para andar. Vinha com dois secretários atrás e parou de repente na entrada da galeria.\n\nNão era mago. Mas qualquer pessoa sentia a diferença: o ar da ala leste estava parado e limpo como o de um templo, e as janelas brilhavam.\n\n— Gerhardt. — A voz era seca e cortês. — O que o senhor fez com a minha ala?\n\n— Não fui eu, Excelência.\n\nOs olhos rápidos do camareiro-mor foram de Gerhardt para o rapaz de cabelo branco que, no meio da galeria, recolocava os óculos escuros e bocejava.\n\n— O herdeiro — disse Ulrich, devagar. — O dos olhos.\n\nFoi até a janela do meio, onde até de manhã havia um buraco que os relatórios da guarda chamavam de \"ponto de atenção\", e passou a mão enluvada pelo vidro. Não sentiu nada, que era exatamente o ponto.\n\nGerhardt deu um passo à frente.\n\n— Excelência. O herdeiro da Casa Caelwyn aceita o ofício de Guardião das Proteções nestes termos: uma inspeção por semana, não três. A ala leste o senhor acabou de ver. O chamado continua sendo do ofício. — Fez uma pausa do tamanho exato. — Mas o que não for proteção do palácio, escolta da família real fora dos muros, guarda de festa, viagem, será contrato à parte, pago como trabalho de mestre, não como o de um remendão. E o ofício, que a coroa paga a doze ouros a um Santo que remenda, passa a dezesseis a um Rei que tece. Oito para o Guardião, oito para a casa.\n\nUlrich não respondeu logo. Olhou de novo para as janelas e depois para o rapaz.\n\n— Dezesseis. — Bateu a bengala de prata uma vez no chão. — O tesoureiro vai chorar. — Virou-se para Klein. — Mas eu tenho o relatório de quarenta e uma noites em que o seu tio-avô atravessou a cidade de madrugada para segurar com remendo o que o senhor acabou de refazer numa tarde. — Fez um sinal, e um dos secretários tirou uma pasta de couro. — Antes da resposta, uma coisa que não tem nada a ver com o ofício.\n\nDo envelope de couro tirou um cartão grosso, de borda dourada, com um selo de cera lilás.\n\n— A Condessa Hilde Orsen estava no Salão Grande na noite da sua apresentação, quando o senhor pediu à corte que a noiva também fosse ouvida. Ela me pediu, se eu o encontrasse, que lhe entregasse isto. — Estendeu o cartão. — Um convite ao salão de primavera dela. Lá a corte que manda de verdade conversa sem plateia. Ela disse, e cito: \"um rapaz que pede a palavra para que outra pessoa fale merece uma cadeira à minha mesa.\"\n\nFicou com o cartão estendido e os olhos pequenos e rápidos parados em Klein.\n\n— Quanto ao ofício: uma inspeção por semana, contrato à parte para o que não é proteção, dezesseis ouros, oito no seu nome. — A bengala bateu de novo. — Aceita, Guardião?\n\nNo parapeito da janela que acabava de fechar, Apeiron estava sentado com as pernas para fora, sobre a cidade inteira.\n\n— Esse comprador viu a mercadoria — disse, satisfeito.\n\n✨ Barreira rank Rei, silenciosa ×3 (galeria, salas de guarda, janelas) → 250 × 0,2 dos Seis Olhos = 50 mana cada · 💧 4000 → 3850\n⚙️ sem teste: Klein é Rei em barreira e o tecido não resiste (rules/ranks.json#mana_cost; origins.json#heritage.cost_reduction)\n\n🎁 Eco (de adiar o noivado diante da corte): convite da Condessa Hilde Orsen ao salão de primavera · 📜 Oferta: 16 ouros por estação (8 seus), 1 inspeção por semana, contrato à parte para o resto\n\n1. \"Aceito, Excelência.\" — e pegar o convite da Condessa\n2. [Antecedente] Pegar o convite e girá-lo entre os dedos: \"Aceito. Mas o tesoureiro que chore baixinho, eu tenho ouvido sensível.\"\n3. \"Aceito o ofício. O convite eu vou pensar.\"\n4. Olhar para Gerhardt antes de responder: \"Tio. É bom pra casa?\"\n5. \"Me dá até amanhã, Excelência. Tenho um cavaleiro me esperando ao pôr do sol.\"\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "barreira",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "barreira",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c2"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "barreira",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c3"
+    }
+  ],
+  "revision_after": 41,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 885,
+    "label": "K450 Primavera 3, 14:45"
+  },
+  "assigned": {
+    "events": [
+      "E000066",
+      "E000067"
+    ],
+    "knowledge": [
+      "K0346",
+      "K0347",
+      "K0348",
+      "K0349",
+      "K0350",
+      "K0351",
+      "K0352",
+      "K0353",
+      "K0354",
+      "K0355",
+      "K0356"
+    ],
+    "facts": [
+      "F0029"
+    ],
+    "rumors": [
+      "R0006"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T17:40:58+00:00"
+}

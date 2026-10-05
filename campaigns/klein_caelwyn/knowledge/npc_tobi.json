@@ -1,0 +1,26 @@
+{
+  "holder": "npc_tobi",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Manhã do dia 3: bilhete selado de Gerhardt chama o herdeiro ao escritório depois do almoço para falar do futuro da casa",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0293",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    }
+  ]
+}

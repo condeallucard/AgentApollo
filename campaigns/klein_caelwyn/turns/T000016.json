@@ -1,0 +1,314 @@
+{
+  "turn": "T000016",
+  "session": "S0001",
+  "base_revision": 14,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 543
+  },
+  "player_input": "[Antecedente] Pegar mais um bolinho: \"Presidir? Tá bom.\" E dar um legal para Gerhardt. Empurrar o prato de bolinhos até Lorenz: \"Marquês. Bolinho? A conversa vai ser longa.\" \"Declaro aberta a sessão e encerrada a discussão: eu não caso. Próximo item? Investigação para saber quem tentou tirar minha vida duas vezes, porque dessa pessoa, se ainda viver, nem o pó sobrará. E por fim, investigar pessoas entrando em contato para tentar controlar minha vida, que tal?\"",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_lorenz"
+    ],
+    "summary": "Presidir do jeito dele: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta de investigar as tentativas de assassinato e quem tenta controlá-lo"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_gerhardt/npc_lorenz/npc_mirabel/npc_thomas/npc_odilia",
+    "world/facts.json (costume Valdric; tentativas)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas declaradas, sem teste. Gerhardt: o presidente declara, o conselho vota; admite que mandou o valete. Lorenz exige acusação com nome; a mana dele não se mexe (Santo; nada a concluir). Odília pergunta quem paga; Sir Thomas vota pela investigação. Mirabel invoca a lâmina; Lorenz não pode recusar a lei da casa e pergunta se Klein aceita",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Come o bolinho; exige acusação com nome ('insinuação se paga como insulto'); diante da invocação da filha, honra a lei Valdric e pergunta se Klein aceita",
+      "uses_knowledge": [
+        "K0028",
+        "K0117"
+      ],
+      "perceived": [
+        "E000023",
+        "E000024"
+      ],
+      "agent_state": {
+        "mood": "contrariado, contido",
+        "intentions": [
+          "Ver o herdeiro lutar e medir a força dele de perto"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Lembra que o conselho decide por voto; admite que mandou o valete e mandaria de novo",
+      "uses_knowledge": [
+        "K0044",
+        "K0060",
+        "K0121"
+      ],
+      "perceived": [
+        "E000023"
+      ],
+      "agent_state": {
+        "mood": "abalado por dentro",
+        "intentions": [
+          "Recuperar o controle do conselho depois do duelo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Pergunta quem paga a investigação",
+      "uses_knowledge": [
+        "K0113"
+      ],
+      "perceived": [
+        "E000023"
+      ]
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Vota pela investigação das tentativas ('desde o jardim')",
+      "uses_knowledge": [
+        "K0115"
+      ],
+      "perceived": [
+        "E000023"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Que a investigação das tentativas aconteça",
+          "Ver o herdeiro lutar de verdade"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Bate a bengala e protesta contra a falta de decoro",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000023"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Levanta-se e invoca a lei da lâmina diante dos dois conselhos: duelo de honra com o noivo, hoje",
+      "uses_knowledge": [
+        "K0112",
+        "K0118"
+      ],
+      "perceived": [
+        "E000023"
+      ],
+      "agent_state": {
+        "mood": "decidida",
+        "intentions": [
+          "Vencer o duelo de honra"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Inclina-se para a frente na moldura do retrato",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000024"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "Klein pôs na pauta do conselho investigar as duas tentativas; Sir Thomas votou a favor, Odília pergunta quem paga, Lorenz exige acusação com nome"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Duas tentativas contra o herdeiro; eu não estava no jardim no dia da flecha",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A mana de Lorenz não reagiu quando falei das tentativas: ou não há nada, ou ele controla bem demais (Santo)",
+        "about": [
+          "npc_lorenz"
+        ],
+        "source": "witnessed",
+        "confidence": "low"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Gerhardt admitiu ter mandado o valete e diz que mandaria de novo",
+        "about": [
+          "npc_gerhardt"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein preside de botas na mesa: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta para investigar as tentativas de assassinato e quem tenta controlá-lo; Gerhardt admite o valete; Sir Thomas vota pela investigação",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_bertram",
+        "npc_aurel",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Mirabel invoca a lei da lâmina diante dos dois conselhos: duelo de honra com Klein; Lorenz não pode recusar e pergunta se Klein aceita",
+      "actors": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_aurel",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Conselho: Klein declara que não casa e põe na pauta investigar as tentativas e quem o controla; Mirabel invoca a lei da lâmina; Lorenz pergunta se Klein aceita",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Klein ameaçou diante dos dois conselhos: de quem tentou matá-lo 'nem o pó vai sobrar'; Lorenz exigiu acusação com nome",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_lorenz",
+          "fac_casa_valdric"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "No conselho Caelwyn, Mirabel invoca a lei da lâmina contra o próprio noivado"
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "terceira hora, sala do conselho",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_thomas",
+      "npc_aurel",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Mirabel invocou a lei da lâmina diante dos dois conselhos; Lorenz não pode recusar e perguntou a Klein se ele aceita o duelo. Investigação das tentativas: Thomas a favor, Odília quer saber quem paga, sem voto ainda.",
+    "last_image": "Lorenz sem o sorriso de boca, e Apeiron inclinado para a frente na moldura do retrato do bisavô"
+  },
+  "menu": {
+    "options": [
+      "\"Aceito. Pátio, agora, antes que alguém aqui morra de velho.\"",
+      "\"Aceito — e enquanto a gente luta, o conselho vota a investigação.\"",
+      "[Antecedente] Tirar os pés da mesa pela primeira vez e se levantar devagar: \"Aceito. Espada de treino ou de verdade? Escolhe você. Eu não ligo.\"",
+      "Virar-se para Lorenz: \"Aceito. E o senhor honra o resultado, Marquês? Qualquer que seja?\"",
+      "\"Aceito. Mas antes, tio: da próxima vez que quiser me conhecer, pergunta pra mim, não para a estrebaria.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_thomas",
+    "npc_aurel",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "Klein pegou mais um bolinho.\n\n— Presidir? Tá bom.\n\nE ergueu o polegar para Gerhardt, com o punho fechado e o dedo em pé, um gesto que ninguém naquela sala tinha visto na vida. Bertram franziu as sobrancelhas enormes, tentando decidir se aquilo era insulto. Odília inclinou a cabeça, interessada. Gerhardt olhou para o polegar como olharia para um inseto desconhecido no prato, e não disse nada.\n\nKlein empurrou o prato de bolinhos pela mesa polida, que deslizou até parar na frente de Lorenz.\n\n— Marquês. Bolinho? A conversa vai ser longa.\n\nLorenz olhou para o prato e depois para o rapaz de botas na mesa. Então, devagar, pegou um bolinho com os dedos enormes, mordeu metade e mastigou sem tirar os olhos de Klein.\n\n— Mel de Fittoa — disse. — Bom.\n\n— Declaro aberta a sessão — continuou Klein, de boca meio cheia — e encerrada a discussão: eu não caso. Próximo item? — Engoliu. — Investigação para saber quem tentou tirar a minha vida duas vezes. Porque dessa pessoa, se ainda viver, nem o pó vai sobrar. — Lambeu o mel do polegar. — E, por fim, investigar quem anda tentando controlar a minha vida. Que tal?\n\nNinguém falou.\n\nAs velas estalaram. Pela faixa, os Seis Olhos viram a sala inteira mudar de cor ao mesmo tempo. Bertram ficou vermelho-vivo de escândalo. Odília se acendeu num amarelo agudo e rápido, de cálculo. Aurel pulsou, como quem prende o ar. Em Sir Thomas, alguma coisa antiga e cinzenta se mexeu lá no fundo quando Klein disse \"duas vezes\".\n\nLorenz terminou de mastigar o bolinho. A mana dele, a de um Santo da Espada, não se mexeu. Nem um tremor. Ou não havia nada ali para se mexer, ou ele era Santo havia tempo demais para deixar aparecer.\n\n— Se a Casa Caelwyn tem uma acusação contra a minha — disse, sem levantar a voz —, que a faça com nome, herdeiro. Na minha casa, insinuação se paga como insulto.\n\n— Ninguém aqui acusou ninguém — disse Gerhardt, finalmente, a voz perfeita. Não tinha se mexido na cadeira do herdeiro. — E, quanto ao último item, se o presidente se refere ao meu valete, fui eu que o mandei. Mandaria de novo. Um herdeiro que diz \"eu me viro\" na frente do conselho pede para ser conhecido. — Virou o rosto anguloso para o sobrinho-neto. — Quanto ao primeiro item: o presidente declara, mas quem decide é o conselho, por voto. O herdeiro não encerra sozinho o que a casa assinou.\n\n— Investigação custa — disse Odília, abrindo o livro-caixa sem pressa nenhuma. — Informantes, guardas, viagens. Quem paga?\n\n— Eu voto pela investigação.\n\nTodos se viraram. Sir Thomas Ellerin não tinha erguido a voz. Estava sentado reto, com as mãos grandes paradas sobre a mesa e o rosto de pedra imóvel, mas a cicatriz no canto da boca tinha ficado branca.\n\n— Desde o jardim — disse, e mais nada.\n\nBertram bateu a bengala no chão.\n\n— Isto é um conselho ou uma taverna? Pés na mesa, ameaças de pó, gestos de mão de estrebaria diante de um marquês convidado...\n\n— Com licença.\n\nMirabel tinha se levantado. Não pediu a palavra a Gerhardt nem ao presidente de botas na mesa. Ficou de pé ao lado do pai, com a mão esquerda no punho da espada, e falou para a sala inteira.\n\n— O herdeiro não fala por mim. Nem o conselho dele, nem o meu pai. — Os olhos âmbar foram de Gerhardt para Lorenz e pararam nele. — Pela lei da casa Valdric, invoco a lâmina. Duelo de honra com o meu noivo, aqui, hoje, diante dos dois conselhos. Se eu vencer, o compromisso cai, e nem o senhor desfaz, pai.\n\nLorenz ficou muito quieto. Pela primeira vez desde que Klein o conhecera, o sorriso de boca sumiu.\n\nGerhardt olhou de Mirabel para Lorenz e de Lorenz para o sobrinho-neto. Nos Seis Olhos, a mana dele, sempre azul-pálida e arrumada, deu o segundo repuxão em dois dias.\n\n— A lâmina decide — disse Lorenz, enfim, devagar, como quem engole uma pedra. — É a lei da minha casa. Não posso recusá-la à minha filha. — Virou-se para Klein. — Mas um duelo de honra precisa de dois. Aceita, Caelwyn?\n\nNo alto, na moldura do retrato do bisavô, Apeiron se inclinou para a frente.\n\n1. \"Aceito. Pátio, agora, antes que alguém aqui morra de velho.\"\n2. \"Aceito — e enquanto a gente luta, o conselho vota a investigação.\"\n3. [Antecedente] Tirar os pés da mesa pela primeira vez e se levantar devagar: \"Aceito. Espada de treino ou de verdade? Escolhe você. Eu não ligo.\"\n4. Virar-se para Lorenz: \"Aceito. E o senhor honra o resultado, Marquês? Qualquer que seja?\"\n5. \"Aceito. Mas antes, tio: da próxima vez que quiser me conhecer, pergunta pra mim, não para a estrebaria.\"\n6. Outra ação (descreva)",
+  "revision_after": 15,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 553,
+    "label": "K450 Primavera 2, 09:13"
+  },
+  "assigned": {
+    "events": [
+      "E000023",
+      "E000024"
+    ],
+    "knowledge": [
+      "K0123",
+      "K0124",
+      "K0125",
+      "K0126",
+      "K0127",
+      "K0128",
+      "K0129",
+      "K0130",
+      "K0131",
+      "K0132",
+      "K0133",
+      "K0134",
+      "K0135",
+      "K0136",
+      "K0137",
+      "K0138",
+      "K0139",
+      "K0140",
+      "K0141",
+      "K0142",
+      "K0143"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0013"
+    ]
+  },
+  "applied_at": "2026-10-05T00:06:12+00:00"
+}

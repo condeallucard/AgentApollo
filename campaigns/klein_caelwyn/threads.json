@@ -4,8 +4,8 @@
       "id": "thread_noivado",
       "title": "Prometido sem ser consultado",
       "nature": "pessoal",
-      "status": "active",
-      "hook": "O noivado com Mirabel Valdric ficou em suspenso diante da corte: os conselhos vão ouvir a noiva antes de fixar os termos",
+      "status": "resolved",
+      "hook": "Resolvido: Klein venceu o duelo de honra e declarou que não há casamento; a Casa Valdric aceitou a palavra",
       "clock": {
         "segments": 4,
         "filled": 1,
@@ -24,10 +24,10 @@
       "title": "Dinheiro, nome e direito de recusar",
       "nature": "economico",
       "status": "active",
-      "hook": "Gerhardt avisou: herdeiro que recusa a casa não vive do dinheiro da casa; Klein só tem 900 cobres de seus, ganhos como 'Wyn'",
+      "hook": "Klein é Guardião das Proteções do Palácio de Prata: 8 de 16 ouros por estação no nome dele (pagos no fim de cada estação), 1 inspeção por semana (a primeira em 7 dias, porta leste), chamado incluído, contrato à parte para o resto; mais a mesada de 2 ouros (ordem à Odília, ainda não buscada)",
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 30,
         "next_tick_day": 162030
       },
@@ -42,7 +42,7 @@
       "title": "O Urso na toca da Coruja",
       "nature": "politico",
       "status": "active",
-      "hook": "Os Valdric aceitaram o noivado rápido demais",
+      "hook": "O noivado caiu, mas Lorenz saiu honrado e próximo do herdeiro; Gerhardt saiu calmo demais",
       "clock": {
         "segments": 6,
         "filled": 1,
@@ -60,7 +60,7 @@
       "title": "Quem quis a criança de olhos azuis morta?",
       "nature": "aventura",
       "status": "active",
-      "hook": "Duas tentativas de assassinato na infância de Klein, nenhuma provada",
+      "hook": "Pista de Lorenz: a flecha do jardim era de um flecheiro da Rua dos Cordoeiros (cidade baixa de Ars) que sumiu uma semana depois; Sir Thomas começa amanhã; a parte do herdeiro paga só um mês",
       "clock": {
         "segments": 8,
         "filled": 0,

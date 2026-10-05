@@ -29,6 +29,187 @@
           "day": 162365
         }
       ],
+      "delivered": [
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0002",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "statement": "O herdeiro Caelwyn tirou a faixa no pátio: os olhos brilham como o céu — e ele derrubou a noiva Valdric com um soco, sem arma",
+      "accurate": true,
+      "origin": "loc_solar_caelwyn",
+      "started_day": 162001,
+      "reach": [
+        {
+          "to": "loc_solar_caelwyn",
+          "day": 162002
+        },
+        {
+          "to": "loc_ars",
+          "day": 162002
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162031
+        },
+        {
+          "to": "loc_asura",
+          "day": 162091
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162366
+        }
+      ],
+      "delivered": [
+        "loc_solar_caelwyn",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0003",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "statement": "O herdeiro Caelwyn venceu a noiva Valdric num duelo, ergueu o braço dela como campeã e desfez o noivado diante das duas casas",
+      "accurate": true,
+      "origin": "loc_solar_caelwyn",
+      "started_day": 162001,
+      "reach": [
+        {
+          "to": "loc_solar_caelwyn",
+          "day": 162002
+        },
+        {
+          "to": "loc_ars",
+          "day": 162002
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162031
+        },
+        {
+          "to": "loc_asura",
+          "day": 162091
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162366
+        }
+      ],
+      "delivered": [
+        "loc_solar_caelwyn",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0004",
+      "about_event": null,
+      "about": [
+        "pc_klein"
+      ],
+      "statement": "Um homem de cabelo branco atravessou a cidade baixa pulando de telhado em telhado mais alto que as árvores do cais, fazendo serviço de guilda",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162001,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162002
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162031
+        },
+        {
+          "to": "loc_asura",
+          "day": 162091
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162366
+        }
+      ],
+      "delivered": [
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0005",
+      "about_event": null,
+      "about": [
+        "pc_klein"
+      ],
+      "statement": "Na Rua do Malte, um aventureiro de cabelo branco matou trinta ratos sem descer ao porão, e um bicho do tamanho de um homem parou no ar diante dele",
+      "accurate": true,
+      "origin": "loc_cervejaria_tres_barris",
+      "started_day": 162001,
+      "reach": [
+        {
+          "to": "loc_cervejaria_tres_barris",
+          "day": 162002
+        },
+        {
+          "to": "loc_ars",
+          "day": 162002
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162031
+        },
+        {
+          "to": "loc_asura",
+          "day": 162091
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162366
+        }
+      ],
+      "delivered": [
+        "loc_cervejaria_tres_barris",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0006",
+      "about_event": null,
+      "about": [
+        "pc_klein"
+      ],
+      "statement": "As janelas da ala leste do Palácio de Prata brilham diferente desde ontem: o herdeiro Caelwyn reteceu as proteções numa tarde",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162002,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162003
+        },
+        {
+          "to": "loc_ars",
+          "day": 162003
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162032
+        },
+        {
+          "to": "loc_asura",
+          "day": 162092
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162367
+        }
+      ],
       "delivered": []
     }
   ]

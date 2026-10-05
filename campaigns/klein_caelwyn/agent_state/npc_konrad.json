@@ -1,0 +1,33 @@
+{
+  "npc": "npc_konrad",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Manter o 'Wyn' na guilda",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Descobrir o que empurra bicho grande dos esgotos da cidade baixa",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ver o que o Wyn acha nos esgotos",
+    "Não perguntar ao herdeiro Caelwyn o que ele já sabe"
+  ],
+  "mood": "interessado",
+  "next_initiative": {
+    "day": 162005
+  },
+  "last_decision": {
+    "turn": "T000037",
+    "decision": "Aceita a exclusiva para amanhã, promete reclassificar e pagar pelo rank verdadeiro se o achado for maior que D, e mostra no livro-caixa o registro de Ossian",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000037"
+}

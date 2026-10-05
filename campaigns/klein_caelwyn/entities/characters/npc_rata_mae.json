@@ -1,0 +1,78 @@
+{
+  "id": "npc_rata_mae",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "dead",
+  "profile": {
+    "name": "Rata-mãe do ralo velho",
+    "race": null,
+    "sex": "f",
+    "birth": null,
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Rata de esgoto do tamanho de um homem agachado, pelo cinza-sujo, mana densa pulsando devagar; vive dentro do ralo antigo de pedra sob a cervejaria; torceu para fora a grade de ferro",
+    "personality": "Fera; protege a ninhada",
+    "voice": "Guincho grave",
+    "background": "Mãe da ninhada de ratos grandes do porão da Três Barris",
+    "earth_background": null,
+    "wants": "Alimentar a ninhada",
+    "wound": ""
+  },
+  "monster": {
+    "guild_rank": "D",
+    "species": "rato-de-esgoto gigante (mãe da ninhada)",
+    "attack": 4,
+    "damage": "1d8+2"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 12,
+      "VIT": 14,
+      "INT": 3,
+      "CON": 12,
+      "CAR": 3
+    },
+    "hp": {
+      "current": 0,
+      "max": 30
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 13,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": []
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_cervejaria_tres_barris",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

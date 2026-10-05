@@ -1,0 +1,17 @@
+{
+  "npc": "npc_greta",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Contar a quem quiser ouvir sobre o senhor Wyn"
+  ],
+  "mood": "grata, abalada",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000030",
+    "decision": "Assente e fica na porta até ele sumir na esquina",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000030"
+}

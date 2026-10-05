@@ -38,6 +38,344 @@
       "learned": {
         "day": 162000,
         "turn": "T000002"
+      },
+      "retracted": {
+        "turn": "T000009",
+        "reason": "retcon:wyn_so_registrado (aprovado pelo jogador em T000008: ninguém sabe do Wyn, nem Margit)"
+      }
+    },
+    {
+      "belief": "No solar, Margit manda Liese para a cama e conta a Klein que o valete de Gerhardt veio perguntar se ele sai à noite",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0057",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "O valete de Gerhardt vai ao solar a cavalo e interroga a estrebaria sobre as saídas noturnas de Klein",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "O valete de Gerhardt veio ao solar e perguntou na estrebaria se o jovem senhor sai à noite, volta tarde ou sujo",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0061",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Klein pede a Margit que não diga nada ao valete e vai dormir; Apeiron aparece ao pé da cama",
+      "about": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0066",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "No café, Seraphine conta que conversou com Mirabel e que ela vem ao conselho; Margit entrega a túnica com o brasão por ordem de Gerhardt",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0069",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Klein veste a túnica do brasão aberta no peito e de mangas arregaçadas para o conselho, contrariando a ordem de Gerhardt",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Mirabel Valdric chega ao solar uma hora antes do pai e pede para falar a sós com Klein antes do conselho",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0081",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Klein espera esparramado com pão doce; Seraphine manda Mirabel entrar, ouve o pedido de falar a sós e leva Liese e Margit",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0086",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0176",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0190",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Klein diz a Liese que é preguiçoso demais para fazer mala, mas nunca se sabe o amanhã; Liese promete ir atrás dele com o Tobi; Margit manda os dois dormirem",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0289",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Mirabel manda ao solar um bilhete marcando a aula de trabalho de pés para amanhã à terceira hora",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0313",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+      }
+    },
+    {
+      "belief": "Chegou para o menino um bilhete de Lady Mirabel Valdric: 'Amanhã, terceira hora, pátio. Os pés. — M.'",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0320",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+      }
+    },
+    {
+      "belief": "Margit entrega a Klein o bilhete de Mirabel: aula de trabalho de pés amanhã à terceira hora",
+      "about": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0327",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
       }
     }
   ]

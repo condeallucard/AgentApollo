@@ -1,0 +1,309 @@
+{
+  "turn": "T000031",
+  "session": "S0001",
+  "base_revision": 29,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 804
+  },
+  "player_input": "Klein vai dar uma volta para ver a cidade, principalmente a Rua dos Cordoeiros, e ver lugares legais para explorar futuramente. Inclusive o fraco de Klein.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_klein",
+    "targets": [
+      "loc_rua_cordoeiros"
+    ],
+    "summary": "Andar pela cidade: Rua dos Cordoeiros, lugares para explorar depois e uma confeitaria (o fraco dele: doces)"
+  },
+  "relevant": true,
+  "consulted": [
+    "canon loc_ars (palácio, coliseu, templos, aquedutos, sede da Deusa-Água)",
+    "oráculo sobre vestígios na oficina",
+    "rules/economy.json#purchasing_power_anchor"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Na oficina vazia do flecheiro (Rua dos Cordoeiros), há algum vestígio que os Seis Olhos percebam e os homens de Lorenz não viram onze anos atrás?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "roll": 82,
+      "answer": "NÃO",
+      "log_id": "D000010"
+    }
+  ],
+  "resolution": "Oráculo (incerto 50%, d100 = 82, NÃO): a oficina não guarda nada que os homens de Lorenz não viram. Uma vizinha conta que um cavaleiro (Thomas) já perguntou hoje e que o flecheiro Ossian saiu uma noite e deixou a forja acesa. Do aqueduto, Klein mapeia Coliseu, sede da Deusa-Água, Mercado do Rio e bocas de esgoto de grade torta; compra uma dúzia de doces por 12 cobres",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta o gasto em biscoito",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000047"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": -12,
+      "reason": "caixa com uma dúzia de doces sortidos na Confeitaria Favo de Ouro"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_caixa_doces",
+        "name": "Caixa de doces sortidos da Favo de Ouro (11 restantes)",
+        "qty": 1,
+        "weight_kg": 0.6,
+        "value_copper": 12,
+        "tags": [
+          "comida",
+          "doce"
+        ]
+      }
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "duzia_doces_finos",
+        "region": "loc_ars",
+        "price_copper": 12,
+        "turn": "T000031",
+        "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); doce fino de confeitaria da cidade alta ≈ 1 cobre a unidade"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_confeitaria_favo_de_ouro.json",
+      "value": {
+        "id": "loc_confeitaria_favo_de_ouro",
+        "canon_ref": null,
+        "name": "Confeitaria Favo de Ouro",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Porta amarela com um favo de mel de madeira, a três ruas da Rua Larga; bolinhos de mel de Fittoa, tortinhas de frutas vermelhas, pão doce trançado com laranja, biscoitos em forma de lua; confeiteiro gordo de bigode branco de farinha",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_mercado_do_rio.json",
+      "value": {
+        "id": "loc_mercado_do_rio",
+        "canon_ref": null,
+        "name": "Mercado do Rio",
+        "kind": "mercado",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Mercado barulhento e sujo do cais; onde se compra o que não se compra na cidade alta; debaixo das pontes, bocas gradeadas dos esgotos velhos — duas com a grade torta",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_rua_cordoeiros.json",
+      "path": "state",
+      "value": "Cidade baixa de Ars, junto ao cais do rio; casas de madeira com cordas de cânhamo de janela a janela; cheiro de alcatrão; a oficina do flecheiro Ossian, penúltima antes do cais, está pregada com tábuas em X e vazia — forja fria, bancada, hastes sem ponta; nenhum vestígio de mana"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O flecheiro da Rua dos Cordoeiros se chamava Ossian; saiu uma noite e não voltou, deixando a forja acesa (coisa que flecheiro nenhum faz); a oficina não guarda vestígio nenhum",
+        "about": [
+          "loc_rua_cordoeiros"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Thomas já esteve hoje na Rua dos Cordoeiros perguntando pelo flecheiro",
+        "about": [
+          "npc_thomas"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Lugares de Ars para explorar: o Coliseu (lutas por dinheiro e apostas), a sede da escola Deusa-Água junto ao rio, o Mercado do Rio no cais, as bocas de esgoto velho sob as pontes (duas de grade torta, como o ralo da Três Barris) e a Confeitaria Favo de Ouro",
+        "about": [
+          "loc_ars",
+          "loc_mercado_do_rio",
+          "loc_confeitaria_favo_de_ouro"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "_region_loc_rua_cordoeiros",
+      "item": {
+        "belief": "O flecheiro Ossian saiu uma noite, onze anos atrás, e não voltou; deixou a forja acesa",
+        "about": [
+          "loc_rua_cordoeiros"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O flecheiro da Rua dos Cordoeiros que fez a flecha do jardim chamava-se Ossian; desapareceu numa noite de K439 deixando a forja acesa",
+      "about": [
+        "loc_rua_cordoeiros",
+        "pc_klein"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Debaixo das pontes de Ars, perto do Mercado do Rio, duas bocas de esgoto velho estão com a grade torta para fora, como o ralo da Três Barris",
+      "about": [
+        "loc_mercado_do_rio",
+        "loc_cervejaria_tres_barris"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Klein visita a Rua dos Cordoeiros: a oficina do flecheiro está vazia e sem vestígios; uma cordoeira conta que um cavaleiro já perguntou hoje e que o flecheiro Ossian sumiu deixando a forja acesa",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_rua_cordoeiros",
+      "witnesses": [],
+      "importance": 4
+    },
+    {
+      "type": "travel",
+      "summary": "Do alto do aqueduto, Klein mapeia Ars (Coliseu, sede da Deusa-Água, Mercado do Rio, esgotos de grade torta) e compra doces na Confeitaria Favo de Ouro",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Passeio por Ars: a oficina do flecheiro Ossian vazia; mapa da cidade do alto do aqueduto; doces na Favo de Ouro",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Duas bocas de esgoto velho sob as pontes do cais têm a grade torta para fora, como o ralo da Três Barris",
+        "importance": 4,
+        "related": [
+          "loc_mercado_do_rio",
+          "loc_cervejaria_tres_barris"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "location": "loc_ars",
+    "time_label": "pôr do sol do dia 2, cidade alta de Ars",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Fim de tarde; Klein na rua da confeitaria com a caixa de doces; Ars acendendo as luzes. Thomas volta amanhã ao pôr do sol; o mestre da filial lê o relatório amanhã cedo.",
+    "last_image": "as luzes de Ars se acendendo rua por rua, da cidade alta para baixo"
+  },
+  "menu": {
+    "options": [
+      "Voltar ao solar com a caixa de doces e dividir com Liese (e contar a história da noiva, como prometido)",
+      "Ir à Três Barris cobrar a primeira caneca de graça",
+      "Ir ao Coliseu ver as lutas da noite e as apostas",
+      "Descer até as bocas de esgoto de grade torta debaixo das pontes e espiar com os Seis Olhos",
+      "Passar na Casa dos Tecidos, na Rua Larga, antes que feche, e falar do pedido de tutor"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_thomas",
+    "npc_lorenz",
+    "loc_rua_cordoeiros",
+    "loc_ars",
+    "loc_palacio_de_prata",
+    "loc_mercado_do_rio",
+    "loc_confeitaria_favo_de_ouro",
+    "loc_cervejaria_tres_barris",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "Klein saiu da guilda com as mãos nos bolsos, sessenta e oito cobres pesando no de trás, e deixou Ars levá-lo para onde quisesse.\n\n---\n\nA Rua dos Cordoeiros ficava onde a cidade baixa encostava no rio. Era uma rua comprida e estreita, de casas de madeira encostadas umas nas outras, com cordas de cânhamo estendidas de janela a janela como varais. Em cada porta havia um homem ou uma mulher torcendo fibra numa roda de madeira, e o cheiro de alcatrão e de rio velho grudava na garganta. As crianças paravam de brincar quando o homem de cabelo branco passava. Os adultos fingiam não ver.\n\nA oficina do flecheiro era a penúltima antes do cais. A porta estava pregada com duas tábuas em X, cinzentas de onze anos de chuva, e a janela tinha um buraco por onde só os ratos entravam. Klein encostou o ombro na parede do lado de fora e olhou.\n\nOs Seis Olhos atravessaram a madeira. Lá dentro havia uma forja pequena, fria e coberta de fuligem velha, uma bancada de trabalho com marcas de faca, um banco tombado e um monte de hastes de flecha sem ponta apodrecendo num canto. Não havia mana nenhuma, nem resto de selo ou de proteção. Nada escondido debaixo do chão, nada na parede. Os homens de Lorenz tinham visto tudo o que havia para ver. O que restava do flecheiro não estava naquela sala.\n\n— Já veio um cavaleiro hoje perguntar dessa casa.\n\nEra uma velha cordoeira, sentada num banquinho na porta ao lado, torcendo fibra sem olhar para as mãos. Tinha os dedos tortos e duros como raízes.\n\n— Grandão, cicatriz na boca, sem brasão nenhum, mas a gente conhece cavaleiro pelo jeito de ficar de pé. — Cuspiu de lado. — Perguntou do Ossian. O flecheiro. Eu disse a ele o que digo a todo mundo: o Ossian saiu uma noite e não voltou. Deixou a forja acesa, que é coisa que flecheiro nenhum faz.\n\nKlein não tinha perguntado nada. Ela também não esperou que ele perguntasse; voltou à roda como se ele já tivesse ido embora.\n\n---\n\nO resto da tarde foi a cidade.\n\nDo alto de um arco do aqueduto, onde ninguém em Ars pensaria em subir e onde ele chegou com um único passo de Ao, Klein viu a capital inteira se abrir debaixo dele como um mapa que alguém tivesse esquecido aberto no chão.\n\nAo norte, sobre a colina, ficava o Palácio de Prata, branco de sol. Ao leste, a arena de pedra do Coliseu, de onde subia de vez em quando, mesmo naquela hora, um rugido de multidão: alguém lutava por dinheiro lá dentro, e alguém apostava. Mais perto do rio, um conjunto de prédios baixos e largos com pátio de areia e um estandarte azul-escuro com uma onda: a sede da escola Deusa-Água. Pelo pátio passavam figuras de espada na mão, todas se mexendo com o mesmo ritmo líquido, como se a escola inteira respirasse junto. No cais, o Mercado do Rio, barulhento e sujo, era o lugar onde se compra o que não se compra na cidade alta. E, nas margens debaixo das pontes, havia bocas de pedra gradeadas, saídas dos esgotos velhos, iguais à do ralo da Três Barris. Duas delas estavam com a grade torta.\n\nE havia, a três ruas da Rua Larga, uma porta pintada de amarelo com um favo de mel de madeira pendurado em cima: Confeitaria Favo de Ouro.\n\nKlein desceu do aqueduto direto para ela.\n\nLá dentro, o calor do forno e o cheiro de açúcar queimado bateram como uma parede. Havia bandejas de bolinhos de mel de Fittoa, tortinhas de frutas vermelhas, pão doce trançado com casca de laranja e um tipo de biscoito em forma de lua que ele nunca tinha visto. O confeiteiro era gordo, de bigode branco de farinha, e olhou para o cabelo dele, para os óculos e para a placa da guilda pendurada no bolso de trás, e decidiu não fazer pergunta nenhuma.\n\nKlein saiu com uma caixa de madeira fina amarrada com fita, uma dúzia de doces sortidos, e um biscoito de lua já pela metade na boca.\n\n— Doze cobres — disse Apeiron, sentado no balcão da confeitaria ao lado de uma bandeja de tortinhas que não podia comer. — Um sexto do que você ganhou matando trinta e um ratos. — Inclinou a cabeça. — O infinito dentro de um mundo finito, e ele gasta em biscoito.\n\nQuando o sol começou a cair atrás do Palácio de Prata, as luzes de Ars se acenderam rua por rua, da cidade alta para baixo, como uma maré subindo ao contrário.\n\n🎲 Oráculo (incerto, 50%): há vestígio na oficina que os homens de Lorenz não viram? → d100 = 82 → NÃO\n⚙️ probabilidade fixada antes da rolagem (gm/dice_and_oracle.md)\n\n💰 −12 cobres (966) · 🍬 caixa de doces (11 restantes) · 🗺️ novos lugares: Coliseu, sede da Deusa-Água, Mercado do Rio, esgotos de grade torta, Confeitaria Favo de Ouro\n\n1. Voltar ao solar com a caixa de doces e dividir com Liese (e contar a história da noiva, como prometido)\n2. Ir à Três Barris cobrar a primeira caneca de graça\n3. Ir ao Coliseu ver as lutas da noite e as apostas\n4. Descer até as bocas de esgoto de grade torta debaixo das pontes e espiar com os Seis Olhos\n5. Passar na Casa dos Tecidos, na Rua Larga, antes que feche, e falar do pedido de tutor\n6. Outra ação (descreva)",
+  "revision_after": 30,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1044,
+    "label": "K450 Primavera 2, 17:24"
+  },
+  "assigned": {
+    "events": [
+      "E000046",
+      "E000047"
+    ],
+    "knowledge": [
+      "K0274",
+      "K0275",
+      "K0276",
+      "K0277",
+      "K0278",
+      "K0279",
+      "K0280"
+    ],
+    "facts": [
+      "F0020",
+      "F0021"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0019"
+    ]
+  },
+  "applied_at": "2026-10-05T15:59:43+00:00"
+}

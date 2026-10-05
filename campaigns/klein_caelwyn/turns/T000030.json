@@ -1,0 +1,285 @@
+{
+  "turn": "T000030",
+  "session": "S0001",
+  "base_revision": 28,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 764
+  },
+  "player_input": "Obrigado, Dona Greta. Mas é bom dar uma olhada nesse ralo depois. E irei passar aqui para provar a cerveja depois. Pensamento para Apeiron: \"Mas eu só sou um aventureiro novo, não vou tomar decisões que a Guilda não me deu.\" Voltar à guilda com o cartão assinado e os couros: Hilda, o relatório, o balcão de material, e avisar do ralo que pode voltar a dar problema.",
+  "intent": {
+    "type": "trade.sell",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_greta",
+      "npc_hilda"
+    ],
+    "summary": "Agradecer a Greta e avisar do ralo; responder Apeiron em pensamento; entregar o cartão à guilda, relatar o ralo e vender os couros"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/economy.json#purchasing_power_anchor, quest_rewards.plus",
+    "rules/guild.json#promotion.fast_track",
+    "world/prices.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Klein volta a pé com os couros. Hilda registra a quest E e escreve o relatório ao mestre da filial (lido amanhã cedo; volta depois da 2ª hora) e põe o ralo como pedido novo depois. Balcão de material: 24 couros × 2 cobres + couro da mãe 20 = 68 cobres (preço novo registrado em world/prices.json)",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Assente e fica na porta até ele sumir na esquina",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000044"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Ri do 'aventureiro novo' e aprova Klein seguir regras de bom grado",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000044"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Registra a quest, escreve o relatório para o mestre da filial e planeja pôr o ralo antigo como pedido novo depois que o mestre ler",
+      "uses_knowledge": [
+        "K0242",
+        "K0246"
+      ],
+      "perceived": [
+        "E000045"
+      ],
+      "agent_state": {
+        "mood": "convencida",
+        "intentions": [
+          "Entregar o relatório do 'Wyn' ao mestre da filial de manhã",
+          "Pôr no quadro um pedido sobre o ralo antigo da Rua do Malte"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_couro_rato_grande"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_couro_rata_mae"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 68,
+      "reason": "venda no balcão de material da guilda: 24 couros de rato grande × 2 + couro de rata-mãe 20"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "couro_rato_grande_inteiro",
+        "region": "loc_ars",
+        "price_copper": 2,
+        "turn": "T000030",
+        "basis": "sem item na tabela (rules/economy.json): ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre) e quest_rewards.plus ('material vale mais que a recompensa'); comprador da guilda"
+      }
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "couro_rata_mae_rank_d",
+        "region": "loc_ars",
+        "price_copper": 20,
+        "turn": "T000030",
+        "basis": "sem item na tabela (rules/economy.json): ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre) e quest_rewards.plus ('material vale mais que a recompensa'); comprador da guilda"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0003",
+        "day": 162002,
+        "description": "O mestre da filial da guilda de Ars lê o relatório de Hilda sobre o 'Wyn' e o ralo da Rua do Malte",
+        "status": "pending",
+        "event": {
+          "type": "faction",
+          "summary": "O mestre da filial lê de manhã o relatório de Hilda sobre o 'Wyn' (quest E, rata-mãe D) e o ralo antigo aberto na Rua do Malte",
+          "location": "loc_guilda_ars",
+          "importance": 4
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Wyn é E, com 1 quest E e um relatório de Hilda para o mestre da filial (lido amanhã cedo); 978 cobres de seus; a investigação de Thomas consome a parte de 2 ouros em um mês; tutoria Arnholt (4 pratas/mês) em aberto"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O 'Wyn' matou trinta ratos e uma rata-mãe do tamanho de um homem no ralo da Três Barris sem descer ao porão e sem um arranhão; o ralo antigo, aberto, desce para debaixo da cidade baixa, para os lados do cais",
+        "about": [
+          "pc_klein",
+          "loc_cervejaria_tres_barris"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "_faction_fac_guilda_ars",
+      "item": {
+        "belief": "O balcão de material paga 2 cobres por couro de rato grande inteiro e 20 por couro de rata-mãe",
+        "about": [
+          "fac_guilda_ars"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O mestre da filial lê os relatórios de manhã cedo; Hilda mandou voltar amanhã depois da segunda hora",
+        "about": [
+          "npc_hilda",
+          "fac_guilda_ars"
+        ],
+        "source": "told",
+        "via": "npc_hilda",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein agradece a Greta, avisa que alguém deve olhar o ralo e promete voltar para a cerveja",
+      "actors": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "trade",
+      "summary": "Na guilda, Hilda registra a quest E e escreve o relatório do 'Wyn' para o mestre da filial; Klein vende 25 couros por 68 cobres",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Klein entrega a quest E; Hilda escreve o relatório para o mestre da filial; couros vendidos por 68 cobres",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "começo da tarde, guilda de Ars",
+    "present": [
+      "pc_klein",
+      "npc_hilda",
+      "npc_apeiron"
+    ],
+    "situation": "Quest E entregue, relatório escrito para o mestre da filial (lido amanhã cedo), couros vendidos por 68 cobres. Tarde livre até Thomas voltar amanhã ao pôr do sol.",
+    "last_image": "a bandeja de madeira com sessenta e oito cobres empurrada pela janelinha do balcão de material"
+  },
+  "menu": {
+    "options": [
+      "Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt",
+      "Ir à Rua dos Cordoeiros dar uma olhada na oficina vazia antes de Thomas voltar",
+      "Voltar ao solar: descansar, ver a família e esperar Thomas amanhã ao pôr do sol",
+      "Voltar à Três Barris e cobrar a primeira caneca de graça",
+      "Perguntar a Hilda quem é o mestre da filial e o que ele costuma fazer com um relatório desses"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_greta",
+    "npc_apeiron",
+    "npc_hilda",
+    "loc_cervejaria_tres_barris",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "— Obrigado, Dona Greta. — Klein guardou os quatro cobres no bolso de trás, junto da placa. — Mas é bom alguém dar uma olhada nesse ralo depois. E eu volto para provar a cerveja.\n\nGreta assentiu com o queixo quadrado, ainda sem conseguir dizer muita coisa, e ficou na porta do galpão até ele virar a esquina da Rua do Malte, carregando nas costas um fardo de vinte e quatro couros cinzentos amarrados com corda de cevada e o couro grande da mãe dobrado por cima, como um cobertor velho.\n\nApeiron caminhava ao lado dele pelo meio da rua, sem pisar no chão. Ninguém desviava, porque ninguém o via.\n\n*Mas eu só sou um aventureiro novo*, pensou Klein, sem mexer a boca. *Não vou tomar decisões que a Guilda não me deu.*\n\nApeiron riu, um riso que só existia dentro da cabeça de Klein.\n\n— Um aventureiro novo — repetiu. — Mestre de todas as artes, Rei de barreira, mana de Calamidade, e \"aventureiro novo\". — Deu uma volta no ar, de mãos para trás, como um professor no corredor. — Mas está certo. É raro ver você seguir uma regra de bom grado. Vou anotar a data.\n\n---\n\nO salão da guilda tinha esvaziado com o almoço. Restavam duas mesas e o cheiro de sopa de lentilha vindo da cozinha. Hilda comia um pão com queijo atrás do balcão, de pé, e parou no meio de uma mordida quando a porta dupla se abriu e o fardo de couros entrou primeiro, com Klein embaixo.\n\nEle largou o cartão assinado no balcão.\n\n*Greta, Três Barris.* Letra grande, tinta ainda escura.\n\nHilda olhou o cartão. Olhou o fardo. Engoliu o pão.\n\n— Quantos?\n\n— Trinta e um. A mãe estava no ralo velho do porão, do tamanho de um homem agachado. — Klein se apoiou no balcão. — Ela empurrou a grade de dentro para fora. O ralo continua aberto e desce para debaixo da cidade baixa, para os lados do cais. Alguma coisa fez aquela rata subir há um mês. Pode voltar a dar problema por lá.\n\nHilda já tinha puxado o livro de registros e escrevia, com a pena correndo rápido.\n\n— Rata-mãe — murmurou. — Do tamanho de um homem. Num ralo da Rua do Malte. — Parou e levantou os olhos verde-garrafa. — O senhor viu de onde ela veio?\n\n— Não desci.\n\n— Não desceu. — Ela olhou para a camisa branca, limpa, sem uma mancha. — Claro que não.\n\nFechou o livro, tirou de baixo do balcão uma folha de papel, das boas, e começou a escrever com outra letra, mais caprichada.\n\n— Relatório para o mestre da filial, como prometi. Uma quest E, trinta e um ratos, uma fera de rank D num ralo da cidade baixa, nenhum ferimento, couros inteiros. — Assinou e dobrou a folha em três. — E um ralo antigo aberto, que vai para o quadro como pedido novo assim que o mestre ler. O mestre lê os relatórios de manhã cedo. Volte amanhã depois da segunda hora.\n\nEla apontou com a pena para uma porta de madeira nos fundos do salão, com uma janelinha de grade.\n\n— Os couros vão ali.\n\nO balcão de material era uma salinha que cheirava a sal grosso e a curtume, com um homem velho e magro de avental de couro manchado que examinou cada pele contra a luz da janela, uma por uma, sem pressa nenhuma. No fim, coçou o queixo.\n\n— Couro de rato grande sem furo é raro. Quem caça rato fura tudo. — Bateu nas peles. — Dois cobres cada, que é bom preço, e não digo isso duas vezes. A da mãe é couro grosso, serve para avental de ferreiro. Vinte.\n\nContou sessenta e oito cobres numa bandeja de madeira e a empurrou pela janelinha.\n\nEra dezessete vezes o que a quest tinha pagado.\n\n💰 +68 cobres (978 no total) · 📝 Relatório de Hilda para o mestre da filial: lido amanhã cedo — volte depois da segunda hora\n\n1. Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt\n2. Ir à Rua dos Cordoeiros dar uma olhada na oficina vazia antes de Thomas voltar\n3. Voltar ao solar: descansar, ver a família e esperar Thomas amanhã ao pôr do sol\n4. Voltar à Três Barris e cobrar a primeira caneca de graça\n5. Perguntar a Hilda quem é o mestre da filial e o que ele costuma fazer com um relatório desses\n6. Outra ação (descreva)",
+  "revision_after": 29,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 804,
+    "label": "K450 Primavera 2, 13:24"
+  },
+  "assigned": {
+    "events": [
+      "E000044",
+      "E000045"
+    ],
+    "knowledge": [
+      "K0266",
+      "K0267",
+      "K0268",
+      "K0269",
+      "K0270",
+      "K0271",
+      "K0272",
+      "K0273"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T15:14:56+00:00"
+}

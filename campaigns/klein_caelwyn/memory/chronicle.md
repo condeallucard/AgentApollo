@@ -4,3 +4,34 @@
 - K450 Primavera 1, 19:00: Começo da campanha: na apresentação de Klein Caelwyn à corte, o conselho anuncia o noivado dele com Mirabel Valdric
 - K450 Primavera 1: Klein pede a palavra e propõe que o noivado espere a noiva ser consultada; Mirabel o sustenta e Gerhardt concede o adiamento diante da corte (E000002)
 - K450 Primavera 1, 19:40: Klein adia o próprio noivado diante da corte; Mirabel Valdric fica do lado dele
+- K450 Primavera 2: Mirabel, a sós com Klein na sala do café, propõe que ele aceite no conselho um duelo de honra pelo costume Valdric: se ela vencer, o noivado cai (E000018)
+- K450 Primavera 2, 08:05: Mirabel Valdric propõe desfazer o noivado num duelo de honra
+- K450 Primavera 2: Klein aceita o duelo de Mirabel com a mesma aposta dos dois lados; ela aceita e sai para esperar o pai (E000020)
+- K450 Primavera 2, 08:48: Klein e Mirabel pactuam um duelo de honra para desfazer o noivado
+- K450 Primavera 2: Klein preside de botas na mesa: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta para investigar as tentativas de assassinato e quem tenta controlá-lo; Gerhardt admite o valete; Sir Thomas vota pela investigação (E000023)
+- K450 Primavera 2: Mirabel invoca a lei da lâmina diante dos dois conselhos: duelo de honra com Klein; Lorenz não pode recusar e pergunta se Klein aceita (E000024)
+- K450 Primavera 2, 09:13: No conselho Caelwyn, Mirabel invoca a lei da lâmina contra o próprio noivado
+- K450 Primavera 2: No conselho, Klein aceita o duelo com condição e pede a investigação; o conselho aprova 4×2 — Aurel vota contra Gerhardt pela primeira vez em 22 anos (E000025)
+- K450 Primavera 2: Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos (E000026)
+- K450 Primavera 2, 09:33: Aurel vota contra Gerhardt pela primeira vez; começa o duelo de honra entre Klein e Mirabel
+- K450 Primavera 2: No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende (E000027)
+- K450 Primavera 2, 09:34: No duelo de honra, Klein mostra os olhos em público pela primeira vez e derruba Mirabel com um soco
+- K450 Primavera 2: Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento (E000028)
+- K450 Primavera 2, 09:36: Mirabel Valdric se rende; Klein vence o duelo de honra
+- K450 Primavera 2: Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação (E000029)
+- K450 Primavera 2: Lorenz conta a Klein, em particular, a pista da flecha do jardim: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois (E000030)
+- K450 Primavera 2, 09:51: O noivado Caelwyn–Valdric é desfeito; Lorenz entrega a Klein a primeira pista das tentativas de assassinato
+- K450 Primavera 2, 11:16: Klein entra pela primeira vez na guilda de Ars como 'Wyn'
+- K450 Primavera 2, 12:01: O 'Wyn' faz dez quests F numa manhã, pulando pelos telhados de Ars
+- K450 Primavera 2, 12:06: Wyn sobe a rank E
+- K450 Primavera 2, 12:34: Na Três Barris, alguém de fora vê o Infinito pela primeira vez
+- K450 Primavera 3, 08:20: Wyn chega a rank D em três dias; o mestre da filial lhe oferece os esgotos da cidade baixa
+- K450 Primavera 3: Klein aceita a exclusiva dos esgotos para amanhã; Konrad promete reclassificar pelo achado e mostra no livro-caixa que Ossian cancelou o fornecimento por uma encomenda de 'uma casa de cima', paga em ouro, três dias antes de sumir (E000060)
+- K450 Primavera 3, 08:40: O livro-caixa da guilda aponta uma casa nobre por trás do flecheiro da flecha do jardim
+- K450 Primavera 3: No escritório, Gerhardt conta que Aurel pagou a investigação e oferece a Klein o ofício de Guardião das Proteções do Palácio de Prata: 6 dos 12 ouros da coroa no nome dele, 3 dias por semana no palácio (E000062)
+- K450 Primavera 3, 10:40: Gerhardt oferece ao herdeiro o ofício hereditário do Palácio de Prata
+- K450 Primavera 3: Gerhardt explica o ofício de Guardião das Proteções, manda Odília entregar a mesada do herdeiro em mão e diz que, se Klein recusar, a casa perde o ofício quando ele cair (E000064)
+- K450 Primavera 3: Klein restaura numa tarde a trama de barreira da ala leste do Palácio de Prata, diante de Gerhardt e do camareiro-mor Ulrich Varn; Gerhardt negocia o ofício a 16 ouros, 1 inspeção por semana (E000066)
+- K450 Primavera 3, 14:45: Klein retece a ala leste do Palácio de Prata numa tarde; a coroa oferece-lhe o ofício de Guardião a dezesseis ouros
+- K450 Primavera 3: Klein aceita o ofício de Guardião das Proteções do Palácio de Prata depois de Gerhardt dizer que é bom para a casa; pega o convite da Condessa Orsen e sai (E000068)
+- K450 Primavera 3, 15:30: Klein aceita o ofício de Guardião das Proteções do Palácio de Prata

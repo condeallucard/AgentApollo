@@ -1,0 +1,82 @@
+{
+  "id": "npc_bertram",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bertram Caelwyn",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 372,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "78 anos, alto e ossudo, barba branca até o meio do peito, sobrancelhas grossas que escondem metade dos olhos; manto azul-celeste de corte antigo; bengala de ébano com castão de prata",
+    "personality": "Tradicionalista ferrenho, aliado de Gerhardt, escandaliza-se fácil",
+    "voice": "Fala alto demais (ouve mal); repete o que o incomoda",
+    "background": "Tio de Aurel; mago de barreira na juventude, hoje o voto mais certo de Gerhardt no conselho",
+    "earth_background": null,
+    "wants": "Que a casa volte a ser o que era no tempo do pai dele",
+    "wound": "Ser o último da geração que viu a casa grande"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 8,
+      "VIT": 9,
+      "INT": 13,
+      "CON": 13,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 8,
+      "max": 8
+    },
+    "mana": {
+      "current": 200,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "barreira": "avancado"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 15000
+  },
+  "location": "loc_solar_caelwyn",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

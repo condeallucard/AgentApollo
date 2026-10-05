@@ -1,0 +1,88 @@
+{
+  "holder": "npc_ulrich",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein restaura numa tarde a trama de barreira da ala leste do Palácio de Prata, diante de Gerhardt e do camareiro-mor Ulrich Varn; Gerhardt negocia o ofício a 16 ouros, 1 inspeção por semana",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000066",
+      "confidence": "high",
+      "id": "K0349",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Eco do pedido de Klein diante da corte: a Condessa Hilde Orsen manda pelo camareiro-mor um convite ao salão de primavera dela",
+      "about": [
+        "npc_hilde_orsen",
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000067",
+      "confidence": "high",
+      "id": "K0352",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn retece numa tarde a ala leste que Gerhardt remendava havia anos; é Rei de barreira ou perto disso",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0355",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Klein aceita o ofício de Guardião das Proteções do Palácio de Prata depois de Gerhardt dizer que é bom para a casa; pega o convite da Condessa Orsen e sai",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000068",
+      "confidence": "high",
+      "id": "K0360",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000044"
+      }
+    }
+  ]
+}

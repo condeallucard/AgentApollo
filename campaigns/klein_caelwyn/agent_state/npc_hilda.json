@@ -1,0 +1,29 @@
+{
+  "npc": "npc_hilda",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Manter os F vivos e o quadro limpo",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Entregar o relatório do 'Wyn' ao mestre da filial de manhã",
+    "Pôr no quadro um pedido sobre o ralo antigo da Rua do Malte"
+  ],
+  "mood": "convencida",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000036",
+    "decision": "Manda Wyn subir ao escritório do mestre",
+    "uses_knowledge": [
+      "K0271"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000036"
+}

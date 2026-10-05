@@ -1,0 +1,10 @@
+{
+  "id": "loc_guilda_ars",
+  "canon_ref": "org_guilda_aventureiros",
+  "name": "Filial da Guilda de Aventureiros de Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Prédio de três andares de pedra cinzenta escurecida, numa praça de chafariz seco entre a cidade alta e o rio; placa de ferro com espada e cajado cruzados sobre um mapa; quadro de pedidos de cortiça, balcão de carvalho gasto, mesas compridas ao fundo; balcão de compra de material nos fundos",
+  "changes": []
+}

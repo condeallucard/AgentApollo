@@ -1,0 +1,128 @@
+{
+  "turn": "T000034",
+  "session": "S0001",
+  "base_revision": 31,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1164
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [],
+    "summary": "/retcon aprovado: preço das casas de prazer (Jardim Âmbar a partir de 2 pratas; Rua das Lanternas 5–15 cobres)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de mesa; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_casa_jardim_ambar.json",
+      "path": "state",
+      "reason": "retcon:preco_jardim_ambar (aprovado pelo jogador: '1 ouro forçou demais'; 1 ouro > um cavalo; serviço de luxo da capital ≈ pratas)",
+      "value": "Casa de cortesãs discreta entre a cidade baixa e a alta, numa rua de muros altos; portão de ferro com uma única lanterna âmbar e porteiro de libré escura; jardim de inverno com fonte; cortesãs adultas livres, por contrato (entre elas uma elfa alta e uma mulher-leopardo da raça bestial); entrada por convite ou a partir de duas pratas a noite"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_rua_das_lanternas.json",
+      "path": "state",
+      "reason": "retcon:preco_jardim_ambar (aprovado pelo jogador: '1 ouro forçou demais'; 1 ouro > um cavalo; serviço de luxo da capital ≈ pratas)",
+      "value": "Cidade baixa, duas ruas para dentro do cais; casas de prazer baratas com lanternas de papel vermelho e alaúde desafinado, de 5 a 15 cobres; em algumas, mulheres adultas sob selo de obediência (escravizadas)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "retract": "K0285",
+      "reason": "retcon:preco_jardim_ambar (aprovado pelo jogador: '1 ouro forçou demais'; 1 ouro > um cavalo; serviço de luxo da capital ≈ pratas)"
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Rua das Lanternas: casas baratas (5 a 15 cobres); algumas mulheres ali estão sob selo de obediência. Casa do Jardim Âmbar: cortesãs livres por contrato (há uma elfa alta e uma mulher-leopardo), por convite ou a partir de duas pratas a noite",
+        "about": [
+          "loc_rua_das_lanternas",
+          "loc_casa_jardim_ambar"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Retcon aprovado (corrige F0022): a Casa do Jardim Âmbar cobra a partir de duas pratas a noite (não um ouro); na Rua das Lanternas, de 5 a 15 cobres",
+      "about": [
+        "loc_casa_jardim_ambar",
+        "loc_rua_das_lanternas"
+      ],
+      "secret": false,
+      "by": "retcon"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado: Jardim Âmbar a partir de 2 pratas a noite (não 1 ouro); Rua das Lanternas 5–15 cobres",
+      "actors": [],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [],
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "\"Vou. Mas não pra longe. E a janela do meu quarto vai ficar destrancada pra você.\"",
+      "\"Ainda não. E quando eu for, eu te levo junto nas fugas. Prometo.\"",
+      "[Antecedente] Esticar as pernas no banco: \"Eu? Ir embora? Sou preguiçoso demais pra fazer mala.\"",
+      "Puxá-la para um abraço e não responder ainda",
+      "\"O que mais o tio Gerhardt disse lá no escritório?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "Correção de preço registrada. Liese continua no banco da janela, esperando a resposta: \"Você vai embora de casa, né?\"\n\n1. \"Vou. Mas não pra longe. E a janela do meu quarto vai ficar destrancada pra você.\"\n2. \"Ainda não. E quando eu for, eu te levo junto nas fugas. Prometo.\"\n3. [Antecedente] Esticar as pernas no banco: \"Eu? Ir embora? Sou preguiçoso demais pra fazer mala.\"\n4. Puxá-la para um abraço e não responder ainda\n5. \"O que mais o tio Gerhardt disse lá no escritório?\"\n6. Outra ação (descreva)",
+  "revision_after": 32,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1164,
+    "label": "K450 Primavera 2, 19:24"
+  },
+  "assigned": {
+    "events": [
+      "E000050"
+    ],
+    "knowledge": [
+      "K0288"
+    ],
+    "facts": [
+      "F0023"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T16:22:08+00:00"
+}

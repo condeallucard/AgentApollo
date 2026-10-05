@@ -1,0 +1,52 @@
+{
+  "id": "enc_0001",
+  "active": false,
+  "round": 2,
+  "kind": "duelo_de_honra",
+  "rules": "lei Valdric; lâminas de verdade; acaba com rendição, perda da arma ou decisão do juiz (Sir Thomas)",
+  "order": [
+    "npc_mirabel",
+    "pc_klein"
+  ],
+  "participants": [
+    {
+      "id": "npc_mirabel",
+      "side": "valdric",
+      "initiative": 24
+    },
+    {
+      "id": "pc_klein",
+      "side": "pc",
+      "initiative": 10
+    }
+  ],
+  "log": [
+    {
+      "round": 1,
+      "actor": "npc_mirabel",
+      "action": "corte ascendente em diagonal",
+      "result": "erra (14 vs CA 15)",
+      "roll": "r3"
+    },
+    {
+      "round": 1,
+      "actor": "pc_klein",
+      "action": "larga a espada (juiz: não é perda de arma), tira a faixa, soco desarmado com tudo",
+      "result": "crítico 23 vs CA 13; 4 de dano; Mirabel arremessada e atordoada; mantém a espada (FOR 13 vs 12)",
+      "roll": "r1+r2"
+    },
+    {
+      "round": 2,
+      "actor": "npc_mirabel",
+      "action": "atordoada: perde a ação; recusa a rendição",
+      "result": "de joelhos, apoiada na espada"
+    },
+    {
+      "round": 2,
+      "actor": "pc_klein",
+      "action": "estende a mão e convence Mirabel a parar",
+      "result": "Persuasão 20 vs 13 (r1); Mirabel se rende; vence Klein",
+      "roll": "r1"
+    }
+  ]
+}

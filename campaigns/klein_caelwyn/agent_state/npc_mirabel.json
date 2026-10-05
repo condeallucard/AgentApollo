@@ -14,21 +14,44 @@
       "status": "active"
     }
   ],
-  "plan": null,
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "Convencer Klein a aceitar o duelo de honra",
+        "status": "active"
+      },
+      {
+        "text": "Vencer o duelo diante dos dois conselhos",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
   "intentions": [
-    "Cobrar a resposta de Klein no conselho de amanhã"
+    "Voltar ao treino na escola de espada da casa",
+    "Entender como o herdeiro Caelwyn a derrubou"
   ],
-  "mood": "irritada",
+  "mood": "leve",
   "next_initiative": {
     "day": 162001
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Deixa Klein ir sem segui-lo; registra que ele saiu sem responder",
+    "turn": "T000036",
+    "decision": "Fora de cena: manda um bilhete ao solar — 'Amanhã, terceira hora, pátio. Os pés. — M.'",
     "uses_knowledge": [
-      "K0026"
+      "K0195"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000004"
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "Ele me derrubou e me ergueu na frente das duas casas; o noivado caiu e eu continuo dona da minha espada.",
+      "from_knowledge": [
+        "K0195",
+        "K0112"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000040"
 }

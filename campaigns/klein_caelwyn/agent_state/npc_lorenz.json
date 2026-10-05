@@ -16,19 +16,28 @@
   ],
   "plan": null,
   "intentions": [
-    "Descobrir o que o herdeiro Caelwyn quer de verdade"
+    "Saber quem mais procura o flecheiro da flecha do jardim"
   ],
-  "mood": "frio, atento",
+  "mood": "grato, contido",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000003",
-    "decision": "Aceita o prazo com um sorriso de boca; passa a medir o herdeiro como problema, não como peça",
+    "turn": "T000036",
+    "decision": "Fora de cena: manda dois homens sem faixa carmesim vigiarem a Rua dos Cordoeiros, para ver quem mais procura o flecheiro",
     "uses_knowledge": [
-      "K0014"
+      "K0212"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000003"
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "O herdeiro Caelwyn honrou minha filha diante da casa dele; agora quero saber quem pôs o nome da minha casa naquela flecha antes que ele descubra.",
+      "from_knowledge": [
+        "K0212",
+        "K0318"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000044"
 }

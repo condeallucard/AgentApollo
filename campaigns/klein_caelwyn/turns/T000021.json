@@ -1,0 +1,286 @@
+{
+  "turn": "T000021",
+  "session": "S0001",
+  "base_revision": 19,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 591
+  },
+  "player_input": "Ao Lorenz, com pequena vênia: \"Obrigado, Marquês. Isso vale mais do que tudo.\" Chamar Sir Thomas com o jeito Gojo: \"E aí, Senhor Thomas, como você sabe tanto de mim? Eu sugiro que você seja aliado?\" Ao dizer sugiro, levanta a faixa para olhar o núcleo de mana dele e ver se é aliado ou inimigo.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_thomas"
+    ],
+    "summary": "Agradecer a Lorenz com uma vênia; chamar Sir Thomas no jeito Gojo e ler o núcleo de mana dele com os Seis Olhos para saber se é aliado"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_thomas",
+    "agent_state/npc_thomas.json",
+    "abilities.traits seis_olhos (pc_klein)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Thomas não tenta esconder nada (sem resistência à leitura). Os Seis Olhos leem pelo estado: núcleo pequeno, denso, sincero; uma culpa velha pulsa (o dia da flecha), não mentira. Thomas conta que respondia pela guarda no dia da flecha e aceita ser aliado. Lorenz alerta que quem paga um flecheiro para sumir paga outros e parte com Mirabel",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Devolve a vênia; avisa que quem paga um flecheiro para sumir paga outros; parte com Mirabel",
+      "uses_knowledge": [
+        "K0212"
+      ],
+      "perceived": [
+        "E000031"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Sai com o pai; olha para Klein uma vez e depois para os próprios pés",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000031"
+      ]
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Explica que respondia pela guarda no dia da flecha e aceita ser aliado: 'o senhor mandou, eu vou'",
+      "uses_knowledge": [
+        "K0141",
+        "K0182"
+      ],
+      "perceived": [
+        "E000031"
+      ],
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Começar a investigação amanhã com o que houver",
+          "Servir o herdeiro na investigação"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Avisa Klein que gente que não dobra às vezes quebra",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000031"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=seis_olhos].last_relevant_turn",
+      "value": "T000021"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lorenz.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mirabel.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_thomas.json",
+      "value": {
+        "from": "npc_thomas",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
+            "wound": "Não ter estado no jardim no dia da flecha",
+            "last_scene": "T000021",
+            "history": [
+              {
+                "turn": "T000021",
+                "change": 1,
+                "why": "o herdeiro o mandou procurar quem foi, onze anos depois"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_klein.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_thomas",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": "T000021",
+        "history": [
+          {
+            "turn": "T000021",
+            "change": 1,
+            "why": "Thomas aceitou ser aliado; os Seis Olhos não viram mentira nele"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_thomas.json",
+      "path": "profile.background",
+      "value": "Cavaleiro vassalo, mestre de armas da Casa Caelwyn há vinte anos e responsável pela guarda da casa; no dia da flecha (K439) tinha posto dois homens no jardim e foi conferir o portão norte; tem voto no conselho por serviço, não por sangue"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Os Seis Olhos não viram mentira em Sir Thomas; o núcleo dele carrega uma culpa velha pelo dia da flecha",
+        "about": [
+          "npc_thomas"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Sir Thomas respondia pela guarda no dia da flecha: tinha posto dois homens no jardim e foi ao portão norte",
+        "about": [
+          "npc_thomas"
+        ],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "O herdeiro olhou para mim por baixo da faixa quando perguntou se eu era aliado",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No dia da flecha (K439), Sir Thomas Ellerin respondia pela guarda do solar: pôs dois homens no jardim e foi conferir o portão norte",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein agradece a Lorenz, que parte com Mirabel; chama Sir Thomas, lê o núcleo dele com os Seis Olhos e o ganha como aliado na investigação",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Lorenz parte com Mirabel; Sir Thomas, lido pelos Seis Olhos, se torna aliado de Klein na investigação",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã, pátio de treino",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Lorenz e Mirabel partiram. Sir Thomas aceitou ser aliado e espera ordens; ainda não sabe da pista do flecheiro.",
+    "last_image": "a cicatriz branca no canto da boca de Thomas, e a faixa preta de volta no lugar"
+  },
+  "menu": {
+    "options": [
+      "Contar a pista de Lorenz: \"Então começa por aqui: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois da flecha.\"",
+      "\"Sobre o jardim: não foi culpa sua. A flecha parou sozinha, lembra? Eu nem precisei de você.\" — e sorrir",
+      "\"Ótimo. Amanhã a gente vai junto à Rua dos Cordoeiros. Eu pago o almoço.\"",
+      "[Antecedente] Pôr a mão no ombro dele: \"Relaxa, Thomas. Daqui pra frente, quem vigia o jardim sou eu. Você só precisa achar o cara.\"",
+      "Deixar Thomas começar e ir à guilda como 'Wyn': a investigação vai precisar de dinheiro"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_thomas",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "Klein inclinou a cabeça para Lorenz numa vênia pequena, curta e verdadeira, sem nenhum dos floreios de corte da noite anterior.\n\n— Obrigado, Marquês. Isso vale mais do que tudo.\n\nLorenz o olhou por um momento. Depois respondeu com o mesmo grau de cabeça, nem um a mais.\n\n— Cuide-se, herdeiro. Quem paga um flecheiro para sumir paga outros. — Virou-se para os cavalos. — Mirabel.\n\nEla foi atrás do pai. No meio do pátio, olhou por cima do ombro, uma vez só, para Klein, e depois para o chão, para os próprios pés, como quem tenta lembrar um passo. Saiu pelo portão sem dizer nada.\n\nKlein se virou para o centro do pátio, onde Sir Thomas recolhia do chão a espada emprestada e limpava a terra da lâmina com a manga do gibão de couro.\n\n— E aí, Senhor Thomas! — chamou, alto, com as mãos de volta nos bolsos. — Como você sabe tanto de mim? Eu *sugiro*...\n\nNa palavra \"sugiro\", Klein levantou a faixa com dois dedos, só um pouco, e os olhos de céu espiaram por baixo do pano preto.\n\n— ...que você seja aliado?\n\nOs Seis Olhos atravessaram Sir Thomas como luz atravessa água rasa. Por baixo do gibão e da pele marcada, o núcleo de mana do mestre de armas era pequeno, como o de quase todo espadachim, mas denso e quente, um carvão de forja que não se apaga, de cor ferrugem, sem brilho de magia e sem dobra nenhuma. Não havia nele o vazio liso de quem esconde, nem a mana que se mexe para um lado quando a boca diz outra coisa. Quando Klein falou em \"aliado\", o núcleo não fugiu nem se encolheu.\n\nMas, no fundo, havia uma mancha cinzenta e velha, grudada como fuligem num cano. Quando Klein disse \"sabe tanto de mim\", ela pulsou.\n\nEra culpa. Velha e dura. Não era mentira.\n\nSir Thomas embainhou a espada emprestada no cinto e veio andando até ficar a dois passos dele, sem pressa. Olhou para a faixa levantada sem desviar os olhos, como poucos naquela casa conseguiam.\n\n— Eu sei do senhor porque era meu dever saber, jovem senhor. — A voz era rouca de quem fala pouco. — Há vinte anos eu respondo pela guarda desta casa. — Fez uma pausa. A cicatriz no canto da boca ficou branca. — Respondia também no dia da flecha. Eu tinha posto dois homens no jardim e fui conferir o portão norte. Quando voltei, a flecha já estava na grama, e o senhor estava brincando em volta dela.\n\nFicou um instante calado.\n\n— Onze anos esperando alguém nesta casa me mandar procurar quem foi. Ninguém mandou. — Endireitou os ombros largos. — Aliado o senhor não precisa sugerir. O senhor mandou. Eu vou.\n\nKlein deixou a faixa cair de volta no lugar.\n\nLá em cima, encostado de lado no ar perto da janela agora vazia, Apeiron assobiou baixo.\n\n— Esse aí não dobra — comentou. — Cuidado com gente que não dobra, Klein. Às vezes quebra.\n\n🤝 Sir Thomas Ellerin: aliado (vínculo 0 → 1).\n\n1. Contar a pista de Lorenz: \"Então começa por aqui: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois da flecha.\"\n2. \"Sobre o jardim: não foi culpa sua. A flecha parou sozinha, lembra? Eu nem precisei de você.\" — e sorrir\n3. \"Ótimo. Amanhã a gente vai junto à Rua dos Cordoeiros. Eu pago o almoço.\"\n4. [Antecedente] Pôr a mão no ombro dele: \"Relaxa, Thomas. Daqui pra frente, quem vigia o jardim sou eu. Você só precisa achar o cara.\"\n5. Deixar Thomas começar e ir à guilda como 'Wyn': a investigação vai precisar de dinheiro\n6. Outra ação (descreva)",
+  "revision_after": 20,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 596,
+    "label": "K450 Primavera 2, 09:56"
+  },
+  "assigned": {
+    "events": [
+      "E000031"
+    ],
+    "knowledge": [
+      "K0215",
+      "K0216",
+      "K0217",
+      "K0218",
+      "K0219",
+      "K0220",
+      "K0221",
+      "K0222"
+    ],
+    "facts": [
+      "F0016"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T02:16:17+00:00"
+}

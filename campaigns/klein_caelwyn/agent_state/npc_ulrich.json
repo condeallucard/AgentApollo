@@ -1,0 +1,26 @@
+{
+  "npc": "npc_ulrich",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Fechar com o herdeiro Caelwyn o ofício de Guardião",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ouvir o sim do novo Guardião"
+  ],
+  "mood": "impressionado, contido",
+  "next_initiative": {
+    "day": 162006
+  },
+  "last_decision": {
+    "turn": "T000044",
+    "decision": "Registra o novo Guardião, marca a primeira inspeção em 7 dias e o pagamento por estação",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000044"
+}

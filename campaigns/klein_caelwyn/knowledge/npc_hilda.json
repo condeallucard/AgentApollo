@@ -1,0 +1,181 @@
+{
+  "holder": "npc_hilda",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein sai do solar sem disfarce, de camisa folgada e óculos escuros, e apresenta na guilda de Ars a placa de 'Wyn'; os aventureiros o reconhecem calados e Hilda finge aceitar o nome",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "O 'senhor Wyn', rank F sem nenhuma quest, é o herdeiro Caelwyn de cabelo branco, de óculos escuros",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Klein volta à guilda ao sino do meio-dia com os dez cartões F assinados; Hilda confere e puxa o livro de registros",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0238",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "O 'Wyn' fez dez quests F em menos de uma hora, inclusive o gato do templo de Milis, que ninguém pegava; todas assinadas",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0239",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Hilda promove 'Wyn' a rank E pela contagem (10/10) e promete um relatório ao mestre da filial após uma quest E de verdade",
+      "about": [
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0242",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "Klein pega a quest E dos ratos da Cervejaria Três Barris com Hilda",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0246",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Na guilda, Hilda registra a quest E e escreve o relatório do 'Wyn' para o mestre da filial; Klein vende 25 couros por 68 cobres",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0270",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "O 'Wyn' matou trinta ratos e uma rata-mãe do tamanho de um homem no ralo da Três Barris sem descer ao porão e sem um arranhão; o ralo antigo, aberto, desce para debaixo da cidade baixa, para os lados do cais",
+      "about": [
+        "pc_klein",
+        "loc_cervejaria_tres_barris"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0271",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "Mestre Konrad promove Wyn a rank D pelo relatório de Hilda e oferece a exclusiva dos esgotos velhos da cidade baixa",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0308",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      }
+    }
+  ]
+}

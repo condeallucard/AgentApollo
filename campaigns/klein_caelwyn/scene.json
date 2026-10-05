@@ -1,30 +1,31 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "noite, Galeria Leste",
+  "location": "loc_solar_caelwyn",
+  "time_label": "começo da noite do dia 3, pátio do solar",
   "present": [
     "pc_klein",
-    "npc_aurel",
+    "npc_thomas",
     "npc_apeiron"
   ],
-  "situation": "Gerhardt saiu; Aurel, sozinho com o filho diante da janela, acabou de admitir que tem medo dele — como todos.",
+  "situation": "Thomas relatou: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros. Ele ainda não sabe da linha do livro-caixa da guilda.",
   "recent": [
-    "Apresentação de maioridade de Klein no Palácio de Prata; Gerhardt anuncia o noivado com Mirabel Valdric",
-    "Klein pede que o noivado espere a noiva ser ouvida; Mirabel o apoia; Gerhardt cede diante da corte e leva o assunto ao conselho",
-    "Klein deixa Mirabel e alcança Gerhardt na Galeria Leste: conselho amanhã à terceira hora; ameaça de cortar o dinheiro",
-    "Klein desafia Gerhardt na Galeria Leste; Gerhardt o chama de risco da casa e desconfia do 'eu me viro'; Aurel confessa medo"
+    "Bilhete de Mirabel (aula amanhã à terceira hora); Gerhardt oferece o ofício de Guardião das Proteções do palácio, com 6 ouros por estação no nome de Klein",
+    "Gerhardt explica o ofício, solta a mesada de Klein e conta o preço da recusa para a casa",
+    "Contraproposta de Klein não convence Gerhardt: o chamado está nos 12 ouros; a corte precisa ver o herdeiro tecer antes de negociar",
+    "Klein retece a ala leste do palácio numa tarde; o camareiro-mor aceita 16 ouros e 1 inspeção por semana; a Condessa Orsen o convida ao salão",
+    "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros"
   ],
-  "last_image": "Aurel de costas para Klein, diante de Ars iluminada, o anel parado no dedo",
+  "last_image": "a cicatriz branca no canto da boca de Thomas, de pé no pátio escuro, e as botas sujas de lama de rio",
   "pending_menu": {
     "options": [
-      "\"Medo de mim, pai? Ou por mim?\"",
-      "[Antecedente] Parar ao lado dele na janela, mãos nos bolsos: \"Relaxa. Eu sou o mais forte. O problema nunca vai ser eu dar conta — é vocês aguentarem.\"",
-      "\"Por que você assinou?\"",
-      "Ficar em silêncio ao lado dele e deixar o pai falar",
-      "\"A gente conversa amanhã, pai. Tem uma pergunta que eu deixei no ar lá no salão.\" — e voltar atrás de Mirabel"
+      "Contar a Thomas a linha do livro-caixa da guilda: Ossian largou tudo por 'uma encomenda de uma casa de cima, paga em ouro'",
+      "\"Os homens do Lorenz? Ótimo. Amanhã eu pergunto a ele pessoalmente o que ele está procurando.\"",
+      "\"Deixa os homens dele lá. Se o Urso está vigiando, quem mexer na rua vai aparecer pra eles também.\"",
+      "\"Thomas, você sabe quem eram os guardas do jardim naquele dia? Os dois que você pôs lá?\"",
+      "Mandar Thomas descansar e ir jantar: amanhã cedo é dia de esgoto"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000005"
+    "served_turn": "T000045"
   },
   "pending_question": null,
-  "updated_turn": "T000005"
+  "updated_turn": "T000045"
 }

@@ -1,0 +1,26 @@
+{
+  "npc": "npc_bertram",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Manter a casa nos costumes",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Votar com Gerhardt"
+  ],
+  "mood": "escandalizado",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000018",
+    "decision": "Grita que o duelo acabou quando Klein larga a espada",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000020"
+}

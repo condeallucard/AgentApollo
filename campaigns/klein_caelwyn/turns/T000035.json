@@ -1,0 +1,337 @@
+{
+  "turn": "T000035",
+  "session": "S0001",
+  "base_revision": 32,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1164
+  },
+  "player_input": "[Antecedente] Esticar as pernas no banco: \"Eu? Ir embora? Sou preguiçoso demais pra fazer mala. Mas nunca se sabe o dia de amanhã.\" Dormir até o próximo dia.",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_liese"
+    ],
+    "summary": "Responder a Liese que é preguiçoso demais para fazer mala, mas nunca se sabe o amanhã; dormir até o dia seguinte"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/economy.json#items (estalagem_com_jantar 20–40, tutor_residente_mes 200–500, cavalo_comum 800–2500)",
+    "rules/magic.json#recovery"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala declarada, sem teste. Liese diz que, se ele for, ela vai atrás com o Tobi; Margit manda os dois dormirem. Noite de sono. Retcon aprovado no mesmo turno: Jardim Âmbar a partir de 2 pratas a noite (não 1 ouro); Rua das Lanternas 5–15 cobres. Manhã do dia 3: bilhete de Gerhardt chamando o herdeiro ao escritório depois do almoço",
+  "npc_decisions": [
+    {
+      "npc": "npc_liese",
+      "decision": "Encosta no irmão e diz que, se ele for, ela vai atrás com o Tobi",
+      "uses_knowledge": [
+        "K0286"
+      ],
+      "perceived": [
+        "E000051"
+      ]
+    },
+    {
+      "npc": "npc_margit",
+      "decision": "Manda os dois para a cama",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000051"
+      ]
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Iniciativa: deixa ao lado do prato do herdeiro um bilhete selado chamando-o ao escritório depois do almoço — assunto: o futuro da casa",
+      "uses_knowledge": [
+        "K0121"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "intentions": [
+          "Propor ao herdeiro o lugar dele na casa antes que ele vá embora"
+        ]
+      }
+    },
+    {
+      "npc": "npc_tobi",
+      "decision": "Acena com a escova para a janela do herdeiro",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000052"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Lista os compromissos do dia, debochando da vida social do preguiçoso",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000052"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_tobi.json",
+      "value": {
+        "id": "npc_tobi",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Tobi",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 434,
+            "season": "verao",
+            "day": 21
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "16 anos, magro como um cabo de vassoura, cabelo cor de palha espetado, sardas até as orelhas, camisa de linho grosso larga demais com as mangas arregaçadas; assobia desafinado",
+          "personality": "Fofoqueiro, alegre, leal à casa; sabe de tudo que passa pela estrebaria",
+          "voice": "Assobia e conta notícias antes de cumprimentar",
+          "background": "Cavalariço do Solar Caelwyn; fonte de quase todas as notícias de Liese",
+          "earth_background": null,
+          "wants": "Montar um cavalo de verdade um dia",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 13,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 15
+        },
+        "location": "loc_solar_caelwyn",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_caelwyn"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_caixa_doces].name",
+      "value": "Caixa de doces sortidos da Favo de Ouro (5 restantes)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Gerhardt me chamou ao escritório do chefe do conselho depois do almoço do dia 3; assunto: o futuro da casa",
+        "about": [
+          "npc_gerhardt"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "rest",
+      "summary": "Klein diz a Liese que é preguiçoso demais para fazer mala, mas nunca se sabe o amanhã; Liese promete ir atrás dele com o Tobi; Margit manda os dois dormirem",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Manhã do dia 3: bilhete selado de Gerhardt chama o herdeiro ao escritório depois do almoço para falar do futuro da casa",
+      "actors": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "npc_tobi",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Noite com Liese; manhã do dia 3 com bilhete de Gerhardt: escritório depois do almoço, 'o futuro da casa'",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Liese disse que, se Klein for embora, ela vai atrás com o Tobi",
+        "importance": 4,
+        "related": [
+          "npc_liese",
+          "npc_tobi",
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 726
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 3, sala do café",
+    "present": [
+      "pc_klein",
+      "npc_seraphine",
+      "npc_apeiron"
+    ],
+    "situation": "Café do dia 3: bilhete de Gerhardt (escritório depois do almoço, 'o futuro da casa'); Aurel saiu de novo cedo; guilda depois da segunda hora; Thomas ao pôr do sol.",
+    "last_image": "o bilhete dobrado com o selo azul-celeste ao lado do prato, e Seraphine erguendo as sobrancelhas por cima da xícara"
+  },
+  "menu": {
+    "options": [
+      "Ir à guilda depois da segunda hora saber o que o mestre da filial decidiu",
+      "Ir à Casa dos Tecidos, na Rua Larga, tratar do pedido de tutor antes do almoço",
+      "Perguntar à mãe o que ela sabe da reunião de Gerhardt sobre 'o futuro da casa'",
+      "Descer ao pátio e pedir a Tobi que sele um cavalo: dar uma volta fora dos muros e ver onde se caça",
+      "Mandar um bilhete a Mirabel: \"Aula de trabalho de pés. Hoje. Pátio do solar, quando você quiser.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_liese",
+    "npc_tobi",
+    "npc_margit",
+    "npc_gerhardt",
+    "npc_seraphine",
+    "npc_aurel",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "Klein esticou as pernas compridas no banco da janela até as botas gastas encostarem na parede do outro lado, cruzou os braços atrás da cabeça e olhou para o teto.\n\n— Eu? Ir embora? Sou preguiçoso demais pra fazer mala. — Fez uma pausa. — Mas nunca se sabe o dia de amanhã.\n\nLiese ficou olhando para ele de lado, com a tortinha esmagada na mão, tentando decidir se aquilo era uma promessa ou uma fuga. Decidiu que era as duas coisas. Limpou os dedos no xale da mãe, pegou mais um biscoito de lua da caixa sem pedir e encostou a cabeça no ombro do irmão.\n\n— Se você for, eu vou atrás — disse, de boca cheia. — E o Tobi vai comigo. Ele sabe selar cavalo no escuro.\n\nFicaram ali até as luzes do palácio começarem a se apagar uma a uma e Margit aparecer na porta com a vela, os braços cruzados e a boca pronta para mandar alguém para a cama.\n\nMandou os dois.\n\n---\n\nKlein dormiu sem sonhar, como sempre: o Infinito acordado em volta dele a noite inteira, de graça, separando-o do mundo por uma distância que não acabava nunca.\n\nAcordou com o sol entrando torto pela janela da ala leste e com o barulho do pátio lá embaixo. Era Tobi, o cavalariço, um rapaz de dezesseis anos, magro como um cabo de vassoura, de cabelo cor de palha espetado e sardas até as orelhas, com uma camisa de linho grosso larga demais e as mangas arregaçadas. Escovava um cavalo cinzento e assobiava uma música de taverna, desafinado e feliz. Quando viu a janela do herdeiro aberta, parou de assobiar, endireitou-se, pensou melhor e acenou com a escova.\n\nO dia 3 de primavera começava claro e frio sobre Ars.\n\nNa mesa do café, havia um bilhete dobrado ao lado do prato de Klein, com o selo de cera azul-celeste do conselho e a letra perfeita de Gerhardt:\n\n*O herdeiro é aguardado no escritório do chefe do conselho depois do almoço. Assunto: o futuro da casa. — G.*\n\nSeraphine, do outro lado da mesa, ergueu as sobrancelhas por cima da xícara e não disse nada. Aurel não estava; de novo, a cadeira afastada e o prato limpo.\n\nPela janela da sala pequena, Apeiron estava sentado no muro do jardim, com o rosto virado para o sol como um gato.\n\n— Bom dia — disse, sem abrir os olhos. — Hoje você tem a guilda de manhã, o tio-avô depois do almoço e o cavaleiro ao pôr do sol. Que vida social intensa para um preguiçoso.\n\n🌙 Noite de sono (PV e mana cheios) · 📩 Gerhardt: escritório depois do almoço\n\n1. Ir à guilda depois da segunda hora saber o que o mestre da filial decidiu\n2. Ir à Casa dos Tecidos, na Rua Larga, tratar do pedido de tutor antes do almoço\n3. Perguntar à mãe o que ela sabe da reunião de Gerhardt sobre 'o futuro da casa'\n4. Descer ao pátio e pedir a Tobi que sele um cavalo: dar uma volta fora dos muros e ver onde se caça\n5. Mandar um bilhete a Mirabel: \"Aula de trabalho de pés. Hoje. Pátio do solar, quando você quiser.\"\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162002,
+    "report": [
+      "📅 agendado: Sir Thomas volta da Rua dos Cordoeiros e procura o herdeiro ao pôr do sol com o que achou sobre o flecheiro",
+      "📅 agendado: O mestre da filial da guilda de Ars lê o relatório de Hilda sobre o 'Wyn' e o ralo da Rua do Malte",
+      "🗣️ rumor R0002 chegou a loc_solar_caelwyn",
+      "🗣️ rumor R0002 chegou a loc_ars",
+      "🗣️ rumor R0003 chegou a loc_solar_caelwyn",
+      "🗣️ rumor R0003 chegou a loc_ars",
+      "🗣️ rumor R0004 chegou a loc_ars",
+      "🗣️ rumor R0005 chegou a loc_cervejaria_tres_barris",
+      "🗣️ rumor R0005 chegou a loc_ars"
+    ],
+    "pending": [
+      "Recuperação em 1 dia(s): pc_klein mana 3981/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "Iniciativa vencida: npc_aurel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerhardt age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorenz age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": [
+      "E000053",
+      "E000054"
+    ]
+  },
+  "revision_after": 33,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 450,
+    "label": "K450 Primavera 3, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000051",
+      "E000052",
+      "E000053",
+      "E000054"
+    ],
+    "knowledge": [
+      "K0289",
+      "K0290",
+      "K0291",
+      "K0292",
+      "K0293",
+      "K0294",
+      "K0295",
+      "K0296",
+      "K0297",
+      "K0298",
+      "K0299",
+      "K0300",
+      "K0301",
+      "K0302",
+      "K0303",
+      "K0304"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0021"
+    ]
+  },
+  "applied_at": "2026-10-05T16:22:28+00:00"
+}

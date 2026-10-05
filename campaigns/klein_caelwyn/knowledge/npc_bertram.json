@@ -1,0 +1,177 @@
+{
+  "holder": "npc_bertram",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein espera na cadeira de Gerhardt, pés na mesa, comendo bolinhos; o conselho e os Valdric entram; Gerhardt senta no lugar do herdeiro e o põe para presidir a reunião sobre o noivado",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0114",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Klein preside de botas na mesa: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta para investigar as tentativas de assassinato e quem tenta controlá-lo; Gerhardt admite o valete; Sir Thomas vota pela investigação",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Mirabel invoca a lei da lâmina diante dos dois conselhos: duelo de honra com Klein; Lorenz não pode recusar e pergunta se Klein aceita",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "No conselho, Klein aceita o duelo com condição e pede a investigação; o conselho aprova 4×2 — Aurel vota contra Gerhardt pela primeira vez em 22 anos",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_thomas",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0152",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0158",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0173",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0198",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    }
+  ]
+}

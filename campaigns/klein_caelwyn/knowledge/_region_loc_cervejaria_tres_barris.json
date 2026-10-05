@@ -1,0 +1,24 @@
+{
+  "holder": "_region_loc_cervejaria_tres_barris",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Na Rua do Malte, um aventureiro de cabelo branco matou trinta ratos sem descer ao porão, e um bicho do tamanho de um homem parou no ar diante dele",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "rumor",
+      "via": "R0005",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0303",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "holder": "_faction_fac_guilda_ars",
+  "kind": "faction",
+  "items": [
+    {
+      "belief": "Regras de rank: F aceita F e E; F/E pagam em cobre; 10 quests F para subir a E; o balcão de material dos fundos compra couro, presa e erva",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "O balcão de material paga 2 cobres por couro de rato grande inteiro e 20 por couro de rata-mãe",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0272",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "Livro-caixa K439: Ossian, flecheiro da Rua dos Cordoeiros, fornecedor do balcão, cancelou o fornecimento e devolveu 3 pratas de adiantamento no 9º dia de outono, por 'encomenda particular de uma casa de cima, paga em ouro'",
+      "about": [
+        "loc_rua_cordoeiros"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0324",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    }
+  ]
+}

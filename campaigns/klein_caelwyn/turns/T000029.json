@@ -1,0 +1,365 @@
+{
+  "turn": "T000029",
+  "session": "S0001",
+  "base_revision": 27,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 754
+  },
+  "player_input": "Tirar uma mão do bolso e acabar com ela do mesmo jeito que os filhotes: um aperto atrás do crânio, sem estragar o couro — sem gastar mana com Ao, só a força da mão.",
+  "intent": {
+    "type": "combat.attack",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_rata_mae"
+    ],
+    "summary": "Matar a rata-mãe com um aperto da mão atrás do crânio, sem Ao e sem gastar mana, preservando o couro"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/combat.json#weapon_damage.desarmado, sword_rank_extra_damage (Deus-Norte: corpo como arma)",
+    "rules/ranks.json#scale_resolution",
+    "rules/magic.json#recovery"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "ataque em npc_rata_mae",
+      "dc": 13,
+      "dc_basis": "CA de npc_rata_mae (ficha)",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 9,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "attack": true,
+      "provenance": "FOR 14 +2 efetivo → mod +3 (ficha pc_klein) · espada=santo → +6 (rules/ranks.json#attack_bonus) · dano 1 + mod +3 + extra santo (corpo como arma) (rules/combat.json) · CA 13 de npc_rata_mae (ficha) · escala: santo vs intermediario → auto_success",
+      "id": "r1"
+    },
+    {
+      "formula": "7d8+4",
+      "mode": "normal",
+      "dice": [
+        3,
+        3,
+        6,
+        7,
+        8,
+        3,
+        2
+      ],
+      "kept": 32,
+      "modifier": 4,
+      "total": 36,
+      "source": "engine",
+      "purpose": "dano desarmado + extra espada santo (escola deus_norte)",
+      "actor": "pc_klein",
+      "log_id": "D000009",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Golpe desarmado (sem mana): Santo vs D → sucesso automático por escala; dano 7d8+4 = 36 (PV 30 → 0); Klein escolhe matar. Couro inteiro. Greta assina o cartão, paga 4 cobres e oferece cerveja de graça para sempre. Quest E concluída (1 E no registro)",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Assina o cartão, paga os 4 cobres e oferece cerveja de graça na Três Barris enquanto a casa estiver de pé",
+      "uses_knowledge": [
+        "K0260"
+      ],
+      "perceived": [
+        "E000043"
+      ],
+      "agent_state": {
+        "mood": "grata, abalada",
+        "intentions": [
+          "Contar a quem quiser ouvir sobre o senhor Wyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Olha a boca do ralo e sugere que algo ou alguém empurrou a rata para cima",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000043"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rata_mae.json",
+      "path": "stats.hp.current",
+      "value": -30,
+      "reason": "roll:r2"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rata_mae.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "Klein escolheu matar (gm/combat.md §3)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "objectives[id=o1].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "progress.filled",
+      "value": 3
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 4,
+      "reason": "recompensa da quest_ratos_tres_barris (E: 1–5 cobres)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.E",
+      "value": 1,
+      "reason": "quest_ratos_tres_barris concluída (cartão assinado por Greta)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_couro_rata_mae",
+        "name": "Couro de rata-mãe (grande, pelado em placas, inteiro)",
+        "qty": 1,
+        "weight_kg": 3.0,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "preco_a_fixar_na_venda"
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_cervejaria_tres_barris.json",
+      "path": "changes",
+      "value": [
+        {
+          "turn": "T000028",
+          "description": "trinta ratos grandes mortos no porão; grade do ralo antigo arrancada"
+        },
+        {
+          "turn": "T000029",
+          "description": "rata-mãe morta; porão livre; a boca do ralo antigo segue aberta, descendo para debaixo da cidade baixa"
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rata_mae.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "Klein escolheu matar (gm/combat.md §3)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "objectives[id=o1].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "progress.filled",
+      "value": 3
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_ratos_tres_barris.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 4,
+      "reason": "recompensa da quest_ratos_tres_barris (E: 1–5 cobres)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.E",
+      "value": 1,
+      "reason": "quest_ratos_tres_barris concluída (cartão assinado por Greta)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_couro_rata_mae",
+        "name": "Couro de rata-mãe (grande, pelado em placas, inteiro)",
+        "qty": 1,
+        "weight_kg": 3.0,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "preco_a_fixar_na_venda"
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_cervejaria_tres_barris.json",
+      "path": "changes",
+      "value": [
+        {
+          "turn": "T000028",
+          "description": "trinta ratos grandes mortos no porão; grade do ralo antigo arrancada"
+        },
+        {
+          "turn": "T000029",
+          "description": "rata-mãe morta; porão livre; a boca do ralo antigo segue aberta, descendo para debaixo da cidade baixa"
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "O senhor Wyn matou a rata-mãe com a mão, sem descer ao porão e sem sangue",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "death",
+      "summary": "Klein mata a rata-mãe do ralo antigo com um aperto da mão atrás do crânio, sem sangue, e conclui a quest dos ratos da Três Barris",
+      "actors": [
+        "pc_klein",
+        "npc_rata_mae"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_greta",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "creature_rank": "D"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein mata a rata-mãe com a mão; Greta assina o cartão, paga 4 cobres e oferece cerveja de graça",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "A rata-mãe subiu do ralo antigo da Três Barris há um mês, empurrada por algo — o ralo desce para debaixo da cidade baixa, perto do cais",
+        "importance": 4,
+        "related": [
+          "loc_cervejaria_tres_barris"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_cervejaria_tres_barris",
+    "time_label": "começo da tarde, Cervejaria Três Barris",
+    "present": [
+      "pc_klein",
+      "npc_greta",
+      "npc_apeiron"
+    ],
+    "situation": "Quest concluída: cartão assinado, 4 cobres pagos, cerveja de graça para sempre. O porão está livre; a boca do ralo antigo continua aberta, descendo para debaixo da cidade baixa.",
+    "last_image": "a boca escura do ralo antigo sem grade, no fundo do porão, e Apeiron olhando para ela"
+  },
+  "menu": {
+    "options": [
+      "Voltar à guilda com o cartão assinado e os couros: Hilda, o relatório e o balcão de material",
+      "Antes de sair, olhar o ralo velho com os Seis Olhos: o que empurrou a rata para cima?",
+      "\"Então me vê uma caneca agora, Dona Greta. Trabalho dá sede.\"",
+      "A Rua dos Cordoeiros fica aqui perto, junto ao cais: dar uma olhada na oficina vazia antes de Thomas voltar",
+      "Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_greta",
+    "npc_rata_mae",
+    "npc_apeiron",
+    "loc_cervejaria_tres_barris",
+    "quest_ratos_tres_barris"
+  ],
+  "content_flags": [],
+  "narrative": "Klein tirou a mão direita do bolso.\n\nNão usou Ao nem técnica nenhuma. Estendeu o braço por dentro do Infinito, que se abria para ele como água se abre para quem é dono do rio, segurou a rata-mãe pela nuca, logo atrás do crânio, com os dedos longos fechados sobre o pelo sujo, e apertou.\n\nFoi a mão. Força de corpo, guiada por uma escola que trata o próprio corpo como arma, e pelos Seis Olhos, que sabiam exatamente onde o osso cedia. Ouviu-se um estalo curto e seco, um só. As garras pararam no ar. A cauda grossa deu uma última chicotada contra a beira do alçapão e caiu.\n\nEle a deixou escorregar para o chão do galpão, ao lado dos sacos de cevada. O couro cinzento e pelado em placas estava inteiro. Não havia uma gota de sangue na camisa folgada dele.\n\nKlein limpou a mão na calça e enfiou-a de volta no bolso.\n\nGreta ficou um tempo olhando para a rata no chão, depois para ele, depois para o porão aberto lá embaixo, com os barris da estação intactos em fila, sem um furo. Levantou-se do saco de cevada devagar, limpando as mãos no avental, e quando falou, a voz saiu menor do que antes.\n\n— Um mês. — Engoliu. — Um mês ouvindo esses bichos roendo a madeira de noite. Os dois da guilda saíram correndo. E o senhor nem desceu a escada.\n\nFoi até uma prateleira, pegou o cartão de madeira da guilda que estava preso num prego, molhou uma pena num tinteiro de barro e assinou devagar, com letra grande de quem aprendeu a escrever tarde: *Greta, Três Barris*. Depois contou quatro cobres da bolsinha de couro do avental, um por um, e os pôs na palma dele.\n\nFicou parada, olhando o cabelo branco, os óculos escuros e o rosto que metade da Rua do Malte já devia estar descrevendo.\n\n— Wyn — disse, como quem decide acreditar. — Pois bem, senhor Wyn. Enquanto esta casa estiver de pé, o senhor não paga cerveja na Três Barris. — E, mais baixo, com o queixo quadrado tremendo um pouco: — Meu marido ia gostar do senhor.\n\nAtrás dela, a boca do ralo antigo continuava aberta no fundo do porão, sem a grade, escura e funda, descendo para algum lugar debaixo da cidade baixa.\n\nApeiron, de pé na beira do alçapão, olhava para lá.\n\n— Ratas desse tamanho não sobem de um ralo à toa — comentou, à toa. — Alguma coisa lá embaixo as empurrou para cima. Ou alguém.\n\n🎲 Klein → rata-mãe (soco/aperto, Deus-Norte Santo, corpo como arma): SUCESSO AUTOMÁTICO por escala (Santo vs D)\n🎲 dano 7d8+4 = [3, 3, 6, 7, 8, 3, 2]+4 = 36\n⚙️ desarmado 1 + FOR +3 + extra Santo 6d8 (rules/combat.json#sword_rank_extra_damage; Deus-Norte unarmed_as_weapon) · CA 13 · sem mana\n\n💀 Rata-mãe: PV 30 → 0, morta · 📜 Quest E concluída · 💰 +4 cobres (910) · 🧺 +1 couro de rata-mãe · 🍺 cerveja de graça na Três Barris\n\n1. Voltar à guilda com o cartão assinado e os couros: Hilda, o relatório e o balcão de material\n2. Antes de sair, olhar o ralo velho com os Seis Olhos: o que empurrou a rata para cima?\n3. \"Então me vê uma caneca agora, Dona Greta. Trabalho dá sede.\"\n4. A Rua dos Cordoeiros fica aqui perto, junto ao cais: dar uma olhada na oficina vazia antes de Thomas voltar\n5. Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt\n6. Outra ação (descreva)",
+  "revision_after": 28,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 764,
+    "label": "K450 Primavera 2, 12:44"
+  },
+  "assigned": {
+    "events": [
+      "E000043"
+    ],
+    "knowledge": [
+      "K0261",
+      "K0262",
+      "K0263",
+      "K0264",
+      "K0265"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0018"
+    ]
+  },
+  "applied_at": "2026-10-05T15:06:49+00:00"
+}

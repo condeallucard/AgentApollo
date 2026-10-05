@@ -1,0 +1,56 @@
+{
+  "npc": "npc_thomas",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir a casa",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ver o herdeiro lutar de verdade",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": {
+    "goal": "G2",
+    "steps": [
+      {
+        "text": "Ir à Rua dos Cordoeiros com dois homens sem brasão",
+        "status": "active"
+      },
+      {
+        "text": "Relatar ao herdeiro amanhã ao pôr do sol",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
+  "intentions": [
+    "Descobrir o que os homens do Urso procuram na Rua dos Cordoeiros"
+  ],
+  "mood": "frustrado, alerta",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000044",
+    "decision": "Espera o herdeiro sem reclamar e relata: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros",
+    "uses_knowledge": [
+      "K0228"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "Onze anos depois, alguém me mandou procurar; e não sou o único na Rua dos Cordoeiros — o Urso também está lá.",
+      "from_knowledge": [
+        "K0364",
+        "K0228"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000044"
+}

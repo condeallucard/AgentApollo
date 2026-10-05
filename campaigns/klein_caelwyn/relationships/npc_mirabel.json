@@ -3,17 +3,27 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 3,
       "attitude": "neutral",
       "romance": false,
       "wants": "Saber se ele é mais um que vai decidir por ela",
       "wound": "",
-      "last_scene": "T000003",
+      "last_scene": "T000019",
       "history": [
         {
           "turn": "T000003",
           "change": 1,
           "why": "ele pediu à corte que a noiva fosse ouvida"
+        },
+        {
+          "turn": "T000014",
+          "change": 1,
+          "why": "ele aceitou o duelo dela e apostou a mesma coisa"
+        },
+        {
+          "turn": "T000019",
+          "change": 1,
+          "why": "ele a derrubou sem ferir, a ergueu do chão e disse que ela não precisava provar nada a ninguém"
         }
       ]
     }

@@ -1,0 +1,328 @@
+{
+  "turn": "T000044",
+  "session": "S0001",
+  "base_revision": 41,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 885
+  },
+  "player_input": "Olhar para o Gerhardt: \"Tio. É bom pra casa?\" Se sim, aceita, pega o convite da Condessa, pede licença por ter um compromisso (provavelmente atrasado) e vai ao Sir Thomas; Gerhardt fica com o camareiro-mor.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_ulrich",
+      "npc_thomas"
+    ],
+    "summary": "Perguntar a Gerhardt se é bom para a casa; aceitar o ofício e o convite; sair para encontrar Sir Thomas"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_thomas/npc_lorenz",
+    "oráculos sobre o que Thomas achou",
+    "agent_state/world.json"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Thomas descobriu, num dia de perguntas no cais, para onde Ossian foi (vivo ou morto)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "roll": 65,
+      "answer": "NÃO",
+      "log_id": "D000013"
+    },
+    {
+      "question": "Thomas achou alguém que viu Ossian com o cliente da 'casa de cima' antes de sumir?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "roll": 68,
+      "answer": "NÃO",
+      "log_id": "D000014"
+    }
+  ],
+  "resolution": "Sem teste. Gerhardt diz que é a melhor coisa para a casa desde a morte do bisavô; Klein aceita o ofício e o convite; o camareiro marca a primeira inspeção em 7 dias e o pagamento no fim de cada estação. No solar, Thomas relata: oráculo (improvável 30%, d100 = 65, NÃO) — não achou para onde Ossian foi; oráculo (incerto 50%, d100 = 68, NÃO) — ninguém lembra de Ossian com cliente rico; mas viu dois homens de Lorenz vigiando a Rua dos Cordoeiros",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Responde que sim, é a melhor coisa para a casa desde que enterrou o bisavô; fica para acertar a papelada com o camareiro",
+      "uses_knowledge": [
+        "K0205"
+      ],
+      "perceived": [
+        "E000068"
+      ],
+      "agent_state": {
+        "mood": "em paz, pela primeira vez em anos",
+        "intentions": [
+          "Acertar com o camareiro o selo e a apresentação do Guardião"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Registra o novo Guardião, marca a primeira inspeção em 7 dias e o pagamento por estação",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000068"
+      ]
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Espera o herdeiro sem reclamar e relata: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros",
+      "uses_knowledge": [
+        "K0228"
+      ],
+      "perceived": [
+        "E000069"
+      ],
+      "agent_state": {
+        "mood": "frustrado, alerta",
+        "intentions": [
+          "Descobrir o que os homens do Urso procuram na Rua dos Cordoeiros"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Observa que Lorenz procura ou vigia quem procura",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000069"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "titles",
+      "value": "Guardião das Proteções do Palácio de Prata",
+      "reason": "concedido:npc_ulrich"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_thomas.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Klein é Guardião das Proteções do Palácio de Prata: 8 de 16 ouros por estação no nome dele (pagos no fim de cada estação), 1 inspeção por semana (a primeira em 7 dias, porta leste), chamado incluído, contrato à parte para o resto; mais a mesada de 2 ouros (ordem à Odília, ainda não buscada)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].clock.filled",
+      "value": 2,
+      "reason": "renda própria garantida pela coroa no nome de Klein — progresso concreto rumo à independência"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0004",
+        "day": 162009,
+        "description": "Primeira inspeção semanal do Guardião Klein nas proteções do Palácio de Prata (porta leste)",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "summary": "Dia da primeira inspeção semanal do Guardião das Proteções no Palácio de Prata",
+          "location": "loc_palacio_de_prata",
+          "importance": 3
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0005",
+        "day": 162089,
+        "description": "Fim da primavera: a coroa paga o ofício de Guardião (8 ouros no nome de Klein, 8 para a casa)",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "summary": "A coroa paga o ofício de Guardião das Proteções da primavera",
+          "location": "loc_palacio_de_prata",
+          "importance": 3
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Dois homens sem faixa, de postura de soldado e calo de espada longa (escola Deus-Espada), vigiam a Rua dos Cordoeiros desde o dia 2: homens do Urso",
+        "about": [
+          "npc_lorenz",
+          "loc_rua_cordoeiros"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Thomas não achou para onde Ossian foi nem quem o viu com cliente rico; mas dois homens de Lorenz vigiam a Rua dos Cordoeiros desde ontem",
+        "about": [
+          "npc_thomas",
+          "npc_lorenz",
+          "loc_rua_cordoeiros"
+        ],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Klein Caelwyn aceitou o ofício de Guardião das Proteções do Palácio de Prata: 16 ouros por estação (8 no nome dele, 8 para a casa), 1 inspeção por semana, chamado incluído, contrato à parte fora das proteções",
+      "about": [
+        "pc_klein",
+        "fac_casa_caelwyn",
+        "loc_palacio_de_prata"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein aceita o ofício de Guardião das Proteções do Palácio de Prata depois de Gerhardt dizer que é bom para a casa; pega o convite da Condessa Orsen e sai",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "quest",
+      "summary": "No solar, Sir Thomas relata que não achou o destino de Ossian, mas que dois homens de Lorenz vigiam a Rua dos Cordoeiros",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Klein é Guardião das Proteções do Palácio: inspeção semanal pela porta leste (primeira no dia 9 da primavera)",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_ulrich",
+          "loc_palacio_de_prata"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Klein aceita o ofício de Guardião das Proteções do Palácio de Prata"
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da noite do dia 3, pátio do solar",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Thomas relatou: nada sobre o destino de Ossian, mas dois homens de Lorenz vigiam a Rua dos Cordoeiros. Ele ainda não sabe da linha do livro-caixa da guilda.",
+    "last_image": "a cicatriz branca no canto da boca de Thomas, de pé no pátio escuro, e as botas sujas de lama de rio"
+  },
+  "menu": {
+    "options": [
+      "Contar a Thomas a linha do livro-caixa da guilda: Ossian largou tudo por 'uma encomenda de uma casa de cima, paga em ouro'",
+      "\"Os homens do Lorenz? Ótimo. Amanhã eu pergunto a ele pessoalmente o que ele está procurando.\"",
+      "\"Deixa os homens dele lá. Se o Urso está vigiando, quem mexer na rua vai aparecer pra eles também.\"",
+      "\"Thomas, você sabe quem eram os guardas do jardim naquele dia? Os dois que você pôs lá?\"",
+      "Mandar Thomas descansar e ir jantar: amanhã cedo é dia de esgoto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_ulrich",
+    "npc_thomas",
+    "npc_lorenz",
+    "npc_apeiron",
+    "loc_palacio_de_prata",
+    "loc_solar_caelwyn",
+    "loc_rua_cordoeiros"
+  ],
+  "content_flags": [],
+  "narrative": "Klein não pegou o cartão. Olhou por cima dos óculos escuros para o velho parado junto à porta da galeria.\n\n— Tio. É bom pra casa?\n\nGerhardt demorou a responder. Ainda tinha o anel do conselho na mão em vez de no dedo, e por um momento pareceu não saber onde guardá-lo.\n\n— É a melhor coisa que aconteceu a esta casa desde que eu enterrei o seu bisavô — disse, por fim, baixo, sem a voz perfeita. Recolocou o anel. — Sim. É bom pra casa.\n\nKlein pegou o convite da mão do camareiro-mor, de borda dourada e selo lilás, e o enfiou no bolso de trás, junto da placa da guilda.\n\n— Aceito, Excelência.\n\nUlrich Varn bateu a bengala de prata no chão uma vez, como quem assina.\n\n— Guardião das Proteções do Palácio de Prata. — Fez um sinal para o secretário, que já escrevia. — O pagamento da coroa sai no fim de cada estação. A primeira inspeção, daqui a sete dias, pela porta leste. O resto, a papelada, o selo e a apresentação à corte, eu acerto com o seu tio-avô.\n\n— Ótimo, porque eu peço licença. — Klein já estava a meio caminho da porta, com as mãos de volta nos bolsos. — Tenho um compromisso e estou provavelmente atrasado. O tio fica com o senhor.\n\nPassou por Gerhardt na porta da galeria. O velho não disse nada, mas inclinou a cabeça para ele, um grau, o mesmo que tinha dado a Lorenz no pátio. Dessa vez não era etiqueta.\n\nAtrás deles, Ulrich murmurou para o secretário:\n\n— Escreva aí: o Guardião sai correndo. Vou precisar me acostumar.\n\n---\n\nO sol já tinha descido atrás do palácio quando Klein pousou no pátio do solar, vindo de três telhados de distância num único passo de Ao.\n\nSir Thomas estava sentado no banco de pedra junto à caserna, com a espada curta atravessada nos joelhos e as botas sujas de lama de rio até os tornozelos. Levantou-se quando o viu, sem pressa e sem reclamar do atraso.\n\n— Jovem senhor.\n\n— Desculpa a demora. Fui contratado pela coroa. — Klein se jogou no banco ao lado dele. — Conta.\n\nThomas não se sentou de novo. Ficou de pé, falando curto, como quem dá relatório de ronda.\n\n— A Rua dos Cordoeiros, os dois lados do cais e três tavernas do porto. Ninguém sabe para onde o Ossian foi. Ninguém viu ele sair. A ronda do cais não tem nada daquela semana. A cordoeira da porta ao lado, a do banquinho, repete a mesma coisa para todo mundo: saiu de noite e deixou a forja acesa. — Uma pausa. — Também não achei quem tenha visto o Ossian com cliente rico. Onze anos é muito tempo para a cidade baixa lembrar de carruagem.\n\nFicou um instante calado. A cicatriz no canto da boca ficou branca.\n\n— Mas achei outra coisa. Não fui o único perguntando pelo Ossian. Desde ontem, dois homens vigiam a Rua dos Cordoeiros. Sem faixa, sem brasão, roupa de estivador. Mas ficam de pé como soldado, e um deles tem calo de espada longa na mão direita e manca da perna esquerda do jeito de quem treinou anos na escola do Deus-Espada. — Olhou para o herdeiro. — São homens do Urso, jovem senhor. Juro pela minha espada.\n\nDo muro do jardim, onde o último sol ainda batia nas pedras de cima, Apeiron assistia com o queixo apoiado nos joelhos.\n\n— O Marquês Valdric também está procurando — comentou. — Ou está vigiando quem procura. Com gente que não dobra, as duas coisas costumam ser a mesma.\n\n🎲 Oráculo (improvável, 30%): Thomas descobriu para onde Ossian foi? → d100 = 65 → NÃO\n🎲 Oráculo (incerto, 50%): achou quem viu Ossian com o cliente da 'casa de cima'? → d100 = 68 → NÃO\n⚙️ probabilidades fixadas antes das rolagens (gm/dice_and_oracle.md)\n\n🏛️ Título: Guardião das Proteções do Palácio de Prata — 8 ouros por estação no seu nome (pagos no fim da estação); primeira inspeção daqui a 7 dias · 🎟️ convite da Condessa Orsen no bolso\n\n1. Contar a Thomas a linha do livro-caixa da guilda: Ossian largou tudo por 'uma encomenda de uma casa de cima, paga em ouro'\n2. \"Os homens do Lorenz? Ótimo. Amanhã eu pergunto a ele pessoalmente o que ele está procurando.\"\n3. \"Deixa os homens dele lá. Se o Urso está vigiando, quem mexer na rua vai aparecer pra eles também.\"\n4. \"Thomas, você sabe quem eram os guardas do jardim naquele dia? Os dois que você pôs lá?\"\n5. Mandar Thomas descansar e ir jantar: amanhã cedo é dia de esgoto\n6. Outra ação (descreva)",
+  "revision_after": 42,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 930,
+    "label": "K450 Primavera 3, 15:30"
+  },
+  "assigned": {
+    "events": [
+      "E000068",
+      "E000069"
+    ],
+    "knowledge": [
+      "K0357",
+      "K0358",
+      "K0359",
+      "K0360",
+      "K0361",
+      "K0362",
+      "K0363",
+      "K0364",
+      "K0365"
+    ],
+    "facts": [
+      "F0030"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0025"
+    ]
+  },
+  "applied_at": "2026-10-05T17:56:13+00:00"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "npc_konrad",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mestre Konrad",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 390,
+      "season": "outono",
+      "day": 14
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "60 anos, ex-aventureiro largo que já foi muito grande; cabeça raspada, barba grisalha curta e rente; placa de couro escuro no lugar do olho esquerdo; olho direito cinza-ferro que pouco pisca; faltam o anular e o mínimo da mão esquerda; gibão de couro velho sobre camisa de linho; placa de guilda de metal com um 'A' gravado pendurada numa correia gasta",
+    "personality": "Seco, prático, respeita resultado e desconfia de bravata; protege a guilda de perder gente boa",
+    "voice": "Frases curtas; bate o dedo no papel para dar ênfase",
+    "background": "Mestre da filial da guilda de Ars; foi aventureiro rank A por vinte anos",
+    "earth_background": null,
+    "wants": "Manter os melhores na guilda e longe da Guilda Mercenária e das casas nobres",
+    "wound": "O olho e os dedos que deixou num labirinto"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 11,
+      "VIT": 14,
+      "INT": 13,
+      "CON": 15,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 20000
+  },
+  "location": "loc_guilda_ars",
+  "conditions": [],
+  "injuries": [
+    {
+      "id": "olho_esquerdo",
+      "description": "perdeu o olho esquerdo num labirinto"
+    },
+    {
+      "id": "dedos_mao_esquerda",
+      "description": "sem o anular e o mínimo da mão esquerda"
+    }
+  ],
+  "titles": [],
+  "guild": {
+    "rank": "A",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_guilda_ars"
+  ]
+}

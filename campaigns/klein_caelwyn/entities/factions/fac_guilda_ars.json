@@ -1,0 +1,23 @@
+{
+  "id": "fac_guilda_ars",
+  "canon_ref": "org_guilda_aventureiros",
+  "name": "Filial da Guilda de Aventureiros de Ars",
+  "kind": "guilda",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "org_guilda_aventureiros",
+    "note": "filial da Guilda mundial, neutra"
+  },
+  "agenda": "Manter o quadro girando e os novatos vivos",
+  "resources": [
+    "quadro de pedidos",
+    "balcão de compra de material",
+    "Hilda"
+  ],
+  "members": [
+    "npc_hilda",
+    "npc_konrad"
+  ],
+  "base": "loc_guilda_ars",
+  "clocks": []
+}

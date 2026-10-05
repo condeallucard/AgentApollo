@@ -1,0 +1,21 @@
+{
+  "from": "npc_thomas",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
+      "wound": "Não ter estado no jardim no dia da flecha",
+      "last_scene": "T000022",
+      "history": [
+        {
+          "turn": "T000021",
+          "change": 1,
+          "why": "o herdeiro o mandou procurar quem foi, onze anos depois"
+        }
+      ]
+    }
+  ]
+}

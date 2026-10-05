@@ -1,0 +1,46 @@
+{
+  "holder": "npc_konrad",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Mestre Konrad promove Wyn a rank D pelo relatório de Hilda e oferece a exclusiva dos esgotos velhos da cidade baixa",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0310",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      }
+    },
+    {
+      "belief": "Klein aceita a exclusiva dos esgotos para amanhã; Konrad promete reclassificar pelo achado e mostra no livro-caixa que Ossian cancelou o fornecimento por uma encomenda de 'uma casa de cima', paga em ouro, três dias antes de sumir",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000060",
+      "confidence": "high",
+      "id": "K0323",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    }
+  ]
+}

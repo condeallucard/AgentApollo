@@ -24,8 +24,10 @@
   detalhe que reforce a imagem. Pode escrever mais quando a cena pede.
 
 ## Maneirismos de formatação
-- Falas com travessão (—).
-- Rolagens em linhas 🎲 + ⚙️ do engine; consequência mecânica numa linha discreta (💧 mana, ❤️ PV).
+- Falas com travessão (—). Cena de diálogo abre um parágrafo por fala (§3: faixa é piso, não teto).
+- A fala declarada do Klein pode abrir o turno, com o mundo reagindo logo em seguida (§2).
+- O campo `narrative` grava o texto INTEIRO que o jogador vê: prosa, linhas 🎲/⚙️ e de consequência, e o menu numerado (5 + "6. Outra ação"). Notas fora do jogo ficam de fora (agents/narrator.md, "Produz").
+- Rolagens em linhas 🎲 + ⚙️ do engine (ataque também começa com 🎲, não 🗡️ — a auditoria conta a linha 🎲 de cada rolagem); consequência mecânica numa linha discreta (💧 mana, ❤️ PV).
 - **Menu com etiquetas estilo Baldur's Gate 3 — exceção, não enfeite**
   (`policies/narration.md` §6.5). A maioria das opções é ação simples, sem
   etiqueta; menu com zero etiquetas é normal; menu todo etiquetado é erro.
@@ -33,7 +35,7 @@
     real; o atributo é o que o `check` vai usar.
   - `[Seis Olhos · CON]`, `[Herança: <técnica>]`, `[Apeiron]`: só quando o
     poder tem uso real na cena, nunca para lembrar que existe.
-  - `[Antecedente]` (**regra da mesa**, pedido do jogador em T000005): a fala
+  - `[Antecedente]` — o jogador também escreve `[Antecedente: Satoru Gojo]`; mesma etiqueta (**regra da mesa**, pedido do jogador em T000005): a fala
     na **personalidade do Gojo** — arrogância folgada, provocação, a certeza
     de ser o mais forte, humor na cara do perigo, apelido para o adversário.
     NÃO é "fala de professor" (didática fica no tom geral, não na etiqueta).
@@ -41,6 +43,13 @@
   - `[Casa Caelwyn]`: identidade — só quando o título abre uma saída que
     outro não teria.
 - Técnicas herdadas: nome em japonês na narração; dentro do mundo Klein as diz na Língua Humana.
+
+## Ritmo de recompensa (SM §38-A; rules/social.json#victory_echo)
+- **Consequência não é eco.** Promoção, fama, aliado, contrato e noivado desfeito são o que Klein construiu jogando.
+- **Eco** = alguém do mundo DÁ ou OFERECE algo por iniciativa própria (prêmio, presente, favor devido, convite, desconto, hospitalidade, mecenas, título), com motivo de NPC (rpg-npc-act), nunca o patrono. De preferência positivo.
+- Feito público de Klein com importância ≥ 6: evento com `"feat": true`; o eco é outro evento com `"echo_of"` e `"echo_kind"`, na escala certa (local D, cidade C, região B, reino A, mundo S; dinheiro na faixa de quest desse rank). Prazo: 7 dias (ECHO_MISSING).
+- Dívida aberta desde o início (memory/persistent.json, importância 9): E000002, E000027–29, E000042.
+- Quest que cresce além do rank: `guild.json#reclassification`.
 
 ## Vozes
 - Narrador: seco, visual, com uma ironia leve que combina com Klein.

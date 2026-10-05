@@ -1,0 +1,183 @@
+{
+  "turn": "T000042",
+  "session": "S0001",
+  "base_revision": 39,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 660
+  },
+  "player_input": "Sugestão: se querem que eu teça, tudo bem, consigo fazer numa visita. Fico disponível para quando chamarem e precisarem, mas se for missão ou pedido, eu e a casa somos pagos conforme, com valor maior que a guilda, senão não compensa. Melhor virar Rank S e reconstruir a casa sem ficar preso à corte. O perigoso é me chamarem sempre e eu nunca ser pago. Ou isso já está embutido nos 12 ouros? Tentando entender de forma amigável.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt"
+    ],
+    "summary": "Contraproposta amigável: tecer numa visita, plantão por chamado, serviço extra pago acima da guilda; perguntar se o chamado já está nos 12 ouros"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/checks.json#social_dc (Gerhardt: elite mortal)",
+    "knowledge npc_gerhardt"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "negociar com Gerhardt: tecer numa visita, plantão por chamado e serviço extra pago acima da guilda",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc)",
+      "manual": false,
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 6,
+      "total": 9,
+      "margin": -6,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000012",
+      "provenance": "CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc) · escala: — vs santo → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão CAR 9 vs CD 15 (Gerhardt, elite mortal): FALHA, margem −6. Gerhardt responde a pergunta (o chamado está nos 12 ouros; foi chamado 41 vezes em 20 anos sem um cobre a mais), mas não leva a contraproposta ao camareiro-mor: a coroa não negocia com um herdeiro que nunca viu tecer. Os termos seguem como estão; a mesada é de Klein de qualquer jeito",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Não convencido (persuasão falhou): mantém os termos do ofício, explica que a coroa não negociaria agora e reconhece o tom amigável da conversa",
+      "uses_knowledge": [
+        "K0205"
+      ],
+      "perceived": [
+        "E000065"
+      ],
+      "agent_state": {
+        "mood": "franco, um fio mais brando",
+        "intentions": [
+          "Esperar o sim ou o não do herdeiro aos termos do ofício"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que os argumentos eram bons e o momento ruim",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000065"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O chamado do Guardião está incluído nos 12 ouros: a coroa não paga à parte; Gerhardt foi chamado 41 vezes em 20 anos sem receber nada a mais",
+        "about": [
+          "npc_gerhardt",
+          "loc_palacio_de_prata"
+        ],
+        "source": "told",
+        "via": "npc_gerhardt",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Gerhardt não leva ao camareiro-mor uma contraproposta antes de a corte ver o herdeiro tecer",
+        "about": [
+          "npc_gerhardt"
+        ],
+        "source": "told",
+        "via": "npc_gerhardt",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein propõe a Gerhardt tecer numa visita e ser pago à parte pelos chamados; Gerhardt explica que o chamado já está nos 12 ouros e não leva a proposta à corte antes de ela ver Klein tecer",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Contraproposta de Klein não convence Gerhardt: o chamado está nos 12 ouros; a corte precisa ver o herdeiro tecer antes de negociar",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "tarde do dia 3, escritório do chefe do conselho",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_apeiron"
+    ],
+    "situation": "Gerhardt recusou levar a contraproposta à corte agora; os termos do ofício seguem na mesa; a mesada é de Klein de qualquer jeito.",
+    "last_image": "as mãos abertas de Gerhardt sobre o pergaminho da torre"
+  },
+  "menu": {
+    "options": [
+      "\"Então me leva ao palácio uma vez. Eu restauro a ala leste numa tarde, o camareiro vê, e aí você negocia.\"",
+      "Aceitar os termos dele como estão",
+      "\"Então não. Fico com a guilda e com a minha mesada.\"",
+      "\"Vou pensar.\" — pegar a ordem e o pergaminho e sair; ir buscar a mesada com Odília",
+      "[Antecedente] Encostar de novo na cadeira: \"Quarenta e uma vezes de graça, tio? Agora eu entendi por que você é tão mal-humorado.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "— Tenho uma sugestão. — Klein tirou, enfim, a perna do braço da cadeira e se inclinou para a frente, com os cotovelos nos joelhos. — Se querem que eu teça, tudo bem. Isso eu consigo fazer numa visita. Fico disponível para quando chamarem e precisarem. Mas, se for missão ou pedido, eu e a casa somos pagos conforme. E com valor maior que o da guilda, senão não compensa. — Abriu as mãos. — Senão, é melhor eu virar rank S e reconstruir a casa sem ficar preso à corte. Porque o perigoso aí é eles me chamarem sempre e eu nunca ser pago. Ou isso já está nos doze ouros?\n\nFez uma pausa.\n\n— Estou tentando entender isso de um jeito amigável, tio. Coisa rara entre a gente, pelo visto.\n\nGerhardt ficou olhando para ele um longo tempo, com as mãos cruzadas e o polegar parado sobre o anel.\n\n— Amigável — disse, por fim. — É a primeira conversa que temos em dezoito anos em que você me fez uma pergunta e esperou a resposta. Anotarei a data.\n\nNão sorriu, mas alguma coisa no canto da boca dele cedeu meio fio.\n\n— Respondo primeiro o que você perguntou, porque você merece a resposta inteira. Sim: está nos doze ouros. O chamado é o ofício. Quando alguma coisa atravessa uma muralha do palácio às três da madrugada, o Guardião vai, e a coroa não paga à parte, porque já paga o ano. Você entendeu o perigo certo. — Inclinou a cabeça. — Eu fui chamado quarenta e uma vezes em vinte anos. Nunca recebi um cobre a mais por nenhuma delas.\n\nDesfez as mãos e as pousou abertas na mesa, sobre o pergaminho da torre.\n\n— Agora, o que você propôs: uma visita para tecer, plantão quando chamarem, pagamento à parte por serviço extra, e acima da guilda. — Balançou a cabeça devagar, uma vez. — Não levo isso ao camareiro-mor. Não hoje.\n\n— A coroa não negocia com um herdeiro de dezoito anos que ela nunca viu tecer uma linha. O camareiro conhece os Caelwyn como a casa que remenda. Se eu entrar no gabinete dele dizendo que o meu sobrinho-neto quer metade da presença e pagamento por fora, ele sorri, me agradece e começa naquela mesma tarde a procurar outra casa para o ofício. — Os olhos azul-claros não desviaram. — Não é que eu não queira. É que, com o que você tem para mostrar *hoje*, eu perco a negociação antes de abrir a boca.\n\nRecostou-se.\n\n— Os termos que eu ofereci continuam na mesa, do jeito que estão. E a sua mesada é sua, aceite ou não. — Bateu de leve na ordem selada. — O resto, a corte só vai ouvir quando tiver razão para ouvir.\n\nNa estante, Apeiron fez uma careta de professor que corrige prova.\n\n— Bons argumentos, mau momento — comentou. — Você ofereceu o preço de um mestre a um comprador que ainda não viu a mercadoria.\n\n🎲 CAR 1d20+6 = [3]+6 = 9 vs CD 15 → FALHA (margem −6)\n⚙️ CAR 22 → +6 (ficha) · CD 15 = social 'elite_mortal' (Gerhardt; faixa 14–16, rules/checks.json#social_dc)\n\n1. \"Então me leva ao palácio uma vez. Eu restauro a ala leste numa tarde, o camareiro vê, e aí você negocia.\"\n2. Aceitar os termos dele como estão\n3. \"Então não. Fico com a guilda e com a minha mesada.\"\n4. \"Vou pensar.\" — pegar a ordem e o pergaminho e sair; ir buscar a mesada com Odília\n5. [Antecedente] Encostar de novo na cadeira: \"Quarenta e uma vezes de graça, tio? Agora eu entendi por que você é tão mal-humorado.\"\n6. Outra ação (descreva)",
+  "revision_after": 40,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 675,
+    "label": "K450 Primavera 3, 11:15"
+  },
+  "assigned": {
+    "events": [
+      "E000065"
+    ],
+    "knowledge": [
+      "K0341",
+      "K0342",
+      "K0343",
+      "K0344",
+      "K0345"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T17:33:39+00:00"
+}

@@ -1,0 +1,496 @@
+{
+  "turn": "T000017",
+  "session": "S0001",
+  "base_revision": 15,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 553
+  },
+  "player_input": "Aceito, mas se eu vencer a palavra sobre o casamento é minha. E peço que prossigam com o Sir Thomas Ellerin com a investigação. E Lorenz, eu não acho que vocês tentaram me matar. Mas eu tenho certeza que eu quero achar, e o senhor acha que eu te ofereceria meus bolinhos? Eu gostei de você. Sua filha fala muito bem de ti. E ir pro duelo todo despojado e cansado como quem tá fazendo algo forçado.",
+  "intent": {
+    "type": "combat.start",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel",
+      "npc_lorenz",
+      "npc_gerhardt"
+    ],
+    "summary": "Aceitar o duelo com a condição de ter a palavra sobre o casamento se vencer; pedir a investigação com Sir Thomas; dizer a Lorenz que não acredita na culpa dele; ir ao duelo com preguiça"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/combat.json",
+    "rules/ranks.json#attack_bonus",
+    "world/facts.json (conselho; costume Valdric)",
+    "knowledge npc_*"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 5,
+      "total": 10,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "pc_klein",
+      "log_id": "D000002",
+      "initiative": true,
+      "provenance": "AGI 18 +2 efetivo → mod +5 (ficha pc_klein)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 6,
+      "total": 24,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_mirabel",
+      "log_id": "D000003",
+      "initiative": true,
+      "provenance": "AGI 16 +2 efetivo → mod +4 (ficha npc_mirabel) · escola deus_espada +2 (rules/swordsmanship.json#schools)",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 7,
+      "total": 14,
+      "source": "engine",
+      "purpose": "ataque em pc_klein",
+      "actor": "npc_mirabel",
+      "log_id": "D000004",
+      "dc": 15,
+      "dc_basis": "CA de pc_klein (ficha)",
+      "margin": -1,
+      "degree": "failure",
+      "attack": true,
+      "provenance": "FOR 15 +2 efetivo → mod +3 (ficha npc_mirabel) · espada=avancado → +4 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +3 + escola deus_espada +2 + 3d8 (avancado) (rules/combat.json) · CA 15 de pc_klein (ficha) · escala: avancado vs avancado → normal",
+      "id": "r3"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Conselho vota as duas questões juntas: Gerhardt e Bertram não; Thomas, Odília (com a condição de a investigação sair da parte do herdeiro), Aurel (pela primeira vez contra Gerhardt) e o presidente sim — 4×2, aprovado. Duelo no pátio, juiz Sir Thomas, lâminas de verdade, até rendição, perda da arma ou o juiz parar. Iniciativa: Mirabel 24, Klein 10. Mirabel ataca: 14 vs CA 15, erra por 1",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Abala-se por um instante ao ouvir que a filha fala bem dele; pede a Klein que lute direito com ela",
+      "uses_knowledge": [
+        "K0129"
+      ],
+      "perceived": [
+        "E000025"
+      ],
+      "agent_state": {
+        "mood": "tocado, contido",
+        "intentions": [
+          "Ver se o herdeiro luta direito com Mirabel"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Põe as duas questões em votação conjunta e vota não",
+      "uses_knowledge": [
+        "K0121"
+      ],
+      "perceived": [
+        "E000025"
+      ]
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Vota não",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000025"
+      ]
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Vota sim; aceita ser juiz do duelo e empresta a Klein uma espada do arsenal",
+      "uses_knowledge": [
+        "K0141"
+      ],
+      "perceived": [
+        "E000025"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Conduzir a investigação das tentativas",
+          "Julgar o duelo com justiça"
+        ]
+      }
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Vota sim, com a condição de a investigação sair da parte do herdeiro",
+      "uses_knowledge": [
+        "K0131"
+      ],
+      "perceived": [
+        "E000025"
+      ]
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Vota sim, contra Gerhardt pela primeira vez em 22 anos",
+      "uses_knowledge": [
+        "K0010"
+      ],
+      "perceived": [
+        "E000025"
+      ],
+      "agent_state": {
+        "mood": "leve pela primeira vez em anos",
+        "intentions": [
+          "Assistir ao duelo do filho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Abre o duelo sem esperar, com Touki desperto: corte ascendente em diagonal para acabar a luta no primeiro golpe",
+      "uses_knowledge": [
+        "K0139"
+      ],
+      "perceived": [
+        "E000025"
+      ],
+      "agent_state": {
+        "mood": "concentrada, surpresa",
+        "intentions": [
+          "Vencer o duelo — e entender como ele desviou"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Senta na janela ao lado de Liese e comenta o primeiro golpe",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000026"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/encounter.json",
+      "value": {
+        "id": "enc_0001",
+        "active": true,
+        "round": 1,
+        "kind": "duelo_de_honra",
+        "rules": "lei Valdric; lâminas de verdade; acaba com rendição, perda da arma ou decisão do juiz (Sir Thomas)",
+        "order": [
+          "npc_mirabel",
+          "pc_klein"
+        ],
+        "participants": [
+          {
+            "id": "npc_mirabel",
+            "side": "valdric",
+            "initiative": 24
+          },
+          {
+            "id": "pc_klein",
+            "side": "pc",
+            "initiative": 10
+          }
+        ],
+        "log": [
+          {
+            "round": 1,
+            "actor": "npc_mirabel",
+            "action": "corte ascendente em diagonal",
+            "result": "erra (14 vs CA 15)",
+            "roll": "r3"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_espada_arsenal",
+        "name": "Espada longa do arsenal Caelwyn (coruja no pomo), emprestada por Sir Thomas",
+        "qty": 1,
+        "weight_kg": 1.6,
+        "value_copper": 1200,
+        "tags": [
+          "arma",
+          "emprestado"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped.main_hand",
+      "value": "item_espada_arsenal"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_aurel.json",
+      "path": "edges[to=pc_klein].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aurel.json",
+      "path": "edges[to=pc_klein].history",
+      "value": {
+        "turn": "T000017",
+        "change": 1,
+        "why": "votou com o filho contra Gerhardt pela primeira vez em 22 anos"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_aurel.json",
+      "path": "edges[to=pc_klein].last_scene",
+      "value": "T000017"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_noivado].hook",
+      "value": "Duelo de honra em curso no pátio do solar: se Mirabel vencer, o noivado cai pelo costume Valdric; se Klein vencer, o conselho (4×2) lhe deu a palavra sobre o casamento"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "O conselho aprovou (4×2) investigar as duas tentativas, com Sir Thomas à frente, custeada pela parte do herdeiro"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro Caelwyn desviou do meu primeiro corte inclinando a cabeça, de mãos nos bolsos: não é só mago",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "O herdeiro desviou de um corte de Avançada do Deus-Espada sem tirar as mãos dos bolsos",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro Caelwyn desvia de espada como espadachim, não como mago",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O conselho Caelwyn aprovou 4×2 (Thomas, Odília, Aurel e Klein contra Gerhardt e Bertram): se Klein vencer o duelo, a palavra sobre o casamento é dele; a investigação das tentativas fica com Sir Thomas, custeada pela parte do herdeiro",
+      "about": [
+        "fac_casa_caelwyn",
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho, Klein aceita o duelo com condição e pede a investigação; o conselho aprova 4×2 — Aurel vota contra Gerhardt pela primeira vez em 22 anos",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_thomas",
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "combat",
+      "summary": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "actors": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_seraphine",
+        "npc_liese",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Conselho aprova 4×2 a condição de Klein e a investigação (Aurel contra Gerhardt); duelo começa e Klein desvia do primeiro corte de Mirabel",
+    "persistent": [
+      {
+        "kind": "debt",
+        "text": "A investigação das tentativas (Sir Thomas) sai da parte do herdeiro, não do tesouro da casa — Klein vai precisar de dinheiro",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_thomas",
+          "npc_odilia"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Aurel vota contra Gerhardt pela primeira vez; começa o duelo de honra entre Klein e Mirabel"
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã, pátio de treino — duelo, rodada 1",
+    "present": [
+      "pc_klein",
+      "npc_mirabel",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_gerhardt",
+      "npc_aurel",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_seraphine",
+      "npc_liese",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "Duelo de honra, rodada 1: Mirabel abriu com um corte e errou por um dedo; Klein, ainda de mãos nos bolsos e com a espada emprestada debaixo do braço, tem a vez.",
+    "last_image": "a ponta da espada de Mirabel de volta à guarda, e a franja branca de Klein ainda assentando do vento do corte"
+  },
+  "menu": {
+    "options": [
+      "[Espada · Deus-Norte] Tirar as mãos dos bolsos e responder com a espada de verdade: finta, mudança de ritmo e um corte de volta",
+      "Continuar de mãos nos bolsos e bocejar: \"Mais uma. Eu tava distraído.\"",
+      "[Herança: Ao] Puxar a espada dela da mão com gravidade, sem encostar: perder a arma encerra o duelo",
+      "[Infinito] Baixar a guarda de vez e deixar o próximo golpe dela parar no ar, diante dos dois conselhos",
+      "Largar a espada emprestada no chão: \"Espada atrapalha. Vem.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_gerhardt",
+    "npc_bertram",
+    "npc_thomas",
+    "npc_odilia",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_margit",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "— Aceito. — Klein não tirou as botas da mesa. — Mas, se eu vencer, a palavra sobre o casamento é minha. E peço que a investigação prossiga, com Sir Thomas Ellerin à frente.\n\nVirou o rosto vendado para Lorenz.\n\n— E, Marquês: eu não acho que vocês tentaram me matar. Mas tenho certeza de que quero achar quem foi. — Apontou com o queixo para o prato de bolinhos na frente do Valdric. — O senhor acha que eu ofereceria os meus bolinhos para alguém de quem eu desconfio? Eu gostei do senhor. Sua filha fala muito bem do senhor.\n\nLorenz parou com o segundo bolinho a meio caminho da boca. Pela primeira vez, alguma coisa passou pelo rosto quadrado dele que não era cálculo. Os olhos foram até a filha, de pé ao lado dele. Mirabel desviou os dela para a parede, e o queixo endureceu.\n\n— Ela fala bem de mim — repetiu Lorenz, devagar, como quem experimenta a frase. Pousou o bolinho. — Para mim, nunca disse. — Então voltou a ser pedra. — Gostar não é coisa que se diz a um Valdric antes de um duelo, herdeiro. Mas lute direito com ela. É o que eu peço.\n\nGerhardt já tinha se recomposto.\n\n— O herdeiro quer a palavra sobre o próprio casamento, se vencer. E quer a investigação. — Cruzou as mãos. — São duas questões para o conselho. Votemos as duas juntas, porque o tempo do Marquês Valdric é precioso. Eu voto não.\n\n— Não! — trovejou Bertram, batendo a bengala. — Não, e não!\n\n— Sim — disse Sir Thomas, sem levantar os olhos da mesa.\n\nOdília fechou o livro-caixa com um estalo seco.\n\n— Sim. — Ajeitou os óculos redondos. — Um herdeiro furioso custa mais do que qualquer dote, e eu sei fazer essa conta. Com uma condição: a investigação sai da parte do herdeiro, não do tesouro da casa.\n\nTodos os olhos foram para a última cadeira da casa.\n\nAurel ainda tinha poeira da noite nas botas. Olhou para o tio, para o filho de botas na mesa, para as mãos cruzadas de Gerhardt, e as próprias mãos pararam de mexer no anel.\n\n— Sim — disse o Marquês Caelwyn.\n\nA palavra caiu na sala como uma pedra num poço. Bertram se virou na cadeira, boquiaberto. Odília ergueu as sobrancelhas acima dos óculos. Gerhardt não se mexeu, mas os Seis Olhos viram: a mana arrumada dele não repuxou dessa vez. Ficou, por um instante, completamente parada, como água que esqueceu de correr.\n\n— Em vinte e dois anos — disse Gerhardt, baixo, sem olhar para o sobrinho.\n\n— Em vinte e dois anos — concordou Aurel.\n\n— Quatro a dois, com o voto do presidente — disse Odília, já anotando. — Aprovado.\n\n---\n\nO pátio de treino do solar era um retângulo de terra batida atrás da estrebaria, cercado de muro de pedra clara, com um poste de madeira lascado num canto e uma fileira de lanças de treino encostadas na parede. A notícia correu a casa mais depressa que os conselhos. Quando eles chegaram, as janelas do segundo andar já estavam cheias: criados, cozinheiras, os rapazes da estrebaria. Na janela do meio, Liese esmagava o nariz no vidro, com Seraphine atrás dela e uma mão no ombro da filha. Margit, lá embaixo, na porta da cozinha, torcia um pano de prato até quase parti-lo.\n\nKlein foi o último a chegar. Veio andando devagar, arrastando as botas na terra, com as mãos nos bolsos da túnica do brasão e o cabelo branco balançando nas costas, e bocejou no meio do pátio, alto, sem cobrir a boca. Parecia um aluno chamado ao quadro na última aula da tarde.\n\nSir Thomas se pôs no centro como juiz, aceito pelos dois lados sem discussão, e foi breve. Duelo de honra pela lei Valdric, com lâminas de verdade. Acaba quando um dos dois se rende, perde a arma ou quando ele, juiz, disser que acabou. Depois tirou do arsenal uma espada longa de aço simples, com a coruja gravada no pomo, e a estendeu a Klein pelo punho.\n\n— O senhor não trouxe arma, jovem senhor.\n\nMirabel já estava em posição do outro lado do pátio, sem gibão, de camisa de linho com as mangas presas e a trança enrolada na nuca. A espada longa de bainha gasta estava nua na mão direita, a ponta baixa, e o corpo inteiro estava quieto como uma corda puxada. A mana dela subiu de uma vez quando ela respirou, um brilho fino e quente correndo por baixo da pele dos braços: Touki, desperto e pronto.\n\n— Comecem — disse Sir Thomas.\n\nEla não esperou.\n\nO primeiro passo de Mirabel levantou poeira; o segundo já estava dentro da guarda dele. A lâmina veio de baixo para cima, em diagonal, rápida como a escola do Deus-Espada promete, um corte feito para acabar a luta antes que ela começasse.\n\nPassou a um dedo do queixo de Klein.\n\nEle não tinha tirado as mãos dos bolsos. Tinha só inclinado a cabeça para trás, preguiçoso, o suficiente e nem um fio a mais. O vento do corte levantou a franja branca. A espada de Thomas ainda estava presa debaixo do braço dele, e ninguém viu quando ele a tinha posto ali.\n\nMirabel recuou dois passos, a ponta de volta à guarda, os olhos âmbar estreitos.\n\nNa moldura da janela do segundo andar, Apeiron estava sentado ao lado de Liese, que não fazia ideia, e apoiou o queixo na mão.\n\n— Ela é rápida — comentou. — E agora sabe que você também é. Sua vez, professor.\n\n🎲 iniciativa Mirabel 1d20+6 = [18]+6 = 24 · Klein 1d20+5 = [5]+5 = 10\n⚙️ AGI efetiva com Touki (fichas) · Mirabel +2 escola Deus-Espada (rules/swordsmanship.json#schools)\n🗡️ Mirabel → Klein: 1d20+7 = [7]+7 = 14 vs CA 15 → FALHA (margem −1)\n⚙️ FOR 17 → +3 · espada Avançado +4 (rules/ranks.json#attack_bonus) · CA 15 de Klein (ficha)\n\n💬 Vínculo de Aurel com Klein: 3 → 4.\n\n1. [Espada · Deus-Norte] Tirar as mãos dos bolsos e responder com a espada de verdade: finta, mudança de ritmo e um corte de volta\n2. Continuar de mãos nos bolsos e bocejar: \"Mais uma. Eu tava distraído.\"\n3. [Herança: Ao] Puxar a espada dela da mão com gravidade, sem encostar: perder a arma encerra o duelo\n4. [Infinito] Baixar a guarda de vez e deixar o próximo golpe dela parar no ar, diante dos dois conselhos\n5. Largar a espada emprestada no chão: \"Espada atrapalha. Vem.\"\n6. Outra ação (descreva)",
+  "revision_after": 16,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 573,
+    "label": "K450 Primavera 2, 09:33"
+  },
+  "assigned": {
+    "events": [
+      "E000025",
+      "E000026"
+    ],
+    "knowledge": [
+      "K0144",
+      "K0145",
+      "K0146",
+      "K0147",
+      "K0148",
+      "K0149",
+      "K0150",
+      "K0151",
+      "K0152",
+      "K0153",
+      "K0154",
+      "K0155",
+      "K0156",
+      "K0157",
+      "K0158",
+      "K0159",
+      "K0160",
+      "K0161",
+      "K0162",
+      "K0163",
+      "K0164",
+      "K0165",
+      "K0166",
+      "K0167"
+    ],
+    "facts": [
+      "F0012"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0014"
+    ]
+  },
+  "applied_at": "2026-10-05T00:16:08+00:00"
+}

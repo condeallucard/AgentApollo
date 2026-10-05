@@ -1,0 +1,296 @@
+{
+  "turn": "T000010",
+  "session": "S0001",
+  "base_revision": 8,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1250
+  },
+  "player_input": "Não diz nada, amanhã eu resolvo no conselho. (Klein não anda com a placa do Wyn à vista.) Klein vai dormir.",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_margit"
+    ],
+    "summary": "Dizer a Margit que não diga nada (ele resolve no conselho) e dormir até a manhã do conselho"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/combat.json#full_sleep",
+    "rules/magic.json#recovery",
+    "agent_state/world.json#SCH0001"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A placa do Wyn sempre esteve no Bolso do Vazio (INT 20; esclarecimento do jogador, o registro dizia 'carregada'). Noite de sono (PV e mana já cheios). Manhã: Seraphine conta que conversou com Mirabel e que ela vem ao conselho; Margit entrega a túnica com o brasão por ordem de Gerhardt",
+  "npc_decisions": [
+    {
+      "npc": "npc_margit",
+      "decision": "Aceita ficar calada, resmunga e manda Klein dormir; de manhã entrega a túnica com brasão por ordem de Gerhardt, sem opinar",
+      "uses_knowledge": [
+        "K0061"
+      ],
+      "perceived": [
+        "E000012"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Ver o menino de gola fechada no conselho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Fora de cena, ontem: conversou uma hora com Mirabel; de manhã conta ao filho que gostou dela e que ela vem ao conselho com o pai",
+      "uses_knowledge": [
+        "K0032"
+      ],
+      "perceived": [
+        "E000013"
+      ],
+      "agent_state": {
+        "mood": "divertida, cansada",
+        "intentions": [
+          "Ficar do lado do filho no conselho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Sai antes do sol para andar pela cidade e pensar no voto",
+      "uses_knowledge": [
+        "K0010"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "dividido"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Aparece ao pé da cama quando Klein tira a faixa e o provoca sobre a etiqueta de amanhã",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000012"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_placa_guilda_wyn].tags",
+      "value": [
+        "documento",
+        "segredo",
+        "bolso_do_vazio"
+      ],
+      "reason": "esclarecimento do jogador: a placa nunca andou à vista; fica no Bolso do Vazio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=bolso_do_viajante].last_relevant_turn",
+      "value": "T000010"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aurel.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_seraphine.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0001].event.summary",
+      "value": "Os anciãos do conselho Caelwyn começam a chegar ao solar para a reunião da terceira hora"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_seraphine",
+      "item": {
+        "belief": "Mirabel Valdric é afiada, não quer ser moeda e perguntou se Klein sempre foge; vem ao conselho porque Lorenz pediu",
+        "about": [
+          "npc_mirabel",
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "npc_mirabel",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "Lady Seraphine disse que o filho sempre foge — e sempre volta",
+        "about": [
+          "pc_klein",
+          "npc_seraphine"
+        ],
+        "source": "told",
+        "via": "npc_seraphine",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Mirabel vem ao conselho à terceira hora com Lorenz, a pedido dele; perguntou à minha mãe se eu sempre fujo",
+        "about": [
+          "npc_mirabel",
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "npc_seraphine",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Em Ars, 'terceira hora' é a terceira hora depois do nascer do sol, por volta das nove da manhã",
+      "about": [
+        "loc_ars"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "rest",
+      "summary": "Klein pede a Margit que não diga nada ao valete e vai dormir; Apeiron aparece ao pé da cama",
+      "actors": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No café, Seraphine conta que conversou com Mirabel e que ela vem ao conselho; Margit entrega a túnica com o brasão por ordem de Gerhardt",
+      "actors": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Noite no solar; de manhã, Seraphine conta da conversa com Mirabel e Margit traz a túnica com o brasão para o conselho",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 640
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã, sala do café",
+    "present": [
+      "pc_klein",
+      "npc_seraphine",
+      "npc_liese",
+      "npc_margit"
+    ],
+    "situation": "Margit estendeu a túnica azul-celeste com a Coruja Branca bordada e gola alta, por ordem de Gerhardt; os anciãos chegam em uma hora; Mirabel vem com Lorenz à terceira hora.",
+    "last_image": "a coruja de prata nova brilhando no peito da túnica, sobre o encosto da cadeira vazia de Aurel"
+  },
+  "menu": {
+    "options": [
+      "Vestir a túnica do brasão e fechar a gola: hoje o jogo é o dele",
+      "Ir com a túnica de sempre, sem brasão, gola aberta",
+      "[Antecedente] Vestir a túnica do brasão aberta no peito, mangas arregaçadas: \"Fechada até o pescoço? Nem morto. Mas o brasão eu levo — fica bonito em mim.\"",
+      "Cumprir a promessa e contar a Liese sobre Mirabel antes de os anciãos chegarem",
+      "Perguntar à mãe o que mais Mirabel disse — sobre o noivado e sobre o pai dela"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_margit",
+    "npc_apeiron",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_aurel",
+    "npc_mirabel",
+    "npc_lorenz",
+    "npc_gerhardt",
+    "loc_solar_caelwyn",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "— Não diz nada — disse Klein. — Amanhã eu resolvo no conselho.\n\nMargit o mediu de cima a baixo, da faixa preta às botas gastas, do jeito que media o pão quando saía do forno.\n\n— Resolver no conselho. — Bufou. — Seu bisavô dizia isso. Morreu velho e brigado com todo mundo. — Pegou um pano de prato, torceu, largou. — Vá dormir, menino. E amanhã a gola vai fechada nem que eu costure.\n\nO quarto dele ficava no alto da ala leste, com uma janela larga virada para o palácio. Lá dentro não havia nada que um valete curioso pudesse achar. A placa de madeira da guilda, com o nome \"Wyn\" queimado num canto, nunca esteve numa gaveta: estava no Vazio, no bolso que Klein abria no ar com um gesto e que ninguém além dele alcançava. O valete de Gerhardt podia virar o quarto do avesso. Ia achar doce escondido e livro de física de outro mundo escrito numa língua que ninguém em Asura lia.\n\nEle tirou a faixa no escuro.\n\nOs Seis Olhos se abriram para um quarto que não estava vazio. Sentado de pernas cruzadas no ar, ao pé da cama, Apeiron olhava pela janela as luzes do palácio se apagando uma a uma.\n\n— Terceira hora — disse o deus, pensativo. — Os finitos medem o tempo em pedaços tão pequenos. — Inclinou a cabeça. — Durma. Amanhã você vai precisar ser educado por mais de dez minutos seguidos. Nunca vi você conseguir.\n\nQuando Klein piscou, não havia ninguém ali.\n\n---\n\nA manhã chegou clara e fria, com cheiro de pão e de cera de piso. Lá embaixo, alguém polia a escada principal com raiva.\n\nO café da família era servido na sala pequena, de janelas para o jardim. Lady Seraphine já estava à mesa, de robe azul-celeste e com o cabelo loiro-claro ainda solto nos ombros, as sardas mais fortes à luz da manhã e uma xícara entre as mãos. Pela cara, tinha dormido pouco e se divertido muito. Liese estava sentada na ponta da cadeira, com o queixo quase dentro do mingau e os olhos cinza grudados na porta, esperando o irmão.\n\nAurel não estava. A cadeira dele tinha sido afastada da mesa e o prato estava limpo, sem uso.\n\n— Seu pai saiu antes do sol — disse Seraphine, antes que alguém perguntasse. — Foi andar. Ele anda quando precisa pensar, e hoje precisa muito.\n\nBebeu um gole e sorriu por cima da xícara.\n\n— Conversei com a sua noiva por uma hora inteira, ontem. Gostei dela. É afiada como a espada que não deixaram ela levar. — A covinha apareceu. — Ela me perguntou se você sempre foge assim. Eu disse que sim, e que sempre volta. Ela vem ao conselho com o pai, à terceira hora. Lorenz pediu para ela estar presente.\n\n— A NOIVA VEM AQUI? — Liese largou a colher no mingau.\n\n— Senhorita Liese, a voz — disse Margit da porta.\n\nMargit entrou com uma túnica dobrada nos braços, que estendeu sobre o encosto da cadeira vazia de Aurel. Era de lã fina azul-celeste, com debrum de prata e a gola alta. No peito, bordada em fio de prata tão novo que ainda brilhava, estava a Coruja Branca de asas abertas dentro do anel.\n\n— Ordem do seu tio-avô — disse Margit, sem emoção nenhuma na voz. — Chegou com o valete ontem. Os anciãos do conselho começam a chegar daqui a uma hora.\n\nEla cruzou os braços e esperou.\n\n1. Vestir a túnica do brasão e fechar a gola: hoje o jogo é o dele\n2. Ir com a túnica de sempre, sem brasão, gola aberta\n3. [Antecedente] Vestir a túnica do brasão aberta no peito, mangas arregaçadas: \"Fechada até o pescoço? Nem morto. Mas o brasão eu levo — fica bonito em mim.\"\n4. Cumprir a promessa e contar a Liese sobre Mirabel antes de os anciãos chegarem\n5. Perguntar à mãe o que mais Mirabel disse — sobre o noivado e sobre o pai dela\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162001,
+    "report": [
+      "📅 agendado: O conselho da Casa Caelwyn se reúne no solar à terceira hora para ouvir o herdeiro e a noiva sobre o noivado",
+      "🗣️ rumor R0001 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": [
+      "E000014"
+    ]
+  },
+  "revision_after": 9,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 450,
+    "label": "K450 Primavera 2, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000012",
+      "E000013",
+      "E000014"
+    ],
+    "knowledge": [
+      "K0064",
+      "K0065",
+      "K0066",
+      "K0067",
+      "K0068",
+      "K0069",
+      "K0070",
+      "K0071",
+      "K0072",
+      "K0073",
+      "K0074"
+    ],
+    "facts": [
+      "F0008"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-04T23:06:47+00:00"
+}

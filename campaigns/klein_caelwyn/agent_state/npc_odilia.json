@@ -1,0 +1,28 @@
+{
+  "npc": "npc_odilia",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Equilibrar o tesouro da casa",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Saber quanto o noivado Valdric traz e quanto custa"
+  ],
+  "mood": "calculista",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000020",
+    "decision": "Informa o custo: a parte do herdeiro (2 ouros por estação) passa pelo tesouro e a investigação a consome em um mês",
+    "uses_knowledge": [
+      "K0131"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000041"
+}

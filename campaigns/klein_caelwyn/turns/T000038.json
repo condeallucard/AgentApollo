@@ -1,0 +1,275 @@
+{
+  "turn": "T000038",
+  "session": "S0001",
+  "base_revision": 35,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 520
+  },
+  "player_input": "Voltar ao solar para o almoço e ir à reunião com o Gerhardt.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt"
+    ],
+    "summary": "Voltar ao solar para o almoço e ir à reunião com Gerhardt"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_gerhardt/npc_margit/npc_odilia",
+    "agent_state/npc_gerhardt.json",
+    "entities/factions/fac_casa_caelwyn.json (ofício: magos de barreira do Palácio de Prata)",
+    "rules/economy.json#income_sources (ofício de Santo+: ouros)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Margit entrega o bilhete de Mirabel (aula de pés amanhã à terceira hora). Gerhardt conta que Aurel pagou a investigação (parte do herdeiro livre) e propõe: Klein assume o ofício hereditário de Guardião das Proteções do Palácio de Prata; a coroa paga 12 ouros por estação e 6 ficam no nome de Klein; preço: 3 dias por semana no palácio, brasão de serviço, apresentação ao camareiro-mor nesta estação, Gerhardt respondendo por ele ao palácio; os outros 4 dias são livres. Não precisa responder hoje",
+  "npc_decisions": [
+    {
+      "npc": "npc_margit",
+      "decision": "Entrega o bilhete de Mirabel e jura que não leu",
+      "uses_knowledge": [
+        "K0313"
+      ],
+      "perceived": [
+        "E000061"
+      ]
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Conta que Aurel pagou a investigação e oferece a Klein o ofício de Guardião das Proteções com 6 dos 12 ouros da coroa, em troca de 3 dias por semana no palácio; diz que não precisa responder hoje",
+      "uses_knowledge": [
+        "K0205"
+      ],
+      "perceived": [
+        "E000062"
+      ],
+      "agent_state": {
+        "mood": "calmo",
+        "intentions": [
+          "Ter o herdeiro no ofício do palácio antes que ele vá embora de vez"
+        ],
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Oferecer o ofício de Guardião das Proteções ao herdeiro",
+              "status": "done"
+            },
+            {
+              "text": "Apresentá-lo ao camareiro-mor nesta estação",
+              "status": "pending"
+            }
+          ],
+          "current_step": 1
+        }
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Diz que Gerhardt está tentando comprar a parte de Klein que consegue pagar",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000062"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Gerhardt oferece a Klein o ofício de Guardião das Proteções do Palácio de Prata: 6 dos 12 ouros por estação pagos pela coroa no nome dele, em troca de 3 dias por semana no palácio, brasão de serviço, apresentação ao camareiro-mor e Gerhardt respondendo por ele; a parte de 2 ouros está livre (Aurel pagou a investigação)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerhardt",
+      "item": {
+        "belief": "Aurel mandou Odília pagar a investigação de Thomas da parte dele; a parte do herdeiro ficou livre",
+        "about": [
+          "npc_aurel",
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "npc_odilia",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Mirabel marcou a aula de trabalho de pés para amanhã à terceira hora, no pátio do solar",
+        "about": [
+          "npc_mirabel"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Meu pai pagou a investigação de Thomas da parte dele; minha parte de 2 ouros por estação está livre",
+        "about": [
+          "npc_aurel",
+          "npc_odilia"
+        ],
+        "source": "told",
+        "via": "npc_gerhardt",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Oferta de Gerhardt: ofício de Guardião das Proteções do Palácio de Prata — 6 dos 12 ouros por estação da coroa no meu nome; 3 dias por semana no palácio, brasão de serviço, apresentação ao camareiro-mor nesta estação, Gerhardt respondendo por mim; os outros 4 dias são meus",
+        "about": [
+          "npc_gerhardt",
+          "loc_palacio_de_prata",
+          "fac_casa_caelwyn"
+        ],
+        "source": "told",
+        "via": "npc_gerhardt",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O ofício hereditário da Casa Caelwyn é Guardião das Proteções do Palácio de Prata, pago pela coroa a 12 ouros por estação; desde a morte do último grande mago Caelwyn, Gerhardt o sustenta com remendos",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt",
+        "loc_palacio_de_prata"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Margit entrega a Klein o bilhete de Mirabel: aula de trabalho de pés amanhã à terceira hora",
+      "actors": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No escritório, Gerhardt conta que Aurel pagou a investigação e oferece a Klein o ofício de Guardião das Proteções do Palácio de Prata: 6 dos 12 ouros da coroa no nome dele, 3 dias por semana no palácio",
+      "actors": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Bilhete de Mirabel (aula amanhã à terceira hora); Gerhardt oferece o ofício de Guardião das Proteções do palácio, com 6 ouros por estação no nome de Klein",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Oferta pendente de Gerhardt: ofício de Guardião das Proteções do Palácio (6 ouros/estação da coroa, 3 dias/semana no palácio, Gerhardt respondendo por Klein)",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Gerhardt oferece ao herdeiro o ofício hereditário do Palácio de Prata"
+  },
+  "time": {
+    "advance_minutes": 120
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da tarde do dia 3, escritório do chefe do conselho",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_apeiron"
+    ],
+    "situation": "Gerhardt pôs na mesa o pergaminho do ofício de Guardião das Proteções do Palácio de Prata e disse que Klein não precisa responder hoje.",
+    "last_image": "o rolo de pergaminho com fita de prata e o selo branco da torre, entre as mãos cruzadas de Gerhardt e a perna de Klein por cima do braço da cadeira"
+  },
+  "menu": {
+    "options": [
+      "\"Aceito o ofício. Com condições minhas.\" — e dizê-las",
+      "\"Não. Eu não nasci pra ser parede do palácio de ninguém.\"",
+      "\"Vou pensar, tio. Te respondo depois.\" — e pegar o pergaminho para ler com calma",
+      "[Persuasão · CAR] Negociar: os doze ouros inteiros no nome dele, sem a metade da casa, e ninguém respondendo ao palácio por ele",
+      "[Antecedente] \"Tio, você tá me oferecendo um emprego? Eu vim preparado pra levar bronca.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_margit",
+    "npc_mirabel",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_odilia",
+    "npc_thomas",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "Margit o esperava na porta da cozinha com um bilhete dobrado entre dois dedos, segurado longe do corpo, como quem segura um peixe.\n\n— Chegou de manhã. Criado de faixa carmesim. — Estendeu o papel. — Não li.\n\nO selo era de cera vermelha, com um urso pequeno. Dentro, quatro palavras de letra firme e inclinada:\n\n*Amanhã, terceira hora, pátio. Os pés. — M.*\n\n— Não li — repetiu Margit, e voltou para as panelas.\n\n---\n\nO almoço foi rápido e silencioso. Seraphine olhou para o filho uma vez, por cima da sopa, e não disse nada. Liese tentou perguntar do bilhete e levou um olhar da mãe que a fez desistir.\n\nO escritório do chefe do conselho ficava no primeiro andar da ala norte, em cima da sala do conselho. Era uma sala quadrada e muito arrumada, com estantes de livros de lombada azul até o teto, uma mesa de nogueira sem um papel fora do lugar, duas cadeiras de espaldar reto do lado de cá e uma janela estreita para o pátio de treino, onde ainda se via o poste rachado. Cheirava a cera de vela e a tinta. Nas paredes não havia retratos, só um mapa antigo de Asura com os feudos da Região do Rei pintados à mão, e o pequeno feudo Caelwyn, a meio dia de Ars, contornado em azul-celeste.\n\nGerhardt estava de pé junto à janela, de costas, com as mãos cruzadas atrás do manto. Não se virou quando Klein entrou.\n\n— Sente-se.\n\nKlein sentou de lado, com uma perna por cima do braço da cadeira de espaldar reto, que claramente não tinha sido feita para isso.\n\n— Duas coisas, antes do assunto. — Gerhardt continuava virado para o pátio. — A primeira: seu pai foi ontem à Odília e mandou que a investigação de Sir Thomas seja paga da parte dele, não da sua. A sua parte, dois ouros por estação, está livre de novo. — Uma pausa curta. — É a segunda vez que Aurel me contraria numa semana. Em vinte e dois anos, nunca tinha feito isso.\n\nEntão se virou. O rosto anguloso estava sem expressão, como sempre, mas nos Seis Olhos a mana azul-pálida do velho estava estranhamente quieta, como um lago de manhã cedo.\n\n— A segunda: eu não chamei você para ralhar. — Sentou-se atrás da mesa e cruzou as mãos. — Você venceu o conselho. Venceu os Valdric. A cidade inteira fala dos seus olhos e de um homem de cabelo branco que pula pelos telhados da cidade baixa fazendo serviço de guilda. — O polegar tocou o anel. — Não, não vou perguntar. Você vai embora desta casa, Klein, mais cedo ou mais tarde. Eu sei disso desde o dia em que você nasceu. O que eu quero decidir hoje é *como* você vai.\n\nAbriu uma gaveta e tirou um rolo de pergaminho com uma fita de prata e um selo que não era o da casa. Era maior, de cera branca, com uma torre. Pousou-o na mesa, entre os dois.\n\n— O ofício desta casa há nove gerações: Guardião das Proteções do Palácio de Prata. Quem tece e sustenta as barreiras das muralhas, das galerias e dos aposentos reais. Desde que enterrei o último grande mago Caelwyn, quem segura esse ofício sou eu, com remendos. — Empurrou o pergaminho um dedo para a frente. — A coroa paga o ofício: doze ouros por estação. Até hoje, a casa ficava com tudo. Se você aceitar o ofício, seis ficam com você. Dinheiro seu, não da casa, não do conselho. Pago pela coroa, no seu nome.\n\nDeixou isso assentar.\n\n— O preço é este: três dias por semana no palácio, sustentando as proteções. Brasão no peito quando estiver de serviço. Apresentação ao camareiro-mor ainda esta estação. E, enquanto for Guardião, quem responde ao palácio por você sou eu. — Os olhos azul-claros não piscaram. — Nos outros quatro dias, o que você faz, com o nome que quiser, nos telhados que quiser, não me diz respeito.\n\nRecostou-se.\n\n— Não precisa responder hoje. Sua mãe já deve ter dito isso, e pela primeira vez ela tem razão.\n\nNa estante atrás de Gerhardt, sentado entre dois volumes de genealogia como se fosse um terceiro livro, Apeiron apoiou o queixo no joelho.\n\n— Ah — disse, baixinho. — Ele não está tentando prender você. Está tentando comprar a parte de você que ele consegue pagar.\n\n💰 Sua parte de 2 ouros por estação está livre (seu pai pagou a investigação) · 📜 Oferta: Guardião das Proteções do Palácio — 6 ouros por estação no seu nome · 📩 Mirabel: aula amanhã à terceira hora\n\n1. \"Aceito o ofício. Com condições minhas.\" — e dizê-las\n2. \"Não. Eu não nasci pra ser parede do palácio de ninguém.\"\n3. \"Vou pensar, tio. Te respondo depois.\" — e pegar o pergaminho para ler com calma\n4. [Persuasão · CAR] Negociar: os doze ouros inteiros no nome dele, sem a metade da casa, e ninguém respondendo ao palácio por ele\n5. [Antecedente] \"Tio, você tá me oferecendo um emprego? Eu vim preparado pra levar bronca.\"\n6. Outra ação (descreva)",
+  "revision_after": 36,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 640,
+    "label": "K450 Primavera 3, 10:40"
+  },
+  "assigned": {
+    "events": [
+      "E000061",
+      "E000062"
+    ],
+    "knowledge": [
+      "K0327",
+      "K0328",
+      "K0329",
+      "K0330",
+      "K0331",
+      "K0332",
+      "K0333",
+      "K0334",
+      "K0335"
+    ],
+    "facts": [
+      "F0026"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0023"
+    ]
+  },
+  "applied_at": "2026-10-05T17:06:29+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "npc_odilia",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Odília Caelwyn",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 380,
+      "season": "verao",
+      "day": 14
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "70 anos, baixa e seca, cabelo grisalho num coque apertadíssimo, óculos de lente redonda, vestido azul-celeste escuro de mangas justas; sempre com um livro-caixa encadernado em couro contra o peito",
+    "personality": "Prática, avarenta, irônica; respeita quem dá lucro",
+    "voice": "Fala em números; corta frase alheia com um 'quanto?'",
+    "background": "Prima de Gerhardt e guardiã do tesouro da Casa Caelwyn há trinta anos",
+    "earth_background": null,
+    "wants": "Que a casa pare de gastar mais do que rende",
+    "wound": "A casa ter vendido terras para pagar dívidas de corte"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 7,
+      "AGI": 9,
+      "VIT": 9,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 8,
+      "max": 8
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 40000
+  },
+  "location": "loc_solar_caelwyn",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

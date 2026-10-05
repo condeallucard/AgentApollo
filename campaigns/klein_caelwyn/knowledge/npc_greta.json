@@ -1,0 +1,160 @@
+{
+  "holder": "npc_greta",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na Três Barris, Greta mostra o alçapão; os Seis Olhos veem trinta ratos grandes e uma rata-mãe rank D no ralo antigo",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Os ratos começaram há um mês; a guilda já mandou dois que fugiram, um deixou a bota no porão",
+      "about": [
+        "quest_ratos_tres_barris"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0251",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Klein usa Ao: puxa os trinta ratos do porão da Três Barris para um ponto e os mata de uma vez, salvando 24 couros",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "A rata-mãe (D) sai do ralo e salta contra Klein; o Infinito a detém no ar a um palmo do peito dele, diante de Greta",
+      "about": [
+        "npc_rata_mae",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0256",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "O tal Wyn matou trinta ratos sem descer ao porão, e a rata grande do ralo parou no ar na frente dele sem conseguir encostar",
+      "about": [
+        "pc_klein",
+        "npc_rata_mae"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0260",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Klein mata a rata-mãe do ralo antigo com um aperto da mão atrás do crânio, sem sangue, e conclui a quest dos ratos da Três Barris",
+      "about": [
+        "pc_klein",
+        "npc_rata_mae"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0261",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "O senhor Wyn matou a rata-mãe com a mão, sem descer ao porão e sem sangue",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0265",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Klein agradece a Greta, avisa que alguém deve olhar o ralo e promete voltar para a cerveja",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0268",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    }
+  ]
+}

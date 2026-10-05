@@ -7,5 +7,10 @@
   "fauna_band": null,
   "source_layer": "obra",
   "state": "Salão Grande iluminado para as apresentações de primavera; proteções de barreira dos Caelwyn em toda a muralha",
-  "changes": []
+  "changes": [
+    {
+      "turn": "T000043",
+      "description": "a trama de barreira da ala leste (galeria, três salas de guarda, janelas) foi desfeita e retecida inteira por Klein numa tarde; o buraco da janela do meio fechou"
+    }
+  ]
 }

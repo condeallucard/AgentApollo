@@ -1,0 +1,80 @@
+{
+  "id": "npc_hilde_orsen",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Condessa Hilde Orsen",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 405,
+      "season": "primavera",
+      "day": 30
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "45 anos; ainda não vista por Klein em cena (estava no Salão Grande na apresentação); selo de cera lilás",
+    "personality": "Observadora; reúne no salão de primavera a corte que manda de verdade",
+    "voice": "Escreve convites com frases que viram citação",
+    "background": "Condessa da corte de Asura; dona do salão de primavera onde a corte conversa sem plateia",
+    "earth_background": null,
+    "wants": "Ter à mesa quem vai pesar na corte",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 15,
+      "CON": 13,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300000
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "Condessa"
+  ],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

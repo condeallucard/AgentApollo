@@ -17,10 +17,10 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000005",
-    "decision": "Comenta que Gerhardt guardou o 'eu me viro'",
+    "turn": "T000044",
+    "decision": "Observa que Lorenz procura ou vigia quem procura",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000005"
+  "last_appearance_turn": "T000044"
 }

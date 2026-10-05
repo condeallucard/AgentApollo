@@ -10,13 +10,27 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar o segredo do 'Wyn'"
+    "Ver o menino de gola fechada no conselho"
   ],
   "mood": "aflita",
   "next_initiative": {
     "day": 162004
   },
-  "last_decision": null,
-  "reflections": [],
-  "last_appearance_turn": "T000002"
+  "last_decision": {
+    "turn": "T000038",
+    "decision": "Entrega o bilhete de Mirabel e jura que não leu",
+    "uses_knowledge": [
+      "K0313"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "O menino virou homem em três dias e continua sem fechar a gola.",
+      "from_knowledge": [
+        "K0061"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000038"
 }

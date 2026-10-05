@@ -1,0 +1,48 @@
+{
+  "holder": "npc_osric",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein espera esparramado com pão doce; Seraphine manda Mirabel entrar, ouve o pedido de falar a sós e leva Liese e Margit",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0087",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "O conselho Caelwyn chega ao solar (Gerhardt e três anciãos; Aurel a pé) e Lorenz Valdric chega com quatro guardas",
+      "about": [
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0106",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    }
+  ]
+}

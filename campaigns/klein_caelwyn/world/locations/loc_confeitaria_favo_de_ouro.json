@@ -1,0 +1,10 @@
+{
+  "id": "loc_confeitaria_favo_de_ouro",
+  "canon_ref": null,
+  "name": "Confeitaria Favo de Ouro",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Porta amarela com um favo de mel de madeira, a três ruas da Rua Larga; bolinhos de mel de Fittoa, tortinhas de frutas vermelhas, pão doce trançado com laranja, biscoitos em forma de lua; confeiteiro gordo de bigode branco de farinha",
+  "changes": []
+}

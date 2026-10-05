@@ -56,6 +56,10 @@
       "learned": {
         "day": 162000,
         "turn": "T000002"
+      },
+      "retracted": {
+        "turn": "T000009",
+        "reason": "retcon:wyn_so_registrado (aprovado pelo jogador em T000008: ninguém sabe do Wyn, nem Margit)"
       }
     },
     {
@@ -197,6 +201,1808 @@
       "learned": {
         "day": 162000,
         "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Na Galeria Leste, Klein pergunta ao pai de que ele tem medo e por que assinou; Aurel conta as tentativas, a conta de Gerhardt, e diz que tem um voto no conselho que nunca usou contra o tio",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "A conta de Gerhardt: um Valdric dentro da casa faria os Valdric pararem de tentar matá-lo, se tiverem sido eles",
+      "about": [
+        "npc_gerhardt",
+        "fac_casa_valdric"
+      ],
+      "source": "told",
+      "via": "npc_aurel",
+      "confidence": "high",
+      "id": "K0051",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Aurel tem um voto no conselho da casa e nunca votou contra Gerhardt em 22 anos",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "told",
+      "via": "npc_aurel",
+      "confidence": "high",
+      "id": "K0052",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Klein diz ao pai que o medo ele carrega; Aurel ri, o compara à mãe e o manda para casa",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0054",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "No solar, Margit manda Liese para a cama e conta a Klein que o valete de Gerhardt veio perguntar se ele sai à noite",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0056",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "O valete de Gerhardt veio ao solar perguntar se eu saio à noite; Margit não disse nada, mas ele vai voltar",
+      "about": [
+        "npc_gerhardt",
+        "npc_margit"
+      ],
+      "source": "told",
+      "via": "npc_margit",
+      "confidence": "high",
+      "id": "K0062",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Klein pede a Margit que não diga nada ao valete e vai dormir; Apeiron aparece ao pé da cama",
+      "about": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0065",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "No café, Seraphine conta que conversou com Mirabel e que ela vem ao conselho; Margit entrega a túnica com o brasão por ordem de Gerhardt",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0067",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Mirabel vem ao conselho à terceira hora com Lorenz, a pedido dele; perguntou à minha mãe se eu sempre fujo",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "told",
+      "via": "npc_seraphine",
+      "confidence": "high",
+      "id": "K0073",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Klein veste a túnica do brasão aberta no peito e de mangas arregaçadas para o conselho, contrariando a ordem de Gerhardt",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0078",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Mirabel Valdric chega ao solar uma hora antes do pai e pede para falar a sós com Klein antes do conselho",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0079",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Mirabel chegou ao solar uma hora antes do pai, a cavalo, armada, com dois guardas, e pediu para falar comigo a sós antes do conselho",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0084",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Klein espera esparramado com pão doce; Seraphine manda Mirabel entrar, ouve o pedido de falar a sós e leva Liese e Margit",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Mirabel, a sós com Klein na sala do café, propõe que ele aceite no conselho um duelo de honra pelo costume Valdric: se ela vencer, o noivado cai",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Costume Valdric ('a lâmina decide'): questão de honra se resolve em duelo diante de testemunhas e ninguém desfaz; se a noiva vence o noivo, o compromisso cai",
+      "about": [
+        "fac_casa_valdric",
+        "npc_mirabel"
+      ],
+      "source": "told",
+      "via": "npc_mirabel",
+      "confidence": "high",
+      "id": "K0094",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Klein provoca Mirabel ('desafio até o seu pai'); ela recusa que ele lute com Lorenz por ela e exige que aceite o duelo dela",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Klein aceita o duelo de Mirabel com a mesma aposta dos dois lados; ela aceita e sai para esperar o pai",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O conselho Caelwyn chega ao solar (Gerhardt e três anciãos; Aurel a pé) e Lorenz Valdric chega com quatro guardas",
+      "about": [
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0105",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Pacto com Mirabel: duelo de honra de verdade no conselho; se ela vencer, o noivado cai pelo costume; se eu vencer, eu recuso o casamento — e Lorenz não vai engolir fácil",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0111",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Klein espera na cadeira de Gerhardt, pés na mesa, comendo bolinhos; o conselho e os Valdric entram; Gerhardt senta no lugar do herdeiro e o põe para presidir a reunião sobre o noivado",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Conselho Caelwyn: Gerhardt (chefe), Dama Odília (prima dele, tesouro), Bertram (tio de Aurel, vota com Gerhardt), Sir Thomas Ellerin (mestre de armas, voto por serviço), Aurel; e eu, com assento desde ontem",
+      "about": [
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Klein preside de botas na mesa: polegar para Gerhardt, bolinho para Lorenz, 'eu não caso', pauta para investigar as tentativas de assassinato e quem tenta controlá-lo; Gerhardt admite o valete; Sir Thomas vota pela investigação",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Mirabel invoca a lei da lâmina diante dos dois conselhos: duelo de honra com Klein; Lorenz não pode recusar e pergunta se Klein aceita",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0132",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "A mana de Lorenz não reagiu quando falei das tentativas: ou não há nada, ou ele controla bem demais (Santo)",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "confidence": "low",
+      "id": "K0142",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Gerhardt admitiu ter mandado o valete e diz que mandaria de novo",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0143",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "No conselho, Klein aceita o duelo com condição e pede a investigação; o conselho aprova 4×2 — Aurel vota contra Gerhardt pela primeira vez em 22 anos",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_thomas",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0147",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0164",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0178",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0192",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0203",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Lorenz conta a Klein, em particular, a pista da flecha do jardim: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0211",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "A flecha do jardim tinha penas de ganso cinzento e o entalhe de um flecheiro da Rua dos Cordoeiros (cidade baixa); uma semana depois a oficina estava vazia e o flecheiro sumido",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "told",
+      "via": "npc_lorenz",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0213",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Minha parte é de 2 ouros por estação, administrada por Odília; a investigação de Sir Thomas a consome em um mês, e depois eu pago",
+      "about": [
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "told",
+      "via": "npc_odilia",
+      "confidence": "high",
+      "id": "K0214",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Klein agradece a Lorenz, que parte com Mirabel; chama Sir Thomas, lê o núcleo dele com os Seis Olhos e o ganha como aliado na investigação",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0217",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Os Seis Olhos não viram mentira em Sir Thomas; o núcleo dele carrega uma culpa velha pelo dia da flecha",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0220",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Sir Thomas respondia pela guarda no dia da flecha: tinha posto dois homens no jardim e foi ao portão norte",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0221",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Klein passa a Sir Thomas a pista do flecheiro da Rua dos Cordoeiros; Thomas vai investigar hoje com dois homens sem brasão",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "Klein tira do Vazio a placa do 'Wyn' e encara no espelho o problema do disfarce",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0227",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "Klein sai do solar sem disfarce, de camisa folgada e óculos escuros, e apresenta na guilda de Ars a placa de 'Wyn'; os aventureiros o reconhecem calados e Hilda finge aceitar o nome",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0229",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Quadro da guilda: entregas F, gato no telhado do templo de Milis (F), ratos grandes no porão de uma cervejaria da cidade baixa (E), escolta até Fittoa (D, fora do alcance) e um pedido de tutor de magia para o filho de 14 anos do Mestre Benedikt Arnholt, Casa dos Tecidos, Rua Larga (Avançado demonstrado, 3 pratas/semana com refeições)",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0233",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      },
+      "retracted": {
+        "turn": "T000024",
+        "reason": "retcon:tutoria_faixa (aprovado pelo jogador: 3 pratas/semana fora da faixa de 2–5 pratas/mês)"
+      }
+    },
+    {
+      "belief": "Quadro da guilda: entregas F, gato no telhado do templo de Milis (F), ratos grandes no porão de uma cervejaria da cidade baixa (E), escolta até Fittoa (D, fora do alcance) e um pedido privado de tutor de magia para o filho de 14 anos do Mestre Benedikt Arnholt, Casa dos Tecidos, Rua Larga (Avançado demonstrado, 4 pratas por mês com refeições)",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0234",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Klein, como 'Wyn', faz dez quests F pela cidade usando Ao para cruzar os telhados: cartas, pães, o gato do templo, um anel no aqueduto, cartas de uma lavadeira, farinha, pombos, um remédio na Rua Larga, um poço, três cães",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0236",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Klein volta à guilda ao sino do meio-dia com os dez cartões F assinados; Hilda confere e puxa o livro de registros",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0237",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "A Casa dos Tecidos de B. Arnholt fica na Rua Larga, fachada vermelha",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0240",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Hilda promove 'Wyn' a rank E pela contagem (10/10) e promete um relatório ao mestre da filial após uma quest E de verdade",
+      "about": [
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0243",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "Hilda escreve um relatório ao mestre da filial se eu fizer uma quest E de verdade — a guilda promove depressa quem está fora da escala",
+      "about": [
+        "npc_hilda",
+        "fac_guilda_ars"
+      ],
+      "source": "told",
+      "via": "npc_hilda",
+      "confidence": "high",
+      "id": "K0244",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "Klein pega a quest E dos ratos da Cervejaria Três Barris com Hilda",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0245",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Na Três Barris, Greta mostra o alçapão; os Seis Olhos veem trinta ratos grandes e uma rata-mãe rank D no ralo antigo",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0248",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "No porão da Três Barris há uns trinta ratos grandes e, no ralo antigo de pedra (grade torcida para fora), uma rata-mãe do tamanho de um homem agachado",
+      "about": [
+        "npc_rata_mae",
+        "quest_ratos_tres_barris"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0250",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Klein usa Ao: puxa os trinta ratos do porão da Três Barris para um ponto e os mata de uma vez, salvando 24 couros",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0255",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "A rata-mãe (D) sai do ralo e salta contra Klein; o Infinito a detém no ar a um palmo do peito dele, diante de Greta",
+      "about": [
+        "npc_rata_mae",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0259",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Klein mata a rata-mãe do ralo antigo com um aperto da mão atrás do crânio, sem sangue, e conclui a quest dos ratos da Três Barris",
+      "about": [
+        "pc_klein",
+        "npc_rata_mae"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0263",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Klein agradece a Greta, avisa que alguém deve olhar o ralo e promete voltar para a cerveja",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0267",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "Na guilda, Hilda registra a quest E e escreve o relatório do 'Wyn' para o mestre da filial; Klein vende 25 couros por 68 cobres",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0269",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "O mestre da filial lê os relatórios de manhã cedo; Hilda mandou voltar amanhã depois da segunda hora",
+      "about": [
+        "npc_hilda",
+        "fac_guilda_ars"
+      ],
+      "source": "told",
+      "via": "npc_hilda",
+      "confidence": "high",
+      "id": "K0273",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "Klein visita a Rua dos Cordoeiros: a oficina do flecheiro está vazia e sem vestígios; uma cordoeira conta que um cavaleiro já perguntou hoje e que o flecheiro Ossian sumiu deixando a forja acesa",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000046",
+      "confidence": "high",
+      "id": "K0274",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Do alto do aqueduto, Klein mapeia Ars (Coliseu, sede da Deusa-Água, Mercado do Rio, esgotos de grade torta) e compra doces na Confeitaria Favo de Ouro",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000047",
+      "confidence": "high",
+      "id": "K0276",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "O flecheiro da Rua dos Cordoeiros se chamava Ossian; saiu uma noite e não voltou, deixando a forja acesa (coisa que flecheiro nenhum faz); a oficina não guarda vestígio nenhum",
+      "about": [
+        "loc_rua_cordoeiros"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0277",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Thomas já esteve hoje na Rua dos Cordoeiros perguntando pelo flecheiro",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0278",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Lugares de Ars para explorar: o Coliseu (lutas por dinheiro e apostas), a sede da escola Deusa-Água junto ao rio, o Mercado do Rio no cais, as bocas de esgoto velho sob as pontes (duas de grade torta, como o ralo da Três Barris) e a Confeitaria Favo de Ouro",
+      "about": [
+        "loc_ars",
+        "loc_mercado_do_rio",
+        "loc_confeitaria_favo_de_ouro"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0279",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Klein percorre de fora a Rua das Lanternas e a Casa do Jardim Âmbar, só olhando; vê selos de obediência em algumas mulheres da Rua das Lanternas",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000048",
+      "confidence": "high",
+      "id": "K0282",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "No solar, Klein divide os doces com Liese e conta o duelo; ela pergunta se ele vai embora, porque ouviu Gerhardt dizer isso a Aurel",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0283",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "Rua das Lanternas (cidade baixa): casas baratas; algumas mulheres ali estão sob selo de obediência. Casa do Jardim Âmbar: cortesãs livres por contrato (há uma elfa alta e uma mulher-leopardo), por convite ou um ouro a noite",
+      "about": [
+        "loc_rua_das_lanternas",
+        "loc_casa_jardim_ambar"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0285",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      },
+      "retracted": {
+        "turn": "T000034",
+        "reason": "retcon:preco_jardim_ambar (aprovado pelo jogador: '1 ouro forçou demais'; 1 ouro > um cavalo; serviço de luxo da capital ≈ pratas)"
+      }
+    },
+    {
+      "belief": "Liese ouviu Gerhardt dizer a Aurel que eu vou embora mais cedo ou mais tarde — herdeiro que vence o conselho não fica",
+      "about": [
+        "npc_gerhardt",
+        "npc_liese"
+      ],
+      "source": "told",
+      "via": "npc_liese",
+      "confidence": "high",
+      "id": "K0287",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "Rua das Lanternas: casas baratas (5 a 15 cobres); algumas mulheres ali estão sob selo de obediência. Casa do Jardim Âmbar: cortesãs livres por contrato (há uma elfa alta e uma mulher-leopardo), por convite ou a partir de duas pratas a noite",
+      "about": [
+        "loc_rua_das_lanternas",
+        "loc_casa_jardim_ambar"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0288",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Klein diz a Liese que é preguiçoso demais para fazer mala, mas nunca se sabe o amanhã; Liese promete ir atrás dele com o Tobi; Margit manda os dois dormirem",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0290",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Manhã do dia 3: bilhete selado de Gerhardt chama o herdeiro ao escritório depois do almoço para falar do futuro da casa",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0296",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Gerhardt me chamou ao escritório do chefe do conselho depois do almoço do dia 3; assunto: o futuro da casa",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0297",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "No café, Seraphine aconselha Klein: Gerhardt já escreveu o futuro antes; não precisa assinar nada no mesmo dia",
+      "about": [
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000055",
+      "confidence": "high",
+      "id": "K0307",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      }
+    },
+    {
+      "belief": "Mestre Konrad promove Wyn a rank D pelo relatório de Hilda e oferece a exclusiva dos esgotos velhos da cidade baixa",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0311",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      }
+    },
+    {
+      "belief": "Mestre Konrad (ex-rank A, mestre da filial) me promoveu a D e ofereceu uma exclusiva: descer aos esgotos velhos da cidade baixa e achar o que empurra bichos grandes para cima há um mês (50 cobres + o que eu trouxer)",
+      "about": [
+        "npc_konrad",
+        "quest_esgotos_cidade_baixa"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0317",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000036"
+      }
+    },
+    {
+      "belief": "Klein aceita a exclusiva dos esgotos para amanhã; Konrad promete reclassificar pelo achado e mostra no livro-caixa que Ossian cancelou o fornecimento por uma encomenda de 'uma casa de cima', paga em ouro, três dias antes de sumir",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000060",
+      "confidence": "high",
+      "id": "K0322",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Três dias antes de sumir (9º dia de outono de K439), Ossian cancelou o fornecimento de flechas à guilda e devolveu o adiantamento: tinha 'uma encomenda particular de uma casa de cima, paga em ouro' — 'casa de cima' é como a cidade baixa chama as casas nobres",
+      "about": [
+        "loc_rua_cordoeiros",
+        "fac_guilda_ars"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0325",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Regra de Konrad na exclusiva dos esgotos: se o achado for maior que D, a guilda reclassifica e paga pela faixa nova",
+      "about": [
+        "npc_konrad",
+        "quest_esgotos_cidade_baixa"
+      ],
+      "source": "told",
+      "via": "npc_konrad",
+      "confidence": "high",
+      "id": "K0326",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Margit entrega a Klein o bilhete de Mirabel: aula de trabalho de pés amanhã à terceira hora",
+      "about": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0328",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+      }
+    },
+    {
+      "belief": "No escritório, Gerhardt conta que Aurel pagou a investigação e oferece a Klein o ofício de Guardião das Proteções do Palácio de Prata: 6 dos 12 ouros da coroa no nome dele, 3 dias por semana no palácio",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000062",
+      "confidence": "high",
+      "id": "K0331",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      }
+    },
+    {
+      "belief": "Mirabel marcou a aula de trabalho de pés para amanhã à terceira hora, no pátio do solar",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0333",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      },
+      "retracted": {
+        "turn": "T000040",
+        "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
+      }
+    },
+    {
+      "belief": "Meu pai pagou a investigação de Thomas da parte dele; minha parte de 2 ouros por estação está livre",
+      "about": [
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0334",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      }
+    },
+    {
+      "belief": "Oferta de Gerhardt: ofício de Guardião das Proteções do Palácio de Prata — 6 dos 12 ouros por estação da coroa no meu nome; 3 dias por semana no palácio, brasão de serviço, apresentação ao camareiro-mor nesta estação, Gerhardt respondendo por mim; os outros 4 dias são meus",
+      "about": [
+        "npc_gerhardt",
+        "loc_palacio_de_prata",
+        "fac_casa_caelwyn"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0335",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000038"
+      }
+    },
+    {
+      "belief": "Gerhardt explica o ofício de Guardião das Proteções, manda Odília entregar a mesada do herdeiro em mão e diz que, se Klein recusar, a casa perde o ofício quando ele cair",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000064",
+      "confidence": "high",
+      "id": "K0338",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000041"
+      }
+    },
+    {
+      "belief": "O ofício de Guardião: 312 proteções no Palácio de Prata (fogo, flecha, veneno no ar, atravessar parede), tecido que se desgasta; 3 dias por semana relendo e tecendo; quando algo atravessa, a coroa chama o Guardião. Gerhardt (Santo) remenda trabalho de Rei há 20 anos; galerias da ala leste estão finas",
+      "about": [
+        "npc_gerhardt",
+        "loc_palacio_de_prata"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0339",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000041"
+      }
+    },
+    {
+      "belief": "Se eu recusar o ofício, nada acontece comigo (Gerhardt jurou pelo anel); quando Gerhardt cair, a coroa dá o ofício a outra casa, os Caelwyn perdem 12 ouros por estação e o lugar na corte",
+      "about": [
+        "npc_gerhardt",
+        "fac_casa_caelwyn"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0340",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000041"
+      }
+    },
+    {
+      "belief": "Klein propõe a Gerhardt tecer numa visita e ser pago à parte pelos chamados; Gerhardt explica que o chamado já está nos 12 ouros e não leva a proposta à corte antes de ela ver Klein tecer",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000065",
+      "confidence": "high",
+      "id": "K0342",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000042"
+      }
+    },
+    {
+      "belief": "O chamado do Guardião está incluído nos 12 ouros: a coroa não paga à parte; Gerhardt foi chamado 41 vezes em 20 anos sem receber nada a mais",
+      "about": [
+        "npc_gerhardt",
+        "loc_palacio_de_prata"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0344",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000042"
+      }
+    },
+    {
+      "belief": "Gerhardt não leva ao camareiro-mor uma contraproposta antes de a corte ver o herdeiro tecer",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "told",
+      "via": "npc_gerhardt",
+      "confidence": "high",
+      "id": "K0345",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000042"
+      }
+    },
+    {
+      "belief": "Klein restaura numa tarde a trama de barreira da ala leste do Palácio de Prata, diante de Gerhardt e do camareiro-mor Ulrich Varn; Gerhardt negocia o ofício a 16 ouros, 1 inspeção por semana",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000066",
+      "confidence": "high",
+      "id": "K0347",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Eco do pedido de Klein diante da corte: a Condessa Hilde Orsen manda pelo camareiro-mor um convite ao salão de primavera dela",
+      "about": [
+        "npc_hilde_orsen",
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000067",
+      "confidence": "high",
+      "id": "K0353",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Oferta do camareiro-mor Ulrich Varn: Guardião das Proteções com 1 inspeção por semana, chamado incluído, contrato à parte para o que não for proteção do palácio, 16 ouros por estação (8 meus, 8 da casa)",
+      "about": [
+        "npc_ulrich",
+        "npc_gerhardt",
+        "loc_palacio_de_prata"
+      ],
+      "source": "told",
+      "via": "npc_ulrich",
+      "confidence": "high",
+      "id": "K0356",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Klein aceita o ofício de Guardião das Proteções do Palácio de Prata depois de Gerhardt dizer que é bom para a casa; pega o convite da Condessa Orsen e sai",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000068",
+      "confidence": "high",
+      "id": "K0358",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "No solar, Sir Thomas relata que não achou o destino de Ossian, mas que dois homens de Lorenz vigiam a Rua dos Cordoeiros",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000069",
+      "confidence": "high",
+      "id": "K0363",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "Thomas não achou para onde Ossian foi nem quem o viu com cliente rico; mas dois homens de Lorenz vigiam a Rua dos Cordoeiros desde ontem",
+      "about": [
+        "npc_thomas",
+        "npc_lorenz",
+        "loc_rua_cordoeiros"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0365",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000044"
       }
     }
   ]

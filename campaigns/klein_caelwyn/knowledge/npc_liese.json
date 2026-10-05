@@ -1,0 +1,311 @@
+{
+  "holder": "npc_liese",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No solar, Margit manda Liese para a cama e conta a Klein que o valete de Gerhardt veio perguntar se ele sai à noite",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0058",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "O irmão tem uma noiva Valdric que anda de espada (contou o Tobi da estrebaria)",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "id": "K0063",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "No café, Seraphine conta que conversou com Mirabel e que ela vem ao conselho; Margit entrega a túnica com o brasão por ordem de Gerhardt",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_margit",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0070",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Klein veste a túnica do brasão aberta no peito e de mangas arregaçadas para o conselho, contrariando a ordem de Gerhardt",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Mirabel Valdric chega ao solar uma hora antes do pai e pede para falar a sós com Klein antes do conselho",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0082",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Klein espera esparramado com pão doce; Seraphine manda Mirabel entrar, ouve o pedido de falar a sós e leva Liese e Margit",
+      "about": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Klein provoca Mirabel ('desafio até o seu pai'); ela recusa que ele lute com Lorenz por ela e exige que aceite o duelo dela",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0096",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Klein aceita o duelo de Mirabel com a mesma aposta dos dois lados; ela aceita e sai para esperar o pai",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0101",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Duelo de honra no pátio do solar, juiz Sir Thomas: Mirabel abre com um corte ascendente e Klein desvia de mãos nos bolsos",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "No duelo, Klein larga a espada, tira a faixa diante de todos (Seis Olhos expostos) e derruba Mirabel com um soco desarmado, crítico e sem sangue; ela fica atordoada mas não solta a espada nem se rende",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0175",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0189",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0200",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "No solar, Klein divide os doces com Liese e conta o duelo; ela pergunta se ele vai embora, porque ouviu Gerhardt dizer isso a Aurel",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0284",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "O tio Gerhardt disse ao papai no escritório que o Klein vai embora mais cedo ou mais tarde, porque herdeiro que vence o conselho não fica",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0286",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "Klein diz a Liese que é preguiçoso demais para fazer mala, mas nunca se sabe o amanhã; Liese promete ir atrás dele com o Tobi; Margit manda os dois dormirem",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0291",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    }
+  ]
+}

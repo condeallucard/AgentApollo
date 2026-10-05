@@ -1,0 +1,294 @@
+{
+  "turn": "T000019",
+  "session": "S0001",
+  "base_revision": 17,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 574
+  },
+  "player_input": "Ir até ela e estender a mão para ajudá-la a ficar de pé. \"É respeitoso, mas não é necessário continuar o combate. Viemos aqui em amizade, não para provar nada a ninguém. Só que queremos seguir nossas vidas. Mais do que isso é querer provar algo a alguém, não se deixe ganhar por isso.\" [Antecedente] professor Gojo",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel"
+    ],
+    "summary": "Estender a mão a Mirabel e convencê-la a encerrar o duelo: vieram em amizade, não para provar nada"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/checks.json#social_dc",
+    "rules/checks.json#check.advantage_sources (domínio do antecedente: didática)",
+    "world/encounter.json"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "convencer Mirabel a encerrar o duelo (vantagem: domínio didática do antecedente)",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = social 'profissional' (faixa 12–14, rules/checks.json#social_dc)",
+      "manual": false,
+      "formula": "1d20+6",
+      "mode": "adv",
+      "dice": [
+        13,
+        14
+      ],
+      "kept": 14,
+      "modifier": 6,
+      "total": 20,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000007",
+      "provenance": "CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 13 = social 'profissional' (faixa 12–14, rules/checks.json#social_dc) · escala: — vs avancado → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão CAR com vantagem (domínio 'didática' do antecedente): 20 vs CD 13 (Mirabel, profissional) — sucesso, margem +7. Mirabel ri, pega a mão dele, diz só para ele que queria que caísse pela espada dela e se rende em voz alta. Sir Thomas encerra o duelo: vence Klein; pelo voto do conselho, a palavra sobre o casamento é dele",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Convencida (persuasão 20 vs 13): ri, solta a espada, aceita a mão de Klein e se rende em voz alta; diz só a ele que queria que caísse pela espada dela",
+      "uses_knowledge": [
+        "K0180",
+        "K0112"
+      ],
+      "perceived": [
+        "E000028"
+      ],
+      "agent_state": {
+        "mood": "leve, dolorida",
+        "intentions": [
+          "Ouvir o que Klein vai dizer com a palavra que ganhou"
+        ]
+      }
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Encerra o duelo: vence o herdeiro; a palavra sobre o casamento é dele pelo voto do conselho",
+      "uses_knowledge": [
+        "K0141"
+      ],
+      "perceived": [
+        "E000028"
+      ]
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Não diz nada; olha a filha rindo pela primeira vez em muito tempo",
+      "uses_knowledge": [
+        "K0129"
+      ],
+      "perceived": [
+        "E000028"
+      ],
+      "agent_state": {
+        "mood": "dividido",
+        "intentions": [
+          "Ouvir a palavra do herdeiro antes de decidir o que a Casa Valdric faz"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Aplaude sem som e chama aquilo de aula, sem ironia",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000028"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 2,
+        "actor": "pc_klein",
+        "action": "estende a mão e convence Mirabel a parar",
+        "result": "Persuasão 20 vs 13 (r1); Mirabel se rende; vence Klein",
+        "roll": "r1"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped",
+      "value": {
+        "eyes": "item_faixa_preta"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].history",
+      "value": {
+        "turn": "T000019",
+        "change": 1,
+        "why": "ele a derrubou sem ferir, a ergueu do chão e disse que ela não precisava provar nada a ninguém"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges[to=pc_klein].last_scene",
+      "value": "T000019"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_noivado].hook",
+      "value": "Mirabel se rendeu no duelo de honra; Klein venceu e, pelo voto do conselho Caelwyn, tem a palavra sobre o casamento — falta dizê-la diante de Lorenz"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro Caelwyn me derrubou sem ferir, me ergueu do chão e me disse para não deixar que a vontade de provar algo vencesse por mim",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Klein estende a mão a Mirabel e a convence a parar; ela se rende em voz alta e Sir Thomas declara Klein vencedor do duelo de honra, com a palavra sobre o casamento",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_seraphine",
+        "npc_liese",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Mirabel se rende depois que Klein a ergue do chão; Klein vence o duelo e tem a palavra sobre o casamento",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "Mirabel Valdric se rende; Klein vence o duelo de honra"
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã, pátio de treino — fim do duelo",
+    "present": [
+      "pc_klein",
+      "npc_mirabel",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_gerhardt",
+      "npc_aurel",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_seraphine",
+      "npc_liese",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "Mirabel se rendeu; Sir Thomas declarou Klein vencedor e disse que a palavra sobre o casamento é dele. Todos esperam o que ele vai dizer; Lorenz olha a filha.",
+    "last_image": "Mirabel de pé, suja de poeira, ainda segurando a mão de Klein, e a espada dela fincada sozinha na terra"
+  },
+  "menu": {
+    "options": [
+      "Em voz alta, para o pátio inteiro: \"Não há casamento. E a Casa Valdric sai daqui com a mesma honra com que entrou.\"",
+      "Virar-se para Lorenz: \"Marquês, a palavra é minha, mas eu quero ouvir a sua antes de dizer.\"",
+      "[Antecedente] Ainda segurando a mão dela, erguê-la como a de um campeão: \"A palavra é minha? Então: ela lutou melhor que metade dos cavaleiros desta casa. E não tem casamento.\"",
+      "Devolver a palavra a Mirabel: \"Diz você. Era para cair pela sua espada — que caia pela sua voz.\"",
+      "\"Não há casamento.\" E, mais baixo, só para ela: \"Desculpa pelo soco.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_thomas",
+    "npc_lorenz",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_aurel",
+    "npc_bertram",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_margit",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "Klein parou de saltitar.\n\nAtravessou o pátio andando, sem pressa e sem guarda, com as mãos fora dos bolsos pela primeira vez na manhã. Parou na frente dela, perto o bastante para a ponta da espada fincada na terra ficar a um palmo da bota dele, e estendeu a mão aberta.\n\n— É respeitoso — disse, e a voz dele não tinha deboche nenhum. — Mas não é necessário continuar o combate. A gente veio aqui em amizade, não para provar nada a ninguém. Só queremos seguir as nossas vidas. — A faixa preta estava virada para ela, e mesmo assim parecia olhá-la nos olhos. — Mais do que isso é querer provar alguma coisa para alguém. Não se deixe ganhar por isso.\n\nMirabel ficou olhando para a mão estendida.\n\nAinda respirava com força, um chiado curto a cada vez que o diafragma lembrava do soco. Uma mecha da trança desfeita tinha grudado no rosto suado. Por um longo momento, a única coisa que se mexeu no pátio foi o vento levantando a poeira em volta dos dois.\n\nEntão ela riu.\n\nFoi curto, rouco e meio sem ar, quase uma tosse, mas foi riso, o primeiro que alguém tinha ouvido dela desde a noite anterior.\n\n— Você fala igual a um mestre de escola velho — disse, ofegando. — Com cara de quem nunca levou um tapa.\n\nSoltou o punho da espada. A lâmina ficou de pé sozinha na terra, balançando de leve. E ela pegou a mão dele.\n\nKlein a puxou para cima de uma vez, sem esforço, e ela ficou de pé, oscilando, com a mão livre no estômago. Não soltou a mão dele logo. Olhou para cima, para a faixa preta, e disse baixo, só para ele:\n\n— Eu queria que caísse pela minha espada.\n\nDepois virou o rosto para o pátio inteiro: para as janelas cheias, para os dois conselhos, para o pai junto ao muro.\n\n— Eu me rendo — disse Mirabel Valdric, alto e firme, como quem bate um prego.\n\nNinguém gritou. Das janelas veio um murmúrio que foi crescendo, como água enchendo uma bacia. Na janela do meio, Liese bateu as duas palmas no vidro e Seraphine a puxou para trás, rindo.\n\nSir Thomas deu um passo à frente e ergueu a mão.\n\n— Lady Mirabel se rende. O duelo de honra termina. — A cicatriz no canto da boca dele repuxou, e talvez fosse um sorriso. — Vence o herdeiro Klein Caelwyn. Pelo voto do conselho desta casa, a palavra sobre o casamento é dele.\n\nTodos os olhos foram para Klein.\n\nJunto ao muro, Lorenz Valdric não disse nada. Os braços tinham voltado a se cruzar, e os olhos dele não estavam no herdeiro. Estavam na filha, de pé, suja de poeira, segurando a mão do noivo que a tinha derrubado e rindo pela primeira vez em muito tempo. A mana de Santo, fechada e imóvel, continuava não dizendo nada.\n\nGerhardt, ao lado de Odília, tinha as mãos cruzadas à frente do manto e o rosto anguloso sem expressão nenhuma.\n\nNo parapeito da janela, Apeiron bateu palmas devagar, três vezes, sem som.\n\n— Isso — disse o deus, muito baixo, e pela primeira vez sem ironia. — *Isso* foi uma aula.\n\n🎲 CAR 1d20+6 (vantagem) = [13, 14] → 14+6 = 20 vs CD 13 → SUCESSO (margem +7)\n⚙️ CAR 22 → +6 (ficha) · vantagem: domínio 'didática' do antecedente (rules/checks.json#check.advantage_sources) · CD 13 = social 'profissional' (faixa 12–14)\n\n🏁 Duelo encerrado: vence Klein. 💬 Vínculo de Mirabel com Klein: 2 → 3.\n\n1. Em voz alta, para o pátio inteiro: \"Não há casamento. E a Casa Valdric sai daqui com a mesma honra com que entrou.\"\n2. Virar-se para Lorenz: \"Marquês, a palavra é minha, mas eu quero ouvir a sua antes de dizer.\"\n3. [Antecedente] Ainda segurando a mão dela, erguê-la como a de um campeão: \"A palavra é minha? Então: ela lutou melhor que metade dos cavaleiros desta casa. E não tem casamento.\"\n4. Devolver a palavra a Mirabel: \"Diz você. Era para cair pela sua espada — que caia pela sua voz.\"\n5. \"Não há casamento.\" E, mais baixo, só para ela: \"Desculpa pelo soco.\"\n6. Outra ação (descreva)",
+  "revision_after": 18,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 576,
+    "label": "K450 Primavera 2, 09:36"
+  },
+  "assigned": {
+    "events": [
+      "E000028"
+    ],
+    "knowledge": [
+      "K0183",
+      "K0184",
+      "K0185",
+      "K0186",
+      "K0187",
+      "K0188",
+      "K0189",
+      "K0190",
+      "K0191",
+      "K0192",
+      "K0193",
+      "K0194",
+      "K0195"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T00:54:22+00:00"
+}

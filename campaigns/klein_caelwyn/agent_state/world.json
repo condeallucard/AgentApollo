@@ -1,17 +1,68 @@
 {
-  "last_tick": null,
+  "last_tick": {
+    "day": 162002,
+    "minute": 450
+  },
   "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
       "day": 162001,
       "description": "O conselho da Casa Caelwyn se reúne no solar à terceira hora para ouvir o herdeiro e a noiva sobre o noivado",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "faction",
-        "summary": "O conselho Caelwyn se reúne no solar para fixar os termos do noivado com os Valdric",
+        "summary": "Os anciãos do conselho Caelwyn começam a chegar ao solar para a reunião da terceira hora",
         "location": "loc_solar_caelwyn",
         "importance": 5
+      }
+    },
+    {
+      "id": "SCH0002",
+      "day": 162002,
+      "description": "Sir Thomas volta da Rua dos Cordoeiros e procura o herdeiro ao pôr do sol com o que achou sobre o flecheiro",
+      "status": "done",
+      "event": {
+        "type": "quest",
+        "summary": "Sir Thomas volta ao solar ao pôr do sol com notícias do flecheiro da Rua dos Cordoeiros",
+        "location": "loc_solar_caelwyn",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0003",
+      "day": 162002,
+      "description": "O mestre da filial da guilda de Ars lê o relatório de Hilda sobre o 'Wyn' e o ralo da Rua do Malte",
+      "status": "done",
+      "event": {
+        "type": "faction",
+        "summary": "O mestre da filial lê de manhã o relatório de Hilda sobre o 'Wyn' (quest E, rata-mãe D) e o ralo antigo aberto na Rua do Malte",
+        "location": "loc_guilda_ars",
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0004",
+      "day": 162009,
+      "description": "Primeira inspeção semanal do Guardião Klein nas proteções do Palácio de Prata (porta leste)",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "summary": "Dia da primeira inspeção semanal do Guardião das Proteções no Palácio de Prata",
+        "location": "loc_palacio_de_prata",
+        "importance": 3
+      }
+    },
+    {
+      "id": "SCH0005",
+      "day": 162089,
+      "description": "Fim da primavera: a coroa paga o ofício de Guardião (8 ouros no nome de Klein, 8 para a casa)",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "summary": "A coroa paga o ofício de Guardião das Proteções da primavera",
+        "location": "loc_palacio_de_prata",
+        "importance": 3
       }
     }
   ]

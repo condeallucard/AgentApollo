@@ -1,3 +1,25 @@
 {
-  "practiced": []
+  "practiced": [
+    {
+      "item": "couro_rato_grande_inteiro",
+      "region": "loc_ars",
+      "price_copper": 2,
+      "turn": "T000030",
+      "basis": "sem item na tabela (rules/economy.json): ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre) e quest_rewards.plus ('material vale mais que a recompensa'); comprador da guilda"
+    },
+    {
+      "item": "couro_rata_mae_rank_d",
+      "region": "loc_ars",
+      "price_copper": 20,
+      "turn": "T000030",
+      "basis": "sem item na tabela (rules/economy.json): ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre) e quest_rewards.plus ('material vale mais que a recompensa'); comprador da guilda"
+    },
+    {
+      "item": "duzia_doces_finos",
+      "region": "loc_ars",
+      "price_copper": 12,
+      "turn": "T000031",
+      "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); doce fino de confeitaria da cidade alta ≈ 1 cobre a unidade"
+    }
+  ]
 }

@@ -1,0 +1,175 @@
+{
+  "turn": "T000026",
+  "session": "S0001",
+  "base_revision": 24,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 721
+  },
+  "player_input": "\"Isso me dá rank E, né? Agora me dá uma missão rank A aí. Cheguei antes do almoço ou não?\"",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_hilda"
+    ],
+    "summary": "Pedir a promoção a E, uma missão rank A (brincadeira) e se chegou antes do almoço"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/guild.json#promotion (F→E: 10 quests F; fast_track)",
+    "rules/guild.json#accept_above"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Hilda registra as dez quests e promove a E pela contagem (10/10). Recusa o rank A (teto de E é D) e, por iniciativa dela, promete um relatório ao mestre da filial se ele fizer uma quest E de verdade (porta da promoção acelerada)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Registra as dez quests e promove 'Wyn' a E; recusa o A; promete relatório ao mestre da filial após uma quest E de verdade",
+      "uses_knowledge": [
+        "K0239",
+        "K0232"
+      ],
+      "perceived": [
+        "E000038"
+      ],
+      "agent_state": {
+        "mood": "intrigada",
+        "intentions": [
+          "Escrever ao mestre da filial sobre o 'Wyn' quando ele trouxer uma quest E"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Ri da Hilda numa viga do teto",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000038"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "contagem F 10/10 (rules/guild.json#promotion.F); registrado por Hilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_placa_guilda_wyn].name",
+      "value": "Placa da guilda rank E em nome de 'Wyn'"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Hilda escreve um relatório ao mestre da filial se eu fizer uma quest E de verdade — a guilda promove depressa quem está fora da escala",
+        "about": [
+          "npc_hilda",
+          "fac_guilda_ars"
+        ],
+        "source": "told",
+        "via": "npc_hilda",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Hilda promove 'Wyn' a rank E pela contagem (10/10) e promete um relatório ao mestre da filial após uma quest E de verdade",
+      "actors": [
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Wyn sobe a rank E; Hilda promete relatório ao mestre da filial depois de uma quest E",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Hilda escreve ao mestre da filial sobre o Wyn quando ele trouxer uma quest E assinada",
+        "importance": 4,
+        "related": [
+          "npc_hilda",
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Wyn sobe a rank E"
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "meio-dia, guilda de Ars",
+    "present": [
+      "pc_klein",
+      "npc_hilda",
+      "npc_apeiron"
+    ],
+    "situation": "Wyn é rank E (pode pegar E e D). Hilda prometeu um relatório ao mestre da filial se ele fizer uma quest E de verdade; no quadro: ratos da cervejaria (E), escolta para Fittoa (D, uma semana), o pedido de tutor.",
+    "last_image": "a placa nova com o 'E' ainda quente do ferro, empurrada pelo balcão"
+  },
+  "menu": {
+    "options": [
+      "Pegar o cartão dos ratos da cervejaria agora: \"Uma E de verdade, pra você escrever o tal relatório.\"",
+      "Ler o cartão da escolta para Fittoa (rank D): quantos dias, quanto paga, quem vai junto",
+      "Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt",
+      "\"Onde se come bem aqui perto? Eu pago. Tenho seis cobres.\"",
+      "Ir ao balcão de material dos fundos e perguntar o que pagam melhor e onde caçar fora dos muros"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_hilda",
+    "npc_apeiron",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "— Isso me dá rank E, né? — Klein apoiou os dois cotovelos no balcão. — Agora me dá uma missão rank A aí. — Inclinou a cabeça, e os óculos escuros escorregaram meio dedo no nariz. — E aí, cheguei antes do almoço ou não?\n\nHilda não respondeu logo. Molhou a pena no tinteiro, escreveu dez linhas no livro de registros, uma por cartão, com a letra apertada de quem economiza papel, e só no fim levantou os olhos verde-garrafa.\n\n— O sino ainda estava tocando quando o senhor entrou. — Soprou a tinta. — Conta.\n\nPuxou de uma gaveta uma placa de madeira nova, cheirando a verniz, e um ferro de marcar do tamanho de um polegar. Esquentou a ponta na lamparina do balcão, em silêncio, enquanto o salão inteiro fingia não estar olhando. Então queimou um \"E\" no canto da placa, com o nome \"Wyn\" embaixo, e a empurrou pelo balcão.\n\n— Dez de dez. Rank E. Parabéns, senhor Wyn. O senhor é oficialmente um pouco menos ninguém.\n\nNa mesa do fundo, alguém bateu a caneca na madeira, duas vezes, devagar. Era o homem de barba ruiva.\n\n— Quanto ao rank A. — Hilda recolheu a placa velha, de F, e a jogou numa caixa. — Rank A é fera com nome, das que aparecem em canção, e o fundo dos labirintos. Rank E pega quest E e D, nada acima. O senhor sabe disso, porque eu disse há uma hora, e o senhor tem cara de quem não esquece nada.\n\nApoiou as mãos no balcão e baixou a voz.\n\n— Mas vou dizer uma coisa que eu não digo a todo E. Faça uma quest E. Uma só, de verdade, fora do muro ou num porão com coisa viva dentro. E me traga o cartão assinado. — A pena apontou para cima, para o teto, onde ficavam os escritórios do segundo andar. — Eu escrevo um relatório para o mestre desta filial. Relatório de guilda não mente por muito tempo, senhor Wyn, e esta guilda costuma promover depressa quem os relatórios mostram fora da escala.\n\nEndireitou-se, e a voz voltou ao tom de balcão.\n\n— Até lá, D é o seu teto. Tem uma escolta para Fittoa no quadro, se o senhor tiver uma semana livre. E os ratos da cervejaria continuam lá, e continuam do tamanho de cachorros.\n\nLá em cima, sentado numa viga do teto com as pernas balançando sobre o salão, Apeiron riu baixinho.\n\n— \"Um pouco menos ninguém.\" Gostei dela.\n\n🪪 Wyn: rank F → **E** (agora pode pegar quests E e D).\n\n1. Pegar o cartão dos ratos da cervejaria agora: \"Uma E de verdade, pra você escrever o tal relatório.\"\n2. Ler o cartão da escolta para Fittoa (rank D): quantos dias, quanto paga, quem vai junto\n3. Ir à Rua Larga tratar do pedido de tutor com o Mestre Arnholt\n4. \"Onde se come bem aqui perto? Eu pago. Tenho seis cobres.\"\n5. Ir ao balcão de material dos fundos e perguntar o que pagam melhor e onde caçar fora dos muros\n6. Outra ação (descreva)",
+  "revision_after": 25,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 726,
+    "label": "K450 Primavera 2, 12:06"
+  },
+  "assigned": {
+    "events": [
+      "E000038"
+    ],
+    "knowledge": [
+      "K0241",
+      "K0242",
+      "K0243",
+      "K0244"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0017"
+    ]
+  },
+  "applied_at": "2026-10-05T12:25:30+00:00"
+}

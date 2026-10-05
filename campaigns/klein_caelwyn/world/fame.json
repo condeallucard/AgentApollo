@@ -1,3 +1,11 @@
 {
-  "regions": {}
+  "regions": {
+    "loc_ars": {
+      "renome": 30,
+      "reputacao": 60,
+      "epithets": [
+        "o herdeiro de olhos de céu"
+      ]
+    }
+  }
 }

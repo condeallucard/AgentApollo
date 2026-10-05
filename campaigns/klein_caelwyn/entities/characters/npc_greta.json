@@ -1,0 +1,78 @@
+{
+  "id": "npc_greta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Greta",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 400,
+      "season": "inverno",
+      "day": 11
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "50 anos, larga e forte como um barril, braços vermelhos e sardentos arregaçados até os ombros; cabelo ruivo desbotado cor de palha preso num lenço; rosto quadrado de bochechas vermelhas de caldeira; avental de couro manchado de mosto sobre vestido marrom; marca de mordida rosada no dorso da mão esquerda",
+    "personality": "Direta, desconfiada, teimosa; não larga o que o marido construiu",
+    "voice": "Fala curto, aponta com o queixo",
+    "background": "Viúva, dona da Cervejaria Três Barris na Rua do Malte, perto do cais",
+    "earth_background": null,
+    "wants": "Salvar a cerveja da estação",
+    "wound": "O marido morto que construiu a cervejaria"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 9,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 350
+  },
+  "location": "loc_cervejaria_tres_barris",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

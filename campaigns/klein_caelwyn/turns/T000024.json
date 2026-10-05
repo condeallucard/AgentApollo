@@ -1,0 +1,191 @@
+{
+  "turn": "T000024",
+  "session": "S0001",
+  "base_revision": 22,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 676
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [],
+    "summary": "/retcon aprovado: build overpower (fogo, água, desintoxicação, golpe divino, invocação e espada Deus-Norte → Santo; Infinito como barreira sempre ligada e golpe herdado em terra/vento) + correção do valor do cartão de tutor"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de mesa aprovada pelo jogador; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.disciplines.fogo",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.disciplines.agua",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.disciplines.desintoxicacao",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.disciplines.golpe_divino",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.disciplines.invocacao",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.sword.rank",
+      "value": "santo",
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=poder_conceitual_heranca].mechanics",
+      "value": {
+        "always_on_barrier": "barreira",
+        "heritage_strike": [
+          "terra",
+          "vento"
+        ]
+      },
+      "reason": "retcon:build_overpower (aprovado pelo jogador)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "reason": "retcon:tutoria_faixa (aprovado pelo jogador: 3 pratas/semana fora da faixa de 2–5 pratas/mês)",
+      "value": "Klein entrou na guilda como 'Wyn' (rank F, zero quests): F/E pagam cobre pequeno; dinheiro real vem de material de fora dos muros ou de trabalho fora da guilda (cartão de tutor de magia, 4 pratas por mês com refeições); a investigação consome a parte de 2 ouros em um mês"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "retract": "K0233",
+      "reason": "retcon:tutoria_faixa (aprovado pelo jogador: 3 pratas/semana fora da faixa de 2–5 pratas/mês)"
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Quadro da guilda: entregas F, gato no telhado do templo de Milis (F), ratos grandes no porão de uma cervejaria da cidade baixa (E), escolta até Fittoa (D, fora do alcance) e um pedido privado de tutor de magia para o filho de 14 anos do Mestre Benedikt Arnholt, Casa dos Tecidos, Rua Larga (Avançado demonstrado, 4 pratas por mês com refeições)",
+        "about": [
+          "fac_guilda_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Retcon aprovado (corrige F0017): o pedido de tutor do Mestre Benedikt Arnholt paga 4 pratas por mês com refeições (faixa de tutoria comum, 2–5 pratas/mês), não 3 pratas por semana; é contrato privado, não quest",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "secret": false,
+      "by": "retcon"
+    },
+    {
+      "statement": "Retcon aprovado (build_overpower): Klein é Santo em fogo, água, desintoxicação, golpe divino, invocação e na espada Deus-Norte; o Infinito é barreira sempre ligada no rank de barreira (Rei) e os golpes com Ao/Aka são golpes herdados de terra/vento",
+      "about": [
+        "pc_klein"
+      ],
+      "secret": false,
+      "by": "retcon"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado: build do Klein ajustado (cinco disciplinas e espada a Santo; Infinito e golpe herdado na ficha) e valor do cartão de tutor corrigido para 4 pratas/mês",
+      "actors": [],
+      "location": "loc_guilda_ars",
+      "witnesses": [],
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Arrancar o cartão do tutor: \"Isso aqui. Ensinar é comigo.\"",
+      "Pegar o cartão dos ratos da cervejaria (rank E) e ir agora",
+      "Pegar uma pilha de quests F de uma vez: \"Me dá as dez. Volto antes do almoço.\"",
+      "Perguntar a Hilda onde ficam os bosques mais perto dos muros e o que o balcão de material paga melhor",
+      "Debruçar no balcão: \"Hilda, você já viu um príncipe se registrar como João Ninguém. E um herdeiro, já viu?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_hilda",
+    "fac_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "Na guilda de Ars, Hilda explicou o rank F e acompanhou os óculos escuros até o cartão de tutor pregado no canto do quadro — um pedido privado do Mestre Benedikt Arnholt: quatro pratas por mês, com refeições, para ensinar Água a um rapaz de catorze anos. A sobrancelha grossa dela está erguida.\n\n1. Arrancar o cartão do tutor: \"Isso aqui. Ensinar é comigo.\"\n2. Pegar o cartão dos ratos da cervejaria (rank E) e ir agora\n3. Pegar uma pilha de quests F de uma vez: \"Me dá as dez. Volto antes do almoço.\"\n4. Perguntar a Hilda onde ficam os bosques mais perto dos muros e o que o balcão de material paga melhor\n5. Debruçar no balcão: \"Hilda, você já viu um príncipe se registrar como João Ninguém. E um herdeiro, já viu?\"\n6. Outra ação (descreva)",
+  "revision_after": 23,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 676,
+    "label": "K450 Primavera 2, 11:16"
+  },
+  "assigned": {
+    "events": [
+      "E000035"
+    ],
+    "knowledge": [
+      "K0234"
+    ],
+    "facts": [
+      "F0018",
+      "F0019"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-05T11:42:45+00:00"
+}

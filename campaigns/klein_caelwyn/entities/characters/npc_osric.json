@@ -1,0 +1,80 @@
+{
+  "id": "npc_osric",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Osric",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 386,
+      "season": "outono",
+      "day": 2
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "64 anos, magro, cabeça toda branca, libré azul-celeste impecável; postura de quem anuncia visitas há quarenta anos",
+    "personality": "Formal, discreto, horrorizado com o que não está na agenda",
+    "voice": "Pigarreia antes de toda notícia",
+    "background": "Porteiro do Solar Caelwyn",
+    "earth_background": null,
+    "wants": "Uma manhã sem surpresas",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 9,
+      "VIT": 10,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_solar_caelwyn",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

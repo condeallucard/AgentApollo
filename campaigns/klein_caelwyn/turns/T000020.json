@@ -1,0 +1,412 @@
+{
+  "turn": "T000020",
+  "session": "S0001",
+  "base_revision": 18,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 576
+  },
+  "player_input": "[Antecedente] Ainda segurando a mão dela, erguê-la como a de um campeão: \"A palavra é minha? Então: ela lutou melhor que metade dos cavaleiros desta casa. E não tem casamento. Aplausos!\" E dizer bem baixo: foi mal pelo soco. Ouvir o que eles têm a dizer.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel",
+      "npc_lorenz",
+      "npc_gerhardt"
+    ],
+    "summary": "Erguer o braço de Mirabel como campeã, declarar que não há casamento e pedir aplausos; pedir desculpa pelo soco baixinho; ouvir o que os outros têm a dizer"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge npc_lorenz/npc_gerhardt/npc_odilia/npc_mirabel",
+    "rules/economy.json#purchasing_power_anchor"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Lorenz Valdric sabe de algo concreto (que nunca contou) sobre alguma das duas tentativas contra Klein?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "roll": 30,
+      "answer": "SIM",
+      "log_id": "D000008"
+    }
+  ],
+  "resolution": "Fala declarada, sem teste. A casa aplaude; Gerhardt acata a palavra e sai (mana calma demais). Odília: a parte do herdeiro é de 2 ouros por estação, passa pelo livro do tesouro, e a investigação a consome em um mês; depois Klein paga. Thomas começa amanhã. Oráculo (incerto 50%, d100=30, SIM): Lorenz sabia de algo — conta a Klein a pista da flecha (penas de ganso cinzento, entalhe de um flecheiro da Rua dos Cordoeiros, oficina vazia uma semana depois)",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Aceita ser erguida como campeã; responde ao 'foi mal' pedindo aviso da próxima vez e que ele lhe ensine 'aquilo dos pés'",
+      "uses_knowledge": [
+        "K0180"
+      ],
+      "perceived": [
+        "E000029"
+      ],
+      "agent_state": {
+        "mood": "leve",
+        "intentions": [
+          "Aprender o trabalho de pés do herdeiro Caelwyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Acata formalmente a palavra do herdeiro, despede-se de Lorenz e sai sem discutir — a mana calma demais",
+      "uses_knowledge": [
+        "K0121"
+      ],
+      "perceived": [
+        "E000029"
+      ],
+      "agent_state": {
+        "mood": "calmo, frio",
+        "intentions": [
+          "Encontrar outro caminho para pôr o herdeiro a serviço da casa"
+        ],
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Recolher-se e repensar a estratégia sem o casamento Valdric",
+              "status": "active"
+            }
+          ],
+          "current_step": 0
+        }
+      }
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Informa o custo: a parte do herdeiro (2 ouros por estação) passa pelo tesouro e a investigação a consome em um mês",
+      "uses_knowledge": [
+        "K0131"
+      ],
+      "perceived": [
+        "E000029"
+      ]
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Anuncia que começa a investigação amanhã",
+      "uses_knowledge": [
+        "K0141"
+      ],
+      "perceived": [
+        "E000029"
+      ]
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Aceita a palavra; por gratidão pela honra dada à filha, conta a Klein em particular a pista da flecha que nunca contou aos Caelwyn",
+      "uses_knowledge": [
+        "K0129"
+      ],
+      "perceived": [
+        "E000029"
+      ],
+      "agent_state": {
+        "mood": "grato, contido",
+        "intentions": [
+          "Ver o que o herdeiro faz com a pista da flecha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Para de sorrir e observa Lorenz com atenção nova",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000030"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_noivado].status",
+      "value": "resolved"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_noivado].hook",
+      "value": "Resolvido: Klein venceu o duelo de honra e declarou que não há casamento; a Casa Valdric aceitou a palavra"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "Pista de Lorenz: a flecha do jardim era de um flecheiro da Rua dos Cordoeiros (cidade baixa de Ars) que sumiu uma semana depois; Sir Thomas começa amanhã; a parte do herdeiro paga só um mês"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_urso].hook",
+      "value": "O noivado caiu, mas Lorenz saiu honrado e próximo do herdeiro; Gerhardt saiu calmo demais"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_caelwyn.json",
+      "path": "agenda",
+      "value": "Recuperar o peso na corte pelo herdeiro — agora sem o casamento Valdric; Gerhardt procura outro caminho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_caelwyn.json",
+      "path": "clocks[id=clk_casamento].filled",
+      "value": 0,
+      "reason": "o noivado caiu no duelo de honra; o relógio do casamento Valdric não tem mais objeto"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "A flecha do jardim (K439) tinha penas de ganso cinzento e o entalhe de um flecheiro da Rua dos Cordoeiros, na cidade baixa de Ars; uma semana depois a oficina estava vazia e o flecheiro sumido",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A flecha do jardim tinha penas de ganso cinzento e o entalhe de um flecheiro da Rua dos Cordoeiros (cidade baixa); uma semana depois a oficina estava vazia e o flecheiro sumido",
+        "about": [
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "npc_lorenz",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Minha parte é de 2 ouros por estação, administrada por Odília; a investigação de Sir Thomas a consome em um mês, e depois eu pago",
+        "about": [
+          "npc_odilia",
+          "npc_thomas"
+        ],
+        "source": "told",
+        "via": "npc_odilia",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A parte do herdeiro Caelwyn é de 2 ouros por estação, paga pelo tesouro da casa (Odília) e não diretamente a ele",
+      "about": [
+        "pc_klein",
+        "npc_odilia",
+        "fac_casa_caelwyn"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "A flecha da segunda tentativa (jardim, K439) tinha penas de ganso cinzento e o entalhe de um flecheiro da Rua dos Cordoeiros, na cidade baixa de Ars; uma semana depois a oficina estava vazia e o flecheiro sumido. Lorenz investigou e nunca contou aos Caelwyn",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "secret": true,
+      "by": "oracle"
+    },
+    {
+      "statement": "O noivado entre Klein Caelwyn e Mirabel Valdric foi desfeito pela palavra do herdeiro, vencedor do duelo de honra; a Casa Valdric aceitou",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "fac_casa_caelwyn",
+        "fac_casa_valdric"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O herdeiro Caelwyn venceu a noiva Valdric num duelo, ergueu o braço dela como campeã e desfez o noivado diante das duas casas",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "accurate": true,
+      "origin": "loc_solar_caelwyn"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o custo da investigação",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_seraphine",
+        "npc_liese",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz conta a Klein, em particular, a pista da flecha do jardim: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Klein desfaz o noivado erguendo Mirabel como campeã; Lorenz lhe dá a pista do flecheiro da Rua dos Cordoeiros",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O flecheiro da Rua dos Cordoeiros que fez a flecha do jardim sumiu uma semana depois da tentativa (pista de Lorenz)",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_lorenz"
+        ]
+      },
+      {
+        "kind": "promise",
+        "text": "Mirabel pediu que Klein lhe ensine o trabalho de pés",
+        "importance": 4,
+        "related": [
+          "pc_klein",
+          "npc_mirabel"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "O noivado Caelwyn–Valdric é desfeito; Lorenz entrega a Klein a primeira pista das tentativas de assassinato"
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã, pátio de treino — depois do duelo",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_odilia",
+      "npc_thomas",
+      "npc_aurel",
+      "npc_seraphine",
+      "npc_liese",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "O noivado caiu. Gerhardt saiu calmo demais. Odília avisou que a investigação come a parte do herdeiro em um mês. Lorenz acabou de contar, em particular, a pista do flecheiro da Rua dos Cordoeiros.",
+    "last_image": "Lorenz inclinando a cabeça para a saída, e Apeiron sem sorrir, olhando para ele"
+  },
+  "menu": {
+    "options": [
+      "A Lorenz: \"Obrigado, Marquês. Isso vale mais que o dote.\" E perguntar se os homens dele acharam mais alguma coisa",
+      "Chamar Sir Thomas para perto agora mesmo e contar a pista da Rua dos Cordoeiros",
+      "Ir à Rua dos Cordoeiros ainda hoje, sozinho, ver o que sobrou da oficina",
+      "Virar-se para Mirabel: \"Você quer aprender aquilo dos pés? Amanhã, aqui, depois do café.\"",
+      "Pensar no dinheiro: a placa do 'Wyn' no Bolso do Vazio pode pagar a investigação — ir à guilda"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_liese",
+    "npc_seraphine",
+    "npc_margit",
+    "npc_bertram",
+    "npc_gerhardt",
+    "npc_lorenz",
+    "npc_odilia",
+    "npc_thomas",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_ars"
+  ],
+  "content_flags": [],
+  "narrative": "Klein não soltou a mão dela. Ergueu-a.\n\nLevantou o braço de Mirabel bem alto, acima das duas cabeças, como se ergue o braço de um campeão no fim de uma luta de feira. Ela foi pega de surpresa e quase tropeçou para o lado dele.\n\n— A palavra é minha? Então: ela lutou melhor que metade dos cavaleiros desta casa. — A voz encheu o pátio sem esforço. — E não tem casamento. Aplausos!\n\nPor meio segundo, nada.\n\nEntão Liese bateu palmas na janela do meio, sozinha, alto e sem ritmo nenhum, e o resto da casa foi atrás. Primeiro os rapazes da estrebaria, depois as cozinheiras, depois a janela inteira do segundo andar. Seraphine aplaudia rindo, com a covinha funda. Margit, na porta da cozinha, tinha largado o pano de prato e batia as mãos grossas com cara de quem não aprovava nada daquilo. Até um dos quatro guardas de faixa carmesim, junto ao muro, bateu duas palmas antes de se lembrar de onde estava.\n\nBertram não aplaudiu. Estava roxo.\n\nNo meio do barulho, Klein inclinou a cabeça para o lado dela e disse baixinho, só para ela:\n\n— Foi mal pelo soco.\n\nMirabel, com o braço ainda lá em cima e o rosto vermelho de poeira, de esforço e de alguma outra coisa, respondeu sem olhar para ele e sem mexer muito a boca:\n\n— Da próxima vez, avisa antes. — Pausa. — E me ensina aquilo dos pés.\n\nEle baixou o braço dela. Ela soltou a mão dele por último.\n\nGerhardt foi o primeiro a se mover. Atravessou o pátio sem pressa até ficar diante do sobrinho-neto, com o manto azul-celeste limpo no meio da poeira, e inclinou a cabeça um grau, o mínimo que a etiqueta exigia.\n\n— A casa ouviu a palavra do herdeiro — disse, com a voz perfeita. — Marquês Valdric, a Casa Caelwyn lamenta o incômodo da viagem.\n\nVirou-se e saiu, com Bertram mancando atrás dele, resmungando sobre gestos de estrebaria. Nos Seis Olhos, a mana de Gerhardt não estava vermelha nem tremendo. Estava calma, calma demais, como água que escolheu outro caminho para descer.\n\nOdília ficou. Abriu o livro-caixa em cima do antebraço, como uma escrivaninha.\n\n— Jovem senhor. Já que o senhor ganhou a investigação, permita-me dizer quanto ela custa. — Correu o dedo seco por uma coluna. — A parte do herdeiro é de dois ouros por estação, e passa por este livro, não pelo seu bolso. Informantes, guardas, uma viagem ou duas: uma investigação de verdade come isso em um mês. — Fechou o livro com o mesmo estalo seco. — Depois disso, o senhor é quem paga, como votamos.\n\n— Começo amanhã — disse Sir Thomas, a quem ninguém tinha perguntado nada. — Com o que houver.\n\nLorenz foi o último. Descruzou os braços, falou alguma coisa curta aos guardas, que se afastaram para junto dos cavalos, e veio até Klein. Parou perto o bastante para falar sem que o pátio ouvisse. Mirabel ficou a dois passos, de olho no pai.\n\n— A Casa Valdric aceita a palavra. — A voz grave saiu baixa. — Você ergueu a mão da minha filha diante da sua casa inteira, herdeiro. Isso não se esquece.\n\nFicou um instante calado, medindo-o. Depois pareceu decidir alguma coisa.\n\n— Você disse que não acha que fomos nós. Metade de Ars acha. Há onze anos, depois da flecha no jardim, eu também quis saber quem tinha posto o nome da minha casa naquela história. Mandei os meus homens atrás. — Os olhos dele foram para Mirabel e voltaram. — A flecha tinha penas de ganso cinzento e um entalhe na haste que só uma oficina de Ars fazia. Era de um flecheiro da cidade baixa, na Rua dos Cordoeiros. Quando os meus homens chegaram, uma semana depois, a oficina estava vazia, a forja fria, e o flecheiro tinha sumido. Ninguém na rua sabia para onde.\n\nPausa.\n\n— Nunca contei aos Caelwyn. Na época, ia parecer desculpa de culpado. — Inclinou a cabeça para o muro, para a saída. — Agora você sabe o que eu sei.\n\nLá em cima, Apeiron tinha parado de sorrir. Olhava para Lorenz com uma atenção nova, de quem acabou de ver uma peça se mexer no tabuleiro.\n\n🎲 Oráculo (incerto, 50%): Lorenz sabe de algo concreto sobre as tentativas? → d100 = 30 → SIM\n⚙️ probabilidade fixada antes da rolagem (gm/dice_and_oracle.md)\n\n💍 Noivado desfeito. 🔎 Nova pista: o flecheiro da Rua dos Cordoeiros. 💰 A investigação consome a sua parte (2 ouros) em um mês.\n\n1. A Lorenz: \"Obrigado, Marquês. Isso vale mais que o dote.\" E perguntar se os homens dele acharam mais alguma coisa\n2. Chamar Sir Thomas para perto agora mesmo e contar a pista da Rua dos Cordoeiros\n3. Ir à Rua dos Cordoeiros ainda hoje, sozinho, ver o que sobrou da oficina\n4. Virar-se para Mirabel: \"Você quer aprender aquilo dos pés? Amanhã, aqui, depois do café.\"\n5. Pensar no dinheiro: a placa do 'Wyn' no Bolso do Vazio pode pagar a investigação — ir à guilda\n6. Outra ação (descreva)",
+  "revision_after": 19,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 591,
+    "label": "K450 Primavera 2, 09:51"
+  },
+  "assigned": {
+    "events": [
+      "E000029",
+      "E000030"
+    ],
+    "knowledge": [
+      "K0196",
+      "K0197",
+      "K0198",
+      "K0199",
+      "K0200",
+      "K0201",
+      "K0202",
+      "K0203",
+      "K0204",
+      "K0205",
+      "K0206",
+      "K0207",
+      "K0208",
+      "K0209",
+      "K0210",
+      "K0211",
+      "K0212",
+      "K0213",
+      "K0214"
+    ],
+    "facts": [
+      "F0013",
+      "F0014",
+      "F0015"
+    ],
+    "rumors": [
+      "R0003"
+    ],
+    "memory": [
+      "M0015",
+      "M0016"
+    ]
+  },
+  "applied_at": "2026-10-05T02:05:24+00:00"
+}

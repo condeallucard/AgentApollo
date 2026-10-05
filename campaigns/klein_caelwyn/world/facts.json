@@ -49,6 +49,439 @@
         "day": 162000,
         "by": "setup"
       }
+    },
+    {
+      "id": "F0004",
+      "statement": "O Marquês Aurel tem voto no conselho da Casa Caelwyn e, em 22 anos, nunca votou contra Gerhardt",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0005",
+      "statement": "Primeira tentativa: Klein com 6 meses, homem com faca ao lado do berço (Seraphine acordou); segunda: Klein com 7 anos, flecha parada no ar no jardim. Nenhuma tocou nele",
+      "about": [
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0006",
+      "statement": "Retcon aprovado: o 'Wyn' só foi registrado na guilda de Ars (rank F) e nunca fez missão; ninguém sabe dele, nem Margit. Os conhecimentos K0012 (Margit) e K0016 (Klein) sobre Margit saber do Wyn ficam ANULADOS e não podem ser usados",
+      "about": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000008",
+        "day": 162000,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0007",
+      "statement": "Retcon aprovado: o relógio 'Dinheiro, nome e direito de recusar' volta a 0/6 — a suspeita de Gerhardt e a pergunta do valete não acharam nada; ele só avança quando Gerhardt achar algo concreto ou agir",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000008",
+        "day": 162000,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0008",
+      "statement": "Em Ars, 'terceira hora' é a terceira hora depois do nascer do sol, por volta das nove da manhã",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000010",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0009",
+      "statement": "Costume da Casa Valdric ('A lâmina decide'): questão de honra que divide a casa se resolve em duelo diante de testemunhas, e o resultado não se desfaz; se a noiva vence o noivo num duelo de honra, o compromisso cai",
+      "about": [
+        "fac_casa_valdric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000012",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0010",
+      "statement": "Klein e Mirabel pactuaram em segredo: duelo de honra de verdade no conselho, e, vença quem vencer, o casamento não acontece",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000014",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0011",
+      "statement": "O conselho da Casa Caelwyn tem assento para Gerhardt (chefe), Odília (tesouro), Bertram, Sir Thomas Ellerin (mestre de armas, por serviço), o Marquês Aurel e o herdeiro",
+      "about": [
+        "fac_casa_caelwyn"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000015",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0012",
+      "statement": "O conselho Caelwyn aprovou 4×2 (Thomas, Odília, Aurel e Klein contra Gerhardt e Bertram): se Klein vencer o duelo, a palavra sobre o casamento é dele; a investigação das tentativas fica com Sir Thomas, custeada pela parte do herdeiro",
+      "about": [
+        "fac_casa_caelwyn",
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000017",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0013",
+      "statement": "A parte do herdeiro Caelwyn é de 2 ouros por estação, paga pelo tesouro da casa (Odília) e não diretamente a ele",
+      "about": [
+        "pc_klein",
+        "npc_odilia",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0014",
+      "statement": "A flecha da segunda tentativa (jardim, K439) tinha penas de ganso cinzento e o entalhe de um flecheiro da Rua dos Cordoeiros, na cidade baixa de Ars; uma semana depois a oficina estava vazia e o flecheiro sumido. Lorenz investigou e nunca contou aos Caelwyn",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0015",
+      "statement": "O noivado entre Klein Caelwyn e Mirabel Valdric foi desfeito pela palavra do herdeiro, vencedor do duelo de honra; a Casa Valdric aceitou",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "fac_casa_caelwyn",
+        "fac_casa_valdric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0016",
+      "statement": "No dia da flecha (K439), Sir Thomas Ellerin respondia pela guarda do solar: pôs dois homens no jardim e foi conferir o portão norte",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000021",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0017",
+      "statement": "Na filial da guilda de Ars há um pedido de tutor de magia (Água) para o filho de 14 anos do Mestre Benedikt Arnholt, mercador da Casa dos Tecidos, Rua Larga: exige demonstrar rank Avançado; paga 3 pratas por semana com refeições",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000023",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0018",
+      "statement": "Retcon aprovado (corrige F0017): o pedido de tutor do Mestre Benedikt Arnholt paga 4 pratas por mês com refeições (faixa de tutoria comum, 2–5 pratas/mês), não 3 pratas por semana; é contrato privado, não quest",
+      "about": [
+        "fac_guilda_ars"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000024",
+        "day": 162001,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0019",
+      "statement": "Retcon aprovado (build_overpower): Klein é Santo em fogo, água, desintoxicação, golpe divino, invocação e na espada Deus-Norte; o Infinito é barreira sempre ligada no rank de barreira (Rei) e os golpes com Ao/Aka são golpes herdados de terra/vento",
+      "about": [
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000024",
+        "day": 162001,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0020",
+      "statement": "O flecheiro da Rua dos Cordoeiros que fez a flecha do jardim chamava-se Ossian; desapareceu numa noite de K439 deixando a forja acesa",
+      "about": [
+        "loc_rua_cordoeiros",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0021",
+      "statement": "Debaixo das pontes de Ars, perto do Mercado do Rio, duas bocas de esgoto velho estão com a grade torta para fora, como o ralo da Três Barris",
+      "about": [
+        "loc_mercado_do_rio",
+        "loc_cervejaria_tres_barris"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0022",
+      "statement": "Em Ars há a Rua das Lanternas (casas baratas, algumas com mulheres adultas escravizadas sob selo de obediência) e a Casa do Jardim Âmbar (cortesãs adultas livres por contrato; convite ou um ouro a noite)",
+      "about": [
+        "loc_rua_das_lanternas",
+        "loc_casa_jardim_ambar"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000032",
+        "day": 162001,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0023",
+      "statement": "Retcon aprovado (corrige F0022): a Casa do Jardim Âmbar cobra a partir de duas pratas a noite (não um ouro); na Rua das Lanternas, de 5 a 15 cobres",
+      "about": [
+        "loc_casa_jardim_ambar",
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000034",
+        "day": 162001,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0024",
+      "statement": "O Marquês Aurel ordenou a Odília que a investigação de Sir Thomas seja paga da parte do marquês; a parte do herdeiro (2 ouros por estação) fica livre",
+      "about": [
+        "npc_aurel",
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000036",
+        "day": 162002,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0025",
+      "statement": "Livro-caixa da guilda de Ars: no 9º dia de outono de K439, o flecheiro Ossian cancelou o fornecimento de flechas e devolveu 3 pratas de adiantamento por 'uma encomenda particular de uma casa de cima, paga em ouro'; sumiu três dias depois",
+      "about": [
+        "loc_rua_cordoeiros",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000037",
+        "day": 162002,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0026",
+      "statement": "O ofício hereditário da Casa Caelwyn é Guardião das Proteções do Palácio de Prata, pago pela coroa a 12 ouros por estação; desde a morte do último grande mago Caelwyn, Gerhardt o sustenta com remendos",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000038",
+        "day": 162002,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0027",
+      "statement": "Retcon aprovado: Mirabel não pediu a Klein que lhe ensinasse o trabalho de pés (boxe da Terra, exclusivo do Reencarnado — SM §5-A) e não mandou bilhete marcando aula; a fala dela no T000020 ('e me ensina aquilo dos pés') e o bilhete do T000036/T000038 ficam ANULADOS",
+      "about": [
+        "npc_mirabel",
+        "pc_klein"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000040",
+        "day": 162002,
+        "by": "retcon"
+      }
+    },
+    {
+      "id": "F0028",
+      "statement": "O Palácio de Prata tem 312 proteções de barreira tecidas pelos Caelwyn há nove gerações; o tecido se desgasta e precisa ser relido e retecido; as galerias da ala leste estão finas",
+      "about": [
+        "loc_palacio_de_prata",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000041",
+        "day": 162002,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0029",
+      "statement": "Klein reteceu numa tarde a trama de barreira inteira da ala leste do Palácio de Prata (galeria, três salas de guarda, janelas), diante de Gerhardt e do camareiro-mor",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000043",
+        "day": 162002,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0030",
+      "statement": "Klein Caelwyn aceitou o ofício de Guardião das Proteções do Palácio de Prata: 16 ouros por estação (8 no nome dele, 8 para a casa), 1 inspeção por semana, chamado incluído, contrato à parte fora das proteções",
+      "about": [
+        "pc_klein",
+        "fac_casa_caelwyn",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000044",
+        "day": 162002,
+        "by": "gm"
+      }
     }
   ]
 }

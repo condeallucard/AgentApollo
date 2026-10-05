@@ -1,0 +1,27 @@
+{
+  "npc": "npc_liese",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Saber se o irmão vai embora"
+  ],
+  "mood": "com medo de ser deixada",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000035",
+    "decision": "Encosta no irmão e diz que, se ele for, ela vai atrás com o Tobi",
+    "uses_knowledge": [
+      "K0286"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "Meu irmão diz que é preguiçoso demais pra ir embora; se ele for, eu vou atrás com o Tobi.",
+      "from_knowledge": [
+        "K0286"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000041"
+}

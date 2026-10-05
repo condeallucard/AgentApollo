@@ -10,19 +10,28 @@
   ],
   "plan": null,
   "intentions": [
-    "Falar com o filho de verdade, pela primeira vez em anos"
+    "Ser pai em voz alta, mesmo que ninguém veja"
   ],
-  "mood": "exausto, aberto",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000005",
-    "decision": "Fica na galeria depois que o tio sai e admite ao filho que todos têm medo dele, inclusive ele",
+    "turn": "T000036",
+    "decision": "Fora de cena: vai a Odília e manda que a investigação de Thomas seja paga da parte do marquês, não da do filho",
     "uses_knowledge": [
       "K0010"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000005"
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "Votei contra Gerhardt e paguei a investigação do meu bolso; ainda tenho medo por ele, mas já não tenho vergonha de ter.",
+      "from_knowledge": [
+        "K0010",
+        "K0043"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000041"
 }

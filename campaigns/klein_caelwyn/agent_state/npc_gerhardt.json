@@ -15,35 +15,42 @@
     }
   ],
   "plan": {
-    "goal": "G1",
+    "goal": "G2",
     "steps": [
       {
-        "text": "Anunciar o noivado na apresentação",
+        "text": "Oferecer o ofício de Guardião das Proteções ao herdeiro",
         "status": "done"
       },
       {
-        "text": "Reunir o conselho e fixar os termos",
+        "text": "Apresentá-lo ao camareiro-mor nesta estação",
         "status": "pending"
       }
     ],
     "current_step": 1
   },
   "intentions": [
-    "Descobrir se Klein tem dinheiro ou meio próprio fora da casa",
-    "Dobrar Klein no conselho de amanhã"
+    "Acertar com o camareiro o selo e a apresentação do Guardião"
   ],
-  "mood": "frio, desconfiado",
+  "mood": "em paz, pela primeira vez em anos",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000005",
-    "decision": "Não cede à provocação: responde que Klein é o risco da casa, não a sorte; guarda o 'eu me viro' para investigar e sai",
+    "turn": "T000044",
+    "decision": "Responde que sim, é a melhor coisa para a casa desde que enterrou o bisavô; fica para acertar a papelada com o camareiro",
     "uses_knowledge": [
-      "K0009",
-      "K0035"
+      "K0205"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000005"
+  "reflections": [
+    {
+      "day": 162002,
+      "text": "O herdeiro não é risco nem sorte: é o Guardião que esta casa não tinha havia três gerações; a corrente do dinheiro nunca prendeu nada.",
+      "from_knowledge": [
+        "K0332",
+        "K0044"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000044"
 }

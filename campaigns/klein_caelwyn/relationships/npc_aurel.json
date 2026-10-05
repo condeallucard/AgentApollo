@@ -3,13 +3,24 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 2,
+      "bond": 4,
       "attitude": "neutral",
       "romance": false,
       "wants": "Que ele salve a casa sem odiá-lo",
       "wound": "O medo que sente do filho",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000017",
+      "history": [
+        {
+          "turn": "T000006",
+          "change": 1,
+          "why": "o filho perguntou o porquê em vez de acusar, e ele conseguiu responder"
+        },
+        {
+          "turn": "T000017",
+          "change": 1,
+          "why": "votou com o filho contra Gerhardt pela primeira vez em 22 anos"
+        }
+      ]
     }
   ]
 }
