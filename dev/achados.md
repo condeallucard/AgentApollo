@@ -19,6 +19,16 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000037/38 · (1) Quest "D que vira S" sem
+  reclassificação e (2) o GM chamou de recompensa o que o jogador construiu.
+  **Resolvido com o autor:** (1) `rules/guild.json#reclassification` — a
+  guilda reclassifica pelo relatório e paga pela faixa nova. (2) SM §38-A
+  lido ao pé da letra: consequência não é eco; eco é o mundo dar ou oferecer
+  (`rules/social.json#victory_echo`, com escala local→mundo e dinheiro na
+  faixa de quest do rank da escala). Feito marcado `feat: true`; eco com
+  `echo_of` + `echo_kind`. Avisos `ECHO_MISSING` (7 dias sem eco) e
+  `ECHO_ONLY_NEGATIVE` (só medo/cobiça) no `apply`, `validate` e `recap`.
+
 - 2026-10-05 · `klein_caelwyn` T000027 · Escolta longa não pagava o tempo
   fora (faixa fixa por rank, sem diária nem custeio). **Resolvido:**
   `rules/economy.json#escort` — quest de escolta grava `escort_days` e o teto

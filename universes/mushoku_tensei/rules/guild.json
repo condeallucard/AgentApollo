@@ -31,6 +31,11 @@
     "A": "feras nomeadas, camadas fundas de labirinto",
     "S": "ameaça regional; um cartão por ano, às vezes"
   },
+  "reclassification": {
+    "source": "rpg_adaptation (achado klein_caelwyn T000037; regra que o NPC Konrad adotou em jogo)",
+    "rule": "quando o que a quest revela supera o rank do cartão (investigação 'D' que vira S), a guilda reclassifica pelo relatório e paga pela faixa do rank novo (economy.json#quest_rewards); set em quests/<id>.json#rank com reason 'guilda:<NPC>; <achado>'",
+    "not": "reclassificar a quest não promove o aventureiro (isso é promotion.fast_track)"
+  },
   "conduct": "Quests F/E rodam em montagem; cena só para quest com história (SM §22)",
   "party": {"named": true, "formations": ["vanguarda", "ataque", "meio", "retaguarda", "suporte", "batedor"], "loot_contract": "combinado ANTES (igual, por papel, por contribuição)"},
   "services": ["quadro de pedidos", "pagamento", "compra de materiais", "mensageria intercidades (cara, meses)", "apostas em brigas"],

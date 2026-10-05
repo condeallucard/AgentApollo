@@ -76,7 +76,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - **O canto é cena** (SM §38): versos com voz, mana acumulando visível, o
   mundo reagindo durante; vale para PC e NPC.
 - **Vitória tem eco** (SM §38-A): toda vitória gera mudança visível no
-  mundo (reações, ofertas, medo, fama coerente com a escala).
+  mundo (reações, ofertas, medo, fama coerente com a escala). O eco é o
+  mundo **dando ou oferecendo** algo, não a consequência do que o PC
+  construiu (`gm_conduct.md` §9, `rules/social.json#victory_echo`).
 
 ## 5. O mundo na cena
 

@@ -26,6 +26,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _table_rules(c, rep)
     _sovereignty(c, rep)
     _quest_rewards(c, rep)
+    _echoes(c, rep)
     _prices(c, rep)
     _population(c, rep)
     _cast_rotation(c, rep, chars)
@@ -408,6 +409,54 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
         if not lo <= paid <= hi and not q.get("reward_reason"):
             rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
                                       f"(SM §24; justificar em 'reward_reason')", f"quests/{qid}.json")
+
+
+# ---------------------------------------------------------------- vitória tem eco (SM §38-A)
+def _ids(v) -> list:
+    return v if isinstance(v, list) else [v] if v else []
+
+
+def echoes_due(c: Campaign) -> list[dict]:
+    """Feitos públicos do PC sem eco depois do prazo, ou só com eco negativo — rules/social.json#victory_echo."""
+    rule = c.universe.rules("social").get("victory_echo", {})
+    neg = set(rule.get("negative_kinds", []))
+    events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
+    echoes: dict[str, list] = {}
+    for e in events:
+        for fid in _ids(e.get("echo_of")):
+            echoes.setdefault(fid, []).append(e.get("echo_kind"))
+    pc, today, out = c.meta.get("player_character"), c.today(), []
+    for e in events:
+        if not (e.get("feat") and pc in (e.get("actors") or []) and e.get("witnesses")
+                and int(e.get("importance", 0)) >= int(rule.get("min_importance", 6))):
+            continue
+        kinds = echoes.get(e.get("id"), [])
+        if not kinds and today - int(e.get("day", today)) >= int(rule.get("days", 7)):
+            out.append({"event": e["id"], "summary": e.get("summary"), "problem": "ECHO_MISSING"})
+        elif kinds and all(k in neg for k in kinds):
+            out.append({"event": e["id"], "summary": e.get("summary"), "problem": "ECHO_ONLY_NEGATIVE"})
+    return out
+
+
+def _echoes(c: Campaign, rep: Report) -> None:
+    rule = c.universe.rules("social").get("victory_echo", {})
+    kinds = set(rule.get("positive_kinds", [])) | set(rule.get("negative_kinds", []))
+    ids = {e.get("id") for rel in c.listdir("events") for e in c.load(rel).get("events", [])}
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            if not e.get("echo_of"):
+                continue
+            for fid in _ids(e["echo_of"]):
+                if fid not in ids:
+                    rep.error("REF", f"{e.get('id')}: echo_of aponta para evento inexistente {fid}", rel)
+            if e.get("echo_kind") not in kinds:
+                rep.error("ECHO_KIND", f"{e.get('id')}: echo_kind '{e.get('echo_kind')}' fora de {sorted(kinds)} "
+                                       f"(rules/social.json#victory_echo)", rel)
+    for d in echoes_due(c):
+        msg = ("feito público do PC sem eco do mundo no prazo: alguém precisa dar ou oferecer algo (SM §38-A — consequência "
+               "do que o PC construiu não conta)" if d["problem"] == "ECHO_MISSING"
+               else "feito só com eco negativo (medo/cobiça): falta um eco positivo, salvo motivo (rules/social.json#victory_echo)")
+        rep.warn(d["problem"], f"{d['event']} — {msg}", "events")
 
 
 # ---------------------------------------------------------------- preços praticados (SM §24)

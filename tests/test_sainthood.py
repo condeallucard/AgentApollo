@@ -56,6 +56,30 @@ class FameTest(SandboxCase):
         self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})])))
 
 
+class VictoryEchoTest(SandboxCase):
+    """SM §38-A: vitória que o mundo ignora = recompensa roubada (achado klein_caelwyn T000037/38: consequência do que o
+    PC construiu não é eco; eco é o mundo dar ou oferecer algo, de preferência positivo)."""
+
+    def echo(self, fid, kind):
+        return {"type": "social", "summary": f"eco ({kind})", "actors": ["npc_bruno", PC], "location": "loc_vila",
+                "echo_of": fid, "echo_kind": kind}
+
+    def codes(self, res):
+        return {w["code"] for w in res["warnings"]}
+
+    def test_feat_needs_a_positive_echo(self):
+        fid = self.play(events=[dict(FEAT, feat=True)])["assigned"]["events"][0]
+        self.assertNotIn("ECHO_MISSING", self.codes(self.play()))  # dentro do prazo
+        self.assertIn("ECHO_MISSING", self.codes(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 8 * 24 * 60})))
+        self.assertIn("ECHO_ONLY_NEGATIVE", self.codes(self.play(events=[self.echo(fid, "medo")])))
+        self.assertFalse({"ECHO_MISSING", "ECHO_ONLY_NEGATIVE"} & self.codes(self.play(events=[self.echo(fid, "presente")])))
+
+    def test_echo_must_point_to_a_feat_with_a_known_kind(self):
+        fid = self.play(events=[dict(FEAT, feat=True)])["assigned"]["events"][0]
+        self.assert_refused("ECHO_KIND", events=[self.echo(fid, "abraco")])
+        self.assert_refused("REF", events=[self.echo("E999999", "presente")])
+
+
 class DevotionTest(SandboxCase):
     def setUp(self) -> None:
         super().setUp()

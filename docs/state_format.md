@@ -349,6 +349,8 @@ item novo; o antigo não se retira.
 `reward_reason`, senão `QUEST_REWARD`). O dinheiro de rank baixo vem da venda de
 materiais, não da quest. Escolta grava `escort_days`: o teto passa a ser
 `economy.json#escort.daily[rank]` × dias, e comida e pousada são do contratante.
+Quest que revela mais que o cartão é reclassificada: `set` em `rank` com reason
+`guilda:<NPC>; <achado>`, e a recompensa segue a faixa nova (`guild.json#reclassification`).
 
 ```json
 {"threads": [{"id": "thread_corvo", "title": "O bando da estrada", "nature": "aventura", "status": "active",
@@ -374,6 +376,11 @@ materiais, não da quest. Escolta grava `escort_days`: o teto passa a ser
 `type`: `social | combat | encounter | travel | trade | discovery | death |
 faction | world | npc_offscreen | training | rest | quest | clock`.
 Encontro com monstro acima da faixa da região exige `cause`.
+Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). O
+eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
+ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito
+sem eco depois de 7 dias gera `ECHO_MISSING`, e feito só com medo ou cobiça
+gera `ECHO_ONLY_NEGATIVE` (avisos no `apply`, `validate` e `recap`).
 
 ## `turns/T<nnnnnn>.json` — registro do turno
 

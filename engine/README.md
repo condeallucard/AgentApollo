@@ -74,6 +74,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/economy.json`: `items.<id>.base`, `items.<id>.category` (casa com
   `regional_modifiers.<região>.<categoria>`).
 - `rules/social.json`: `rumor_propagation.*_days`, `fame.metrics`, `cast_rotation`,
+  `victory_echo.{min_importance, days, positive_kinds, negative_kinds}`,
   `seven_powers.seats`.
 - `rules/origins.json`: `mundo_pleno_dials`, `patron.dials`, `patron.silence_warning_turns`.
 - `rules/domain.json`: `population_floor`, `gdp.per_capita_gold_per_year`, `gdp.tax_share`,

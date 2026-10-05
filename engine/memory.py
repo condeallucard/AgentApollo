@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from . import calendar as cal_mod
 from .campaign import Campaign
+from .sm_rules import echoes_due
 from .world import anomaly_reaction_due, initiative_due
 from .errors import EngineError
 from .jsonio import write_atomic
@@ -79,6 +80,7 @@ def recap(c: Campaign) -> dict:
         "config": cfg,
         "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
         "anomaly_reaction": anomaly_reaction_due(c),
+        "echoes_due": echoes_due(c),
     }
 
 
@@ -124,6 +126,9 @@ def recap_text(data: dict) -> str:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
     for line in data.get("anomaly_reaction") or []:
         lines.append(f"⛪ {line}")
+    for d in data.get("echoes_due") or []:
+        what = "sem eco do mundo" if d["problem"] == "ECHO_MISSING" else "só com eco negativo"
+        lines.append(f"📣 Feito {what} (SM §38-A): {d['event']} — {d['summary']}")
     cfg = data.get("config") or {}
     lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
     if data.get("patron"):

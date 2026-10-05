@@ -48,6 +48,26 @@
       "reactors": ["org_igreja_milis"],
       "rule": "culto a pessoa viva (facção com 'venerates') ou renome ≥ limiar numa região: o tick lembra a reação da Igreja (Aceitação corteja e canoniza informalmente; Expulsão investiga e isola — ao mesmo tempo) até existir um fio ativo com o reator em 'related'"}
   },
+  "victory_echo": {
+    "source": "SM §38-A ('toda vitória gera mudança visível: reações, ofertas, portas, medo, fama — vitória que o mundo ignora = recompensa roubada'); escalas e prazos = rpg_adaptation",
+    "consequence_is_not_echo": "Consequência é o que o PC construiu jogando (promoção pela contagem, fama pelo rumor, aliado cultivado, contrato que ele negociou): não conta como eco. Eco é algo que alguém do mundo DÁ ou OFERECE por iniciativa própria em reação ao feito, com motivo de NPC (gratidão, cobiça, aliança, medo) decidido pelo rpg-npc-act. Nunca do patrono (isso é bênção, rpg-patron)",
+    "feat": "evento com 'feat': true, o PC em actors, testemunhas e importância ≥ min_importance",
+    "min_importance": 6,
+    "days": 7,
+    "days_source": "rpg_adaptation: o prazo do rumor que chega à cidade vizinha (rumor_propagation.neighbor_settlement_days)",
+    "positive_kinds": ["premio", "presente", "favor_devido", "oferta", "convite", "desconto", "hospitalidade", "mecenas", "titulo"],
+    "negative_kinds": ["medo", "cobica"],
+    "prefer_positive": "medo e cobiça são eco legítimo quando o feito pede (massacre, poder exibido), mas o feito precisa de pelo menos um eco positivo; só negativo vira aviso ECHO_ONLY_NEGATIVE, que o GM mantém apenas com motivo",
+    "by_scale": {
+      "local": {"money_as_quest_rank": "D", "examples": "refeição e pousada por conta da casa, desconto no ofício, favor devido, presente de artesão"},
+      "cidade": {"money_as_quest_rank": "C", "examples": "prêmio em dinheiro, presente de valor, convite a salão ou guilda, oferta de patrocínio"},
+      "regiao": {"money_as_quest_rank": "B", "examples": "contrato exclusivo, mecenas, audiência com nobre, item de família oferecido"},
+      "reino": {"money_as_quest_rank": "A", "examples": "título, terra, posto na corte, pensão da coroa"},
+      "mundo": {"money_as_quest_rank": "S", "examples": "monumento, convite de soberano, aliança de casa grande"}
+    },
+    "money": "dinheiro dado como eco fica na faixa de economy.json#quest_rewards do rank da escala (anti-inflação, SM §24)",
+    "record": "o eco é um evento com 'echo_of': <id do feito> (ou lista) e 'echo_kind'; aviso ECHO_MISSING no apply, validate e recap quando o feito passa 'days' dias sem eco"
+  },
   "rumor_propagation": {
     "source": "SM §28, §24-A (palavras); dias = rpg_interpretation",
     "same_settlement_days": 1,

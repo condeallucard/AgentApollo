@@ -131,6 +131,13 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
   beleza alta tem efeito social contínuo.
 - **Vitória tem eco** e **o mundo reage grande** (medo, cobiça, devoção,
   política) — nunca encolhe o PC.
+- **Consequência não é eco.** Promoção pela contagem, fama pelo rumor,
+  aliado cultivado e contrato negociado são o que o PC **construiu
+  jogando**; não contam como recompensa do mundo. Eco é alguém do mundo
+  **dar ou oferecer** algo por iniciativa própria em reação ao feito
+  (prêmio, presente, favor devido, convite, desconto, mecenas, título),
+  com motivo de NPC. De preferência positivo; medo e cobiça só quando o
+  feito pede. Escala e registro: `rules/social.json#victory_echo`.
 
 ## 10. Fases da vida (SM §9–§12)
 
