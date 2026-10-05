@@ -19,6 +19,16 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` (pergunta do jogador) · Rank de guilda
+  F→E exige 10 quests: e quem está muito acima da escala? O SM §22 só tem
+  a contagem; a lore da Guilda (reação à anomalia) diz que ela promove
+  rápido quem os relatórios mostram fora da escala. Não estava em regra e
+  o engine não conferia nada. Corrigido: `guild.json#promotion.fast_track`
+  (decisão de um NPC da guilda, `reason: guilda:<npc>`, um rank por vez,
+  ≥ 1 quest no rank atual) e `GUILD_PROMOTION` para promoção sem contagem
+  nem NPC, ou pulando rank (`engine/apply.py`, `gm/state_changes.md`,
+  `test_world_state.py::GuildPromotionTest`).
+
 - 2026-10-05 · `klein_caelwyn` T000023 · O pedido de tutor no quadro da
   guilda ofereceu 3 pratas por SEMANA (~12/mês); o SM §12 dá 2–5 pratas por
   MÊS + moradia ao tutor comum (Ouros só para tutor Santo ou prodígio de

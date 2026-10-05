@@ -11,7 +11,16 @@
     "C": {"to": "B", "rule": "dezenas de quests C + avaliação (evento)"},
     "B": {"to": "A", "rule": "histórico + recomendação (evento)"},
     "A": {"to": "S", "rule": "feito excepcional + sede mundial (evento)"},
-    "demotion": "existe (falhas repetidas)"
+    "demotion": "existe (falhas repetidas)",
+    "how": "a contagem é em guild.completed[<rank atual>] (quests concluídas daquele rank) e guild.consecutive; cumprida, a promoção sai no balcão, sem cena (SM §22: montagem)",
+    "fast_track": {
+      "source": "MUSHOKU_TENSEI_LORE_ORGANIZACOES (Guilda: 'reação à anomalia') + SM §22 (avaliação C→B, recomendação B→A)",
+      "rule": "a guilda percebe cedo quem está fora da escala, porque os relatórios de quest não mentem por muito tempo, e a reação padrão é promover rápido, oferecer as exclusivas mais caras e manter o cliente",
+      "how": "decisão de um NPC da guilda (recepcionista, mestre de filial, sede) no turno, com reason 'guilda:<id do NPC>' no set de guild.rank; pula a contagem do rank atual",
+      "requires": "pelo menos 1 quest concluída no rank atual (o relatório que a guilda leu) — rpg_adaptation",
+      "step": "um rank por decisão — rpg_adaptation; o mesmo vale para C→B, B→A e A→S, que já são por avaliação, recomendação ou sede",
+      "not": "o jogador não pede exame: é iniciativa da guilda, como reação a feitos que ela viu; nunca para S sem a sede mundial e um feito excepcional"
+    }
   },
   "quest_types": {
     "F": "urbano: entregas, limpeza, achar gato (centavos)",

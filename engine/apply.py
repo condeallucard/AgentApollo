@@ -599,6 +599,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
                 if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
                     _check_promotion(c, rep, rel, reasons, disc, rank)
+            # rank de guilda: contagem do SM §22 ou decisão de um NPC da guilda (guild.json#promotion.fast_track)
+            if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
+                _check_guild_promotion(c, rep, rel, b.get("guild") or {}, after.get("guild") or {}, reasons)
             # título é concedido, nunca autoproclamado (SM §29)
             if before is not None and not intent_type.startswith("creation."):
                 old_titles = {json.dumps(t, sort_keys=True, ensure_ascii=False) for t in b.get("titles", []) or []}
@@ -753,6 +756,27 @@ def _rank_or_none(u, rank) -> int | None:
         return u.rank_index(rank)
     except EngineError:
         return None
+
+
+def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: dict, reasons: list[str]) -> None:
+    ranks = c.universe.guild_ranks
+    o, n = old.get("rank"), new.get("rank")
+    if o not in ranks or n not in ranks or ranks.index(n) <= ranks.index(o):
+        return
+    if ranks.index(n) - ranks.index(o) > 1:
+        rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} pula rank; a promoção sobe um por vez (rules/guild.json#promotion)")
+        return
+    rule = c.universe.rules("guild")["promotion"].get(o) or {}
+    done = int((old.get("completed") or {}).get(o, 0) or 0)
+    if rule.get("quests_of_rank") and (done >= rule["quests_of_rank"] or int(old.get("consecutive", 0) or 0) >= rule.get("or_consecutive", 10 ** 9)):
+        return
+    by_guild = [r.split(":", 1)[1].split(";")[0].strip() for r in reasons if r.startswith("guilda:")]
+    if not any(c.character(npc) for npc in by_guild):
+        rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} sem a contagem ({done}/{rule.get('quests_of_rank', 'avaliação')}) nem "
+                                     f"reason 'guilda:<NPC da guilda>' — a guilda promove, o PC não se promove (SM §22)")
+    elif done < 1:
+        rep.error("GUILD_PROMOTION", f"{rel}: promoção acelerada exige ao menos 1 quest {o} concluída — é o relatório que a guilda leu "
+                                     f"(rules/guild.json#promotion.fast_track)")
 
 
 def _check_promotion(c: Campaign, rep: Report, rel: str, reasons: list[str], discipline: str, rank: str) -> None:

@@ -25,6 +25,7 @@ nunca são alvo de operação.
 | Situação | `reason` exigido |
 |---|---|
 | mana máxima sobe após a maturação | `trait:<id do traço>` presente na ficha |
+| rank de guilda sobe | contagem cumprida (`guild.completed[<rank>]`, `consecutive`) ou `guilda:<NPC da guilda>; <relatório>` (promoção acelerada, um rank, ≥ 1 quest no rank atual) |
 | disciplina ou espada sobe a Santo+ | `marco:<feito de demonstração>`, sempre; com tutor, `marco:<feito>; tutor:<id>` (rank acima) |
 | morto volta à vida | `ressurreicao:<cura rank deus>` ou `retcon:<motivo aprovado>` |
 | estágio da Herança sobe (SM XI-5) | `marco:<medio\|maior\|supremo>:<feito>` do nível do estágio |
@@ -51,7 +52,7 @@ Antes de aplicar, confirme **todos**:
 7. **Mana:** máximo não sobe após os `maturation_age` anos sem traço (SM §18).
 8. **Progressão:** Santo+ só com feito de demonstração; tutor é bônus, não porta (SM §36, `rules/progression.json#tutor`).
 9. **Vínculo:** `bond` não sobe em turno `time.*` (SM §32).
-10. **Quest:** aceitar no máximo 1 rank acima do rank de guilda (SM §21).
+10. **Quest:** aceitar no máximo 1 rank acima do rank de guilda (SM §21). Promoção pela contagem do SM §22 ou por decisão de um NPC da guilda diante de um PC fora da escala (`rules/guild.json#promotion.fast_track`; `GUILD_PROMOTION`); o jogador não pede exame.
 11. **Política:** ação hostil de facção (`hostile_to` + `faction`) só se a
     facção estiver no mapa político (SM §30).
 12. **Fauna:** encontro acima da faixa da região exige `cause` (SM §45).

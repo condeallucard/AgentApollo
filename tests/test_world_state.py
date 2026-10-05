@@ -93,6 +93,27 @@ class TutorTest(SandboxCase):
         self.play(intent={"type": "train.magic"}, state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "avancado")])
 
 
+class GuildPromotionTest(SandboxCase):
+    """SM §22 + rules/guild.json#promotion.fast_track: rank de guilda sobe pela contagem ou por decisão de um NPC da guilda."""
+
+    def rank(self, value, reason=None):
+        extra = {"reason": reason} if reason else {}
+        return [op("rules", "set", PCF, "guild.rank", value, **extra)]
+
+    def test_no_count_no_guild_npc_is_refused(self):
+        self.assert_refused("GUILD_PROMOTION", intent={"type": "social.guild"}, state_changes=self.rank("D"))
+        self.assert_refused("GUILD_PROMOTION", intent={"type": "social.guild"}, state_changes=self.rank("C", "guilda:npc_bruno"))
+
+    def test_count_or_consecutive_promotes(self):
+        self.play(intent={"type": "social.guild"}, state_changes=[op("rules", "set", PCF, "guild.consecutive", 5)])
+        self.play(intent={"type": "social.guild"}, state_changes=self.rank("D"))
+
+    def test_fast_track_needs_a_report(self):
+        self.assert_refused("GUILD_PROMOTION", intent={"type": "social.guild"}, state_changes=self.rank("D", "guilda:npc_bruno; relatório"))
+        self.play(intent={"type": "social.guild"}, state_changes=[op("rules", "set", PCF, "guild.completed", {"E": 1})])
+        self.play(intent={"type": "social.guild"}, state_changes=self.rank("D", "guilda:npc_bruno; relatório do porão"))
+
+
 class DeathTest(SandboxCase):
     """SM §1, §15: a morte é permanente (salvo cura de rank Deus ou /retcon aprovado)."""
 
