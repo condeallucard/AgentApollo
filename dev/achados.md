@@ -17,6 +17,13 @@
   narrativa de turnos antigos. Esperado: comparar só com NPCs mencionados
   no turno (mentions) e com a ficha no estado daquele turno. Arquivo:
   `engine/narration.py` (ou equivalente), `test_narration.py`.
+- 2026-10-05 · `klein_caelwyn` abertura da S0002 · `recap` mostra o relógio
+  em `K450 Primavera 3, 15:30`, mas a cena (`scene.json`, resumo S0001,
+  RETOMAR) diz "começo da noite do dia 3". O relógio ficou para trás da
+  narrativa nos últimos turnos (Thomas voltou ao anoitecer sem `time`
+  avançando). Esperado: turnos que consomem horas avançam o relógio, ou
+  `validate` avisa quando `scene.time_label` contradiz a hora do relógio.
+  Arquivo suspeito: `engine/validate.py` (sem checagem), `gm/turn.md`.
 
 - 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" foi citado
   na fala de Liese sem ficha; o `MENTION_UNREGISTERED` não pegou porque a
