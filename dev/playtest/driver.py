@@ -60,7 +60,8 @@ def _root() -> Path:
 def E(*args: str, ok: bool = True) -> dict:
     """Roda `python3 -m engine <args> --json` na sandbox e devolve o envelope {ok, errors, warnings, data}."""
     root = _root()
-    r = subprocess.run([sys.executable, "-m", "engine", *args, "--json"], cwd=root, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-m", "engine", *args, "--json"], cwd=root, capture_output=True, text=True,
+                       encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})  # Windows: cp1252 quebrava no acento
     try:
         env = json.loads(r.stdout)
     except json.JSONDecodeError:

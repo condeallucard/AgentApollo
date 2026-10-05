@@ -135,8 +135,11 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
     prov.append(dc_note)
 
     scale = "normal"
-    if vs:
-        target = _who(c, vs, turn)
+    spec = str(dc_spec).split(":")
+    if not vs and not vs_rank and rank and spec[0] == "threat" and len(spec) > 1:
+        vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
+    if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
+        target = _who(c, vs, turn) if vs else {}
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {vs}")
         trank = target_rank(c, target, rank_of, vs_rank)
@@ -504,18 +507,15 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
     return out
 
 
-def run_oracle(c: Campaign, likelihood: str, question: str, *, turn: str | None = None,
+def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None) -> dict:
+    """Fato do mundo que o estado não responde (gm/dice_and_oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
     u = c.universe
     chance = R.oracle_chance(u, likelihood)
-    res = dice_mod.roll("1d100", rng=rng)
-    value = res["total"]
-    yes = value <= chance
-    exceptional = value <= max(1, chance // 5) if yes else value > 100 - max(1, (100 - chance) // 5)
-    answer = ("SIM" if yes else "NÃO") + (" (excepcional)" if exceptional else "")
-    log = dice_mod.append_log(c.root, {"expr": "1d100", "mode": "oracle", "dice": res["dice"], "kept": value, "modifier": 0,
-                                       "total": value, "source": "engine", "purpose": f"oráculo: {question}", "turn": turn})
-    record = {"question": question, "likelihood": likelihood, "chance": chance, "roll": value, "answer": answer, "log_id": log["id"]}
+    misuse = R.oracle_misuse(u, question, why)
+    if misuse:
+        raise EngineError(*misuse)
+    rel = data = None
     if turn:
         from .apply import turn_rel
 
@@ -523,8 +523,19 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, turn: str | None 
         data = c.load_copy(rel)
         if data.get("status") != "proposed":
             raise EngineError("TURN_NOT_PROPOSED", f"só se anexa oráculo a turno proposto ({turn})")
+    res = dice_mod.roll("1d100", rng=rng)
+    value = res["total"]
+    answer = R.oracle_answer(u, chance, value)
+    log = dice_mod.append_log(c.root, {"expr": "1d100", "mode": "oracle", "dice": res["dice"], "kept": value, "modifier": 0,
+                                       "total": value, "source": "engine", "purpose": f"oráculo: {question}", "turn": turn})
+    record = {"question": question, "likelihood": likelihood, "chance": chance, "why": why.strip(), "roll": value,
+              "answer": answer, "log_id": log["id"]}
+    if data is not None:
         data.setdefault("oracle", []).append(record)
         data.setdefault("facts", []).append({"statement": f"{question} → {answer}", "by": "oracle", "about": []})
         c.write_now(rel, data)
-    line = f"🔮 Oráculo ({likelihood}, {chance}%): {question} → d100 = {value} → {answer}"
+    line = f"🔮 Oráculo ({likelihood}, {chance}%): {question} → d100 = {value} → {answer}\n⚙️ faixa {likelihood}: {why.strip()}"
+    meaning = R.oracle_rules(u).get("margin_meaning", {}).get(answer)
+    if meaning:
+        line += f"\n   ({answer}: {meaning})"
     return {"line": line, "oracle": record}

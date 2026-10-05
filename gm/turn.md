@@ -52,7 +52,9 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
    passaram `config.npc_initiative_every_turns` turnos sem iniciativa de
    NPC (o `recap` avisa)? Se sim, um NPC estabelecido age agora.
 5. **Lacuna factual** que o estado não responde → oráculo
-   (`gm/dice_and_oracle.md`), nunca o mais dramático.
+   (`gm/dice_and_oracle.md`), nunca o mais dramático. Antes, **quem age?**:
+   se alguém tenta algo, é `check` com a ficha dele; o oráculo só diz se a
+   coisa existe ou é verdade.
 
 ## 4. ATUALIZAR (persistir antes de narrar)
 

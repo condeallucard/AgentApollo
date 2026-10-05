@@ -29,9 +29,11 @@ python3 -m engine check <c> --actor pc_rudi --attr CON --rank-of agua --dc threa
 - **CD de tabela:** `threat:<F..S>[:boss]` · `social:<comum|profissional|elite_mortal|santo_mente_treinada|rei_entidade_menor|divino>[:N]`
   · `ac:<id>` · `passive:<id>:<ATR>`. Número solto (`--dc 15`) aparece
   marcado "⚠️ À MÃO".
-- **Resolução por escala:** `--vs <id>` (e `--vs-rank` se o alvo não tem
-  ficha com rank). 2+ ranks acima → sucesso automático, sem dado; 1 acima
-  → vantagem; abaixo → desvantagem.
+- **Resolução por escala:** `--vs <id>` contra quem tem ficha; `--vs-rank
+  <rank>` sozinho quando o alvo não tem ficha (rastro, fechadura, tarefa).
+  Com `--rank-of`, a CD `threat:<rank>` já aplica a escala sozinha: a
+  tarefa tem o rank da ameaça. 2+ ranks acima → sucesso automático, sem
+  dado; 1 acima → vantagem; abaixo → desvantagem.
 - `--adv` / `--dis` para vantagem/desvantagem de situação (antecedente do
   reencarnado, guia de monstros, terreno).
 - `--bonus N` para modificador situacional (aparece marcado).
@@ -56,16 +58,72 @@ margem ≥ +10 → **crítico** · ≥ 0 → **sucesso** · < 0 → **falha** ·
 
 ## Oráculo (lacunas do estado)
 
-Quando a resposta a uma pergunta factual **não está nos arquivos** ("tem
-guarda na porta dos fundos?", "o moleiro ainda está vivo?"):
+O oráculo responde **fato do mundo** que os arquivos não têm ("tem guarda
+na porta dos fundos?", "o moleiro ainda está vivo?"). Ele não responde se
+alguém **consegue** algo, nem o que um NPC **quer** ou **aceita**.
 
-1. Fixe a probabilidade **antes**, pelo que o mundo torna plausível:
-   `certo` 90 · `provavel` 70 · `incerto` 50 · `improvavel` 30 ·
-   `quase_impossivel` 10.
-2. `python3 -m engine oracle <c> --likelihood provavel --question "…" --turn T…`
-   (d100 ≤ chance = SIM; extremos = excepcional).
-3. A resposta vira **fato** (`facts`, `by: oracle`) e passa a valer para
-   sempre. O engine faz isso sozinho quando há `--turn`.
+### 1. Quem age?
+
+Antes de perguntar, veja se a pergunta tem um sujeito tentando algo:
+
+| Pergunta | É | Resolve com |
+|---|---|---|
+| "há vestígio na oficina?" | fato do mundo | oráculo |
+| "Klein percebe o vestígio?" | capacidade do PC | `check` com a ficha dele (escala) |
+| "Thomas achou testemunha?" | capacidade do NPC | `check` com a ficha do Thomas |
+| "Lorenz aceita a proposta?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
+| "Klein chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
+
+O engine recusa (`ORACLE_IS_CHECK`, sem gastar dado) a pergunta com palavra
+de tentativa ou de decisão (`rules/checks.json#oracle.ability_words`). A
+lista é uma rede de segurança, não a regra: o que escapa dela está em
+`#oracle.known_gaps`, e a regra continua sendo esta pergunta.
+
+### 2. Investigação em duas partes
+
+1. **Existe?** Oráculo, ou o que o fio já definiu ("ainda há resíduo de
+   mana na oficina de onze anos atrás?").
+2. **Alguém acha?** Só se existe: `check` de quem procura, com a regra de
+   escala. O Klein lendo mana com os Seis Olhos contra um rastro de rank D
+   é automático. Um cavaleiro perguntando no cais rola CAR contra
+   `social:comum`.
+
+Se a existência deu NÃO, não se rola a descoberta: não há o que achar ali.
+
+### 3. Pista central não morre num dado
+
+A pista de que o **fio ativo** precisa para andar (`threads.json`) nunca
+fica perdida por um NÃO ou por uma falha. Falhar custa **tempo, risco ou
+avanço do relógio do fio**, ou a pista chega por **outro caminho** (outra
+testemunha, outro lugar, um NPC que age). O NÃO vale no **escopo da
+pergunta**: "alguém no cais sabe?" → NÃO fecha o cais, não o mistério.
+Formule a pergunta com lugar e momento.
+
+### 4. Como consultar
+
+1. Fixe a faixa **antes**, pela âncora (`rules/checks.json#oracle.anchors`):
+   `certo` 90 (o estado quase garante) · `provavel` 70 (coerente, nada
+   contra) · `incerto` 50 (último recurso: há indício para os dois lados) ·
+   `improvavel` 30 (contraria o padrão, o tempo passado ou quem já procurou)
+   · `quase_impossivel` 10 (exigiria exceção).
+2. `python3 -m engine oracle <c> --likelihood improvavel --question "…" --why "…" --turn T…`
+   O `--why` é obrigatório (`ORACLE_WHY`): o que no estado, no cânone ou na
+   cena puxa a faixa para cima ou para baixo. Ele aparece ao jogador na
+   linha ⚙️.
+3. Resposta (d100 ≤ chance = SIM):
+
+| d100 | Resposta | Leitura |
+|---|---|---|
+| ≤ chance/5 | SIM (excepcional) | sim, e mais do que se perguntou |
+| até 5 abaixo da chance | SIM, mas | sim, com custo, limite ou complicação que já cabe no estado |
+| demais ≤ chance | SIM | sim |
+| até 5 acima da chance | NÃO, mas | não, mas aparece algo menor ou outro caminho que já cabe no estado |
+| demais > chance | NÃO | não |
+| > 100 − (100 − chance)/5 | NÃO (excepcional) | não, e pior do que se temia |
+
+4. A resposta vira **fato** (`facts`, `by: oracle`) e vale para sempre,
+   no escopo da pergunta. O engine faz isso sozinho quando há `--turn`.
+   Oráculo à mão (pool, sem Python) passa pelas mesmas checagens no `apply`.
 
 Nunca use o oráculo para decidir o que um NPC **quer** (isso é o papel NPC,
 com o conhecimento e os objetivos dele), nem para escalar contra o PC

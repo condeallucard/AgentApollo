@@ -106,6 +106,10 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
   (`campaign.json#config`).
 - **Interpretação generosa:** zona cinzenta dentro do contorno de um poder
   resolve a favor do jogador; limite novo se negocia fora da cena.
+- **A capacidade do PC conta na investigação:** "a pista existe?" é
+  oráculo, "o PC acha?" é teste com a ficha dele e a regra de escala. Os
+  sentidos e a escala do PC nunca viram cara ou coroa, e a pista de que o
+  fio precisa nunca morre num dado (`gm/dice_and_oracle.md`).
 - **Proibido puxar para trás:** NPC "imune" sem motivo de ficha, multidão
   indiferente a feito público, conselho de moderação não pedido.
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é

@@ -7,6 +7,7 @@ de preço: é a Justiça Absoluta / Anti-inflação expressa na assinatura.
 from __future__ import annotations
 
 import math
+import re
 
 from .errors import EngineError
 from .universe import Universe
@@ -219,14 +220,49 @@ def fauna_rank_index(u: Universe, rank: str) -> int:
     return order.index(rank) + 1
 
 
+def oracle_rules(u: Universe) -> dict:
+    rules = u.rules("checks").get("oracle")
+    if not rules or not rules.get("likelihoods"):
+        raise EngineError("NO_ORACLE_TABLE", "rules/checks.json sem 'oracle.likelihoods'")
+    return rules
+
+
 def oracle_chance(u: Universe, likelihood: str) -> int:
-    table = u.rules("checks").get("oracle_likelihoods") or DEFAULT_ORACLE
+    table = oracle_rules(u)["likelihoods"]
     if likelihood not in table:
         raise EngineError("BAD_LIKELIHOOD", f"probabilidade desconhecida: {likelihood} ({', '.join(table)})")
     return int(table[likelihood])
 
 
-DEFAULT_ORACLE = {"certo": 90, "provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10}
+def oracle_misuse(u: Universe, question: str, why: str | None) -> tuple[str, str] | None:
+    """O oráculo responde fato do mundo, com o porquê da faixa gravado; capacidade de quem age é teste (checks.json#oracle).
+    ponytail: lista de palavras de tentativa; o que fica fora dela passa (checks.json#oracle.known_gaps)."""
+    rules = oracle_rules(u)
+    if len((why or "").strip()) < int(rules.get("why_min_chars", 12)):
+        return "ORACLE_WHY", f"oráculo sem o porquê da faixa (--why): {rules.get('why_rule', '')}"
+    words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))
+    articles = set(rules.get("articles", []))
+    toks = re.findall(r"[a-zà-ÿ]+", (question or "").lower())
+    hit = next((w for i, w in enumerate(toks) if w in words or (w in if_verb and (i == 0 or toks[i - 1] not in articles))), None)
+    if hit:
+        return "ORACLE_IS_CHECK", (f"'{hit}' pergunta se alguém CONSEGUE ou DECIDE algo: é teste com a ficha de quem age (check, "
+                                   f"com a regra de escala) — ou, se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
+                                   f"Pergunte ao oráculo só o fato do mundo ('há…?', 'existe…?') e role a descoberta à parte "
+                                   f"(gm/dice_and_oracle.md)")
+    return None
+
+
+def oracle_answer(u: Universe, chance: int, value: int) -> str:
+    """SIM/NÃO; extremos = excepcional; perto do limite (margin_band) = 'SIM, mas' / 'NÃO, mas' (checks.json#oracle)."""
+    rules = oracle_rules(u)
+    frac, band = int(rules.get("exceptional_fraction", 5)), int(rules.get("margin_band", 0))
+    if value <= chance:
+        if value <= max(1, chance // frac):
+            return "SIM (excepcional)"
+        return "SIM, mas" if value > chance - band else "SIM"
+    if value > 100 - max(1, (100 - chance) // frac):
+        return "NÃO (excepcional)"
+    return "NÃO, mas" if value <= chance + band else "NÃO"
 
 
 def romance_eligible(u: Universe, character: dict, age: int | None) -> tuple[bool, str]:

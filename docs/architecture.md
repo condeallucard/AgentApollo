@@ -161,7 +161,7 @@ Python 3.10+, **somente biblioteca padrão** (JSON é nativo). Chamada única:
 | `validate <c>` | audita a campanha inteira (invariantes, referências, conteúdo) |
 | `roll <expr>` | dado do sistema (`secrets`), registrável no turno (`--turn`) |
 | `check <c> --actor … --attr … --dc …` | teste com números **lidos da ficha** e CD **lida da tabela**; imprime 🎲 e ⚙️ (procedência); registra no turno |
-| `oracle <c> --likelihood …` | pergunta de oráculo com probabilidade fixada antes; registrável como fato |
+| `oracle <c> --likelihood … --question … --why …` | fato do mundo com probabilidade fixada antes e o porquê; capacidade de quem age é `check`; registrável como fato |
 | `time advance <c> --minutes/--days` | avança o relógio e roda o **tick determinístico** (relógios de facção, eventos agendados, rumores, estação) via o mesmo `apply` |
 | `knows <c> <holder>` / `who-knows <c> <id>` | consultas de conhecimento |
 | `session open/close <c>` | sessão só abre/fecha por declaração do jogador; `close` exige o resumo e escreve `RETOMAR.md` |

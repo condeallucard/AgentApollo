@@ -101,7 +101,7 @@ python3 -m engine cast     <c> --caster <id> --discipline agua --rank santo [--o
 python3 -m engine attack   <c> --attacker <id> --target <id> [--weapon espada] [--discipline terra] [--nonlethal] --turn <T>
 python3 -m engine initiative <c> --actors <id>,<id> --turn <T>
 python3 -m engine roll     2d8+3          # dado do sistema
-python3 -m engine oracle   <c> --likelihood provavel --question "…"
+python3 -m engine oracle   <c> --likelihood provavel --question "há…?" --why "…"
 python3 -m engine time advance <c> --days 3   # tick determinístico do mundo
 python3 -m engine knows    <c> <holder>   # o que alguém sabe
 python3 -m engine domain   <c> <domínio> [--season --turn <T>]  # PIB e alertas; --season fecha a estação (SM §30)
@@ -121,8 +121,12 @@ Os dados **nunca** saem da sua imaginação. Ordem: `python3 -m engine
 check|roll` → `tools/roll 1d20+3` (shell) → pool `dice/pool.txt` da
 campanha. O `check` lê atributo e rank **da ficha** e a CD **da tabela**;
 mostre ao jogador as linhas `🎲` e `⚙️` (procedência). Pergunta factual
-que o estado não responde → **oráculo** com probabilidade fixada antes; a
-resposta vira fato. Entre inventar e pular tempo, pule; entre inventar e
+que o estado não responde → **oráculo** com probabilidade fixada antes e o
+porquê gravado (`--why`); a resposta vira fato. O oráculo responde **fato do
+mundo**, nunca se alguém **consegue** algo (isso é `check` com a ficha de
+quem age, com a regra de escala) nem o que um NPC quer ou aceita (papel
+NPC). Investigação: o oráculo diz se a pista **existe**, o teste diz se
+alguém a **acha**; pista de que o fio precisa nunca morre num dado. Entre inventar e pular tempo, pule; entre inventar e
 perguntar, pergunte. Protocolo: `gm/dice_and_oracle.md`.
 
 ## 9. Papéis (sistema de agentes)

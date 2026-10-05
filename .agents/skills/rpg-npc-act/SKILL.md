@@ -18,7 +18,8 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
    exatamente isso e nada mais.
 2. **Decidir** como ele, pelos objetivos e pela personalidade dele: reagir,
    avançar o plano, recusar, mentir, tomar iniciativa. Fora de cena: o
-   próximo passo do plano; incerteza → regras ou oráculo.
+   próximo passo do plano; incerteza → regras (desfecho do que ele tenta é `check`
+   com a ficha dele) ou oráculo (só fato do mundo).
 3. **Registrar** no turno:
    ```json
    {"npc": "<npc>", "decision": "…", "uses_knowledge": ["K…"], "perceived": ["@0"],

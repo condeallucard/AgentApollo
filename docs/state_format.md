@@ -405,6 +405,8 @@ gera `ECHO_ONLY_NEGATIVE` (avisos no `apply`, `validate` e `recap`).
              "source": "engine", "total": 6}],
   "oracle": [],
   "resolution": "Acerta; 1d8 = 6 de dano",
+  // oracle (quando há): {"question": "há…?", "likelihood": "improvavel", "chance": 30, "why": "…", "roll": 16,
+  //                      "answer": "SIM | SIM, mas | SIM (excepcional) | NÃO, mas | NÃO | NÃO (excepcional)", "log_id": "…"}
   "npc_decisions": [{"npc": "npc_bandido_2", "decision": "Foge para a mata", "uses_knowledge": [], "perceived": ["E000005"]}],
   "state_changes": [
     {"by": "rules", "op": "inc", "file": "entities/characters/npc_bandido_1.json", "path": "stats.hp.current", "value": -6, "reason": "roll:r2"},

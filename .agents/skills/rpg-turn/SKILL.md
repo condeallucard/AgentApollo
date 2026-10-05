@@ -19,7 +19,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
    - 2+ ranks acima do alvo: narrativo, sem dado (`check --vs` resolve); PC muito
      acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
-   - lacuna factual: `python3 -m engine oracle <c> --likelihood <…> --question "…" --turn T…`
+   - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
+     investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`)
    - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
    - mundo vivo: se o `recap` acusar o contador, um NPC age (`"initiative": true`)
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com

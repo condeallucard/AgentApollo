@@ -45,6 +45,57 @@
     "'A cena é importante' NUNCA sobe CD (SM §35)",
     "Atributos sociais muito acima do alvo: vitória fácil, celebrada (SM §35)"
   ],
+  "oracle": {
+    "source": "rpg_adaptation (protocolo gm/dice_and_oracle.md; faixas no molde de Mythic GME e Ironsworn); revisão de 2026-10-05 depois do achado klein_caelwyn T000031/T000044",
+    "likelihoods": {"certo": 90, "provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10},
+    "anchors": {
+      "certo": "o estado ou o cânone quase garantem; só uma exceção nega",
+      "provavel": "coerente com o que já se sabe, e nada aponta contra",
+      "incerto": "último recurso: há indício para os dois lados (diga quais no --why)",
+      "improvavel": "contraria o padrão do mundo, o tempo passado ou o que alguém já procurou ali",
+      "quase_impossivel": "exigiria uma exceção que o mundo não sugere"
+    },
+    "why_min_chars": 12,
+    "why_rule": "toda consulta grava o porquê da faixa escolhida (--why): o que no estado, no cânone ou na cena puxa para cima ou para baixo",
+    "exceptional_fraction": 5,
+    "exceptional_note": "SIM excepcional: d100 ≤ chance/5; NÃO excepcional: d100 > 100 − (100 − chance)/5",
+    "margin_band": 5,
+    "margin_meaning": {
+      "SIM, mas": "sim, com um custo, um limite ou uma complicação que já cabe no estado",
+      "NÃO, mas": "não, mas aparece algo menor ou outro caminho que já cabe no estado"
+    },
+    "ability_rule": "Quem age? Pergunta sobre alguém CONSEGUIR algo (perceber, achar, descobrir, convencer, vencer) é teste com a ficha de quem age (check, com a regra de escala), não oráculo. Reescreva sobre o fato do mundo ('há vestígio?', 'existe testemunha?') e role a descoberta à parte",
+    "ability_words": [
+      "consegue", "conseguem", "conseguiu", "conseguiram", "consiga", "consigam", "conseguir",
+      "percebe", "percebem", "percebeu", "perceberam", "perceba", "percebam", "perceber", "perceberia", "perceberiam",
+      "notou", "notaram", "notam",
+      "acha", "acham", "achou", "acharam", "ache", "achem", "achar",
+      "encontra", "encontram", "encontrou", "encontraram", "encontre", "encontrem", "encontrar",
+      "descobre", "descobrem", "descobriu", "descobriram", "descubra", "descubram", "descobrir",
+      "localiza", "localizam", "localizou", "localizaram", "localizar",
+      "rastreia", "rastreiam", "rastreou", "rastrear",
+      "identifica", "identificam", "identificou", "identificaram", "identificar",
+      "reconhece", "reconhecem", "reconheceu", "reconheceram", "reconheça", "reconhecer",
+      "convence", "convencem", "convenceu", "convenceram", "convença", "convencer",
+      "persuade", "persuadiu", "persuadir", "engana", "enganou", "enganar",
+      "vence", "vencem", "venceu", "venceram", "vença", "vencer",
+      "acerta", "acertou", "acertar", "derrotou", "derrotar",
+      "escapa", "escapou", "escapar", "resiste", "resistiu", "resistir",
+      "decifra", "decifrou", "decifrar",
+      "vê", "veem", "ouve", "ouvem", "sente", "sentem",
+      "capta", "captam", "captou", "captar", "repara", "reparam", "reparou", "reparar",
+      "ganha", "ganham", "ganhou", "ganhar",
+      "funciona", "funcionam", "funcionou", "funcionar",
+      "sucesso", "chance", "resultado",
+      "detecta", "detectam", "detectou", "detectar", "visível", "visíveis", "perceptível", "perceptíveis", "detectável",
+      "aceita", "aceitam", "aceitou", "aceitaram", "recusa", "recusam", "recusou", "recusaram",
+      "concorda", "concordam", "concordou"
+    ],
+    "ability_words_if_verb": ["nota"],
+    "articles": ["a", "uma", "da", "na", "pela", "sua", "minha", "essa", "esta", "aquela", "cada", "outra"],
+    "ability_words_note": "verbos de tentativa (presente, passado, subjuntivo), palavras de desfecho (sucesso, chance, resultado, funciona), percepção disfarçada de propriedade (visível, perceptível) e decisão de NPC (aceita, recusa, concorda — é papel NPC, não oráculo). As de desfecho e de propriedade pegam reformulações que burlavam a regra no estresse de 2026-10-05, ao preço de recusar às vezes um fato ('o círculo ainda funciona?' → 'ainda está ativo?'). 'nota' só conta como verbo: depois de artigo ('a nota de Mirabel') é bilhete. Ficam de fora os que também descrevem fato passado do mundo ('viu', 'ouviu', 'fugiu', 'sobreviveu', 'sabe'): 'existe alguém que viu?' é pergunta de fato",
+    "known_gaps": "o estresse de 2026-10-05 ainda passa: 'Klein abre a fechadura?', 'Mirabel cai no golpe?', 'Thomas pergunta e alguém responde?', 'Dá para Klein seguir o rastro?', 'Klein chega antes do anoitecer?' (tempo de viagem é regra, não oráculo). A guarda do engine é rede; a regra é a pergunta 'quem age?' do protocolo"
+  },
   "death_saves": {
     "source": "SM §34 + rpg_adaptation (CD)",
     "trigger": "PV 0 = caído, morrendo",

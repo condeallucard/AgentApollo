@@ -167,6 +167,22 @@ class CheckProvenanceTest(SandboxCase):
         res = checks.run_check(self.c, PC, "INT", "threat:B", rank_of="agua", vs="npc_davi", vs_rank="A")
         self.assertEqual(res["roll"]["mode"], "dis")
 
+    def test_scale_without_a_target_sheet(self):
+        """Rodada do oráculo (2026-10-05): Klein (Rei) lendo um rastro de rank D rolou dado — '--vs-rank' sem '--vs' era
+        ignorado em silêncio, e a CD de ameaça não dizia o rank da tarefa. Faixa inferior é narrativa (SM §34)."""
+        from support import character, create
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_mestra.json", character("npc_mestra", disciplines={"agua": "avancado"}))])
+        c = self.reopen()
+        self.assertEqual(checks.run_check(c, "npc_mestra", "CON", "threat:B", rank_of="agua", vs_rank="F")["roll"]["degree"],
+                         "auto_success")  # rastro sem ficha: --vs-rank sozinho
+        self.assertEqual(checks.run_check(c, "npc_mestra", "CON", "threat:F", rank_of="agua")["roll"]["degree"],
+                         "auto_success")  # a CD de ameaça já diz o rank da tarefa
+        self.assertEqual(checks.run_check(c, PC, "CON", "threat:F", rank_of="agua", rng=scripted(4, 15))["roll"]["mode"], "adv")
+        plain = checks.run_check(c, "npc_mestra", "CON", "threat:F", rng=scripted(9))  # sem rank da ficha: só atributo, rola
+        self.assertEqual(plain["roll"]["kept"], 9)
+
     def test_scale_auto_success_needs_no_roll(self):
         from support import character, create
 
@@ -187,11 +203,50 @@ class CheckProvenanceTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "BAD_DC")
 
 
+WHY = "a cena não diz e nada no estado aponta para um lado"
+
+# Achado klein_caelwyn (2026-10-05): 3 de 5 consultas trocaram teste de personagem por cara ou coroa.
+CAMPAIGN_ABILITY = [  # literais da campanha (T000031, T000044 ×2)
+    "Na oficina vazia do flecheiro (Rua dos Cordoeiros), há algum vestígio que os Seis Olhos percebam e os homens de "
+    "Lorenz não viram onze anos atrás?",
+    "Thomas descobriu, num dia de perguntas no cais, para onde Ossian foi (vivo ou morto)?",
+    "Thomas achou alguém que viu Ossian com o cliente da 'casa de cima' antes de sumir?",
+]
+CAMPAIGN_FACT = [  # literais da campanha (T000020, T000037): lacunas do mundo, uso certo
+    "Lorenz Valdric sabe de algo concreto (que nunca contou) sobre alguma das duas tentativas contra Klein?",
+    "A guilda de Ars tem algum registro útil sobre o flecheiro Ossian (fornecedor, contrato, pedido) de onze anos atrás?",
+]
+STRESS_ABILITY = [
+    "Klein consegue abrir a fechadura sem chave?", "O guarda percebe Klein entrando pelos fundos?",
+    "Mirabel vence o próximo duelo?", "Os bandidos encontraram o esconderijo enquanto Klein dormia?",
+    "Konrad reconhece o nome falso de Wyn?", "Greta acha que Klein mente?",  # opinião de NPC: papel NPC, não oráculo
+    "Lorenz convence o conselho a adiar a votação?", "A sentinela ouve os passos no telhado?",
+    "Klein vê o símbolo gravado na viga?", "Thomas localiza a casa de cima antes do anoitecer?",
+    # reformulações que passavam na 1ª rodada de estresse (capacidade disfarçada de fato)
+    "Há chance de Klein abrir a fechadura?", "Klein ganha a luta contra a rata-mãe?", "O plano de Klein funciona?",
+    "Thomas tem sucesso nas perguntas do cais?", "A investigação de Thomas dá resultado?",
+    "Os Seis Olhos captam algum resíduo na oficina?", "Klein repara em algo estranho?", "O guarda sente o cheiro de fumaça?",
+    # 2ª rodada: percepção disfarçada de propriedade, decisão de NPC, 'nota' verbo
+    "O resíduo é visível para os Seis Olhos?", "Os Seis Olhos detectam o resíduo?", "O flecheiro é perceptível na multidão?",
+    "Lorenz aceita a proposta de Klein?", "Greta recusa o pedido de Klein?", "Klein nota o resíduo?",
+]
+STRESS_FACT = [  # inclusive as três da campanha reescritas sobre o fato (a descoberta vira check à parte)
+    "Ainda há na oficina do flecheiro algum resíduo de mana de onze anos atrás?",
+    "Alguém no cais sabe para onde Ossian foi?",
+    "Existe no cais alguém que viu Ossian com o cliente da 'casa de cima'?",  # 'viu' = fato passado, não tentativa
+    "Ossian fugiu da cidade por conta própria?", "O moleiro sobreviveu ao inverno?",
+    "Tem guarda na porta dos fundos esta noite?", "A notícia do duelo já chegou à Rua do Malte?",
+    "O corpo de Ossian já foi encontrado por alguém?", "A nota de Mirabel ainda está na mesa?",
+    "Chove em Ars amanhã de manhã?",
+]
+
+
 class OracleTest(SandboxCase):
     def test_oracle_answer_becomes_fact(self):
         tid = self.propose()
-        res = checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", turn=tid, rng=scripted(65))
+        res = checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
         self.assertEqual(res["oracle"]["chance"], 70)
+        self.assertEqual(res["oracle"]["why"], WHY)
         self.assertTrue(res["oracle"]["answer"].startswith("SIM"))
         from engine.apply import apply_turn
 
@@ -201,13 +256,51 @@ class OracleTest(SandboxCase):
         self.assertIn("O moleiro está em casa? → SIM", facts[-1]["statement"])
         self.assertEqual(facts[-1]["established"]["by"], "oracle")
 
-    def test_oracle_no_and_exceptional(self):
-        no = checks.run_oracle(self.c, "incerto", "Chove?", rng=scripted(51))
-        self.assertEqual(no["oracle"]["answer"], "NÃO")
-        exc = checks.run_oracle(self.c, "incerto", "Chove?", rng=scripted(3))
-        self.assertEqual(exc["oracle"]["answer"], "SIM (excepcional)")
+    def test_answer_bands(self):
+        """checks.json#oracle: extremos = excepcional; até 5 pontos do limite = 'SIM, mas' / 'NÃO, mas'."""
+        cases = {"incerto": {3: "SIM (excepcional)", 10: "SIM (excepcional)", 11: "SIM", 45: "SIM", 46: "SIM, mas",
+                             50: "SIM, mas", 51: "NÃO, mas", 55: "NÃO, mas", 56: "NÃO", 90: "NÃO", 91: "NÃO (excepcional)"},
+                 "quase_impossivel": {2: "SIM (excepcional)", 3: "SIM", 6: "SIM, mas", 11: "NÃO, mas", 16: "NÃO",
+                                      82: "NÃO", 83: "NÃO (excepcional)"},
+                 "certo": {18: "SIM (excepcional)", 85: "SIM", 86: "SIM, mas", 91: "NÃO, mas", 96: "NÃO", 98: "NÃO",
+                           99: "NÃO (excepcional)"}}
+        for likelihood, rolls in cases.items():
+            for value, answer in rolls.items():
+                got = checks.run_oracle(self.c, likelihood, "Chove?", why=WHY, rng=scripted(value))["oracle"]["answer"]
+                self.assertEqual(got, answer, f"{likelihood} d100={value}")
         with self.assertRaises(EngineError):
-            checks.run_oracle(self.c, "talvez", "?")
+            checks.run_oracle(self.c, "talvez", "Chove?", why=WHY)
+
+    def test_why_is_required_and_refusal_rolls_nothing(self):
+        before = len(dice_mod.read_log(self.c.root))
+        for why in (None, "", "porque sim"):
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_oracle(self.c, "incerto", "Chove?", why=why)
+            self.assertEqual(ctx.exception.code, "ORACLE_WHY")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_oracle(self.c, "incerto", CAMPAIGN_ABILITY[0], why=WHY)
+        self.assertEqual(ctx.exception.code, "ORACLE_IS_CHECK")
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
+
+    def test_who_acts_is_a_check_not_an_oracle(self):
+        for q in CAMPAIGN_ABILITY + STRESS_ABILITY:
+            self.assertEqual((R.oracle_misuse(self.c.universe, q, WHY) or ("ok",))[0], "ORACLE_IS_CHECK", q)
+        for q in CAMPAIGN_FACT + STRESS_FACT:
+            self.assertIsNone(R.oracle_misuse(self.c.universe, q, WHY), q)
+
+    def test_apply_checks_hand_written_oracle(self):
+        """Oráculo à mão (pool, sem Python) passa pelas mesmas regras no apply."""
+        rec = {"question": "Chove?", "likelihood": "incerto", "chance": 50, "roll": 40, "answer": "SIM", "source": "pool#0001"}
+        self.assert_refused("ORACLE_WHY", oracle=[rec])
+        self.assert_refused("ORACLE_IS_CHECK", oracle=[dict(rec, question=CAMPAIGN_ABILITY[1], why=WHY)])
+
+    def test_oracle_on_applied_turn_rolls_nothing(self):
+        tid = self.play()["turn"]
+        before = len(dice_mod.read_log(self.c.root))
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_oracle(self.reopen(), "incerto", "Chove?", why=WHY, turn=tid)
+        self.assertEqual(ctx.exception.code, "TURN_NOT_PROPOSED")
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,26 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000031/T000044 (pergunta do jogador sobre o
+  oráculo) · 3 de 5 consultas trocaram teste de personagem por cara ou
+  coroa: "há vestígio que os Seis Olhos percebam?" (50%, NÃO) ignorou a
+  escala do Klein; "Thomas descobriu/achou?" ignorou a ficha do Thomas; o
+  NÃO virou fato permanente e travou a pista. **Resolvido com o autor:**
+  quem age? → `check`; investigação em duas partes (existe? oráculo → acha?
+  check); pista central não morre num dado; `--why` obrigatório
+  (`ORACLE_WHY`); recusa de pergunta de capacidade antes de rolar
+  (`ORACLE_IS_CHECK`, `rules/checks.json#oracle.ability_words`, também no
+  `apply` para oráculo à mão); respostas "SIM, mas"/"NÃO, mas"; tabela do
+  oráculo saiu do Python (`DEFAULT_ORACLE`) para o `checks.json`.
+  Estresse: `dev/playtest/oraculo_stress.py`.
+- 2026-10-05 · rodada do oráculo · **Bug:** `check --vs-rank` sem `--vs` era
+  ignorado em silêncio — o Klein (Rei) lendo um rastro de rank D rolou dado.
+  **Resolvido:** `--vs-rank` sozinho resolve por escala, e `threat:<rank>`
+  com `--rank-of` aplica a escala pelo rank da ameaça (faixa inferior é
+  narrativa, SM §34). `engine/checks.py`, `test_rules.py`.
+- 2026-10-05 · rodada do oráculo · `dev/playtest/driver.py` quebrava no
+  Windows (saída lida em cp1252). **Resolvido:** UTF-8 explícito.
+
 - 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" citado sem
   ficha passou porque o `MENTION_UNREGISTERED` só lê a lista `mentions`.
   **Resolvido:** a prosa é lida (`engine/narration.py#unregistered_names`):

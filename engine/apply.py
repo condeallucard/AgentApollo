@@ -219,8 +219,12 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         else:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
     # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
+    for i, o in enumerate(turn.get("oracle", []) or []):  # também o oráculo à mão (pool, sem Python): fato do mundo, com o porquê
+        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"))
+        if misuse:
+            rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
     log = log if log is not None else dice_mod.read_log(c.root)
-    shown = {r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
+    shown ={r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
     hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
     if hidden:
         rep.error("ROLL_HIDDEN", f"rolagens feitas para {turn.get('turn')} e ausentes do registro: {', '.join(hidden)} — "

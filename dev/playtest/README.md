@@ -15,4 +15,8 @@ escreva narrações reais e rode `E("narration", camp)` + a rubrica de
 Depois de mudar engine ou regras no repo: `refresh_engine()`.
 
 Rodadas jogadas: `rodada2/` (2026-10-04 — santidade, Herança, banco, guerra, família,
-narração), com o placar de cada roteiro no README da pasta.
+narração), com o placar de cada roteiro no README da pasta; `oraculo_stress.py`
+(2026-10-05 — oráculo × teste, sobre uma cópia da `klein_caelwyn`: 3/3 consultas erradas
+da campanha recusadas, 15/18 reformulações maliciosas recusadas, 20/24 perguntas de fato
+legítimas aceitas, investigação em duas partes aplicada; furos em
+`rules/checks.json#oracle.known_gaps`).

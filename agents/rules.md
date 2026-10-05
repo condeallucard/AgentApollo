@@ -16,6 +16,9 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
    ou qualquer CD numérica de tabela com `rule:<arquivo>#<caminho>` (ex.:
    `rule:combat#hp_recovery.first_aid.dc`) — nunca um número solto.
 4. Rola pelo engine (`check`, `roll`) com `--turn`; nunca de cabeça.
+   Desfecho de tentativa (perceber, achar, convencer) é `check` com a ficha
+   de quem tenta, nunca oráculo; sem alvo com ficha, `--vs-rank` ou a CD
+   `threat:<rank>` aplicam a escala.
    Feitiço: `engine cast` (custo de mana × sobrecarga, Canto de Amplificação,
    rank efetivo e dano pela ficha e por `ranks.json`/`magic.json`; o `apply`
    recusa custo divergente — `CAST_MISMATCH`).
