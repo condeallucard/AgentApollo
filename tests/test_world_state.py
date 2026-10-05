@@ -279,5 +279,53 @@ class ValidatorOnDiskTest(SandboxCase):
         self.assertEqual(rep.warning_codes(), [])
 
 
+class StubSheetTest(SandboxCase):
+    """Achado klein_caelwyn T000046: Ossian e Benedikt Arnholt foram citados e nunca vistos; para registrar, o GM inventou
+    'aparência de espera' e atributos 10. Esboço: só o nome, sem números; não rola nem entra em cena até ser completado."""
+
+    STUB = {"id": "npc_ossian", "kind": "npc", "stub": True, "status": "missing",
+            "profile": {"name": "Ossian", "background": "flecheiro da Rua dos Cordoeiros; sumiu em K439"}}
+
+    def test_stub_registers_a_name_without_inventing_numbers(self):
+        from engine import checks
+        from engine.errors import EngineError
+
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_ossian.json", self.STUB)])
+        c = self.reopen()
+        self.assertTrue(validate_campaign(c).ok)
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(c, "npc_ossian", "AGI", "threat:D")
+        self.assertEqual(ctx.exception.code, "STUB_SHEET")
+        with self.assertRaises(EngineError):
+            checks.run_check(c, PC, "INT", "passive:npc_ossian:INT")  # nem como alvo
+        self.assert_refused("SCHEMA", state_changes=[op("rules", "set", "entities/characters/npc_ossian.json", "kind", "pc")])
+
+    def test_existing_sheet_becomes_stub_with_nulls(self):
+        """Caminho de migração das fichas da campanha: 'stub' true e os números de espera anulados (campo presente com
+        null, não ausente) — a auditoria de narração quebrava com aparência null."""
+        from engine import narration
+
+        def to_stub(npc):
+            f = f"entities/characters/{npc}.json"
+            return [op("rules", "set", f, "stub", True), op("rules", "set", f, "profile.appearance", None),
+                    op("rules", "set", f, "stats", None)]
+        self.assert_refused("STUB_IN_SCENE", intent={"type": "meta.ledger"}, state_changes=to_stub("npc_bruno"))  # já em cena
+        self.play(intent={"type": "meta.ledger"}, state_changes=to_stub("npc_davi"))
+        c = self.reopen()
+        self.assertTrue(validate_campaign(c).ok)
+        narration.audit(c)  # não quebra
+
+    def test_first_appearance_completes_the_stub(self):
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_ossian.json", self.STUB)])
+        self.assert_refused("STUB_IN_SCENE", scene={"present": [PC, "npc_ossian"]})
+        full = character("npc_ossian", name="Ossian", location="loc_vila")
+        full["profile"]["appearance"] = "magro, dedos manchados de cola de pena, barba rala"
+        full["status"] = "alive"
+        full["stub"] = False
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_ossian.json", k, v) for k, v in full.items()],
+                  scene={"present": [PC, "npc_ossian"]})
+        self.assertFalse(self.reopen().character("npc_ossian")["stub"])
+
+
 if __name__ == "__main__":
     unittest.main()

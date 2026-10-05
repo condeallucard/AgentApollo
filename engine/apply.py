@@ -1066,7 +1066,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     menu = turn.get("menu")
     if menu and menu.get("options"):
         scene["pending_menu"] = {"options": menu["options"], "free": menu.get("free", "6. Outra ação (descreva)"), "served_turn": turn["turn"]}
-    elif relevant or turn.get("player_input"):
+    elif turn.get("narrative"):  # só consome o menu o turno que mostrou algo ao jogador; ajuste e tick não apagam
         scene["pending_menu"] = None
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)

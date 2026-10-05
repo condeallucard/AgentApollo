@@ -103,6 +103,19 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         ch = c.load(rel)
         stem = PurePosixPath(rel).stem
         chars[stem] = ch
+        if ch.get("stub"):  # nome citado antes de ser visto: sem números nem aparência inventados (docs/state_format.md)
+            for key in ("id", "kind", "status", "profile"):
+                if key not in ch:
+                    rep.error("SCHEMA", f"esboço sem '{key}'", where)
+            if ch.get("id") != stem:
+                rep.error("SCHEMA", f"id '{ch.get('id')}' ≠ nome do arquivo '{stem}'", where)
+            if ch.get("kind") != "npc":
+                rep.error("SCHEMA", "só NPC pode ser esboço", where)
+            if ch.get("status") not in CHAR_STATUS:
+                rep.error("SCHEMA", f"status inválido: {ch.get('status')}", where)
+            if not (ch.get("profile") or {}).get("name"):
+                rep.error("SCHEMA", "profile.name obrigatório mesmo no esboço", where)
+            continue
         for key in ("id", "kind", "status", "profile", "stats", "abilities", "inventory", "money", "location"):
             if key not in ch:
                 rep.error("SCHEMA", f"personagem sem '{key}'", where)
@@ -493,8 +506,12 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
     if scene.get("location") and c.location(scene["location"]) is None:
         rep.error("REF", f"cena em local inexistente: {scene['location']}", "scene.json")
     for who in scene.get("present", []):
-        if c.character(who) is None:
+        ch = c.character(who)
+        if ch is None:
             rep.error("REF", f"presente inexistente: {who}", "scene.json")
+        elif ch.get("stub"):
+            rep.error("STUB_IN_SCENE", f"{who} entra em cena ainda como esboço: complete a ficha (aparência, atributos, "
+                                       f"'stub' fora) no mesmo turno da primeira aparição (SM §6)", "scene.json")
     off = cal_mod.label_mismatch(c.universe.calendar(), scene.get("time_label") or "", c.clock)
     if off:
         rep.warn("TIME_LABEL_CLOCK", f"a cena diz uma hora e o relógio outra ({off}): avance o relógio com 'time' no turno "

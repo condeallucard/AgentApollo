@@ -50,8 +50,12 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
 
 
 def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
-    """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora)."""
+    """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora).
+    Esboço (``stub``: nome citado, nunca visto) não tem números: não rola nem é alvo até ser completado."""
     ch = c.character(cid)
+    if ch is not None and ch.get("stub"):
+        raise EngineError("STUB_SHEET", f"{cid} é esboço (nome citado, nunca visto em cena): complete aparência e atributos "
+                                        f"antes de usá-lo em teste, ataque ou feitiço (docs/state_format.md)")
     if ch is not None or not turn:
         return ch
     from .apply import turn_rel

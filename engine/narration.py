@@ -91,7 +91,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     for o in turn.get("state_changes", []) or []:
         v = o.get("value") if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") else None
         if isinstance(v, dict) and v.get("id") in (turn.get("mentions") or []) and not v.get("monster") and v.get("kind") == "npc":
-            look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance", ""))}
+            look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance") or "")}
             seen = look & {w.lower() for w in WORD.findall(text)}
             add("FIRST_LOOK", len(seen) >= 2, f"{v['id']} aparece sem descrição física (SM §6)")
     passed = sum(1 for _, ok, _ in checks if ok)
@@ -166,7 +166,7 @@ def _registered_later(applied: list[dict], c: Campaign | None = None) -> dict[st
     Par que aparece na ficha de 2+ personagens ("cabelo grisalho") é genérico e não identifica ninguém."""
     seen: dict[tuple[str, str], int] = {}
     for ch in (c.characters().values() if c else []):
-        for pair in _pairs((ch.get("profile") or {}).get("appearance", "")):
+        for pair in _pairs((ch.get("profile") or {}).get("appearance") or ""):
             seen[pair] = seen.get(pair, 0) + 1
     generic = {p for p, n in seen.items() if n >= 2}
     intro: list[tuple[str, str, str, set | str]] = []  # (turno, tipo, quem, palavras|frase)
@@ -174,7 +174,7 @@ def _registered_later(applied: list[dict], c: Campaign | None = None) -> dict[st
         for o in t.get("state_changes", []) or []:
             v = o.get("value")
             if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") and isinstance(v, dict):
-                look = _pairs((v.get("profile") or {}).get("appearance", "")) - generic
+                look = _pairs((v.get("profile") or {}).get("appearance") or "") - generic
                 if len(look) >= 2:
                     intro.append((t["turn"], "npc", v.get("id"), look))
             if o.get("file") == "world/fame.json":

@@ -92,6 +92,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     ch = c.character(caster)
     if ch is None:
         raise EngineError("REF", f"conjurador inexistente: {caster}")
+    if ch.get("stub"):
+        raise EngineError("STUB_SHEET", f"{caster} é esboço: complete aparência e atributos antes de conjurar (docs/state_format.md)")
     if overcharge not in (1, 2, 3, 5) and overcharge < 10:
         raise EngineError("BAD_OVERCHARGE", "sobrecarga válida: 1, 2, 3, 5 ou 10+ (SM §18)")
     if chant is not None and chant not in CHANTS:

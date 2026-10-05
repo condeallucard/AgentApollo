@@ -46,8 +46,14 @@ class SaveLoadTest(SandboxCase):
         self.assertIn("MENU EM ABERTO", text)
         self.assertIn("1. um", text)
 
-    def test_relevant_turn_without_menu_clears_pending_menu(self):
-        self.play(menu=None)
+    def test_only_a_narrated_turn_consumes_the_pending_menu(self):
+        """Achado klein_caelwyn T000046: um ajuste 'meta' (relógio, fichas, sem narrativa) apagou o menu servido em
+        T000045 e foi preciso outro turno para devolvê-lo. Só o turno que mostra algo ao jogador consome o menu."""
+        menu = {"options": ["um", "dois", "três", "quatro", "cinco"], "free": "6. Outra ação (descreva)"}
+        self.play(menu=menu, narrative="A chuva aperta.\n\n1. um\n2. dois\n3. três\n4. quatro\n5. cinco\n6. Outra ação (descreva)")
+        self.play(intent={"type": "meta.ledger"}, menu=None)  # ajuste sem narrativa
+        self.assertEqual(self.reopen().load("scene.json")["pending_menu"]["options"], menu["options"])
+        self.play(menu=None, narrative="Klein sai na chuva.")
         self.assertIsNone(self.reopen().load("scene.json")["pending_menu"])
 
     def test_json_is_written_canonically(self):

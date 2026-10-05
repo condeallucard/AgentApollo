@@ -22,6 +22,11 @@ nunca são alvo de operação.
 `docs/state_format.md`. Toda operação tem `by` (`gm`, `rules`, `world`,
 `npc:<id>`; nunca `narrator`). Use `reason` quando a regra exigir:
 
+Nome citado na narração sem a pessoa ter sido vista: ficha **esboço**
+(`"stub": true`, só nome e status; `docs/state_format.md`). Nada de
+aparência de espera nem atributos inventados; a primeira aparição completa
+a ficha no mesmo turno.
+
 | Situação | `reason` exigido |
 |---|---|
 | mana máxima sobe após a maturação | `trait:<id do traço>` presente na ficha |

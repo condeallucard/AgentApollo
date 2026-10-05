@@ -93,7 +93,8 @@ são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 
 `TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`.
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
-serve igual (mesmos números, mesmas opções).
+serve igual (mesmos números, mesmas opções). Só o turno com `narrative` o
+consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 
 ---
 
@@ -211,6 +212,13 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 }
 ```
 
+- **Esboço** (`"stub": true`): NPC citado e nunca visto em cena. Exige só
+  `id`, `kind: "npc"`, `status` e `profile.name`; nada de aparência ou
+  números inventados (`null` ou ausentes). Não rola, não é alvo e não
+  conjura (`STUB_SHEET`); entrar em `scene.present` como esboço é recusado
+  (`STUB_IN_SCENE`). Na primeira aparição, o mesmo turno completa a ficha
+  com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
+  `money`, `location`) e `stub: false`.
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`
