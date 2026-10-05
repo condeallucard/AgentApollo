@@ -88,6 +88,9 @@ número livre de cada série.
   "updated_turn": "T000003"
 }
 ```
+`time_label` é texto livre, mas o período ("começo da noite", "fim da manhã") e o "dia N"
+são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 1 h) dá
+`TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`.
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
 serve igual (mesmos números, mesmas opções).

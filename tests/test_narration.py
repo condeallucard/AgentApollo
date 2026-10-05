@@ -90,6 +90,19 @@ class NarrationAuditTest(SandboxCase):
         self.assertIn("o que segurou o rio", rep[first]["PERSIST_FIRST"]["note"])
         self.assertTrue(rep[clean]["PERSIST_FIRST"]["ok"])
 
+    def test_persist_first_ignores_loose_words(self):
+        """Achado klein_caelwyn S0001: 33 turnos acusados porque 3 palavras soltas ("olhos", "cabelo", "veludo") de uma ficha
+        futura apareciam em qualquer narração longa. Só a sequência descreve alguém, e não atravessa pontuação."""
+        other = ("Margit tinha os olhos castanhos de sempre e o cabelo preso; o gibão do porteiro era verde e de veludo, "
+                 "e grisalho só o humor dele.\n\n" + MENU_TXT)
+        tid = self.play(menu=MENU, narrative=other, player_input="olho a cozinha")["turn"]
+        ulr = character("npc_ulrich", name="Ulrich", location="loc_vila")
+        ulr["profile"]["appearance"] = "magro e alto, cabelo grisalho curto, olhos castanhos pequenos, gibão de veludo"
+        self.play(intent={"type": "creation.npc"}, menu=MENU, narrative=GOOD,
+                  state_changes=[create("rules", "entities/characters/npc_ulrich.json", ulr)])
+        rep = {t["turn"]: {ch["code"]: ch for ch in t["checks"]} for t in narration.audit(self.reopen())["turns"]}
+        self.assertTrue(rep[tid]["PERSIST_FIRST"]["ok"], rep[tid]["PERSIST_FIRST"]["note"])
+
 
 if __name__ == "__main__":
     unittest.main()

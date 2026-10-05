@@ -146,5 +146,31 @@ class TickTest(SandboxCase):
         self.assertEqual(a, b)
 
 
+class SceneClockTest(SandboxCase):
+    """Achado klein_caelwyn S0002: a cena dizia "começo da noite do dia 3" e o relógio parou às 15:30 — Thomas voltou
+    ao anoitecer sem 'time' no turno (persistir antes de narrar; rules/calendar.json#day_periods)."""
+
+    def test_label_reads_period_modifier_and_day(self):
+        from engine.calendar import label_mismatch
+        cal = self.reopen().universe.calendar()
+        at = lambda h, day=3: {"day": day, "minute": int(h * 60)}  # noqa: E731
+        self.assertIsNotNone(label_mismatch(cal, "começo da noite do dia 3", at(15.5)))
+        self.assertIsNone(label_mismatch(cal, "começo da noite do dia 3", at(18.5)))
+        self.assertIsNotNone(label_mismatch(cal, "fim da manhã", at(7)))
+        self.assertIsNone(label_mismatch(cal, "meio-dia, guilda de Ars", at(12)))  # não confunde com "dia N"
+        self.assertIsNone(label_mismatch(cal, "meia-noite", at(0.3)))
+        self.assertIsNotNone(label_mismatch(cal, "noite do dia 2", at(20)))
+        self.assertIsNone(label_mismatch(cal, "terceira hora, sala do conselho", at(9)))  # sem período: não opina
+
+    def test_scene_ahead_of_the_clock_warns(self):
+        def codes(res):
+            return {w["code"] for w in res["warnings"]}
+        day = self.reopen().clock["day"]
+        self.assertIn("TIME_LABEL_CLOCK", codes(self.play(scene={"time_label": f"começo da noite do dia {day}"})))
+        to_evening = 19 * 60 - int(self.reopen().clock["minute"])
+        self.assertNotIn("TIME_LABEL_CLOCK", codes(self.play(time={"advance_minutes": to_evening},
+                                                             scene={"time_label": f"começo da noite do dia {day}"})))
+
+
 if __name__ == "__main__":
     unittest.main()

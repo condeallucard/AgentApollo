@@ -107,15 +107,21 @@ def _epithets_in(value) -> list[str]:
     return []
 
 
-def _registered_later(applied: list[dict]) -> dict[str, list[tuple[str, str, set | str]]]:
-    """Por turno: o que só passou a existir no estado DEPOIS dele — NPC com aparência e epíteto (persistir antes de narrar)."""
+def _registered_later(applied: list[dict], c: Campaign | None = None) -> dict[str, list[tuple[str, str, set | str]]]:
+    """Por turno: o que só passou a existir no estado DEPOIS dele — NPC com aparência e epíteto (persistir antes de narrar).
+    Par que aparece na ficha de 2+ personagens ("cabelo grisalho") é genérico e não identifica ninguém."""
+    seen: dict[tuple[str, str], int] = {}
+    for ch in (c.characters().values() if c else []):
+        for pair in _pairs((ch.get("profile") or {}).get("appearance", "")):
+            seen[pair] = seen.get(pair, 0) + 1
+    generic = {p for p, n in seen.items() if n >= 2}
     intro: list[tuple[str, str, str, set | str]] = []  # (turno, tipo, quem, palavras|frase)
     for t in applied:
         for o in t.get("state_changes", []) or []:
             v = o.get("value")
             if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") and isinstance(v, dict):
-                look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance", ""))}
-                if len(look) >= 3:
+                look = _pairs((v.get("profile") or {}).get("appearance", "")) - generic
+                if len(look) >= 2:
                     intro.append((t["turn"], "npc", v.get("id"), look))
             if o.get("file") == "world/fame.json":
                 eps = _epithets_in(v) + ([x for x in v] if str(o.get("path", "")).endswith("epithets") and isinstance(v, list) else [])
@@ -129,12 +135,22 @@ def _registered_later(applied: list[dict]) -> dict[str, list[tuple[str, str, set
     return out
 
 
+def _pairs(text: str) -> set[tuple[str, str]]:
+    """Pares de palavras longas em sequência ("trança loira", "loira cintura"): palavra solta casa com qualquer narração
+    longa ("cabelo", "olhos"); a sequência é o que identifica uma descrição."""
+    out: set[tuple[str, str]] = set()
+    for clause in re.split(r"[,.;:!?—()\n]", text):  # par não atravessa pontuação ("ombros; cabelo")
+        ws = [w.lower() for w in WORD.findall(clause)]
+        out |= set(zip(ws, ws[1:]))
+    return out
+
+
 def _persist_first(turn: dict, later: list) -> tuple[bool, str]:
     text = turn.get("narrative") or ""
-    words = {w.lower() for w in WORD.findall(text)}
+    pairs = _pairs(text)
     leaks = []
     for kind, who, data in later:
-        if kind == "npc" and len(data & words) >= 3:
+        if kind == "npc" and len(data & pairs) >= 2:
             leaks.append(f"{who} descrito antes de existir na ficha")
         elif kind == "epiteto" and len(data) >= 6 and data.lower() in text.lower():
             leaks.append(f"epíteto '{data}' antes de registrado")
@@ -144,7 +160,7 @@ def _persist_first(turn: dict, later: list) -> tuple[bool, str]:
 def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = None) -> dict:
     applied = sorted((c.load(rel) for rel in c.listdir("turns")), key=lambda t: t.get("turn"))
     applied = [t for t in applied if t.get("status") == "applied"]
-    later = _registered_later(applied)
+    later = _registered_later(applied, c)
     turns = [t for t in applied if t.get("narrative") and (not turn_ids or t.get("turn") in turn_ids)]
     if last:
         turns = turns[-last:]

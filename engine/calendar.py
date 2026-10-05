@@ -5,6 +5,8 @@ Os parâmetros vêm de ``rules/calendar.json`` do universo.
 
 from __future__ import annotations
 
+import re
+
 from .errors import EngineError
 
 
@@ -49,6 +51,32 @@ def label(cal: dict, clock: dict) -> str:
         f"K{clock['year']} {names.get(clock['season'], clock['season'])} {clock['day']}, "
         f"{minute // 60:02d}:{minute % 60:02d}"
     )
+
+
+def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
+    """O rótulo de hora da cena ("começo da noite do dia 3") contradiz o relógio? Períodos em ``day_periods``;
+    "começo/início de" pega a primeira metade, "fim de" a segunda; folga de 1 h."""
+    lab = (label or "").lower()
+    m = re.search(r"\bdia (\d+)\b", lab)
+    if m and int(m.group(1)) != int(clock["day"]):
+        return f"'dia {m.group(1)}' na cena, relógio no dia {clock['day']}"
+    periods = cal.get("day_periods", {})
+    name = next((p for p in sorted(periods, key=len, reverse=True) if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab)), None)
+    if not name:
+        return None
+    lo, hi = periods[name]
+    before = lab[:lab.index(name)]
+    if re.search(r"(começo|início|inicio) d[aoe]s?\s*$", before):
+        hi = (lo + hi) / 2
+    elif re.search(r"fim d[aoe]s?\s*$", before):
+        lo = (lo + hi) / 2
+    h = int(clock.get("minute", 0)) / 60
+    if hi > 24 and h < lo - 1:
+        h += 24
+    if lo - 1 <= h <= hi + 1:
+        return None
+    minute = int(clock.get("minute", 0))
+    return f"'{name}' pede {lo:g}h–{hi:g}h, relógio às {minute // 60:02d}:{minute % 60:02d}"
 
 
 def age_years(cal: dict, birth: dict, today_abs: int) -> int:

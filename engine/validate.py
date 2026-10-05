@@ -495,6 +495,10 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
     for who in scene.get("present", []):
         if c.character(who) is None:
             rep.error("REF", f"presente inexistente: {who}", "scene.json")
+    off = cal_mod.label_mismatch(c.universe.calendar(), scene.get("time_label") or "", c.clock)
+    if off:
+        rep.warn("TIME_LABEL_CLOCK", f"a cena diz uma hora e o relógio outra ({off}): avance o relógio com 'time' no turno "
+                                     f"que consumiu as horas (persistir antes de narrar)", "scene.json")
     menu = scene.get("pending_menu")
     if menu and len(menu.get("options", [])) != 5:
         rep.warn("MENU_SHAPE", "menu deveria ter 5 opções + a livre (SM §38)", "scene.json")

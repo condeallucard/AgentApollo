@@ -8,23 +8,6 @@
 
 ## Abertos
 
-- 2026-10-05 · `klein_caelwyn` fim da S0001 · `engine narration --last 44`
-  acusa `PERSIST_FIRST` em 33 turnos, listando NPCs (Osric, Odília,
-  Bertram, Thomas, Hilda, Greta, Tobi, Konrad, Ulrich, Hilde Orsen) como
-  "descritos antes de existir na ficha" em turnos onde nem aparecem — ex.:
-  T000002–T000010 citados por NPCs criados só em T000012–T000043. Provável
-  falso positivo: a checagem parece casar trechos da aparência atual com a
-  narrativa de turnos antigos. Esperado: comparar só com NPCs mencionados
-  no turno (mentions) e com a ficha no estado daquele turno. Arquivo:
-  `engine/narration.py` (ou equivalente), `test_narration.py`.
-- 2026-10-05 · `klein_caelwyn` abertura da S0002 · `recap` mostra o relógio
-  em `K450 Primavera 3, 15:30`, mas a cena (`scene.json`, resumo S0001,
-  RETOMAR) diz "começo da noite do dia 3". O relógio ficou para trás da
-  narrativa nos últimos turnos (Thomas voltou ao anoitecer sem `time`
-  avançando). Esperado: turnos que consomem horas avançam o relógio, ou
-  `validate` avisa quando `scene.time_label` contradiz a hora do relógio.
-  Arquivo suspeito: `engine/validate.py` (sem checagem), `gm/turn.md`.
-
 - 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" foi citado
   na fala de Liese sem ficha; o `MENTION_UNREGISTERED` não pegou porque a
   lista `mentions` é declarada pelo próprio GM e o omitiu. Esperado: nome
@@ -35,6 +18,19 @@
   (`_check_mentions_and_content`).
 
 ## Resolvidos
+
+- 2026-10-05 · `klein_caelwyn` fim da S0001 · `PERSIST_FIRST` acusava 33
+  turnos. Causa: 3 palavras soltas de 5+ letras da ficha futura ("cabelo",
+  "olhos") casam com qualquer narração longa. **Resolvido:** casa só pares
+  de palavras em sequência, sem atravessar pontuação e sem os pares que 2+
+  fichas compartilham ("cabelo grisalho"); exige 2 pares. Campanha: 34 → 0.
+  Perdeu-se um caso de borda real (o porteiro Osric em T000011, cuja "libré
+  celeste" é da casa toda). `engine/narration.py`, `test_narration.py`.
+- 2026-10-05 · `klein_caelwyn` abertura da S0002 · Cena "começo da noite do
+  dia 3" com o relógio às 15:30. **Resolvido:** `validate`/`apply` leem o
+  período e o "dia N" do `scene.time_label` e avisam `TIME_LABEL_CLOCK`
+  fora de `rules/calendar.json#day_periods` (folga de 1 h). Pendência de
+  jogo: avançar o relógio da `klein_caelwyn` até o começo da noite.
 
 - 2026-10-05 · `klein_caelwyn` T000020/T000036 → retcon T000040 · Mirabel
   pediu para aprender "aquilo dos pés" (gingado do boxe, origem Terra) e
