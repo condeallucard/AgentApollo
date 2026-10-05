@@ -90,6 +90,20 @@
         "field": "abilities.traits[].mechanics.heritage_cost_multiplier",
         "rule": "0 < m ≤ 1; multiplica o custo (já com sobrecarga e liberação) de feitiços na disciplina de um poder herdado, com ou sem liberação; arredonda para cima, mínimo 1; vários traços: vale o menor. Fora do intervalo: BAD_COST_MULTIPLIER"
       },
+      "body_and_barrier": {
+        "source": "rpg_adaptation",
+        "note": "Mecânicas OPT-IN da ficha, nunca do catálogo: só ligam num traço que as declare em mechanics (contorno negociado na criação). Campanha sem esse traço não muda nada. Origem: Klein Caelwyn (Ilimitado de Jujutsu Kaisen), decisão do autor 2026-10-05",
+        "always_on_barrier": {
+          "field": "abilities.traits[].mechanics.always_on_barrier = \"<disciplina>\" (o rank vem da ficha nessa disciplina)",
+          "rule": "engine attack contra o portador: golpe de rank ≤ ao da disciplina para antes do dado, sem custo; acima, custa a mana do rank do golpe (com o redutor da Herança se a disciplina é herdada) e para do mesmo jeito; sem mana para pagar, a barreira cai e o golpe passa. Sem rank (gente comum) = barrado",
+          "spells": "feitiço contra o portador não passa pelo attack: o GM aplica a mesma régua (rank do feitiço × rank da barreira, custo pela tabela) com cast/roll no turno",
+          "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)"
+        },
+        "heritage_strike": {
+          "field": "abilities.traits[].mechanics.heritage_strike = [\"<disciplina>\", ...] (cada uma com técnica herdada em abilities.heritage)",
+          "rule": "engine attack --discipline <d>: o golpe (soco ou arma) é carregado pela técnica herdada — usa o rank da disciplina no acerto, no extra de dano (combat.json#sword_rank_extra_damage, corpo como arma) e na escala; custa a mana do rank × redutor da Herança, pago mesmo se errar (HERITAGE_STRIKE, NO_MANA)"
+        }
+      },
       "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado",
       "translation_cases": {
         "cura_ofensiva": "Cura invertida: dano do rank que ignora armadura física; Touki resiste normal",

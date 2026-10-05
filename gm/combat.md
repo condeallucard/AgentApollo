@@ -45,6 +45,13 @@ Para cada ação:
    - **Crítico** (margem 10+ ou 20 natural): dados de dano em dobro, sem
      dobrar o modificador (`combat.json#critical`). Efeito extra (atordoar,
      derrubar) não vem do crítico: é manobra declarada, com teste próprio.
+   - **Herança no golpe** (`--discipline <d>`, só com traço
+     `heritage_strike`): o soco ou a arma carregados pela técnica herdada
+     usam o rank da disciplina no acerto, no dano e na escala, e custam a
+     mana do rank (com o redutor da Herança).
+   - **Barreira sempre ligada** do alvo (traço `always_on_barrier`): o
+     `attack` barra antes do dado; feitiço contra ele, o GM aplica a mesma
+     régua à mão (`rules/origins.json#heritage.body_and_barrier`).
    - **Não letal** (`--nonlethal`, quando o jogador quer derrubar sem
      matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com
      1 PV em 1d4 horas), não `morrendo`; com lâmina, ataque de chapa com

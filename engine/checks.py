@@ -8,6 +8,7 @@ aparece marcado, nunca escondido.
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Callable
 
@@ -15,6 +16,7 @@ from . import dice as dice_mod
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
+from .magic import heritage_cost_multiplier, heritage_power
 
 DEGREE_PT = {"critical_success": "SUCESSO CRÍTICO", "success": "SUCESSO", "failure": "FALHA",
              "critical_failure": "FALHA CRÍTICA", "auto_success": "SUCESSO AUTOMÁTICO (escala)"}
@@ -242,13 +244,55 @@ def _double_dice(expr: str) -> str:
     return re.sub(r"(\d+)d(\d+)", lambda m: f"{2 * int(m.group(1))}d{m.group(2)}", expr)
 
 
+def _trait_mechanic(u, ch: dict, key: str) -> tuple[str | None, object]:
+    """Primeiro traço da ficha que declara ``mechanics.<key>``. Opt-in da ficha: nenhum traço do catálogo liga isso sozinho."""
+    for t in (ch.get("abilities") or {}).get("traits", []) or []:
+        if isinstance(t, dict) and R.trait_mechanics(u, t).get(key):
+            return t.get("id"), R.trait_mechanics(u, t)[key]
+    return None, None
+
+
+def _pool_now(c: Campaign, turn: str | None, cid: str, ch: dict, path: str) -> int:
+    """Valor da ficha somado aos ``inc`` já anexados ao turno proposto."""
+    cur = ch
+    for k in path.split("."):
+        cur = cur[k]
+    if not turn:
+        return int(cur)
+    from .apply import turn_rel
+
+    file = f"entities/characters/{cid}.json"
+    return int(cur) + sum(int(o.get("value", 0)) for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []
+                          if o.get("file") == file and o.get("path") == path and o.get("op") == "inc")
+
+
+def _stage_inc(c: Campaign, turn: str, cid: str, path: str, value: int, reason: str) -> None:
+    from .apply import turn_rel
+
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": f"entities/characters/{cid}.json",
+                                                 "path": path, "value": value, "reason": reason})
+    c.write_now(rel, data)
+
+
+def _heritage_cost(c: Campaign, ch: dict, discipline: str, rank: str) -> tuple[int, str]:
+    """Custo do rank (ranks.json#mana_cost) × redutor da Herança quando a disciplina é de um poder herdado."""
+    base = R.mana_cost(c.universe, rank)
+    mult, src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
+    cost = max(1, math.ceil(base * mult))
+    return cost, f"mana {base} (rules/ranks.json#mana_cost[{rank}])" + (f" × {mult} ({src})" if mult < 1 else "") + f" = {cost}"
+
+
 def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
-               nonlethal: bool = False) -> dict:
+               nonlethal: bool = False, discipline: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
-    ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem."""
+    ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem.
+    ``discipline``: golpe carregado por técnica herdada (traço com ``heritage_strike``): rank e custo da disciplina.
+    Alvo com traço ``always_on_barrier`` barra o golpe antes do dado (rules/origins.json#heritage.body_and_barrier)."""
     u = c.universe
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
@@ -272,6 +316,23 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         base, touki = _effective_attr(u, att, attr)
         mod = R.modifier(u, base + touki)
         rank = actor_rank(att, "espada")
+        art = "espada"
+        if discipline:
+            tid_, allowed = _trait_mechanic(u, att, "heritage_strike")
+            power = heritage_power(att, discipline)
+            drank = ((att.get("abilities") or {}).get("disciplines") or {}).get(discipline)
+            if discipline not in (allowed or []) or not power or not drank:
+                raise EngineError("HERITAGE_STRIKE", f"{attacker}: golpe carregado por '{discipline}' exige traço com "
+                                                     f"mechanics.heritage_strike contendo a disciplina, técnica herdada nela e rank na ficha "
+                                                     f"(rules/origins.json#heritage.body_and_barrier)")
+            rank, art = drank, discipline
+            cost, cost_note = _heritage_cost(c, att, discipline, rank)
+            mana_now = _pool_now(c, turn, attacker, att, "stats.mana.current")
+            if mana_now < cost:
+                raise EngineError("NO_MANA", f"{attacker}: {cost_note} > mana {mana_now}")
+            prov.append(f"golpe carregado por {power.get('name')} ({discipline}={rank}, traço {tid_}): {cost_note}")
+            if turn:
+                _stage_inc(c, turn, attacker, "stats.mana.current", -cost, f"heranca:{discipline}")
         rbonus = R.attack_bonus(u, rank) if rank else 0
         rbonus = 0 if rbonus == "narrative" else int(rbonus)
         school, mech = _school(u, att)
@@ -279,31 +340,48 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         hit_mod = mod + rbonus
         prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
         if rank:
-            prov.append(f"espada={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
+            prov.append(f"{art}={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
         die = combat["weapon_damage"][weapon]
         flat = mod + sdmg
         # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
-        body = "d" not in die and bool(mech.get("unarmed_as_weapon"))
+        body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline))
         extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) else None
         if "d" in die:
             dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
         elif extra and extra not in ("0", "narrative"):
-            dmg_parts, extra = [(f"{extra}{int(die) + flat:+d}", f"dano {weapon} + extra espada {rank} (escola {school})")], None
+            via = "Herança" if discipline else f"escola {school}"
+            dmg_parts, extra = [(f"{extra}{int(die) + flat:+d}" if int(die) + flat else extra, f"dano {weapon} + extra {art} {rank} ({via})")], None
         else:
             dmg_parts = []
             fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
         if extra == "narrative":
             narrative = True
-            prov.append(f"espada={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
+            prov.append(f"{art}={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
         elif extra and extra != "0":
-            dmg_parts.append((extra, f"extra espada {rank}"))
+            dmg_parts.append((extra, f"extra {art} {rank}"))
         prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
                     + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "")
-                    + (f" + extra {rank} (corpo como arma, escola {school})" if body and dmg_parts else "") + " (rules/combat.json)")
+                    + (f" + extra {rank} (corpo como arma)" if body and dmg_parts else "") + " (rules/combat.json)")
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = "dis" if mode != "adv" else "normal"
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
     trank = target_rank(c, tgt, "espada", None)
+    # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
+    bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
+    brank = ((tgt.get("abilities") or {}).get("disciplines") or {}).get(bdisc) if bid else None
+    if brank:
+        bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
+        below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
+        cost, cost_note = (0, "0 mana") if below else _heritage_cost(c, tgt, bdisc, rank)
+        mana_now = _pool_now(c, turn, target, tgt, "stats.mana.current")
+        if cost <= mana_now:
+            if cost and turn:
+                _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
+            prov.append(f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
+                        f"(rules/origins.json#heritage.body_and_barrier)")
+            return {"line": f"🛡️ {attacker} → {target}: barrado por {bname}, sem dado\n⚙️ " + " · ".join(prov),
+                    "degree": "blocked", "damage": 0, "blocked": True, "rolls": []}
+        prov.append(f"{bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
     scale = R.scale_resolution(u, rank, trank)
     prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
     records = []

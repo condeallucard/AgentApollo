@@ -19,6 +19,24 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` (T000017 duelo; pergunta do jogador) · O
+  PC "overpower" não parecia overpower: o Infinito do contorno ("sempre
+  ligado, barra o que atravessa o espaço; golpe ≤ rank = 0 mana") não
+  existia no engine — a espada da Mirabel rolou contra CA 15 e errou por 1;
+  e o Ilimitado não chegava ao golpe (soco = 1 + FOR). Corrigido com
+  mecânicas OPT-IN da ficha (nenhum traço do catálogo as liga; outra
+  campanha não muda): `mechanics.always_on_barrier` (o `attack` barra antes
+  do dado; acima do rank custa a mana do rank do golpe com o redutor da
+  Herança; sem mana, cai) e `mechanics.heritage_strike` + `attack
+  --discipline` (golpe carregado pela técnica herdada, com rank, dano,
+  escala e custo da disciplina) (`rules/origins.json#heritage.body_and_barrier`,
+  `engine/checks.py`, `test_heritage.py::BodyAndBarrierTest`). Conduta:
+  "Herança contida não é Herança fraca" (`policies/narration.md` §4). O
+  retcon aprovado agora corrige rank Santo+ da ficha com `retcon:<motivo>`
+  (`test_world_state.py`). Pendência de jogo: turno `meta.retcon` do Klein
+  (Avançado → Santo; mecânicas no traço Fragmento do Vazio), ensaiado numa
+  cópia descartável: aplica e valida.
+
 - 2026-10-05 · `klein_caelwyn` (pergunta do jogador) · Rank de guilda
   F→E exige 10 quests: e quem está muito acima da escala? O SM §22 só tem
   a contagem; a lore da Guilda (reação à anomalia) diz que ela promove

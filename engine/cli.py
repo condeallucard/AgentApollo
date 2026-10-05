@@ -136,7 +136,7 @@ def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
-                           nonlethal=args.nonlethal)
+                           nonlethal=args.nonlethal, discipline=args.discipline)
     return _out(args, True, res, res["line"])
 
 
@@ -370,6 +370,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--attr", help="FOR ou AGI (padrão: FOR; AGI em arma leve/à distância)")
     sp.add_argument("--adv", action="store_true")
     sp.add_argument("--dis", action="store_true")
+    sp.add_argument("--discipline", help="golpe carregado por técnica herdada (traço com mechanics.heritage_strike): rank e custo dela")
     sp.add_argument("--nonlethal", action="store_true", help="golpe para derrubar: PV 0 = 'estabilizado' (inconsciente); lâmina com desvantagem")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 

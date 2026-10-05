@@ -89,6 +89,11 @@ class TutorTest(SandboxCase):
                             state_changes=self.promote("marco:feito diante da banca; tutor:npc_santa_agua"))
         self.play(intent={"type": "train.magic"}, state_changes=self.promote("marco:feito diante da banca; tutor:npc_rei_agua"))
 
+    def test_approved_retcon_corrects_the_sheet(self):
+        # /retcon aprovado corrige a ficha da criação sem feito; fora de meta.retcon a mesma reason não serve
+        self.assert_refused("PROMOTION_FEAT", intent={"type": "train.magic"}, state_changes=self.promote("retcon:build"))
+        self.play(intent={"type": "meta.retcon"}, relevant=False, state_changes=self.promote("retcon:build abaixo do conceito"))
+
     def test_below_santo_needs_no_feat(self):
         self.play(intent={"type": "train.magic"}, state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "avancado")])
 

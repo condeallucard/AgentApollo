@@ -595,9 +595,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             ab_new, ab_old = after.get("abilities") or {}, b.get("abilities") or {}
             promotions = [(d, r, (ab_old.get("disciplines") or {}).get(d)) for d, r in (ab_new.get("disciplines") or {}).items()]
             promotions.append(("espada", (ab_new.get("sword") or {}).get("rank"), (ab_old.get("sword") or {}).get("rank")))
+            # /retcon aprovado corrige a ficha: 'retcon:<motivo>' dispensa o feito (como em DEATH_PERMANENT)
+            by_retcon = intent_type.startswith("meta.retcon") and any(r.startswith("retcon:") for r in reasons)
             for disc, rank, old in promotions:
                 new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
-                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0):
+                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0) and not by_retcon:
                     _check_promotion(c, rep, rel, reasons, disc, rank)
             # rank de guilda: contagem do SM §22 ou decisão de um NPC da guilda (guild.json#promotion.fast_track)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):

@@ -16,7 +16,8 @@ Protocolo completo: `gm/combat.md`.
 3. **Iniciativa**: `initiative <c> --actors a,b,c --turn T…` (com bônus de
    escola); a ordem vai para `encounter.json#order`.
 4. **Rodada** (um turno do engine por rodada ou por ação):
-   - ataque físico ou de monstro: `attack <c> --attacker <id> --target <id> [--weapon espada|desarmado] [--nonlethal] --turn T…`
+   - ataque físico ou de monstro: `attack <c> --attacker <id> --target <id> [--weapon espada|desarmado] [--discipline <d>] [--nonlethal] --turn T…`
+     (`--discipline`: golpe carregado pela Herança, se a ficha tem `heritage_strike`; alvo com `always_on_barrier` é barrado antes do dado)
      (crítico dobra os dados; `--nonlethal` derruba sem matar: PV 0 = `estabilizado`)
      (acerto + dano das tabelas; o `inc stats.hp.current` com `reason: roll:<ids>` já entra no turno)
    - feitiço: `cast … --turn T…` + `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --vs <alvo> --turn T…`

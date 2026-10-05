@@ -63,6 +63,12 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   afetado, gera testemunhas e ecos (notícia, clima, preços, refugiados) e,
   quando a escala pede, um marco permanente no mapa. Narrar abaixo do rank
   da ficha é violação (`rules/ranks.json#impact_scale`).
+- **Herança contida não é Herança fraca** (SM XI-5): "contida" é a
+  técnica no rank da ficha, sem o multiplicador da liberação. Ela aparece
+  em toda cena que a comporta — em combate (puxar, rasgar, repelir, o soco
+  carregado: `attack --discipline`) e no cotidiano (correr, saltar,
+  alcançar) — com o impacto do rank (`rules/ranks.json#impact_scale`).
+  Narrar a técnica herdada como truque menor é nerf.
 - **Impacto cotidiano dos atributos** (SM §6): atributo 16+ aparece na cena
   comum sem o jogador pedir; 18–20 faz a sala reagir; 21+ é lenda ambulante.
 - **Feitiços vivos** (SM §16): todo feitiço tem cara, som e temperatura no

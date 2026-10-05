@@ -26,7 +26,7 @@ nunca são alvo de operação.
 |---|---|
 | mana máxima sobe após a maturação | `trait:<id do traço>` presente na ficha |
 | rank de guilda sobe | contagem cumprida (`guild.completed[<rank>]`, `consecutive`) ou `guilda:<NPC da guilda>; <relatório>` (promoção acelerada, um rank, ≥ 1 quest no rank atual) |
-| disciplina ou espada sobe a Santo+ | `marco:<feito de demonstração>`, sempre; com tutor, `marco:<feito>; tutor:<id>` (rank acima) |
+| disciplina ou espada sobe a Santo+ | `marco:<feito de demonstração>`, sempre; com tutor, `marco:<feito>; tutor:<id>` (rank acima); em `meta.retcon` aprovado, `retcon:<motivo>` |
 | morto volta à vida | `ressurreicao:<cura rank deus>` ou `retcon:<motivo aprovado>` |
 | estágio da Herança sobe (SM XI-5) | `marco:<medio\|maior\|supremo>:<feito>` do nível do estágio |
 | título novo na ficha (SM §29) | `concedido:<quem concede>` ou `conquista:<domínio\|local>` |

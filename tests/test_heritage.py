@@ -18,10 +18,11 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import magic
+from engine import checks, magic
 from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
+from test_combat import scripted
 
 PCF = f"entities/characters/{PC}.json"
 POWER = {"name": "Maré do Fim", "effect": "água que dissolve o que toca (mapeada por efeito)", "discipline": "agua",
@@ -142,6 +143,71 @@ class HeritageTest(SandboxCase):
         res = self.play(events=WITNESSED, state_changes=[op("world", "set", "world/fame.json", "regions",
                                                             {"loc_vila": {"renome": 10, "reputacao": 50, "epithets": ["Maré do Fim"]}})])
         self.assertIn("HERITAGE_NAME_LEAK", [w["code"] for w in res["warnings"]])
+
+
+def beast(cid: str, guild_rank: str) -> dict:
+    b = character(cid, name=cid, hp=30, mana=(0, 0), location="loc_vila")
+    b["profile"]["race"] = None
+    b["monster"] = {"guild_rank": guild_rank, "species": "fera_teste", "stats_reason": "teste de barreira"}
+    return b
+
+
+class BodyAndBarrierTest(SandboxCase):
+    """rules/origins.json#heritage.body_and_barrier (Klein Caelwyn, 2026-10-05): mecânicas OPT-IN da ficha — barreira
+    sempre ligada barra o golpe antes do dado; técnica herdada carrega o golpe com o rank e o custo da disciplina."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.config"}, config={"heritage": "on"},
+                  state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("world", "entities/characters/npc_fera_d.json", beast("npc_fera_d", "D")),
+            create("world", "entities/characters/npc_fera_b.json", beast("npc_fera_b", "B"))])
+
+    def trait(self, **mechanics):
+        self.play(intent={"type": "meta.config"},
+                  state_changes=[op("rules", "set", PCF, "abilities.traits", [{"id": "vazio", "name": "Infinito", "mechanics": mechanics}])])
+
+    def test_without_the_trait_nothing_changes(self):
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(10))
+        self.assertNotEqual(res["degree"], "blocked")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
+        self.assertEqual(ctx.exception.code, "HERITAGE_STRIKE")
+
+    def test_barrier_blocks_at_or_below_its_rank_for_free(self):
+        self.trait(always_on_barrier="agua")  # Ana: água intermediário; fera D = intermediário
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        self.assertEqual((res["degree"], res["rolls"]), ("blocked", []))
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
+
+    def test_barrier_above_its_rank_costs_mana_and_falls_without_it(self):
+        self.trait(always_on_barrier="agua")
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))  # B = avançado > intermediário
+        self.assertEqual(res["degree"], "blocked")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 100 - 40)  # ranks.json#mana_cost.avancado
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 10)])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))
+        self.assertNotEqual(res["degree"], "blocked")
+        self.assertIn("cai", res["line"])
+
+    def test_heritage_strike_uses_the_discipline_rank_and_costs_mana(self):
+        self.trait(heritage_strike=["agua"])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
+        self.assertEqual(res["rolls"][0]["formula"], "1d20+1")  # FOR 8 → −1; água intermediário +2 (não a espada, que ela não tem)
+        self.assertEqual(res["rolls"][1]["formula"], "1d8")  # extra intermediário + (1 + mod −1)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 100 - 15)  # mana_cost.intermediario
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 10)])
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
+        self.assertEqual(ctx.exception.code, "NO_MANA")
 
 
 if __name__ == "__main__":
