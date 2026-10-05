@@ -8,7 +8,20 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-05 · `klein_caelwyn` T000046 · Um turno `meta.ledger` de ajuste
+  (só relógio e fichas, sem narrativa) foi aplicado com `menu: null` e o
+  `apply` zerou `scene.pending_menu` sem aviso; o menu em aberto de T000045
+  sumiu do recap e precisou de outro turno (T000047) para voltar.
+  Esperado: turno sem `narrative` (ou `meta.*`) preserva o menu pendente,
+  ou o `apply` avisa quando apaga um menu servido. Arquivo:
+  `engine/apply.py` (~l. 1066, cena e menu).
+- 2026-10-05 · `klein_caelwyn` T000046 · `profile.appearance` e `stats` são
+  obrigatórios para criar ficha, mas Ossian e Benedikt Arnholt nunca foram
+  vistos em cena. Ficaram com texto de espera na aparência e atributos de
+  "gente comum" (10). Esperado: um jeito previsto de registrar um nome
+  citado antes da primeira aparição (ficha "stub" que o `FIRST_LOOK`
+  cobra completar), em vez de um texto improvisado. Arquivo:
+  `engine/validate.py` (SCHEMA), `docs/state_format.md`.
 
 ## Resolvidos
 
