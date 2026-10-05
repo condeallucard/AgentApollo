@@ -8,7 +8,15 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-05 · `klein_caelwyn` T000050 · `oracle` recusou com
+  `ORACLE_IS_CHECK` a pergunta de existência "Existe em Ars … uma casa de
+  banhos aberta à noite onde adultos de dinheiro se **encontram** …?" por
+  causa de "encontram" (aqui = "se reúnem", não "acham"). Reformulada sem
+  o verbo, passou. Esperado: "encontrar-se/se encontram" (reflexivo, de
+  reunião) não conta como palavra de tentativa, ou entra em
+  `#oracle.known_gaps` como falso positivo conhecido. Arquivo:
+  `universes/mushoku_tensei/rules/checks.json#oracle.ability_words`,
+  `engine/checks.py`.
 
 ## Resolvidos
 
