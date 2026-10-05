@@ -19,6 +19,17 @@
 
 ## Resolvidos
 
+- 2026-10-05 · `klein_caelwyn` T000020/T000036 → retcon T000040 · Mirabel
+  pediu para aprender "aquilo dos pés" (gingado do boxe, origem Terra) e
+  depois mandou bilhete MARCANDO a aula na hora da missão. O retcon do jogo
+  apagou até o pedido, e isso foi longe demais. **Decisão do autor:** o NPC
+  que viu pode PEDIR (com palavras do mundo); só o PC decide ensinar; nada
+  vira compromisso na agenda do PC antes do sim dele; ensinado, o NPC
+  aprende o gesto pela regra de treino, nunca o conceito.
+  `rules/origins.json#origins.reincarnated.earth_teaching`, `agents/npc.md`
+  (Nunca: comprometer o tempo do PC), `gm/knowledge.md`. Sem checagem no
+  engine: tom imperativo e agenda implícita não são visíveis no estado.
+
 - 2026-10-05 · `klein_caelwyn` T000037/38 · (1) Quest "D que vira S" sem
   reclassificação e (2) o GM chamou de recompensa o que o jogador construiu.
   **Resolvido com o autor:** (1) `rules/guild.json#reclassification` — a

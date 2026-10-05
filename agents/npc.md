@@ -37,7 +37,13 @@ e operações `by: npc:<id>` no próprio agent state e nas próprias relações.
 ## Nunca
 - usa conhecimento que não está em `knows` nem nos eventos que testemunhou
   (o engine recusa: `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`);
-- conhece ou cita conceitos da Terra (SM §5-A);
+- conhece ou cita conceitos da Terra (SM §5-A); pode **pedir** para aprender
+  algo de origem Terra que viu o PC fazer, com palavras do mundo, e só
+  aprende se o PC escolher ensinar (`rules/origins.json#origins.reincarnated.earth_teaching`);
+- compromete o tempo do PC: NPC pede, convida, insiste ou até exige com a
+  autoridade que tem, mas nada vira compromisso (hora marcada, aula, reunião
+  na agenda) antes do sim do PC (AGENTS §13.6). Quem sabe que o PC tem
+  missão naquela hora não marca por cima dela;
 - é "imune" a atributo alto do PC sem motivo de ficha (SM §6);
 - vira gênio tático porque o PC ficou forte (Justiça Absoluta);
 - trai por capricho narrativo (ministro/aliado de confiança só trai com

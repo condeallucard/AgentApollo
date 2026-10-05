@@ -45,7 +45,14 @@
         "zero conhecimento nativo no início",
         "atenção rara do Deus Dragão se o poder crescer muito"
       ],
-      "earth_knowledge_rule": "Conhecimento de domínio 'earth' é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica (SM §5-A)"
+      "earth_knowledge_rule": "Conhecimento de domínio 'earth' é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica por conta própria (SM §5-A)",
+      "earth_teaching": {
+        "source": "SM §5-A ('o saber É incopiável; o RESULTADO pode ser imitado') + decisão do autor (2026-10-05, achado klein_caelwyn T000036/T000040) — rpg_adaptation",
+        "may_ask": "NPC que VIU o PC aplicar algo de origem Terra (gingado, golpe, método) pode PEDIR para aprender, descrevendo o efeito com palavras do mundo ('aquilo dos pés'), nunca com o rótulo da Terra",
+        "pc_decides": "só o PC decide ensinar: o pedido chega como pedido (convite, insistência, troca), nunca como ordem, hora marcada ou aula já posta na agenda do PC",
+        "if_taught": "se o PC escolher ensinar, o NPC aprende o gesto ou a prática pela regra de treino (rules/progression.json); o conceito, o rótulo e a origem continuam só do PC",
+        "not": "NPC não aprende sozinho observando, não ensina a terceiros como se fosse saber nativo e não reaparece com o pedido como cobrança"
+      }
     },
     "heritage": {
       "name": "Herança de outra obra (XI-5)",

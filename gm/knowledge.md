@@ -52,3 +52,6 @@ Segredo do PC exposto em público = evento com testemunhas + rumor.
 Fatos sobre o mundo de origem do reencarnado têm `domain: earth` e só
 podem estar com o PC reencarnado. NPC diante de um conceito de lá descreve
 o **efeito** com vocabulário do próprio mundo, nunca o rótulo (SM §5-A).
+NPC que viu pode **pedir** para aprender; só o PC decide ensinar, e então o
+NPC aprende o gesto pela regra de treino, nunca o conceito
+(`rules/origins.json#origins.reincarnated.earth_teaching`).
