@@ -8,10 +8,61 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-06 · `klein_caelwyn` T000081 · **Pedido do jogador: teste de
+  perícia ofertado como em BG3, com o engine dizendo qual atributo, perícia
+  ou proficiência a ação usa.**
+  - **O que o jogador sente:** a INT 20 e o CAR 18 do Klein não pesam no
+    jogo. Ele quer que o menu ofereça testes de verdade, como Baldur's Gate
+    3, D&D 5e e Pathfinder 2: não só INT e CAR, mas qualquer atributo e
+    perícia que a ação peça. Exemplos: `[Atletismo · FOR]` para arrombar ou
+    erguer, `[Acrobacia · AGI]` para equilíbrio ou salto, AGI para
+    velocidade, `[Investigação · INT]`, `[Intuição · CON]`,
+    `[Persuasão / Intimidação / Enganação · CAR]`, VIT para resistir, e as
+    proficiências da ficha (espada, disciplinas, ofício). E **sem exagero**:
+    o erro antigo era etiquetar por etiquetar. A regra é a de BG3: a maioria
+    das opções não tem etiqueta, e a etiqueta marca o ponto disputado.
+  - **Visto:**
+    - Em 80 turnos, o Klein rolou ~3 testes de CAR e 1 de INT; 26 de 32
+      turnos `social.*` passaram sem rolagem.
+    - Quando não há resistência, ficar sem dado está certo. Mas o "18–20
+      faz a sala reagir" (`narration.md`, "Impacto cotidiano dos
+      atributos") quase não aparece, e o menu quase nunca traz perícia.
+    - **Não existe tabela de perícias:** `rules/checks.json` tem CD, graus
+      e oráculo, mas nenhuma lista de perícias, a que atributo cada uma liga
+      ou quais o PC domina. O `check` recebe `--attr` cru, e quem escolhe é
+      o DM, de cabeça. Por isso a etiqueta `[Perícia · ATR]` do
+      `narration.md` §6.5 não tem base no engine.
+  - **Esperado:**
+    1. **Tabela de perícias** em `rules/` (fonte SM ou `rpg_adaptation`):
+       perícia → atributo, com o verbo típico de cada uma (arrombar →
+       Atletismo · FOR; equilibrar/saltar → Acrobacia · AGI; ler a pessoa →
+       Intuição; achar o detalhe → Investigação; convencer/assustar/mentir →
+       CAR...). Proficiência do personagem na ficha (perícias treinadas,
+       armas, disciplinas), com bônus de proficiência se o sistema adotar.
+    2. **`check --skill <perícia>`:** resolve o atributo pela tabela, soma
+       a proficiência da ficha e imprime a procedência (`⚙️ Atletismo → FOR
+       14 (+2) · proficiente +X · CD …`). A etiqueta do menu passa a sair
+       da perícia, não do palpite do DM.
+    3. **Oferta com critério, auditada:** etiqueta só onde há oposição ou
+       risco real (como já diz o §6.5). A auditoria (`engine narration` ou
+       `apply`) confere que (a) toda etiqueta `[Perícia · ATR]` usa uma
+       perícia da tabela com o atributo certo; (b) a fração de opções
+       etiquetadas fica abaixo de um teto (o erro antigo de "tudo
+       etiquetado"); (c) ao longo de N turnos com oposição, os atributos
+       altos do PC (18+) aparecem em alguma oferta ou na prosa. Em vez de
+       cota, um alarme: "INT 20 sem uso há N turnos com oposição".
+  - **Suspeitos:** `rules/checks.json` (sem tabela de perícias),
+    `engine/cli.py`/`check`, ficha do PC (tem espada e disciplinas, mas nenhuma perícia treinada),
+    `policies/narration.md` §6.5, `engine/narration.py`,
+    `rules/narration.json`.
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000081 · **"Eco do Infinito"** (item 4 do
+  pedido de perícias): não existe na ficha e não era um traço a criar. O
+  jogador confirmou que era outra coisa: o CAR +4 vem do Fragmento do Vazio
+  (`poder_conceitual_heranca`), já somado no 18, e o cabelo é só aparência.
+  **Resolvido (2026-10-06):** nada a mudar na ficha nem nas regras.
 - 2026-10-06 · `klein_caelwyn` T000075–T000078 · **Dito pelo jogador no chat
   de jogo:** a falta de aresta com Ithriel, Nayra e Bettina **não era furo**:
   são cortesãs, a noite de T000067 foi paga, e o jogador as deixou fora do
