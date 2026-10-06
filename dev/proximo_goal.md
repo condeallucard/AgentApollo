@@ -14,21 +14,6 @@
 Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (repositório local, sem remoto; só arquivos de dev, nunca campaigns/ nem RETOMAR.md). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, NÃO mude o RETOMAR.md se a campanha estiver em jogo (ele fica em JOGO); registre o resultado neste arquivo.
 ```
 
-## Próximo no Dev: conferir a cena íntima jogada de verdade (pedido do autor, 2026-10-06)
-
-Depois da próxima cena íntima na `klein_caelwyn` (ou do `/retcon` do T000067), ler os turnos
-e confirmar, com `engine narration` e a rubrica (dimensão 9):
-
-- se a descrição do corpo entra de verdade na prosa, sem genérico: aréolas, mamilos e todo o
-  resto que a cena expõe, com forma, tamanho e textura (`policies/content.md` §2);
-- se tudo foi para a ficha antes da prosa e fica para a próxima cena: `profile.body`,
-  `profile.intimate`, `profile.unique`, o que mudou em `profile.appearance`, e a
-  `agent_state.trajectory` de cada uma (nada só na narração);
-- se rodou em beats (sem `BEAT_SKIPPED` contornado), com menu a cada gesto, e se a faixa
-  do Klein só saiu pela ação do jogador (`PC_ITEM`).
-
-Falha vira achado com teste; estresse de referência: `dev/playtest/cena_intima_stress.py`.
-
 ## Fica com o autor (fora do /goal)
 
 - Revisar as faixas `rpg_adaptation` da rodada 1: bens miúdos (`rules/economy.json#items`),
