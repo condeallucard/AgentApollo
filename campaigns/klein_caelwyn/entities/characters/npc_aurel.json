@@ -20,7 +20,8 @@
     "background": "Marquês Caelwyn; segura uma casa em declínio na corte desde jovem",
     "earth_background": null,
     "wants": "Que a casa sobreviva a ele",
-    "wound": "Ter assinado o noivado do filho sem perguntar a ele"
+    "wound": "Ter assinado o noivado do filho sem perguntar a ele",
+    "unique": "Gira o anel de marquês quando tem medo, e o anel para quando ele fala de verdade com o filho (T000050)"
   },
   "stats": {
     "attributes": {
