@@ -24,7 +24,7 @@ from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledg
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, validate_campaign
-from .world import compute_tick, rumor_reach
+from .world import compute_tick, next_initiative_day, rumor_reach
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -891,7 +891,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         if d.get("initiative") and interval and "next_initiative" not in (d.get("agent_state") or {}) \
                 and (nxt is None or int(nxt) <= end_abs):
             # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
-            state["next_initiative"] = {"day": end_abs + int(interval)}
+            state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
         c.stage(rel, state)
 

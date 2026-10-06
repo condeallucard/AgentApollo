@@ -1,8 +1,8 @@
 """Estresse da iniciativa de NPC numa CÓPIA ISOLADA da klein_caelwyn (o workspace real não é tocado).
 
 Rodar: python dev/playtest/iniciativa_stress.py   (2026-10-05: achado klein_caelwyn T000049–T000052)
-Mede: NPC que age com 'initiative': true sai da lista de vencidos sem 'next_initiative' à mão; volta a vencer pelo
-intervalo (o mundo vivo não para); a data gravada pelo GM vence; reação sem iniciativa não limpa; morto não volta.
+Mede: NPC que age com 'initiative': true sai da lista de vencidos sem 'next_initiative' à mão; volta a vencer no seu
+dia do ciclo, em turmas (o mundo vivo não para, e não vence todo mundo junto); a data gravada pelo GM vence; reação sem iniciativa não limpa; morto não volta.
 """
 import json
 import shutil
@@ -60,12 +60,32 @@ r = act(first)
 left = due()
 check(f"todos agiram sem next_initiative à mão → lista vazia (sobrou: {left})", r["ok"] and not left)
 days = {n: json.loads((root / "campaigns" / C / f"agent_state/{n}.json").read_text(encoding="utf-8"))["next_initiative"]["day"] for n in first}
-check(f"próxima iniciativa = hoje + {INTERVAL} para todos", set(days.values()) == {today() + INTERVAL})
+t0 = today()
+lo, hi = t0 + INTERVAL - INTERVAL // 2, t0 + INTERVAL + INTERVAL // 2
+check(f"próxima de cada um na janela [{lo}, {hi}] do ciclo", all(lo <= d <= hi for d in days.values()))
+by_day = {d: sum(1 for v in days.values() if v == d) for d in sorted(set(days.values()))}
+check(f"o elenco ({len(first)}) vence em turmas, não todo no mesmo dia: {by_day}", len(by_day) > 1)
 
-E("time", "advance", C, "--days", str(INTERVAL - 1))
-check(f"um dia antes do intervalo ninguém vence ({due()})", not set(first) & set(due()))
-E("time", "advance", C, "--days", "1")
-check("no dia do intervalo voltam a vencer — o mundo vivo não para", set(first) <= set(due()))
+E("time", "advance", C, "--days", str(min(days.values()) - t0 - 1))
+check(f"um dia antes da primeira turma ninguém vence ({due()})", not set(first) & set(due()))
+seen = set()
+while today() < max(days.values()):
+    E("time", "advance", C, "--days", "1")
+    now = set(first) & set(due())
+    expected = {n for n, d in days.items() if d == today()}  # as turmas de antes já agiram
+    check(f"dia {today()}: vence exatamente a turma do dia ({len(now - seen)} nova(s))", now == expected)
+    fresh = sorted(now - seen)
+    seen |= now
+    act(fresh)
+    back = {n: json.loads((root / "campaigns" / C / f"agent_state/{n}.json").read_text(encoding="utf-8"))["next_initiative"]["day"] for n in fresh}
+    check(f"quem agiu no seu dia volta em {INTERVAL} exatos (ritmo do SM §38)", set(back.values()) == {today() + INTERVAL})
+check("todos voltaram a vencer — o mundo vivo não para", seen == set(first))
+
+E("time", "advance", C, "--days", str(3 * INTERVAL))
+check(f"salto de {3 * INTERVAL} dias: todos vencem juntos (inevitável)", set(first) <= set(due()))
+act(first)
+again = {json.loads((root / "campaigns" / C / f"agent_state/{n}.json").read_text(encoding="utf-8"))["next_initiative"]["day"] for n in first}
+check(f"resolvidos juntos depois do salto, já se reespalham em {len(again)} dias", len(again) > 1)
 
 r = act(first[:1], extra={"agent_state": {"next_initiative": {"day": today() + 20}}})
 gm_day = json.loads((root / "campaigns" / C / f"agent_state/{first[0]}.json").read_text(encoding="utf-8"))["next_initiative"]["day"]

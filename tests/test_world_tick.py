@@ -15,6 +15,7 @@ from support import PC, START_DAY, SandboxCase
 
 from engine import turns as turns_mod
 from engine.knowledge import knowledge_of
+from engine.world import next_initiative_day
 
 DAY = 1440
 
@@ -139,10 +140,38 @@ class TickTest(SandboxCase):
         self.play(npc_decisions=[dict(act, initiative=True)])
         self.assertNotIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
         interval = self.u.rules("social")["npc_initiative"]["default_interval_days"]
-        self.assertEqual(self.load("agent_state/npc_bruno.json")["next_initiative"]["day"], today + interval)
-        self.advance(interval)
+        nxt = self.load("agent_state/npc_bruno.json")["next_initiative"]["day"]
+        self.assertEqual(nxt, next_initiative_day("npc_bruno", today, interval))
+        self.advance(nxt - today)
         self.play(npc_decisions=[dict(act, initiative=True, agent_state={"next_initiative": {"day": today + 30}})])
         self.assertEqual(self.load("agent_state/npc_bruno.json")["next_initiative"]["day"], today + 30)  # a do GM vence
+
+    def test_cast_that_acts_together_does_not_fall_due_together(self):
+        """Achado klein_caelwyn S0002: com intervalo fixo, o elenco que agiu no mesmo dia vencia todo no mesmo dia de
+        novo (13 NPCs no dia 162007). Cada NPC tem a sua fase no ciclo (social.json#npc_initiative)."""
+        self.advance(5)
+        cast = ["npc_bruno", "npc_carla", "npc_davi"]
+        self.play(npc_decisions=[{"npc": n, "decision": "segue o plano", "uses_knowledge": [], "perceived": [],
+                                  "initiative": True} for n in cast])
+        days = {self.load(f"agent_state/{n}.json")["next_initiative"]["day"] for n in cast}
+        self.assertGreater(len(days), 1)
+
+    def test_initiative_phase_keeps_the_rhythm_for_any_interval(self):
+        """Agnóstico ao universo: para qualquer intervalo P, a próxima cai na janela [P - P//2, P + P//2], quem age no
+        seu dia volta em P exatos (o ritmo do SM §38 não muda) e um elenco grande se divide em P turmas."""
+        from collections import Counter
+
+        cast = [f"npc_{i:03d}" for i in range(150)]
+        for P in range(1, 11):
+            for d in (162000, 162001, 162007):
+                for n in cast:
+                    nxt = next_initiative_day(n, d, P)
+                    self.assertTrue(d + P - P // 2 <= nxt <= d + P + P // 2, (n, d, P, nxt))
+                    self.assertEqual(next_initiative_day(n, nxt, P), nxt + P)
+            load = Counter(next_initiative_day(n, 162000, P) for n in cast)
+            self.assertEqual(len(load), P)
+            ideal = len(cast) / P  # teto do acaso: ideal + 3 desvios (crc32 reprovava aqui: 27 com P=10)
+            self.assertLessEqual(max(load.values()), ideal + 3 * ideal ** .5 + 1, P)
 
     def test_dead_npc_has_no_initiative(self):
         """SM §1: morte é permanente — morto não age fora de cena."""

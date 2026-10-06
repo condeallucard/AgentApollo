@@ -8,14 +8,25 @@
 
 ## Abertos
 
+(nenhum)
+
+## Resolvidos
+
 - 2026-10-05 · rodada de iniciativa (Dev) · **Ideia, não defeito:** com o
   intervalo fixo, o elenco inteiro vence a iniciativa no mesmo dia (13 NPCs
   no dia 162007 da `klein_caelwyn`), e o tick lista todos de uma vez.
   Possível: escalonar pelo plano de cada NPC ou por um desvio determinístico
   por id. Decidir com o autor. Arquivo: `engine/apply.py`
   (`_check_npc_decisions`), `rules/social.json#npc_initiative`.
-
-## Resolvidos
+  **Resolvido (autor pediu, 2026-10-05):** cada NPC tem a sua fase no ciclo
+  (md5 do id mod intervalo), na janela [P − P//2, P + P//2]; quem age no seu
+  dia volta em P exatos. Simulação (`dev/playtest/iniciativa_fase_sim.py`,
+  P 2/3/5/7, elenco 5–150): desvio fixo 0..2 / 0..4 espaça menos e corta o
+  ritmo (NPCs agem 33%/66% menos com P=3); desvio aleatório centrado deixa
+  aglomerados; a fase mantém o ritmo e fica perto de teto(N/P). Testes em
+  `tests/test_world_tick.py`; estresse 17/17 (13 NPCs viram turmas 4/6/3).
+  Elenco grande pesa N/P por dia em qualquer esquema (se virar
+  problema: intervalo por importância do NPC é decisão do autor).
 
 - 2026-10-05 · `klein_caelwyn` T000049–T000052 · Aurel e Seraphine agiram
   com `"initiative": true` e seguiram em "Iniciativa vencida" até o GM

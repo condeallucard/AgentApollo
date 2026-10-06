@@ -22,4 +22,5 @@ legítimas aceitas, investigação em duas partes aplicada; furos em
 `rules/checks.json#oracle.known_gaps`); `esboco_menu_stress.py` (2026-10-05 — menu pendente e
 ficha-esboço sobre uma cópia da `klein_caelwyn`: 23/23, inclusive a migração de Ossian e
 Benedikt); `iniciativa_stress.py` (2026-10-05 — iniciativa de NPC que agiu sai da lista e
-volta pelo intervalo, sobre o elenco real da `klein_caelwyn`: 8/8).
+volta no seu dia do ciclo, em turmas, sobre o elenco real da `klein_caelwyn`: 17/17);
+`iniciativa_fase_sim.py` (2026-10-05 — simulação que escolheu a fase contra desvios 0..2/0..4).

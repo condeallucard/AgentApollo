@@ -10,6 +10,7 @@ e NPC), nunca do engine.
 from __future__ import annotations
 
 import copy
+import hashlib
 
 from . import calendar as cal_mod
 from .campaign import Campaign
@@ -98,6 +99,14 @@ def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
             continue
         due.append((npc, npc in present))
     return due
+
+
+def next_initiative_day(npc: str, day: int, interval: int) -> int:
+    """Próxima iniciativa de quem agiu em ``day`` (rules/social.json#npc_initiative): o dia do ciclo de cada NPC
+    (fase = md5 do id mod intervalo; crc32 é linear e aglomera ids parecidos) dentro da janela [P - P//2, P + P//2]. Quem age no seu dia volta em P exatos;
+    o elenco se divide em P turmas em vez de vencer todo no mesmo dia, e se reespalha logo depois de um salto."""
+    base = day + interval - interval // 2
+    return base + (int(hashlib.md5(npc.encode()).hexdigest(), 16) - base) % interval
 
 
 def recovery_due(c: Campaign, days: int, before: dict | None = None) -> list[str]:

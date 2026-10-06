@@ -146,9 +146,10 @@
     "seats_source": "SM §4 (ordem da pedra do projeto; o nome selado de Laplace é a 7ª, L-NPC §1)"
   },
   "npc_initiative": {
-    "source": "SM §38 ('presença contínua a cada 2-3 turnos'); dias = rpg_adaptation (achado klein_caelwyn T000049–T000052: o GM gravava +3 dias à mão)",
+    "source": "SM §38 ('presença contínua a cada 2-3 turnos'); dias e fase = rpg_adaptation (achados klein_caelwyn T000049–T000052: o GM gravava +3 dias à mão; 13 NPCs venciam no mesmo dia)",
     "default_interval_days": 3,
-    "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada para o dia do turno + default_interval_days, se a atual já venceu ou não existe; a gravada pelo GM sempre vence"
+    "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada, se a atual já venceu ou não existe, para o dia do ciclo dele: fase = md5(id) mod intervalo, dentro da janela [dia do turno + P - P//2, dia do turno + P + P//2] (P = default_interval_days). Quem age no seu dia volta em P exatos; o elenco se divide em P turmas em vez de vencer todo no mesmo dia. A data gravada pelo GM sempre vence",
+    "spread_note": "Escolhido por simulação (dev/playtest/iniciativa_fase_sim.py; P 2/3/5/7, elenco 5–150, ticks diários e saltos de 2–10 dias): desvio fixo 0..2 ou 0..4 somado ao intervalo espaça menos e corta o ritmo do mundo vivo (NPCs agem 33–66% menos com P=3); desvio aleatório centrado mantém o ritmo mas deixa aglomerados (10 de 13 no mesmo dia); a fase mantém o ritmo (período médio = P), é justa entre NPCs e fica perto do mínimo possível, teto(N/P). Salto de P dias ou mais vence todos de uma vez (inevitável: todos tiveram tempo de agir); no ciclo seguinte já se reespalham. Elenco grande pesa N/P por dia em qualquer esquema"
   },
   "cast_rotation": {
     "source": "SM §38 (rotação de elenco)",
