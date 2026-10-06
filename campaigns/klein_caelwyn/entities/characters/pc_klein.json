@@ -272,13 +272,14 @@
         ]
       },
       {
-        "id": "item_bilhete_gerhardt_selo",
-        "name": "Bilhete de Gerhardt: o selo do Guardião está com o camareiro; a apresentação à corte é nesta estação, o dia é de Klein",
+        "id": "item_lanterna_greta",
+        "name": "Lanterna de latão do marido de Greta (vidro grosso, alça gasta)",
         "qty": 1,
-        "weight_kg": 0.01,
-        "value_copper": 0,
+        "weight_kg": 1.2,
+        "value_copper": 30,
         "tags": [
-          "documento"
+          "luz",
+          "presente"
         ]
       }
     ],
@@ -289,7 +290,7 @@
   "money": {
     "copper": 4976
   },
-  "location": "loc_solar_caelwyn",
+  "location": "loc_esgotos_velhos",
   "conditions": [],
   "injuries": [],
   "titles": [

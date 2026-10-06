@@ -1054,6 +1054,65 @@
         "day": 162003,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Klein responde a Gerhardt pelo verso do bilhete: apresentação à corte no dia 6; Tobi manda levar ao palácio",
+      "about": [
+        "pc_klein",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000086",
+      "confidence": "high",
+      "id": "K0417",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Eco da rata-mãe: na Três Barris, Greta dá ao 'senhor Wyn' a lanterna de latão do marido para descer e conta que a Rua do Malte inteira fala dele",
+      "about": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0420",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Klein desce pelo ralo antigo da Três Barris aos esgotos velhos; os Seis Olhos veem os bichos amontoados contra os ralos e, fundo, para lá do rio, uma mana maior que a de um D",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000088",
+      "confidence": "high",
+      "id": "K0423",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000053"
+      }
     }
   ]
 }

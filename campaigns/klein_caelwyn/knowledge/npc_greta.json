@@ -155,6 +155,26 @@
         "day": 162001,
         "turn": "T000030"
       }
+    },
+    {
+      "belief": "Eco da rata-mãe: na Três Barris, Greta dá ao 'senhor Wyn' a lanterna de latão do marido para descer e conta que a Rua do Malte inteira fala dele",
+      "about": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0421",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000053"
+      }
     }
   ]
 }

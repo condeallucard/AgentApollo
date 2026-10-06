@@ -1,31 +1,30 @@
 {
-  "location": "loc_solar_caelwyn",
-  "time_label": "amanhecer do dia 4, pátio do solar",
+  "location": "loc_esgotos_velhos",
+  "time_label": "manhã do dia 4, esgotos velhos debaixo da Três Barris",
   "present": [
     "pc_klein",
-    "npc_tobi",
     "npc_apeiron"
   ],
-  "situation": "Dia da exclusiva dos esgotos. Bilhete de Gerhardt pede o dia da apresentação à corte; Thomas saiu antes do galo atrás dos homens do Urso. Klein tem a trouxa de comida da mãe.",
+  "situation": "Klein está nos esgotos velhos, de óculos na testa: bichos amontoados nas galerias rasas contra os ralos da cidade baixa; trecho vazio para o cais; fundo, para lá do rio, uma mana maior que um D, sem forma à distância.",
   "recent": [
-    "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros",
     "Thomas deduz que o ouro veio depois da flecha; mesada de 2 ouros buscada com Odília; 2 h de espada; Thomas dá a chave do arsenal; Aurel chama para o jantar e elogia o duelo",
     "Promessa a Aurel (sair se a casa decidir a vida de alguém); Aurel: última vez que assinou por alguém; jantar com Seraphine; do telhado, o mapa da noite de Ars e a casa de banhos do cisne",
     "Apeiron faz a conta da noite (4%); Klein dorme e acorda no dia 4 com a mana cheia",
-    "Dia 4: Gerhardt pergunta o dia da apresentação à corte; Thomas saiu atrás dos homens do Urso; Lorenz manda guardar rostos; Aurel: nenhum contrato de criado muda sem perguntar"
+    "Dia 4: Gerhardt pergunta o dia da apresentação à corte; Thomas saiu atrás dos homens do Urso; Lorenz manda guardar rostos; Aurel: nenhum contrato de criado muda sem perguntar",
+    "Apresentação à corte marcada por Klein para o dia 6; Greta dá a lanterna do marido; nos esgotos, uma mana maior que um D, fundo, para lá do rio"
   ],
-  "last_image": "Apeiron sentado na borda do bebedouro dos cavalos, os pés balançando no ar",
+  "last_image": "a água preta desviando das botas de Klein a um fio de distância, e Apeiron andando sobre ela",
   "pending_menu": {
     "options": [
-      "Ir direto ao ralo antigo da Três Barris, que ficou aberto, e descer por ali",
-      "Passar antes na guilda e falar com o mestre Konrad sobre a descida",
-      "Começar pelas bocas de grade torta debaixo das pontes, junto ao Mercado do Rio",
-      "Responder ao tio antes de sair, escolhendo o dia da apresentação à corte",
-      "Tomar café com a mãe antes de descer para debaixo da cidade"
+      "Seguir o túnel vazio na direção da mana grande, a pé e devagar, lendo cada galeria",
+      "Atravessar os túneis em passos de Ao, em linha reta, até ficar à vista da coisa",
+      "Primeiro limpar as galerias de cima, onde os bichos se amontoam contra os ralos da cidade baixa",
+      "Voltar à superfície e conferir as duas bocas sob as pontes, para ver se dão no mesmo túnel",
+      "Parar onde está, de óculos na testa, e esperar para ver se a mana grande se mexe"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000052"
+    "served_turn": "T000053"
   },
   "pending_question": null,
-  "updated_turn": "T000052"
+  "updated_turn": "T000053"
 }

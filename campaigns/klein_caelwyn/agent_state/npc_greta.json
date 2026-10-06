@@ -5,13 +5,16 @@
   "intentions": [
     "Contar a quem quiser ouvir sobre o senhor Wyn"
   ],
-  "mood": "grata, abalada",
+  "mood": "grata, sem dizer",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000030",
-    "decision": "Assente e fica na porta até ele sumir na esquina",
-    "uses_knowledge": []
+    "turn": "T000053",
+    "decision": "Eco por gratidão: dá ao 'senhor Wyn' a lanterna de latão do marido para a descida e conta que a rua inteira fala dele; promete a cerveja na volta",
+    "uses_knowledge": [
+      "K0265",
+      "K0268"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000050"
+  "last_appearance_turn": "T000053"
 }

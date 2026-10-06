@@ -17,10 +17,10 @@
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "No pátio, comenta o bilhete do tio: ou aprendeu, ou aprendeu a parecer",
+    "turn": "T000053",
+    "decision": "Caminha sobre a água atrás de Klein e comenta que rato não foge de rato",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000052"
+  "last_appearance_turn": "T000053"
 }

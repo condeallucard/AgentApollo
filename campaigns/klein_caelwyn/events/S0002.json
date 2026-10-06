@@ -360,6 +360,76 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein responde a Gerhardt pelo verso do bilhete: apresentação à corte no dia 6; Tobi manda levar ao palácio",
+      "actors": [
+        "pc_klein",
+        "npc_tobi"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000086",
+      "turn": "T000053",
+      "day": 162003,
+      "minute": 440,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Eco da rata-mãe: na Três Barris, Greta dá ao 'senhor Wyn' a lanterna de latão do marido para descer e conta que a Rua do Malte inteira fala dele",
+      "actors": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "echo_of": "E000042",
+      "echo_kind": "presente",
+      "id": "E000087",
+      "turn": "T000053",
+      "day": 162003,
+      "minute": 440,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Klein desce pelo ralo antigo da Três Barris aos esgotos velhos; os Seis Olhos veem os bichos amontoados contra os ralos e, fundo, para lá do rio, uma mana maior que a de um D",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_esgotos_velhos",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000088",
+      "turn": "T000053",
+      "day": 162003,
+      "minute": 440,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
