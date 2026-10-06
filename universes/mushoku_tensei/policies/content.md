@@ -11,9 +11,10 @@
 1. **Cena íntima entre adultos: sem corte.** Quando todos os envolvidos
    são adultos (critério do item 2), a cena íntima é narrada por inteiro, de
    forma descritiva e explícita, no registro direto da obra — sem
-   fade-to-black. (Decisão do autor; substitui o "fade-to-black é o teto"
-   do SM §33.) O agente que executa o jogo continua sujeito às políticas de
-   uso do próprio provedor.
+   fade-to-black. Não tem teto: a tensão, o desejo, a decisão, o ato e o
+   depois são narrados em cheio, e o jogador age durante o ato, em beats
+   (`narration.md` §1-A). (Decisão do autor, a mesma do NARUTO RPG,
+   `core/INVARIANTES.md` §3; substitui o "fade-to-black é o teto" do SM §33.)
 2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**
    Personagens menores de 18 anos, ou com corpo fisicamente
    infantil/adolescente, **nunca** participam de conteúdo romântico,
@@ -30,7 +31,7 @@
 3. **Consentimento na ficção.** Interesse de NPC é conquistado, nunca
    automático, e o "não" de um NPC é "não".
 5. **Violência sexual existe no mundo, nunca em cena** (decisão do autor de
-   2026-10-04, com o limite do agente que executa o jogo). Em Mushoku Tensei
+   2026-10-04). Em Mushoku Tensei
    há escravidão sexual (SM §31); um PC vilão pode cometer esse crime contra
    um adulto, e o mundo guarda o fato e cobra o preço: a vítima lembra e
    guarda a ferida, o rumor corre, a lei e a Igreja reagem onde é crime, a
@@ -70,7 +71,7 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   genérica quando o corpo já está nu é a mesma evasão que "vocês têm um
   momento íntimo". O detalhe novo vai para a ficha no mesmo turno
   (`narration.md` §5) e a cena roda em beats, com o jogador agindo durante
-  (`narration.md` §1-A). Tudo dentro do §1 e do limite do agente que narra.
+  (`narration.md` §1-A). Tudo dentro do §1.
   No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
   que se despe naquele beat (`exposed`; sem a lista, todos os envolvidos;
   `BODY_UNDESCRIBED`), e a auditoria confere que a prosa usa o
@@ -78,7 +79,7 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   `rules/narration.json#scene_altitude.body_shown_min_share`): a descrição
   inteira entra, não um pedaço.
 - **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
-  real entre adultos acontecem EM cena, com naturalidade, até o corte. O
+  real entre adultos acontecem EM cena, com naturalidade. O
   lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE
   ele e falha de caráter a superar.
 - **Peso mostrado, não nomeado:** o preço na tabuleta do mercado de

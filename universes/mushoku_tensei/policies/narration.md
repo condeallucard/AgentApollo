@@ -53,9 +53,6 @@ pode reagir ao que não viu acontecer.
   - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.
-  - **O limite do agente que narra** (`content.md` §1.1) corta, no máximo,
-    o instante que ele não escreve; nunca a cena. O turno para ali, com o
-    menu, e o seguinte retoma com o jogador.
 - **Combate no patamar do PC roda em beats.** Oponente a menos de 2 ranks
   do PC (ou acima) é `rpg-combat`: uma rodada ou uma ação por turno, menu a
   cada ação, e o golpe que chega perto do PC tem corpo (onde pegou, o que
