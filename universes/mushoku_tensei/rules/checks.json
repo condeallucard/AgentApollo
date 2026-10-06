@@ -10,6 +10,24 @@
       "1 rank acima do oponente (ranks.json#scale_resolution)"
     ]
   },
+  "skills": {
+    "source": "rpg_adaptation",
+    "note": "O SM não tem lista de perícias (§34: d20 + atributo + rank da arte que se aplica). Tabela de mesa no molde de D&D 5e/BG3, nos seis atributos do SM, para o check --skill e a etiqueta [Perícia · ATR] do menu (narration.md §6.5). Sem bônus de proficiência (pedido do jogador, achado klein_caelwyn T000081): a competência treinada é o rank da arte em 'arts' (--rank-of) e o domínio do antecedente (vantagem, SM 5-A item 7; config.background.domain_skills). O nome da perícia é regra de mesa: nunca aparece na prosa (SM §39 erro 20). 'arts': 'espada', 'disciplina' (qualquer uma da ficha) ou o id de uma disciplina.",
+    "atletismo": {"name": "Atletismo", "attribute": "FOR", "verbs": "arrombar, erguer, empurrar, agarrar, escalar, nadar", "arts": ["espada"]},
+    "acrobacia": {"name": "Acrobacia", "attribute": "AGI", "verbs": "equilibrar, saltar, rolar, cair sem se ferir, correr", "arts": ["espada"]},
+    "furtividade": {"name": "Furtividade", "attribute": "AGI", "verbs": "esconder-se, andar sem ruído, seguir sem ser visto", "arts": []},
+    "maos_leves": {"name": "Mãos Leves", "attribute": "CON", "verbs": "furtar, abrir fechadura, truque de mãos, desarmar mecanismo", "arts": []},
+    "resistencia": {"name": "Resistência", "attribute": "VIT", "verbs": "aguentar dor, veneno, frio, fome, marcha, bebida", "arts": []},
+    "investigacao": {"name": "Investigação", "attribute": "INT", "verbs": "achar o detalhe, deduzir, examinar documento ou mecanismo", "arts": []},
+    "conhecimento": {"name": "Conhecimento", "attribute": "INT", "verbs": "lembrar, identificar magia, escrita, história, criatura", "arts": ["disciplina"]},
+    "medicina": {"name": "Medicina", "attribute": "INT", "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno", "arts": ["cura", "desintoxicacao"]},
+    "percepcao": {"name": "Percepção", "attribute": "CON", "verbs": "notar, ouvir, sentir mana ou presença", "arts": []},
+    "intuicao": {"name": "Intuição", "attribute": "CON", "verbs": "ler a pessoa, perceber a mentira, medir a intenção", "arts": []},
+    "persuasao": {"name": "Persuasão", "attribute": "CAR", "verbs": "convencer, negociar, pedir, explicar para ganhar", "arts": []},
+    "intimidacao": {"name": "Intimidação", "attribute": "CAR", "verbs": "assustar, ameaçar, impor presença", "arts": []},
+    "enganacao": {"name": "Enganação", "attribute": "CAR", "verbs": "mentir, blefar, disfarçar a intenção", "arts": []},
+    "vontade": {"name": "Vontade", "attribute": "CAR", "verbs": "resistir a medo, pressão de mana, tentação, dor da alma", "arts": []}
+  },
   "degrees": {
     "source": "rpg_adaptation",
     "note": "Graus de sucesso inspirados no PF2e; o SM só usa sucesso/falha e 'margem 5+' no clash",

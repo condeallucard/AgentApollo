@@ -43,7 +43,8 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
 2. **Rules** (`agents/rules.md`): há resistência de verdade? Se não, sucesso
    limpo, sem dado. Se há: CD pela natureza do alvo (nunca pelo PC),
    resolução por escala, e o teste:
-   `python3 -m engine check <c> --actor <id> --attr <ATR> --rank-of <disc> --dc <spec> --turn T…`
+   `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> --turn T…`
+   (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação)
    Dano: `python3 -m engine roll <expr> --campaign <c> --turn T…`.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
    aconteceu, decida a reação com o conhecimento dele (`knows`). Registre

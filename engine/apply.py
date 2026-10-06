@@ -145,6 +145,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     if pending:
         turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += pending
     _check_mentions_and_content(c, turn, rep)
+    _check_menu_tags(c, turn, rep)
 
     if not rep.ok:
         c.discard()
@@ -1188,6 +1189,42 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
                                   f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "
                                   f"pediu, com as palavras dele em 'skip_requested'")
+
+
+MENU_TAG = re.compile(r"\[([^\]]+)\]")
+
+
+def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
+    """Etiquetas do menu honestas (rules/narration.json#menu_tags; narration.md §6.5): perícia com o atributo da tabela,
+    antecedente com domínio declarado, teto de opções etiquetadas. Etiqueta de capacidade ([Seis Olhos · CON]) fica com o GM."""
+    u = c.universe
+    rule = u.rules("narration").get("menu_tags") or {}
+    options = (turn.get("menu") or {}).get("options") or []
+    if not rule or not options:
+        return
+    skills = {R.fold(v["name"]): v["attribute"] for v in (u.rules("checks").get("skills") or {}).values() if isinstance(v, dict)}
+    domains = {R.fold(d) for d in ((c.meta.get("config") or {}).get("background") or {}).get("domains") or []}
+    label = R.fold(rule.get("antecedent_label", ""))
+    tagged = 0
+    for i, option in enumerate(options, 1):
+        tags = MENU_TAG.findall(option)
+        tagged += bool(tags)
+        for tag in tags:
+            head, _, attr = (p.strip() for p in tag.partition("·"))
+            want = skills.get(R.fold(head))
+            if want:
+                aliases = u.manifest.get("attribute_aliases", {})
+                if aliases.get(attr.upper(), attr.upper()) != want:
+                    rep.error("MENU_TAG_ATTRIBUTE", f"menu {i}: [{tag}] — {head} usa {want} (rules/checks.json#skills): a etiqueta diz o "
+                                                    f"atributo que o check --skill vai usar")
+            name, _, domain = (p.strip() for p in tag.partition(":"))
+            if label and R.fold(name) == label and R.fold(domain) not in domains:
+                rep.error("MENU_TAG_ANTECEDENT", f"menu {i}: [{tag}] — antecedente só com um domínio declarado "
+                                                 f"({', '.join(sorted(domains)) or 'nenhum'}), quando a ação cai nele (narration.md §6.5)")
+    cap = rule.get("max_tagged")
+    if cap is not None and tagged > int(cap) and not ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        rep.error("MENU_TAGS_MAX", f"{tagged} de {len(options)} opções etiquetadas (máx. {cap}): a maioria é ação simples; a etiqueta "
+                                   f"marca o ponto disputado (narration.md §6.5)")
 
 
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:

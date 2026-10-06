@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from . import calendar as cal_mod
+from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due
 from .world import anomaly_reaction_due, initiative_due
@@ -62,6 +63,7 @@ def recap(c: Campaign) -> dict:
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session},
         "date": cal_mod.label(cal, clock),
+        "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
                "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
                "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", [])},
@@ -97,6 +99,9 @@ def recap_text(data: dict) -> str:
         f"📍 Cena: {sc.get('location')} · {sc.get('time_label') or ''} · presentes: {', '.join(sc.get('present', []))}",
         f"   {sc.get('situation') or ''}",
     ]
+    if data.get("pc_ruler"):
+        lines.append("📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo — SM §6, §35):")
+        lines += [f"   {r}" for r in data["pc_ruler"]]
     if sc.get("last_image"):
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")

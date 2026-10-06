@@ -31,7 +31,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
-| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, crítico com dados em dobro, `--nonlethal` = PV 0 estabilizado; opera o PV no turno), `roll`, `oracle` (fato do mundo com `--why`; recusa capacidade de quem age — `ORACLE_IS_CHECK` — antes de rolar). Escala: `--vs`, `--vs-rank` sozinho, ou `threat:<rank>` com `--rank-of` |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`; `--skill` dá o atributo por `rules/checks.json#skills`, `--domain` dá a vantagem do antecedente por `config.background.domain_skills`; imprime a faixa 📏 do atributo), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, crítico com dados em dobro, `--nonlethal` = PV 0 estabilizado; opera o PV no turno), `roll`, `oracle` (fato do mundo com `--why`; recusa capacidade de quem age — `ORACLE_IS_CHECK` — antes de rolar). Escala: `--vs`, `--vs-rank` sozinho, ou `threat:<rank>` com `--rank-of` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
 | `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md` |
 | `memory.py` | recap, sessões, `RETOMAR.md` |
@@ -64,6 +64,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
   `derived.carry_capacity_kg.kg_per_point`.
 - `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,
   `scale_resolution.{narrative_if_rank_diff_at_least, advantage_if_rank_diff, guild_rank_to_rank}`.
+- `rules/checks.json`: `skills.<id>.{name, attribute, arts}` (check --skill; etiqueta do menu),
 - `rules/checks.json`: `degrees.{critical_margin, natural_20, natural_1, names}`,
   `threat_dc.<rank>.{standard, boss}`, `social_dc.<categoria>.range`,
   `oracle.{likelihoods, why_min_chars, exceptional_fraction, margin_band, ability_words, ability_words_if_verb, articles}`.

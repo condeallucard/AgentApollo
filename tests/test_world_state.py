@@ -326,6 +326,15 @@ class StubSheetTest(SandboxCase):
                   scene={"present": [PC, "npc_ossian"]})
         self.assertFalse(self.reopen().character("npc_ossian")["stub"])
 
+    def test_completing_a_stub_without_stats_is_refused_not_a_crash(self):
+        """Rodada esboco_menu_stress (2026-10-06): completar o esboço com 'stub' false e stats ainda null derrubava o
+        validate (AttributeError → BAD_INPUT, sem dizer o que faltava). Ficha completa sem números é SCHEMA."""
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_ossian.json", self.STUB)])
+        f = "entities/characters/npc_ossian.json"
+        self.assert_refused("SCHEMA", intent={"type": "meta.ledger"}, state_changes=[
+            op("rules", "set", f, "stub", False), op("rules", "set", f, "status", "alive"), op("rules", "set", f, "stats", None),
+            op("rules", "set", f, "profile.race", "race_humano"), op("rules", "set", f, "profile.appearance", "magro, barba rala")])
+
 
 if __name__ == "__main__":
     unittest.main()

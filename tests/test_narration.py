@@ -160,3 +160,44 @@ class NarrationAuditTest(SandboxCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MenuTagTest(SandboxCase):
+    """narration.md §6.5 (etiquetas estilo BG3, exceção e não enfeite), agora conferidas no apply (achado klein_caelwyn
+    T000081): perícia da tabela com o atributo dela; [Antecedente: <domínio>] só com domínio declarado no config (as 26
+    etiquetas [Antecedente] genéricas do histórico); teto de opções etiquetadas por menu (rules/narration.json#menu_tags)."""
+
+    def menu(self, *tagged):
+        opts = list(tagged) + [f"Ação simples {i}" for i in range(5 - len(tagged))]
+        return {"options": opts, "free": "6. Outra ação (descreva)"}
+
+    def codes(self, *tagged):
+        menu = self.menu(*tagged)
+        lines = "\n".join(f"{i}. {o}" for i, o in enumerate(menu["options"], 1))
+        tid = self.propose(menu=menu, narrative=f"Prosa.\n\n{lines}\n6. Outra ação (descreva)")
+        from engine.apply import ValidationFailed, apply_turn
+        from engine import turns as turns_mod
+        try:
+            apply_turn(self.reopen(), tid)
+            return []
+        except ValidationFailed as exc:
+            turns_mod.discard_turn(self.reopen(), tid)
+            return exc.report.codes()
+
+    def test_skill_tag_uses_the_attribute_of_the_table(self):
+        self.assertIn("MENU_TAG_ATTRIBUTE", self.codes('[Persuasão · INT] "Fica."'))
+        self.assertNotIn("MENU_TAG_ATTRIBUTE", self.codes('[Persuasão · CAR] "Fica."'))
+        self.assertEqual(self.codes("[Seis Olhos · CON] Ler a sala"), [])  # capacidade, não perícia: fica com o DM
+
+    def test_antecedent_tag_names_a_declared_domain(self):
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": {
+            "previous_life": "físico", "profile": "especialista", "domains": ["física"]}})
+        self.assertIn("MENU_TAG_ANTECEDENT", self.codes("[Antecedente] Explicar a trama"))
+        self.assertIn("MENU_TAG_ANTECEDENT", self.codes("[Antecedente: Professor] Explicar a trama"))
+        self.assertEqual(self.codes("[Antecedente: física] Explicar a trama"), [])
+
+    def test_tagged_options_have_a_ceiling(self):
+        cap = self.u.rules("narration")["menu_tags"]["max_tagged"]
+        tags = [f"[Persuasão · CAR] fala {i}" for i in range(cap + 1)]
+        self.assertIn("MENU_TAGS_MAX", self.codes(*tags))
+        self.assertNotIn("MENU_TAGS_MAX", self.codes(*tags[:cap]))

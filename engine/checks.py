@@ -113,13 +113,38 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
     raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (threat:C · social:profissional · ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
 
 
-def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
+def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
-              turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False) -> dict:
+              turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
+              skill: str | None = None, domain: str | None = None) -> dict:
+    """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
+    antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7)."""
     u = c.universe
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
+    skill_note = None
+    if skill:
+        skill, entry = R.skill(u, skill)
+        if attr and u.attribute(attr) != entry["attribute"]:
+            raise EngineError("SKILL_ATTRIBUTE", f"{entry['name']} usa {entry['attribute']}, não {u.attribute(attr)} (rules/checks.json#skills)")
+        attr = entry["attribute"]
+        if rank_of and rank_of != "none" and not R.skill_admits_art(entry, rank_of):
+            raise EngineError("SKILL_ART", f"{rank_of} não soma rank em {entry['name']} (arts: {entry.get('arts') or 'nenhuma'}; rules/checks.json#skills)")
+        skill_note = f"{entry['name']} → {attr} (rules/checks.json#skills)"
+    if not attr:
+        raise EngineError("BAD_ARGS", "informe --attr ou --skill")
+    domain_note = None
+    if domain:
+        bg = (c.meta.get("config") or {}).get("background") or {}
+        declared = next((d for d in bg.get("domains") or [] if R.fold(d) == R.fold(domain)), None)
+        covered = next((v for k, v in (bg.get("domain_skills") or {}).items() if R.fold(k) == R.fold(domain)), [])
+        if not skill or actor != c.meta.get("player_character") or declared is None or skill not in covered:
+            raise EngineError("ANTECEDENT_DOMAIN", f"o antecedente dá vantagem só ao PC, com --skill, num domínio de config.background.domains "
+                                                   f"que cubra a perícia em config.background.domain_skills (declarados: "
+                                                   f"{bg.get('domain_skills') or bg.get('domains') or 'nenhum'}; SM 5-A item 7)")
+        mode = "adv" if mode != "dis" else "normal"
+        domain_note = f"antecedente: {declared} → vantagem (SM 5-A item 7; config.background.domain_skills)"
     attr = u.attribute(attr)
     base_value = int(ch["stats"]["attributes"][attr])
     value, notes = R.effective_attribute(u, ch, attr)
@@ -131,7 +156,9 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
         rank_bonus = 0
     dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
 
-    prov = [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
+    prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
+    if domain_note:
+        prov.append(domain_note)
     if rank:
         prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
     if bonus:
@@ -152,6 +179,8 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
 
     total_mod = mod + int(rank_bonus) + int(bonus)
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus)}
+    if skill:
+        record["skill"] = skill
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     if scale == "auto_success":
@@ -185,7 +214,9 @@ def run_check(c: Campaign, actor: str, attr: str, dc_spec: str, *, rank_of: str 
                                                "purpose": purpose, "turn": turn, "actor": actor})
             record["log_id"] = log["id"]
     record["provenance"] = " · ".join(prov)
-    out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record}
+    band, impact = R.attribute_band(u, value)
+    scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
+    out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
     if turn:
         attach_roll(c, turn, record)
     return out

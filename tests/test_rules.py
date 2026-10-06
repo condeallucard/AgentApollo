@@ -313,3 +313,65 @@ class OracleTest(SandboxCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SkillCheckTest(SandboxCase):
+    """Achado klein_caelwyn T000081: o check recebia --attr cru e o DM escolhia de cabeça; a vantagem do antecedente
+    ia por --adv à mão (26 etiquetas [Antecedente] em 68 menus). A tabela rules/checks.json#skills diz o atributo,
+    a arte que soma rank e, pelo config.background.domain_skills, onde o antecedente dá vantagem (SM 5-A item 7).
+    Sem bônus de proficiência: os números do SM não mudam."""
+
+    BG = {"previous_life": "físico em Tóquio", "profile": "especialista", "domains": ["física", "didática"],
+          "domain_skills": {"física": ["investigacao", "conhecimento"], "didática": ["persuasao"]}}
+
+    def test_skill_gives_the_attribute(self):
+        res = checks.run_check(self.c, PC, None, "15", skill="persuasao", rng=scripted(10))
+        self.assertEqual(res["roll"]["attribute"], "CAR")
+        self.assertEqual(res["roll"]["skill"], "persuasao")
+        self.assertIn("Persuasão → CAR (rules/checks.json#skills)", res["provenance"])
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(self.c, PC, "INT", "15", skill="persuasao")
+        self.assertEqual(ctx.exception.code, "SKILL_ATTRIBUTE")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(self.c, PC, None, "15", skill="arcana")
+        self.assertEqual(ctx.exception.code, "BAD_SKILL")
+
+    def test_rank_counts_only_for_an_art_of_the_skill(self):
+        self.assertEqual(checks.run_check(self.c, PC, None, "15", skill="conhecimento", rank_of="agua", rng=scripted(10))["roll"]["modifier"],
+                         checks.run_check(self.c, PC, "INT", "15", rank_of="agua", rng=scripted(10))["roll"]["modifier"])
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(self.c, PC, None, "15", skill="persuasao", rank_of="agua")
+        self.assertEqual(ctx.exception.code, "SKILL_ART")
+
+    def test_antecedent_domain_gives_advantage_only_where_declared(self):
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": self.BG})
+        c = self.reopen()
+        res = checks.run_check(c, PC, None, "15", skill="investigacao", domain="física", rng=scripted(4, 15))
+        self.assertEqual((res["roll"]["mode"], res["roll"]["kept"]), ("adv", 15))
+        self.assertIn("antecedente: física → vantagem (SM 5-A item 7; config.background.domain_skills)", res["provenance"])
+        for skill, domain in (("persuasao", "física"), ("investigacao", "medicina")):
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_check(c, PC, None, "15", skill=skill, domain=domain)
+            self.assertEqual(ctx.exception.code, "ANTECEDENT_DOMAIN", (skill, domain))
+
+    def test_domain_skills_name_real_domains_and_skills(self):
+        for bad in ({"medicina": ["investigacao"]}, {"física": ["arcana"]}):
+            self.assert_refused("BAD_DOMAIN_SKILLS", intent={"type": "meta.config"},
+                                config={"origin": "reincarnated_no_patron", "background": dict(self.BG, domain_skills=bad)})
+
+    def test_pc_ruler_reaches_recap_and_names_the_serious_scale(self):
+        """Achado klein_caelwyn T000081: 'um soco meu deveria ter impacto até de voar, mas a régua fica lá embaixo' — o
+        dano já era da escala Santo (7d8+4 = 36 em T000029), a prosa narrava pelo FOR. A régua do PC (atributo efetivo
+        com impacto cotidiano no uso casual; rank das artes no uso a sério) sai no recap e no turn new."""
+        from engine import memory
+
+        ruler = R.scale_ruler(self.u, self.char())
+        self.assertTrue(any(line.startswith("a sério: intermediario (agua)") for line in ruler), ruler)
+        data = memory.recap(self.reopen())
+        self.assertEqual(data["pc_ruler"], ruler)
+        self.assertIn("📏 Régua do PC", memory.recap_text(data))
+
+    def test_check_prints_the_scale_of_the_attribute(self):
+        """Impacto cotidiano (SM §6): a faixa do atributo efetivo sai junto com o dado, para a prosa narrar no piso."""
+        res = checks.run_check(self.c, PC, "CAR", "15", rng=scripted(10))
+        self.assertTrue(res["scale"].startswith("📏 CAR 12: gente comum"))

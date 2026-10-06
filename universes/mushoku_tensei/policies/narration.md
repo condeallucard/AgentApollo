@@ -114,6 +114,16 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   Narrar a técnica herdada como truque menor é nerf.
 - **Impacto cotidiano dos atributos** (SM §6): atributo 16+ aparece na cena
   comum sem o jogador pedir; 18–20 faz a sala reagir; 21+ é lenda ambulante.
+  Vale o valor **efetivo** (Touki e traços somam), e a régua 📏 que o
+  `turn new` e o `recap` imprimem é o **piso** da prosa daquele turno:
+  - **casual** (gesto, conversa, presença): pela faixa do atributo efetivo.
+    CAR 21+ não é "charmoso": a sala muda de assunto quando ele entra;
+  - **a sério** (golpe, feitiço, barreira, empurrão de verdade): pelo rank
+    da arte (SM §35), nunca pelo atributo cru. Em escola que trata o corpo
+    como arma, o soco a sério tem a escala da espada: um Santo arremessa
+    quem acerta, racha a parede atrás, e quem viu não esquece;
+  - narrar abaixo do piso é nerf (SM §6, §35): refazer. O que não houver
+    na régua (corpo sem Touki, arte sem rank) não sobe por enfeite.
 - **Feitiços vivos** (SM §16): todo feitiço tem cara, som e temperatura no
   nível de potência investido.
 - **O canto é cena** (SM §38): versos com voz, mana acumulando visível, o
@@ -175,16 +185,25 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    perguntar, esperar, aceitar. Um menu com zero etiquetas é normal; um
    menu com todas etiquetadas força a cena a rolar dado o tempo todo e é
    erro. Quando houver etiqueta, ela tem de ser honesta:
-   - `[Perícia · ATR]` (ex.: `[Intimidação · CAR]`): o atributo é o que o
-     `check` vai usar, e só aparece quando há resistência ou risco real
-     (sem oposição, não há teste nem etiqueta);
+   - `[Perícia · ATR]` (ex.: `[Intimidação · CAR]`): perícia da tabela
+     `rules/checks.json#skills` com o atributo dela (o mesmo que o
+     `check --skill` vai usar), e só quando há resistência ou risco real
+     (sem oposição, não há teste nem etiqueta). O apply recusa atributo
+     trocado (`MENU_TAG_ATTRIBUTE`);
    - `[<capacidade>]` (ex.: `[Seis Olhos · CON]`, `[Herança: <técnica>]`,
      `[<patrono>]`): só aparece se estiver na ficha e tiver uso real na
      cena, nunca para lembrar ao jogador que o poder existe;
-   - `[Antecedente: <x>]`, `[<raça>]`, `[<casa/título>]`: etiqueta de
+   - `[Antecedente: <domínio>]`, `[<raça>]`, `[<casa/título>]`: etiqueta de
      **identidade**, só quando quem o PC é abre uma saída que outro não
      teria (a vida anterior, o sangue, o título); normalmente **não** pede
-     dado: é a fala desbloqueada; nunca para cumprir cota.
+     dado: é a fala desbloqueada; nunca para cumprir cota. O antecedente
+     nomeia um domínio de `config.background.domains` em que a ação cai
+     (`[Antecedente: física]` para teorizar a trama, nunca para persuadir
+     um guarda); `[Antecedente]` sem domínio é recusado
+     (`MENU_TAG_ANTECEDENT`). A voz e o jeito do PC (a personalidade que o
+     jogador escolheu) entram nas **falas** do menu, sem etiqueta.
+   - No máximo `rules/narration.json#menu_tags.max_tagged` opções
+     etiquetadas por menu (`MENU_TAGS_MAX`; a criação fica fora).
 
    Em Baldur's Gate 3, de onde vem a convenção, a maioria das falas não tem
    etiqueta. A etiqueta de perícia marca o ponto disputado da conversa (e

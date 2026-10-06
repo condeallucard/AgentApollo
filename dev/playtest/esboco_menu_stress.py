@@ -69,14 +69,15 @@ r = E("cast", C, "--caster", "npc_vela", "--discipline", "agua", "--rank", "inic
 check(f"esboço não conjura ({[e['code'] for e in r['errors']]})", not r["ok"] and r["errors"][0]["code"] == "STUB_SHEET")
 r = apply(turn(C, "Vela entra na cena", "social.talk"), narrative=NARR, scene={"present": ["pc_klein", "npc_vela"]})
 check(f"esboço não entra em cena ({[e['code'] for e in r['errors']]})", not r["ok"] and "STUB_IN_SCENE" in [e["code"] for e in r["errors"]])
-pc = json.loads((root / "campaigns" / C / "entities/characters/npc_benedikt_arnholt.json").read_text(encoding="utf-8"))
+# ficha-fonte completa (2026-10-06: o Benedikt virou esboço na campanha real e o stats null derrubava o validate)
+pc = json.loads((root / "campaigns" / C / "entities/characters/npc_thomas.json").read_text(encoding="utf-8"))
 full = {k: pc[k] for k in ("stats", "abilities", "inventory", "money")}
 full.update({"location": "loc_ars", "stub": False,
              "profile": {"name": "Vela", "race": "race_humano", "sex": "f", "appearance": "baixa, avental de couro queimado, olhos de fumaça"}})
 ops = [{"by": "gm", "op": "set", "file": CH, "path": k, "value": v} for k, v in full.items()]
 r = apply(turn(C, "Vela entra na cena", "social.talk"), narrative=NARR, scene={"present": ["pc_klein", "npc_vela"]},
           state_changes=ops, mentions=["npc_vela"], menu=None)
-check(f"1ª aparição completa o esboço no mesmo turno (apply {'OK' if r['ok'] else [e['code'] for e in r['errors']]})", r["ok"])
+check(f"1ª aparição completa o esboço no mesmo turno (apply {'OK' if r['ok'] else [e['code'] + ': ' + e['message'][:160] for e in r['errors']]})", r["ok"])
 check("turno narrado sem menu consome o menu pendente", menu() is None)
 
 print("\n== Migração: Ossian e Benedikt (texto de espera e atributos 10 em T000046) viram esboço")

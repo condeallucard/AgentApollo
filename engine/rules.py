@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 
 from .errors import EngineError
 from .universe import Universe
@@ -150,6 +151,71 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
                 value += bonus
                 notes.append(f"{bonus:+d} {t.get('id')}")
     return value, notes
+
+
+def fold(text: str) -> str:
+    """Comparação de rótulo sem acento nem caixa ('Persuasão' == 'persuasao')."""
+    return unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower().strip()
+
+
+def skill(u: Universe, name: str) -> tuple[str, dict]:
+    """Perícia da tabela rules/checks.json#skills, pelo id ou pelo nome."""
+    table = {k: v for k, v in (u.rules("checks").get("skills") or {}).items() if isinstance(v, dict)}
+    for sid, entry in table.items():
+        if fold(name) in (fold(sid), fold(entry.get("name", ""))):
+            return sid, entry
+    raise EngineError("BAD_SKILL", f"perícia desconhecida: {name} (rules/checks.json#skills: {', '.join(table)})")
+
+
+def skill_admits_art(entry: dict, art: str) -> bool:
+    """A arte (--rank-of) soma rank nesta perícia? 'espada', 'disciplina' (qualquer disciplina) ou o id da disciplina."""
+    arts = entry.get("arts") or []
+    return art in arts or (art not in ("espada", "sword") and "disciplina" in arts)
+
+
+def attribute_band(u: Universe, value: int) -> tuple[str | None, str | None]:
+    """(faixa da escala, impacto cotidiano) do valor efetivo (rules/attributes.json#scale_bands, #everyday_impact)."""
+    a = u.rules("attributes")
+    band = next((b["category"] for b in a.get("scale_bands", []) if value >= b["min"] and (b.get("max") is None or value <= b["max"])), None)
+    impact = None
+    for key, text in (a.get("everyday_impact") or {}).items():
+        lo, _, hi = key.rstrip("+").partition("-")
+        if lo.isdigit() and value >= int(lo) and (key.endswith("+") or (hi.isdigit() and value <= int(hi))):
+            impact = text
+    return band, impact
+
+
+def scale_ruler(u: Universe, ch: dict) -> list[str]:
+    """Régua do personagem para a prosa (SM §6 impacto cotidiano; SM §35 narrar no rank da ficha, nunca abaixo):
+    o atributo efetivo com impacto cotidiano, no uso casual, e o rank das artes, no uso a sério."""
+    by_impact: dict[tuple, list[str]] = {}
+    for attr in u.attributes:
+        if attr not in (ch.get("stats") or {}).get("attributes", {}):
+            continue
+        value, notes = effective_attribute(u, ch, attr)
+        band, impact = attribute_band(u, value)
+        if impact:
+            by_impact.setdefault((band, impact, value), []).append(f"{attr} {value}{' (' + ', '.join(notes) + ')' if notes else ''}")
+    lines = [f"{' · '.join(names)} → {band}: {impact}" for (band, impact, _), names in sorted(by_impact.items(), key=lambda kv: -kv[0][2])]
+    ab = ch.get("abilities") or {}
+    arts = dict(ab.get("disciplines") or {})
+    if (ab.get("sword") or {}).get("rank"):
+        arts["espada"] = ab["sword"]["rank"]
+    ranks = u.rules("ranks")
+    scale = ranks.get("impact_scale") or {}
+    order = ranks.get("order") or []
+    by_rank: dict[str, list[str]] = {}
+    for art, rank in arts.items():
+        if rank in scale:
+            by_rank.setdefault(rank, []).append(art)
+    serious = [f"{rank} ({', '.join(names)}) → {scale[rank]}" for rank, names in sorted(by_rank.items(), key=lambda kv: -order.index(kv[0]) if kv[0] in order else 0)[:2]]
+    if serious:
+        lines.append("a sério: " + " · ".join(serious))
+    school = (ab.get("sword") or {}).get("school")
+    mech = ((u.rules("swordsmanship").get("schools") or {}).get(school) or {}).get("mechanics", {}) if school else {}
+    if mech.get("unarmed_as_weapon") and arts.get("espada"):
+        lines.append(f"o corpo é arma (escola {school}): golpe desarmado a sério na escala da espada {arts['espada']}, não na do atributo")
+    return lines
 
 
 def carry_capacity_kg(u: Universe, strength: int) -> float:

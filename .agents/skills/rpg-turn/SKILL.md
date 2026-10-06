@@ -13,7 +13,9 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    `knows <c> <npc>`, regras do assunto, `canon get <id>` se o cânone importa.
 3. **Registro**: `python3 -m engine turn new <c> --input "<texto>" --type <categoria.sub>`.
 4. **Resolver**:
-   - teste: `python3 -m engine check <c> --actor <id> --attr <ATR> [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
+   - teste: `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
+     (perícia de `rules/checks.json#skills` dá o atributo; antecedente só por `--domain`; ou `--attr` cru)
+   - régua 📏 do `turn new`: a prosa narra no piso dela (casual pelo atributo efetivo, a sério pelo rank da arte)
    - feitiço: `python3 -m engine cast <c> --caster <id> --discipline <d> --rank <r> [--overcharge N] [--chant nome|curto|pleno|ritual] [--silent] --turn T…`
      (custo de mana, rank efetivo e dano pela ficha e tabelas; grava o gasto de mana)
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`

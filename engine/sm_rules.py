@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
+from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
 
@@ -50,6 +51,15 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
             rep.error("BACKGROUND_REQUIRED",
                       "Reencarnado exige antecedente: config.background = {previous_life, profile: especialista|generalista, domains: [...]} (SM §5-A item 7)",
                       where)
+        elif bg.get("domain_skills") is not None:
+            # onde o antecedente dá vantagem no check --skill --domain: domínio declarado → perícias da tabela
+            skills = {k for k, v in (u.rules("checks").get("skills") or {}).items() if isinstance(v, dict)}
+            domains = {R.fold(d) for d in bg["domains"]}
+            ds = bg["domain_skills"] if isinstance(bg["domain_skills"], dict) else {"?": ["?"]}
+            bad = [k for k in ds if R.fold(k) not in domains] + [s for v in ds.values() for s in (v or []) if s not in skills]
+            if bad:
+                rep.error("BAD_DOMAIN_SKILLS", f"config.background.domain_skills: {bad} — chave é domínio de config.background.domains, "
+                                               f"valor é perícia de rules/checks.json#skills (SM 5-A item 7)", where)
     patron = cfg.get("patron")
     dials = u.rules("origins").get("patron", {}).get("dials", {})
     if origin == "reincarnated_with_patron":

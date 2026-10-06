@@ -22,10 +22,23 @@ jogador (`source: "player"`).
 
 ```bash
 python3 -m engine check <c> --actor pc_rudi --attr CON --rank-of agua --dc threat:C --turn T000012
+python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain física --dc 15 --turn T000012
 ```
 
 - **Atributo e rank vêm da ficha.** `--rank-of` = disciplina (`agua`,
-  `fogo`…) ou `espada`. Touki soma em FOR/AGI/VIT automaticamente.
+  `fogo`…) ou `espada`. Touki e traços somam automaticamente.
+- **Perícia (`--skill`):** a tabela `rules/checks.json#skills` dá o
+  atributo pelo verbo da ação (arrombar → Atletismo · FOR; ler a pessoa →
+  Intuição · CON…) e diz que arte pode somar rank (`--rank-of` fora dela é
+  recusado: `SKILL_ART`). Não há bônus de proficiência: a competência é o
+  rank da arte e o antecedente. O nome da perícia é regra de mesa, nunca
+  prosa.
+- **Antecedente (`--domain`):** vantagem só para o PC, só num domínio de
+  `config.background.domains` que cubra a perícia em
+  `config.background.domain_skills` (`ANTECEDENT_DOMAIN`). O mapa é
+  declarado uma vez, com o jogador, num turno `meta.config`.
+- **Régua (📏):** o check imprime a faixa do atributo efetivo; o `turn new`
+  e o `recap` imprimem a régua inteira do PC. É o piso da prosa.
 - **CD de tabela:** `threat:<F..S>[:boss]` · `social:<comum|profissional|elite_mortal|santo_mente_treinada|rei_entidade_menor|divino>[:N]`
   · `ac:<id>` · `passive:<id>:<ATR>`. Número solto (`--dc 15`) aparece
   marcado "⚠️ À MÃO".
@@ -34,8 +47,8 @@ python3 -m engine check <c> --actor pc_rudi --attr CON --rank-of agua --dc threa
   Com `--rank-of`, a CD `threat:<rank>` já aplica a escala sozinha: a
   tarefa tem o rank da ameaça. 2+ ranks acima → sucesso automático, sem
   dado; 1 acima → vantagem; abaixo → desvantagem.
-- `--adv` / `--dis` para vantagem/desvantagem de situação (antecedente do
-  reencarnado, guia de monstros, terreno).
+- `--adv` / `--dis` para vantagem/desvantagem de situação (guia de
+  monstros, terreno). O antecedente vai por `--domain`, não por `--adv`.
 - `--bonus N` para modificador situacional (aparece marcado).
 
 **Mostre ao jogador as duas linhas:**

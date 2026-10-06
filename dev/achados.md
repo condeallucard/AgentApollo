@@ -8,60 +8,53 @@
 
 ## Abertos
 
-- 2026-10-06 · `klein_caelwyn` T000081 · **Pedido do jogador: teste de
-  perícia ofertado como em BG3, com o engine dizendo qual atributo, perícia
-  ou proficiência a ação usa.**
-  - **O que o jogador sente:** a INT 20 e o CAR 18 do Klein não pesam no
-    jogo. Ele quer que o menu ofereça testes de verdade, como Baldur's Gate
-    3, D&D 5e e Pathfinder 2: não só INT e CAR, mas qualquer atributo e
-    perícia que a ação peça. Exemplos: `[Atletismo · FOR]` para arrombar ou
-    erguer, `[Acrobacia · AGI]` para equilíbrio ou salto, AGI para
-    velocidade, `[Investigação · INT]`, `[Intuição · CON]`,
-    `[Persuasão / Intimidação / Enganação · CAR]`, VIT para resistir, e as
-    proficiências da ficha (espada, disciplinas, ofício). E **sem exagero**:
-    o erro antigo era etiquetar por etiquetar. A regra é a de BG3: a maioria
-    das opções não tem etiqueta, e a etiqueta marca o ponto disputado.
-  - **Visto:**
-    - Em 80 turnos, o Klein rolou ~3 testes de CAR e 1 de INT; 26 de 32
-      turnos `social.*` passaram sem rolagem.
-    - Quando não há resistência, ficar sem dado está certo. Mas o "18–20
-      faz a sala reagir" (`narration.md`, "Impacto cotidiano dos
-      atributos") quase não aparece, e o menu quase nunca traz perícia.
-    - **Não existe tabela de perícias:** `rules/checks.json` tem CD, graus
-      e oráculo, mas nenhuma lista de perícias, a que atributo cada uma liga
-      ou quais o PC domina. O `check` recebe `--attr` cru, e quem escolhe é
-      o DM, de cabeça. Por isso a etiqueta `[Perícia · ATR]` do
-      `narration.md` §6.5 não tem base no engine.
-  - **Esperado:**
-    1. **Tabela de perícias** em `rules/` (fonte SM ou `rpg_adaptation`):
-       perícia → atributo, com o verbo típico de cada uma (arrombar →
-       Atletismo · FOR; equilibrar/saltar → Acrobacia · AGI; ler a pessoa →
-       Intuição; achar o detalhe → Investigação; convencer/assustar/mentir →
-       CAR...). Proficiência do personagem na ficha (perícias treinadas,
-       armas, disciplinas), com bônus de proficiência se o sistema adotar.
-    2. **`check --skill <perícia>`:** resolve o atributo pela tabela, soma
-       a proficiência da ficha e imprime a procedência (`⚙️ Atletismo → FOR
-       14 (+2) · proficiente +X · CD …`). A etiqueta do menu passa a sair
-       da perícia, não do palpite do DM.
-    3. **Oferta com critério, auditada:** etiqueta só onde há oposição ou
-       risco real (como já diz o §6.5). A auditoria (`engine narration` ou
-       `apply`) confere que (a) toda etiqueta `[Perícia · ATR]` usa uma
-       perícia da tabela com o atributo certo; (b) a fração de opções
-       etiquetadas fica abaixo de um teto (o erro antigo de "tudo
-       etiquetado"); (c) ao longo de N turnos com oposição, os atributos
-       altos do PC (18+) aparecem em alguma oferta ou na prosa. Em vez de
-       cota, um alarme: "INT 20 sem uso há N turnos com oposição".
-  - **Suspeitos:** `rules/checks.json` (sem tabela de perícias),
-    `engine/cli.py`/`check`, ficha do PC (tem espada e disciplinas, mas nenhuma perícia treinada),
-    `policies/narration.md` §6.5, `engine/narration.py`,
-    `rules/narration.json`.
+(nenhum)
 
 ## Resolvidos
 
+- 2026-10-06 · rodada `esboco_menu_stress` (sem turno de jogo) · **Achado
+  na rodada:** 2 vermelhos que já existiam antes desta rodada. Completar um
+  esboço com `stub: false` e `stats` ainda `null` derrubava o validate
+  (`AttributeError` → `BAD_INPUT`, sem dizer o que faltava); o roteiro
+  copiava a ficha do Benedikt, que virou esboço na campanha real.
+  **Resolvido (2026-10-06):** `engine/validate.py` trata `stats`/pools null
+  como ficha sem números (`SCHEMA`); roteiro usa a ficha do Thomas. Teste em
+  `test_world_state.py` (reprova no código antigo); roteiro 23/23.
+- 2026-10-06 · `klein_caelwyn` T000081 · **Pedido do jogador: teste de
+  perícia ofertado como em BG3, com o engine dizendo atributo, perícia e
+  proficiência; e o impacto cotidiano fraco ("um soco meu deveria ter
+  impacto até de voar").** Visto: o check recebia `--attr` cru; a vantagem
+  do antecedente ia por `--adv` à mão, e 26 das 52 etiquetas dos menus eram
+  `[Antecedente]` genéricas (o "oferecia toda hora"); o dano já estava na
+  escala certa (soco Deus-Norte Santo 7d8+4 = 36 em T000029), mas a prosa
+  narrava pelo FOR 16 e o "impacto cotidiano" era uma linha sem apoio do
+  engine; CAR e CON efetivos são 22 (21+: lenda ambulante). **Decisão (com
+  o jogador): tabela de perícias, sem bônus de proficiência** (os números do
+  SM ficam iguais; a competência é o rank da arte e o antecedente).
+  **Resolvido (2026-10-06):** `rules/checks.json#skills` (14 perícias nos
+  seis atributos, com verbos e artes que somam rank); `check --skill`
+  (atributo pela tabela, `SKILL_ATTRIBUTE`, `SKILL_ART`) e `--domain`
+  (vantagem do antecedente só para o PC, num domínio que cubra a perícia em
+  `config.background.domain_skills`; `ANTECEDENT_DOMAIN`;
+  `BAD_DOMAIN_SKILLS` no validate); o apply confere o menu
+  (`MENU_TAG_ATTRIBUTE`, `MENU_TAG_ANTECEDENT`, `MENU_TAGS_MAX` com
+  `rules/narration.json#menu_tags.max_tagged` 2; no histórico: 2 de 68
+  menus acima do teto, nenhum atributo trocado, as 26 de antecedente
+  reprovariam); régua 📏 do PC (`rules.scale_ruler`: atributo efetivo com
+  impacto cotidiano no casual, rank da arte a sério, corpo como arma) no
+  `turn new`, no `recap` e na faixa de cada check; `narration.md` (impacto
+  cotidiano: casual × a sério, narrar abaixo do piso é nerf; etiquetas).
+  Deixado de fora: o alarme "atributo alto sem uso" (empurraria dado em
+  cena sem oposição) e a "visão de jogo" (vantagem de INT do reencarnado,
+  `origins.json`), que não está na ficha do Klein. Testes em
+  `test_rules.py` e `test_narration.py` (reprovam no engine antigo).
 - 2026-10-06 · `klein_caelwyn` T000081 · **"Eco do Infinito"** (item 4 do
   pedido de perícias): não existe na ficha e não era um traço a criar. O
   jogador confirmou que era outra coisa: o CAR +4 vem do Fragmento do Vazio
-  (`poder_conceitual_heranca`), já somado no 18, e o cabelo é só aparência.
+  (`poder_conceitual_heranca`) e o cabelo é só aparência. (**Correção:** o
+  +4 não está "no 18": a ficha guarda o valor base 18 e o engine soma o
+  traço uma vez, então o CAR efetivo é **22**, como todas as rolagens desde
+  T000003 mostram; o mesmo vale para o CON com os Seis Olhos.)
   **Resolvido (2026-10-06):** nada a mudar na ficha nem nas regras.
 - 2026-10-06 · `klein_caelwyn` T000075–T000078 · **Dito pelo jogador no chat
   de jogo:** a falta de aresta com Ithriel, Nayra e Bettina **não era furo**:

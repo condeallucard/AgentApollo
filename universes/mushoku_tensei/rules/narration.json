@@ -1,5 +1,11 @@
 {
   "source": "policies/narration.md (SM §6, §38, §38-A, §5-A) — critérios verificáveis da auditoria de narração; o resto é a rubrica de gm/narration_review.md",
+  "menu_tags": {
+    "source": "policies/narration.md §6.5 (etiquetas estilo BG3: exceção, não enfeite) + rpg_adaptation (achado klein_caelwyn T000081: 26 etiquetas [Antecedente] genéricas em 68 menus)",
+    "max_tagged": 2,
+    "antecedent_label": "Antecedente",
+    "rule": "o apply confere: etiqueta [Perícia · ATR] com perícia de rules/checks.json#skills leva o atributo dela; [Antecedente: <domínio>] só com domínio de config.background.domains; no máximo max_tagged opções etiquetadas por menu (criação fica fora do teto)"
+  },
   "registers": {
     "source": "SM §38 (registros de narração)",
     "vida": {"paragraphs": [2, 4]},

@@ -139,13 +139,13 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             reincarnated.append(stem)
         if ch.get("canon_ref") and u.canon_get(ch["canon_ref"]) is None:
             rep.error("CANON_REF", f"canon_ref inexistente: {ch['canon_ref']}", where)
-        stats = ch.get("stats", {})
-        attrs = stats.get("attributes", {})
+        stats = ch.get("stats") or {}  # null (esboço completado pela metade) é ficha sem números: SCHEMA, não crash
+        attrs = stats.get("attributes") or {}
         for a in u.attributes:
             if not isinstance(attrs.get(a), int):
                 rep.error("SCHEMA", f"atributo {a} ausente ou não inteiro", where)
         for pool in ("hp", "mana"):
-            p = stats.get(pool, {})
+            p = stats.get(pool) or {}
             if not isinstance(p.get("current"), (int, float)) or not isinstance(p.get("max"), (int, float)):
                 rep.error("SCHEMA", f"stats.{pool} precisa de current e max", where)
                 continue

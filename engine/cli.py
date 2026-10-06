@@ -76,7 +76,14 @@ def cmd_turn_new(args) -> int:
     path = c.path(f"turns/{tid}.json")
     if existed:
         return _out(args, True, {"turn": tid, "file": str(path), "existing": True}, f"↩️  {tid} já existe (proposto): {path}")
-    return _out(args, True, {"turn": tid, "file": str(path)}, f"📝 {tid} criado: {path}")
+    from . import rules as R
+
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") else []
+    text = f"📝 {tid} criado: {path}"
+    if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
+        text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
+    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler}, text)
 
 
 def cmd_turn_discard(args) -> int:
@@ -110,8 +117,9 @@ def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
-                           bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool)
-    return _out(args, True, res, f"{res['line']}\n{res['provenance']}")
+                           bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
+                           skill=args.skill, domain=args.domain)
+    return _out(args, True, res, f"{res['line']}\n{res['provenance']}\n{res['scale']}")
 
 
 def cmd_cast(args) -> int:
@@ -329,7 +337,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("check", cmd_check, "teste com números da ficha e CD da tabela")
     sp.add_argument("campaign")
     sp.add_argument("--actor", required=True)
-    sp.add_argument("--attr", required=True)
+    sp.add_argument("--attr", help="atributo (ou --skill, que o dá pela tabela)")
+    sp.add_argument("--skill", help="perícia de rules/checks.json#skills (atletismo, persuasao…): dá o atributo")
+    sp.add_argument("--domain", help="domínio do antecedente do PC que cobre a perícia → vantagem (config.background.domain_skills)")
     sp.add_argument("--dc", required=True, help="threat:C[:boss] · social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · 15")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
     sp.add_argument("--vs", help="alvo (resolução por escala)")

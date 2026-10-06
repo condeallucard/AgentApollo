@@ -96,7 +96,7 @@ python3 -m engine status   <c>            # estado atual
 python3 -m engine recap    <c>            # bloco de retomada (cena, menu em aberto)
 python3 -m engine turn new <c>            # cria turns/T*.json já com id/revisão/relógio
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
-python3 -m engine check    <c> --actor <id> --attr CON --rank-of agua --dc threat:C
+python3 -m engine check    <c> --actor <id> --skill percepcao --rank-of agua --dc threat:C   # ou --attr; antecedente: --domain
 python3 -m engine cast     <c> --caster <id> --discipline agua --rank santo [--overcharge 2] [--chant pleno] [--release total]
 python3 -m engine attack   <c> --attacker <id> --target <id> [--weapon espada] [--discipline terra] [--nonlethal] --turn <T>
 python3 -m engine initiative <c> --actors <id>,<id> --turn <T>
