@@ -229,6 +229,9 @@ STRESS_ABILITY = [
     # 2ª rodada: percepção disfarçada de propriedade, decisão de NPC, 'nota' verbo
     "O resíduo é visível para os Seis Olhos?", "Os Seis Olhos detectam o resíduo?", "O flecheiro é perceptível na multidão?",
     "Lorenz aceita a proposta de Klein?", "Greta recusa o pedido de Klein?", "Klein nota o resíduo?",
+    # sem pronome reflexivo, 'encontrar/achar' continua tentativa (achado T000050 não abre brecha)
+    "Thomas encontra a casa de banhos antes da meia-noite?", "Se Thomas encontrar a casa, ela está aberta?",
+    "Klein acha a entrada dos fundos?",
 ]
 STRESS_FACT = [  # inclusive as três da campanha reescritas sobre o fato (a descoberta vira check à parte)
     "Ainda há na oficina do flecheiro algum resíduo de mana de onze anos atrás?",
@@ -238,6 +241,11 @@ STRESS_FACT = [  # inclusive as três da campanha reescritas sobre o fato (a des
     "Tem guarda na porta dos fundos esta noite?", "A notícia do duelo já chegou à Rua do Malte?",
     "O corpo de Ossian já foi encontrado por alguém?", "A nota de Mirabel ainda está na mesa?",
     "Chove em Ars amanhã de manhã?",
+    # achado T000050: reflexivo de reunião/lugar é fato ('se encontram' = reúnem-se; 'acha-se' = está)
+    "Existe em Ars, na cidade alta, uma casa de banhos aberta à noite onde adultos de dinheiro se encontram, com salas "
+    "reservadas para mais do que o banho?",
+    "Ossian encontrou-se com alguém da casa de cima antes de sumir?", "A chave do arsenal acha-se no gabinete de Gerhardt?",
+    "Os conspiradores se encontravam na Rua Larga?", "Nos encontramos com a caravana na estrada?",
 ]
 
 

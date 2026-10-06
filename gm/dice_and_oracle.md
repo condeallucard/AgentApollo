@@ -75,7 +75,9 @@ Antes de perguntar, veja se a pergunta tem um sujeito tentando algo:
 | "Klein chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
 
 O engine recusa (`ORACLE_IS_CHECK`, sem gastar dado) a pergunta com palavra
-de tentativa ou de decisão (`rules/checks.json#oracle.ability_words`). A
+de tentativa ou de decisão (`rules/checks.json#oracle.ability_words`; a
+forma reflexiva de reunião ou lugar — "se encontram", "acha-se" — conta
+como fato, `#oracle.reflexive_not_ability`). A
 lista é uma rede de segurança, não a regra: o que escapa dela está em
 `#oracle.known_gaps`, e a regra continua sendo esta pergunta.
 

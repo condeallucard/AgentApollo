@@ -92,9 +92,15 @@
       "concorda", "concordam", "concordou"
     ],
     "ability_words_if_verb": ["nota"],
+    "reflexive_not_ability": {
+      "note": "achado klein_caelwyn T000050: na forma reflexiva, 'encontrar-se' é reunir-se ou estar localizado e 'achar-se' é estar localizado — fato do mundo, não tentativa ('onde adultos de dinheiro se encontram', 'a chave acha-se no arsenal'). Vale com o pronome colado antes ou depois",
+      "pronouns": ["se", "nos"],
+      "words": ["encontra", "encontram", "encontrou", "encontraram", "encontre", "encontrem", "encontrar",
+                "acha", "acham", "achou", "acharam", "ache", "achem", "achar"]
+    },
     "articles": ["a", "uma", "da", "na", "pela", "sua", "minha", "essa", "esta", "aquela", "cada", "outra"],
     "ability_words_note": "verbos de tentativa (presente, passado, subjuntivo), palavras de desfecho (sucesso, chance, resultado, funciona), percepção disfarçada de propriedade (visível, perceptível) e decisão de NPC (aceita, recusa, concorda — é papel NPC, não oráculo). As de desfecho e de propriedade pegam reformulações que burlavam a regra no estresse de 2026-10-05, ao preço de recusar às vezes um fato ('o círculo ainda funciona?' → 'ainda está ativo?'). 'nota' só conta como verbo: depois de artigo ('a nota de Mirabel') é bilhete. Ficam de fora os que também descrevem fato passado do mundo ('viu', 'ouviu', 'fugiu', 'sobreviveu', 'sabe'): 'existe alguém que viu?' é pergunta de fato",
-    "known_gaps": "o estresse de 2026-10-05 ainda passa: 'Klein abre a fechadura?', 'Mirabel cai no golpe?', 'Thomas pergunta e alguém responde?', 'Dá para Klein seguir o rastro?', 'Klein chega antes do anoitecer?' (tempo de viagem é regra, não oráculo). A guarda do engine é rede; a regra é a pergunta 'quem age?' do protocolo"
+    "known_gaps": "o estresse de 2026-10-05 ainda passa: 'Klein abre a fechadura?', 'Mirabel cai no golpe?', 'Thomas pergunta e alguém responde?', 'Dá para Klein seguir o rastro?', 'Klein chega antes do anoitecer?' (tempo de viagem é regra, não oráculo); e, pela exceção reflexiva, 'Thomas se acha capaz?' (opinião de NPC: papel NPC). A guarda do engine é rede; a regra é a pergunta 'quem age?' do protocolo"
   },
   "death_saves": {
     "source": "SM §34 + rpg_adaptation (CD)",

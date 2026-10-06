@@ -8,17 +8,17 @@
 
 ## Abertos
 
-- 2026-10-05 · `klein_caelwyn` T000050 · `oracle` recusou com
-  `ORACLE_IS_CHECK` a pergunta de existência "Existe em Ars … uma casa de
-  banhos aberta à noite onde adultos de dinheiro se **encontram** …?" por
-  causa de "encontram" (aqui = "se reúnem", não "acham"). Reformulada sem
-  o verbo, passou. Esperado: "encontrar-se/se encontram" (reflexivo, de
-  reunião) não conta como palavra de tentativa, ou entra em
-  `#oracle.known_gaps` como falso positivo conhecido. Arquivo:
-  `universes/mushoku_tensei/rules/checks.json#oracle.ability_words`,
-  `engine/checks.py`.
+(nenhum)
 
 ## Resolvidos
+
+- 2026-10-05 · `klein_caelwyn` T000050 · `ORACLE_IS_CHECK` recusou uma
+  pergunta de existência por "se encontram" (= reúnem-se). **Resolvido:**
+  `rules/checks.json#oracle.reflexive_not_ability` — "encontrar" e "achar"
+  com "se"/"nos" colado (antes ou depois, inclusive "encontrou-se",
+  "acha-se") são fato; sem o pronome continuam tentativa ("Thomas encontra
+  a casa?" segue recusada). Furo conhecido acrescentado: "Thomas se acha
+  capaz?" (opinião de NPC) passa. `engine/rules.py`, `test_rules.py`.
 
 - 2026-10-05 · `klein_caelwyn` T000046 · Turno `meta.ledger` sem narrativa
   apagou o menu servido em T000045. Causa: `_apply_scene` limpava o menu

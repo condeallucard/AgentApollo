@@ -242,8 +242,16 @@ def oracle_misuse(u: Universe, question: str, why: str | None) -> tuple[str, str
         return "ORACLE_WHY", f"oráculo sem o porquê da faixa (--why): {rules.get('why_rule', '')}"
     words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))
     articles = set(rules.get("articles", []))
+    refl = rules.get("reflexive_not_ability") or {}
+    pronouns, refl_words = set(refl.get("pronouns", [])), set(refl.get("words", []))
     toks = re.findall(r"[a-zà-ÿ]+", (question or "").lower())
-    hit = next((w for i, w in enumerate(toks) if w in words or (w in if_verb and (i == 0 or toks[i - 1] not in articles))), None)
+
+    def ability(i: int, w: str) -> bool:
+        if w in refl_words and ((i > 0 and toks[i - 1] in pronouns) or (i + 1 < len(toks) and toks[i + 1] in pronouns)):
+            return False  # "se encontram" (reúnem-se), "acha-se" (está): fato do mundo
+        return w in words or (w in if_verb and (i == 0 or toks[i - 1] not in articles))
+
+    hit = next((w for i, w in enumerate(toks) if ability(i, w)), None)
     if hit:
         return "ORACLE_IS_CHECK", (f"'{hit}' pergunta se alguém CONSEGUE ou DECIDE algo: é teste com a ficha de quem age (check, "
                                    f"com a regra de escala) — ou, se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
