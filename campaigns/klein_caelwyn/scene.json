@@ -9,26 +9,26 @@
     "npc_bettina",
     "npc_apeiron"
   ],
-  "situation": "Klein está à fonte com o vinho e os óculos levantados. Nayra e Bettina o escolheram; Ithriel quer saber o que são os olhos antes de escolher; Cordélia garantiu discrição.",
+  "situation": "Klein, de faixa preta, à fonte com o vinho. As três o escolheram (Ithriel, Nayra, Bettina); agora a escolha é dele. Cordélia recusou pagamento pelo silêncio.",
   "recent": [
-    "Cerveja da estação aprovada; a Rua do Malte vai saber que os bichos não sobem mais; Ilse, a padeira, perguntou de novo se o Wyn é casado",
     "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar",
     "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem",
     "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina",
-    "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos"
+    "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos",
+    "Faixa no lugar dos óculos; Ithriel escolhe Klein pela história da flecha; Cordélia recusa pagar silêncio; três de três"
   ],
-  "last_image": "Nayra de pé na frente dele, perto o bastante para sentir o calor, e os olhos verde-claros de Ithriel presos nos dele",
+  "last_image": "Ithriel de pé junto à fonte, o livro deixado no banco de pedra, e a cauda de Nayra batendo uma vez na pedra",
   "pending_menu": {
     "options": [
+      "Ficar com Ithriel",
       "Ficar com Nayra",
       "Ficar com Bettina",
-      "Responder a Ithriel o que são os olhos e ver se ela escolhe",
-      "\"Nayra e Bettina, as duas juntas, se as duas quiserem.\"",
-      "\"Cordélia, a casa não tem memória. Eu tenho. E pago pelo silêncio, se precisar.\""
+      "\"Nayra e Bettina juntas, se as duas quiserem.\"",
+      "\"As três, se as três quiserem.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000065"
+    "served_turn": "T000066"
   },
   "pending_question": null,
-  "updated_turn": "T000065"
+  "updated_turn": "T000066"
 }

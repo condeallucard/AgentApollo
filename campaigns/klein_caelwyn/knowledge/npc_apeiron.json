@@ -1415,6 +1415,29 @@
         "day": 162003,
         "turn": "T000065"
       }
+    },
+    {
+      "belief": "Klein põe a faixa; conta a Ithriel que quase o mataram duas vezes no próprio jardim quando criança e que viu a flecha vindo; Ithriel o escolhe (três de três); Cordélia recusa pagamento pelo silêncio",
+      "about": [
+        "pc_klein",
+        "npc_ithriel",
+        "npc_cordelia",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0501",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000066"
+      }
     }
   ]
 }

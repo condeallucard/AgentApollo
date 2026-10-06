@@ -5,13 +5,15 @@
   "intentions": [
     "Saber o que são os olhos do hóspede antes de escolher"
   ],
-  "mood": "curiosa, mana inquieta",
+  "mood": "tocada, decidida",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000065",
-    "decision": "Não liga os olhos ao herdeiro, mas vê que não são encantamento nem herança que ela conheça; ainda não escolhe e pede que ele diga o que são",
-    "uses_knowledge": []
+    "turn": "T000066",
+    "decision": "Acha que ele não respondeu à pergunta, mas a uma melhor (uma ferida verdadeira); escolhe o hóspede",
+    "uses_knowledge": [
+      "K0499"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000065"
+  "last_appearance_turn": "T000066"
 }

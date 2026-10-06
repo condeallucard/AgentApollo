@@ -65,6 +65,47 @@
         "day": 162003,
         "turn": "T000065"
       }
+    },
+    {
+      "belief": "Klein põe a faixa; conta a Ithriel que quase o mataram duas vezes no próprio jardim quando criança e que viu a flecha vindo; Ithriel o escolhe (três de três); Cordélia recusa pagamento pelo silêncio",
+      "about": [
+        "pc_klein",
+        "npc_ithriel",
+        "npc_cordelia",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0503",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000066"
+      }
+    },
+    {
+      "belief": "O hóspede Wyn usa a faixa porque o ajuda; quando criança quase o mataram duas vezes no próprio jardim, e numa delas ele viu a flecha vindo",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0507",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000066"
+      }
     }
   ]
 }
