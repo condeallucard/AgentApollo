@@ -12,6 +12,29 @@
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000053–T000074 · **Pergunta do jogador:** o
+  mundo proativo "meio que parou" nos últimos turnos: é da história ou falta
+  algo? (cartas de Mirabel e Bertram chegaram; e aparecer, se declarar,
+  querer treinar?) **Diagnóstico:** o projeto já tem tudo isso
+  (`gm_conduct.md` "NPC de vínculo": procurar o PC, declarar-se, pegar gosto
+  pelas coisas dele, pela `trajectory`); o que faltava era o gatilho chegar
+  ao DM. Três furos: (1) o contador `npc_initiative_every_turns` só aparecia
+  no `recap` da abertura da sessão; o dia 4 inteiro (T000052–T000067, 15
+  turnos) passou sem ninguém tomar iniciativa e sem aviso; (2) NPC sem
+  `next_initiative` nunca vencia por data (Liese, vínculo 4, sem iniciativa
+  desde T000035); (3) a noite com Ithriel, Nayra e Bettina não gravou
+  vínculo nenhum, e sem a aresta elas não são NPC de vínculo para o engine.
+  A parte recente (madrugada, Klein sozinho no quarto) é da história.
+  **Resolvido (2026-10-06):** `apply` lista `Mundo vivo…` no turno quieto
+  (nenhum NPC além do patrono decidiu, não é combate); alarmar todo turno
+  passado do limite daria 36 de 73 no histórico, o turno quieto dá 2
+  (T000031: Klein sozinho pela cidade). `initiative_due`: NPC de vínculo
+  (`cast_rotation.bond_at_least`) sem agenda vence (na campanha real, só a
+  Liese entra). `BOND_UNRECORDED` (aviso) em cena íntima sem aresta com o
+  PC. Docs: `gm/time_and_world.md`, `gm_conduct.md`, skill `rpg-turn`.
+  Testes em `test_world_tick.py` e `test_fidelity.py` (reprovam no código
+  antigo); `iniciativa_stress.py` 18/18 com o caso Liese;
+  `cena_intima_stress.py` 27/27. Narração e regras de cena não mudaram.
 - 2026-10-06 · `klein_caelwyn` T000074 · **Visto no chat de jogo:** Klein
   dorme da madrugada (03:40) até a manhã do mesmo dia 5 e o engine não lista
   a recuperação; o DM teve de procurar a regra (aplicou certo, à mão). No

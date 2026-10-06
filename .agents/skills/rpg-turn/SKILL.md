@@ -22,7 +22,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`)
    - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
-   - mundo vivo: se o `recap` acusar o contador, um NPC age (`"initiative": true`)
+   - mundo vivo: se o `recap` ou o `apply` acusarem o contador (`Mundo vivo`), um NPC age no turno
+     seguinte (`"initiative": true`), presente ou de fora, pela `trajectory` dele
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
    `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
    `events` (com `witnesses`; feito público do PC com importância ≥ 6 leva

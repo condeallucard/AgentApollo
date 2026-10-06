@@ -83,22 +83,41 @@ def attraction_reaction_due(c: Campaign) -> list[str]:
     return out
 
 
+def bond_with_pc(c: Campaign, npc: str) -> int | None:
+    """Vínculo registrado entre o NPC e o PC, pelo arquivo de qualquer um dos dois (o maior); None sem aresta."""
+    pc = c.meta.get("player_character")
+    bonds = [int(e.get("bond", 0) or 0) for src, dst in ((npc, pc), (pc, npc))
+             for e in (c.load(f"relationships/{src}.json", {}) or {}).get("edges", []) or [] if e.get("to") == dst]
+    return max(bonds) if bonds else None
+
+
+def bond_npcs(c: Campaign) -> set[str]:
+    """NPCs de vínculo: vínculo com o PC ≥ rules/social.json#cast_rotation.bond_at_least."""
+    pc = c.meta.get("player_character")
+    least = int((c.universe.rules("social").get("cast_rotation") or {}).get("bond_at_least", 2))
+    who = {(c.load(rel).get("from") or "") for rel in c.listdir("relationships")}
+    who |= {e.get("to") for e in (c.load(f"relationships/{pc}.json", {}) or {}).get("edges", []) or []}
+    return {n for n in who if n and n != pc and (bond_with_pc(c, n) or 0) >= least}
+
+
 def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
-    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age."""
+    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age. NPC de vínculo sem agenda
+    vence logo (SM §38, presença contínua): sem isso, quem nunca agiu com 'initiative' só aparecia se o PC fosse atrás."""
     present = set(c.load("scene.json", {}).get("present", []))
-    due = []
+    bonds = bond_npcs(c)
+    due, seen = [], set()
     for rel in c.listdir("agent_state"):
         if rel.endswith("/world.json"):
             continue
         data = c.load(rel)
         npc = data.get("npc")
+        seen.add(npc)
         nxt = (data.get("next_initiative") or {}).get("day")
-        if not npc or nxt is None or int(nxt) > day:
+        if not npc or (nxt is None and npc not in bonds) or (nxt is not None and int(nxt) > day):
             continue
-        if (c.character(npc) or {}).get("status") == "dead":
-            continue
-        due.append((npc, npc in present))
-    return due
+        due.append(npc)
+    due += sorted(bonds - seen)
+    return [(n, n in present) for n in due if c.character(n) and c.character(n).get("status") != "dead"]
 
 
 def next_initiative_day(npc: str, day: int, interval: int) -> int:

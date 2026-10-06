@@ -401,6 +401,18 @@ class ContentPolicyTest(SandboxCase):
         self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
         self.assert_refused("ACT_CUT_TWICE", time={"advance_minutes": 120}, act_cut=True, **scene)
 
+    def test_intimacy_without_a_recorded_bond_warns(self):
+        """Achado klein_caelwyn T000064–T000067: noite íntima com Ithriel, Nayra e Bettina sem nenhum vínculo registrado;
+        para o engine elas não eram NPC de vínculo (trajetória, rotação de elenco, iniciativa). Vínculo sobe por cena
+        (rules/social.json#bond_rules): a cena íntima grava a aresta, ou o apply avisa."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
+                     npc_decisions=[self.yes("npc_adulta")], time={"advance_minutes": 10})
+        self.assertIn("BOND_UNRECORDED", [w["code"] for w in self.play(**scene)["warnings"]])
+        edge = {"to": PC, "bond": 3, "attitude": "friendly", "romance": True, "wants": "", "wound": "", "last_scene": None, "history": []}
+        res = self.play(state_changes=[create("rules", "relationships/npc_adulta.json", {"from": "npc_adulta", "edges": [edge]})], **scene)
+        self.assertNotIn("BOND_UNRECORDED", [w["code"] for w in res["warnings"]])
+
     def test_exposed_body_is_on_the_sheet_before_it_is_narrated(self):
         """Achado klein_caelwyn T000067: nudez narrada genérica porque a ficha só descrevia o corpo vestido. content_flags
         'nudez' exige profile.body de cada NPC envolvido (persistir antes de narrar, AGENTS.md §4; content.md §2), e o corpo

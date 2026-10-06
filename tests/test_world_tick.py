@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import unittest
 
-from support import PC, START_DAY, SandboxCase
+from support import PC, START_DAY, SandboxCase, create, op
 
 from engine import turns as turns_mod
 from engine.knowledge import knowledge_of
@@ -162,6 +162,38 @@ class TickTest(SandboxCase):
                         state_changes=[{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current",
                                         "value": 5, "reason": "recovery:full_sleep"}])
         self.assertFalse(self._recovery(res))
+
+    def _bond(self, npc, bond):
+        self.play(state_changes=[create("rules", f"relationships/{npc}.json", {"from": npc, "edges": [
+            {"to": PC, "bond": bond, "attitude": "friendly", "romance": False, "wants": "", "wound": "", "last_scene": None, "history": []}]})])
+
+    def test_bond_npc_without_schedule_takes_initiative(self):
+        """Achado klein_caelwyn T000074: Liese (vínculo 4) nunca teve next_initiative e nunca venceu; NPC de vínculo
+        (rules/social.json#cast_rotation.bond_at_least) sem agenda entra no ciclo (SM §38, presença contínua). Abaixo do
+        vínculo mínimo, sem agenda continua sem iniciativa (o elenco de passagem não enche a lista)."""
+        least = self.u.rules("social")["cast_rotation"]["bond_at_least"]
+        self._bond("npc_carla", least - 1)
+        self.assertFalse(any("npc_carla" in p for p in self.advance(1)["world_tick"]["pending"]))
+        self.play(state_changes=[op("rules", "set", "relationships/npc_carla.json", "edges[to=pc_ana].bond", least),
+                                 op("rules", "append", "relationships/npc_carla.json", "edges[to=pc_ana].history",
+                                    {"turn": "T", "change": 1, "why": "teste"})])
+        self.assertTrue(any("Iniciativa vencida: npc_carla" in p for p in self.advance(1)["world_tick"]["pending"]))
+
+    def test_living_world_alarm_reaches_the_turn(self):
+        """Achado klein_caelwyn T000053–T000067: quinze turnos de cena sem NPC tomar iniciativa, e o aviso
+        (config.npc_initiative_every_turns) só existia no recap da abertura da sessão. O apply o lista também, mas só no
+        turno quieto: no histórico real, alarmar em todo turno passado do limite daria 36 de 73 (conselho e duelo com
+        9–12 NPCs decidindo em cena); no turno quieto, 2 (T000031: Klein andando sozinho pela cidade)."""
+        every = int(self.reopen().meta["config"].get("npc_initiative_every_turns", 3))
+        alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Mundo vivo")]
+        results = [self.play() for _ in range(every + 1)]
+        self.assertTrue(alarm(results[-1]))
+        reacts = {"npc": "npc_bruno", "decision": "responde", "uses_knowledge": [], "perceived": []}
+        self.assertFalse(alarm(self.play(npc_decisions=[reacts])))  # NPC reagindo em cena: o mundo não está quieto
+        self.assertFalse(alarm(self.play(intent={"type": "combat.attack"})))
+        res = self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "vem contar a notícia", "uses_knowledge": [], "perceived": [],
+                                        "initiative": True}])
+        self.assertFalse(alarm(res))
 
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa

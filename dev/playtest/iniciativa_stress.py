@@ -1,7 +1,7 @@
 """Estresse da iniciativa de NPC numa CÓPIA ISOLADA da klein_caelwyn (o workspace real não é tocado).
 
 Rodar: python dev/playtest/iniciativa_stress.py   (2026-10-05: achado klein_caelwyn T000049–T000052)
-Mede: NPC que age com 'initiative': true sai da lista de vencidos sem 'next_initiative' à mão; volta a vencer no seu
+Mede: NPC de vínculo sem agenda entra no ciclo (2026-10-06); NPC que age com 'initiative': true sai da lista de vencidos sem 'next_initiative' à mão; volta a vencer no seu
 dia do ciclo, em turmas (o mundo vivo não para, e não vence todo mundo junto); a data gravada pelo GM vence; reação sem iniciativa não limpa; morto não volta.
 """
 import json
@@ -52,6 +52,8 @@ E("time", "advance", C, "--days", "4")
 first = due()
 print(f"dia {today()}: {len(first)} NPC(s) com iniciativa vencida: {first}")
 check("o elenco tem vencidos para testar", len(first) >= 3)
+# 2026-10-06 (T000074): Liese, vínculo 4, nunca teve next_initiative e nunca vencia; NPC de vínculo sem agenda entra no ciclo
+check(f"NPC de vínculo sem agenda (npc_liese) vence: ninguém do elenco fica esperando o PC ir atrás", "npc_liese" in first)
 
 r = act(first[:1], initiative=False)
 check(f"reação sem iniciativa ({first[0]}) não limpa a lista", r["ok"] and first[0] in due())

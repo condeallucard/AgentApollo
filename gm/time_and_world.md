@@ -42,7 +42,16 @@ e testemunhas reais (quem estava lá).
 ## Mundo vivo (SM §38)
 
 - A cada `config.npc_initiative_every_turns` turnos de cena, um NPC
-  estabelecido age por conta própria (o `recap` avisa quando passou).
+  estabelecido age por conta própria. O `recap` avisa quando passou, e o
+  `apply` também (`▶ pendente: Mundo vivo…`) no turno quieto: nenhum NPC
+  além do patrono decidiu nada e não é combate. Cena cheia de NPCs reagindo
+  já é mundo vivo; quem toma a iniciativa pode ser alguém presente (puxa o
+  assunto, convida, pede para treinar, declara-se) ou alguém de fora
+  (aparece, manda recado, procura o PC), pela `trajectory` dele.
+- NPC de vínculo (`rules/social.json#cast_rotation.bond_at_least`) sem
+  `next_initiative` vence no próximo tick: ninguém do elenco fica só
+  esperando o PC ir atrás. O vínculo precisa estar em `relationships/`
+  (cena íntima sem ele: `BOND_UNRECORDED`).
   Marque `"initiative": true` na decisão para zerar o contador. Sem
   `next_initiative` na decisão, a próxima iniciativa do NPC vai sozinha
   para o dia do ciclo dele, perto de hoje +

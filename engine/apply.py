@@ -25,7 +25,7 @@ from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledg
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, validate_campaign
-from .world import compute_tick, next_initiative_day, recovery_due, rested, rumor_reach
+from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -138,13 +138,12 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         k_ids += _apply_knowledge(c, tick["knowledge"], rep, turn, end_abs, [])
         turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
     per_day = int(cal["minutes_per_day"])
-    if rested(turn, per_day):  # o gatilho é o descanso, não a virada da data
-        rec = recovery_due(c, minutes, per_day, original_docs)
-        if rec:
-            turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += rec
+    pending = recovery_due(c, minutes, per_day, original_docs) if rested(turn, per_day) else []  # o descanso, não a data
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
-    _update_world_counters(c, turn, relevant)
+    pending += _update_world_counters(c, turn, relevant)
+    if pending:
+        turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += pending
     _check_mentions_and_content(c, turn, rep)
 
     if not rep.ok:
@@ -1102,7 +1101,10 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     c.stage("scene.json", scene)
 
 
-def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> None:
+def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]:
+    """Conta os turnos de cena sem iniciativa de NPC e devolve o aviso do mundo vivo quando passa do limite
+    (config.npc_initiative_every_turns; SM §38). O aviso vem no turno, não só no recap da abertura da sessão, e só no
+    turno quieto: nenhum NPC além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo)."""
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
     initiative = any(d.get("initiative") for d in turn.get("npc_decisions", []) or [])
     if initiative or (turn.get("intent") or {}).get("type", "").startswith("world."):
@@ -1110,6 +1112,16 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> None:
     elif relevant:
         ws["turns_since_npc_initiative"] = int(ws.get("turns_since_npc_initiative", 0)) + 1
     c.stage("agent_state/world.json", ws)
+    cfg = c.meta.get("config") or {}
+    n, every = ws["turns_since_npc_initiative"], int(cfg.get("npc_initiative_every_turns", 3))
+    patron = (cfg.get("patron") or {}).get("id") if isinstance(cfg.get("patron"), dict) else None
+    busy = any(d.get("npc") != patron for d in turn.get("npc_decisions", []) or [])
+    if n < every or not relevant or busy or (turn.get("intent") or {}).get("type", "").startswith("combat."):
+        return []
+    return [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no próximo "
+            f"turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, "
+            f"declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; "
+            f"policies/gm_conduct.md, 'NPC de vínculo')"]
 
 
 def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
@@ -1217,6 +1229,10 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if "nudez" in flags and who in exposed and not prof.get("body"):
                 rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
                                               f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
+            if flags & {"intimidade", "sexual"} and bond_with_pc(c, who) is None:
+                rep.warn("BOND_UNRECORDED", f"cena íntima com {who} sem vínculo registrado com o PC: grave a aresta em relationships/ "
+                                            f"(bond, romance, history) neste turno; sem ela {who} não é NPC de vínculo para trajetória, "
+                                            f"rotação de elenco e iniciativa (rules/social.json#bond_rules)")
             if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
                 rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
                                                f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
