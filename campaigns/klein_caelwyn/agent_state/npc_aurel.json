@@ -30,6 +30,14 @@
         "K0010",
         "K0043"
       ]
+    },
+    {
+      "day": 162004,
+      "text": "Meu filho me fez prometer o que eu devia ter prometido a ele dezoito anos atrás.",
+      "from_knowledge": [
+        "K0397",
+        "K0409"
+      ]
     }
   ],
   "last_appearance_turn": "T000052",

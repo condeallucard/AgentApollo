@@ -12,6 +12,15 @@
       "K0505"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162004,
+      "text": "Três de três, e ele deu a escolha antes de pedir. Hóspede assim não volta sempre.",
+      "from_knowledge": [
+        "K0505",
+        "K0511"
+      ]
+    }
+  ],
   "last_appearance_turn": "T000067"
 }

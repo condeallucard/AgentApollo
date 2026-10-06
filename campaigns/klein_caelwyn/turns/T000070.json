@@ -1,0 +1,158 @@
+{
+  "turn": "T000070",
+  "session": "S0002",
+  "base_revision": 67,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 100
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Fim da sessão S0002: reflexões de NPC (gm/memory.md)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Reflexões dos NPCs com vínculo ou papel na sessão; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_thomas",
+      "op": "append",
+      "file": "agent_state/npc_thomas.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "Os homens do Urso se reportam a Lorenz em pessoa; o herdeiro tem que saber disso antes de o Urso saber que eu sei.",
+        "from_knowledge": [
+          "K0519",
+          "K0525"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_konrad",
+      "op": "append",
+      "file": "agent_state/npc_konrad.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "O Wyn trouxe uma C limpa e um segredo do tamanho de uma carroça; guardo o segredo porque ele não tentou vendê-lo.",
+        "from_knowledge": [
+          "K0448",
+          "K0445"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "append",
+      "file": "agent_state/npc_greta.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "A cerveja da estação está salva e o ralo calou; o Wyn pede tempo como quem saiu de coisa grande.",
+        "from_knowledge": [
+          "K0470",
+          "K0473"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_aurel",
+      "op": "append",
+      "file": "agent_state/npc_aurel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "Meu filho me fez prometer o que eu devia ter prometido a ele dezoito anos atrás.",
+        "from_knowledge": [
+          "K0397",
+          "K0409"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_ithriel",
+      "op": "append",
+      "file": "agent_state/npc_ithriel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "Ele não respondeu o que eram os olhos; respondeu o que lhe custaram. Quero saber o resto.",
+        "from_knowledge": [
+          "K0507",
+          "K0515"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_nayra",
+      "op": "append",
+      "file": "agent_state/npc_nayra.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "Três de três, e ele deu a escolha antes de pedir. Hóspede assim não volta sempre.",
+        "from_knowledge": [
+          "K0505",
+          "K0511"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_bettina",
+      "op": "append",
+      "file": "agent_state/npc_bettina.json",
+      "path": "reflections",
+      "value": {
+        "day": 162004,
+        "text": "Um herdeiro que deixa a gente falar até dormir. A casa não tem memória, mas eu tenho.",
+        "from_knowledge": [
+          "K0506",
+          "K0512"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 68,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 100,
+    "label": "K450 Primavera 5, 01:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T17:47:08+00:00"
+}

@@ -12,6 +12,15 @@
       "K0506"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162004,
+      "text": "Um herdeiro que deixa a gente falar até dormir. A casa não tem memória, mas eu tenho.",
+      "from_knowledge": [
+        "K0506",
+        "K0512"
+      ]
+    }
+  ],
   "last_appearance_turn": "T000067"
 }

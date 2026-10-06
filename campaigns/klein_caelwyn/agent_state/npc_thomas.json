@@ -50,6 +50,14 @@
         "K0364",
         "K0228"
       ]
+    },
+    {
+      "day": 162004,
+      "text": "Os homens do Urso se reportam a Lorenz em pessoa; o herdeiro tem que saber disso antes de o Urso saber que eu sei.",
+      "from_knowledge": [
+        "K0519",
+        "K0525"
+      ]
     }
   ],
   "last_appearance_turn": "T000068"

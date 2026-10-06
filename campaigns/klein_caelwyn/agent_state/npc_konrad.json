@@ -29,6 +29,15 @@
       "K0448"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162004,
+      "text": "O Wyn trouxe uma C limpa e um segredo do tamanho de uma carroça; guardo o segredo porque ele não tentou vendê-lo.",
+      "from_knowledge": [
+        "K0448",
+        "K0445"
+      ]
+    }
+  ],
   "last_appearance_turn": "T000068"
 }

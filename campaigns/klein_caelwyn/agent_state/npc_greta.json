@@ -16,6 +16,15 @@
       "K0017"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162004,
+      "text": "A cerveja da estação está salva e o ralo calou; o Wyn pede tempo como quem saiu de coisa grande.",
+      "from_knowledge": [
+        "K0470",
+        "K0473"
+      ]
+    }
+  ],
   "last_appearance_turn": "T000062"
 }
