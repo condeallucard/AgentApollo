@@ -27,7 +27,10 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
    ```
    + eventos com testemunhas reais; `knowledge_changes` para quem ouviu o
    que ele disse (`told`, `via: <npc>`, `accurate: false` se mentiu);
-   operações `by: npc:<npc>` no agent state/relações dele.
+   operações `by: npc:<npc>` no agent state/relações dele. Sem
+   `next_initiative`, quem agiu com `initiative: true` volta a vencer em
+   `rules/social.json#npc_initiative.default_interval_days`; grave a data
+   quando o plano dele pedir outro ritmo.
 4. **Aplicar** com `python3 -m engine apply`. `NPC_UNKNOWN_KNOWLEDGE` →
    refaça a decisão sem o que ele não sabe.
 

@@ -114,7 +114,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     end_abs = int(clock_after["absolute_day"])
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
-    _check_npc_decisions(c, turn, rep, event_ids)
+    _check_npc_decisions(c, turn, rep, event_ids, end_abs)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
     f_ids = _apply_facts(c, turn, rep, end_abs)
     r_ids = _apply_rumors(c, turn, rep, end_abs)
@@ -863,7 +863,7 @@ def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> d
     return None
 
 
-def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str]) -> None:
+def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int) -> None:
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -886,6 +886,12 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                    "next_initiative": None, "last_decision": None, "reflections": []})
         if isinstance(d.get("agent_state"), dict):
             state.update(d["agent_state"])
+        nxt = (state.get("next_initiative") or {}).get("day")
+        interval = (c.universe.rules("social").get("npc_initiative") or {}).get("default_interval_days")
+        if d.get("initiative") and interval and "next_initiative" not in (d.get("agent_state") or {}) \
+                and (nxt is None or int(nxt) <= end_abs):
+            # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
+            state["next_initiative"] = {"day": end_abs + int(interval)}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
         c.stage(rel, state)
 

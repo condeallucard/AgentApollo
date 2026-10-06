@@ -8,17 +8,23 @@
 
 ## Abertos
 
-- 2026-10-05 · `klein_caelwyn` T000049–T000052 · Aurel (T000049) e
-  Seraphine (T000050) agiram em cena com `"initiative": true`, mas
-  continuaram em "🎬 Iniciativa vencida" no recap e no tick do dia 4,
-  porque o `agent_state.next_initiative` não muda sozinho. Só saíram da
-  lista quando o T000052 gravou `next_initiative` à mão em cada decisão.
-  Esperado: `initiative: true` sem `next_initiative` empurra o próximo dia
-  pelo intervalo padrão, ou o `apply` avisa que a iniciativa continua
-  vencida. Arquivo: `engine/apply.py` (npc_decisions → agent_state),
-  `engine/world.py:94`.
+- 2026-10-05 · rodada de iniciativa (Dev) · **Ideia, não defeito:** com o
+  intervalo fixo, o elenco inteiro vence a iniciativa no mesmo dia (13 NPCs
+  no dia 162007 da `klein_caelwyn`), e o tick lista todos de uma vez.
+  Possível: escalonar pelo plano de cada NPC ou por um desvio determinístico
+  por id. Decidir com o autor. Arquivo: `engine/apply.py`
+  (`_check_npc_decisions`), `rules/social.json#npc_initiative`.
 
 ## Resolvidos
+
+- 2026-10-05 · `klein_caelwyn` T000049–T000052 · Aurel e Seraphine agiram
+  com `"initiative": true` e seguiram em "Iniciativa vencida" até o GM
+  gravar `next_initiative` à mão. **Resolvido:** sem `next_initiative` na
+  decisão, o `apply` empurra a próxima para o dia do turno +
+  `rules/social.json#npc_initiative.default_interval_days` (3, o que o GM
+  gravava à mão), se a atual já venceu; a data do GM sempre vence; reação
+  sem iniciativa não limpa. `engine/apply.py`, `test_world_tick.py`,
+  `dev/playtest/iniciativa_stress.py` (8/8).
 
 - 2026-10-05 · `klein_caelwyn` T000050 · `ORACLE_IS_CHECK` recusou uma
   pergunta de existência por "se encontram" (= reúnem-se). **Resolvido:**

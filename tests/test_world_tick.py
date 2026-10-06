@@ -126,6 +126,24 @@ class TickTest(SandboxCase):
                         time={"advance_minutes": 2 * DAY})
         self.assertFalse([p for p in res["world_tick"]["pending"] if p.startswith("Recuperação")])
 
+    def test_initiative_taken_pushes_the_next_one(self):
+        """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
+        vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""
+        from engine import memory
+
+        self.advance(5)
+        today = self.reopen().today()
+        act = {"npc": "npc_bruno", "decision": "vai à forja cobrar a dívida", "uses_knowledge": [], "perceived": []}
+        self.play(npc_decisions=[act])  # reação sem iniciativa: continua vencida
+        self.assertIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
+        self.play(npc_decisions=[dict(act, initiative=True)])
+        self.assertNotIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
+        interval = self.u.rules("social")["npc_initiative"]["default_interval_days"]
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["next_initiative"]["day"], today + interval)
+        self.advance(interval)
+        self.play(npc_decisions=[dict(act, initiative=True, agent_state={"next_initiative": {"day": today + 30}})])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["next_initiative"]["day"], today + 30)  # a do GM vence
+
     def test_dead_npc_has_no_initiative(self):
         """SM §1: morte é permanente — morto não age fora de cena."""
         self.play(state_changes=[{"by": "rules", "op": "set", "file": "entities/characters/npc_bruno.json", "path": "status", "value": "dead"}])

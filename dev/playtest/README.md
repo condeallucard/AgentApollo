@@ -21,4 +21,5 @@ da campanha recusadas, 15/18 reformulações maliciosas recusadas, 20/24 pergunt
 legítimas aceitas, investigação em duas partes aplicada; furos em
 `rules/checks.json#oracle.known_gaps`); `esboco_menu_stress.py` (2026-10-05 — menu pendente e
 ficha-esboço sobre uma cópia da `klein_caelwyn`: 23/23, inclusive a migração de Ossian e
-Benedikt).
+Benedikt); `iniciativa_stress.py` (2026-10-05 — iniciativa de NPC que agiu sai da lista e
+volta pelo intervalo, sobre o elenco real da `klein_caelwyn`: 8/8).

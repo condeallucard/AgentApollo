@@ -145,6 +145,11 @@
     ],
     "seats_source": "SM §4 (ordem da pedra do projeto; o nome selado de Laplace é a 7ª, L-NPC §1)"
   },
+  "npc_initiative": {
+    "source": "SM §38 ('presença contínua a cada 2-3 turnos'); dias = rpg_adaptation (achado klein_caelwyn T000049–T000052: o GM gravava +3 dias à mão)",
+    "default_interval_days": 3,
+    "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada para o dia do turno + default_interval_days, se a atual já venceu ou não existe; a gravada pelo GM sempre vence"
+  },
   "cast_rotation": {
     "source": "SM §38 (rotação de elenco)",
     "bond_at_least": 2,

@@ -36,7 +36,10 @@ e testemunhas reais (quem estava lá).
 
 - A cada `config.npc_initiative_every_turns` turnos de cena, um NPC
   estabelecido age por conta própria (o `recap` avisa quando passou).
-  Marque `"initiative": true` na decisão para zerar o contador.
+  Marque `"initiative": true` na decisão para zerar o contador. Sem
+  `next_initiative` na decisão, a próxima iniciativa do NPC vai sozinha
+  para hoje + `rules/social.json#npc_initiative.default_interval_days`
+  (se a atual já venceu); grave a data quando o plano dele pedir outra.
 - Iniciativa tem tamanho: entra na altitude da cena e não abre arco
   sozinha (narutorpg 45-C-2). Teste: "se o PC ignorar, isto some?"
 - Toda ação pública relevante do PC gera reação de ao menos uma facção ou
