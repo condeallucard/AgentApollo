@@ -8,7 +8,16 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-06 · `klein_caelwyn` T000055 · `engine narration --turn
+  T000055` acusa `NO_EARTH: conceito da Terra em fala: Terra`, mas
+  "Terra" ali é a **disciplina mágica** (menu "segurar a abóbada com
+  Terra, de Santo" e linha "✨ Terra, Santo, silenciosa"), não o planeta.
+  A lista `rules/narration.json#earth_terms` tem "Terra" com maiúscula, e
+  o nome da disciplina também vem com maiúscula. Esperado: "Terra" como
+  disciplina (perto de rank, magia, Santo, feitiço, ou nas linhas
+  ✨/⚙️ e no menu) não conta; só "a Terra"/"na Terra" como mundo de
+  origem. Arquivo: `engine/narration.py` (NO_EARTH),
+  `universes/mushoku_tensei/rules/narration.json#earth_terms`.
 
 ## Resolvidos
 
