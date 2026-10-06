@@ -615,6 +615,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein prova a cerveja da estação ('tá boa') e avisa Greta, diante de estivadores, que o que empurrava os bichos do ralo morreu; pergunta pela padeira da esquina e Greta descreve Ilse e o recado dela",
+      "actors": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000097",
+      "turn": "T000061",
+      "day": 162003,
+      "minute": 725,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

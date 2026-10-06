@@ -5,15 +5,15 @@
   "intentions": [
     "Contar a quem quiser ouvir sobre o senhor Wyn"
   ],
-  "mood": "orgulhosa, à espera",
+  "mood": "satisfeita, desconfiada do interesse dele",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000060",
-    "decision": "Serve na caneca separada a cerveja da estação, a que os ratos iam estragar, e espera o veredito do Wyn como ele prometeu",
+    "turn": "T000061",
+    "decision": "Promete avisar a rua; descreve Ilse, a padeira da esquina, no jeito seco dela, e entrega o recado da manhã",
     "uses_knowledge": [
       "K0268"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000060"
+  "last_appearance_turn": "T000061"
 }

@@ -2663,6 +2663,44 @@
         "day": 162003,
         "turn": "T000060"
       }
+    },
+    {
+      "belief": "Klein prova a cerveja da estação ('tá boa') e avisa Greta, diante de estivadores, que o que empurrava os bichos do ralo morreu; pergunta pela padeira da esquina e Greta descreve Ilse e o recado dela",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0464",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000061"
+      }
+    },
+    {
+      "belief": "Ilse, a padeira da esquina da Rua do Malte (forno de tijolo vermelho): 26 anos, alta, braços fortes, cabelo cor de cobre sob um lenço de farinha, ri alto; enterrou o pai no inverno e toca o forno sozinha. Hoje cedo perguntou de novo se o Wyn é casado e se come pão de centeio",
+      "about": [
+        "npc_ilse"
+      ],
+      "source": "told",
+      "via": "npc_greta",
+      "confidence": "high",
+      "id": "K0466",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000061"
+      }
     }
   ]
 }

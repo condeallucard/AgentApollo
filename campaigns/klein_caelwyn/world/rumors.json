@@ -249,6 +249,37 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0008",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "statement": "O tal Wyn da Três Barris diz que matou hoje de manhã o que empurrava os bichos para fora do ralo; não sobem mais",
+      "accurate": true,
+      "origin": "loc_rua_do_malte",
+      "started_day": 162003,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162004
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162033
+        },
+        {
+          "to": "loc_asura",
+          "day": 162093
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162368
+        }
+      ],
+      "delivered": []
     }
   ]
 }

@@ -195,6 +195,46 @@
         "day": 162003,
         "turn": "T000060"
       }
+    },
+    {
+      "belief": "Klein prova a cerveja da estação ('tá boa') e avisa Greta, diante de estivadores, que o que empurrava os bichos do ralo morreu; pergunta pela padeira da esquina e Greta descreve Ilse e o recado dela",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0465",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000061"
+      }
+    },
+    {
+      "belief": "O Wyn diz que o que empurrava os bichos do ralo morreu hoje de manhã, e perguntou pela Ilse",
+      "about": [
+        "pc_klein",
+        "npc_ilse",
+        "loc_esgotos_velhos"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0467",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000061"
+      }
     }
   ]
 }
