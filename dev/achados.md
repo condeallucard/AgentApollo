@@ -8,7 +8,15 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-05 · `klein_caelwyn` T000049–T000052 · Aurel (T000049) e
+  Seraphine (T000050) agiram em cena com `"initiative": true`, mas
+  continuaram em "🎬 Iniciativa vencida" no recap e no tick do dia 4,
+  porque o `agent_state.next_initiative` não muda sozinho. Só saíram da
+  lista quando o T000052 gravou `next_initiative` à mão em cada decisão.
+  Esperado: `initiative: true` sem `next_initiative` empurra o próximo dia
+  pelo intervalo padrão, ou o `apply` avisa que a iniciativa continua
+  vencida. Arquivo: `engine/apply.py` (npc_decisions → agent_state),
+  `engine/world.py:94`.
 
 ## Resolvidos
 
