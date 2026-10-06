@@ -18,6 +18,23 @@
   ✨/⚙️ e no menu) não conta; só "a Terra"/"na Terra" como mundo de
   origem. Arquivo: `engine/narration.py` (NO_EARTH),
   `universes/mushoku_tensei/rules/narration.json#earth_terms`.
+- 2026-10-06 · `klein_caelwyn` T000056 · O traço `bolso_do_viajante`
+  (Bolso do Vazio, inventário dimensional) não existe no modelo de carga:
+  tudo vai para `inventory.carried`, e o `validate` soma o peso contra a
+  FOR (`OVERLOADED`). Para guardar o cristal, o disco e uma cobra do
+  tamanho de três barcos, gravei os itens com `weight_kg: 0` e a tag
+  `vazio`, um remendo. Esperado: um contêiner previsto (ex.:
+  `inventory.void` ou itens com `container: "vazio"`) que não conta no
+  peso, com a capacidade, se houver, vinda do catálogo do traço. Arquivo:
+  `engine/validate.py:191` (carga), `docs/state_format.md` (inventário),
+  `rules/origins.json` (traço).
+- 2026-10-06 · `klein_caelwyn` T000056 · A quest reclassificada de D para
+  C pela regra de Konrad foi recusada com `QUEST_REWARD` (50 cobres fora
+  da faixa C), antes de a recompensa ser negociada em cena. Gravei o piso
+  da faixa C (100) com `reward_reason` dizendo que o valor está em
+  aberto. Esperado: um estado previsto para "recompensa a acertar" (ex.:
+  `reward.pending: true`, que o engine aceita sem valor até a quest
+  fechar). Arquivo: checagem `QUEST_REWARD` em `engine/validate.py`.
 
 ## Resolvidos
 
