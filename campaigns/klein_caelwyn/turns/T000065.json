@@ -1,0 +1,356 @@
+{
+  "turn": "T000065",
+  "session": "S0002",
+  "base_revision": 62,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 1040
+  },
+  "player_input": "Levantar os óculos um pouco para ver melhor; dizer: 'Pela regra da casa, vocês que escolhem e eu prefiro assim.' Sentar à fonte com o vinho e ouvir elas",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_cordelia",
+      "npc_ithriel",
+      "npc_nayra",
+      "npc_bettina"
+    ],
+    "summary": "Levantar os óculos para ver melhor; dizer que prefere que elas escolham, pela regra da casa; sentar à fonte e ouvir"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_cordelia",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 14,
+      "dc_basis": "CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "manual": false,
+      "formula": "1d20+2",
+      "mode": "adv",
+      "dice": [
+        18,
+        5
+      ],
+      "kept": 18,
+      "modifier": 2,
+      "total": 20,
+      "margin": 6,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000036",
+      "provenance": "INT 14 → mod +2 (ficha npc_cordelia) · CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_ithriel",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 14,
+      "dc_basis": "CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "manual": false,
+      "formula": "1d20+2",
+      "mode": "adv",
+      "dice": [
+        11,
+        8
+      ],
+      "kept": 11,
+      "modifier": 2,
+      "total": 13,
+      "margin": -1,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000037",
+      "provenance": "INT 15 → mod +2 (ficha npc_ithriel) · CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "id": "r2"
+    },
+    {
+      "actor": "npc_nayra",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 14,
+      "dc_basis": "CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "manual": false,
+      "formula": "1d20+0",
+      "mode": "adv",
+      "dice": [
+        15,
+        1
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "margin": 1,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000038",
+      "provenance": "INT 10 → mod +0 (ficha npc_nayra) · CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "id": "r3"
+    },
+    {
+      "actor": "npc_bettina",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 14,
+      "dc_basis": "CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "manual": false,
+      "formula": "1d20+0",
+      "mode": "adv",
+      "dice": [
+        16,
+        5
+      ],
+      "kept": 16,
+      "modifier": 0,
+      "total": 16,
+      "margin": 2,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000039",
+      "provenance": "INT 11 → mod +0 (ficha npc_bettina) · CD 14 = 10 + mod CAR de pc_klein (ficha)",
+      "id": "r4"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Ao levantar os óculos, os olhos de céu ficam à mostra. Cada uma testa se liga o Wyn ao herdeiro Caelwyn (boato que corre em Ars): INT com vantagem vs CD 14 (passiva de CAR de Klein). Cordélia, Nayra e Bettina ligam; Ithriel não, mas vê que os olhos não são comuns. Decisões: Cordélia garante discrição ('a casa não tem memória'); Nayra escolhe Klein; Bettina escolhe Klein; Ithriel ainda não escolhe e pergunta o que são os olhos",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia",
+      "decision": "Reconhece o herdeiro pelos olhos e pelo boato, corta Nayra e garante que a casa não tem memória",
+      "uses_knowledge": [
+        "K0299",
+        "K0301"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "discreta, atenta",
+        "intentions": [
+          "Guardar o segredo do hóspede: discrição é o negócio da casa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nayra",
+      "decision": "Liga os olhos de céu ao boato, começa a dizer, é cortada; escolhe o hóspede pelo cheiro e pela coragem de dar a escolha a elas",
+      "uses_knowledge": [
+        "K0299"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "interessada, provocadora"
+      }
+    },
+    {
+      "npc": "npc_bettina",
+      "decision": "Liga o Wyn ao herdeiro, ri do próprio tropeço e também escolhe o hóspede, se ele gostar de conversa",
+      "uses_knowledge": [
+        "K0299"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "divertida, encantada"
+      }
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Não liga os olhos ao herdeiro, mas vê que não são encantamento nem herança que ela conheça; ainda não escolhe e pede que ele diga o que são",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "curiosa, mana inquieta",
+        "intentions": [
+          "Saber o que são os olhos do hóspede antes de escolher"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que a pergunta é sempre a mais cara",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_cordelia",
+      "item": {
+        "belief": "O hóspede 'Wyn' de cabelo branco tem olhos de céu com luz própria: é o herdeiro Caelwyn dos boatos",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_nayra",
+      "item": {
+        "belief": "O 'Wyn' de cabelo branco e olhos de céu é o herdeiro Caelwyn de quem a cidade fala",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_bettina",
+      "item": {
+        "belief": "O 'Wyn' é o herdeiro Caelwyn: os olhos de céu dos boatos",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_ithriel",
+      "item": {
+        "belief": "Os olhos do hóspede Wyn têm luz própria azul-céu e não são encantamento de vidraria nem herança de família que eu conheça",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "No Jardim Âmbar, Nayra deixou escapar que liga os olhos de céu aos boatos; Cordélia garantiu discrição; Nayra e Bettina escolheram Klein; Ithriel quer saber o que são os olhos antes de escolher",
+        "about": [
+          "npc_cordelia",
+          "npc_nayra",
+          "npc_bettina",
+          "npc_ithriel"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No Jardim Âmbar, Klein levanta os óculos e mostra os olhos de céu; diz que prefere que elas escolham; Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn, Cordélia garante discrição; Nayra e Bettina o escolhem e Ithriel pergunta o que são os olhos",
+      "actors": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos",
+    "persistent": [
+      {
+        "kind": "secret",
+        "text": "No Jardim Âmbar, Cordélia, Nayra e Bettina sabem que o 'Wyn' é o herdeiro Caelwyn (viram os olhos de céu); Cordélia garantiu que a casa não tem memória",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_cordelia",
+          "npc_nayra",
+          "npc_bettina"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_casa_jardim_ambar",
+    "time_label": "começo da noite do dia 4, jardim de inverno da Casa do Jardim Âmbar",
+    "present": [
+      "pc_klein",
+      "npc_cordelia",
+      "npc_ithriel",
+      "npc_nayra",
+      "npc_bettina",
+      "npc_apeiron"
+    ],
+    "situation": "Klein está à fonte com o vinho e os óculos levantados. Nayra e Bettina o escolheram; Ithriel quer saber o que são os olhos antes de escolher; Cordélia garantiu discrição.",
+    "last_image": "Nayra de pé na frente dele, perto o bastante para sentir o calor, e os olhos verde-claros de Ithriel presos nos dele"
+  },
+  "menu": {
+    "options": [
+      "Ficar com Nayra",
+      "Ficar com Bettina",
+      "Responder a Ithriel o que são os olhos e ver se ela escolhe",
+      "\"Nayra e Bettina, as duas juntas, se as duas quiserem.\"",
+      "\"Cordélia, a casa não tem memória. Eu tenho. E pago pelo silêncio, se precisar.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_cordelia",
+    "npc_ithriel",
+    "npc_nayra",
+    "npc_bettina",
+    "npc_apeiron",
+    "loc_casa_jardim_ambar"
+  ],
+  "content_flags": [
+    "romance"
+  ],
+  "narrative": "📍 Jardim de inverno da Casa do Jardim Âmbar · 🕰️ Dia 4 da primavera de K450, começo da noite · 📅 Dia 5: a guilda vistoria a abóbada · Dia 6: apresentação à corte · Dia 10: primeira inspeção de Guardião\n\nKlein empurrou os óculos escuros um dedo para cima, até a ponte do nariz, só o bastante para tirar as lentes da frente dos olhos.\n\nSem o vidro escuro, o jardim ganhou cor. E as três também.\n\nIthriel era mais estreita do que parecia sentada. A túnica de linho verde caía reta sobre seios pequenos e altos, marcados no tecido fino, e a fenda do lado deixava ver uma perna longa e clara, de músculo comprido, cruzada sobre a outra até o meio da coxa. A pele dela era branca como leite, quase sem marca nenhuma, e havia uma corrente fina de ouro no tornozelo nu.\n\nNayra era o oposto: tudo nela era tenso e cheio. A seda dourada sem mangas segurava seios fartos e firmes e descia justa por uma barriga lisa, de músculo à mostra, até quadris largos de corredora. As pintas de leopardo não paravam nos ombros: desciam pelos lados do corpo, sumiam debaixo da seda e reapareciam nas coxas morenas, fortes e nuas abaixo da barra curta. A cauda se enrolou uma vez em volta do tornozelo dela e se soltou.\n\nBettina, de pé ao lado da fonte, era macia onde Nayra era dura: o corpete azul apertava a cintura e empurrava para cima os seios fartos e redondos, de pele clara e sardenta, com a pinta no colo bem no meio. Os braços nus eram cheios, e a saia clara marcava quadris generosos quando ela mudava o peso de um pé para o outro.\n\nAs três viram os olhos dele ao mesmo tempo. Azul-céu, com luz própria, brilhando na meia-luz das lanternas cor de mel como duas janelas abertas para o meio-dia.\n\n— Pela regra da casa, vocês é que escolhem — disse Klein, com os óculos ainda na ponte do nariz. — E eu prefiro assim.\n\nSentou-se na beirada da fonte com a taça de vinho, cruzou as pernas e ficou ouvindo.\n\nNayra foi a primeira, como sempre devia ser.\n\n— Olhos de céu e cabelo branco — disse, devagar, com as orelhas redondas inclinadas para a frente. — Então a cidade baixa inteira está falando de você e a cidade alta tam...\n\n— Nayra. — Cordélia não levantou a voz. Encheu a taça de Klein de novo, sem pressa. — A casa não tem memória, senhor Wyn. Nenhuma das minhas meninas tem. — Olhou para Nayra. — Não é, querida?\n\nNayra mostrou os dentes num sorriso que não era de desculpa.\n\n— Não tem memória nenhuma. — Levantou-se da beira da fonte, alta e inteira, e parou na frente dele, perto o bastante para ele sentir o calor dela. — Mas tem nariz. E eu escolho. Você.\n\nBettina tapou a boca com a mão, e os ombros sacudiram de riso.\n\n— Um herdeiro... um Wyn, quer dizer... na minha fonte, e a Nayra fala primeiro. Como sempre. — Fez outra mesura, menor e mais sincera. — Eu também escolho, senhor Wyn. Se o senhor gostar de conversa antes, durante e depois.\n\nIthriel não tinha se mexido. Os olhos verde-claros não estavam no rosto dele nem no corpo: estavam presos nos olhos. A mana dela, até ali quieta como um lago, tinha se encrespado um pouco, como quando passa vento.\n\n— Isso não é encantamento de vidraria, nem de herança de família que eu conheça — disse, baixo, fechando o livro de vez. — E eu conheço muitas. — Inclinou a cabeça. — Eu ainda não escolhi. Me diga o que são esses olhos, e eu escolho.\n\nDo galho da laranjeira, Apeiron cruzou as pernas no ar.\n\n— Duas escolhas e uma pergunta — comentou. — A pergunta é sempre a mais cara, Klein.\n\n🎲 Alguém liga os olhos ao herdeiro Caelwyn? (INT de cada uma, vantagem: olhos de céu, cabelo branco e o boato da cidade · CD 14 = 10 + mod CAR de Klein)\n· Cordélia: [18, 5]→18+2 = 20 → SUCESSO · Ithriel: [11, 8]→11+2 = 13 → FALHA · Nayra: [15, 1]→15+0 = 15 → SUCESSO · Bettina: [16, 5]→16+0 = 16 → SUCESSO\n⚙️ o boato \"os olhos do herdeiro brilham como o céu\" corre em Ars desde o duelo; quem acertou ligou o Wyn ao herdeiro, e Ithriel só viu que os olhos não são coisa comum\n\n1. Ficar com Nayra\n2. Ficar com Bettina\n3. Responder a Ithriel o que são os olhos e ver se ela escolhe\n4. \"Nayra e Bettina, as duas juntas, se as duas quiserem.\"\n5. \"Cordélia, a casa não tem memória. Eu tenho. E pago pelo silêncio, se precisar.\"\n6. Outra ação (descreva)",
+  "content_participants": [
+    "pc_klein",
+    "npc_nayra",
+    "npc_bettina",
+    "npc_ithriel"
+  ],
+  "revision_after": 63,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 1060,
+    "label": "K450 Primavera 4, 17:40"
+  },
+  "assigned": {
+    "events": [
+      "E000103"
+    ],
+    "knowledge": [
+      "K0490",
+      "K0491",
+      "K0492",
+      "K0493",
+      "K0494",
+      "K0495",
+      "K0496",
+      "K0497",
+      "K0498",
+      "K0499",
+      "K0500"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0038"
+    ]
+  },
+  "applied_at": "2026-10-06T15:04:56+00:00"
+}

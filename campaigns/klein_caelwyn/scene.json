@@ -1,6 +1,6 @@
 {
   "location": "loc_casa_jardim_ambar",
-  "time_label": "anoitecer do dia 4, jardim de inverno da Casa do Jardim Âmbar",
+  "time_label": "começo da noite do dia 4, jardim de inverno da Casa do Jardim Âmbar",
   "present": [
     "pc_klein",
     "npc_cordelia",
@@ -9,26 +9,26 @@
     "npc_bettina",
     "npc_apeiron"
   ],
-  "situation": "Klein pagou a noite; Cordélia apresentou as três livres e a regra: o hóspede escolhe e elas também escolhem. As três esperam junto à fonte.",
+  "situation": "Klein está à fonte com o vinho e os óculos levantados. Nayra e Bettina o escolheram; Ithriel quer saber o que são os olhos antes de escolher; Cordélia garantiu discrição.",
   "recent": [
-    "Greta serve a cerveja da estação salva e espera o veredito do Wyn",
     "Cerveja da estação aprovada; a Rua do Malte vai saber que os bichos não sobem mais; Ilse, a padeira, perguntou de novo se o Wyn é casado",
     "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar",
     "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem",
-    "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina"
+    "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina",
+    "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos"
   ],
-  "last_image": "as lanternas cor de mel nos galhos das laranjeiras e as três esperando junto à fonte",
+  "last_image": "Nayra de pé na frente dele, perto o bastante para sentir o calor, e os olhos verde-claros de Ithriel presos nos dele",
   "pending_menu": {
     "options": [
-      "Escolher Ithriel, a elfa, sabendo que ela também escolhe",
-      "Escolher Nayra, a mulher-leopardo",
-      "Escolher Bettina",
-      "Sentar à fonte com o vinho e conversar com as três antes de escolher",
-      "[Antecedente] \"Difícil. Qual de vocês aguenta ouvir um professor falar a noite inteira?\""
+      "Ficar com Nayra",
+      "Ficar com Bettina",
+      "Responder a Ithriel o que são os olhos e ver se ela escolhe",
+      "\"Nayra e Bettina, as duas juntas, se as duas quiserem.\"",
+      "\"Cordélia, a casa não tem memória. Eu tenho. E pago pelo silêncio, se precisar.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000064"
+    "served_turn": "T000065"
   },
   "pending_question": null,
-  "updated_turn": "T000064"
+  "updated_turn": "T000065"
 }

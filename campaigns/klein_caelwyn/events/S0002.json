@@ -754,6 +754,32 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Jardim Âmbar, Klein levanta os óculos e mostra os olhos de céu; diz que prefere que elas escolham; Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn, Cordélia garante discrição; Nayra e Bettina o escolhem e Ithriel pergunta o que são os olhos",
+      "actors": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000103",
+      "turn": "T000065",
+      "day": 162003,
+      "minute": 1060,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

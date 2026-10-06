@@ -2,14 +2,19 @@
   "npc": "npc_cordelia",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "Guardar o segredo do hóspede: discrição é o negócio da casa"
+  ],
+  "mood": "discreta, atenta",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000064",
-    "decision": "Recebe o Wyn com vinho e dita a regra da casa: ninguém é de ninguém; quem disser não, disse não",
-    "uses_knowledge": []
+    "turn": "T000065",
+    "decision": "Reconhece o herdeiro pelos olhos e pelo boato, corta Nayra e garante que a casa não tem memória",
+    "uses_knowledge": [
+      "K0299",
+      "K0301"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000064"
+  "last_appearance_turn": "T000065"
 }

@@ -17,10 +17,10 @@
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000058",
-    "decision": "Comenta que quem pergunta 'quem mais sabe' já decidiu guardar um segredo, só não de quem",
+    "turn": "T000065",
+    "decision": "Comenta que a pergunta é sempre a mais cara",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000064"
+  "last_appearance_turn": "T000065"
 }

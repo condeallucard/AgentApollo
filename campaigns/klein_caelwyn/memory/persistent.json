@@ -637,6 +637,24 @@
       ],
       "created_turn": "T000059",
       "resolved_turn": null
+    },
+    {
+      "id": "M0038",
+      "kind": "secret",
+      "text": "No Jardim Âmbar, Cordélia, Nayra e Bettina sabem que o 'Wyn' é o herdeiro Caelwyn (viram os olhos de céu); Cordélia garantiu que a casa não tem memória",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "events": [
+        "E000103"
+      ],
+      "created_turn": "T000065",
+      "resolved_turn": null
     }
   ]
 }

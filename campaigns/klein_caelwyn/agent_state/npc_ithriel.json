@@ -2,14 +2,16 @@
   "npc": "npc_ithriel",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "Saber o que são os olhos do hóspede antes de escolher"
+  ],
+  "mood": "curiosa, mana inquieta",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000064",
-    "decision": "Fica sentada medindo o hóspede, com o dedo marcando a página do livro",
+    "turn": "T000065",
+    "decision": "Não liga os olhos ao herdeiro, mas vê que não são encantamento nem herança que ela conheça; ainda não escolhe e pede que ele diga o que são",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000064"
+  "last_appearance_turn": "T000065"
 }

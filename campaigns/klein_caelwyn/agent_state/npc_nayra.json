@@ -3,13 +3,15 @@
   "goals": [],
   "plan": null,
   "intentions": [],
-  "mood": null,
+  "mood": "interessada, provocadora",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000064",
-    "decision": "Fareja o hóspede sem disfarçar e diz que gosta do cheiro dele",
-    "uses_knowledge": []
+    "turn": "T000065",
+    "decision": "Liga os olhos de céu ao boato, começa a dizer, é cortada; escolhe o hóspede pelo cheiro e pela coragem de dar a escolha a elas",
+    "uses_knowledge": [
+      "K0299"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000064"
+  "last_appearance_turn": "T000065"
 }
