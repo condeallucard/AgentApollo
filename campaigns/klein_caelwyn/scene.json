@@ -5,26 +5,26 @@
     "pc_klein",
     "npc_apeiron"
   ],
-  "situation": "Atrás da parede da última galeria, a cobra-d'água C dorme enrolada no veio de cristal; a abóbada sob o rio está rachada. Klein ainda não foi notado.",
+  "situation": "Abóbada segura; a cobra-d'água C continua dormindo enrolada no veio de cristal. Klein quer cobrar a abóbada e a cobra da guilda.",
   "recent": [
-    "Promessa a Aurel (sair se a casa decidir a vida de alguém); Aurel: última vez que assinou por alguém; jantar com Seraphine; do telhado, o mapa da noite de Ars e a casa de banhos do cisne",
     "Apeiron faz a conta da noite (4%); Klein dorme e acorda no dia 4 com a mana cheia",
     "Dia 4: Gerhardt pergunta o dia da apresentação à corte; Thomas saiu atrás dos homens do Urso; Lorenz manda guardar rostos; Aurel: nenhum contrato de criado muda sem perguntar",
     "Apresentação à corte marcada por Klein para o dia 6; Greta dá a lanterna do marido; nos esgotos, uma mana maior que um D, fundo, para lá do rio",
-    "46 bichos nas galerias de cima; sob o rio, cobra-d'água C dormindo num veio de cristal de mana do tamanho de uma carroça, numa câmara antiga de abóbada rachada"
+    "46 bichos nas galerias de cima; sob o rio, cobra-d'água C dormindo num veio de cristal de mana do tamanho de uma carroça, numa câmara antiga de abóbada rachada",
+    "Abóbada sob o rio segura com Terra de Santo (dois pilares, rachadura selada); Klein quer cobrar da guilda a abóbada e a cobra"
   ],
-  "last_image": "o brilho azul do cristal entrando na cobra a cada respiração, e o fio de água escorrendo pela rachadura da abóbada",
+  "last_image": "os dois pilares de granito novos de cada lado da rachadura fechada, e a ponta do rabo da cobra assentando de novo sobre o cristal",
   "pending_menu": {
     "options": [
-      "Entrar na câmara e matar a cobra enquanto ela dorme, num golpe só e sem tocar na abóbada rachada",
-      "[Herança: Ao] Puxar a cobra para fora da câmara, para o túnel de pedra lavrada, e resolver lá onde o teto aguenta",
-      "Primeiro segurar a abóbada rachada com Terra, de Santo, antes de mexer em qualquer coisa",
-      "Não tocar em nada: subir e relatar a Konrad o tamanho da coisa e do veio",
-      "Examinar de perto, pelos Seis Olhos, as raízes do veio e os entalhes da câmara antes de decidir"
+      "Agora matar a cobra enquanto ela dorme, num golpe só: a abóbada aguenta",
+      "[Herança: Ao] Puxar a cobra para o túnel de pedra lavrada e resolver lá",
+      "Antes de tudo, tirar um pedaço do cristal: prova para Konrad e material para vender",
+      "Deixar a cobra dormindo, subir e trazer Konrad para ver com os próprios olhos a abóbada, o veio e a cobra antes de matá-la",
+      "Examinar de perto as raízes do veio e os entalhes da câmara"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000054"
+    "served_turn": "T000055"
   },
   "pending_question": null,
-  "updated_turn": "T000054"
+  "updated_turn": "T000055"
 }

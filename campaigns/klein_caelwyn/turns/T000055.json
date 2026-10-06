@@ -1,0 +1,209 @@
+{
+  "turn": "T000055",
+  "session": "S0002",
+  "base_revision": 52,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 530
+  },
+  "player_input": "Primeiro segurar a abóbada rachada com Terra, de Santo, antes de mexer em qualquer coisa, para não ter vazamento; isso vai para a guilda como adicional (impacto em toda a capital) e quer pagamento por isso, assim como pela cobra",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_klein",
+    "targets": [
+      "loc_camara_do_veio"
+    ],
+    "summary": "Segurar a abóbada rachada sob o rio com Terra de Santo antes de mexer na cobra; cobrar da guilda a abóbada e a cobra"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "formula": "1d20+12",
+      "mode": "adv",
+      "dice": [
+        12,
+        6
+      ],
+      "kept": 12,
+      "modifier": 12,
+      "total": 24,
+      "margin": 9,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000023",
+      "provenance": "CON 18 +4 seis_olhos → mod +6 (ficha pc_klein) · rank terra=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · escala: santo vs avancado → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Terra Santo silenciosa (cast pelo engine, 20 mana). Teste de precisão para trabalhar sem tremer a câmara (CON, rank terra, CD de ameaça C, vantagem pela escala): 24 vs 15, sucesso. Dois pilares de granito, rachadura selada, capa de barro comprimido sob o leito; o vazamento para; a cobra não acorda. Cobrar a abóbada como adicional é intenção de Klein para o relatório: quem decide é Konrad (regra de reclassificação da quest; economy.json#quest_rewards C = 1–5 pratas; materiais costumam valer mais)",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Pergunta, como contador, quem assina o recibo de um rio que não caiu: a enchente evitada ninguém viu",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -20,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_camara_do_veio.json",
+      "path": "state",
+      "value": "Câmara redonda de pedra lavrada, mais velha que os esgotos, sob o leito do rio, no fim de uma rampa de túnel de blocos grandes; entalhes gastos irreconhecíveis; parte da abóbada desabou há cerca de um mês e expôs um veio de cristal de mana azul-claro do tamanho de uma carroça, com raízes que seguem por baixo da pedra para além da câmara; a abóbada foi segura por Klein (T000055): dois pilares de granito do piso à abóbada, rachadura selada por dentro, capa de barro comprimido sob o leito; vazamento parado"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/locations/loc_camara_do_veio.json",
+      "path": "changes",
+      "value": {
+        "turn": "T000055",
+        "description": "abóbada rachada segura com Terra de Santo: dois pilares de granito, rachadura selada, vazamento parado"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A abóbada da câmara do veio está segura: dois pilares de granito, rachadura selada e capa de barro sob o leito; o rio não desce mais pelos esgotos",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein segura com Terra de Santo, em silêncio, a abóbada rachada que segurava o rio sobre os esgotos velhos: dois pilares de granito e a rachadura selada; a cobra continua dormindo",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Abóbada sob o rio segura com Terra de Santo (dois pilares, rachadura selada); Klein quer cobrar da guilda a abóbada e a cobra",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Klein quer cobrar da guilda, além da quest, a abóbada que segurou sob o rio (risco de enchente nos esgotos da cidade baixa) e a cobra C; Konrad reclassifica pelo achado",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_konrad",
+          "quest_esgotos_cidade_baixa",
+          "loc_camara_do_veio"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_esgotos_velhos",
+    "time_label": "manhã do dia 4, galeria de pedra lavrada junto à câmara do veio",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Abóbada segura; a cobra-d'água C continua dormindo enrolada no veio de cristal. Klein quer cobrar a abóbada e a cobra da guilda.",
+    "last_image": "os dois pilares de granito novos de cada lado da rachadura fechada, e a ponta do rabo da cobra assentando de novo sobre o cristal"
+  },
+  "menu": {
+    "options": [
+      "Agora matar a cobra enquanto ela dorme, num golpe só: a abóbada aguenta",
+      "[Herança: Ao] Puxar a cobra para o túnel de pedra lavrada e resolver lá",
+      "Antes de tudo, tirar um pedaço do cristal: prova para Konrad e material para vender",
+      "Deixar a cobra dormindo, subir e trazer Konrad para ver com os próprios olhos a abóbada, o veio e a cobra antes de matá-la",
+      "Examinar de perto as raízes do veio e os entalhes da câmara"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_cobra_do_veio",
+    "npc_konrad",
+    "loc_camara_do_veio",
+    "loc_esgotos_velhos",
+    "fac_guilda_ars",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "Klein não entrou na câmara. Encostou a palma na parede da galeria, do lado de cá, e deixou a mana descer pela pedra como água por uma raiz.\n\nA pedra lavrada respondeu como cera morna. Pelo chão da câmara, sem um estalo, a rocha subiu em dois pilares de granito liso, do piso até a abóbada, dos dois lados da rachadura, com o cuidado de quem põe a mão por baixo de um prato que está caindo. A rachadura em si se fechou por dentro, de uma ponta à outra, como um zíper costurado devagar. Lá em cima, o barro do leito do rio foi comprimido numa capa dura, da grossura de um palmo, e o peso da água passou a escorrer pelos pilares até o chão em vez de forçar a pedra cansada.\n\nO fio de água que descia pela rachadura afinou, pingou três vezes e parou.\n\nA cobra mexeu a ponta do rabo no sono, uma volta lenta em cima do cristal, e continuou dormindo.\n\nKlein tirou a mão da parede e limpou o pó da palma na calça.\n\n— Isso aqui vai na conta da guilda — disse para o túnel vazio. — Segurar um rio em cima da capital não é serviço de cinquenta cobres. Nem a cobra.\n\nApeiron se endireitou diante dos entalhes, olhando os pilares novos com a cabeça inclinada.\n\n— Uma pergunta de contador, então — disse. — Quem assina o recibo de um rio que não caiu? O mestre Konrad vai ver uma câmara seca e dois pilares bonitos. A enchente que não houve, ninguém viu.\n\n🎲 CON 1d20+12 (vantagem) = [12, 6]→12+12 = 24 vs CD 15 → SUCESSO (margem +9)\n⚙️ CON 18 +4 seis_olhos → mod +6 (ficha pc_klein) · rank terra=santo → +6 · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · escala: santo vs avançado → vantagem (rules/ranks.json#scale_resolution) — trabalho fino, sem tremer a câmara nem acordar a cobra\n✨ Terra, Santo, silenciosa → custo 20 mana (custo herdado 100 × 0,2 pelos Seis Olhos)\n💧 Mana 4000 → 3980\n\n1. Agora matar a cobra enquanto ela dorme, num golpe só: a abóbada aguenta\n2. [Herança: Ao] Puxar a cobra para o túnel de pedra lavrada e resolver lá\n3. Antes de tudo, tirar um pedaço do cristal: prova para Konrad e material para vender\n4. Deixar a cobra dormindo, subir e trazer Konrad para ver com os próprios olhos a abóbada, o veio e a cobra antes de matá-la\n5. Examinar de perto as raízes do veio e os entalhes da câmara\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "santo",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 20,
+      "mana_before": 4000,
+      "mana_after": 3980,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.0,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 53,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 550,
+    "label": "K450 Primavera 4, 09:10"
+  },
+  "assigned": {
+    "events": [
+      "E000090"
+    ],
+    "knowledge": [
+      "K0432",
+      "K0433",
+      "K0434"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0032"
+    ]
+  },
+  "applied_at": "2026-10-06T08:57:10+00:00"
+}

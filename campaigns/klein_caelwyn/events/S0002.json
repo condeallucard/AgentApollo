@@ -452,6 +452,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Klein segura com Terra de Santo, em silêncio, a abóbada rachada que segurava o rio sobre os esgotos velhos: dois pilares de granito e a rachadura selada; a cobra continua dormindo",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000090",
+      "turn": "T000055",
+      "day": 162003,
+      "minute": 550,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

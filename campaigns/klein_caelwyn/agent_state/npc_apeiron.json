@@ -17,10 +17,10 @@
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000054",
-    "decision": "Examina os entalhes gastos e pergunta se quem lavrou a câmara sabia do cristal; observa que coisas crescem em volta de mana assim",
+    "turn": "T000055",
+    "decision": "Pergunta, como contador, quem assina o recibo de um rio que não caiu: a enchente evitada ninguém viu",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000054"
+  "last_appearance_turn": "T000055"
 }

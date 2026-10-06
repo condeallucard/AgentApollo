@@ -2468,6 +2468,43 @@
         "day": 162003,
         "turn": "T000054"
       }
+    },
+    {
+      "belief": "Klein segura com Terra de Santo, em silêncio, a abóbada rachada que segurava o rio sobre os esgotos velhos: dois pilares de granito e a rachadura selada; a cobra continua dormindo",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0433",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "A abóbada da câmara do veio está segura: dois pilares de granito, rachadura selada e capa de barro sob o leito; o rio não desce mais pelos esgotos",
+      "about": [
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0434",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000055"
+      }
     }
   ]
 }

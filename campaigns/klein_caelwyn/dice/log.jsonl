@@ -20,3 +20,4 @@
 {"id": "D000020", "mode": "normal", "dice": [4, 10, 10, 2], "kept": 26, "modifier": 20, "total": 46, "source": "engine", "purpose": "", "expr": "4d10+20", "turn": "T000054", "at": "2026-10-06T08:39:00+00:00"}
 {"id": "D000021", "expr": "1d100", "mode": "oracle", "dice": [69], "kept": 69, "modifier": 0, "total": 69, "source": "engine", "purpose": "oráculo: Quando Klein chega à vista, o ser vivo da mana grande está em repouso, enrolado junto ao veio de mana?", "turn": "T000054", "at": "2026-10-06T08:39:33+00:00"}
 {"id": "D000022", "mode": "normal", "dice": [8, 6, 9, 6], "kept": 29, "modifier": 45, "total": 74, "source": "engine", "purpose": "", "expr": "4d10+45", "turn": "T000054", "at": "2026-10-06T08:39:33+00:00"}
+{"id": "D000023", "expr": "1d20+12", "mode": "adv", "dice": [12, 6], "kept": 12, "modifier": 12, "total": 24, "source": "engine", "purpose": "", "turn": "T000055", "actor": "pc_klein", "at": "2026-10-06T08:56:26+00:00"}

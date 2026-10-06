@@ -39,3 +39,4 @@
 - K450 Primavera 3, 22:10: Klein promete ao pai sair da casa se ela decidir a vida de alguém; Aurel aceita: 'do nosso jeito'
 - K450 Primavera 4: Nos esgotos velhos, sob o rio, Klein acha a causa: uma cobra-d'água C dormindo enrolada num veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que a cidade, de abóbada rachada (E000089)
 - K450 Primavera 4, 08:50: Klein acha sob o rio de Ars um veio de cristal de mana numa câmara antiga, e a cobra C que cresceu nele
+- K450 Primavera 4: Klein segura com Terra de Santo, em silêncio, a abóbada rachada que segurava o rio sobre os esgotos velhos: dois pilares de granito e a rachadura selada; a cobra continua dormindo (E000090)

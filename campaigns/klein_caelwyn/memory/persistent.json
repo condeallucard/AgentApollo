@@ -534,6 +534,24 @@
       ],
       "created_turn": "T000054",
       "resolved_turn": null
+    },
+    {
+      "id": "M0032",
+      "kind": "goal",
+      "text": "Klein quer cobrar da guilda, além da quest, a abóbada que segurou sob o rio (risco de enchente nos esgotos da cidade baixa) e a cobra C; Konrad reclassifica pelo achado",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_konrad",
+        "quest_esgotos_cidade_baixa",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000090"
+      ],
+      "created_turn": "T000055",
+      "resolved_turn": null
     }
   ]
 }
