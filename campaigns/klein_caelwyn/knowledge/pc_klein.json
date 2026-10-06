@@ -2394,6 +2394,80 @@
         "day": 162003,
         "turn": "T000053"
       }
+    },
+    {
+      "belief": "Nos esgotos velhos, sob o rio, Klein acha a causa: uma cobra-d'água C dormindo enrolada num veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que a cidade, de abóbada rachada",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000089",
+      "confidence": "high",
+      "id": "K0428",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000054"
+      }
+    },
+    {
+      "belief": "Nas galerias rasas dos esgotos velhos há 46 bichos (ratos grandes e bichos de casca do lodo, todos ≤ E), amontoados contra os ralos da cidade baixa, de costas para o cais",
+      "about": [
+        "loc_esgotos_velhos"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K0429",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000054"
+      }
+    },
+    {
+      "belief": "A mana grande é uma cobra-d'água do cais que cresceu até C comendo mana de um veio de cristal exposto há cerca de um mês, numa câmara de pedra lavrada sob o rio; ela dorme enrolada no veio (PV ~74, ataque de C)",
+      "about": [
+        "npc_cobra_do_veio",
+        "loc_camara_do_veio"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K0430",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000054"
+      }
+    },
+    {
+      "belief": "O veio de cristal de mana é do tamanho de uma carroça e tem raízes que seguem por baixo da pedra além da câmara; a abóbada sob o rio está rachada: luta forte ali pode trazer o rio para os esgotos",
+      "about": [
+        "loc_camara_do_veio"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K0431",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000054"
+      }
     }
   ]
 }

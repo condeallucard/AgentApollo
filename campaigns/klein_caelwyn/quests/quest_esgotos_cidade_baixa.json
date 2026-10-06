@@ -16,7 +16,7 @@
     {
       "id": "o2",
       "text": "Achar o que empurra bicho grande para cima há um mês",
-      "done": false
+      "done": true
     },
     {
       "id": "o3",
@@ -26,7 +26,7 @@
   ],
   "progress": {
     "segments": 4,
-    "filled": 0
+    "filled": 2
   },
   "deadline_day": 162030,
   "reward": {

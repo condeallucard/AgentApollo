@@ -1113,6 +1113,25 @@
         "day": 162003,
         "turn": "T000053"
       }
+    },
+    {
+      "belief": "Nos esgotos velhos, sob o rio, Klein acha a causa: uma cobra-d'água C dormindo enrolada num veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que a cidade, de abóbada rachada",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000089",
+      "confidence": "high",
+      "id": "K0427",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000054"
+      }
     }
   ]
 }

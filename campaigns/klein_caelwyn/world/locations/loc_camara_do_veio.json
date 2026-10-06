@@ -1,0 +1,10 @@
+{
+  "id": "loc_camara_do_veio",
+  "canon_ref": null,
+  "name": "Câmara do veio",
+  "kind": "subterraneo",
+  "parent": "loc_esgotos_velhos",
+  "fauna_band": null,
+  "state": "Câmara redonda de pedra lavrada, mais velha que os esgotos, sob o leito do rio, no fim de uma rampa de túnel de blocos grandes; entalhes gastos irreconhecíveis; parte da abóbada desabou há cerca de um mês e expôs um veio de cristal de mana azul-claro do tamanho de uma carroça, com raízes que seguem por baixo da pedra para além da câmara; a abóbada que segura o rio está rachada de lado a lado, escorrendo água: um golpe que faça a câmara tremer pode trazer o rio para os esgotos velhos e os ralos da cidade baixa",
+  "changes": []
+}

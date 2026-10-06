@@ -508,6 +508,58 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0033",
+      "statement": "A fonte de mana grande nos esgotos velhos, para lá do rio, é um ser vivo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000054",
+        "day": 162003,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0034",
+      "statement": "O ser vivo da mana grande nos esgotos velhos tem rank acima de C? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000054",
+        "day": 162003,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0035",
+      "statement": "Há, junto ao ser vivo da mana grande, uma mana densa sem dono (cristal ou veio de mana exposto) que explica um bicho acima da faixa de Asura? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000054",
+        "day": 162003,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0036",
+      "statement": "Quando Klein chega à vista, o ser vivo da mana grande está em repouso, enrolado junto ao veio de mana? → SIM, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000054",
+        "day": 162003,
+        "by": "oracle"
+      }
     }
   ]
 }

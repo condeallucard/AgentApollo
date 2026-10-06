@@ -1,0 +1,376 @@
+{
+  "turn": "T000054",
+  "session": "S0002",
+  "base_revision": 51,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 440
+  },
+  "player_input": "Seguir o túnel vazio na direção da mana grande, a pé e devagar, lendo cada galeria; ver quantos bichos há nas galerias de cima e o que é a mana maior — os Seis Olhos veem sem esforço e com informação completa",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_cobra_do_veio",
+      "loc_camara_do_veio"
+    ],
+    "summary": "Seguir o túnel vazio devagar, contar os bichos das galerias de cima e ler com os Seis Olhos o que é a mana grande"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "4d10+20",
+      "mode": "normal",
+      "dice": [
+        4,
+        10,
+        10,
+        2
+      ],
+      "kept": 26,
+      "modifier": 20,
+      "total": 46,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000020",
+      "id": "r1"
+    },
+    {
+      "formula": "4d10+45",
+      "mode": "normal",
+      "dice": [
+        8,
+        6,
+        9,
+        6
+      ],
+      "kept": 29,
+      "modifier": 45,
+      "total": 74,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000022",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A fonte de mana grande nos esgotos velhos, para lá do rio, é um ser vivo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Os bichos fogem todos do mesmo lado, como de predador, e o trecho perto dela está vazio de bicho; mas mana densa sem dono (cristal, veio, círculo) também espanta bicho pequeno, então não é certo",
+      "roll": 44,
+      "answer": "SIM",
+      "log_id": "D000017"
+    },
+    {
+      "question": "O ser vivo da mana grande nos esgotos velhos tem rank acima de C?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "A faixa de Asura é E–D, com C como exceção que vira notícia (rules/fauna.json); acima de C debaixo da capital contraria o padrão da região",
+      "roll": 77,
+      "answer": "NÃO",
+      "log_id": "D000018"
+    },
+    {
+      "question": "Há, junto ao ser vivo da mana grande, uma mana densa sem dono (cristal ou veio de mana exposto) que explica um bicho acima da faixa de Asura?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Monstro acima da faixa precisa de causa (rules/fauna.json#rules) e monstros prosperam em mana densa (#ecology); os esgotos são mais velhos que a cidade e algo mudou há um mês; a alternativa é ter vindo de fora pelo rio",
+      "roll": 5,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000019"
+    },
+    {
+      "question": "Quando Klein chega à vista, o ser vivo da mana grande está em repouso, enrolado junto ao veio de mana?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Bicho que engorda de mana densa passa a maior parte do tempo junto da fonte; ele sobe para caçar às vezes (os bichos fogem há um mês), mas não o tempo todo",
+      "roll": 69,
+      "answer": "SIM, mas",
+      "log_id": "D000021"
+    }
+  ],
+  "resolution": "Seis Olhos leem mana sem resistência (nada escondido; ao chegar perto, a distância deixa de limitar): sem teste. Contagem das galerias de cima pelo dado (4d10+20 = 46, todos ≤ E). Oráculos: ser vivo (SIM), acima de C (NÃO → C), mana densa sem dono como causa (SIM excepcional: veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que os esgotos, com raízes que seguem além), em repouso (SIM, mas: a abóbada sob o rio está rachada). A ameaça é uma cobra-d'água do cais (D) que achou o veio exposto por desabamento há cerca de um mês e cresceu até C (causa registrada, rules/fauna.json#rules); PV 74 pelo dado, números de monster_by_rank C",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Examina os entalhes gastos e pergunta se quem lavrou a câmara sabia do cristal; observa que coisas crescem em volta de mana assim",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_camara_do_veio.json",
+      "value": {
+        "id": "loc_camara_do_veio",
+        "canon_ref": null,
+        "name": "Câmara do veio",
+        "kind": "subterraneo",
+        "parent": "loc_esgotos_velhos",
+        "fauna_band": null,
+        "state": "Câmara redonda de pedra lavrada, mais velha que os esgotos, sob o leito do rio, no fim de uma rampa de túnel de blocos grandes; entalhes gastos irreconhecíveis; parte da abóbada desabou há cerca de um mês e expôs um veio de cristal de mana azul-claro do tamanho de uma carroça, com raízes que seguem por baixo da pedra para além da câmara; a abóbada que segura o rio está rachada de lado a lado, escorrendo água: um golpe que faça a câmara tremer pode trazer o rio para os esgotos velhos e os ralos da cidade baixa",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "value": {
+        "id": "npc_cobra_do_veio",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Cobra-d'água do veio",
+          "race": null,
+          "sex": null,
+          "birth": null,
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Cobra-d'água do cais crescida pelo cristal: comprida como três barcos de rio enfileirados, grossa como um barril de cerveja; escamas verde-escuras manchadas de brilho azulado do cristal; olhos leitosos de sono; dorme enrolada três vezes em volta do veio",
+          "personality": "Fera; dorme na fonte e sobe para caçar quando a fome aperta",
+          "voice": "Silvo baixo",
+          "background": "Cobra-d'água comum do cais (D) que achou, há cerca de um mês, um veio de cristal de mana exposto por desabamento sob o rio e comeu mana até chegar a C",
+          "earth_background": null,
+          "wants": "Comer e voltar para o veio",
+          "wound": ""
+        },
+        "monster": {
+          "guild_rank": "C",
+          "species": "cobra-d'água do cais crescida por mana densa (causa: veio de cristal exposto, T000054)",
+          "attack": 7,
+          "damage": "2d8+3"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 18,
+            "AGI": 14,
+            "VIT": 18,
+            "INT": 3,
+            "CON": 13,
+            "CAR": 3
+          },
+          "hp": {
+            "current": 74,
+            "max": 74
+          },
+          "mana": {
+            "current": 200,
+            "max": 200,
+            "category": "grande"
+          },
+          "ac": 15,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": []
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_camara_do_veio",
+        "conditions": [
+          "dormindo"
+        ],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "objectives[id=o2].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "progress.filled",
+      "value": 2
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Nas galerias rasas dos esgotos velhos há 46 bichos (ratos grandes e bichos de casca do lodo, todos ≤ E), amontoados contra os ralos da cidade baixa, de costas para o cais",
+        "about": [
+          "loc_esgotos_velhos"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A mana grande é uma cobra-d'água do cais que cresceu até C comendo mana de um veio de cristal exposto há cerca de um mês, numa câmara de pedra lavrada sob o rio; ela dorme enrolada no veio (PV ~74, ataque de C)",
+        "about": [
+          "npc_cobra_do_veio",
+          "loc_camara_do_veio"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O veio de cristal de mana é do tamanho de uma carroça e tem raízes que seguem por baixo da pedra além da câmara; a abóbada sob o rio está rachada: luta forte ali pode trazer o rio para os esgotos",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A fonte de mana grande nos esgotos velhos, para lá do rio, é um ser vivo? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O ser vivo da mana grande nos esgotos velhos tem rank acima de C? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há, junto ao ser vivo da mana grande, uma mana densa sem dono (cristal ou veio de mana exposto) que explica um bicho acima da faixa de Asura? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Quando Klein chega à vista, o ser vivo da mana grande está em repouso, enrolado junto ao veio de mana? → SIM, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Nos esgotos velhos, sob o rio, Klein acha a causa: uma cobra-d'água C dormindo enrolada num veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que a cidade, de abóbada rachada",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "46 bichos nas galerias de cima; sob o rio, cobra-d'água C dormindo num veio de cristal de mana do tamanho de uma carroça, numa câmara antiga de abóbada rachada",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Sob o rio de Ars há uma câmara de pedra lavrada mais velha que a cidade, com entalhes irreconhecíveis, guardando um veio de cristal de mana do tamanho de uma carroça cujas raízes seguem além",
+        "importance": 7,
+        "related": [
+          "loc_camara_do_veio",
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Klein acha sob o rio de Ars um veio de cristal de mana numa câmara antiga, e a cobra C que cresceu nele"
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_esgotos_velhos",
+    "time_label": "manhã do dia 4, galeria de pedra lavrada junto à câmara do veio",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Atrás da parede da última galeria, a cobra-d'água C dorme enrolada no veio de cristal; a abóbada sob o rio está rachada. Klein ainda não foi notado.",
+    "last_image": "o brilho azul do cristal entrando na cobra a cada respiração, e o fio de água escorrendo pela rachadura da abóbada"
+  },
+  "menu": {
+    "options": [
+      "Entrar na câmara e matar a cobra enquanto ela dorme, num golpe só e sem tocar na abóbada rachada",
+      "[Herança: Ao] Puxar a cobra para fora da câmara, para o túnel de pedra lavrada, e resolver lá onde o teto aguenta",
+      "Primeiro segurar a abóbada rachada com Terra, de Santo, antes de mexer em qualquer coisa",
+      "Não tocar em nada: subir e relatar a Konrad o tamanho da coisa e do veio",
+      "Examinar de perto, pelos Seis Olhos, as raízes do veio e os entalhes da câmara antes de decidir"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_cobra_do_veio",
+    "npc_greta",
+    "npc_konrad",
+    "loc_esgotos_velhos",
+    "loc_camara_do_veio",
+    "loc_cervejaria_tres_barris",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "Klein não correu. Andou pelo meio da água preta com as mãos nos bolsos, a lanterna de Greta apagada pendurada no dedo, e deixou os Seis Olhos fazerem o trabalho de galeria em galeria.\n\nComeçou contando as de cima, porque estavam ali, empilhadas contra os ralos da cidade baixa como um público que chegou cedo demais. Quarenta e seis. A maioria era rato grande, da mesma ninhada larga dos da Três Barris; o resto, bicho de casca do lodo do rio, com pinças e um fio de mana cada. Nenhum passava de E. Nenhum descia. Estavam todos de costas para o cais, as manas pequenas encolhidas e apontadas para cima, como gente que dorme de frente para a porta.\n\nO túnel vazio descia em rampa por baixo do cais. A água ficou mais funda, até o joelho, e mais fria; o tijolo das abóbadas deu lugar a pedra lavrada, de blocos grandes, mais velha que o tijolo. Por cima, Klein via o leito do rio como um teto de mana fraca e barro molhado, a passagem de um barco lá no alto, a sombra de um peixe.\n\nE então, a mana grande deixou de ser grande e passou a ser coisa.\n\nAtrás da última parede da galeria, numa câmara redonda de pedra trabalhada, com entalhes tão gastos que já não eram desenho de nada que ele reconhecesse, havia uma cobra-d'água. Das do cais, que ninguém na cidade baixa teme mais que um cachorro bravo. Só que essa tinha o comprimento de três barcos de rio enfileirados e a grossura de um barril de cerveja. As escamas eram verde-escuras, manchadas de um brilho azulado que não era dela. Os olhos estavam leitosos de sono.\n\nO brilho vinha do chão. No meio da câmara, onde parte da abóbada tinha desabado e trazido junto um pedaço do leito do rio, aflorava um veio de cristal de mana: azul-claro, cheio de faces, do tamanho de uma carroça. Mana densa, sem dono, saindo da pedra como calor de forno. A cobra estava enrolada em volta dele três vezes, e os Seis Olhos viam a mana do cristal entrar no corpo dela devagar, a cada respiração, como água entrando numa esponja. Uma cobra-d'água D que achou um veio exposto, há mais ou menos um mês, e comeu até virar C. A cada vez que a fome a levava para cima, as galerias se esvaziavam.\n\nO veio não terminava ali. Seguia por baixo da pedra lavrada, em raízes azuis, para mais longe do que a câmara.\n\nHavia um porém. A abóbada da câmara, a que segurava o rio, estava rachada de um lado ao outro. Pela rachadura escorria água em fio, e a pedra em volta estava cansada, com a mana do barro em cima pesando sobre ela. Uma luta de verdade ali dentro, um golpe que fizesse a câmara tremer, e o rio desceria inteiro pelos esgotos velhos até os ralos da cidade baixa.\n\nA cobra dormia. Do outro lado da parede, Apeiron estava agachado diante dos entalhes gastos, com o nariz quase encostado na pedra.\n\n— Pedra lavrada debaixo de esgoto, e um cristal debaixo da pedra lavrada — disse, encantado. — Será que quem lavrou sabia o que tinha embaixo? Coisas crescem em volta de mana assim, Klein. Esta só cresceu primeiro.\n\n🔮 Oráculo (provável, 70%): a fonte de mana grande é um ser vivo? → d100 = 44 → SIM\n⚙️ faixa provável: os bichos fogem todos do mesmo lado, como de predador, e o trecho perto dela está vazio de bicho; mas mana densa sem dono também espanta bicho pequeno\n🔮 Oráculo (improvável, 30%): esse ser tem rank acima de C? → d100 = 77 → NÃO\n⚙️ faixa improvável: a faixa de Asura é E–D, com C como exceção que vira notícia (rules/fauna.json)\n🔮 Oráculo (provável, 70%): há junto dele uma mana densa sem dono (cristal ou veio exposto) que explica um bicho acima da faixa? → d100 = 5 → SIM (excepcional: e mais do que se perguntou)\n⚙️ faixa provável: monstro acima da faixa precisa de causa, e monstros prosperam em mana densa; os esgotos são mais velhos que a cidade e algo mudou há um mês\n🔮 Oráculo (provável, 70%): quando Klein chega à vista, o ser está em repouso, enrolado junto ao veio? → d100 = 69 → SIM, mas (a abóbada rachada sob o rio)\n⚙️ faixa provável: bicho que engorda de mana densa passa a maior parte do tempo junto da fonte e só sobe às vezes para caçar\n🎲 Bichos nas galerias de cima: 4d10+20 = [4, 10, 10, 2]+20 = 46\n🎲 PV da cobra (ameaça C, 45–90): 4d10+45 = [8, 6, 9, 6]+45 = 74\n⚙️ cobra-d'água C: ataque +7, dano 2d8+3, CA 15 (rules/combat.json#monster_by_rank), CD de ameaça 15 (checks.json#threat_dc)\n📋 Quest: achou o que empurra os bichos (objetivo 2 de 3) · pela regra de Konrad, o achado é maior que D\n\n1. Entrar na câmara e matar a cobra enquanto ela dorme, num golpe só e sem tocar na abóbada rachada\n2. [Herança: Ao] Puxar a cobra para fora da câmara, para o túnel de pedra lavrada, e resolver lá onde o teto aguenta\n3. Primeiro segurar a abóbada rachada com Terra, de Santo, antes de mexer em qualquer coisa\n4. Não tocar em nada: subir e relatar a Konrad o tamanho da coisa e do veio\n5. Examinar de perto, pelos Seis Olhos, as raízes do veio e os entalhes da câmara antes de decidir\n6. Outra ação (descreva)",
+  "revision_after": 52,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 530,
+    "label": "K450 Primavera 4, 08:50"
+  },
+  "assigned": {
+    "events": [
+      "E000089"
+    ],
+    "knowledge": [
+      "K0427",
+      "K0428",
+      "K0429",
+      "K0430",
+      "K0431"
+    ],
+    "facts": [
+      "F0033",
+      "F0034",
+      "F0035",
+      "F0036"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0031"
+    ]
+  },
+  "applied_at": "2026-10-06T08:41:00+00:00"
+}

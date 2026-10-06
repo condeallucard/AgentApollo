@@ -518,6 +518,22 @@
       ],
       "created_turn": "T000053",
       "resolved_turn": null
+    },
+    {
+      "id": "M0031",
+      "kind": "mystery",
+      "text": "Sob o rio de Ars há uma câmara de pedra lavrada mais velha que a cidade, com entalhes irreconhecíveis, guardando um veio de cristal de mana do tamanho de uma carroça cujas raízes seguem além",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "loc_camara_do_veio",
+        "pc_klein"
+      ],
+      "events": [
+        "E000089"
+      ],
+      "created_turn": "T000054",
+      "resolved_turn": null
     }
   ]
 }

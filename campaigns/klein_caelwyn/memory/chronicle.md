@@ -37,3 +37,5 @@
 - K450 Primavera 3, 15:30: Klein aceita o ofício de Guardião das Proteções do Palácio de Prata
 - K450 Primavera 3: Klein elogia o voto do pai contra Gerhardt e promete sair da casa se ela decidir a vida de alguém, mesmo de um empregado; Aurel admite ter assinado o noivado sem perguntar, diz que foi a última vez e aceita a promessa (E000075)
 - K450 Primavera 3, 22:10: Klein promete ao pai sair da casa se ela decidir a vida de alguém; Aurel aceita: 'do nosso jeito'
+- K450 Primavera 4: Nos esgotos velhos, sob o rio, Klein acha a causa: uma cobra-d'água C dormindo enrolada num veio de cristal de mana do tamanho de uma carroça, numa câmara de pedra lavrada mais velha que a cidade, de abóbada rachada (E000089)
+- K450 Primavera 4, 08:50: Klein acha sob o rio de Ars um veio de cristal de mana numa câmara antiga, e a cobra C que cresceu nele
