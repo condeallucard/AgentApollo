@@ -8,7 +8,23 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-06 · `klein_caelwyn` T000065 · Conhecimento automático das
+  testemunhas vaza deduções privadas. O resumo do evento E000103 dizia
+  "Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn". O `apply`
+  copiou o resumo como `witnessed` para todas as testemunhas, inclusive
+  Ithriel (K0493), que **falhou** no teste de dedução e não devia saber
+  disso. A dedução de cada uma estava certa em `knowledge_changes`
+  (`deduced`, `secret`), mas o resumo a espalhou. Esperado: o `apply`
+  avisa quando o `summary` de um evento cita o conteúdo de um
+  conhecimento `secret`/`deduced` do mesmo turno, ou o conhecimento
+  automático usa um resumo "visível" separado (ex.: `public_summary`).
+  Na ficção, Ithriel fica sem saber (K0493 não foi usado nas decisões
+  dela). Arquivo: `engine/apply.py` (conhecimento das testemunhas),
+  `docs/state_format.md` (eventos).
+- 2026-10-06 · `klein_caelwyn` T000065 · Nota de GM, não defeito: juntei
+  quatro rolagens numa linha 🎲, e a auditoria `ROLLS` reprovou (uma
+  linha por rolagem). Está certo assim; fica anotado só para quem ler a
+  auditoria.
 
 ## Resolvidos
 
