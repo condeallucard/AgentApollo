@@ -23,11 +23,10 @@
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Fora de cena: mantém os dois vigias na Rua dos Cordoeiros e manda que guardem o rosto de todo mundo que perguntar pelo flecheiro",
+    "turn": "T000063",
+    "decision": "Fora de cena (já decidido em T000052): os vigias trocam de turno ao fim da tarde; os que saem vão levar o que viram",
     "uses_knowledge": [
-      "K0318",
-      "K0212"
+      "K0318"
     ]
   },
   "reflections": [
@@ -40,5 +39,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000062"
+  "last_appearance_turn": "T000063"
 }

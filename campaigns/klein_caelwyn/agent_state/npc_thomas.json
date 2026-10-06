@@ -29,15 +29,15 @@
     "current_step": 0
   },
   "intentions": [
-    "Seguir os homens do Urso na Rua dos Cordoeiros até onde dormem e de quem recebem ordem"
+    "Seguir os dois vigias que saíram até onde dormem e de quem recebem ordem"
   ],
-  "mood": "alerta, com uma ponta para puxar",
+  "mood": "paciente, na caça",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Executa o próprio plano: sai antes do galo, a pé, de gibão velho e sem brasão, para seguir os homens do Urso",
+    "turn": "T000063",
+    "decision": "Passa a tarde numa taberna do cais vigiando as duas pontas da rua sem olhar para os vigias; na troca de turno, segue a meia rua os dois que vão embora",
     "uses_knowledge": [
       "K0364"
     ]
@@ -52,5 +52,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000062"
+  "last_appearance_turn": "T000063"
 }

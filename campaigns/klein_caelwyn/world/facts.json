@@ -586,6 +586,32 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0039",
+      "statement": "Há esta tarde na Rua dos Cordoeiros mais alguém vigiando, além dos dois homens do Urso e de Thomas? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000063",
+        "day": 162003,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0040",
+      "statement": "Os dois homens do Urso deixam o posto na Rua dos Cordoeiros antes do anoitecer, trocando de turno ou indo se reportar? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000063",
+        "day": 162003,
+        "by": "oracle"
+      }
     }
   ]
 }

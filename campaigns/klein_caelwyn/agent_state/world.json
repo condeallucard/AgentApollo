@@ -3,7 +3,7 @@
     "day": 162003,
     "minute": 380
   },
-  "turns_since_npc_initiative": 9,
+  "turns_since_npc_initiative": 10,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -92,7 +92,7 @@
     {
       "id": "SCH0008",
       "day": 162003,
-      "description": "Ao anoitecer, lugar guardado para Klein na Casa do Jardim Âmbar (entra antes da fila; duas pratas a noite, pagas na entrada), se ele der o nome",
+      "description": "Ao anoitecer, lugar guardado em nome de 'Wyn' na Casa do Jardim Âmbar (entra antes da fila; duas pratas a noite, pagas na entrada)",
       "status": "pending",
       "event": {
         "type": "social",

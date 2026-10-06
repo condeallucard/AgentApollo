@@ -1,30 +1,30 @@
 {
-  "location": "loc_casa_jardim_ambar",
-  "time_label": "começo da tarde do dia 4, portão da Casa do Jardim Âmbar",
+  "location": "loc_rua_cordoeiros",
+  "time_label": "fim da tarde do dia 4, telhado de uma cordoaria na Rua dos Cordoeiros",
   "present": [
     "pc_klein",
     "npc_apeiron"
   ],
-  "situation": "O porteiro do Jardim Âmbar guarda lugar para o anoitecer (duas pratas na entrada) e espera o nome com o lápis na caderneta.",
+  "situation": "Troca de turno dos vigias do Urso; os dois que saíram sobem para a ponte da cidade alta com Thomas a meia rua atrás. A lanterna do Jardim Âmbar acende logo (lugar guardado em nome de Wyn).",
   "recent": [
-    "Quest dos esgotos concluída como C (5 pratas); vistoria da abóbada amanhã para cobrar da cidade; Konrad quer o tamanho do veio fora do papel; regra de mesa TR0001 (Seis Olhos)",
     "Pacto dos três sobre o veio (Klein, Konrad, Hilda); cobra vendida por 5 pratas no balcão",
     "Greta serve a cerveja da estação salva e espera o veredito do Wyn",
     "Cerveja da estação aprovada; a Rua do Malte vai saber que os bichos não sobem mais; Ilse, a padeira, perguntou de novo se o Wyn é casado",
-    "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar"
+    "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar",
+    "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem"
   ],
-  "last_image": "a ponta do lápis do porteiro parada sobre a caderneta, e a lanterna âmbar apagada no gancho",
+  "last_image": "Thomas se espreguiçando como um velho cansado e indo rua acima, a meia rua dos dois homens",
   "pending_menu": {
     "options": [
-      "\"Wyn.\" E deixar o lugar guardado para o anoitecer",
-      "[Antecedente] \"Escreve 'o mais bonito da fila'. Ele vai saber quem é.\"",
-      "Dar o nome e, até a lanterna acender, ir ao Coliseu ver as lutas da tarde",
-      "Dar o nome e, até o anoitecer, voltar ao solar e examinar o disco com calma",
-      "Dar o nome e passar a tarde na Rua dos Cordoeiros, vendo de longe se Thomas está na cola dos homens do Urso"
+      "Seguir os dois por cima dos telhados, atrás de Thomas, mesmo que isso faça perder a hora do Jardim Âmbar",
+      "Deixar Thomas seguir sozinho, como ele planejou, e ir para o Jardim Âmbar quando a lanterna acender",
+      "Descer, alcançar Thomas na rua e seguirem juntos",
+      "Gravar com os Seis Olhos a mana dos dois que estão indo embora, para reconhecê-los em qualquer lugar, e ir para o Jardim Âmbar",
+      "Ficar no telhado e observar os dois vigias novos"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000062"
+    "served_turn": "T000063"
   },
   "pending_question": null,
-  "updated_turn": "T000062"
+  "updated_turn": "T000063"
 }

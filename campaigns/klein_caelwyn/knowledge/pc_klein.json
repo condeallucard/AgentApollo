@@ -2758,6 +2758,81 @@
         "day": 162003,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Na Rua dos Cordoeiros, ao fim da tarde, os vigias do Urso trocam de turno: dois chegam, dois sobem para a ponte da cidade alta; Thomas, que vigiava de uma taberna do cais, vai atrás sem ser notado",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0475",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
+    },
+    {
+      "belief": "Klein dá o nome 'Wyn' ao porteiro do Jardim Âmbar e passa a tarde num telhado da Rua dos Cordoeiros, sem ser notado, lendo a rua com os Seis Olhos",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0479",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
+    },
+    {
+      "belief": "Os homens do Urso na Rua dos Cordoeiros trocam de turno ao fim da tarde: há pelo menos quatro (dois de dia, dois que chegam ao entardecer); têm mana de soldado treinado em espada; um dos de dia manca da perna esquerda. Nenhum outro vigia na rua",
+      "about": [
+        "npc_lorenz",
+        "loc_rua_cordoeiros"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K0480",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
+    },
+    {
+      "belief": "Thomas passou a tarde numa taberna do cais vigiando sem ser notado e seguiu, a meia rua, os dois vigias que saíram rumo à ponte da cidade alta",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0481",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
     }
   ]
 }

@@ -479,6 +479,44 @@
         "day": 162003,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Na Rua dos Cordoeiros, ao fim da tarde, os vigias do Urso trocam de turno: dois chegam, dois sobem para a ponte da cidade alta; Thomas, que vigiava de uma taberna do cais, vai atrás sem ser notado",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0477",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
+    },
+    {
+      "belief": "Os vigias do Urso trocam de turno ao fim da tarde: dois novos chegam, os dois de dia sobem para a ponte da cidade alta",
+      "about": [
+        "npc_lorenz",
+        "loc_rua_cordoeiros"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0482",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000063"
+      }
     }
   ]
 }
