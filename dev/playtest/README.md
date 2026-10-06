@@ -26,4 +26,5 @@ volta no seu dia do ciclo, em turmas, sobre o elenco real da `klein_caelwyn`: 17
 `iniciativa_fase_sim.py` (2026-10-05 — simulação que escolheu a fase contra desvios 0..2/0..4);
 `cena_intima_stress.py` (2026-10-06 — rejoga a noite do T000067: como foi narrada é recusada
 (`BEAT_SKIPPED`, `BODY_UNDESCRIBED`, `PC_ITEM`); em beats, com o corpo na ficha, passa; corpo, íntimo e trajetória sobrevivem ao tick e a
-segunda noite narra pela ficha; descrição pela metade reprova: 22/22).
+segunda noite narra pela ficha; descrição pela metade reprova; teto declarado: corte no limiar
+passa, corte cedo e segundo corte reprovam: 27/27).

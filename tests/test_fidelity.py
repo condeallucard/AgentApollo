@@ -348,7 +348,7 @@ class MagicEngineTest(SandboxCase):
 
 
 class ContentPolicyTest(SandboxCase):
-    """Decisão do autor: cena íntima entre adultos sem corte; menores, nunca (policies/content.md)."""
+    """Decisão do autor: cena íntima entre adultos em beats, um corte só no limiar do ato; menores, nunca (policies/content.md)."""
 
     def add(self, cid, **kw):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
@@ -386,6 +386,20 @@ class ContentPolicyTest(SandboxCase):
         self.assert_refused("BEAT_SKIPPED", time={"advance_minutes": 470}, **scene)
         self.play(time={"advance_minutes": beat}, **scene)
         self.play(time={"advance_minutes": 470}, skip_requested="pula para a manhã", **scene)
+
+    def test_one_declared_cut_at_the_threshold_of_the_act(self):
+        """Decisão do autor (2026-10-06, content.md §1.1): teto declarado. O beat para no limiar do ato ('at_threshold');
+        o turno seguinte corta e retoma no depois ('act_cut'), e só esse turno pode saltar o tempo. Cortar sem o limiar
+        (antes dele) ou cortar de novo na mesma cena reprova; 'skip_requested' continua sendo só pedido do jogador."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
+                     npc_decisions=[self.yes("npc_adulta")])
+        self.play(time={"advance_minutes": 10}, **scene)
+        self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)  # sem limiar: cedo
+        self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
+        self.play(time={"advance_minutes": 120}, act_cut=True, **scene)  # o depois
+        self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
+        self.assert_refused("ACT_CUT_TWICE", time={"advance_minutes": 120}, act_cut=True, **scene)
 
     def test_exposed_body_is_on_the_sheet_before_it_is_narrated(self):
         """Achado klein_caelwyn T000067: nudez narrada genérica porque a ficha só descrevia o corpo vestido. content_flags
@@ -439,7 +453,7 @@ class ContentPolicyTest(SandboxCase):
         t = text_of(U / "policies" / "content.md")
         self.assertIn("inviolável", t)
         self.assertIn("menores de 18", t)
-        self.assertIn("sem corte", t)
+        self.assertIn("um corte só, no limiar do ato", t)
 
 
 class BondPersonTest(SandboxCase):

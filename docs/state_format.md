@@ -466,7 +466,10 @@ envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
 Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);
 `skip_requested` (as palavras do jogador pedindo para pular) libera a cena
-inteira num turno.
+inteira num turno. Teto declarado (`policies/content.md` §1.1): `at_threshold: true`
+no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
+e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
+`ACT_CUT_TWICE`).
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,

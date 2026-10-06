@@ -15,7 +15,7 @@
 | 7 | Reencarnado fraco "por equilíbrio" | pacote 5-A deliberadamente forte | `gm/character_creation.md` |
 | 8 | Preço/inimigo escala com o PC | anti-inflação + Justiça Absoluta | engine (`price` sem PC; CD por tabela) |
 | 9 | Epíteto escolhido pelo PC | o mundo apelida, com distorção | `world/fame.json#epithets` (escrito pelo World) |
-| 10 | Romance fora do §33 | registro direto; cena íntima entre adultos sem corte (decisão do autor); NUNCA menores ou corpo infantil; consentimento | engine (`CONTENT_POLICY`); `policies/content.md` |
+| 10 | Romance fora do §33 | registro direto; cena íntima entre adultos em beats, com um corte só no limiar do ato (decisão do autor, `content.md` §1.1); NUNCA menores ou corpo infantil; consentimento | engine (`CONTENT_POLICY`); `policies/content.md` |
 | 11 | Santo+ como power-up de arco | anos de treino (×1,5 sem tutor) e feito de demonstração | engine (`PROMOTION_FEAT`, `TUTOR_RANK`) |
 | 12 | O mundo espera o PC | sucessões, guerras e mortes acontecem longe | engine (tick: relógios, agendados) |
 | 13 | Deus Dragão toda sessão / antagonista fixo | figura solo, raríssima | `policies/gm_conduct.md` §6; `canon` |

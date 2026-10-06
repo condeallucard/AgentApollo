@@ -20,6 +20,12 @@ C = "klein_caelwyn"
 ORIG = json.loads((REPO / "campaigns" / C / "turns" / "T000067.json").read_text(encoding="utf-8"))
 TRIO = ["npc_ithriel", "npc_nayra", "npc_bettina"]
 CH = "entities/characters/{}.json"
+for _n in TRIO:  # a cópia volta ao estado do T000067: fichas sem corpo nem íntimo (a campanha real já os gravou na S0003)
+    _p = root / "campaigns" / C / CH.format(_n)
+    _d = json.loads(_p.read_text(encoding="utf-8"))
+    for _k in ("body", "intimate"):
+        _d["profile"].pop(_k, None)
+    _p.write_text(json.dumps(_d, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def check(label, ok, note=""):
@@ -191,5 +197,25 @@ env = E("apply", C, tid, ok=False)
 check("nudez com quem não é adulto de corpo adulto é recusada: CONTENT_POLICY ou BODY_UNDESCRIBED nunca passa",
       not env["ok"] and ("CONTENT_POLICY" in codes(env, "errors") or "BODY_UNDESCRIBED" in codes(env, "errors")), codes(env, "errors"))
 E("turn", "discard", C, tid, ok=False)
+
+# ---------------------------------------------------------------- (E) teto declarado: um corte só, no limiar do ato
+print("\n— (E) teto declarado (content.md §1.1) —")
+after = ("Muito depois, as velas tinham baixado até quase o fim.\n\nIthriel estava deitada de costas, o cabelo prateado espalhado no "
+         "travesseiro. — Você não fecha os olhos nem agora — disse, sem virar o rosto.\n\nNayra ronronava aos pés da cama.")
+tid, env = play("sigo", after, opts2, 240, ["intimidade"], act_cut=True)
+check("corte sem o limiar logo antes (cortar cedo) é recusado: ACT_CUT_EARLY", "ACT_CUT_EARLY" in codes(env, "errors"), codes(env, "errors"))
+edge = ("Ithriel puxou Klein para a cama larga, e Nayra e Bettina vieram junto, rindo baixo.\n\n— Agora — disse Ithriel, a boca "
+        "perto da dele.\n\nO quarto inteiro esperava o que ele ia fazer.")
+tid, env = play("beijo Ithriel e deito com elas", edge, opts2, 10, ["intimidade"], at_threshold=True)
+check("beat que para no limiar do ato (at_threshold) é aplicado", env["ok"], codes(env, "errors"))
+tid, env = play("sigo", after, opts2, 240, ["intimidade"], act_cut=True)
+check("corte no limiar passa e salta o tempo para o depois (240 min)", env["ok"], codes(env, "errors"))
+tid, env = play("puxo Nayra de novo", edge, opts2, 10, ["intimidade"], at_threshold=True)
+tid, env = play("sigo", after, opts2, 240, ["intimidade"], act_cut=True)
+check("segundo corte na mesma cena é recusado: ACT_CUT_TWICE", "ACT_CUT_TWICE" in codes(env, "errors"), codes(env, "errors"))
+tid, env = play("conversamos na manhã", "A manhã entrou pelo vidro.\n\nIthriel lia.\n\nNayra se espreguiçou.", opts2, 10, [])
+tid, env = play("beijo Ithriel", edge, opts2, 10, ["intimidade"], at_threshold=True)
+tid, env = play("sigo", after, opts2, 240, ["intimidade"], act_cut=True)
+check("cena nova (depois de um turno fora da intimidade) tem o seu corte", env["ok"], codes(env, "errors"))
 
 print(f"\nplacar: {sum(RESULTS)}/{len(RESULTS)} · sandbox: {root}")

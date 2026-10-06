@@ -21,6 +21,7 @@
     "beat_max_minutes": 30,
     "beat_flags": ["intimidade", "sexual"],
     "body_shown_min_share": 0.5,
+    "act_cut_rule": "teto declarado (policies/content.md §1.1, decisão do autor 2026-10-06): o beat que para no limiar do ato grava at_threshold true; o turno seguinte com act_cut true corta e retoma no depois e só ele salta o tempo, uma vez por cena (sequência de turnos com beat_flags); sem o limiar logo antes: ACT_CUT_EARLY; segundo corte: ACT_CUT_TWICE",
     "body_shown_note": "BODY_SHOWN: em turno 'nudez', a prosa usa ao menos esta fração das palavras (5+ letras) do profile.body de quem se despe no beat, nunca menos de 3; pedido do autor (2026-10-06): a descrição inteira entra, não um pedaço",
     "rule": "turno com content_flags de beat_flags avança no máximo beat_max_minutes (BEAT_SKIPPED); pular a cena só se o jogador pediu, com as palavras dele em 'skip_requested'"
   },

@@ -189,7 +189,8 @@ Consultas não alteram estado. Sessão só abre ou fecha quando o jogador diz.
 ## 13. Limites invioláveis
 
 **Conteúdo** (`universes/mushoku_tensei/policies/content.md`): cena
-íntima entre adultos (18+, corpo adulto) sem corte, descritiva (decisão do
+íntima entre adultos (18+, corpo adulto) em beats, descritiva até um corte só, no
+limiar do ato, e retomada no depois (decisão do
 autor sobre o SM §33); qualquer conteúdo romântico, sensual ou sexual
 **somente entre adultos** — **nunca** com menores, corpo infantil, raça de
 aparência infantil, ou reencarnado em corpo de criança, sob nenhum

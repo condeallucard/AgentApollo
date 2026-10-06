@@ -1149,7 +1149,23 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     """Cena íntima roda em turnos (rules/narration.json#scene_altitude): o jogador age a cada beat; pular só a pedido dele."""
     alt = c.universe.rules("narration").get("scene_altitude") or {}
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
-    if set(turn.get("content_flags") or []) & set(alt.get("beat_flags", [])) and minutes > alt.get("beat_max_minutes", minutes) \
+    beat_flags = set(alt.get("beat_flags", []))
+    if turn.get("act_cut"):
+        # teto declarado (content.md §1.1): um corte só, no turno logo depois do beat que parou no limiar do ato
+        earlier = sorted((t for t in (c.load(r) for r in c.listdir("turns")) if t.get("status") == "applied"
+                          and t.get("turn", "") < turn["turn"]), key=lambda t: t["turn"], reverse=True)
+        scene_turns = []
+        for t in earlier:
+            if not set(t.get("content_flags") or []) & beat_flags:
+                break
+            scene_turns.append(t)
+        if not earlier or not earlier[0].get("at_threshold"):
+            rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
+                                       "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
+        elif any(t.get("act_cut") for t in scene_turns):
+            rep.error("ACT_CUT_TWICE", "a cena já teve o corte do ato: o depois roda em beats (content.md §1.1)")
+        return
+    if set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes) \
             and not turn.get("skip_requested"):
         rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
                                   f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "

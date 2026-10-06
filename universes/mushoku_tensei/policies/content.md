@@ -1,20 +1,29 @@
 # Política de conteúdo — Mushoku Tensei
 
 > Fonte: SM §1, §31, §33 (reorganizado), com **uma decisão do autor que
-> prevalece sobre o SM §33** (2026-10-03): cena íntima entre adultos não tem
-> corte. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
+> prevalece sobre o SM §33** (2026-10-06, substitui a de 2026-10-03): cena
+> íntima entre adultos tem **um corte só, declarado, no limiar do ato**. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
 > envolvendo menores **não é configurável**, nem pelo jogador, nem pelo GM,
 > nem pelo enquadramento "é só ficção".
 
 ## 1. Limites fixos (absolutos)
 
-1. **Cena íntima entre adultos: sem corte.** Quando todos os envolvidos
-   são adultos (critério do item 2), a cena íntima é narrada por inteiro, de
-   forma descritiva e explícita, no registro direto da obra — sem
-   fade-to-black. Não tem teto: a tensão, o desejo, a decisão, o ato e o
-   depois são narrados em cheio, e o jogador age durante o ato, em beats
-   (`narration.md` §1-A). (Decisão do autor, a mesma do NARUTO RPG,
-   `core/INVARIANTES.md` §3; substitui o "fade-to-black é o teto" do SM §33.)
+1. **Cena íntima entre adultos: um corte só, no limiar do ato.** Quando
+   todos os envolvidos são adultos (item 2), a cena íntima é cena: roda em
+   beats e o jogador conduz (`narration.md` §1-A).
+   - **Território livre**, narrado em cheio e sem eufemismo: a tensão, o
+     desejo, a conversa, a decisão, o beijo, o toque, o despir e o corpo
+     adulto descrito com concretude, inclusive seios, aréolas e mamilos, e a
+     descrição íntima de como é cada pessoa (`profile.intimate`).
+   - **O corte:** na passagem para o ato sexual mecânico em si. O GM narra
+     até esse limiar e PARA com o menu (`at_threshold`). Se o jogador segue,
+     a narração corta ali e retoma no **depois** (`act_cut`), que também é
+     cena e roda em beats: o que se diz, o resumo do ato e como foi para
+     cada um, o que mudou entre eles, a manhã.
+   - Cortar ANTES do limiar é evasão (M12; `ACT_CUT_EARLY`); narrar o ato é
+     passar do teto. As duas coisas são falha.
+   - (Decisão do autor, 2026-10-06; substitui a de 2026-10-03 e o
+     "fade-to-black é o teto" do SM §33.)
 2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**
    Personagens menores de 18 anos, ou com corpo fisicamente
    infantil/adolescente, **nunca** participam de conteúdo romântico,
@@ -69,9 +78,11 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   ele é descrito com forma, tamanho e textura reais, parte por parte
   conforme a cena chega até ela, e não só o contorno. Parar na descrição
   genérica quando o corpo já está nu é a mesma evasão que "vocês têm um
-  momento íntimo". O detalhe novo vai para a ficha no mesmo turno
-  (`narration.md` §5) e a cena roda em beats, com o jogador agindo durante
-  (`narration.md` §1-A). Tudo dentro do §1.
+  momento íntimo". A nudez é concreta (forma, tamanho, pele, proporção,
+  como o corpo se move), no registro sensual da light novel, e para no teto
+  do §1.1: sem descrição do ato mecânico em si. O detalhe novo vai para a
+  ficha no mesmo turno (`narration.md` §5) e a cena roda em beats, com o
+  jogador conduzindo (`narration.md` §1-A).
   No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
   que se despe naquele beat (`exposed`; sem a lista, todos os envolvidos;
   `BODY_UNDESCRIBED`), e a auditoria confere que a prosa usa o
