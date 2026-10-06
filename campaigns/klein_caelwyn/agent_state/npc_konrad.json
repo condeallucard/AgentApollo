@@ -16,20 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Vistoriar a abóbada sob o rio amanhã cedo com Hilda e o mago da filial",
-    "Manter o tamanho do veio fora do papel: só ele, o Wyn e Hilda sabem"
+    "Cobrar da câmara da cidade a abóbada em nome do Wyn"
   ],
   "mood": "cauteloso, do lado da cidade baixa",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000059",
-    "decision": "Aceita o pacto dos três e manda o balcão pagar pela tabela da casa, sem conversa",
+    "turn": "T000068",
+    "decision": "Para manter o pacto dos três, desce ele mesmo com Hilda em vez do mago, confirma os pilares e a câmara seca, e manda lançar a cobrança à câmara da cidade em nome do Wyn",
     "uses_knowledge": [
-      "K0445"
+      "K0448"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000059"
+  "last_appearance_turn": "T000068"
 }

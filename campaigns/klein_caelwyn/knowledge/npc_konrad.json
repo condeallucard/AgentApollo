@@ -179,6 +179,45 @@
         "day": 162003,
         "turn": "T000059"
       }
+    },
+    {
+      "belief": "Konrad e Hilda descem aos esgotos velhos e confirmam os pilares do Wyn e a câmara seca; a guilda lança a cobrança à câmara da cidade em nome do Wyn",
+      "about": [
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000108",
+      "confidence": "high",
+      "id": "K0520",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Os pilares do Wyn sob o rio estão firmes e a câmara seca; o veio é como ele disse",
+      "about": [
+        "loc_camara_do_veio",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0526",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
     }
   ]
 }

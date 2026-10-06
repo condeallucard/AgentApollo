@@ -3,17 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber o que são os olhos do hóspede antes de escolher"
+    "Saber mais do hóspede de olhos de céu"
   ],
-  "mood": "tocada, decidida",
+  "mood": "desperta, curiosa",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000066",
-    "decision": "Acha que ele não respondeu à pergunta, mas a uma melhor (uma ferida verdadeira); escolhe o hóspede",
+    "turn": "T000067",
+    "decision": "Escolhe também e escolhe o quarto, o dela; de madrugada, acordada, conta que lê escritas que ninguém mais lê na cidade",
     "uses_knowledge": [
-      "K0499"
+      "K0507"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000066"
+  "last_appearance_turn": "T000067"
 }

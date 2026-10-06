@@ -8,12 +8,12 @@
   "mood": "discreta, atenta",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000066",
-    "decision": "Recusa pagamento pelo silêncio: está nas duas pratas, e a casa não ensina que silêncio tem preço",
+    "turn": "T000067",
+    "decision": "Cobra duas pratas por cada uma e deixa a decisão com as três",
     "uses_knowledge": [
-      "K0496"
+      "K0504"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000066"
+  "last_appearance_turn": "T000067"
 }

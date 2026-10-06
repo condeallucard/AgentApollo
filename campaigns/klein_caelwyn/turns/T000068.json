@@ -1,0 +1,332 @@
+{
+  "turn": "T000068",
+  "session": "S0002",
+  "base_revision": 65,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 100
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": null,
+    "targets": [],
+    "summary": "Pendências do tick do dia 5: Thomas (fim da caça aos vigias), vistoria da abóbada, Bertram, Margit, Odília, Hilda fora de cena"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Os dois vigias que Thomas seguiu foram, ainda ontem à noite, se reportar a Lorenz em pessoa, numa casa dos Valdric na cidade alta?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "São homens de Lorenz com ordem de guardar rostos (T000052) e saíram do turno rumo à ponte da cidade alta; mas podiam ir só a um quartel ou a um intermediário",
+      "roll": 45,
+      "answer": "SIM",
+      "log_id": "D000040"
+    }
+  ],
+  "resolution": "Oráculo (provável 70, d100 45, SIM): os vigias que Thomas seguiu foram se reportar a Lorenz em pessoa, na casa dos Valdric na cidade alta; Thomas viu sem ser visto (furtividade já rolada em T000063) e voltou ao solar para relatar ao herdeiro. Vistoria (SCH0007): Konrad, para guardar o pacto dos três, desce ele mesmo com Hilda em vez do mago e confirma os pilares; a guilda cobra da câmara da cidade em nome do Wyn. Bertram, velho mago de barreira, sabe pelo boato da ala leste e deixa no quarto do herdeiro o caderno de barreira da juventude dele (eco de E000066). Margit deixa a lamparina acesa na janela do menino. Odília lança no livro a ordem do marquês sobre os contratos de criados. Recuperação de mana fica para quando Klein dormir",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Segue os dois vigias até a casa dos Valdric na cidade alta, vê que entram pela porta de serviço para se reportar a Lorenz em pessoa e volta ao solar para relatar ao herdeiro de manhã",
+      "uses_knowledge": [
+        "K0477"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "certo do que viu",
+        "intentions": [
+          "Relatar ao herdeiro: os vigias se reportam a Lorenz em pessoa"
+        ],
+        "next_initiative": {
+          "day": 162006
+        }
+      }
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Para manter o pacto dos três, desce ele mesmo com Hilda em vez do mago, confirma os pilares e a câmara seca, e manda lançar a cobrança à câmara da cidade em nome do Wyn",
+      "uses_knowledge": [
+        "K0448"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Cobrar da câmara da cidade a abóbada em nome do Wyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Desce com o mestre aos esgotos velhos e anota o que vê: pilares de granito, câmara seca, o veio",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Pelo boato das janelas da ala leste, reconhece no herdeiro um tecelão de barreira maior que ele foi e deixa no quarto dele o caderno de barreira da juventude, com um bilhete",
+      "uses_knowledge": [
+        "K0402"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "orgulhoso a contragosto",
+        "intentions": [
+          "Votar com Gerhardt",
+          "Ver o herdeiro tecer de perto"
+        ]
+      }
+    },
+    {
+      "npc": "npc_margit",
+      "decision": "Deixa a lamparina acesa na janela do quarto do menino, que não voltou",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Lança no livro da casa a ordem do marquês: nenhum contrato de criado muda sem perguntar à pessoa",
+      "uses_knowledge": [
+        "K0416"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "intentions": [
+          "Equilibrar o tesouro: o noivado caiu, o ofício de Guardião entra"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_casa_valdric_ars.json",
+      "value": {
+        "id": "loc_casa_valdric_ars",
+        "canon_ref": null,
+        "name": "Casa dos Valdric em Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa urbana da Casa Valdric na cidade alta de Ars, onde Lorenz recebe quando está na capital; porta de serviço lateral por onde os vigias entram para se reportar",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_thomas.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0007].status",
+      "value": "done"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/locations/loc_camara_do_veio.json",
+      "path": "changes",
+      "value": {
+        "turn": "T000068",
+        "description": "Konrad e Hilda vistoriam: pilares firmes, câmara seca; a guilda cobra da câmara da cidade em nome do Wyn"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162004,
+        "description": "Thomas espera o herdeiro no solar para relatar o que viu ao seguir os vigias do Urso",
+        "status": "pending",
+        "event": {
+          "type": "quest",
+          "summary": "Sir Thomas espera o herdeiro no pátio do solar com o relato da noite",
+          "location": "loc_solar_caelwyn",
+          "importance": 5
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Os dois vigias do turno de dia foram direto à casa dos Valdric na cidade alta e entraram pela porta de serviço para se reportar a Lorenz em pessoa",
+        "about": [
+          "npc_lorenz",
+          "loc_casa_valdric_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Os pilares do Wyn sob o rio estão firmes e a câmara seca; o veio é como ele disse",
+        "about": [
+          "loc_camara_do_veio",
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Debaixo do rio há uma câmara seca com dois pilares de granito novos e um veio de cristal do tamanho de uma carroça",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Os dois vigias que Thomas seguiu foram, ainda ontem à noite, se reportar a Lorenz em pessoa, numa casa dos Valdric na cidade alta? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Sir Thomas segue os vigias do Urso até a casa dos Valdric na cidade alta e os vê entrar pela porta de serviço para se reportar a Lorenz; volta ao solar",
+      "actors": [
+        "npc_thomas"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [],
+      "importance": 5,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Konrad e Hilda descem aos esgotos velhos e confirmam os pilares do Wyn e a câmara seca; a guilda lança a cobrança à câmara da cidade em nome do Wyn",
+      "actors": [
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [],
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Eco do feito da ala leste: Bertram, velho mago de barreira, deixa no quarto do herdeiro o caderno de barreira da juventude dele, com um bilhete",
+      "actors": [
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 4,
+      "offscreen": true,
+      "echo_of": "E000066",
+      "echo_kind": "presente"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Margit deixa a lamparina acesa na janela do quarto do herdeiro, que não voltou para dormir; Odília lança no livro a ordem do marquês sobre os contratos de criados",
+      "actors": [
+        "npc_margit",
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 2,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Tick do dia 5: Thomas viu os vigias se reportarem a Lorenz na casa Valdric; Konrad e Hilda confirmaram os pilares; Bertram deixou o caderno de barreira; Margit deixou a lamparina acesa",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_thomas",
+    "npc_lorenz",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_bertram",
+    "npc_margit",
+    "npc_odilia",
+    "loc_casa_valdric_ars",
+    "loc_solar_caelwyn",
+    "loc_camara_do_veio"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162004,
+    "to_day": 162004,
+    "report": [
+      "📅 agendado: Thomas espera o herdeiro no solar para relatar o que viu ao seguir os vigias do Urso"
+    ],
+    "pending": [],
+    "events": [
+      "E000111"
+    ]
+  },
+  "revision_after": 66,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 100,
+    "label": "K450 Primavera 5, 01:40"
+  },
+  "assigned": {
+    "events": [
+      "E000107",
+      "E000108",
+      "E000109",
+      "E000110",
+      "E000111"
+    ],
+    "knowledge": [
+      "K0519",
+      "K0520",
+      "K0521",
+      "K0522",
+      "K0523",
+      "K0524",
+      "K0525",
+      "K0526",
+      "K0527"
+    ],
+    "facts": [
+      "F0042"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T16:18:13+00:00"
+}

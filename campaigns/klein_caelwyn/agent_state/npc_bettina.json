@@ -3,15 +3,15 @@
   "goals": [],
   "plan": null,
   "intentions": [],
-  "mood": "divertida, encantada",
+  "mood": "feliz, sonolenta",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000065",
-    "decision": "Liga o Wyn ao herdeiro, ri do próprio tropeço e também escolhe o hóspede, se ele gostar de conversa",
+    "turn": "T000067",
+    "decision": "Ri e escolhe: nunca teve tanta gente para ouvi-la",
     "uses_knowledge": [
-      "K0299"
+      "K0506"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000066"
+  "last_appearance_turn": "T000067"
 }

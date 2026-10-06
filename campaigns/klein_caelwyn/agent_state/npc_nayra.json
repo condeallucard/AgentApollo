@@ -3,13 +3,15 @@
   "goals": [],
   "plan": null,
   "intentions": [],
-  "mood": "interessada, provocadora",
+  "mood": "satisfeita",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000066",
-    "decision": "Ri sem ciúme: três de três, coisa que não acontece desde o inverno",
-    "uses_knowledge": []
+    "turn": "T000067",
+    "decision": "Escolhe de novo, sem esperar a pergunta",
+    "uses_knowledge": [
+      "K0505"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000066"
+  "last_appearance_turn": "T000067"
 }

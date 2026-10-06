@@ -149,6 +149,44 @@
         "day": 162003,
         "turn": "T000051"
       }
+    },
+    {
+      "belief": "O Wyn, o de cabelo branco, tirou do nada no pátio da guilda uma cobra do tamanho de três barcos, que vivia debaixo da cidade baixa",
+      "about": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "source": "rumor",
+      "via": "R0007",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0517",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "O tal Wyn da Três Barris diz que matou hoje de manhã o que empurrava os bichos para fora do ralo; não sobem mais",
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "source": "rumor",
+      "via": "R0008",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0518",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
     }
   ]
 }

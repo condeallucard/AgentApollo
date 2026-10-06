@@ -377,6 +377,26 @@
         "turn": "T000040",
         "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
       }
+    },
+    {
+      "belief": "Margit deixa a lamparina acesa na janela do quarto do herdeiro, que não voltou para dormir; Odília lança no livro a ordem do marquês sobre os contratos de criados",
+      "about": [
+        "npc_margit",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0523",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
     }
   ]
 }

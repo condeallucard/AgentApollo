@@ -15,13 +15,13 @@
   ],
   "mood": "convencida",
   "next_initiative": {
-    "day": 162004
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000058",
-    "decision": "Busca e conta as cinco pratas sem uma palavra",
+    "turn": "T000068",
+    "decision": "Desce com o mestre aos esgotos velhos e anota o que vê: pilares de granito, câmara seca, o veio",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000059"
+  "last_appearance_turn": "T000068"
 }

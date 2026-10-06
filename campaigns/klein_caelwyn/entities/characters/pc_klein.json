@@ -310,11 +310,11 @@
       }
     ],
     "equipped": {
-      "eyes": "item_faixa_preta"
+      "eyes": null
     }
   },
   "money": {
-    "copper": 5776
+    "copper": 5376
   },
   "location": "loc_casa_jardim_ambar",
   "conditions": [],

@@ -14,14 +14,12 @@
   ],
   "mood": "aflita",
   "next_initiative": {
-    "day": 162004
+    "day": 162008
   },
   "last_decision": {
-    "turn": "T000038",
-    "decision": "Entrega o bilhete de Mirabel e jura que não leu",
-    "uses_knowledge": [
-      "K0313"
-    ]
+    "turn": "T000068",
+    "decision": "Deixa a lamparina acesa na janela do quarto do menino, que não voltou",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -32,5 +30,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000038"
+  "last_appearance_turn": "T000068"
 }

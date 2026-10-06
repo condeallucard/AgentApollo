@@ -625,6 +625,19 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0042",
+      "statement": "Os dois vigias que Thomas seguiu foram, ainda ontem à noite, se reportar a Lorenz em pessoa, numa casa dos Valdric na cidade alta? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000068",
+        "day": 162004,
+        "by": "oracle"
+      }
     }
   ]
 }

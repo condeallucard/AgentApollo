@@ -29,17 +29,17 @@
     "current_step": 0
   },
   "intentions": [
-    "Seguir os dois vigias que saíram até onde dormem e de quem recebem ordem"
+    "Relatar ao herdeiro: os vigias se reportam a Lorenz em pessoa"
   ],
-  "mood": "paciente, na caça",
+  "mood": "certo do que viu",
   "next_initiative": {
-    "day": 162004
+    "day": 162006
   },
   "last_decision": {
-    "turn": "T000063",
-    "decision": "Passa a tarde numa taberna do cais vigiando as duas pontas da rua sem olhar para os vigias; na troca de turno, segue a meia rua os dois que vão embora",
+    "turn": "T000068",
+    "decision": "Segue os dois vigias até a casa dos Valdric na cidade alta, vê que entram pela porta de serviço para se reportar a Lorenz em pessoa e volta ao solar para relatar ao herdeiro de manhã",
     "uses_knowledge": [
-      "K0364"
+      "K0477"
     ]
   },
   "reflections": [
@@ -52,5 +52,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000064"
+  "last_appearance_turn": "T000068"
 }

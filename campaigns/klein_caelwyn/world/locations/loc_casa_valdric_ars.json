@@ -1,0 +1,10 @@
+{
+  "id": "loc_casa_valdric_ars",
+  "canon_ref": null,
+  "name": "Casa dos Valdric em Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Casa urbana da Casa Valdric na cidade alta de Ars, onde Lorenz recebe quando está na capital; porta de serviço lateral por onde os vigias entram para se reportar",
+  "changes": []
+}

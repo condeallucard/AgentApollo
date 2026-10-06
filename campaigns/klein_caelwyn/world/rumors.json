@@ -248,7 +248,10 @@
           "day": 162368
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ]
     },
     {
       "id": "R0008",
@@ -279,7 +282,9 @@
           "day": 162368
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_ars"
+      ]
     }
   ]
 }

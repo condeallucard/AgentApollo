@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162003,
-    "minute": 380
+    "day": 162004,
+    "minute": 100
   },
-  "turns_since_npc_initiative": 13,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -81,7 +81,7 @@
       "id": "SCH0007",
       "day": 162004,
       "description": "Hilda e o mago da filial descem para vistoriar os pilares da abóbada sob o rio; se confirmada, a guilda cobra da câmara da cidade em nome do Wyn",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "faction",
         "summary": "A guilda vistoria a abóbada segura por Klein sob o rio",
@@ -99,6 +99,18 @@
         "summary": "A lanterna âmbar acende: a Casa do Jardim Âmbar abre para a noite",
         "location": "loc_casa_jardim_ambar",
         "importance": 2
+      }
+    },
+    {
+      "id": "SCH0009",
+      "day": 162004,
+      "description": "Thomas espera o herdeiro no solar para relatar o que viu ao seguir os vigias do Urso",
+      "status": "done",
+      "event": {
+        "type": "quest",
+        "summary": "Sir Thomas espera o herdeiro no pátio do solar com o relato da noite",
+        "location": "loc_solar_caelwyn",
+        "importance": 5
       }
     }
   ]

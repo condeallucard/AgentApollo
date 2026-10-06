@@ -10,17 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Votar com Gerhardt"
+    "Votar com Gerhardt",
+    "Ver o herdeiro tecer de perto"
   ],
-  "mood": "escandalizado",
+  "mood": "orgulhoso a contragosto",
   "next_initiative": {
-    "day": 162004
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000018",
-    "decision": "Grita que o duelo acabou quando Klein larga a espada",
-    "uses_knowledge": []
+    "turn": "T000068",
+    "decision": "Pelo boato das janelas da ala leste, reconhece no herdeiro um tecelão de barreira maior que ele foi e deixa no quarto dele o caderno de barreira da juventude, com um bilhete",
+    "uses_knowledge": [
+      "K0402"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000020"
+  "last_appearance_turn": "T000068"
 }

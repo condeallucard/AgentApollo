@@ -172,6 +172,25 @@
         "day": 162001,
         "turn": "T000020"
       }
+    },
+    {
+      "belief": "Eco do feito da ala leste: Bertram, velho mago de barreira, deixa no quarto do herdeiro o caderno de barreira da juventude dele, com um bilhete",
+      "about": [
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0522",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
     }
   ]
 }

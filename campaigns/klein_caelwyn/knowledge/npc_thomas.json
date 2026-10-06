@@ -517,6 +517,44 @@
         "day": 162003,
         "turn": "T000063"
       }
+    },
+    {
+      "belief": "Sir Thomas segue os vigias do Urso até a casa dos Valdric na cidade alta e os vê entrar pela porta de serviço para se reportar a Lorenz; volta ao solar",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0519",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Os dois vigias do turno de dia foram direto à casa dos Valdric na cidade alta e entraram pela porta de serviço para se reportar a Lorenz em pessoa",
+      "about": [
+        "npc_lorenz",
+        "loc_casa_valdric_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0525",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
     }
   ]
 }

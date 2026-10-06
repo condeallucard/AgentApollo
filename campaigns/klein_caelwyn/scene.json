@@ -1,34 +1,32 @@
 {
   "location": "loc_casa_jardim_ambar",
-  "time_label": "começo da noite do dia 4, jardim de inverno da Casa do Jardim Âmbar",
+  "time_label": "madrugada do dia 5, quarto de Ithriel no alto do Jardim Âmbar",
   "present": [
     "pc_klein",
-    "npc_cordelia",
     "npc_ithriel",
     "npc_nayra",
-    "npc_bettina",
-    "npc_apeiron"
+    "npc_bettina"
   ],
-  "situation": "Klein, de faixa preta, à fonte com o vinho. As três o escolheram (Ithriel, Nayra, Bettina); agora a escolha é dele. Cordélia recusou pagamento pelo silêncio.",
+  "situation": "Madrugada no quarto de Ithriel. Nayra dorme aos pés da cama, Bettina adormece no ombro de Klein, Ithriel acordada diz que lê escritas que ninguém mais lê. Seraphine pediu que ele voltasse antes do galo. O disco entalhado está no Vazio.",
   "recent": [
-    "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar",
-    "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem",
     "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina",
     "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos",
-    "Faixa no lugar dos óculos; Ithriel escolhe Klein pela história da flecha; Cordélia recusa pagar silêncio; três de três"
+    "Faixa no lugar dos óculos; Ithriel escolhe Klein pela história da flecha; Cordélia recusa pagar silêncio; três de três",
+    "Noite com Ithriel, Nayra e Bettina no quarto de Ithriel (quatro pratas a mais); de madrugada, Ithriel diz que lê escritas antigas",
+    "Tick do dia 5: Thomas viu os vigias se reportarem a Lorenz na casa Valdric; Konrad e Hilda confirmaram os pilares; Bertram deixou o caderno de barreira; Margit deixou a lamparina acesa"
   ],
-  "last_image": "Ithriel de pé junto à fonte, o livro deixado no banco de pedra, e a cauda de Nayra batendo uma vez na pedra",
+  "last_image": "o cabelo prateado de Ithriel espalhado no travesseiro, e as estrelas de Ars no vidro do teto",
   "pending_menu": {
     "options": [
-      "Ficar com Ithriel",
-      "Ficar com Nayra",
-      "Ficar com Bettina",
-      "\"Nayra e Bettina juntas, se as duas quiserem.\"",
-      "\"As três, se as três quiserem.\""
+      "Mostrar a Ithriel o disco de metal entalhado da câmara sob o rio",
+      "Dormir ali até de manhã",
+      "Levantar antes do galo e voltar ao solar, como a mãe pediu",
+      "Ficar ouvindo Bettina até ela pegar no sono",
+      "Perguntar a Ithriel que escritas são essas que ela lê"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000066"
+    "served_turn": "T000067"
   },
   "pending_question": null,
-  "updated_turn": "T000066"
+  "updated_turn": "T000068"
 }

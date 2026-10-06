@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quanto o noivado Valdric traz e quanto custa"
+    "Equilibrar o tesouro: o noivado caiu, o ofício de Guardião entra"
   ],
   "mood": "calculista",
   "next_initiative": {
-    "day": 162004
+    "day": 162006
   },
   "last_decision": {
-    "turn": "T000049",
-    "decision": "Confere o selo e a letra de Gerhardt, paga os 2 ouros da estação, faz o herdeiro assinar o livro-caixa e lembra que a investigação sai da parte do marquês",
+    "turn": "T000068",
+    "decision": "Lança no livro da casa a ordem do marquês: nenhum contrato de criado muda sem perguntar à pessoa",
     "uses_knowledge": [
-      "K0319"
+      "K0416"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000052"
+  "last_appearance_turn": "T000068"
 }

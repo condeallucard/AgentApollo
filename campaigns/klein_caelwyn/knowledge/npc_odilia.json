@@ -288,6 +288,26 @@
         "day": 162003,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Margit deixa a lamparina acesa na janela do quarto do herdeiro, que não voltou para dormir; Odília lança no livro a ordem do marquês sobre os contratos de criados",
+      "about": [
+        "npc_margit",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0524",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000068"
+      }
     }
   ]
 }
