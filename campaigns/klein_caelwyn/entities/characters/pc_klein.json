@@ -314,7 +314,7 @@
     }
   },
   "money": {
-    "copper": 4976
+    "copper": 5476
   },
   "location": "loc_guilda_ars",
   "conditions": [],
@@ -327,7 +327,8 @@
     "rank": "D",
     "completed": {
       "F": 10,
-      "E": 1
+      "E": 1,
+      "C": 1
     },
     "consecutive": 10,
     "alias": "Wyn"

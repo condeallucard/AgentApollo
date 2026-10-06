@@ -43,3 +43,5 @@
 - K450 Primavera 4: Klein mata com um golpe só, atrás do crânio, a cobra-d'água C que dormia enrolada no veio; a câmara não treme (E000092)
 - K450 Primavera 4: No pátio da guilda, Klein tira do Vazio a cobra-d'água C inteira diante de Konrad, Hilda e dos aventureiros; Konrad reclassifica a quest para C e pergunta onde está o resto do cristal (E000093)
 - K450 Primavera 4, 10:30: Klein entrega à guilda de Ars a cobra-d'água C dos esgotos velhos; a quest sobe para C
+- K450 Primavera 4: Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório (E000094)
+- K450 Primavera 4, 10:50: A quest dos esgotos velhos fecha como C; Konrad guarda o tamanho do veio

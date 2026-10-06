@@ -570,6 +570,55 @@
       ],
       "created_turn": "T000056",
       "resolved_turn": null
+    },
+    {
+      "id": "M0034",
+      "kind": "promise",
+      "text": "A guilda vistoria a abóbada sob o rio (SCH0007) e, se confirmada, cobra da câmara da cidade em nome do Wyn; pagamento quando a cidade pagar",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_konrad",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000094"
+      ],
+      "created_turn": "T000058",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0035",
+      "kind": "decision",
+      "text": "Konrad propõe manter o tamanho do veio de cristal fora do relatório da guilda até saber quem mais sabe; o veio debaixo da capital atrairia o palácio e as casas de cima",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_konrad",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000094"
+      ],
+      "created_turn": "T000058",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0036",
+      "kind": "decision",
+      "text": "Regra de mesa (pedido do jogador, T000058): quando Klein lê um lugar com os Seis Olhos, o GM resolve na hora, com oráculo se preciso, tudo o que tem mana ali e entrega completo, sem surpresa de mana revelada depois; o que não tem mana é dito na mesma leitura como limite, para o jogador decidir se investiga com olho comum",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein"
+      ],
+      "events": [
+        "E000094"
+      ],
+      "created_turn": "T000058",
+      "resolved_turn": null
     }
   ]
 }

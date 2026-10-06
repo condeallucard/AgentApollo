@@ -18,10 +18,10 @@
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Manda chamar o mestre sem perguntar nada e anota tudo de pé no batente",
+    "turn": "T000058",
+    "decision": "Busca e conta as cinco pratas sem uma palavra",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000056"
+  "last_appearance_turn": "T000058"
 }

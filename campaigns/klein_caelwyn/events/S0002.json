@@ -544,6 +544,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000094",
+      "turn": "T000058",
+      "day": 162003,
+      "minute": 650,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

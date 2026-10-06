@@ -16,17 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber de onde veio o cristal que a cobra comeu"
+    "Vistoriar a abóbada sob o rio amanhã cedo com Hilda e o mago da filial",
+    "Manter o tamanho do veio fora do papel até saber quem mais sabe"
   ],
-  "mood": "atento, desconfiado do tamanho da coisa",
+  "mood": "cauteloso, do lado da cidade baixa",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Reconhece uma cobra-d'água do cais crescida por cristal, declara que é C e que a quest é C pela regra dele, e pergunta onde está o resto do cristal",
-    "uses_knowledge": []
+    "turn": "T000058",
+    "decision": "Paga o teto de C (5 pratas); manda vistoriar a abóbada e cobrar da câmara da cidade em nome do Wyn; os bichos de cima viram quest E se não descerem em uma semana; propõe não escrever o tamanho do veio por enquanto e pergunta quem mais sabe",
+    "uses_knowledge": [
+      "K0445",
+      "K0443",
+      "K0232"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000056"
+  "last_appearance_turn": "T000058"
 }

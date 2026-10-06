@@ -51,6 +51,18 @@
 - Dívida aberta desde o início (memory/persistent.json, importância 9): E000002, E000027–29, E000042.
 - Quest que cresce além do rank: `guild.json#reclassification`.
 
+## Seis Olhos em cena (regra de mesa, pedido do jogador em T000058)
+- Quando Klein lê um lugar com os Seis Olhos, resolva **na mesma leitura**
+  (com oráculo, se o estado não diz) tudo o que tem mana ali e entregue
+  completo: o que é, o tamanho, o estado e onde está. Nada com mana fica
+  para "aparecer depois", nem para uma investigação posterior.
+- O que **não** tem mana, o olho não vê (o traço é visão de mana). Diga isso
+  na mesma leitura, como limite ("aqui o olho não alcança: entulho, metal
+  morto"), para o jogador escolher se investiga com olho comum. Não guarde
+  coisa sem mana para revelar só quando ele já saiu da cena.
+- Distância não é desculpa para esconder: se a mana está ao alcance da
+  cena, a leitura é completa.
+
 ## Vozes
 - Narrador: seco, visual, com uma ironia leve que combina com Klein.
 - Gerhardt: formal, nunca pergunta. Seraphine: leve, "meu bem". Margit: ralha, chama de "menino".

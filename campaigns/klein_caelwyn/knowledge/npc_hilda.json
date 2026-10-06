@@ -196,6 +196,46 @@
         "day": 162003,
         "turn": "T000056"
       }
+    },
+    {
+      "belief": "Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório",
+      "about": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0449",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "O Wyn contou ao mestre que há debaixo do rio um veio de cristal do tamanho de uma carroça e uma abóbada que ele segurou",
+      "about": [
+        "loc_camara_do_veio",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0452",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000058"
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@
   "type": "guild",
   "rank": "C",
   "giver": "npc_konrad",
-  "status": "accepted",
+  "status": "completed",
   "accepted_by": "pc_klein",
   "exclusive_for": "pc_klein",
   "objectives": [
@@ -30,12 +30,12 @@
   },
   "deadline_day": 162030,
   "reward": {
-    "copper": 50,
+    "copper": 500,
     "other": [
       "tudo o que trouxer de lá embaixo"
     ],
     "reclassify": "se o achado for maior que D, a guilda reclassifica a quest para o rank verdadeiro e paga pela faixa nova (regra do mestre Konrad, escrita no cartão)",
-    "pending": true
+    "pending": false
   },
   "on_fail": "Mais bichos sobem pelos ralos da cidade baixa; alguém morre",
   "on_ignore": "Em vinte dias o mestre manda uma party C, e a cidade baixa paga o atraso",

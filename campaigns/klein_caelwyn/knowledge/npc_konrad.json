@@ -81,6 +81,64 @@
         "day": 162003,
         "turn": "T000056"
       }
+    },
+    {
+      "belief": "Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório",
+      "about": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0448",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "Sob o rio há uma câmara de pedra lavrada mais velha que os esgotos, com um veio de cristal de mana do tamanho de uma carroça e raízes que seguem além; o Wyn segurou com dois pilares a abóbada rachada que segurava o rio",
+      "about": [
+        "loc_camara_do_veio",
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0450",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "Ainda há 46 bichos (ratos grandes e bichos de casca, nada acima de E) nas galerias rasas dos esgotos velhos, encostados nos ralos",
+      "about": [
+        "loc_esgotos_velhos"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0451",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000058"
+      }
     }
   ]
 }

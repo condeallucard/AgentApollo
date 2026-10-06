@@ -3,7 +3,7 @@
     "day": 162003,
     "minute": 380
   },
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 5,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -75,6 +75,18 @@
         "summary": "Dia da apresentação do Guardião das Proteções à corte, no Palácio de Prata",
         "location": "loc_palacio_de_prata",
         "importance": 5
+      }
+    },
+    {
+      "id": "SCH0007",
+      "day": 162004,
+      "description": "Hilda e o mago da filial descem para vistoriar os pilares da abóbada sob o rio; se confirmada, a guilda cobra da câmara da cidade em nome do Wyn",
+      "status": "pending",
+      "event": {
+        "type": "faction",
+        "summary": "A guilda vistoria a abóbada segura por Klein sob o rio",
+        "location": "loc_camara_do_veio",
+        "importance": 4
       }
     }
   ]

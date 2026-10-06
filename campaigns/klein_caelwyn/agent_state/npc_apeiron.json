@@ -17,10 +17,10 @@
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Acompanha calado",
+    "turn": "T000058",
+    "decision": "Comenta que quem pergunta 'quem mais sabe' já decidiu guardar um segredo, só não de quem",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000056"
+  "last_appearance_turn": "T000058"
 }

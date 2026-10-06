@@ -1,0 +1,285 @@
+{
+  "turn": "T000058",
+  "session": "S0002",
+  "base_revision": 55,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 630
+  },
+  "player_input": "Contar tudo a Konrad: a câmara, o veio do tamanho de uma carroça, a abóbada que ia derrubar o rio (segurei o rio em cima da cidade baixa), pôr o cristal na mesa; e ainda tem monstros lá que não fui designado a matar",
+  "intent": {
+    "type": "quest.report",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad"
+    ],
+    "summary": "Contar tudo a Konrad (câmara, veio, abóbada que segurou o rio), pôr o cristal na mesa e avisar dos bichos que ainda estão nas galerias"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste (relato verdadeiro, sem resistência). Konrad paga o teto de C (5 pratas): causa achada, morte limpa, couro inteiro; quest concluída. A abóbada é obra da cidade: vistoria da guilda amanhã cedo, e, se confirmada, a guilda cobra da câmara da cidade em nome do Wyn. Bichos de cima: voltam a descer em uma semana; se não, quest E no quadro, a menos que o Wyn queira. O veio: Konrad propõe deixar o tamanho fora do relatório por enquanto, para o palácio e as casas de cima não cavarem a cidade baixa sem consulta, e pergunta quem mais sabe. Regra de mesa gravada na memória persistente e no DNA da narração a pedido do jogador: Seis Olhos entregam na hora tudo o que tem mana; o que não tem é dito como limite na mesma leitura",
+  "npc_decisions": [
+    {
+      "npc": "npc_konrad",
+      "decision": "Paga o teto de C (5 pratas); manda vistoriar a abóbada e cobrar da câmara da cidade em nome do Wyn; os bichos de cima viram quest E se não descerem em uma semana; propõe não escrever o tamanho do veio por enquanto e pergunta quem mais sabe",
+      "uses_knowledge": [
+        "K0445",
+        "K0443",
+        "K0232"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "cauteloso, do lado da cidade baixa",
+        "intentions": [
+          "Vistoriar a abóbada sob o rio amanhã cedo com Hilda e o mago da filial",
+          "Manter o tamanho do veio fora do papel até saber quem mais sabe"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Busca e conta as cinco pratas sem uma palavra",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que quem pergunta 'quem mais sabe' já decidiu guardar um segredo, só não de quem",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 500,
+      "reason": "quest C concluída, teto da faixa (economy.json#quest_rewards C = 100–500), paga por Konrad"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward.copper",
+      "value": 500,
+      "reason": "Konrad paga o teto de C: causa achada, morte limpa, couro inteiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward.pending",
+      "value": false
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.C",
+      "value": 1
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0007",
+        "day": 162004,
+        "description": "Hilda e o mago da filial descem para vistoriar os pilares da abóbada sob o rio; se confirmada, a guilda cobra da câmara da cidade em nome do Wyn",
+        "status": "pending",
+        "event": {
+          "type": "faction",
+          "summary": "A guilda vistoria a abóbada segura por Klein sob o rio",
+          "location": "loc_camara_do_veio",
+          "importance": 4
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Sob o rio há uma câmara de pedra lavrada mais velha que os esgotos, com um veio de cristal de mana do tamanho de uma carroça e raízes que seguem além; o Wyn segurou com dois pilares a abóbada rachada que segurava o rio",
+        "about": [
+          "loc_camara_do_veio",
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Ainda há 46 bichos (ratos grandes e bichos de casca, nada acima de E) nas galerias rasas dos esgotos velhos, encostados nos ralos",
+        "about": [
+          "loc_esgotos_velhos"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O Wyn contou ao mestre que há debaixo do rio um veio de cristal do tamanho de uma carroça e uma abóbada que ele segurou",
+        "about": [
+          "loc_camara_do_veio",
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Konrad: a guilda vistoria a abóbada amanhã cedo e cobra da câmara da cidade em nome do Wyn (paga devagar, mas paga); os bichos de cima viram quest E se não descerem em uma semana; o tamanho do veio fica fora do relatório por enquanto",
+        "about": [
+          "npc_konrad",
+          "loc_camara_do_veio"
+        ],
+        "source": "told",
+        "via": "npc_konrad",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Quest dos esgotos concluída como C (5 pratas); vistoria da abóbada amanhã para cobrar da cidade; Konrad quer o tamanho do veio fora do papel; regra de mesa TR0001 (Seis Olhos)",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "A guilda vistoria a abóbada sob o rio (SCH0007) e, se confirmada, cobra da câmara da cidade em nome do Wyn; pagamento quando a cidade pagar",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_konrad",
+          "loc_camara_do_veio"
+        ]
+      },
+      {
+        "kind": "decision",
+        "text": "Konrad propõe manter o tamanho do veio de cristal fora do relatório da guilda até saber quem mais sabe; o veio debaixo da capital atrairia o palácio e as casas de cima",
+        "importance": 7,
+        "related": [
+          "pc_klein",
+          "npc_konrad",
+          "loc_camara_do_veio"
+        ]
+      },
+      {
+        "kind": "decision",
+        "text": "Regra de mesa (pedido do jogador, T000058): quando Klein lê um lugar com os Seis Olhos, o GM resolve na hora, com oráculo se preciso, tudo o que tem mana ali e entrega completo, sem surpresa de mana revelada depois; o que não tem mana é dito na mesma leitura como limite, para o jogador decidir se investiga com olho comum",
+        "importance": 9,
+        "related": [
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "A quest dos esgotos velhos fecha como C; Konrad guarda o tamanho do veio"
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "manhã do dia 4, pátio de trás da guilda",
+    "present": [
+      "pc_klein",
+      "npc_konrad",
+      "npc_hilda",
+      "npc_apeiron"
+    ],
+    "situation": "Quest paga (5 pratas). Konrad perguntou, em voz baixa, quem mais sabe do tamanho do veio e propõe deixá-lo fora do relatório. A cobra ainda está no pátio, por vender; o disco está no Vazio.",
+    "last_image": "a bolsinha de couro com cinco pratas ao lado do cristal azul, em cima da mesa de esfolar"
+  },
+  "menu": {
+    "options": [
+      "\"Só eu e o senhor. E a Hilda, que não se surpreende.\" Aceitar que o tamanho do veio fique fora do papel por enquanto",
+      "\"Escreve tudo, mestre. Se a cidade baixa não for consultada, eu mesmo vou consultar por ela.\"",
+      "Pegar para si os bichos das galerias de cima, como quest E, antes que voltem aos ralos",
+      "Vender a cobra no balcão de material: couro, presas, o que valer",
+      "Mostrar a Konrad o disco de metal entalhado e perguntar se ele já viu aquela escrita"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_apeiron",
+    "npc_cobra_do_veio",
+    "loc_guilda_ars",
+    "loc_camara_do_veio",
+    "loc_esgotos_velhos",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "Klein abriu o Vazio na palma e pôs o pedaço de cristal em cima da mesa de esfolar. Azul-claro, do tamanho de um punho, ainda morno. Os aventureiros da porta pararam de cochichar.\n\n— O resto está onde ela comeu. — Apontou o polegar para o chão, para debaixo da cidade. — Debaixo do rio, no fim de uma rampa de pedra lavrada mais velha que os seus esgotos, tem uma câmara redonda. Metade da abóbada caiu faz um mês e abriu um veio desse cristal do tamanho de uma carroça, com raiz correndo por baixo da pedra para mais longe. A cobra achou, comeu e cresceu. — Bateu dois dedos no cristal. — E a outra metade da abóbada, a que segura o rio, estava rachada de ponta a ponta, escorrendo. Um golpe errado lá dentro e o rio descia inteiro pelos esgotos velhos até os ralos da cidade baixa. Eu segurei. Dois pilares de granito e a rachadura fechada. Segurei o rio em cima da cidade baixa, mestre.\n\nEnfiou as mãos nos bolsos.\n\n— E lá em cima, nas galerias rasas, ainda tem quarenta e seis bichos encostados nos ralos. Rato grande e bicho de casca, nada acima de E. Ninguém me mandou matar esses.\n\nKonrad pegou o cristal. Pesou-o na mão de três dedos, virou-o contra a luz e o pôs de volta na mesa com o cuidado de quem pousa um ovo.\n\n— Hilda. — Não olhou para ela. — Cinco pratas para o Wyn. Teto de C.\n\nHilda saiu do batente sem uma palavra.\n\n— Achou a causa, matou limpo, couro inteiro. Paga-se o teto. — O dedo bateu na mesa, ao lado do cristal. — A abóbada é outra conta. Pilar debaixo do rio não é serviço de guilda, é obra da cidade. Amanhã cedo eu mando a Hilda descer com o mago da filial para ver os seus pilares. Se estiverem como o senhor diz, a guilda cobra da câmara da cidade em seu nome, e o senhor recebe quando ela pagar. Ela paga devagar. Mas paga.\n\nOlhou para a cobra estendida no pátio e depois para os aventureiros na porta, que fingiram de repente ter outra coisa para fazer.\n\n— Os bichos de cima, com a cobra morta, voltam a descer em uma semana. Se não voltarem, ponho no quadro como E, para os novatos. A não ser que o senhor queira. — Então baixou a voz, só para Klein. — Agora, o veio. Um veio desse tamanho debaixo da capital. Se eu escrevo isso no relatório, amanhã o palácio e metade das casas de cima mandam gente cavar debaixo da cidade baixa, e ninguém lá embaixo vai ser consultado. — O olho de ferro não piscou. — Eu escrevo \"cobra C, causa: cristal exposto, câmara segura\". O tamanho, eu não escrevo. Ainda. Quem mais sabe?\n\nHilda voltou com uma bolsinha de couro e a pôs na mesa, ao lado do cristal. Cinco pratas, contadas.\n\nDo alto do muro do fundo, onde a ponta do rabo da cobra encostava, Apeiron acompanhava a cena de pernas cruzadas.\n\n— Um homem que pergunta \"quem mais sabe\" já decidiu guardar um segredo — comentou. — Só ainda não decidiu de quem.\n\n💰 +5 pratas (quest C, teto da faixa, rules/economy.json#quest_rewards) → bolsa: 2 ouros, 5 pratas e 976 cobres (5.476 cobres ao todo)\n📋 Quest \"O que empurra os bichos dos esgotos velhos\": CONCLUÍDA (reclassificada para C) · 🪪 Wyn: primeira quest C\n🧱 Abóbada sob o rio: vistoria da guilda amanhã cedo; se confirmada, a guilda cobra da câmara da cidade em nome do Wyn\n\n1. \"Só eu e o senhor. E a Hilda, que não se surpreende.\" Aceitar que o tamanho do veio fique fora do papel por enquanto\n2. \"Escreve tudo, mestre. Se a cidade baixa não for consultada, eu mesmo vou consultar por ela.\"\n3. Pegar para si os bichos das galerias de cima, como quest E, antes que voltem aos ralos\n4. Vender a cobra no balcão de material: couro, presas, o que valer\n5. Mostrar a Konrad o disco de metal entalhado e perguntar se ele já viu aquela escrita\n6. Outra ação (descreva)",
+  "revision_after": 56,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 650,
+    "label": "K450 Primavera 4, 10:50"
+  },
+  "assigned": {
+    "events": [
+      "E000094"
+    ],
+    "knowledge": [
+      "K0446",
+      "K0447",
+      "K0448",
+      "K0449",
+      "K0450",
+      "K0451",
+      "K0452",
+      "K0453"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0034",
+      "M0035",
+      "M0036"
+    ]
+  },
+  "applied_at": "2026-10-06T10:29:47+00:00"
+}
