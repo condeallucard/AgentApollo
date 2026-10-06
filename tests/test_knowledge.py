@@ -55,6 +55,23 @@ class KnowledgeTest(SandboxCase):
         item = next(i for i in knowledge_of(self.c, "npc_carla") if i.get("event") == ev)
         self.assertEqual(item["source"], "witnessed")
 
+    def test_private_deduction_does_not_ride_the_event_summary(self):
+        """Achado klein_caelwyn T000065: o summary 'Cordélia, Nayra e Bettina o ligam ao herdeiro' virou 'witnessed' de
+        todos, inclusive de Ithriel, que falhou na dedução. Dedução/segredo de só parte dos presentes no mesmo turno →
+        aviso; 'public_summary' (o visível) é o que as testemunhas aprendem (conhecimento só do que se adquiriu)."""
+        seen = "Ana tira os óculos no poço"
+        ev = {"type": "social", "summary": seen + "; Carla a liga à herdeira", "actors": [PC, "npc_carla"],
+              "location": "loc_vila", "witnesses": ["npc_bruno"], "importance": 3}
+        ded = [{"holder": "npc_carla", "item": {"belief": "Ana é a herdeira", "about": [PC], "source": "deduced", "secret": True}}]
+        res = self.play(events=[ev], knowledge_changes=ded)
+        self.assertIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
+        res = self.play(events=[dict(ev, public_summary=seen)], knowledge_changes=ded)
+        self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
+        mine = [i["belief"] for i in knowledge_of(self.reopen(), "npc_bruno") if i.get("event") == res["assigned"]["events"][0]]
+        self.assertEqual(mine, [seen])
+        res = self.play(events=[ev], knowledge_changes=[dict(d, holder=h) for d in ded for h in ("npc_carla", "npc_bruno", PC)])
+        self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])  # todos deduziram: nada vaza
+
     def test_npc_cannot_use_unknown_knowledge(self):
         secret = self.kid("_faction_fac_guarda", "patrulha")
         self.assert_refused("NPC_UNKNOWN_KNOWLEDGE", npc_decisions=[

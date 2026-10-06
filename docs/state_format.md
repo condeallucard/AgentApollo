@@ -395,6 +395,11 @@ a faixa não é cobrada até a quest fechar, e concluir com `pending` é recusad
 `type`: `social | combat | encounter | travel | trade | discovery | death |
 faction | world | npc_offscreen | training | rest | quest | clock`.
 Encontro com monstro acima da faixa da região exige `cause`.
+Testemunhas e atores aprendem o `summary` como `witnessed`. Se o turno dá a
+só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
+(≥ 25% das palavras da crença), o `apply` avisa
+`SUMMARY_MAY_LEAK`: grave `"public_summary"` só com o visível (é ele que as
+testemunhas aprendem), ou `"auto_knowledge": false`.
 Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). O
 eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
 ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito

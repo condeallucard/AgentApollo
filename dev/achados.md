@@ -8,6 +8,10 @@
 
 ## Abertos
 
+(nenhum)
+
+## Resolvidos
+
 - 2026-10-06 · `klein_caelwyn` T000065 · Conhecimento automático das
   testemunhas vaza deduções privadas. O resumo do evento E000103 dizia
   "Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn". O `apply`
@@ -21,13 +25,19 @@
   Na ficção, Ithriel fica sem saber (K0493 não foi usado nas decisões
   dela). Arquivo: `engine/apply.py` (conhecimento das testemunhas),
   `docs/state_format.md` (eventos).
+  **Resolvido (2026-10-06):** o `apply` avisa `SUMMARY_MAY_LEAK` quando o
+  turno dá a só parte dos presentes uma dedução ou segredo que o summary
+  cita (≥ 25% das palavras de 5+ letras da crença; no histórico da
+  campanha, eventos sem relação dão 0–0.09 e os vazamentos 0.36–0.75: 6
+  avisos em 66 turnos, T000049 e T000065 entre eles). `public_summary`,
+  quando existe, é o que as testemunhas aprendem. Teste em
+  `tests/test_knowledge.py`; doc em `docs/state_format.md` (eventos).
 - 2026-10-06 · `klein_caelwyn` T000065 · Nota de GM, não defeito: juntei
   quatro rolagens numa linha 🎲, e a auditoria `ROLLS` reprovou (uma
   linha por rolagem). Está certo assim; fica anotado só para quem ler a
   auditoria.
-
-## Resolvidos
-
+  **Sem mudança (2026-10-06):** nota de GM; a regra de uma linha 🎲 por
+  rolagem fica (gm/narration_review.md).
 - 2026-10-06 · `klein_caelwyn` T000055 · `engine narration --turn
   T000055` acusa `NO_EARTH: conceito da Terra em fala: Terra`, mas
   "Terra" ali é a **disciplina mágica** (menu "segurar a abóbada com

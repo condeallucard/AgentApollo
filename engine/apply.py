@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from datetime import datetime, timezone
 
 from . import calendar as cal_mod
@@ -28,6 +29,13 @@ from .world import compute_tick, next_initiative_day, rumor_reach
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
+LEAK_OVERLAP = 0.25
+
+
+def _words(text: str) -> set[str]:
+    return {w.lower() for w in re.findall(r"[^\W\d_]{5,}", text)}
+
+
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
 
 
@@ -808,6 +816,8 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
     ids = []
     rel = f"events/{turn['session']}.json"
     data = c.load_copy(rel, {"session": turn["session"], "events": []})
+    private = [(kc.get("holder"), _words(kc["item"].get("belief") or "")) for kc in turn.get("knowledge_changes") or []
+               if isinstance(kc.get("item"), dict) and (kc["item"].get("source") == "deduced" or kc["item"].get("secret"))]
     for i, raw in enumerate(events):
         ev = dict(raw)
         if ev.get("type") not in EVENT_TYPES:
@@ -830,12 +840,21 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         data["events"].append(ev)
         ids.append(eid)
         if auto:
-            for who in dict.fromkeys(ev["witnesses"] + ev["actors"]):
-                if c.character(who) is not None:
-                    turn.setdefault("_auto_knowledge", []).append({
-                        "holder": who,
-                        "item": {"belief": ev["summary"], "about": ev["actors"], "source": "witnessed", "event": eid, "confidence": "high"},
-                    })
+            present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
+            # dedução/segredo de só parte dos presentes, citado no summary: vira 'witnessed' de todos (achado klein_caelwyn T000065)
+            # ponytail: sobreposição de palavras ≥ 5 letras ≥ LEAK_OVERLAP (no histórico: sem relação 0–0.09, vazamento ≥ 0.36)
+            said = _words(ev["summary"])
+            split = {h for h, w in private if h in present and w and len(w & said) / len(w) >= LEAK_OVERLAP}
+            if split and set(present) - split and not ev.get("public_summary"):
+                rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: {sorted(split)} deduziram ou guardam segredo neste turno, e o summary vira "
+                                             f"conhecimento de {sorted(set(present) - split)}; se ele cita a dedução, grave "
+                                             f"'public_summary' só com o visível (ou repita o summary, se já for só o visível)")
+            for who in present:
+                turn.setdefault("_auto_knowledge", []).append({
+                    "holder": who,
+                    "item": {"belief": ev.get("public_summary") or ev["summary"], "about": ev["actors"], "source": "witnessed",
+                             "event": eid, "confidence": "high"},
+                })
     c.stage(rel, data)
     return ids
 
