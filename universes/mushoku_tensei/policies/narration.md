@@ -14,6 +14,10 @@
   ou dá a intenção dela, o PC a diz em cena, com travessão, na voz dele;
   nunca em resumo ou discurso indireto ("você agradece e propõe…"). NPCs
   também conversam entre si, não só com o PC.
+- **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
+  o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
+  muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,
+  e isso é evento, com o jogador reagindo. A auditoria mede (`PC_ITEM`).
 - **A pessoa narrativa é escolha da mesa** (2ª, 3ª próxima ou 1ª): fica
   registrada no `memory/narration_dna.md` da campanha e não muda sem o
   jogador pedir.

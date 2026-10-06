@@ -71,6 +71,10 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   momento íntimo". O detalhe novo vai para a ficha no mesmo turno
   (`narration.md` §5) e a cena roda em beats, com o jogador agindo durante
   (`narration.md` §1-A). Tudo dentro do §1 e do limite do agente que narra.
+  No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
+  que se despe naquele beat (`exposed`; sem a lista, todos os envolvidos;
+  `BODY_UNDESCRIBED`), e a auditoria confere que a prosa usa o
+  que a ficha descreve (`BODY_SHOWN`).
 - **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
   real entre adultos acontecem EM cena, com naturalidade, até o corte. O
   lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE

@@ -55,6 +55,34 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e
   não abre arco sozinha; arco é escolha do jogador.
 
+### NPC de vínculo (transposto do NARUTO RPG, `dm/MUNDO-VIVO.md` 45-C-3 e 45-C-4)
+
+Vale para todo NPC com vínculo ≥ `rules/social.json#cast_rotation.bond_at_least`
+com o PC (achado do jogador, `klein_caelwyn` T000067).
+
+- **Nasce pessoa, não função.** Além de aparência, voz, `wants` e `wound`:
+  `profile.unique`, o detalhe que só essa pessoa tem (se a linha serviria
+  para qualquer outro NPC do mesmo papel, ainda não é ele); `profile.flaw`,
+  defeito ou vício, **só se ela tiver um** (nem toda pessoa tem);
+  `profile.intimate`, como ela é no íntimo, uma linha concreta do que ela
+  FAZ e do que isso entrega a quem está com ela, escrita quando a campanha
+  chega lá (só adultos). O engine avisa `PERSON_INCOMPLETE` sem `unique` e
+  `INTIMATE_UNDEFINED` em cena íntima sem `intimate`.
+- **Trajetória.** Uma linha em `agent_state.trajectory`: o rumo do afeto e
+  da vida dela em volta do PC. "não definida" vale; ausente, não
+  (`TRAJECTORY_MISSING`). Ela anda pela altitude (`narration.md` §1-A): em
+  beat e cena, nada é obrigado a andar, mas a trajetória escrita governa o
+  que ela procura, evita e oferece sem ser pedida; em montagem (meio dia ou
+  mais), ao menos uma trajetória do elenco presente anda e aparece na
+  prosa; em período e skip, todas andam. Sentimento não anda em minutos.
+- **O NPC pode iniciar:** procurar o PC, mudar a própria vida em volta
+  dele, pegar gosto pelas coisas dele, declarar-se. As particularidades
+  evoluem junto: o íntimo da primeira vez não é o da décima; um vício pode
+  minguar (atualize `profile.intimate`/`flaw` quando mudarem).
+- **Três travas:** afeto não gera obrigação (nunca prazo, cobrança, ciúme,
+  ultimato, teste moral nem side quest); aparece como comportamento, nunca
+  como pedido ao jogador; e a iniciativa continua do tamanho da cena.
+
 ## 4. Mundo aberto (SM §38)
 
 - Sempre 3–5 fios vivos de naturezas diferentes (político, pessoal,

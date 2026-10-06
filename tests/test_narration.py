@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import unittest
 
-from support import PC, SandboxCase, character, create
+from support import PC, SandboxCase, character, create, op
 
 from engine import narration
 
@@ -81,6 +81,31 @@ class NarrationAuditTest(SandboxCase):
                             mentions=[PC, "npc_bruno", "npc_elsa"])
         self.assertFalse(checks["FIRST_LOOK"])
 
+
+    def test_pc_worn_item_is_the_players_to_remove(self):
+        """Achado klein_caelwyn T000067: 'Ele tirou a faixa por último' sem o jogador pedir. Item que o PC usa por escolha
+        (vestuário ou equipado) só sai pela ação dele; um NPC pode tirar, e isso é evento (NARUTO RPG 53-5)."""
+        band = {"id": "item_faixa", "name": "Faixa preta de seda", "qty": 1, "weight_kg": 0.05, "value_copper": 40, "tags": ["vestuario"]}
+        self.play(state_changes=[op("rules", "append", f"entities/characters/{PC}.json", "inventory.carried", band)])
+        took = GOOD.replace("A trilha some", "Ela tirou a faixa por último. A trilha some")
+        self.assertFalse(self.audit(narrative=took, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["PC_ITEM"])
+        self.assertTrue(self.audit(narrative=took, player_input="tiro a faixa e sigo", mentions=[PC, "npc_bruno"])["PC_ITEM"])
+        npc = GOOD.replace("A trilha some", "Bruno desamarrou a faixa dela sem pedir. A trilha some")
+        self.assertTrue(self.audit(narrative=npc, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["PC_ITEM"])
+
+    def test_exposed_body_is_narrated_from_the_sheet(self):
+        """Achado klein_caelwyn T000067 ('branca e comprida como uma vela'): em turno 'nudez', a prosa usa o corpo gravado
+        em profile.body de cada NPC envolvido (policies/content.md §2), não um contorno genérico."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = "seios fartos e pesados, sardas descendo pelo colo até o ventre, quadris largos, cicatriz de queimadura no antebraço"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_elsa"]}, content_flags=["nudez"], player_input="espero",
+                     mentions=[PC, "npc_elsa"])
+        vague = GOOD.replace("A trilha some", "Elsa se despiu, bonita e branca como uma vela. A trilha some")
+        self.assertFalse(self.audit(narrative=vague, **scene)["BODY_SHOWN"])
+        real = GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
+                                             "e a cicatriz de queimadura brilhava no antebraço. A trilha some")
+        self.assertTrue(self.audit(narrative=real, **scene)["BODY_SHOWN"])
 
     def test_persist_before_narrating(self):
         """Rodada 2 (dev/medicao_narracao.md): a barqueira de trança loira descrita um turno antes de existir, e a

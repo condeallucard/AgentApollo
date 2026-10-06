@@ -387,6 +387,28 @@ class ContentPolicyTest(SandboxCase):
         self.play(time={"advance_minutes": beat}, **scene)
         self.play(time={"advance_minutes": 470}, skip_requested="pula para a manhã", **scene)
 
+    def test_exposed_body_is_on_the_sheet_before_it_is_narrated(self):
+        """Achado klein_caelwyn T000067: nudez narrada genérica porque a ficha só descrevia o corpo vestido. content_flags
+        'nudez' exige profile.body de cada NPC envolvido (persistir antes de narrar, AGENTS.md §4; content.md §2), e o corpo
+        de adulto só (CONTENT_POLICY)."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade", "nudez"],
+                     npc_decisions=[self.yes("npc_adulta")])
+        self.assert_refused("BODY_UNDESCRIBED", **scene)
+        # alvo que também está em content_participants é uma pessoa só (rodada cena_intima_stress: saía ×2)
+        self.assertEqual(self.assert_refused("BODY_UNDESCRIBED", content_participants=["npc_adulta"], **scene).count("BODY_UNDESCRIBED"), 1)
+        self.add("npc_vestida", birth=(424, "verao", 3))
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_vestida"]}, content_flags=["intimidade", "nudez"],
+                  npc_decisions=[self.yes("npc_vestida")], exposed=[])  # ninguém se despiu neste beat
+        body ="seios pequenos e altos, ventre liso com uma cicatriz fina de faca no flanco esquerdo, coxas longas e firmes"
+        res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.body", body)], **scene)
+        self.assertIn("INTIMATE_UNDEFINED", [w["code"] for w in res["warnings"]])  # como ela é no íntimo: ainda não escrito
+        res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.intimate",
+                                          "ri quando fica sem jeito e guia a mão de quem está com ela")], **scene)
+        self.assertNotIn("INTIMATE_UNDEFINED", [w["code"] for w in res["warnings"]])
+        self.add("npc_menor", birth=(434, "inverno", 1))
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.talk", "targets": ["npc_menor"]}, content_flags=["nudez"])
+
     def test_no_consent_under_seal_or_captivity(self):
         """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
         self.add("npc_escrava", birth=(420, "verao", 3))
@@ -418,6 +440,27 @@ class ContentPolicyTest(SandboxCase):
         self.assertIn("inviolável", t)
         self.assertIn("menores de 18", t)
         self.assertIn("sem corte", t)
+
+
+class BondPersonTest(SandboxCase):
+    """NPC de vínculo é pessoa e anda sozinho (transposto do NARUTO RPG, dm/MUNDO-VIVO.md 45-C-3 e 45-C-4; achado do jogador
+    em klein_caelwyn T000067): com vínculo >= social.json#cast_rotation.bond_at_least, tem trajetória no agent state e um
+    detalhe que só ele tem; defeito/vício é opcional (nem toda pessoa tem)."""
+
+    def test_bond_npc_needs_trajectory_and_unique_detail(self):
+        rel = "relationships/npc_bruno.json"
+        up = [op("rules", "set", rel, "edges[to=pc_ana].bond", 2),
+              op("rules", "append", rel, "edges[to=pc_ana].history", {"turn": "T000002", "change": 1, "why": "ela ficou no pior dia"})]
+        res = self.play(state_changes=up)
+        codes = [w["code"] for w in res["warnings"]]
+        self.assertIn("TRAJECTORY_MISSING", codes)
+        self.assertIn("PERSON_INCOMPLETE", codes)
+        res = self.play(state_changes=[
+            op("world", "set", "agent_state/npc_bruno.json", "trajectory", "não definida"),  # aberta é válida; ausente, não
+            op("rules", "set", "entities/characters/npc_bruno.json", "profile.unique", "assobia a mesma moda de colheita quando mente")])
+        codes = [w["code"] for w in res["warnings"]]
+        self.assertNotIn("TRAJECTORY_MISSING", codes)
+        self.assertNotIn("PERSON_INCOMPLETE", codes)  # sem profile.flaw: opcional
 
 
 if __name__ == "__main__":

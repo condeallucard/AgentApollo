@@ -21,9 +21,12 @@ Protocolo completo: `gm/time_and_world.md`. Contrato: `agents/world.md`.
    - prazo de quest → consequência natural (`on_ignore`/`on_fail`), nunca punição;
    - condição terminada → `set expired: true`;
    - troca de estação → ciclo de domínio/economia (`rules/domain.json`).
-4. **Time skip**: avance em passos (semana/mês), processe todos os fluxos
+4. **Trajetórias de vínculo**: passou meio dia ou mais, ao menos uma
+   `agent_state.trajectory` do elenco presente anda (no skip, todas), com
+   `set` no agent state e a mudança na prosa (`policies/gm_conduct.md`).
+5. **Time skip**: avance em passos (semana/mês), processe todos os fluxos
    (treino, atributos, finanças, vínculos sem subir nível, família,
    mundo, fama) e **interrompa** se surgir decisão do jogador.
-5. **Voltar à cena** mostrando o tempo que passou.
+6. **Voltar à cena** mostrando o tempo que passou.
 
 Facção ou ameaça nova entra primeiro no mapa político. Mantenha 3–5 fios vivos.

@@ -23,6 +23,8 @@ python3 -m engine narration <c> --turn T…
 | `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`; linha de mecânica e opção de menu não são fala; termo com maiúscula só casa com maiúscula; "Terra" disciplina, chão ou Terra Sagrada não conta) |
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
+| `PC_ITEM` | item que o PC usa por escolha (vestuário, equipado) não sai pela narração sem o jogador dizer; NPC que tira é evento |
+| `BODY_SHOWN` | em turno `nudez`, a prosa usa ≥ 3 palavras do `profile.body` de cada NPC que se despe no beat (`exposed`, ou todos os envolvidos) |
 | `PERSIST_FIRST` | nada é narrado antes de existir: NPC com a aparência da ficha (≥ 2 pares de palavras em sequência, sem pares que 2+ fichas compartilham) antes do turno que o cria, epíteto antes de entrar em `world/fame.json` |
 | `NAMES` | nome próprio na prosa (maiúscula fora do começo de frase ou fala) tem ficha, local, facção, cânone ou alias; no `apply` vira o aviso `NAME_UNREGISTERED` |
 

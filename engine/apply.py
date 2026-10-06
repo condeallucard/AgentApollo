@@ -1177,14 +1177,26 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     flags = set(turn.get("content_flags") or [])
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)
-    if flags & {"romance", "intimidade", "sexual"}:
+    if flags & {"romance", "intimidade", "sexual", "nudez"}:
         intent = turn.get("intent") or {}
         people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
-        for who in filter(None, people):
+        exposed = set(people if turn.get("exposed") is None else turn["exposed"])  # quem se despe neste beat; sem a lista, todos
+        for who in dict.fromkeys(filter(None, people)):
             ch = c.character(who)
             if ch is None:
                 continue
             ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
             if not ok:
                 rep.error("CONTENT_POLICY", f"conteúdo romântico com {who}: {why} (policies/content.md)")
+                continue
+            prof = ch.get("profile") or {}
+            if ch.get("kind") != "npc":
+                continue
+            # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
+            if "nudez" in flags and who in exposed and not prof.get("body"):
+                rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
+                                              f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
+            if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
+                rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
+                                               f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
         _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

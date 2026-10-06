@@ -16,7 +16,10 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
    + o que ele percebe agora (eventos deste turno em que é testemunha;
    quem está presente). Se a ferramenta tiver subagentes, delegue entregando
    exatamente isso e nada mais.
-2. **Decidir** como ele, pelos objetivos e pela personalidade dele: reagir,
+2. **Decidir** como ele, pelos objetivos, pela personalidade e, se for NPC de
+   vínculo, pela `trajectory` dele (o que procura, evita, oferece sem ser
+   pedido; pode iniciar e declarar-se; afeto nunca vira cobrança —
+   `policies/gm_conduct.md`, "NPC de vínculo"): reagir,
    avançar o plano, recusar, mentir, tomar iniciativa. Fora de cena: o
    próximo passo do plano; incerteza → regras (desfecho do que ele tenta é `check`
    com a ficha dele) ou oráculo (só fato do mundo).

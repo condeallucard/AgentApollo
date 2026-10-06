@@ -219,6 +219,12 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`STUB_IN_SCENE`). Na primeira aparição, o mesmo turno completa a ficha
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
   `money`, `location`) e `stub: false`.
+- **Pessoa** (`policies/gm_conduct.md`, "NPC de vínculo"): `profile.unique`
+  (o detalhe que só ela tem; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
+  `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
+  `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
+  exigido por `nudez`). No agent state: `trajectory` (o rumo do afeto;
+  "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`
@@ -453,7 +459,9 @@ Campos opcionais do turno: `config` (diais a mesclar em
 `npc_decisions[].agent_state` (mescla no agent state do NPC), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
 exige o `inc stats.mana.current` com `reason: cast:<id>`), `content_flags`
-(`romance` · `intimidade` · `sexual`) e `content_participants` (todos os
+(`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de
+cada NPC que se despe no beat — `exposed`, ou todos os envolvidos sem a lista —,
+`BODY_UNDESCRIBED`) e `content_participants` (todos os
 envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
 Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);

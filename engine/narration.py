@@ -101,6 +101,34 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance") or "")}
             seen = look & {w.lower() for w in WORD.findall(text)}
             add("FIRST_LOOK", len(seen) >= 2, f"{v['id']} aparece sem descrição física (SM §6)")
+    pc = c.character(c.meta.get("player_character")) or {}
+    inv = pc.get("inventory") or {}
+    worn = set((inv.get("equipped") or {}).values())
+    nouns = {i["name"].split()[0].lower() for i in inv.get("carried", []) or []
+             if i.get("name") and ("vestuario" in (i.get("tags") or []) or i.get("id") in worn)}
+    if nouns and text:
+        # item que o PC usa por escolha só sai pela ação dele; NPC que tira é evento (NARUTO RPG 53-5)
+        npcs = {((c.character(m) or {}).get("profile") or {}).get("name", "").split(" ")[0]
+                for m in turn.get("mentions") or [] if m != c.meta.get("player_character")} - {""}
+        said = (turn.get("player_input") or "").lower()
+        taken = []
+        for sent in re.split(r"(?<=[.!?])\s+", prose_lines):
+            for n in nouns - {w for w in nouns if w in said}:
+                m = re.search(rf"\b(?:tir|remov|desfe|desfaz|desamarr|desat|arranc)\w*\b[^.!?]{{0,40}}\b{re.escape(n)}\b", sent, re.I)
+                if m and not any(re.search(rf"\b{re.escape(x)}\b", sent[:m.start()]) for x in npcs):
+                    taken.append(n)
+        add("PC_ITEM", not taken, f"o PC tira {', '.join(sorted(set(taken)))} sem o jogador dizer" if taken else "")
+    if "nudez" in set(turn.get("content_flags") or []):
+        intent = turn.get("intent") or {}
+        seen_words = {w.lower() for w in WORD.findall(text)}
+        thin = []
+        people = list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+        for who in dict.fromkeys(people if turn.get("exposed") is None else turn["exposed"]):  # quem se despe neste beat
+            body = ((c.character(who) or {}).get("profile") or {}).get("body") or ""
+            words = {w.lower() for w in WORD.findall(body)}
+            if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < min(3, len(words)):
+                thin.append(who)
+        add("BODY_SHOWN", not thin, f"corpo de {', '.join(thin)} narrado sem o que a ficha descreve (profile.body)" if thin else "")
     passed = sum(1 for _, ok, _ in checks if ok)
     return {"turn": turn.get("turn"), "score": round(100 * passed / len(checks)) if checks else None,
             "checks": [{"code": k, "ok": ok, "note": n} for k, ok, n in checks]}

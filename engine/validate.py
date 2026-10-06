@@ -317,6 +317,8 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
     customs = set(fam.get("customs", {}))
     spouses: dict[str, dict[str, dict]] = {}
     edges_of: dict[str, set] = {}
+    pc = c.meta.get("player_character")
+    bond_at = int((u.rules("social").get("cast_rotation") or {}).get("bond_at_least", 2))
     for rel in c.listdir("relationships"):
         data = c.load(rel)
         src = data.get("from")
@@ -340,6 +342,14 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
                         rep.error("CONTENT_POLICY", f"{'casamento' if e.get('conjuge') is not None else 'romance'} envolvendo {who}: {why} "
                                                     f"(policies/content.md)", rel)
             edges_of.setdefault(src, set()).add(tgt)
+            if tgt == pc and chars[src].get("kind") == "npc" and isinstance(bond, int) and bond >= bond_at:
+                # NPC de vínculo é pessoa e anda sozinho (policies/gm_conduct.md, "NPC de vínculo"; NARUTO RPG 45-C-3/45-C-4)
+                if not (c.load(f"agent_state/{src}.json", {}) or {}).get("trajectory"):
+                    rep.warn("TRAJECTORY_MISSING", f"{src} tem vínculo {bond} com o PC e nenhuma trajetória em agent_state "
+                                                   f"(uma linha do rumo do afeto; 'não definida' vale, ausente não)", rel)
+                if not (chars[src].get("profile") or {}).get("unique"):
+                    rep.warn("PERSON_INCOMPLETE", f"{src} tem vínculo {bond} com o PC e nenhum profile.unique (o detalhe que só "
+                                                  f"essa pessoa tem)", rel)
             if e.get("conjuge") is not None:
                 cj = e["conjuge"]
                 if not isinstance(cj, dict) or cj.get("costume") not in customs:

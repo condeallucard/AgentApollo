@@ -12,6 +12,18 @@
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000067 · **Pedido do jogador (continuação):**
+  trazer do NARUTO RPG o que faz o NPC de vínculo ser pessoa e andar sozinho.
+  **Resolvido (2026-10-06):** `policies/gm_conduct.md` "NPC de vínculo":
+  `agent_state.trajectory` (`TRAJECTORY_MISSING`), `profile.unique`
+  (`PERSON_INCOMPLETE`), `profile.flaw` opcional (pedido do jogador: nem toda
+  pessoa tem), `profile.intimate` (`INTIMATE_UNDEFINED`), o NPC pode iniciar,
+  três travas. `content_flags: nudez` exige `profile.body` de quem se despe
+  no beat (`exposed`; `BODY_UNDESCRIBED`), e a auditoria mede `BODY_SHOWN`.
+  Corpo e roupa do PC são ação do jogador (`PC_ITEM`; NARUTO 53-5).
+  Estresse `dev/playtest/cena_intima_stress.py` 15/15, que achou e corrigiu
+  dois furos: BODY_UNDESCRIBED duplicado (alvo também em participantes) e
+  `exposed` vazio lido como ausente.
 - 2026-10-06 · `klein_caelwyn` T000067 · **Achado do jogador:** a cena íntima
   inteira coube num turno (despir, "a noite inteira era deles", +470 min,
   manhã seguinte); o jogador não pôde reagir a nada, e a nudez saiu genérica
