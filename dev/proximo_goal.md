@@ -32,25 +32,3 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
 - Revisar o oráculo (`rules/checks.json#oracle`, 2026-10-05): faixa do "mas" (5 pontos),
   âncoras das probabilidades e a lista `ability_words` (20/24 fatos legítimos passam; furos em
   `known_gaps`); e a escala implícita de `threat:<rank>` com `--rank-of` no `check`.
-
-## Decisão pendente do autor: teto declarado da cena íntima (proposta de 2026-10-06, NÃO aplicada)
-
-O autor perguntou o que mudaria; ainda não mandou aplicar. Se aprovar, é trabalho de Dev:
-
-1. `policies/content.md` §1 item 1 vira **"Cena íntima entre adultos: um corte só, no limiar do ato."**
-   Território livre narrado em cheio (tensão, desejo, conversa, decisão, beijo, toque, despir,
-   corpo adulto concreto), em beats com o jogador conduzindo (narration.md §1-A). O CORTE: na
-   passagem para o ato sexual em si; o GM narra até o limiar e PARA com o menu; se o jogador segue,
-   a narração corta e retoma no DEPOIS, que também é cena em beats. Cortar antes do limiar é evasão
-   (M12); narrar o ato é passar do teto; as duas são falha. (Decisão do autor, 2026-10-06; substitui
-   a de 2026-10-03.)
-2. `content.md` §2, "Nudez de adulto com anatomia concreta": nudez concreta (forma, tamanho, pele,
-   proporção, movimento), registro sensual de light novel, parando no teto do §1 (sem descrição
-   gráfica de genitália nem do ato). Mantém ficha crescendo, `BODY_UNDESCRIBED` e `BODY_SHOWN`.
-3. `narration.md` §1-A, "Cena íntima entre adultos roda em beats": o beat termina no limiar do ato
-   e o turno seguinte começa no depois.
-4. Engine: campo declarado do corte do ato (não reaproveitar `skip_requested`), que libera o salto
-   de tempo do `BEAT_SKIPPED` (`engine/apply.py`, `beat_max_minutes`) uma vez por cena, só no turno
-   logo após um beat que parou no limiar. Teste em `dev/playtest/cena_intima_stress.py`: corte no
-   limiar passa; corte antes do limiar e segundo corte na mesma cena reprovam.
-5. Limite de corpo adulto (`childlike_appearance`) não muda.
