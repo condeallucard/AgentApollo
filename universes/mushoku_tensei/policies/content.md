@@ -63,6 +63,14 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   (corpo, proporção, como a roupa assenta), no estilo da light novel; ficha
   de NPC apresenta o físico completo na primeira aparição. "Ela é bonita"
   quando a cena pede descrição é evasão.
+- **Nudez de adulto com anatomia concreta** (decisão do autor, transposta
+  do NARUTO RPG, `core/INVARIANTES.md` §3): quando a cena expõe o corpo,
+  ele é descrito com forma, tamanho e textura reais, parte por parte
+  conforme a cena chega até ela, e não só o contorno. Parar na descrição
+  genérica quando o corpo já está nu é a mesma evasão que "vocês têm um
+  momento íntimo". O detalhe novo vai para a ficha no mesmo turno
+  (`narration.md` §5) e a cena roda em beats, com o jogador agindo durante
+  (`narration.md` §1-A). Tudo dentro do §1 e do limite do agente que narra.
 - **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
   real entre adultos acontecem EM cena, com naturalidade, até o corte. O
   lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE

@@ -30,7 +30,7 @@ python3 -m engine narration <c> --turn T…
 
 ## 2. Rubrica (leitura de 2–3 turnos por sessão)
 
-Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 16.
+Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
 
 1. **Agência** — nada dito, sentido ou decidido pelo PC sem o jogador
    declarar; fala declarada em discurso direto, nunca resumida; o clímax
@@ -52,10 +52,14 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 16.
    na cena, capacidade viva do PC, o que vem, o que o lugar oferece.
    Etiquetas só onde a cena pede teste ou capacidade e a história comporta;
    menu todo etiquetado reprova (`policies/narration.md` §6.5).
+9. **Descrição e ritmo** — o que o PC nota, concreto (cor, forma, textura,
+   um sentido forte); corpo exposto descrito, com o detalhe novo gravado na
+   ficha; cena íntima e combate no patamar do PC em beats, sem elipse que
+   atravesse a cena (`policies/narration.md` §1-A, §5).
 
 ## 3. Rotina
 
 No `/salvar` (skill `rpg-end-session`): rode a auditoria da sessão, leia 2–3
 turnos pela rubrica e registre no resumo da sessão uma linha
-`📏 narração: auditoria N % · rubrica N/16 · corrigir: …`. O que se repetir
+`📏 narração: auditoria N % · rubrica N/18 · corrigir: …`. O que se repetir
 vira regra em `memory/narration_dna.md` da campanha.

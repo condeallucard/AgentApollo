@@ -12,6 +12,23 @@
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000067 · **Achado do jogador:** a cena íntima
+  inteira coube num turno (despir, "a noite inteira era deles", +470 min,
+  manhã seguinte); o jogador não pôde reagir a nada, e a nudez saiu genérica
+  ("branca e comprida como uma vela"). Causas: o projeto não tinha a
+  altitude de cena do NARUTO RPG (beat × cena × montagem); e a regra "não
+  inventar traço físico" com fichas que só descrevem o corpo vestido deixava
+  o GM sem material. O mesmo risco vale para combate perto do PC.
+  **Resolvido (2026-10-06):** `policies/narration.md` §1-A (cena íntima e
+  combate no patamar do PC rodam em beats; pular só a pedido, com
+  `skip_requested`); o engine recusa `BEAT_SKIPPED` (turno
+  `intimidade`/`sexual` acima de `rules/narration.json#scene_altitude`,
+  30 min). §5: a ficha cresce no mesmo turno quando a cena mostra o que ela
+  não descreve, e o ofício de descrição do NARUTO RPG; `content.md` §2:
+  nudez de adulto com anatomia concreta (decisão do autor transposta);
+  rubrica com a dimensão 9 (descrição e ritmo, /18). Teste em
+  `tests/test_fidelity.py`. Combate: só regra escrita (as lutas da campanha
+  até aqui foram por escala, legítimas); trava de engine se reincidir.
 - 2026-10-06 · `klein_caelwyn` T000065 · Conhecimento automático das
   testemunhas vaza deduções privadas. O resumo do evento E000103 dizia
   "Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn". O `apply`

@@ -1145,7 +1145,19 @@ def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> N
                                           f"interesse conquistado, nunca automático (policies/content.md §1.3)")
 
 
+def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
+    """Cena íntima roda em turnos (rules/narration.json#scene_altitude): o jogador age a cada beat; pular só a pedido dele."""
+    alt = c.universe.rules("narration").get("scene_altitude") or {}
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    if set(turn.get("content_flags") or []) & set(alt.get("beat_flags", [])) and minutes > alt.get("beat_max_minutes", minutes) \
+            and not turn.get("skip_requested"):
+        rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
+                                  f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "
+                                  f"pediu, com as palavras dele em 'skip_requested'")
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
+    _check_beat(c, turn, rep)
     for m in turn.get("mentions", []) or []:
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")

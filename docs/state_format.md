@@ -455,6 +455,10 @@ Campos opcionais do turno: `config` (diais a mesclar em
 exige o `inc stats.mana.current` com `reason: cast:<id>`), `content_flags`
 (`romance` · `intimidade` · `sexual`) e `content_participants` (todos os
 envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
+Turno `intimidade`/`sexual` avança no máximo
+`rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);
+`skip_requested` (as palavras do jogador pedindo para pular) libera a cena
+inteira num turno.
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,

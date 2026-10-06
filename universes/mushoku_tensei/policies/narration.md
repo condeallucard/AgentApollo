@@ -24,6 +24,42 @@
   e o nome na boca do PC. O texto do canto, criado na primeira vez, é
   repetido fielmente depois, e o jogador pode reescrevê-lo ou vetá-lo.
 
+## 1-A. Altitude da cena: o ritmo também é agência
+
+> Fonte: SM §38-A + AGENTS.md §13.6; transposto do NARUTO RPG (altitudes,
+> `dm/TEMPO.md` 49-1; "cena íntima é cena", `core/INVARIANTES.md` 3-2).
+> Achado `klein_caelwyn` T000067.
+
+Antes de escrever, escolha a altitude, e só uma: **beat** (minutos, menu a
+cada gesto), **cena** (horas, um menu no fim), **montagem** (dias, 2–4
+eventos que mudam algo) ou **período** (time skip, `rpg-world-tick`).
+Atravessar uma cena de beat num turno só é decidir pelo jogador: ele não
+pode reagir ao que não viu acontecer.
+
+- **Cena íntima entre adultos roda em beats.** Não é elipse nem bloco
+  narrado de uma vez. Cada turno vai até o próximo gesto (despir, tocar,
+  pedir, mudar de lugar) e **para**, com o menu; quem conduz é o jogador,
+  movimento a movimento. Os NPCs agem com vontade própria: dizem o que
+  querem, pedem, reagem, conversam entre si. O corpo de quem se despe
+  ganha descrição física concreta naquele momento (`content.md` §2,
+  "Narração direta"). "A noite inteira era deles" seguido da manhã é
+  atravessar o clímax (M12): o engine recusa com `BEAT_SKIPPED` o turno
+  `intimidade`/`sexual` que avança mais que
+  `rules/narration.json#scene_altitude.beat_max_minutes`.
+  - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
+    para a manhã", "faz direto"), grave as palavras dele em
+    `skip_requested` e entregue a cena inteira.
+  - **O limite do agente que narra** (`content.md` §1.1) corta, no máximo,
+    o instante que ele não escreve; nunca a cena. O turno para ali, com o
+    menu, e o seguinte retoma com o jogador.
+- **Combate no patamar do PC roda em beats.** Oponente a menos de 2 ranks
+  do PC (ou acima) é `rpg-combat`: uma rodada ou uma ação por turno, menu a
+  cada ação, e o golpe que chega perto do PC tem corpo (onde pegou, o que
+  doeu, o que ele vê). Só oponente 2+ ranks abaixo é resolvido por escala
+  e pode caber num parágrafo.
+- Também descem a beat: negociação sob pressão, revelação em curso, o
+  limiar de um clímax. Rotina e viagem sobem para montagem.
+
 ## 2. Densidade, não tamanho (SM §38-A)
 
 - Sem teto rígido: o tamanho vem da função da cena (transição curta, cena de
@@ -85,6 +121,18 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - **Descrição física concreta** (SM §6, §33): o PC é descrito na primeira
   cena e a cada marco de mudança; NPCs ganham descrição física na primeira
   aparição.
+- **A ficha não limita, a ficha cresce** (achado `klein_caelwyn` T000067):
+  quando a cena mostra o que a ficha não descreve (o corpo sob a roupa, uma
+  cicatriz, o cabelo solto), o GM grava o detalhe em `profile.appearance`
+  no mesmo turno e o narra concreto. "A ficha não diz" nunca é motivo para
+  "branca e comprida como uma vela": isso é evasão (`content.md` §2).
+- **Ofício da descrição** (transposto do NARUTO RPG, `dm/NARRACAO.md`):
+  descreva o que o PC **nota**, não o que existe ("a mão do taberneiro
+  treme", não "está nervoso"); um sentido forte por cena vale mais que
+  cinco adjetivos; cor, forma, tamanho e textura em palavra que se
+  enxerga; perto do PC, o corpo de quem está diante dele em close (rosto,
+  gesto, pele, respiração). Antes do menu, um painel de reação: o quadro
+  de quem está diante do PC, que faz virar a página.
 - **Presença pública** (SM §30-C): em domínio próprio, a rua sempre reage ao
   governante; beleza ou CAR acima de 20 é notada em qualquer lugar.
 - **Elenco real** (SM §43): bestiais, anões, halflings, elfos e mestiços

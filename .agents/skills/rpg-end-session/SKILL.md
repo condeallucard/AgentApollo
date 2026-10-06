@@ -24,7 +24,7 @@ git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: até T<n>"
 3. Escreva `campaigns/<c>/memory/sessions/S<n>.md` com as seções
    **Aconteceu**, **Mudou no mundo**, **Fios abertos**, **Onde parou**,
    **Próximos ganchos** — e a linha `📏 narração: auditoria N % · rubrica
-   N/16 · corrigir: …` (`engine narration` + rubrica de
+   N/18 · corrigir: …` (`engine narration` + rubrica de
    `gm/narration_review.md` sobre 2–3 turnos).
 4. Feche:
    ```bash

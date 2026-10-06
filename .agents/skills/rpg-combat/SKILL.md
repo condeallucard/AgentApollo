@@ -29,5 +29,8 @@ Protocolo completo: `gm/combat.md`.
 6. **Fechar** (turno `combat.end`): encontro inativo, loot como economia,
    rumor, reações.
 
+Ritmo: uma rodada ou ação por turno, menu a cada ação; luta no patamar do PC
+nunca vira resumo (`policies/narration.md` §1-A).
+
 Narração: registro de tensão; registro épico nos marcos
 (`policies/narration.md`).

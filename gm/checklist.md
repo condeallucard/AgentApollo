@@ -23,6 +23,7 @@
 - [ ] Escala demográfica e econômica pela régua 24-A; magia de escala narrada NA escala
 - [ ] Alguma bênção/dádiva importou neste arco? O antecedente apareceu?
 - [ ] Clímax parou ANTES da escolha do PC
+- [ ] Cena íntima e combate no patamar do PC em beats, menu a cada gesto (`policies/narration.md` §1-A)
 - [ ] Cena pública em domínio próprio: a rua reagiu
 - [ ] 3+ fios vivos e visíveis agora
 

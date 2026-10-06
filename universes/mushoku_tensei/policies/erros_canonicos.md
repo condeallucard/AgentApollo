@@ -60,7 +60,7 @@
 | M9 | Deus Dragão antagonista fixo | raríssimo | `canon` `char_deus_dragao` |
 | M10 | Puxar o build para trás | contrato de sessão zero | `policies/gm_conduct.md` §8 |
 | M11 | Mundo morto | relógio de iniciativa | engine (contador; tick) |
-| M12 | Atravessar o clímax | parar antes da escolha | `policies/narration.md` §1 |
+| M12 | Atravessar o clímax | parar antes da escolha; cena íntima e combate no patamar do PC em beats (`BEAT_SKIPPED`) | `policies/narration.md` §1, §1-A |
 | M13 | Sanitizar o registro / coro moral contra matar | registro ativo; morte é parte do gênero | `policies/content.md` §2; `policies/narration.md` §5 |
 | M14 | Encolher a escala | régua 24-A, para cima | engine (`POPULATION_FLOOR`) |
 | M15 | Relatório em vez de cena | densidade, sem recapitular | `policies/narration.md` §2 |

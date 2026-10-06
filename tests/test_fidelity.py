@@ -375,6 +375,18 @@ class ContentPolicyTest(SandboxCase):
         self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
                             npc_decisions=[dict(self.yes("npc_adulta"), consent=False, decision="recusa")])
 
+    def test_intimate_scene_runs_in_beats(self):
+        """Achado klein_caelwyn T000067: a cena íntima inteira coube num turno ('a noite inteira era deles', +470 min) e o
+        jogador não reagiu a nada. Cena íntima roda em turnos de minutos (policies/narration.md §1-A, AGENTS.md §13.6:
+        nunca atravessar o clímax); pular só se o jogador pediu, com as palavras dele em 'skip_requested'."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        beat = self.u.rules("narration")["scene_altitude"]["beat_max_minutes"]
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
+                     npc_decisions=[self.yes("npc_adulta")])
+        self.assert_refused("BEAT_SKIPPED", time={"advance_minutes": 470}, **scene)
+        self.play(time={"advance_minutes": beat}, **scene)
+        self.play(time={"advance_minutes": 470}, skip_requested="pula para a manhã", **scene)
+
     def test_no_consent_under_seal_or_captivity(self):
         """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
         self.add("npc_escrava", birth=(420, "verao", 3))
