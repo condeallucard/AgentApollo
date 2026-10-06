@@ -702,7 +702,8 @@ def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: d
         delta = e["bond"] - int(b.get("bond", 0) or 0)
         if abs(delta) > step:
             rep.error("BOND_JUMP", f"{rel}: vínculo com {e.get('to')} {delta:+d} num turno (máx. ±{step}): sobe por cena, esfria com aviso "
-                                   f"antes da ruptura (SM §32)")
+                                   f"antes da ruptura (SM §32). Corrigir um número gravado errado é /retcon: turno meta.retcon "
+                                   f"aprovado pelo jogador, num turno só")
         if delta and len(e.get("history", []) or []) <= len(b.get("history", []) or []):
             rep.error("BOND_UNSOURCED", f"{rel}: vínculo com {e.get('to')} muda sem linha em history (turn, change, why) — "
                                         f"o porquê fica na ficha de vínculo (SM §32)")
@@ -1230,9 +1231,9 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
                                               f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
             if flags & {"intimidade", "sexual"} and bond_with_pc(c, who) is None:
-                rep.warn("BOND_UNRECORDED", f"cena íntima com {who} sem vínculo registrado com o PC: grave a aresta em relationships/ "
-                                            f"(bond, romance, history) neste turno; sem ela {who} não é NPC de vínculo para trajetória, "
-                                            f"rotação de elenco e iniciativa (rules/social.json#bond_rules)")
+                rep.warn("BOND_UNRECORDED", f"cena íntima com {who} sem aresta com o PC em relationships/: grave o nível HONESTO que as "
+                                            f"cenas construíram, com history; serviço pago não sobe vínculo, e 0 (conhecido, sem romance) "
+                                            f"é registro válido (rules/social.json#bond_rules)")
             if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
                 rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
                                                f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")

@@ -76,9 +76,9 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
   mais), ao menos uma trajetória do elenco presente anda e aparece na
   prosa; em período e skip, todas andam. Sentimento não anda em minutos.
 - **O NPC pode iniciar:** procurar o PC, mudar a própria vida em volta
-  dele, pegar gosto pelas coisas dele, declarar-se. Sem `next_initiative`
-  ele vence no próximo tick, e o vínculo vive em `relationships/` (cena
-  íntima sem aresta: `BOND_UNRECORDED`; `gm/time_and_world.md`). As particularidades
+  dele, pegar gosto pelas coisas dele, declarar-se. Quem entra no ciclo de
+  iniciativa, e o que é iniciativa, está em `gm/time_and_world.md` ("Mundo
+  vivo"); o vínculo é sempre o nível honesto (serviço pago não sobe). As particularidades
   evoluem junto: o íntimo da primeira vez não é o da décima; um vício pode
   minguar (atualize `profile.intimate`/`flaw` quando mudarem).
 - **Três travas:** afeto não gera obrigação (nunca prazo, cobrança, ciúme,

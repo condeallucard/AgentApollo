@@ -12,6 +12,29 @@
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000075–T000078 · **Dito pelo jogador no chat
+  de jogo:** a falta de aresta com Ithriel, Nayra e Bettina **não era furo**:
+  são cortesãs, a noite de T000067 foi paga, e o jogador as deixou fora do
+  vínculo de propósito; o vínculo de Ithriel começa no disco (T000071). O
+  OOC do Dev errou ao chamar isso de furo e deixar o nível "pelo que as cenas
+  construíram"; o DM inflou para 3/2/2 com romance (T000075). Correção
+  aprovada: Ithriel 1, Nayra 0, Bettina 0, sem romance (T000077–T000078).
+  **Diagnóstico do retcon em dois turnos:** o `apply` já isenta `meta.retcon`
+  do limite de ±1; o T000076 era `meta.ledger` e por isso levou `BOND_JUMP`,
+  e a mensagem não dizia que correção de número é retcon, então o DM concluiu
+  que "o engine não isenta retcon". **Pedido do jogador na mesma rodada:**
+  NPC de história com vínculo baixo (Ithriel) não pode ficar parado, e
+  "iniciativa" de quem só tem plano próprio (Greta: a fama do Wyn; Cordélia:
+  a discrição da casa) é avançar o plano, quase sempre fora de cena, não vir
+  procurar o Klein. **Resolvido (2026-10-06):** `world.has_own_reason`: sem
+  data, vence quem tem vínculo ≥ `bond_at_least` OU intenção/objetivo
+  ativo/plano (hoje: Cordélia, Greta, Ithriel, Liese; Nayra e Bettina fora).
+  `BOND_JUMP` aponta o `meta.retcon` (um turno só). `BOND_UNRECORDED` pede o
+  nível honesto (serviço pago não sobe; 0 é válido). `bond_rules` ganhou a
+  linha do serviço pago. Docs: `gm/time_and_world.md` ("Mundo vivo": quem
+  entra no ciclo, o que é iniciativa, vínculo honesto), `gm_conduct.md`,
+  skill `rpg-turn`. Testes em `test_world_tick.py`, `test_family.py` e
+  `test_fidelity.py` (reprovam no código antigo).
 - 2026-10-06 · `klein_caelwyn` T000053–T000074 · **Pergunta do jogador:** o
   mundo proativo "meio que parou" nos últimos turnos: é da história ou falta
   algo? (cartas de Mirabel e Bertram chegaram; e aparecer, se declarar,
@@ -23,7 +46,8 @@
   turnos) passou sem ninguém tomar iniciativa e sem aviso; (2) NPC sem
   `next_initiative` nunca vencia por data (Liese, vínculo 4, sem iniciativa
   desde T000035); (3) a noite com Ithriel, Nayra e Bettina não gravou
-  vínculo nenhum, e sem a aresta elas não são NPC de vínculo para o engine.
+  vínculo nenhum (**corrigido depois:** não era furo, era escolha do
+  jogador; ver T000075–T000078 acima).
   A parte recente (madrugada, Klein sozinho no quarto) é da história.
   **Resolvido (2026-10-06):** `apply` lista `Mundo vivo…` no turno quieto
   (nenhum NPC além do patrono decidiu, não é combate); alarmar todo turno

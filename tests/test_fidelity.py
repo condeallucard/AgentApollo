@@ -408,8 +408,10 @@ class ContentPolicyTest(SandboxCase):
         self.add("npc_adulta", birth=(425, "verao", 3))
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
                      npc_decisions=[self.yes("npc_adulta")], time={"advance_minutes": 10})
-        self.assertIn("BOND_UNRECORDED", [w["code"] for w in self.play(**scene)["warnings"]])
-        edge = {"to": PC, "bond": 3, "attitude": "friendly", "romance": True, "wants": "", "wound": "", "last_scene": None, "history": []}
+        warn = next(w for w in self.play(**scene)["warnings"] if w["code"] == "BOND_UNRECORDED")
+        # achado T000075: o aviso empurrou o DM a inflar o vínculo de cortesãs (noite paga); nível 0 é registro honesto
+        self.assertIn("serviço pago", warn["message"])
+        edge = {"to": PC, "bond": 0, "attitude": "neutral", "romance": False, "wants": "", "wound": "", "last_scene": None, "history": []}
         res = self.play(state_changes=[create("rules", "relationships/npc_adulta.json", {"from": "npc_adulta", "edges": [edge]})], **scene)
         self.assertNotIn("BOND_UNRECORDED", [w["code"] for w in res["warnings"]])
 

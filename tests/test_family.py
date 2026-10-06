@@ -16,6 +16,9 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
+from engine import turns as turns_mod
+from engine.apply import ValidationFailed, apply_turn
+
 PR = f"relationships/{PC}.json"
 
 
@@ -69,6 +72,23 @@ class FamilyTest(SandboxCase):
                                  op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", why(1))])
         self.play(state_changes=[op("npc:npc_mirabel", "inc", rel, f"edges[to={PC}].bond", -1),  # esfria com aviso, um passo
                                  op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", dict(why(2), change=-1))])
+
+    def test_bond_record_error_is_fixed_by_retcon_in_one_turn(self):
+        """Achado klein_caelwyn T000075–T000078: o DM gravou 3 onde era 1, tentou corrigir num meta.ledger, levou BOND_JUMP e
+        concluiu que o engine não isenta retcon; gastou dois turnos (zerar e regravar). O meta.retcon já corrige num turno;
+        a mensagem do BOND_JUMP agora diz isso."""
+        rel = "relationships/npc_mirabel.json"
+        bond = lambda v: [op("npc:npc_mirabel", "set", rel, f"edges[to={PC}].bond", v, reason="retcon:vinculo_inflado"),
+                          op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", why(v))]
+        self.play(intent={"type": "meta.retcon"}, relevant=False, state_changes=bond(3))
+        res = self.propose(intent={"type": "meta.ledger"}, state_changes=bond(1))
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), res)
+        jump = next(e for e in ctx.exception.report.errors if e["code"] == "BOND_JUMP")
+        self.assertIn("meta.retcon", jump["message"])
+        turns_mod.discard_turn(self.reopen(), res)
+        self.play(intent={"type": "meta.retcon"}, relevant=False, state_changes=bond(1))
+        self.assertEqual(next(e for e in self.load(rel)["edges"] if e["to"] == PC)["bond"], 1)
 
     def test_marriage_is_mutual_consented_and_celebrated(self):
         self.assert_refused("MARRIAGE_CONSENT", events=[wedding(PC, "npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import unittest
 
-from support import PC, START_DAY, SandboxCase, create, op
+from support import PC, START_DAY, SandboxCase, character, create, op
 
 from engine import turns as turns_mod
 from engine.knowledge import knowledge_of
@@ -178,6 +178,25 @@ class TickTest(SandboxCase):
                                  op("rules", "append", "relationships/npc_carla.json", "edges[to=pc_ana].history",
                                     {"turn": "T", "change": 1, "why": "teste"})])
         self.assertTrue(any("Iniciativa vencida: npc_carla" in p for p in self.advance(1)["world_tick"]["pending"]))
+
+    def test_story_npc_without_schedule_takes_initiative_by_its_own_reason(self):
+        """Pedido do jogador (klein_caelwyn T000078): Ithriel tem vínculo 1, mas tem motivo (ler o disco de dia) e deve
+        agir; Greta (a fama do 'Wyn') e Cordélia (a discrição da casa) avançam o próprio plano, quase sempre fora de cena;
+        as cortesãs da noite paga (vínculo 0, sem intenção) ficam fora. Sem agenda, entra no ciclo quem tem motivo ativo
+        (intenção, objetivo ativo ou plano) ou vínculo ≥ cast_rotation.bond_at_least."""
+        def npc(cid, **state):
+            self.play(state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid)),
+                                     create("world", f"agent_state/{cid}.json", dict({"npc": cid, "goals": [], "plan": None, "intentions": [],
+                                                                                       "mood": None, "next_initiative": None}, **state))])
+        npc("npc_disco", trajectory="da curiosidade à parceria de estudo", intentions=["ver o disco com luz de dia"])
+        npc("npc_paga", trajectory="quer ser chamada de volta; afeto não definido")
+        npc("npc_fama", intentions=["contar a quem quiser ouvir sobre o senhor Wyn"])
+        npc("npc_meta", trajectory="não definida", goals=[{"id": "G1", "text": "achar o irmão", "priority": 3, "status": "done"}])
+        pending = self.advance(1)["world_tick"]["pending"]
+        for inside in ("npc_disco", "npc_fama"):
+            self.assertTrue(any(f"Iniciativa vencida: {inside}" in p for p in pending), inside)
+        for out in ("npc_paga", "npc_meta"):
+            self.assertFalse(any(out in p for p in pending), out)
 
     def test_living_world_alarm_reaches_the_turn(self):
         """Achado klein_caelwyn T000053–T000067: quinze turnos de cena sem NPC tomar iniciativa, e o aviso

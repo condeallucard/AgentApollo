@@ -100,9 +100,17 @@ def bond_npcs(c: Campaign) -> set[str]:
     return {n for n in who if n and n != pc and (bond_with_pc(c, n) or 0) >= least}
 
 
+def has_own_reason(state: dict) -> bool:
+    """O NPC tem motivo ativo para agir: intenção, objetivo ativo ou plano (agent_state)."""
+    goals = any(isinstance(g, dict) and g.get("status", "active") == "active" for g in state.get("goals") or [])
+    return bool(state.get("intentions") or goals or state.get("plan"))
+
+
 def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
-    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age. NPC de vínculo sem agenda
-    vence logo (SM §38, presença contínua): sem isso, quem nunca agiu com 'initiative' só aparecia se o PC fosse atrás."""
+    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age. Sem agenda, vence logo (SM §38,
+    presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com
+    'initiative' só aparecia se o PC fosse atrás. Iniciativa é o NPC avançar o próprio plano (quase sempre fora de cena),
+    não vir procurar o PC. Vínculo baixo sem motivo (serviço pago, elenco de passagem) fica fora."""
     present = set(c.load("scene.json", {}).get("present", []))
     bonds = bond_npcs(c)
     due, seen = [], set()
@@ -113,7 +121,7 @@ def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
         npc = data.get("npc")
         seen.add(npc)
         nxt = (data.get("next_initiative") or {}).get("day")
-        if not npc or (nxt is None and npc not in bonds) or (nxt is not None and int(nxt) > day):
+        if not npc or (nxt is None and npc not in bonds and not has_own_reason(data)) or (nxt is not None and int(nxt) > day):
             continue
         due.append(npc)
     due += sorted(bonds - seen)

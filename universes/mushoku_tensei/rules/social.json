@@ -12,6 +12,7 @@
   },
   "bond_rules": [
     "Sobe por CENA (tempo real junto, promessa cumprida, vulnerabilidade, estar lá no pior dia) — nunca por presentes acumulados",
+    "Serviço pago (cortesã, mercenário, informante) não sobe vínculo: a aresta registra o nível honesto, 0 (conhecido) se só houve o serviço (rpg_adaptation, achado klein_caelwyn T000075)",
     "Time skip mantém, não constrói: o nível NÃO sobe em skip",
     "Regressão é possível e narrada com aviso (negligência, ferida tocada, promessa quebrada)",
     "Nível 3+ = a intimidade existe nas cenas"

@@ -48,10 +48,24 @@ e testemunhas reais (quem estava lá).
   já é mundo vivo; quem toma a iniciativa pode ser alguém presente (puxa o
   assunto, convida, pede para treinar, declara-se) ou alguém de fora
   (aparece, manda recado, procura o PC), pela `trajectory` dele.
-- NPC de vínculo (`rules/social.json#cast_rotation.bond_at_least`) sem
-  `next_initiative` vence no próximo tick: ninguém do elenco fica só
-  esperando o PC ir atrás. O vínculo precisa estar em `relationships/`
-  (cena íntima sem ele: `BOND_UNRECORDED`).
+- **Quem entra no ciclo de iniciativa.** Quem tem `next_initiative` vence na
+  data, qualquer que seja o vínculo (é assim que Thomas, Lorenz e Mirabel
+  seguem agindo com vínculo 0–1). Sem data, vence no próximo tick quem tem
+  vínculo ≥ `rules/social.json#cast_rotation.bond_at_least` **ou** um motivo
+  ativo em `agent_state` (intenção, objetivo ativo ou plano). Depois que
+  age com `"initiative": true`, a data se grava sozinha. Vínculo baixo sem
+  motivo (serviço pago, elenco de passagem) fica fora; para pôr alguém no
+  ciclo, grave a intenção dele ou a data.
+- **Iniciativa não é vir procurar o PC.** É o NPC avançar o próprio plano,
+  quase sempre fora de cena e na escala dele: a taberneira espalha a
+  história do herói (fama, rumor), a dona da casa recusa vender informação
+  a quem vigia o PC. Só procura o PC quem tem motivo ligado a ele (a
+  estudiosa que quer ler o disco de dia, a irmã com medo de ser deixada).
+- **Vínculo é o nível honesto que as cenas construíram** (`bond_rules`):
+  serviço pago não sobe vínculo, e 0 (conhecido, sem romance) é registro
+  válido. Cena íntima sem aresta avisa `BOND_UNRECORDED`. Número gravado
+  errado se corrige por `/retcon`, num turno `meta.retcon` só (o limite de
+  ±1 por turno não vale para retcon; `meta.ledger` não é retcon).
   Marque `"initiative": true` na decisão para zerar o contador. Sem
   `next_initiative` na decisão, a próxima iniciativa do NPC vai sozinha
   para o dia do ciclo dele, perto de hoje +

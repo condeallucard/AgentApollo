@@ -23,7 +23,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`)
    - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
    - mundo vivo: se o `recap` ou o `apply` acusarem o contador (`Mundo vivo`), um NPC age no turno
-     seguinte (`"initiative": true`), presente ou de fora, pela `trajectory` dele
+     seguinte (`"initiative": true`), presente ou de fora, pela `trajectory` dele; iniciativa é
+     avançar o próprio plano, não necessariamente procurar o PC (`gm/time_and_world.md`)
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
    `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
    `events` (com `witnesses`; feito público do PC com importância ≥ 6 leva
