@@ -728,6 +728,32 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein vê Thomas sumir atrás dos vigias na subida da cidade alta e, quando a lanterna acende, entra no Jardim Âmbar pagando duas pratas; Cordélia o recebe e apresenta Ithriel, Nayra e Bettina",
+      "actors": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000102",
+      "turn": "T000064",
+      "day": 162003,
+      "minute": 1040,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

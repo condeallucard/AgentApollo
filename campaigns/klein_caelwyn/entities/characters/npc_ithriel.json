@@ -1,0 +1,78 @@
+{
+  "id": "npc_ithriel",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Ithriel",
+    "race": "race_elfo",
+    "sex": "f",
+    "birth": {
+      "year": 330,
+      "season": "primavera",
+      "day": 17
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "elfa adulta de corpo de uns vinte e cinco anos humanos (cerca de 120 anos de vida); alta, quase da altura de Klein, magra, ombros finos e cintura estreita; túnica de linho verde-musgo presa num ombro só e aberta de lado até o meio da coxa; cabelo loiro-prateado liso até a cintura; orelhas longas e pontudas com argolas de ouro; rosto de traços finos sem idade, olhos verde-claros que medem sem pressa; mana larga e quieta como um lago",
+    "personality": "Reservada, culta, irônica; escolhe os hóspedes; recusa quem vem só pelo exótico",
+    "voice": "Responde com poucas palavras escolhidas; marca o livro com o dedo",
+    "background": "Cortesã livre do Jardim Âmbar, por contrato",
+    "earth_background": null,
+    "wants": "Hóspedes que tenham o que dizer",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 14,
+      "VIT": 10,
+      "INT": 15,
+      "CON": 14,
+      "CAR": 14
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_casa_jardim_ambar",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

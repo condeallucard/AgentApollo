@@ -1,0 +1,15 @@
+{
+  "npc": "npc_bettina",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000064",
+    "decision": "Levanta-se e cumprimenta o hóspede com uma mesura exagerada de brincadeira",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000064"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "npc_nayra",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Nayra",
+    "race": "race_bestial",
+    "sex": "f",
+    "birth": {
+      "year": 425,
+      "season": "verao",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "mulher-leopardo de uns 25 anos, corpo atlético e compacto, ombros largos, braços fortes e quadris firmes sob vestido curto de seda dourada sem mangas; pele morena com pintas escuras de leopardo nos ombros e nas costas; orelhas redondas de felino no cabelo curto e cheio cor de mel; cauda longa e pintada que se mexe sozinha; olhos âmbar de pupila estreita; mana quente e rápida",
+    "personality": "Direta, curiosa, provocadora; diz o que pensa",
+    "voice": "Fareja o ar sem disfarçar; sorri com os dentes",
+    "background": "Cortesã livre do Jardim Âmbar, por contrato; da raça bestial",
+    "earth_background": null,
+    "wants": "Hóspede que não a trate como bicho",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 15,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_casa_jardim_ambar",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

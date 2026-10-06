@@ -1,0 +1,29 @@
+{
+  "holder": "npc_bettina",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein vê Thomas sumir atrás dos vigias na subida da cidade alta e, quando a lanterna acende, entra no Jardim Âmbar pagando duas pratas; Cordélia o recebe e apresenta Ithriel, Nayra e Bettina",
+      "about": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0488",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000064"
+      }
+    }
+  ]
+}

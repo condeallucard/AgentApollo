@@ -38,6 +38,13 @@
       "price_copper": 50,
       "turn": "T000059",
       "basis": "meia prata cada; presa de C no balcão da guilda, sem item na tabela, um quarto do couro base de C"
+    },
+    {
+      "item": "noite_casa_jardim_ambar",
+      "region": "loc_ars",
+      "price_copper": 200,
+      "turn": "T000064",
+      "basis": "preço registrado no estado do local (retcon aprovado em S0001: a partir de duas pratas a noite)"
     }
   ]
 }

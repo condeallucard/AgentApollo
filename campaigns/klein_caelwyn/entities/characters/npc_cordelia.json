@@ -1,0 +1,78 @@
+{
+  "id": "npc_cordelia",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Cordélia",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 405,
+      "season": "inverno",
+      "day": 2
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "uns 45 anos, alta, de quadris largos sob vestido de seda cor de vinho até o chão; cabelo preto e liso preso alto num pente de tartaruga; rosto bonito de ossos fortes, marcado de leve em volta dos olhos, pinta escura acima do lábio; mãos cheias de anéis finos de prata; anda devagar, como dona do chão",
+    "personality": "Calma, firme, protetora das cortesãs; regra da casa acima de tudo",
+    "voice": "Fala baixo, oferece vinho antes de qualquer conversa",
+    "background": "Dona da Casa do Jardim Âmbar; cortesãs livres por contrato, que escolhem os hóspedes",
+    "earth_background": null,
+    "wants": "Uma casa onde ninguém é de ninguém",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 12,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_casa_jardim_ambar",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

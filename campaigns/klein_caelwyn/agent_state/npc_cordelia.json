@@ -1,0 +1,15 @@
+{
+  "npc": "npc_cordelia",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000064",
+    "decision": "Recebe o Wyn com vinho e dita a regra da casa: ninguém é de ninguém; quem disser não, disse não",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000064"
+}

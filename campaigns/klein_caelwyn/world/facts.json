@@ -612,6 +612,19 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0041",
+      "statement": "Há esta noite na Casa do Jardim Âmbar, além da mana natural das cortesãs, alguém ou algo de mana fora do comum (mago, Touki forte, item mágico ativo)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000064",
+        "day": 162003,
+        "by": "oracle"
+      }
     }
   ]
 }

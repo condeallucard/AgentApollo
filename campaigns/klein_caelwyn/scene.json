@@ -1,30 +1,34 @@
 {
-  "location": "loc_rua_cordoeiros",
-  "time_label": "fim da tarde do dia 4, telhado de uma cordoaria na Rua dos Cordoeiros",
+  "location": "loc_casa_jardim_ambar",
+  "time_label": "anoitecer do dia 4, jardim de inverno da Casa do Jardim Âmbar",
   "present": [
     "pc_klein",
+    "npc_cordelia",
+    "npc_ithriel",
+    "npc_nayra",
+    "npc_bettina",
     "npc_apeiron"
   ],
-  "situation": "Troca de turno dos vigias do Urso; os dois que saíram sobem para a ponte da cidade alta com Thomas a meia rua atrás. A lanterna do Jardim Âmbar acende logo (lugar guardado em nome de Wyn).",
+  "situation": "Klein pagou a noite; Cordélia apresentou as três livres e a regra: o hóspede escolhe e elas também escolhem. As três esperam junto à fonte.",
   "recent": [
-    "Pacto dos três sobre o veio (Klein, Konrad, Hilda); cobra vendida por 5 pratas no balcão",
     "Greta serve a cerveja da estação salva e espera o veredito do Wyn",
     "Cerveja da estação aprovada; a Rua do Malte vai saber que os bichos não sobem mais; Ilse, a padeira, perguntou de novo se o Wyn é casado",
     "Recado a Ilse por Greta (solteiro, centeio, precisa de tempo); o Jardim Âmbar só abre ao anoitecer e guarda lugar",
-    "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem"
+    "Lugar no Jardim Âmbar em nome de Wyn; tarde no telhado da Rua dos Cordoeiros: troca de turno dos vigias do Urso; Thomas segue os que saem",
+    "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina"
   ],
-  "last_image": "Thomas se espreguiçando como um velho cansado e indo rua acima, a meia rua dos dois homens",
+  "last_image": "as lanternas cor de mel nos galhos das laranjeiras e as três esperando junto à fonte",
   "pending_menu": {
     "options": [
-      "Seguir os dois por cima dos telhados, atrás de Thomas, mesmo que isso faça perder a hora do Jardim Âmbar",
-      "Deixar Thomas seguir sozinho, como ele planejou, e ir para o Jardim Âmbar quando a lanterna acender",
-      "Descer, alcançar Thomas na rua e seguirem juntos",
-      "Gravar com os Seis Olhos a mana dos dois que estão indo embora, para reconhecê-los em qualquer lugar, e ir para o Jardim Âmbar",
-      "Ficar no telhado e observar os dois vigias novos"
+      "Escolher Ithriel, a elfa, sabendo que ela também escolhe",
+      "Escolher Nayra, a mulher-leopardo",
+      "Escolher Bettina",
+      "Sentar à fonte com o vinho e conversar com as três antes de escolher",
+      "[Antecedente] \"Difícil. Qual de vocês aguenta ouvir um professor falar a noite inteira?\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000063"
+    "served_turn": "T000064"
   },
   "pending_question": null,
-  "updated_turn": "T000063"
+  "updated_turn": "T000064"
 }

@@ -2833,6 +2833,51 @@
         "day": 162003,
         "turn": "T000063"
       }
+    },
+    {
+      "belief": "Klein vê Thomas sumir atrás dos vigias na subida da cidade alta e, quando a lanterna acende, entra no Jardim Âmbar pagando duas pratas; Cordélia o recebe e apresenta Ithriel, Nayra e Bettina",
+      "about": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0484",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "No Jardim Âmbar não há selo de obediência nem mana fora do comum; a dona, Cordélia, diz que ninguém é de ninguém: o hóspede escolhe e as cortesãs também. Livres esta noite: Ithriel (elfa), Nayra (mulher-leopardo) e Bettina (humana)",
+      "about": [
+        "loc_casa_jardim_ambar",
+        "npc_cordelia",
+        "npc_ithriel",
+        "npc_nayra",
+        "npc_bettina"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0489",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000064"
+      }
     }
   ]
 }

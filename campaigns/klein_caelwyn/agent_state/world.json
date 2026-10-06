@@ -3,7 +3,7 @@
     "day": 162003,
     "minute": 380
   },
-  "turns_since_npc_initiative": 10,
+  "turns_since_npc_initiative": 11,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -93,7 +93,7 @@
       "id": "SCH0008",
       "day": 162003,
       "description": "Ao anoitecer, lugar guardado em nome de 'Wyn' na Casa do Jardim Âmbar (entra antes da fila; duas pratas a noite, pagas na entrada)",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "summary": "A lanterna âmbar acende: a Casa do Jardim Âmbar abre para a noite",

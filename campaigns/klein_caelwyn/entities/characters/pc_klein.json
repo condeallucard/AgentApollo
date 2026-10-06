@@ -314,9 +314,9 @@
     }
   },
   "money": {
-    "copper": 5976
+    "copper": 5776
   },
-  "location": "loc_rua_cordoeiros",
+  "location": "loc_casa_jardim_ambar",
   "conditions": [],
   "injuries": [],
   "titles": [

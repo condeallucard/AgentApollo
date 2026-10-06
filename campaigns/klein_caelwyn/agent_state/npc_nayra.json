@@ -1,0 +1,15 @@
+{
+  "npc": "npc_nayra",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000064",
+    "decision": "Fareja o hóspede sem disfarçar e diz que gosta do cheiro dele",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000064"
+}
