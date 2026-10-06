@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** klein_caelwyn
-- **Próximo passo:** Retomar em JOGO: madrugada do dia 5 da primavera (K450), quarto de Ithriel no Jardim Âmbar (Ithriel acordada, Bettina adormecendo, Nayra dormindo). Servir o menu em aberto de scene.json igual, com o cabeçalho do turno (memory/narration_dna.md). Na próxima cena com Ithriel, Nayra e Bettina: gravar profile.body, profile.intimate e agent_state.trajectory delas (policies/content.md §2; cena íntima em beats, narration.md §1-A); o jogador não quis retcon do T000067. Roupa/faixa/óculos do Klein só saem se o jogador disser. Pendências: Thomas espera no solar com o relato (vigias se reportam a Lorenz na Casa dos Valdric em Ars); caderno de barreira de Bertram no quarto; dormir aplica a recuperação de mana; apresentação à corte dia 6; inspeção dia 10; disco entalhado no Vazio (Ithriel lê escritas antigas). Estilo: memory/narration_dna.md (Seis Olhos leem tudo com mana na hora; cabeçalho 📍🕰️📅).
-- **Escrito em:** 2026-10-06 17:47 UTC
+- **Próximo passo:** Retomar em JOGO: madrugada do dia 5 da primavera (K450, ~03:40), quarto de Klein no solar, lamparina de Margit no fim do óleo, caderno de Bertram lido e tradução do disco copiada. Servir o menu em aberto de scene.json igual, com o cabeçalho do turno (memory/narration_dna.md). Pendências: dormir aplica a recuperação de mana; Thomas relata ao pôr do sol do dia 5 (vigias se reportam a Lorenz na Casa dos Valdric); Ithriel pediu que Klein volte de dia com o disco; apresentação à corte dia 6; inspeção dia 10 pela porta leste (Bertram: começar por ela). Faixa do Klein está na testa; roupa/faixa/óculos só mudam se o jogador disser. Decisão pendente do autor (não aplicada): teto declarado da cena íntima, proposta em dev/proximo_goal.md. Estilo: memory/narration_dna.md.
+- **Escrito em:** 2026-10-06 19:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap klein_caelwyn`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

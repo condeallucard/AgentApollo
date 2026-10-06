@@ -655,6 +655,24 @@
       ],
       "created_turn": "T000065",
       "resolved_turn": null
+    },
+    {
+      "id": "M0039",
+      "kind": "mystery",
+      "text": "Disco da câmara do veio: escrita antiga do Continente Demônio, do ano em que o mar abriu a terra (Mar de Ringus); 'O que dorme aqui não é nosso, nem dos humanos de cima'; o desenho do meio copia as paredes, mais velhas. Ithriel quer vê-lo de dia",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_ithriel",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000112",
+        "E000113"
+      ],
+      "created_turn": "T000071",
+      "resolved_turn": null
     }
   ]
 }

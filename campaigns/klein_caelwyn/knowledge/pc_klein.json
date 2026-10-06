@@ -3007,6 +3007,211 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "Klein tira do nada o disco da câmara do veio e o mostra a Ithriel; ela lê a borda inteira (escrita demônio antiga, datada do nascimento do Mar de Ringus) e pede que ele volte de dia com o disco; Klein se despede e sai antes do galo",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000112",
+      "confidence": "high",
+      "id": "K0529",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Klein volta ao solar de madrugada, antes do galo; acha a lamparina de Margit na janela e o caderno de barreira de Bertram com o bilhete",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000113",
+      "confidence": "high",
+      "id": "K0530",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "A escrita da borda do disco é escrita antiga do Continente Demônio; o texto diz: \"Escrevo no ano em que o mar abriu a terra. A câmara já era velha quando chegamos. Copiei as paredes, porque a água vai comê-las. O que dorme aqui não é nosso, nem dos humanos de cima. Deixo isto debaixo da pedra para quem vier depois ler o que eu não entendi.\"",
+      "about": [
+        "item_disco_entalhado",
+        "loc_camara_do_veio"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ithriel",
+      "id": "K0531",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "'O ano em que o mar abriu a terra' é o do golpe que rasgou o continente e fez o Mar de Ringus, uns quatro ou cinco mil anos atrás; o desenho do meio do disco é cópia dos entalhes das paredes, que nem quem escreveu sabia ler",
+      "about": [
+        "item_disco_entalhado"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ithriel",
+      "id": "K0532",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Ithriel pediu que ele volte de dia com o disco, para ver o resto do desenho com luz",
+      "about": [
+        "npc_ithriel"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ithriel",
+      "id": "K0533",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Bertram deixou no quarto o caderno de barreira da juventude dele, com o bilhete: \"Isto foi meu quando eu tinha a sua idade e metade do seu juízo. As janelas da ala leste. AS JANELAS DA ALA LESTE. Leia as páginas do fim antes da inspeção. — B.\"",
+      "about": [
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0534",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Margit deixou a lamparina acesa na janela do quarto dele enquanto ele não voltava",
+      "about": [
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0535",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "De madrugada, Klein copia à pena a tradução do disco e lê o fim do caderno de Bertram: o mapa da trama do palácio, os onze remendos da janela do meio e 'porta leste: começar por ela'",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000114",
+      "confidence": "high",
+      "id": "K0539",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000072"
+      }
+    },
+    {
+      "belief": "O fim do caderno de Bertram tem o mapa do Palácio de Prata visto de cima (muralha, quatro portas, alas) com a trama Caelwyn nó por nó e a ronda do Guardião antigo numa volta só, sem repetir corredor",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0540",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000072"
+      }
+    },
+    {
+      "belief": "Bertram remendou onze vezes em três anos a janela do meio da ala leste e escreveu: 'Não segura remendo. Tem que desfazer tudo e tecer de novo, e ninguém nesta casa tem mana para isso. Eu não tenho.'",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0541",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000072"
+      }
+    },
+    {
+      "belief": "Nota de Bertram no mapa: 'Porta leste: nunca deu trabalho. Começar por ela.'",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0542",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000072"
+      }
     }
   ]
 }

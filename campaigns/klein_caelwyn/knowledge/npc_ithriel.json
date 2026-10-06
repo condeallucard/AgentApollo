@@ -147,6 +147,81 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "Klein tira do nada o disco da câmara do veio e o mostra a Ithriel; ela lê a borda inteira (escrita demônio antiga, datada do nascimento do Mar de Ringus) e pede que ele volte de dia com o disco; Klein se despede e sai antes do galo",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000112",
+      "confidence": "high",
+      "id": "K0528",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "O hóspede Wyn tira coisas do nada com a mão: é o Wyn da cobra que a cidade baixa conta",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0536",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "O disco de metal escuro que o Wyn achou debaixo do rio, numa câmara mais velha que os esgotos, tem na borda escrita antiga do Continente Demônio: \"Escrevo no ano em que o mar abriu a terra. A câmara já era velha quando chegamos. Copiei as paredes, porque a água vai comê-las. O que dorme aqui não é nosso, nem dos humanos de cima. Deixo isto debaixo da pedra para quem vier depois ler o que eu não entendi.\"; o desenho do meio é cópia de entalhes mais velhos",
+      "about": [
+        "item_disco_entalhado",
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "O Wyn prometeu à mãe que voltava antes do galo, e foi",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K0538",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
     }
   ]
 }

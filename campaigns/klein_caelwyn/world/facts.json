@@ -638,6 +638,102 @@
         "day": 162004,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0043",
+      "statement": "A escrita do disco da câmara do veio é uma das escritas antigas que Ithriel lê? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000071",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0044",
+      "statement": "A escrita do disco é a dos construtores da fundação de Asura, do tempo de Ars e seus companheiros (Era 4)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000071",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0045",
+      "statement": "A escrita do disco é mais velha que a fundação de Asura (da Idade do Caos ou antes)? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000071",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0046",
+      "statement": "A borda do disco da câmara do veio está em escrita antiga do Continente Demônio, do tempo da ocupação de Badigadi (Era 5), posterior à fundação de Asura; o desenho do meio copia os entalhes das paredes da câmara, que são mais velhos (oráculos T000071)",
+      "about": [
+        "item_disco_entalhado",
+        "loc_camara_do_veio"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000071",
+        "day": 162004,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0047",
+      "statement": "Texto da borda do disco, lido por Ithriel: \"Escrevo no ano em que o mar abriu a terra. A câmara já era velha quando chegamos. Copiei as paredes, porque a água vai comê-las. O que dorme aqui não é nosso, nem dos humanos de cima. Deixo isto debaixo da pedra para quem vier depois ler o que eu não entendi.\"",
+      "about": [
+        "item_disco_entalhado"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000071",
+        "day": 162004,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0048",
+      "statement": "As páginas do fim do caderno de Bertram tratam das proteções de barreira do Palácio de Prata? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000072",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0049",
+      "statement": "Essas notas registram um defeito ou remendo antigo na trama da porta leste, onde será a primeira inspeção? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000072",
+        "day": 162004,
+        "by": "oracle"
+      }
     }
   ]
 }

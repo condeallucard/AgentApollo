@@ -1,32 +1,29 @@
 {
-  "location": "loc_casa_jardim_ambar",
-  "time_label": "madrugada do dia 5, quarto de Ithriel no alto do Jardim Âmbar",
+  "location": "loc_solar_caelwyn",
+  "time_label": "madrugada do dia 5, quarto de Klein no solar, antes do galo",
   "present": [
-    "pc_klein",
-    "npc_ithriel",
-    "npc_nayra",
-    "npc_bettina"
+    "pc_klein"
   ],
-  "situation": "Madrugada no quarto de Ithriel. Nayra dorme aos pés da cama, Bettina adormece no ombro de Klein, Ithriel acordada diz que lê escritas que ninguém mais lê. Seraphine pediu que ele voltasse antes do galo. O disco entalhado está no Vazio.",
+  "situation": "Klein copiou a tradução do disco e leu o fim do caderno de Bertram (mapa da trama do palácio; a janela do meio que Bertram nunca conseguiu; porta leste: começar por ela). A lamparina está no fim do óleo; a faixa está na testa.",
   "recent": [
-    "Thomas some atrás dos vigias rumo à cidade alta; Klein entra no Jardim Âmbar (duas pratas); Cordélia apresenta Ithriel, Nayra e Bettina",
-    "Olhos à mostra no Jardim Âmbar: Cordélia, Nayra e Bettina reconhecem o herdeiro (discrição da casa); Nayra e Bettina escolhem Klein; Ithriel pergunta o que são os olhos",
     "Faixa no lugar dos óculos; Ithriel escolhe Klein pela história da flecha; Cordélia recusa pagar silêncio; três de três",
     "Noite com Ithriel, Nayra e Bettina no quarto de Ithriel (quatro pratas a mais); de madrugada, Ithriel diz que lê escritas antigas",
-    "Tick do dia 5: Thomas viu os vigias se reportarem a Lorenz na casa Valdric; Konrad e Hilda confirmaram os pilares; Bertram deixou o caderno de barreira; Margit deixou a lamparina acesa"
+    "Tick do dia 5: Thomas viu os vigias se reportarem a Lorenz na casa Valdric; Konrad e Hilda confirmaram os pilares; Bertram deixou o caderno de barreira; Margit deixou a lamparina acesa",
+    "Ithriel lê o disco: escrita demônio antiga, do ano em que o mar abriu a terra; 'o que dorme aqui não é nosso'; pede que ele volte de dia. Klein volta ao solar antes do galo; lamparina de Margit, caderno de Bertram",
+    "Klein copia a tradução do disco; o caderno de Bertram traz o mapa da trama do palácio, onze remendos na janela do meio da ala leste ('eu não tenho mana para isso') e 'porta leste: começar por ela'"
   ],
-  "last_image": "o cabelo prateado de Ithriel espalhado no travesseiro, e as estrelas de Ars no vidro do teto",
+  "last_image": "a letra de Bertram rasgando o papel na última linha, e a lamparina de Margit estalando no fim do óleo",
   "pending_menu": {
     "options": [
-      "Mostrar a Ithriel o disco de metal entalhado da câmara sob o rio",
-      "Dormir ali até de manhã",
-      "Levantar antes do galo e voltar ao solar, como a mãe pediu",
-      "Ficar ouvindo Bettina até ela pegar no sono",
-      "Perguntar a Ithriel que escritas são essas que ela lê"
+      "Dormir até de manhã",
+      "Escrever um bilhete de volta a Bertram e deixá-lo onde ele vá achar",
+      "Tirar o disco do Vazio e decalcar a carvão a escrita e o desenho, para ter as letras de verdade além da tradução",
+      "Bater de leve na porta da mãe, para ela saber que você voltou antes do galo",
+      "Apagar a lamparina e descer à cozinha atrás de Margit"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000067"
+    "served_turn": "T000072"
   },
   "pending_question": null,
-  "updated_turn": "T000070"
+  "updated_turn": "T000073"
 }

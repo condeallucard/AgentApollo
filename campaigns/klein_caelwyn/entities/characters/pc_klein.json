@@ -307,16 +307,39 @@
           "vazio"
         ],
         "container": "bolso_do_viajante"
+      },
+      {
+        "id": "item_copia_disco",
+        "name": "Folha dobrada com a tradução do disco da câmara do veio, como Ithriel leu, com anotações de Klein",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "misterio"
+        ]
+      },
+      {
+        "id": "item_caderno_bertram",
+        "name": "Caderno de barreira da juventude de Bertram (couro azul-celeste; no fim, mapa da trama do Palácio de Prata)",
+        "qty": 1,
+        "weight_kg": 0.6,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "barreira",
+          "presente"
+        ]
       }
     ],
     "equipped": {
-      "eyes": null
+      "eyes": "item_faixa_preta"
     }
   },
   "money": {
     "copper": 5376
   },
-  "location": "loc_casa_jardim_ambar",
+  "location": "loc_solar_caelwyn",
   "conditions": [],
   "injuries": [],
   "titles": [

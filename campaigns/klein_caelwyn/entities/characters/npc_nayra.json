@@ -20,7 +20,10 @@
     "background": "Cortesã livre do Jardim Âmbar, por contrato; da raça bestial",
     "earth_background": null,
     "wants": "Hóspede que não a trate como bicho",
-    "wound": ""
+    "wound": "",
+    "body": "Corpo atlético e duro: ombros largos, abdômen marcado, coxas fortes; as pintas de leopardo descem dos ombros pelas costas, flancos e quadris até os joelhos, mais densas na lombar; seios médios e firmes de mamilos escuros; pelo curto e macio cor de mel na nuca e na base da cauda; arranhões velhos e claros no antebraço direito",
+    "intimate": "Intensa e física, morde e ri; não suporta ser tratada com cuidado demais, e dorme logo depois, atravessada na cama",
+    "unique": "Dorme com a cauda enrolada no tornozelo de quem escolheu, e demora a soltar (T000067)"
   },
   "stats": {
     "attributes": {

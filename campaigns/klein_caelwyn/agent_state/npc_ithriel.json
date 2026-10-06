@@ -3,15 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
+    "Ver o desenho do disco com luz de dia",
     "Saber mais do hóspede de olhos de céu"
   ],
-  "mood": "desperta, curiosa",
+  "mood": "desperta, interessada",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000067",
-    "decision": "Escolhe também e escolhe o quarto, o dela; de madrugada, acordada, conta que lê escritas que ninguém mais lê na cidade",
+    "turn": "T000071",
+    "decision": "Vê o pulso sumir no nada e liga o Wyn ao boato da cobra; lê a borda do disco inteira em voz alta, data pelo Mar de Ringus e pede que ele volte de dia com o disco para ver o desenho com luz",
     "uses_knowledge": [
-      "K0507"
+      "K0517",
+      "K0515"
     ]
   },
   "reflections": [
@@ -22,7 +24,16 @@
         "K0507",
         "K0515"
       ]
+    },
+    {
+      "day": 162004,
+      "text": "O Wyn da cobra guarda no nada um disco que nem o escriba dele entendia. Ele volta de dia; eu quero estar lendo quando voltar.",
+      "from_knowledge": [
+        "K0536",
+        "K0537"
+      ]
     }
   ],
-  "last_appearance_turn": "T000067"
+  "last_appearance_turn": "T000072",
+  "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido"
 }
