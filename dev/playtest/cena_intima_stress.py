@@ -80,7 +80,7 @@ print("\n— (B) a mesma noite em beats —")
 BODY = {
     "npc_ithriel": "seios pequenos e altos de mamilos rosados, costelas finas marcadas sob a pele branca quase translúcida, "
                    "ventre liso, quadris estreitos e pernas longas; uma tatuagem de runas élficas desbotadas na base das costas",
-    "npc_nayra": "seios firmes e redondos, ventre duro de músculo, coxas grossas de corredora; as pintas de leopardo descem "
+    "npc_nayra": "seios firmes e redondos de mamilos escuros, ventre duro de músculo, coxas grossas de corredora; as pintas de leopardo descem "
                  "dos ombros pelos flancos e pelas coxas até os joelhos, e o pelo é curto e macio na base da cauda",
     "npc_bettina": "seios fartos e pesados de aréolas largas, barriga macia com uma covinha acima do umbigo, quadris largos, "
                    "sardas no colo e nos ombros e a pinta escura logo acima do seio esquerdo",
@@ -90,15 +90,23 @@ INTIMATE = {
     "npc_nayra": "direta e brincalhona; morde de leve, ronrona quando gosta e a cauda a entrega antes da voz",
     "npc_bettina": "fala o tempo todo, ri quando fica sem jeito e pede que a abracem depois",
 }
+TRAJ = {
+    "npc_ithriel": "curiosa pelos olhos dele antes de qualquer afeto; se ele mostrar o disco, passa a procurá-lo pela escrita",
+    "npc_nayra": "já escolheu duas vezes; tende a querer ser a primeira que ele procura quando voltar ao Jardim",
+    "npc_bettina": "não definida",
+}
 sheet = [{"by": "rules", "op": "set", "file": CH.format(n), "path": "profile.body", "value": BODY[n]} for n in TRIO] + \
-        [{"by": "rules", "op": "set", "file": CH.format(n), "path": "profile.intimate", "value": INTIMATE[n]} for n in TRIO]
+        [{"by": "rules", "op": "set", "file": CH.format(n), "path": "profile.intimate", "value": INTIMATE[n]} for n in TRIO] + \
+        [{"by": f"npc:{n}", "op": "set", "file": f"agent_state/{n}.json", "path": "trajectory", "value": TRAJ[n]} for n in TRIO]
 beat1 = ("O quarto de Ithriel ficava no alto da casa, debaixo de um pedaço do teto de vidro. O banho de pedra soltava vapor no "
          "ar frio.\n\n"
          "Ithriel desfez o nó do ombro e a túnica verde escorreu até os pés. A pele era branca quase translúcida; as costelas "
-         "finas marcavam a luz das velas, os seios pequenos e altos subiam com a respiração, e quando ela se virou para "
+         "finas marcadas sob ela pegavam a luz das velas, os seios pequenos e altos subiam com a respiração, os mamilos rosados "
+         "endurecidos pelo ar frio. O ventre liso descia até os quadris estreitos e as pernas longas, e quando ela se virou para "
          "prender o cabelo apareceu, na base das costas, uma tatuagem de runas élficas desbotadas.\n\n"
-         "Nayra puxou a seda dourada pela cabeça de uma vez. As pintas de leopardo desciam pelos flancos e pelas coxas grossas "
-         "até os joelhos, e a cauda batia devagar no ar. — Agora é a sua vez de olhar — disse, rindo.\n\n"
+         "Nayra puxou a seda dourada pela cabeça de uma vez. Os seios firmes e redondos, de mamilos escuros, mal se mexeram; o "
+         "ventre era duro de músculo, as coxas grossas de corredora, e as pintas de leopardo desciam dos ombros pelos flancos e "
+         "pelas coxas até os joelhos. Na base da cauda o pelo era curto e macio. — Agora é a sua vez de olhar — disse, rindo.\n\n"
          "Bettina estendeu as costas para Klein. — Os laços, Wyn. Eu nunca consigo sozinha.")
 opts1 = ["Desfazer os laços do corpete de Bettina", "Perguntar a Ithriel o que dizem as runas", "Entrar no banho morno primeiro",
          "Puxar Nayra pela mão", "Ficar parado e deixar que elas venham"]
@@ -112,8 +120,9 @@ if env["ok"]:
     check("beat 1: menu 5+1 no texto", a["MENU"]["ok"], a["MENU"]["note"])
     check("beat 1: sem INTIMATE_UNDEFINED (o íntimo de cada uma está na ficha)", "INTIMATE_UNDEFINED" not in codes(env, "warnings"))
 
-beat2 = ("Os laços cederam um a um. O corpete abriu e os seios fartos e pesados de Bettina se soltaram, com sardas pelo colo e a "
-         "pinta escura logo acima do esquerdo; a barriga macia tinha uma covinha acima do umbigo. Ela riu, sem jeito.\n\n"
+beat2 = ("Os laços cederam um a um. O corpete abriu e os seios fartos e pesados de Bettina se soltaram, de aréolas largas e "
+         "morenas, com sardas pelo colo e nos ombros e a pinta escura logo acima do seio esquerdo; a barriga macia tinha uma "
+         "covinha acima do umbigo, e a saia caiu dos quadris largos. Ela riu, sem jeito.\n\n"
          "— Fala alguma coisa, que eu fico nervosa calada.\n\n"
          "Klein tirou a faixa. Os olhos de céu acenderam o quarto mais que as velas, e Nayra parou de rir.\n\n"
          "Ithriel chegou perto, devagar, e perguntou baixo: — Posso?")
@@ -126,6 +135,40 @@ if env["ok"]:
     a = audit(tid)
     check("beat 2: PC_ITEM ok (a faixa saiu pela ação do jogador)", a["PC_ITEM"]["ok"], a["PC_ITEM"]["note"])
     check("beat 2: BODY_SHOWN", a["BODY_SHOWN"]["ok"], a["BODY_SHOWN"]["note"])
+
+# ---------------------------------------------------------------- (D) nada se perde: a ficha guarda e a próxima noite usa
+print("\n— (D) nada se perde —")
+
+
+def sheet_of(n):
+    return json.loads((root / "campaigns" / C / CH.format(n)).read_text(encoding="utf-8"))["profile"]
+
+
+def traj_of(n):
+    return json.loads((root / "campaigns" / C / f"agent_state/{n}.json").read_text(encoding="utf-8")).get("trajectory")
+
+
+check("a ficha de Ithriel guarda os mamilos e a tatuagem", all(w in (sheet_of("npc_ithriel").get("body") or "") for w in ("mamilos", "tatuagem")))
+check("a ficha de Bettina guarda as aréolas e a pinta", all(w in (sheet_of("npc_bettina").get("body") or "") for w in ("aréolas", "pinta")))
+check("o íntimo e a trajetória das três estão gravados",
+      all(sheet_of(n).get("intimate") == INTIMATE[n] and traj_of(n) == TRAJ[n] for n in TRIO))
+E("time", "advance", C, "--days", "2", "--kind", "time.rest", "--note", "dois dias passam")
+check("dois dias depois (tick do mundo), corpo, íntimo e trajetória continuam lá",
+      all(sheet_of(n).get("body") == BODY[n] and sheet_of(n).get("intimate") == INTIMATE[n] and traj_of(n) == TRAJ[n] for n in TRIO))
+night2 = ("A túnica verde caiu de novo, e Klein já sabia onde olhar: os seios pequenos e altos, os mamilos rosados, as costelas "
+          "finas marcadas sob a pele branca quase translúcida, o ventre liso, os quadris estreitos, as pernas longas e, quando ela "
+          "se virou, a tatuagem de runas élficas desbotadas na base das costas.\n\n"
+          "— Desta vez eu leio você primeiro — disse Ithriel.\n\nEla esperou a resposta, com a mão parada no peito dele.")
+tid, env = play("Volto ao Jardim e procuro Ithriel", night2, opts2, 15, ["intimidade", "nudez"], exposed=["npc_ithriel"])
+check("segunda noite: aplica sem regravar a ficha (o corpo já estava lá)", env["ok"], codes(env, "errors"))
+if env["ok"]:
+    a = audit(tid)
+    check("segunda noite: BODY_SHOWN pela ficha gravada na primeira", a["BODY_SHOWN"]["ok"], a["BODY_SHOWN"]["note"])
+skip = ("A túnica verde caiu de novo. Os seios pequenos e altos subiram com a respiração.\n\n— Desta vez eu leio você primeiro "
+        "— disse Ithriel.\n\nEla esperou.")
+tid, env = play("Volto ao Jardim e procuro Ithriel", skip, opts2, 15, ["intimidade", "nudez"], exposed=["npc_ithriel"], keep=True)
+a = audit(tid) if env["ok"] else {}
+check("descrição pela metade (pula mamilos, ventre, tatuagem) reprova BODY_SHOWN", env["ok"] and not a["BODY_SHOWN"]["ok"])
 
 # ---------------------------------------------------------------- (C) bordas
 print("\n— (C) bordas —")

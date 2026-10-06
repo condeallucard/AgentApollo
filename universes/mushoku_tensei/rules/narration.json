@@ -20,6 +20,8 @@
     "source": "SM §38-A (clímax para antes da escolha) + AGENTS.md §13.6; altitude BEAT = rpg_adaptation do NARUTO RPG (dm/TEMPO.md 49-1, core/INVARIANTES.md 3-2); achado klein_caelwyn T000067",
     "beat_max_minutes": 30,
     "beat_flags": ["intimidade", "sexual"],
+    "body_shown_min_share": 0.5,
+    "body_shown_note": "BODY_SHOWN: em turno 'nudez', a prosa usa ao menos esta fração das palavras (5+ letras) do profile.body de quem se despe no beat, nunca menos de 3; pedido do autor (2026-10-06): a descrição inteira entra, não um pedaço",
     "rule": "turno com content_flags de beat_flags avança no máximo beat_max_minutes (BEAT_SKIPPED); pular a cena só se o jogador pediu, com as palavras dele em 'skip_requested'"
   },
   "agency_patterns": {

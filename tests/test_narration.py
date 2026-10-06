@@ -106,6 +106,9 @@ class NarrationAuditTest(SandboxCase):
         real = GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
                                              "e a cicatriz de queimadura brilhava no antebraço. A trilha some")
         self.assertTrue(self.audit(narrative=real, **scene)["BODY_SHOWN"])
+        # pedido do autor: a descrição inteira entra, não um pedaço; 3 palavras da ficha e o resto pulado reprova
+        half = GOOD.replace("A trilha some", "Elsa se despiu: seios fartos e pesados. A trilha some")
+        self.assertFalse(self.audit(narrative=half, **scene)["BODY_SHOWN"])
 
     def test_persist_before_narrating(self):
         """Rodada 2 (dev/medicao_narracao.md): a barqueira de trança loira descrita um turno antes de existir, e a

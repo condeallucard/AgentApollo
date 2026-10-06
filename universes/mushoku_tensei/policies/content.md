@@ -74,7 +74,9 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
   No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
   que se despe naquele beat (`exposed`; sem a lista, todos os envolvidos;
   `BODY_UNDESCRIBED`), e a auditoria confere que a prosa usa o
-  que a ficha descreve (`BODY_SHOWN`).
+  que a ficha descreve, ao menos metade dele (`BODY_SHOWN`,
+  `rules/narration.json#scene_altitude.body_shown_min_share`): a descrição
+  inteira entra, não um pedaço.
 - **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
   real entre adultos acontecem EM cena, com naturalidade, até o corte. O
   lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE

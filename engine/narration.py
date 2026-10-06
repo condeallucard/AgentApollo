@@ -9,6 +9,7 @@ gm/narration_review.md.
 
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 
@@ -121,12 +122,14 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if "nudez" in set(turn.get("content_flags") or []):
         intent = turn.get("intent") or {}
         seen_words = {w.lower() for w in WORD.findall(text)}
+        share = float((rules.get("scene_altitude") or {}).get("body_shown_min_share", 0.5))
         thin = []
         people = list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         for who in dict.fromkeys(people if turn.get("exposed") is None else turn["exposed"]):  # quem se despe neste beat
             body = ((c.character(who) or {}).get("profile") or {}).get("body") or ""
             words = {w.lower() for w in WORD.findall(body)}
-            if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < min(3, len(words)):
+            need = min(len(words), max(3, math.ceil(share * len(words))))
+            if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < need:
                 thin.append(who)
         add("BODY_SHOWN", not thin, f"corpo de {', '.join(thin)} narrado sem o que a ficha descreve (profile.body)" if thin else "")
     passed = sum(1 for _, ok, _ in checks if ok)
