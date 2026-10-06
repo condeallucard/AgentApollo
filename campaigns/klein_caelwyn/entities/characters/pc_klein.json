@@ -286,25 +286,27 @@
         "id": "item_cristal_mana_punho",
         "name": "Pedaço de cristal de mana azul-claro, do tamanho de um punho (do veio sob o rio; no Bolso do Vazio)",
         "qty": 1,
-        "weight_kg": 0.0,
+        "weight_kg": 0.6,
         "value_copper": 0,
         "tags": [
           "material",
           "cristal_de_mana",
           "vazio"
-        ]
+        ],
+        "container": "bolso_do_viajante"
       },
       {
         "id": "item_disco_entalhado",
         "name": "Disco de metal escuro do tamanho de uma mão, com entalhes e escrita desconhecidos, sem mana (da câmara do veio; no Bolso do Vazio)",
         "qty": 1,
-        "weight_kg": 0.0,
+        "weight_kg": 1.0,
         "value_copper": 0,
         "tags": [
           "reliquia",
           "misterio",
           "vazio"
-        ]
+        ],
+        "container": "bolso_do_viajante"
       }
     ],
     "equipped": {

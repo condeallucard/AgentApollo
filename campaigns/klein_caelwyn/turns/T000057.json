@@ -1,0 +1,108 @@
+{
+  "turn": "T000057",
+  "session": "S0002",
+  "base_revision": 54,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 630
+  },
+  "player_input": "OOC: ajuste pedido pelo desenvolvimento (commit 1d343e2), sem re-narrar",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Ajuste de registro: itens do Bolso do Vazio no contêiner do traço; recompensa da quest dos esgotos marcada como a acertar"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cristal e disco com container bolso_do_viajante e peso real; quest_esgotos_cidade_baixa com reward.pending true no lugar do piso de 100 gravado como remendo; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_cristal_mana_punho].container",
+      "value": "bolso_do_viajante",
+      "reason": "Bolso do Vazio passa a existir no modelo (commit 1d343e2): o item fica no bolso e não pesa; peso real devolvido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_cristal_mana_punho].weight_kg",
+      "value": 0.6,
+      "reason": "Bolso do Vazio passa a existir no modelo (commit 1d343e2): o item fica no bolso e não pesa; peso real devolvido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_disco_entalhado].container",
+      "value": "bolso_do_viajante",
+      "reason": "Bolso do Vazio passa a existir no modelo (commit 1d343e2): o item fica no bolso e não pesa; peso real devolvido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_disco_entalhado].weight_kg",
+      "value": 1.0,
+      "reason": "Bolso do Vazio passa a existir no modelo (commit 1d343e2): o item fica no bolso e não pesa; peso real devolvido"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward.pending",
+      "value": true,
+      "reason": "valor da faixa C e pagamento da abóbada a acertar com Konrad em cena (remendo do piso de 100 em T000056)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward.copper",
+      "value": 50,
+      "reason": "volta ao valor original do cartão; o valor real se fecha quando Konrad pagar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 55,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 630,
+    "label": "K450 Primavera 4, 10:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T09:34:38+00:00"
+}
