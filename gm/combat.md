@@ -86,7 +86,8 @@ operações) — o que importa é persistir antes de narrar.
   sucesso troca `morrendo` por `estabilizado` no mesmo turno.
 - Recuperação natural de PV (sono, repouso):
   `combat.json#hp_recovery` (adaptação marcada); ferimento grave só fecha com
-  cura do rank da tabela.
+  cura do rank da tabela. Vale pelo descanso, não pela data
+  (`gm/time_and_world.md`, `time.rest`).
 - Inimigo derrotado em combate letal **morre**, salvo escolha do PC
   (`status: dead` + evento `death`).
 - Ferimento grave deixa marca (`injuries`); o que a cura remove depende do

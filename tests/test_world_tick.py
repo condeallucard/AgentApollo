@@ -127,6 +127,42 @@ class TickTest(SandboxCase):
                         time={"advance_minutes": 2 * DAY})
         self.assertFalse([p for p in res["world_tick"]["pending"] if p.startswith("Recuperação")])
 
+    def _hurt(self):
+        self.play(state_changes=[{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current", "value": -5}])
+
+    @staticmethod
+    def _recovery(res):
+        return [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Recuperação")]
+
+    def test_sleep_within_the_same_day_lists_recovery(self):
+        """Achado klein_caelwyn T000074: Klein dorme das 03:40 até a manhã do mesmo dia e o engine não lembra a recuperação
+        (magic.json#recovery.full_sleep); o gatilho era a virada da data, não o descanso."""
+        self._hurt()
+        res = self.play(intent={"type": "rest.sleep"}, time={"advance_minutes": 300})
+        self.assertEqual(self.reopen().today(), START_DAY)
+        self.assertEqual(len(self._recovery(res)), 1)
+
+    def test_rest_declared_in_a_compound_turn_lists_recovery(self):
+        """Turno composto (escrever, decalcar, dormir) tem o tipo da ação principal: o descanso vai em time.rest."""
+        self._hurt()
+        res = self.play(time={"advance_minutes": 300, "rest": "full_sleep"})
+        self.assertEqual(len(self._recovery(res)), 1)
+
+    def test_scene_crossing_midnight_is_not_rest(self):
+        """Achado klein_caelwyn T000067: uma conversa das 17:50 à 01:40 listou 'Recuperação' só por virar a data."""
+        self._hurt()
+        res = self.play(intent={"type": "social.talk"}, time={"advance_minutes": 1000})
+        self.assertEqual(self.reopen().today(), START_DAY + 1)
+        self.assertFalse(self._recovery(res))
+
+    def test_recovery_applied_in_the_same_turn_is_not_listed_again(self):
+        """Achado klein_caelwyn T000051: o turno já devolveu a mana e o tick ainda listava a recuperação pela ficha de antes."""
+        self._hurt()
+        res = self.play(intent={"type": "rest.sleep"}, time={"advance_minutes": DAY},
+                        state_changes=[{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current",
+                                        "value": 5, "reason": "recovery:full_sleep"}])
+        self.assertFalse(self._recovery(res))
+
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
         vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""

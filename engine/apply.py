@@ -25,7 +25,7 @@ from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledg
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, validate_campaign
-from .world import compute_tick, next_initiative_day, rumor_reach
+from .world import compute_tick, next_initiative_day, recovery_due, rested, rumor_reach
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -130,13 +130,18 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
-        tick = compute_tick(c, start_abs, end_abs, clock_after, original_docs)
+        tick = compute_tick(c, start_abs, end_abs, clock_after)
         tick_events = [dict(e, auto_knowledge=e.get("auto_knowledge", False)) for e in tick["events"]]
         tick_ids = _append_events(c, turn, rep, tick_events, end_abs, clock_after)
         turn.pop("_auto_knowledge", None)
         event_ids.extend(tick_ids)
         k_ids += _apply_knowledge(c, tick["knowledge"], rep, turn, end_abs, [])
         turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
+    per_day = int(cal["minutes_per_day"])
+    if rested(turn, per_day):  # o gatilho é o descanso, não a virada da data
+        rec = recovery_due(c, minutes, per_day, original_docs)
+        if rec:
+            turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += rec
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
     _update_world_counters(c, turn, relevant)

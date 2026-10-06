@@ -109,26 +109,42 @@ def next_initiative_day(npc: str, day: int, interval: int) -> int:
     return base + (int(hashlib.md5(npc.encode()).hexdigest(), 16) - base) % interval
 
 
-def recovery_due(c: Campaign, days: int, before: dict | None = None) -> list[str]:
-    """Quem passou dias abaixo do máximo: PC e presentes na cena (combat.json#hp_recovery, magic.json#recovery).
-    Usa a ficha de ANTES do turno: ferimento do fim do turno não se recupera na noite que o mesmo turno atravessou."""
+def rested(turn: dict, minutes_per_day: int) -> bool:
+    """O turno teve descanso (combat.json#hp_recovery, magic.json#recovery): tipo rest.* ou time.rest, repouso declarado em
+    time.rest num turno composto, ou um dia inteiro passado no tick/skip. Virar a data no meio de uma cena não é descanso."""
+    kind = (turn.get("intent") or {}).get("type") or ""
+    tm = turn.get("time") or {}
+    minutes = int(tm.get("advance_minutes", 0) or 0)
+    return minutes > 0 and (kind.startswith(("rest.", "time.rest")) or bool(tm.get("rest"))
+                            or (kind.startswith(("time.", "world.")) and minutes >= minutes_per_day))
+
+
+def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict | None = None) -> list[str]:
+    """Quem descansou abaixo do máximo: PC e presentes na cena (combat.json#hp_recovery, magic.json#recovery).
+    Abaixo do máximo ANTES do turno (ferimento do fim do turno não se recupera no descanso que o turno atravessou) e ainda
+    abaixo DEPOIS (quem já se recuperou no próprio turno não volta à lista)."""
+    span = f"{minutes // minutes_per_day} dia(s)" if minutes >= minutes_per_day else f"{minutes // 60}h de descanso"
     who = [c.meta.get("player_character")] + list(c.load("scene.json", {}).get("present", []))
     out = []
     for cid in dict.fromkeys(w for w in who if w):
         rel = f"entities/characters/{cid}.json"
-        ch = (before or {}).get(rel) if (before or {}).get(rel) else (c.character(cid) or {})
+        after = c.character(cid) or {}
+        ch = (before or {}).get(rel) or after
         if ch.get("status") != "alive" or ch.get("monster"):
             continue
-        st = ch.get("stats") or {}
-        low = [f"{label} {p['current']}/{p['max']}" for label, p in (("PV", st.get("hp") or {}), ("mana", st.get("mana") or {}))
-               if isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) and p["current"] < p["max"]]
+        low = []
+        for label, key in (("PV", "hp"), ("mana", "mana")):
+            pools = [(x.get("stats") or {}).get(key) or {} for x in (ch, after)]
+            if all(isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) and p["current"] < p["max"]
+                   for p in pools):
+                low.append(f"{label} {pools[0]['current']}/{pools[0]['max']}")
         if low:
-            out.append(f"Recuperação em {days} dia(s): {cid} {', '.join(low)} — aplicar pelo repouso do período "
+            out.append(f"Recuperação em {span}: {cid} {', '.join(low)} — aplicar pelo repouso do período "
                        f"(rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)")
     return out
 
 
-def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, before: dict | None = None) -> dict:
+def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
     knowledge: list[dict] = []
@@ -218,8 +234,6 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, bef
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
-    if end_abs > start_abs:
-        pending += recovery_due(c, end_abs - start_abs, before)
     for npc, in_scene in initiative_due(c, end_abs):
         where = "age em cena (está presente)" if in_scene else "age fora de cena"
         pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")

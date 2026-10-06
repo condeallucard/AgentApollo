@@ -28,7 +28,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    `events` (com `witnesses`; feito público do PC com importância ≥ 6 leva
    `"feat": true`, e o que o mundo der ou oferecer depois em reação leva
    `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`),
-   `memory`, `time`, `scene`, `menu`,
+   `memory`, `time` (dormiu num turno composto? `"rest": "full_sleep"`
+   e a recuperação de PV/mana no mesmo turno), `scene`, `menu`,
    `mentions`, `narrative` (escrita a partir da resolução; o texto inteiro
    que o jogador vê, com 🎲/⚙️ e o menu 5 + 1).
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada gravado;

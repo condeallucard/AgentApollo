@@ -25,8 +25,15 @@ O engine faz o determinístico e **lista** o que pede decisão:
 - 🗣️ rumores chegam às regiões (viram conhecimento regional);
 - ▶ iniciativa vencida de NPCs (dizendo se o NPC está em cena), prazos de
   quest, condições que terminaram, troca de estação e **recuperação**: quem
-  (PC e presentes) passou dias abaixo do máximo de PV ou mana — aplique o
+  (PC e presentes) descansou abaixo do máximo de PV ou mana — aplique o
   repouso do período (`combat.json#hp_recovery`, `magic.json#recovery`).
+  O gatilho é o **descanso**, não a virada da data: turno `rest.*` ou
+  `time.rest`, um dia inteiro de tick/skip, ou `time.rest` declarado num
+  turno composto (`"time": {"advance_minutes": 300, "rest": "full_sleep"}`,
+  a chave da regra de recuperação). Dormir da madrugada à manhã do mesmo dia
+  recupera; conversar até depois da meia-noite, não. Aplique a recuperação
+  no próprio turno do descanso: quem já está no máximo depois dele sai da
+  lista.
 
 Para cada pendência: papel World (facções, condições, domínio) ou papel NPC
 (`rpg-npc-act`), registrado num turno `world.*` com eventos `offscreen: true`

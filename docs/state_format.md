@@ -453,7 +453,10 @@ gera `ECHO_ONLY_NEGATIVE` (avisos no `apply`, `validate` e `recap`).
 }
 ```
 
-Campos opcionais do turno: `config` (diais a mesclar em
+Campos opcionais do turno: `time.rest` (repouso num turno composto cujo
+`intent.type` não é `rest.*`, ex. `"full_sleep"`, a chave da regra de
+recuperação do universo; com ele o apply lista a recuperação pendente mesmo
+sem virar o dia), `config` (diais a mesclar em
 `campaign.json#config`; aceito só em `creation.*` ou `meta.config`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC), `casts`

@@ -12,6 +12,21 @@
 
 ## Resolvidos
 
+- 2026-10-06 · `klein_caelwyn` T000074 · **Visto no chat de jogo:** Klein
+  dorme da madrugada (03:40) até a manhã do mesmo dia 5 e o engine não lista
+  a recuperação; o DM teve de procurar a regra (aplicou certo, à mão). No
+  histórico, o mesmo gatilho errou ao contrário: T000067 (conversa das 17:50
+  à 01:40) listou "Recuperação" só por virar a data, e T000051 listou a mana
+  que o próprio turno já tinha devolvido. Causa: a pendência estava presa à
+  virada do dia (`end_abs > start_abs`), não ao descanso, e lia só a ficha de
+  antes. **Resolvido (2026-10-06):** `engine/world.py` `rested()` — o
+  gatilho é turno `rest.*`/`time.rest`, um dia inteiro de tick/skip, ou
+  `time.rest` declarado num turno composto; `recovery_due` lista só quem
+  estava abaixo do máximo antes E continua depois. Documentado em
+  `gm/time_and_world.md`, `gm/combat.md`, `docs/state_format.md` e skill
+  `rpg-turn`. Quatro testes em `tests/test_world_tick.py` (reprovam no
+  código antigo). Sem estresse: nenhum roteiro cobre descanso e o unitário
+  basta.
 - 2026-10-06 · `klein_caelwyn` T000067 · **Pedido do jogador (continuação):**
   trazer do NARUTO RPG o que faz o NPC de vínculo ser pessoa e andar sozinho.
   **Resolvido (2026-10-06):** `policies/gm_conduct.md` "NPC de vínculo":
