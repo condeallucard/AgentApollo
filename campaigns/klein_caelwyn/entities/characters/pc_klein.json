@@ -36,7 +36,7 @@
       "max": 20
     },
     "mana": {
-      "current": 3850,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -259,6 +259,26 @@
         "tags": [
           "chave",
           "presente"
+        ]
+      },
+      {
+        "id": "item_trouxa_comida",
+        "name": "Trouxa de pano com pão, queijo duro e duas maçãs (de Seraphine)",
+        "qty": 1,
+        "weight_kg": 0.8,
+        "value_copper": 2,
+        "tags": [
+          "comida"
+        ]
+      },
+      {
+        "id": "item_bilhete_gerhardt_selo",
+        "name": "Bilhete de Gerhardt: o selo do Guardião está com o camareiro; a apresentação à corte é nesta estação, o dia é de Klein",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento"
         ]
       }
     ],

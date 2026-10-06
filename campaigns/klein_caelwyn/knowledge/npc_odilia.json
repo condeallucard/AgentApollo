@@ -249,6 +249,45 @@
         "day": 162002,
         "turn": "T000049"
       }
+    },
+    {
+      "belief": "Aurel manda Odília anotar no livro da casa que nenhum contrato de criado muda sem perguntar à pessoa",
+      "about": [
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0410",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Ordem do marquês: nenhum contrato de criado da casa muda sem perguntar à pessoa; anotar no livro da casa",
+      "about": [
+        "npc_aurel",
+        "fac_casa_caelwyn"
+      ],
+      "source": "told",
+      "via": "npc_aurel",
+      "confidence": "high",
+      "id": "K0416",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

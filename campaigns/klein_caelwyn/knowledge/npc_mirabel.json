@@ -581,6 +581,25 @@
         "turn": "T000040",
         "reason": "retcon:footwork_terra (aprovado pelo jogador: o trabalho de pés do boxe é conhecimento da Terra, exclusivo do Reencarnado; NPC não pede para replicá-lo — SM §5-A)"
       }
+    },
+    {
+      "belief": "Mirabel volta ao treino na escola de espada da casa Valdric e repete sozinha o passo com que o herdeiro a desviou",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0406",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

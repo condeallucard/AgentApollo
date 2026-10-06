@@ -1013,6 +1013,47 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "Do telhado, Klein reclama mentalmente com Apeiron que a noite cara o deixaria pobre; Apeiron faz a conta (4%) e devolve uma pergunta; Klein vai dormir",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000078",
+      "confidence": "high",
+      "id": "K0399",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "De manhã, Klein acha a trouxa de comida da mãe; Tobi entrega o bilhete de Gerhardt (o dia da apresentação é de Klein) e conta que Thomas saiu antes do galo",
+      "about": [
+        "pc_klein",
+        "npc_tobi",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000085",
+      "confidence": "high",
+      "id": "K0411",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

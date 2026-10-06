@@ -14,13 +14,13 @@
   ],
   "mood": "divertido",
   "next_initiative": {
-    "day": 162003
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000050",
-    "decision": "Acompanha do telhado o panorama da noite e lembra que a noite é curta e o esgoto é cedo",
+    "turn": "T000052",
+    "decision": "No pátio, comenta o bilhete do tio: ou aprendeu, ou aprendeu a parecer",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000050"
+  "last_appearance_turn": "T000052"
 }

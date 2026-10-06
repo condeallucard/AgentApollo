@@ -472,6 +472,26 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "Aurel manda Odília anotar no livro da casa que nenhum contrato de criado muda sem perguntar à pessoa",
+      "about": [
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0409",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

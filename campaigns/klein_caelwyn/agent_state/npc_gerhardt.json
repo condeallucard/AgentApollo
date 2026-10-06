@@ -29,17 +29,18 @@
     "current_step": 1
   },
   "intentions": [
-    "Acertar com o camareiro o selo e a apresentação do Guardião"
+    "Apresentar o Guardião à corte no dia que o herdeiro escolher"
   ],
   "mood": "em paz, pela primeira vez em anos",
   "next_initiative": {
-    "day": 162002
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000044",
-    "decision": "Responde que sim, é a melhor coisa para a casa desde que enterrou o bisavô; fica para acertar a papelada com o camareiro",
+    "turn": "T000052",
+    "decision": "Fora de cena: acerta com o camareiro-mor o selo do Guardião e manda bilhete ao herdeiro perguntando o dia da apresentação à corte nesta estação",
     "uses_knowledge": [
-      "K0205"
+      "K0359",
+      "K0337"
     ]
   },
   "reflections": [
@@ -52,5 +53,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000050"
+  "last_appearance_turn": "T000052"
 }

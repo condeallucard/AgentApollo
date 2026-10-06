@@ -476,6 +476,28 @@
       ],
       "created_turn": "T000050",
       "resolved_turn": null
+    },
+    {
+      "id": "M0029",
+      "kind": "decision",
+      "text": "Klein escolhe o dia da sua apresentação à corte como Guardião (nesta estação; Gerhardt acerta o resto)",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "events": [
+        "E000080",
+        "E000081",
+        "E000082",
+        "E000083",
+        "E000084",
+        "E000085"
+      ],
+      "created_turn": "T000052",
+      "resolved_turn": null
     }
   ]
 }

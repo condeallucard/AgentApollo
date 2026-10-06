@@ -29,18 +29,18 @@
     "current_step": 0
   },
   "intentions": [
-    "Voltar ao treino na escola de espada da casa",
     "Entender como o herdeiro Caelwyn a derrubou"
   ],
-  "mood": "leve",
+  "mood": "concentrada",
   "next_initiative": {
-    "day": 162001
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000036",
-    "decision": "Fora de cena: manda um bilhete ao solar — 'Amanhã, terceira hora, pátio. Os pés. — M.'",
+    "turn": "T000052",
+    "decision": "Fora de cena: volta ao treino na escola de espada da casa Valdric e passa a manhã repetindo, sozinha, o passo de pés com que o herdeiro a desviou",
     "uses_knowledge": [
-      "K0195"
+      "K0195",
+      "K0180"
     ]
   },
   "reflections": [
@@ -53,5 +53,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000049"
+  "last_appearance_turn": "T000052"
 }

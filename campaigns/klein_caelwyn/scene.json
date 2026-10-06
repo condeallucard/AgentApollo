@@ -1,30 +1,31 @@
 {
   "location": "loc_solar_caelwyn",
-  "time_label": "noite do dia 3, telhado do solar",
+  "time_label": "amanhecer do dia 4, pátio do solar",
   "present": [
     "pc_klein",
+    "npc_tobi",
     "npc_apeiron"
   ],
-  "situation": "Depois do jantar, Klein está no telhado do solar olhando a noite de Ars, escolhendo para onde ir; tem 2 ouros e 976 cobres; amanhã cedo, os esgotos.",
+  "situation": "Dia da exclusiva dos esgotos. Bilhete de Gerhardt pede o dia da apresentação à corte; Thomas saiu antes do galo atrás dos homens do Urso. Klein tem a trouxa de comida da mãe.",
   "recent": [
-    "Contraproposta de Klein não convence Gerhardt: o chamado está nos 12 ouros; a corte precisa ver o herdeiro tecer antes de negociar",
-    "Klein retece a ala leste do palácio numa tarde; o camareiro-mor aceita 16 ouros e 1 inspeção por semana; a Condessa Orsen o convida ao salão",
     "Klein aceita o ofício de Guardião; Thomas relata que os homens de Lorenz vigiam a Rua dos Cordoeiros",
     "Thomas deduz que o ouro veio depois da flecha; mesada de 2 ouros buscada com Odília; 2 h de espada; Thomas dá a chave do arsenal; Aurel chama para o jantar e elogia o duelo",
-    "Promessa a Aurel (sair se a casa decidir a vida de alguém); Aurel: última vez que assinou por alguém; jantar com Seraphine; do telhado, o mapa da noite de Ars e a casa de banhos do cisne"
+    "Promessa a Aurel (sair se a casa decidir a vida de alguém); Aurel: última vez que assinou por alguém; jantar com Seraphine; do telhado, o mapa da noite de Ars e a casa de banhos do cisne",
+    "Apeiron faz a conta da noite (4%); Klein dorme e acorda no dia 4 com a mana cheia",
+    "Dia 4: Gerhardt pergunta o dia da apresentação à corte; Thomas saiu atrás dos homens do Urso; Lorenz manda guardar rostos; Aurel: nenhum contrato de criado muda sem perguntar"
   ],
-  "last_image": "o vapor branco das três chaminés da casa de banhos e o cisne de mármore sobre o portão, lá na cidade alta",
+  "last_image": "Apeiron sentado na borda do bebedouro dos cavalos, os pés balançando no ar",
   "pending_menu": {
     "options": [
-      "O Coliseu: as lutas da noite e as apostas",
-      "A Três Barris, na Rua do Malte: a caneca de graça que Greta prometeu",
-      "A Casa do Jardim Âmbar: cortesãs livres, por contrato, a partir de duas pratas a noite",
-      "A Rua das Lanternas, só nas casas onde os Seis Olhos não veem selo nenhum (de 5 a 15 cobres)",
-      "A casa de banhos do cisne de mármore, na cidade alta, onde as carruagens chegam com o brasão coberto"
+      "Ir direto ao ralo antigo da Três Barris, que ficou aberto, e descer por ali",
+      "Passar antes na guilda e falar com o mestre Konrad sobre a descida",
+      "Começar pelas bocas de grade torta debaixo das pontes, junto ao Mercado do Rio",
+      "Responder ao tio antes de sair, escolhendo o dia da apresentação à corte",
+      "Tomar café com a mãe antes de descer para debaixo da cidade"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000050"
+    "served_turn": "T000052"
   },
   "pending_question": null,
-  "updated_turn": "T000050"
+  "updated_turn": "T000052"
 }

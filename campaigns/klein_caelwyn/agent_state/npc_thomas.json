@@ -36,12 +36,10 @@
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000049",
-    "decision": "Eco do duelo: depois de ver o herdeiro treinar, dá a ele a segunda chave do arsenal, que só o mestre de armas tinha — queria vê-lo lutar de verdade e viu",
+    "turn": "T000052",
+    "decision": "Executa o próprio plano: sai antes do galo, a pé, de gibão velho e sem brasão, para seguir os homens do Urso",
     "uses_knowledge": [
-      "K0166",
-      "K0182",
-      "K0194"
+      "K0364"
     ]
   },
   "reflections": [
@@ -54,5 +52,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000049"
+  "last_appearance_turn": "T000052"
 }

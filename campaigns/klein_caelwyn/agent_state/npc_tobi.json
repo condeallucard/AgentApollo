@@ -6,10 +6,10 @@
   "mood": null,
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000035",
-    "decision": "Acena com a escova para a janela do herdeiro",
+    "turn": "T000052",
+    "decision": "Entrega o bilhete do palácio e conta que Thomas saiu antes do galo sem dizer para onde",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000035"
+  "last_appearance_turn": "T000052"
 }

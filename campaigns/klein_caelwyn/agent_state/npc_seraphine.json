@@ -14,14 +14,12 @@
   ],
   "mood": "contente, atenta",
   "next_initiative": {
-    "day": 162001
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000050",
-    "decision": "Iniciativa no jantar: percebe que pai e filho conversaram, não pergunta; manda o filho levar capa e voltar antes do galo",
-    "uses_knowledge": [
-      "K0020"
-    ]
+    "turn": "T000052",
+    "decision": "Deixa à porta do filho uma trouxa de comida e um bilhete para o dia do esgoto",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -33,5 +31,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000050"
+  "last_appearance_turn": "T000052"
 }

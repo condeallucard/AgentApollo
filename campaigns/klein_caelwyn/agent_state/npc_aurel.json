@@ -15,15 +15,12 @@
   ],
   "mood": "aliviado, envergonhado, firme",
   "next_initiative": {
-    "day": 162002
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000050",
-    "decision": "Ouve a promessa do filho, admite que assinou o noivado sem perguntar e diz que foi a última vez que assinou a vida de alguém nesta casa; aceita a promessa e o 'do nosso jeito'",
-    "uses_knowledge": [
-      "K0149",
-      "K0156"
-    ]
+    "turn": "T000052",
+    "decision": "Fora de cena: pela promessa da véspera, manda Odília anotar no livro da casa que nenhum contrato de criado muda sem perguntar à pessoa",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -35,5 +32,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000050"
+  "last_appearance_turn": "T000052"
 }

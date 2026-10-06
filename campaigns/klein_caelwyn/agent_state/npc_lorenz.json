@@ -20,12 +20,13 @@
   ],
   "mood": "grato, contido",
   "next_initiative": {
-    "day": 162002
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000036",
-    "decision": "Fora de cena: manda dois homens sem faixa carmesim vigiarem a Rua dos Cordoeiros, para ver quem mais procura o flecheiro",
+    "turn": "T000052",
+    "decision": "Fora de cena: mantém os dois vigias na Rua dos Cordoeiros e manda que guardem o rosto de todo mundo que perguntar pelo flecheiro",
     "uses_knowledge": [
+      "K0318",
       "K0212"
     ]
   },
@@ -39,5 +40,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000049"
+  "last_appearance_turn": "T000052"
 }

@@ -512,6 +512,26 @@
         "day": 162002,
         "turn": "T000044"
       }
+    },
+    {
+      "belief": "Gerhardt acerta com o camareiro-mor o selo do Guardião e manda bilhete ao herdeiro perguntando o dia da apresentação à corte",
+      "about": [
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000080",
+      "confidence": "high",
+      "id": "K0403",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

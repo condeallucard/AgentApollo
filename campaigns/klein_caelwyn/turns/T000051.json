@@ -1,0 +1,156 @@
+{
+  "turn": "T000051",
+  "session": "S0002",
+  "base_revision": 48,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 1330
+  },
+  "player_input": "Dizer mentalmente a Apeiron: 'Complicado' — com 5000 cobres, 2 pratas por noite deixa pobre rápido e o lugar dos ricos deve ser mais caro; ir dormir para o próximo dia",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_apeiron"
+    ],
+    "summary": "Dizer mentalmente a Apeiron que a noite cara o deixaria pobre rápido; ir dormir para o dia seguinte"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Apeiron (presente, graça livre) responde com a conta e com pergunta: 200 de 4976 são 4%; a mesada se repete e a coroa paga 8 ouros no fim da estação; o preço do cisne ele não sabe. Sem bênção pedida. Klein dorme até o amanhecer do dia 4: sono inteiro recupera a mana (rules/magic.json#recovery.full_sleep)",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Responde em voz alta, como professor velho: quatro por cento não é ficar pobre; lembra a mesada que se repete e os 8 ouros da coroa; não sabe o preço do cisne e devolve uma pergunta",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000077"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "rules/magic.json#recovery.full_sleep (noite inteira de sono)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Do telhado, Klein reclama mentalmente com Apeiron que a noite cara o deixaria pobre; Apeiron faz a conta (4%) e devolve uma pergunta; Klein vai dormir",
+      "actors": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 2
+    },
+    {
+      "type": "rest",
+      "summary": "Klein dorme a noite inteira no solar e acorda ao amanhecer do dia 4 com a mana cheia",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "Apeiron faz a conta da noite (4%); Klein dorme e acorda no dia 4 com a mana cheia",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 470
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "amanhecer do dia 4, quarto de Klein no solar",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Dia da exclusiva dos esgotos (quest_esgotos_cidade_baixa). Thomas vai seguir hoje os homens do Urso. Klein acordou com a mana cheia.",
+    "last_image": "a luz cinza-azulada na janela e o cheiro de pão subindo da cozinha"
+  },
+  "menu": {
+    "options": [
+      "Ir direto ao ralo antigo da Três Barris, que ficou aberto, e descer por ali",
+      "Passar antes na guilda e falar com o mestre Konrad sobre a descida",
+      "Começar pelas bocas de grade torta debaixo das pontes, junto ao Mercado do Rio",
+      "Procurar Thomas antes que ele saia atrás dos homens do Urso e combinar um sinal",
+      "Tomar café com a mãe antes de descer para debaixo da cidade"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_odilia",
+    "npc_thomas",
+    "npc_konrad",
+    "loc_solar_caelwyn",
+    "loc_casa_jardim_ambar",
+    "loc_banhos_do_cisne",
+    "loc_cervejaria_tres_barris",
+    "loc_mercado_do_rio",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "Klein ficou um tempo olhando o vapor da casa de banhos, os cotovelos nos joelhos. Não abriu a boca: falou para dentro, para o espaço entre as coisas, onde sabia que seria ouvido.\n\n*— Complicado. Eu tenho uns cinco mil cobres. Se a porta do Jardim Âmbar começa em duas pratas, são duzentos cobres por noite, e eu fico pobre rápido. E ainda tem o lugar da gente rica, que deve ser mais caro ainda.*\n\nApeiron descruzou os braços e sentou no ar ao lado dele, de pernas cruzadas sobre o nada, como num banco de praça.\n\n— Duzentos de quatro mil novecentos e setenta e seis — disse, em voz alta, porque ninguém além de Klein jamais o ouvia. — Quatro por cento, professor. Você reprovaria um aluno que chamasse isso de \"ficar pobre rápido\".\n\nInclinou a cabeça, aquela calma sorridente no lugar do rosto.\n\n— E a ordem da Odília diz *e assim nas próximas*. E a coroa paga oito ouros no seu nome no fim da estação. Quantas noites de duas pratas cabem nisso? Faça a conta você; é mais divertido.\n\nApontou com o queixo para as três chaminés.\n\n— Quanto ao cisne, eu não sei o preço. Nem você. — Uma pausa de professor velho. — Desde quando o homem que estudou o infinito mede a noite pelo preço da porta antes de perguntar na porta?\n\nAo longe, no Coliseu, alguém caiu e a arquibancada rugiu. O vapor branco continuou subindo.\n\nKlein se levantou, sacudiu a poeira da calça e desceu pela janela do quarto. Deixou a capa no gancho, sem uso, tirou as botas e dormiu de lado, com a faixa preta enrolada no pulso, enquanto Ars seguia acordada sem ele.\n\n---\n\nO galo da estrebaria cantou antes do sol. A luz que entrava pela janela era cinza-azulada, e o pátio lá embaixo cheirava a pão: a cozinha já tinha acendido o forno. Klein acordou inteiro, com a mana cheia até a borda, como sempre depois de uma noite de sono.\n\nEra o dia 4 da primavera. Hoje, os esgotos.\n\n💧 Mana 4000/4000 (noite inteira de sono)\n\n1. Ir direto ao ralo antigo da Três Barris, que ficou aberto, e descer por ali\n2. Passar antes na guilda e falar com o mestre Konrad sobre a descida\n3. Começar pelas bocas de grade torta debaixo das pontes, junto ao Mercado do Rio\n4. Procurar Thomas antes que ele saia atrás dos homens do Urso e combinar um sinal\n5. Tomar café com a mãe antes de descer para debaixo da cidade\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162003,
+    "report": [
+      "🗣️ rumor R0006 chegou a loc_palacio_de_prata",
+      "🗣️ rumor R0006 chegou a loc_ars"
+    ],
+    "pending": [
+      "Recuperação em 1 dia(s): pc_klein mana 3850/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "Iniciativa vencida: npc_apeiron age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_aurel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerhardt age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorenz age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 49,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 360,
+    "label": "K450 Primavera 4, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000078",
+      "E000079"
+    ],
+    "knowledge": [
+      "K0398",
+      "K0399",
+      "K0400",
+      "K0401",
+      "K0402"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T00:12:11+00:00"
+}

@@ -191,6 +191,175 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Do telhado, Klein reclama mentalmente com Apeiron que a noite cara o deixaria pobre; Apeiron faz a conta (4%) e devolve uma pergunta; Klein vai dormir",
+      "actors": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 2,
+      "id": "E000078",
+      "turn": "T000051",
+      "day": 162003,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Klein dorme a noite inteira no solar e acorda ao amanhecer do dia 4 com a mana cheia",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 1,
+      "id": "E000079",
+      "turn": "T000051",
+      "day": 162003,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Gerhardt acerta com o camareiro-mor o selo do Guardião e manda bilhete ao herdeiro perguntando o dia da apresentação à corte",
+      "actors": [
+        "npc_gerhardt",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000080",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Lorenz manda os dois vigias da Rua dos Cordoeiros guardarem o rosto de todo mundo que perguntar pelo flecheiro",
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_ars",
+      "witnesses": [],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000081",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Mirabel volta ao treino na escola de espada da casa Valdric e repete sozinha o passo com que o herdeiro a desviou",
+      "actors": [
+        "npc_mirabel"
+      ],
+      "location": "loc_ars",
+      "witnesses": [],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000082",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Sir Thomas sai do solar antes do galo, a pé e sem brasão, para seguir os homens do Urso na Rua dos Cordoeiros",
+      "actors": [
+        "npc_thomas"
+      ],
+      "location": "loc_rua_cordoeiros",
+      "witnesses": [
+        "npc_tobi"
+      ],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000083",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Aurel manda Odília anotar no livro da casa que nenhum contrato de criado muda sem perguntar à pessoa",
+      "actors": [
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000084",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "De manhã, Klein acha a trouxa de comida da mãe; Tobi entrega o bilhete de Gerhardt (o dia da apresentação é de Klein) e conta que Thomas saiu antes do galo",
+      "actors": [
+        "pc_klein",
+        "npc_tobi",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2,
+      "id": "E000085",
+      "turn": "T000052",
+      "day": 162003,
+      "minute": 380,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

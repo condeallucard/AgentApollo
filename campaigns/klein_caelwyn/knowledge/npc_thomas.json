@@ -460,6 +460,25 @@
         "day": 162002,
         "turn": "T000049"
       }
+    },
+    {
+      "belief": "Sir Thomas sai do solar antes do galo, a pé e sem brasão, para seguir os homens do Urso na Rua dos Cordoeiros",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000083",
+      "confidence": "high",
+      "id": "K0408",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000052"
+      }
     }
   ]
 }

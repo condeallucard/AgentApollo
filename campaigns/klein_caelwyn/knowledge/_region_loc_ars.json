@@ -131,6 +131,24 @@
         "day": 162002,
         "turn": "T000035"
       }
+    },
+    {
+      "belief": "As janelas da ala leste do Palácio de Prata brilham diferente desde ontem: o herdeiro Caelwyn reteceu as proteções numa tarde",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "rumor",
+      "via": "R0006",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0402",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000051"
+      }
     }
   ]
 }
