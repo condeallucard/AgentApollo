@@ -1,0 +1,216 @@
+{
+  "turn": "T000059",
+  "session": "S0002",
+  "base_revision": 56,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 650
+  },
+  "player_input": "Aceitar a decisão do chefe de guilda e vender a cobra no balcão de material: couro, presas, o que valer",
+  "intent": {
+    "type": "trade.sell",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad"
+    ],
+    "summary": "Aceitar que o tamanho do veio fique fora do relatório; vender a cobra no balcão de material"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Klein aceita a proposta de Konrad: o tamanho do veio fica fora do papel (sabem Klein, Konrad e Hilda). Venda sem negociação (tabela da casa): couro inteiro de C = 200 cobres pela escada de ranks do balcão, ×2 por raridade real (C acima da faixa de Asura, tamanho de duas peles e meia) = 400; presas 2 × 50 = 100. Carne não compram (comeu cristal). Total 500",
+  "npc_decisions": [
+    {
+      "npc": "npc_konrad",
+      "decision": "Aceita o pacto dos três e manda o balcão pagar pela tabela da casa, sem conversa",
+      "uses_knowledge": [
+        "K0445"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Vistoriar a abóbada sob o rio amanhã cedo com Hilda e o mago da filial",
+          "Manter o tamanho do veio fora do papel: só ele, o Wyn e Hilda sabem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 500,
+      "reason": "venda da cobra C no balcão de material da guilda: couro 400 + presas 100"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "couro_cobra_c_inteiro",
+        "region": "loc_ars",
+        "price_copper": 400,
+        "turn": "T000059",
+        "basis": "sem item na tabela: escada de ranks dos couros praticados no mesmo balcão (E 2, D 20 em T000030) → C 200; comprador da guilda",
+        "variation": {
+          "kind": "raridade",
+          "note": "cobra C, acima da faixa de Asura (fauna.json), com tamanho de duas peles e meia: ×2 sobre a base 200"
+        }
+      }
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "presa_cobra_c",
+        "region": "loc_ars",
+        "price_copper": 50,
+        "turn": "T000059",
+        "basis": "meia prata cada; presa de C no balcão da guilda, sem item na tabela, um quarto do couro base de C"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "O Wyn aceitou deixar o tamanho do veio fora do relatório; só ele, o Wyn e Hilda sabem",
+        "about": [
+          "pc_klein",
+          "loc_camara_do_veio"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O tamanho do veio sob o rio fica fora do papel; só o mestre, o Wyn e eu sabemos",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Klein aceita deixar o tamanho do veio fora do relatório (só Klein, Konrad e Hilda sabem) e vende a cobra C no balcão de material da guilda por 5 pratas (couro e presas)",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Pacto dos três sobre o veio (Klein, Konrad, Hilda); cobra vendida por 5 pratas no balcão",
+    "persistent": [
+      {
+        "kind": "secret",
+        "text": "O tamanho do veio de cristal sob o rio fica fora do relatório da guilda: sabem só Klein, Konrad e Hilda",
+        "importance": 7,
+        "related": [
+          "pc_klein",
+          "npc_konrad",
+          "npc_hilda",
+          "loc_camara_do_veio"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "fim da manhã do dia 4, pátio de trás da guilda",
+    "present": [
+      "pc_klein",
+      "npc_konrad",
+      "npc_hilda",
+      "npc_apeiron"
+    ],
+    "situation": "Cobra vendida (5 pratas) e quest paga (5 pratas); pacto dos três sobre o veio. Klein tem 5.976 cobres, o cristal e o disco no Vazio; a vistoria da abóbada é amanhã cedo; Thomas está seguindo os homens do Urso.",
+    "last_image": "o homem do balcão contando as moedas na tábua da janela, e a cobra já com o primeiro corte do facão"
+  },
+  "menu": {
+    "options": [
+      "Ir à Três Barris provar a caneca que Greta separou",
+      "Mostrar o disco de metal entalhado a Konrad antes de sair e perguntar se ele já viu aquela escrita",
+      "Pegar para si os bichos das galerias de cima como quest E, antes que voltem aos ralos",
+      "Ir à Rua dos Cordoeiros ver de longe se Thomas está na cola dos homens do Urso",
+      "Voltar ao solar e examinar o disco com calma, comparando a escrita com os livros da casa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_apeiron",
+    "npc_cobra_do_veio",
+    "npc_greta",
+    "npc_thomas",
+    "npc_lorenz",
+    "loc_guilda_ars",
+    "loc_cervejaria_tres_barris",
+    "loc_rua_cordoeiros",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "Klein pegou o cristal da mesa e o devolveu ao Vazio.\n\n— Fechado, mestre. O tamanho fica fora do papel. Somos três: o senhor, eu e a Hilda.\n\nKonrad assentiu uma vez, curto, como quem assina embaixo.\n\n— Três é um número que ainda guarda segredo. — Bateu o dedo na mesa. — Quatro já não.\n\nVirou-se para o balcão de material, uma janela larga aberta para o pátio, com uma tábua de preços pregada ao lado e um homem magro de avental de couro que já estava de facão na mão, olhando para a cobra como quem olha para um mês de serviço.\n\n— Pesa, mede e paga o que vale — disse Konrad. — Tabela da casa, sem conversa.\n\nO homem do balcão andou ao longo do corpo com uma vara de medir, contou os palmos em voz baixa, abriu a boca da cobra com as duas mãos e assobiou para as presas, curvas e amarelas, do comprimento de um antebraço. Fez a conta num pedaço de ardósia, apagou com a manga e fez de novo.\n\n— Couro de C inteiro, sem furo nenhum: duas pratas pela tabela. Esta dá duas peles e meia de uma C comum, então pago duas vezes. — Bateu o giz. — Quatro pratas. As presas, meia prata cada. Cinco pratas, senhor Wyn. A carne não compro: cobra que comeu cristal, ninguém sabe o que faz na barriga de gente.\n\nContou as moedas na tábua da janela, uma a uma.\n\nAtrás de Klein, os aventureiros já tinham voltado para as mesas compridas, mas falavam baixo e olhavam pela porta, e um deles contava nos dedos o tamanho da cobra para quem tinha chegado atrasado.\n\n💰 +5 pratas (couro inteiro de C, de tamanho fora do comum, 4 pratas; duas presas, 1 prata) → bolsa: 2 ouros, 10 pratas e 976 cobres (5.976 cobres ao todo)\n⚙️ preço do balcão: couro inteiro E 2 cobres e D 20 (praticados em T000030); C 200 pela mesma escada de ranks; ×2 pela raridade real (cobra C, acima da faixa de Asura, com duas peles e meia de tamanho)\n\n1. Ir à Três Barris provar a caneca que Greta separou\n2. Mostrar o disco de metal entalhado a Konrad antes de sair e perguntar se ele já viu aquela escrita\n3. Pegar para si os bichos das galerias de cima como quest E, antes que voltem aos ralos\n4. Ir à Rua dos Cordoeiros ver de longe se Thomas está na cola dos homens do Urso\n5. Voltar ao solar e examinar o disco com calma, comparando a escrita com os livros da casa\n6. Outra ação (descreva)",
+  "revision_after": 57,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 680,
+    "label": "K450 Primavera 4, 11:20"
+  },
+  "assigned": {
+    "events": [
+      "E000095"
+    ],
+    "knowledge": [
+      "K0454",
+      "K0455",
+      "K0456",
+      "K0457",
+      "K0458",
+      "K0459"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0037"
+    ]
+  },
+  "applied_at": "2026-10-06T10:37:03+00:00"
+}

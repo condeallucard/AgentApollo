@@ -619,6 +619,24 @@
       ],
       "created_turn": "T000058",
       "resolved_turn": null
+    },
+    {
+      "id": "M0037",
+      "kind": "secret",
+      "text": "O tamanho do veio de cristal sob o rio fica fora do relatório da guilda: sabem só Klein, Konrad e Hilda",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000095"
+      ],
+      "created_turn": "T000059",
+      "resolved_turn": null
     }
   ]
 }

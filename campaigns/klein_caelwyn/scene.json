@@ -1,32 +1,32 @@
 {
   "location": "loc_guilda_ars",
-  "time_label": "manhã do dia 4, pátio de trás da guilda",
+  "time_label": "fim da manhã do dia 4, pátio de trás da guilda",
   "present": [
     "pc_klein",
     "npc_konrad",
     "npc_hilda",
     "npc_apeiron"
   ],
-  "situation": "Quest paga (5 pratas). Konrad perguntou, em voz baixa, quem mais sabe do tamanho do veio e propõe deixá-lo fora do relatório. A cobra ainda está no pátio, por vender; o disco está no Vazio.",
+  "situation": "Cobra vendida (5 pratas) e quest paga (5 pratas); pacto dos três sobre o veio. Klein tem 5.976 cobres, o cristal e o disco no Vazio; a vistoria da abóbada é amanhã cedo; Thomas está seguindo os homens do Urso.",
   "recent": [
-    "Apresentação à corte marcada por Klein para o dia 6; Greta dá a lanterna do marido; nos esgotos, uma mana maior que um D, fundo, para lá do rio",
     "46 bichos nas galerias de cima; sob o rio, cobra-d'água C dormindo num veio de cristal de mana do tamanho de uma carroça, numa câmara antiga de abóbada rachada",
     "Abóbada sob o rio segura com Terra de Santo (dois pilares, rachadura selada); Klein quer cobrar da guilda a abóbada e a cobra",
     "Pedaço de cristal e disco entalhado tirados da câmara; cobra C morta com um golpe; entregue no pátio da guilda; Konrad: a quest é C, onde está o resto?",
-    "Quest dos esgotos concluída como C (5 pratas); vistoria da abóbada amanhã para cobrar da cidade; Konrad quer o tamanho do veio fora do papel; regra de mesa TR0001 (Seis Olhos)"
+    "Quest dos esgotos concluída como C (5 pratas); vistoria da abóbada amanhã para cobrar da cidade; Konrad quer o tamanho do veio fora do papel; regra de mesa TR0001 (Seis Olhos)",
+    "Pacto dos três sobre o veio (Klein, Konrad, Hilda); cobra vendida por 5 pratas no balcão"
   ],
-  "last_image": "a bolsinha de couro com cinco pratas ao lado do cristal azul, em cima da mesa de esfolar",
+  "last_image": "o homem do balcão contando as moedas na tábua da janela, e a cobra já com o primeiro corte do facão",
   "pending_menu": {
     "options": [
-      "\"Só eu e o senhor. E a Hilda, que não se surpreende.\" Aceitar que o tamanho do veio fique fora do papel por enquanto",
-      "\"Escreve tudo, mestre. Se a cidade baixa não for consultada, eu mesmo vou consultar por ela.\"",
-      "Pegar para si os bichos das galerias de cima, como quest E, antes que voltem aos ralos",
-      "Vender a cobra no balcão de material: couro, presas, o que valer",
-      "Mostrar a Konrad o disco de metal entalhado e perguntar se ele já viu aquela escrita"
+      "Ir à Três Barris provar a caneca que Greta separou",
+      "Mostrar o disco de metal entalhado a Konrad antes de sair e perguntar se ele já viu aquela escrita",
+      "Pegar para si os bichos das galerias de cima como quest E, antes que voltem aos ralos",
+      "Ir à Rua dos Cordoeiros ver de longe se Thomas está na cola dos homens do Urso",
+      "Voltar ao solar e examinar o disco com calma, comparando a escrita com os livros da casa"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000058"
+    "served_turn": "T000059"
   },
   "pending_question": null,
-  "updated_turn": "T000058"
+  "updated_turn": "T000059"
 }

@@ -568,6 +568,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Klein aceita deixar o tamanho do veio fora do relatório (só Klein, Konrad e Hilda sabem) e vende a cobra C no balcão de material da guilda por 5 pratas (couro e presas)",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000095",
+      "turn": "T000059",
+      "day": 162003,
+      "minute": 680,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

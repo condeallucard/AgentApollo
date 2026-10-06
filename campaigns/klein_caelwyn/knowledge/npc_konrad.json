@@ -139,6 +139,46 @@
         "day": 162003,
         "turn": "T000058"
       }
+    },
+    {
+      "belief": "Klein aceita deixar o tamanho do veio fora do relatório (só Klein, Konrad e Hilda sabem) e vende a cobra C no balcão de material da guilda por 5 pratas (couro e presas)",
+      "about": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000095",
+      "confidence": "high",
+      "id": "K0456",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000059"
+      }
+    },
+    {
+      "belief": "O Wyn aceitou deixar o tamanho do veio fora do relatório; só ele, o Wyn e Hilda sabem",
+      "about": [
+        "pc_klein",
+        "loc_camara_do_veio"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0458",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000059"
+      }
     }
   ]
 }
