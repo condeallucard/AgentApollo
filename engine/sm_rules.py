@@ -397,7 +397,13 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
     for qid, q in c.quests().items():
         if q.get("type") != "guild" or q.get("rank") not in table:
             continue
-        copper = (q.get("reward") or {}).get("copper")
+        reward = q.get("reward") or {}
+        if reward.get("pending"):  # a acertar em cena (reclassificação, negociação): o valor fecha com a quest
+            if q.get("status") == "completed":
+                rep.error("QUEST_REWARD_PENDING", "quest concluída com recompensa a acertar: grave reward.copper e "
+                                                  "reward.pending false no mesmo turno", f"quests/{qid}.json")
+            continue
+        copper = reward.get("copper")
         if copper is None:
             continue
         paid = int(copper) + int(q.get("advance_paid_copper", 0) or 0)
@@ -408,7 +414,8 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
             hi = max(hi, daily[1] * days)
         if not lo <= paid <= hi and not q.get("reward_reason"):
             rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
-                                      f"(SM §24; justificar em 'reward_reason')", f"quests/{qid}.json")
+                                      f"(SM §24; justificar em 'reward_reason', ou 'reward.pending': true se o valor será acertado em cena)",
+                      f"quests/{qid}.json")
 
 
 # ---------------------------------------------------------------- vitória tem eco (SM §38-A)

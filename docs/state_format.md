@@ -233,6 +233,11 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço
   `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
   e `name`. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
+- **Contêiner dimensional:** item com `"container": "<id do traço>"` fica
+  num traço do dono que declara `mechanics.dimensional_storage`
+  (ex.: `bolso_do_viajante`, SM XI-4) e não conta na carga (`OVERLOADED`).
+  Guardar ou tirar = `set inventory.carried[id=…].container`. Contêiner que
+  o dono não tem é recusado (`CONTAINER_UNKNOWN`).
 - `abilities.heritage[]` (Herança, SM XI-5) = `{name, effect, discipline,
   stage}`; `discipline` tem rank na ficha (`HERITAGE_SCHEMA`); `stage` é o
   estágio DESTRAVADO (`contida|inicial|total`) e só sobe com reason
@@ -362,6 +367,9 @@ materiais, não da quest. Escolta grava `escort_days`: o teto passa a ser
 `economy.json#escort.daily[rank]` × dias, e comida e pousada são do contratante.
 Quest que revela mais que o cartão é reclassificada: `set` em `rank` com reason
 `guilda:<NPC>; <achado>`, e a recompensa segue a faixa nova (`guild.json#reclassification`).
+Valor ainda a negociar em cena (reclassificação, contrato aberto): `reward.pending: true`;
+a faixa não é cobrada até a quest fechar, e concluir com `pending` é recusado
+(`QUEST_REWARD_PENDING`): grave `reward.copper` e `reward.pending: false` no mesmo turno.
 
 ```json
 {"threads": [{"id": "thread_corvo", "title": "O bando da estrada", "nature": "aventura", "status": "active",

@@ -187,8 +187,15 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("BAD_RANK", f"rank de guilda inválido: {guild['rank']}", where)
         if ch.get("location") and c.location(ch["location"]) is None:
             rep.error("REF", f"local inexistente: {ch['location']}", where)
+        # contêiner dimensional = traço do dono com mechanics.dimensional_storage (origins.json#traits); dentro dele não pesa
+        pockets = {t.get("id") for t in ab.get("traits", []) or [] if isinstance(t, dict) and R.trait_mechanics(u, t).get("dimensional_storage")}
+        carried = ch.get("inventory", {}).get("carried", [])
+        for i in carried:
+            if i.get("container") and i["container"] not in pockets:
+                rep.error("CONTAINER_UNKNOWN", f"{i.get('id')} está em '{i['container']}', que não é traço de armazenamento "
+                                               f"dimensional do dono (mechanics.dimensional_storage)", where)
         if attrs.get("FOR") is not None:
-            weight = sum(float(i.get("weight_kg", 0)) * int(i.get("qty", 1)) for i in ch.get("inventory", {}).get("carried", []))
+            weight = sum(float(i.get("weight_kg", 0)) * int(i.get("qty", 1)) for i in carried if not i.get("container"))
             cap = R.carry_capacity_kg(u, attrs["FOR"])
             if weight > cap:
                 rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)

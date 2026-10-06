@@ -34,6 +34,18 @@ class NarrationAuditTest(SandboxCase):
         checks = self.audit(narrative=GOOD, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])
         self.assertTrue(all(checks.values()), checks)
 
+    def test_earth_is_the_planet_not_the_discipline_nor_the_soil(self):
+        """Achado klein_caelwyn T000055: NO_EARTH acusou 'Terra' na linha ⚙️ ('rank terra=santo', com travessão).
+        Linha de mecânica (começa com símbolo) e opção de menu não são fala; 'terra' minúscula é chão; 'Terra' como
+        disciplina ou na Terra Sagrada é do mundo. Só o planeta de origem conta (SM §5-A)."""
+        native = (GOOD + "\n\n— Segure a abóbada com Terra, de Santo. Pisa na terra batida, que a Terra Sagrada é longe.\n"
+                  "⚙️ CON +6 · rank terra=santo — CD 15\n✨ Terra, Santo, silenciosa")
+        checks = self.audit(narrative=native, player_input="seguro a abóbada", mentions=[PC, "npc_bruno"])
+        self.assertTrue(checks["NO_EARTH"])
+        for slip in ("— Lá na Terra a gente tinha outra coisa.", "— Isso aqui é mais rápido que um Carro."):
+            checks = self.audit(narrative=GOOD + "\n\n" + slip, player_input="seguro a abóbada", mentions=[PC, "npc_bruno"])
+            self.assertFalse(checks["NO_EARTH"], slip)
+
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])
         for code in ("MENU", "AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):

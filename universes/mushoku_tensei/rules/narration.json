@@ -12,7 +12,9 @@
   },
   "earth_terms": {
     "source": "SM §5-A (nativos não usam conceitos da Terra) — lista de referência, rpg_adaptation; cresce com o jogo",
-    "terms": ["celular", "telefone", "internet", "computador", "carro", "avião", "trem", "televisão", "rádio", "eletricidade", "elétrico", "bactéria", "vírus", "germe", "DNA", "oxigênio", "átomo", "molécula", "gravidade newtoniana", "pistola", "revólver", "fuzil", "metralhadora", "dinamite", "plástico", "petróleo", "foguete", "fotografia", "segundo-feira", "minuto exato", "quilômetro", "metro por segundo", "porcentagem", "estatística", "capitalismo", "democracia", "Japão", "Tóquio", "Terra"]
+    "terms": ["celular", "telefone", "internet", "computador", "carro", "avião", "trem", "televisão", "rádio", "eletricidade", "elétrico", "bactéria", "vírus", "germe", "DNA", "oxigênio", "átomo", "molécula", "gravidade newtoniana", "pistola", "revólver", "fuzil", "metralhadora", "dinamite", "plástico", "petróleo", "foguete", "fotografia", "segundo-feira", "minuto exato", "quilômetro", "metro por segundo", "porcentagem", "estatística", "capitalismo", "democracia", "Japão", "Tóquio"],
+    "patterns": ["\\b(?:[Aa]|[Nn]a|[Pp]ela|[Àà]) Terra\\b(?! Sagrada)"],
+    "patterns_note": "'Terra' sozinha é a disciplina de magia, e 'terra' é chão; só o planeta de origem conta (achado klein_caelwyn T000055). Termo com maiúscula casa só com maiúscula"
   },
   "agency_patterns": {
     "source": "SM §38-A, policies/narration.md §1 — sentir, pensar ou decidir pelo PC",

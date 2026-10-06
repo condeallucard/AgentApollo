@@ -8,6 +8,10 @@
 
 ## Abertos
 
+(nenhum)
+
+## Resolvidos
+
 - 2026-10-06 · `klein_caelwyn` T000055 · `engine narration --turn
   T000055` acusa `NO_EARTH: conceito da Terra em fala: Terra`, mas
   "Terra" ali é a **disciplina mágica** (menu "segurar a abóbada com
@@ -18,6 +22,12 @@
   ✨/⚙️ e no menu) não conta; só "a Terra"/"na Terra" como mundo de
   origem. Arquivo: `engine/narration.py` (NO_EARTH),
   `universes/mushoku_tensei/rules/narration.json#earth_terms`.
+  **Resolvido (2026-10-06):** linha que começa com símbolo (⚙️ ✨ 💧…) e
+  opção de menu não são fala (o "Terra" vinha da linha ⚙️, "rank
+  terra=santo", que tem travessão); termo com maiúscula só casa com
+  maiúscula ("terra" é chão); "Terra" saiu da lista e virou padrão do
+  planeta ("a/na/pela/à Terra", fora "Terra Sagrada"), em
+  `earth_terms.patterns`. Teste em `tests/test_narration.py`; T000055 100%.
 - 2026-10-06 · `klein_caelwyn` T000056 · O traço `bolso_do_viajante`
   (Bolso do Vazio, inventário dimensional) não existe no modelo de carga:
   tudo vai para `inventory.carried`, e o `validate` soma o peso contra a
@@ -28,6 +38,11 @@
   peso, com a capacidade, se houver, vinda do catálogo do traço. Arquivo:
   `engine/validate.py:191` (carga), `docs/state_format.md` (inventário),
   `rules/origins.json` (traço).
+  **Resolvido (2026-10-06):** item com `"container": "bolso_do_viajante"`
+  fica no traço (catálogo com `mechanics.dimensional_storage`) e não pesa;
+  contêiner que o dono não tem é recusado (`CONTAINER_UNKNOWN`). Capacidade
+  ficou de fora: o SM não dá número; entra quando um traço declarar. Teste
+  em `tests/test_inventory.py`; doc em `docs/state_format.md`.
 - 2026-10-06 · `klein_caelwyn` T000056 · A quest reclassificada de D para
   C pela regra de Konrad foi recusada com `QUEST_REWARD` (50 cobres fora
   da faixa C), antes de a recompensa ser negociada em cena. Gravei o piso
@@ -35,9 +50,10 @@
   aberto. Esperado: um estado previsto para "recompensa a acertar" (ex.:
   `reward.pending: true`, que o engine aceita sem valor até a quest
   fechar). Arquivo: checagem `QUEST_REWARD` em `engine/validate.py`.
-
-## Resolvidos
-
+  **Resolvido (2026-10-06):** `reward.pending: true` = recompensa a acertar
+  em cena; a faixa não é cobrada até a quest fechar, e concluir com pending
+  é recusado (`QUEST_REWARD_PENDING`). Teste em `tests/test_fidelity.py`;
+  doc em `docs/state_format.md` e `rules/guild.json#reclassification`.
 - 2026-10-05 · rodada de iniciativa (Dev) · **Ideia, não defeito:** com o
   intervalo fixo, o elenco inteiro vence a iniciativa no mesmo dia (13 NPCs
   no dia 162007 da `klein_caelwyn`), e o tick lista todos de uma vez.

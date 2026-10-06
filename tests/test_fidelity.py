@@ -136,6 +136,18 @@ class EconomyAnchorsTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", "quests/quest_ratos.json", "reward.copper", 3000),
                                  op("rules", "set", "quests/quest_ratos.json", "reward_reason", "contrato especial do burgomestre")])
 
+    def test_reclassified_reward_can_be_pending_until_the_quest_closes(self):
+        """Achado klein_caelwyn T000056: a quest reclassificada (guild.json#reclassification) era recusada pela faixa
+        nova antes de o valor ser negociado em cena. 'reward.pending: true' = a acertar; fechar a quest exige o valor."""
+        Q = "quests/quest_ratos.json"
+        self.assert_refused("QUEST_REWARD", state_changes=[op("rules", "set", Q, "rank", "C", reason="guilda:npc_bruno; ninho C")])
+        self.play(state_changes=[op("rules", "set", Q, "rank", "C", reason="guilda:npc_bruno; ninho C"),
+                                 op("rules", "set", Q, "reward.pending", True)])
+        self.assert_refused("QUEST_REWARD_PENDING", state_changes=[op("rules", "set", Q, "status", "completed")])
+        self.assert_refused("QUEST_REWARD", state_changes=[op("rules", "set", Q, "reward.pending", False)])  # 4 cobres ≠ C
+        self.play(state_changes=[op("rules", "set", Q, "reward.copper", 300), op("rules", "set", Q, "reward.pending", False),
+                                 op("rules", "set", Q, "status", "completed")])
+
     def test_long_escort_pays_daily_times_days(self):
         # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
         def escort(days):

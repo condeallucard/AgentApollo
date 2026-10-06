@@ -278,7 +278,8 @@
         {
           "id": "bolso_do_viajante",
           "name": "Bolso do Viajante",
-          "effect": "inventário dimensional pessoal"
+          "effect": "inventário dimensional pessoal",
+          "mechanics": {"dimensional_storage": true}
         },
         {
           "id": "sono_do_justo",

@@ -10,6 +10,7 @@ gm/narration_review.md.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .campaign import Campaign
 
@@ -80,8 +81,14 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if pin and paras:
         first = set(w.lower() for w in WORD.findall(_narration_only(paras[0])))
         add("NO_RECAP", len(pin & first) / len(pin) < 0.7, "o primeiro parágrafo repete o que o jogador escreveu")
-    dialogue = " ".join(ln for ln in text.splitlines() if "—" in ln or "\"" in ln or "“" in ln)
-    earth = [t for t in rules["earth_terms"]["terms"] if re.search(rf"\b{re.escape(t)}\b", dialogue, re.I)]
+    # fala = linha de prosa com travessão ou aspas; linha que começa com símbolo (⚙️ ✨ 💧…) é mecânica e opção é menu
+    dialogue = " ".join(s for s in (ln.strip() for ln in text.splitlines())
+                        if s and unicodedata.category(s[0]) != "So" and not re.match(r"\d\.\s", s)
+                        and ("—" in s or "\"" in s or "“" in s))
+    et = rules["earth_terms"]
+    # termo com maiúscula é nome próprio (Japão), sensível à caixa; contexto fino vai em patterns (regex do universo)
+    earth = [t for t in et["terms"] if re.search(rf"\b{re.escape(t)}\b", dialogue, 0 if t[:1].isupper() else re.I)]
+    earth += [m.group(0) for p in et.get("patterns", []) for m in re.finditer(p, dialogue)]
     if dialogue:
         add("NO_EARTH", not earth, f"conceito da Terra em fala: {', '.join(earth)}" if earth else "")
     pc_file = f"entities/characters/{c.meta.get('player_character')}.json"

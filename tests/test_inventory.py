@@ -55,6 +55,22 @@ class InventoryTest(SandboxCase):
         self.assertIn("OVERLOADED", [w["code"] for w in res["warnings"]])
         self.assertIn("item_bigorna", self.carried())
 
+    def test_dimensional_storage_does_not_weigh(self):
+        """Achado klein_caelwyn T000056: o Bolso do Viajante (SM XI-4, 'inventário dimensional pessoal') não existia no
+        modelo de carga; o GM gravava peso 0 como remendo. Item com 'container' = traço que declara
+        mechanics.dimensional_storage (origins.json) não pesa; container que o dono não tem é recusado."""
+        anvil = {"id": "item_bigorna", "name": "Bigorna", "qty": 1, "weight_kg": 60.0, "value_copper": 500, "tags": [],
+                 "container": "bolso_do_viajante"}
+        self.assert_refused("CONTAINER_UNKNOWN", state_changes=[op("rules", "append", PCF, "inventory.carried", anvil)])
+        self.assert_refused("CONTAINER_UNKNOWN", state_changes=[op("rules", "append", PCF, "inventory.carried",
+                                                                   dict(anvil, container="sorte_discreta"))])
+        res = self.play(state_changes=[
+            op("rules", "append", PCF, "abilities.traits", {"id": "bolso_do_viajante", "kind": "minor", "name": "Bolso do Viajante"}),
+            op("rules", "append", PCF, "inventory.carried", anvil)])
+        self.assertNotIn("OVERLOADED", [w["code"] for w in res["warnings"]])
+        res = self.play(state_changes=[op("rules", "set", PCF, "inventory.carried[id=item_bigorna].container", None)])
+        self.assertIn("OVERLOADED", [w["code"] for w in res["warnings"]])  # tirou do bolso: volta a pesar
+
     def test_item_handover_between_characters_is_atomic(self):
         self.play(state_changes=[op("rules", "append", PCF, "inventory.carried", ROPE)])
         self.play(intent={"type": "social.give", "targets": ["npc_bruno"]}, state_changes=[

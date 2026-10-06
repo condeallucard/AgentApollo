@@ -20,7 +20,7 @@ python3 -m engine narration <c> --turn T…
 | `AGENCY` | nada de sentir, pensar ou decidir pelo PC (`rules/narration.json#agency_patterns`) |
 | `REGISTER` | piso de parágrafos do registro — vida 2, tensão 3, épico 5; sem teto (diálogo abre um parágrafo por fala; o inchado é a dimensão Densidade da rubrica) |
 | `NO_RECAP` | a narração do primeiro parágrafo não repete o que o jogador escreveu (falas em travessão ou aspas não contam: fala declarada em discurso direto é cena) |
-| `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`) |
+| `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`; linha de mecânica e opção de menu não são fala; termo com maiúscula só casa com maiúscula; "Terra" disciplina, chão ou Terra Sagrada não conta) |
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
 | `PERSIST_FIRST` | nada é narrado antes de existir: NPC com a aparência da ficha (≥ 2 pares de palavras em sequência, sem pares que 2+ fichas compartilham) antes do turno que o cria, epíteto antes de entrar em `world/fame.json` |
