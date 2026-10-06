@@ -8,12 +8,14 @@
   "mood": "satisfeita, desconfiada do interesse dele",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000061",
-    "decision": "Promete avisar a rua; descreve Ilse, a padeira da esquina, no jeito seco dela, e entrega o recado da manhã",
+    "turn": "T000062",
+    "decision": "Promete dar o recado a Ilse e diz que ela vai rir; não liga o Wyn ao herdeiro (falhou na dedução)",
     "uses_knowledge": [
-      "K0268"
+      "K0467",
+      "K0301",
+      "K0017"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000061"
+  "last_appearance_turn": "T000062"
 }

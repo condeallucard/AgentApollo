@@ -2701,6 +2701,63 @@
         "day": 162003,
         "turn": "T000061"
       }
+    },
+    {
+      "belief": "Klein manda dizer a Ilse, por Greta, que é solteiro, come pão de centeio, mas precisa de tempo depois de uma tentativa de casamento",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0469",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "No portão do Jardim Âmbar, o porteiro diz que a casa não recebe sem convite de dia, mas guarda lugar para o anoitecer e pede um nome",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000099",
+      "confidence": "high",
+      "id": "K0472",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "A Casa do Jardim Âmbar não recebe sem convite de dia; o porteiro guarda lugar para o anoitecer, com entrada antes da fila, duas pratas a noite pagas na entrada",
+      "about": [
+        "loc_casa_jardim_ambar"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0474",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000062"
+      }
     }
   ]
 }

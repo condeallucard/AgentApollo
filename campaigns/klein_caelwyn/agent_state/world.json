@@ -3,7 +3,7 @@
     "day": 162003,
     "minute": 380
   },
-  "turns_since_npc_initiative": 8,
+  "turns_since_npc_initiative": 9,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -87,6 +87,18 @@
         "summary": "A guilda vistoria a abóbada segura por Klein sob o rio",
         "location": "loc_camara_do_veio",
         "importance": 4
+      }
+    },
+    {
+      "id": "SCH0008",
+      "day": 162003,
+      "description": "Ao anoitecer, lugar guardado para Klein na Casa do Jardim Âmbar (entra antes da fila; duas pratas a noite, pagas na entrada), se ele der o nome",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "summary": "A lanterna âmbar acende: a Casa do Jardim Âmbar abre para a noite",
+        "location": "loc_casa_jardim_ambar",
+        "importance": 2
       }
     }
   ]

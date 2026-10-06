@@ -235,6 +235,45 @@
         "day": 162003,
         "turn": "T000061"
       }
+    },
+    {
+      "belief": "Klein manda dizer a Ilse, por Greta, que é solteiro, come pão de centeio, mas precisa de tempo depois de uma tentativa de casamento",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0470",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "O Wyn é solteiro, come pão de centeio, mas pede tempo: saiu de uma tentativa de casamento um dia desses (recado para Ilse)",
+      "about": [
+        "pc_klein",
+        "npc_ilse"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0473",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000062"
+      }
     }
   ]
 }

@@ -573,6 +573,19 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0038",
+      "statement": "A Casa do Jardim Âmbar recebe cliente sem convite no começo da tarde? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000062",
+        "day": 162003,
+        "by": "oracle"
+      }
     }
   ]
 }

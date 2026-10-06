@@ -51,6 +51,16 @@
 - Dívida aberta desde o início (memory/persistent.json, importância 9): E000002, E000027–29, E000042.
 - Quest que cresce além do rank: `guild.json#reclassification`.
 
+## Cabeçalho do turno (pedido do jogador em T000062)
+- Todo turno narrado abre com UMA linha de situação, valendo para o fim do
+  turno (onde e quando o menu é servido):
+  `📍 <local> · 🕰️ Dia N da <estação> de K450, <período> · 📅 <próximos compromissos, até 4>`
+- Só palavras do mundo (nada de id, arquivo ou SCH). Agenda tirada dos
+  agendados pendentes e das promessas abertas; compromisso de NPC que não
+  envolve Klein só se ele quiser acompanhar.
+- O cabeçalho não substitui a prosa: a cena continua abrindo pelo plano
+  concreto do lugar.
+
 ## Seis Olhos em cena (regra de mesa, pedido do jogador em T000058)
 - Quando Klein lê um lugar com os Seis Olhos, resolva **na mesma leitura**
   (com oráculo, se o estado não diz) tudo o que tem mana ali e entregue
