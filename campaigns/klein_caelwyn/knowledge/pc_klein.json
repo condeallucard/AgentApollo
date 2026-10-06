@@ -2505,6 +2505,83 @@
         "day": 162003,
         "turn": "T000055"
       }
+    },
+    {
+      "belief": "Na câmara do veio, Klein tira um pedaço do cristal de mana e acha sob uma laje um disco de metal entalhado, sem mana",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000091",
+      "confidence": "high",
+      "id": "K0436",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Klein mata com um golpe só, atrás do crânio, a cobra-d'água C que dormia enrolada no veio; a câmara não treme",
+      "about": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0438",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "No pátio da guilda, Klein tira do Vazio a cobra-d'água C inteira diante de Konrad, Hilda e dos aventureiros; Konrad reclassifica a quest para C e pergunta onde está o resto do cristal",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000093",
+      "confidence": "high",
+      "id": "K0442",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Debaixo de uma laje da câmara do veio havia um disco de metal escuro sem mana, com os entalhes das paredes nítidos e uma escrita que Klein nunca viu",
+      "about": [
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0444",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
     }
   ]
 }

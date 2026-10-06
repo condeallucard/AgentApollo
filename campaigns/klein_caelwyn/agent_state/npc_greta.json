@@ -8,13 +8,12 @@
   "mood": "grata, sem dizer",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000053",
-    "decision": "Eco por gratidão: dá ao 'senhor Wyn' a lanterna de latão do marido para a descida e conta que a rua inteira fala dele; promete a cerveja na volta",
+    "turn": "T000056",
+    "decision": "Vê o Wyn sair seco do ralo e aponta a caneca separada: na volta",
     "uses_knowledge": [
-      "K0265",
       "K0268"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000054"
+  "last_appearance_turn": "T000056"
 }

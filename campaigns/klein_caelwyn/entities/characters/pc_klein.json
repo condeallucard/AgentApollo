@@ -36,7 +36,7 @@
       "max": 20
     },
     "mana": {
-      "current": 3980,
+      "current": 3958,
       "max": 4000,
       "category": "calamidade"
     },
@@ -118,7 +118,7 @@
         "kind": "minor",
         "name": "Bolso do Vazio",
         "effect": "inventário dimensional pessoal (variante do Bolso do Viajante)",
-        "last_relevant_turn": "T000022"
+        "last_relevant_turn": "T000056"
       },
       {
         "id": "protecao_do_patrono",
@@ -281,6 +281,30 @@
           "luz",
           "presente"
         ]
+      },
+      {
+        "id": "item_cristal_mana_punho",
+        "name": "Pedaço de cristal de mana azul-claro, do tamanho de um punho (do veio sob o rio; no Bolso do Vazio)",
+        "qty": 1,
+        "weight_kg": 0.0,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "cristal_de_mana",
+          "vazio"
+        ]
+      },
+      {
+        "id": "item_disco_entalhado",
+        "name": "Disco de metal escuro do tamanho de uma mão, com entalhes e escrita desconhecidos, sem mana (da câmara do veio; no Bolso do Vazio)",
+        "qty": 1,
+        "weight_kg": 0.0,
+        "value_copper": 0,
+        "tags": [
+          "reliquia",
+          "misterio",
+          "vazio"
+        ]
       }
     ],
     "equipped": {
@@ -290,7 +314,7 @@
   "money": {
     "copper": 4976
   },
-  "location": "loc_esgotos_velhos",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [

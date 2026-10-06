@@ -552,6 +552,24 @@
       ],
       "created_turn": "T000055",
       "resolved_turn": null
+    },
+    {
+      "id": "M0033",
+      "kind": "mystery",
+      "text": "Disco de metal escuro sem mana, da câmara sob o rio, com os entalhes nítidos e uma escrita que Klein nunca viu (no Bolso do Vazio)",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "loc_camara_do_veio"
+      ],
+      "events": [
+        "E000091",
+        "E000092",
+        "E000093"
+      ],
+      "created_turn": "T000056",
+      "resolved_turn": null
     }
   ]
 }

@@ -474,6 +474,76 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Na câmara do veio, Klein tira um pedaço do cristal de mana e acha sob uma laje um disco de metal entalhado, sem mana",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000091",
+      "turn": "T000056",
+      "day": 162003,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Klein mata com um golpe só, atrás do crânio, a cobra-d'água C que dormia enrolada no veio; a câmara não treme",
+      "actors": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "creature_rank": "C",
+      "cause": "cobra-d'água do cais (D) crescida até C por mana densa de um veio de cristal exposto (T000054)",
+      "id": "E000092",
+      "turn": "T000056",
+      "day": 162003,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No pátio da guilda, Klein tira do Vazio a cobra-d'água C inteira diante de Konrad, Hilda e dos aventureiros; Konrad reclassifica a quest para C e pergunta onde está o resto do cristal",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_hilda",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "feat": true,
+      "id": "E000093",
+      "turn": "T000056",
+      "day": 162003,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

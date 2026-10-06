@@ -2,7 +2,7 @@
   "id": "npc_cobra_do_veio",
   "kind": "npc",
   "canon_ref": null,
-  "status": "alive",
+  "status": "dead",
   "profile": {
     "name": "Cobra-d'água do veio",
     "race": null,
@@ -34,7 +34,7 @@
       "CAR": 3
     },
     "hp": {
-      "current": 74,
+      "current": 0,
       "max": 74
     },
     "mana": {
@@ -65,10 +65,8 @@
   "money": {
     "copper": 0
   },
-  "location": "loc_camara_do_veio",
-  "conditions": [
-    "dormindo"
-  ],
+  "location": "loc_guilda_ars",
+  "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {

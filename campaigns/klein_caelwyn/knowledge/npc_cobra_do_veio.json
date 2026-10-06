@@ -1,0 +1,26 @@
+{
+  "holder": "npc_cobra_do_veio",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Klein mata com um golpe só, atrás do crânio, a cobra-d'água C que dormia enrolada no veio; a câmara não treme",
+      "about": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0439",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
+    }
+  ]
+}

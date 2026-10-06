@@ -176,6 +176,26 @@
         "day": 162002,
         "turn": "T000036"
       }
+    },
+    {
+      "belief": "No pátio da guilda, Klein tira do Vazio a cobra-d'água C inteira diante de Konrad, Hilda e dos aventureiros; Konrad reclassifica a quest para C e pergunta onde está o resto do cristal",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000093",
+      "confidence": "high",
+      "id": "K0440",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000056"
+      }
     }
   ]
 }

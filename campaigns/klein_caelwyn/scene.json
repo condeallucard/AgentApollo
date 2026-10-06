@@ -1,30 +1,32 @@
 {
-  "location": "loc_esgotos_velhos",
-  "time_label": "manhã do dia 4, galeria de pedra lavrada junto à câmara do veio",
+  "location": "loc_guilda_ars",
+  "time_label": "manhã do dia 4, pátio de trás da guilda",
   "present": [
     "pc_klein",
+    "npc_konrad",
+    "npc_hilda",
     "npc_apeiron"
   ],
-  "situation": "Abóbada segura; a cobra-d'água C continua dormindo enrolada no veio de cristal. Klein quer cobrar a abóbada e a cobra da guilda.",
+  "situation": "A cobra C estendida no pátio da guilda, aventureiros na porta; Konrad declarou a quest C e perguntou onde está o resto do cristal. Klein tem no Vazio o pedaço de cristal e o disco; quer cobrar a abóbada e a cobra.",
   "recent": [
-    "Apeiron faz a conta da noite (4%); Klein dorme e acorda no dia 4 com a mana cheia",
     "Dia 4: Gerhardt pergunta o dia da apresentação à corte; Thomas saiu atrás dos homens do Urso; Lorenz manda guardar rostos; Aurel: nenhum contrato de criado muda sem perguntar",
     "Apresentação à corte marcada por Klein para o dia 6; Greta dá a lanterna do marido; nos esgotos, uma mana maior que um D, fundo, para lá do rio",
     "46 bichos nas galerias de cima; sob o rio, cobra-d'água C dormindo num veio de cristal de mana do tamanho de uma carroça, numa câmara antiga de abóbada rachada",
-    "Abóbada sob o rio segura com Terra de Santo (dois pilares, rachadura selada); Klein quer cobrar da guilda a abóbada e a cobra"
+    "Abóbada sob o rio segura com Terra de Santo (dois pilares, rachadura selada); Klein quer cobrar da guilda a abóbada e a cobra",
+    "Pedaço de cristal e disco entalhado tirados da câmara; cobra C morta com um golpe; entregue no pátio da guilda; Konrad: a quest é C, onde está o resto?"
   ],
-  "last_image": "os dois pilares de granito novos de cada lado da rachadura fechada, e a ponta do rabo da cobra assentando de novo sobre o cristal",
+  "last_image": "o olho de ferro de Konrad, que não pisca, e a ponta do rabo da cobra encostada no muro do fundo",
   "pending_menu": {
     "options": [
-      "Agora matar a cobra enquanto ela dorme, num golpe só: a abóbada aguenta",
-      "[Herança: Ao] Puxar a cobra para o túnel de pedra lavrada e resolver lá",
-      "Antes de tudo, tirar um pedaço do cristal: prova para Konrad e material para vender",
-      "Deixar a cobra dormindo, subir e trazer Konrad para ver com os próprios olhos a abóbada, o veio e a cobra antes de matá-la",
-      "Examinar de perto as raízes do veio e os entalhes da câmara"
+      "Contar tudo: a câmara, o veio do tamanho de uma carroça, a abóbada que ia derrubar o rio, e pôr o pedaço de cristal na mesa",
+      "\"Primeiro o preço, mestre. A cobra é C, mas o que eu fiz lá embaixo vale mais que uma cobra: segurei o rio em cima da cidade baixa.\"",
+      "[Persuasão · CAR] Cobrar a abóbada como serviço à parte, prestado à capital inteira, e pedir que a guilda mande alguém ver os pilares, como prova",
+      "Vender aqui mesmo o couro e o corpo da cobra no balcão de material, e guardar o cristal e o disco para avaliar fora",
+      "[Antecedente] \"Resto? O senhor tá olhando pra cobra errada, mestre. O problema é o que ela tava comendo.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000055"
+    "served_turn": "T000056"
   },
   "pending_question": null,
-  "updated_turn": "T000055"
+  "updated_turn": "T000056"
 }

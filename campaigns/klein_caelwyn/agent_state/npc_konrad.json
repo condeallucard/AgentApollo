@@ -16,18 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o que o Wyn acha nos esgotos",
-    "Não perguntar ao herdeiro Caelwyn o que ele já sabe"
+    "Saber de onde veio o cristal que a cobra comeu"
   ],
-  "mood": "interessado",
+  "mood": "atento, desconfiado do tamanho da coisa",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000037",
-    "decision": "Aceita a exclusiva para amanhã, promete reclassificar e pagar pelo rank verdadeiro se o achado for maior que D, e mostra no livro-caixa o registro de Ossian",
+    "turn": "T000056",
+    "decision": "Reconhece uma cobra-d'água do cais crescida por cristal, declara que é C e que a quest é C pela regra dele, e pergunta onde está o resto do cristal",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000055"
+  "last_appearance_turn": "T000056"
 }

@@ -2,7 +2,7 @@
   "id": "quest_esgotos_cidade_baixa",
   "title": "O que empurra os bichos dos esgotos velhos",
   "type": "guild",
-  "rank": "D",
+  "rank": "C",
   "giver": "npc_konrad",
   "status": "accepted",
   "accepted_by": "pc_klein",
@@ -21,21 +21,22 @@
     {
       "id": "o3",
       "text": "Resolver",
-      "done": false
+      "done": true
     }
   ],
   "progress": {
     "segments": 4,
-    "filled": 2
+    "filled": 4
   },
   "deadline_day": 162030,
   "reward": {
-    "copper": 50,
+    "copper": 100,
     "other": [
       "tudo o que trouxer de lá embaixo"
     ],
     "reclassify": "se o achado for maior que D, a guilda reclassifica a quest para o rank verdadeiro e paga pela faixa nova (regra do mestre Konrad, escrita no cartão)"
   },
   "on_fail": "Mais bichos sobem pelos ralos da cidade baixa; alguém morre",
-  "on_ignore": "Em vinte dias o mestre manda uma party C, e a cidade baixa paga o atraso"
+  "on_ignore": "Em vinte dias o mestre manda uma party C, e a cidade baixa paga o atraso",
+  "reward_reason": "Reclassificada de D para C pelo achado (cobra-d'água C); o valor dentro da faixa C (1–5 pratas) e o pagamento pela abóbada segura sob o rio ficam para a conversa com Konrad"
 }

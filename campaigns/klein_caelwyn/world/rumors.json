@@ -214,6 +214,41 @@
         "loc_palacio_de_prata",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0007",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "statement": "O Wyn, o de cabelo branco, tirou do nada no pátio da guilda uma cobra do tamanho de três barcos, que vivia debaixo da cidade baixa",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162003,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162004
+        },
+        {
+          "to": "loc_ars",
+          "day": 162004
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162033
+        },
+        {
+          "to": "loc_asura",
+          "day": 162093
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162368
+        }
+      ],
+      "delivered": []
     }
   ]
 }

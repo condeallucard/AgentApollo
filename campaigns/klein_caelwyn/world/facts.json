@@ -560,6 +560,19 @@
         "day": 162003,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0037",
+      "statement": "Há na câmara do veio, além do cristal, alguma outra coisa de valor (objeto, relíquia ou metal) entre a pedra lavrada e o entulho do desabamento? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000056",
+        "day": 162003,
+        "by": "oracle"
+      }
     }
   ]
 }

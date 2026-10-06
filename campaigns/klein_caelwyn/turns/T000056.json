@@ -1,0 +1,516 @@
+{
+  "turn": "T000056",
+  "session": "S0002",
+  "base_revision": 53,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 550
+  },
+  "player_input": "Antes de tudo, tirar um pedaço do cristal (prova para Konrad e material para vender) [Investigação]: se tiver coisas mais valiosas, levar para vender. Depois matar a cobra, resolver e levar para a guilda",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_klein",
+    "targets": [
+      "loc_camara_do_veio",
+      "npc_cobra_do_veio",
+      "npc_konrad"
+    ],
+    "summary": "Tirar um pedaço do cristal; investigar a câmara por outras coisas de valor; matar a cobra e levá-la à guilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 5,
+      "total": 15,
+      "margin": 0,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000026",
+      "provenance": "INT 20 → mod +5 (ficha pc_klein) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+9",
+      "mode": "adv",
+      "dice": [
+        18,
+        17
+      ],
+      "kept": 18,
+      "modifier": 9,
+      "total": 27,
+      "source": "engine",
+      "purpose": "ataque em npc_cobra_do_veio",
+      "actor": "pc_klein",
+      "log_id": "D000027",
+      "dc": 15,
+      "dc_basis": "CA de npc_cobra_do_veio (ficha)",
+      "margin": 12,
+      "degree": "critical_success",
+      "attack": true,
+      "provenance": "golpe carregado por Jutsushiki Junten: Ao (terra=santo, traço poder_conceitual_heranca): mana 100 (rules/ranks.json#mana_cost[santo]) × 0.2 (seis_olhos) = 20 · FOR 14 +2 efetivo → mod +3 (ficha pc_klein) · terra=santo → +6 (rules/ranks.json#attack_bonus) · dano 1 + mod +3 + extra santo (corpo como arma) (rules/combat.json) · CA 15 de npc_cobra_do_veio (ficha) · escala: santo vs avancado → advantage",
+      "id": "r2"
+    },
+    {
+      "formula": "14d8+4",
+      "mode": "normal",
+      "dice": [
+        6,
+        4,
+        1,
+        3,
+        6,
+        8,
+        3,
+        8,
+        5,
+        7,
+        3,
+        8,
+        7,
+        1
+      ],
+      "kept": 70,
+      "modifier": 4,
+      "total": 74,
+      "source": "engine",
+      "purpose": "dano desarmado + extra terra santo (Herança) (crítico: dados em dobro)",
+      "actor": "pc_klein",
+      "log_id": "D000028",
+      "id": "r3"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há na câmara do veio, além do cristal, alguma outra coisa de valor (objeto, relíquia ou metal) entre a pedra lavrada e o entulho do desabamento?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "A câmara é de pedra lavrada mais velha que a cidade e alguém a fez de propósito, o que puxa para cima; mas ficou séculos fechada, depois um mês sob água e entulho, e os entalhes estão gastos a ponto de não dizerem nada, o que puxa para baixo",
+      "roll": 40,
+      "answer": "SIM",
+      "log_id": "D000025"
+    }
+  ],
+  "resolution": "Turno composto de baixo risco (o Infinito barra a cobra C; a abóbada já está segura). Cristal: pedaço do tamanho de um punho tirado das raízes, do lado de fora da câmara, sem teste. Investigação em duas partes: oráculo (incerto 50, d100 40, SIM) há outra coisa de valor; INT 15 vs CD 15 (ameaça C), sucesso na margem: disco de metal escuro sem mana, com os entalhes nítidos, debaixo de uma laje. Combate: alvo dormindo (vantagem de situação), golpe carregado pela Herança (terra santo): crítico, 74 de dano = PV 74 → 0; Klein queria matar: morta, sem combate estruturado. Corpo no Bolso do Vazio, entregue no pátio da guilda. Konrad reclassifica a quest para C pela regra dele e pergunta onde está o resto do cristal; o pagamento fica para a conversa. Um teste de escala de sondagem (check --vs sem --turn) rodou antes deste turno só para ver a diferença de rank e não foi usado",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Vê o Wyn sair seco do ralo e aponta a caneca separada: na volta",
+      "uses_knowledge": [
+        "K0268"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Manda chamar o mestre sem perguntar nada e anota tudo de pé no batente",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Reconhece uma cobra-d'água do cais crescida por cristal, declara que é C e que a quest é C pela regra dele, e pergunta onde está o resto do cristal",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento, desconfiado do tamanho da coisa",
+        "intentions": [
+          "Saber de onde veio o cristal que a cobra comeu"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Acompanha calado",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -20,
+      "reason": "heranca:terra"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "stats.hp.current",
+      "value": -74,
+      "reason": "roll:r3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "status",
+      "value": "dead"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "conditions",
+      "value": []
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_cristal_mana_punho",
+        "name": "Pedaço de cristal de mana azul-claro, do tamanho de um punho (do veio sob o rio; no Bolso do Vazio)",
+        "qty": 1,
+        "weight_kg": 0.0,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "cristal_de_mana",
+          "vazio"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_disco_entalhado",
+        "name": "Disco de metal escuro do tamanho de uma mão, com entalhes e escrita desconhecidos, sem mana (da câmara do veio; no Bolso do Vazio)",
+        "qty": 1,
+        "weight_kg": 0.0,
+        "value_copper": 0,
+        "tags": [
+          "reliquia",
+          "misterio",
+          "vazio"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=bolso_do_viajante].last_relevant_turn",
+      "value": "T000056"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "objectives[id=o3].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "progress.filled",
+      "value": 4
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "rank",
+      "value": "C",
+      "reason": "reclassificada por Konrad pela regra escrita no cartão: o achado (cobra C) é maior que D"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/locations/loc_camara_do_veio.json",
+      "path": "changes",
+      "value": {
+        "turn": "T000056",
+        "description": "Klein tira um pedaço do cristal das raízes e um disco de metal entalhado debaixo de uma laje; a cobra-d'água C é morta e levada"
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward.copper",
+      "value": 100,
+      "reason": "piso da faixa C (economy.json#quest_rewards) pela regra de reclassificação de Konrad"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_esgotos_cidade_baixa.json",
+      "path": "reward_reason",
+      "value": "Reclassificada de D para C pelo achado (cobra-d'água C); o valor dentro da faixa C (1–5 pratas) e o pagamento pela abóbada segura sob o rio ficam para a conversa com Konrad"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Debaixo de uma laje da câmara do veio havia um disco de metal escuro sem mana, com os entalhes das paredes nítidos e uma escrita que Klein nunca viu",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "O Wyn trouxe dos esgotos velhos uma cobra-d'água do cais do tamanho de três barcos, crescida até C comendo cristal de mana, morta com um golpe atrás do crânio",
+        "about": [
+          "pc_klein",
+          "npc_cobra_do_veio",
+          "quest_esgotos_cidade_baixa"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há na câmara do veio, além do cristal, alguma outra coisa de valor (objeto, relíquia ou metal) entre a pedra lavrada e o entulho do desabamento? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O Wyn, o de cabelo branco, tirou do nada no pátio da guilda uma cobra do tamanho de três barcos, que vivia debaixo da cidade baixa",
+      "about": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "accurate": true,
+      "origin": "loc_guilda_ars"
+    }
+  ],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Na câmara do veio, Klein tira um pedaço do cristal de mana e acha sob uma laje um disco de metal entalhado, sem mana",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "combat",
+      "summary": "Klein mata com um golpe só, atrás do crânio, a cobra-d'água C que dormia enrolada no veio; a câmara não treme",
+      "actors": [
+        "pc_klein",
+        "npc_cobra_do_veio"
+      ],
+      "location": "loc_camara_do_veio",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "creature_rank": "C",
+      "cause": "cobra-d'água do cais (D) crescida até C por mana densa de um veio de cristal exposto (T000054)"
+    },
+    {
+      "type": "quest",
+      "summary": "No pátio da guilda, Klein tira do Vazio a cobra-d'água C inteira diante de Konrad, Hilda e dos aventureiros; Konrad reclassifica a quest para C e pergunta onde está o resto do cristal",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_hilda",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "feat": true
+    }
+  ],
+  "memory": {
+    "episodic": "Pedaço de cristal e disco entalhado tirados da câmara; cobra C morta com um golpe; entregue no pátio da guilda; Konrad: a quest é C, onde está o resto?",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Disco de metal escuro sem mana, da câmara sob o rio, com os entalhes nítidos e uma escrita que Klein nunca viu (no Bolso do Vazio)",
+        "importance": 7,
+        "related": [
+          "pc_klein",
+          "loc_camara_do_veio"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Klein entrega à guilda de Ars a cobra-d'água C dos esgotos velhos; a quest sobe para C"
+  },
+  "time": {
+    "advance_minutes": 80
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "manhã do dia 4, pátio de trás da guilda",
+    "present": [
+      "pc_klein",
+      "npc_konrad",
+      "npc_hilda",
+      "npc_apeiron"
+    ],
+    "situation": "A cobra C estendida no pátio da guilda, aventureiros na porta; Konrad declarou a quest C e perguntou onde está o resto do cristal. Klein tem no Vazio o pedaço de cristal e o disco; quer cobrar a abóbada e a cobra.",
+    "last_image": "o olho de ferro de Konrad, que não pisca, e a ponta do rabo da cobra encostada no muro do fundo"
+  },
+  "menu": {
+    "options": [
+      "Contar tudo: a câmara, o veio do tamanho de uma carroça, a abóbada que ia derrubar o rio, e pôr o pedaço de cristal na mesa",
+      "\"Primeiro o preço, mestre. A cobra é C, mas o que eu fiz lá embaixo vale mais que uma cobra: segurei o rio em cima da cidade baixa.\"",
+      "[Persuasão · CAR] Cobrar a abóbada como serviço à parte, prestado à capital inteira, e pedir que a guilda mande alguém ver os pilares, como prova",
+      "Vender aqui mesmo o couro e o corpo da cobra no balcão de material, e guardar o cristal e o disco para avaliar fora",
+      "[Antecedente] \"Resto? O senhor tá olhando pra cobra errada, mestre. O problema é o que ela tava comendo.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_cobra_do_veio",
+    "npc_greta",
+    "npc_hilda",
+    "npc_konrad",
+    "loc_camara_do_veio",
+    "loc_esgotos_velhos",
+    "loc_cervejaria_tres_barris",
+    "loc_guilda_ars",
+    "quest_esgotos_cidade_baixa"
+  ],
+  "content_flags": [],
+  "narrative": "As raízes do veio passavam por baixo do piso da galeria, do lado de cá da parede. Klein se agachou, abriu a pedra com dois dedos, como quem puxa uma gaveta, e ali estava o cristal: azul-claro, cheio de faces, morno ao toque, com a mana tão densa que dava para senti-la na palma como peso. Ele quebrou um pedaço do tamanho de um punho, fechou a pedra de volta e o mandou para o Vazio.\n\nDepois parou na soleira da câmara e olhou. Não com os Seis Olhos: para eles, a câmara era só o cristal, a cobra e pedra cansada. Olhou com a cabeça, como quem confere uma conta. O desabamento tinha seguido um padrão. As lajes da abóbada tinham caído todas para o mesmo lado, menos uma, que tinha escorregado de lado e parado em cima de alguma coisa. Por baixo dela, quase nada: uma borda escura, curva demais para ser pedra.\n\nAo puxou a coisa para fora do entulho sem um som, por baixo da laje, até a mão dele.\n\nEra um disco de metal escuro do tamanho de uma mão aberta, pesado e frio, sem um fio de mana. Na face estavam os mesmos entalhes das paredes, só que nítidos, porque a laje os tinha guardado do mundo. Linhas, círculos e uma escrita que Klein nunca tinha visto em livro nenhum desta vida. O disco também foi para o Vazio.\n\n---\n\nEntão ele entrou na câmara.\n\nA cobra dormia enrolada no cristal, e a luz azul entrava nela a cada respiração. Klein parou ao lado da cabeça, do tamanho de um baú, e encostou a palma aberta logo atrás do crânio, no ponto onde as escamas grossas cediam.\n\nFoi um golpe só. Nenhum som saiu dele, e nenhum som saiu dela: a força entrou e não voltou. A câmara não tremeu. Os pilares novos não sentiram nada. A cobra esticou o corpo inteiro uma vez, de uma ponta à outra, desenrolando-se do cristal como uma corda que alguém soltou, e ficou parada. A luz azul dentro dela foi se apagando devagar, como brasa.\n\nKlein abriu o Vazio ao lado do corpo. Três barcos de cobra escorregaram para dentro dele como corda descendo num poço, até a ponta do rabo.\n\nLá em cima, nas galerias rasas, quarenta e seis pontinhos de mana pararam de se encolher.\n\n---\n\nSaiu pelo ralo da Três Barris, seco da cabeça às botas. Greta estava na tina e levantou uma sobrancelha para o estado impecável dele. Apontou com o queixo para uma caneca de barro emborcada na prateleira, separada das outras.\n\n— Na volta — disse.\n\n---\n\nA filial da guilda ficava na praça do chafariz seco. Hilda estava no balcão com uma pena atravessada no cabelo. Quando o cabelo branco entrou, apontou com a pena para a porta dos fundos, sem perguntar nada, e mandou um rapaz subir para chamar o mestre.\n\nO pátio de trás, junto ao balcão de material, era de terra batida, com uma balança de gancho e uma mesa de esfolar. Konrad desceu a escada devagar, o olho de ferro já procurando o que o Wyn tinha trazido nas mãos vazias.\n\nKlein abriu o Vazio no meio do pátio.\n\nA cobra saiu inteira, verde-escura, manchada de azul, e foi se estendendo pela terra batida até a ponta do rabo bater no muro do fundo. Os aventureiros das mesas compridas vieram para a porta com as canecas na mão. Alguém deixou cair uma.\n\nKonrad não disse nada por um tempo. Andou ao longo do corpo, do rabo até a cabeça, e se agachou junto às escamas manchadas. Bateu nelas com o dedo, onde o azul ainda brilhava fraco.\n\n— Cobra-d'água do cais. Eu já matei umas cem destas, do tamanho do meu braço. — Bateu de novo. — Esta comeu cristal.\n\nLevantou-se e olhou para Klein com o olho que não piscava.\n\n— Isto é C. Pela minha regra, a quest é C. — Atrás dele, Hilda escrevia de pé, apoiada no batente, sem se surpreender em voz alta. — Agora me diga uma coisa, Wyn. Cobra não come cristal que não está lá. Onde está o resto?\n\n🔮 Oráculo (incerto, 50%): há na câmara do veio, além do cristal, outra coisa de valor (objeto, relíquia ou metal) entre a pedra lavrada e o entulho? → d100 = 40 → SIM\n⚙️ faixa incerta: a câmara é de pedra lavrada e foi feita de propósito, o que puxa para cima; ficou séculos fechada e um mês sob água e entulho, com os entalhes gastos, o que puxa para baixo\n🎲 INT 1d20+5 = [10]+5 = 15 vs CD 15 → SUCESSO (margem +0)\n⚙️ INT 20 → mod +5 (ficha pc_klein) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · metal sem mana: os Seis Olhos não ajudam, é investigação de olho e cabeça\n🎲 Ataque: 1d20+9 (vantagem, alvo dormindo) = 27 vs CA 15 → SUCESSO CRÍTICO\n⚙️ golpe carregado pela Herança (Ao, terra=santo): custo 100 × 0,2 = 20 mana · FOR mod +3 · terra=santo +6 (rules/ranks.json#attack_bonus) · escala: santo vs avançado → vantagem\n🎲 Dano (crítico, dados em dobro): 14d8+4 = [6, 4, 1, 3, 6, 8, 3, 8, 5, 7, 3, 8, 7, 1]+4 = 74\n💥 Cobra-d'água do veio: PV 74 → 0, morta\n💧 Mana 3980 → 3958 (golpe 20, abrir a pedra 1, Ao no disco 1) · 🎒 no Vazio: pedaço de cristal de mana (punho), disco de metal entalhado, corpo da cobra C (agora no pátio da guilda)\n📋 Quest: os três objetivos cumpridos; reclassificada para C pela regra de Konrad (pagamento a acertar)\n\n1. Contar tudo: a câmara, o veio do tamanho de uma carroça, a abóbada que ia derrubar o rio, e pôr o pedaço de cristal na mesa\n2. \"Primeiro o preço, mestre. A cobra é C, mas o que eu fiz lá embaixo vale mais que uma cobra: segurei o rio em cima da cidade baixa.\"\n3. [Persuasão · CAR] Cobrar a abóbada como serviço à parte, prestado à capital inteira, e pedir que a guilda mande alguém ver os pilares, como prova\n4. Vender aqui mesmo o couro e o corpo da cobra no balcão de material, e guardar o cristal e o disco para avaliar fora\n5. [Antecedente] \"Resto? O senhor tá olhando pra cobra errada, mestre. O problema é o que ela tava comendo.\"\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "vento",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 3980,
+      "mana_after": 3979,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 1,
+      "mana_before": 3980,
+      "mana_after": 3979,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c2"
+    }
+  ],
+  "revision_after": 54,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 630,
+    "label": "K450 Primavera 4, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000091",
+      "E000092",
+      "E000093"
+    ],
+    "knowledge": [
+      "K0435",
+      "K0436",
+      "K0437",
+      "K0438",
+      "K0439",
+      "K0440",
+      "K0441",
+      "K0442",
+      "K0443",
+      "K0444",
+      "K0445"
+    ],
+    "facts": [
+      "F0037"
+    ],
+    "rumors": [
+      "R0007"
+    ],
+    "memory": [
+      "M0033"
+    ]
+  },
+  "applied_at": "2026-10-06T09:11:10+00:00"
+}
