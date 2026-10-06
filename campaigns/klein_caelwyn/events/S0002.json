@@ -592,6 +592,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Três Barris, Greta serve ao Wyn, por conta da casa, a cerveja da estação que os ratos iam estragar e espera o veredito dele diante dos estivadores",
+      "actors": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_apeiron"
+      ],
+      "importance": 2,
+      "id": "E000096",
+      "turn": "T000060",
+      "day": 162003,
+      "minute": 710,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

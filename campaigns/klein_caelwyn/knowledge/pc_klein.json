@@ -2643,6 +2643,26 @@
         "day": 162003,
         "turn": "T000059"
       }
+    },
+    {
+      "belief": "Na Três Barris, Greta serve ao Wyn, por conta da casa, a cerveja da estação que os ratos iam estragar e espera o veredito dele diante dos estivadores",
+      "about": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000096",
+      "confidence": "high",
+      "id": "K0462",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000060"
+      }
     }
   ]
 }

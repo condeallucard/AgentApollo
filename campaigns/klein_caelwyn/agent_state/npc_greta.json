@@ -5,15 +5,15 @@
   "intentions": [
     "Contar a quem quiser ouvir sobre o senhor Wyn"
   ],
-  "mood": "grata, sem dizer",
+  "mood": "orgulhosa, à espera",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Vê o Wyn sair seco do ralo e aponta a caneca separada: na volta",
+    "turn": "T000060",
+    "decision": "Serve na caneca separada a cerveja da estação, a que os ratos iam estragar, e espera o veredito do Wyn como ele prometeu",
     "uses_knowledge": [
       "K0268"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000059"
+  "last_appearance_turn": "T000060"
 }
