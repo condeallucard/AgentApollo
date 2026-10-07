@@ -36,10 +36,13 @@
   - `[Seis Olhos · CON]`, `[Herança: <técnica>]`, `[Apeiron]`: só quando o
     poder tem uso real na cena, nunca para lembrar que existe.
   - `[Antecedente: <domínio>]`: só com física, matemática avançada, método
-    científico ou didática, quando a ação cai no domínio. A voz do Klein
-    (seção "Vozes") vai nas falas do menu, **sem etiqueta**: a etiqueta
-    `[Antecedente: Satoru Gojo]` saiu (pedido do jogador, T000101). A alma
-    do Klein é própria, e o nome do Gojo não é etiqueta.
+    científico ou didática, quando a ação cai no domínio.
+  - `[Antecedente: Gojo]` (ou `Satoru Gojo`): a voz do Klein é declarada
+    como inspirada no Gojo (`config.background.soul`, `kind: inspirada`;
+    opção B do jogador, T000101), com alma própria e o físico como vida
+    anterior. A régua 🎭 repete a voz em todo turno. A voz vai em toda fala
+    do menu **sem etiqueta**; a etiqueta marca só a fala que só esse jeito
+    daria, no teto de 2 etiquetas por menu.
   - `[Casa Caelwyn]`: identidade — só quando o título abre uma saída que
     outro não teria.
 - Técnicas herdadas: nome em japonês na narração; dentro do mundo Klein as diz na Língua Humana.
