@@ -70,6 +70,15 @@ class RolePermissionTest(SandboxCase):
             with self.subTest(rel=rel):
                 self.assert_refused("PERMISSION", state_changes=[op("gm", "set", rel, path, value)])
 
+    def test_refusal_names_the_dedicated_field(self):
+        """Achado klein_caelwyn T000082: 'use o campo dedicado do turno' não dizia qual, e o DM gastou uma volta para
+        achar `config`. A recusa nomeia o campo (agents/permissions.json#engine_managed)."""
+        from engine.permissions import check
+        for rel, field in (("campaign.json", "config"), ("knowledge/pc_ana.json", "knowledge_changes"),
+                           ("world/clock.json", "time"), ("events/S0001.json", "events")):
+            with self.subTest(rel=rel):
+                self.assertIn(f"campo dedicado do turno: {field}", check("gm", rel))
+
 
 class PathSafetyTest(SandboxCase):
     def test_writes_cannot_escape_the_campaign(self):

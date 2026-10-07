@@ -95,6 +95,9 @@ def apply_op(doc: Any, op: dict) -> Any:
         elif kind == "set":
             idx = parent.index(target)
             parent[idx] = op.get("value")
+        elif kind == "remove":  # caminho[id=x] já seleciona o item: é o mesmo que path + match
+            parent.pop(next(i for i, x in enumerate(parent) if x is target))
+            return new, before, None
         else:
             raise EngineError("BAD_OP", f"{kind} não se aplica a um item de lista selecionado; use um campo dele")
         return new, before, get(new, path) if kind != "set" else op.get("value")

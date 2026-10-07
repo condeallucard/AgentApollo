@@ -185,6 +185,12 @@ def attribute_band(u: Universe, value: int) -> tuple[str | None, str | None]:
     return band, impact
 
 
+def patron_ruler(u: Universe, patron: dict | None) -> str | None:
+    """Forma da aparição do patrono pelo dial de presença (rules/origins.json#patron.dials.presence_form): a régua dele."""
+    form = (u.rules("origins").get("patron", {}).get("dials", {}).get("presence_form", {})).get((patron or {}).get("presence"))
+    return f"patrono {patron.get('name')} ({patron.get('presence')}): {form}" if form else None
+
+
 def scale_ruler(u: Universe, ch: dict) -> list[str]:
     """Régua do personagem para a prosa (SM §6 impacto cotidiano; SM §35 narrar no rank da ficha, nunca abaixo):
     o atributo efetivo com impacto cotidiano, no uso casual, e o rank das artes, no uso a sério."""

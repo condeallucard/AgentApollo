@@ -73,6 +73,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     rep = Report()
     u = c.universe
     perms = load_permissions()
+    standing = {(w["code"], w["message"], w.get("where")) for w in validate_campaign(c).warnings}
     expected = f"T{int(meta['counters']['turn']):06d}"
     if turn.get("turn") != expected:
         rep.error("TURN_ID", f"id {turn.get('turn')} ≠ próximo esperado {expected} (use `turn new`)")
@@ -167,14 +168,14 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     staged_meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1
     c.stage("campaign.json", staged_meta)
 
-    post = validate_campaign(c)
+    post = validate_campaign(c)  # o aviso que já existia antes do turno não se repete aqui: fica no validate do início e do fim da sessão
     if not post.ok:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
         raise _fail(post)
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
-                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + post.warnings)
+                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if (w["code"], w["message"], w.get("where")) not in standing])
 
 
 class ValidationFailed(EngineError):

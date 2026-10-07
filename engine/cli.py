@@ -83,7 +83,10 @@ def cmd_turn_new(args) -> int:
     text = f"📝 {tid} criado: {path}"
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
-    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler}, text)
+    patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
+    if patron:  # a forma do patrono também a cada turno: o DNA só é lido no início da sessão (achado klein_caelwyn T000089)
+        text += f"\n🌌 Régua do {patron}"
+    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler, "patron_ruler": patron}, text)
 
 
 def cmd_turn_discard(args) -> int:

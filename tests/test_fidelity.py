@@ -218,6 +218,33 @@ class CreationStateTest(SandboxCase):
         self.assertEqual(self.reopen().meta["config"]["patron"]["presence"], "ativo")
         self.assertIn("Patrono", memory.recap_text(memory.recap(self.c)))
 
+    def test_patron_presence_form_is_a_ruler_every_turn(self):
+        """Pedido do jogador (achado klein_caelwyn T000081/T000089): o patrono 'presente' virou voz dentro da cabeça,
+        que é a forma do 'ativo'; o SM XI-3 dá o quanto, não a forma. A forma de cada nível
+        (rules/origins.json#patron.dials.presence_form) sai como régua no recap e em todo turn new."""
+        import contextlib
+        import io
+
+        from engine import cli
+        from engine import rules as R
+
+        u = get_universe("mushoku_tensei")
+        forms = {p: R.patron_ruler(u, {"name": "P", "presence": p}) for p in ("distante", "ativo", "presente")}
+        self.assertIn("voz", forms["ativo"])
+        self.assertIn("com corpo e lugar na cena", forms["presente"])
+        self.assertIsNone(R.patron_ruler(u, None))
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "graca_livre", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json",
+                                        character("npc_patrono", location="loc_mundo_seis_faces"))])
+        self.assertIn(f"🌌 Régua do {forms['presente']}", memory.recap_text(memory.recap(self.reopen())))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.c.root), "--input", "falar com o patrono"])
+        self.assertIn(f"🌌 Régua do {forms['presente']}", buf.getvalue())
+
     def test_patron_needs_no_race(self):
         # SM XI-3: o patrono é o Deus Exterior, fora de rules/races.json; NPC comum segue avisando
         bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}

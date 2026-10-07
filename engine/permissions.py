@@ -34,7 +34,8 @@ def check(by: str, rel: str, perms: dict | None = None) -> str | None:
     if role not in roles:
         return f"papel desconhecido: {by}"
     if is_engine_managed(rel, perms):
-        return f"{rel} é gerenciado pelo engine; use o campo dedicado do turno"
+        field = next(v for k, v in perms["engine_managed"].items() if fnmatch(rel, k))
+        return f"{rel} é gerenciado pelo engine; use o campo dedicado do turno: {field}"
     for pat in roles[role].get("write", []):
         pattern = pat.replace("{self}", self_id or "\0")
         if fnmatch(rel, pattern):

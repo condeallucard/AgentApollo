@@ -47,16 +47,16 @@
       "write": []
     }
   },
-  "engine_managed": [
-    "campaign.json",
-    "scene.json",
-    "world/clock.json",
-    "world/facts.json",
-    "world/rumors.json",
-    "events/*",
-    "turns/*",
-    "memory/*",
-    "knowledge/*",
-    "dice/*"
-  ]
+  "engine_managed": {
+    "campaign.json": "config (só em turno creation.* ou meta.config)",
+    "scene.json": "scene",
+    "world/clock.json": "time",
+    "world/facts.json": "facts",
+    "world/rumors.json": "rumors",
+    "events/*": "events",
+    "turns/*": "o próprio turno (turn new / turn discard)",
+    "memory/*": "memory",
+    "knowledge/*": "knowledge_changes",
+    "dice/*": "check/roll/oracle com --turn"
+  }
 }

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import unittest
 
+from engine.validate import validate_campaign
 from support import PC, SandboxCase, op
 
 PCF = f"entities/characters/{PC}.json"
@@ -41,6 +42,24 @@ class InventoryTest(SandboxCase):
         self.assertEqual(self.char()["inventory"]["equipped"]["belt"], "item_corda")
         self.play(state_changes=[op("rules", "remove", PCF, "inventory.carried", match={"id": "item_corda"})])
         self.assertNotIn("item_corda", self.carried())
+
+    def test_remove_by_selector_path_is_the_same_as_match(self):
+        """Achado klein_caelwyn T000084: `remove` em `inventory.carried[id=x]` era recusado (BAD_OP) e custou uma volta
+        ao DM; o seletor já aponta o item, então remove-o como o `match` faria."""
+        self.play(state_changes=[op("rules", "append", PCF, "inventory.carried", ROPE)])
+        self.play(state_changes=[op("rules", "remove", PCF, "inventory.carried[id=item_corda]")])
+        self.assertNotIn("item_corda", self.carried())
+        self.assert_refused("PATH_NOT_FOUND", state_changes=[op("rules", "remove", PCF, "inventory.carried[id=item_corda]")])
+
+    def test_overload_warns_once_not_every_turn(self):
+        """Achado klein_caelwyn T000083–T000090: o apply repetia todo aviso já existente da campanha (UNUSED_TRAIT
+        em todo turno), e o DM passou a filtrar a saída com `grep -v`. O apply mostra só o que o turno criou; o aviso
+        que continua de pé fica no `validate` do início e do fim da sessão."""
+        anvil = {"id": "item_bigorna", "name": "Bigorna", "qty": 1, "weight_kg": 60.0, "value_copper": 500, "tags": []}
+        self.assertIn("OVERLOADED", [w["code"] for w in self.play(state_changes=[
+            op("rules", "append", PCF, "inventory.carried", anvil)])["warnings"]])
+        self.assertNotIn("OVERLOADED", [w["code"] for w in self.play(memory={"episodic": "Ana descansa"})["warnings"]])
+        self.assertIn("OVERLOADED", [w["code"] for w in validate_campaign(self.c).warnings])
 
     def test_removing_missing_item_is_refused(self):
         self.assert_refused("PATH_NOT_FOUND", state_changes=[

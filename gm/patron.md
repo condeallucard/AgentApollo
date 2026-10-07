@@ -25,7 +25,7 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
 |---|---|
 | `id` | entidade em `entities/characters/<id>.json` (kind `npc`) |
 | `name`, `domain`, `personality`, `why_this_soul` | quem é; a personalidade GOVERNA os diais |
-| `presence` | `distante` (só marcos e quase-morte) · `ativo` (sonhos e voz em momentos relevantes, comentário ocasional) · `presente` (conversável quando invocado) — **vinculante** |
+| `presence` | `distante` (só marcos e quase-morte) · `ativo` (sonhos e voz em momentos relevantes, comentário ocasional) · `presente` (conversável quando invocado) — **vinculante**; a **forma** de cada nível está em `rules/origins.json#patron.dials.presence_form` e sai como régua 🌌 no `recap` e em todo `turn new` |
 | `counterpart` | `graca_livre` (dá porque quer, sem fatura) · `investidor` (bênção grande vem com a agenda dele, negociada EM CENA, nunca retroativa) |
 | `intervention` | texto: como e quanto ele aparece materialmente (personalidade × força × conexão) |
 
@@ -37,6 +37,13 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   violação (M4); o engine avisa `PATRON_SILENT` (limite em
   `rules/origins.json#patron.silence_warning_turns`). Inclua o id dele em
   `mentions` quando ele aparece — isso registra a aparição.
+- **A forma segue o dial (régua 🌌).** `ativo` é voz e sonho, sem corpo.
+  `presente` é **corpo e lugar na cena**, fazendo alguma coisa; quando o PC
+  fala com ele (também em pensamento), a resposta vem de onde ele está. O
+  sinal de intervenção (um som que some) acompanha a aparição, não a
+  substitui. Patrono `presente` narrado só como voz na cabeça é o dial
+  errado. O detalhe da campanha (quem o vê, onde costuma ficar) fica no
+  DNA da narração.
 - **Nem mudo, nem onipresente:** intervenção direta de poder é difícil e
   raríssima para um deus de fora. Aparição material calibrada: o
   patrono-pai forte aparece no casamento e segura o ombro no luto — sem

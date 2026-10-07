@@ -12,6 +12,27 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000082–T000090 · **Lidos no transcript do
+  jogo (nenhum anotado em Abertos) e pedido do jogador.** (1) **Patrono
+  `presente` virou voz na cabeça** (T000081, T000089): o SM XI-3 dá o
+  quanto o patrono aparece, não a forma; "voz e sonho" é o texto do
+  `ativo`, e o DNA da campanha, que dizia o certo, só é lido no início da
+  sessão. O jogador pediu a forma do Apeiron (corpo e lugar na cena) como
+  régua do `presente`. (2) O `apply` repetia **todo aviso já existente**
+  da campanha (`UNUSED_TRAIT` em todo turno), e o DM passou a filtrar a
+  saída com `grep -v`. (3) A recusa de arquivo gerenciado dizia "use o
+  campo dedicado do turno" sem dizer qual (T000082: `config`). (4)
+  `remove` com seletor (`inventory.carried[id=x]`) era `BAD_OP` (T000084).
+  **Não eram defeito:** o "fim da tarde" de T000083 estava certo pela
+  tabela (15:50 é a segunda metade da tarde; a "correção" do OOC é que
+  errou); o treino do corpo creditado na espada foi escolha do DM (as
+  trilhas `training.<chave>` são livres). **Resolvido (2026-10-07):**
+  `rules/origins.json#patron.dials.presence_form` e `rules.patron_ruler`
+  (régua 🌌 no `recap` e em todo `turn new`; `gm/patron.md`, skill
+  `rpg-patron`); `apply` mostra só os avisos que o turno criou;
+  `agents/permissions.json#engine_managed` nomeia o campo de cada arquivo;
+  `ops.py` aceita `remove` pelo seletor. Testes em `test_fidelity.py`,
+  `test_inventory.py` e `test_agent_limits.py` (reprovam no código antigo).
 - 2026-10-06 · rodada `esboco_menu_stress` (sem turno de jogo) · **Achado
   na rodada:** 2 vermelhos que já existiam antes desta rodada. Completar um
   esboço com `stub: false` e `stats` ainda `null` derrubava o validate

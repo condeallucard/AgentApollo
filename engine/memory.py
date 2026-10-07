@@ -64,6 +64,7 @@ def recap(c: Campaign) -> dict:
                      "revision": meta["revision"], "session": session},
         "date": cal_mod.label(cal, clock),
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
+        "patron_ruler": R.patron_ruler(u, patron),
         "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
                "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
                "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", [])},
@@ -102,6 +103,8 @@ def recap_text(data: dict) -> str:
     if data.get("pc_ruler"):
         lines.append("📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo — SM §6, §35):")
         lines += [f"   {r}" for r in data["pc_ruler"]]
+    if data.get("patron_ruler"):
+        lines.append(f"🌌 Régua do {data['patron_ruler']}")
     if sc.get("last_image"):
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")

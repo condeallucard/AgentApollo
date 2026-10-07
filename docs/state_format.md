@@ -487,7 +487,7 @@ tick, se o dia mudou).
 | `inc` | `path`, `value` (número) | soma (negativo subtrai) |
 | `merge` | `path`, `value` (objeto) | mescla rasa |
 | `append` | `path` (lista), `value` | acrescenta |
-| `remove` | `path` (lista), `match` (objeto) | remove os itens que casam |
+| `remove` | `path` (lista), `match` (objeto); ou `path` com seletor (`inventory.carried[id=x]`) | remove os itens que casam |
 | `create` | `value` (documento) | cria arquivo novo (falha se existir) |
 
 Caminho: `stats.hp.current`, `inventory.carried[id=item_cajado].qty`,
@@ -497,7 +497,11 @@ rolagem do turno e o valor gravado tem de ser exatamente o rolado
 (`roll:r2+r3` soma; `roll:r2/2` divide com arredondamento para baixo —
 Touki Pleno, barreira); divergência é `ROLL_REF`. Dano em turno
 `combat.*` sem `reason` gera o aviso `DAMAGE_UNSOURCED`. `by`: `gm | rules | world | npc:<id>`
-(nunca `narrator`), com permissão em `agents/permissions.json`.
+(nunca `narrator`), com permissão em `agents/permissions.json`; arquivo
+gerenciado pelo engine é recusado com o nome do campo do turno que o muda
+(`campaign.json` → `config`). O `apply` mostra só os avisos que o turno
+criou; o aviso que já estava de pé aparece no `validate` do início e do fim
+da sessão.
 
 ---
 

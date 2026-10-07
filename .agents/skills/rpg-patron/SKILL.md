@@ -11,7 +11,9 @@ Protocolo: `gm/patron.md` (SM XI-3). Dados: `campaign.json#config.patron`.
    `python3 -m engine knows <c> <patron_id>`. A personalidade governa tudo.
 2. **Presença** é vinculante: `distante` só em marcos e quase-morte;
    `ativo` sonhos/voz em momentos relevantes; `presente` conversável.
-   Nem mudo, nem onipresente.
+   Nem mudo, nem onipresente. A **forma** é a régua 🌌 do `turn new`:
+   `presente` tem corpo e lugar na cena e responde de onde está, nunca só
+   voz na cabeça (isso é `ativo`).
 3. **Bênção pedida** = cena de vínculo: pequena com naturalidade; grande →
    conceder, negociar (investidor: a agenda dele, em cena) ou "ainda não"
    com razão verdadeira. **Nunca** vira side quest obrigatória.
