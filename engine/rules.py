@@ -196,8 +196,10 @@ def soul_ruler(u: Universe, background: dict | None) -> str | None:
     soul = (background or {}).get("soul")
     if not isinstance(soul, dict) or not soul.get("voice"):
         return None
-    rule = u.rules("origins").get("existing_character_paths", {}).get("soul_echo", {}).get("rule")
-    return f"Alma de {soul.get('name')} ({soul.get('work')}): {soul['voice']}" + (f" — {rule}" if rule else "")
+    echo = u.rules("origins").get("existing_character_paths", {}).get("soul_echo", {})
+    who = f"{soul.get('name')} ({soul.get('work')})"
+    head = f"Voz inspirada em {who}, alma própria" if soul.get("kind", echo.get("default_kind")) == "inspirada" else f"Alma de {who}"
+    return f"{head}: {soul['voice']}" + (f" — {echo['rule']}" if echo.get("rule") else "")
 
 
 def scale_ruler(u: Universe, ch: dict) -> list[str]:

@@ -74,9 +74,10 @@ aqui), 3) Híbrido (nativo + bênção que emula um traço). Depois, proposta em
 1 mensagem explicando a equivalência mecânica. No caminho 1 a alma **é** a
 do personagem, com outro nome e outro corpo: o antecedente é a vida dele
 (`previous_life` e domínios), e `config.background.soul = {name, work,
-voice}` põe a voz dele em todo turno (régua 🎭; `rules/origins.json#
-existing_character_paths.soul_echo`). Diga na proposta, com essas palavras,
-se a alma é a dele ou própria com personalidade parecida.
+voice, kind: "alma"}` põe a voz dele em todo turno (régua 🎭;
+`rules/origins.json#existing_character_paths.soul_echo`). Alma própria com
+a personalidade de um personagem (outra vida anterior) declara `kind:
+"inspirada"`. Diga na proposta, com essas palavras, qual das duas é.
 
 ## 3. O pacote do Reencarnado (SM §5-A) — deliberadamente forte
 

@@ -30,9 +30,15 @@
   com a alma declarada, dentro do teto de etiquetas. Campo incompleto é
   recusado (`BACKGROUND_SOUL`). O `gm/character_creation.md` manda dizer
   na proposta se a alma é a do personagem ou própria. O teste em
-  `test_narration.py` reprova no código antigo. No Klein não há alma
-  declarada, e a etiqueta Gojo continua recusada (o jogador disse "pode
-  tirar"). Falta o DM reescrever o DNA, num commit de campanha.
+  `test_narration.py` reprova no código antigo. Depois o jogador escolheu a
+  opção B: `soul.kind` é `alma` (caminho 1) ou `inspirada` (alma própria
+  com a personalidade do personagem, sem trocar a vida anterior; régua
+  "🎭 Voz inspirada em …, alma própria"), e `kind` fora disso é
+  `BACKGROUND_SOUL` (teste em `test_narration.py`, que reprova sem o
+  `kind`). Assim o Klein declara a voz do Gojo e mantém o físico. A voz
+  foi pesquisada e está no DNA (commit de campanha `db32c61`). A ficha foi
+  alinhada no T000102, e o `soul` do Klein é gravado pelo DM num turno
+  `meta.config`.
 - 2026-10-07 · `klein_caelwyn` T000097–T000098 · **Entrega agendada feita em
   cena se repetiria no tick.** Achado na revisão do transcript (o jogador não
   anotou nada). As recompensas SCH0010, SCH0011 e SCH0013 foram marcadas para

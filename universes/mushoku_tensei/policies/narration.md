@@ -202,11 +202,13 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
      um guarda); `[Antecedente]` sem domínio é recusado
      (`MENU_TAG_ANTECEDENT`). A voz e o jeito do PC (a personalidade que o
      jogador escolheu) entram nas **falas** do menu, sem etiqueta.
-     **Alma de outra obra** (SM XI-5-A, caminho 1: "Goku com outro nome";
-     `config.background.soul`): a voz do personagem governa toda fala do
-     PC, e a régua 🎭 do `turn new` a repete; `[Antecedente: <nome>]` marca
-     só a fala que só ele diria. Alma própria com personalidade parecida
-     não é alma de outra obra, e o nome do personagem não é etiqueta.
+     **Voz de personagem de outra obra** (`config.background.soul`): a
+     alma era dele (SM XI-5-A, caminho 1: "Goku com outro nome",
+     `kind: alma`), ou a alma é própria e a personalidade foi tirada dele
+     (`kind: inspirada`, sem trocar a vida anterior). A voz governa toda
+     fala do PC, a régua 🎭 do `turn new` a repete, e `[Antecedente:
+     <nome>]` marca só a fala que só ele diria. Sem `soul`, o nome do
+     personagem não é etiqueta.
    - No máximo `rules/narration.json#menu_tags.max_tagged` opções
      etiquetadas por menu (`MENU_TAGS_MAX`; a criação fica fora).
 

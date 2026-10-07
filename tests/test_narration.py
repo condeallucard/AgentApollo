@@ -217,6 +217,20 @@ class MenuTagTest(SandboxCase):
             cli.main(["turn", "new", str(self.c.root), "--input", "ação de teste"])
         self.assertIn("🎭 Alma de Son Goku (Dragon Ball)", buf.getvalue())
 
+    def test_inspired_voice_keeps_own_soul_and_previous_life(self):
+        """Pedido do jogador (klein_caelwyn T000101, opção B): alma própria com a personalidade tirada de um personagem
+        (Klein: físico de Tóquio com o jeito do Gojo) também declara a voz, sem trocar a vida anterior; a régua diz que a
+        alma é própria, e [Antecedente: Gojo] vale."""
+        bg = {"previous_life": "físico de Tóquio", "profile": "especialista", "domains": ["física"]}
+        soul = {"name": "Satoru Gojo", "work": "Jujutsu Kaisen", "voice": "brincalhão, desleixado, fraco por doce", "kind": "inspirada"}
+        self.assert_refused("BACKGROUND_SOUL", intent={"type": "meta.config"},
+                            config={"origin": "reincarnated_no_patron", "background": dict(bg, soul=dict(soul, kind="clone"))})
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": dict(bg, soul=soul)})
+        self.assertEqual(self.codes('[Antecedente: Gojo] "Relaxa. Eu cuido disso."'), [])
+        recap = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("🎭 Voz inspirada em Satoru Gojo (Jujutsu Kaisen), alma própria", recap)
+        self.assertNotIn("Alma de Satoru Gojo", recap)
+
     def test_tagged_options_have_a_ceiling(self):
         cap = self.u.rules("narration")["menu_tags"]["max_tagged"]
         tags = [f"[Persuasão · CAR] fala {i}" for i in range(cap + 1)]
