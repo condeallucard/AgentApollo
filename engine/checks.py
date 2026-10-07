@@ -574,7 +574,7 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     """Fato do mundo que o estado não responde (gm/dice_and_oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
     u = c.universe
     chance = R.oracle_chance(u, likelihood)
-    misuse = R.oracle_misuse(u, question, why)
+    misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))
     if misuse:
         raise EngineError(*misuse)
     rel = data = None

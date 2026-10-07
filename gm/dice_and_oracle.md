@@ -105,7 +105,11 @@ Antes de perguntar, veja se a pergunta tem um sujeito tentando algo:
 que ele sabe ou viu são fatos (oráculo, se o estado não diz). Escolha dele
 que muda a cena ou o plano dele (ir junto, deixar o posto, contar, ajudar)
 é papel NPC, decidida pelo que ele sabe e quer, nunca pelo dado
-(achado klein_caelwyn T000063/T000090).
+(achado klein_caelwyn T000063/T000090). O engine recusa, sem gastar dado,
+a pergunta com nome de personagem registrado e verbo de escolha ("Aurel vai
+junto?"; `ORACLE_IS_CHOICE`, `rules/checks.json#oracle.choice_verbs`),
+inclusive a do PC, cuja escolha é do jogador. Grupo sem nome e verbo fora
+da lista escapam (`#oracle.choice_note`): vale a linha acima.
 
 **Detalhe banal não vai ao oráculo.** O que o lugar tem por natureza (carvão
 no quarto de uma casa nobre, óleo na lamparina, água no poço da vila) o GM

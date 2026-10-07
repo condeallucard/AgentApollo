@@ -317,7 +317,14 @@ def oracle_chance(u: Universe, likelihood: str) -> int:
     return int(table[likelihood])
 
 
-def oracle_misuse(u: Universe, question: str, why: str | None) -> tuple[str, str] | None:
+def oracle_names(u: Universe, characters: dict) -> set[str]:
+    """Palavras dos nomes dos personagens registrados, para a trava de escolha (checks.json#oracle.choice_verbs)."""
+    skip = set(oracle_rules(u).get("choice_name_skip", []))
+    return {w for ch in characters.values() for w in fold((ch.get("profile") or {}).get("name") or "").split()
+            if len(w) > 2 and w not in skip}
+
+
+def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] = frozenset()) -> tuple[str, str] | None:
     """O oráculo responde fato do mundo, com o porquê da faixa gravado; capacidade de quem age é teste (checks.json#oracle).
     ponytail: lista de palavras de tentativa; o que fica fora dela passa (checks.json#oracle.known_gaps)."""
     rules = oracle_rules(u)
@@ -340,6 +347,12 @@ def oracle_misuse(u: Universe, question: str, why: str | None) -> tuple[str, str
                                    f"com a regra de escala) — ou, se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
                                    f"Pergunte ao oráculo só o fato do mundo ('há…?', 'existe…?') e role a descoberta à parte "
                                    f"(gm/dice_and_oracle.md)")
+    who = next((w for w in toks if fold(w) in names), None)
+    verb = next((w for w in toks if w in set(rules.get("choice_verbs", []))), None) if who else None
+    if verb:
+        return "ORACLE_IS_CHOICE", (f"'{who}' + '{verb}': é escolha de quem age, não fato do mundo — de NPC, papel NPC (rpg-npc-act), "
+                                    f"pelo que ele sabe e quer; do PC, o jogador decide. Ao oráculo vai o fato: onde ele está, a "
+                                    f"rotina fora de cena, o que sabe ou viu (gm/dice_and_oracle.md, 'NPC: fato ou escolha?')")
     return None
 
 

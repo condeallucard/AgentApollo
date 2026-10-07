@@ -241,8 +241,9 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         else:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
     # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
+    names = R.oracle_names(c.universe, c.characters()) if turn.get("oracle") else set()
     for i, o in enumerate(turn.get("oracle", []) or []):  # também o oráculo à mão (pool, sem Python): fato do mundo, com o porquê
-        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"))
+        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
         if misuse:
             rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
     log = log if log is not None else dice_mod.read_log(c.root)

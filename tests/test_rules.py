@@ -301,6 +301,23 @@ class OracleTest(SandboxCase):
         rec = {"question": "Chove?", "likelihood": "incerto", "chance": 50, "roll": 40, "answer": "SIM", "source": "pool#0001"}
         self.assert_refused("ORACLE_WHY", oracle=[rec])
         self.assert_refused("ORACLE_IS_CHECK", oracle=[dict(rec, question=CAMPAIGN_ABILITY[1], why=WHY)])
+        self.assert_refused("ORACLE_IS_CHOICE", oracle=[dict(rec, question="Bruno vai junto à feira?", why=WHY)])
+
+    def test_choice_of_a_named_character_is_not_an_oracle(self):
+        """Revisão do autor (achado klein_caelwyn T000090): 'Aurel vai junto à apresentação?' foi ao dado; escolha de
+        personagem registrado é papel NPC (ou do jogador, se é o PC). Onde ele está, a rotina e o que sabe ou viu são fato."""
+        before = len(dice_mod.read_log(self.c.root))
+        for q in ("Bruno vai junto à feira?", "Ana volta para a vila hoje?"):
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_oracle(self.c, "provavel", q, why=WHY)
+            self.assertEqual(ctx.exception.code, "ORACLE_IS_CHOICE", q)
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
+        for q in ("Bruno está em casa?", "A caravana vai chegar antes da chuva?", "Bruno viu alguém na estrada?"):
+            checks.run_oracle(self.c, "provavel", q, why=WHY)
+        u, names = self.c.universe, {"aurel", "mirabel", "ossian", "thomas", "lorenz", "klein"}
+        self.assertEqual(R.oracle_misuse(u, "Aurel vai junto à apresentação do filho na corte?", WHY, names)[0], "ORACLE_IS_CHOICE")
+        for q in CAMPAIGN_FACT + STRESS_FACT:  # nenhum fato do estresse cai na trava (o 'por conta própria' de Ossian)
+            self.assertIsNone(R.oracle_misuse(u, q, WHY, names), q)
 
     def test_oracle_on_applied_turn_rolls_nothing(self):
         tid = self.play()["turn"]
