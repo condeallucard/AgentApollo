@@ -12,6 +12,21 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000094 · **Retcon não conseguia retirar
+  rumor.** O retcon do T000093 precisava tirar o R0010 ("Calamidade"); o
+  campo `rumors` do turno só criava rumor, e o tick entregaria o R0010 no
+  dia 162006. **Visto também no transcript:** o `REWARD_DUE` saía em todo
+  `apply`, porque o contador ("há 51/52 turnos") fazia o filtro de "aviso
+  novo" (60d01f9) tratá-lo como novo; e o DM planejava "marcar o duelo como
+  feito", o que não se faz (o ledger não se edita) nem é preciso.
+  **Resolvido (2026-10-07):** `rumors: [{"retract", "reason"}]` só em
+  `meta.retcon` (`RETRACT_RETCON_ONLY`): marca `retracted`, o tick não
+  entrega mais, deixa de ser fonte de fama e retira o conhecimento que já
+  espalhou (`via`); o aviso de pé ignora contador solto (nunca id) na
+  comparação; `reward_of` paga feito antigo não marcado, pelo rank da
+  importância (`docs/state_format.md`). Testes em `test_knowledge.py` e
+  `test_rewards.py` (reprovam no código antigo); `recompensa_stress.py`
+  24/24 (na cópia, o R0010 já entregue também para).
 - 2026-10-07 · `klein_caelwyn` T000093 · **Dois achados do jogador.** (1)
   **Teste não pedido, perícia contrária e falha invertida:** ele pediu um
   efeito respeitoso na posse; ninguém resistia; o DM rolou Intimidação

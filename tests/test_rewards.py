@@ -44,8 +44,10 @@ class RewardTest(SandboxCase):
     def test_echo_does_not_pay_and_debt_reaches_recap_and_turn_new(self):
         fid = self.play(events=[FEAT])["assigned"]["events"][0]
         self.assertEqual(self.due(), [])  # dentro do prazo
-        for _ in range(10):  # o prazo vence em turnos de cena, não só em dias (93 turnos de klein_caelwyn = 6 dias)
-            self.play()
+        seen = []
+        for _ in range(12):  # o prazo vence em turnos de cena, não só em dias (93 turnos de klein_caelwyn = 6 dias)
+            seen += [w["code"] for w in self.play()["warnings"] if w["code"] == "REWARD_DUE"]
+        self.assertEqual(seen, ["REWARD_DUE"])  # o apply avisa uma vez; o contador que anda não faz aviso novo (achado T000094)
         echo = {"type": "social", "summary": "Bruno dá a Ana a lanterna do avô", "actors": ["npc_bruno", PC], "location": "loc_vila",
                 "echo_of": fid, "echo_kind": "presente"}
         self.play(events=[echo])

@@ -74,7 +74,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     rep = Report()
     u = c.universe
     perms = load_permissions()
-    standing = {(w["code"], w["message"], w.get("where")) for w in validate_campaign(c).warnings}
+    standing = {_warning_key(w) for w in validate_campaign(c).warnings}
     expected = f"T{int(meta['counters']['turn']):06d}"
     if turn.get("turn") != expected:
         rep.error("TURN_ID", f"id {turn.get('turn')} ≠ próximo esperado {expected} (use `turn new`)")
@@ -177,7 +177,13 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         raise _fail(post)
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
-                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if (w["code"], w["message"], w.get("where")) not in standing])
+                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
+
+
+def _warning_key(w: dict) -> tuple:
+    """Aviso de pé é o mesmo ainda que o contador dele ande (achado klein_caelwyn T000094: REWARD_DUE 'há 51 turnos' e
+    'há 52 turnos' saíam em todo apply)."""
+    return w["code"], re.sub(r"(?<![A-Za-z\d])\d+", "#", w["message"]), w.get("where")  # contador solto, nunca id (E000066)
 
 
 class ValidationFailed(EngineError):
@@ -375,7 +381,8 @@ def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False) -
     if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or []):
         return True
     chain = set(c.location_chain(region)) | {region}
-    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []))
+    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
+               if not r.get("retracted"))
 
 
 def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -1016,6 +1023,33 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str
     return ids
 
 
+def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, turn: dict) -> None:
+    """Anula um rumor que nunca deveria ter nascido (achado klein_caelwyn T000094: o retcon do T000093 não tirava o
+    'Calamidade'). Só em /retcon aprovado: o rumor fica no arquivo, marcado, para de se espalhar, deixa de ser fonte
+    de fama, e o que ele já espalhou nas regiões (conhecimento 'via' ele) sai junto."""
+    rid = r["retract"]
+    if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+        rep.error("RETRACT_RETCON_ONLY", f"{where}: retirar {rid} só em turno meta.retcon (/retcon aprovado); rumor que a "
+                                         f"ficção desmente é rumor novo, não apaga o antigo")
+        return
+    if not r.get("reason"):
+        rep.error("SCHEMA", f"{where}: retract exige reason")
+        return
+    rec = next((x for x in data.get("rumors", []) if x.get("id") == rid), None)
+    if rec is None or rec.get("retracted"):
+        rep.error("REF", f"{where}: não há rumor {rid} ativo para retirar")
+        return
+    mark = {"turn": turn["turn"], "reason": r["reason"]}
+    rec["retracted"] = mark
+    for rel in c.listdir("knowledge"):
+        kdata = c.load_copy(rel, {"items": []})
+        spread = [i for i in kdata.get("items", []) if i.get("via") == rid and not i.get("retracted")]
+        for item in spread:
+            item["retracted"] = mark
+        if spread:
+            c.stage(rel, kdata)
+
+
 def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
     ids = []
     rumors = turn.get("rumors", []) or []
@@ -1023,6 +1057,9 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[st
         return ids
     data = c.load_copy("world/rumors.json", {"rumors": []})
     for i, r in enumerate(rumors):
+        if r.get("retract"):
+            _retract_rumor(c, rep, f"rumors[{i}]", data, r, turn)
+            continue
         if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
             rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
             continue

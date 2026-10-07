@@ -246,6 +246,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     rumors = c.load_copy("world/rumors.json", {"rumors": []})
     rchanged = False
     for r in rumors.get("rumors", []):
+        if r.get("retracted"):  # anulado por /retcon: não se espalha mais
+            continue
         delivered = r.setdefault("delivered", [])
         for reach in r.get("reach", []):
             if int(reach["day"]) <= end_abs and reach["to"] not in delivered:

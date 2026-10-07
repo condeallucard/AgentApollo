@@ -31,4 +31,5 @@ passa, corte cedo e segundo corte reprovam: 27/27);
 `recompensa_stress.py` (2026-10-07 — rejoga o T000093: Intimidação sem quem resista é recusada,
 a etiqueta escolhida manda; as dívidas reais E000066 e E000093 aparecem no validate e no turn new;
 convite, rank abaixo, ficha intacta e falta de USO HOJE não pagam; entrega marcada cala o alarme até
-a data; atributo só do corpo ou da bênção, com porquê, espaçado: 21/21).
+a data; atributo só do corpo ou da bênção, com porquê, espaçado; o R0010 só sai por retcon e,
+mesmo já entregue, para de se espalhar: 24/24).

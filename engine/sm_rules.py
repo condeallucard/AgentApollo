@@ -127,7 +127,7 @@ def _fame(c: Campaign, rep: Report) -> None:
     # rumor sobre o PC que já chegou numa região sem linha de fama: o GM esqueceu de registrar o efeito (SM §28)
     pc, regions = c.meta.get("player_character"), set(data.get("regions") or {})
     for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
-        if pc not in (r.get("about") or []):
+        if pc not in (r.get("about") or []) or r.get("retracted"):
             continue
         for loc in r.get("delivered") or []:
             if not regions & set(c.location_chain(loc)):

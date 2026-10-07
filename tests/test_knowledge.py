@@ -103,6 +103,31 @@ class KnowledgeTest(SandboxCase):
         self.assert_refused("NPC_UNKNOWN_KNOWLEDGE", npc_decisions=[
             {"npc": "npc_bruno", "decision": "cobra o moleiro", "uses_knowledge": [kid], "perceived": []}])
 
+    def test_retracted_rumor_stops_spreading_and_takes_what_it_spread(self):
+        """Achado klein_caelwyn T000094: o retcon do T000093 precisava tirar o rumor 'Calamidade' e não havia como; o
+        tick o entregaria. Rumor também se retira só em /retcon: fica no arquivo, para de se espalhar, e o que ele já
+        espalhou nas regiões (conhecimento 'via' ele) sai junto."""
+        rid = self.play(rumors=[{"statement": "Ana é uma calamidade", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
+
+        def rumor():
+            return next(r for r in self.load("world/rumors.json")["rumors"] if r["id"] == rid)
+
+        def spread():
+            return [i for p in (self.c.root / "knowledge").glob("*.json")
+                    for i in self.load(f"knowledge/{p.name}").get("items", []) if i.get("via") == rid]
+
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 3 * 24 * 60})
+        reached = list(rumor()["delivered"])
+        self.assertTrue(reached and spread())
+        retract = [{"retract": rid, "reason": "retcon:rumor_de_cena_refeita"}]
+        self.assert_refused("RETRACT_RETCON_ONLY", rumors=retract)
+        self.play(intent={"type": "meta.retcon"}, relevant=False, rumors=retract)
+        self.assertEqual(rumor()["retracted"]["reason"], "retcon:rumor_de_cena_refeita")
+        self.assertTrue(all(i.get("retracted") for i in spread()))
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 400 * 24 * 60})
+        self.assertEqual(rumor()["delivered"], reached)  # não se espalha mais
+        self.assert_refused("REF", intent={"type": "meta.retcon"}, relevant=False, rumors=retract)
+
     def test_learning_by_being_told(self):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, knowledge_changes=[
             {"holder": PC, "item": {"belief": "O moleiro deve dinheiro ao agiota", "source": "told", "via": "npc_bruno",

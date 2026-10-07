@@ -96,5 +96,21 @@ attempt(C, "atributo do corpo, coerente, +1", "OK", events=[reward("E000137", ca
 attempt(C, "segundo atributo logo em seguida", "REWARD_ATTRIBUTE", events=[reward("E000093", category="corpo", attribute=why)],
         state_changes=car, narrative=NARR)
 
+# 7. o rumor do T093 refeito (achado T000094): só o retcon retira, e ele para de se espalhar
+def r0010():
+    import json
+    return next(r for r in json.loads((root / "campaigns" / C / "world" / "rumors.json").read_text(encoding="utf-8"))["rumors"]
+                if r["id"] == "R0010")
+
+
+attempt(C, "retirar rumor fora de retcon", "RETRACT_RETCON_ONLY", rumors=[{"retract": "R0010", "reason": "retcon:posse_t093"}],
+        narrative=NARR)
+before = list(r0010().get("delivered") or [])
+attempt(C, "retcon retira o R0010 ('Calamidade')", "OK", itype="meta.retcon", relevant=False, menu=None, narrative="",
+        rumors=[{"retract": "R0010", "reason": "retcon:posse_t093"}])
+E("time", "advance", C, "--days", "40")
+check(f"R0010 retirado não se espalha (entregue antes: {before}, depois: {r0010().get('delivered')})",
+      r0010().get("retracted") and r0010().get("delivered") == before)
+
 ok = sum(RESULTS)
 print(f"\nplacar: {ok}/{len(RESULTS)} · sandbox: {root}")

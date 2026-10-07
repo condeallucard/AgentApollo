@@ -340,7 +340,11 @@ arquivo, mas sai do `knows`, do `who-knows` e das decisões de NPC
 (`NPC_UNKNOWN_KNOWLEDGE`). Só um turno `meta.retcon` retira, com
 `knowledge_changes: [{"holder": "npc_x", "retract": "K0012", "reason": "retcon:<motivo>"}]`
 (`RETRACT_RETCON_ONLY`). Quem esquece ou muda de ideia na ficção ganha
-item novo; o antigo não se retira.
+item novo; o antigo não se retira. Rumor se retira do mesmo jeito, no campo
+`rumors` do turno `meta.retcon`: `[{"retract": "R0010", "reason":
+"retcon:<motivo>"}]`. Ele fica em `world/rumors.json` com `retracted`, para
+de se espalhar no tick, deixa de ser fonte de fama, e o conhecimento que já
+espalhou nas regiões (`via` ele) é retirado junto.
 
 ## `agent_state/<npc>.json` e `agent_state/world.json`
 
@@ -419,7 +423,10 @@ ficha), o rank é o do feito ou maior, e o turno da entrega põe a recompensa
 na ficha. O feito não precisa ser pago no turno dele: a entrega pode ser
 marcada em `agent_state/world.json#scheduled` com `"reward_of"`. Sem
 recompensa nem data marcada depois de 7 dias ou 10 turnos: `REWARD_DUE`
-(`validate`, `recap`, `turn new`). Eco não quita recompensa.
+(`validate`, `recap`, `turn new`). Eco não quita recompensa. Feito antigo
+que não foi marcado como `feat` (o ledger não se edita) se paga do mesmo
+jeito: `reward_of` aceita qualquer evento, e o rank mínimo sai da
+importância dele (`rules/rewards.json#rank_by_importance`).
 
 ## `turns/T<nnnnnn>.json` — registro do turno
 
