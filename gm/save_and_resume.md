@@ -19,7 +19,9 @@ em andamento. Por isso:
   inferência. Chat novo ≠ sessão nova.
 - Abrir: `python3 -m engine session open <c>`.
 - **`/sair`**:
-  1. reflexões de NPC (`gm/memory.md`);
+  1. reflexões de NPC (`gm/memory.md`) e, no mesmo turno, a revisão de
+     vínculo e fama da sessão (`python3 -m engine session review <c>`; SM
+     §32, §28);
   2. escreva `memory/sessions/S<n>.md` (seções obrigatórias);
   3. `python3 -m engine session close <c> --next "<próximo passo>"` →
      grava `RETOMAR.md` (modo JOGO, campanha, próximo passo).

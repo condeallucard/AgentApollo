@@ -19,12 +19,17 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
 - Revisar as faixas `rpg_adaptation` da rodada 1: bens miúdos (`rules/economy.json#items`),
   `rules/combat.json#hp_recovery`, `rules/domain.json#military_proportionality` e
   `#vassal_obligations`, `rules/narration.json#earth_terms`.
-- Revisar as réguas de mesa da rodada 2: passo de devoção ±10 por turno
-  (`rules/domain.json#popular_sentiment.devotion`), limiar de renome 60 para a reação da
-  Igreja (`rules/social.json#fame.anomaly_reaction`), vínculo ±1 por turno
-  (`#marriage_and_family.bond_step_per_turn`), prazos de migração 14/60 dias e faixas 10 %/2 %
-  (`rules/domain.json#population_attraction`), e a leitura de que o Continente Demônio aceita
-  poligamia (`#marriage_and_family.polygamy_customs`).
+- Revisar as réguas de mesa da rodada 2 que faltam: passo de devoção ±10 por turno
+  (`rules/domain.json#popular_sentiment.devotion`), prazos de migração 14/60 dias e faixas
+  10 %/2 % (`rules/domain.json#population_attraction`), e a leitura de que o Continente
+  Demônio aceita poligamia (`#marriage_and_family.polygamy_customs`).
+  **Revisadas pelo autor em 2026-10-07**, sobre 104 turnos da `klein_caelwyn`:
+  - vínculo ±1 por turno fica;
+  - renome 60 para a reação da Igreja fica.
+
+  O defeito era outro: o vínculo mudou 7 vezes, todas até o T019, e o renome foi gravado uma
+  vez só (T027). Por isso entrou a revisão de fim de sessão (`engine session review`, skill
+  `rpg-end-session`), que lista vínculo parado e fama sem revisão; o DM decide cada item.
 - Revisar o guia de nomes (`canon/culture/costumes.json#cult_nomes`) e a decisão
   de `policies/content.md` §1.5.
 - Revisar as diárias de escolta (`rules/economy.json#escort.daily`, 2026-10-05): derivadas

@@ -172,6 +172,46 @@ def session_open(c: Campaign) -> dict:
     return {"session": sid}
 
 
+def session_review(c: Campaign) -> dict:
+    """Fim de sessão: o que ficou sem revisão — NPC com cena e vínculo parado (SM §32: sobe por cena), feito ou rumor do PC
+    sem mudança de fama (SM §28). Só lista; o DM decide. Revisão do autor (2026-10-07): na klein_caelwyn o vínculo mudou 7
+    vezes em 104 turnos, todas até T019, e o renome foi gravado uma vez (T027)."""
+    sid, pc = c.meta["session"]["current"], c.meta.get("player_character")
+    turns = [t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("session") == sid and t.get("status") == "applied"]
+    scenes: dict[str, int] = {}
+    moved, fame_moved, born = set(), False, set()
+    for t in turns:
+        for d in t.get("npc_decisions") or []:
+            scenes[d.get("npc")] = scenes.get(d.get("npc"), 0) + 1
+        for s in t.get("state_changes") or []:
+            f = str(s.get("file", ""))
+            if f.startswith("relationships/") and "bond" in str(s.get("path", "")):
+                moved.add(f.rsplit("/", 1)[-1][:-5])
+            fame_moved = fame_moved or f == "world/fame.json"
+        born.update((t.get("assigned") or {}).get("events", []) + (t.get("assigned") or {}).get("rumors", []))
+    bonds = []
+    for npc, n in sorted(scenes.items(), key=lambda kv: -kv[1]):
+        if npc in moved or npc == pc or c.character(npc) is None:
+            continue
+        edge = next((e for e in c.load(f"relationships/{npc}.json", {}).get("edges", []) if e.get("to") == pc), None)
+        bonds.append({"npc": npc, "scenes": n, "bond": (edge or {}).get("bond")})
+    fame = []
+    if not fame_moved:
+        fame = [{"id": e["id"], "summary": e.get("summary")} for e in c.load(f"events/{sid}.json", {"events": []}).get("events", [])
+                if e.get("id") in born and e.get("feat")]
+        fame += [{"id": r["id"], "summary": r.get("statement")} for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
+                 if r.get("id") in born and pc in (r.get("about") or []) and not r.get("retracted")]
+    return {"session": sid, "bonds": bonds, "fame": fame}
+
+
+def session_review_text(rev: dict) -> str:
+    lines = ["🤝 Vínculos sem revisão na sessão (SM §32, sobe por cena): sobe ±1 com o porquê, fica ou desce — o lado do PC é do jogador"]
+    lines += [f"   {b['npc']}: {b['scenes']} cena(s) · vínculo {'sem aresta' if b['bond'] is None else b['bond']}" for b in rev["bonds"]] or ["   (nenhum)"]
+    lines.append("📢 Fama sem revisão na sessão (SM §28, por região, com feito ali ou rumor que chegou): renome e reputação mudam?")
+    lines += [f"   {f['id']}: {f['summary']}" for f in rev["fame"]] or ["   (nada)"]
+    return "\n".join(lines)
+
+
 def session_close(c: Campaign, next_step: str | None = None) -> dict:
     meta = c.load_copy("campaign.json")
     sid = meta["session"]["current"]

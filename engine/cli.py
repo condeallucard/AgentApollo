@@ -232,6 +232,9 @@ def cmd_who_knows(args) -> int:
 
 def cmd_session(args) -> int:
     c = Campaign.open(args.campaign)
+    if args.action == "review":
+        rev = memory.session_review(c)
+        return _out(args, True, rev, memory.session_review_text(rev))
     if args.action == "open":
         res = memory.session_open(c)
         return _out(args, True, res, f"▶️  sessão {res['session']} aberta")
@@ -439,8 +442,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("ref")
 
-    sp = add("session", cmd_session, "sessão: open | close")
-    sp.add_argument("action", choices=["open", "close"])
+    sp = add("session", cmd_session, "sessão: open | review | close")
+    sp.add_argument("action", choices=["open", "review", "close"])
     sp.add_argument("campaign")
     sp.add_argument("--next", help="próximo passo (vai para RETOMAR.md)")
 

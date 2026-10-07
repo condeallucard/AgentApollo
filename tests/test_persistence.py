@@ -159,6 +159,26 @@ class AtomicityTest(SandboxCase):
 class SessionTest(SandboxCase):
     SUMMARY = "\n".join(f"{s}\n- algo\n" for s in memory.SUMMARY_SECTIONS)
 
+    def test_session_review_lists_bonds_and_fame_left_unreviewed(self):
+        """Revisão do autor (2026-10-07; klein_caelwyn): em 104 turnos o vínculo mudou 7 vezes, todas até T019, e o renome foi
+        gravado uma vez (T027). No fim da sessão o engine lista, sem decidir: NPC com cena e vínculo parado; feito ou rumor do PC
+        sem mudança de fama (SM §32, §28). O DM decide sobe, fica ou desce."""
+        rel = "relationships/npc_bruno.json"
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "acompanha Ana até o poço", "uses_knowledge": [], "perceived": []}])
+        feat = {"type": "world", "summary": "Ana seca o poço envenenado", "actors": [PC], "location": "loc_vila",
+                "witnesses": ["npc_bruno"], "importance": 6, "feat": True, "feat_rank": "D"}
+        self.play(events=[feat])
+        rev = memory.session_review(self.reopen())
+        self.assertEqual([b["npc"] for b in rev["bonds"]], ["npc_bruno"])
+        self.assertEqual([f["summary"] for f in rev["fame"]], ["Ana seca o poço envenenado"])
+        self.assertIn("npc_bruno", memory.session_review_text(rev))
+        self.play(state_changes=[op("npc:npc_bruno", "inc", rel, f"edges[to={PC}].bond", 1),
+                                 op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", {"turn": "T", "change": 1, "why": "o poço"}),
+                                 op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
+                  events=[dict(feat, summary="Ana mostra à vila o poço limpo")])
+        rev = memory.session_review(self.reopen())
+        self.assertEqual((rev["bonds"], rev["fame"]), ([], []))
+
     def test_close_requires_summary_with_all_sections(self):
         with self.assertRaises(EngineError) as ctx:
             memory.session_close(self.c)
