@@ -7,7 +7,7 @@
 | ficha, facção, local, quest, relação, fio, mapa político, agent state, condições | `state_changes` (operações com `by`) | engine |
 | o que alguém sabe | `knowledge_changes` (+ automático para testemunhas de eventos) | engine |
 | verdades objetivas, respostas de oráculo | `facts` | engine |
-| rumores | `rumors` (alcance calculado pelo engine) | engine |
+| rumores | `rumors` (alcance calculado pelo engine; o que conhece o PC por outro nome leva `"as": "<nome>"`, e a fama dele fica em `world/fame.json#names`) | engine |
 | o que aconteceu | `events` | engine (ledger) |
 | memória | `memory` (episódica, persistente, crônica) | engine |
 | relógio | `time.advance_minutes` | engine |

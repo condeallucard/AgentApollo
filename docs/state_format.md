@@ -115,6 +115,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 
 // world/rumors.json
 {"rumors": [{"id": "R0001", "about_event": "E000003", "statement": "um mago matou VINTE bandidos", "accurate": false, "origin": "loc_roa", "started_day": 162011, "reach": [{"to": "loc_roa", "day": 162012}, {"to": "loc_fittoa", "day": 162041}], "delivered": ["loc_roa"]}]}
+// rumor que conhece o PC por outro nome (profile.aliases, guild.alias) leva "as": "<nome>" no campo rumors do turno: a fama
+// dele vai para world/fame.json#names.<nome> (rules/social.json#fame.names); nome que a ficha não tem é recusado (REF).
+// Rumor já gravado sem o nome: {"rumor": "R0004", "as": "Wyn"} no campo rumors (só marca o nome; não muda o texto)
 
 // world/prices.json  (SM §24) — item da tabela fica na faixa (alargada pelos modificadores regionais: PRICE_RANGE);
 // o mesmo item na mesma região mantém o preço registrado (PRICE_DRIFT). Mudança legítima declara
@@ -138,7 +141,10 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // exige, no mesmo turno, evento na cadeia da região ou rumor nascido/entregue ali (FAME_UNSOURCED; exceção: reason
 // sete_potencias:<assento>). Devoção do domínio (sentimento.<região>.devocao) muda no máx. ±10 por turno (DEVOTION_JUMP) e
 // só com cena pública ali, lenda que chegou ou o evento da estação (DEVOTION_UNSOURCED). Facção-culto: "venerates": "<personagem>"
-{"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}}}
+// A fama sob outro nome do PC (identidade de guilda, disfarce) fica em "names" e não soma na do nome verdadeiro
+// (rules/social.json#fame.names); a mesma origem vale, e o limiar da reação à anomalia vale para cada nome.
+{"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}},
+ "names": {"Lua": {"regions": {"loc_roa": {"renome": 30, "reputacao": 70, "epithets": ["a do cajado torto"]}}}}}
 
 // world/table_rules.json  (SM §29) — toda regra de mesa com escopo; "lei": {"tema", "status": crime|legal} sobrescreve rules/laws.json no escopo
 // (ex.: escravidão abolida no domínio do PC). Onde o tema é crime, o ato exige evento type crime no turno (CRIME_UNRECORDED)

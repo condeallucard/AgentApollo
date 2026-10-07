@@ -11,6 +11,7 @@ from pathlib import PurePosixPath
 
 from . import rules as R
 from .campaign import Campaign
+from .domain import fame_records, pc_names
 from .errors import EngineError, Report
 
 BACKGROUND_PROFILES = ("especialista", "generalista")
@@ -112,7 +113,7 @@ def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None
         for leak in sorted(techs & names):
             rep.error("HERITAGE_NOT_PC", f"{cid} conhece a técnica herdada '{leak}': nativo nenhum aprende, mesmo ensinado (SM XI-5)",
                       c.character_path(cid))
-    for loc, rec in (c.load("world/fame.json", {"regions": {}}).get("regions") or {}).items():
+    for _name, loc, rec in fame_records(c.load("world/fame.json", {"regions": {}})):
         for ep in rec.get("epithets", []) or []:
             if str(ep).strip().lower() in names:
                 rep.warn("HERITAGE_NAME_LEAK", f"epíteto '{ep}' em {loc} é o nome verdadeiro do poder: o mundo apelida com palavras "
@@ -123,23 +124,30 @@ def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None
 def _fame(c: Campaign, rep: Report) -> None:
     data = c.load("world/fame.json", {"regions": {}})
     lo_hi = c.universe.rules("social")["fame"]["metrics"]
-    for loc, rec in (data.get("regions") or {}).items():
+    names = pc_names(c)
+    for name in sorted(set(data.get("names") or {}) - names):
+        rep.error("REF", f"fama sob o nome '{name}', que a ficha do PC não tem (profile.aliases, guild.alias)", "world/fame.json")
+    for name, loc, rec in fame_records(data):
+        where = f"names.{name}.regions.{loc}" if name else loc
         if c.location(loc) is None:
-            rep.error("REF", f"fama em região inexistente: {loc}", "world/fame.json")
+            rep.error("REF", f"fama em região inexistente: {where}", "world/fame.json")
         for metric in ("renome", "reputacao"):
             v = rec.get(metric)
             lo, hi = lo_hi[metric]
             if not isinstance(v, int) or not lo <= v <= hi:
-                rep.error("FAME_RANGE", f"{loc}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
-    # rumor sobre o PC que já chegou numa região sem linha de fama: o GM esqueceu de registrar o efeito (SM §28)
-    pc, regions = c.meta.get("player_character"), set(data.get("regions") or {})
+                rep.error("FAME_RANGE", f"{where}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
+    # rumor sobre o PC que já chegou numa região sem linha de fama (do nome que o rumor conhece): o GM esqueceu o efeito (SM §28)
+    pc = c.meta.get("player_character")
     for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
         if pc not in (r.get("about") or []) or r.get("retracted"):
             continue
+        name = r.get("as")
+        regions = {loc for n, loc, _ in fame_records(data) if n == name}
+        line = f"names.{name}.regions" if name else "regions"
         for loc in r.get("delivered") or []:
             if not regions & set(c.location_chain(loc)):
-                rep.warn("FAME_NOT_RECORDED", f"{r.get('id')} sobre o PC chegou a {loc}, que não tem linha em world/fame.json: "
-                                              f"registrar renome/reputação ali (SM §28)", "world/fame.json")
+                rep.warn("FAME_NOT_RECORDED", f"{r.get('id')} sobre o PC{f' (como {name})' if name else ''} chegou a {loc}, que não tem "
+                                              f"linha em world/fame.json#{line}: registrar renome/reputação ali (SM §28)", "world/fame.json")
 
 
 # ---------------------------------------------------------------- governo do domínio (SM §29, §30, §30-A, §30-A-2, §30-B)

@@ -19,7 +19,7 @@ from . import dice as dice_mod
 from . import rules as R
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
-from .domain import check_seasons
+from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
@@ -373,17 +373,19 @@ def _in_place(c: Campaign, region: str | None, loc: str | None) -> bool:
     return bool(region and loc) and (region in c.location_chain(loc) or loc in c.location_chain(region) or region == loc)
 
 
-def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False) -> bool:
+def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, name: str | None = None) -> bool:
     """Algo aconteceu ali neste turno (evento; com testemunhas se ``public``) ou a notícia chegou (rumor nascido neste
-    turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto."""
+    turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto. O rumor só conta
+    para o nome por que conhece o PC ('as'; None é o nome verdadeiro): o do Wyn não sobe a fama do herdeiro."""
     for e in turn.get("events", []) or []:
         if (e.get("witnesses") or not public) and _in_place(c, region, e.get("location")):
             return True
-    if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or []):
+    if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or [] if r.get("as") == name):
         return True
     chain = set(c.location_chain(region)) | {region}
+    renamed = {r["rumor"]: r.get("as") for r in turn.get("rumors", []) or [] if r.get("rumor")}  # marcados neste turno
     return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
-               if not r.get("retracted"))
+               if not r.get("retracted") and renamed.get(r.get("id"), r.get("as")) == name)
 
 
 def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -392,13 +394,14 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
     if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
         return
     if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
-        before = (originals["world/fame.json"] or {}).get("regions") or {}
-        for region, rec in (c.load("world/fame.json", {}).get("regions") or {}).items():
-            b = before.get(region) or {"renome": 0, "reputacao": 50}
+        before = {(n, loc): rec for n, loc, rec in fame_records(originals["world/fame.json"] or {})}
+        for name, region, rec in fame_records(c.load("world/fame.json", {})):
+            b = before.get((name, region)) or {"renome": 0, "reputacao": 50}
             grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
-            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region):
-                rep.error("FAME_UNSOURCED", f"fama em {region} muda sem feito ali nem rumor que tenha chegado: fama viaja por boca, "
-                                            f"local em dias, regional em meses (SM §28; exceção: reason sete_potencias:<assento>)")
+            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region, name=name):
+                rep.error("FAME_UNSOURCED", f"fama em {region}{f' (como {name})' if name else ''} muda sem feito ali nem rumor que tenha "
+                                            f"chegado: fama viaja por boca, local em dias, regional em meses (SM §28; exceção: reason "
+                                            f"sete_potencias:<assento>)")
     dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
     step = int(dev.get("max_step_per_turn", 100))
     for rel, before in originals.items():
@@ -1061,13 +1064,25 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[st
         if r.get("retract"):
             _retract_rumor(c, rep, f"rumors[{i}]", data, r, turn)
             continue
+        if r.get("rumor"):  # rumor já gravado que conhece o PC por outro nome (rules/social.json#fame.names)
+            rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
+            if rec is None or r.get("as") not in pc_names(c) or rec.get("as") not in (None, r.get("as")):
+                rep.error("REF", f"rumors[{i}]: marcar {r['rumor']} com 'as' exige rumor ativo sem outro nome e um nome da ficha do PC")
+            else:
+                rec["as"] = r["as"]
+            continue
         if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
             rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
+            continue
+        if r.get("as") and r["as"] not in pc_names(c):
+            rep.error("REF", f"rumors[{i}]: 'as' '{r['as']}' não é nome do PC na ficha (profile.aliases, guild.alias)")
             continue
         rid = c.next_id("rumor", "R", 4)
         rec = {"id": rid, "about_event": r.get("about_event"), "about": r.get("about", []), "statement": r["statement"],
                "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": end_abs,
                "reach": r.get("reach") or rumor_reach(c, r["origin"], end_abs), "delivered": []}
+        if r.get("as"):
+            rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
         data["rumors"].append(rec)
         ids.append(rid)
     c.stage("world/rumors.json", data)

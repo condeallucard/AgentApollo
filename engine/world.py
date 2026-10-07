@@ -14,6 +14,7 @@ import hashlib
 
 from . import calendar as cal_mod
 from .campaign import Campaign
+from .domain import fame_records
 from .sm_rules import _ids, rewards_paid
 
 SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
@@ -46,7 +47,7 @@ def anomaly_reaction_due(c: Campaign) -> list[str]:
     """Culto a pessoa viva ou renome alto: os reatores da anomalia agem até existir fio ativo com eles (L-ORG §3, §6)."""
     rule = c.universe.rules("social").get("fame", {}).get("anomaly_reaction") or {}
     cults = sorted(fid for fid, f in c.factions().items() if f.get("venerates"))
-    hot = sorted(r for r, rec in (c.load("world/fame.json", {"regions": {}}).get("regions") or {}).items()
+    hot = sorted(r + (f" ({name})" if name else "") for name, r, rec in fame_records(c.load("world/fame.json", {"regions": {}}))
                  if int(rec.get("renome", 0) or 0) >= int(rule.get("renome_threshold", 101)))
     if not rule or not (cults or hot):
         return []

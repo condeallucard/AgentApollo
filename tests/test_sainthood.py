@@ -16,7 +16,7 @@ import unittest
 
 from support import PC, SandboxCase, create, op
 
-from engine import memory
+from engine import domain, memory
 from engine.campaign import Campaign
 from engine.world import anomaly_reaction_due
 
@@ -54,6 +54,31 @@ class FameTest(SandboxCase):
         self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])
         self.assertTrue(warns(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})))
         self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})])))
+
+    def test_fame_under_another_name_is_kept_apart(self):
+        """Achado klein_caelwyn T000104 (recuperação de fama): os rumores do 'Wyn', o nome de guilda do Klein, estavam
+        marcados como do PC, e Ars não sabe que o Wyn é o herdeiro; não havia onde guardar a fama do Wyn. SM §28: o nome
+        vira marca e fama — a fama é do nome que a região conhece (names.<nome>), e o rumor diz qual ('as')."""
+        lua = {"statement": "a Lua segurou o rio com as mãos", "origin": "loc_vila", "about": [PC], "as": "Lua"}
+        self.assert_refused("REF", events=[FEAT], rumors=[lua])  # nome que a ficha não tem
+        self.play(state_changes=[op("gm", "set", PCF, "guild.alias", "Lua")])
+        self.play(events=[FEAT], rumors=[lua])
+        res = self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})
+        self.assertTrue(any("names.Lua" in w["message"] for w in res["warnings"] if w["code"] == "FAME_NOT_RECORDED"))
+        self.assert_refused("REF", state_changes=[op("world", "set", FAME, "names", {"Sol": {"regions": {"loc_roa": {"renome": 0, "reputacao": 50}}}})])
+        self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_fittoa": {"renome": 60, "reputacao": 70}}}})])
+        self.assert_refused("FAME_UNSOURCED",  # em Roa só chegou o rumor da Lua: o nome de Ana não sobe com ele
+                            state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 20, "reputacao": 60}})])
+        res = self.play(state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_roa": {"renome": 60, "reputacao": 70}}}})])
+        self.assertNotIn("FAME_NOT_RECORDED", {w["code"] for w in res["warnings"]})
+        c = self.reopen()
+        self.assertEqual(c.load(FAME).get("regions") or {}, {})  # o nome verdadeiro de Ana não ganhou nada
+        self.assertIn("Lua", domain.fame_text(c))
+        self.assertTrue(any("loc_roa (Lua)" in p for p in anomaly_reaction_due(c)))  # renome 60 do nome: a Igreja reage
+        rid = self.play(rumors=[{"statement": "a do cajado torto afastou a cheia", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
+        self.assert_refused("REF", rumors=[{"rumor": rid, "as": "Sol"}])
+        self.play(rumors=[{"rumor": rid, "as": "Lua"}])  # rumor gravado antes da regra (os do Wyn): marca o nome que ele conhece
+        self.assertEqual(self.reopen().load("world/rumors.json")["rumors"][-1]["as"], "Lua")
 
 
 class VictoryEchoTest(SandboxCase):

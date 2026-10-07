@@ -199,7 +199,8 @@ def session_review(c: Campaign) -> dict:
     if not fame_moved:
         fame = [{"id": e["id"], "summary": e.get("summary")} for e in c.load(f"events/{sid}.json", {"events": []}).get("events", [])
                 if e.get("id") in born and e.get("feat")]
-        fame += [{"id": r["id"], "summary": r.get("statement")} for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
+        fame += [{"id": r["id"], "summary": (f"(como {r['as']}) " if r.get("as") else "") + str(r.get("statement"))}
+                 for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
                  if r.get("id") in born and pc in (r.get("about") or []) and not r.get("retracted")]
     return {"session": sid, "bonds": bonds, "fame": fame}
 

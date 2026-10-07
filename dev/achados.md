@@ -12,6 +12,31 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000104–T000105 · **A fama do Wyn não tinha
+  onde morar.** Achado no transcript, na recuperação de fama. O DM perguntou
+  ao jogador e marcou como trabalho de Dev. Os rumores R0004, R0005 e
+  R0007–R0009 contam feitos do "Wyn", o nome de guilda do Klein
+  (`guild.alias`). Eles estavam gravados como do `pc_klein`, e
+  `world/fame.json` só tinha uma fama por região. A cidade não sabe que o
+  Wyn é o herdeiro, então somar esses feitos ao renome do Klein vaza o
+  segredo (somados, passariam de 60 em Ars). Deixá-los de fora apaga a fama
+  do Wyn e também a reação da Igreja a ela. Além disso, a origem da fama
+  (`FAME_UNSOURCED`) aceitava qualquer rumor que já tivesse chegado à
+  região: um rumor do Wyn bastava para subir o renome do herdeiro. O
+  jogador aprovou deixar os rumores do Wyn fora da fama do Klein (T000105).
+  **Resolvido (2026-10-07):** a fama é do nome que a região conhece (SM §28
+  e §29, "o nome vira marca e fama"; `rules/social.json#fame.names`). A
+  fama sob outro nome do PC (`profile.aliases`, `guild.alias`) fica em
+  `world/fame.json#names.<nome>.regions`. O rumor leva `"as": "<nome>"`, e
+  um rumor já gravado se marca com `{"rumor": "R…", "as": "<nome>"}` no
+  campo `rumors`. Cada nome só sobe com rumor que o conhece por aquele nome
+  (ou com evento ali). Nome que a ficha não tem é `REF`. O
+  `FAME_NOT_RECORDED`, o `engine fame`, a reação à anomalia (limiar 60 por
+  nome) e a `session review` mostram o nome. O teste em `test_sainthood.py`
+  reprova no código antigo. Numa cópia da campanha, marcar os cinco
+  rumores e gravar a fama do Wyn em Ars passa no mesmo turno, e a
+  `klein_caelwyn` continua válida.
+
 - 2026-10-07 · `klein_caelwyn` T000101 · **DNA da narração mandava
   `[Antecedente: Satoru Gojo]`, e o `apply` recusava.** Esse DNA vinha de um
   pedido do jogador no T000005. A etiqueta de antecedente ficou presa aos

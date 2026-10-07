@@ -78,13 +78,25 @@ def domain_text(r: dict) -> str:
     return "\n".join(lines)
 
 
+def pc_names(c: Campaign) -> set[str]:
+    """Outros nomes do PC (profile.aliases, guild.alias): a fama sob cada um fica em world/fame.json#names (SM §28)."""
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    return set((pc.get("profile") or {}).get("aliases") or []) | ({(pc.get("guild") or {}).get("alias")} - {None, ""})
+
+
+def fame_records(data: dict) -> list[tuple[str | None, str, dict]]:
+    """(nome, região, registro): None é o nome verdadeiro do PC (regions); os outros vêm de names.<nome>.regions."""
+    out = [(None, loc, rec) for loc, rec in (data.get("regions") or {}).items()]
+    return out + [(name, loc, rec) for name, n in (data.get("names") or {}).items() for loc, rec in ((n or {}).get("regions") or {}).items()]
+
+
 def fame_text(c: Campaign) -> str:
-    data = c.load("world/fame.json", {"regions": {}}).get("regions", {})
+    data = fame_records(c.load("world/fame.json", {"regions": {}}))
     if not data:
         return "(sem fama registrada — fama é local e viaja a pé, SM §28)"
-    return "\n".join(f"📢 {loc}: renome {r.get('renome')} · reputação {r.get('reputacao')}"
+    return "\n".join(f"📢 {loc}{f' (como {name})' if name else ''}: renome {r.get('renome')} · reputação {r.get('reputacao')}"
                      + (f" · epítetos: {', '.join(r.get('epithets', []))}" if r.get("epithets") else "")
-                     for loc, r in sorted(data.items()))
+                     for name, loc, r in sorted(data, key=lambda x: (x[0] or "", x[1])))
 
 
 # ---------------------------------------------------------------- fechamento da estação (SM §30, §30-A-2)
