@@ -48,7 +48,7 @@
     "starting_power": "definido_na_criacao",
     "travel": "canonico",
     "patron": null,
-    "_comment": "Reencarnado: background = {previous_life, profile: especialista|generalista, domains: [...], domain_skills: {domínio: [perícias de rules/checks.json#skills]}} (SM §5-A; domain_skills opcional, é onde o check --domain dá vantagem). Com patrono: patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention} (SM XI-3)",
+    "_comment": "Reencarnado: background = {previous_life, profile: especialista|generalista, domains: [...], domain_skills: {domínio: [perícias de rules/checks.json#skills]}} (SM §5-A; domain_skills opcional, é onde o check --domain dá vantagem; soul = {name, work, voice} opcional, quando a alma anterior era um personagem de outra obra: a voz dele vai à régua 🎭 e o nome vale em [Antecedente: <nome>], SM XI-5-A). Com patrono: patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention} (SM XI-3)",
     "supreme_gifts": [],
     "blessings": [],
     "heritage": "off",

@@ -484,6 +484,12 @@
       "2_recriacao_nativa": "nasce no Mundo de Seis Faces com a ESSÊNCIA dele (personalidade, filosofia, estilo) reconstruída com raça, treino e sistema daqui",
       "3_hibrido": "alma nativa + bênção/dádiva que emula UM traço"
     },
-    "golden_rule": "priorizar a essência sobre conveniência mecânica; nunca encaixar automaticamente"
+    "golden_rule": "priorizar a essência sobre conveniência mecânica; nunca encaixar automaticamente",
+    "soul_echo": {
+      "source": "SM XI-5-A caminho 1 + regra de ouro (a ESSÊNCIA acima da conveniência) — rpg_adaptation, pedido do jogador (achado klein_caelwyn T000101: 'Goku reencarnado, com outro nome, fala como o Goku')",
+      "state": "config.background.soul = {name, work, voice}: a vida anterior (previous_life) É a desse personagem, e os domínios saem dela",
+      "rule": "a alma é a dele, com outro nome e outro corpo: as falas do PC e as opções do menu saem na voz dele (personalidade, jeito de falar, bordões, relação com o poder), sem etiqueta; [Antecedente: <nome>] marca só a fala que só ele diria, dentro do teto de etiquetas; ninguém do mundo reconhece o personagem nem a obra",
+      "not": "alma própria com personalidade parecida (herança só dos poderes, ou híbrido) não declara soul: a voz vai no DNA da narração, e o nome do personagem não é etiqueta"
+    }
   }
 }

@@ -12,6 +12,27 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000101 · **DNA da narração mandava
+  `[Antecedente: Satoru Gojo]`, e o `apply` recusava.** Esse DNA vinha de um
+  pedido do jogador no T000005. A etiqueta de antecedente ficou presa aos
+  domínios no 3cb65d7 (26 etiquetas genéricas em 68 menus). O jogador
+  explicou a intenção: a vida anterior **era** o Gojo, e o PC continuaria
+  sendo ele, com outro nome e outro corpo. Isso é o caminho 1 do SM XI-5-A
+  (herança de alma), mas o projeto não tinha onde gravar "a alma era esse
+  personagem" nem regra de voz. A sessão zero do Klein registrou "alma
+  própria, personalidade parecida", e o antecedente dele é um físico. O
+  jogador pediu a regra geral: um Goku reencarnado com outro nome tem a
+  narração na personalidade do Goku, com as falas dele, e a etiqueta
+  `[Antecedente: Goku]`. **Resolvido (2026-10-07):**
+  `config.background.soul = {name, work, voice}`
+  (`rules/origins.json#existing_character_paths.soul_echo`). A voz sai em
+  todo `turn new` e no `recap` (régua 🎭). `[Antecedente: <nome>]` vale
+  com a alma declarada, dentro do teto de etiquetas. Campo incompleto é
+  recusado (`BACKGROUND_SOUL`). O `gm/character_creation.md` manda dizer
+  na proposta se a alma é a do personagem ou própria. O teste em
+  `test_narration.py` reprova no código antigo. No Klein não há alma
+  declarada, e a etiqueta Gojo continua recusada (o jogador disse "pode
+  tirar"). Falta o DM reescrever o DNA, num commit de campanha.
 - 2026-10-07 · `klein_caelwyn` T000097–T000098 · **Entrega agendada feita em
   cena se repetiria no tick.** Achado na revisão do transcript (o jogador não
   anotou nada). As recompensas SCH0010, SCH0011 e SCH0013 foram marcadas para

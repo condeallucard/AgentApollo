@@ -1243,7 +1243,9 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
     if not rule or not options:
         return
     skills = {R.fold(v["name"]): v["attribute"] for v in (u.rules("checks").get("skills") or {}).values() if isinstance(v, dict)}
-    domains = {R.fold(d) for d in ((c.meta.get("config") or {}).get("background") or {}).get("domains") or []}
+    bg = (c.meta.get("config") or {}).get("background") or {}
+    domains = {R.fold(d) for d in bg.get("domains") or []}
+    soul = set(R.fold(bg["soul"].get("name") or "").split()) if isinstance(bg.get("soul"), dict) else set()  # alma de outra obra: [Antecedente: Goku] (soul_echo)
     label = R.fold(rule.get("antecedent_label", ""))
     tagged = 0
     for i, option in enumerate(options, 1):
@@ -1258,9 +1260,11 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
                     rep.error("MENU_TAG_ATTRIBUTE", f"menu {i}: [{tag}] — {head} usa {want} (rules/checks.json#skills): a etiqueta diz o "
                                                     f"atributo que o check --skill vai usar")
             name, _, domain = (p.strip() for p in tag.partition(":"))
-            if label and R.fold(name) == label and R.fold(domain) not in domains:
+            named = set(R.fold(domain).split())
+            if label and R.fold(name) == label and R.fold(domain) not in domains and not (named and named <= soul):
                 rep.error("MENU_TAG_ANTECEDENT", f"menu {i}: [{tag}] — antecedente só com um domínio declarado "
-                                                 f"({', '.join(sorted(domains)) or 'nenhum'}), quando a ação cai nele (narration.md §6.5)")
+                                                 f"({', '.join(sorted(domains)) or 'nenhum'}), quando a ação cai nele, ou com o nome da "
+                                                 f"alma declarada em config.background.soul (narration.md §6.5)")
     cap = rule.get("max_tagged")
     if cap is not None and tagged > int(cap) and not ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
         rep.error("MENU_TAGS_MAX", f"{tagged} de {len(options)} opções etiquetadas (máx. {cap}): a maioria é ação simples; a etiqueta "

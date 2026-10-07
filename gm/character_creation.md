@@ -71,7 +71,12 @@ esperar o jogador reclamar é o anti-padrão que este fluxo existe para matar.
 **Personagem de obra real** (SM XI-5-A): a única pergunta obrigatória é o
 caminho — 1) Herança de alma, 2) Recriação nativa (a essência, nascida
 aqui), 3) Híbrido (nativo + bênção que emula um traço). Depois, proposta em
-1 mensagem explicando a equivalência mecânica.
+1 mensagem explicando a equivalência mecânica. No caminho 1 a alma **é** a
+do personagem, com outro nome e outro corpo: o antecedente é a vida dele
+(`previous_life` e domínios), e `config.background.soul = {name, work,
+voice}` põe a voz dele em todo turno (régua 🎭; `rules/origins.json#
+existing_character_paths.soul_echo`). Diga na proposta, com essas palavras,
+se a alma é a dele ou própria com personalidade parecida.
 
 ## 3. O pacote do Reencarnado (SM §5-A) — deliberadamente forte
 

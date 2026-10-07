@@ -61,6 +61,10 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
             if bad:
                 rep.error("BAD_DOMAIN_SKILLS", f"config.background.domain_skills: {bad} — chave é domínio de config.background.domains, "
                                                f"valor é perícia de rules/checks.json#skills (SM 5-A item 7)", where)
+        soul = bg.get("soul") if isinstance(bg, dict) else None
+        if soul is not None and not (isinstance(soul, dict) and all(str(soul.get(k) or "").strip() for k in ("name", "work", "voice"))):
+            rep.error("BACKGROUND_SOUL", "config.background.soul = {name, work, voice}: a alma anterior era esse personagem, e a voz "
+                                         "dele governa as falas do PC (rules/origins.json#existing_character_paths.soul_echo)", where)
     patron = cfg.get("patron")
     dials = u.rules("origins").get("patron", {}).get("dials", {})
     if origin == "reincarnated_with_patron":

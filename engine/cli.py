@@ -86,13 +86,16 @@ def cmd_turn_new(args) -> int:
     patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
     if patron:  # a forma do patrono também a cada turno: o DNA só é lido no início da sessão (achado klein_caelwyn T000089)
         text += f"\n🌌 Régua do {patron}"
+    soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
+    if soul:  # a voz da alma também (achado klein_caelwyn T000101)
+        text += f"\n🎭 {soul}"
     from .sm_rules import rewards_due
 
     due = rewards_due(c)
     if due:  # a dívida chega ao turno, não só ao recap: em 93 turnos os feitos foram pagos só com eco (achado klein_caelwyn T000093)
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
-    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler, "patron_ruler": patron, "rewards_due": due}, text)
+    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "rewards_due": due}, text)
 
 
 def cmd_turn_discard(args) -> int:

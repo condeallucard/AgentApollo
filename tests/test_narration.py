@@ -10,11 +10,13 @@ dito antes de existir no estado. A auditoria não bloqueia o jogo: mede.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import narration
+from engine import cli, memory, narration
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
 MENU_TXT = "1. Seguir o rastro\n2. Voltar à vila\n3. Falar com Bruno\n4. Montar guarda\n5. Dormir\n6. Outra ação (descreva)"
@@ -195,6 +197,25 @@ class MenuTagTest(SandboxCase):
         self.assertIn("MENU_TAG_ANTECEDENT", self.codes("[Antecedente] Explicar a trama"))
         self.assertIn("MENU_TAG_ANTECEDENT", self.codes("[Antecedente: Professor] Explicar a trama"))
         self.assertEqual(self.codes("[Antecedente: física] Explicar a trama"), [])
+
+    def test_soul_echo_speaks_with_the_character_voice(self):
+        """Pedido do jogador (klein_caelwyn T000101): reencarnado cuja alma ERA um personagem de outra obra (SM XI-5-A,
+        caminho 1: 'Goku com outro nome') fala com a voz dele; a voz chega a todo turno e [Antecedente: Goku] vale como
+        etiqueta. Sem essa alma declarada, o nome do personagem não é antecedente (Klein: alma própria, antecedente físico)."""
+        bg = {"previous_life": "Son Goku, lutador de outro mundo", "profile": "especialista", "domains": ["artes marciais"]}
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": bg})
+        self.assertIn("MENU_TAG_ANTECEDENT", self.codes('[Antecedente: Goku] "Você é forte? Vamos lutar!"'))
+        self.assert_refused("BACKGROUND_SOUL", intent={"type": "meta.config"}, config={"background": dict(bg, soul={"name": "Son Goku"})})
+        soul = {"name": "Son Goku", "work": "Dragon Ball", "voice": "alegre, ingênuo, faminto; quer lutar com o mais forte"}
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": dict(bg, soul=soul)})
+        self.assertEqual(self.codes('[Antecedente: Goku] "Você é forte? Vamos lutar!"'), [])
+        self.assertEqual(self.codes('[Antecedente: Son Goku] "Você é forte? Vamos lutar!"'), [])
+        self.assertIn("MENU_TAG_ANTECEDENT", self.codes('[Antecedente: Vegeta] "Verme."'))
+        self.assertIn("🎭 Alma de Son Goku (Dragon Ball)", memory.recap_text(memory.recap(self.reopen())))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.c.root), "--input", "ação de teste"])
+        self.assertIn("🎭 Alma de Son Goku (Dragon Ball)", buf.getvalue())
 
     def test_tagged_options_have_a_ceiling(self):
         cap = self.u.rules("narration")["menu_tags"]["max_tagged"]

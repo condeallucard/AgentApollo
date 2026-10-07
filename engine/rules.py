@@ -191,6 +191,15 @@ def patron_ruler(u: Universe, patron: dict | None) -> str | None:
     return f"patrono {patron.get('name')} ({patron.get('presence')}): {form}" if form else None
 
 
+def soul_ruler(u: Universe, background: dict | None) -> str | None:
+    """Voz do PC cuja alma era um personagem de outra obra (rules/origins.json#existing_character_paths.soul_echo)."""
+    soul = (background or {}).get("soul")
+    if not isinstance(soul, dict) or not soul.get("voice"):
+        return None
+    rule = u.rules("origins").get("existing_character_paths", {}).get("soul_echo", {}).get("rule")
+    return f"Alma de {soul.get('name')} ({soul.get('work')}): {soul['voice']}" + (f" — {rule}" if rule else "")
+
+
 def scale_ruler(u: Universe, ch: dict) -> list[str]:
     """Régua do personagem para a prosa (SM §6 impacto cotidiano; SM §35 narrar no rank da ficha, nunca abaixo):
     o atributo efetivo com impacto cotidiano, no uso casual, e o rank das artes, no uso a sério."""
