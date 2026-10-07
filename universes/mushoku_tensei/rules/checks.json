@@ -68,7 +68,7 @@
     "source": "rpg_adaptation (protocolo gm/dice_and_oracle.md; faixas no molde de Mythic GME e Ironsworn); revisão de 2026-10-05 depois do achado klein_caelwyn T000031/T000044",
     "likelihoods": {"certo": 90, "provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10},
     "anchors": {
-      "certo": "o estado ou o cânone quase garantem; só uma exceção nega",
+      "certo": "o estado ou o cânone quase garantem; só uma exceção nega. Detalhe banal do lugar (o que ele tem por natureza) nem vai ao oráculo: o GM decide pelo óbvio (gm/dice_and_oracle.md, achado klein_caelwyn T000074)",
       "provavel": "coerente com o que já se sabe, e nada aponta contra",
       "incerto": "último recurso: há indício para os dois lados (diga quais no --why)",
       "improvavel": "contraria o padrão do mundo, o tempo passado ou o que alguém já procurou ali",

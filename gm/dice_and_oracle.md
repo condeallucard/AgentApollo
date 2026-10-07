@@ -96,7 +96,23 @@ Antes de perguntar, veja se a pergunta tem um sujeito tentando algo:
 | "Klein percebe o vestígio?" | capacidade do PC | `check` com a ficha dele (escala) |
 | "Thomas achou testemunha?" | capacidade do NPC | `check` com a ficha do Thomas |
 | "Lorenz aceita a proposta?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
+| "Aurel vai junto à corte?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
+| "Aurel está em casa?" | onde o NPC está, rotina fora de cena | oráculo |
 | "Klein chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
+| "há carvão no quarto do Klein?" | detalhe banal do lugar | o GM decide pelo óbvio, sem dado |
+
+**NPC: fato ou escolha?** Onde o NPC está, a rotina dele fora de cena e o
+que ele sabe ou viu são fatos (oráculo, se o estado não diz). Escolha dele
+que muda a cena ou o plano dele (ir junto, deixar o posto, contar, ajudar)
+é papel NPC, decidida pelo que ele sabe e quer, nunca pelo dado
+(achado klein_caelwyn T000063/T000090).
+
+**Detalhe banal não vai ao oráculo.** O que o lugar tem por natureza (carvão
+no quarto de uma casa nobre, óleo na lamparina, água no poço da vila) o GM
+decide pelo óbvio. Se não estiver à mão, alguém busca, e chega na hora numa
+casa com criados. O oráculo é para o que pode mudar a história; na dúvida
+sobre algo comum, a faixa é `certo` (achado klein_caelwyn T000074: carvão e
+óleo foram ao dado como `provavel`).
 
 O engine recusa (`ORACLE_IS_CHECK`, sem gastar dado) a pergunta com palavra
 de tentativa ou de decisão (`rules/checks.json#oracle.ability_words`; a
