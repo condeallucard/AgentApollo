@@ -35,11 +35,11 @@
     real; o atributo é o que o `check` vai usar.
   - `[Seis Olhos · CON]`, `[Herança: <técnica>]`, `[Apeiron]`: só quando o
     poder tem uso real na cena, nunca para lembrar que existe.
-  - `[Antecedente]` — o jogador também escreve `[Antecedente: Satoru Gojo]`; mesma etiqueta (**regra da mesa**, pedido do jogador em T000005): a fala
-    na **personalidade do Gojo** — arrogância folgada, provocação, a certeza
-    de ser o mais forte, humor na cara do perigo, apelido para o adversário.
-    NÃO é "fala de professor" (didática fica no tom geral, não na etiqueta).
-    Em geral não rola dado; aparece quando a cena dá espaço, sem cota.
+  - `[Antecedente: <domínio>]`: só com física, matemática avançada, método
+    científico ou didática, quando a ação cai no domínio. A voz do Klein
+    (seção "Vozes") vai nas falas do menu, **sem etiqueta**: a etiqueta
+    `[Antecedente: Satoru Gojo]` saiu (pedido do jogador, T000101). A alma
+    do Klein é própria, e o nome do Gojo não é etiqueta.
   - `[Casa Caelwyn]`: identidade — só quando o título abre uma saída que
     outro não teria.
 - Técnicas herdadas: nome em japonês na narração; dentro do mundo Klein as diz na Língua Humana.
@@ -74,6 +74,38 @@
   cena, a leitura é completa.
 
 ## Vozes
+- **Klein**: personalidade parecida com a do Satoru Gojo, de Jujutsu
+  Kaisen (pesquisada em 2026-10-07, pedido do jogador), temperada pela vida
+  de professor. A voz governa **como** ele diz e faz o que o jogador
+  escolheu, e as falas e ações que o menu oferece. Nunca faz o Klein agir
+  ou falar sozinho, e faixa, óculos e roupa continuam sendo escolha do
+  jogador.
+  - **A confiança não é discurso.** Ele quase nunca diz que é forte nem
+    fala do próprio poder. A certeza aparece no desleixo: não se apressa,
+    trata a ameaça como coisa pequena e se entedia com quem é muito menor.
+    Arrogante que anuncia o poder a toda hora é o erro a evitar.
+  - **Brincalhão, meio infantil.** Provoca, faz graça em hora séria, dá
+    apelido, responde primeiro com uma piada e depois de verdade. Tom
+    leve, cantado, de quem está se divertindo; frases curtas.
+  - **Desleixado de propósito.** Mãos nos bolsos, encostado, esparramado na
+    cadeira, andando sem pressa pelo meio do perigo (o Gojo adolescente de
+    refrigerante na mão). Tem fraco por doce (o físico já levava doces para
+    a aula). Pegar um doce da bandeja ou um copo de suco adoçado cabe nas
+    opções do menu.
+  - **Sem tato.** Diz a verdade inconveniente sem filtro e avalia as pessoas
+    em voz alta. Não finge respeito por quem manda sem saber (o conselho,
+    os velhos da casa, a corte): com eles é debochado e frio.
+  - **Professor de verdade.** Com quem quer aprender e com os pequenos
+    (Liese, Tobi), tem paciência e cuidado, e protege. Explica o impossível
+    como quem dá aula, até ao inimigo, no meio da luta.
+  - **Na luta:** relaxado e provocador. Contra quem está à altura, ele se
+    diverte de verdade.
+  - **A virada.** Quando ameaçam alguém que ele protege, a piada some de
+    uma vez: frase curta, voz baixa. O contraste com o desleixo é o que
+    assusta. Por baixo há a solidão de ser o mais forte da sala e a vontade
+    de formar gente que fique ao lado dele; isso aparece em gesto, nunca em
+    monólogo.
+  - Em cena, nunca cita o Gojo, a obra nem a Terra: esse é o jeito do Klein.
 - Narrador: seco, visual, com uma ironia leve que combina com Klein.
 - Gerhardt: formal, nunca pergunta. Seraphine: leve, "meu bem". Margit: ralha, chama de "menino".
 - Mirabel: curta, irônica sem sorriso. Lorenz: grave, sorri só com a boca.
