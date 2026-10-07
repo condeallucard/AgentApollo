@@ -68,6 +68,17 @@ margem ≥ +10 → **crítico** · ≥ 0 → **sucesso** · < 0 → **falha** ·
 - Resolução por escala (2+ ranks acima).
 - Tarefa de faixa de atributo inferior (SM §6).
 - "A cena é importante" não é motivo para rolar nem para subir a CD.
+- **Teste social do PC** (CD `social:`) só existe se o jogador escolheu a
+  etiqueta no menu, ou se alguém resiste de fato (`--vs <quem>`). Fora
+  disso o `check` recusa (`CHECK_UNASKED`): exibição, gesto ou fala sem
+  ninguém contra é a régua 📏 que decide o impacto. Com etiqueta escolhida,
+  a perícia é a da etiqueta (`SKILL_NOT_CHOSEN`). Sem etiqueta, a perícia
+  segue o verbo da intenção do jogador, nunca o que a contraria (pedido
+  respeitoso não é Intimidação).
+- **Falha é menos efeito, não o oposto** (`rules/checks.json#degrees.failure_meaning`;
+  o `check` imprime ↪️ quando o PC falha): a intenção não se cumpre ou se
+  cumpre menos. O contrário do que ele quis só vem de falha crítica, e só se
+  esse risco foi dito antes de rolar.
 
 ## Oráculo (lacunas do estado)
 

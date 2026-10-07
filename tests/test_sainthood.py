@@ -68,14 +68,14 @@ class VictoryEchoTest(SandboxCase):
         return {w["code"] for w in res["warnings"]}
 
     def test_feat_needs_a_positive_echo(self):
-        fid = self.play(events=[dict(FEAT, feat=True)])["assigned"]["events"][0]
+        fid = self.play(events=[dict(FEAT, feat=True, feat_rank="C")])["assigned"]["events"][0]
         self.assertNotIn("ECHO_MISSING", self.codes(self.play()))  # dentro do prazo
         self.assertIn("ECHO_MISSING", self.codes(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 8 * 24 * 60})))
         self.assertIn("ECHO_ONLY_NEGATIVE", self.codes(self.play(events=[self.echo(fid, "medo")])))
         self.assertFalse({"ECHO_MISSING", "ECHO_ONLY_NEGATIVE"} & self.codes(self.play(events=[self.echo(fid, "presente")])))
 
     def test_echo_must_point_to_a_feat_with_a_known_kind(self):
-        fid = self.play(events=[dict(FEAT, feat=True)])["assigned"]["events"][0]
+        fid = self.play(events=[dict(FEAT, feat=True, feat_rank="C")])["assigned"]["events"][0]
         self.assert_refused("ECHO_KIND", events=[self.echo(fid, "abraco")])
         self.assert_refused("REF", events=[self.echo("E999999", "presente")])
 

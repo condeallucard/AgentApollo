@@ -130,7 +130,7 @@ class DiceTest(SandboxCase):
 
 class CheckProvenanceTest(SandboxCase):
     def test_check_reads_sheet_and_table(self):
-        res = checks.run_check(self.c, PC, "CAR", "social:profissional", rng=scripted(12))
+        res = checks.run_check(self.c, PC, "CAR", "social:profissional", vs="npc_bruno", rng=scripted(12))
         roll = res["roll"]
         self.assertEqual(roll["modifier"], 1)  # CAR 12 na ficha → +1
         self.assertEqual(roll["dc"], 13)  # meio da faixa 12–14
@@ -335,6 +335,37 @@ class SkillCheckTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             checks.run_check(self.c, PC, None, "15", skill="arcana")
         self.assertEqual(ctx.exception.code, "BAD_SKILL")
+
+    def test_social_test_of_the_pc_is_asked_by_the_player_or_by_who_resists(self):
+        """Achado klein_caelwyn T000093: o jogador pediu um efeito respeitoso na posse, ninguém resistia, e o DM rolou
+        Intimidação contra a corte; a falha virou medo e 'Calamidade'. Teste social do PC só com a etiqueta que o
+        jogador escolheu (e então a perícia é a dela) ou com quem resiste declarado (--vs); fora disso, a régua decide."""
+        def code(**kw):
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_check(self.c, PC, None, "social:elite_mortal", rng=scripted(10), **kw)
+            return ctx.exception.code
+
+        free = self.propose(player_input="Assinar tirando a faixa, deixando o poder aparecer, com respeito")
+        self.assertEqual(code(skill="intimidacao", turn=free), "CHECK_UNASKED")
+        self.assertEqual(code(skill="intimidacao"), "CHECK_UNASKED")
+        checks.run_check(self.c, PC, None, "social:elite_mortal", skill="persuasao", vs="npc_bruno", turn=free, rng=scripted(10))
+        checks.run_check(self.c, "npc_bruno", None, "social:elite_mortal", skill="intimidacao", rng=scripted(10))  # NPC não é guardado
+        checks.run_check(self.c, PC, None, "threat:E", skill="atletismo", turn=free, rng=scripted(10))  # risco físico segue com o DM
+        from engine import turns as turns_mod
+
+        turns_mod.discard_turn(self.c, free)
+        tagged = self.propose(player_input="[Persuasão · CAR] Pegar o selo e pedir desculpas, leve, à sala")
+        self.assertEqual(code(skill="intimidacao", turn=tagged), "SKILL_NOT_CHOSEN")
+        self.assertEqual(code(skill="intimidacao", vs="npc_bruno", turn=tagged), "SKILL_NOT_CHOSEN")
+        checks.run_check(self.c, PC, None, "social:elite_mortal", skill="persuasao", turn=tagged, rng=scripted(10))
+
+    def test_failure_of_the_pc_is_less_effect_not_the_opposite(self):
+        """Achado klein_caelwyn T000093: a falha deve render menos do que o PC quis, não o contrário
+        (rules/checks.json#degrees.failure_meaning); o check lembra isso só quando o PC falha."""
+        fail = checks.run_check(self.c, PC, None, "social:elite_mortal", skill="persuasao", vs="npc_bruno", rng=scripted(2))
+        self.assertIn("não se cumpre, ou se cumpre menos", fail["failure"])
+        self.assertNotIn("failure", checks.run_check(self.c, PC, None, "social:elite_mortal", skill="persuasao", vs="npc_bruno",
+                                                     rng=scripted(19)))
 
     def test_rank_counts_only_for_an_art_of_the_skill(self):
         self.assertEqual(checks.run_check(self.c, PC, None, "15", skill="conhecimento", rank_of="agua", rng=scripted(10))["roll"]["modifier"],

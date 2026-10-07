@@ -1,0 +1,113 @@
+"""Recompensa com impacto (rules/rewards.json).
+
+Achado klein_caelwyn T000093: "as recompensas boas nunca chegam". Em 93 turnos os feitos foram pagos com convite,
+chave de arsenal, lanterna e caderno: eco e acompanhamento, que não mudam a ficha. O eco continua sendo motor de
+história (SM §38-A); a recompensa é outra conta: item do catálogo, no rank do feito, que muda a ficha no mesmo turno
+(o teste 2 do NARUTO RPG, seção 55), com USO HOJE. Feito antigo vale pela importância; feito novo declara o rank.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import unittest
+
+from support import PC, SandboxCase, op
+
+from engine import cli, memory
+from engine.validate import validate_campaign
+
+PCF = f"entities/characters/{PC}.json"
+FEAT = {"type": "world", "summary": "Ana ergue a represa rompida diante da vila", "actors": [PC], "location": "loc_vila",
+        "witnesses": ["npc_bruno", "npc_carla"], "importance": 7, "feat": True, "feat_rank": "C"}
+RING = {"id": "item_anel_da_represa", "name": "Anel da Represa (Água: segura a correnteza ao redor)", "qty": 1,
+        "weight_kg": 0.01, "value_copper": 300, "tags": ["magico"]}
+
+
+class RewardTest(SandboxCase):
+    def reward(self, fid, rank="C", category="artefato", **kw):
+        r = {"category": category, "rank": rank, "item": "Anel da Represa",
+             "uso_hoje": "segura a água de uma enchente ao redor dela na próxima cena", **kw}
+        return {"type": "social", "summary": "O conselho da vila entrega a Ana o anel do velho represeiro", "actors": ["npc_bruno", PC],
+                "location": "loc_vila", "reward_of": fid, "reward": r}
+
+    def ring(self):
+        return [op("gm", "append", PCF, "inventory.carried", RING)]
+
+    def due(self):
+        return [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "REWARD_DUE"]
+
+    def test_new_feat_declares_its_rank(self):
+        self.assert_refused("FEAT_RANK", events=[dict(FEAT, feat_rank=None)])
+        self.play(events=[FEAT])
+
+    def test_echo_does_not_pay_and_debt_reaches_recap_and_turn_new(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assertEqual(self.due(), [])  # dentro do prazo
+        for _ in range(10):  # o prazo vence em turnos de cena, não só em dias (93 turnos de klein_caelwyn = 6 dias)
+            self.play()
+        echo = {"type": "social", "summary": "Bruno dá a Ana a lanterna do avô", "actors": ["npc_bruno", PC], "location": "loc_vila",
+                "echo_of": fid, "echo_kind": "presente"}
+        self.play(events=[echo])
+        self.assertEqual(len(self.due()), 1)  # eco é motor de história, não quita
+        self.assertIn("🎁 Recompensa devida", memory.recap_text(memory.recap(self.reopen())))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.c.root), "--input", "ação de teste"])
+        self.assertIn("🎁 Recompensa devida", buf.getvalue())
+        self.play(events=[self.reward(fid)], state_changes=self.ring())
+        self.assertEqual(self.due(), [])
+
+    def test_reward_must_change_the_sheet_in_the_same_turn(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assert_refused("REWARD_SHEET_UNCHANGED", events=[self.reward(fid)])
+
+    def test_reward_has_the_weight_of_the_feat(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assert_refused("REWARD_UNDER", events=[self.reward(fid, rank="D")], state_changes=self.ring())
+        self.play(events=[self.reward(fid, rank="B")], state_changes=self.ring())
+
+    def test_only_the_catalog_with_a_use_today_pays(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assert_refused("REWARD_CATEGORY", events=[self.reward(fid, category="convite")], state_changes=self.ring())
+        self.assert_refused("REWARD_CATEGORY", events=[self.reward(fid, category="dinheiro")], state_changes=self.ring())
+        self.assert_refused("REWARD_USE", events=[self.reward(fid, uso_hoje="")], state_changes=self.ring())
+
+    def test_delivery_can_be_scheduled_without_alarm(self):
+        """Pedido do jogador: o feito não tem de ser pago no turno dele (atrapalharia a história). Entrega marcada numa
+        data cala o alarme até a data; passada a data sem recompensa, ele volta."""
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        promise = {"id": "SCH0099", "day": self.reopen().today() + 5, "description": "Cerimônia do conselho da vila para Ana",
+                   "status": "pending", "reward_of": fid}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
+        for _ in range(10):
+            self.play()
+        self.assertEqual(self.due(), [])
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 6 * 24 * 60})
+        self.assertEqual(len(self.due()), 1)
+
+    def test_attribute_reward_is_rare_and_coherent(self):
+        """Pedido do jogador: recompensa pode dar atributo, mas não toda hora e com coerência com o que o gera (sem
+        virar apelão nem mecânico): só corpo ou bênção, com o porquê, +1 (+2 em S), e espaçado entre recompensas."""
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        why = "+1 CAR: o banho no veio de mana deixou na voz dela um eco que a sala escuta"
+
+        def plus(n):
+            return [op("gm", "inc", PCF, "stats.attributes.CAR", n)]
+
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, attribute=why)], state_changes=plus(1))  # artefato
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo")], state_changes=plus(1))  # sem porquê
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(2))
+        self.play(events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
+        for _ in range(3):  # depois de três recompensas de outro tipo, pode de novo
+            self.play(events=[self.reward(fid)], state_changes=self.ring())
+        self.play(events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
+
+    def test_blessing_is_for_a_patron_pc_and_a_high_rank(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assert_refused("REWARD_BLESSING", events=[self.reward(fid, rank="S", category="bencao_nova")], state_changes=self.ring())
+
+
+if __name__ == "__main__":
+    unittest.main()

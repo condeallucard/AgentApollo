@@ -12,6 +12,34 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000093 · **Dois achados do jogador.** (1)
+  **Teste não pedido, perícia contrária e falha invertida:** ele pediu um
+  efeito respeitoso na posse; ninguém resistia; o DM rolou Intimidação
+  contra a corte, e a falha virou medo e "Calamidade". O `gm/dice_and_oracle.md`
+  já dizia "sem resistência, sem dado", mas nada no `check` o obrigava. Em
+  93 turnos, houve 4 testes sociais do PC: T003 tinha etiqueta escolhida,
+  T019 e T042 tinham quem resistisse (Mirabel, Gerhardt), e só o T093 não
+  tinha nenhum dos dois. (2) **"As recompensas boas nunca chegam":** a
+  dívida M0024 estava paga no estado (E000067, E000073, E000087, E000109),
+  mas com convite, chave de arsenal, lanterna e caderno: eco, que o jogador
+  quer como motor de história e não como pagamento. Faltava engine: a regra
+  de eco aceitava qualquer coisa dada como quitação, e só 3 feitos tinham
+  `feat`. **Resolvido (2026-10-07):** `check` recusa teste social do PC
+  sem etiqueta escolhida e sem `--vs` (`CHECK_UNASKED`) e com perícia
+  diferente da etiqueta (`SKILL_NOT_CHOSEN`); falha do PC imprime ↪️
+  "menos efeito, não o oposto" (`rules/checks.json#degrees.failure_meaning`).
+  Recompensa vira conta própria em `rules/rewards.json` (catálogo, testes,
+  peso e USO HOJE do NARUTO RPG, seção 55; aqui por feito, não por arco):
+  `feat_rank` obrigatório em feito novo; evento `reward_of` + `reward`
+  com categoria do catálogo, rank ≥ o do feito (D paga D, S beira o
+  divino), entrega que muda a ficha no turno dela e bênção só para PC com
+  patrono (melhoria A+, nova S). A entrega pode ser marcada numa data
+  (`scheduled` com `reward_of`, até 30 dias). Atributo pode vir, mas só de
+  corpo ou bênção, com o porquê, +1 (+2 em S) e no máximo 1 a cada 4
+  recompensas. `REWARD_DUE` (7 dias ou 10 turnos) no validate, no recap e
+  no `turn new`; na campanha, E000066 e E000093. Testes em
+  `test_rules.py` e `test_rewards.py` (reprovam no código antigo);
+  roteiro `recompensa_stress.py` 21/21.
 - 2026-10-07 · `klein_caelwyn` T000082–T000090 · **Lidos no transcript do
   jogo (nenhum anotado em Abertos) e pedido do jogador.** (1) **Patrono
   `presente` virou voz na cabeça** (T000081, T000089): o SM XI-3 dá o

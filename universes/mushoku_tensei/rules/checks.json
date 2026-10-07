@@ -35,7 +35,8 @@
     "natural_20": 1,
     "natural_1": -1,
     "names": ["critical_failure", "failure", "success", "critical_success"],
-    "auto_success": "resolução por escala (2+ ranks acima): sem rolagem"
+    "auto_success": "resolução por escala (2+ ranks acima): sem rolagem",
+    "failure_meaning": "falha do PC = a intenção dele não se cumpre, ou se cumpre menos; o efeito oposto ao que ele quis só vem de falha crítica, e só se esse risco foi dito antes de rolar (achado klein_caelwyn T000093: exibição respeitosa que falhou virou medo e 'Calamidade')"
   },
   "threat_dc": {
     "source": "SM §35 — CD fixa pelo rank de guilda da ameaça",

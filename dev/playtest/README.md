@@ -27,4 +27,8 @@ volta no seu dia do ciclo, em turmas, sobre o elenco real da `klein_caelwyn`: 17
 `cena_intima_stress.py` (2026-10-06 — rejoga a noite do T000067: como foi narrada é recusada
 (`BEAT_SKIPPED`, `BODY_UNDESCRIBED`, `PC_ITEM`); em beats, com o corpo na ficha, passa; corpo, íntimo e trajetória sobrevivem ao tick e a
 segunda noite narra pela ficha; descrição pela metade reprova; teto declarado: corte no limiar
-passa, corte cedo e segundo corte reprovam: 27/27).
+passa, corte cedo e segundo corte reprovam: 27/27);
+`recompensa_stress.py` (2026-10-07 — rejoga o T000093: Intimidação sem quem resista é recusada,
+a etiqueta escolhida manda; as dívidas reais E000066 e E000093 aparecem no validate e no turn new;
+convite, rank abaixo, ficha intacta e falta de USO HOJE não pagam; entrega marcada cala o alarme até
+a data; atributo só do corpo ou da bênção, com porquê, espaçado: 21/21).

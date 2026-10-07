@@ -28,6 +28,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _sovereignty(c, rep)
     _quest_rewards(c, rep)
     _echoes(c, rep)
+    _rewards(c, rep)
     _prices(c, rep)
     _population(c, rep)
     _cast_rotation(c, rep, chars)
@@ -474,6 +475,138 @@ def _echoes(c: Campaign, rep: Report) -> None:
                "do que o PC construiu não conta)" if d["problem"] == "ECHO_MISSING"
                else "feito só com eco negativo (medo/cobiça): falta um eco positivo, salvo motivo (rules/social.json#victory_echo)")
         rep.warn(d["problem"], f"{d['event']} — {msg}", "events")
+
+
+# ---------------------------------------------------------------- recompensa com impacto (rules/rewards.json)
+def _is_feat(c: Campaign, e: dict) -> bool:
+    rule = c.universe.rules("social").get("victory_echo", {})
+    return bool(e.get("feat") and c.meta.get("player_character") in (e.get("actors") or []) and e.get("witnesses")
+                and int(e.get("importance", 0)) >= int(rule.get("min_importance", 6)))
+
+
+def feat_rank(c: Campaign, e: dict) -> str | None:
+    """Rank do feito: o declarado, ou (feito antigo) o da importância (rules/rewards.json#rank_by_importance)."""
+    return e.get("feat_rank") or c.universe.rules("rewards").get("rank_by_importance", {}).get(str(e.get("importance")))
+
+
+def _rank_pos(c: Campaign, rank) -> int:
+    ranks = c.universe.guild_ranks
+    return ranks.index(rank) if rank in ranks else -1
+
+
+def rewards_due(c: Campaign) -> list[dict]:
+    """Feitos do PC sem recompensa do catálogo no rank do feito depois do prazo; eco não quita (rules/rewards.json)."""
+    rule = c.universe.rules("rewards")
+    events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
+    paid: dict[str, list] = {}
+    for e in events:
+        if isinstance(e.get("reward"), dict):
+            for fid in _ids(e.get("reward_of")):
+                paid.setdefault(fid, []).append(e["reward"].get("rank"))
+    today, now, out = c.today(), int(c.meta["counters"].get("turn", 1)) - 1, []
+    promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") == "pending"]
+    for e in events:
+        if not _is_feat(c, e):
+            continue
+        cap = int(e.get("day", today)) + int(rule.get("defer_max_days", 30))
+        if any(e.get("id") in _ids(s.get("reward_of")) and int(s.get("day", 10**9)) <= cap for s in promised):
+            continue  # entrega marcada numa data (cerimônia, pacote): o alarme volta quando a data chega sem a recompensa
+        need = feat_rank(c, e)
+        age = today - int(e.get("day", today))
+        turns = now - int(str(e.get("turn") or f"T{now}")[1:] or now)
+        late = age >= int(rule.get("days", 7)) or turns >= int(rule.get("turns", 10))  # o que vencer primeiro: dia corrido ou cena
+        if late and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
+            out.append({"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns})
+    return out
+
+
+def _rewards(c: Campaign, rep: Report) -> None:
+    rule = c.universe.rules("rewards")
+    cats = rule.get("categories", {})
+    step = int(rule.get("weight", {}).get("step", 0))
+    by_id = {e.get("id"): e for rel in c.listdir("events") for e in c.load(rel).get("events", [])}
+    patron = (c.meta.get("config") or {}).get("patron")
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            if not (e.get("reward") or e.get("reward_of")):
+                continue
+            r, eid = e.get("reward"), e.get("id")
+            if not isinstance(r, dict) or not e.get("reward_of"):
+                rep.error("REWARD_SCHEMA", f"{eid}: recompensa = evento com 'reward_of' e 'reward' {{category, rank, item, uso_hoje}} "
+                                           f"(rules/rewards.json#record)", rel)
+                continue
+            cat = cats.get(r.get("category"))
+            if cat is None:
+                rep.error("REWARD_CATEGORY", f"{eid}: '{r.get('category')}' não está no catálogo {sorted(cats)}; eco, acompanhamento, "
+                                             f"dinheiro e fama não são recompensa (rules/rewards.json)", rel)
+                continue
+            if _rank_pos(c, r.get("rank")) < 0:
+                rep.error("REWARD_RANK", f"{eid}: rank '{r.get('rank')}' fora de {c.universe.guild_ranks}", rel)
+                continue
+            if not str(r.get("item") or "").strip() or not str(r.get("uso_hoje") or "").strip():
+                rep.error("REWARD_USE", f"{eid}: recompensa precisa de 'item' e de 'uso_hoje' (o que o PC faz com ela na próxima cena: "
+                                        f"teste 2 de rules/rewards.json)", rel)
+            if cat.get("requires_patron") and not isinstance(patron, dict):
+                rep.error("REWARD_BLESSING", f"{eid}: {cat['name']} vem do patrono, e o PC não tem patrono (config.patron)", rel)
+            if cat.get("min_rank") and _rank_pos(c, r["rank"]) < _rank_pos(c, cat["min_rank"]):
+                rep.error("REWARD_BLESSING", f"{eid}: {cat['name']} é recompensa de rank {cat['min_rank']} ou maior, não {r['rank']}", rel)
+            for fid in _ids(e["reward_of"]):
+                feat = by_id.get(fid)
+                if feat is None:
+                    rep.error("REF", f"{eid}: reward_of aponta para evento inexistente {fid}", rel)
+                elif _rank_pos(c, r["rank"]) < _rank_pos(c, feat_rank(c, feat)) + step:
+                    rep.error("REWARD_UNDER", f"{eid}: recompensa {r['rank']} abaixo do feito {fid} ({feat_rank(c, feat)}): o peso é o "
+                                              f"rank do feito (rules/rewards.json#weight)", rel)
+    for d in rewards_due(c):
+        rep.warn("REWARD_DUE", f"{d['event']} (feito {d['rank']}, há {d['days']} dias e {d['turns']} turnos) sem recompensa do catálogo no rank: o mundo paga "
+                               f"com algo que muda a ficha, não com eco (rules/rewards.json)", "events")
+
+
+def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict], where: str, rep: Report) -> None:
+    """Atributo por recompensa (rules/rewards.json#attribute): pode, mas raro e coerente — só do que mexe no corpo ou na
+    bênção, com o porquê declarado, no tamanho do rank e espaçado entre recompensas (pedido do jogador: sem virar apelão)."""
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    current = (pc.get("stats") or {}).get("attributes") or {}
+    points = sum(int(op.get("value") or 0) if op.get("op") == "inc" else int(op.get("value") or 0) - int(current.get(op["path"].split(".")[-1], 0))
+                 for op in raised)
+    cap = int((att.get("max_points") or {}).get(r.get("rank"), (att.get("max_points") or {}).get("default", 1)))
+    every = int(att.get("min_rewards_between", 3))
+    past = sorted((e for rel in c.listdir("events") for e in c.load(rel).get("events", []) if isinstance(e.get("reward"), dict)),
+                  key=lambda e: e.get("id", ""))[-every:]
+    problems = []
+    if r.get("category") not in (att.get("categories") or []):
+        problems.append(f"'{r.get('category')}' não mexe no corpo nem na bênção ({', '.join(att.get('categories') or [])})")
+    if not str(r.get("attribute") or "").strip():
+        problems.append("declare em reward.attribute qual atributo e o que o gera (coerência)")
+    if points > cap:
+        problems.append(f"+{points} passa do teto +{cap} de uma recompensa {r.get('rank')}")
+    if any(e["reward"].get("attribute") for e in past):
+        problems.append(f"uma das últimas {every} recompensas já deu atributo: esta dá outra coisa")
+    if problems:
+        rep.error("REWARD_ATTRIBUTE", f"{where}: atributo por recompensa é raro e coerente (rules/rewards.json#attribute): " + "; ".join(problems))
+
+
+def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
+    """No turno: feito novo declara feat_rank; a recompensa entra na ficha no turno da entrega (teste 2 de rules/rewards.json)."""
+    from fnmatch import fnmatch
+
+    rule = c.universe.rules("rewards")
+    pc = c.meta.get("player_character") or ""
+    files = {op.get("file") for op in turn.get("state_changes") or []}
+    raised = [op for op in turn.get("state_changes") or []
+              if op.get("file") == f"entities/characters/{pc}.json" and str(op.get("path") or "").startswith("stats.attributes")]
+    for i, e in enumerate(turn.get("events") or []):
+        if e.get("feat") and _rank_pos(c, e.get("feat_rank")) < 0:
+            rep.error("FEAT_RANK", f"events[{i}]: feito do PC declara 'feat_rank' ({'/'.join(c.universe.guild_ranks)}): {rule.get('feat_rank')}")
+        r = e.get("reward")
+        if not isinstance(r, dict):
+            continue
+        if raised:
+            _check_reward_attribute(c, rule.get("attribute") or {}, r, raised, f"events[{i}]", rep)
+        sheet = (rule.get("categories", {}).get(r.get("category")) or {}).get("sheet") or ["entities/characters/{pc}.json"]
+        if not any(fnmatch(f or "", p.replace("{pc}", pc)) for f in files for p in sheet):
+            rep.error("REWARD_SHEET_UNCHANGED", f"events[{i}]: a recompensa '{r.get('item')}' não muda a ficha neste turno ({', '.join(sheet)}): "
+                                                f"grave a técnica, o item, o tutor ou a bênção em state_changes (teste 2 de rules/rewards.json)")
 
 
 # ---------------------------------------------------------------- preços praticados (SM §24)

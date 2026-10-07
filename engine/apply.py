@@ -20,6 +20,7 @@ from . import rules as R
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
 from .domain import check_seasons
+from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
 from .ops import apply_op
@@ -96,6 +97,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)
+    check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_roll_refs(c, turn, rep)

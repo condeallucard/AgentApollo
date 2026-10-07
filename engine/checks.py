@@ -49,6 +49,26 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     return max(ranks, key=u.rank_index) if ranks else None
 
 
+def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None) -> None:
+    """Teste social do PC (CD social): quem pede o dado é o jogador, pela etiqueta que escolheu no menu, ou alguém que
+    resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice_and_oracle.md, "Quando NÃO rolar"). Com
+    etiqueta escolhida, a perícia é a da etiqueta (achado klein_caelwyn T000093: Intimidação contra um pedido respeitoso)."""
+    from .apply import turn_rel
+
+    said = R.fold((c.load(turn_rel(c, turn), {}) if turn else {}).get("player_input") or "")
+    tags = re.findall(r"\[([^\]]+)\]", said)
+    table = {k: v for k, v in (c.universe.rules("checks").get("skills") or {}).items() if isinstance(v, dict)}
+    chosen = [sid for sid, e in table.items() if any(R.fold(e.get("name", sid)) in t for t in tags)]
+    if chosen and skill not in chosen:
+        raise EngineError("SKILL_NOT_CHOSEN", f"o jogador escolheu {', '.join(table[s]['name'] for s in chosen)}: role essa perícia "
+                                              f"(--skill {chosen[0]}), não outra; a perícia segue a intenção de quem age")
+    if not chosen and not vs and not any(f"· {R.fold(attr)}" in t for t in tags):
+        raise EngineError("CHECK_UNASKED", "teste social do PC que o jogador não escolheu e que ninguém resiste: sem oposição não há "
+                                           "teste, a régua decide o impacto (narre no piso). Se alguém resiste, declare --vs <quem>; "
+                                           "se há risco real, ofereça a etiqueta no menu e deixe o jogador escolher "
+                                           "(gm/dice_and_oracle.md, 'Quando NÃO rolar')")
+
+
 def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
     """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora).
     Esboço (``stub``: nome citado, nunca visto) não tem números: não rola nem é alvo até ser completado."""
@@ -155,6 +175,9 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if rank_bonus == "narrative":
         rank_bonus = 0
     dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+    is_pc = actor == c.meta.get("player_character")
+    if is_pc and str(dc_spec).split(":")[0] == "social":
+        _guard_social_check(c, turn, skill, attr, vs)
 
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if domain_note:
@@ -181,6 +204,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus)}
     if skill:
         record["skill"] = skill
+    if vs:
+        record["vs"] = vs
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     if scale == "auto_success":
@@ -217,6 +242,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     band, impact = R.attribute_band(u, value)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
+    if is_pc and record["degree"] in ("failure", "critical_failure"):  # falha é menos efeito, não o oposto (degrees.failure_meaning)
+        out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
     if turn:
         attach_roll(c, turn, record)
     return out

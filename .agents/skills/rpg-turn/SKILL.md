@@ -30,8 +30,10 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
    `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
    `events` (com `witnesses`; feito público do PC com importância ≥ 6 leva
-   `"feat": true`, e o que o mundo der ou oferecer depois em reação leva
-   `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`),
+   `"feat": true` e `"feat_rank"`, e o que o mundo der ou oferecer depois em
+   reação leva `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`;
+   a recompensa do feito, que muda a ficha, leva `"reward_of"` + `"reward"`,
+   `rules/rewards.json`; 🎁 no `turn new` = recompensa devida),
    `memory`, `time` (dormiu num turno composto? `"rest": "full_sleep"`
    e a recuperação de PV/mana no mesmo turno), `scene`, `menu`,
    `mentions`, `narrative` (escrita a partir da resolução; o texto inteiro

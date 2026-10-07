@@ -1,0 +1,56 @@
+{
+  "source": "rpg_adaptation: SM §38-A ('vitória que o mundo ignora = recompensa roubada') e SM §24 (dinheiro pelo rank). Catálogo, os dois testes, o peso e o USO HOJE vêm do NARUTO RPG (dm/RECOMPENSA.md, seção 55), aprovados pelo jogador; aqui a recompensa nasce por feito, não por arco, porque a história é ramificada (achado klein_caelwyn T000093: em 93 turnos os feitos foram pagos com convite, chave, lanterna e caderno, que não mudam a ficha)",
+  "echo_is_not_reward": "O eco (rules/social.json#victory_echo) é motor de história: o mundo reage, oferece, abre portas. Ele continua valendo e não quita recompensa; a recompensa não quita o eco.",
+  "tests": {
+    "teste_1": "Teria acontecido com o PC dormindo? Se não, é consequência do que ele construiu jogando: é dele e não quita nada.",
+    "teste_2": "A ficha muda? Ele pode fazer hoje algo que não podia ontem? Se não, é acompanhamento ou eco, não recompensa. O apply confere: o turno em que a recompensa é entregue a põe na ficha do PC (REWARD_SHEET_UNCHANGED)."
+  },
+  "categories": {
+    "tecnica": {"name": "Técnica", "what": "feitiço, arte ou forma de escola ensinada, ou registro dela, acima do que o PC tem naquela arte, ou numa arte nova"},
+    "artefato": {"name": "Artefato", "what": "item com nome, história e propriedade mecânica única; não 'uma espada boa'"},
+    "corpo": {"name": "O corpo", "what": "olho mágico, linhagem desperta, cura de maldição, poder herdado destravado, tratamento que muda a ficha"},
+    "tutor": {"name": "Tutor", "what": "alguém acima do PC naquela arte decide ensinar de forma continuada (training.<arte>.tutor)"},
+    "acesso": {"name": "Acesso que vira poder", "what": "biblioteca, arquivo, cofre ou sala selada; só conta se o que sai de lá é técnica ou artefato, entregue no mesmo turno"},
+    "contrato": {"name": "Contrato", "what": "invocação, espírito ou familiar que se liga ao PC"},
+    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono amplia uma bênção que o PC já tem", "requires_patron": true, "min_rank": "A"},
+    "bencao_nova": {"name": "Bênção nova", "what": "o patrono concede uma bênção nova", "requires_patron": true, "min_rank": "S"},
+    "poder_politico": {"name": "Poder político", "what": "voto, jurisdição, veto ou cadeira que mexe no tabuleiro; só com o PC já no jogo político, e só dá poder (cargo com obrigação não é recompensa)",
+                       "sheet": ["entities/characters/{pc}.json", "world/domains/*", "entities/factions/*", "world/political_map.json"]}
+  },
+  "not_reward": {
+    "dinheiro": "é o piso da economia (economy.json#quest_rewards): a quest já paga; nunca é o prêmio do feito",
+    "fama": "alcunha, rumor e renome são consequência (fame.json)",
+    "adversario": "inimigo à altura é conteúdo, não prêmio",
+    "titulo_sem_poder": "posto ou honraria que não mexe no tabuleiro do PC"
+  },
+  "attribute": {
+    "rule": "recompensa pode dar ponto de atributo, mas raro e coerente: só do que mexe no corpo ou na bênção (um tratamento, uma linhagem desperta, o patrono), com o porquê em reward.attribute, no tamanho do rank e espaçado; o comum é a recompensa ampliar o que o PC pode fazer, não inflar número (pedido do jogador: equilíbrio, sem virar apelão nem mecânico). O apply confere (REWARD_ATTRIBUTE)",
+    "categories": ["corpo", "bencao_melhoria", "bencao_nova"],
+    "max_points": {"default": 1, "S": 2},
+    "min_rewards_between": 3
+  },
+  "accompaniment": "aliado com nome, proteção, segredo, convite, hospitalidade, desconto, presente sentimental ou de história (chave, lanterna, caderno sem técnica): bons de cena, nunca quitam recompensa. Se o segredo é o conteúdo de uma técnica, ele já era 'tecnica'.",
+  "weight": {
+    "step": 0,
+    "rule": "a recompensa tem o rank do feito, ou maior (pedido do jogador: feito D paga item D; feito S beira o divino). Entre três itens médios e um grande, o grande.",
+    "by_rank": {
+      "F": "item útil de uso diário com uma propriedade pequena",
+      "E": "poção ou ferramenta mágica simples; técnica iniciante numa arte nova",
+      "D": "técnica intermediária; arma ou equipamento de material de monstro D com propriedade; tutor intermediário",
+      "C": "técnica avançada; item mágico nomeado (anel, capa, cajado) com efeito; tutor avançado",
+      "B": "técnica de Santo ou forma de escola; item de família com efeito forte; tutor Santo; contrato com espírito",
+      "A": "técnica de Rei ou magia rara; arma de lenda; olho mágico; tutor Rei; bênção que cresce",
+      "S": "beira o divino: técnica Imperial ou magia perdida; artefato único no mundo; linhagem ou olho demoníaco; tutor Imperial ou Deus; bênção nova ou grande do patrono"
+    }
+  },
+  "feat_rank": "rank do feito (F..S): o da ameaça ou da quest que ele resolveu; feito sem ameaça (social, político, obra) pela escala de quem ele afeta: local D, cidade C, região B, reino A, mundo S (rules/social.json#victory_echo.by_scale). Feito novo declara 'feat_rank' (FEAT_RANK).",
+  "rank_by_importance": {"6": "D", "7": "C", "8": "B", "9": "A", "10": "S", "note": "só para feitos antigos, gravados antes do feat_rank"},
+  "days": 7,
+  "turns": 10,
+  "defer_max_days": 30,
+  "defer": "o feito não precisa ser pago no turno dele: a entrega pode ser marcada numa data (agent_state/world.json#scheduled com 'reward_of': <feito>), até 30 dias depois do feito, e o alarme espera; chegando a data sem a recompensa, REWARD_DUE volta",
+  "days_source": "rpg_adaptation: vence o que chegar primeiro, 7 dias corridos (o prazo do eco) ou 10 turnos de cena; só em dias, os 93 turnos de klein_caelwyn couberam em 6 dias e nenhuma dívida venceria (o NARUTO RPG paga o feito desproporcional em até duas cenas)",
+  "delivery": "Entrega garantida vale mais que entrega elegante: cerimônia, pacote no portão, alguém que já deu a ordem, porta que abre. Proibido: presente com pedido, dívida ou gancho anexo, e NPC explicando que aquilo é recompensa.",
+  "locks": "custo zero; não é gancho; não escala o mundo; não desfaz consequência; recusável sem penalidade",
+  "record": "evento com 'reward_of' (id do feito ou lista) e 'reward': {category, rank, item, uso_hoje}; uso_hoje = o que o PC faz com ela na próxima cena. No turno da entrega (não no do feito), state_changes põem a recompensa na ficha do PC (ou, no poder político, o domínio ou a facção). Dívida vencida: REWARD_DUE no validate, no recap e no turn new."
+}

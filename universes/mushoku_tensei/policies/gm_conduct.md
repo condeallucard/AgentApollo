@@ -171,7 +171,16 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
   **dar ou oferecer** algo por iniciativa própria em reação ao feito
   (prêmio, presente, favor devido, convite, desconto, mecenas, título),
   com motivo de NPC. De preferência positivo; medo e cobiça só quando o
-  feito pede. Escala e registro: `rules/social.json#victory_echo`.
+  feito pede. Escala e registro: `rules/social.json#victory_echo`. O eco é
+  **motor de história**, não pagamento.
+- **Recompensa tem impacto** (`rules/rewards.json`, catálogo trazido do
+  NARUTO RPG). Todo feito do PC é pago com algo que muda a ficha (técnica,
+  artefato, corpo, tutor, acesso, contrato, bênção que cresce ou nova,
+  poder político), no rank do feito: feito D paga D, feito S beira o
+  divino. Dinheiro, fama, convite, chave, lanterna e segredo não pagam.
+  Atributo pode vir, mas raro e coerente com o que o gera. A entrega pode
+  esperar a hora certa da história, marcada numa data; entrega garantida
+  vale mais que entrega elegante, e nunca vem com gancho.
 
 ## 10. Fases da vida (SM §9–§12)
 

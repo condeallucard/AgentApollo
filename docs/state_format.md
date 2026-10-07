@@ -411,6 +411,15 @@ eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
 ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito
 sem eco depois de 7 dias gera `ECHO_MISSING`, e feito só com medo ou cobiça
 gera `ECHO_ONLY_NEGATIVE` (avisos no `apply`, `validate` e `recap`).
+Feito novo declara `"feat_rank"` (F..S; `FEAT_RANK`). **Recompensa** é outra
+conta (`rules/rewards.json`): evento com `"reward_of"` (feito ou lista) e
+`"reward": {"category", "rank", "item", "uso_hoje"}` (+ `"attribute"` com o
+porquê, se der ponto de atributo). A categoria é do catálogo (o que muda a
+ficha), o rank é o do feito ou maior, e o turno da entrega põe a recompensa
+na ficha. O feito não precisa ser pago no turno dele: a entrega pode ser
+marcada em `agent_state/world.json#scheduled` com `"reward_of"`. Sem
+recompensa nem data marcada depois de 7 dias ou 10 turnos: `REWARD_DUE`
+(`validate`, `recap`, `turn new`). Eco não quita recompensa.
 
 ## `turns/T<nnnnnn>.json` — registro do turno
 
