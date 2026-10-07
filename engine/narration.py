@@ -153,6 +153,9 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     for ch in c.characters().values():
         p = ch.get("profile") or {}
         known |= _words(p.get("name")) | _words(" ".join(p.get("aliases") or [])) | _words((ch.get("guild") or {}).get("alias"))
+        ab = ch.get("abilities") or {}  # técnica, herança e traço da ficha: vocabulário de quem os tem (origins.json#heritage)
+        known |= _words(" ".join(str(x.get("name") if isinstance(x, dict) else x) for k in ("heritage", "techniques", "traits")
+                                 for x in ab.get(k) or []))
     for f in c.factions().values():
         known |= _words(f.get("name"))
     for rel in c.listdir("world/locations"):

@@ -146,6 +146,19 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(menu=MENU, narrative=clean, player_input="espero")
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
+    def test_names_on_the_sheet_abilities_are_registered(self):
+        """Achado klein_caelwyn T000112: 'Jutsushiki Junten: Ao' e 'Jutsushiki Hanten: Aka' são nomes de
+        abilities.heritage do Klein, e o NAME_UNREGISTERED os acusava. Nome de técnica, herança e traço da ficha é
+        vocabulário registrado (origins.json#heritage.names_are_pc_vocabulary).."""
+        power = {"name": "Jutsushiki Hanten: Aka", "effect": "repulsão", "discipline": "agua", "cost": "custo do rank",
+                 "rank": "intermediario", "stage": "contida"}
+        self.play(intent={"type": "meta.config"}, config={"heritage": "on"}, state_changes=[
+            op("rules", "set", f"entities/characters/{PC}.json", "abilities.heritage", [power]),
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.techniques", {"name": "Kyoshiki: Murasaki"}),
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits", {"id": "olhos", "name": "Olhos de Rikugan"})])
+        text = "Ela solta, sem esforço, o Jutsushiki Hanten, depois o Murasaki e os olhos de Rikugan; atrás, o Zorvath."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
+
     def test_persist_first_ignores_loose_words(self):
         """Achado klein_caelwyn S0001: 33 turnos acusados porque 3 palavras soltas ("olhos", "cabelo", "veludo") de uma ficha
         futura apareciam em qualquer narração longa. Só a sequência descreve alguém, e não atravessa pontuação."""

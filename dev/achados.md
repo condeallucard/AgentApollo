@@ -12,6 +12,24 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000112 · **NAME_UNREGISTERED acusa nome de
+  técnica herdada que está na ficha.** A narrativa cita "Jutsushiki Junten:
+  Ao" e "Jutsushiki Hanten: Aka", nomes exatos de
+  `pc_klein.abilities.heritage[].name`. O apply avisa que "Jutsushiki,
+  Junten, Hanten" não têm ficha, local, facção nem cânone. Antes, só com
+  "Aka", avisou do mesmo jeito. Esperado: os nomes (e as partes deles) de
+  `abilities.heritage` e `abilities.techniques` do PC contam como
+  registrados, porque são vocabulário do PC (origins.json
+  `names_are_pc_vocabulary`). Causa: o vocabulário do aviso
+  (`narration.name_vocab`) lia nome, apelido e alias de guilda da ficha,
+  mas não as `abilities`. "Ao" escapava só por ter duas letras, e "Aka", na
+  segunda vez, porque vinha depois de dois-pontos. **Resolvido
+  (2026-10-07):** os nomes de `abilities.heritage`, `techniques` e `traits`
+  de toda ficha entram no vocabulário. O teste em `test_narration.py`
+  reprova no código antigo. Na campanha, as narrações do T000109 ao
+  T000113 e todos os nomes da Herança do Klein (Muryōkūsho inclusive)
+  passam sem aviso.
+
 - 2026-10-07 · `klein_caelwyn` S0005 · **`UNUSED_TRAIT` cobrava bênção
   passiva.** O `auge_eterno` e a `protecao_do_patrono` do Klein nunca
   importaram em cena desde a criação (106 turnos, 5 sessões, um arco
