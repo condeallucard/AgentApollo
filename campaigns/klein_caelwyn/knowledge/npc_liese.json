@@ -306,6 +306,126 @@
         "day": 162002,
         "turn": "T000035"
       }
+    },
+    {
+      "belief": "No pátio da estrebaria, Liese intercepta Klein de saída: sabe pelo Tobi da noite fora e cobra a promessa de ir junto se ele for embora",
+      "about": [
+        "npc_liese",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000116",
+      "confidence": "high",
+      "id": "K0549",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000079"
+      }
+    },
+    {
+      "belief": "Tobi viu o irmão entrar pelo portão do solar antes do galo, na madrugada do dia 5; ele não voltou para jantar nem para dormir; a luz da mãe ficou acesa a noite inteira",
+      "about": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "source": "told",
+      "via": "npc_tobi",
+      "confidence": "high",
+      "id": "K0551",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000079"
+      }
+    },
+    {
+      "belief": "Klein promete a Liese que não vai embora sem dizer a ela e que ela pode cobrar quando o lugar for para ela; Tobi é testemunha",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000117",
+      "confidence": "high",
+      "id": "K0553",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "O irmão prometeu que não vai embora sem dizer a ela, e que quando for a um lugar a que ela possa ir, ela pode cobrar; Tobi é testemunha",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0558",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "No jantar da cozinha, Tobi traz a Klein um bilhete com lacre preto do Urso",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0587",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar, Klein diz a Liese que o Urso quer a receita do ensopado de Margit; Margit diz que receita dela ninguém leva; Seraphine não pergunta",
+      "about": [
+        "pc_klein",
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0595",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
     }
   ]
 }

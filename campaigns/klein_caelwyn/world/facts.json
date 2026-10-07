@@ -734,6 +734,164 @@
         "day": 162004,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0050",
+      "statement": "Há carvão ao alcance no quarto de Klein (lareira ou braseiro com brasa ou carvão frio)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000074",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0051",
+      "statement": "O óleo da lamparina de Margit dura até o fim do bilhete e do decalque (uns vinte e cinco minutos)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000074",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0052",
+      "statement": "Seraphine está acordada ou acorda com uma batida leve na porta, perto das quatro da madrugada? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000074",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0053",
+      "statement": "Liese sabe que o irmão passou a noite fora do solar? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000079",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0054",
+      "statement": "Com luz do dia, o metal do disco mostra algo que a luz de vela não mostrou (um traço raso, uma segunda camada de entalhe, uma marca)? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000081",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0055",
+      "statement": "Existe, entre os textos e lugares que Ithriel já leu em 120 anos, um desenho como o do meio do disco (anel com raízes subindo)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000081",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0056",
+      "statement": "O anel do meio do disco da câmara do veio não fecha: no alto há uma falha do tamanho de uma unha, por onde nenhuma raiz sobe",
+      "about": [
+        "item_disco_entalhado"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000081",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0057",
+      "statement": "Ainda restam nas paredes da câmara trechos de entalhe fundos o bastante para comparar com o desenho do disco? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000083",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0058",
+      "statement": "Na câmara, há algo que corresponda à falha no alto do anel (um ponto da parede ou do círculo por onde nada passa)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000083",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0059",
+      "statement": "Aurel está em casa para o jantar desta noite? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000086",
+        "day": 162004,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0060",
+      "statement": "Aurel vai junto à apresentação do filho na corte? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000090",
+        "day": 162005,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0061",
+      "statement": "Mirabel está no Salão Grande para a apresentação de primavera? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000091",
+        "day": 162005,
+        "by": "oracle"
+      }
     }
   ]
 }

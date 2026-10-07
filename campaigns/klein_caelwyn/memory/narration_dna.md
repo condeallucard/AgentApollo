@@ -82,6 +82,11 @@
 - Apeiron só é visto pelos Seis Olhos: sentado no ar vazio, comentando só para Klein,
   como professor velho que acha tudo divertido. Sinais pequenos (um som some,
   a sombra cai do lado errado). Nunca resolve a cena.
+- Ele aparece **com corpo e lugar** na cena (numa viga, no muro, no parapeito),
+  sempre fazendo alguma coisa, e não como voz sem corpo dentro da cabeça
+  (correção do jogador, T000090: os turnos T000081 e T000089 erraram nisso). O
+  Klein pode falar com ele em pensamento; a resposta vem do lugar onde ele
+  está sentado.
 
 ## Trechos-exemplo reais
 - "O Salão Grande do Palácio de Prata tem trezentas velas e nenhuma sombra no lugar certo." (T000002)

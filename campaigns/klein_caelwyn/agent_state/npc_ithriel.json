@@ -3,17 +3,20 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ver o desenho do disco com luz de dia",
-    "Saber mais do hóspede de olhos de céu"
+    "Estudar o anel do disco no decalque",
+    "Saber mais do hóspede de olhos de céu",
+    "Guardar o segredo do veio"
   ],
-  "mood": "desperta, interessada",
-  "next_initiative": null,
+  "mood": "absorta",
+  "next_initiative": {
+    "day": 162007
+  },
   "last_decision": {
-    "turn": "T000071",
-    "decision": "Vê o pulso sumir no nada e liga o Wyn ao boato da cobra; lê a borda do disco inteira em voz alta, data pelo Mar de Ringus e pede que ele volte de dia com o disco para ver o desenho com luz",
+    "turn": "T000088",
+    "decision": "Antes de dormir, pela manhã, prende o decalque na parede do quarto e começa uma lista de todo anel que já leu em escrita antiga; ainda sem resposta",
     "uses_knowledge": [
-      "K0517",
-      "K0515"
+      "K0563",
+      "K0570"
     ]
   },
   "reflections": [
@@ -32,8 +35,16 @@
         "K0536",
         "K0537"
       ]
+    },
+    {
+      "day": 162005,
+      "text": "O anel não é aquela sala, e a água comeu o resto. O decalque está na minha parede; uma hora ele vai me dizer de onde veio.",
+      "from_knowledge": [
+        "K0567",
+        "K0603"
+      ]
     }
   ],
-  "last_appearance_turn": "T000072",
+  "last_appearance_turn": "T000088",
   "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido"
 }

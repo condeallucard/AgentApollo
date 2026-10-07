@@ -3,15 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber se o irmão vai embora"
+    "Saber se o irmão vai embora",
+    "Cobrar a promessa quando o lugar for para ela"
   ],
-  "mood": "com medo de ser deixada",
-  "next_initiative": null,
+  "mood": "desconfiada, divertida",
+  "next_initiative": {
+    "day": 162006
+  },
   "last_decision": {
-    "turn": "T000035",
-    "decision": "Encosta no irmão e diz que, se ele for, ela vai atrás com o Tobi",
+    "turn": "T000087",
+    "decision": "Pergunta o que o Urso quer com o irmão e passa o jantar decidindo se foi enganada",
     "uses_knowledge": [
-      "K0286"
+      "K0553"
     ]
   },
   "reflections": [
@@ -21,8 +24,16 @@
       "from_knowledge": [
         "K0286"
       ]
+    },
+    {
+      "day": 162005,
+      "text": "Ele prometeu que não vai embora sem me dizer, e o Tobi é testemunha. Mas o Urso manda bilhete, e ele mente engraçado quando não quer contar.",
+      "from_knowledge": [
+        "K0558",
+        "K0595"
+      ]
     }
   ],
-  "last_appearance_turn": "T000041",
+  "last_appearance_turn": "T000087",
   "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; se ele for embora, planeja ir atrás com o Tobi"
 }

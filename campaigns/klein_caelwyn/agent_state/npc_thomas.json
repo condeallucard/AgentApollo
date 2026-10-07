@@ -29,17 +29,20 @@
     "current_step": 0
   },
   "intentions": [
-    "Relatar ao herdeiro: os vigias se reportam a Lorenz em pessoa"
+    "Estar perto quando o herdeiro falar com Lorenz depois da corte",
+    "Seguir os homens de Lorenz",
+    "Olhar a própria casa, começando pelo valete de Gerhardt"
   ],
-  "mood": "certo do que viu",
+  "mood": "com tarefa",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Segue os dois vigias até a casa dos Valdric na cidade alta, vê que entram pela porta de serviço para se reportar a Lorenz em pessoa e volta ao solar para relatar ao herdeiro de manhã",
+    "turn": "T000086",
+    "decision": "Manda Tobi levar o pedido de conversa à casa Valdric e decide começar a olhar a Casa Caelwyn pelo valete de Gerhardt",
     "uses_knowledge": [
-      "K0477"
+      "K0130",
+      "K0525"
     ]
   },
   "reflections": [
@@ -58,7 +61,14 @@
         "K0519",
         "K0525"
       ]
+    },
+    {
+      "day": 162005,
+      "text": "O herdeiro deixou a decisão comigo e entrou na corte de mãos nos bolsos. O salão inteiro se calou. Eu sigo os homens do Urso e olho a nossa casa.",
+      "from_knowledge": [
+        "K0641"
+      ]
     }
   ],
-  "last_appearance_turn": "T000071"
+  "last_appearance_turn": "T000091"
 }

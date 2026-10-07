@@ -111,6 +111,25 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "Cordélia manda a casa não falar da visita de dia do hóspede de cabelo branco",
+      "about": [
+        "npc_cordelia"
+      ],
+      "source": "witnessed",
+      "event": "E000129",
+      "confidence": "high",
+      "id": "K0601",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000088"
+      }
     }
   ]
 }

@@ -218,6 +218,25 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Konrad insiste na cobrança da abóbada à câmara da cidade em nome do Wyn e deixa recado no balcão para ele passar na guilda",
+      "about": [
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000132",
+      "confidence": "high",
+      "id": "K0604",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000088"
+      }
     }
   ]
 }

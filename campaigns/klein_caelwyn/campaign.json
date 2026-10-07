@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 71,
+  "revision": 96,
   "player_character": "pc_klein",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -17,7 +17,25 @@
         "matemática avançada",
         "método científico",
         "didática"
-      ]
+      ],
+      "domain_skills": {
+        "física": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "matemática avançada": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "método científico": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "didática": [
+          "persuasao",
+          "intuicao"
+        ]
+      }
     },
     "starting_power": "overpower",
     "travel": "drasticamente_reduzido",
@@ -56,23 +74,23 @@
     "npc_initiative_every_turns": 3
   },
   "session": {
-    "current": "S0003",
+    "current": "S0004",
     "open": false
   },
   "current": {
-    "turn": "T000073"
+    "turn": "T000099"
   },
   "counters": {
-    "turn": 74,
-    "event": 115,
-    "knowledge": 543,
-    "fact": 50,
-    "rumor": 9,
-    "memory": 40,
+    "turn": 100,
+    "event": 140,
+    "knowledge": 643,
+    "fact": 62,
+    "rumor": 12,
+    "memory": 45,
     "schedule": 1
   },
   "last_checkpoint": {
-    "revision": 71,
-    "note": "fim da sessão S0003"
+    "revision": 96,
+    "note": "fim da sessão S0004"
   }
 }

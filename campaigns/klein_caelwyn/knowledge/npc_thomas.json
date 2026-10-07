@@ -555,6 +555,234 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Klein treina o corpo no pátio da estrebaria (barra, flexões com Tobi nas costas, formas do Deus-Norte); ao pôr do sol, Sir Thomas relata que os vigias do Urso se reportam a Lorenz em pessoa",
+      "about": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0573",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "No pátio, Klein diz a Thomas que não desconfia de Lorenz (pode ser alguém das duas famílias); Thomas deduz que Lorenz caça o mesmo flecheiro e segue os homens dele; conversar com Lorenz cabe ao herdeiro",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0577",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "O herdeiro acha que Lorenz não foi (diz que o testou e que teria sentido), que pode ser alguém da família Valdric ou da Caelwyn, e que talvez valha conversar com Lorenz",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0580",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Lorenz caça o mesmo flecheiro: deu a pista e pôs homens na Rua dos Cordoeiros",
+      "about": [
+        "npc_lorenz",
+        "loc_ars"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0581",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas marcar com Lorenz uma conversa depois da corte e olhar quem da Casa Caelwyn faria isso",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0583",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "O herdeiro manda marcar a conversa com Lorenz para depois da corte; ele conversa, mas a decisão de como prosseguir é de Thomas; e quer que Thomas veja quem da Casa Caelwyn faria isso, porque não se confia numa pista só",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "fac_casa_caelwyn"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0592",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "Klein vai à corte com Gerhardt e Aurel (Thomas montado ao lado), de túnica aberta e botas gastas; o camareiro-mor espera o Guardião no Palácio de Prata",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0610",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Klein entra no Salão Grande do Palácio de Prata, de gola aberta e faixa; a corte cochicha sobre as janelas da ala leste; Ulrich Varn o chama como Guardião das Proteções",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0617",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "No Salão Grande, Klein acena com a cabeça para Mirabel (ela devolve, do mesmo tamanho) e vai ao meio do salão de mãos nos bolsos; Ulrich Varn pergunta diante da corte se ele aceita o ofício e o selo do Guardião",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0624",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000137",
+      "confidence": "high",
+      "id": "K0632",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000093"
+      },
+      "retracted": {
+        "turn": "T000094",
+        "reason": "retcon:posse_t093 (aprovado pelo jogador; teste social não pedido e perícia contra a intenção)"
+      }
+    },
+    {
+      "belief": "Posse refeita (retcon): Klein aceita com a reverência de Margit e a piada da gola, assina sem a faixa e deixa a mana subir; o lustre canta, a trama da ala leste acende nas janelas, o salão fica sem som por um batimento; a corte responde com respeito e aplauso cheio; Ulrich o empossa Guardião",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000139",
+      "confidence": "high",
+      "id": "K0641",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000095"
+      }
     }
   ]
 }

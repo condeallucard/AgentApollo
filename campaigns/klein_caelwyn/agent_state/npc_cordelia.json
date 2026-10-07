@@ -6,14 +6,16 @@
     "Guardar o segredo do hóspede: discrição é o negócio da casa"
   ],
   "mood": "discreta, atenta",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162009
+  },
   "last_decision": {
-    "turn": "T000067",
-    "decision": "Cobra duas pratas por cada uma e deixa a decisão com as três",
+    "turn": "T000088",
+    "decision": "Manda o porteiro e as moças da casa não falarem da visita de dia do hóspede de cabelo branco, nem com quem pergunte com educação",
     "uses_knowledge": [
       "K0504"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000067"
+  "last_appearance_turn": "T000088"
 }

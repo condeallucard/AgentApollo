@@ -1,0 +1,191 @@
+{
+  "turn": "T000079",
+  "session": "S0004",
+  "base_revision": 75,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 620
+  },
+  "player_input": "Ir ao Jardim Âmbar de dia, com o disco e o decalque, como Ithriel pediu. (Faixa sobre os olhos ao sair; no meio do caminho troca pelos óculos.)",
+  "intent": {
+    "type": "travel.local",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ithriel"
+    ],
+    "summary": "Sair do solar rumo ao Jardim Âmbar com o disco e o decalque; Liese o intercepta no pátio (iniciativa dela)"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_liese.json",
+    "entities/characters/npc_liese.json",
+    "relationships/npc_liese.json",
+    "knowledge/npc_liese.json",
+    "turns/T000071.json",
+    "world/locations/loc_solar_caelwyn.json",
+    "gm/time_and_world.md#mundo-vivo"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Liese sabe que o irmão passou a noite fora do solar?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ela sabe das coisas antes de todo mundo porque o Tobi conta tudo (profile.unique); Klein saiu e voltou de madrugada; mas a casa dormia e ninguém o viu sair além da mãe",
+      "roll": 60,
+      "answer": "SIM",
+      "log_id": "D000050"
+    }
+  ],
+  "resolution": "Faixa sobre os olhos ao sair (regra de mesa nova: faixa é o padrão; óculos só quando o jogador disser). Mundo vivo (contador 3): Liese, vínculo 4, intenção 'saber se o irmão vai embora', sem iniciativa desde T000035, toma a iniciativa. Oráculo: ela sabe da noite fora (SIM, via Tobi). Decisão dela: plantar-se diante dele no pátio da estrebaria, dizer que sabe e cobrar a promessa de ir junto. A cena para na resposta de Klein; ~15 min.",
+  "npc_decisions": [
+    {
+      "npc": "npc_liese",
+      "decision": "Espera o irmão na cerca da estrebaria; quando ele sai, pula na frente dele, diz que sabe que ele passou a noite fora e voltou antes do galo, e cobra a promessa de levá-la junto se ele for embora",
+      "uses_knowledge": [
+        "K0286",
+        "K0291"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "com medo de ser deixada, decidida",
+        "intentions": [
+          "Saber se o irmão vai embora",
+          "Ir junto desta vez"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_liese",
+      "item": {
+        "belief": "Tobi viu o irmão entrar pelo portão do solar antes do galo, na madrugada do dia 5; ele não voltou para jantar nem para dormir; a luz da mãe ficou acesa a noite inteira",
+        "about": [
+          "pc_klein",
+          "npc_seraphine"
+        ],
+        "source": "told",
+        "via": "npc_tobi",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Liese sabe, pelo Tobi, que ele passou a noite fora e voltou antes do galo; ela cobra a promessa de ir junto se ele for embora",
+        "about": [
+          "npc_liese",
+          "npc_tobi"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Liese sabe que o irmão passou a noite fora do solar? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio da estrebaria, Liese intercepta Klein de saída: sabe pelo Tobi da noite fora e cobra a promessa de ir junto se ele for embora",
+      "actors": [
+        "npc_liese",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_tobi"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Klein sai com a faixa nos olhos rumo ao Jardim Âmbar; Liese o intercepta no pátio (sabe da noite fora pelo Tobi) e cobra a promessa de ir junto",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Regra de mesa (pedido do jogador, T000079): a faixa sobre os olhos é o padrão de Klein, sempre, e em combate ou briga também (óculos são caros de consertar); os óculos de lente escura só entram quando o jogador disser, para coisas casuais. Indo ao Jardim Âmbar pelo disco, ele troca a faixa pelos óculos no meio do caminho",
+        "importance": 9,
+        "related": [
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "fim da manhã do dia 5, pátio da estrebaria do solar",
+    "present": [
+      "pc_klein",
+      "npc_liese",
+      "npc_tobi"
+    ],
+    "situation": "Klein de saída para o Jardim Âmbar (disco no Vazio, decalque e tradução com ele), faixa sobre os olhos; Liese plantada na frente dele cobrando a promessa de ir junto; Tobi escovando um cavalo. A bandeja ficou à porta do quarto.",
+    "last_image": "Liese de braços cruzados entre o irmão e o portão, sem sair da frente"
+  },
+  "menu": {
+    "options": [
+      "\"Hoje não, pequena. Mas amanhã, depois da corte, você escolhe aonde a gente vai.\"",
+      "[Antecedente] \"Me pegou. Mas aonde eu vou é chato demais pra alguém tão importante quanto você.\"",
+      "\"Eu volto antes do jantar. Se eu não voltar, você e o Tobi têm minha permissão pra ir atrás.\"",
+      "Mostrar a ela o decalque do disco ali mesmo: \"Vou levar isto a uma pessoa que lê escrita velha. Quer ver antes?\"",
+      "Levar Liese junto pela cidade alta e deixá-la de volta no portão antes de seguir sozinho"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_liese",
+    "npc_tobi",
+    "npc_margit",
+    "npc_seraphine",
+    "npc_gerhardt",
+    "npc_ithriel",
+    "loc_solar_caelwyn",
+    "loc_casa_jardim_ambar"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio da estrebaria · 🕰️ Dia 5 da Primavera de K450, fim da manhã · 📅 Ithriel espera o disco, de dia · Sir Thomas relata ao pôr do sol · apresentação à corte, dia 6 · primeira inspeção, porta leste, dia 10\n\nKlein desceu a faixa da testa para os olhos antes de abrir a porta. O mundo trocou de cor: a pedra do corredor, os vidros, as pessoas lá embaixo viraram contornos de mana, finos e quietos, como sempre ficam sob o pano.\n\nA bandeja ficou onde estava.\n\nO solar ia pela metade do dia. Da cozinha vinha a voz de Margit ralhando com alguém que não era ele. Klein atravessou o térreo pelos fundos e saiu no pátio da estrebaria, onde o sol batia em cheio na terra batida e no poste de treino ainda rachado desde o duelo.\n\n🔮 Oráculo (provável, 70%): Liese sabe que o irmão passou a noite fora? → d100 = 60 → SIM\n⚙️ faixa: o Tobi conta tudo a ela; mas a casa dormia e só a mãe o viu voltar\n\nLiese estava sentada na cerca da baia, balançando as pernas, os joelhos ralados de sempre aparecendo por baixo da barra do vestido. Do lado dela, Tobi escovava um cavalo e assobiava fora do tom. O assobio parou no meio quando Klein apareceu.\n\nLiese pulou da cerca e caiu de pé bem na frente dele.\n\n— Você não voltou pro jantar. Nem pra dormir. — Falou rápido, sem respirar entre uma frase e outra. — O Tobi viu você entrar pelo portão antes do galo, e a mamãe ficou acordada a noite inteira, eu vi a luz por baixo da porta dela.\n\nTobi achou alguma coisa muito interessante no casco do cavalo.\n\n— E agora você tá saindo de novo. — Ela cruzou os braços. — De dia. Com essa cara de quem não volta pro almoço.\n\nOlhou para a faixa, depois para o portão, depois de novo para ele.\n\n— O tio Gerhardt disse que você vai embora mais cedo ou mais tarde. — A voz baixou só um pouco. — Você prometeu que, se fosse, eu ia junto.\n\nEla não saiu da frente dele.\n\n1. \"Hoje não, pequena. Mas amanhã, depois da corte, você escolhe aonde a gente vai.\"\n2. [Antecedente] \"Me pegou. Mas aonde eu vou é chato demais pra alguém tão importante quanto você.\"\n3. \"Eu volto antes do jantar. Se eu não voltar, você e o Tobi têm minha permissão pra ir atrás.\"\n4. Mostrar a ela o decalque do disco ali mesmo: \"Vou levar isto a uma pessoa que lê escrita velha. Quer ver antes?\"\n5. Levar Liese junto pela cidade alta e deixá-la de volta no portão antes de seguir sozinho\n6. Outra ação (descreva)",
+  "revision_after": 76,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 635,
+    "label": "K450 Primavera 5, 10:35"
+  },
+  "assigned": {
+    "events": [
+      "E000116"
+    ],
+    "knowledge": [
+      "K0548",
+      "K0549",
+      "K0550",
+      "K0551",
+      "K0552"
+    ],
+    "facts": [
+      "F0053"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0040"
+    ]
+  },
+  "applied_at": "2026-10-06T20:48:50+00:00"
+}

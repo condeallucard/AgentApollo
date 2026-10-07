@@ -36,7 +36,7 @@
       "max": 20
     },
     "mana": {
-      "current": 3958,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -180,7 +180,7 @@
   },
   "training": {
     "espada": {
-      "hours": 2,
+      "hours": 4,
       "target_rank": "rei",
       "tutor": null
     }
@@ -330,6 +330,16 @@
           "barreira",
           "presente"
         ]
+      },
+      {
+        "id": "item_bilhete_lorenz",
+        "name": "Bilhete de Lorenz com lacre preto do Urso: 'Depois da corte. A sós. — L.'",
+        "qty": 1,
+        "weight_kg": 0.0,
+        "value_copper": 0,
+        "tags": [
+          "documento"
+        ]
       }
     ],
     "equipped": {
@@ -339,12 +349,13 @@
   "money": {
     "copper": 5376
   },
-  "location": "loc_solar_caelwyn",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
   "titles": [
     "Herdeiro da Casa Caelwyn",
-    "Guardião das Proteções do Palácio de Prata"
+    "Guardião das Proteções do Palácio de Prata",
+    "Guardião das Proteções do Palácio de Prata (empossado diante da corte, dia 6 da primavera de K450)"
   ],
   "guild": {
     "rank": "D",

@@ -1,0 +1,114 @@
+{
+  "turn": "T000099",
+  "session": "S0004",
+  "base_revision": 95,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 540
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Fim da sessão S0004: reflexões de NPC (gm/memory.md)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Reflexões de Liese, Ithriel, Thomas e Aurel; menu em aberto preservado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_liese",
+      "op": "append",
+      "file": "agent_state/npc_liese.json",
+      "path": "reflections",
+      "value": {
+        "day": 162005,
+        "text": "Ele prometeu que não vai embora sem me dizer, e o Tobi é testemunha. Mas o Urso manda bilhete, e ele mente engraçado quando não quer contar.",
+        "from_knowledge": [
+          "K0558",
+          "K0595"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_ithriel",
+      "op": "append",
+      "file": "agent_state/npc_ithriel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162005,
+        "text": "O anel não é aquela sala, e a água comeu o resto. O decalque está na minha parede; uma hora ele vai me dizer de onde veio.",
+        "from_knowledge": [
+          "K0567",
+          "K0603"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_thomas",
+      "op": "append",
+      "file": "agent_state/npc_thomas.json",
+      "path": "reflections",
+      "value": {
+        "day": 162005,
+        "text": "O herdeiro deixou a decisão comigo e entrou na corte de mãos nos bolsos. O salão inteiro se calou. Eu sigo os homens do Urso e olho a nossa casa.",
+        "from_knowledge": [
+          "K0641"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_aurel",
+      "op": "append",
+      "file": "agent_state/npc_aurel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162005,
+        "text": "Hoje eu fiquei atrás dele, e não na frente. A corte viu as paredes que meu filho segura. Eu aplaudi mais alto que todos e não me importei.",
+        "from_knowledge": [
+          "K0639"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 96,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 540,
+    "label": "K450 Primavera 6, 09:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T16:21:35+00:00"
+}

@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Não assinar mais a vida de ninguém da casa sem perguntar",
+    "Estar ao lado do filho na corte",
     "Ser pai em voz alta, mesmo que ninguém veja"
   ],
-  "mood": "aliviado, envergonhado, firme",
+  "mood": "orgulhoso, em voz alta",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Fora de cena: pela promessa da véspera, manda Odília anotar no livro da casa que nenhum contrato de criado muda sem perguntar à pessoa",
+    "turn": "T000095",
+    "decision": "Aplaude mais alto que todo mundo, sem se importar que vejam",
     "uses_knowledge": []
   },
   "reflections": [
@@ -38,8 +38,15 @@
         "K0397",
         "K0409"
       ]
+    },
+    {
+      "day": 162005,
+      "text": "Hoje eu fiquei atrás dele, e não na frente. A corte viu as paredes que meu filho segura. Eu aplaudi mais alto que todos e não me importei.",
+      "from_knowledge": [
+        "K0639"
+      ]
     }
   ],
-  "last_appearance_turn": "T000052",
+  "last_appearance_turn": "T000095",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

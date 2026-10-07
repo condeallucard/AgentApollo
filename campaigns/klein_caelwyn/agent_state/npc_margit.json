@@ -10,15 +10,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o menino de gola fechada no conselho"
+    "Ver o menino de botas engraxadas na corte, já que a gola perdeu"
   ],
-  "mood": "aflita",
+  "mood": "contrariada, firme",
   "next_initiative": {
     "day": 162008
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Deixa a lamparina acesa na janela do quarto do menino, que não voltou",
+    "turn": "T000089",
+    "decision": "Desiste da gola sem brigar e traz um par de botas engraxadas: a Coruja não entra na corte com bota de estrebaria; avisa que o café está na mesa e Gerhardt já desceu",
     "uses_knowledge": []
   },
   "reflections": [
@@ -30,6 +30,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000072",
+  "last_appearance_turn": "T000095",
   "trajectory": "Do cuidado de aia ao orgulho que não admite: aceita que o menino virou homem, mas não desiste da gola fechada"
 }

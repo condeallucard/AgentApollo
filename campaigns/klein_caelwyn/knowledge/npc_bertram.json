@@ -191,6 +191,25 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Bilhete do herdeiro, passado por baixo da porta na madrugada do dia 5: 'Li até a última linha. Começo pela porta leste, como o senhor mandou. — K.'",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0545",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000074"
+      }
     }
   ]
 }

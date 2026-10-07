@@ -1,0 +1,194 @@
+{
+  "turn": "T000095",
+  "session": "S0004",
+  "base_revision": 91,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 540
+  },
+  "player_input": "(Refeito pelo retcon) Tirar as mãos dos bolsos, fazer a meia reverência de Margit e responder: \"Aceito, Conde. Desde que ninguém reclame da minha gola.\" Ao assinar, retirar a faixa só para assinar e deixar o poder aparecer: um efeito uau para a corte sentir que há poder ali e que deve ser respeitado.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ulrich"
+    ],
+    "summary": "Refeito pelo retcon: aceitar o ofício com a reverência de Margit e a piada da gola; tirar a faixa só para assinar e deixar o poder aparecer para a corte sentir respeito"
+  },
+  "relevant": true,
+  "consulted": [
+    "turns/T000094.json",
+    "gm/dice_and_oracle.md#quando-não-rolar",
+    "entities/characters/pc_klein.json (régua: CAR 22, CON 22, barreira rei)",
+    "campaign.json#config.patron",
+    "world/locations/loc_palacio_de_prata.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: ninguém resiste (gm/dice_and_oracle.md, 'Quando NÃO rolar'); a régua decide: CAR 22 é lenda ambulante, a sala reage com assombro. Klein tira a faixa para assinar e deixa a mana subir um pouco, sem feitiço e sem custo; a trama de barreira dele na ala leste acende um fio visível pelas janelas (a trama é dele, T000043). Apeiron dá o sinal: o som some por um batimento. A corte lê respeito: magos se inclinam, guardas em sentido, Lorenz em postura de respeito, aplauso cheio. Ulrich empossa. O feito é o E000137 (fica); recompensa a propor ao jogador. ~15 min (já contados no relógio pelo T000093).",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulrich",
+      "decision": "Responde à piada da gola; depois de ver as paredes acenderem, empossa o Guardião diante da corte",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "impressionado, formal",
+        "intentions": [
+          "Entregar o selo ao Guardião"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Sente como Santo o tamanho da mana, endireita as costas e cruza as mãos atrás do corpo, em postura de respeito",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "respeitoso, atento",
+        "intentions": [
+          "Falar a sós com o herdeiro depois da corte",
+          "Saber quem mais procura o flecheiro da flecha do jardim"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Aplaude mais alto que todo mundo, sem se importar que vejam",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "orgulhoso, em voz alta"
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Aplaude devagar; pela primeira vez algo no canto da boca",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito, contido"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "No lustre, estala os dedos (o som some por um batimento) enquanto Klein assina; depois declara que ele ganhou a aposta",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o lustre cantou sozinho, as proteções do palácio apareceram nas janelas e o salão ficou sem som por um instante; a corte aplaudiu de pé",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "about_event": "E000137"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Posse refeita (retcon): Klein aceita com a reverência de Margit e a piada da gola, assina sem a faixa e deixa a mana subir; o lustre canta, a trama da ala leste acende nas janelas, o salão fica sem som por um batimento; a corte responde com respeito e aplauso cheio; Ulrich o empossa Guardião",
+      "actors": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Posse refeita: reverência e piada; olhos, lustre cantando, a trama da ala leste acesa nas janelas, o silêncio de Apeiron; a corte respeita e aplaude; Klein ganha a aposta",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "Klein Caelwyn é empossado Guardião das Proteções; ao assinar, a corte vê pela primeira vez as paredes que a guardam (retcon do T000093)."
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "manhã do dia 6, Salão Grande do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ulrich",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Klein empossado Guardião; faixa de volta; o pajem estende o selo de prata; a corte aplaudiu cheio e comenta as paredes; Lorenz em postura de respeito; Apeiron no lustre declarou que Klein ganhou a aposta.",
+    "last_image": "o fio de prata-azul quieto nas janelas do leste, e o selo estendido na almofada de veludo"
+  },
+  "menu": {
+    "options": [
+      "Pegar o selo e voltar para o lado do pai",
+      "Pegar o selo e erguê-lo para a sala, com um meio sorriso",
+      "Pensar para Apeiron, no lustre: \"E qual é o prêmio da aposta?\"",
+      "Agradecer a Ulrich: \"Obrigado, Conde. Semana que vem, porta leste.\"",
+      "Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ulrich",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_apeiron",
+    "npc_margit",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Salão Grande · 🕰️ Dia 6 da Primavera de K450, manhã · 📅 conversa a sós com Lorenz, depois da corte · primeira inspeção, porta leste, dia 10\n\nKlein tirou as mãos dos bolsos. Fez a meia reverência que Margit tinha ensinado aos seis anos, exata: o pé atrás, a mão no peito, a cabeça na altura certa, nem um dedo a mais. Era a reverência mais correta do salão, e ninguém esperava aquilo dele.\n\n— Aceito, Conde. — Endireitou-se. — Desde que ninguém reclame da minha gola.\n\nAlguém nas galerias riu antes de conseguir parar, e meia dúzia riram junto, aliviados de poder rir. Ulrich Varn não riu, mas a bengala bateu de leve, uma vez, no mármore.\n\n— A gola, Guardião, é sua. As paredes são da coroa.\n\nO pajem trouxe uma mesa baixa com o livro dos ofícios do palácio aberto numa página nova, tinteiro de prata e pena. Klein pegou a pena. Depois, com a outra mão, desamarrou a faixa.\n\nOs Seis Olhos se abriram no meio do Salão Grande.\n\nA luz azul-céu tinha brilho próprio, mais clara que a das janelas altas, e caiu sobre o livro como se alguém tivesse aberto uma janela no teto. As primeiras filas viram os olhos de perto pela primeira vez. O cochicho morreu sem terminar a palavra, e não foi de medo: foi o silêncio de quem vê o mar pela primeira vez.\n\nEle encostou a pena no papel e deixou a mana subir, só um pouco, para a sala sentir que estava ali.\n\nFoi como se o salão inteiro respirasse fundo ao mesmo tempo. O ar ficou limpo e alto, como no alto de uma torre. O cristal do lustre começou a cantar, uma nota só, longa, sem ninguém ter tocado nele. Pelas janelas altas do lado leste, a trama que Klein tinha tecido nas paredes do palácio acendeu um fio de prata-azul, e a corte inteira viu, pela primeira vez, as proteções que guardavam o sono dela.\n\nNo lustre, Apeiron estalou os dedos.\n\nTodo o som do salão sumiu por um batimento inteiro. Duzentas pessoas ouviram o nada ao mesmo tempo, e dentro dele só uma coisa: a pena correndo no papel. *Klein Caelwyn.*\n\nO som voltou. A nota do lustre foi morrendo devagar.\n\nOs dois magos da corte, perto do trono vazio, tinham dado um passo à frente sem perceber, como quem se aproxima do fogo no inverno. Um deles inclinou a cabeça, devagar, como um colega se inclina para um colega maior. Os guardas de libré prateada das portas estavam em posição de sentido, e nenhum deles lembrava de ter recebido ordem para isso.\n\nDo lado do Urso, Lorenz não se mexeu. Era Santo: sentiu o tamanho do que estava ali melhor que qualquer um no salão. Endireitou as costas e cruzou as mãos atrás do corpo, do jeito que um soldado fica diante de alguém que respeita. Ao lado dele, Mirabel tinha os lábios entreabertos e não fechou.\n\nKlein amarrou a faixa de volta. A luz azul sumiu atrás do pano preto, e o fio de prata nas janelas foi se apagando, mas não sumiu de vez: ficou ali, quieto, como sempre esteve.\n\nUlrich Varn levou um instante a mais para falar. Os olhos pequenos, que faziam contas, tinham parado nas janelas do leste. Bateu a bengala no mármore, uma vez:\n\n— O Guardião das Proteções está empossado.\n\nO aplauso começou nas primeiras filas e foi para as galerias como onda, cheio, sem a educação de sempre. Aurel, um passo atrás do filho, aplaudia mais alto que todo mundo e não se importava que vissem. Gerhardt aplaudia devagar, com o rosto de pergaminho, e pela primeira vez havia alguma coisa no canto da boca dele.\n\nUma senhora de verde, na segunda fila, disse para o velho ao lado:\n\n— As paredes. Você viu as paredes?\n\n— Vi — disse o velho. — Faz sessenta anos que moro na corte e nunca soube que elas tinham isso.\n\nO pajem estendeu a almofada de veludo com o selo de prata.\n\nNo lustre, Apeiron tinha se deitado de novo sobre os braços de cristal, com as mãos atrás da cabeça.\n\n— Quinze na gola, cinco na faixa, e agora duzentos nas paredes — disse, satisfeito. — Você ganhou a aposta, e eu nem me importo.\n\n1. Pegar o selo e voltar para o lado do pai\n2. Pegar o selo e erguê-lo para a sala, com um meio sorriso\n3. Pensar para Apeiron, no lustre: \"E qual é o prêmio da aposta?\"\n4. Agradecer a Ulrich: \"Obrigado, Conde. Semana que vem, porta leste.\"\n5. Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte\n6. Outra ação (descreva)",
+  "revision_after": 92,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 540,
+    "label": "K450 Primavera 6, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000139"
+    ],
+    "knowledge": [
+      "K0636",
+      "K0637",
+      "K0638",
+      "K0639",
+      "K0640",
+      "K0641",
+      "K0642"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0011"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T15:40:55+00:00"
+}

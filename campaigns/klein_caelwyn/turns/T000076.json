@@ -1,0 +1,82 @@
+{
+  "turn": "T000076",
+  "session": "S0004",
+  "base_revision": 73,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 620
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [
+      "npc_ithriel",
+      "npc_nayra",
+      "npc_bettina"
+    ],
+    "summary": "Correção do T000075 (aprovada pelo jogador): noite paga é serviço e não sobe vínculo (bond_rules); Ithriel 1, Nayra 0, Bettina 0, sem romance"
+  },
+  "relevant": false,
+  "consulted": [
+    "universes/mushoku_tensei/rules/social.json#bond_rules",
+    "turns/T000075.json",
+    "turns/T000067.json",
+    "turns/T000071.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O jogador deixou as cortesãs fora do vínculo de propósito: a noite de T000067 foi paga, e vínculo nunca sobe por presente ou pagamento (bond_rules). O T000075 inflou (3/2/2 com romance). Passo 1 de 2: arestas zeradas (o engine limita o vínculo a ±1 por turno e não isenta retcon); o passo 2 grava o nível honesto: Ithriel 1 (afinidade, só pelo disco, T000071), Nayra 0 e Bettina 0 (conhecido); romance false nas três. Achado em dev/achados.md.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_ithriel.json",
+      "path": "edges",
+      "value": [],
+      "reason": "retcon:vinculo_cortesas — correção do T000075 aprovada pelo jogador: noite paga não constrói vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_nayra.json",
+      "path": "edges",
+      "value": [],
+      "reason": "retcon:vinculo_cortesas — correção do T000075 aprovada pelo jogador: noite paga não constrói vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_bettina.json",
+      "path": "edges",
+      "value": [],
+      "reason": "retcon:vinculo_cortesas — correção do T000075 aprovada pelo jogador: noite paga não constrói vínculo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein",
+    "npc_ithriel",
+    "npc_nayra",
+    "npc_bettina"
+  ],
+  "content_flags": [],
+  "narrative": ""
+}

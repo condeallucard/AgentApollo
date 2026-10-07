@@ -29,19 +29,16 @@
     "current_step": 1
   },
   "intentions": [
-    "Apresentar o Guardião à corte no dia que o herdeiro escolher"
+    "Medir o que a corte fará com o que viu"
   ],
-  "mood": "em paz, pela primeira vez em anos",
+  "mood": "satisfeito, contido",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Fora de cena: acerta com o camareiro-mor o selo do Guardião e manda bilhete ao herdeiro perguntando o dia da apresentação à corte nesta estação",
-    "uses_knowledge": [
-      "K0359",
-      "K0337"
-    ]
+    "turn": "T000095",
+    "decision": "Aplaude devagar; pela primeira vez algo no canto da boca",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -53,5 +50,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000072"
+  "last_appearance_turn": "T000095"
 }

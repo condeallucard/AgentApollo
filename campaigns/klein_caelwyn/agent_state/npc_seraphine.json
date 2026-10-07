@@ -10,15 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar do lado do filho no conselho"
+    "Ficar do lado do filho no conselho",
+    "Deixar o filho dormir; segurar Margit até o almoço"
   ],
-  "mood": "contente, atenta",
+  "mood": "atenta, divertida",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Deixa à porta do filho uma trouxa de comida e um bilhete para o dia do esgoto",
+    "turn": "T000087",
+    "decision": "Ri da brincadeira, olha o lacre do Urso e não pergunta",
     "uses_knowledge": []
   },
   "reflections": [
@@ -31,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000072",
+  "last_appearance_turn": "T000087",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
 }

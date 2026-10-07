@@ -1,29 +1,36 @@
 {
-  "location": "loc_solar_caelwyn",
-  "time_label": "madrugada do dia 5, quarto de Klein no solar, antes do galo",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 6, Salão Grande do Palácio de Prata",
   "present": [
-    "pc_klein"
+    "pc_klein",
+    "npc_ulrich",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_thomas",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron"
   ],
-  "situation": "Klein copiou a tradução do disco e leu o fim do caderno de Bertram (mapa da trama do palácio; a janela do meio que Bertram nunca conseguiu; porta leste: começar por ela). A lamparina está no fim do óleo; a faixa está na testa.",
+  "situation": "Klein empossado Guardião; faixa de volta; o pajem estende o selo de prata; a corte aplaudiu cheio e comenta as paredes; Lorenz em postura de respeito; Apeiron no lustre declarou que Klein ganhou a aposta.",
   "recent": [
-    "Faixa no lugar dos óculos; Ithriel escolhe Klein pela história da flecha; Cordélia recusa pagar silêncio; três de três",
-    "Noite com Ithriel, Nayra e Bettina no quarto de Ithriel (quatro pratas a mais); de madrugada, Ithriel diz que lê escritas antigas",
-    "Tick do dia 5: Thomas viu os vigias se reportarem a Lorenz na casa Valdric; Konrad e Hilda confirmaram os pilares; Bertram deixou o caderno de barreira; Margit deixou a lamparina acesa",
-    "Ithriel lê o disco: escrita demônio antiga, do ano em que o mar abriu a terra; 'o que dorme aqui não é nosso'; pede que ele volte de dia. Klein volta ao solar antes do galo; lamparina de Margit, caderno de Bertram",
-    "Klein copia a tradução do disco; o caderno de Bertram traz o mapa da trama do palácio, onze remendos na janela do meio da ala leste ('eu não tenho mana para isso') e 'porta leste: começar por ela'"
+    "Apeiron no parapeito aceita a aposta; Gerhardt: 'Que veja o Guardião'; Aurel vai junto; carruagem ao Palácio de Prata, a ala leste brilhando com a trama de Klein",
+    "Aurel: 'hoje, tudo', vai logo atrás; Salão Grande cheio, cochichos sobre as janelas e a gola; Mirabel e Lorenz no lado do Urso; aposta do Apeiron 15 gola × 5 faixa; Ulrich chama o Guardião",
+    "Aceno a Mirabel devolvido do mesmo tamanho; mãos nos bolsos até o meio do salão (a corte não sabe se é insulto ou elegância); Ulrich pede o sim ao ofício e ao selo",
+    "Posse do Guardião: reverência e piada da gola; assinatura sem faixa com fresta de mana de Calamidade e o silêncio de Apeiron; Intimidação falha: a corte leu ameaça, não respeito; aplauso atrasado",
+    "Posse refeita: reverência e piada; olhos, lustre cantando, a trama da ala leste acesa nas janelas, o silêncio de Apeiron; a corte respeita e aplaude; Klein ganha a aposta"
   ],
-  "last_image": "a letra de Bertram rasgando o papel na última linha, e a lamparina de Margit estalando no fim do óleo",
+  "last_image": "o fio de prata-azul quieto nas janelas do leste, e o selo estendido na almofada de veludo",
   "pending_menu": {
     "options": [
-      "Dormir até de manhã",
-      "Escrever um bilhete de volta a Bertram e deixá-lo onde ele vá achar",
-      "Tirar o disco do Vazio e decalcar a carvão a escrita e o desenho, para ter as letras de verdade além da tradução",
-      "Bater de leve na porta da mãe, para ela saber que você voltou antes do galo",
-      "Apagar a lamparina e descer à cozinha atrás de Margit"
+      "Pegar o selo e voltar para o lado do pai",
+      "Pegar o selo e erguê-lo para a sala, com um meio sorriso",
+      "Pensar para Apeiron, no lustre: \"E qual é o prêmio da aposta?\"",
+      "Agradecer a Ulrich: \"Obrigado, Conde. Semana que vem, porta leste.\"",
+      "Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000072"
+    "served_turn": "T000095"
   },
   "pending_question": null,
-  "updated_turn": "T000073"
+  "updated_turn": "T000099"
 }

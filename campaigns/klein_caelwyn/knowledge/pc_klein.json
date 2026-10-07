@@ -3212,6 +3212,616 @@
         "day": 162004,
         "turn": "T000072"
       }
+    },
+    {
+      "belief": "De madrugada, Klein passa um bilhete por baixo da porta de Bertram ('começo pela porta leste'), decalca o disco a carvão, avisa a mãe que voltou (ela sente perfume, não pergunta, cobre por ele) e dorme até o fim da manhã",
+      "about": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000115",
+      "confidence": "high",
+      "id": "K0544",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Seraphine esperou acordada; sentiu o perfume, disse que não vai perguntar nem contar a Gerhardt e que segura Margit até o almoço",
+      "about": [
+        "npc_seraphine",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0547",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "No pátio da estrebaria, Liese intercepta Klein de saída: sabe pelo Tobi da noite fora e cobra a promessa de ir junto se ele for embora",
+      "about": [
+        "npc_liese",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000116",
+      "confidence": "high",
+      "id": "K0550",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000079"
+      }
+    },
+    {
+      "belief": "Liese sabe, pelo Tobi, que ele passou a noite fora e voltou antes do galo; ela cobra a promessa de ir junto se ele for embora",
+      "about": [
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0552",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000079"
+      }
+    },
+    {
+      "belief": "Klein promete a Liese que não vai embora sem dizer a ela e que ela pode cobrar quando o lugar for para ela; Tobi é testemunha",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000117",
+      "confidence": "high",
+      "id": "K0555",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "Klein chega de dia ao Jardim Âmbar, de óculos; Ithriel o espera no jardim de inverno com papel, tinta e um pano branco para o disco",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000118",
+      "confidence": "high",
+      "id": "K0557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "À luz do dia, no Jardim Âmbar, Klein acha no decalque que o anel do disco não fecha (falha no alto, sem raiz); Ithriel nunca viu desenho assim e pede para ver as paredes da câmara",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000119",
+      "confidence": "high",
+      "id": "K0561",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "No decalque, o anel do meio do disco não fecha: no alto há uma falha do tamanho de uma unha, e nenhuma raiz sobe por ali; todas as outras sobem do resto do círculo",
+      "about": [
+        "item_disco_entalhado",
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0562",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Ithriel quer ver o que sobrou das paredes da câmara do veio e pediu que Wyn a leve lá",
+      "about": [
+        "npc_ithriel",
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0564",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Klein leva Ithriel à câmara do veio: as paredes foram comidas pela água e nada corresponde à falha do anel; o disco é o único registro. Ithriel vê o veio, promete segredo e pede o decalque",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000120",
+      "confidence": "high",
+      "id": "K0566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "As paredes da câmara do veio não guardam mais nada legível (sulco de onda); nada na câmara corresponde à falha do anel: o anel do disco não é aquela sala, e o disco é o único registro que existe",
+      "about": [
+        "loc_camara_do_veio",
+        "item_disco_entalhado"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0568",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Ithriel prometeu não contar o veio a ninguém, nem a Cordélia ('lá embaixo não tem nada que eu queira vender'), e pediu o decalque para estudar",
+      "about": [
+        "npc_ithriel",
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0569",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Klein deixa o decalque do disco com Ithriel para estudo e volta ao solar",
+      "about": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000121",
+      "confidence": "high",
+      "id": "K0571",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "Klein treina o corpo no pátio da estrebaria (barra, flexões com Tobi nas costas, formas do Deus-Norte); ao pôr do sol, Sir Thomas relata que os vigias do Urso se reportam a Lorenz em pessoa",
+      "about": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0574",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "Sir Thomas relata: os dois vigias do Urso sobem direto à casa Valdric e entram pela porta de serviço; quem os recebe é Lorenz, em pessoa",
+      "about": [
+        "npc_lorenz",
+        "npc_thomas",
+        "loc_casa_valdric_ars"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0575",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "No pátio, Klein diz a Thomas que não desconfia de Lorenz (pode ser alguém das duas famílias); Thomas deduz que Lorenz caça o mesmo flecheiro e segue os homens dele; conversar com Lorenz cabe ao herdeiro",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0579",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Thomas deduz que Lorenz caça o mesmo flecheiro (deu a pista e pôs homens na rua); conversar com Lorenz cabe ao herdeiro; Thomas segue os homens de Lorenz",
+      "about": [
+        "npc_thomas",
+        "npc_lorenz"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0582",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas marcar com Lorenz uma conversa depois da corte e olhar quem da Casa Caelwyn faria isso",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0585",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar da cozinha, Tobi traz a Klein um bilhete com lacre preto do Urso",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0590",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "Lorenz aceitou: 'Depois da corte. A sós. — L.'; Thomas começa a olhar a Casa Caelwyn pelo valete de Gerhardt",
+      "about": [
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0594",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar, Klein diz a Liese que o Urso quer a receita do ensopado de Margit; Margit diz que receita dela ninguém leva; Seraphine não pergunta",
+      "about": [
+        "pc_klein",
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0598",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Klein dorme até o amanhecer do dia 6; Margit o acorda com a túnica da casa passada e de gola fechada para a corte",
+      "about": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0600",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Dia da corte: Klein veste a túnica da casa aberta até o meio do peito e de mangas arregaçadas; Margit desiste da gola e traz botas engraxadas",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0606",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Klein vai à corte com Gerhardt e Aurel (Thomas montado ao lado), de túnica aberta e botas gastas; o camareiro-mor espera o Guardião no Palácio de Prata",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0612",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Klein entra no Salão Grande do Palácio de Prata, de gola aberta e faixa; a corte cochicha sobre as janelas da ala leste; Ulrich Varn o chama como Guardião das Proteções",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0619",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "No Salão Grande, Klein acena com a cabeça para Mirabel (ela devolve, do mesmo tamanho) e vai ao meio do salão de mãos nos bolsos; Ulrich Varn pergunta diante da corte se ele aceita o ofício e o selo do Guardião",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0626",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000137",
+      "confidence": "high",
+      "id": "K0633",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000093"
+      },
+      "retracted": {
+        "turn": "T000094",
+        "reason": "retcon:posse_t093 (aprovado pelo jogador; teste social não pedido e perícia contra a intenção)"
+      }
+    },
+    {
+      "belief": "Na posse, a corte sentiu a fresta da mana de Calamidade e os olhos à mostra e leu aquilo como ameaça (cuidado), não como respeito; alguém disse 'Calamidade'; Lorenz levou a mão à espada por reflexo",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_lorenz",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0634",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000093"
+      },
+      "retracted": {
+        "turn": "T000094",
+        "reason": "retcon:posse_t093 (aprovado pelo jogador; teste social não pedido e perícia contra a intenção)"
+      }
+    },
+    {
+      "belief": "Retcon do T000093 (aprovado): a corte não leu a posse como ameaça; sai o rumor 'Calamidade'; a cena da posse é refeita",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000138",
+      "confidence": "high",
+      "id": "K0635",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000094"
+      }
+    },
+    {
+      "belief": "Posse refeita (retcon): Klein aceita com a reverência de Margit e a piada da gola, assina sem a faixa e deixa a mana subir; o lustre canta, a trama da ala leste acende nas janelas, o salão fica sem som por um batimento; a corte responde com respeito e aplauso cheio; Ulrich o empossa Guardião",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000139",
+      "confidence": "high",
+      "id": "K0642",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000095"
+      }
     }
   ]
 }

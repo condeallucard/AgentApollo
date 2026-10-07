@@ -1,0 +1,242 @@
+{
+  "turn": "T000091",
+  "session": "S0004",
+  "base_revision": 87,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 495
+  },
+  "player_input": "\"Iae, pai, tudo bem?\" Descer da carruagem e seguir o criado até o salão, sem pressa.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_aurel",
+      "npc_ulrich"
+    ],
+    "summary": "Perguntar ao pai se está tudo bem e seguir o criado até o Salão Grande para a apresentação"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_aurel.json",
+    "entities/characters/npc_ulrich.json",
+    "agent_state/npc_ulrich.json",
+    "entities/characters/npc_mirabel.json",
+    "agent_state/npc_lorenz.json",
+    "world/locations/loc_palacio_de_prata.json"
+  ],
+  "rolls": [
+    {
+      "formula": "4d6",
+      "mode": "normal",
+      "dice": [
+        4,
+        6,
+        2,
+        3
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000059",
+      "id": "r1"
+    },
+    {
+      "formula": "4d6",
+      "mode": "normal",
+      "dice": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000060",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Mirabel está no Salão Grande para a apresentação de primavera?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Lorenz está na corte (marcou 'depois da corte'); Mirabel é a herdeira Valdric e a corte é das apresentações de primavera; mas ela não é obrigada a ir",
+      "roll": 21,
+      "answer": "SIM",
+      "log_id": "D000058"
+    }
+  ],
+  "resolution": "Sem teste. Aurel responde 'hoje, tudo' e diz que vai estar logo atrás, não na frente. Salão Grande cheio; a corte cochicha sobre as janelas e a gola. Oráculo: Mirabel está no salão (SIM). A aposta de Apeiron: 4d6 olhares na gola = 15, 4d6 na faixa de frente = 5. Ulrich Varn chama o Guardião. ~25 min.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aurel",
+      "decision": "Responde ao filho que hoje está tudo bem e que, quando chamarem, vai estar logo atrás dele, não na frente como sempre",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "cansado, firme",
+        "intentions": [
+          "Estar ao lado do filho na corte",
+          "Ser pai em voz alta, mesmo que ninguém veja"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Na corte, ao lado do pai, comenta que ele veio de gola aberta",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atenta"
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Responde à filha que ele veio, e sorri só com a boca",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Saber quem mais procura o flecheiro da flecha do jardim",
+          "Falar a sós com o herdeiro depois da corte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "No meio do Salão Grande, chama o Guardião pelo nome e pelo ofício diante da corte",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Ouvir o sim do novo Guardião diante da corte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Do lustre, conta os olhares da aposta (15 na gola, 5 na faixa de frente) e admite que Klein está ganhando",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "divertido"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Mirabel está no Salão Grande para a apresentação de primavera? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein entra no Salão Grande do Palácio de Prata, de gola aberta e faixa; a corte cochicha sobre as janelas da ala leste; Ulrich Varn o chama como Guardião das Proteções",
+      "actors": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas",
+        "npc_ulrich"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Aurel: 'hoje, tudo', vai logo atrás; Salão Grande cheio, cochichos sobre as janelas e a gola; Mirabel e Lorenz no lado do Urso; aposta do Apeiron 15 gola × 5 faixa; Ulrich chama o Guardião",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "fim da manhã do dia 6, Salão Grande do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ulrich",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Ulrich Varn acabou de chamar Klein como Guardião das Proteções no meio do Salão Grande cheio; Aurel um passo atrás; Gerhardt no lugar; Lorenz e Mirabel no lado do Urso; Apeiron no lustre.",
+    "last_image": "a bengala de prata de Ulrich batendo pela segunda vez no mármore, e o salão inteiro quieto"
+  },
+  "menu": {
+    "options": [
+      "Ir até o meio do salão sem pressa, de mãos nos bolsos",
+      "Ir até o meio do salão e fazer a meia reverência exata que Margit ensinou aos seis anos",
+      "Parar no meio e cumprimentar o salão: \"Bom dia. Prometo ser rápido.\"",
+      "Ao passar pelo lado do Urso, um aceno de cabeça para Mirabel",
+      "Ler o salão inteiro com os Seis Olhos enquanto anda"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_thomas",
+    "npc_ulrich",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Salão Grande · 🕰️ Dia 6 da Primavera de K450, fim da manhã · 📅 apresentação à corte, agora · conversa a sós com Lorenz, depois da corte · primeira inspeção, porta leste, dia 10\n\n— Iae, pai, tudo bem?\n\nAurel, que já tinha um pé no estribo, parou. Olhou para o filho como se a pergunta tivesse vindo de outra língua, uma que ele entendia mas não falava havia muito tempo.\n\n— Tudo. — O anel girou uma volta no dedo. Depois parou. — Hoje, tudo.\n\nDesceu e esperou o filho descer também.\n\n— Quando ele chamar, eu vou estar logo atrás. — Disse baixo, sem olhar para Gerhardt. — Não na frente, como sempre. Atrás.\n\nKlein desceu da carruagem e seguiu o criado sem pressa. Atravessaram a galeria das colunas, o pátio de dentro com a fonte seca e o corredor dos retratos dos reis. A cada porta, um guarda de libré prateada endireitava as costas um instante tarde demais.\n\nO Salão Grande tinha a luz da manhã descendo em faixas pelas janelas altas e nenhuma sombra no lugar certo. Os estandartes pendiam das galerias em fileira: a Coruja Branca em azul-celeste, o Urso Negro em carmesim, a torre branca da casa real acima de todos. Havia gente de seda até as paredes, e o barulho de duzentas conversas baixas virou outra coisa quando a porta abriu.\n\nNão silêncio. Cochicho.\n\n— É ele. O das janelas.\n\n— De gola aberta. Na corte.\n\n— Disseram que reteceu a ala leste numa tarde. Meu marido não acredita.\n\n— Seu marido não acredita nem na chuva.\n\n🔮 Oráculo (provável, 70%): Mirabel está no Salão Grande? → d100 = 21 → SIM\n\nDo lado do Urso, Lorenz estava de pé com a espada longa à cintura, como em todo lugar, largo como uma porta. Ao lado dele, Mirabel: vestido carmesim de corte militar, a trança negra alta até a cintura, a mão esquerda fechada onde a espada costumava estar e hoje não estava. Os olhos âmbar foram direto para a gola dele, e depois para a faixa.\n\n— Ele veio de gola aberta — disse ela para o pai, sem mexer a boca mais do que o necessário.\n\n— Ele veio — respondeu Lorenz. E sorriu só com a boca.\n\nLá no alto, sentado de pernas cruzadas no lustre central, Apeiron contava nos dedos.\n\n🎲 olhares na gola: 4d6 = [4, 6, 2, 3] = 15 · olhares na faixa: 4d6 = [2, 1, 1, 1] = 5\n\n— Quinze na gola — anunciou, só para Klein. — Cinco na faixa, olhando de frente. O resto finge que não olha. — Fez uma careta. — Você está ganhando, e eu detesto isso.\n\nNo meio do salão, o Conde Ulrich Varn esperava de veludo cinza-chumbo, com a torre branca no peito, magro e reto, os olhos pequenos fazendo contas. A bengala de prata bateu uma vez no mármore, e o salão inteiro ficou quieto de verdade.\n\n— Klein Caelwyn — disse o camareiro-mor, sem levantar a voz, e a voz chegou às galerias. — Herdeiro da Coruja Branca. Guardião das Proteções do Palácio de Prata.\n\nA bengala bateu de novo.\n\nAtrás de Klein, um passo atrás, Aurel parou. Gerhardt ficou onde estava.\n\n1. Ir até o meio do salão sem pressa, de mãos nos bolsos\n2. Ir até o meio do salão e fazer a meia reverência exata que Margit ensinou aos seis anos\n3. Parar no meio e cumprimentar o salão: \"Bom dia. Prometo ser rápido.\"\n4. Ao passar pelo lado do Urso, um aceno de cabeça para Mirabel\n5. Ler o salão inteiro com os Seis Olhos enquanto anda\n6. Outra ação (descreva)",
+  "revision_after": 88,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 520,
+    "label": "K450 Primavera 6, 08:40"
+  },
+  "assigned": {
+    "events": [
+      "E000135"
+    ],
+    "knowledge": [
+      "K0613",
+      "K0614",
+      "K0615",
+      "K0616",
+      "K0617",
+      "K0618",
+      "K0619"
+    ],
+    "facts": [
+      "F0061"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T13:02:36+00:00"
+}

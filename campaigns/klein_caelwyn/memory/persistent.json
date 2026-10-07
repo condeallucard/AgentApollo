@@ -385,7 +385,7 @@
       "kind": "debt",
       "text": "DÍVIDA DE ECOS (SM §38-A; rules/social.json#victory_echo): o mundo deve eco positivo, dado por iniciativa de quem viu ou soube, na escala certa, para E000002 (adiou o noivado diante da corte, Palácio de Prata — corte/cidade), E000027/E000028/E000029 (duelo com Mirabel diante de duas casas: Seis Olhos, rendição, ergueu-a como campeã — Casa Valdric, Sir Thomas, cidade) e E000042 (rata-mãe detida no ar na Três Barris — Greta e a Rua do Malte, local). Cada eco = evento com echo_of no feito e echo_kind; dinheiro na faixa de quest do rank da escala. A cerveja grátis de Greta (T000029) foi hospitalidade, mas sem registro de echo_of.",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "pc_klein",
         "npc_lorenz",
@@ -396,7 +396,7 @@
       ],
       "events": [],
       "created_turn": "T000039",
-      "resolved_turn": null
+      "resolved_turn": "T000097"
     },
     {
       "id": "M0025",
@@ -673,6 +673,90 @@
       ],
       "created_turn": "T000071",
       "resolved_turn": null
+    },
+    {
+      "id": "M0040",
+      "kind": "decision",
+      "text": "Regra de mesa (pedido do jogador, T000079): a faixa sobre os olhos é o padrão de Klein, sempre, e em combate ou briga também (óculos são caros de consertar); os óculos de lente escura só entram quando o jogador disser, para coisas casuais. Indo ao Jardim Âmbar pelo disco, ele troca a faixa pelos óculos no meio do caminho",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein"
+      ],
+      "events": [
+        "E000116"
+      ],
+      "created_turn": "T000079",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0041",
+      "kind": "promise",
+      "text": "Klein prometeu a Liese (T000080), com Tobi de testemunha: não vai embora sem dizer a ela (e 'não vale dizer no mesmo dia que vai'); quando for a um lugar a que ela possa ir, ela pode cobrar e ir junto",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "events": [
+        "E000117",
+        "E000118"
+      ],
+      "created_turn": "T000080",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0042",
+      "kind": "promise",
+      "text": "Conversa a sós com Lorenz depois da corte do dia 6 (pedida por Klein, aceita por Lorenz: 'Depois da corte. A sós.'); Thomas decide como prosseguir depois",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000124",
+        "E000125"
+      ],
+      "created_turn": "T000086",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0043",
+      "kind": "decision",
+      "text": "Regra de mesa (correção do jogador, T000090): Apeiron aparece com corpo e lugar na cena, sentado no ar, numa viga, num muro ou num parapeito, visível só aos Seis Olhos, e nunca como voz sem corpo na cabeça de Klein (narration_dna.md, 'Patrono em cena')",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "events": [
+        "E000134"
+      ],
+      "created_turn": "T000090",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0044",
+      "kind": "consequence",
+      "text": "Na posse do Guardião (T000093) a corte de Asura sentiu a mana de Calamidade de Klein e leu como ameaça: medo e cautela na corte, rumor 'Calamidade'; deve gerar reação de facções e ao menos um eco positivo do feito (feat, importância 7)",
+      "importance": 8,
+      "status": "resolved",
+      "related": [
+        "pc_klein",
+        "npc_ulrich",
+        "loc_palacio_de_prata"
+      ],
+      "events": [
+        "E000137"
+      ],
+      "created_turn": "T000093",
+      "resolved_turn": "T000094"
     }
   ]
 }

@@ -492,6 +492,115 @@
         "day": 162003,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Klein vai à corte com Gerhardt e Aurel (Thomas montado ao lado), de túnica aberta e botas gastas; o camareiro-mor espera o Guardião no Palácio de Prata",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0609",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Klein entra no Salão Grande do Palácio de Prata, de gola aberta e faixa; a corte cochicha sobre as janelas da ala leste; Ulrich Varn o chama como Guardião das Proteções",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0615",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "No Salão Grande, Klein acena com a cabeça para Mirabel (ela devolve, do mesmo tamanho) e vai ao meio do salão de mãos nos bolsos; Ulrich Varn pergunta diante da corte se ele aceita o ofício e o selo do Guardião",
+      "about": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0622",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000137",
+      "confidence": "high",
+      "id": "K0630",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000093"
+      },
+      "retracted": {
+        "turn": "T000094",
+        "reason": "retcon:posse_t093 (aprovado pelo jogador; teste social não pedido e perícia contra a intenção)"
+      }
+    },
+    {
+      "belief": "Posse refeita (retcon): Klein aceita com a reverência de Margit e a piada da gola, assina sem a faixa e deixa a mana subir; o lustre canta, a trama da ala leste acende nas janelas, o salão fica sem som por um batimento; a corte responde com respeito e aplauso cheio; Ulrich o empossa Guardião",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000139",
+      "confidence": "high",
+      "id": "K0639",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000095"
+      }
     }
   ]
 }

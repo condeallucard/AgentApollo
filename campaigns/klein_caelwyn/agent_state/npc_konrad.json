@@ -16,17 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Cobrar da câmara da cidade a abóbada em nome do Wyn"
+    "Cobrar da câmara da cidade a abóbada em nome do Wyn",
+    "Falar com o Wyn quando ele passar na guilda"
   ],
   "mood": "cauteloso, do lado da cidade baixa",
   "next_initiative": {
-    "day": 162005
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Para manter o pacto dos três, desce ele mesmo com Hilda em vez do mago, confirma os pilares e a câmara seca, e manda lançar a cobrança à câmara da cidade em nome do Wyn",
+    "turn": "T000088",
+    "decision": "Volta a cobrar da câmara da cidade a obra da abóbada em nome do Wyn e deixa no balcão o recado de que o Wyn passe na guilda",
     "uses_knowledge": [
-      "K0448"
+      "K0520",
+      "K0526"
     ]
   },
   "reflections": [
@@ -39,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000068"
+  "last_appearance_turn": "T000088"
 }

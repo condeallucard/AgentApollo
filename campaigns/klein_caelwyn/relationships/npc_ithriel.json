@@ -1,0 +1,26 @@
+{
+  "from": "npc_ithriel",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ler o disco com luz de dia e saber o que são os olhos dele",
+      "wound": "",
+      "last_scene": "T000071",
+      "history": [
+        {
+          "turn": "T000067",
+          "change": 0,
+          "why": "noite paga na casa de Cordélia: serviço, não sobe vínculo (bond_rules)"
+        },
+        {
+          "turn": "T000071",
+          "change": 1,
+          "why": "fora do serviço: ele confiou a ela o disco que ninguém lê; ela o leu e pediu que ele voltasse de dia"
+        }
+      ]
+    }
+  ]
+}

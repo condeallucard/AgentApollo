@@ -285,6 +285,115 @@
       "delivered": [
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0009",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "statement": "Na beira do cais dizem que foi o Wyn da Três Barris, o de cabelo branco, quem acabou com os bichos do ralo e com a cobra de debaixo da cidade",
+      "accurate": true,
+      "origin": "loc_cervejaria_tres_barris",
+      "started_day": 162005,
+      "reach": [
+        {
+          "to": "loc_cervejaria_tres_barris",
+          "day": 162006
+        },
+        {
+          "to": "loc_ars",
+          "day": 162006
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162035
+        },
+        {
+          "to": "loc_asura",
+          "day": 162095
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162370
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0010",
+      "about_event": null,
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "statement": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o ar pesou como antes de tempestade e o salão inteiro ficou sem som por um instante; alguém disse 'Calamidade'",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162005,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162006
+        },
+        {
+          "to": "loc_ars",
+          "day": 162006
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162035
+        },
+        {
+          "to": "loc_asura",
+          "day": 162095
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162370
+        }
+      ],
+      "delivered": [],
+      "retracted": {
+        "turn": "T000096",
+        "reason": "retcon:posse_t093 (aprovado pelo jogador)"
+      }
+    },
+    {
+      "id": "R0011",
+      "about_event": "E000137",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "statement": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o lustre cantou sozinho, as proteções do palácio apareceram nas janelas e o salão ficou sem som por um instante; a corte aplaudiu de pé",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162005,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162006
+        },
+        {
+          "to": "loc_ars",
+          "day": 162006
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162035
+        },
+        {
+          "to": "loc_asura",
+          "day": 162095
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162370
+        }
+      ],
+      "delivered": []
     }
   ]
 }

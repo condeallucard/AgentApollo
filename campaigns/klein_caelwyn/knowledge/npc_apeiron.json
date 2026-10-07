@@ -1438,6 +1438,27 @@
         "day": 162003,
         "turn": "T000066"
       }
+    },
+    {
+      "belief": "Dia da corte: Klein veste a túnica da casa aberta até o meio do peito e de mangas arregaçadas; Margit desiste da gola e traz botas engraxadas",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0607",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000089"
+      }
     }
   ]
 }

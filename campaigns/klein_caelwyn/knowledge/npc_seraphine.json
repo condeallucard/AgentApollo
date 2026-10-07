@@ -327,6 +327,87 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "De madrugada, Klein passa um bilhete por baixo da porta de Bertram ('começo pela porta leste'), decalca o disco a carvão, avisa a mãe que voltou (ela sente perfume, não pergunta, cobre por ele) e dorme até o fim da manhã",
+      "about": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000115",
+      "confidence": "high",
+      "id": "K0543",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Klein voltou antes do galo na madrugada do dia 5, faixa na testa, com perfume que não é de casa",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0546",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "No jantar da cozinha, Tobi traz a Klein um bilhete com lacre preto do Urso",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0586",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar, Klein diz a Liese que o Urso quer a receita do ensopado de Margit; Margit diz que receita dela ninguém leva; Seraphine não pergunta",
+      "about": [
+        "pc_klein",
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0597",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
     }
   ]
 }

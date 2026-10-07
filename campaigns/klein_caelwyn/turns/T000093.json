@@ -1,0 +1,251 @@
+{
+  "turn": "T000093",
+  "session": "S0004",
+  "base_revision": 89,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 525
+  },
+  "player_input": "Tirar as mãos dos bolsos, fazer a meia reverência de Margit e responder: \"Aceito, Conde. Desde que ninguém reclame da minha gola.\" (cômico, estilo Gojo). Ao assinar, retira a faixa só para assinar; deixar o poder aparecer, a mana de Klein com efeito visível, para sentirem que há poder ali.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ulrich"
+    ],
+    "summary": "Aceitar o ofício com a reverência de Margit e uma piada; assinar o livro dos ofícios sem a faixa e deixar uma fresta da mana sair para a corte sentir o poder"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/checks.json#skills.intimidacao",
+    "rules/checks.json#social_dc",
+    "entities/characters/pc_klein.json (régua)",
+    "campaign.json#config.patron",
+    "rules/social.json#victory_echo",
+    "rules/progression.json#milestones"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "impor presença à corte ao assinar, de olhos à mostra e mana aberta: ser lido como poder a respeitar, não como ameaça",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc)",
+      "manual": false,
+      "skill": "intimidacao",
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 6,
+      "total": 8,
+      "margin": -7,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000061",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 15 = social 'elite_mortal' (faixa 14–16, rules/checks.json#social_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Aceita com a reverência e a piada; Ulrich: 'A gola é sua; as paredes são da coroa.' Ao assinar, Klein tira a faixa (os Seis Olhos acendem com luz própria) e deixa sair uma fresta da mana de Calamidade (sem feitiço, sem custo). Apeiron dá o sinal: todo o som do salão some por um batimento. O poder aparece na escala da régua; o teste de Intimidação (impor presença) vs CD 15 da corte (elite mortal) dá 8, FALHA: a corte lê o poder como 'cuidado', não como 'respeite' (medo, guardas com a mão na arma, Lorenz com a mão no punho por reflexo, alguém diz 'Calamidade'). Ulrich empossa o Guardião; aplauso atrasado. Marco: social, não de progressão (rules/progression.json#milestones); feito público de cidade/corte (feat, importância 7). ~15 min.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulrich",
+      "decision": "Responde à piada ('a gola é sua; as paredes são da coroa'); depois da mana, é o primeiro a se mexer e empossa o Guardião, com a voz um tom mais baixa",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "abalado, formal",
+        "intentions": [
+          "Entregar o selo ao Guardião",
+          "Medir o que a coroa acaba de pôr nas próprias paredes"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Leva a mão ao punho da espada por reflexo de Santo diante da mana de Calamidade, para a um dedo do metal, e depois cruza as mãos atrás das costas",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "alerta",
+        "intentions": [
+          "Falar a sós com o herdeiro depois da corte",
+          "Saber quem mais procura o flecheiro da flecha do jardim"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Aplaude devagar, sem expressão, depois da posse",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "contido",
+        "intentions": [
+          "Medir o que a corte fará com o que viu"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Estala os dedos no lustre: todo o som do salão some por um batimento enquanto Klein assina; depois diz que agora eles sabem, só não sabem o quê",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "sério, interessado"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "titles",
+      "value": "Guardião das Proteções do Palácio de Prata (empossado diante da corte, dia 6 da primavera de K450)",
+      "reason": "concedido:npc_ulrich"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Na posse, a corte sentiu a fresta da mana de Calamidade e os olhos à mostra e leu aquilo como ameaça (cuidado), não como respeito; alguém disse 'Calamidade'; Lorenz levou a mão à espada por reflexo",
+        "about": [
+          "loc_palacio_de_prata",
+          "npc_lorenz",
+          "npc_ulrich"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o ar pesou como antes de tempestade e o salão inteiro ficou sem som por um instante; alguém disse 'Calamidade'",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "accurate": true,
+      "origin": "loc_palacio_de_prata"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça",
+      "actors": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 7,
+      "feat": true
+    }
+  ],
+  "memory": {
+    "episodic": "Posse do Guardião: reverência e piada da gola; assinatura sem faixa com fresta de mana de Calamidade e o silêncio de Apeiron; Intimidação falha: a corte leu ameaça, não respeito; aplauso atrasado",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "text": "Na posse do Guardião (T000093) a corte de Asura sentiu a mana de Calamidade de Klein e leu como ameaça: medo e cautela na corte, rumor 'Calamidade'; deve gerar reação de facções e ao menos um eco positivo do feito (feat, importância 7)",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_ulrich",
+          "loc_palacio_de_prata"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Klein Caelwyn é empossado Guardião das Proteções do Palácio de Prata; ao assinar, a corte sente a Calamidade."
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "meio-dia do dia 6, Salão Grande do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ulrich",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Klein empossado; faixa de volta nos olhos; o pajem estende o selo de prata; a corte inquieta (leu ameaça), aplauso atrasado; Lorenz de mãos atrás das costas; Apeiron sentado no lustre.",
+    "last_image": "o selo de prata estendido na almofada de veludo, e o salão aplaudindo educado demais"
+  },
+  "menu": {
+    "options": [
+      "[Persuasão · CAR] Pegar o selo e dizer, leve, para a sala: \"Desculpem. Isso escapa quando eu tiro a faixa.\"",
+      "Pegar o selo em silêncio e voltar para o lado do pai",
+      "Virar para a corte com o selo na mão: \"Agora sabem quem cuida das paredes de vocês.\"",
+      "\"Pode soltar, Marquês. Era só a minha assinatura.\" (para Lorenz, na frente de todos)",
+      "Pensar para Apeiron, no lustre: \"Você exagerou no silêncio.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ulrich",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_apeiron",
+    "npc_margit",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Salão Grande · 🕰️ Dia 6 da Primavera de K450, meio-dia · 📅 conversa a sós com Lorenz, depois da corte · primeira inspeção, porta leste, dia 10\n\nKlein tirou as mãos dos bolsos. Fez a meia reverência que Margit tinha ensinado aos seis anos, exata: o pé atrás, a mão no peito, a cabeça na altura certa, nem um dedo a mais. Era a reverência mais correta do salão, e ninguém esperava aquilo dele.\n\n— Aceito, Conde. — Endireitou-se. — Desde que ninguém reclame da minha gola.\n\nAlguém nas galerias riu antes de conseguir parar. Ulrich Varn não riu, mas a bengala bateu de leve, uma vez, no mármore.\n\n— A gola, Guardião, é sua. As paredes são da coroa.\n\nO pajem trouxe uma mesa baixa com o livro dos ofícios do palácio aberto numa página nova, tinteiro de prata e pena. Klein pegou a pena. Depois, com a outra mão, desamarrou a faixa.\n\nOs Seis Olhos se abriram no meio do Salão Grande.\n\nA luz azul-céu tinha brilho próprio, mais forte que a das janelas altas. As sombras, que já não estavam no lugar certo, viraram todas para longe dele ao mesmo tempo, como capim deitado pelo vento. As primeiras filas viram os olhos de perto pela primeira vez, e o cochicho morreu sem terminar a palavra.\n\nEle encostou a pena no papel e deixou a mana sair. Não toda, nem perto disso: uma fresta.\n\nUma fresta de Calamidade, no meio de duzentas pessoas.\n\nO ar do salão ficou pesado, como antes de tempestade. O cristal do lustre tilintou sozinho. Os dois magos da corte, perto do trono vazio, ficaram brancos ao mesmo tempo. Do lado do Urso, a mão de Lorenz foi ao punho da espada sem ele mandar, e parou ali, aberta, a um dedo do metal. Mirabel prendeu a respiração. Aurel, um passo atrás do filho, não se mexeu.\n\nNo lustre, Apeiron estalou os dedos.\n\nTodo o som do salão sumiu. Não diminuiu: sumiu, por um batimento inteiro. Duzentas pessoas ouviram, ao mesmo tempo, o nada. E dentro do nada, o único barulho era o da pena correndo no papel: *Klein Caelwyn.*\n\nO som voltou.\n\n🎲 Intimidação · CAR 1d20+6 = [2]+6 = 8 vs CD 15 → FALHA (margem −7)\n⚙️ CAR 22 (18 +4 Fragmento do Vazio) → +6 · CD 15 = social 'elite mortal' (a corte) · a falha não esconde o poder; muda como a sala o lê\n\nA sala sentiu o poder inteiro. Só que não leu aquilo como \"respeite\". Leu como \"cuidado\".\n\nUma senhora da segunda fila tinha recuado sem perceber e pisado na barra do vestido da vizinha. Um conde de barba ruiva tinha a mão no braço da esposa, como se fosse puxá-la para trás. Os guardas de libré prateada das portas estavam com a mão na guarda das alabardas, e nenhum deles se lembrava de ter mandado a mão ir até lá. Dos fundos, alguém disse baixo, sem querer que ouvissem:\n\n— Calamidade.\n\nKlein amarrou a faixa de volta. A luz azul sumiu atrás do pano preto, e o ar voltou a ser ar.\n\nUlrich Varn foi o primeiro a se mexer. Os olhos pequenos e rápidos tinham parado de fazer contas pela primeira vez. Bateu a bengala no mármore, uma vez, e a voz saiu igual, mas um tom mais baixa:\n\n— O Guardião das Proteções está empossado.\n\nO aplauso veio atrasado, espalhado, educado demais. Gerhardt aplaudiu devagar, com o rosto de pergaminho sem expressão nenhuma. Lorenz tirou a mão de perto da espada e a cruzou com a outra atrás das costas.\n\nO pajem estendeu a almofada de veludo com o selo de prata.\n\nNo lustre, Apeiron se sentou, devagar.\n\n— Bem — disse, só para Klein, sem ironia. — Agora eles sabem. Só não sabem o quê.\n\n1. [Persuasão · CAR] Pegar o selo e dizer, leve, para a sala: \"Desculpem. Isso escapa quando eu tiro a faixa.\"\n2. Pegar o selo em silêncio e voltar para o lado do pai\n3. Virar para a corte com o selo na mão: \"Agora sabem quem cuida das paredes de vocês.\"\n4. \"Pode soltar, Marquês. Era só a minha assinatura.\" (para Lorenz, na frente de todos)\n5. Pensar para Apeiron, no lustre: \"Você exagerou no silêncio.\"\n6. Outra ação (descreva)",
+  "revision_after": 90,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 540,
+    "label": "K450 Primavera 6, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000137"
+    ],
+    "knowledge": [
+      "K0627",
+      "K0628",
+      "K0629",
+      "K0630",
+      "K0631",
+      "K0632",
+      "K0633",
+      "K0634"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0010"
+    ],
+    "memory": [
+      "M0044"
+    ]
+  },
+  "applied_at": "2026-10-07T14:53:27+00:00"
+}

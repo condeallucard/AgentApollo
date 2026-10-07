@@ -1,0 +1,249 @@
+{
+  "turn": "T000081",
+  "session": "S0004",
+  "base_revision": 77,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 670
+  },
+  "player_input": "Dizer: \"Eu cumpro minhas promessas, tento pelo menos, e eu sou mais bonito que muita gente.\" Os dois, disco e decalque, lado a lado no pano.",
+  "intent": {
+    "type": "explore.study",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ithriel"
+    ],
+    "summary": "Responder a Ithriel e pôr disco e decalque lado a lado no pano, à luz do dia"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge/npc_ithriel.json",
+    "agent_state/npc_ithriel.json",
+    "agent_state/npc_apeiron.json",
+    "campaign.json#config.patron",
+    "entities/characters/pc_klein.json",
+    "gm/patron.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "comparar decalque e metal lado a lado e achar o que o olho não pegou no disco (vantagem: o decalque é dele e o papel é mais nítido)",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "formula": "1d20+5",
+      "mode": "adv",
+      "dice": [
+        7,
+        1
+      ],
+      "kept": 7,
+      "modifier": 5,
+      "total": 12,
+      "margin": 0,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000053",
+      "provenance": "INT 20 → mod +5 (ficha pc_klein) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Com luz do dia, o metal do disco mostra algo que a luz de vela não mostrou (um traço raso, uma segunda camada de entalhe, uma marca)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ithriel pediu luz de dia justamente para o desenho; metal velho de 4–5 mil anos debaixo da água guarda traço raso que vela não pega; mas pode ser só o que já se viu",
+      "roll": 51,
+      "answer": "NÃO, mas",
+      "log_id": "D000051"
+    },
+    {
+      "question": "Existe, entre os textos e lugares que Ithriel já leu em 120 anos, um desenho como o do meio do disco (anel com raízes subindo)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Ela lê escritas que ninguém lê na cidade, mas o próprio escriba demônio não entendia as paredes que copiou ('o que dorme aqui não é nosso, nem dos humanos de cima')",
+      "roll": 52,
+      "answer": "NÃO",
+      "log_id": "D000052"
+    }
+  ],
+  "resolution": "Oráculos: a luz do dia não mostra nada novo no metal (NÃO, mas: lado a lado, o decalque mostra o que o olho não pegou); nada do que Ithriel leu tem um desenho assim (NÃO). Check INT de Klein com vantagem (o decalque é dele) vs CD 12: 12, sucesso por margem 0: o anel não fecha; há uma falha do tamanho de uma unha no alto, por onde nenhuma raiz sobe. Apeiron (presença 'presente', 13 turnos em silêncio): sinal pequeno (a fonte some por um batimento) e uma pergunta. Ithriel admite que não conhece o desenho, copia o anel e pede para ver as paredes da câmara. ~40 min.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ithriel",
+      "decision": "Responde seca ao gracejo; estuda metal e papel; admite que o desenho não é letra e que nunca viu nada igual; copia o anel com a falha e pede a Wyn que a leve para ver o que sobrou das paredes da câmara",
+      "uses_knowledge": [
+        "K0537",
+        "K0528"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "inquieta, decidida",
+        "intentions": [
+          "Ver as paredes da câmara do veio",
+          "Saber mais do hóspede de olhos de céu"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sinal pequeno quando Klein acha a falha do anel (a fonte some por um batimento) e uma pergunta, sem resposta: quem copia uma parede copia o que entende ou o que tem medo de esquecer?",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "divertido, interessado"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_casa_jardim_ambar",
+      "reason": "Klein segue no Jardim Âmbar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "No decalque, o anel do meio do disco não fecha: no alto há uma falha do tamanho de uma unha, e nenhuma raiz sobe por ali; todas as outras sobem do resto do círculo",
+        "about": [
+          "item_disco_entalhado",
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ithriel",
+      "item": {
+        "belief": "O anel do meio do disco não fecha: há uma falha no alto por onde nenhuma raiz sobe (o Wyn achou no decalque dele); o desenho não é letra, e ela nunca viu nada igual",
+        "about": [
+          "item_disco_entalhado",
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Ithriel quer ver o que sobrou das paredes da câmara do veio e pediu que Wyn a leve lá",
+        "about": [
+          "npc_ithriel",
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Com luz do dia, o metal do disco mostra algo que a luz de vela não mostrou (um traço raso, uma segunda camada de entalhe, uma marca)? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Existe, entre os textos e lugares que Ithriel já leu em 120 anos, um desenho como o do meio do disco (anel com raízes subindo)? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O anel do meio do disco da câmara do veio não fecha: no alto há uma falha do tamanho de uma unha, por onde nenhuma raiz sobe",
+      "by": "oracle",
+      "about": [
+        "item_disco_entalhado"
+      ]
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "À luz do dia, no Jardim Âmbar, Klein acha no decalque que o anel do disco não fecha (falha no alto, sem raiz); Ithriel nunca viu desenho assim e pede para ver as paredes da câmara",
+      "actors": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_ithriel"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Disco e decalque à luz do dia: o anel não fecha (falha no alto, sem raiz); Apeiron cala a fonte por um batimento e pergunta; Ithriel não conhece o desenho e pede para descer à câmara",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_casa_jardim_ambar",
+    "time_label": "começo da tarde do dia 5, jardim de inverno do Jardim Âmbar",
+    "present": [
+      "pc_klein",
+      "npc_ithriel"
+    ],
+    "situation": "Disco e decalque lado a lado no pano branco; Klein achou a falha no alto do anel; Ithriel copiou o anel e pediu para ver as paredes da câmara do veio. Klein de óculos.",
+    "last_image": "a pena pousada ao lado do anel copiado, com a falha no alto, e Ithriel esperando a resposta"
+  },
+  "menu": {
+    "options": [
+      "\"É debaixo do rio, embaixo dos esgotos. Lugar sujo, molhado e escuro. Você vai adorar.\"",
+      "\"Lá embaixo eu não te garanto nada. Ainda não sei o que dorme ali.\"",
+      "Tirar do Vazio também o cristal de mana do veio e pôr ao lado do disco: \"Isto estava lá embaixo também.\"",
+      "\"Antes: por que você quer tanto? Não é pelo disco.\"",
+      "\"Hoje não, e amanhã eu tenho compromisso. Depois de amanhã, a gente desce.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ithriel",
+    "npc_apeiron",
+    "loc_casa_jardim_ambar",
+    "loc_camara_do_veio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa do Jardim Âmbar, jardim de inverno · 🕰️ Dia 5 da Primavera de K450, começo da tarde · 📅 Sir Thomas relata ao pôr do sol · apresentação à corte, dia 6 · primeira inspeção, porta leste, dia 10\n\n— Eu cumpro minhas promessas, tento pelo menos, e eu sou mais bonito que muita gente.\n\nIthriel não riu. Mexeu na argola da orelha, uma vez.\n\n— A segunda parte eu vejo daqui. — Puxou o pano um palmo na direção dele. — A primeira, você está provando agora.\n\nKlein abriu a mão sobre o linho. O disco saiu do nada e pousou sem som, escuro e pesado na luz branca. Do lado dele, desdobrou a folha do decalque e alisou as dobras com dois dedos.\n\nIthriel se inclinou. Os olhos verde-claros foram do metal ao papel e do papel ao metal, devagar, com o dedo correndo a borda no ar, sem tocar, como quem segue uma linha num livro.\n\n🔮 Oráculo (incerto, 50%): a luz do dia mostra no metal algo que a vela não mostrou? → d100 = 51 → NÃO, mas…\n🔮 Oráculo (improvável, 30%): entre tudo o que Ithriel já leu em 120 anos, existe um desenho como o do meio? → d100 = 52 → NÃO\n⚙️ faixas fixadas antes: metal velho debaixo da água guarda traço raso, mas pode ser só o que já se viu; o próprio escriba não entendia as paredes que copiou\n\nO sol não acrescentou nada. O metal era o mesmo da madrugada: a escrita gasta na borda, o anel no meio, as raízes subindo dele, lisas onde a água tinha passado mais.\n\nFoi no papel, ao lado, que Klein achou.\n\n🎲 INT 1d20+5 (vantagem) = [7, 1] → 7+5 = 12 vs CD 12 → SUCESSO (margem +0)\n⚙️ INT 20 → mod +5 (ficha) · CD 12 = ameaça D padrão · vantagem: o decalque é dele, e o papel é mais nítido que o metal\n\nLevou um tempo. Ele contou as raízes duas vezes antes de entender o que o incomodava. Não eram as raízes, era o anel. No metal, a curva parecia inteira; no carvão, onde a mão tinha passado de leve, ela não fechava. No alto, bem em cima, havia uma falha do tamanho de uma unha, e nenhuma raiz subia por ali. Todas as outras subiam de todo o resto do círculo.\n\nO barulho da fonte sumiu.\n\nNão diminuiu: sumiu, por um batimento inteiro, como se alguém tivesse tirado a água do mundo e devolvido. Ithriel não levantou a cabeça. A voz veio de dentro, do lugar de sempre, divertida e sem pressa nenhuma:\n\n*\"Quem copia uma parede porque a água vai comê-la... copia o que entende, ou o que tem medo de esquecer?\"*\n\nA água voltou a cair.\n\nIthriel tinha visto o dedo de Klein parar sobre a falha. Seguiu-o, olhou muito tempo e depois se endireitou no banco.\n\n— A letra eu leio. — Disse devagar, escolhendo as palavras. — Isto não é letra. Não vi isto em lugar nenhum, e eu vi muito lugar.\n\nPegou uma das penas, molhou-a e copiou o anel numa folha limpa, com a falha no alto, sem pressa. Quando terminou, ficou com a pena parada no ar.\n\n— Ele escreveu que copiou as paredes porque a água ia comê-las. — Os olhos voltaram para ele e pararam nas lentes escuras, como se procurassem os outros por trás delas. — Faz quatro ou cinco mil anos. A água come devagar.\n\nPousou a pena.\n\n— Quero ver o que sobrou das paredes, Wyn. — Não era pedido de hóspede para hóspede. — Me leva lá.\n\n1. \"É debaixo do rio, embaixo dos esgotos. Lugar sujo, molhado e escuro. Você vai adorar.\"\n2. \"Lá embaixo eu não te garanto nada. Ainda não sei o que dorme ali.\"\n3. Tirar do Vazio também o cristal de mana do veio e pôr ao lado do disco: \"Isto estava lá embaixo também.\"\n4. \"Antes: por que você quer tanto? Não é pelo disco.\"\n5. \"Hoje não, e amanhã eu tenho compromisso. Depois de amanhã, a gente desce.\"\n6. Outra ação (descreva)",
+  "revision_after": 78,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 710,
+    "label": "K450 Primavera 5, 11:50"
+  },
+  "assigned": {
+    "events": [
+      "E000119"
+    ],
+    "knowledge": [
+      "K0560",
+      "K0561",
+      "K0562",
+      "K0563",
+      "K0564"
+    ],
+    "facts": [
+      "F0054",
+      "F0055",
+      "F0056"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T21:52:40+00:00"
+}

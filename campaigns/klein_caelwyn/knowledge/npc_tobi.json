@@ -81,6 +81,146 @@
         "day": 162003,
         "turn": "T000053"
       }
+    },
+    {
+      "belief": "No pátio da estrebaria, Liese intercepta Klein de saída: sabe pelo Tobi da noite fora e cobra a promessa de ir junto se ele for embora",
+      "about": [
+        "npc_liese",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000116",
+      "confidence": "high",
+      "id": "K0548",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000079"
+      }
+    },
+    {
+      "belief": "Klein promete a Liese que não vai embora sem dizer a ela e que ela pode cobrar quando o lugar for para ela; Tobi é testemunha",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000117",
+      "confidence": "high",
+      "id": "K0554",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "Klein treina o corpo no pátio da estrebaria (barra, flexões com Tobi nas costas, formas do Deus-Norte); ao pôr do sol, Sir Thomas relata que os vigias do Urso se reportam a Lorenz em pessoa",
+      "about": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0572",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "O herdeiro faz flexões com um homem sentado nas costas sem perder o ritmo",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0576",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "No pátio, Klein diz a Thomas que não desconfia de Lorenz (pode ser alguém das duas famílias); Thomas deduz que Lorenz caça o mesmo flecheiro e segue os homens dele; conversar com Lorenz cabe ao herdeiro",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0578",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas marcar com Lorenz uma conversa depois da corte e olhar quem da Casa Caelwyn faria isso",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0584",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar da cozinha, Tobi traz a Klein um bilhete com lacre preto do Urso",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0589",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
     }
   ]
 }

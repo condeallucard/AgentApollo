@@ -274,6 +274,25 @@
         "day": 162003,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Greta espalha no cais que o Wyn da Três Barris acabou com os bichos do ralo e com a cobra",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000130",
+      "confidence": "high",
+      "id": "K0602",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000088"
+      }
     }
   ]
 }

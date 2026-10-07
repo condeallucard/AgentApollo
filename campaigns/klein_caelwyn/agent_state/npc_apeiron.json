@@ -12,16 +12,16 @@
   "intentions": [
     "Assistir à política como quem assiste a uma peça ruim"
   ],
-  "mood": "divertido",
+  "mood": "satisfeito",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000066",
-    "decision": "Aplaude sem barulho e lembra que ontem ele achava que ia ficar pobre",
+    "turn": "T000095",
+    "decision": "No lustre, estala os dedos (o som some por um batimento) enquanto Klein assina; depois declara que ele ganhou a aposta",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000067",
+  "last_appearance_turn": "T000095",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: quer ver o infinito escolher, não só vencer"
 }

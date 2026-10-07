@@ -31,17 +31,14 @@
   "intentions": [
     "Entender como o herdeiro Caelwyn a derrubou"
   ],
-  "mood": "concentrada",
+  "mood": "atenta",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Fora de cena: volta ao treino na escola de espada da casa Valdric e passa a manhã repetindo, sozinha, o passo de pés com que o herdeiro a desviou",
-    "uses_knowledge": [
-      "K0195",
-      "K0180"
-    ]
+    "turn": "T000092",
+    "decision": "Devolve o aceno de cabeça do herdeiro, exatamente do mesmo tamanho, diante da corte e do pai",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -53,6 +50,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000052",
+  "last_appearance_turn": "T000095",
   "trajectory": "Da moeda de troca à espadachim dona de si: quer entender e alcançar a técnica dele; o afeto não está definido"
 }

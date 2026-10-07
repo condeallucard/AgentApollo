@@ -1,0 +1,215 @@
+{
+  "turn": "T000088",
+  "session": "S0004",
+  "base_revision": 84,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 390
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": null,
+    "targets": [],
+    "summary": "Pendências do tick do dia 6: iniciativas fora de cena de Cordélia, Greta, Ithriel e Konrad"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_cordelia.json",
+    "agent_state/npc_greta.json",
+    "agent_state/npc_ithriel.json",
+    "agent_state/npc_konrad.json",
+    "knowledge/npc_greta.json",
+    "knowledge/npc_konrad.json",
+    "knowledge/npc_ithriel.json",
+    "gm/time_and_world.md#mundo-vivo"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cada um avança o próprio plano, fora de cena e na escala dele (gm/time_and_world.md). Cordélia: discrição da casa sobre a visita de dia do hóspede. Greta: espalha a história do Wyn na beira do cais. Ithriel: começa a estudar o decalque. Konrad: insiste na cobrança da abóbada à câmara da cidade e deixa recado no balcão para o Wyn passar na guilda. Nada disso chega a Klein agora.",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia",
+      "decision": "Manda o porteiro e as moças da casa não falarem da visita de dia do hóspede de cabelo branco, nem com quem pergunte com educação",
+      "uses_knowledge": [
+        "K0504"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "discreta, atenta",
+        "intentions": [
+          "Guardar o segredo do hóspede: discrição é o negócio da casa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Conta aos estivadores e às vendedoras do cais que foi o Wyn da Três Barris quem acabou com os bichos do ralo e com a cobra de debaixo da cidade, e que ele bebe na casa dela",
+      "uses_knowledge": [
+        "K0265",
+        "K0518"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "orgulhosa da freguesia",
+        "intentions": [
+          "Contar a quem quiser ouvir sobre o senhor Wyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Antes de dormir, pela manhã, prende o decalque na parede do quarto e começa uma lista de todo anel que já leu em escrita antiga; ainda sem resposta",
+      "uses_knowledge": [
+        "K0563",
+        "K0570"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "absorta",
+        "intentions": [
+          "Estudar o anel do disco no decalque",
+          "Saber mais do hóspede de olhos de céu",
+          "Guardar o segredo do veio"
+        ]
+      }
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Volta a cobrar da câmara da cidade a obra da abóbada em nome do Wyn e deixa no balcão o recado de que o Wyn passe na guilda",
+      "uses_knowledge": [
+        "K0520",
+        "K0526"
+      ],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "cauteloso, do lado da cidade baixa",
+        "intentions": [
+          "Cobrar da câmara da cidade a abóbada em nome do Wyn",
+          "Falar com o Wyn quando ele passar na guilda"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Na beira do cais dizem que foi o Wyn da Três Barris, o de cabelo branco, quem acabou com os bichos do ralo e com a cobra de debaixo da cidade",
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "accurate": true,
+      "origin": "loc_cervejaria_tres_barris"
+    }
+  ],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Cordélia manda a casa não falar da visita de dia do hóspede de cabelo branco",
+      "actors": [
+        "npc_cordelia"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [],
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Greta espalha no cais que o Wyn da Três Barris acabou com os bichos do ralo e com a cobra",
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [],
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Ithriel prende o decalque do disco na parede do quarto e começa a lista dos anéis que já leu",
+      "actors": [
+        "npc_ithriel"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [],
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Konrad insiste na cobrança da abóbada à câmara da cidade em nome do Wyn e deixa recado no balcão para ele passar na guilda",
+      "actors": [
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [],
+      "importance": 3,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Fora de cena (dia 6): Cordélia fecha a boca da casa; Greta espalha o Wyn no cais; Ithriel começa a estudar o decalque; Konrad deixa recado para o Wyn passar na guilda",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_cordelia",
+    "npc_greta",
+    "npc_ithriel",
+    "npc_konrad",
+    "loc_casa_jardim_ambar",
+    "loc_cervejaria_tres_barris",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162005,
+    "to_day": 162005,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 85,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 390,
+    "label": "K450 Primavera 6, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000129",
+      "E000130",
+      "E000131",
+      "E000132"
+    ],
+    "knowledge": [
+      "K0601",
+      "K0602",
+      "K0603",
+      "K0604"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T03:03:21+00:00"
+}

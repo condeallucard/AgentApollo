@@ -1,0 +1,183 @@
+{
+  "turn": "T000087",
+  "session": "S0004",
+  "base_revision": 83,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 1145
+  },
+  "player_input": "\"Obrigado, Tobi.\" Se perguntarem do bilhete, Klein desvia com humor no estilo Gojo (sem dizer que é muito forte). Ir dormir.",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_tobi",
+      "npc_liese"
+    ],
+    "summary": "Agradecer a Tobi, desviar com humor a pergunta sobre o bilhete do Urso e ir dormir até a manhã da corte"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_margit.json",
+    "agent_state/npc_liese.json",
+    "agent_state/npc_seraphine.json",
+    "universes/mushoku_tensei/rules/magic.json#recovery"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: brincadeira à mesa, sem resistência (o jogador pediu humor no jeito Gojo, sem gabar força). Liese pergunta; Klein diz que o Urso quer a receita do ensopado de Margit; Margit entra na brincadeira; Seraphine não pergunta. Sono completo das ~19:30 ao amanhecer do dia 6 (PV e mana já cheios). De manhã, Margit traz a túnica da casa passada, de gola fechada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_liese",
+      "decision": "Pergunta o que o Urso quer com o irmão e passa o jantar decidindo se foi enganada",
+      "uses_knowledge": [
+        "K0553"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "desconfiada, divertida"
+      }
+    },
+    {
+      "npc": "npc_margit",
+      "decision": "Entra na brincadeira da receita; de manhã traz a túnica da casa passada a ferro, de gola abotoada, e manda o menino fechar a gola para a corte",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "decidida",
+        "intentions": [
+          "Ver o menino de gola fechada na corte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Ri da brincadeira, olha o lacre do Urso e não pergunta",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atenta, divertida"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar, Klein diz a Liese que o Urso quer a receita do ensopado de Margit; Margit diz que receita dela ninguém leva; Seraphine não pergunta",
+      "actors": [
+        "pc_klein",
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "rest",
+      "summary": "Klein dorme até o amanhecer do dia 6; Margit o acorda com a túnica da casa passada e de gola fechada para a corte",
+      "actors": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Brincadeira da receita do ensopado à mesa; sono até o amanhecer do dia 6; Margit traz a túnica de gola fechada para a corte",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 685,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "amanhecer do dia 6, quarto de Klein no solar",
+    "present": [
+      "pc_klein",
+      "npc_margit"
+    ],
+    "situation": "Dia da corte. Margit trouxe a túnica azul-celeste da casa passada, gola abotoada até em cima, e exige gola fechada; bilhete de Lorenz no bolso da roupa de ontem.",
+    "last_image": "Margit de braços cruzados ao pé da cama, a Coruja Branca de prata brilhando na túnica dobrada"
+  },
+  "menu": {
+    "options": [
+      "Vestir a túnica e fechar a gola até em cima, para a Margit",
+      "Vestir a túnica aberta até o meio do peito e as mangas arregaçadas, como sempre",
+      "\"Meio a meio, Margit: fecho até aqui.\" (abotoar até a metade)",
+      "\"A que horas é a corte, e quem vai junto?\"",
+      "Descer para o café antes de se vestir"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_tobi",
+    "npc_liese",
+    "npc_margit",
+    "npc_seraphine",
+    "npc_lorenz",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, quarto de Klein · 🕰️ Dia 6 da Primavera de K450, amanhecer · 📅 apresentação à corte, hoje · conversa a sós com Lorenz, hoje depois da corte · primeira inspeção, porta leste, dia 10\n\n— Obrigado, Tobi.\n\nTobi fez uma meia reverência torta, ainda sem fôlego, e sumiu pela porta dos fundos antes que Margit lhe desse alguma coisa para carregar.\n\nLiese não aguentou nem três respirações.\n\n— O que o Urso quer com você?\n\nKlein dobrou o bilhete em dois, guardou no bolso e pegou a colher de novo, com a calma de quem vai revelar um segredo de Estado.\n\n— A receita do ensopado da Margit. — Baixou a voz. — Faz anos que ele tenta. Amanhã eu vou negociar.\n\nLiese abriu a boca e fechou de novo.\n\nMargit nem se virou do fogão.\n\n— Receita minha ninguém leva. Nem urso, nem herdeiro.\n\n— Viu? — disse Klein para Liese. — Negociação difícil.\n\nSeraphine riu baixo, com a covinha do lado esquerdo, e olhou para o lacre preto por cima da mesa um instante a mais. Não perguntou nada. Liese passou o resto do jantar decidindo se tinha sido enganada.\n\nDepois do ensopado, Klein subiu. A bandeja da manhã já não estava na porta: alguém tinha levado. Ele deitou e dormiu antes de a casa apagar a última vela.\n\n💤 sono completo · ❤️ PV 20/20 · 💧 mana 4000/4000\n\nAcordou com três batidas na porta, firmes, que não eram de Seraphine.\n\nMargit entrou sem esperar resposta, com a túnica azul-celeste da casa dobrada sobre os dois braços como se carregasse um bebê. Tinha passado a ferro: a Coruja Branca de prata brilhava no peito, e a gola estava abotoada até em cima.\n\nPôs a túnica nos pés da cama e cruzou os braços.\n\n— Hoje é a corte, menino. — Apontou a gola com o queixo. — Fechada.\n\n1. Vestir a túnica e fechar a gola até em cima, para a Margit\n2. Vestir a túnica aberta até o meio do peito e as mangas arregaçadas, como sempre\n3. \"Meio a meio, Margit: fecho até aqui.\" (abotoar até a metade)\n4. \"A que horas é a corte, e quem vai junto?\"\n5. Descer para o café antes de se vestir\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162004,
+    "to_day": 162005,
+    "report": [
+      "📅 agendado: Dia que Klein escolheu para a apresentação do Guardião à corte (Gerhardt acerta com o camareiro-mor)"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_cordelia age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ithriel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_konrad age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": [
+      "E000128"
+    ]
+  },
+  "revision_after": 84,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 390,
+    "label": "K450 Primavera 6, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000126",
+      "E000127",
+      "E000128"
+    ],
+    "knowledge": [
+      "K0595",
+      "K0596",
+      "K0597",
+      "K0598",
+      "K0599",
+      "K0600"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T03:01:09+00:00"
+}

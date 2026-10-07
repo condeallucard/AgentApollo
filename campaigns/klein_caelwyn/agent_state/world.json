@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162004,
-    "minute": 100
+    "day": 162005,
+    "minute": 390
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 6,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -69,7 +69,7 @@
       "id": "SCH0006",
       "day": 162005,
       "description": "Dia que Klein escolheu para a apresentação do Guardião à corte (Gerhardt acerta com o camareiro-mor)",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "summary": "Dia da apresentação do Guardião das Proteções à corte, no Palácio de Prata",
@@ -110,6 +110,62 @@
         "type": "quest",
         "summary": "Sir Thomas espera o herdeiro no pátio do solar com o relato da noite",
         "location": "loc_solar_caelwyn",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0010",
+      "day": 162005,
+      "description": "Ulrich entrega ao Guardião, junto com o selo, o Anel das Muralhas: anel de prata com a torre branca, ligado à trama do palácio; quem o usa sente de qualquer ponto de Ars quando uma proteção do palácio é forçada ou rompida, e onde (artefato C)",
+      "status": "pending",
+      "reward_of": "E000066",
+      "event": {
+        "type": "world",
+        "summary": "A coroa entrega ao Guardião o Anel das Muralhas",
+        "location": "loc_palacio_de_prata",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0011",
+      "day": 162005,
+      "description": "Ulrich concede ao Guardião, com o selo, a Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do palácio por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (poder político C)",
+      "status": "pending",
+      "reward_of": "E000137",
+      "event": {
+        "type": "world",
+        "summary": "O Guardião recebe a Palavra do Guardião",
+        "location": "loc_palacio_de_prata",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0012",
+      "day": 162008,
+      "description": "Konrad entrega ao Wyn a Capa do Veio, curtida pela guilda do couro da cobra-d'água: abafa a assinatura de mana de quem a veste para quem não tem olho mágico; não engana Seis Olhos, olho demoníaco nem nada antigo (artefato C). Na guilda, quando o Wyn passar; se não passar até o dia, por um mensageiro da guilda na Três Barris",
+      "status": "pending",
+      "reward_of": "E000093",
+      "event": {
+        "type": "world",
+        "summary": "Konrad entrega ao Wyn a Capa do Veio",
+        "location": "loc_guilda_ars",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0013",
+      "day": 162005,
+      "description": "Depois da corte, na conversa a sós, Lorenz ensina ao herdeiro o Corte Celeste (Deus-Espada, Santo: Golpe da Luz vertical que racha escudo, elmo e o chão atrás), pela filha que saiu do duelo inteira e campeã; sem pedido nem gancho (técnica B)",
+      "status": "pending",
+      "reward_of": [
+        "E000027",
+        "E000028",
+        "E000029"
+      ],
+      "event": {
+        "type": "world",
+        "summary": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste",
+        "location": "loc_palacio_de_prata",
         "importance": 5
       }
     }

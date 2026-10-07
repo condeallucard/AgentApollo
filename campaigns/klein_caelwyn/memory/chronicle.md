@@ -45,3 +45,6 @@
 - K450 Primavera 4, 10:30: Klein entrega à guilda de Ars a cobra-d'água C dos esgotos velhos; a quest sobe para C
 - K450 Primavera 4: Klein conta a Konrad a câmara, o veio do tamanho de uma carroça e a abóbada que segurou sob o rio; Konrad paga o teto de C (5 pratas), manda vistoriar a abóbada para cobrar da cidade e propõe deixar o tamanho do veio fora do relatório (E000094)
 - K450 Primavera 4, 10:50: A quest dos esgotos velhos fecha como C; Konrad guarda o tamanho do veio
+- K450 Primavera 6: Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça (E000137)
+- K450 Primavera 6, 09:00: Klein Caelwyn é empossado Guardião das Proteções do Palácio de Prata; ao assinar, a corte sente a Calamidade.
+- K450 Primavera 6, 09:00: Klein Caelwyn é empossado Guardião das Proteções; ao assinar, a corte vê pela primeira vez as paredes que a guardam (retcon do T000093).

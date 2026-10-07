@@ -397,6 +397,112 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "No jantar da cozinha, Tobi traz a Klein um bilhete com lacre preto do Urso",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0588",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "No jantar, Klein diz a Liese que o Urso quer a receita do ensopado de Margit; Margit diz que receita dela ninguém leva; Seraphine não pergunta",
+      "about": [
+        "pc_klein",
+        "npc_liese",
+        "npc_margit",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0596",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Klein dorme até o amanhecer do dia 6; Margit o acorda com a túnica da casa passada e de gola fechada para a corte",
+      "about": [
+        "pc_klein",
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0599",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Dia da corte: Klein veste a túnica da casa aberta até o meio do peito e de mangas arregaçadas; Margit desiste da gola e traz botas engraxadas",
+      "about": [
+        "pc_klein",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0605",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Klein vai à corte com Gerhardt e Aurel (Thomas montado ao lado), de túnica aberta e botas gastas; o camareiro-mor espera o Guardião no Palácio de Prata",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0611",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000090"
+      }
     }
   ]
 }

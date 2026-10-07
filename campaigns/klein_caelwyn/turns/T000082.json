@@ -1,0 +1,92 @@
+{
+  "turn": "T000082",
+  "session": "S0004",
+  "base_revision": 78,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 710
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.config",
+    "actor": null,
+    "targets": [],
+    "summary": "Mapa domínio → perícias do antecedente (aprovado pelo jogador no chat; commit 3cb65d7)"
+  },
+  "relevant": false,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json#skills",
+    "gm/dice_and_oracle.md#teste"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O jogador aprovou: física, matemática avançada e método científico → investigação e conhecimento; didática → persuasão e intuição. Vantagem só quando a ação cai no domínio, não só na perícia.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "background": {
+      "previous_life": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; moletom e doces na aula; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
+      "profile": "especialista",
+      "domains": [
+        "física",
+        "matemática avançada",
+        "método científico",
+        "didática"
+      ],
+      "domain_skills": {
+        "física": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "matemática avançada": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "método científico": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "didática": [
+          "persuasao",
+          "intuicao"
+        ]
+      }
+    }
+  },
+  "revision_after": 79,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 710,
+    "label": "K450 Primavera 5, 11:50"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-06T23:19:53+00:00"
+}

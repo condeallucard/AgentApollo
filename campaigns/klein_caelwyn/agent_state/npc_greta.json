@@ -5,15 +5,16 @@
   "intentions": [
     "Contar a quem quiser ouvir sobre o senhor Wyn"
   ],
-  "mood": "satisfeita, desconfiada do interesse dele",
-  "next_initiative": null,
+  "mood": "orgulhosa da freguesia",
+  "next_initiative": {
+    "day": 162009
+  },
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Promete dar o recado a Ilse e diz que ela vai rir; não liga o Wyn ao herdeiro (falhou na dedução)",
+    "turn": "T000088",
+    "decision": "Conta aos estivadores e às vendedoras do cais que foi o Wyn da Três Barris quem acabou com os bichos do ralo e com a cobra de debaixo da cidade, e que ele bebe na casa dela",
     "uses_knowledge": [
-      "K0467",
-      "K0301",
-      "K0017"
+      "K0265",
+      "K0518"
     ]
   },
   "reflections": [
@@ -26,5 +27,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000062"
+  "last_appearance_turn": "T000088"
 }

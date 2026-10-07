@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** klein_caelwyn
-- **Próximo passo:** Retomar em JOGO: madrugada do dia 5 da primavera (K450, ~03:40), quarto de Klein no solar, lamparina de Margit no fim do óleo, caderno de Bertram lido e tradução do disco copiada. Servir o menu em aberto de scene.json igual, com o cabeçalho do turno (memory/narration_dna.md). Pendências: dormir aplica a recuperação de mana; Thomas relata ao pôr do sol do dia 5 (vigias se reportam a Lorenz na Casa dos Valdric); Ithriel pediu que Klein volte de dia com o disco; apresentação à corte dia 6; inspeção dia 10 pela porta leste (Bertram: começar por ela). Faixa do Klein está na testa; roupa/faixa/óculos só mudam se o jogador disser. Estilo: memory/narration_dna.md.
-- **Escrito em:** 2026-10-06 19:18 UTC
+- **Próximo passo:** Retomar em JOGO: dia 6 da primavera (K450, 09:00), Salão Grande do Palácio de Prata, logo após a posse do Guardião (retcon do T093 aplicado; a corte viu as paredes e aplaudiu). Servir o menu em aberto de scene.json igual, com o cabeçalho do turno. Pendências: Ulrich entrega com o selo o Anel das Muralhas (SCH0010) e a Palavra do Guardião (SCH0011), recompensas aprovadas, entregar no turno em que Klein pegar o selo, pondo na ficha; depois da corte, conversa a sós com Lorenz (Thomas assiste) em que Lorenz ensina o Corte Celeste (SCH0013); Konrad entrega a Capa do Veio até o dia 9 (SCH0012); inspeção porta leste dia 10. Faixa é o padrão (óculos só quando o jogador disser); Apeiron com corpo e lugar; teste social só com etiqueta escolhida ou oposição. Estilo: memory/narration_dna.md.
+- **Escrito em:** 2026-10-07 16:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap klein_caelwyn`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

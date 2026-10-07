@@ -1,0 +1,170 @@
+{
+  "turn": "T000085",
+  "session": "S0004",
+  "base_revision": 81,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 1090
+  },
+  "player_input": "Dizer a Thomas: Lorenz diz que ser culpado pelos atentados contra mim pesou contra ele. E ele sabe da investigação, talvez valha a pena conversar. Mas você é quem manda; não vejo por que desconfiar de alguém que claramente não fez. Pode ser alguém da família dele, ou da nossa. Ele com certeza não foi, eu testei o homem; se fosse eu teria sentido. Quem faz não diz que custou e que incomoda até hoje, não depois do que fiz com a filha dele; aquilo também foi estratégia, Senhor Thomas. Só uma opinião.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas"
+    ],
+    "summary": "Klein dá a Thomas a opinião de que Lorenz não é o culpado e que talvez valha conversar com ele; deixa a condução com Thomas"
+  },
+  "relevant": true,
+  "consulted": [
+    "knowledge/npc_thomas.json",
+    "knowledge/pc_klein.json",
+    "agent_state/npc_thomas.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: é opinião dada a um aliado, sem resistência. Thomas decide com o que sabe: Lorenz deu a pista do flecheiro (K0228) e os homens dele vigiam a Rua dos Cordoeiros (K0364): Lorenz caça o mesmo homem. Conversar com o Urso cabe ao herdeiro; Thomas segue os homens de Lorenz. ~5 min; Margit chama para o jantar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Aceita a leitura do herdeiro sem discutir; deduz em voz alta que Lorenz caça o mesmo flecheiro (deu a pista e pôs homens na rua); diz que conversar com o Urso cabe ao herdeiro e que ele continua seguindo os homens de Lorenz",
+      "uses_knowledge": [
+        "K0228",
+        "K0364",
+        "K0525"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Seguir os homens de Lorenz para ver o que eles acham na Rua dos Cordoeiros"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "O herdeiro acha que Lorenz não foi (diz que o testou e que teria sentido), que pode ser alguém da família Valdric ou da Caelwyn, e que talvez valha conversar com Lorenz",
+        "about": [
+          "pc_klein",
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Lorenz caça o mesmo flecheiro: deu a pista e pôs homens na Rua dos Cordoeiros",
+        "about": [
+          "npc_lorenz",
+          "loc_ars"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Thomas deduz que Lorenz caça o mesmo flecheiro (deu a pista e pôs homens na rua); conversar com Lorenz cabe ao herdeiro; Thomas segue os homens de Lorenz",
+        "about": [
+          "npc_thomas",
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio, Klein diz a Thomas que não desconfia de Lorenz (pode ser alguém das duas famílias); Thomas deduz que Lorenz caça o mesmo flecheiro e segue os homens dele; conversar com Lorenz cabe ao herdeiro",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_tobi"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Klein diz a Thomas que Lorenz não foi; Thomas: Lorenz caça o mesmo flecheiro; conversar com Lorenz é com o herdeiro; Margit chama para o jantar",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "pôr do sol do dia 5, pátio da estrebaria do solar",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_tobi"
+    ],
+    "situation": "Thomas deduziu que Lorenz caça o mesmo flecheiro e deixou a conversa com Lorenz para o herdeiro; Margit chama para o jantar; corte amanhã.",
+    "last_image": "Thomas de olhos erguidos, esperando; a panela de Margit batendo no ferro do fogão"
+  },
+  "menu": {
+    "options": [
+      "\"Amanhã, na corte, eu chamo o Lorenz num canto e pergunto direto.\"",
+      "Escrever hoje mesmo um bilhete a Lorenz, pedindo uma conversa a sós depois da corte",
+      "\"Continue atrás deles, e não deixe que te vejam. Quero saber o que acharem antes do Lorenz.\"",
+      "\"E na nossa família, Thomas: quem você olharia primeiro?\"",
+      "\"Vamos comer. A Margit não repete duas vezes, e amanhã é corte.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_tobi",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_margit",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio da estrebaria · 🕰️ Dia 5 da Primavera de K450, pôr do sol · 📅 apresentação à corte, amanhã (dia 6) · primeira inspeção, porta leste, dia 10\n\nKlein pegou a túnica da cerca e passou pela cabeça, sem pressa.\n\n— O Lorenz me disse que ter sido culpado pelos atentados contra mim pesou contra ele. E ele sabe da investigação. Talvez valha a pena conversar. — Ajeitou a gola. — Mas você é quem manda nisso. Eu só não vejo por que desconfiar de alguém que claramente não fez. Pode ser alguém da família dele. Ou até da nossa, quem sabe.\n\nA cicatriz de Thomas não se mexeu. Os olhos, sim: foram uma vez para as janelas do solar e voltaram.\n\n— Mas ele com certeza não foi. Eu testei o homem; se fosse ele, eu teria sentido. E quem faz não diz que aquilo custou caro e que o incomoda até hoje. Não depois de tudo o que eu fiz com a filha dele. — Um meio sorriso. — Aquilo também foi estratégia, Senhor Thomas. Só uma opinião.\n\nTobi, na cerca, tinha parado de fingir que escovava o cavalo.\n\nThomas ficou um tempo calado, do jeito dele, olhando para o chão de terra entre os dois como se a conversa estivesse desenhada ali. Quando falou, foi devagar, uma frase de cada vez.\n\n— Foi ele que deu a pista do flecheiro.\n\nPausa.\n\n— Os homens dele estão na Rua dos Cordoeiros desde então.\n\nErgueu os olhos.\n\n— Então ele caça o mesmo homem que eu.\n\nNão era pergunta. Esperou um pouco, e acrescentou a única coisa que um homem como ele acrescentaria:\n\n— Se for para conversar com o Urso, quem conversa é o senhor. Eu continuo atrás dos homens dele, para ver o que eles acham.\n\nNa cozinha, Margit bateu a panela no ferro do fogão: era a hora do jantar, e ela não gostava de repetir.\n\n1. \"Amanhã, na corte, eu chamo o Lorenz num canto e pergunto direto.\"\n2. Escrever hoje mesmo um bilhete a Lorenz, pedindo uma conversa a sós depois da corte\n3. \"Continue atrás deles, e não deixe que te vejam. Quero saber o que acharem antes do Lorenz.\"\n4. \"E na nossa família, Thomas: quem você olharia primeiro?\"\n5. \"Vamos comer. A Margit não repete duas vezes, e amanhã é corte.\"\n6. Outra ação (descreva)",
+  "revision_after": 82,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 1095,
+    "label": "K450 Primavera 5, 18:15"
+  },
+  "assigned": {
+    "events": [
+      "E000123"
+    ],
+    "knowledge": [
+      "K0577",
+      "K0578",
+      "K0579",
+      "K0580",
+      "K0581",
+      "K0582"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T01:13:55+00:00"
+}

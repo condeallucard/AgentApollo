@@ -1,0 +1,217 @@
+{
+  "turn": "T000080",
+  "session": "S0004",
+  "base_revision": 76,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 635
+  },
+  "player_input": "[Antecedente] \"Me pegou. Mas aonde eu vou é chato demais pra alguém tão importante quanto você. Quando for um lugar que você possa ir você pode me cobrar! E eu não vou embora sem te dizer.\"",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_liese",
+      "npc_ithriel"
+    ],
+    "summary": "Responder a Liese com uma promessa (não ir embora sem dizer; ela pode cobrar quando o lugar for para ela) e seguir ao Jardim Âmbar, trocando a faixa pelos óculos no caminho"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_liese.json",
+    "agent_state/npc_ithriel.json",
+    "knowledge/npc_ithriel.json",
+    "entities/characters/npc_ithriel.json",
+    "world/locations/loc_casa_jardim_ambar.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: é promessa de irmão, sem resistência a vencer. Liese aceita sem ganhar o que queria: diz que vai cobrar, com Tobi de testemunha, e deixa passar. Klein troca a faixa pelos óculos no meio do caminho (dito pelo jogador). No Jardim Âmbar, de dia: Ithriel avisou o porteiro de madrugada e espera no jardim de inverno com papel, tinta e um pano branco para o disco. ~35 min.",
+  "npc_decisions": [
+    {
+      "npc": "npc_liese",
+      "decision": "Aceita a promessa sem ganhar o que queria: diz que vai cobrar, nomeia Tobi testemunha, sai da frente e avisa que não vale dizer que vai embora no mesmo dia",
+      "uses_knowledge": [
+        "K0286",
+        "K0291"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "contrariada, mais tranquila",
+        "intentions": [
+          "Saber se o irmão vai embora",
+          "Cobrar a promessa quando o lugar for para ela"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Avisou o porteiro de madrugada que o hóspede de cabelo branco viria de dia; espera no jardim de inverno com papel, tinta e um pano branco, e pede o disco sobre o pano, com luz",
+      "uses_knowledge": [
+        "K0528",
+        "K0537"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atenta, satisfeita por ele ter vindo",
+        "intentions": [
+          "Ver o desenho do disco com luz de dia",
+          "Saber mais do hóspede de olhos de céu"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped.eyes",
+      "value": "item_oculos_escuros",
+      "reason": "o jogador: no meio do caminho ao Jardim Âmbar, troca a faixa pelos óculos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_casa_jardim_ambar",
+      "reason": "Klein vai ao Jardim Âmbar de dia"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_liese",
+      "item": {
+        "belief": "O irmão prometeu que não vai embora sem dizer a ela, e que quando for a um lugar a que ela possa ir, ela pode cobrar; Tobi é testemunha",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ithriel",
+      "item": {
+        "belief": "O Wyn voltou de dia, como disse que voltaria, de óculos escuros",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein promete a Liese que não vai embora sem dizer a ela e que ela pode cobrar quando o lugar for para ela; Tobi é testemunha",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Klein chega de dia ao Jardim Âmbar, de óculos; Ithriel o espera no jardim de inverno com papel, tinta e um pano branco para o disco",
+      "actors": [
+        "pc_klein",
+        "npc_ithriel"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_ithriel"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Promessa a Liese (não ir embora sem dizer; ela cobra quando o lugar for para ela). Óculos no caminho; Ithriel espera no jardim de inverno com o pano branco para o disco",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Klein prometeu a Liese (T000080), com Tobi de testemunha: não vai embora sem dizer a ela (e 'não vale dizer no mesmo dia que vai'); quando for a um lugar a que ela possa ir, ela pode cobrar e ir junto",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_liese",
+          "npc_tobi"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 35
+  },
+  "scene": {
+    "location": "loc_casa_jardim_ambar",
+    "time_label": "perto do meio-dia do dia 5, jardim de inverno do Jardim Âmbar",
+    "present": [
+      "pc_klein",
+      "npc_ithriel"
+    ],
+    "situation": "Klein, de óculos, chegou de dia; Ithriel espera ao lado da fonte com papel, tinta, duas penas e um pano de linho branco sobre a mesa baixa; o disco está no Vazio, o decalque e a tradução com ele.",
+    "last_image": "dois dedos de Ithriel batendo de leve no pano branco, na faixa de sol do telhado de vidro"
+  },
+  "menu": {
+    "options": [
+      "Tirar o disco do Vazio e pousá-lo no pano branco",
+      "Pôr primeiro o decalque a carvão na mesa: \"Fiz isto de madrugada. No papel, as letras ficaram mais nítidas que no metal.\"",
+      "Os dois, disco e decalque, lado a lado no pano",
+      "[Antecedente] Sentar no banco do lado dela antes de tudo: \"Muita gente diz. Eu sou mais bonito que muita gente.\"",
+      "\"Antes do disco: o que você acha que ele é?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_liese",
+    "npc_tobi",
+    "npc_ithriel",
+    "loc_solar_caelwyn",
+    "loc_casa_jardim_ambar"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa do Jardim Âmbar, jardim de inverno · 🕰️ Dia 5 da Primavera de K450, perto do meio-dia · 📅 Sir Thomas relata ao pôr do sol · apresentação à corte, dia 6 · primeira inspeção, porta leste, dia 10\n\nKlein se inclinou até ficar da altura dela, com as mãos nos bolsos.\n\n— Me pegou. Mas aonde eu vou é chato demais pra alguém tão importante quanto você. Quando for um lugar que você possa ir, você pode me cobrar! — Endireitou-se. — E eu não vou embora sem te dizer.\n\nLiese ficou um tempo olhando para a faixa, como se desse para ver através dela se ele estava mentindo. Depois apertou os lábios. Não era o que tinha vindo buscar, e dava para ver que ela sabia disso. Mas também não era um não.\n\n— Vou cobrar. — Apontou para trás sem se virar. — O Tobi é testemunha.\n\n— Sou? — disse Tobi, com a escova parada no ar.\n\n— É.\n\nEla deu um passo para o lado, devagar, de quem decidiu deixar passar e quer que isso fique claro. Quando Klein passou, falou alto o bastante para ele ouvir do portão:\n\n— E não vale dizer que vai embora no mesmo dia que vai!\n\n---\n\nDesceu da cidade alta pelas escadas de pedra, contra a corrente de criados que subiam com cestos do mercado. No meio do caminho, onde as casas ricas acabavam e os muros começavam a ficar altos, parou à sombra de um arco, desamarrou a faixa e pôs os óculos de lente escura. O mundo ficou mais escuro e mais comum. O cabelo branco continuava o mesmo; era por ele que a cidade baixa conhecia o Wyn.\n\nDe dia, a rua dos muros altos era só uma rua. A lanterna âmbar estava apagada no gancho e a hera brilhava de orvalho seco no muro. O porteiro de luvas cinzentas abriu o portão antes de ele bater.\n\n— A senhora Ithriel disse que o senhor viria de dia. — Fez um gesto curto para dentro. — Está no jardim.\n\nO jardim de inverno era outro lugar sem as lanternas. A luz descia pelo telhado de vidro em faixas largas, e a fonte no meio tinha o barulho de água limpa de manhã. Numa mesa baixa ao lado dela havia papel, tinteiro, duas penas e um pano de linho branco estendido, liso, à espera de alguma coisa.\n\nIthriel estava sentada de lado no banco, com um livro aberto no colo e o dedo marcando a página. De dia, o cabelo loiro-prateado tinha mais prata que ouro. A túnica verde-musgo, presa num ombro só, era outra, mais grossa, de ficar em casa. As argolas de ouro pegavam o sol a cada vez que ela mexia a cabeça.\n\nEla fechou o livro com o dedo ainda dentro.\n\n— Você veio. — Os olhos verde-claros foram dos óculos para as mãos dele, que estavam vazias. — Disse que viria, e muita gente diz.\n\nBateu de leve com dois dedos no pano branco sobre a mesa.\n\n— Aqui. Com luz.\n\n1. Tirar o disco do Vazio e pousá-lo no pano branco\n2. Pôr primeiro o decalque a carvão na mesa: \"Fiz isto de madrugada. No papel, as letras ficaram mais nítidas que no metal.\"\n3. Os dois, disco e decalque, lado a lado no pano\n4. [Antecedente] Sentar no banco do lado dela antes de tudo: \"Muita gente diz. Eu sou mais bonito que muita gente.\"\n5. \"Antes do disco: o que você acha que ele é?\"\n6. Outra ação (descreva)",
+  "revision_after": 77,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 670,
+    "label": "K450 Primavera 5, 11:10"
+  },
+  "assigned": {
+    "events": [
+      "E000117",
+      "E000118"
+    ],
+    "knowledge": [
+      "K0553",
+      "K0554",
+      "K0555",
+      "K0556",
+      "K0557",
+      "K0558",
+      "K0559"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0041"
+    ]
+  },
+  "applied_at": "2026-10-06T21:00:42+00:00"
+}
