@@ -14,6 +14,7 @@ import hashlib
 
 from . import calendar as cal_mod
 from .campaign import Campaign
+from .sm_rules import _ids, rewards_paid
 
 SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
 REGION_KINDS = {"regiao", "floresta", "lago", "montanha", "cordilheira", "ilha", "ermo"}
@@ -228,9 +229,13 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
 
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
+    paid = rewards_paid(c)
     for s in ws.get("scheduled", []):
         if s.get("status") == "pending" and int(s.get("day", 10**9)) <= end_abs:
             s["status"] = "done"
+            if s.get("reward_of") and all(f in paid for f in _ids(s["reward_of"])):
+                report.append(f"📅 agendado já entregue em cena: {s.get('description')}")  # não repete a entrega (achado klein_caelwyn T000097)
+                continue
             report.append(f"📅 agendado: {s.get('description')}")
             if s.get("event"):
                 ev = dict(s["event"])

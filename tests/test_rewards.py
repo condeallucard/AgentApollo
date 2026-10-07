@@ -88,6 +88,30 @@ class RewardTest(SandboxCase):
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 6 * 24 * 60})
         self.assertEqual(len(self.due()), 1)
 
+    def test_scheduled_delivery_paid_in_scene_does_not_happen_again(self):
+        """Achado klein_caelwyn T000097: a entrega marcada para hoje (SCH0010, o anel com o selo) é feita em cena; o
+        agendamento seguia 'pending', e o tick da virada do dia gravaria a mesma entrega de novo, fora de cena."""
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        promise = {"id": "SCH0099", "day": self.reopen().today(), "description": "Cerimônia do conselho da vila para Ana",
+                   "status": "pending", "reward_of": fid,
+                   "event": {"type": "social", "summary": "O conselho da vila entrega a Ana o anel", "location": "loc_vila"}}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
+        self.play(events=[self.reward(fid)], state_changes=self.ring())
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 24 * 60})
+        c = self.reopen()
+        summaries = [e["summary"] for rel in c.listdir("events") for e in c.load(rel)["events"]]
+        self.assertNotIn("O conselho da vila entrega a Ana o anel", summaries)
+        self.assertEqual(c.load("agent_state/world.json")["scheduled"][-1]["status"], "done")
+
+    def test_scheduled_event_type_is_checked_when_scheduled(self):
+        """Achado klein_caelwyn T000097: o agendamento com evento de tipo 'reward' entrou; o erro só viria no tick do dia
+        marcado, recusando um turno sem relação com ele."""
+        promise = {"id": "SCH0099", "day": self.reopen().today() + 3, "description": "Cerimônia", "status": "pending",
+                   "event": {"type": "reward", "summary": "O conselho entrega o anel"}}
+        self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
+        promise["event"]["type"] = "social"
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
+
     def test_attribute_reward_is_rare_and_coherent(self):
         """Pedido do jogador: recompensa pode dar atributo, mas não toda hora e com coerência com o que o gera (sem
         virar apelão nem mecânico): só corpo ou bênção, com o porquê, +1 (+2 em S), e espaçado entre recompensas."""

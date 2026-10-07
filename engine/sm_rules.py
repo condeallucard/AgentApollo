@@ -494,15 +494,22 @@ def _rank_pos(c: Campaign, rank) -> int:
     return ranks.index(rank) if rank in ranks else -1
 
 
+def rewards_paid(c: Campaign) -> dict[str, list]:
+    """Feito → ranks das recompensas já entregues por ele."""
+    paid: dict[str, list] = {}
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            if isinstance(e.get("reward"), dict):
+                for fid in _ids(e.get("reward_of")):
+                    paid.setdefault(fid, []).append(e["reward"].get("rank"))
+    return paid
+
+
 def rewards_due(c: Campaign) -> list[dict]:
     """Feitos do PC sem recompensa do catálogo no rank do feito depois do prazo; eco não quita (rules/rewards.json)."""
     rule = c.universe.rules("rewards")
     events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
-    paid: dict[str, list] = {}
-    for e in events:
-        if isinstance(e.get("reward"), dict):
-            for fid in _ids(e.get("reward_of")):
-                paid.setdefault(fid, []).append(e["reward"].get("rank"))
+    paid = rewards_paid(c)
     today, now, out = c.today(), int(c.meta["counters"].get("turn", 1)) - 1, []
     promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") == "pending"]
     for e in events:

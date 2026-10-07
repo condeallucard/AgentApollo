@@ -421,7 +421,10 @@ conta (`rules/rewards.json`): evento com `"reward_of"` (feito ou lista) e
 porquê, se der ponto de atributo). A categoria é do catálogo (o que muda a
 ficha), o rank é o do feito ou maior, e o turno da entrega põe a recompensa
 na ficha. O feito não precisa ser pago no turno dele: a entrega pode ser
-marcada em `agent_state/world.json#scheduled` com `"reward_of"`. Sem
+marcada em `agent_state/world.json#scheduled` com `"reward_of"`; entregue em
+cena antes da data, o tick fecha o agendamento sem gravar a entrega de novo.
+O `event.type` de um agendamento é um tipo de evento válido (`SCHEMA` no
+`apply` que o agenda, não no tick do dia marcado). Sem
 recompensa nem data marcada depois de 7 dias ou 10 turnos: `REWARD_DUE`
 (`validate`, `recap`, `turn new`). Eco não quita recompensa. Feito antigo
 que não foi marcado como `feat` (o ledger não se edita) se paga do mesmo

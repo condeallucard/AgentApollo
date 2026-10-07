@@ -426,7 +426,10 @@ def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:
 def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
     for rel in c.listdir("agent_state"):
         stem = PurePosixPath(rel).stem
-        if stem == "world":
+        if stem == "world":  # evento agendado com tipo inválido só falharia no tick do dia marcado (achado klein_caelwyn T000097)
+            for s in c.load(rel).get("scheduled", []):
+                if s.get("status") == "pending" and s.get("event") and s["event"].get("type", "world") not in EVENT_TYPES:
+                    rep.error("SCHEMA", f"{s.get('id')}: evento agendado com tipo inválido {s['event'].get('type')} {EVENT_TYPES}", rel)
             continue
         data = c.load(rel)
         if data.get("npc") != stem or stem not in chars:

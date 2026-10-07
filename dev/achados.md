@@ -12,6 +12,23 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000097–T000098 · **Entrega agendada feita em
+  cena se repetiria no tick.** Achado na revisão do transcript (o jogador não
+  anotou nada). As recompensas SCH0010, SCH0011 e SCH0013 foram marcadas para
+  hoje (dia 162005), para serem entregues em cena. O tick só olhava
+  `status: pending` e o dia, e nada fechava o agendamento quando a recompensa
+  já tinha sido entregue. Na virada do dia, o ledger ganharia uma segunda
+  entrega fora de cena ("Ulrich entrega o anel"). No mesmo turno, o
+  T000097 agendou com `event.type: "reward"`, um tipo inválido. O `apply`
+  aceitou, e o erro só viria no tick do dia marcado, recusando um turno sem
+  relação com o agendamento (o DM trocou o tipo por acaso). **Resolvido
+  (2026-10-07):** o tick fecha sem evento o agendamento com `reward_of` cujos
+  feitos já foram pagos ("📅 agendado já entregue em cena"). O `validate`
+  (logo, o `apply` que agenda) recusa agendamento pendente com tipo de evento
+  inválido (`SCHEMA`). Testes em `test_rewards.py` (reprovam no código
+  antigo). Na cópia da campanha, o anel entregue em cena fecha o SCH0010 sem
+  repetir a entrega.
+
 - 2026-10-07 · `klein_caelwyn` T000094 · **Retcon não conseguia retirar
   rumor.** O retcon do T000093 precisava tirar o R0010 ("Calamidade"); o
   campo `rumors` do turno só criava rumor, e o tick entregaria o R0010 no
