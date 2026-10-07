@@ -12,6 +12,20 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` S0005 · **`UNUSED_TRAIT` cobrava bênção
+  passiva.** O `auge_eterno` e a `protecao_do_patrono` do Klein nunca
+  importaram em cena desde a criação (106 turnos, 5 sessões, um arco
+  fechado). O aviso saiu nos dois `validate` da sessão, e o DM não fez
+  nada. Levado ao autor, que decidiu: as duas são passivas. O Auge Eterno
+  para o corpo no auge e já está valendo o tempo todo. A Proteção só
+  dispara num golpe que mataria, e o DM não inventa história para ter esse
+  golpe. Crescer continua pelo patrono (`bencao_melhoria`). **Resolvido
+  (2026-10-07):** `rules/origins.json#mandatory_use.passive`. Passiva é
+  `"passive": true` no catálogo (a `protecao_do_patrono` já vem marcada)
+  ou no traço da ficha (bênção sob medida), e fica fora do `UNUSED_TRAIT`.
+  O teste em `test_world_state.py` reprova no código antigo. Numa cópia da
+  campanha, marcar o `auge_eterno` limpa o aviso.
+
 - 2026-10-07 · `klein_caelwyn` T000104–T000105 · **A fama do Wyn não tinha
   onde morar.** Achado no transcript, na recuperação de fama. O DM perguntou
   ao jogador e marcou como trabalho de Dev. Os rumores R0004, R0005 e

@@ -200,7 +200,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
     "sword": {"school": null, "rank": null},
     "touki": null,
     "techniques": [],
-    "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],
+    "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],  // "passive": true = bênção passiva, fora do UNUSED_TRAIT (origins.json#mandatory_use)
     "languages": ["lingua_humana"]
   },
   "training": {"terra": {"hours": 40, "target_rank": "avancado", "tutor": null}},

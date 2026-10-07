@@ -105,7 +105,9 @@ redundante com o Fator Laplace e não ocupa Suprema.
 **Uso obrigatório:** toda bênção registrada importa em cena; um arco sem
 aparecer é violação do GM; bênção fraca demais é renegociada para cima na
 hora. Registre cada uma em `abilities.traits` com `last_relevant_turn`
-(o `validate` avisa `UNUSED_TRAIT`).
+(o `validate` avisa `UNUSED_TRAIT`). Bênção passiva (sempre ligada, ou que
+só dispara numa condição que o GM não provoca) leva `"passive": true` e
+fica fora do aviso; a do catálogo já vem marcada (`rules/origins.json`).
 
 ## 5. O primeiro turno (registra tudo antes de narrar)
 

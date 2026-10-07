@@ -338,7 +338,8 @@
         {
           "id": "protecao_do_patrono",
           "name": "Proteção do Patrono",
-          "effect": "1x/arco anula um golpe que mataria; o patrono silencia por meses"
+          "effect": "1x/arco anula um golpe que mataria; o patrono silencia por meses",
+          "passive": true
         },
         {
           "id": "voz_dos_contratos",
@@ -384,6 +385,7 @@
         "supreme": "quebra deliberada de uma regra do mundo; uma OU MAIS por PC, cada uma com contorno negociado; o custo de ter várias é narrativo"
       },
       "mandatory_use": "toda bênção registrada é obrigação narrativa do GM: um arco inteiro sem importar = violação do GM; bênção fraca demais = renegociar para cima na hora, sem custo; registrar a última vez que importou (last_relevant_turn) — 'nunca' é sinal vermelho",
+      "passive": "decisão do autor (2026-10-07, klein_caelwyn): bênção passiva — sempre ligada (o corpo para no auge) ou que só dispara numa condição que o GM não provoca (o golpe que mataria) — já está valendo; o GM não inventa história para dispará-la nem para 'usá-la', e o uso obrigatório (UNUSED_TRAIT) fica para a bênção ativa. Passiva é 'passive': true no catálogo ou no traço da ficha (bênção sob medida). Quando a condição acontece por conta própria, ela dispara e registra last_relevant_turn; crescer continua pelo patrono (rules/rewards.json#categories.bencao_melhoria)",
       "slot_rule": "para REENCARNADOS, dádiva cujo efeito é só capacidade de mana é redundante com o Fator Laplace e NUNCA ocupa Suprema (é calibragem do dial de poder, de graça); Manancial segue legítima para nativos"
     }
   },

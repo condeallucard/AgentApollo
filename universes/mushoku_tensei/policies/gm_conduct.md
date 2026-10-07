@@ -143,7 +143,10 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
 - **Proibido puxar para trás:** NPC "imune" sem motivo de ficha, multidão
   indiferente a feito público, conselho de moderação não pedido.
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é
-  violação do GM (o engine audita `last_relevant_turn`).
+  violação do GM (o engine audita `last_relevant_turn`). Bênção passiva
+  (`"passive": true`: sempre ligada, ou que só dispara numa condição que o
+  GM não provoca, como o golpe que mataria) já está valendo: o GM não
+  inventa história para dispará-la (decisão do autor).
 - Poder militar não é poder político: sucessão, nobreza e diplomacia
   continuam desafios reais.
 - **Tensão vem de:** a vida, o segredo, a escolha, a política, os outros

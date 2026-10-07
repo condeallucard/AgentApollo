@@ -187,6 +187,20 @@ class DerivedSheetTest(SandboxCase):
             op("rules", "append", PCF, "abilities.traits", {"id": "corpo_abencoado", "name": "Corpo Abençoado", "last_relevant_turn": None}),
             op("rules", "set", PCF, "stats.hp.max", 16)])  # VIT 14 efetiva → mod 2 → 10 + 4 + 2 (1 marco)
 
+    def test_passive_blessing_is_not_a_paper_blessing(self):
+        """Decisão do autor (klein_caelwyn, 2026-10-07): bênção passiva, sempre ligada (Auge Eterno) ou que só dispara numa
+        condição que o DM não provoca (Proteção do Patrono, o golpe que mataria), já está valendo, e o DM não inventa
+        história para dispará-la. O UNUSED_TRAIT (SM XI-4) fica para a bênção ativa."""
+        def unused():
+            return {w["message"].split("'")[1] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"}
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", {"id": i, "name": i, "last_relevant_turn": None})
+                                 for i in ("sorte_discreta", "protecao_do_patrono", "auge_eterno")])
+        self.assertIn("sorte_discreta", unused())
+        self.assertNotIn("protecao_do_patrono", unused())  # passiva no catálogo (origins.json)
+        self.assertIn("auge_eterno", unused())  # bênção sob medida: a ficha declara
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.traits[id=auge_eterno].passive", True)])
+        self.assertNotIn("auge_eterno", unused())
+
     def test_ac_needs_a_source(self):
         res = self.play(state_changes=[op("rules", "set", PCF, "stats.ac", 40)])
         self.assertIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])

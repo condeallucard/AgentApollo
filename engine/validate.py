@@ -203,7 +203,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
                 continue
-            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc":
+            passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
+            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
         if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(a), int) for a in ("VIT", "AGI")):
             _validate_derived(c, ch, rep, where)
