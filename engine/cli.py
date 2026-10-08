@@ -197,7 +197,7 @@ def cmd_roll(args) -> int:
 
 def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn)
+    res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen)
     return _out(args, True, res, res["line"])
 
 
@@ -422,6 +422,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--question", required=True, help="fato do mundo ('há…?', 'existe…?'); capacidade de quem age é check")
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")
+    sp.add_argument("--seen", action="store_true", help="li os fatos gravados que o oráculo mostrou, e nenhum responde a pergunta")
 
     sp = add("time", None, "tempo: advance")
     tsub2 = sp.add_subparsers(dest="time_cmd", required=True)

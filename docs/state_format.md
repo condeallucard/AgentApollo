@@ -350,7 +350,11 @@ item novo; o antigo não se retira. Rumor se retira do mesmo jeito, no campo
 `rumors` do turno `meta.retcon`: `[{"retract": "R0010", "reason":
 "retcon:<motivo>"}]`. Ele fica em `world/rumors.json` com `retracted`, para
 de se espalhar no tick, deixa de ser fonte de fama, e o conhecimento que já
-espalhou nas regiões (`via` ele) é retirado junto.
+espalhou nas regiões (`via` ele) é retirado junto. Fato errado também:
+`facts: [{"retract": "F0062", "reason": "retcon:<motivo>"}]` no `meta.retcon`.
+Ele fica em `world/facts.json` com `retracted` e sai da consulta do oráculo.
+A resposta do oráculo vira fato no `apply` pelo registro `oracle` do turno; a
+que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "T…"}]`.
 
 ## `agent_state/<npc>.json` e `agent_state/world.json`
 

@@ -1009,11 +1009,43 @@ def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: di
 
 def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
     ids = []
-    facts = turn.get("facts", []) or []
+    facts = list(turn.get("facts", []) or [])
+    # a resposta do oráculo vira fato pelo registro dele, não pelo 'facts' que o turno preenchido pode ter trocado
+    # (achado klein_caelwyn T000112: 14 de 42 respostas tinham sumido)
+    have = {f.get("statement") for f in facts}
+    facts += [{"statement": s, "by": "oracle", "about": []} for o in turn.get("oracle") or []
+              if (s := f"{o.get('question')} → {o.get('answer')}") not in have]
     if not facts:
         return ids
     data = c.load_copy("world/facts.json", {"facts": []})
     for i, f in enumerate(facts):
+        if f.get("retract"):  # fato que nunca deveria ter sido gravado: só em /retcon aprovado, como conhecimento e rumor
+            rec = next((x for x in data["facts"] if x.get("id") == f["retract"] and not x.get("retracted")), None)
+            if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+                rep.error("RETRACT_RETCON_ONLY", f"facts[{i}]: retirar {f['retract']} só em turno meta.retcon (/retcon aprovado); "
+                                                 f"o que a ficção muda depois é fato novo, não apaga o antigo")
+            elif not f.get("reason"):
+                rep.error("SCHEMA", f"facts[{i}]: retract exige reason")
+            elif rec is None:
+                rep.error("REF", f"facts[{i}]: não há fato {f['retract']} ativo para retirar")
+            else:
+                rec["retracted"] = {"turn": turn["turn"], "reason": f["reason"]}
+            continue
+        if f.get("oracle_of"):  # resposta de oráculo de turno antigo que não virou fato (ORACLE_FACT_MISSING): grava com a origem
+            old = c.load(f"turns/{f['oracle_of']}.json", None) if re.fullmatch(r"T\d{6}", str(f["oracle_of"])) else None
+            if not old or old.get("status") != "applied":
+                rep.error("REF", f"facts[{i}]: oracle_of {f['oracle_of']} não é turno aplicado")
+                continue
+            have = {x.get("statement") for x in data["facts"]}
+            for o in old.get("oracle") or []:
+                s = f"{o.get('question')} → {o.get('answer')}"
+                if s not in have:
+                    fid = c.next_id("fact", "F", 4)
+                    data["facts"].append({"id": fid, "statement": s, "about": [], "tags": [], "domain": "world", "secret": False,
+                                          "established": {"turn": old["turn"], "day": (old.get("clock_after") or {}).get("absolute_day"),
+                                                          "by": "oracle"}})
+                    ids.append(fid)
+            continue
         if not f.get("statement"):
             rep.error("SCHEMA", f"facts[{i}]: statement obrigatório")
             continue

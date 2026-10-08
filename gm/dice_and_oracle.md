@@ -155,7 +155,12 @@ Formule a pergunta com lugar e momento.
 2. `python3 -m engine oracle <c> --likelihood improvavel --question "…" --why "…" --turn T…`
    O `--why` é obrigatório (`ORACLE_WHY`): o que no estado, no cânone ou na
    cena puxa a faixa para cima ou para baixo. Ele aparece ao jogador na
-   linha ⚙️.
+   linha ⚙️. Se a pergunta toca fato já gravado (ou resposta de oráculo
+   anterior), o engine recusa sem dado e mostra o fato (`ORACLE_HAS_FACTS`).
+   Se o fato responde, ele vence e não se pergunta. Se contradiz o que a
+   cena quer, é `/retcon` com o jogador. Se não responde, repita com
+   `--seen` (achado klein_caelwyn T000112: o "homem de fora" do F0062 virou
+   "gente da casa" sem ninguém ver o fato).
 3. Resposta (d100 ≤ chance = SIM):
 
 | d100 | Resposta | Leitura |
@@ -168,7 +173,12 @@ Formule a pergunta com lugar e momento.
 | > 100 − (100 − chance)/5 | NÃO (excepcional) | não, e pior do que se temia |
 
 4. A resposta vira **fato** (`facts`, `by: oracle`) e vale para sempre,
-   no escopo da pergunta. O engine faz isso sozinho quando há `--turn`.
+   no escopo da pergunta. O engine faz isso sozinho no `apply`, pelo
+   registro `oracle` do turno (trocar o campo `facts` não a apaga). Resposta
+   antiga que não virou fato (`ORACLE_FACT_MISSING`) se grava com
+   `facts: [{"oracle_of": "T…"}]` num `meta.ledger`, com o turno de origem. Fato
+   errado só sai por `/retcon` aprovado: turno `meta.retcon` com
+   `facts: [{"retract": "F0062", "reason": "retcon:<motivo>"}]`.
    Oráculo à mão (pool, sem Python) passa pelas mesmas checagens no `apply`.
 
 Nunca use o oráculo para decidir o que um NPC **quer** (isso é o papel NPC,

@@ -264,6 +264,58 @@ class OracleTest(SandboxCase):
         self.assertIn("O moleiro está em casa? → SIM", facts[-1]["statement"])
         self.assertEqual(facts[-1]["established"]["by"], "oracle")
 
+    def test_oracle_fact_survives_a_filled_turn(self):
+        """Achado klein_caelwyn T000112: o script do DM preenche o turno trocando 'facts' inteiro, e a resposta do oráculo
+        sumia (14 de 42 na campanha, entre elas as do valete). O apply grava o fato a partir do registro do oráculo."""
+        tid = self.propose()
+        checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
+        turn = self.load(f"turns/{tid}.json")
+        turn["facts"] = [{"statement": "A porta do moinho está aberta"}]
+        self.c.write_now(f"turns/{tid}.json", turn)
+        from engine.apply import apply_turn
+
+        apply_turn(self.reopen(), tid)
+        statements = [f["statement"] for f in self.load("world/facts.json")["facts"]]
+        self.assertIn("A porta do moinho está aberta", statements)
+        self.assertEqual(sum("O moleiro está em casa? → SIM" in s for s in statements), 1)
+
+    def test_lost_oracle_answer_is_restored_with_its_turn(self):
+        """Achado klein_caelwyn T000112: as respostas perdidas antes da correção (a errada do T000104 entre elas) não tinham
+        como ser retiradas. O validate avisa, e facts: [{"oracle_of": "T…"}] as grava com o turno de origem."""
+        from engine.apply import apply_turn
+        from engine.validate import validate_campaign
+
+        tid = self.propose()
+        checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
+        apply_turn(self.reopen(), tid)
+        data = self.load("world/facts.json")
+        data["facts"] = [f for f in data["facts"] if "moleiro" not in f["statement"]]
+        self.c.write_now("world/facts.json", data)  # como ficou na campanha antes da correção
+
+        def codes():
+            return {w["code"] for w in validate_campaign(self.reopen()).warnings}
+        self.assertIn("ORACLE_FACT_MISSING", codes())
+        self.assert_refused("REF", facts=[{"oracle_of": "T999999"}])
+        self.play(facts=[{"oracle_of": tid}])
+        fact = next(f for f in self.load("world/facts.json")["facts"] if "moleiro" in f["statement"])
+        self.assertEqual((fact["established"]["turn"], fact["established"]["by"]), (tid, "oracle"))
+        self.assertNotIn("ORACLE_FACT_MISSING", codes())
+
+    def test_oracle_shows_what_is_recorded_before_rolling(self):
+        """Achado klein_caelwyn T000112: o DM perguntou se 'o homem voltou' e se 'era gente da casa' sem ver o F0062
+        ('um homem de fora da Casa Caelwyn'), e o oráculo contradisse o fato. Pergunta que toca fato gravado é recusada
+        sem dado, mostrando o fato; com --seen (o fato não responde), rola."""
+        self.play(facts=[{"statement": "No dia 4, um homem de fora da vila perguntou na ponte velha pelo moleiro desaparecido"}])
+        before = len(dice_mod.read_log(self.c.root))
+        q = "O homem que perguntou na ponte velha pelo moleiro desaparecido voltou hoje?"
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_oracle(self.reopen(), "incerto", q, why=WHY)
+        self.assertEqual(ctx.exception.code, "ORACLE_HAS_FACTS")
+        self.assertIn("homem de fora da vila", str(ctx.exception))
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
+        checks.run_oracle(self.reopen(), "incerto", q, why=WHY, seen=True, rng=scripted(30))
+        checks.run_oracle(self.reopen(), "incerto", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
+
     def test_answer_bands(self):
         """checks.json#oracle: extremos = excepcional; até 5 pontos do limite = 'SIM, mas' / 'NÃO, mas'."""
         cases = {"incerto": {3: "SIM (excepcional)", 10: "SIM (excepcional)", 11: "SIM", 45: "SIM", 46: "SIM, mas",

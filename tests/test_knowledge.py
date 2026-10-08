@@ -128,6 +128,18 @@ class KnowledgeTest(SandboxCase):
         self.assertEqual(rumor()["delivered"], reached)  # não se espalha mais
         self.assert_refused("REF", intent={"type": "meta.retcon"}, relevant=False, rumors=retract)
 
+    def test_wrong_fact_is_retracted_only_in_retcon(self):
+        """Achado klein_caelwyn T000115: o F0062 gravou 'um homem de fora da Casa Caelwyn', e o retcon aprovado ('era o
+        valete') não tinha como tirá-lo; a correção entrou como fato novo e o errado ficou de pé. Fato também se retira
+        só em /retcon, como conhecimento e rumor: fica no arquivo, marcado."""
+        fid = self.play(facts=[{"statement": "Um estranho de fora da vila perguntou pelo moleiro"}])["assigned"]["facts"][0]
+        retract = [{"retract": fid, "reason": "retcon:era_o_valete"}]
+        self.assert_refused("RETRACT_RETCON_ONLY", facts=retract)
+        self.play(intent={"type": "meta.retcon"}, relevant=False, facts=retract)
+        fact = next(f for f in self.load("world/facts.json")["facts"] if f["id"] == fid)
+        self.assertEqual(fact["retracted"]["reason"], "retcon:era_o_valete")
+        self.assert_refused("REF", intent={"type": "meta.retcon"}, relevant=False, facts=retract)
+
     def test_learning_by_being_told(self):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, knowledge_changes=[
             {"holder": PC, "item": {"belief": "O moleiro deve dinheiro ao agiota", "source": "told", "via": "npc_bruno",

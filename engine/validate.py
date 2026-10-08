@@ -561,6 +561,13 @@ def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
     ids = [f.get("id") for f in facts.get("facts", [])]
     if len(ids) != len(set(ids)):
         rep.error("SCHEMA", "fatos com id duplicado", "world/facts.json")
+    # a resposta do oráculo vale para sempre como fato (gm/dice_and_oracle.md); achado klein_caelwyn T000112: 14 sumiram
+    have = {f.get("statement") for f in facts.get("facts", [])}
+    lost = sorted({t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
+                   for o in t.get("oracle") or [] if f"{o.get('question')} → {o.get('answer')}" not in have})
+    if lost:
+        rep.warn("ORACLE_FACT_MISSING", f"resposta de oráculo sem fato em {', '.join(lost)}: grave num turno meta.ledger com "
+                                        f"facts: [{{\"oracle_of\": \"<turno>\"}}] (uma por turno)", "world/facts.json")
     for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
         for reach in r.get("reach", []):
             if c.location(reach.get("to")) is None:

@@ -569,14 +569,36 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
     return out
 
 
+def recorded_facts(c: Campaign, question: str) -> list[tuple[str, str]]:
+    """Fatos gravados que tocam a pergunta (checks.json#oracle.recorded_facts); as respostas de oráculo também são fatos.
+    ponytail: palavras em comum, não sentido; pega o mesmo assunto, não a contradição — quem lê o fato é o GM."""
+    rule = R.oracle_rules(c.universe).get("recorded_facts") or {}
+    if not rule:
+        return []
+    common = set(rule.get("common_words", []))
+
+    def words(s: str) -> set[str]:
+        return {w for w in re.findall(r"[a-zà-ÿ]{%d,}" % int(rule.get("min_word_len", 5)), s.lower()) if w not in common}
+
+    pool = [(f["id"], f["statement"]) for f in c.load("world/facts.json", {"facts": []}).get("facts", []) if not f.get("retracted")]
+    q = words(question)
+    hits = sorted(((len(q & words(s)), fid, s) for fid, s in pool), reverse=True)
+    return [(fid, s) for n, fid, s in hits if n >= int(rule.get("min_shared", 4))][:int(rule.get("max_shown", 3))]
+
+
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
-               rng: Callable[[int], int] | None = None) -> dict:
+               rng: Callable[[int], int] | None = None, seen: bool = False) -> dict:
     """Fato do mundo que o estado não responde (gm/dice_and_oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
     u = c.universe
     chance = R.oracle_chance(u, likelihood)
     misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))
     if misuse:
         raise EngineError(*misuse)
+    known = [] if seen else recorded_facts(c, question)
+    if known:
+        raise EngineError("ORACLE_HAS_FACTS", "já gravado sobre isso — " + " · ".join(f"{fid}: {s}" for fid, s in known)
+                          + " — se um responde, o fato vence e não se pergunta; se contradiz, é /retcon (facts retract); se não "
+                            "responde, repita com --seen (checks.json#oracle.recorded_facts)")
     rel = data = None
     if turn:
         from .apply import turn_rel

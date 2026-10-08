@@ -12,6 +12,41 @@
 
 ## Resolvidos
 
+- 2026-10-07 · `klein_caelwyn` T000104/T000112/T000115 · **Fato errado não
+  tem como ser retirado por retcon, e oráculos se contradisseram.** No
+  T000104, o oráculo perguntou se "alguém de fora da Casa Caelwyn" pediu
+  pelo flecheiro (SIM), e o F0062 gravou "um homem de fora da Casa
+  Caelwyn". No T000112, o DM perguntou se "o homem voltou" (SIM) e se era
+  "gente da própria casa Caelwyn" (SIM), e no T000113 o oráculo disse que
+  era o valete de Gerhardt. O DM não conferiu o F0062 antes de perguntar. O
+  jogador aprovou o retcon "mesmo homem" (os vigias não o reconheceram).
+  Hoje `world/facts.json` não aceita `set` nem `retract` (PERMISSION, campo
+  dedicado `facts`), então a correção entrou como fato novo e o F0062
+  continua com o texto errado. Esperado: (1) `facts: [{"retract": "F…",
+  "reason": "retcon:…"}]` num `meta.retcon` (ou numa correção aprovada), como
+  já existe para conhecimento e rumor; (2) talvez um aviso quando a pergunta
+  do oráculo contradiz um fato gravado sobre o mesmo sujeito. Arquivos
+  suspeitos: `engine/apply.py` (facts), `gm/dice_and_oracle.md`. **Causa
+  achada no Dev:** a resposta do oráculo só virava fato se continuasse no
+  campo `facts` do turno, e o script do DM, ao preencher o turno, troca esse
+  campo inteiro. Assim, 14 das 42 respostas nunca chegaram a
+  `world/facts.json`, entre elas a errada do T000104 e todas as do valete
+  (T000112, T000113). O estado não tinha como "responder" na hora de
+  perguntar. **Resolvido (2026-10-07):** (1) `facts: [{"retract": "F…",
+  "reason": "retcon:…"}]` só em `meta.retcon` (`RETRACT_RETCON_ONLY`). O
+  fato fica marcado `retracted` e sai da consulta. (2) O `apply` grava a
+  resposta pelo registro `oracle` do turno. A resposta antiga que ficou sem
+  fato gera o aviso `ORACLE_FACT_MISSING`, e se grava com `facts:
+  [{"oracle_of": "T…"}]` com o turno de origem. (3) Antes de rolar, o
+  oráculo procura fatos que dividem 4 palavras de 5 letras ou mais com a
+  pergunta (`rules/checks.json#oracle.recorded_facts`). Achando, recusa sem
+  dado e mostra os fatos (`ORACLE_HAS_FACTS`); `--seen` confirma que eles
+  não respondem. Medido na campanha, pararia 7 das 42 perguntas, entre
+  elas a do "homem que voltou", com o F0062. Testes em `test_knowledge.py`
+  e `test_rules.py` (reprovam no código antigo). Numa cópia da campanha, as
+  14 respostas foram regravadas, o F0062 e a resposta errada do T000104
+  foram retirados, e o `validate` ficou limpo.
+
 - 2026-10-07 · `klein_caelwyn` T000112 · **NAME_UNREGISTERED acusa nome de
   técnica herdada que está na ficha.** A narrativa cita "Jutsushiki Junten:
   Ao" e "Jutsushiki Hanten: Aka", nomes exatos de
