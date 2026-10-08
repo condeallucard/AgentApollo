@@ -8,7 +8,12 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-07 · `klein_caelwyn` T000119 · **TIME_LABEL_CLOCK lê "tarde da
+  noite" como "tarde".** A cena gravou "tarde da noite do dia 7" com o
+  relógio às 22:32, e o aviso pede 12h–18h. "Tarde da noite" é noite alta em
+  português. Esperado: a expressão "tarde da noite" (e "de madrugada") não
+  conta como período "tarde". Arquivo suspeito: o checador de
+  TIME_LABEL_CLOCK.
 
 ## Resolvidos
 
