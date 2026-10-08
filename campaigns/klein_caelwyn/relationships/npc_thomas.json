@@ -3,17 +3,22 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
       "wound": "Não ter estado no jardim no dia da flecha",
-      "last_scene": "T000022",
+      "last_scene": "T000086",
       "history": [
         {
           "turn": "T000021",
           "change": 1,
           "why": "o herdeiro o mandou procurar quem foi, onze anos depois"
+        },
+        {
+          "turn": "T000105",
+          "change": 1,
+          "why": "promessa cumprida dos dois lados: voltou ao pôr do sol com o relato, como prometeu (T084); o herdeiro confiou a ele a leitura sobre Lorenz e a condução da investigação (T085–T086)"
         }
       ]
     }

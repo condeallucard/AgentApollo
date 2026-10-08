@@ -4,20 +4,17 @@
   "plan": null,
   "intentions": [
     "Estudar o anel do disco no decalque",
-    "Saber mais do hóspede de olhos de céu",
+    "Esperar o Wyn voltar com o que dizer",
     "Guardar o segredo do veio"
   ],
-  "mood": "absorta",
+  "mood": "intrigada",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Antes de dormir, pela manhã, prende o decalque na parede do quarto e começa uma lista de todo anel que já leu em escrita antiga; ainda sem resposta",
-    "uses_knowledge": [
-      "K0563",
-      "K0570"
-    ]
+    "turn": "T000123",
+    "decision": "Depois de percorrer a lista de anéis que já leu, manda pela guilda um bilhete ao Wyn: nenhum parecido, é escrita que ela nunca viu; que venha quando tiver o que dizer",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -45,6 +42,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000088",
+  "last_appearance_turn": "T000123",
   "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido"
 }

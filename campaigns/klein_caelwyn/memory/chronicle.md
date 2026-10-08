@@ -48,3 +48,15 @@
 - K450 Primavera 6: Klein é empossado Guardião das Proteções no Salão Grande: aceita com a reverência de Margit e uma piada, assina sem a faixa e deixa sair uma fresta da mana de Calamidade; o salão fica sem som por um batimento e a corte lê o poder como ameaça (E000137)
 - K450 Primavera 6, 09:00: Klein Caelwyn é empossado Guardião das Proteções do Palácio de Prata; ao assinar, a corte sente a Calamidade.
 - K450 Primavera 6, 09:00: Klein Caelwyn é empossado Guardião das Proteções; ao assinar, a corte vê pela primeira vez as paredes que a guardam (retcon do T000093).
+- K450 Primavera 6, 09:05: Com o selo de Guardião, Klein recebe da coroa o Anel das Muralhas e a Palavra do Guardião.
+- K450 Primavera 6, 10:45: Na galeria do Palácio de Prata, Lorenz Valdric ensina ao herdeiro Caelwyn o Corte Celeste e os dois viram sócios na caça ao homem da flecha.
+- K450 Primavera 7: Thomas segue o homem que voltou a perguntar pelo flecheiro até a porta de serviço do solar Caelwyn, por onde ele entra como quem tem a chave; ao pôr do sol, conta ao herdeiro antes de contar a Lorenz (E000153)
+- K450 Primavera 7: Klein lê o solar inteiro com os Seis Olhos: no escritório da ala oeste, sob uma barreira de silêncio, Gerhardt ouve o valete que acabou de voltar da Rua dos Cordoeiros; Thomas reconhece a cadeira do valete (E000156)
+- K450 Primavera 7: Klein conta a Aurel e Seraphine que o valete de Gerhardt está envolvido na história da flecha e vai falar com o avô; Aurel vai atrás (E000158)
+- K450 Primavera 7: Klein bate na porta do escritório de Gerhardt; Gerhardt desfaz a barreira de silêncio, abre e manda entrar o neto e o filho; o valete, de botas sujas da cidade baixa, levanta-se de um pulo (E000159)
+- K450 Primavera 7: No escritório, Klein tira a faixa e intimida o valete, que confessa: Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro; Gerhardt assume a ordem e diz que, se quisesse esconder algo do jardim, mandaria calar a rua (E000160)
+- K450 Primavera 7: Klein escreve a Sir Thomas pedindo processo formal no conselho da Casa Caelwyn contra Gerhardt, por abuso de poder e interferência na investigação; Aurel assina como testemunha; a carta, lacrada com o anel de Guardião, vai pelo valete; Gerhardt aceita que o conselho decida (E000161)
+- K450 Primavera 7, 18:57: Klein Caelwyn pede processo formal no conselho da própria casa contra o avô Gerhardt.
+- K450 Primavera 7: No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita (E000164)
+- K450 Primavera 8: Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian (E000171)
+- K450 Primavera 8, 21:00: O Wyn sobe a rank C da guilda de Ars.

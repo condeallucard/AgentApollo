@@ -1,0 +1,28 @@
+{
+  "id": "quest_d_escolta_mensageiro",
+  "title": "Escolta curta: mensageiro até o posto da estrada norte",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Levar o mensageiro e a bolsa dele inteiros até o posto",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162013,
+  "reward": {
+    "copper": 40,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): escolta curta, feito limpo"
+}

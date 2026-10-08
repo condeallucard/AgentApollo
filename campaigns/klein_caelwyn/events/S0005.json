@@ -1,0 +1,826 @@
+{
+  "session": "S0005",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "reward_of": "E000066",
+      "reward": {
+        "category": "artefato",
+        "rank": "C",
+        "item": "Anel das Muralhas",
+        "uso_hoje": "de qualquer ponto de Ars, sente quando uma proteção do palácio é forçada ou rompida, e onde"
+      },
+      "id": "E000140",
+      "turn": "T000100",
+      "day": 162005,
+      "minute": 545,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "reward_of": "E000137",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "C",
+        "item": "Palavra do Guardião",
+        "uso_hoje": "fecha qualquer ala do Palácio de Prata por um dia e veta a entrada armada de qualquer um, exceto a guarda real, sem pedir à coroa"
+      },
+      "id": "E000141",
+      "turn": "T000100",
+      "day": 162005,
+      "minute": 545,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein põe o Anel das Muralhas e diz a Aurel que Guardião é um bom título; Aurel responde que continua a chamá-lo de filho",
+      "actors": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "importance": 3,
+      "id": "E000142",
+      "turn": "T000101",
+      "day": 162005,
+      "minute": 610,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois da corte, Lorenz leva Klein a uma galeria lateral do palácio, sem guarda; Sir Thomas fica no batente, Mirabel na porta do salão",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "id": "E000143",
+      "turn": "T000101",
+      "day": 162005,
+      "minute": 610,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria, Klein provoca Lorenz deixando aberta a chance de matá-lo; Lorenz mostra as mãos vazias e conta que um homem de fora perguntou na Rua dos Cordoeiros pelo flecheiro e por quem mais o procura",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "id": "E000144",
+      "turn": "T000104",
+      "day": 162005,
+      "minute": 613,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz concorda que o homem queria saber quem procura o flecheiro e confessa o motivo: a corte bateria primeiro na casa Valdric; propõe ficar com a Rua dos Cordoeiros, seguir o homem se voltar e passar a Sir Thomas, de boca, o que achar, se os homens de Thomas deixarem a rua",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "id": "E000145",
+      "turn": "T000107",
+      "day": 162005,
+      "minute": 616,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein e Lorenz viram sócios na caça ao homem da Rua dos Cordoeiros: rodízio sem perguntas, manhã dos Valdric e tarde de Sir Thomas, que acerta os turnos",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "id": "E000146",
+      "turn": "T000109",
+      "day": 162005,
+      "minute": 645,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste, em forma e sem cortar, pela filha que saiu do duelo inteira e campeã",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "reward_of": [
+        "E000027",
+        "E000028",
+        "E000029"
+      ],
+      "reward": {
+        "category": "tecnica",
+        "rank": "B",
+        "item": "Corte Celeste",
+        "uso_hoje": "Golpe da Luz vertical na escala da espada Santo: racha escudo, elmo e o chão atrás"
+      },
+      "id": "E000147",
+      "turn": "T000109",
+      "day": 162005,
+      "minute": 645,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein repete devagar, com o punho e sem soltar nada, a forma do Corte Celeste; Lorenz diz que o mestre dele ia odiar e ter medo",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "importance": 3,
+      "id": "E000148",
+      "turn": "T000110",
+      "day": 162005,
+      "minute": 721,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na saída do palácio, Mirabel nota que o pai ensinou algo ao herdeiro; no pátio, Lorenz acena para Klein à vista de Gerhardt, que, na carruagem, diz que Lorenz Valdric não dá nada de graça",
+      "actors": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 3,
+      "id": "E000149",
+      "turn": "T000110",
+      "day": 162005,
+      "minute": 721,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda, Konrad entrega ao Wyn a Capa do Veio, curtida com o couro da cobra-d'água",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 5,
+      "reward_of": "E000093",
+      "reward": {
+        "category": "artefato",
+        "rank": "C",
+        "item": "Capa do Veio",
+        "uso_hoje": "abafa a assinatura de mana de quem a veste para quem não tem olho mágico (não engana Seis Olhos, olho demoníaco nem nada antigo)"
+      },
+      "id": "E000150",
+      "turn": "T000111",
+      "day": 162006,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O Wyn faz três cartões D numa tarde: ervas de febre, a matilha da estrada leste e uma escolta de tecidos",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 3,
+      "id": "E000151",
+      "turn": "T000111",
+      "day": 162006,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O Wyn faz mais três cartões D: casca de salgueiro, os javalis das hortas e uma escolta de mensageiro",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 3,
+      "id": "E000152",
+      "turn": "T000112",
+      "day": 162006,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Thomas segue o homem que voltou a perguntar pelo flecheiro até a porta de serviço do solar Caelwyn, por onde ele entra como quem tem a chave; ao pôr do sol, conta ao herdeiro antes de contar a Lorenz",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 7,
+      "id": "E000153",
+      "turn": "T000112",
+      "day": 162006,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Ulrich manda ao solar o registro das proteções da porta leste e a hora da inspeção do dia 10",
+      "actors": [
+        "npc_ulrich"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000154",
+      "turn": "T000112",
+      "day": 162006,
+      "minute": 1110,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Odília abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
+      "actors": [
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_odilia"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000155",
+      "turn": "T000112",
+      "day": 162006,
+      "minute": 1110,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein lê o solar inteiro com os Seis Olhos: no escritório da ala oeste, sob uma barreira de silêncio, Gerhardt ouve o valete que acabou de voltar da Rua dos Cordoeiros; Thomas reconhece a cadeira do valete",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 7,
+      "id": "E000156",
+      "turn": "T000113",
+      "day": 162006,
+      "minute": 1115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein manda Thomas contar a Lorenz, como combinado; Thomas vai agora à casa Valdric",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "id": "E000157",
+      "turn": "T000113",
+      "day": 162006,
+      "minute": 1115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein conta a Aurel e Seraphine que o valete de Gerhardt está envolvido na história da flecha e vai falar com o avô; Aurel vai atrás",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "importance": 6,
+      "id": "E000158",
+      "turn": "T000114",
+      "day": 162006,
+      "minute": 1121,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein bate na porta do escritório de Gerhardt; Gerhardt desfaz a barreira de silêncio, abre e manda entrar o neto e o filho; o valete, de botas sujas da cidade baixa, levanta-se de um pulo",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 6,
+      "id": "E000159",
+      "turn": "T000114",
+      "day": 162006,
+      "minute": 1121,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No escritório, Klein tira a faixa e intimida o valete, que confessa: Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro; Gerhardt assume a ordem e diz que, se quisesse esconder algo do jardim, mandaria calar a rua",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 7,
+      "id": "E000160",
+      "turn": "T000115",
+      "day": 162006,
+      "minute": 1125,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein escreve a Sir Thomas pedindo processo formal no conselho da Casa Caelwyn contra Gerhardt, por abuso de poder e interferência na investigação; Aurel assina como testemunha; a carta, lacrada com o anel de Guardião, vai pelo valete; Gerhardt aceita que o conselho decida",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 7,
+      "id": "E000161",
+      "turn": "T000118",
+      "day": 162006,
+      "minute": 1137,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein diz a Gerhardt que é leal à família e jamais será real; Gerhardt responde que é leal à família há cinquenta anos",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 5,
+      "id": "E000162",
+      "turn": "T000118",
+      "day": 162006,
+      "minute": 1137,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein gasta o prêmio da aposta: Apeiron responde que não sabe quem pagou a flecha do jardim",
+      "actors": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 4,
+      "id": "E000163",
+      "turn": "T000119",
+      "day": 162006,
+      "minute": 1352,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita",
+      "actors": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "npc_liese",
+        "npc_osric",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 6,
+      "id": "E000164",
+      "turn": "T000119",
+      "day": 162006,
+      "minute": 1352,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Thomas confirma ao herdeiro que recebeu a carta do valete e conta que Lorenz mantém os vigias, agradece por não esconder e diz que Gerhardt sabe que há algo para achar",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "id": "E000165",
+      "turn": "T000119",
+      "day": 162006,
+      "minute": 1352,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein pede a Thomas o livro-caixa da casa de K439, discreto, e que avise Lorenz do conselho do dia 9",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 4,
+      "id": "E000166",
+      "turn": "T000121",
+      "day": 162006,
+      "minute": 1372,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No telhado da estrebaria, Klein deita ao lado de Apeiron olhando as estrelas; Apeiron diz que temia vê-lo sozinho neste mundo e que no jantar contaram os dedos dele",
+      "actors": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 4,
+      "id": "E000167",
+      "turn": "T000121",
+      "day": 162006,
+      "minute": 1372,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Konrad promove o Wyn de D para C pela via rápida da guilda; o Wyn faz a exclusiva C da escolta de prata sem combate",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 5,
+      "id": "E000168",
+      "turn": "T000123",
+      "day": 162007,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ithriel manda pela guilda um bilhete ao Wyn: nenhum anel que ela já leu se parece com o do disco",
+      "actors": [
+        "npc_ithriel"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000169",
+      "turn": "T000123",
+      "day": 162007,
+      "minute": 1260,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aurel convoca por bilhete o conselho para o dia 9; Gerhardt reúne Odília e Bertram de manhã para contar votos",
+      "actors": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_aurel"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000170",
+      "turn": "T000123",
+      "day": 162007,
+      "minute": 1260,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 6,
+      "id": "E000171",
+      "turn": "T000123",
+      "day": 162007,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Lorenz põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000172",
+      "turn": "T000123",
+      "day": 162007,
+      "minute": 1260,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

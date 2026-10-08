@@ -20,7 +20,8 @@
     "background": "Cavaleiro vassalo, mestre de armas da Casa Caelwyn há vinte anos e responsável pela guarda da casa; no dia da flecha (K439) tinha posto dois homens no jardim e foi conferir o portão norte; tem voto no conselho por serviço, não por sangue",
     "earth_background": null,
     "wants": "Ver o herdeiro lutar de verdade uma vez",
-    "wound": "Não ter estado no jardim no dia da flecha"
+    "wound": "Não ter estado no jardim no dia da flecha",
+    "unique": "Fala uma frase só, e a frase já é a decisão tomada"
   },
   "stats": {
     "attributes": {

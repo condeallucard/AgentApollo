@@ -892,6 +892,321 @@
         "day": 162005,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0062",
+      "statement": "No dia 4 da primavera de K450, fim da tarde, um homem de fora da Casa Caelwyn perguntou na Rua dos Cordoeiros pelo flecheiro Ossian e se mais alguém o procurava; os vigias de Lorenz guardaram o rosto dele e não o seguiram",
+      "about": [
+        "npc_ossian",
+        "npc_lorenz"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000104",
+        "day": 162005,
+        "by": "event"
+      },
+      "retracted": {
+        "turn": "T000117",
+        "reason": "retcon:mesmo_homem (aprovado pelo jogador, T000115)"
+      }
+    },
+    {
+      "id": "F0063",
+      "statement": "No dia 7 da primavera de K450, à tarde, o homem que pergunta pelo flecheiro Ossian voltou à Rua dos Cordoeiros e perguntou de novo à cordoeira; Sir Thomas o seguiu até a porta de serviço do solar Caelwyn, onde ele entrou sem bater, como quem tem a chave; é gente da casa Caelwyn; Thomas não viu o rosto e o homem olhou para trás uma vez na ponte da cidade baixa",
+      "about": [
+        "npc_thomas",
+        "loc_solar_caelwyn",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0064",
+      "statement": "O homem que pergunta pelo flecheiro Ossian na Rua dos Cordoeiros é o valete de Gerhardt Caelwyn: ao pôr do sol do dia 7 ele estava no escritório de Gerhardt, no solar, com a mana ainda acelerada da subida, sob uma barreira de silêncio que Gerhardt teceu",
+      "about": [
+        "npc_gerhardt",
+        "loc_solar_caelwyn",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000113",
+        "day": 162006,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0065",
+      "statement": "Correção de F0062 (retcon aprovado pelo jogador, T000115): o homem que perguntou pelo flecheiro Ossian no dia 4 da primavera de K450 era o valete de Gerhardt, de roupa de cidade baixa; os vigias de Lorenz guardaram o rosto, não o reconheceram como gente da Casa Caelwyn e não o seguiram. Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro",
+      "about": [
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao",
+        "retcon"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000115",
+        "day": 162006,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0066",
+      "statement": "Lorenz Valdric sabe de algo concreto (que nunca contou) sobre alguma das duas tentativas contra Klein? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0067",
+      "statement": "Na oficina vazia do flecheiro (Rua dos Cordoeiros), há algum vestígio que os Seis Olhos percebam e os homens de Lorenz não viram onze anos atrás? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0068",
+      "statement": "A guilda de Ars tem algum registro útil sobre o flecheiro Ossian (fornecedor, contrato, pedido) de onze anos atrás? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000037",
+        "day": 162002,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0069",
+      "statement": "Thomas descobriu, num dia de perguntas no cais, para onde Ossian foi (vivo ou morto)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000044",
+        "day": 162002,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0070",
+      "statement": "Thomas achou alguém que viu Ossian com o cliente da 'casa de cima' antes de sumir? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000044",
+        "day": 162002,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0071",
+      "statement": "Os vigias de Lorenz na Rua dos Cordoeiros viram alguém, fora da gente da Casa Caelwyn, perguntar pelo flecheiro Ossian desde que começaram a vigiar? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000104",
+        "day": 162005,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000117",
+        "reason": "retcon:mesmo_homem (aprovado pelo jogador, T000115)"
+      }
+    },
+    {
+      "id": "F0072",
+      "statement": "O homem que perguntou pelo flecheiro voltou à Rua dos Cordoeiros no dia 7? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0073",
+      "statement": "Quando o homem voltou à Rua dos Cordoeiros no dia 7, era de manhã (turno dos Valdric) e não de tarde (turno de Thomas)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0074",
+      "statement": "O lugar onde o homem foi parar, seguido da Rua dos Cordoeiros, é a porta de serviço de uma casa nobre da cidade alta? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0075",
+      "statement": "A porta de serviço onde o homem entrou é a da casa Valdric da cidade alta? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0076",
+      "statement": "A porta de serviço onde o homem entrou é a do solar Caelwyn? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0077",
+      "statement": "O homem que entrou pela porta de serviço do solar é gente da própria casa Caelwyn (e não um de fora que leva recado a alguém de dentro)? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000112",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0078",
+      "statement": "Gerhardt está dentro do solar Caelwyn agora, ao pôr do sol do dia 7? → SIM, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000113",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0079",
+      "statement": "O homem que entrou pela porta de serviço é o valete de Gerhardt? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000113",
+        "day": 162006,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0080",
+      "statement": "Lorenz pôs um homem olhando, de longe, a porta de serviço do solar Caelwyn (dia 8 da primavera de K450)",
+      "about": [
+        "npc_lorenz",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "urso",
+        "vigia"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000123",
+        "day": 162007,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0081",
+      "statement": "O livro-caixa da Casa Caelwyn de K439 tem uma saída de ouro sem destino claro nos dias do outono em que Ossian recebeu a encomenda paga em ouro? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000123",
+        "day": 162007,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0082",
+      "statement": "Ithriel achou, nos livros de escrita antiga que ela lê, algum anel parecido com o do disco do veio? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000123",
+        "day": 162007,
+        "by": "oracle"
+      }
     }
   ]
 }

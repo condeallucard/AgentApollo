@@ -1,0 +1,615 @@
+{
+  "turn": "T000112",
+  "session": "S0005",
+  "base_revision": 108,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 420
+  },
+  "player_input": "(skip, dia 7: guilda, treino e Fragmento)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas"
+    ],
+    "summary": "Skip, dia 7: três quests D, prática das partes contidas da Herança sozinho fora dos muros, treino do básico; o skip para no relato de Thomas (decisão do jogador)"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json#heritage.release_stages",
+    "universes/mushoku_tensei/rules/guild.json#promotion",
+    "agent_state/npc_thomas.json",
+    "agent_state/npc_liese.json",
+    "agent_state/npc_odilia.json",
+    "agent_state/npc_ulrich.json",
+    "memory/persistent.json",
+    "gm/dice_and_oracle.md"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_thomas",
+      "purpose": "Seguir sem ser visto, pela cidade baixa, o homem que voltou a perguntar pelo flecheiro",
+      "attribute": "AGI",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "skill": "furtividade",
+      "formula": "1d20+1",
+      "mode": "normal",
+      "dice": [
+        11
+      ],
+      "kept": 11,
+      "modifier": 1,
+      "total": 12,
+      "margin": 0,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000065",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 13 → mod +1 (ficha npc_thomas) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O homem que perguntou pelo flecheiro voltou à Rua dos Cordoeiros no dia 7?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Esteve lá no dia 4 e já soube pela cordoeira que alguém procura; voltar num dia determinado, três dias depois, é pouco provável; não há nada no estado que o traga de volta",
+      "roll": 8,
+      "answer": "SIM",
+      "log_id": "D000063"
+    },
+    {
+      "question": "Quando o homem voltou à Rua dos Cordoeiros no dia 7, era de manhã (turno dos Valdric) e não de tarde (turno de Thomas)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Da primeira vez veio no fim da tarde; nada no estado fixa a hora da volta",
+      "roll": 78,
+      "answer": "NÃO",
+      "log_id": "D000064"
+    },
+    {
+      "question": "O lugar onde o homem foi parar, seguido da Rua dos Cordoeiros, é a porta de serviço de uma casa nobre da cidade alta?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ossian largou a guilda por uma encomenda de 'uma casa de cima' paga em ouro; quem vigia quem procura o flecheiro serve quem pagou; mas pode ser um intermediário de taberna",
+      "roll": 28,
+      "answer": "SIM",
+      "log_id": "D000066"
+    },
+    {
+      "question": "A porta de serviço onde o homem entrou é a da casa Valdric da cidade alta?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Lorenz caça o mesmo homem e Thomas conhece aquela porta (T068); quem vigia quem procura não costuma dormir na casa de um dos que procuram; mas a casa de Lorenz tem gente além de Lorenz",
+      "roll": 66,
+      "answer": "NÃO",
+      "log_id": "D000067"
+    },
+    {
+      "question": "A porta de serviço onde o homem entrou é a do solar Caelwyn?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Quem é da casa Caelwyn já sabe pelo conselho que Thomas investiga e não precisaria perguntar à cordoeira; mas o valete de Gerhardt já espionou o herdeiro antes",
+      "roll": 22,
+      "answer": "SIM",
+      "log_id": "D000068"
+    },
+    {
+      "question": "O homem que entrou pela porta de serviço do solar é gente da própria casa Caelwyn (e não um de fora que leva recado a alguém de dentro)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Entrou pela porta de serviço sem bater, mas Thomas, que conhece a casa, não o reconheceu na rua de longe; um de fora levando recado também usaria a porta de serviço",
+      "roll": 43,
+      "answer": "SIM",
+      "log_id": "D000069"
+    }
+  ],
+  "resolution": "Quests D por escala. Herança: Ao e Aka em forma contida (cast registrado); a tentativa de passar do estágio contido não sai (RELEASE: 'inicial' só com marco médio numa cena). Treino +3 h. Iniciativas vencidas (tick do dia 7): Liese pede a Tobi que a chame no treino e assiste; Odília abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião; Ulrich manda o registro da porta leste e a hora da inspeção; Thomas segue no turno da tarde. Fama: R0011 (herdeiro) e R0009 (Wyn) chegaram a Ars. Oráculos D000063–D000068: o homem voltou à tarde (turno de Thomas), entrou pela porta de serviço do solar Caelwyn e é gente da casa. Check de Thomas: sucesso por um fio (margem 0, faixa do 'mas'): seguiu até a porta, mas o homem olhou para trás na ponte e Thomas não viu o rosto. Thomas decide contar primeiro ao herdeiro e ainda não contou a Lorenz. Interrupção do skip: decisão do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "No turno da tarde, vê o homem perguntar à cordoeira de novo, segue-o até a porta de serviço do solar Caelwyn e, antes de contar a Lorenz como combinado, conta primeiro ao herdeiro e espera a ordem dele",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "tenso, contido",
+        "intentions": [
+          "Saber do herdeiro se conta a Lorenz hoje",
+          "Olhar a própria casa, começando pelo valete de Gerhardt"
+        ]
+      }
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Pede a Tobi que a chame quando o irmão treinar e assiste da porta da estrebaria, imitando o pé de trás",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "curiosa",
+        "intentions": [
+          "Aprender a seguir o passo do irmão",
+          "Cobrar a promessa quando o lugar for para ela"
+        ]
+      }
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calculista",
+        "trajectory": "não definida",
+        "intentions": [
+          "Equilibrar o tesouro: o noivado caiu, o ofício de Guardião entra"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Manda ao solar, por um pajem, o registro das proteções da porta leste e a hora da inspeção do dia 10, sem que ninguém peça",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "formal",
+        "trajectory": "não definida",
+        "intentions": [
+          "Que o Guardião saiba do problema antes que ele entre"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Assiste à prática da Herança de um galho alto, calado",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_casca_salgueiro.json",
+      "value": {
+        "id": "quest_d_casca_salgueiro",
+        "title": "Casca de salgueiro-negro do brejo fora do portão sul",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Trazer um saco de casca de salgueiro-negro para a tinturaria",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162013,
+        "reward": {
+          "copper": 30,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): coleta fora dos muros, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 30,
+      "reason": "quest D concluída (quest_d_casca_salgueiro), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_javalis_hortas.json",
+      "value": {
+        "id": "quest_d_javalis_hortas",
+        "title": "Os javalis que reviram as hortas fora do portão sul",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Tirar os javalis das hortas antes da colheita",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162013,
+        "reward": {
+          "copper": 45,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): monstros menores, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 45,
+      "reason": "quest D concluída (quest_d_javalis_hortas), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_escolta_mensageiro.json",
+      "value": {
+        "id": "quest_d_escolta_mensageiro",
+        "title": "Escolta curta: mensageiro até o posto da estrada norte",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Levar o mensageiro e a bolsa dele inteiros até o posto",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162013,
+        "reward": {
+          "copper": 40,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): escolta curta, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 40,
+      "reason": "quest D concluída (quest_d_escolta_mensageiro), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -8,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -8,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.D",
+      "value": 6,
+      "reason": "mais três quests D concluídas no dia 7"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três quests D seguidas sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino de tarde no pátio: aquecimento e boxe Deus-Norte"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions",
+      "value": {
+        "loc_ars": {
+          "renome": 50,
+          "reputacao": 70,
+          "epithets": [
+            "o herdeiro de olhos de céu"
+          ]
+        }
+      },
+      "reason": "rumor:R0011 chegou a Ars (a posse: a corte viu as paredes e aplaudiu de pé); +10 renome, +5 reputação, combinado com o jogador"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "names",
+      "value": {
+        "Wyn": {
+          "regions": {
+            "loc_ars": {
+              "renome": 40,
+              "reputacao": 60,
+              "epithets": [
+                "o Wyn da Três Barris"
+              ]
+            }
+          }
+        }
+      },
+      "reason": "rumor:R0009 (as Wyn) chegou a Ars: o cais diz que foi o Wyn quem acabou com os bichos e a cobra; +5 renome do Wyn"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "O homem que pergunta pelo flecheiro (dia 4, e de novo no dia 7) é gente da casa Caelwyn: Thomas o seguiu até a porta de serviço do solar; não viu o rosto. Sociedade com Lorenz: rodízio na Rua dos Cordoeiros (manhã Valdric, tarde Thomas), e o outro fica sabendo no mesmo dia",
+      "reason": "achado concreto no turno (oráculos D000065–D000068, check de Thomas)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_apeiron.json",
+      "path": "trajectory",
+      "value": "Do espectador divertido para o professor que começa a se importar: depois da galeria, assiste aos treinos sem comentar, como quem espera o aluno passar de um limite que ele conhece",
+      "reason": "skip: trajetória anda (gm/time_and_world.md)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_liese.json",
+      "path": "trajectory",
+      "value": "Laço de irmã: quer ir junto quando o irmão sair escondido; agora também quer estar perto quando ele treina, para aprender a seguir o passo dele",
+      "reason": "skip: trajetória anda (gm/time_and_world.md)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_thomas.json",
+      "path": "trajectory",
+      "value": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa",
+      "reason": "skip: trajetória anda (gm/time_and_world.md)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No dia 7 da primavera de K450, à tarde, o homem que pergunta pelo flecheiro Ossian voltou à Rua dos Cordoeiros e perguntou de novo à cordoeira; Sir Thomas o seguiu até a porta de serviço do solar Caelwyn, onde ele entrou sem bater, como quem tem a chave; é gente da casa Caelwyn; Thomas não viu o rosto e o homem olhou para trás uma vez na ponte da cidade baixa",
+      "about": [
+        "npc_thomas",
+        "loc_solar_caelwyn",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "O Wyn faz mais três cartões D: casca de salgueiro, os javalis das hortas e uma escolta de mensageiro",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "world",
+      "summary": "Thomas segue o homem que voltou a perguntar pelo flecheiro até a porta de serviço do solar Caelwyn, por onde ele entra como quem tem a chave; ao pôr do sol, conta ao herdeiro antes de contar a Lorenz",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "world",
+      "summary": "Ulrich manda ao solar o registro das proteções da porta leste e a hora da inspeção do dia 10",
+      "actors": [
+        "npc_ulrich"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit"
+      ],
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "world",
+      "summary": "Odília abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
+      "actors": [
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_odilia"
+      ],
+      "importance": 2,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 7: três quests D; Ao e Aka contidos no bosque, a porta do estágio seguinte sem maçaneta; treino com Liese olhando; Ulrich manda o registro da porta leste; fama da posse e do Wyn chegam a Ars. Pôr do sol: Thomas seguiu o homem até a porta de serviço do solar Caelwyn; gente da casa; ainda não contou a Lorenz.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O homem que vigia quem procura o flecheiro é gente da casa Caelwyn: no dia 7 entrou pela porta de serviço do solar, como quem tem a chave (Thomas seguiu, não viu o rosto; ele olhou para trás na ponte)",
+        "importance": 9,
+        "related": [
+          "pc_klein",
+          "npc_thomas",
+          "loc_solar_caelwyn",
+          "npc_ossian"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 690
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "pôr do sol do dia 7, pátio do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Skip interrompido: Thomas relata que seguiu o homem até a porta de serviço do solar, gente da casa, rosto não visto; o combinado com Lorenz é contar no mesmo dia e Thomas ainda não contou; espera a ordem do herdeiro.",
+    "last_image": "a porta de serviço do solar fechada, como sempre, atrás de Thomas"
+  },
+  "menu": {
+    "options": [
+      "\"Não conta ainda. Primeiro a gente descobre quem tem chave daquela porta.\"",
+      "\"Conta. Combinado é combinado. Se for gente nossa, o Urso vai saber que a gente não esconde.\"",
+      "[Seis Olhos · CON] Ler agora, com os Seis Olhos, quem está dentro do solar e onde cada um está",
+      "\"Quem tem a chave da porta de serviço, Thomas? Diz os nomes.\"",
+      "\"O valete do meu avô. Onde ele estava no fim da tarde?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_liese",
+    "npc_tobi",
+    "npc_margit",
+    "npc_ulrich",
+    "npc_odilia",
+    "npc_apeiron",
+    "npc_konrad",
+    "loc_solar_caelwyn",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio · 🕰️ Dia 7 da primavera de K450, pôr do sol · 📅 dia 10: primeira inspeção, porta leste\n\n**Manhã do dia 7 · fora dos muros**\n\nMais três cartões D. Klein traz a casca de salgueiro-negro do brejo do portão sul, tira das hortas os javalis antes que o hortelão termine de reclamar e leva o mensageiro da estrada norte até o posto com a bolsa intacta.\n\n⚙️ quests D contra um PC Santo: 2+ ranks acima → resolução por escala, sem dado\n💰 +30 · +45 · +40 cobres → 5611 cobres · 🏅 guilda: 6 quests D (16 seguidas)\n\nNa volta, num pedaço de bosque sem trilha e sem ninguém, ele tira a capa e as mãos dos bolsos.\n\nPrimeiro o Azul, do tamanho de uma pedra: o ar dobra para dentro e três seixos rolam morro acima até a palma dele. Depois o Vermelho, do mesmo tamanho: o tronco seco à frente perde a casca de uma vez, como quem leva um tapa.\n\n✨ Jutsushiki Junten: Ao (terra Avançado, silencioso) → 8 mana · ✨ Jutsushiki Hanten: Aka (vento Avançado, silencioso) → 8 mana · 💧 4000 → 3984\n⚙️ custo 40 × 0,2 (Seis Olhos, redutor da Herança) = 8 cada · resolução: forma contida (rules/origins.json#heritage.release_stages)\n\nEntão ele tenta empurrar o Azul um palmo além do que o corpo deixa. A alma lembra o teto. As mãos não chegam. É como uma porta que ele sabe abrir e que não tem maçaneta deste lado: o estágio seguinte não sai com força de vontade, sai com um feito que o mereça. Klein solta o ar, devolve os seixos ao chão e sorri, como quem acabou de achar a próxima matéria da prova.\n\nApeiron está sentado num galho alto, com os pés cruzados. Não diz nada. Faz isso desde a galeria.\n\n**Tarde · o pátio do solar**\n\nAquecimento até o suor, corda, ombros. Boxe Deus-Norte até os nós dos dedos arderem. A forma de Lorenz em martelo, dez vezes, devagar. Desta vez Liese assiste da porta da estrebaria, com Tobi do lado. Ela pediu a ele que a chamasse quando o irmão treinasse, e fica imitando o pé de trás quando acha que ninguém está olhando.\n\n⏱️ +3 h de treino de luta (Deus-Norte) → 10 h acumuladas rumo a Rei\n\nUm pajem do palácio entrega a Margit um rolo lacrado com a torre branca: o registro das proteções da porta leste, com a hora da inspeção do dia 10 escrita na letra pequena de Ulrich. Ninguém pediu. Ulrich odeia surpresa.\n\nNa cidade, dizem que na posse o lustre cantou sozinho e que a corte viu as paredes. No cais, dizem que foi o Wyn da Três Barris quem acabou com os bichos do ralo e com a cobra.\n\n📢 Ars (herdeiro): renome 40 → 50 · reputação 65 → 70 · 📢 Ars (Wyn): renome 35 → 40\n⚠️ o herdeiro está a 10 pontos do limiar em que a Igreja de Milis reage\n\n**Pôr do sol**\n\nO sol já está baixo quando Thomas entra no pátio pelo portão dos fundos, e não pelo da frente. Vem a pé, de gibão velho e sem brasão, com poeira da cidade baixa até os joelhos. Espera Liese e Tobi sumirem para dentro da cozinha antes de se aproximar.\n\n— Ele voltou — diz. — Fim da tarde, no meu turno. Perguntou à cordoeira de novo. Eu segui.\n\n🎲 Thomas segue sem ser visto: AGI 1d20+1 = [11]+1 = 12 vs CD 12 → SUCESSO, por um fio (margem 0)\n⚙️ Furtividade → AGI (ficha de Thomas, AGI 13) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc)\n🔮 Voltou no dia 7? (improvável, 30) → d100 8 → SIM · De manhã? (incerto) → 78 → NÃO, foi à tarde\n🔮 Foi parar na porta de serviço de uma casa nobre? (provável) → 28 → SIM · A dos Valdric? (improvável) → 66 → NÃO · O solar Caelwyn? (improvável) → 22 → SIM · Gente da própria casa? (incerto) → 43 → SIM\n\nThomas para a um passo. A cicatriz repuxa o canto da boca.\n\n— Na ponte da cidade baixa ele olhou para trás uma vez. Não sei se me viu. — Uma pausa curta, a maior que Klein já ouviu dele. — Depois subiu até aqui. Entrou pela nossa porta de serviço, sem bater, como quem tem a chave. Não vi o rosto. Era gente da casa.\n\nAtrás dele, a porta de serviço do solar está fechada, como sempre.\n\n— O combinado com o Urso é contar no mesmo dia. — Thomas olha para Klein, e não para a porta. — Eu ainda não contei.\n\n1. \"Não conta ainda. Primeiro a gente descobre quem tem chave daquela porta.\"\n2. \"Conta. Combinado é combinado. Se for gente nossa, o Urso vai saber que a gente não esconde.\"\n3. [Seis Olhos · CON] Ler agora, com os Seis Olhos, quem está dentro do solar e onde cada um está\n4. \"Quem tem a chave da porta de serviço, Thomas? Diz os nomes.\"\n5. \"O valete do meu avô. Onde ele estava no fim da tarde?\"\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "terra",
+      "spell_rank": "avancado",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 8,
+      "mana_before": 4000,
+      "mana_after": 3992,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_klein",
+      "discipline": "vento",
+      "spell_rank": "avancado",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 8,
+      "mana_before": 4000,
+      "mana_after": 3992,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "id": "c2"
+    }
+  ],
+  "revision_after": 109,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1110,
+    "label": "K450 Primavera 7, 18:30"
+  },
+  "assigned": {
+    "events": [
+      "E000152",
+      "E000153",
+      "E000154",
+      "E000155"
+    ],
+    "knowledge": [
+      "K0689",
+      "K0690",
+      "K0691",
+      "K0692",
+      "K0693",
+      "K0694",
+      "K0695"
+    ],
+    "facts": [
+      "F0063"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0048"
+    ]
+  },
+  "applied_at": "2026-10-07T23:18:30+00:00"
+}

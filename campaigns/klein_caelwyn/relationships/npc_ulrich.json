@@ -1,0 +1,21 @@
+{
+  "from": "npc_ulrich",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que as paredes do palácio aguentem sem surpresa",
+      "wound": "",
+      "last_scene": "T000100",
+      "history": [
+        {
+          "turn": "T000105",
+          "change": 1,
+          "why": "respeita resultado: viu a ala leste retecida (T043), empossou o Guardião e entregou o anel e a Palavra 'para saber do problema antes que ele entre' (T095, T100)"
+        }
+      ]
+    }
+  ]
+}

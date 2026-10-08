@@ -1,0 +1,28 @@
+{
+  "id": "quest_d_ervas_febre",
+  "title": "Ervas de febre da borda do bosque, fora dos muros",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Colher dois feixes de erva de febre para o boticário da cidade baixa",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162012,
+  "reward": {
+    "copper": 40,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): coleta fora dos muros, feito limpo"
+}

@@ -29,21 +29,17 @@
     "current_step": 0
   },
   "intentions": [
-    "Estar perto quando o herdeiro falar com Lorenz depois da corte",
-    "Seguir os homens de Lorenz",
-    "Olhar a própria casa, começando pelo valete de Gerhardt"
+    "Devolver o livro-caixa de K439 antes de Odília acordar",
+    "Levar o pedido do herdeiro ao conselho do dia 9"
   ],
   "mood": "com tarefa",
   "next_initiative": {
-    "day": 162006
+    "day": 162008
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "Manda Tobi levar o pedido de conversa à casa Valdric e decide começar a olhar a Casa Caelwyn pelo valete de Gerhardt",
-    "uses_knowledge": [
-      "K0130",
-      "K0525"
-    ]
+    "turn": "T000123",
+    "decision": "Pega o livro-caixa de K439 no arquivo da Odília enquanto ela está no escritório de Gerhardt e o entrega pela janela, para voltar ao lugar antes de ela acordar",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -70,5 +66,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000091"
+  "last_appearance_turn": "T000123",
+  "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa"
 }

@@ -1,0 +1,512 @@
+{
+  "turn": "T000123",
+  "session": "S0005",
+  "base_revision": 119,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 420
+  },
+  "player_input": "(skip, dia 8: guilda, treino; Thomas traz o livro-caixa de K439)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad",
+      "npc_thomas"
+    ],
+    "summary": "Skip do dia 8: guilda (missões para subir de rank) e treino; à noite, ler o livro-caixa da casa de K439 que Thomas trouxe; parar na decisão antes do conselho"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/guild.json#promotion.fast_track",
+    "universes/mushoku_tensei/rules/economy.json#quest_rewards",
+    "agent_state/npc_*.json (iniciativas vencidas no tick do dia 8)",
+    "world/facts.json#F0025",
+    "memory/persistent.json"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O livro-caixa da Casa Caelwyn de K439 tem uma saída de ouro sem destino claro nos dias do outono em que Ossian recebeu a encomenda paga em ouro?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ossian largou a guilda por 'uma casa de cima' paga em ouro, dias depois da flecha (F0025, que é o livro da guilda e não o da casa); Gerhardt vigia quem procura o flecheiro e diz que 'mandaria calar a rua'; mas quem paga para calar um flecheiro não costuma lançar no livro da casa, e qualquer casa de cima de Ars serve",
+      "roll": 90,
+      "answer": "NÃO",
+      "log_id": "D000074"
+    },
+    {
+      "question": "Ithriel achou, nos livros de escrita antiga que ela lê, algum anel parecido com o do disco do veio?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ela prendeu o decalque na parede e fez a lista de todo anel que já leu (dia 6); lê escritas que ninguém mais lê na cidade; mas o anel não fecha e ela nunca viu nada igual",
+      "roll": 93,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000075"
+    }
+  ],
+  "resolution": "Recuperação do sono: mana 3984→4000. Iniciativas vencidas: Aurel convoca por bilhete o conselho (dia 9, terceira hora); Gerhardt reúne Odília e Bertram de manhã no escritório (os votos dele); Bertram vai à reunião; Seraphine encomenda a torta; Hilda entrega a Konrad a folha do Wyn; Ithriel manda pela guilda o bilhete do anel (oráculo: nada parecido, excepcional); Lorenz mantém os vigias e põe um homem olhando a porta de serviço do solar Caelwyn (fora de cena, segredo); Mirabel pergunta ao pai o que ele ensinou e ouve 'pergunte a ele'; Apeiron assiste ao treino. Guilda: Konrad promove o Wyn de D para C pela via rápida (6 D e uma C). Quest C exclusiva (escolta de prata, bandidos D) por escala. Treino +3 h. Thomas pega o livro de K439 enquanto Odília está com Gerhardt (sem oposição, sem teste). Oráculo (com --seen; F0025 é o livro da guilda): não há saída de ouro sem destino nos dias da encomenda; o livro está limpo. Leitura sem teste: não há o que achar. Para na decisão antes do conselho.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aurel",
+      "decision": "Manda a cada membro do conselho um bilhete com o selo dele: amanhã, terceira hora, sala do conselho",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "firme",
+        "intentions": [
+          "Presidir a convocação do conselho do dia 9",
+          "Ser testemunha do filho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Reúne Odília e Bertram de manhã no escritório, de casaca, para contar os votos do conselho",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "frio, preparado",
+        "intentions": [
+          "Responder ao processo no conselho do dia 9",
+          "Ter Odília e Bertram ao lado dele"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Vai à reunião de Gerhardt; segue com a intenção de votar com ele",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "dividido",
+        "trajectory": "não definida",
+        "intentions": [
+          "Votar com Gerhardt",
+          "Ver o herdeiro tecer de perto"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Encomenda a torta de maçã de que Klein gosta para depois do conselho, seja qual for o resultado",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "decidida"
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Entrega a Konrad a folha com os cartões D do Wyn; depois troca a placa dele e repassa o bilhete de Ithriel",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "convencida",
+        "trajectory": "não definida",
+        "intentions": [
+          "Manter os F vivos e o quadro limpo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Promove o Wyn de D para C pela via rápida da guilda e lhe dá a exclusiva C da escolta de prata",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Manter o Wyn na guilda com exclusivas",
+          "Cobrar da câmara da cidade a abóbada em nome do Wyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Depois de percorrer a lista de anéis que já leu, manda pela guilda um bilhete ao Wyn: nenhum parecido, é escrita que ela nunca viu; que venha quando tiver o que dizer",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "intrigada",
+        "intentions": [
+          "Estudar o anel do disco no decalque",
+          "Esperar o Wyn voltar com o que dizer",
+          "Guardar o segredo do veio"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Mantém os vigias da Rua dos Cordoeiros e põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Manter os vigias na Rua dos Cordoeiros",
+          "Saber o que Gerhardt sabe do jardim",
+          "Ver quem entra e sai pela porta de serviço do solar Caelwyn"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Pergunta ao pai o que ele ensinou ao herdeiro; ouve 'pergunte a ele' e decide que vai perguntar",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "decidida",
+        "intentions": [
+          "Perguntar ao herdeiro o que o pai ensinou a ele",
+          "Ser reconhecida pela espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Pega o livro-caixa de K439 no arquivo da Odília enquanto ela está no escritório de Gerhardt e o entrega pela janela, para voltar ao lugar antes de ela acordar",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "com tarefa",
+        "intentions": [
+          "Devolver o livro-caixa de K439 antes de Odília acordar",
+          "Levar o pedido do herdeiro ao conselho do dia 9"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Corrige a postura de Klein no treino, da cerca; à noite, lê de cabeça para baixo por cima do ombro dele",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "próximo"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": 16,
+      "reason": "recuperação do sono da noite do dia 7 (magic.json#recovery)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_konrad"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_c_escolta_prata.json",
+      "value": {
+        "id": "quest_c_escolta_prata",
+        "title": "Exclusiva: escoltar a carga de prata da casa da moeda até o posto do vau",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "exclusive_for": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Levar a carroça de prata até o posto do vau, com bandidos D vistos na mata",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162010,
+        "reward": {
+          "copper": 250,
+          "pending": false
+        },
+        "on_fail": "a carga se perde e a casa da moeda cobra da guilda",
+        "on_ignore": "o cartão vai para uma party C",
+        "reward_reason": "faixa C (economy.json#quest_rewards C = 100–500): escolta curta de valor, sem combate"
+      },
+      "reason": "exclusiva C do mestre Konrad, aceita e concluída pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 250,
+      "reason": "quest C concluída (quest_c_escolta_prata), faixa C 100–500, paga no balcão"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.C",
+      "value": 2,
+      "reason": "quest C concluída no dia 8"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "mais uma quest sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino da tarde: aquecimento e boxe Deus-Norte"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_livro_caixa_k439",
+        "name": "Livro-caixa da Casa Caelwyn de K439 (emprestado por Thomas; volta ao arquivo de Odília antes de ela acordar)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      },
+      "reason": "Thomas entrega pela janela"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bilhete_ithriel_anel",
+        "name": "Bilhete de Ithriel: nenhum anel que ela já leu se parece com o do disco; é escrita que ela nunca viu",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento"
+        ]
+      },
+      "reason": "Hilda repassa no balcão da guilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Lorenz pôs um homem olhando, de longe, a porta de serviço do solar Caelwyn (dia 8 da primavera de K450)",
+      "about": [
+        "npc_lorenz",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "urso",
+        "vigia"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Konrad promove o Wyn de D para C pela via rápida da guilda; o Wyn faz a exclusiva C da escolta de prata sem combate",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Ithriel manda pela guilda um bilhete ao Wyn: nenhum anel que ela já leu se parece com o do disco",
+      "actors": [
+        "npc_ithriel"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Aurel convoca por bilhete o conselho para o dia 9; Gerhardt reúne Odília e Bertram de manhã para contar votos",
+      "actors": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_aurel"
+      ],
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "world",
+      "summary": "Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "world",
+      "summary": "Lorenz põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 4,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 8: conselho convocado por Aurel para a terceira hora do dia 9; Gerhardt conta votos com Odília e Bertram. Wyn promovido a C por Konrad; escolta de prata. Bilhete de Ithriel: nenhum anel parecido. Treino. Noite: o livro-caixa de K439 está limpo; ou ninguém da casa pagou, ou o ouro não passou pelo livro.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O livro-caixa da Casa Caelwyn de K439 está limpo nos dias da encomenda de Ossian: ou ninguém da casa pagou, ou quem pagou usou ouro fora do livro de Odília",
+        "importance": 7,
+        "related": [
+          "pc_klein",
+          "npc_odilia",
+          "npc_gerhardt",
+          "npc_ossian"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "O Wyn sobe a rank C da guilda de Ars."
+  },
+  "time": {
+    "advance_minutes": 840
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "noite do dia 8, quarto de Klein no Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein com o livro-caixa de K439 (limpo no outono) e o bilhete de Ithriel; o conselho é amanhã à terceira hora; Thomas precisa devolver o livro antes de Odília acordar; skip de um dia concluído.",
+    "last_image": "Apeiron lendo de cabeça para baixo por cima do ombro de Klein, no pé da cama"
+  },
+  "menu": {
+    "options": [
+      "Devolver o livro a Thomas pela janela: \"Limpo. O que não quer dizer nada, ainda.\"",
+      "[Antecedente: matemática avançada] Reler o ano de K439 inteiro, não só o outono, atrás do que não fecha nas contas",
+      "Ir à sala pequena preparar com o pai a fala do conselho de amanhã",
+      "Escrever a resposta para Ithriel e deixar na guilda amanhã cedo: \"Eu também nunca vi. Por isso eu volto.\"",
+      "Dormir: amanhã é o conselho"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_seraphine",
+    "npc_hilda",
+    "npc_konrad",
+    "npc_ithriel",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_thomas",
+    "npc_liese",
+    "npc_apeiron",
+    "npc_ossian",
+    "loc_guilda_ars",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, quarto de Klein · 🕰️ Dia 8 da primavera de K450, noite · 📅 amanhã de manhã: conselho da casa · dia 10: primeira inspeção, porta leste\n\n**Manhã do dia 8**\n\nKlein acorda de mana cheia.\n\n💧 descanso: 3984 → 4000\n\nNo solar, a casa já se mexe antes dele. Um criado leva a cada membro do conselho um bilhete com o selo de Aurel: *amanhã, terceira hora, sala do conselho.* Pela fresta da porta do escritório da ala oeste, Klein vê Gerhardt já de casaca, com Odília e Bertram sentados à frente dele. É a hora de contar votos. Seraphine passa pela cozinha e encomenda a torta de maçã de que o filho gosta, \"para depois do conselho, seja qual for\".\n\n**A guilda**\n\nNo balcão, Hilda tira a pena do cabelo e entrega a Konrad uma folha cheia de cartões D assinados pelo Wyn. Konrad lê a folha inteira com o único olho, sem pressa, e depois olha para o Wyn.\n\n— Seis D em dois dias, sem um arranhão em ninguém. A cobra foi C. — Bate na madeira com os dois dedos. — A guilda não espera quarenta cartões de quem está fora da escala. Dá a placa.\n\nHilda troca a placa de couro gravada com o D por outra, gravada com o C, e ainda a esfrega na manga antes de entregar.\n\n🏅 Wyn: rank D → C (decisão do mestre Konrad, pela pressa da guilda com quem está fora da escala, rules/guild.json#promotion.fast_track)\n\nKonrad empurra um cartão só, e esse é exclusivo: escoltar uma carga de prata da casa da moeda até o posto do vau, meio dia de estrada, com bandidos D vistos na mata. Klein leva a carroça e volta antes do pôr do sol. Os bandidos olham para a carroça de longe, olham para o rapaz de cabelo branco sentado em cima dela, comendo um doce, e decidem que hoje não.\n\n⚙️ quest C contra um PC Santo: 2+ ranks acima → resolução por escala, sem dado\n💰 +250 cobres (faixa C 100–500) → 5861 cobres · 🏅 guilda: 2 quests C\n\nNa saída, Hilda estica um bilhete dobrado, sem lacre, com uma letra fina e inclinada:\n\n> *Nenhum anel que eu já li se parece com este. Nenhum. Não é escrita esquecida: é escrita que eu nunca vi. Venha quando tiver o que dizer. — I.*\n\n🔮 Ithriel achou um anel parecido nos livros dela? (incerto) → d100 93 → NÃO, excepcional: nada parecido em escrita nenhuma que ela conheça\n\n**Tarde · o pátio**\n\nAquecimento, corda, boxe Deus-Norte e a forma de Lorenz em martelo, dez vezes. Liese imita o pé de trás da porta da estrebaria. Apeiron, sentado na cerca, corrige a postura de Klein em voz alta, como se alguém mais pudesse ouvir.\n\n⏱️ +3 h de treino de luta (Deus-Norte) → 13 h acumuladas rumo a Rei\n\n**Noite**\n\nThomas bate na janela do quarto, não na porta. Passa por ela um livro grosso de capa de couro, com o ano K439 queimado na lombada.\n\n— Da Odília. Ela passou a manhã no escritório de cima. — Uma frase só, e depois mais uma: — Volta para o lugar antes de ela acordar.\n\nKlein lê o outono inteiro à luz do lampião, coluna por coluna. Ouro que entra: o arrendamento das terras do feudo e a pensão da coroa. Ouro que sai: o dote de uma prima, os cavalos, o telhado da ala leste. Tudo tem destino. Tudo fecha. No nono dia do outono de K439 e nas semanas em volta, não há uma moeda de ouro saindo da Casa Caelwyn sem nome.\n\n🔮 Há saída de ouro sem destino no livro da casa, nos dias da encomenda de Ossian? (incerto) → d100 90 → NÃO\n\nO livro da casa está limpo.\n\nOu ninguém da casa pagou, ou quem pagou usou ouro que nunca passou pelo livro da Odília.\n\nApeiron está sentado no pé da cama, de pernas cruzadas, lendo de cabeça para baixo por cima do ombro de Klein.\n\n— Contas limpas — comenta. — Tem gente que acha isso tranquilizador.\n\n1. Devolver o livro a Thomas pela janela: \"Limpo. O que não quer dizer nada, ainda.\"\n2. [Antecedente: matemática avançada] Reler o ano de K439 inteiro, não só o outono, atrás do que não fecha nas contas\n3. Ir à sala pequena preparar com o pai a fala do conselho de amanhã\n4. Escrever a resposta para Ithriel e deixar na guilda amanhã cedo: \"Eu também nunca vi. Por isso eu volto.\"\n5. Dormir: amanhã é o conselho\n6. Outra ação (descreva)",
+  "revision_after": 120,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1260,
+    "label": "K450 Primavera 8, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000168",
+      "E000169",
+      "E000170",
+      "E000171",
+      "E000172"
+    ],
+    "knowledge": [
+      "K0730",
+      "K0731",
+      "K0732",
+      "K0733",
+      "K0734",
+      "K0735",
+      "K0736",
+      "K0737",
+      "K0738",
+      "K0739",
+      "K0740",
+      "K0741"
+    ],
+    "facts": [
+      "F0080",
+      "F0081",
+      "F0082"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0053"
+    ]
+  },
+  "applied_at": "2026-10-08T01:50:13+00:00"
+}

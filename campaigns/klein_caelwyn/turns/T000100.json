@@ -1,0 +1,263 @@
+{
+  "turn": "T000100",
+  "session": "S0005",
+  "base_revision": 96,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 540
+  },
+  "player_input": "Pensar para Apeiron, no lustre: \"E qual é o prêmio da aposta?\" / Pegar o selo e voltar para o lado do pai",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_apeiron",
+      "npc_ulrich"
+    ],
+    "summary": "Perguntar a Apeiron, em pensamento, o prêmio da aposta; pegar o selo e voltar para o lado do pai"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/world.json#SCH0010",
+    "agent_state/world.json#SCH0011",
+    "universes/mushoku_tensei/rules/rewards.json",
+    "agent_state/npc_apeiron.json",
+    "memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Apeiron, presente no lustre, responde de onde está: o prêmio é uma pergunta que ele responde direto, uma vez, sem enigma (ou diz que não sabe). Klein pega o selo; Ulrich, cumprindo o próprio plano, entrega com ele o Anel das Muralhas (SCH0010, recompensa de E000066) e declara diante da corte a Palavra do Guardião (SCH0011, recompensa de E000137). Ambos entram na ficha. Klein volta para o lado de Aurel; não põe o anel (vestuário é ação do jogador). Sem teste: nada resistido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Do lustre, define o prêmio da aposta: uma pergunta que ele responde direto, uma vez, sem enigma; se não souber, diz que não sabe",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito consigo mesmo",
+        "intentions": [
+          "Assistir à política como quem assiste a uma peça ruim",
+          "Responder direto, uma vez, à pergunta que Klein escolher"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Entrega com o selo o Anel das Muralhas e declara diante da corte a Palavra do Guardião, para fechar o ofício sem pontas soltas",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "satisfeito, formal",
+        "intentions": [
+          "Que o Guardião saiba do problema antes que ele entre",
+          "Seguir com a pauta da corte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Recebe o filho com a mão no ombro e diz 'Guardião' alto, para a fileira de trás ouvir",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "orgulhoso, em voz alta"
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Sem virar a cabeça, manda guardar a caixa no gibão",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito, contido"
+      }
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Olha para a caixa do anel, não para Klein",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atenta"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_anel_das_muralhas",
+        "name": "Anel das Muralhas (prata, torre branca; ligado à trama do Palácio de Prata: quem o usa sente de qualquer ponto de Ars quando uma proteção do palácio é forçada ou rompida, e onde)",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "magico",
+          "artefato",
+          "insignia"
+        ]
+      },
+      "reason": "recompensa SCH0010 entregue em cena (E000066)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "titles",
+      "value": "Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do Palácio de Prata por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (declarada por Ulrich diante da corte, dia 6 da primavera de K450)",
+      "reason": "concedido:npc_ulrich"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "reward_of": "E000066",
+      "reward": {
+        "category": "artefato",
+        "rank": "C",
+        "item": "Anel das Muralhas",
+        "uso_hoje": "de qualquer ponto de Ars, sente quando uma proteção do palácio é forçada ou rompida, e onde"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "reward_of": "E000137",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "C",
+        "item": "Palavra do Guardião",
+        "uso_hoje": "fecha qualquer ala do Palácio de Prata por um dia e veta a entrada armada de qualquer um, exceto a guarda real, sem pedir à coroa"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O prêmio da aposta: Apeiron responde direto uma pergunta, uma vez. Ulrich entrega o selo, o Anel das Muralhas e a Palavra do Guardião; Klein volta para o lado de Aurel, que diz 'Guardião' alto",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Prêmio da aposta da posse (T000100): Apeiron responde direto, sem enigma, UMA pergunta que Klein escolher; se não souber, diz que não sabe. Klein ainda não fez a pergunta",
+        "importance": 7,
+        "related": [
+          "pc_klein",
+          "npc_apeiron"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Com o selo de Guardião, Klein recebe da coroa o Anel das Muralhas e a Palavra do Guardião."
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "manhã do dia 6, Salão Grande do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ulrich",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_thomas",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Klein, com o selo e a caixa do Anel das Muralhas, de volta ao lado de Aurel; a corte passou ao próximo assunto e cochicha sobre a Palavra ('até a do conselho'); Lorenz de mãos atrás das costas, Mirabel olhando a caixa; Apeiron no lustre, devendo uma resposta direta.",
+    "last_image": "a caixa de madeira escura na mão de Klein, por cima do selo, e o fio de prata-azul que sai dela"
+  },
+  "menu": {
+    "options": [
+      "Pôr o Anel das Muralhas no dedo",
+      "Para Aurel, baixo: \"Soa melhor que 'herdeiro'.\"",
+      "Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte",
+      "Pensar para Apeiron: \"Guardo a pergunta. Vai doer quando eu fizer.\"",
+      "Ficar ao lado do pai até o fim da corte, ouvindo os cochichos"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_ulrich",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_lorenz",
+    "npc_mirabel",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Salão Grande do Palácio de Prata · 🕰️ Dia 6 da primavera de K450, manhã · 📅 depois da corte: conversa a sós com Lorenz · até o dia 9: a Capa do Veio, com Konrad · dia 10: primeira inspeção, porta leste\n\nO Salão Grande ainda zumbe. São trezentas velas, e as primeiras fileiras não falam de outra coisa além das paredes.\n\nPor baixo da seda, Klein ergue os olhos para o lustre. Apeiron continua deitado nos braços de cristal, com as mãos atrás da cabeça e um pé balançando sobre o vazio.\n\n*E qual é o prêmio da aposta?*\n\nApeiron vira a cabeça devagar, como quem foi acordado de um cochilo bom.\n\n— Ah. O prêmio. — Ele pensa de verdade, o que é raro. — Uma pergunta. Qualquer uma. Eu respondo direto, sem enigma e sem graça, uma vez só. — Levanta um dedo para o teto. — Se eu não souber, digo que não sei. Isso também conta. Guarde para quando valer a pena.\n\nE volta a olhar o teto, satisfeito consigo mesmo.\n\nO pajem continua de braços estendidos, sem saber se pode respirar. Klein pega o selo da almofada. A prata está fria, e a torre branca em relevo pesa mais do que parece.\n\nA bengala de Ulrich bate uma vez no mármore.\n\n— Ainda não, Guardião.\n\nUm segundo pajem traz uma caixa estreita de madeira escura. Ulrich abre a tampa ele mesmo. Num leito de feltro cinza há um anel de prata liso, com a mesma torre gravada em miniatura. Para os Seis Olhos, mesmo através da faixa, sai dele um fio fino da mesma prata-azul das janelas do leste, preso à trama do palácio como um nervo.\n\n— O Anel das Muralhas — diz Ulrich, na voz de quem lê uma ata. — Quem o usa sente, de qualquer ponto de Ars, quando uma proteção deste palácio é forçada ou rompida, e onde. — Os olhos pequenos fazem uma conta rápida. — Prefiro que o senhor saiba do problema antes que ele entre.\n\nEle fecha a caixa e a põe na mão de Klein, por cima do selo. Depois fala para a sala.\n\n— Com o selo vai a Palavra do Guardião. Sem pedir à coroa, o Guardião pode fechar qualquer ala deste palácio por um dia e vetar a entrada armada de quem for, exceto a guarda real. Que fique registrado.\n\nO escrivão do canto molha a pena. Duas fileiras atrás, alguém sussurra:\n\n— Qualquer ala. Até a do conselho.\n\n— Até a do conselho — confirma uma dama, sem se dar ao trabalho de baixar a voz.\n\nKlein volta pelo corredor de seda e veludo até o lugar ao lado do pai. Aurel põe a mão no ombro dele e diz, alto o bastante para a fileira de trás ouvir:\n\n— Guardião. — Ele experimenta a palavra. — Soa bem.\n\nGerhardt não vira a cabeça.\n\n— A caixa vai no gibão, não na mão.\n\nDo outro lado do salão, Lorenz continua com as mãos cruzadas atrás das costas. Ao lado dele, Mirabel olha para a caixa, não para Klein.\n\nA bengala bate de novo, e a corte passa ao próximo assunto da pauta.\n\n🎁 Anel das Muralhas (artefato C) e Palavra do Guardião (poder político C): na ficha.\n\n1. Pôr o Anel das Muralhas no dedo\n2. Para Aurel, baixo: \"Soa melhor que 'herdeiro'.\"\n3. Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte\n4. Pensar para Apeiron: \"Guardo a pergunta. Vai doer quando eu fizer.\"\n5. Ficar ao lado do pai até o fim da corte, ouvindo os cochichos\n6. Outra ação (descreva)",
+  "revision_after": 97,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 545,
+    "label": "K450 Primavera 6, 09:05"
+  },
+  "assigned": {
+    "events": [
+      "E000140",
+      "E000141"
+    ],
+    "knowledge": [
+      "K0643",
+      "K0644",
+      "K0645",
+      "K0646",
+      "K0647",
+      "K0648",
+      "K0649",
+      "K0650",
+      "K0651",
+      "K0652",
+      "K0653",
+      "K0654",
+      "K0655",
+      "K0656"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0045"
+    ]
+  },
+  "applied_at": "2026-10-07T16:53:53+00:00"
+}

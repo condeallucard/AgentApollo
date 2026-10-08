@@ -783,6 +783,226 @@
         "day": 162005,
         "turn": "T000095"
       }
+    },
+    {
+      "belief": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0648",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0655",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Depois da corte, Lorenz leva Klein a uma galeria lateral do palácio, sem guarda; Sir Thomas fica no batente, Mirabel na porta do salão",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0661",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Klein e Lorenz viram sócios na caça ao homem da Rua dos Cordoeiros: rodízio sem perguntas, manhã dos Valdric e tarde de Sir Thomas, que acerta os turnos",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0669",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Klein repete devagar, com o punho e sem soltar nada, a forma do Corte Celeste; Lorenz diz que o mestre dele ia odiar e ter medo",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000148",
+      "confidence": "high",
+      "id": "K0674",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Thomas segue o homem que voltou a perguntar pelo flecheiro até a porta de serviço do solar Caelwyn, por onde ele entra como quem tem a chave; ao pôr do sol, conta ao herdeiro antes de contar a Lorenz",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0691",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
+    },
+    {
+      "belief": "Klein lê o solar inteiro com os Seis Olhos: no escritório da ala oeste, sob uma barreira de silêncio, Gerhardt ouve o valete que acabou de voltar da Rua dos Cordoeiros; Thomas reconhece a cadeira do valete",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0696",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000113"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas contar a Lorenz, como combinado; Thomas vai agora à casa Valdric",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0698",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000113"
+      }
+    },
+    {
+      "belief": "Thomas confirma ao herdeiro que recebeu a carta do valete e conta que Lorenz mantém os vigias, agradece por não esconder e diz que Gerhardt sabe que há algo para achar",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0723",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "Klein pede a Thomas o livro-caixa da casa de K439, discreto, e que avise Lorenz do conselho do dia 9",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0726",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000171",
+      "confidence": "high",
+      "id": "K0739",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

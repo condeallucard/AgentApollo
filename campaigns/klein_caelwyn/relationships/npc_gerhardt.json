@@ -3,17 +3,22 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "Um herdeiro obediente e vestido direito",
       "wound": "A túnica sem brasão",
-      "last_scene": "T000003",
+      "last_scene": "T000101",
       "history": [
         {
           "turn": "T000003",
           "change": -1,
           "why": "o herdeiro o contradisse diante da corte"
+        },
+        {
+          "turn": "T000105",
+          "change": 1,
+          "why": "o herdeiro aceitou o ofício e reteceu a ala leste numa tarde: 'a melhor coisa para a casa desde que enterrou o bisavô' (T043–T044); na posse, pela primeira vez algo no canto da boca (T095)"
         }
       ]
     }

@@ -442,7 +442,7 @@
       "kind": "promise",
       "text": "Thomas vai seguir, no dia 4, os homens do Urso que vigiam a Rua dos Cordoeiros, para ver onde dormem e de quem recebem ordem",
       "importance": 6,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "npc_thomas",
         "npc_lorenz",
@@ -456,7 +456,7 @@
         "E000074"
       ],
       "created_turn": "T000049",
-      "resolved_turn": null
+      "resolved_turn": "T000119"
     },
     {
       "id": "M0028",
@@ -757,6 +757,177 @@
       ],
       "created_turn": "T000093",
       "resolved_turn": "T000094"
+    },
+    {
+      "id": "M0045",
+      "kind": "promise",
+      "text": "Prêmio da aposta da posse (T000100): Apeiron responde direto, sem enigma, UMA pergunta que Klein escolher; se não souber, diz que não sabe. Klein ainda não fez a pergunta",
+      "importance": 7,
+      "status": "resolved",
+      "related": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "events": [
+        "E000140",
+        "E000141"
+      ],
+      "created_turn": "T000100",
+      "resolved_turn": "T000119"
+    },
+    {
+      "id": "M0046",
+      "kind": "mystery",
+      "text": "Um homem de fora da Casa Caelwyn perguntou na Rua dos Cordoeiros, no dia 4, pelo flecheiro Ossian e se mais alguém o procurava; os vigias de Lorenz guardaram o rosto e reconhecem se ele voltar",
+      "importance": 8,
+      "status": "resolved",
+      "related": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000144"
+      ],
+      "created_turn": "T000104",
+      "resolved_turn": "T000115"
+    },
+    {
+      "id": "M0047",
+      "kind": "promise",
+      "text": "Sociedade com Lorenz (T000109): rodízio na Rua dos Cordoeiros, manhã dos Valdric e tarde dos homens de Sir Thomas; ninguém pergunta nada; se o homem que perguntou pelo flecheiro voltar, segue quem estiver de turno e o outro sabe no mesmo dia",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000146",
+        "E000147"
+      ],
+      "created_turn": "T000109",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0048",
+      "kind": "mystery",
+      "text": "O homem que vigia quem procura o flecheiro é gente da casa Caelwyn: no dia 7 entrou pela porta de serviço do solar, como quem tem a chave (Thomas seguiu, não viu o rosto; ele olhou para trás na ponte)",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_thomas",
+        "loc_solar_caelwyn",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000152",
+        "E000153",
+        "E000154",
+        "E000155"
+      ],
+      "created_turn": "T000112",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0049",
+      "kind": "mystery",
+      "text": "O homem que vigia quem procura o flecheiro é o valete de Gerhardt; no dia 7 reportou a Gerhardt no escritório, sob barreira de silêncio. Lorenz vai saber hoje, por Thomas",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_thomas",
+        "npc_lorenz",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000156",
+        "E000157"
+      ],
+      "created_turn": "T000113",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0050",
+      "kind": "mystery",
+      "text": "O homem que perguntou na Rua dos Cordoeiros (dias 4 e 7) pelo flecheiro e por quem mais o procura é o valete de Gerhardt, mandado por ele desde o conselho que votou a investigação; Gerhardt diz que só quer saber o que acontece na casa ('mandaria calar a rua')",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000160"
+      ],
+      "created_turn": "T000115",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0051",
+      "kind": "consequence",
+      "text": "Klein pediu, por carta a Sir Thomas (testemunha Aurel), processo formal no conselho da Casa Caelwyn contra Gerhardt por abuso de poder e interferência na investigação; Gerhardt aceitou que o conselho decida. Klein exigiu resposta de que o valete entregou",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000161",
+        "E000162"
+      ],
+      "created_turn": "T000118",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0052",
+      "kind": "promise",
+      "text": "Thomas vai conseguir, no dia 8, sem barulho, o livro-caixa da casa de K439 para o herdeiro, e avisar Lorenz que o conselho é dia 9",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_lorenz"
+      ],
+      "events": [
+        "E000166",
+        "E000167"
+      ],
+      "created_turn": "T000121",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0053",
+      "kind": "mystery",
+      "text": "O livro-caixa da Casa Caelwyn de K439 está limpo nos dias da encomenda de Ossian: ou ninguém da casa pagou, ou quem pagou usou ouro fora do livro de Odília",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_gerhardt",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000168",
+        "E000169",
+        "E000170",
+        "E000171",
+        "E000172"
+      ],
+      "created_turn": "T000123",
+      "resolved_turn": null
     }
   ]
 }

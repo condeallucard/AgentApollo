@@ -313,6 +313,45 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Konrad promove o Wyn de D para C pela via rápida da guilda; o Wyn faz a exclusiva C da escolta de prata sem combate",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0731",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "Ithriel manda pela guilda um bilhete ao Wyn: nenhum anel que ela já leu se parece com o do disco",
+      "about": [
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0733",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

@@ -1,0 +1,100 @@
+{
+  "turn": "T000122",
+  "session": "S0005",
+  "base_revision": 118,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1372
+  },
+  "player_input": "Descer e ir dormir na cama, que amanhã tem guilda e treino (skip de um dia; parar se algo pedir decisão)",
+  "intent": {
+    "type": "time.rest",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Descer do telhado e dormir até a manhã do dia 8 (início do skip de um dia)"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/time_and_world.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sono completo até as 7h do dia 8; o tick da virada do dia roda no apply.",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Fica no telhado da estrebaria, olhando as estrelas",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "quieto"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Klein dorme; a janela de Gerhardt continua acesa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 488,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 8, Solar Caelwyn",
+    "present": [
+      "pc_klein"
+    ],
+    "situation": "Klein acorda com o galo no dia 8; skip de um dia em andamento (guilda e treino).",
+    "last_image": "o galo do solar"
+  },
+  "menu": null,
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn · 🕰️ Dia 8 da primavera de K450, manhã · 📅 dia 9, de manhã: conselho da casa · dia 10: primeira inspeção, porta leste\n\nKlein desce pelo beiral sem fazer barulho, atravessa o pátio escuro e dorme assim que encosta a cabeça no travesseiro. A janela da ala oeste ainda está acesa quando ele apaga.\n\nAcorda com o galo.",
+  "world_tick": {
+    "from_day": 162006,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_apeiron age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_aurel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bertram age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerhardt age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ithriel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorenz age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age fora de cena (skill rpg-npc-act)",
+      "Recuperação em 8h de descanso: pc_klein mana 3984/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": []
+  },
+  "revision_after": 119,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 420,
+    "label": "K450 Primavera 8, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-08T01:47:46+00:00"
+}

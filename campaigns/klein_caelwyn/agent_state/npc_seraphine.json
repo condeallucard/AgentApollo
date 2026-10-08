@@ -13,13 +13,13 @@
     "Ficar do lado do filho no conselho",
     "Deixar o filho dormir; segurar Margit até o almoço"
   ],
-  "mood": "atenta, divertida",
+  "mood": "decidida",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Ri da brincadeira, olha o lacre do Urso e não pergunta",
+    "turn": "T000123",
+    "decision": "Encomenda a torta de maçã de que Klein gosta para depois do conselho, seja qual for o resultado",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000087",
+  "last_appearance_turn": "T000123",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
 }

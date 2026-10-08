@@ -687,6 +687,88 @@
         "day": 162005,
         "turn": "T000095"
       }
+    },
+    {
+      "belief": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0645",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0652",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Depois da corte, Lorenz leva Klein a uma galeria lateral do palácio, sem guarda; Sir Thomas fica no batente, Mirabel na porta do salão",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0662",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Na saída do palácio, Mirabel nota que o pai ensinou algo ao herdeiro; no pátio, Lorenz acena para Klein à vista de Gerhardt, que, na carruagem, diz que Lorenz Valdric não dá nada de graça",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0676",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
     }
   ]
 }

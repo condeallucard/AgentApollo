@@ -1,0 +1,285 @@
+{
+  "turn": "T000119",
+  "session": "S0005",
+  "base_revision": 115,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1137
+  },
+  "player_input": "[Apeiron] Pensar para ele e gastar o prêmio da aposta: \"Quem pagou a flecha do jardim?\" \"Assobiou baixo é porque gostou, eu ganho alguma coisa?\" / Para Gerhardt: \"Da próxima vez, experimente perguntar.\" / Ir jantar: \"A mãe pediu inteiros. Estamos.\"",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_apeiron",
+      "npc_gerhardt",
+      "npc_seraphine"
+    ],
+    "summary": "Gastar o prêmio da aposta com Apeiron ('quem pagou a flecha do jardim?') e perguntar se ganha algo pelo assobio; dizer a Gerhardt que da próxima vez experimente perguntar; ir jantar"
+  },
+  "relevant": true,
+  "consulted": [
+    "knows npc_apeiron",
+    "gm/patron.md",
+    "memory/persistent.json#M0045",
+    "agent_state/npc_aurel.json",
+    "agent_state/npc_lorenz.json",
+    "agent_state/npc_thomas.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Apeiron só sabe o que viu: nada no conhecimento dele diz quem pagou a flecha. Responde direto: 'não sei' (o prêmio conta e fica pago, M0045). Sobre o assobio: gostou; o que Klein ganha é a atenção de verdade dele (sem mecânica; bênção nova só pela regra de recompensa). Jantar: Aurel decide convocar o conselho da casa para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita. Noite: Thomas recebeu a carta do valete no portão e vai levá-la ao conselho; contou a Lorenz, que mantém os vigias (o pagador não apareceu), agradece por não esconder e diz que um avô que manda perguntar quem procura sabe que há algo para achar. M0027 resolvida (Thomas seguiu os homens do Urso no T000068).",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Paga o prêmio da aposta com 'não sei': olha para Klein, não para a bolsa de quem paga; diz que gostou do 'leal, jamais real' e que agora presta atenção de verdade",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "sério por um instante, depois divertido",
+        "intentions": [
+          "Prestar atenção de verdade no que o infinito escolhe"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "No jantar, convoca o conselho da casa para depois de amanhã de manhã, pelo pedido do herdeiro com testemunha, olhando o pai nos olhos",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "firme",
+        "intentions": [
+          "Presidir a convocação do conselho do dia 9",
+          "Ser testemunha do filho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Não responde ao 'experimenta perguntar'; no jantar, aceita a convocação: 'que seja'",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "frio, inteiro",
+        "intentions": [
+          "Responder ao processo no conselho do dia 9"
+        ]
+      }
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Conta os dedos, satisfeita, e cala Liese com mais pão",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "aliviada"
+      }
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Pergunta o que o irmão fez desta vez",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "curiosa"
+      }
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Recebe a carta do valete no portão; vai levá-la ao conselho; relata ao herdeiro o recado de Lorenz",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "com tarefa",
+        "intentions": [
+          "Levar o pedido do herdeiro ao conselho do dia 9",
+          "Turno da tarde na Rua dos Cordoeiros"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Ouvindo Thomas, mantém os vigias na rua (quem pagou a flecha não apareceu), manda agradecer por não esconder e diz que um avô que manda perguntar quem procura sabe que há algo para achar",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Manter os vigias na Rua dos Cordoeiros",
+          "Saber o que Gerhardt sabe do jardim"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0014",
+        "day": 162008,
+        "description": "Conselho da Casa Caelwyn, convocado por Aurel, de manhã no solar: o pedido do herdeiro de processo formal contra Gerhardt por abuso de poder e interferência na investigação (testemunha Aurel; levado por Sir Thomas)",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "summary": "O conselho da Casa Caelwyn se reúne para o processo contra Gerhardt",
+          "location": "loc_solar_caelwyn",
+          "importance": 7
+        }
+      },
+      "reason": "convocação de Aurel no jantar (T000119)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "O homem que perguntava pela rua quem procura o flecheiro é o valete de Gerhardt, mandado por ele desde o conselho que votou a investigação ('não fico sem saber o que acontece na casa'). Klein pediu processo no conselho (dia 9). Lorenz mantém os vigias: quem pagou a flecha ainda não apareceu, e 'um avô que manda perguntar quem procura sabe que há algo para achar'. Apeiron não sabe quem pagou",
+      "reason": "achados do turno"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O homem que perguntava pelo flecheiro na Rua dos Cordoeiros é o valete de Gerhardt Caelwyn, mandado por ele; o herdeiro mandou contar e pediu processo contra o avô no conselho da casa",
+        "about": [
+          "npc_gerhardt",
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein gasta o prêmio da aposta: Apeiron responde que não sabe quem pagou a flecha do jardim",
+      "actors": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [],
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita",
+      "actors": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "npc_liese",
+        "npc_osric",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Thomas confirma ao herdeiro que recebeu a carta do valete e conta que Lorenz mantém os vigias, agradece por não esconder e diz que Gerhardt sabe que há algo para achar",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Apeiron paga o prêmio: 'não sei' quem pagou a flecha; gostou do 'leal, jamais real', agora presta atenção de verdade. 'Da próxima vez, experimenta perguntar.' Jantar: 'a mãe pediu inteiros, estamos'; Aurel convoca o conselho para o dia 9; Gerhardt: 'que seja'. Noite: Thomas tem a carta; Lorenz mantém os vigias e agradece; 'um avô que manda perguntar quem procura sabe que há algo para achar'.",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0045",
+      "M0027"
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 215
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "tarde da noite do dia 7, pátio do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Thomas confirmou a carta e trouxe o recado de Lorenz; conselho da casa no dia 9 de manhã; skip de 2 dias interrompido no fim do dia 7 (dia 8 livre: guilda e treino, se o jogador quiser).",
+    "last_image": "Apeiron deitado no telhado da estrebaria, olhando as estrelas"
+  },
+  "menu": {
+    "options": [
+      "\"Diz ao Urso que eu também acho. E que o conselho é dia nove.\"",
+      "Ir dormir: amanhã, guilda e treino, como no plano",
+      "\"Thomas, amanhã você me arruma o livro-caixa da casa de K439. Discreto.\"",
+      "Subir no telhado da estrebaria e deitar do lado de Apeiron, olhando as mesmas estrelas",
+      "\"Antes do conselho, eu quero falar com a Odília. Ela guarda os números da casa há quanto tempo?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_osric",
+    "npc_thomas",
+    "npc_lorenz",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn · 🕰️ Dia 7 da primavera de K450, noite · 📅 dia 9, de manhã: conselho da casa (o processo contra Gerhardt) · dia 10: primeira inspeção, porta leste\n\nKlein não olha para a janela. Pensa.\n\n*Quem pagou a flecha do jardim?*\n\nDo lado de fora, no parapeito, Apeiron para de balançar as pernas. Pela primeira vez desde a corte, não sorri antes de falar.\n\n— Não sei. — Direto, sem enigma e sem graça, como prometeu. — Eu olho para você, não para a bolsa de quem paga. — Deixa um segundo passar. — O prêmio está pago. Eu avisei que \"não sei\" também contava.\n\n*E o assobio? Se assobiou, é porque gostou. Eu ganho alguma coisa?*\n\nAgora o sorriso volta, devagar, no lugar onde deveria haver um rosto.\n\n— Gostei. \"Leal, jamais real.\" Eu teria cobrado ingresso. — Ele se recosta no ar. — Ganha uma coisa, sim: agora eu presto atenção de verdade. Pergunte a qualquer deus se isso é pouco.\n\nKlein se vira para a porta. Para com a mão na maçaneta e fala por cima do ombro, para a mesa:\n\n— Da próxima vez, experimenta perguntar.\n\nGerhardt não responde. Também não abaixa os olhos.\n\n**O jantar**\n\nA mesa da sala de jantar tem a coruja branca bordada na toalha e o ensopado da receita da cozinheira. Osric serve sem fazer barulho. Seraphine está à cabeceira de baixo, Liese na ponta, esticando o pescoço.\n\nKlein puxa a cadeira e se senta largado, de mãos nos bolsos, antes de tirá-las para pegar a colher.\n\n— A mãe pediu inteiros. Estamos.\n\nSeraphine olha para ele, depois para o marido, que entra logo atrás e se senta. Solta o ar pelo nariz, satisfeita.\n\n— Estão. Eu contei os dedos.\n\nGerhardt entra por último e se senta à cabeceira, como todas as noites. Ninguém fala por três colheradas. Liese olha de um para o outro como quem assiste a uma partida.\n\nAurel é quem quebra o silêncio. Pousa a colher, suspira e fala baixo e devagar, como sempre:\n\n— O conselho da casa se reúne depois de amanhã, de manhã. Eu convoco. — Olha para o pai sem desviar. — Há um pedido do herdeiro, com testemunha.\n\nGerhardt molha o pão no caldo.\n\n— Que seja.\n\n— Conselho de novo? — Liese arregala os olhos. — O que foi que ele fez desta vez?\n\n— Come, meu bem — diz Seraphine, e põe mais pão no prato da filha.\n\n**Tarde da noite**\n\nThomas volta perto da segunda hora da noite, pelo portão dos fundos, e acha Klein ainda acordado no pátio. Traz a carta aberta na mão.\n\n— O valete me esperava no portão. Entregou. Não olhou para trás. — A cicatriz repuxa. — Levo ao conselho.\n\nDepois, o outro recado:\n\n— Contei ao Urso. Ouviu tudo calado. Mantém os homens na rua, porque quem pagou a flecha ainda não apareceu. — Pausa. — E mandou dizer duas coisas. Obrigado por não esconder. E que um avô que manda perguntar quem procura sabe que tem alguma coisa para achar.\n\nNo telhado da estrebaria, Apeiron está deitado de barriga para cima, olhando as estrelas, e não comenta.\n\n1. \"Diz ao Urso que eu também acho. E que o conselho é dia nove.\"\n2. Ir dormir: amanhã, guilda e treino, como no plano\n3. \"Thomas, amanhã você me arruma o livro-caixa da casa de K439. Discreto.\"\n4. Subir no telhado da estrebaria e deitar do lado de Apeiron, olhando as mesmas estrelas\n5. \"Antes do conselho, eu quero falar com a Odília. Ela guarda os números da casa há quanto tempo?\"\n6. Outra ação (descreva)",
+  "revision_after": 116,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1352,
+    "label": "K450 Primavera 7, 22:32"
+  },
+  "assigned": {
+    "events": [
+      "E000163",
+      "E000164",
+      "E000165"
+    ],
+    "knowledge": [
+      "K0715",
+      "K0716",
+      "K0717",
+      "K0718",
+      "K0719",
+      "K0720",
+      "K0721",
+      "K0722",
+      "K0723",
+      "K0724",
+      "K0725"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-08T01:15:43+00:00"
+}

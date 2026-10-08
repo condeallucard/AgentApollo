@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 96,
+  "revision": 120,
   "player_character": "pc_klein",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -35,6 +35,12 @@
           "persuasao",
           "intuicao"
         ]
+      },
+      "soul": {
+        "name": "Satoru Gojo",
+        "work": "Jujutsu Kaisen",
+        "kind": "inspirada",
+        "voice": "brincalhão e meio infantil; desleixado de propósito (mãos nos bolsos, encostado, sem pressa no meio do perigo); fraco por doce; sem tato, debochado e frio com quem manda sem saber; quase nunca fala do próprio poder, a confiança está no jeito; professor paciente e protetor com quem quer aprender e com os pequenos; a piada some quando ameaçam quem ele protege; por baixo, a solidão de ser o mais forte"
       }
     },
     "starting_power": "overpower",
@@ -74,19 +80,19 @@
     "npc_initiative_every_turns": 3
   },
   "session": {
-    "current": "S0004",
-    "open": false
+    "current": "S0005",
+    "open": true
   },
   "current": {
-    "turn": "T000099"
+    "turn": "T000123"
   },
   "counters": {
-    "turn": 100,
-    "event": 140,
-    "knowledge": 643,
-    "fact": 62,
+    "turn": 124,
+    "event": 173,
+    "knowledge": 742,
+    "fact": 83,
     "rumor": 12,
-    "memory": 45,
+    "memory": 54,
     "schedule": 1
   },
   "last_checkpoint": {

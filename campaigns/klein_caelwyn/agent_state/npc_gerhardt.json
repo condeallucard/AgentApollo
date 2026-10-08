@@ -29,15 +29,16 @@
     "current_step": 1
   },
   "intentions": [
-    "Medir o que a corte fará com o que viu"
+    "Responder ao processo no conselho do dia 9",
+    "Ter Odília e Bertram ao lado dele"
   ],
-  "mood": "satisfeito, contido",
+  "mood": "frio, preparado",
   "next_initiative": {
-    "day": 162007
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "Aplaude devagar; pela primeira vez algo no canto da boca",
+    "turn": "T000123",
+    "decision": "Reúne Odília e Bertram de manhã no escritório, de casaca, para contar os votos do conselho",
     "uses_knowledge": []
   },
   "reflections": [
@@ -50,5 +51,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000095"
+  "last_appearance_turn": "T000123"
 }

@@ -1,11 +1,24 @@
 {
   "regions": {
     "loc_ars": {
-      "renome": 30,
-      "reputacao": 60,
+      "renome": 50,
+      "reputacao": 70,
       "epithets": [
         "o herdeiro de olhos de céu"
       ]
+    }
+  },
+  "names": {
+    "Wyn": {
+      "regions": {
+        "loc_ars": {
+          "renome": 40,
+          "reputacao": 60,
+          "epithets": [
+            "o Wyn da Três Barris"
+          ]
+        }
+      }
     }
   }
 }

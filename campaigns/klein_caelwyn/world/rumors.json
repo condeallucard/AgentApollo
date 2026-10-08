@@ -139,7 +139,8 @@
       ],
       "delivered": [
         "loc_ars"
-      ]
+      ],
+      "as": "Wyn"
     },
     {
       "id": "R0005",
@@ -176,7 +177,8 @@
       "delivered": [
         "loc_cervejaria_tres_barris",
         "loc_ars"
-      ]
+      ],
+      "as": "Wyn"
     },
     {
       "id": "R0006",
@@ -251,7 +253,8 @@
       "delivered": [
         "loc_guilda_ars",
         "loc_ars"
-      ]
+      ],
+      "as": "Wyn"
     },
     {
       "id": "R0008",
@@ -284,7 +287,8 @@
       ],
       "delivered": [
         "loc_ars"
-      ]
+      ],
+      "as": "Wyn"
     },
     {
       "id": "R0009",
@@ -319,7 +323,11 @@
           "day": 162370
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_cervejaria_tres_barris",
+        "loc_ars"
+      ],
+      "as": "Wyn"
     },
     {
       "id": "R0010",
@@ -393,7 +401,10 @@
           "day": 162370
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
     }
   ]
 }

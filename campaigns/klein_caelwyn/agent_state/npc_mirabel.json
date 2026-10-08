@@ -29,15 +29,16 @@
     "current_step": 0
   },
   "intentions": [
-    "Entender como o herdeiro Caelwyn a derrubou"
+    "Perguntar ao herdeiro o que o pai ensinou a ele",
+    "Ser reconhecida pela espada"
   ],
-  "mood": "atenta",
+  "mood": "decidida",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000092",
-    "decision": "Devolve o aceno de cabeça do herdeiro, exatamente do mesmo tamanho, diante da corte e do pai",
+    "turn": "T000123",
+    "decision": "Pergunta ao pai o que ele ensinou ao herdeiro; ouve 'pergunte a ele' e decide que vai perguntar",
     "uses_knowledge": []
   },
   "reflections": [
@@ -50,6 +51,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000095",
+  "last_appearance_turn": "T000123",
   "trajectory": "Da moeda de troca à espadachim dona de si: quer entender e alcançar a técnica dele; o afeto não está definido"
 }

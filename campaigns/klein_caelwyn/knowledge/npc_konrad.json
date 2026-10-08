@@ -237,6 +237,84 @@
         "day": 162005,
         "turn": "T000088"
       }
+    },
+    {
+      "belief": "Na guilda, Konrad entrega ao Wyn a Capa do Veio, curtida com o couro da cobra-d'água",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000150",
+      "confidence": "high",
+      "id": "K0681",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "O Wyn faz três cartões D numa tarde: ervas de febre, a matilha da estrada leste e uma escolta de tecidos",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0683",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "O Wyn faz mais três cartões D: casca de salgueiro, os javalis das hortas e uma escolta de mensageiro",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0689",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
+    },
+    {
+      "belief": "Konrad promove o Wyn de D para C pela via rápida da guilda; o Wyn faz a exclusiva C da escolta de prata sem combate",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0730",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

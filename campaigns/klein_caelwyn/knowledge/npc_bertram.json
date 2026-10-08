@@ -210,6 +210,28 @@
         "day": 162004,
         "turn": "T000074"
       }
+    },
+    {
+      "belief": "Aurel convoca por bilhete o conselho para o dia 9; Gerhardt reúne Odília e Bertram de manhã para contar votos",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000170",
+      "confidence": "high",
+      "id": "K0737",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

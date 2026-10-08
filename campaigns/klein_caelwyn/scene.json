@@ -1,36 +1,30 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "manhã do dia 6, Salão Grande do Palácio de Prata",
+  "location": "loc_solar_caelwyn",
+  "time_label": "noite do dia 8, quarto de Klein no Solar Caelwyn",
   "present": [
     "pc_klein",
-    "npc_ulrich",
-    "npc_aurel",
-    "npc_gerhardt",
-    "npc_thomas",
-    "npc_lorenz",
-    "npc_mirabel",
     "npc_apeiron"
   ],
-  "situation": "Klein empossado Guardião; faixa de volta; o pajem estende o selo de prata; a corte aplaudiu cheio e comenta as paredes; Lorenz em postura de respeito; Apeiron no lustre declarou que Klein ganhou a aposta.",
+  "situation": "Klein com o livro-caixa de K439 (limpo no outono) e o bilhete de Ithriel; o conselho é amanhã à terceira hora; Thomas precisa devolver o livro antes de Odília acordar; skip de um dia concluído.",
   "recent": [
-    "Apeiron no parapeito aceita a aposta; Gerhardt: 'Que veja o Guardião'; Aurel vai junto; carruagem ao Palácio de Prata, a ala leste brilhando com a trama de Klein",
-    "Aurel: 'hoje, tudo', vai logo atrás; Salão Grande cheio, cochichos sobre as janelas e a gola; Mirabel e Lorenz no lado do Urso; aposta do Apeiron 15 gola × 5 faixa; Ulrich chama o Guardião",
-    "Aceno a Mirabel devolvido do mesmo tamanho; mãos nos bolsos até o meio do salão (a corte não sabe se é insulto ou elegância); Ulrich pede o sim ao ofício e ao selo",
-    "Posse do Guardião: reverência e piada da gola; assinatura sem faixa com fresta de mana de Calamidade e o silêncio de Apeiron; Intimidação falha: a corte leu ameaça, não respeito; aplauso atrasado",
-    "Posse refeita: reverência e piada; olhos, lustre cantando, a trama da ala leste acesa nas janelas, o silêncio de Apeiron; a corte respeita e aplaude; Klein ganha a aposta"
+    "Klein escreve a Thomas pedindo processo no conselho contra Gerhardt (abuso de poder, interferência na investigação); Aurel assina como testemunha; lacre com o anel de Guardião; o valete leva. 'Aprendi o jogo; esse é meu troco.' 'Sou leal à minha família, jamais serei real.' Gerhardt: 'Leal à família é o que eu sou há cinquenta anos.'",
+    "Apeiron paga o prêmio: 'não sei' quem pagou a flecha; gostou do 'leal, jamais real', agora presta atenção de verdade. 'Da próxima vez, experimenta perguntar.' Jantar: 'a mãe pediu inteiros, estamos'; Aurel convoca o conselho para o dia 9; Gerhardt: 'que seja'. Noite: Thomas tem a carta; Lorenz mantém os vigias e agradece; 'um avô que manda perguntar quem procura sabe que há algo para achar'.",
+    "Thomas vai conseguir o livro-caixa de K439 amanhã, sem barulho, e avisar Lorenz do dia 9. Telhado da estrebaria: Klein e Apeiron olhando as estrelas; Apeiron temia vê-lo sozinho, 'hoje contaram os seus dedos'. A janela de Gerhardt acesa.",
+    "Klein dorme; a janela de Gerhardt continua acesa.",
+    "Dia 8: conselho convocado por Aurel para a terceira hora do dia 9; Gerhardt conta votos com Odília e Bertram. Wyn promovido a C por Konrad; escolta de prata. Bilhete de Ithriel: nenhum anel parecido. Treino. Noite: o livro-caixa de K439 está limpo; ou ninguém da casa pagou, ou o ouro não passou pelo livro."
   ],
-  "last_image": "o fio de prata-azul quieto nas janelas do leste, e o selo estendido na almofada de veludo",
+  "last_image": "Apeiron lendo de cabeça para baixo por cima do ombro de Klein, no pé da cama",
   "pending_menu": {
     "options": [
-      "Pegar o selo e voltar para o lado do pai",
-      "Pegar o selo e erguê-lo para a sala, com um meio sorriso",
-      "Pensar para Apeiron, no lustre: \"E qual é o prêmio da aposta?\"",
-      "Agradecer a Ulrich: \"Obrigado, Conde. Semana que vem, porta leste.\"",
-      "Encontrar os olhos de Lorenz do outro lado do salão e inclinar a cabeça: depois da corte"
+      "Devolver o livro a Thomas pela janela: \"Limpo. O que não quer dizer nada, ainda.\"",
+      "[Antecedente: matemática avançada] Reler o ano de K439 inteiro, não só o outono, atrás do que não fecha nas contas",
+      "Ir à sala pequena preparar com o pai a fala do conselho de amanhã",
+      "Escrever a resposta para Ithriel e deixar na guilda amanhã cedo: \"Eu também nunca vi. Por isso eu volto.\"",
+      "Dormir: amanhã é o conselho"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000095"
+    "served_turn": "T000123"
   },
   "pending_question": null,
-  "updated_turn": "T000099"
+  "updated_turn": "T000123"
 }

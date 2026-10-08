@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Ler o disco com luz de dia e saber o que são os olhos dele",
       "wound": "",
-      "last_scene": "T000071",
+      "last_scene": "T000084",
       "history": [
         {
           "turn": "T000067",
@@ -19,6 +19,11 @@
           "turn": "T000071",
           "change": 1,
           "why": "fora do serviço: ele confiou a ela o disco que ninguém lê; ela o leu e pediu que ele voltasse de dia"
+        },
+        {
+          "turn": "T000105",
+          "change": 1,
+          "why": "vulnerabilidade e confiança mútua: ele a levou à câmara do veio e confiou o segredo (T083); ela prometeu não contar nem à Cordélia e ficou com o decalque para estudar (T084)"
         }
       ]
     }

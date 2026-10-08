@@ -14,15 +14,14 @@
   ],
   "mood": "calculista",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Lança no livro da casa a ordem do marquês: nenhum contrato de criado muda sem perguntar à pessoa",
-    "uses_knowledge": [
-      "K0416"
-    ]
+    "turn": "T000112",
+    "decision": "Abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000068"
+  "last_appearance_turn": "T000123",
+  "trajectory": "não definida"
 }

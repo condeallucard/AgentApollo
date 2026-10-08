@@ -377,6 +377,25 @@
         "day": 162005,
         "turn": "T000088"
       }
+    },
+    {
+      "belief": "Ithriel manda pela guilda um bilhete ao Wyn: nenhum anel que ela já leu se parece com o do disco",
+      "about": [
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0734",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

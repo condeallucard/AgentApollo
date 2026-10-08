@@ -3822,6 +3822,571 @@
         "day": 162005,
         "turn": "T000095"
       }
+    },
+    {
+      "belief": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0649",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0656",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Klein põe o Anel das Muralhas e diz a Aurel que Guardião é um bom título; Aurel responde que continua a chamá-lo de filho",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000142",
+      "confidence": "high",
+      "id": "K0659",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Depois da corte, Lorenz leva Klein a uma galeria lateral do palácio, sem guarda; Sir Thomas fica no batente, Mirabel na porta do salão",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0663",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Na galeria, Klein provoca Lorenz deixando aberta a chance de matá-lo; Lorenz mostra as mãos vazias e conta que um homem de fora perguntou na Rua dos Cordoeiros pelo flecheiro e por quem mais o procura",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000144",
+      "confidence": "high",
+      "id": "K0665",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "Lorenz concorda que o homem queria saber quem procura o flecheiro e confessa o motivo: a corte bateria primeiro na casa Valdric; propõe ficar com a Rua dos Cordoeiros, seguir o homem se voltar e passar a Sir Thomas, de boca, o que achar, se os homens de Thomas deixarem a rua",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0667",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000107"
+      }
+    },
+    {
+      "belief": "Klein e Lorenz viram sócios na caça ao homem da Rua dos Cordoeiros: rodízio sem perguntas, manhã dos Valdric e tarde de Sir Thomas, que acerta os turnos",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0670",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste, em forma e sem cortar, pela filha que saiu do duelo inteira e campeã",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0672",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Klein repete devagar, com o punho e sem soltar nada, a forma do Corte Celeste; Lorenz diz que o mestre dele ia odiar e ter medo",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000148",
+      "confidence": "high",
+      "id": "K0675",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Na saída do palácio, Mirabel nota que o pai ensinou algo ao herdeiro; no pátio, Lorenz acena para Klein à vista de Gerhardt, que, na carruagem, diz que Lorenz Valdric não dá nada de graça",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0680",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Na guilda, Konrad entrega ao Wyn a Capa do Veio, curtida com o couro da cobra-d'água",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000150",
+      "confidence": "high",
+      "id": "K0682",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "O Wyn faz três cartões D numa tarde: ervas de febre, a matilha da estrada leste e uma escolta de tecidos",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0684",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "O Wyn faz mais três cartões D: casca de salgueiro, os javalis das hortas e uma escolta de mensageiro",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0690",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
+    },
+    {
+      "belief": "Thomas segue o homem que voltou a perguntar pelo flecheiro até a porta de serviço do solar Caelwyn, por onde ele entra como quem tem a chave; ao pôr do sol, conta ao herdeiro antes de contar a Lorenz",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0692",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
+    },
+    {
+      "belief": "Klein lê o solar inteiro com os Seis Olhos: no escritório da ala oeste, sob uma barreira de silêncio, Gerhardt ouve o valete que acabou de voltar da Rua dos Cordoeiros; Thomas reconhece a cadeira do valete",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0697",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000113"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas contar a Lorenz, como combinado; Thomas vai agora à casa Valdric",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0699",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000113"
+      }
+    },
+    {
+      "belief": "Klein conta a Aurel e Seraphine que o valete de Gerhardt está envolvido na história da flecha e vai falar com o avô; Aurel vai atrás",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0702",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000114"
+      }
+    },
+    {
+      "belief": "Klein bate na porta do escritório de Gerhardt; Gerhardt desfaz a barreira de silêncio, abre e manda entrar o neto e o filho; o valete, de botas sujas da cidade baixa, levanta-se de um pulo",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0705",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000114"
+      }
+    },
+    {
+      "belief": "No escritório, Klein tira a faixa e intimida o valete, que confessa: Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro; Gerhardt assume a ordem e diz que, se quisesse esconder algo do jardim, mandaria calar a rua",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0708",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000115"
+      }
+    },
+    {
+      "belief": "Klein escreve a Sir Thomas pedindo processo formal no conselho da Casa Caelwyn contra Gerhardt, por abuso de poder e interferência na investigação; Aurel assina como testemunha; a carta, lacrada com o anel de Guardião, vai pelo valete; Gerhardt aceita que o conselho decida",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0711",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Klein diz a Gerhardt que é leal à família e jamais será real; Gerhardt responde que é leal à família há cinquenta anos",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000162",
+      "confidence": "high",
+      "id": "K0714",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Klein gasta o prêmio da aposta: Apeiron responde que não sabe quem pagou a flecha do jardim",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0715",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0722",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "Thomas confirma ao herdeiro que recebeu a carta do valete e conta que Lorenz mantém os vigias, agradece por não esconder e diz que Gerhardt sabe que há algo para achar",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0724",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "Klein pede a Thomas o livro-caixa da casa de K439, discreto, e que avise Lorenz do conselho do dia 9",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0727",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "No telhado da estrebaria, Klein deita ao lado de Apeiron olhando as estrelas; Apeiron diz que temia vê-lo sozinho neste mundo e que no jantar contaram os dedos dele",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0728",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "Konrad promove o Wyn de D para C pela via rápida da guilda; o Wyn faz a exclusiva C da escolta de prata sem combate",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0732",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000171",
+      "confidence": "high",
+      "id": "K0740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

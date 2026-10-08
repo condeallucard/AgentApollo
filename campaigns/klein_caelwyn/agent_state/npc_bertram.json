@@ -13,17 +13,16 @@
     "Votar com Gerhardt",
     "Ver o herdeiro tecer de perto"
   ],
-  "mood": "orgulhoso a contragosto",
+  "mood": "dividido",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Pelo boato das janelas da ala leste, reconhece no herdeiro um tecelão de barreira maior que ele foi e deixa no quarto dele o caderno de barreira da juventude, com um bilhete",
-    "uses_knowledge": [
-      "K0402"
-    ]
+    "turn": "T000123",
+    "decision": "Vai à reunião de Gerhardt; segue com a intenção de votar com ele",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000074"
+  "last_appearance_turn": "T000123",
+  "trajectory": "não definida"
 }

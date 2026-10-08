@@ -15,8 +15,8 @@
     "physically_adult": null,
     "origin": "reincarnated",
     "appearance": "18 anos, 1,90 m, esguio-atlético de ombros largos e uma preguiça elegante no jeito de ficar de pé; cabelo branco liso e longo até o meio das costas (flutua e brilha quando o Infinito absorve golpe pesado; fio cortado vira nada e cresce de novo na hora); cílios brancos, pele clara; os Seis Olhos — íris azul-celeste com brilho próprio — quase sempre sob uma faixa preta ou óculos de lente escura; no dia a dia, túnica larga sem brasão, gola aberta, mangas arregaçadas, botas gastas; no conselho, a túnica azul-celeste da casa com a Coruja Branca de prata, aberta até o meio do peito e de mangas arregaçadas",
-    "personality": "Confiança folgada, humor provocador, a certeza tranquila de ser o mais forte da sala; temperado pela vida de professor: paciente com quem quer aprender, impaciente com quem manda sem saber",
-    "voice": "Leve e provocadora; apelidos para todo mundo; explica o impossível como quem dá aula para calouros",
+    "personality": "Brincalhão e meio infantil, desleixado de propósito, sem tato; a confiança aparece no jeito, não no discurso (quase nunca fala do próprio poder); debochado com quem manda sem saber; professor paciente e protetor com quem quer aprender; a piada some quando ameaçam quem ele protege; por baixo, a solidão de ser o mais forte",
+    "voice": "Leve, cantada e provocadora; frases curtas; apelidos; responde com piada antes de responder de verdade; explica o impossível como aula, até ao inimigo",
     "background": "Herdeiro da Casa Caelwyn (marquesado de Asura). Nasceu com os Seis Olhos e mana de Calamidade; sobreviveu a duas tentativas de assassinato na infância. Registrado na guilda de Ars com o nome falso 'Wyn'.",
     "earth_background": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e o conceito de infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
     "wants": "Independência da Casa Caelwyn (dinheiro, nome e o direito de recusar noivados); depois, uma escola de magia aberta a nobre e plebeu",
@@ -71,7 +71,16 @@
       "rank": "santo"
     },
     "touki": "desperto",
-    "techniques": [],
+    "techniques": [
+      {
+        "name": "Corte Celeste",
+        "school": "deus_espada",
+        "rank": "santo",
+        "effect": "Golpe da Luz vertical: o Touki se junta numa linha e desce com o peso; racha escudo, elmo e o chão atrás",
+        "taught_by": "npc_lorenz",
+        "learned_turn": "T000109"
+      }
+    ],
     "traits": [
       {
         "id": "seis_olhos",
@@ -82,7 +91,7 @@
           "CON": 4,
           "heritage_cost_multiplier": 0.2
         },
-        "last_relevant_turn": "T000027"
+        "last_relevant_turn": "T000113"
       },
       {
         "id": "poder_conceitual_heranca",
@@ -111,7 +120,8 @@
         "kind": "major",
         "name": "Auge Eterno",
         "effect": "envelhece até o auge e a aparência congela entre 25 e 27; a idade segue no calendário; o mundo atribui à Técnica Reversa",
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "passive": true
       },
       {
         "id": "bolso_do_viajante",
@@ -162,7 +172,7 @@
         "name": "Kyoshiki: Murasaki",
         "discipline": "terra",
         "stage": "contida",
-        "effect": "Púrpura Oca (mista terra+vento) — apagamento; técnica da liberação total; encantamento completo = canto pleno"
+        "effect": "o Roxo (mista terra+vento: Ao e Aka juntos) — apagamento; técnica da liberação total; encantamento completo = canto pleno"
       },
       {
         "name": "Ryōiki Tenkai: Muryōkūsho",
@@ -180,7 +190,7 @@
   },
   "training": {
     "espada": {
-      "hours": 4,
+      "hours": 13,
       "target_rank": "rei",
       "tutor": null
     }
@@ -340,14 +350,60 @@
         "tags": [
           "documento"
         ]
+      },
+      {
+        "id": "item_anel_das_muralhas",
+        "name": "Anel das Muralhas (prata, torre branca; ligado à trama do Palácio de Prata: quem o usa sente de qualquer ponto de Ars quando uma proteção do palácio é forçada ou rompida, e onde)",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "magico",
+          "artefato",
+          "insignia"
+        ]
+      },
+      {
+        "id": "item_capa_do_veio",
+        "name": "Capa do Veio (couro da cobra-d'água curtido pela guilda: abafa a assinatura de mana de quem a veste para quem não tem olho mágico; não engana Seis Olhos, olho demoníaco nem nada antigo)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 0,
+        "tags": [
+          "magico",
+          "artefato",
+          "vestuario"
+        ]
+      },
+      {
+        "id": "item_livro_caixa_k439",
+        "name": "Livro-caixa da Casa Caelwyn de K439 (emprestado por Thomas; volta ao arquivo de Odília antes de ela acordar)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      },
+      {
+        "id": "item_bilhete_ithriel_anel",
+        "name": "Bilhete de Ithriel: nenhum anel que ela já leu se parece com o do disco; é escrita que ela nunca viu",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento"
+        ]
       }
     ],
     "equipped": {
-      "eyes": "item_faixa_preta"
+      "eyes": "item_faixa_preta",
+      "finger": "item_anel_das_muralhas"
     }
   },
   "money": {
-    "copper": 5376
+    "copper": 5861
   },
   "location": "loc_palacio_de_prata",
   "conditions": [],
@@ -355,16 +411,18 @@
   "titles": [
     "Herdeiro da Casa Caelwyn",
     "Guardião das Proteções do Palácio de Prata",
-    "Guardião das Proteções do Palácio de Prata (empossado diante da corte, dia 6 da primavera de K450)"
+    "Guardião das Proteções do Palácio de Prata (empossado diante da corte, dia 6 da primavera de K450)",
+    "Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do Palácio de Prata por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (declarada por Ulrich diante da corte, dia 6 da primavera de K450)"
   ],
   "guild": {
-    "rank": "D",
+    "rank": "C",
     "completed": {
       "F": 10,
       "E": 1,
-      "C": 1
+      "C": 2,
+      "D": 6
     },
-    "consecutive": 10,
+    "consecutive": 17,
     "alias": "Wyn"
   },
   "faction_ids": [

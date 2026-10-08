@@ -1,0 +1,206 @@
+{
+  "turn": "T000115",
+  "session": "S0005",
+  "base_revision": 111,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1121
+  },
+  "player_input": "Tirar a faixa devagar enquanto fala: \"Eu queria saber o que o seu valete, que me investigava e me importunava, estava fazendo na rua da investigação da casa. E eu quero uma boa resposta para ninguém sair morto. Já me cansei de levar patada sua, velho.\" [Intimidação · CAR] Para o valete, sem sorriso: \"Fala você. Agora.\"",
+  "intent": {
+    "type": "social.intimidate",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt"
+    ],
+    "summary": "Tirar a faixa devagar enquanto cobra de Gerhardt por que o valete estava na rua da investigação; intimidar o valete a falar"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json#social_dc",
+    "universes/mushoku_tensei/rules/checks.json#degrees",
+    "knows npc_gerhardt",
+    "entities/characters/npc_gerhardt.json",
+    "world/facts.json#F0062"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "Fazer o valete falar na frente do patrão",
+      "attribute": "CAR",
+      "dc": 10,
+      "dc_basis": "CD 10 = social 'comum' (faixa 8–10, rules/checks.json#social_dc)",
+      "manual": false,
+      "skill": "intimidacao",
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 6,
+      "total": 20,
+      "margin": 10,
+      "degree": "critical_success",
+      "source": "engine",
+      "log_id": "D000073",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 10 = social 'comum' (faixa 8–10, rules/checks.json#social_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Etiqueta escolhida: Intimidação (CAR) contra o valete, criado comum com o patrão na sala, CD 10 → 20, crítico: ele conta tudo o que sabe (ordem de Gerhardt desde o conselho que votou a investigação; foi no dia 4 e hoje; a cordoeira falou do cavaleiro de cabeça raspada e dos homens sem faixa na esquina, dois de manhã e dois de tarde; achou que foi seguido na ponte e contou). Gerhardt (controlador, atrito e não vilão; nunca pergunta) assume a ordem: não fica sem saber o que acontece na casa, já que a investigação foi votada contra a palavra dele; diz que, se quisesse esconder algo do jardim, mandaria calar a rua, não perguntar. A mana dele não se mexe. Retcon aprovado pelo jogador (mesmo homem): o homem do dia 4 era o valete; os vigias de Lorenz não o reconheceram como da Casa Caelwyn (roupa de cidade baixa) e o 'não era da sua casa' de Lorenz fica como crença dele; F0062 e M0046 corrigidos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Assume que mandou o valete: não fica sem saber o que acontece na própria casa, já que a investigação foi votada contra ele; diz que mandaria calar a rua se quisesse esconder algo; manda o neto pôr a faixa ou não, porque ninguém ali precisa morrer",
+      "uses_knowledge": [
+        "K0148"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "frio, inteiro",
+        "intentions": [
+          "Saber o que acontece na investigação da casa",
+          "Trazer Klein para o conselho, sob controle"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Fica de costas para a porta, atrás do filho, e não interrompe",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "tenso"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "No parapeito da janela, inclina-se para a frente e presta atenção de verdade",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "interessado"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Correção de F0062 (retcon aprovado pelo jogador, T000115): o homem que perguntou pelo flecheiro Ossian no dia 4 da primavera de K450 era o valete de Gerhardt, de roupa de cidade baixa; os vigias de Lorenz guardaram o rosto, não o reconheceram como gente da Casa Caelwyn e não o seguiram. Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro",
+      "about": [
+        "npc_gerhardt",
+        "npc_lorenz",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao",
+        "retcon"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No escritório, Klein tira a faixa e intimida o valete, que confessa: Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro; Gerhardt assume a ordem e diz que, se quisesse esconder algo do jardim, mandaria calar a rua",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Escritório: Klein tira a faixa ('quero uma boa resposta para ninguém sair morto; cansei de levar patada sua, velho') e o valete confessa a ordem de Gerhardt (desde o conselho; dia 4 e hoje; a cordoeira falou de Thomas e dos homens sem faixa). Gerhardt: 'Mandei. Não fico sem saber o que acontece na minha casa. Se quisesse esconder algo, mandaria calar a rua.'",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O homem que perguntou na Rua dos Cordoeiros (dias 4 e 7) pelo flecheiro e por quem mais o procura é o valete de Gerhardt, mandado por ele desde o conselho que votou a investigação; Gerhardt diz que só quer saber o que acontece na casa ('mandaria calar a rua')",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt",
+          "npc_lorenz",
+          "npc_ossian"
+        ]
+      }
+    ],
+    "resolve_persistent": [
+      "M0046"
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da noite do dia 7, escritório de Gerhardt no Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_gerhardt",
+      "npc_aurel",
+      "npc_apeiron"
+    ],
+    "situation": "Klein sem a faixa, Seis Olhos descobertos; o valete confessou a ordem de Gerhardt; Gerhardt assumiu (não fica sem saber o que acontece na casa; 'mandaria calar a rua'); Aurel de costas para a porta; jantar em vinte minutos; Thomas a caminho da casa Valdric.",
+    "last_image": "a faixa pendurada na mão de Klein e Gerhardt de mãos atrás das costas, sem desviar dos olhos dele"
+  },
+  "menu": {
+    "options": [
+      "\"Então pergunta pra mim, vovô. Eu respondo. Ele, não.\"",
+      "\"Calar a rua. Foi o que alguém fez com o Ossian, não foi?\"",
+      "\"Quero o livro-caixa da casa de K439. O do ouro.\"",
+      "Pôr a faixa de volta e sentar na beira da mesa: \"Tá. Agora a gente faz isso junto, ou o senhor fica de fora.\"",
+      "Para o valete, leve de novo: \"Pode ir jantar. E para de olhar para trás na ponte, que dá bandeira.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_apeiron",
+    "npc_ossian",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, escritório de Gerhardt · 🕰️ Dia 7 da primavera de K450, começo da noite · 📅 dia 10: primeira inspeção, porta leste\n\nKlein entra. Aurel fecha a porta e fica de costas para ela, como tinha dito: atrás, não na frente.\n\nKlein leva dois dedos à faixa e começa a puxá-la para baixo, devagar, enquanto fala.\n\n— Eu queria saber o que o seu valete, aquele que me investigava e me importunava, estava fazendo na rua da investigação da casa. — A seda desce até o nariz, e o azul aparece por cima dela. — E eu quero uma boa resposta, para ninguém sair morto daqui. — A faixa sai inteira e fica pendurada na mão dele. — Já me cansei de levar patada sua, velho.\n\nO escritório fica azul.\n\nNão é luz. É o peso de olhos que veem tudo o que tem mana numa sala, ao mesmo tempo. O lampião continua amarelo, mas tudo parece mais nítido do que deveria.\n\nKlein vira só o rosto para o valete. Não sorri.\n\n— Fala você. Agora.\n\n🎲 Intimidação: CAR 1d20+6 = [14]+6 = 20 vs CD 10 → SUCESSO CRÍTICO (margem +10)\n⚙️ CAR 18 +4 (Fragmento do Vazio) → +6 · CD 10 = social \"comum\" (faixa 8–10), um criado, com o patrão na sala\n\nO valete não aguenta nem um batimento. A mana dele, que já corria, se encolhe como um bicho no canto, e as palavras saem em cima umas das outras:\n\n— Foi o senhor Gerhardt, jovem senhor. Desde o dia do conselho que votou a investigação. Ir à Rua dos Cordoeiros, falar com a cordoeira, perguntar se mais alguém procura o flecheiro e voltar dizendo. Só isso. Fui no dia quatro e hoje. — Engole em seco. — Ela disse que um cavaleiro de cabeça raspada perguntou faz dias, e que desde então tem homens sem faixa parados na esquina, dois de manhã, dois de tarde. Hoje, na ponte, eu achei que vinha alguém atrás. Contei isso ao senhor agora há pouco. Juro que é só isso.\n\nEle olha para Gerhardt como quem pede desculpa. Depois olha para os próprios pés.\n\nGerhardt não olhou para o valete nem uma vez. Continua olhando para o neto, para os olhos descobertos, sem desviar. A mana dele segue lisa. Se alguma coisa se mexeu lá no fundo, ele não deixou subir.\n\n— Mandei — diz. Nenhuma palavra fora do lugar. — A casa votou uma investigação contra a minha palavra, e eu não fico sem saber o que acontece dentro da minha casa. — Uma pausa perfeita. — E se eu quisesse esconder alguma coisa daquele jardim, não mandaria o valete perguntar na rua. Mandaria calar a rua.\n\nEle dobra as mãos atrás das costas, devagar.\n\n— Ponha a faixa, ou não ponha. Não há ninguém nesta sala que você precise matar.\n\nEncostado na porta, Aurel solta o ar pelo nariz, comprido, e não diz nada. Do lado de fora da janela, Apeiron se inclina para a frente no parapeito, com os cotovelos nos joelhos, prestando atenção de verdade.\n\n1. \"Então pergunta pra mim, vovô. Eu respondo. Ele, não.\"\n2. \"Calar a rua. Foi o que alguém fez com o Ossian, não foi?\"\n3. \"Quero o livro-caixa da casa de K439. O do ouro.\"\n4. Pôr a faixa de volta e sentar na beira da mesa: \"Tá. Agora a gente faz isso junto, ou o senhor fica de fora.\"\n5. Para o valete, leve de novo: \"Pode ir jantar. E para de olhar para trás na ponte, que dá bandeira.\"\n6. Outra ação (descreva)",
+  "revision_after": 112,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1125,
+    "label": "K450 Primavera 7, 18:45"
+  },
+  "assigned": {
+    "events": [
+      "E000160"
+    ],
+    "knowledge": [
+      "K0706",
+      "K0707",
+      "K0708"
+    ],
+    "facts": [
+      "F0065"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0050"
+    ]
+  },
+  "applied_at": "2026-10-08T00:16:44+00:00"
+}

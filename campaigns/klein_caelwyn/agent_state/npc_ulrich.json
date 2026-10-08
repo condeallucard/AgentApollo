@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Entregar o selo ao Guardião"
+    "Que o Guardião saiba do problema antes que ele entre"
   ],
-  "mood": "impressionado, formal",
+  "mood": "formal",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "Responde à piada da gola; depois de ver as paredes acenderem, empossa o Guardião diante da corte",
+    "turn": "T000112",
+    "decision": "Manda ao solar, por um pajem, o registro das proteções da porta leste e a hora da inspeção do dia 10, sem que ninguém peça",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000095"
+  "last_appearance_turn": "T000112",
+  "trajectory": "não definida"
 }

@@ -571,6 +571,227 @@
         "day": 162005,
         "turn": "T000095"
       }
+    },
+    {
+      "belief": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0644",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0651",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Depois da corte, Lorenz leva Klein a uma galeria lateral do palácio, sem guarda; Sir Thomas fica no batente, Mirabel na porta do salão",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0660",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Na galeria, Klein provoca Lorenz deixando aberta a chance de matá-lo; Lorenz mostra as mãos vazias e conta que um homem de fora perguntou na Rua dos Cordoeiros pelo flecheiro e por quem mais o procura",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000144",
+      "confidence": "high",
+      "id": "K0664",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "Lorenz concorda que o homem queria saber quem procura o flecheiro e confessa o motivo: a corte bateria primeiro na casa Valdric; propõe ficar com a Rua dos Cordoeiros, seguir o homem se voltar e passar a Sir Thomas, de boca, o que achar, se os homens de Thomas deixarem a rua",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0666",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000107"
+      }
+    },
+    {
+      "belief": "Klein e Lorenz viram sócios na caça ao homem da Rua dos Cordoeiros: rodízio sem perguntas, manhã dos Valdric e tarde de Sir Thomas, que acerta os turnos",
+      "about": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0668",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste, em forma e sem cortar, pela filha que saiu do duelo inteira e campeã",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0671",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Klein repete devagar, com o punho e sem soltar nada, a forma do Corte Celeste; Lorenz diz que o mestre dele ia odiar e ter medo",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000148",
+      "confidence": "high",
+      "id": "K0673",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Na saída do palácio, Mirabel nota que o pai ensinou algo ao herdeiro; no pátio, Lorenz acena para Klein à vista de Gerhardt, que, na carruagem, diz que Lorenz Valdric não dá nada de graça",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0677",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "O homem que perguntava pelo flecheiro na Rua dos Cordoeiros é o valete de Gerhardt Caelwyn, mandado por ele; o herdeiro mandou contar e pediu processo contra o avô no conselho da casa",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0725",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "Lorenz põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000172",
+      "confidence": "high",
+      "id": "K0741",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

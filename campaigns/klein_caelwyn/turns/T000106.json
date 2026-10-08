@@ -1,0 +1,79 @@
+{
+  "turn": "T000106",
+  "session": "S0005",
+  "base_revision": 102,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 613
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Thomas em vínculo 2: trajetória e detalhe único, pedidos pelo validate (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+  },
+  "relevant": false,
+  "consulted": [
+    "entities/characters/npc_thomas.json",
+    "agent_state/npc_thomas.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Tirados do que já está na ficha e nas cenas (T021, T063–T086): sem fato novo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_thomas.json",
+      "path": "trajectory",
+      "value": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: quer pagar a dívida de onze anos e vê-lo lutar de verdade",
+      "reason": "aviso TRAJECTORY_MISSING após a revisão de vínculo (T000105)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_thomas.json",
+      "path": "profile.unique",
+      "value": "Fala uma frase só, e a frase já é a decisão tomada",
+      "reason": "aviso PERSON_INCOMPLETE após a revisão de vínculo (T000105); da voz registrada"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_thomas"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 103,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 613,
+    "label": "K450 Primavera 6, 10:13"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T19:32:17+00:00"
+}

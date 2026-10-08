@@ -308,6 +308,47 @@
         "day": 162004,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Odília abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
+      "about": [
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0695",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
+    },
+    {
+      "belief": "Aurel convoca por bilhete o conselho para o dia 9; Gerhardt reúne Odília e Bertram de manhã para contar votos",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000170",
+      "confidence": "high",
+      "id": "K0736",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

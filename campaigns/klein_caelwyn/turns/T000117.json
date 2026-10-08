@@ -1,0 +1,72 @@
+{
+  "turn": "T000117",
+  "session": "S0005",
+  "base_revision": 113,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1125
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [],
+    "summary": "Retcon mesmo homem: retira F0062 e F0071 (o homem do dia 4 era o valete de Gerhardt; F0065 fica)"
+  },
+  "relevant": false,
+  "consulted": [
+    "world/facts.json#F0062",
+    "world/facts.json#F0071",
+    "world/facts.json#F0065"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aprovado pelo jogador no T000115.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "retract": "F0062",
+      "reason": "retcon:mesmo_homem (aprovado pelo jogador, T000115)"
+    },
+    {
+      "retract": "F0071",
+      "reason": "retcon:mesmo_homem (aprovado pelo jogador, T000115)"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 114,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1125,
+    "label": "K450 Primavera 7, 18:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-08T00:49:49+00:00"
+}

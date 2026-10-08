@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Assistir à política como quem assiste a uma peça ruim"
+    "Prestar atenção de verdade no que o infinito escolhe"
   ],
-  "mood": "satisfeito",
+  "mood": "próximo",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "No lustre, estala os dedos (o som some por um batimento) enquanto Klein assina; depois declara que ele ganhou a aposta",
+    "turn": "T000123",
+    "decision": "Corrige a postura de Klein no treino, da cerca; à noite, lê de cabeça para baixo por cima do ombro dele",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000095",
-  "trajectory": "Do espectador divertido para o professor que começa a se importar: quer ver o infinito escolher, não só vencer"
+  "last_appearance_turn": "T000123",
+  "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho"
 }

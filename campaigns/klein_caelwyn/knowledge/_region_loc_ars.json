@@ -187,6 +187,44 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "Na beira do cais dizem que foi o Wyn da Três Barris, o de cabelo branco, quem acabou com os bichos do ralo e com a cobra de debaixo da cidade",
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "source": "rumor",
+      "via": "R0009",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0686",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o lustre cantou sozinho, as proteções do palácio apareceram nas janelas e o salão ficou sem som por um instante; a corte aplaudiu de pé",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "source": "rumor",
+      "via": "R0011",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0688",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
     }
   ]
 }

@@ -3,19 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber se o irmão vai embora",
+    "Aprender a seguir o passo do irmão",
     "Cobrar a promessa quando o lugar for para ela"
   ],
-  "mood": "desconfiada, divertida",
+  "mood": "curiosa",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Pergunta o que o Urso quer com o irmão e passa o jantar decidindo se foi enganada",
-    "uses_knowledge": [
-      "K0553"
-    ]
+    "turn": "T000119",
+    "decision": "Pergunta o que o irmão fez desta vez",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -34,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000087",
-  "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; se ele for embora, planeja ir atrás com o Tobi"
+  "last_appearance_turn": "T000123",
+  "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; agora também quer estar perto quando ele treina, para aprender a seguir o passo dele"
 }

@@ -24,7 +24,7 @@
       "title": "Dinheiro, nome e direito de recusar",
       "nature": "economico",
       "status": "active",
-      "hook": "Klein é Guardião das Proteções do Palácio de Prata: 8 de 16 ouros por estação no nome dele (pagos no fim de cada estação), 1 inspeção por semana (a primeira no dia 10 da primavera, porta leste); apresentação à corte pedida para o dia 6; a mesada de 2 ouros da estação já está na bolsa (ordem de Gerhardt à Odília, vale para as próximas)",
+      "hook": "Klein é Guardião empossado (dia 6), com o Anel das Muralhas e a Palavra do Guardião; 8 de 16 ouros por estação no nome dele, numa conta à parte que Odília abriu no livro da casa; inspeção semanal (a primeira no dia 10, porta leste); como Wyn, rank D com 6 quests D em dois dias; pediu processo contra Gerhardt no conselho do dia 9",
       "clock": {
         "segments": 6,
         "filled": 2,
@@ -42,7 +42,7 @@
       "title": "O Urso na toca da Coruja",
       "nature": "politico",
       "status": "active",
-      "hook": "O noivado caiu, mas Lorenz saiu honrado e próximo do herdeiro; Gerhardt saiu calmo demais",
+      "hook": "Sociedade com Lorenz desde a galeria (T000109): rodízio na Rua dos Cordoeiros, manhã Valdric e tarde de Sir Thomas; Lorenz ensinou o Corte Celeste pela filha e agradeceu por Klein não esconder que o homem era o valete de Gerhardt; suspeita que Gerhardt sabe algo do jardim. Gerhardt, que queria o noivado, agora responde a processo no conselho",
       "clock": {
         "segments": 6,
         "filled": 1,
@@ -60,7 +60,7 @@
       "title": "Quem quis a criança de olhos azuis morta?",
       "nature": "aventura",
       "status": "active",
-      "hook": "Pista de Lorenz: a flecha do jardim era de um flecheiro da Rua dos Cordoeiros (cidade baixa de Ars) que sumiu uma semana depois; Sir Thomas começa amanhã; a parte do herdeiro paga só um mês",
+      "hook": "O homem que perguntava pela rua quem procura o flecheiro é o valete de Gerhardt, mandado por ele desde o conselho que votou a investigação ('não fico sem saber o que acontece na casa'). Klein pediu processo no conselho (dia 9). Lorenz mantém os vigias: quem pagou a flecha ainda não apareceu, e 'um avô que manda perguntar quem procura sabe que há algo para achar'. Apeiron não sabe quem pagou",
       "clock": {
         "segments": 8,
         "filled": 0,

@@ -426,6 +426,27 @@
         "day": 162005,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0718",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
     }
   ]
 }

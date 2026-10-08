@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162005,
-    "minute": 390
+    "day": 162007,
+    "minute": 420
   },
-  "turns_since_npc_initiative": 6,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -117,7 +117,7 @@
       "id": "SCH0010",
       "day": 162005,
       "description": "Ulrich entrega ao Guardião, junto com o selo, o Anel das Muralhas: anel de prata com a torre branca, ligado à trama do palácio; quem o usa sente de qualquer ponto de Ars quando uma proteção do palácio é forçada ou rompida, e onde (artefato C)",
-      "status": "pending",
+      "status": "done",
       "reward_of": "E000066",
       "event": {
         "type": "world",
@@ -130,7 +130,7 @@
       "id": "SCH0011",
       "day": 162005,
       "description": "Ulrich concede ao Guardião, com o selo, a Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do palácio por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (poder político C)",
-      "status": "pending",
+      "status": "done",
       "reward_of": "E000137",
       "event": {
         "type": "world",
@@ -156,7 +156,7 @@
       "id": "SCH0013",
       "day": 162005,
       "description": "Depois da corte, na conversa a sós, Lorenz ensina ao herdeiro o Corte Celeste (Deus-Espada, Santo: Golpe da Luz vertical que racha escudo, elmo e o chão atrás), pela filha que saiu do duelo inteira e campeã; sem pedido nem gancho (técnica B)",
-      "status": "pending",
+      "status": "done",
       "reward_of": [
         "E000027",
         "E000028",
@@ -167,6 +167,18 @@
         "summary": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste",
         "location": "loc_palacio_de_prata",
         "importance": 5
+      }
+    },
+    {
+      "id": "SCH0014",
+      "day": 162008,
+      "description": "Conselho da Casa Caelwyn, convocado por Aurel, de manhã no solar: o pedido do herdeiro de processo formal contra Gerhardt por abuso de poder e interferência na investigação (testemunha Aurel; levado por Sir Thomas)",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "summary": "O conselho da Casa Caelwyn se reúne para o processo contra Gerhardt",
+        "location": "loc_solar_caelwyn",
+        "importance": 7
       }
     }
   ]

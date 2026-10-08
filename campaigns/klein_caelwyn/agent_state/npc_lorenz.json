@@ -14,18 +14,32 @@
       "status": "active"
     }
   ],
-  "plan": null,
+  "plan": {
+    "goal": "G2",
+    "steps": [
+      {
+        "text": "Rodízio na Rua dos Cordoeiros (manhã) e seguir o homem se voltar",
+        "status": "active"
+      },
+      {
+        "text": "Passar o que achar a Sir Thomas de boca, no mesmo dia",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
   "intentions": [
-    "Falar a sós com o herdeiro depois da corte",
-    "Saber quem mais procura o flecheiro da flecha do jardim"
+    "Manter os vigias na Rua dos Cordoeiros",
+    "Saber o que Gerhardt sabe do jardim",
+    "Ver quem entra e sai pela porta de serviço do solar Caelwyn"
   ],
-  "mood": "respeitoso, atento",
+  "mood": "atento",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "Sente como Santo o tamanho da mana, endireita as costas e cruza as mãos atrás do corpo, em postura de respeito",
+    "turn": "T000123",
+    "decision": "Mantém os vigias da Rua dos Cordoeiros e põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
     "uses_knowledge": []
   },
   "reflections": [
@@ -38,5 +52,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000123"
 }

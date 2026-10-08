@@ -19,6 +19,25 @@
         "day": 162002,
         "turn": "T000035"
       }
+    },
+    {
+      "belief": "Na beira do cais dizem que foi o Wyn da Três Barris, o de cabelo branco, quem acabou com os bichos do ralo e com a cobra de debaixo da cidade",
+      "about": [
+        "pc_klein",
+        "loc_esgotos_velhos"
+      ],
+      "source": "rumor",
+      "via": "R0009",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0685",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
     }
   ]
 }

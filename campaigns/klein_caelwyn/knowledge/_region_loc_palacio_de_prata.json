@@ -19,6 +19,25 @@
         "day": 162003,
         "turn": "T000051"
       }
+    },
+    {
+      "belief": "Na posse do Guardião, o herdeiro Caelwyn tirou a faixa para assinar: os olhos acenderam o Salão Grande, o lustre cantou sozinho, as proteções do palácio apareceram nas janelas e o salão ficou sem som por um instante; a corte aplaudiu de pé",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "source": "rumor",
+      "via": "R0011",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0687",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000111"
+      }
     }
   ]
 }

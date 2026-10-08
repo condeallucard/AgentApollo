@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Entregar o relatório do 'Wyn' ao mestre da filial de manhã",
-    "Pôr no quadro um pedido sobre o ralo antigo da Rua do Malte"
+    "Manter os F vivos e o quadro limpo"
   ],
   "mood": "convencida",
   "next_initiative": {
-    "day": 162007
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Desce com o mestre aos esgotos velhos e anota o que vê: pilares de granito, câmara seca, o veio",
+    "turn": "T000123",
+    "decision": "Entrega a Konrad a folha com os cartões D do Wyn; depois troca a placa dele e repassa o bilhete de Ithriel",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000068"
+  "last_appearance_turn": "T000123",
+  "trajectory": "não definida"
 }

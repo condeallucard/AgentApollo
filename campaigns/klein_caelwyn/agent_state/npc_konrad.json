@@ -16,20 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Cobrar da câmara da cidade a abóbada em nome do Wyn",
-    "Falar com o Wyn quando ele passar na guilda"
+    "Manter o Wyn na guilda com exclusivas",
+    "Cobrar da câmara da cidade a abóbada em nome do Wyn"
   ],
-  "mood": "cauteloso, do lado da cidade baixa",
+  "mood": "satisfeito",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Volta a cobrar da câmara da cidade a obra da abóbada em nome do Wyn e deixa no balcão o recado de que o Wyn passe na guilda",
-    "uses_knowledge": [
-      "K0520",
-      "K0526"
-    ]
+    "turn": "T000123",
+    "decision": "Promove o Wyn de D para C pela via rápida da guilda e lhe dá a exclusiva C da escolta de prata",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -41,5 +38,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000088"
+  "last_appearance_turn": "T000123"
 }

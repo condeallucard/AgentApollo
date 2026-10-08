@@ -1,0 +1,28 @@
+{
+  "id": "quest_d_matilha_estrada_leste",
+  "title": "A matilha que ataca os rebanhos da estrada leste",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Acabar com a matilha que desce aos pastos da estrada leste",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162012,
+  "reward": {
+    "copper": 45,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): monstros menores, feito limpo"
+}

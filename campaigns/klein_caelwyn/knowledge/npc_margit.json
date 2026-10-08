@@ -503,6 +503,25 @@
         "day": 162005,
         "turn": "T000090"
       }
+    },
+    {
+      "belief": "Ulrich manda ao solar o registro das proteções da porta leste e a hora da inspeção do dia 10",
+      "about": [
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000154",
+      "confidence": "high",
+      "id": "K0693",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000112"
+      }
     }
   ]
 }

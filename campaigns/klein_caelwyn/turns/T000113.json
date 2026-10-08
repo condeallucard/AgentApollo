@@ -1,0 +1,306 @@
+{
+  "turn": "T000113",
+  "session": "S0005",
+  "base_revision": 109,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1110
+  },
+  "player_input": "[Seis Olhos · CON] Ler agora, com os Seis Olhos, quem está dentro do solar e onde cada um está. Se conseguir ler: \"Conta. Combinado é combinado. Se for gente nossa, o Urso vai saber que a gente não esconde.\"",
+  "intent": {
+    "type": "explore.perceive",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas"
+    ],
+    "summary": "Ler o solar inteiro com os Seis Olhos (quem está dentro e onde); com a leitura, mandar Thomas contar a Lorenz"
+  },
+  "relevant": true,
+  "consulted": [
+    "memory/narration_dna.md#Seis Olhos em cena",
+    "entities/characters/*.json (localização e mana)",
+    "knows pc_klein",
+    "agent_state/npc_thomas.json",
+    "universes/mushoku_tensei/rules/checks.json#threat_dc"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "Ler com os Seis Olhos quem está dentro do solar e onde, e achar quem acabou de entrar",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "skill": "percepcao",
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 6,
+      "total": 20,
+      "margin": 8,
+      "degree": "success",
+      "source": "engine",
+      "log_id": "D000070",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 18 +4 seis_olhos → mod +6 (ficha pc_klein) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Gerhardt está dentro do solar Caelwyn agora, ao pôr do sol do dia 7?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "O patriarca tem escritório no solar e tomou café lá no dia 6, mas o valete dele 'veio ao solar', o que sugere que ele mora noutra casa; nada no estado fixa onde ele está hoje",
+      "roll": 46,
+      "answer": "SIM, mas",
+      "log_id": "D000071"
+    },
+    {
+      "question": "O homem que entrou pela porta de serviço é o valete de Gerhardt?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O valete já veio ao solar espionar o herdeiro por ordem de Gerhardt, que admitiu e disse que mandaria de novo; é gente da casa; Thomas já o tinha como primeiro suspeito; mas a casa tem outros homens com acesso à porta de serviço",
+      "roll": 3,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000072"
+    }
+  ],
+  "resolution": "Etiqueta escolhida: check de Percepção (CON, Seis Olhos) contra CD 12 → 20, sucesso. Leitura completa (regra da mesa): a trama do solar, a cozinha (Margit, Liese, Tobi, cozinheira e duas ajudantes), Osric na sala de jantar, Aurel e Seraphine na sala pequena, Odília no quarto de cima, Bertram cochilando, dois cavalariços e dois guardas; no escritório da ala oeste, Gerhardt (oráculo: no solar, SIM mas — fechado sob barreira de silêncio Santo que tece agora) e o valete (oráculo provável, 03: SIM excepcional), com a mana ainda acelerada da subida e da ponte. Limite dito: som, papéis, rosto e roupa não são mana. Thomas identifica a cadeira do valete. Klein manda contar a Lorenz; Thomas vai agora à casa Valdric. Pedido do jogador fora da ficção: a descrição do Kyoshiki: Murasaki passa a dizer 'o Roxo' (o nome já estava como no anime); Ryōiki Tenkai: Muryōkūsho conferido (nome certo, barreira, estágio contida, só com liberação total).",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Identifica pela posição a cadeira do valete e, por ordem do herdeiro, vai agora à casa Valdric contar a Lorenz tudo: o homem entrou pela porta de serviço do solar e é o valete de Gerhardt",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "tenso, obediente",
+        "intentions": [
+          "Contar a Lorenz hoje, como combinado",
+          "Olhar a própria casa, começando pelo valete de Gerhardt"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Fechado no escritório sob barreira de silêncio, ouve o valete que acabou de chegar da Rua dos Cordoeiros",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "calmo"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Senta na cumeeira em cima da ala oeste e espia para baixo",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "curioso"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.heritage",
+      "value": [
+        {
+          "name": "Mukagen Jujutsu",
+          "discipline": "barreira",
+          "stage": "contida",
+          "effect": "o Ilimitado: a técnica inteira, manipulação do espaço e do infinito"
+        },
+        {
+          "name": "Mugen",
+          "discipline": "barreira",
+          "stage": "contida",
+          "effect": "o Infinito: o que se aproxima desacelera sem nunca chegar"
+        },
+        {
+          "name": "Jutsushiki Junten: Ao",
+          "discipline": "terra",
+          "stage": "contida",
+          "effect": "Azul — atração/gravidade: puxa, esmaga, prende; autopropulsão"
+        },
+        {
+          "name": "Jutsushiki Hanten: Aka",
+          "discipline": "vento",
+          "stage": "contida",
+          "effect": "Vermelho — repulsão: arremessa, explode"
+        },
+        {
+          "name": "Hanten Jujutsu",
+          "discipline": "cura",
+          "stage": "contida",
+          "effect": "Técnica Reversa — regeneração do próprio corpo pelo rank"
+        },
+        {
+          "name": "Kyoshiki: Murasaki",
+          "discipline": "terra",
+          "stage": "contida",
+          "effect": "o Roxo (mista terra+vento: Ao e Aka juntos) — apagamento; técnica da liberação total; encantamento completo = canto pleno"
+        },
+        {
+          "name": "Ryōiki Tenkai: Muryōkūsho",
+          "discipline": "barreira",
+          "stage": "contida",
+          "effect": "domínio: informação infinita paralisa; técnica da liberação total"
+        }
+      ],
+      "reason": "pedido do jogador (OOC): Kyoshiki: Murasaki descrito como 'o Roxo', como no anime; nome inalterado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerhardt.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "oráculo do turno: Gerhardt está no solar, no escritório da ala oeste"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=seis_olhos].last_relevant_turn",
+      "value": "T000113",
+      "reason": "leitura do solar inteiro com os Seis Olhos"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O homem que pergunta pelo flecheiro Ossian na Rua dos Cordoeiros é o valete de Gerhardt Caelwyn: ao pôr do sol do dia 7 ele estava no escritório de Gerhardt, no solar, com a mana ainda acelerada da subida, sob uma barreira de silêncio que Gerhardt teceu",
+      "about": [
+        "npc_gerhardt",
+        "loc_solar_caelwyn",
+        "npc_ossian"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Klein lê o solar inteiro com os Seis Olhos: no escritório da ala oeste, sob uma barreira de silêncio, Gerhardt ouve o valete que acabou de voltar da Rua dos Cordoeiros; Thomas reconhece a cadeira do valete",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Klein manda Thomas contar a Lorenz, como combinado; Thomas vai agora à casa Valdric",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Seis Olhos no solar: o valete está no escritório de Gerhardt, sob barreira de silêncio, com a mana ainda acelerada da subida. Klein manda Thomas contar a Lorenz; Thomas vai agora.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O homem que vigia quem procura o flecheiro é o valete de Gerhardt; no dia 7 reportou a Gerhardt no escritório, sob barreira de silêncio. Lorenz vai saber hoje, por Thomas",
+        "importance": 9,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt",
+          "npc_thomas",
+          "npc_lorenz",
+          "npc_ossian"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "pôr do sol do dia 7, pátio do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein no pátio, depois de ler o solar: o valete está com Gerhardt no escritório da ala oeste, sob barreira de silêncio; Thomas foi contar a Lorenz; Aurel e Seraphine na sala pequena; jantar sendo posto.",
+    "last_image": "a bolha de silêncio na ala oeste e Apeiron na cumeeira, espiando para baixo"
+  },
+  "menu": {
+    "options": [
+      "Ir até a porta do escritório de Gerhardt e bater, de mãos nos bolsos",
+      "Esperar o valete sair e encostar nele no corredor dos criados: \"Boa caminhada?\"",
+      "Ir à sala pequena contar ao pai, agora, antes do jantar",
+      "Jantar como se nada fosse e vigiar a ala oeste com os olhos",
+      "[Apeiron] Pensar para ele, na cumeeira, e gastar o prêmio da aposta: \"Quem pagou a flecha do jardim?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_gerhardt",
+    "npc_margit",
+    "npc_liese",
+    "npc_tobi",
+    "npc_osric",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_apeiron",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio · 🕰️ Dia 7 da primavera de K450, pôr do sol · 📅 dia 10: primeira inspeção, porta leste\n\nKlein não responde a Thomas. Levanta dois dedos e puxa a faixa meio palmo para baixo do olho esquerdo.\n\nO solar some e vira mana.\n\n🎲 Percepção (Seis Olhos): CON 1d20+6 = [14]+6 = 20 vs CD 12 → SUCESSO (margem +8)\n⚙️ CON 18 +4 Seis Olhos → +6 · CD 12 = ameaça D padrão · ninguém lá dentro esconde nada\n\nPrimeiro a casca. A trama velha do solar, tecida por Gerhardt, está inteira, fina nos cantos do telhado, como sempre esteve. Depois a gente, cômodo por cômodo, de baixo para cima.\n\nNa cozinha, Margit é uma brasa pequena e brava, perto do fogão. Liese e Tobi são duas faíscas na ponta da mesa, roubando alguma coisa. A cozinheira e as duas ajudantes estão em volta do panelão.\n\nNa sala de jantar, Osric arruma a mesa no passo de sempre, frio e certo como um relógio.\n\nNa sala pequena do térreo, Aurel e Seraphine estão sentados perto um do outro. A mana dele é grande, com um nó de barreira avançada no peito. A dela é média, com o calor manso de quem cura. Os dois estão tranquilos.\n\nNo quarto de cima, Odília é uma chama seca e miúda, debruçada sobre alguma coisa na mesa. No outro canto da casa, Bertram é uma mana grande e velha, de barreira, quase parada. Deve estar cochilando na poltrona.\n\nNa estrebaria, dois cavalariços e os cavalos. No portão, os dois guardas.\n\nE no escritório de Gerhardt, na ala oeste, há duas pessoas.\n\nGerhardt está de pé: mana enorme, de Santo de barreira, lisa como lago no inverno. Em volta do escritório, uma bolha de barreira fechada, tecida agora há pouco, que não deixa sair som nenhum. Para os Seis Olhos, é vidro.\n\nNa frente dele, sentado na beira da cadeira, está um homem de mana pequena e comum. Ela ainda corre como a de quem subiu a cidade a pé, depressa, e olhou para trás numa ponte. O coração dele bate o dobro do de Gerhardt.\n\n🔮 Gerhardt está no solar? (incerto) → d100 46 → SIM, mas: fechado no escritório, sob barreira de silêncio\n🔮 O homem é o valete de Gerhardt? (provável) → d100 3 → SIM, excepcional: não resta dúvida\n\nKlein não conhece aquela mana. Diz onde ela está, e Thomas responde antes que ele termine.\n\n— A cadeira da frente do escritório. É onde o valete espera ordem. — A voz não muda. Só a cicatriz repuxa mais.\n\nO que os olhos não alcançam: o que se diz lá dentro, porque a bolha come o som e som não é mana. Também não alcançam papéis, a roupa nem o rosto. Para isso, só olho comum e ouvido comum.\n\nApeiron está sentado na cumeeira do telhado do solar, bem em cima da ala oeste, com o queixo na mão. Olha para baixo como quem espia pelo buraco da fechadura.\n\nKlein ajeita a faixa de volta.\n\n— Conta. — Fala baixo, sem tirar os olhos da ala oeste. — Combinado é combinado. Se for gente nossa, o Urso vai saber que a gente não esconde.\n\nThomas fica parado um batimento. Depois assente, uma vez.\n\n— Vou agora.\n\nE sai pelo portão dos fundos, a pé, na direção da cidade alta, para a casa dos Valdric.\n\nNa ala oeste, a bolha de silêncio continua fechada.\n\n1. Ir até a porta do escritório de Gerhardt e bater, de mãos nos bolsos\n2. Esperar o valete sair e encostar nele no corredor dos criados: \"Boa caminhada?\"\n3. Ir à sala pequena contar ao pai, agora, antes do jantar\n4. Jantar como se nada fosse e vigiar a ala oeste com os olhos\n5. [Apeiron] Pensar para ele, na cumeeira, e gastar o prêmio da aposta: \"Quem pagou a flecha do jardim?\"\n6. Outra ação (descreva)",
+  "revision_after": 110,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1115,
+    "label": "K450 Primavera 7, 18:35"
+  },
+  "assigned": {
+    "events": [
+      "E000156",
+      "E000157"
+    ],
+    "knowledge": [
+      "K0696",
+      "K0697",
+      "K0698",
+      "K0699"
+    ],
+    "facts": [
+      "F0064"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0049"
+    ]
+  },
+  "applied_at": "2026-10-07T23:30:23+00:00"
+}

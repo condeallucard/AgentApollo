@@ -1,0 +1,79 @@
+{
+  "turn": "T000120",
+  "session": "S0005",
+  "base_revision": 116,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1352
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Ganchos dos fios atualizados pelo que a sessão S0005 já gravou (pedido do jogador: conferir as atualizações da história)"
+  },
+  "relevant": false,
+  "consulted": [
+    "threads.json",
+    "engine recap"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ganchos parados desde a S0004 trocados pelo estado atual; relógios não mudam (nenhum avanço de facção nesta passagem).",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_urso].hook",
+      "value": "Sociedade com Lorenz desde a galeria (T000109): rodízio na Rua dos Cordoeiros, manhã Valdric e tarde de Sir Thomas; Lorenz ensinou o Corte Celeste pela filha e agradeceu por Klein não esconder que o homem era o valete de Gerhardt; suspeita que Gerhardt sabe algo do jardim. Gerhardt, que queria o noivado, agora responde a processo no conselho",
+      "reason": "gancho atualizado pelos turnos T000104–T000119"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_independencia].hook",
+      "value": "Klein é Guardião empossado (dia 6), com o Anel das Muralhas e a Palavra do Guardião; 8 de 16 ouros por estação no nome dele, numa conta à parte que Odília abriu no livro da casa; inspeção semanal (a primeira no dia 10, porta leste); como Wyn, rank D com 6 quests D em dois dias; pediu processo contra Gerhardt no conselho do dia 9",
+      "reason": "gancho atualizado pelos turnos T000100–T000119"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 117,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1352,
+    "label": "K450 Primavera 7, 22:32"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-08T01:16:18+00:00"
+}

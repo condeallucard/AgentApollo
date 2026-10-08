@@ -601,6 +601,235 @@
         "day": 162005,
         "turn": "T000095"
       }
+    },
+    {
+      "belief": "Ulrich entrega ao Guardião, com o selo, o Anel das Muralhas",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0646",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Ulrich declara diante da corte a Palavra do Guardião: fechar qualquer ala do palácio por um dia e vetar entrada armada, sem pedir à coroa",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0653",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Klein põe o Anel das Muralhas e diz a Aurel que Guardião é um bom título; Aurel responde que continua a chamá-lo de filho",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000142",
+      "confidence": "high",
+      "id": "K0657",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Na saída do palácio, Mirabel nota que o pai ensinou algo ao herdeiro; no pátio, Lorenz acena para Klein à vista de Gerhardt, que, na carruagem, diz que Lorenz Valdric não dá nada de graça",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Klein conta a Aurel e Seraphine que o valete de Gerhardt está envolvido na história da flecha e vai falar com o avô; Aurel vai atrás",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0700",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000114"
+      }
+    },
+    {
+      "belief": "Klein bate na porta do escritório de Gerhardt; Gerhardt desfaz a barreira de silêncio, abre e manda entrar o neto e o filho; o valete, de botas sujas da cidade baixa, levanta-se de um pulo",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0704",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000114"
+      }
+    },
+    {
+      "belief": "No escritório, Klein tira a faixa e intimida o valete, que confessa: Gerhardt o manda à Rua dos Cordoeiros desde o conselho que votou a investigação, para saber quem mais procura o flecheiro; Gerhardt assume a ordem e diz que, se quisesse esconder algo do jardim, mandaria calar a rua",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0707",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000115"
+      }
+    },
+    {
+      "belief": "Klein escreve a Sir Thomas pedindo processo formal no conselho da Casa Caelwyn contra Gerhardt, por abuso de poder e interferência na investigação; Aurel assina como testemunha; a carta, lacrada com o anel de Guardião, vai pelo valete; Gerhardt aceita que o conselho decida",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0710",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Klein diz a Gerhardt que é leal à família e jamais será real; Gerhardt responde que é leal à família há cinquenta anos",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000162",
+      "confidence": "high",
+      "id": "K0713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0721",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "Aurel convoca por bilhete o conselho para o dia 9; Gerhardt reúne Odília e Bertram de manhã para contar votos",
+      "about": [
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000170",
+      "confidence": "high",
+      "id": "K0738",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000123"
+      }
     }
   ]
 }

@@ -1,0 +1,227 @@
+{
+  "turn": "T000109",
+  "session": "S0005",
+  "base_revision": 105,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 616
+  },
+  "player_input": "Infelizmente, não posso retirar uma investigação que eu mesmo coloquei. Eles iriam dizer que eu estou confiando em Urso. Então pode ser sócios, cada um fica em um canto, e fazendo rotação. Dá sensação de movimento ao local. E o senhor Thomas está aqui atrás, ele é o verdadeiro dono da investigação na parte da minha casa. Eu em tese, sou só a vítima. (o DM pode seguir a história)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_thomas"
+    ],
+    "summary": "Recusar tirar os homens de Thomas da rua e propor sociedade em rodízio, apontando Thomas como dono da investigação da casa; turno composto até o ensino do Corte Celeste"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/world.json#SCH0013",
+    "universes/mushoku_tensei/rules/rewards.json",
+    "universes/mushoku_tensei/rules/swordsmanship.json#techniques",
+    "agent_state/npc_lorenz.json",
+    "agent_state/npc_thomas.json",
+    "knows npc_lorenz"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: proposta sem resistência real (Lorenz respeita a posição firme de quem não recua e ganha o que queria: a rua sem perguntas). Lorenz aceita o rodízio com uma condição (ninguém pergunta mais nada; só olham) e chama Thomas; Thomas decide: manhã dos Valdric, tarde dos Caelwyn, ninguém pergunta. Turno composto (o jogador deixou o DM seguir): Lorenz paga a honra do duelo com o Corte Celeste (SCH0013, recompensa de E000027–E000029): demonstra a forma com a espada embainhada; os Seis Olhos leem o caminho do Touki e Klein entende numa vez (mestre_de_todas_as_artes). Técnica na ficha. Para antes de Klein agir. Tempo ~25 min (sino de três quartos: 10:45).",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Aceita a sociedade em rodízio com a condição de ninguém perguntar mais nada na rua; chama Thomas para acertar; depois ensina ao herdeiro o Corte Celeste, pela honra dada à filha, em forma, sem cortar",
+      "uses_knowledge": [
+        "K0183",
+        "K0196",
+        "K0405"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "mood": "satisfeito, franco",
+        "intentions": [
+          "Rodízio na Rua dos Cordoeiros com os homens de Sir Thomas: manhã dos Valdric",
+          "Mandar a Thomas, no mesmo dia, o que o turno da manhã vir",
+          "Pôr Mirabel dentro da Casa Caelwyn"
+        ],
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Rodízio na Rua dos Cordoeiros (manhã) e seguir o homem se voltar",
+              "status": "active"
+            },
+            {
+              "text": "Passar o que achar a Sir Thomas de boca, no mesmo dia",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        }
+      }
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Chamado por Lorenz, olha o herdeiro (que não diz nada) e decide sozinho: manhã dos Valdric, tarde dos Caelwyn, ninguém pergunta nada",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "com tarefa",
+        "intentions": [
+          "Turno da tarde na Rua dos Cordoeiros, sem perguntar nada",
+          "Olhar a própria casa, começando pelo valete de Gerhardt"
+        ]
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Para de contar retratos e olha Klein em silêncio enquanto ele aprende",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.techniques",
+      "value": {
+        "name": "Corte Celeste",
+        "school": "deus_espada",
+        "rank": "santo",
+        "effect": "Golpe da Luz vertical: o Touki se junta numa linha e desce com o peso; racha escudo, elmo e o chão atrás",
+        "taught_by": "npc_lorenz",
+        "learned_turn": "T000109"
+      },
+      "reason": "recompensa SCH0013 entregue em cena (E000027–E000029), ensinada por Lorenz"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein e Lorenz viram sócios na caça ao homem da Rua dos Cordoeiros: rodízio sem perguntas, manhã dos Valdric e tarde de Sir Thomas, que acerta os turnos",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz ensina ao herdeiro Caelwyn o Corte Celeste, em forma e sem cortar, pela filha que saiu do duelo inteira e campeã",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "reward_of": [
+        "E000027",
+        "E000028",
+        "E000029"
+      ],
+      "reward": {
+        "category": "tecnica",
+        "rank": "B",
+        "item": "Corte Celeste",
+        "uso_hoje": "Golpe da Luz vertical na escala da espada Santo: racha escudo, elmo e o chão atrás"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Sociedade com Lorenz: rodízio na Rua dos Cordoeiros sem perguntas (manhã dos Valdric, tarde de Thomas, acertado por Thomas). Lorenz ensina o Corte Celeste em forma, pela filha; os Seis Olhos leem o Touki e Klein entende numa vez. 'Não treine no salão.'",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Sociedade com Lorenz (T000109): rodízio na Rua dos Cordoeiros, manhã dos Valdric e tarde dos homens de Sir Thomas; ninguém pergunta nada; se o homem que perguntou pelo flecheiro voltar, segue quem estiver de turno e o outro sabe no mesmo dia",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_lorenz",
+          "npc_thomas"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Na galeria do Palácio de Prata, Lorenz Valdric ensina ao herdeiro Caelwyn o Corte Celeste e os dois viram sócios na caça ao homem da flecha."
+  },
+  "time": {
+    "advance_minutes": 29
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "fim da manhã do dia 6, galeria lateral do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Sociedade acertada (rodízio na Rua dos Cordoeiros); Lorenz acabou de ensinar o Corte Celeste em forma e mandou não treinar no salão; Thomas no batente; Mirabel na porta do Salão Grande; sino de três quartos, carruagem ao meio-dia.",
+    "last_image": "Lorenz soltando o punho da espada, e Apeiron calado no parapeito, olhando Klein"
+  },
+  "menu": {
+    "options": [
+      "Repetir a forma com a mão vazia, devagar, só o caminho do peso, sem soltar nada",
+      "\"Obrigado. A Mirabel sabe que o senhor veio me ensinar isso?\"",
+      "\"Quatro anos? O seu mestre devia ser um péssimo professor.\"",
+      "Tirar a caixa da Favo de Ouro e estender um doce a Lorenz: \"Para selar a sociedade.\"",
+      "Despedir-se e ir para a carruagem, passando pela porta do salão, onde Mirabel espera"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_thomas",
+    "npc_apeiron",
+    "npc_mirabel",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Galeria lateral do Palácio de Prata · 🕰️ Dia 6 da primavera de K450, fim da manhã · 📅 meio-dia: a carruagem da casa sai · até o dia 9: a Capa do Veio, com Konrad · dia 10: primeira inspeção, porta leste\n\nKlein desencosta da janela sem tirar as mãos dos bolsos.\n\n— Infelizmente, não posso retirar uma investigação que eu mesmo coloquei. Iam dizer que estou confiando num Urso. — Ele dá de ombros, como quem lamenta de verdade. — Então, sócios. Cada um num canto, fazendo rodízio. Dá sensação de movimento à rua. — Aponta com o queixo para o batente. — E o senhor Thomas está ali atrás. Ele é o dono de verdade da investigação do lado da minha casa. Eu, em tese, sou só a vítima.\n\nLorenz olha para a porta, depois para Klein, e o sorriso de boca desta vez chega quase aos olhos.\n\n— A vítima — repete. — Uma vítima que derrubou minha filha com um soco.\n\nEle ergue dois dedos na direção do batente. Thomas atravessa a galeria no mesmo passo de sempre e para a dois metros dos dois, com a cicatriz repuxando o canto da boca.\n\n— Rodízio na Rua dos Cordoeiros — diz Lorenz. — Ninguém pergunta mais nada a ninguém. A cordoeira já falou o que tinha. A gente só olha. Se o homem voltar, segue quem estiver de turno, e o outro fica sabendo no mesmo dia.\n\nThomas olha para Klein. Klein não diz nada. Thomas olha de volta para Lorenz.\n\n— Manhã é sua. Tarde é minha. Ninguém pergunta nada.\n\nE volta para o batente.\n\nLorenz o acompanha com os olhos até a porta e assente uma vez, como quem aprova uma lâmina bem afiada. Depois se volta para Klein, e alguma coisa no jeito de ficar de pé muda: o peso desce para os calcanhares.\n\n— A pista foi pela honra que o senhor deu à minha filha diante das duas casas. — A voz é a mesma, grave e curta. — Ela saiu daquele pátio inteira e campeã. Isso não se paga com pista.\n\nEle leva a mão ao punho da espada longa e não desembainha.\n\n— Não vou cortar nada aqui dentro, ou o Guardião teria trabalho. Olhe.\n\nO que ele faz em seguida leva três segundos e é só forma. A bainha sobe na vertical, rente ao corpo. O pé de trás afunda no mármore sem fazer barulho. Todo o peso daquele urso de homem desce num fio só, do alto da cabeça até o chão adiante, como se a espada fosse cair do céu e ele só estivesse no caminho.\n\nPara os Seis Olhos, mesmo através da faixa, a parte bonita é outra. O Touki de Lorenz, parado a manhã inteira nos braços, se junta todo numa linha vertical, comprime e escorre lâmina abaixo no instante exato em que o pé assenta. É o Golpe da Luz, o primeiro golpe do Deus-Espada, só que deitado em pé: em vez de varrer, ele racha. O escudo, o elmo e o chão que estiver atrás.\n\nKlein vê o caminho inteiro da força, do calcanhar à ponta da bainha, uma vez só. Para olhos como os dele, uma vez basta.\n\nLorenz solta o punho da espada.\n\n— Corte Celeste — diz. — Meu mestre levou quatro anos para me fazer entender. Desconfio que o senhor entendeu agora. — O canto da boca sobe. — Não treine no salão.\n\nNo parapeito, Apeiron parou de contar retratos e está olhando para Klein, com o queixo na mão, sem comentário nenhum. Isso é raro.\n\nLá fora, um sino da cidade bate três quartos.\n\n🎁 Corte Celeste (técnica B, Deus-Espada): na ficha.\n\n1. Repetir a forma com a mão vazia, devagar, só o caminho do peso, sem soltar nada\n2. \"Obrigado. A Mirabel sabe que o senhor veio me ensinar isso?\"\n3. \"Quatro anos? O seu mestre devia ser um péssimo professor.\"\n4. Tirar a caixa da Favo de Ouro e estender um doce a Lorenz: \"Para selar a sociedade.\"\n5. Despedir-se e ir para a carruagem, passando pela porta do salão, onde Mirabel espera\n6. Outra ação (descreva)",
+  "revision_after": 106,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 645,
+    "label": "K450 Primavera 6, 10:45"
+  },
+  "assigned": {
+    "events": [
+      "E000146",
+      "E000147"
+    ],
+    "knowledge": [
+      "K0668",
+      "K0669",
+      "K0670",
+      "K0671",
+      "K0672"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0047"
+    ]
+  },
+  "applied_at": "2026-10-07T20:10:16+00:00"
+}

@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 4,
+      "bond": 5,
       "attitude": "neutral",
       "romance": false,
       "wants": "Que ele salve a casa sem odiá-lo",
       "wound": "O medo que sente do filho",
-      "last_scene": "T000017",
+      "last_scene": "T000101",
       "history": [
         {
           "turn": "T000006",
@@ -19,6 +19,11 @@
           "turn": "T000017",
           "change": 1,
           "why": "votou com o filho contra Gerhardt pela primeira vez em 22 anos"
+        },
+        {
+          "turn": "T000105",
+          "change": 1,
+          "why": "vulnerabilidade: admitiu que assinou o noivado sem perguntar e jurou que foi a última vez (T050); ao lado do filho no dia grande, 'logo atrás, não na frente' (T091) e 'continuo te chamando de filho' (T101)"
         }
       ]
     }

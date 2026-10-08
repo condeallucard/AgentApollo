@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Estar ao lado do filho na corte",
-    "Ser pai em voz alta, mesmo que ninguém veja"
+    "Presidir a convocação do conselho do dia 9",
+    "Ser testemunha do filho"
   ],
-  "mood": "orgulhoso, em voz alta",
+  "mood": "firme",
   "next_initiative": {
-    "day": 162007
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "Aplaude mais alto que todo mundo, sem se importar que vejam",
+    "turn": "T000123",
+    "decision": "Manda a cada membro do conselho um bilhete com o selo dele: amanhã, terceira hora, sala do conselho",
     "uses_knowledge": []
   },
   "reflections": [
@@ -47,6 +47,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000095",
+  "last_appearance_turn": "T000123",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

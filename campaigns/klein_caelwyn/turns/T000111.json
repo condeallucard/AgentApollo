@@ -1,0 +1,345 @@
+{
+  "turn": "T000111",
+  "session": "S0005",
+  "base_revision": 107,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 721
+  },
+  "player_input": "\"Não deu de graça. Pagou pelo soco na filha dele.\" / skip de 2 dias: missões para subir de rank, treino do básico (aquecimento e boxe no estilo dele) e tentar sozinho partes do Fragmento; parar se algo precisar de decisão",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_konrad"
+    ],
+    "summary": "Responder a Gerhardt na carruagem; skip de 2 dias com foco em quests da guilda (subir de rank), treino do básico (aquecimento e boxe Deus-Norte) e prática sozinho das partes do Fragmento — primeiro passo: dia 6 à tarde e à noite"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/guild.json#promotion",
+    "universes/mushoku_tensei/rules/economy.json#quest_rewards",
+    "universes/mushoku_tensei/rules/fauna.json#bands.loc_asura",
+    "universes/mushoku_tensei/rules/progression.json#time_skip",
+    "agent_state/world.json#SCH0012",
+    "gm/time_and_world.md#time-skip"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Gerhardt: 'pagamento de Valdric sempre vem com juros'. Skip declarado: 2 dias, foco guilda (rank), treino do básico, prática das partes do Fragmento; para se surgir decisão do jogador. Dia 6 à tarde: Konrad entrega a Capa do Veio quando o Wyn passa (SCH0012, recompensa de E000093) e dá três cartões D (fauna de Asura E–D): resolução por escala, sem dado; pagos na faixa D. Noite: treino de aquecimento e boxe Deus-Norte (+3 h). Dorme cedo até as 7h do dia 7.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Responde que pagamento de Valdric sempre vem com juros",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "atento, contido"
+      }
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Entrega ao Wyn a Capa do Veio quando ele passa na guilda; diz que a câmara não respondeu sobre a abóbada e empurra três cartões D",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "mood": "prático",
+        "intentions": [
+          "Cobrar da câmara da cidade a abóbada em nome do Wyn",
+          "Ver quanto o Wyn aguenta de cartão"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_ervas_febre.json",
+      "value": {
+        "id": "quest_d_ervas_febre",
+        "title": "Ervas de febre da borda do bosque, fora dos muros",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Colher dois feixes de erva de febre para o boticário da cidade baixa",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162012,
+        "reward": {
+          "copper": 40,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): coleta fora dos muros, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 40,
+      "reason": "quest D concluída (quest_d_ervas_febre), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_matilha_estrada_leste.json",
+      "value": {
+        "id": "quest_d_matilha_estrada_leste",
+        "title": "A matilha que ataca os rebanhos da estrada leste",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Acabar com a matilha que desce aos pastos da estrada leste",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162012,
+        "reward": {
+          "copper": 45,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): monstros menores, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 45,
+      "reason": "quest D concluída (quest_d_matilha_estrada_leste), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_d_escolta_tecidos.json",
+      "value": {
+        "id": "quest_d_escolta_tecidos",
+        "title": "Escolta curta: carroça de tecidos até a primeira vila da estrada oeste e volta",
+        "type": "guild",
+        "rank": "D",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Levar a carroça e o cocheiro inteiros até a vila e trazer de volta",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162012,
+        "reward": {
+          "copper": 35,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): escolta curta, feito limpo"
+      },
+      "reason": "cartão D do quadro da guilda, aceito e concluído pelo Wyn no skip"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 35,
+      "reason": "quest D concluída (quest_d_escolta_tecidos), faixa D 10–50, paga no balcão"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.D",
+      "value": 3,
+      "reason": "três quests D concluídas no dia 6"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três quests D seguidas sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_capa_do_veio",
+        "name": "Capa do Veio (couro da cobra-d'água curtido pela guilda: abafa a assinatura de mana de quem a veste para quem não tem olho mágico; não engana Seis Olhos, olho demoníaco nem nada antigo)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 0,
+        "tags": [
+          "magico",
+          "artefato",
+          "vestuario"
+        ]
+      },
+      "reason": "recompensa SCH0012 entregue em cena (E000093), por Konrad na guilda"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino de noite no pátio: aquecimento e boxe no estilo Deus-Norte (o corpo é arma)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na guilda, Konrad entrega ao Wyn a Capa do Veio, curtida com o couro da cobra-d'água",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 5,
+      "reward_of": "E000093",
+      "reward": {
+        "category": "artefato",
+        "rank": "C",
+        "item": "Capa do Veio",
+        "uso_hoje": "abafa a assinatura de mana de quem a veste para quem não tem olho mágico (não engana Seis Olhos, olho demoníaco nem nada antigo)"
+      }
+    },
+    {
+      "type": "world",
+      "summary": "O Wyn faz três cartões D numa tarde: ervas de febre, a matilha da estrada leste e uma escolta de tecidos",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Carruagem: 'pagou pelo soco na filha dele'; Gerhardt: juros. Tarde: Konrad entrega a Capa do Veio; três cartões D. Noite: aquecimento, boxe Deus-Norte, a forma de Lorenz em martelo.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1139,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 7, Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Skip de 2 dias em andamento (foco: guilda, treino do básico, prática do Fragmento). Klein acorda com o galo no dia 7, de mana cheia, com a Capa do Veio e três quests D no dia anterior.",
+    "last_image": "o galo do solar e a capa de couro escuro dobrada na cadeira"
+  },
+  "menu": null,
+  "mentions": [
+    "pc_klein",
+    "npc_gerhardt",
+    "npc_aurel",
+    "npc_apeiron",
+    "npc_konrad",
+    "npc_tobi",
+    "npc_margit",
+    "loc_guilda_ars",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn · 🕰️ Dia 7 da primavera de K450, manhã · 📅 dia 9 é o último dia da capa (já entregue) · dia 10: primeira inspeção, porta leste\n\n— Não deu de graça. — Klein se afunda no banco da carruagem, de mãos nos bolsos. — Pagou pelo soco na filha dele.\n\nAurel solta uma risada pelo nariz e olha pela outra janela para disfarçar.\n\nGerhardt não vira a cabeça.\n\n— Pagamento de Valdric sempre vem com juros.\n\nE o resto do caminho é só o barulho dos cascos. No teto, Apeiron dormiu, ou finge que dormiu.\n\n**Tarde do dia 6 · o Wyn na guilda**\n\nKlein troca de roupa no quarto e sai pelo portão dos fundos como o Wyn. No balcão da guilda, Konrad levanta o único olho cinza-ferro do livro de contas, bate na madeira com os dois dedos que sobraram na mão esquerda e tira de baixo do balcão um pacote de couro escuro dobrado.\n\n— A guilda do couro terminou ontem — diz. — Couro da sua cobra. Abafa o que você carrega para quem não tem olho para ver. Para quem tem, não adianta nada. — O olho não pisca. — Não me pergunte como sei que você precisa disso.\n\nA Capa do Veio pesa menos do que parece. Para os Seis Olhos, o couro bebe a própria mana como areia molhada bebe água: sobra um rapaz de cabelo branco com a força de um aventureiro qualquer. Por baixo, nada mudou.\n\nKonrad empurra três cartões D pelo balcão sem que ninguém peça.\n\n— A câmara ainda não respondeu sobre a abóbada. Enquanto isso, trabalha.\n\nÀ tarde, Klein faz os três. Colhe as ervas de febre na borda do bosque antes que o boticário termine o almoço. A matilha que descia aos pastos da estrada leste não passa de bicho E e D contra alguém muito acima: acaba antes que o pastor consiga contar as ovelhas. A escolta é a parte mais longa, porque a carroça é lenta, e Klein passa a viagem sentado no fardo de tecido, comendo um doce.\n\n⚙️ quests D contra um PC Santo: 2+ ranks acima → resolução por escala, sem dado (rules/ranks.json#scale_resolution)\n💰 +40 · +45 · +35 cobres (faixa D 10–50) → 5496 cobres · 🏅 guilda: 3 quests D (13 seguidas)\n🎁 Capa do Veio (artefato C): na ficha\n\n**Noite do dia 6 · o pátio**\n\nO que o corpo dele ainda não tem é o básico. A força e o fôlego são de um rapaz bem treinado, não de lenda: os olhos e a mana correm na frente do corpo. Então Klein volta ao começo: aquecimento até o suor, corda, ombros, quadril. Depois, boxe no estilo que já é dele, o do Deus-Norte, em que o corpo é a arma: jab, gancho, o pé de trás afundando. No fim, a forma de Lorenz virada em martelo, devagar, dez vezes, sem soltar nada.\n\nTobi assiste da porta da estrebaria com a boca aberta, até Margit puxá-lo pela orelha para a cama.\n\n⏱️ +3 h de treino de luta (Deus-Norte) → 7 h acumuladas rumo a Rei\n\nKlein dorme cedo e acorda com o galo, de mana cheia.",
+  "world_tick": {
+    "from_day": 162005,
+    "to_day": 162006,
+    "report": [
+      "📅 agendado já entregue em cena: Ulrich entrega ao Guardião, junto com o selo, o Anel das Muralhas: anel de prata com a torre branca, ligado à trama do palácio; quem o usa sente de qualquer ponto de Ars quando uma proteção do palácio é forçada ou rompida, e onde (artefato C)",
+      "📅 agendado já entregue em cena: Ulrich concede ao Guardião, com o selo, a Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do palácio por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (poder político C)",
+      "📅 agendado já entregue em cena: Depois da corte, na conversa a sós, Lorenz ensina ao herdeiro o Corte Celeste (Deus-Espada, Santo: Golpe da Luz vertical que racha escudo, elmo e o chão atrás), pela filha que saiu do duelo inteira e campeã; sem pedido nem gancho (técnica B)",
+      "🗣️ rumor R0009 chegou a loc_cervejaria_tres_barris",
+      "🗣️ rumor R0009 chegou a loc_ars",
+      "🗣️ rumor R0011 chegou a loc_palacio_de_prata",
+      "🗣️ rumor R0011 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_liese age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_odilia age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_thomas age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ulrich age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 108,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 420,
+    "label": "K450 Primavera 7, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000150",
+      "E000151"
+    ],
+    "knowledge": [
+      "K0681",
+      "K0682",
+      "K0683",
+      "K0684",
+      "K0685",
+      "K0686",
+      "K0687",
+      "K0688"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-07T23:14:57+00:00"
+}

@@ -1459,6 +1459,46 @@
         "day": 162005,
         "turn": "T000089"
       }
+    },
+    {
+      "belief": "Klein gasta o prêmio da aposta: Apeiron responde que não sabe quem pagou a flecha do jardim",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0716",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No telhado da estrebaria, Klein deita ao lado de Apeiron olhando as estrelas; Apeiron diz que temia vê-lo sozinho neste mundo e que no jantar contaram os dedos dele",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0729",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000121"
+      }
     }
   ]
 }

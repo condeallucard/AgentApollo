@@ -1,0 +1,28 @@
+{
+  "id": "quest_d_javalis_hortas",
+  "title": "Os javalis que reviram as hortas fora do portão sul",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Tirar os javalis das hortas antes da colheita",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162013,
+  "reward": {
+    "copper": 45,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa D (economy.json#quest_rewards D = 10–50): monstros menores, feito limpo"
+}
