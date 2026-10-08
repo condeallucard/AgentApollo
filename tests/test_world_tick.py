@@ -295,6 +295,11 @@ class SceneClockTest(SandboxCase):
         self.assertIsNone(label_mismatch(cal, "meia-noite", at(0.3)))
         self.assertIsNotNone(label_mismatch(cal, "noite do dia 2", at(20)))
         self.assertIsNone(label_mismatch(cal, "terceira hora, sala do conselho", at(9)))  # sem período: não opina
+        # achado klein_caelwyn T000119: "tarde da noite" é noite alta, não o período da tarde (empate de tamanho com "noite")
+        self.assertIsNone(label_mismatch(cal, "tarde da noite do dia 3", at(22.5)))
+        self.assertIsNone(label_mismatch(cal, "tarde da noite", at(1, day=4)))
+        self.assertIsNotNone(label_mismatch(cal, "tarde da noite", at(15)))
+        self.assertIsNone(label_mismatch(cal, "fim da tarde", at(17)))
 
     def test_scene_ahead_of_the_clock_warns(self):
         def codes(res):

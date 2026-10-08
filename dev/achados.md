@@ -8,14 +8,30 @@
 
 ## Abertos
 
+(nenhum)
+
+## Resolvidos
+
 - 2026-10-07 · `klein_caelwyn` T000119 · **TIME_LABEL_CLOCK lê "tarde da
   noite" como "tarde".** A cena gravou "tarde da noite do dia 7" com o
   relógio às 22:32, e o aviso pede 12h–18h. "Tarde da noite" é noite alta em
   português. Esperado: a expressão "tarde da noite" (e "de madrugada") não
   conta como período "tarde". Arquivo suspeito: o checador de
-  TIME_LABEL_CLOCK.
-
-## Resolvidos
+  TIME_LABEL_CLOCK. Causa: o checador fica com o período de nome mais
+  longo. "Tarde" e "noite" têm o mesmo tamanho, e no empate vence o
+  primeiro da tabela. "De madrugada" já funcionava (a palavra "madrugada"
+  está na tabela). **Resolvido (2026-10-07):** "tarde da noite" (22h–2h)
+  entrou em `rules/calendar.json#day_periods`, sem código, porque o nome
+  mais longo já vence. O teste em `test_world_tick.py` reprova sem a linha.
+  Os 87 rótulos de cena da campanha foram reconferidos contra o relógio:
+  sobram 3 avisos, e todos são divergências reais da história (T038, T044,
+  T093). Também lidos no transcript: `ORACLE_HAS_FACTS` parou a pergunta do
+  livro-caixa (T000123) mostrando o F0025, e o DM seguiu com `--seen`, como
+  devia. O `PC_ITEM` (capa no T112) e o `NO_IDS` (`.json` no T123) só
+  aparecem na auditoria do fim de sessão. Ficam assim: dos 8 `PC_ITEM` da
+  campanha, só uns 4 eram falha real (o anel do T043 era de NPC, e a troca
+  da faixa pelos óculos no T080 é regra de mesa, M0040). Por isso não viram
+  recusa no `apply`.
 
 - 2026-10-07 · `klein_caelwyn` T000104/T000112/T000115 · **Fato errado não
   tem como ser retirado por retcon, e oráculos se contradisseram.** No

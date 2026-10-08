@@ -11,7 +11,7 @@
   "minutes_per_day": 1440,
   "day_periods": {"madrugada": [0, 5], "amanhecer": [5, 7], "alvorada": [5, 7], "manhã": [6, 12], "meio-dia": [11, 13],
                   "tarde": [12, 18], "entardecer": [17, 19], "pôr do sol": [17, 19], "anoitecer": [18, 20], "noite": [18, 24],
-                  "meia-noite": [23, 25]},
+                  "meia-noite": [23, 25], "tarde da noite": [22, 26]},
   "day_periods_source": "rpg_adaptation: horas do relógio para os rótulos de cena (scene.time_label); 'começo de' = primeira metade, 'fim de' = segunda; o engine avisa TIME_LABEL_CLOCK fora da faixa com 1 h de folga",
   "absolute_day_formula": "year*360 + season_index*90 + (day-1)",
   "suggested_campaign_start": {"min_year": 440, "max_year": 470, "source": "L-CRON ('qualquer ponto entre K440 e K470 funciona bem')"},
