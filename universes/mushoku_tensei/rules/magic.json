@@ -25,7 +25,7 @@
     "x2": {"cost_multiplier": 2, "effect": "+75% de dano/escala; a cor muda"},
     "x3": {"cost_multiplier": 3, "effect": "+150%; categoria acima na prática"},
     "x5": {"cost_multiplier": 5, "effect": "tratado como 1 rank acima"},
-    "x10": {"cost_multiplier": 10, "effect": "evento narrativo; só tanques Descomunal+; a fama viaja"}
+    "x10": {"cost_multiplier": 10, "effect": "evento narrativo, no mínimo 1 rank acima (nunca abaixo do ×5); só tanques Descomunal+; a fama viaja"}
   },
   "incantation": {
     "source": "SM §17",

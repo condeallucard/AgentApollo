@@ -50,8 +50,8 @@ def silent_ranks(ch: dict) -> dict[str, str | None]:
 
 def overcharge_effect(oc: float) -> tuple[float, int, bool]:
     """(multiplicador de potência, ranks a mais, evento narrativo?) para a sobrecarga EFETIVA."""
-    if oc >= 10:
-        return 1.0, 0, True
+    if oc >= 10:  # lenda: nunca abaixo do ×5 (SM §18)
+        return 1.0, 1, True
     if oc >= 5:
         return 1.0, 1, False
     if oc >= 3:

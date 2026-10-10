@@ -8,9 +8,30 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-10 · dev (decisão do autor sobre o achado do encantamento) · **A
+  magia não passa pelo engine: falta a mecânica de falar a magia.** O autor
+  decidiu que o padrão é encantado e anunciado; conjurar em silêncio é pedido
+  do jogador (o `cast` já faz assim). O defeito real é outro: o DM não sabe que
+  feitiço o jogador soltou, porque o Mushoku cataloga poucas magias (Bola de
+  Fogo e poucas mais). Medido: o `cast` nunca foi usado em 123 turnos da
+  `klein_caelwyn` (a mana sai por `inc` à mão), e o maior gasto num feitiço foi
+  50 de 4000 (T000043). O tanque de Calamidade nunca foi usado em escala.
+  Esperado: o jogador declara o feitiço pelas três decisões do SM §14 (forma,
+  potência, velocidade), e o engine resolve rank, custo, sobrecarga e escala.
+  Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
+  skill `rpg-turn`.
 
 ## Resolvidos
+
+- 2026-10-10 · dev (leitura do SM §17–18 + `engine cast` na `klein_caelwyn`) ·
+  **Sobrecarga ×10 saía mais fraca que ×5.** O `cast` do Klein com `--rank santo
+  --overcharge 10` imprimia "rank efetivo santo", e com ×5 imprimia "rei". O canto
+  pleno sobre ×5 (×15 efetivo) caía do mesmo jeito. Causa: o ramo `oc >= 10` de
+  `engine/magic.py#overcharge_effect` devolvia 0 rank a mais. **Resolvido
+  (2026-10-10):** ×10 vale no mínimo 1 rank acima e continua evento narrativo (SM
+  §18); `rules/magic.json#overcharge.x10` diz isso. O teste em `test_fidelity.py`
+  reprova no código antigo. Nenhuma conjuração ×10 na campanha (o `cast` nunca foi
+  usado), então nada muda no histórico.
 
 - 2026-10-07 · `klein_caelwyn` T000119 · **TIME_LABEL_CLOCK lê "tarde da
   noite" como "tarde".** A cena gravou "tarde da noite do dia 7" com o

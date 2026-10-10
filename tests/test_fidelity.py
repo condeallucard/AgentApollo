@@ -344,6 +344,10 @@ class MagicEngineTest(SandboxCase):
         self.assertEqual((r["cost"], r["effective_rank"]), (200, "santo"))  # ×5 = 1 rank acima
         r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=10)["cast"]
         self.assertTrue(r["narrative_event"])
+        # ×10 é território de lenda (SM §18): nunca abaixo do ×5, que já vale 1 rank acima
+        self.assertEqual(r["effective_rank"], "rei")
+        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", overcharge=5, chant="pleno")["cast"]
+        self.assertEqual(r["effective_rank"], "santo")  # pleno ×3 sobre ×5 = ×15: também não cai abaixo do ×5
 
     def test_amplification_chant_only_for_silent_casters(self):
         c = self.reopen()
