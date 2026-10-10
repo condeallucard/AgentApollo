@@ -139,7 +139,7 @@ def cmd_cast(args) -> int:
 
     c = Campaign.open(args.campaign)
     res = magic.plan_cast(c, args.caster, args.discipline, args.rank, overcharge=args.overcharge,
-                          chant=args.chant, silent=args.silent, release=args.release)
+                          chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo)
     if args.turn:
         res["cast"] = magic.attach_cast(c, args.turn, res["cast"])
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
@@ -375,6 +375,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
+    sp.add_argument("--metodo", help="Física Aplicada do Reencarnado: o princípio físico declarado (+1 rank efetivo, 1×/cena; SM 5-A)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 
     sp = add("narration", cmd_narration, "auditoria da narração (menu, rolagens, ids, agência, registro, Terra, consequência, 1ª aparição)")

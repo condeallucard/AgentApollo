@@ -10,8 +10,11 @@ que o custo bate com a recomputação.
 Leitura do SM codificada aqui (o que é número fica em rules/):
 - só se conjura feitiço de rank ≤ ao da disciplina na ficha (SM §15);
 - custo = custo do rank × sobrecarga (SM §18);
-- efeito da sobrecarga: ×2 = +75 %, ×3 = +150 %, ×5 = 1 rank acima, ×10+ =
-  evento narrativo (SM §18, §34);
+- efeito da sobrecarga: ×2 = +75 %, ×3 = +150 %, ×5 = 1 rank acima, e cada ×10
+  a mais = +1 rank (×50 = +2, ×500 = +3: "cada rank é ~uma ordem de grandeza", SM
+  §35; "sem limite além do próprio tanque", SM §18); ×10+ é evento narrativo;
+- Física Aplicada (SM 5-A, o MÉTODO do Reencarnado): declarar o princípio físico
+  dá +1 rank efetivo, como o canto ritual; só a ficha de origem reencarnada;
 - Canto de Amplificação só amplifica quem domina a disciplina EM SILÊNCIO
   (SM §17): nome +10 %, curto +50 %, pleno = sobrecarga ×3 sem pagar a mana
   extra (multiplica com a sobrecarga paga), ritual = +1 rank efetivo;
@@ -49,11 +52,10 @@ def silent_ranks(ch: dict) -> dict[str, str | None]:
 
 
 def overcharge_effect(oc: float) -> tuple[float, int, bool]:
-    """(multiplicador de potência, ranks a mais, evento narrativo?) para a sobrecarga EFETIVA."""
-    if oc >= 10:  # lenda: nunca abaixo do ×5 (SM §18)
-        return 1.0, 1, True
+    """(multiplicador de potência, ranks a mais, evento narrativo?) para a sobrecarga EFETIVA.
+    ×5 = +1 rank e cada ×10 a mais = +1 (×50 = +2, ×500 = +3): rank é ordem de grandeza (SM §35)."""
     if oc >= 5:
-        return 1.0, 1, False
+        return 1.0, len(str(int(oc) // 5)), oc >= 10
     if oc >= 3:
         return 2.5, 0, False
     if oc >= 2:
@@ -87,7 +89,7 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 
 
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
-              chant: str | None = None, silent: bool = False, release: str | None = None) -> dict:
+              chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None) -> dict:
     u = c.universe
     ch = c.character(caster)
     if ch is None:
@@ -144,6 +146,12 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         potency *= CHANT_POTENCY[chant]
     if amplifies and chant == "ritual":
         extra_ranks += 1
+    if metodo is not None:
+        if not str(metodo).strip():
+            raise EngineError("METHOD_EMPTY", "Física Aplicada: diga o princípio físico (ex.: 'mais oxigênio, chama azul')")
+        if (ch.get("profile") or {}).get("origin") != "reincarnated":
+            raise EngineError("METHOD_NOT_REINCARNATED", f"{caster} não é o Reencarnado: o método de outro mundo é dele só (SM 5-A, erro 31)")
+        extra_ranks += 1
     potency *= float(stage.get("effect_multiplier", 1))
     extra_ranks += int(stage.get("rank_bonus", 0))
     order = u.ranks
@@ -181,6 +189,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if release is not None:
         rec["release"] = release
         rec["heritage_power"] = heritage_power(ch, discipline).get("name")
+    if metodo is not None:
+        rec["metodo"] = str(metodo).strip()
     prov = [f"{discipline}={disc_rank} (ficha {caster})",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}",
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)"]
@@ -188,6 +198,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         prov.insert(1, f"liberação {release} de {rec['heritage_power']}: custo ×{stage.get('cost_multiplier', 1)}, "
                        f"efeito ×{stage.get('effect_multiplier', 1)}, +{stage.get('rank_bonus', 0)} rank "
                        f"(rules/origins.json#heritage.release_stages.{release})")
+    if metodo is not None:
+        prov.append(f"Física Aplicada: '{rec['metodo']}' → +1 rank efetivo (SM 5-A, o método; 1×/cena)")
     if reducer_src:
         prov.insert(3 if release is not None else 2,
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
@@ -220,11 +232,15 @@ def attach_cast(c: Campaign, turn: str, rec: dict) -> dict:
 
 def check_casts(c: Campaign, turn: dict, rep) -> None:
     """Chamado pelo apply: recomputa cada conjuração e exige o gasto de mana correspondente."""
+    methods = [i for i, rec in enumerate(turn.get("casts", []) or []) if rec.get("metodo")]
+    if len(methods) > 1:  # shortcut: limite por turno, não por cena (scene.json não tem id de cena); trocar quando ganhar
+        rep.error("METHOD_ONCE", f"casts{methods}: Física Aplicada é 1×/cena (SM 5-A; rules/magic.json#applied_physics)")
     for i, rec in enumerate(turn.get("casts", []) or []):
         where = f"casts[{i}]"
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
-                              chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"))["cast"]
+                              chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
+                              metodo=rec.get("metodo"))["cast"]
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue

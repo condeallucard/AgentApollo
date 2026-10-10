@@ -349,6 +349,29 @@ class MagicEngineTest(SandboxCase):
         r = magic.plan_cast(c, "npc_maga", "agua", "avancado", overcharge=5, chant="pleno")["cast"]
         self.assertEqual(r["effective_rank"], "santo")  # pleno ×3 sobre ×5 = ×15: também não cai abaixo do ×5
 
+    def test_overcharge_is_order_of_magnitude_per_rank(self):
+        # cada rank é ~uma ordem de grandeza (SM §35): ×5 = +1, ×50 = +2; antes o teto era +1 em qualquer sobrecarga
+        c = self.reopen()
+        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=40)["cast"]["effective_rank"], "intermediario")
+        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=50)["cast"]["effective_rank"], "avancado")
+        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=200)["cast"]["effective_rank"], "avancado")
+
+    def test_applied_physics_is_the_reincarnated_method(self):
+        # SM 5-A: o MÉTODO de outro mundo (a cor da chama pela temperatura) é do Reencarnado; nativo nenhum o tem (erro 31)
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_reenc.json",
+                   dict(character("npc_reenc", disciplines={"fogo": "iniciante"}, mana=(1500, 1500), origin="reincarnated")))])
+        c = self.reopen()
+        r = magic.plan_cast(c, "npc_reenc", "fogo", "iniciante", overcharge=5, metodo="mais oxigênio: a chama sobe de laranja a azul")
+        self.assertEqual(r["cast"]["effective_rank"], "avancado")  # ×5 = +1, método = +1
+        self.assertIn("Física Aplicada", r["provenance"])
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, "npc_maga", "agua", "iniciante", metodo="pressão da água")
+        self.assertEqual(ctx.exception.code, "METHOD_NOT_REINCARNATED")
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, "npc_reenc", "fogo", "iniciante", metodo="  ")
+        self.assertEqual(ctx.exception.code, "METHOD_EMPTY")
+
     def test_amplification_chant_only_for_silent_casters(self):
         c = self.reopen()
         r = magic.plan_cast(c, "npc_maga", "agua", "avancado", chant="pleno")["cast"]
