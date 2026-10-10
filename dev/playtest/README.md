@@ -33,3 +33,10 @@ a etiqueta escolhida manda; as dívidas reais E000066 e E000093 aparecem no vali
 convite, rank abaixo, ficha intacta e falta de USO HOJE não pagam; entrega marcada cala o alarme até
 a data; atributo só do corpo ou da bênção, com porquê, espaçado; o R0010 só sai por retcon e,
 mesmo já entregue, para de se espalhar: 24/24).
+`bench_escala.py` (2026-10-10 — conceitos do Naruto RPG contra frases do SM, sobre a ficha e as
+rolagens reais da `klein_caelwyn`, só leitura: a folga muda a leitura de 9 dos 17 sucessos reais; "rolar
+mesmo a 2+ ranks" do Naruto reprova (10–30% de "raspando" contra o que não ameaça, SM erro 29) e a
+versão adaptada passa (a distância de rank escolhe o tamanho, sem dado); o relógio de treino com a CD
+subindo cria teto artificial e 10/216 combinações passam (CD 10 fixa, limiar 50·(n+1)²); deslocamento
+30× não deixa o som para trás, 50× deixa; PV 10–20 de Santo cai com 2 golpes de quem está 2 ranks abaixo;
+a sobrecarga hoje para em +1 rank e só a regra de ordem de grandeza bate o SM §16).
