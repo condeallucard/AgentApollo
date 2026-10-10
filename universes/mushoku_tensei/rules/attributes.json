@@ -55,6 +55,12 @@
     "social": {"comum": 0, "profissional": 1, "elite_mortal": 2, "santo_mente_treinada": 3, "rei_entidade_menor": 4, "divino": 5},
     "threat": {"F": 0, "E": 0, "D": 1, "C": 2, "B": 2, "A": 3, "S": 4}
   },
+  "casual_feats": {
+    "source": "SM §6 — 'atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rpg_adaptation: as imagens ficam na ficha e o check as mostra no feito casual (dev/playtest/bench_escala.py P3)",
+    "from_band": 3,
+    "images": [2, 3],
+    "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa"
+  },
   "scale_rules": [
     "Teste contra tarefa de faixa inferior = narrativo, sem rolagem (SM §6)",
     "Atributo 25+ narrado com feitos de faixa 18–20 é nerf: refazer (SM §6, §35)"

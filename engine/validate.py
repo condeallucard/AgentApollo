@@ -250,6 +250,15 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
         rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi}) + escola {school_ac:+d} + armadura equipada "
                                  f"(ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)", where)
+    cf = u.rules("attributes").get("casual_feats")
+    if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
+        lo, hi = cf["images"]
+        for attr in stats.get("attributes") or {}:
+            value = R.effective_attribute(u, ch, attr)[0]
+            images = (stats.get("casual_feats") or {}).get(attr) or []
+            if R.band_index(u, value) >= int(cf["from_band"]) and not lo <= len(images) <= hi:
+                rep.warn("CASUAL_FEATS_MISSING", f"{attr} {value} efetivo é '{R.attribute_band(u, value)[0]}': grave {lo}–{hi} imagens de "
+                                                 f"feito casual em stats.casual_feats.{attr} (tem {len(images)}; rules/attributes.json#casual_feats)", where)
     cats = u.rules("magic")["mana_categories"]
     mana = stats.get("mana") or {}
     if isinstance(mana.get("max"), (int, float)) and mana.get("category"):

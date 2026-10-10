@@ -215,6 +215,20 @@ class DerivedSheetTest(SandboxCase):
         self.assert_refused("TOUKI_RANK", state_changes=[op("rules", "set", PCF, "abilities.touki", "desperto")])  # Ana não tem espada
         self.assert_refused("SCHEMA", state_changes=[op("rules", "append", PCF, "abilities.traits", {"name": "sem id"})])
 
+    def test_superhuman_attribute_asks_for_casual_feat_images(self):
+        """SM §6 ('atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rules/attributes.json#casual_feats): atributo na
+        faixa sobre-humana pede 2–3 imagens de feito casual, que o check mostra quando não rola (bench_escala P3)."""
+        def missing():
+            return [w["code"] for w in validate_campaign(self.reopen()).warnings].count("CASUAL_FEATS_MISSING")
+
+        self.assertEqual(missing(), 0)  # CAR 10: gente comum
+        self.play(state_changes=[op("rules", "set", PCF, "stats.attributes.CAR", 22)])
+        self.assertEqual(missing(), 1)
+        self.play(state_changes=[op("rules", "set", PCF, "stats.casual_feats", {"CAR": ["a sala para quando ela fala"]})])
+        self.assertEqual(missing(), 1)  # uma imagem só não basta
+        self.play(state_changes=[op("rules", "append", PCF, "stats.casual_feats.CAR", "o guarda abre o portão sem perguntar")])
+        self.assertEqual(missing(), 0)
+
     def test_mana_category_matches_the_pool(self):
         res = self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "calamidade")])
         self.assertIn("MANA_CATEGORY", [w["code"] for w in res["warnings"]])
