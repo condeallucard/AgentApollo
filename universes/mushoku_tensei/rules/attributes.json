@@ -48,6 +48,13 @@
     {"min": 31, "max": 40, "category": "divindade encarnada"},
     {"min": 41, "max": null, "category": "além — narrar como fenômeno"}
   ],
+  "task_bands": {
+    "source": "rpg_interpretation — a CD da tarefa lida como faixa da escala (índice em scale_bands: 0 = gente comum … 6 = além); a mesma ordem da social_dc (SM §35)",
+    "casual_if_gap_at_least": 2,
+    "rule": "ator 2+ faixas acima da tarefa = feito casual, sem dado (SM §6: 'teste contra tarefa de faixa inferior = narrativo'); medido em dev/playtest/bench_escala.py P3",
+    "social": {"comum": 0, "profissional": 1, "elite_mortal": 2, "santo_mente_treinada": 3, "rei_entidade_menor": 4, "divino": 5},
+    "threat": {"F": 0, "E": 0, "D": 1, "C": 2, "B": 2, "A": 3, "S": 4}
+  },
   "scale_rules": [
     "Teste contra tarefa de faixa inferior = narrativo, sem rolagem (SM §6)",
     "Atributo 25+ narrado com feitos de faixa 18–20 é nerf: refazer (SM §6, §35)"

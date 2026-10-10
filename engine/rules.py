@@ -92,6 +92,31 @@ def scale_resolution(u: Universe, actor_rank: str | None, target_rank: str | Non
     return "normal"
 
 
+def margin_band(u: Universe, margin: int) -> dict:
+    """Faixa da folga de um sucesso (rules/checks.json#margin_bands): quanto ele entrega."""
+    return [b for b in u.rules("checks")["margin_bands"]["bands"] if margin >= b["min"]][-1]
+
+
+def gap_band(u: Universe, gap: int) -> dict:
+    """Sem rolagem por escala, a distância (ranks ou faixas) escolhe o tamanho (rules/checks.json#margin_bands.by_gap)."""
+    mb = u.rules("checks")["margin_bands"]
+    name = mb["by_gap"][str(min(int(gap), max(int(k) for k in mb["by_gap"])))]
+    return next(b for b in mb["bands"] if b["name"] == name)
+
+
+def band_index(u: Universe, value: int) -> int:
+    """Índice da faixa de rules/attributes.json#scale_bands (0 = gente comum)."""
+    bands = u.rules("attributes")["scale_bands"]
+    return next((i for i, b in enumerate(bands) if b.get("max") is None or value <= b["max"]), len(bands) - 1)
+
+
+def task_band(u: Universe, dc_spec: str) -> int | None:
+    """Faixa da tarefa pela CD de tabela (social:<cat>, threat:<rank>); None se a CD não diz (rules/attributes.json#task_bands)."""
+    head, _, rest = str(dc_spec).partition(":")
+    table = u.rules("attributes").get("task_bands", {}).get(head) if head in ("social", "threat") else None
+    return table.get(rest.split(":")[0]) if isinstance(table, dict) else None
+
+
 def guild_rank_as_rank(u: Universe, guild_rank: str) -> str:
     return u.rules("ranks")["scale_resolution"]["guild_rank_to_rank"][guild_rank]
 

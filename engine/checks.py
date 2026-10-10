@@ -200,6 +200,21 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         scale = R.scale_resolution(u, rank, trank)
         prov.append(f"escala: {rank or '—'} vs {trank or '—'} → {scale} (rules/ranks.json#scale_resolution)")
 
+    gap, why = 0, ""
+    if scale == "auto_success":
+        gap, why = u.rank_index(rank) - u.rank_index(trank), "ranks acima"
+    else:  # SM §6: tarefa de faixa inferior = narrativo; a faixa sai da CD de tabela ou do atributo de quem resiste
+        tb = R.task_band(u, dc_spec)
+        if tb is None and spec[0] == "passive" and len(spec) > 2:
+            opp = _who(c, spec[1], turn)
+            tb = R.band_index(u, R.effective_attribute(u, opp, u.attribute(spec[2]))[0]) if opp else None
+        tbs = u.rules("attributes").get("task_bands", {})
+        if tb is not None and R.band_index(u, value) - tb >= int(tbs.get("casual_if_gap_at_least", 2)):
+            names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
+            scale, gap, why = "auto_success", R.band_index(u, value) - tb, "faixas acima"
+            prov.append(f"faixa: {attr} {value} ({names[R.band_index(u, value)]}) vs tarefa '{names[tb]}' → {gap} faixas acima: "
+                        f"feito casual, sem dado (SM §6; rules/attributes.json#task_bands)")
+
     total_mod = mod + int(rank_bonus) + int(bonus)
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus)}
     if skill:
@@ -209,9 +224,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     if scale == "auto_success":
+        mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
-                       "degree": "auto_success", "source": "scale"})
-        line = f"🎲 {attr}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc}"
+                       "degree": "auto_success", "source": "scale", "band": mband["name"]})
+        line = f"🎲 {attr}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {mband['name']} ({gap} {why})"
     else:
         if scale == "advantage":
             mode = "adv" if mode != "dis" else "normal"
@@ -233,6 +249,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
         adv = {"adv": " (vantagem)", "dis": " (desvantagem)"}.get(mode, "")
         line = f"🎲 {attr} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
+        mband = R.margin_band(u, margin) if margin >= 0 else None
+        if mband:
+            record["band"] = mband["name"]
+            line += f" · {mband['name']}"
         if source == "engine":
             log = dice_mod.append_log(c.root, {"expr": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"],
                                                "modifier": total_mod, "total": res["total"], "source": "engine",
@@ -242,6 +262,13 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     band, impact = R.attribute_band(u, value)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
+    if mband:  # a folga mede a escala: o narrador entrega a faixa, nem mais nem menos (rules/checks.json#margin_bands)
+        out["band"] = f"📐 {mband['name']}: {mband['means']}"
+        if scale == "auto_success" and rank and why == "ranks acima":
+            out["band"] += f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
+    casual = ((ch.get("stats") or {}).get("casual_feats") or {}).get(attr) if why == "faixas acima" else None
+    if casual:
+        out["casual"] = "✨ feito casual da ficha: " + " · ".join(casual)
     if is_pc and record["degree"] in ("failure", "critical_failure"):  # falha é menos efeito, não o oposto (degrees.failure_meaning)
         out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
     if turn:

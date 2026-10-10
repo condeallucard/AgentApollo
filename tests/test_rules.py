@@ -197,6 +197,45 @@ class CheckProvenanceTest(SandboxCase):
 
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
+    def test_margin_band_measures_the_scale(self):
+        """A folga mede a escala (rules/checks.json#margin_bands; dev/playtest/bench_escala.py P1): a margem diz quanto o
+        sucesso entrega. Ana INT 14 (+2) contra CD 12 rola (mesma faixa da tarefa)."""
+        for die, band in ((12, "raspando"), (15, "limpo"), (20, "com sobra")):
+            res = checks.run_check(self.c, PC, "INT", "threat:D", rng=scripted(die))
+            self.assertEqual(res["roll"]["band"], band)
+            self.assertIn(band, res["band"])
+        self.assertNotIn("band", checks.run_check(self.c, PC, "INT", "threat:D", rng=scripted(2))["roll"])  # falha não tem faixa
+
+    def test_auto_success_takes_its_size_from_the_gap(self):
+        """2+ ranks não rola (SM §34, erro 29), e o tamanho sai da distância, não do narrador (bench_escala P2)."""
+        from support import character, create
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_mestra.json", character("npc_mestra", disciplines={"agua": "avancado"})),
+            create("rules", "entities/characters/npc_santa.json", character("npc_santa", disciplines={"agua": "santo"}))])
+        c = self.reopen()
+        res = checks.run_check(c, "npc_mestra", "CON", "threat:E", rank_of="agua")
+        self.assertEqual((res["roll"]["degree"], res["roll"]["band"]), ("auto_success", "com sobra"))  # 2 ranks
+        res = checks.run_check(c, "npc_santa", "CON", "threat:E", rank_of="agua")
+        self.assertEqual(res["roll"]["band"], "escala")  # 3 ranks
+        self.assertIn("a sério", res["band"])  # a régua do rank vai junto (ranks.json#impact_scale)
+
+    def test_attribute_two_bands_above_is_a_casual_feat(self):
+        """SM §6: 'teste contra tarefa de faixa inferior = narrativo'. CAR 22 contra gente comum não rola e mostra o feito
+        casual da ficha; contra elite mortal, rola (rules/attributes.json#task_bands; bench_escala P3)."""
+        from support import character, create
+
+        lenda = character("npc_lenda", attrs={"CAR": 22})
+        lenda["stats"]["casual_feats"] = {"CAR": ["a sala se reorganiza quando ele entra", "o vendedor baixa o preço sem saber por quê"]}
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_lenda.json", lenda)])
+        c = self.reopen()
+        res = checks.run_check(c, "npc_lenda", "CAR", "social:comum")
+        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"], res["roll"]["band"]), ("auto_success", [], "escala"))
+        self.assertIn("feito casual", res["provenance"])
+        self.assertIn("vendedor baixa o preço", res["casual"])
+        res = checks.run_check(c, "npc_lenda", "CAR", "social:elite_mortal", rng=scripted(10))
+        self.assertEqual(res["roll"]["kept"], 10)  # 1 faixa acima: o dado decide
+
     def test_unknown_dc_spec(self):
         with self.assertRaises(EngineError) as ctx:
             checks.run_check(self.c, PC, "INT", "facil")
