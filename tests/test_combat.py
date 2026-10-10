@@ -180,6 +180,27 @@ class AttackTest(CombatCase):
         res = checks.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
         self.assertIn("elite_duel", res["line"])
 
+    def test_hit_margin_measures_the_scale(self):
+        """A folga mede a escala também no golpe (rules/checks.json#margin_bands; bench_escala P1): Lilia +4 vs CA 13."""
+        for die, band in ((10, "raspando"), (15, "limpo")):
+            res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(die))
+            self.assertEqual(res["rolls"][0]["band"], band)
+            self.assertIn(f"📐 {band}", res["line"])
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(2))
+        self.assertNotIn("band", res["rolls"][0])  # errou: sem faixa
+
+    def test_hit_without_roll_takes_its_size_from_the_rank_gap(self):
+        """2+ ranks não rola (SM §34, erro 29) e o tamanho sai da distância, como no check (bench_escala P2): lobo D = intermediário."""
+        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo")
+        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
+                                                                 create("rules", "entities/characters/npc_rei.json", rei)])
+        res = checks.run_attack(self.reopen(), "npc_santo", "npc_lobo", weapon="espada", rng=scripted(10))
+        self.assertEqual((res["degree"], res["rolls"][0]["band"]), ("auto_success", "com sobra"))  # 2 ranks
+        self.assertIn("a sério", res["line"])  # a régua do rank vai junto (ranks.json#impact_scale)
+        res = checks.run_attack(self.reopen(), "npc_rei", "npc_lobo", weapon="espada", rng=scripted(10))
+        self.assertEqual(res["rolls"][0]["band"], "escala")  # 3 ranks
+
     def test_unknown_weapon_is_refused(self):
         from engine.errors import EngineError
 

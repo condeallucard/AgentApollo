@@ -494,6 +494,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     records.append(hit)
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
              "⚙️ " + hit["provenance"]]
+    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
+    mband = (R.gap_band(u, u.rank_index(rank) - u.rank_index(trank)) if degree == "auto_success"
+             else R.margin_band(u, hit["margin"]) if hit["margin"] >= 0 else None)
+    if mband:
+        hit["band"] = mband["name"]
+        lines.append(f"📐 {mband['name']}: {mband['means']}" + (f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
+                                                                if degree == "auto_success" else ""))
     damage = 0
     santo = u.rank_index("santo")
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
