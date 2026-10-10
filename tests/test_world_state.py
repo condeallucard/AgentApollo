@@ -215,6 +215,24 @@ class DerivedSheetTest(SandboxCase):
         self.assert_refused("TOUKI_RANK", state_changes=[op("rules", "set", PCF, "abilities.touki", "desperto")])  # Ana não tem espada
         self.assert_refused("SCHEMA", state_changes=[op("rules", "append", PCF, "abilities.traits", {"name": "sem id"})])
 
+    def test_rank_sets_an_hp_floor(self):
+        """SM §34 (abaixo, vencer exige plano ou milagre): sem piso, Santo de PV 10 cai com 1,6 feitiços de quem está 2 ranks
+        abaixo. Piso = PV mínimo da ameaça equivalente (rules/attributes.json#derived.hp_max.rank_floor; bench_escala P6)."""
+        F = "entities/characters/npc_santa.json"
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", F, character("npc_santa", disciplines={"agua": "santo"})),
+            create("rules", "entities/characters/npc_imperial.json", character("npc_imperial", sword_rank="imperial")),
+            create("rules", "entities/characters/npc_mestre.json", character("npc_mestre", disciplines={"agua": "avancado"}))])
+
+        def below():
+            return {w["where"].split("/")[-1]: w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PV_BELOW_RANK_FLOOR"}
+
+        self.assertEqual(set(below()), {"npc_santa.json", "npc_imperial.json"})  # avançado não tem piso
+        self.assertIn("piso 300 do rank imperial", below()["npc_imperial.json"])  # acima do rei vale o piso do rei
+        self.play(state_changes=[op("rules", "set", F, "stats.hp.max", 160), op("rules", "set", F, "stats.hp.current", 160)])
+        self.assertNotIn("npc_santa.json", below())
+        self.assert_refused("HP_DERIVED", state_changes=[op("rules", "set", F, "stats.hp.max", 100)])  # nem fórmula nem piso
+
     def test_superhuman_attribute_asks_for_casual_feat_images(self):
         """SM §6 ('atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rules/attributes.json#casual_feats): atributo na
         faixa sobre-humana pede 2–3 imagens de feito casual, que o check mostra quando não rola (bench_escala P3)."""

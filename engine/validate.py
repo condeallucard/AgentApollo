@@ -233,9 +233,16 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         rep.error("TOUKI_RANK", "Touki desperta com espada Avançado+ e combate real (SM §20); traço de Touki nato declara mechanics.touki_nato", where)
     vit, _ = R.effective_attribute(u, ch, "VIT")
     expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
-    if stats["hp"].get("max") != expected:
+    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
+    floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
+    floor = max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0)
+    if stats["hp"].get("max") not in (expected, max(expected, floor)):
         rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = 10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos "
-                                f"({stats.get('physical_milestones', 0)}) (SM §6; rules/attributes.json#derived.hp_max)", where)
+                                f"({stats.get('physical_milestones', 0)})" + (f", nem o piso do rank {floor}" if floor > expected else "")
+                                + " (SM §6; rules/attributes.json#derived.hp_max)", where)
+    elif stats["hp"]["max"] < floor:
+        rep.warn("PV_BELOW_RANK_FLOOR", f"PV máximo {stats['hp']['max']} < piso {floor} do rank {u.ranks[top - 1]}: Santo+ não cai com poucos golpes "
+                                        f"de quem está abaixo (SM §34; rules/attributes.json#derived.hp_max.rank_floor)", where)
     agi, _ = R.effective_attribute(u, ch, "AGI")
     school = (ab.get("sword") or {}).get("school")
     school_ac = int(((u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics") or {}).get("ac", 0)) if school else 0
