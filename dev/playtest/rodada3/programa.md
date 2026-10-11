@@ -165,8 +165,8 @@ Yhwach (Bleach) é o Rei Quincy:
 - **voz:** calmo, paternal com "seus filhos", certo do destino do seu povo, sem crueldade
   gratuita e sem remorso.
 
-Tradução para a gramática do mundo (SM XI-7: o personagem de outra obra vira o equivalente
-daqui, nunca entra cru):
+Tradução para a gramática do mundo (SM XI-5 e erro 28: o poder de outra obra é reexpresso na
+física deste mundo, mapeado por efeito, nunca como sistema paralelo):
 
 | Do Bleach | No Mushoku | O que estressa |
 |---|---|---|
