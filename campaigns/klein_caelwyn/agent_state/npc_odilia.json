@@ -10,18 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Equilibrar o tesouro: o noivado caiu, o ofício de Guardião entra"
+    "Equilibrar o tesouro",
+    "Uma pena que feche no livro"
   ],
   "mood": "calculista",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Abre no livro da casa uma conta à parte em nome do herdeiro para os 8 ouros da estação do Guardião",
-    "uses_knowledge": []
+    "turn": "T000140",
+    "decision": "Abre o livro e mostra ao herdeiro a linha da mesada da estação, já paga e assinada; lembra que os ouros do Guardião só entram quando a coroa pagar, no fim da primavera",
+    "uses_knowledge": [
+      "K0695"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000140",
   "trajectory": "não definida"
 }

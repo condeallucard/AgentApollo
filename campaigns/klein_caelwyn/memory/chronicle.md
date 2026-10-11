@@ -60,3 +60,22 @@
 - K450 Primavera 7: No jantar, Aurel convoca o conselho da Casa Caelwyn para o dia 9 de manhã, pelo pedido do herdeiro com testemunha; Gerhardt aceita (E000164)
 - K450 Primavera 8: Thomas tira do arquivo de Odília o livro-caixa de K439 e o entrega a Klein, que o lê inteiro no outono: nenhuma saída de ouro sem destino nos dias da encomenda de Ossian (E000171)
 - K450 Primavera 8, 21:00: O Wyn sobe a rank C da guilda de Ars.
+- K450 Primavera 9 [fora de cena]: O conselho da Casa Caelwyn se reúne para o processo contra Gerhardt (E000174)
+- K450 Primavera 9: Relendo a cópia, Klein acha no livro de K439 uma saída de 7 ouros na primavera, lançada como dois cavalos que nunca chegaram à estrebaria (E000179)
+- K450 Primavera 9: Na sala pequena, Klein mostra a Aurel a linha dos dois cavalos de K439; Aurel não lembra deles, aponta o livro da estrebaria e decide com o filho guardar a linha hoje: só o processo; depois, Thomas pede o livro da estrebaria às claras (E000181)
+- K450 Primavera 9: No conselho, Klein lê o processo contra Gerhardt (a confissão do valete como prova, Aurel como testemunha) e declara que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; ninguém objeta, Odília pede pedidos por escrito, Aurel registra (E000183)
+- K450 Primavera 9: Gerhardt assume a ordem ao valete diante do conselho, nega a interferência e oferece que o valete não volte à Rua dos Cordoeiros (E000184)
+- K450 Primavera 9, 09:00: No conselho da casa, a investigação de Sir Thomas é declarada soberana.
+- K450 Primavera 9: Klein recusa a troca: o valete ficou onde a investigação investigava, por ordem sem mandado; escritório com barreira de silêncio e ordem sem processo é tirania; se for assim, ele sai, ou será tirano também quando assumir. Pede o voto (E000185)
+- K450 Primavera 9: O conselho condena Gerhardt por 4 a 1 (Odília vota com o herdeiro; Bertram com Gerhardt; o acusado não vota); Gerhardt faz constar a ameaça do herdeiro; a pena fica por decidir (E000186)
+- K450 Primavera 9, 09:25: O conselho da Casa Caelwyn condena Gerhardt, 4 a 1, por abuso de poder.
+- K450 Primavera 9: Klein faz constar por que disse a ameaça (é como a casa funciona, como Bertram disse; ele sairia por não ser tirano nem compactuar com passar por cima do conselho) e passa ao próximo item sem pedir pena; a pauta não tem outro item (E000187)
+- K450 Primavera 9: A pedido de Klein, Apeiron vai olhar o livro da estrebaria e volta: nenhuma entrada de cavalos; falta uma folha das semanas dos 7 ouros, cortada a lâmina, e a folha seguinte guarda o relevo da pena (E000188)
+- K450 Primavera 9: Aurel abre as propostas de pena para Gerhardt; Odília propõe que ele devolva ao marquês, do próprio bolso, o custo da investigação desta estação; Gerhardt diz que paga o que o conselho votar (E000190)
+- K450 Primavera 9: O conselho vota a pena de Gerhardt: multa 5 a 0 (devolve ao marquês o custo da investigação da estação) e a regra do mandado 4 a 1, proposta pelo herdeiro (ninguém da casa manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho, nem o chefe nem o herdeiro); Aurel encerra a sessão (E000191)
+- K450 Primavera 9, 09:52: A Casa Caelwyn vota a regra do mandado: ninguém vigia ninguém da casa sem o conselho.
+- K450 Primavera 9: No corredor, Klein conta a Thomas dos 7 ouros dos dois cavalos e da folha cortada no livro da estrebaria; Thomas escreve e assina na hora o pedido do livro ao cavalariço-mor, como investigador do conselho, e pergunta como o herdeiro sabe da folha sem ter visto o livro (E000192)
+- K450 Primavera 9: Apeiron volta da estrebaria (ninguém tocou no livro) e oferece de graça a Klein um empurrão de sorte para ler o relevo da folha (E000193)
+- K450 Primavera 9: Thomas pede por escrito, como investigador, o livro da estrebaria de K439; o cavalariço-mor entrega sem discutir e conta que sabe da folha cortada desde o fim daquele ano e calou por medo (E000194)
+- K450 Primavera 9: No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo (E000195)
+- K450 Primavera 9: Apeiron oferece de graça a Klein outra sorte: vantagem na próxima conversa com o cavalariço-mor (E000196)

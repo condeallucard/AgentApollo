@@ -17,11 +17,11 @@
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Entrega a Konrad a folha com os cartões D do Wyn; depois troca a placa dele e repassa o bilhete de Ithriel",
+    "turn": "T000140",
+    "decision": "Recebe o bilhete do Wyn para Ithriel e guarda no escaninho dela",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000140",
   "trajectory": "não definida"
 }

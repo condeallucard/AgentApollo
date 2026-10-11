@@ -522,6 +522,25 @@
         "day": 162006,
         "turn": "T000112"
       }
+    },
+    {
+      "belief": "Margit deixa leite com mel à porta do quarto de Klein às duas da manhã, ao ver a luz acesa",
+      "about": [
+        "npc_margit"
+      ],
+      "source": "witnessed",
+      "event": "E000177",
+      "confidence": "high",
+      "id": "K0749",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000127"
+      }
     }
   ]
 }

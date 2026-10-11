@@ -1,0 +1,196 @@
+{
+  "turn": "T000133",
+  "session": "S0005",
+  "base_revision": 129,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 565
+  },
+  "player_input": "Responder ao 'que conste', sorrindo: que conste por que eu disse; é como Bertram disse que a casa funciona; o herdeiro iria para fora porque não é tirano e não compactua com isso, nem com passar por cima do conselho. Ir pro próximo item da agenda.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram"
+    ],
+    "summary": "Klein faz constar por que disse a ameaça e passa ao próximo item, sem pedir pena"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state npc_aurel/npc_gerhardt/npc_odilia",
+    "SCH0014 (pauta: só o processo)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: é registro, não persuasão. Ao passar ao próximo item sem pedir pena, Klein deixa a condenação sem castigo (Aurel registra). A pauta tinha um item só; Aurel abre a palavra e ninguém traz outro. Apeiron, sem ser pedido, oferece uma bênção pequena: olhar o livro da estrebaria por Klein.",
+  "npc_decisions": [
+    {
+      "npc": "npc_odilia",
+      "decision": "Escreve a resposta do herdeiro logo abaixo da linha de Gerhardt, palavra por palavra",
+      "uses_knowledge": [],
+      "perceived": [
+        "E000186"
+      ]
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Fica vermelho ao ouvir o próprio nome e não diz nada",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Não responde; aceita a condenação sem pena com um aceno curto, como quem guarda a conta para depois",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Registra: sem pena, fica a condenação; diz que o processo era o único item e abre a palavra; ninguém traz outro",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Oferece, sem ser pedido, olhar o livro da estrebaria por Klein enquanto o conselho termina",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Prestar atenção de verdade no que o infinito escolhe",
+          "Olhar o livro da estrebaria se Klein quiser"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No livro do conselho, ao lado da ameaça, consta a resposta do herdeiro: disse aquilo porque é assim que a casa funciona, como Bertram disse; sairia porque não é tirano e não compactua com isso, nem com passar por cima do conselho",
+      "by": "world",
+      "about": [
+        "pc_klein",
+        "npc_bertram"
+      ]
+    },
+    {
+      "statement": "O herdeiro não pediu pena para Gerhardt: a condenação de 4 a 1 fica no livro do conselho, sem castigo",
+      "by": "world",
+      "about": [
+        "npc_gerhardt"
+      ]
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein faz constar por que disse a ameaça (é como a casa funciona, como Bertram disse; ele sairia por não ser tirano nem compactuar com passar por cima do conselho) e passa ao próximo item sem pedir pena; a pauta não tem outro item",
+      "actors": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 9, conselho: Klein faz constar o porquê da ameaça; sem pena para Gerhardt, fica a condenação. Pauta sem outro item. Apeiron oferece olhar o livro da estrebaria.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "O herdeiro não pediu pena para Gerhardt: a condenação de 4 a 1 fica no livro do conselho, sem castigo",
+        "importance": 6,
+        "related": [
+          "pc_klein",
+          "npc_gerhardt"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 9, sala do conselho do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_thomas"
+    ],
+    "situation": "Gerhardt condenado sem pena; a ameaça e a resposta do herdeiro constam no livro do conselho; não há outro item; Aurel abre a palavra; Apeiron oferece olhar o livro da estrebaria.",
+    "last_image": "Aurel com a mão sobre o livro do conselho, olhando a mesa à espera de mais alguém"
+  },
+  "menu": {
+    "options": [
+      "Levantar agora, às claras: Thomas, como investigador, vai pedir por escrito ao cavalariço-mor o livro da estrebaria de K439",
+      "Encerrar e sair com Thomas, para contar a ele dos cavalos longe desta mesa",
+      "Aceitar a oferta de Apeiron, em pensamento: \"Vai lá e olha. Dois cavalos de tiro, primavera de K439.\"",
+      "Ficar para trás quando todos saírem e ter uma palavra a sós com Gerhardt",
+      "Ficar para trás e ter uma palavra a sós com Odília, que mudou o voto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_thomas"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, sala do conselho · 🕰️ dia 9, manhã (09:35) · 📅 agora: conselho da casa · dia 10: inspeção da porta leste\n\nKlein sorri. É um sorriso de verdade, e a sala sente isso também, o que é pior para quem queria a sala tensa.\n\n— Que conste, sim. E que conste também por que eu disse. Conste que é do jeito que o Bertram disse que a casa funciona. E que o herdeiro iria pra fora porque não é tirano e não compactua com isso. Nem com passar por cima do conselho.\n\nBertram fica vermelho até as orelhas ao ouvir o próprio nome e não diz nada.\n\nOdília não espera ordem. Molha a pena e escreve logo abaixo da linha de Gerhardt, palavra por palavra, sem enfeitar. Quando termina, as duas frases ficam uma em cima da outra na mesma página, como uma pergunta e a resposta.\n\n— Próximo item — diz Klein.\n\nAurel olha para o filho por um instante, e entende.\n\n— Sem pena, então. Fica a condenação, e fica no livro. — Pousa a mão sobre o livro do conselho. — O processo era o único item desta convocação. Alguém tem outro assunto para a casa?\n\nGerhardt faz um aceno curto, de quem aceita a conta para pagar depois, e não diz nada. Odília fecha o livro deste ano. Bertram ainda olha para a mesa. Thomas, perto da porta, espera o herdeiro, não o conselho.\n\nNinguém fala.\n\nAtrás da cadeira de Klein, Apeiron se desencosta da parede.\n\n— Enquanto eles decidem se alguém tem coragem de falar mais alguma coisa — diz, baixo, só para ele —, quer que eu dê uma olhada no livro da estrebaria? Eu vou e volto antes de o seu pai fechar a sessão. É só dizer sim. De graça.\n\n⚙️ sem dado: registro e pauta, não persuasão\n\n1. Levantar agora, às claras: Thomas, como investigador, vai pedir por escrito ao cavalariço-mor o livro da estrebaria de K439\n2. Encerrar e sair com Thomas, para contar a ele dos cavalos longe desta mesa\n3. Aceitar a oferta de Apeiron, em pensamento: \"Vai lá e olha. Dois cavalos de tiro, primavera de K439.\"\n4. Ficar para trás quando todos saírem e ter uma palavra a sós com Gerhardt\n5. Ficar para trás e ter uma palavra a sós com Odília, que mudou o voto\n6. Outra ação (descreva)",
+  "revision_after": 130,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 575,
+    "label": "K450 Primavera 9, 09:35"
+  },
+  "assigned": {
+    "events": [
+      "E000187"
+    ],
+    "knowledge": [
+      "K0799",
+      "K0800",
+      "K0801",
+      "K0802",
+      "K0803",
+      "K0804",
+      "K0805"
+    ],
+    "facts": [
+      "F0091",
+      "F0092"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0059"
+    ]
+  },
+  "applied_at": "2026-10-11T14:02:51+00:00"
+}

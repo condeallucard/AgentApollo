@@ -1,0 +1,244 @@
+{
+  "turn": "T000128",
+  "session": "S0005",
+  "base_revision": 124,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 210
+  },
+  "player_input": "Negar e explicar a Thomas (investigação soberana); [Antecedente: matemática avançada] abrir a cópia já, com o leite da Margit, e reler sem dormir",
+  "intent": {
+    "type": "investigation.records",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas"
+    ],
+    "summary": "Klein recusa que Thomas deponha (a investigação tem que ser soberana) e relê a cópia das colunas de ouro de K439 sem dormir"
+  },
+  "relevant": true,
+  "consulted": [
+    "F oráculo T000125 (há movimento de ouro que não fecha fora do outono)",
+    "rules/checks.json#oracle",
+    "engine knows npc_thomas",
+    "stats.casual_feats.CAR"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "achar na cópia das colunas de ouro de K439 o movimento que não fecha (escrito no livro de Odília)",
+      "attribute": "INT",
+      "dc": 13,
+      "dc_basis": "CD 13 = 10 + mod INT de npc_odilia (ficha)",
+      "manual": false,
+      "skill": "investigacao",
+      "formula": "1d20+5",
+      "mode": "adv",
+      "dice": [
+        3,
+        13
+      ],
+      "kept": 13,
+      "modifier": 5,
+      "total": 18,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000078",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 20 → mod +5 (ficha pc_klein) · antecedente: matemática avançada → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 13 = 10 + mod INT de npc_odilia (ficha)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "tipo do lançamento (1 saída sem destino, 2 entrada sem origem, 3 soma que não bate)",
+      "log_id": "D000079",
+      "id": "r2"
+    },
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "estação de K439 fora do outono (1 inverno, 2 primavera, 3 verão)",
+      "log_id": "D000080",
+      "id": "r3"
+    },
+    {
+      "formula": "2d6",
+      "mode": "normal",
+      "dice": [
+        4,
+        3
+      ],
+      "kept": 7,
+      "modifier": 0,
+      "total": 7,
+      "source": "engine",
+      "purpose": "ouros do lançamento que não fecha",
+      "log_id": "D000081",
+      "id": "r4"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Thomas aceita a recusa e avisa que não mente se perguntarem. Releitura da cópia: Investigação com vantagem vs passiva INT de Odília (13), 18 → sucesso limpo: o que não fecha, inteiro (o quê, quando, quanto), sem quem mandou. Tabela fixada antes de rolar: tipo 1d3=1 (saída sem destino), estação 1d3=2 (primavera), valor 2d6=7 ouros. Disfarce: compra de dois cavalos que não aparecem na conta da estrebaria (o cruzamento feno×cavalos que Klein já fazia).",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Aceita não depor; avisa que, se o conselho perguntar direto, não mente; vai devolver o livro ao arquivo",
+      "uses_knowledge": [
+        "K0691"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "current_plan": "Devolver o livro de K439 ao arquivo de Odília antes de ela acordar; no conselho, não se oferece para depor, mas não mente se perguntarem"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "No livro-caixa da Casa Caelwyn de K439, na primavera, há uma saída de 7 ouros lançada como compra de dois cavalos; nos meses seguintes o feno, a aveia e as ferraduras da estrebaria não aumentam e a conta dos cavalos não muda: nenhum cavalo novo chegou, o ouro saiu sem destino real. O lançamento está na mesma letra do resto do livro",
+        "about": [
+          "npc_odilia"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No livro-caixa da Casa Caelwyn de K439, na primavera, há uma saída de 7 ouros lançada como compra de dois cavalos; nos meses seguintes o feno, a aveia e as ferraduras da estrebaria não aumentam e a conta dos cavalos não muda: nenhum cavalo novo chegou, o ouro saiu sem destino real. O lançamento está na mesma letra do resto do livro",
+      "by": "rules",
+      "about": [
+        "npc_odilia"
+      ]
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein recusa que Thomas deponha no conselho: a investigação tem que ser soberana, ou Gerhardt faz o que quiser; quem esconde é porque deve. Thomas aceita, mas não mente se perguntarem",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Relendo a cópia, Klein acha no livro de K439 uma saída de 7 ouros na primavera, lançada como dois cavalos que nunca chegaram à estrebaria",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Madrugada do dia 9: Klein recusa o depoimento de Thomas ('investigação soberana'); relendo a cópia sem dormir, acha 7 ouros saídos na primavera de K439 como dois cavalos que nunca comeram.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Primavera de K439: 7 ouros saíram do livro da Casa Caelwyn como compra de dois cavalos que nunca chegaram à estrebaria; o outono, quando Ossian foi pago em ouro, está limpo. Quem mandou lançar, não se sabe",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_odilia",
+          "npc_ossian"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 70
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "antes do amanhecer do dia 9, quarto de Klein no Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein, sem dormir, achou na cópia os 7 ouros da primavera de K439 lançados como dois cavalos que nunca chegaram; Thomas foi devolver o livro; o conselho é à terceira hora.",
+    "last_image": "O dedo de Klein parado sobre a linha dos dois cavalos, a caneca de leite vazia ao lado do caderno"
+  },
+  "menu": {
+    "options": [
+      "Abrir o conselho com isso: pôr a página copiada na mesa, ao lado do processo contra Gerhardt",
+      "Guardar por enquanto: no conselho, só o processo; quem lançou esses cavalos não precisa saber ainda que alguém leu",
+      "Descer à estrebaria antes do sol e perguntar ao cavalariço mais velho que cavalos chegaram na primavera de K439",
+      "Bater na porta do pai agora, com o caderno aberto: \"Pai, a casa comprou dois cavalos que nunca comeram.\"",
+      "Dormir as três horas que sobram, com o caderno debaixo do travesseiro"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_thomas",
+    "npc_margit",
+    "npc_odilia",
+    "npc_gerhardt"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, quarto de Klein · 🕰️ dia 9, antes do amanhecer (04:40) · 📅 dia 9, terceira hora: conselho da casa · dia 10: inspeção da porta leste\n\n— Não — diz Klein. — Na verdade, nem vai ser preciso. Com o que a gente tem para relatar, isso é uma investigação. Ou ela tem autonomia e poder total, ou não é uma investigação. E aí o Gerhardt faz o que quiser. A gente quer uma investigação soberana. Quem tem medo e esconde é porque deve. A reunião serve para mostrar justamente isso: que nem o Gerhardt vai passar por cima e ficar acima dela. É uma amostra de que a gente vai investigar como deve ser.\n\nEle não levanta a voz. Não precisa. O que ele sente atravessa a janela inteiro, e Thomas sente também, no fundo: não é raiva, é certeza, do tipo que endireita as costas de quem ouve. O cavaleiro fica um instante parado no frio, com o livro debaixo do braço, como quem recebe uma ordem que já queria cumprir.\n\n— Sim, senhor. — Depois, mais baixo: — Mas se me perguntarem direto, eu não minto.\n\nA capa some pelo canto do pátio, na direção da escada de Odília.\n\nKlein abre a porta. A bandeja está no chão: uma caneca de louça grossa, coberta com um pires para não esfriar. Ele leva tudo para a escrivaninha e abre o caderno na primeira página.\n\nDesta vez não lê em ordem. Lê como quem resolve um sistema: separa as saídas pelo destino, põe numa coluna tudo o que diz *cavalo* e na outra tudo o que um cavalo come, feno, aveia, ferradura, sela, e soma as duas por mês. Nas próprias quarenta e uma páginas dele, sem a capa de couro nem a letra de Odília para distrair, as contas ficam nuas.\n\nNo meio da primavera de K439, as duas colunas param de andar juntas.\n\n> *Compra de dois cavalos de tiro, para a carroça do feudo — 7 ouros.*\n\nDois cavalos a mais comem. O feno do mês seguinte devia subir, a aveia também, a conta do ferrador devia ganhar oito cascos. Não sobe nada. Nem naquele mês, nem no outro, nem no verão. A estrebaria da Casa Caelwyn termina K439 com o mesmo número de bocas com que começou. Sete ouros saíram do livro com nome e destino, e o destino nunca chegou.\n\nA linha está na mesma letra de todas as outras.\n\n🎲 Investigação · INT 1d20+5 (vantagem, matemática avançada) = [3, 13] → 13+5 = 18 vs CD 13 → SUCESSO (margem +5)\n⚙️ INT 20 → +5 (ficha) · antecedente → vantagem · CD 13 = 10 + mod INT de Odília, quem escreve o livro (ficha)\n📐 limpo: o que não fecha, inteiro (o quê, quando, quanto), sem sobra: quem mandou lançar, não\n🎲 tabela fixada antes: tipo 1d3 = 1 (saída sem destino) · estação 1d3 = 2 (primavera) · valor 2d6 = 7 ouros\n\nSeis meses antes da encomenda de Ossian.\n\nApeiron está de pé atrás da cadeira, com as duas mãos apoiadas no encosto, inclinado sobre o caderno. Não tem piada nenhuma no rosto.\n\n— Dois cavalos que nunca comeram — diz. — Agora sim o final ficou bom.\n\nLá fora, o céu começa a ficar cinza por cima do muro do pátio. O conselho é daqui a umas quatro horas.\n\n1. Abrir o conselho com isso: pôr a página copiada na mesa, ao lado do processo contra Gerhardt\n2. Guardar por enquanto: no conselho, só o processo; quem lançou esses cavalos não precisa saber ainda que alguém leu\n3. Descer à estrebaria antes do sol e perguntar ao cavalariço mais velho que cavalos chegaram na primavera de K439\n4. Bater na porta do pai agora, com o caderno aberto: \"Pai, a casa comprou dois cavalos que nunca comeram.\"\n5. Dormir as três horas que sobram, com o caderno debaixo do travesseiro\n6. Outra ação (descreva)",
+  "revision_after": 125,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 280,
+    "label": "K450 Primavera 9, 04:40"
+  },
+  "assigned": {
+    "events": [
+      "E000178",
+      "E000179"
+    ],
+    "knowledge": [
+      "K0751",
+      "K0752",
+      "K0753",
+      "K0754",
+      "K0755",
+      "K0756"
+    ],
+    "facts": [
+      "F0084"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0054"
+    ]
+  },
+  "applied_at": "2026-10-11T04:01:01+00:00"
+}

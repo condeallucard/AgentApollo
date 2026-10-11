@@ -18,11 +18,11 @@
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Vai à reunião de Gerhardt; segue com a intenção de votar com ele",
+    "turn": "T000137",
+    "decision": "Vota a multa (dinheiro não mexe em costume) e vota contra a regra (o chefe sempre mandou nos criados)",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000137",
   "trajectory": "não definida"
 }

@@ -1499,6 +1499,451 @@
         "day": 162006,
         "turn": "T000121"
       }
+    },
+    {
+      "belief": "Klein relê de madrugada o livro-caixa de K439 inteiro e não acha nada que não feche",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0743",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000125"
+      }
+    },
+    {
+      "belief": "Klein copia à mão, de madrugada, todas as colunas de ouro do livro-caixa de K439",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000175",
+      "confidence": "high",
+      "id": "K0746",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000127"
+      }
+    },
+    {
+      "belief": "Klein recusa que Thomas deponha no conselho: a investigação tem que ser soberana, ou Gerhardt faz o que quiser; quem esconde é porque deve. Thomas aceita, mas não mente se perguntarem",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000178",
+      "confidence": "high",
+      "id": "K0753",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Relendo a cópia, Klein acha no livro de K439 uma saída de 7 ouros na primavera, lançada como dois cavalos que nunca chegaram à estrebaria",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000179",
+      "confidence": "high",
+      "id": "K0755",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Apeiron, sem decidir por Klein, devolve a escolha como pergunta: quem esconde e se sente olhado começa a apagar; quem nunca é olhado continua escrevendo. Quer que pare, ou quer ver o que mais escreve? Klein dorme três horas",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000180",
+      "confidence": "high",
+      "id": "K0758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Na sala pequena, Klein mostra a Aurel a linha dos dois cavalos de K439; Aurel não lembra deles, aponta o livro da estrebaria e decide com o filho guardar a linha hoje: só o processo; depois, Thomas pede o livro da estrebaria às claras",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000181",
+      "confidence": "high",
+      "id": "K0761",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "Viu, de fora, a reunião da manhã do dia 8 em que Gerhardt contou votos com Odília e Bertram",
+      "about": [
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0770",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "No conselho, Klein lê o processo contra Gerhardt (a confissão do valete como prova, Aurel como testemunha) e declara que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; ninguém objeta, Odília pede pedidos por escrito, Aurel registra",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0777",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000131"
+      }
+    },
+    {
+      "belief": "Gerhardt assume a ordem ao valete diante do conselho, nega a interferência e oferece que o valete não volte à Rua dos Cordoeiros",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000184",
+      "confidence": "high",
+      "id": "K0784",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000131"
+      }
+    },
+    {
+      "belief": "Klein recusa a troca: o valete ficou onde a investigação investigava, por ordem sem mandado; escritório com barreira de silêncio e ordem sem processo é tirania; se for assim, ele sai, ou será tirano também quando assumir. Pede o voto",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000185",
+      "confidence": "high",
+      "id": "K0791",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "O conselho condena Gerhardt por 4 a 1 (Odília vota com o herdeiro; Bertram com Gerhardt; o acusado não vota); Gerhardt faz constar a ameaça do herdeiro; a pena fica por decidir",
+      "about": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_gerhardt",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000186",
+      "confidence": "high",
+      "id": "K0798",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "Klein faz constar por que disse a ameaça (é como a casa funciona, como Bertram disse; ele sairia por não ser tirano nem compactuar com passar por cima do conselho) e passa ao próximo item sem pedir pena; a pauta não tem outro item",
+      "about": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000187",
+      "confidence": "high",
+      "id": "K0805",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000133"
+      },
+      "retracted": {
+        "turn": "T000135",
+        "reason": "retcon:o jogador quer pena votada pelo conselho; o 'sem pena' do T000133 foi leitura errada do GM"
+      }
+    },
+    {
+      "belief": "A pedido de Klein, Apeiron vai olhar o livro da estrebaria e volta: nenhuma entrada de cavalos; falta uma folha das semanas dos 7 ouros, cortada a lâmina, e a folha seguinte guarda o relevo da pena",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K0807",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000134"
+      }
+    },
+    {
+      "belief": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0808",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000134"
+      }
+    },
+    {
+      "belief": "Correção do conselho do dia 9: Klein fez constar por que disse a ameaça e não abriu mão da pena; a pena de Gerhardt é do conselho e vai a voto; a sessão segue aberta",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K0816",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000135"
+      }
+    },
+    {
+      "belief": "Aurel abre as propostas de pena para Gerhardt; Odília propõe que ele devolva ao marquês, do próprio bolso, o custo da investigação desta estação; Gerhardt diz que paga o que o conselho votar",
+      "about": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000190",
+      "confidence": "high",
+      "id": "K0823",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000136"
+      }
+    },
+    {
+      "belief": "O conselho vota a pena de Gerhardt: multa 5 a 0 (devolve ao marquês o custo da investigação da estação) e a regra do mandado 4 a 1, proposta pelo herdeiro (ninguém da casa manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho, nem o chefe nem o herdeiro); Aurel encerra a sessão",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K0830",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No corredor, Klein conta a Thomas dos 7 ouros dos dois cavalos e da folha cortada no livro da estrebaria; Thomas escreve e assina na hora o pedido do livro ao cavalariço-mor, como investigador do conselho, e pergunta como o herdeiro sabe da folha sem ter visto o livro",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K0833",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "Apeiron volta da estrebaria (ninguém tocou no livro) e oferece de graça a Klein um empurrão de sorte para ler o relevo da folha",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000193",
+      "confidence": "high",
+      "id": "K0835",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0840",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Apeiron oferece de graça a Klein outra sorte: vantagem na próxima conversa com o cavalariço-mor",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000196",
+      "confidence": "high",
+      "id": "K0842",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Klein treina três horas à tarde no pátio (aquecimento, corda, boxe Deus-Norte) e, no fim da tarde, relê as notas de Ulrich sobre a trama da porta leste",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000200",
+      "confidence": "high",
+      "id": "K0853",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000140"
+      }
     }
   ]
 }

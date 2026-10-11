@@ -14,11 +14,11 @@
   ],
   "mood": "contrariada, firme",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000089",
-    "decision": "Desiste da gola sem brigar e traz um par de botas engraxadas: a Coruja não entra na corte com bota de estrebaria; avisa que o café está na mesa e Gerhardt já desceu",
+    "turn": "T000127",
+    "decision": "Fora de cena: vê a luz por baixo da porta do quarto do menino às duas da manhã e deixa um leite com mel no chão, junto à porta, com uma batida só",
     "uses_knowledge": []
   },
   "reflections": [
@@ -30,6 +30,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000121",
+  "last_appearance_turn": "T000128",
   "trajectory": "Do cuidado de aia ao orgulho que não admite: aceita que o menino virou homem, mas não desiste da gola fechada"
 }

@@ -1207,6 +1207,276 @@
         "day": 162007,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0083",
+      "statement": "Há no livro-caixa da Casa Caelwyn de K439, fora do outono, algum movimento de ouro que não fecha (saída sem destino, entrada sem origem, soma que não bate)? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000125",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0084",
+      "statement": "No livro-caixa da Casa Caelwyn de K439, na primavera, há uma saída de 7 ouros lançada como compra de dois cavalos; nos meses seguintes o feno, a aveia e as ferraduras da estrebaria não aumentam e a conta dos cavalos não muda: nenhum cavalo novo chegou, o ouro saiu sem destino real. O lançamento está na mesma letra do resto do livro",
+      "about": [
+        "npc_odilia"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000128",
+        "day": 162008,
+        "by": "rules"
+      }
+    },
+    {
+      "id": "F0085",
+      "statement": "A estrebaria da Casa Caelwyn tem livro próprio, à parte do tesouro: o cavalariço-mor anota cada cavalo que entra, nasce ou morre, desde o tempo do bisavô de Klein",
+      "about": [
+        "npc_aurel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000130",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0086",
+      "statement": "Aurel lembra de alguma coisa sobre dois cavalos de tiro comprados para a carroça do feudo na primavera de K439? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000130",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0087",
+      "statement": "No conselho do dia 9 da primavera de K450, o herdeiro declarou, sem objeção de ninguém, que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; Aurel registrou. Odília pediu só que os pedidos ao tesouro venham por escrito, assinados pelo investigador, e disse que abre o que for pedido",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000131",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0088",
+      "statement": "No conselho do dia 9 da primavera de K450, a Casa Caelwyn condenou Gerhardt por abuso de poder e interferência na investigação, 4 a 1 (Klein, Aurel, Thomas e Odília contra Bertram; o acusado não vota pelo costume da casa); a pena ainda não foi decidida",
+      "about": [
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000132",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0089",
+      "statement": "No mesmo conselho, a pedido de Gerhardt, ficou no livro do conselho que o herdeiro disse que, se fosse para ser assim, sairia da casa, ou seria tirano também quando assumisse",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000132",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0090",
+      "statement": "Pelo costume da Casa Caelwyn, o acusado vota no próprio processo no conselho? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000132",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0091",
+      "statement": "No livro do conselho, ao lado da ameaça, consta a resposta do herdeiro: disse aquilo porque é assim que a casa funciona, como Bertram disse; sairia porque não é tirano e não compactua com isso, nem com passar por cima do conselho",
+      "about": [
+        "pc_klein",
+        "npc_bertram"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000133",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0092",
+      "statement": "O herdeiro não pediu pena para Gerhardt: a condenação de 4 a 1 fica no livro do conselho, sem castigo",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000133",
+        "day": 162008,
+        "by": "world"
+      },
+      "retracted": {
+        "turn": "T000135",
+        "reason": "retcon:o jogador quer pena votada pelo conselho; o 'sem pena' do T000133 foi leitura errada do GM"
+      }
+    },
+    {
+      "id": "F0093",
+      "statement": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000134",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0094",
+      "statement": "Há no livro da estrebaria, na primavera de K439, alguma anotação fora do comum (cavalo que sai, empréstimo, carroça cedida, página arrancada)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000134",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0095",
+      "statement": "Pena de Gerhardt, votada no conselho do dia 9 da primavera de K450 (5 a 0): devolve ao marquês Aurel, do próprio bolso, o custo da investigação de Sir Thomas nesta estação",
+      "about": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0096",
+      "statement": "Regra da Casa Caelwyn, votada no conselho do dia 9 da primavera de K450 (4 a 1, Bertram contra): ninguém da casa, nem o chefe nem o herdeiro, manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho; a investigação de Sir Thomas é mandado do conselho",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0097",
+      "statement": "Escopo da investigação de Sir Thomas Ellerin (votada pelo conselho da Casa Caelwyn no T000017, declarada soberana no conselho do dia 9 da primavera de K450; aprovado pelo jogador): dentro da Casa Caelwyn, o investigador abre e copia qualquer livro, registro, arquivo ou quarto da casa, de qualquer membro, chefe e herdeiro inclusive, sem licença de ninguém além do conselho; pedidos ao tesouro vão por escrito e assinados; é mandado do conselho para vigiar, seguir e investigar gente da casa no que tocar às tentativas; fora da casa, só a força do nome Caelwyn, sem autoridade sobre outra casa nem sobre a coroa; só o conselho muda este escopo",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162008,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0098",
+      "statement": "O relevo da pena na folha de baixo do livro da estrebaria, lido a carvão por Klein, mostra que na primavera de K439 dois cavalos de tiro entraram na estrebaria e saíram no mesmo dia, levados por gente de fora da casa; os nomes e o destino não se leem, e o carvão estragou o relevo: não dá para ler de novo",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162008,
+        "by": "rules"
+      }
+    },
+    {
+      "id": "F0099",
+      "statement": "O cavalariço-mor da Casa Caelwyn sabe que falta a folha da primavera de K439 no livro da estrebaria; notou no fim daquele ano e não contou a ninguém, por medo: quem corta folha do livro do cavalariço manda mais que o cavalariço",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0100",
+      "statement": "O cavalariço-mor sabe que falta uma folha da primavera de K439 no livro da estrebaria? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162008,
+        "by": "oracle"
+      }
     }
   ]
 }

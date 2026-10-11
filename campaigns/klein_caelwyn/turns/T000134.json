@@ -1,0 +1,202 @@
+{
+  "turn": "T000134",
+  "session": "S0005",
+  "base_revision": 130,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 575
+  },
+  "player_input": "Aceitar a oferta de Apeiron, em pensamento: 'Vai lá e olha. Dois cavalos de tiro, primavera de K439.'",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_apeiron"
+    ],
+    "summary": "Klein aceita, em pensamento, que Apeiron vá olhar o livro da estrebaria"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0084",
+    "config.patron (intervenção direta difícil e rara)",
+    "rules/checks.json#oracle"
+  ],
+  "rolls": [
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 0,
+      "total": 4,
+      "source": "engine",
+      "purpose": "anotação fora do comum na estrebaria, primavera K439 (1 cavalo que sai, 2 empréstimo de cavalo, 3 carroça cedida, 4 página arrancada)",
+      "log_id": "D000086",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há no livro da estrebaria, na primavera de K439, alguma anotação fora do comum (cavalo que sai, empréstimo, carroça cedida, página arrancada)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "F0084 diz que nenhum cavalo novo chegou, e o livro da estrebaria não passa pelo tesouro; a maioria das primaveras de uma estrebaria é rotina; só haveria algo se quem tirou o ouro também tivesse mexido ali ou usado a estrebaria",
+      "roll": 4,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000085"
+    }
+  ],
+  "resolution": "Bênção pequena (informação), de graça. F0084 já diz que nenhum cavalo chegou: o livro da estrebaria não registra a entrada. Oráculo (improvável, --seen): anotação fora do comum na primavera de K439? d100 4 → SIM excepcional; tabela fixada antes, 1d4 = 4: folha arrancada. O excepcional dá o a mais: cortada a lâmina nas mesmas semanas dos 7 ouros, e a folha seguinte guarda o relevo da pena. Apeiron não lê o relevo: não toca nem mexe em coisa do mundo (intervenção direta difícil para um deus de fora); ensina como Klein pode ler.",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Vai à estrebaria, olha o livro inteiro da primavera de K439 e volta; conta tudo o que viu e ensina a ler o relevo com carvão, porque ele mesmo não toca nas coisas do mundo",
+      "uses_knowledge": [
+        "K0755"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Prestar atenção de verdade no que o infinito escolhe"
+        ],
+        "mood": "próximo"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_apeiron",
+      "item": {
+        "belief": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+        "about": [],
+        "source": "told",
+        "via": "npc_apeiron",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A pedido de Klein, Apeiron vai olhar o livro da estrebaria e volta: nenhuma entrada de cavalos; falta uma folha das semanas dos 7 ouros, cortada a lâmina, e a folha seguinte guarda o relevo da pena",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 9, fim do conselho: Apeiron olha o livro da estrebaria por Klein: nenhum cavalo entrou; a folha das semanas dos 7 ouros foi cortada a lâmina; a seguinte guarda o relevo da pena (carvão lê).",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+        "importance": 9,
+        "related": [
+          "pc_klein",
+          "npc_apeiron"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 9, sala do conselho do Solar Caelwyn, fim da sessão",
+    "present": [
+      "pc_klein",
+      "npc_apeiron",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_thomas"
+    ],
+    "situation": "Conselho no fim: Gerhardt condenado sem pena; Aurel prestes a fechar a sessão. Klein sabe, por Apeiron, que falta no livro da estrebaria a folha das semanas dos 7 ouros e que a seguinte guarda o relevo da pena.",
+    "last_image": "Apeiron de volta atrás da cadeira, com um fiapo de palha no ombro do casaco"
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Apeiron, ainda em pensamento: \"E mana? Alguém deixou rastro nesse livro?\"",
+      "Agora, no conselho, às claras: Thomas pede como investigador o livro da estrebaria, antes que alguém pense em sumir com a folha de baixo também",
+      "Encerrar e ir com Thomas direto à estrebaria: pedir o livro ao cavalariço-mor e passar carvão na folha ali mesmo",
+      "Contar a Aurel, baixo, ainda à mesa: \"A estrebaria perdeu uma folha. As mesmas semanas.\"",
+      "Encerrar a sessão sem mudar de cara e não fazer nada até a noite: ninguém sabe que você sabe"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_aurel"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, sala do conselho · 🕰️ dia 9, manhã (09:37) · 📅 agora: conselho da casa · dia 10: inspeção da porta leste\n\n*Vai lá e olha. Dois cavalos de tiro, primavera de K439.*\n\n— Já fui — diz Apeiron.\n\nPara Klein, que enxerga onde ele está, ele não saiu exatamente. Atravessou a parede como quem atravessa uma cortina, e o lugar onde estava ficou vazio por um batimento. No mesmo batimento, o som da pena de Odília some da sala, e depois volta. Apeiron está de novo atrás da cadeira, com um fiapo de palha no ombro do casaco, que ele tira com dois dedos e olha como quem olha um souvenir.\n\n— Livro grosso, capa de couro de cavalo, que é um senso de humor que eu respeito. Fica pendurado num prego, na saleta do cavalariço-mor. — Fala baixo e rápido, do jeito de quem conta uma coisa boa. — Primavera de K439, folha por folha. Dois cavalos de tiro não entram. Nenhum cavalo entra. Isso você já sabia.\n\nFaz uma pausa, porque gosta de pausas.\n\n— O que você não sabia: falta uma folha. Não rasgada, cortada. Com lâmina, rente à costura, por alguém que não queria que ninguém notasse. As datas pulam duas semanas, bem no meio da primavera. As mesmas semanas dos seus sete ouros.\n\nInclina-se até a boca ficar ao lado da orelha de Klein.\n\n— E a melhor parte: a folha de baixo. Quem escreveu na folha cortada apertava a pena. As últimas linhas ficaram afundadas no papel de baixo, sem tinta, em relevo. Dá pra sentir com a ponta do dedo.\n\nEndireita-se.\n\n— Eu não leio. Não toco nas coisas daqui, você sabe. Se eu começar a virar folha de livro no seu mundo, daqui a pouco viro folha de outras coisas, e aí ninguém mais sabe de quem é a história. — Dá de ombros. — Mas você lê. Carvão bem fino, uma folha de papel por cima, a mão leve. O relevo aparece branco no meio do preto. Física de criança. Você vai gostar.\n\n🔮 F0084: nenhum cavalo novo chegou → o livro da estrebaria não registra a entrada\n🔮 Há algo fora do comum no livro da estrebaria, primavera de K439? (improvável) → d100 4 → SIM, excepcional\n🎲 tabela fixada antes, 1d4 = 4: folha arrancada · excepcional: as mesmas semanas dos 7 ouros, e o relevo da pena na folha de baixo\n\nNa cabeceira, Aurel tira a mão de cima do livro do conselho.\n\n— Se ninguém tem outro assunto, a sessão está encerrada.\n\nGerhardt é o primeiro a se levantar.\n\n1. Perguntar a Apeiron, ainda em pensamento: \"E mana? Alguém deixou rastro nesse livro?\"\n2. Agora, no conselho, às claras: Thomas pede como investigador o livro da estrebaria, antes que alguém pense em sumir com a folha de baixo também\n3. Encerrar e ir com Thomas direto à estrebaria: pedir o livro ao cavalariço-mor e passar carvão na folha ali mesmo\n4. Contar a Aurel, baixo, ainda à mesa: \"A estrebaria perdeu uma folha. As mesmas semanas.\"\n5. Encerrar a sessão sem mudar de cara e não fazer nada até a noite: ninguém sabe que você sabe\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 5 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 131,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 577,
+    "label": "K450 Primavera 9, 09:37"
+  },
+  "assigned": {
+    "events": [
+      "E000188"
+    ],
+    "knowledge": [
+      "K0806",
+      "K0807",
+      "K0808",
+      "K0809"
+    ],
+    "facts": [
+      "F0093",
+      "F0094"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0060"
+    ]
+  },
+  "applied_at": "2026-10-11T14:15:16+00:00"
+}

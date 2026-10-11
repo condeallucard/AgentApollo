@@ -1,0 +1,127 @@
+{
+  "turn": "T000129",
+  "session": "S0005",
+  "base_revision": 125,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 280
+  },
+  "player_input": "Dormir as três horas que sobram, com o caderno debaixo do travesseiro. Ele espera que Apeiron dê uma dica se mostra agora ou não; ele pode dar se quiser.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_apeiron"
+    ],
+    "summary": "Klein se deita para dormir as três horas que sobram e espera, sem pedir, que Apeiron diga se mostra a linha dos cavalos no conselho"
+  },
+  "relevant": true,
+  "consulted": [
+    "config.patron",
+    "engine knows npc_apeiron",
+    "agent_state npc_apeiron"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Apeiron (presente, graça livre, responde pergunta com pergunta) não decide por Klein: dá de graça o que sabe de contas e de gente que esconde, e devolve a escolha em forma de pergunta. Não sabe quem mandou lançar. Klein dorme três horas (não é sono completo; PV e mana já cheios).",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Vê que Klein espera uma dica sem pedir; dá uma de graça, sem decidir por ele: quem esconde e se sente olhado para de escrever e começa a apagar, quem nunca é olhado continua escrevendo; pergunta se Klein quer que pare ou quer ver o que mais escreve. Fica na janela enquanto ele dorme",
+      "uses_knowledge": [
+        "K0716",
+        "K0755"
+      ],
+      "perceived": [
+        "E000179"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "próximo",
+        "last_decision": {
+          "turn": "T000129",
+          "decision": "Dica de graça sobre mostrar ou guardar a linha dos cavalos, devolvida como pergunta",
+          "uses_knowledge": [
+            "K0755"
+          ]
+        }
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Apeiron, sem decidir por Klein, devolve a escolha como pergunta: quem esconde e se sente olhado começa a apagar; quem nunca é olhado continua escrevendo. Quer que pare, ou quer ver o que mais escreve? Klein dorme três horas",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 9, amanhecer: Apeiron devolve a escolha como pergunta (quem se sente olhado apaga; quem não é olhado continua escrevendo: quer que pare ou quer ver o que mais escreve?). Klein dorme até as 7h50.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 190
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 9, quarto de Klein no Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein acorda depois de três horas de sono, com o caderno debaixo do travesseiro; o conselho é à terceira hora; falta decidir se mostra a linha dos dois cavalos.",
+    "last_image": "Apeiron sentado no peitoril da janela, de costas para o sol, balançando um pé"
+  },
+  "menu": {
+    "options": [
+      "Mostrar no conselho: pôr a página dos dois cavalos na mesa, ao lado do processo contra Gerhardt",
+      "Guardar: no conselho, só o processo; deixar quem escreveu os cavalos continuar escrevendo",
+      "Antes do conselho, mostrar só ao pai, na sala pequena, e decidir com ele",
+      "Antes do conselho, descer à estrebaria e perguntar ao cavalariço mais velho que cavalos chegaram na primavera de K439",
+      "Ir ao conselho sem decidir e ler a sala com os Seis Olhos antes de abrir a boca"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, quarto de Klein · 🕰️ dia 9, manhã (07:50) · 📅 hoje, terceira hora: conselho da casa · dia 10: inspeção da porta leste\n\nKlein empurra o caderno para debaixo do travesseiro, deita de costas e não diz nada. Também não fecha os olhos.\n\nApeiron, que estava atrás da cadeira, agora está sentado no peitoril da janela, de costas para o céu cinza, com um pé balançando para fora.\n\n— Você tá me olhando como aluno que quer cola — diz. — E nem perguntou. Que coisa feia.\n\nFica um tempo quieto, como se fosse deixar por isso mesmo. Depois suspira, do jeito de quem perde uma aposta consigo mesmo.\n\n— Tá bom. Uma de graça, e não é sobre o que fazer. É sobre contas. — Ergue um dedo. — Quem escreve dois cavalos que não comem sabe somar. Gente que sabe somar, quando percebe que tem mais alguém somando junto, para de escrever e começa a apagar. — Ergue o segundo dedo. — E gente que nunca é olhada não para de escrever nunca.\n\nInclina a cabeça.\n\n— Então me diz você: quer que pare, ou quer ver o que mais escreve?\n\nEle não espera resposta. Vira o rosto para fora, para o pátio, e fica ali, balançando o pé, enquanto o quarto escurece por trás das pálpebras de Klein.\n\n⏱️ +3 h 10 de sono (curto: PV 300/300 e mana 4000/4000, já cheios)\n\nKlein acorda com o barulho da casa: baldes no pátio, um cavalo batendo o casco na estrebaria, a voz de Margit em algum corredor mandando alguém andar mais devagar. O sol entra torto pela janela. O caderno continua debaixo do travesseiro.\n\nApeiron também continua no peitoril, exatamente onde estava, como se não tivesse saído dali a manhã inteira.\n\nFalta pouco mais de uma hora para o conselho.\n\n1. Mostrar no conselho: pôr a página dos dois cavalos na mesa, ao lado do processo contra Gerhardt\n2. Guardar: no conselho, só o processo; deixar quem escreveu os cavalos continuar escrevendo\n3. Antes do conselho, mostrar só ao pai, na sala pequena, e decidir com ele\n4. Antes do conselho, descer à estrebaria e perguntar ao cavalariço mais velho que cavalos chegaram na primavera de K439\n5. Ir ao conselho sem decidir e ler a sala com os Seis Olhos antes de abrir a boca\n6. Outra ação (descreva)",
+  "revision_after": 126,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 470,
+    "label": "K450 Primavera 9, 07:50"
+  },
+  "assigned": {
+    "events": [
+      "E000180"
+    ],
+    "knowledge": [
+      "K0757",
+      "K0758"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T04:41:15+00:00"
+}

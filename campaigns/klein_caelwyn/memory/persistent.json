@@ -928,6 +928,206 @@
       ],
       "created_turn": "T000123",
       "resolved_turn": null
+    },
+    {
+      "id": "M0054",
+      "kind": "mystery",
+      "text": "Primavera de K439: 7 ouros saíram do livro da Casa Caelwyn como compra de dois cavalos que nunca chegaram à estrebaria; o outono, quando Ossian foi pago em ouro, está limpo. Quem mandou lançar, não se sabe",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_ossian"
+      ],
+      "events": [
+        "E000178",
+        "E000179"
+      ],
+      "created_turn": "T000128",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0055",
+      "kind": "decision",
+      "text": "Klein e Aurel decidiram (dia 9) guardar a linha dos dois cavalos de K439 fora do conselho por ora; depois do conselho, Thomas, como investigador, pede às claras o livro da estrebaria para conferir",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000181",
+        "E000182"
+      ],
+      "created_turn": "T000130",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0056",
+      "kind": "decision",
+      "text": "No conselho do dia 9 da primavera de K450, o herdeiro declarou, sem objeção de ninguém, que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; Aurel registrou. Odília pediu só que os pedidos ao tesouro venham por escrito, assinados pelo investigador, e disse que abre o que for pedido",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel",
+        "npc_gerhardt"
+      ],
+      "events": [
+        "E000183",
+        "E000184"
+      ],
+      "created_turn": "T000131",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0057",
+      "kind": "decision",
+      "text": "No conselho do dia 9 da primavera de K450, a Casa Caelwyn condenou Gerhardt por abuso de poder e interferência na investigação, 4 a 1 (Klein, Aurel, Thomas e Odília contra Bertram; o acusado não vota pelo costume da casa); a pena ainda não foi decidida",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_aurel",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000185",
+        "E000186"
+      ],
+      "created_turn": "T000132",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0058",
+      "kind": "consequence",
+      "text": "No mesmo conselho, a pedido de Gerhardt, ficou no livro do conselho que o herdeiro disse que, se fosse para ser assim, sairia da casa, ou seria tirano também quando assumisse",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "events": [
+        "E000185",
+        "E000186"
+      ],
+      "created_turn": "T000132",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0059",
+      "kind": "decision",
+      "text": "O herdeiro não pediu pena para Gerhardt: a condenação de 4 a 1 fica no livro do conselho, sem castigo",
+      "importance": 6,
+      "status": "resolved",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "events": [
+        "E000187"
+      ],
+      "created_turn": "T000133",
+      "resolved_turn": "T000135"
+    },
+    {
+      "id": "M0060",
+      "kind": "mystery",
+      "text": "No livro da estrebaria da Casa Caelwyn falta uma folha da primavera de K439: cortada a lâmina, rente à costura, cobrindo as duas semanas do meio da primavera, as mesmas da saída dos 7 ouros como dois cavalos no livro do tesouro; a folha seguinte guarda, em relevo, a pressão da pena das últimas linhas da folha cortada, sem tinta",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "events": [
+        "E000188"
+      ],
+      "created_turn": "T000134",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0061",
+      "kind": "decision",
+      "text": "Pena de Gerhardt, votada no conselho do dia 9 da primavera de K450 (5 a 0): devolve ao marquês Aurel, do próprio bolso, o custo da investigação de Sir Thomas nesta estação",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "npc_gerhardt",
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "events": [
+        "E000191"
+      ],
+      "created_turn": "T000137",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0062",
+      "kind": "decision",
+      "text": "Regra da Casa Caelwyn, votada no conselho do dia 9 da primavera de K450 (4 a 1, Bertram contra): ninguém da casa, nem o chefe nem o herdeiro, manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho; a investigação de Sir Thomas é mandado do conselho",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_thomas",
+        "npc_bertram"
+      ],
+      "events": [
+        "E000191"
+      ],
+      "created_turn": "T000137",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0063",
+      "kind": "mystery",
+      "text": "O relevo da pena na folha de baixo do livro da estrebaria, lido a carvão por Klein, mostra que na primavera de K439 dois cavalos de tiro entraram na estrebaria e saíram no mesmo dia, levados por gente de fora da casa; os nomes e o destino não se leem, e o carvão estragou o relevo: não dá para ler de novo",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "events": [
+        "E000194",
+        "E000195",
+        "E000196"
+      ],
+      "created_turn": "T000139",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0064",
+      "kind": "decision",
+      "text": "Escopo da investigação de Sir Thomas Ellerin (votada pelo conselho da Casa Caelwyn no T000017, declarada soberana no conselho do dia 9 da primavera de K450; aprovado pelo jogador): dentro da Casa Caelwyn, o investigador abre e copia qualquer livro, registro, arquivo ou quarto da casa, de qualquer membro, chefe e herdeiro inclusive, sem licença de ninguém além do conselho; pedidos ao tesouro vão por escrito e assinados; é mandado do conselho para vigiar, seguir e investigar gente da casa no que tocar às tentativas; fora da casa, só a força do nome Caelwyn, sem autoridade sobre outra casa nem sobre a coroa; só o conselho muda este escopo",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "npc_thomas",
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia"
+      ],
+      "events": [
+        "E000194",
+        "E000195",
+        "E000196"
+      ],
+      "created_turn": "T000139",
+      "resolved_turn": null
     }
   ]
 }

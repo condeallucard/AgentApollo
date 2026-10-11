@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162007,
-    "minute": 420
+    "day": 162008,
+    "minute": 1087
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -143,7 +143,7 @@
       "id": "SCH0012",
       "day": 162008,
       "description": "Konrad entrega ao Wyn a Capa do Veio, curtida pela guilda do couro da cobra-d'água: abafa a assinatura de mana de quem a veste para quem não tem olho mágico; não engana Seis Olhos, olho demoníaco nem nada antigo (artefato C). Na guilda, quando o Wyn passar; se não passar até o dia, por um mensageiro da guilda na Três Barris",
-      "status": "pending",
+      "status": "done",
       "reward_of": "E000093",
       "event": {
         "type": "world",
@@ -173,7 +173,7 @@
       "id": "SCH0014",
       "day": 162008,
       "description": "Conselho da Casa Caelwyn, convocado por Aurel, de manhã no solar: o pedido do herdeiro de processo formal contra Gerhardt por abuso de poder e interferência na investigação (testemunha Aurel; levado por Sir Thomas)",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "summary": "O conselho da Casa Caelwyn se reúne para o processo contra Gerhardt",

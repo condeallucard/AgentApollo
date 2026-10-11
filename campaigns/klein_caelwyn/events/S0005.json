@@ -821,6 +821,735 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein relê de madrugada o livro-caixa de K439 inteiro e não acha nada que não feche",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000173",
+      "turn": "T000125",
+      "day": 162008,
+      "minute": 60,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O conselho da Casa Caelwyn se reúne para o processo contra Gerhardt",
+      "location": "loc_solar_caelwyn",
+      "importance": 7,
+      "offscreen": true,
+      "day": 162008,
+      "id": "E000174",
+      "turn": "T000125",
+      "minute": 60,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein copia à mão, de madrugada, todas as colunas de ouro do livro-caixa de K439",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000175",
+      "turn": "T000127",
+      "day": 162008,
+      "minute": 210,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein devolve o livro de K439 a Thomas pela janela; Thomas vê a cópia e se oferece para depor no conselho sobre ter seguido o homem até a porta de serviço do solar",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "importance": 5,
+      "id": "E000176",
+      "turn": "T000127",
+      "day": 162008,
+      "minute": 210,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Margit deixa leite com mel à porta do quarto de Klein às duas da manhã, ao ver a luz acesa",
+      "actors": [
+        "npc_margit"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "importance": 2,
+      "id": "E000177",
+      "turn": "T000127",
+      "day": 162008,
+      "minute": 210,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein recusa que Thomas deponha no conselho: a investigação tem que ser soberana, ou Gerhardt faz o que quiser; quem esconde é porque deve. Thomas aceita, mas não mente se perguntarem",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000178",
+      "turn": "T000128",
+      "day": 162008,
+      "minute": 280,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Relendo a cópia, Klein acha no livro de K439 uma saída de 7 ouros na primavera, lançada como dois cavalos que nunca chegaram à estrebaria",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000179",
+      "turn": "T000128",
+      "day": 162008,
+      "minute": 280,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron, sem decidir por Klein, devolve a escolha como pergunta: quem esconde e se sente olhado começa a apagar; quem nunca é olhado continua escrevendo. Quer que pare, ou quer ver o que mais escreve? Klein dorme três horas",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000180",
+      "turn": "T000129",
+      "day": 162008,
+      "minute": 470,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala pequena, Klein mostra a Aurel a linha dos dois cavalos de K439; Aurel não lembra deles, aponta o livro da estrebaria e decide com o filho guardar a linha hoje: só o processo; depois, Thomas pede o livro da estrebaria às claras",
+      "actors": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000181",
+      "turn": "T000130",
+      "day": 162008,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein e Aurel chegam cedo à sala do conselho; Gerhardt, Odília e Bertram já estão sentados; Thomas chega em seguida",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas"
+      ],
+      "importance": 4,
+      "id": "E000182",
+      "turn": "T000130",
+      "day": 162008,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, Klein lê o processo contra Gerhardt (a confissão do valete como prova, Aurel como testemunha) e declara que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; ninguém objeta, Odília pede pedidos por escrito, Aurel registra",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000183",
+      "turn": "T000131",
+      "day": 162008,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerhardt assume a ordem ao valete diante do conselho, nega a interferência e oferece que o valete não volte à Rua dos Cordoeiros",
+      "actors": [
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000184",
+      "turn": "T000131",
+      "day": 162008,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein recusa a troca: o valete ficou onde a investigação investigava, por ordem sem mandado; escritório com barreira de silêncio e ordem sem processo é tirania; se for assim, ele sai, ou será tirano também quando assumir. Pede o voto",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000185",
+      "turn": "T000132",
+      "day": 162008,
+      "minute": 565,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O conselho condena Gerhardt por 4 a 1 (Odília vota com o herdeiro; Bertram com Gerhardt; o acusado não vota); Gerhardt faz constar a ameaça do herdeiro; a pena fica por decidir",
+      "actors": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_gerhardt",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "C",
+      "id": "E000186",
+      "turn": "T000132",
+      "day": 162008,
+      "minute": 565,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein faz constar por que disse a ameaça (é como a casa funciona, como Bertram disse; ele sairia por não ser tirano nem compactuar com passar por cima do conselho) e passa ao próximo item sem pedir pena; a pauta não tem outro item",
+      "actors": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000187",
+      "turn": "T000133",
+      "day": 162008,
+      "minute": 575,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A pedido de Klein, Apeiron vai olhar o livro da estrebaria e volta: nenhuma entrada de cavalos; falta uma folha das semanas dos 7 ouros, cortada a lâmina, e a folha seguinte guarda o relevo da pena",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000188",
+      "turn": "T000134",
+      "day": 162008,
+      "minute": 577,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Correção do conselho do dia 9: Klein fez constar por que disse a ameaça e não abriu mão da pena; a pena de Gerhardt é do conselho e vai a voto; a sessão segue aberta",
+      "actors": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000189",
+      "turn": "T000135",
+      "day": 162008,
+      "minute": 577,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aurel abre as propostas de pena para Gerhardt; Odília propõe que ele devolva ao marquês, do próprio bolso, o custo da investigação desta estação; Gerhardt diz que paga o que o conselho votar",
+      "actors": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000190",
+      "turn": "T000136",
+      "day": 162008,
+      "minute": 582,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O conselho vota a pena de Gerhardt: multa 5 a 0 (devolve ao marquês o custo da investigação da estação) e a regra do mandado 4 a 1, proposta pelo herdeiro (ninguém da casa manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho, nem o chefe nem o herdeiro); Aurel encerra a sessão",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "id": "E000191",
+      "turn": "T000137",
+      "day": 162008,
+      "minute": 592,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor, Klein conta a Thomas dos 7 ouros dos dois cavalos e da folha cortada no livro da estrebaria; Thomas escreve e assina na hora o pedido do livro ao cavalariço-mor, como investigador do conselho, e pergunta como o herdeiro sabe da folha sem ter visto o livro",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000192",
+      "turn": "T000138",
+      "day": 162008,
+      "minute": 612,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron volta da estrebaria (ninguém tocou no livro) e oferece de graça a Klein um empurrão de sorte para ler o relevo da folha",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Empurrão de sorte de Apeiron: no teste de ler o relevo da folha de baixo do livro da estrebaria, Klein rola com vantagem"
+      },
+      "id": "E000193",
+      "turn": "T000138",
+      "day": 162008,
+      "minute": 612,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Thomas pede por escrito, como investigador, o livro da estrebaria de K439; o cavalariço-mor entrega sem discutir e conta que sabe da folha cortada desde o fim daquele ano e calou por medo",
+      "actors": [
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 6,
+      "id": "E000194",
+      "turn": "T000139",
+      "day": 162008,
+      "minute": 667,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "id": "E000195",
+      "turn": "T000139",
+      "day": 162008,
+      "minute": 667,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein outra sorte: vantagem na próxima conversa com o cavalariço-mor",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Empurrão de sorte de Apeiron: na próxima conversa com o cavalariço-mor, Klein tem vantagem no teste social"
+      },
+      "id": "E000196",
+      "turn": "T000139",
+      "day": 162008,
+      "minute": 667,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Odília mostra a Klein que a mesada da estação já foi paga e assinada; os ouros do Guardião só chegam no fim da primavera",
+      "actors": [
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "importance": 3,
+      "id": "E000197",
+      "turn": "T000140",
+      "day": 162008,
+      "minute": 1087,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein deixa a investigação com Thomas pelo resto do dia; Thomas copia o ano de K439 da estrebaria, devolve o livro e marca os cavalariços velhos para amanhã cedo",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "importance": 4,
+      "id": "E000198",
+      "turn": "T000140",
+      "day": 162008,
+      "minute": 1087,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn deixa com Hilda, na guilda, um bilhete para Ithriel: 'Eu também nunca vi. Por isso eu volto.'",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "importance": 3,
+      "id": "E000199",
+      "turn": "T000140",
+      "day": 162008,
+      "minute": 1087,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein treina três horas à tarde no pátio (aquecimento, corda, boxe Deus-Norte) e, no fim da tarde, relê as notas de Ulrich sobre a trama da porta leste",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000200",
+      "turn": "T000140",
+      "day": 162008,
+      "minute": 1087,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -10,18 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Prestar atenção de verdade no que o infinito escolhe"
+    "Vigiar o livro da estrebaria até Klein chegar e avisar se alguém mexer"
   ],
   "mood": "próximo",
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Corrige a postura de Klein no treino, da cerca; à noite, lê de cabeça para baixo por cima do ombro dele",
-    "uses_knowledge": []
+    "turn": "T000139",
+    "decision": "Assiste à leitura a carvão, avisa que a sorte foi usada e oferece de graça outra, para a próxima conversa com o cavalariço",
+    "uses_knowledge": [
+      "K0807"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000123",
-  "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho"
+  "last_appearance_turn": "T000140",
+  "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
+  "last_blessing_turn": "T000139"
 }

@@ -29,16 +29,16 @@
     "current_step": 1
   },
   "intentions": [
-    "Responder ao processo no conselho do dia 9",
-    "Ter Odília e Bertram ao lado dele"
+    "Pagar a multa ao marquês",
+    "Ver o herdeiro tropeçar na regra que ele mesmo pediu"
   ],
-  "mood": "frio, preparado",
+  "mood": "frio",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Reúne Odília e Bertram de manhã no escritório, de casaca, para contar os votos do conselho",
+    "turn": "T000137",
+    "decision": "Aceita a pena e a regra sem levantar a voz; lembra ao neto que a regra vale para ele também",
     "uses_knowledge": []
   },
   "reflections": [
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123"
+  "last_appearance_turn": "T000140"
 }

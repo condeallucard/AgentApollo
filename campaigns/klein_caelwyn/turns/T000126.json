@@ -1,0 +1,92 @@
+{
+  "turn": "T000126",
+  "session": "S0005",
+  "base_revision": 122,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 60
+  },
+  "player_input": "OOC: feitos casuais aprovados e speed_band do Ao",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Feitos casuais de CAR e CON aprovados pelo jogador; speed_band do Ao escolhido pelo GM a pedido do jogador"
+  },
+  "relevant": false,
+  "consulted": [
+    "rules/attributes.json#casual_feats",
+    "rules/attributes.json#speed_by_band"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "CAR e CON com 3 imagens cada (a terceira de CAR reescrita pelo jogador); Ao com speed_band 2 (10×, ≈70 m/s): o jogador deixou com o GM; perto dos ≈50 m/s do Gojo contido em Shibuya, abaixo do pico em combate.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.casual_feats",
+      "value": {
+        "CAR": [
+          "Quando ele entra numa sala, as conversas param sozinhas, e quem estava sentado percebe que se levantou",
+          "Um cavalo em pânico ou um cão de guarda se acalma e encosta a cabeça nele sem ele dizer nada",
+          "O que ele sente, quem está perto sente de verdade, no fundo: o riso dele vira alegria funda em quem ouve, a raiva dele pesa no peito de quem está na sala; o ambiente inteiro toma a cor do que ele sente"
+        ],
+        "CON": [
+          "Sabe quantas pessoas há numa casa, e em que cômodo, pelo fluxo de mana, sem virar a cabeça",
+          "Pega no ar uma moeda jogada pelas costas, com a faixa sobre os olhos",
+          "Lê uma página inteira de uma olhada e conta os grãos de um punhado de areia"
+        ]
+      },
+      "reason": "rules/attributes.json#casual_feats (aprovado pelo jogador)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.heritage[2].mechanics",
+      "value": {
+        "speed_band": 2
+      },
+      "reason": "rules/attributes.json#speed_by_band (escolha do GM a pedido do jogador: 10×, ≈70 m/s)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "pc_klein"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 123,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 60,
+    "label": "K450 Primavera 9, 01:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T03:49:47+00:00"
+}

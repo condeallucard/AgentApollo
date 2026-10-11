@@ -32,8 +32,8 @@
       "CAR": 15
     },
     "hp": {
-      "current": 10,
-      "max": 10
+      "current": 160,
+      "max": 160
     },
     "mana": {
       "current": 500,

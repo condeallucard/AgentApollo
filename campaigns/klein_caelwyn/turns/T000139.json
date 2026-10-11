@@ -1,0 +1,318 @@
+{
+  "turn": "T000139",
+  "session": "S0005",
+  "base_revision": 135,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 612
+  },
+  "player_input": "Aprovo o escopo. 'Não precisa acreditar em mim. Pega o livro e vê com os seus olhos.' Turno composto para adiantar o tempo.",
+  "intent": {
+    "type": "investigation.records",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas"
+    ],
+    "summary": "Turno composto: Thomas busca o livro da estrebaria às claras, vê a folha cortada; Klein lê o relevo a carvão"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0093 (folha cortada)",
+    "fato: investigação soberana e regra do mandado",
+    "bênção bencao_sorte_relevo",
+    "rules/checks.json#threat_dc (pista sem autor)",
+    "config.background.domain_skills (física)"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "ler com carvão o relevo da pena na folha de baixo (pista sem autor: rastro acidental de onze anos; vantagem pela física e pela sorte de Apeiron)",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "skill": "investigacao",
+      "formula": "1d20+5",
+      "mode": "adv",
+      "dice": [
+        13,
+        12
+      ],
+      "kept": 13,
+      "modifier": 5,
+      "total": 18,
+      "margin": 3,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000088",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 20 → mod +5 (ficha pc_klein) · antecedente: física → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "últimas linhas da folha cortada (1 carroça do feudo sai com dois cavalos da casa; 2 dois cavalos de tiro entram e saem no mesmo dia, levados por gente de fora; 3 cavalo de sela cedido por ordem de cima a alguém de fora; 4 carroça leva carga à cidade baixa)",
+      "log_id": "D000089",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O cavalariço-mor sabe que falta uma folha da primavera de K439 no livro da estrebaria?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "F0093 diz que a folha falta, não se ele sabe; foi cortada rente à costura para ninguém notar, onze anos atrás; o livro é dele, mas raramente se volta onze anos",
+      "roll": 11,
+      "answer": "SIM",
+      "log_id": "D000087"
+    }
+  ],
+  "resolution": "Escopo da investigação gravado (aprovado pelo jogador). Thomas entrega o pedido; o cavalariço-mor entrega o livro sem discutir. Oráculo: ele sabe da folha cortada (improvável, d100 11 → SIM); decisão do NPC (sem ficha): notou no fim do ano e calou por medo. Relevo: Investigação com vantagem (física e a sorte de Apeiron, que não se somam) vs ameaça C 15 (pista sem autor): 18, raspando. Tabela fixada antes, 1d4 = 2: dois cavalos de tiro entram e saem no mesmo dia, levados por gente de fora. Raspando: só isso; nomes e destino não; custo, o carvão estraga o relevo. Bênção de sorte usada e retirada; Apeiron oferece outra pequena (vantagem na próxima conversa com o cavalariço).",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Leva o pedido escrito ao cavalariço-mor, traz o livro, vê com os próprios olhos a folha cortada e conta ao herdeiro o que o cavalariço disse",
+      "uses_knowledge": [
+        "K0752"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Assiste à leitura a carvão, avisa que a sorte foi usada e oferece de graça outra, para a próxima conversa com o cavalariço",
+      "uses_knowledge": [
+        "K0807"
+      ],
+      "perceived": [],
+      "initiative": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=bencao_sorte_relevo]",
+      "reason": "bênção usada no teste do relevo (T000139)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "bencao_sorte_cavalarico",
+        "name": "Sorte de Apeiron: o cavalariço",
+        "effect": "vantagem no próximo teste social com o cavalariço-mor; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000139"
+      },
+      "reason": "rules/origins.json#patron.unasked_offer (bênção pequena de graça)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O relevo da pena na folha de baixo do livro da estrebaria, lido a carvão por Klein, mostra que na primavera de K439 dois cavalos de tiro entraram na estrebaria e saíram no mesmo dia, levados por gente de fora da casa; os nomes e o destino não se leem, e o carvão estragou o relevo: não dá para ler de novo",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "O cavalariço-mor da Casa Caelwyn sabe que falta a folha da primavera de K439 no livro da estrebaria; notou no fim daquele ano e não contou a ninguém, por medo: quem corta folha do livro do cavalariço manda mais que o cavalariço",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O cavalariço-mor da Casa Caelwyn sabe que falta a folha da primavera de K439 no livro da estrebaria; notou no fim daquele ano e não contou a ninguém, por medo: quem corta folha do livro do cavalariço manda mais que o cavalariço",
+        "about": [],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Escopo da investigação de Sir Thomas Ellerin (votada pelo conselho da Casa Caelwyn no T000017, declarada soberana no conselho do dia 9 da primavera de K450; aprovado pelo jogador): dentro da Casa Caelwyn, o investigador abre e copia qualquer livro, registro, arquivo ou quarto da casa, de qualquer membro, chefe e herdeiro inclusive, sem licença de ninguém além do conselho; pedidos ao tesouro vão por escrito e assinados; é mandado do conselho para vigiar, seguir e investigar gente da casa no que tocar às tentativas; fora da casa, só a força do nome Caelwyn, sem autoridade sobre outra casa nem sobre a coroa; só o conselho muda este escopo",
+      "by": "world",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia"
+      ]
+    },
+    {
+      "statement": "O relevo da pena na folha de baixo do livro da estrebaria, lido a carvão por Klein, mostra que na primavera de K439 dois cavalos de tiro entraram na estrebaria e saíram no mesmo dia, levados por gente de fora da casa; os nomes e o destino não se leem, e o carvão estragou o relevo: não dá para ler de novo",
+      "by": "rules",
+      "about": []
+    },
+    {
+      "statement": "O cavalariço-mor da Casa Caelwyn sabe que falta a folha da primavera de K439 no livro da estrebaria; notou no fim daquele ano e não contou a ninguém, por medo: quem corta folha do livro do cavalariço manda mais que o cavalariço",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Thomas pede por escrito, como investigador, o livro da estrebaria de K439; o cavalariço-mor entrega sem discutir e conta que sabe da folha cortada desde o fim daquele ano e calou por medo",
+      "actors": [
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "world",
+      "summary": "No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein outra sorte: vantagem na próxima conversa com o cavalariço-mor",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Empurrão de sorte de Apeiron: na próxima conversa com o cavalariço-mor, Klein tem vantagem no teste social"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 9, fim da manhã: escopo da investigação gravado. Thomas traz o livro da estrebaria (o cavalariço sabia da folha e calou por medo). Relevo a carvão: dois cavalos de tiro entraram e saíram no mesmo dia, levados por gente de fora; nomes ilegíveis; relevo estragado. Apeiron dá sorte para a próxima conversa com o cavalariço.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "O relevo da pena na folha de baixo do livro da estrebaria, lido a carvão por Klein, mostra que na primavera de K439 dois cavalos de tiro entraram na estrebaria e saíram no mesmo dia, levados por gente de fora da casa; os nomes e o destino não se leem, e o carvão estragou o relevo: não dá para ler de novo",
+        "importance": 9,
+        "related": [
+          "pc_klein",
+          "npc_thomas"
+        ]
+      },
+      {
+        "kind": "decision",
+        "text": "Escopo da investigação de Sir Thomas Ellerin (votada pelo conselho da Casa Caelwyn no T000017, declarada soberana no conselho do dia 9 da primavera de K450; aprovado pelo jogador): dentro da Casa Caelwyn, o investigador abre e copia qualquer livro, registro, arquivo ou quarto da casa, de qualquer membro, chefe e herdeiro inclusive, sem licença de ninguém além do conselho; pedidos ao tesouro vão por escrito e assinados; é mandado do conselho para vigiar, seguir e investigar gente da casa no que tocar às tentativas; fora da casa, só a força do nome Caelwyn, sem autoridade sobre outra casa nem sobre a coroa; só o conselho muda este escopo",
+        "importance": 8,
+        "related": [
+          "npc_thomas",
+          "pc_klein",
+          "npc_aurel",
+          "npc_gerhardt",
+          "npc_odilia"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 55
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "fim da manhã do dia 9, pátio do Solar Caelwyn, junto à estrebaria",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "O livro da estrebaria está com Thomas; o relevo foi lido (dois cavalos de tiro entraram e saíram no mesmo dia, levados por gente de fora) e estragado pelo carvão; o cavalariço sabia da folha e calou por medo. Klein tem a sorte de Apeiron para a próxima conversa com o cavalariço.",
+    "last_image": "a folha preta de carvão na mão de Klein, com quatro linhas brancas atravessando e o fim delas sumindo na fuligem"
+  },
+  "menu": {
+    "options": [
+      "Voltar à estrebaria com Thomas e perguntar ao cavalariço quem buscava cavalos de fora na casa naquele ano (com a sorte de Apeiron)",
+      "Levar a leitura ao pai, na sala pequena: \"Os cavalos existiram. Por um dia.\"",
+      "Descer à cidade como o Wyn e perguntar aos negociantes de cavalos de Ars quem vendeu dois de tiro à Casa Caelwyn na primavera de K439",
+      "Deixar a investigação com Thomas pelo resto do dia e ir à guilda responder a Ithriel",
+      "Almoçar, treinar à tarde e se preparar para a inspeção da porta leste amanhã"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio da estrebaria · 🕰️ dia 9, fim da manhã (11:07) · 📅 dia 10: inspeção da porta leste\n\n— Não precisa acreditar em mim — diz Klein. — Pega o livro e vê com os seus olhos.\n\nThomas olha para ele mais um instante, guarda o pedido no gibão e vai.\n\nKlein desce atrás, sem pressa, e para no pátio, ao lado da porta da estrebaria, de onde ouve sem precisar entrar. Lá dentro, o cavalariço-mor larga a pata da égua para ler o papel. Lê duas vezes, devagar, mexendo a boca. Depois tira o livro do prego da saleta e o entrega sem discutir.\n\nThomas abre na primavera de K439 ali mesmo, de pé. Passa o polegar na costura. Fica parado.\n\n— Faltava quando o senhor pegou? — pergunta.\n\nO cavalariço demora a responder.\n\n— Notei no fim daquele ano, quando fui somar as ferraduras. — A voz sai baixa. — Não contei a ninguém, Sir. Quem corta folha do livro do cavalariço manda mais que o cavalariço.\n\nThomas não insiste. Fecha o livro com cuidado e sai com ele debaixo do braço, até o herdeiro.\n\n🔮 O cavalariço-mor sabe da folha cortada? (improvável) → d100 11 → SIM · calou por medo (decisão dele)\n\nKlein já tem tudo pronto na mureta do bebedouro: um bastão de carvão da forja, lixado até virar quase pó, e uma folha de papel de seda do escritório de cima. Põe o papel sobre a folha de baixo, prende os cantos com duas ferraduras e passa o carvão deitado, com a mão tão leve que Thomas, olhando por cima do ombro, acha que ele não está encostando.\n\nO preto vai cobrindo o papel. No meio dele, aparecem linhas brancas, finas como cabelo: o caminho que a pena afundou onze anos atrás e o carvão não alcança.\n\n— Pressão — explica Klein, sem levantar os olhos. — A ponta da pena empurra a fibra da folha de baixo. A fibra não esquece. O carvão só pega onde a folha ficou alta.\n\nThomas se inclina mais, como se a explicação fosse uma coisa que dá para ver.\n\nAs linhas aparecem uma de cada vez. Uma data do meio da primavera de K439. *Dois de tiro.* Uma palavra que só pode ser *entram*. Depois, na mesma linha, *saem*, *mesmo dia*, e *levados por*, e então o carvão encontra a parte em que a fibra cedeu de vez. As letras viram fuligem. O resto da linha, os nomes e o destino, afunda no preto e não volta. Klein passa o carvão de novo, mais leve ainda, e só piora: o pó entra nos sulcos e enche o pouco que restava.\n\nO relevo acabou. O que ele leu é tudo o que vai existir.\n\n🎲 Investigação · INT 1d20+5 (vantagem: física e a sorte de Apeiron, que não se somam) = [13, 12] → 13+5 = 18 vs CD 15 → SUCESSO (margem +3)\n⚙️ INT 20 → +5 (ficha) · CD 15 = ameaça C (pista sem autor: rastro acidental de onze anos)\n📐 raspando: o mínimo, e aparece: o carvão estragou o relevo, e não dá para ler de novo\n🎲 tabela fixada antes, 1d4 = 2: dois cavalos de tiro entram e saem no mesmo dia, levados por gente de fora\n\nOs cavalos existiram. Por um dia. Alguém da casa pagou sete ouros por dois cavalos de tiro e entregou os dois, na mesma tarde, a gente de fora.\n\n— Sete ouros que viraram dois cavalos — diz Thomas, devagar —, e dois cavalos que viraram ninguém.\n\nApeiron está sentado na beira do bebedouro, com os dedos na água, sem molhar nada.\n\n— A sorte foi gasta, e foi bem gasta — diz. — A fibra já estava cansada; sem ela, você nem tinha a data. — Olha para a porta da estrebaria, onde o cavalariço voltou para a égua sem tirar os olhos do pátio. — E toma outra, de graça. Aquele homem tem medo, não tem segredo. A próxima vez que você conversar com ele, as palavras vão cair do lado certo.\n\n🌌 bênção pequena de Apeiron, de graça: vantagem no próximo teste social com o cavalariço-mor\n\n⏱️ +55 min\n\n1. Voltar à estrebaria com Thomas e perguntar ao cavalariço quem buscava cavalos de fora na casa naquele ano (com a sorte de Apeiron)\n2. Levar a leitura ao pai, na sala pequena: \"Os cavalos existiram. Por um dia.\"\n3. Descer à cidade como o Wyn e perguntar aos negociantes de cavalos de Ars quem vendeu dois de tiro à Casa Caelwyn na primavera de K439\n4. Deixar a investigação com Thomas pelo resto do dia e ir à guilda responder a Ithriel\n5. Almoçar, treinar à tarde e se preparar para a inspeção da porta leste amanhã\n6. Outra ação (descreva)",
+  "revision_after": 136,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 667,
+    "label": "K450 Primavera 9, 11:07"
+  },
+  "assigned": {
+    "events": [
+      "E000194",
+      "E000195",
+      "E000196"
+    ],
+    "knowledge": [
+      "K0837",
+      "K0838",
+      "K0839",
+      "K0840",
+      "K0841",
+      "K0842",
+      "K0843",
+      "K0844",
+      "K0845"
+    ],
+    "facts": [
+      "F0097",
+      "F0098",
+      "F0099",
+      "F0100"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0063",
+      "M0064"
+    ]
+  },
+  "applied_at": "2026-10-11T18:51:57+00:00"
+}

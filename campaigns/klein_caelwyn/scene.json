@@ -1,30 +1,30 @@
 {
   "location": "loc_solar_caelwyn",
-  "time_label": "noite do dia 8, quarto de Klein no Solar Caelwyn",
+  "time_label": "começo da noite do dia 9, quarto de Klein no Solar Caelwyn",
   "present": [
     "pc_klein",
     "npc_apeiron"
   ],
-  "situation": "Klein com o livro-caixa de K439 (limpo no outono) e o bilhete de Ithriel; o conselho é amanhã à terceira hora; Thomas precisa devolver o livro antes de Odília acordar; skip de um dia concluído.",
+  "situation": "Fim do dia 9: investigação com Thomas (cavalariços velhos amanhã cedo); bilhete com Hilda para Ithriel; notas da porta leste relidas; o sino do jantar tocou, e Gerhardt janta à mesa pela primeira vez depois da condenação. Klein tem a sorte de Apeiron para a conversa com o cavalariço.",
   "recent": [
-    "Klein escreve a Thomas pedindo processo no conselho contra Gerhardt (abuso de poder, interferência na investigação); Aurel assina como testemunha; lacre com o anel de Guardião; o valete leva. 'Aprendi o jogo; esse é meu troco.' 'Sou leal à minha família, jamais serei real.' Gerhardt: 'Leal à família é o que eu sou há cinquenta anos.'",
-    "Apeiron paga o prêmio: 'não sei' quem pagou a flecha; gostou do 'leal, jamais real', agora presta atenção de verdade. 'Da próxima vez, experimenta perguntar.' Jantar: 'a mãe pediu inteiros, estamos'; Aurel convoca o conselho para o dia 9; Gerhardt: 'que seja'. Noite: Thomas tem a carta; Lorenz mantém os vigias e agradece; 'um avô que manda perguntar quem procura sabe que há algo para achar'.",
-    "Thomas vai conseguir o livro-caixa de K439 amanhã, sem barulho, e avisar Lorenz do dia 9. Telhado da estrebaria: Klein e Apeiron olhando as estrelas; Apeiron temia vê-lo sozinho, 'hoje contaram os seus dedos'. A janela de Gerhardt acesa.",
-    "Klein dorme; a janela de Gerhardt continua acesa.",
-    "Dia 8: conselho convocado por Aurel para a terceira hora do dia 9; Gerhardt conta votos com Odília e Bertram. Wyn promovido a C por Konrad; escolta de prata. Bilhete de Ithriel: nenhum anel parecido. Treino. Noite: o livro-caixa de K439 está limpo; ou ninguém da casa pagou, ou o ouro não passou pelo livro."
+    "Dia 9, conselho, pena: Aurel abre propostas; Odília propõe multa (Gerhardt devolve ao marquês o custo da investigação da estação); Gerhardt aceita pagar o que for votado.",
+    "Dia 9, conselho: pena votada, multa 5 a 0 e regra do mandado 4 a 1 (Bertram contra); Gerhardt: 'inclusive para você'. Sessão encerrada. Apeiron fica de olho no livro da estrebaria.",
+    "Dia 9, corredor: Klein conta a Thomas dos cavalos e da folha cortada; Thomas escreve o pedido do livro da estrebaria e pergunta como Klein sabe. Apeiron: ninguém tocou no livro; dá sorte para ler o relevo (vantagem).",
+    "Dia 9, fim da manhã: escopo da investigação gravado. Thomas traz o livro da estrebaria (o cavalariço sabia da folha e calou por medo). Relevo a carvão: dois cavalos de tiro entraram e saíram no mesmo dia, levados por gente de fora; nomes ilegíveis; relevo estragado. Apeiron dá sorte para a próxima conversa com o cavalariço.",
+    "Dia 9, tarde: mesada da estação já paga (Odília); Guardião só no fim da primavera. Thomas com a investigação (cavalariços velhos amanhã cedo). Bilhete para Ithriel com Hilda. Treino 3 h (16 h rumo a Rei). Notas da porta leste relidas."
   ],
-  "last_image": "Apeiron lendo de cabeça para baixo por cima do ombro de Klein, no pé da cama",
+  "last_image": "as notas de Ulrich abertas na escrivaninha, com um desenho da trama da porta leste a carvão, e o sino do jantar tocando lá embaixo",
   "pending_menu": {
     "options": [
-      "Devolver o livro a Thomas pela janela: \"Limpo. O que não quer dizer nada, ainda.\"",
-      "[Antecedente: matemática avançada] Reler o ano de K439 inteiro, não só o outono, atrás do que não fecha nas contas",
-      "Ir à sala pequena preparar com o pai a fala do conselho de amanhã",
-      "Escrever a resposta para Ithriel e deixar na guilda amanhã cedo: \"Eu também nunca vi. Por isso eu volto.\"",
-      "Dormir: amanhã é o conselho"
+      "Jantar com a família: a primeira mesa com Gerhardt depois da condenação",
+      "Descer à estrebaria antes do jantar e conversar com o cavalariço, com a sorte de Apeiron",
+      "Mandar um bilhete a Lorenz pelo homem que vigia a porta de serviço: \"Ganhamos. Quatro a um. Amanhã eu conto.\"",
+      "Pular o jantar, comer um doce no telhado da estrebaria e dormir cedo: amanhã é a porta leste",
+      "Chamar Thomas antes que ele vá dormir e combinar a ordem das perguntas aos cavalariços velhos"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000123"
+    "served_turn": "T000140"
   },
   "pending_question": null,
-  "updated_turn": "T000123"
+  "updated_turn": "T000140"
 }

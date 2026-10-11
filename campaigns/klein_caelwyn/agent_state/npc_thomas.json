@@ -34,12 +34,14 @@
   ],
   "mood": "com tarefa",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Pega o livro-caixa de K439 no arquivo da Odília enquanto ela está no escritório de Gerhardt e o entrega pela janela, para voltar ao lugar antes de ela acordar",
-    "uses_knowledge": []
+    "turn": "T000140",
+    "decision": "Fica com a investigação pelo resto do dia: copia o ano de K439 do livro da estrebaria, devolve o livro ao cavalariço e marca para amanhã cedo conversar com os cavalariços velhos que já saíram da casa",
+    "uses_knowledge": [
+      "K0752"
+    ]
   },
   "reflections": [
     {
@@ -66,6 +68,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123",
-  "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa"
+  "last_appearance_turn": "T000140",
+  "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa",
+  "current_plan": "Amanhã cedo: falar com os cavalariços velhos que já saíram da casa sobre os dois cavalos de tiro da primavera de K439"
 }

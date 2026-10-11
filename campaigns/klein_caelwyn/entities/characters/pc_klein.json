@@ -32,8 +32,8 @@
       "CAR": 18
     },
     "hp": {
-      "current": 20,
-      "max": 20
+      "current": 300,
+      "max": 300
     },
     "mana": {
       "current": 4000,
@@ -41,7 +41,19 @@
       "category": "calamidade"
     },
     "ac": 15,
-    "physical_milestones": 2
+    "physical_milestones": 2,
+    "casual_feats": {
+      "CAR": [
+        "Quando ele entra numa sala, as conversas param sozinhas, e quem estava sentado percebe que se levantou",
+        "Um cavalo em pânico ou um cão de guarda se acalma e encosta a cabeça nele sem ele dizer nada",
+        "O que ele sente, quem está perto sente de verdade, no fundo: o riso dele vira alegria funda em quem ouve, a raiva dele pesa no peito de quem está na sala; o ambiente inteiro toma a cor do que ele sente"
+      ],
+      "CON": [
+        "Sabe quantas pessoas há numa casa, e em que cômodo, pelo fluxo de mana, sem virar a cabeça",
+        "Pega no ar uma moeda jogada pelas costas, com a faixa sobre os olhos",
+        "Lê uma página inteira de uma olhada e conta os grãos de um punhado de areia"
+      ]
+    }
   },
   "abilities": {
     "disciplines": {
@@ -78,7 +90,8 @@
         "rank": "santo",
         "effect": "Golpe da Luz vertical: o Touki se junta numa linha e desce com o peso; racha escudo, elmo e o chão atrás",
         "taught_by": "npc_lorenz",
-        "learned_turn": "T000109"
+        "learned_turn": "T000109",
+        "source": "tutor:npc_lorenz"
       }
     ],
     "traits": [
@@ -135,6 +148,13 @@
         "kind": "major",
         "name": "Proteção do Patrono",
         "last_relevant_turn": null
+      },
+      {
+        "id": "bencao_sorte_cavalarico",
+        "name": "Sorte de Apeiron: o cavalariço",
+        "effect": "vantagem no próximo teste social com o cavalariço-mor; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000139"
       }
     ],
     "heritage": [
@@ -154,7 +174,10 @@
         "name": "Jutsushiki Junten: Ao",
         "discipline": "terra",
         "stage": "contida",
-        "effect": "Azul — atração/gravidade: puxa, esmaga, prende; autopropulsão"
+        "effect": "Azul — atração/gravidade: puxa, esmaga, prende; autopropulsão",
+        "mechanics": {
+          "speed_band": 2
+        }
       },
       {
         "name": "Jutsushiki Hanten: Aka",
@@ -190,7 +213,7 @@
   },
   "training": {
     "espada": {
-      "hours": 13,
+      "hours": 16,
       "target_rank": "rei",
       "tutor": null
     }
@@ -376,17 +399,6 @@
         ]
       },
       {
-        "id": "item_livro_caixa_k439",
-        "name": "Livro-caixa da Casa Caelwyn de K439 (emprestado por Thomas; volta ao arquivo de Odília antes de ela acordar)",
-        "qty": 1,
-        "weight_kg": 1.5,
-        "value_copper": 0,
-        "tags": [
-          "documento",
-          "segredo"
-        ]
-      },
-      {
         "id": "item_bilhete_ithriel_anel",
         "name": "Bilhete de Ithriel: nenhum anel que ela já leu se parece com o do disco; é escrita que ela nunca viu",
         "qty": 1,
@@ -394,6 +406,17 @@
         "value_copper": 0,
         "tags": [
           "documento"
+        ]
+      },
+      {
+        "id": "item_copia_ouro_k439",
+        "name": "Cópia à mão, na letra de Klein, das colunas de ouro do livro-caixa da Casa Caelwyn de K439 (doze meses)",
+        "qty": 1,
+        "weight_kg": 0.3,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
         ]
       }
     ],
@@ -405,7 +428,7 @@
   "money": {
     "copper": 5861
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_solar_caelwyn",
   "conditions": [],
   "injuries": [],
   "titles": [

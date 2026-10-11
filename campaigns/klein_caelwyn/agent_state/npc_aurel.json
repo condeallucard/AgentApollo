@@ -10,16 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Presidir a convocação do conselho do dia 9",
-    "Ser testemunha do filho"
+    "Presidir o conselho do dia 9",
+    "Ser testemunha do filho",
+    "Guardar a linha dos cavalos até Thomas ver o livro da estrebaria"
   ],
   "mood": "firme",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Manda a cada membro do conselho um bilhete com o selo dele: amanhã, terceira hora, sala do conselho",
+    "turn": "T000137",
+    "decision": "Põe as duas propostas a voto, uma de cada vez, e encerra a sessão",
     "uses_knowledge": []
   },
   "reflections": [
@@ -47,6 +48,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000138",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

@@ -1,0 +1,177 @@
+{
+  "turn": "T000125",
+  "session": "S0005",
+  "base_revision": 121,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1260
+  },
+  "player_input": "[Antecedente: matemática avançada] Reler o ano de K439 inteiro, não só o outono, atrás do que não fecha nas contas",
+  "intent": {
+    "type": "investigation.records",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Klein relê o livro-caixa de K439 inteiro atrás do que não fecha nas contas"
+  },
+  "relevant": true,
+  "consulted": [
+    "engine recap",
+    "facts F0081",
+    "config.background.domain_skills",
+    "rules/checks.json#threat_dc"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "achar o que não fecha no ano de K439 (lançamento disfarçado num livro de casa nobre, CD 18 = SM §35 B padrão)",
+      "attribute": "INT",
+      "dc": 18,
+      "dc_basis": "CD 18 ⚠️ À MÃO (sem tabela)",
+      "manual": true,
+      "skill": "investigacao",
+      "formula": "1d20+5",
+      "mode": "adv",
+      "dice": [
+        2,
+        5
+      ],
+      "kept": 5,
+      "modifier": 5,
+      "total": 10,
+      "margin": -8,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000077",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 20 → mod +5 (ficha pc_klein) · antecedente: matemática avançada → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 18 ⚠️ À MÃO (sem tabela)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há no livro-caixa da Casa Caelwyn de K439, fora do outono, algum movimento de ouro que não fecha (saída sem destino, entrada sem origem, soma que não bate)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "O outono está limpo (F0081), mas o ouro da encomenda pode ter saído do livro antes, aos poucos ou disfarçado; um ano inteiro de uma casa nobre tem centenas de linhas; nada no estado diz que o livro foi adulterado nem que não foi",
+      "roll": 38,
+      "answer": "SIM",
+      "log_id": "D000076"
+    }
+  ],
+  "resolution": "Oráculo: existe no ano de K439, fora do outono, um movimento de ouro que não fecha. Check de Investigação com vantagem (matemática avançada) falha por 8: Klein lê o ano inteiro em quatro horas e não o encontra; para ele, tudo fecha.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Klein releu o livro-caixa de K439 inteiro, os doze meses, e não achou nada que não fechasse",
+        "about": [
+          "pc_klein",
+          "npc_odilia"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há no livro-caixa da Casa Caelwyn de K439, fora do outono, algum movimento de ouro que não fecha (saída sem destino, entrada sem origem, soma que não bate)? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Klein relê de madrugada o livro-caixa de K439 inteiro e não acha nada que não feche",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 8 para o 9: Klein relê o ano de K439 inteiro em quatro horas; para ele tudo fecha. (O oráculo disse que há algo fora do outono que não fecha; ele não achou.)",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "madrugada do dia 9, quarto de Klein no Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein releu o ano de K439 inteiro e não achou nada que não fechasse; o livro ainda está com ele e precisa voltar antes de Odília acordar; o conselho é à terceira hora.",
+    "last_image": "Apeiron deitado atravessado no pé da cama, olhando o teto, enquanto Klein fecha o livro"
+  },
+  "menu": {
+    "options": [
+      "Devolver o livro a Thomas pela janela: \"Nada que eu veja. Ainda.\"",
+      "Copiar à mão as colunas de ouro do ano antes de devolver, para reler descansado (custa o resto da noite antes do conselho)",
+      "Perguntar a Apeiron, sem tirar os olhos do livro: \"Você leu de cabeça para baixo. Viu alguma coisa?\"",
+      "Bater na porta do pai e preparar a fala do conselho, se ele ainda estiver acordado",
+      "Dormir: amanhã é o conselho"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_odilia",
+    "npc_thomas"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, quarto de Klein · 🕰️ dia 9, madrugada (01:00) · 📅 dia 9, terceira hora: conselho da casa · dia 10: inspeção da porta leste\n\nKlein volta o livro para a primeira página. Inverno de K439, primeiro dia.\n\nNão lê como quem procura uma linha. Lê como quem monta uma equação: cada coluna de ouro vira um termo, cada mês tem que fechar com o seguinte, o saldo de um inverno tem que virar o de abertura da primavera. Arrendamento das terras do feudo, quatro parcelas. Pensão da coroa, duas. Dote da prima, ferraduras, o telhado da ala leste em três prestações, o salário da guarda, o vinho do banquete de verão. Ele soma de cabeça, sem pena nem papel. Cruza o feno comprado com os cavalos da estrebaria, as velas com os meses de noite longa, o que Odília anotou numa página com o que ela mesma conferiu três páginas depois. Um contador da guilda levaria uma semana com aquilo. O lampião queima até o fim do pavio uma vez, e Klein troca o pavio sem levantar os olhos.\n\nDoze meses. Quatro horas.\n\nE tudo fecha. Cada moeda que entra tem de onde vir, cada uma que sai tem para onde ir, e os saldos se encaixam de uma estação para a outra sem uma moeda sobrando ou faltando. Se tem alguma coisa ali, ele não viu.\n\n🔮 Há no livro de K439, fora do outono, algum movimento de ouro que não fecha? (incerto) → d100 38 → SIM\n🎲 Investigação · INT 1d20+5 (vantagem, matemática avançada) = [2, 5] → 5+5 = 10 vs CD 18 → FALHA (margem −8)\n⚙️ INT 20 → +5 (ficha) · antecedente matemática avançada → vantagem · CD 18 = livro de casa nobre com lançamento disfarçado (SM §35, faixa B)\n\nLá fora, o pátio está escuro. A janela de Gerhardt, do outro lado, também, enfim.\n\nApeiron não está mais sentado. Está deitado atravessado no pé da cama, as botas penduradas para fora, olhando o teto com as mãos atrás da cabeça.\n\n— Você lê conta como quem lê romance — diz, sem virar o rosto. — Eu achei o final meio fraco.\n\nO livro de K439 pesa nos joelhos de Klein. Thomas precisa dele de volta no arquivo antes de Odília acordar, e o conselho é daqui a umas oito horas.\n\n1. Devolver o livro a Thomas pela janela: \"Nada que eu veja. Ainda.\"\n2. Copiar à mão as colunas de ouro do ano antes de devolver, para reler descansado (custa o resto da noite antes do conselho)\n3. Perguntar a Apeiron, sem tirar os olhos do livro: \"Você leu de cabeça para baixo. Viu alguma coisa?\"\n4. Bater na porta do pai e preparar a fala do conselho, se ele ainda estiver acordado\n5. Dormir: amanhã é o conselho\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162008,
+    "report": [
+      "📅 agendado já entregue em cena: Konrad entrega ao Wyn a Capa do Veio, curtida pela guilda do couro da cobra-d'água: abafa a assinatura de mana de quem a veste para quem não tem olho mágico; não engana Seis Olhos, olho demoníaco nem nada antigo (artefato C). Na guilda, quando o Wyn passar; se não passar até o dia, por um mensageiro da guilda na Três Barris",
+      "📅 agendado: Conselho da Casa Caelwyn, convocado por Aurel, de manhã no solar: o pedido do herdeiro de processo formal contra Gerhardt por abuso de poder e interferência na investigação (testemunha Aurel; levado por Sir Thomas)"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_margit age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_thomas age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": [
+      "E000174"
+    ]
+  },
+  "revision_after": 122,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 60,
+    "label": "K450 Primavera 9, 01:00"
+  },
+  "assigned": {
+    "events": [
+      "E000173",
+      "E000174"
+    ],
+    "knowledge": [
+      "K0742",
+      "K0743",
+      "K0744"
+    ],
+    "facts": [
+      "F0083"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T03:36:02+00:00"
+}

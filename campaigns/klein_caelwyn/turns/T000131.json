@@ -1,0 +1,227 @@
+{
+  "turn": "T000131",
+  "session": "S0005",
+  "base_revision": 127,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 520
+  },
+  "player_input": "Abrir direto: ler o processo, com a confissão do valete como prova e o pai como testemunha. Adendo: a investigação de Sir Thomas é soberana, pode ver e copiar o que for necessário da família ou de inimigo; já é assim.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_thomas",
+      "npc_aurel"
+    ],
+    "summary": "Klein lê o processo contra Gerhardt (confissão do valete, Aurel testemunha) e declara que a investigação de Thomas é soberana"
+  },
+  "relevant": true,
+  "consulted": [
+    "engine knows npc_gerhardt",
+    "engine knows npc_odilia",
+    "agent_state npc_gerhardt/npc_odilia/npc_bertram",
+    "fato: investigação com Sir Thomas (T000017)",
+    "stats.casual_feats.CAR"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Abertura sem dado (o voto vem depois, com oposição). O adendo passa sem objeção: contestar o escopo agora seria a própria interferência do processo; Odília pede só pedidos por escrito. Aurel confirma como testemunha. Gerhardt assume a ordem, nega a interferência (ninguém foi parado, nenhum papel sumiu) e oferece tirar o valete da Rua dos Cordoeiros, para esvaziar o processo. Apeiron opina, sem ser pedido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aurel",
+      "decision": "Confirma como testemunha a confissão do valete e a ordem assumida por Gerhardt; registra o adendo e pergunta se alguém é contra",
+      "uses_knowledge": [
+        "K0707"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Não se opõe ao adendo; pede que os pedidos ao tesouro venham por escrito, assinados pelo investigador, e diz que abre o que for pedido",
+      "uses_knowledge": [],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Equilibrar o tesouro",
+          "Abrir ao investigador o que for pedido por escrito"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Assume de novo a ordem ao valete, nega que seja interferência (o chefe da casa tem o direito de saber quem cava no jardim dela; ninguém foi parado, nenhum papel sumiu) e oferece, se o conselho quiser, que o valete não volte à Rua dos Cordoeiros; não contesta o adendo",
+      "uses_knowledge": [
+        "K0706",
+        "K0709"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "intentions": [
+          "Esvaziar o processo com a concessão do valete",
+          "Ter Odília e Bertram ao lado dele"
+        ],
+        "mood": "frio, preparado"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sem ser pedido, opina para Klein: Gerhardt entrega o valete para ninguém pedir o resto",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No conselho do dia 9 da primavera de K450, o herdeiro declarou, sem objeção de ninguém, que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; Aurel registrou. Odília pediu só que os pedidos ao tesouro venham por escrito, assinados pelo investigador, e disse que abre o que for pedido",
+      "by": "world",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel"
+      ]
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho, Klein lê o processo contra Gerhardt (a confissão do valete como prova, Aurel como testemunha) e declara que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; ninguém objeta, Odília pede pedidos por escrito, Aurel registra",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Gerhardt assume a ordem ao valete diante do conselho, nega a interferência e oferece que o valete não volte à Rua dos Cordoeiros",
+      "actors": [
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 9, conselho: Klein lê o processo; adendo aprovado sem objeção (investigação de Thomas soberana, Odília pede pedidos por escrito). Gerhardt assume a ordem, nega a interferência e oferece tirar o valete da rua.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "No conselho do dia 9 da primavera de K450, o herdeiro declarou, sem objeção de ninguém, que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; Aurel registrou. Odília pediu só que os pedidos ao tesouro venham por escrito, assinados pelo investigador, e disse que abre o que for pedido",
+        "importance": 8,
+        "related": [
+          "pc_klein",
+          "npc_thomas",
+          "npc_odilia",
+          "npc_aurel",
+          "npc_gerhardt"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "No conselho da casa, a investigação de Sir Thomas é declarada soberana."
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 9, sala do conselho do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron",
+      "npc_aurel",
+      "npc_gerhardt",
+      "npc_odilia",
+      "npc_bertram",
+      "npc_thomas"
+    ],
+    "situation": "Processo lido; adendo da investigação soberana registrado sem objeção. Gerhardt assume a ordem, nega a interferência e oferece tirar o valete da Rua dos Cordoeiros; falta a resposta de Klein e o voto.",
+    "last_image": "Gerhardt com as mãos de novo cruzadas sobre a mesa, esperando, e Apeiron de pernas balançando ao lado do tinteiro dele"
+  },
+  "menu": {
+    "options": [
+      "Recusar a troca: \"Não é sobre o valete voltar pra rua, vô. É sobre o senhor ter mandado. Peço o voto.\"",
+      "Perguntar na frente de todos, sem pressa: \"Se o senhor só queria saber, por que a barreira de silêncio no escritório?\"",
+      "Aceitar a concessão, com uma condição: que conste no livro do conselho, assinada por ele, e o processo fica suspenso, não retirado",
+      "Pedir a Apeiron agora, em pensamento, a contagem de ontem antes de pedir o voto",
+      "[Seis Olhos · CON] Ler a sala antes de responder: quem está com a mana acelerada, e por quê"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_aurel",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_thomas"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, sala do conselho · 🕰️ dia 9, manhã (09:00) · 📅 agora: conselho da casa · dia 10: inspeção da porta leste\n\nKlein não se senta. Fica de pé no lugar dele, desdobra a carta que mandou por Thomas e lê sem pressa, na voz de quem lê uma lista de compras.\n\n— Processo contra Gerhardt Caelwyn, por abuso de poder e interferência na investigação que este conselho votou. Prova: no dia sete, no escritório dele, o valete confessou que vai à Rua dos Cordoeiros desde o dia em que o conselho votou a investigação, perguntando quem mais procura o flecheiro, a mando dele. Ele assumiu a ordem na hora. Testemunha: o Marquês Aurel, que estava lá.\n\nDobra a carta. Não guarda.\n\n— E um adendo rápido, só pra todo mundo saber, porque já é assim. A investigação do Sir Thomas é soberana. Ele pode ver e copiar o que precisar, da família ou de quem for, porque tem a ver com a pauta que o próprio vô pôs nesta mesa e serve pra tudo. É uma investigação. Ou ela tem poder total, ou não é uma investigação. Não quero drama nisso.\n\nEle não levanta a voz, e mesmo assim a sala inteira toma a cor do que ele sente: uma calma que não pede licença. Bertram para de olhar as unhas. Thomas, perto da porta, endireita as costas sem perceber.\n\n— Eu estava lá — diz Aurel, ainda de pé. — O valete confessou, e meu pai assumiu a ordem diante de nós dois. — Corre os olhos pela mesa. — O adendo fica registrado. Alguém contra?\n\nNinguém. Odília abre o livro deste ano, molha a pena e escreve uma linha curta. Só então levanta os olhos.\n\n— O tesouro não se opõe — diz. — Peço só que o que o Sir Thomas quiser do tesouro venha por escrito, assinado por ele. Eu abro o que for pedido. Gosto de saber o que sai e o que volta.\n\nGerhardt espera que ela termine. Depois descruza as mãos.\n\n— Mandei, sim. Nunca escondi. — A voz é baixa e seca, de quem já ensaiou. — O chefe desta casa tem o direito de saber quem anda cavando no jardim dela. Ninguém foi parado. Nenhum papel sumiu. Nenhum homem do Thomas levou um empurrão. Isso não é interferência. É atenção. — Uma pausa curta. — E quanto ao adendo: que veja o que quiser. Eu nunca impedi.\n\nInclina a cabeça para o neto, um grau só.\n\n— Se o conselho preferir, o valete não volta à Rua dos Cordoeiros. Pronto. Não há mais o que processar.\n\nApeiron, sentado ao lado do tinteiro de Gerhardt, olha para o velho de perto, como quem olha um relógio aberto.\n\n— Ele te deu o valete para ninguém pedir o resto — comenta para Klein. — Clássico. Funciona quase sempre.\n\n⚙️ abertura sem dado: o voto vem depois, com oposição (rules/checks.json#social_dc)\n\n1. Recusar a troca: \"Não é sobre o valete voltar pra rua, vô. É sobre o senhor ter mandado. Peço o voto.\"\n2. Perguntar na frente de todos, sem pressa: \"Se o senhor só queria saber, por que a barreira de silêncio no escritório?\"\n3. Aceitar a concessão, com uma condição: que conste no livro do conselho, assinada por ele, e o processo fica suspenso, não retirado\n4. Pedir a Apeiron agora, em pensamento, a contagem de ontem antes de pedir o voto\n5. [Seis Olhos · CON] Ler a sala antes de responder: quem está com a mana acelerada, e por quê\n6. Outra ação (descreva)",
+  "revision_after": 128,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 540,
+    "label": "K450 Primavera 9, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000183",
+      "E000184"
+    ],
+    "knowledge": [
+      "K0771",
+      "K0772",
+      "K0773",
+      "K0774",
+      "K0775",
+      "K0776",
+      "K0777",
+      "K0778",
+      "K0779",
+      "K0780",
+      "K0781",
+      "K0782",
+      "K0783",
+      "K0784"
+    ],
+    "facts": [
+      "F0087"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0056"
+    ]
+  },
+  "applied_at": "2026-10-11T12:28:15+00:00"
+}

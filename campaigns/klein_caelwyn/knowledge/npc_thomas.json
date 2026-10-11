@@ -1003,6 +1003,356 @@
         "day": 162007,
         "turn": "T000123"
       }
+    },
+    {
+      "belief": "Klein devolve o livro de K439 a Thomas pela janela; Thomas vê a cópia e se oferece para depor no conselho sobre ter seguido o homem até a porta de serviço do solar",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000176",
+      "confidence": "high",
+      "id": "K0748",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000127"
+      }
+    },
+    {
+      "belief": "Klein recusa que Thomas deponha no conselho: a investigação tem que ser soberana, ou Gerhardt faz o que quiser; quem esconde é porque deve. Thomas aceita, mas não mente se perguntarem",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000178",
+      "confidence": "high",
+      "id": "K0752",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Klein e Aurel chegam cedo à sala do conselho; Gerhardt, Odília e Bertram já estão sentados; Thomas chega em seguida",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_gerhardt",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000182",
+      "confidence": "high",
+      "id": "K0767",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "No conselho, Klein lê o processo contra Gerhardt (a confissão do valete como prova, Aurel como testemunha) e declara que a investigação de Sir Thomas é soberana: pode ver e copiar o que precisar, da casa e de fora; ninguém objeta, Odília pede pedidos por escrito, Aurel registra",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0776",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000131"
+      }
+    },
+    {
+      "belief": "Gerhardt assume a ordem ao valete diante do conselho, nega a interferência e oferece que o valete não volte à Rua dos Cordoeiros",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000184",
+      "confidence": "high",
+      "id": "K0783",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000131"
+      }
+    },
+    {
+      "belief": "Klein recusa a troca: o valete ficou onde a investigação investigava, por ordem sem mandado; escritório com barreira de silêncio e ordem sem processo é tirania; se for assim, ele sai, ou será tirano também quando assumir. Pede o voto",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000185",
+      "confidence": "high",
+      "id": "K0790",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "O conselho condena Gerhardt por 4 a 1 (Odília vota com o herdeiro; Bertram com Gerhardt; o acusado não vota); Gerhardt faz constar a ameaça do herdeiro; a pena fica por decidir",
+      "about": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_gerhardt",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000186",
+      "confidence": "high",
+      "id": "K0797",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "Klein faz constar por que disse a ameaça (é como a casa funciona, como Bertram disse; ele sairia por não ser tirano nem compactuar com passar por cima do conselho) e passa ao próximo item sem pedir pena; a pauta não tem outro item",
+      "about": [
+        "pc_klein",
+        "npc_odilia",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000187",
+      "confidence": "high",
+      "id": "K0804",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000133"
+      },
+      "retracted": {
+        "turn": "T000135",
+        "reason": "retcon:o jogador quer pena votada pelo conselho; o 'sem pena' do T000133 foi leitura errada do GM"
+      }
+    },
+    {
+      "belief": "Correção do conselho do dia 9: Klein fez constar por que disse a ameaça e não abriu mão da pena; a pena de Gerhardt é do conselho e vai a voto; a sessão segue aberta",
+      "about": [
+        "pc_klein",
+        "npc_aurel"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K0815",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000135"
+      }
+    },
+    {
+      "belief": "Aurel abre as propostas de pena para Gerhardt; Odília propõe que ele devolva ao marquês, do próprio bolso, o custo da investigação desta estação; Gerhardt diz que paga o que o conselho votar",
+      "about": [
+        "npc_aurel",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000190",
+      "confidence": "high",
+      "id": "K0822",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000136"
+      }
+    },
+    {
+      "belief": "O conselho vota a pena de Gerhardt: multa 5 a 0 (devolve ao marquês o custo da investigação da estação) e a regra do mandado 4 a 1, proposta pelo herdeiro (ninguém da casa manda vigiar, seguir ou investigar alguém da casa sem mandado do conselho, nem o chefe nem o herdeiro); Aurel encerra a sessão",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_thomas",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K0829",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No corredor, Klein conta a Thomas dos 7 ouros dos dois cavalos e da folha cortada no livro da estrebaria; Thomas escreve e assina na hora o pedido do livro ao cavalariço-mor, como investigador do conselho, e pergunta como o herdeiro sabe da folha sem ter visto o livro",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K0832",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "Klein contou a Thomas: na primavera de K439 saíram 7 ouros do livro do tesouro como dois cavalos de tiro que nunca chegaram à estrebaria; no livro da estrebaria falta a folha dessas mesmas semanas, cortada a lâmina, e a folha de baixo guarda o relevo da pena",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K0836",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "Thomas pede por escrito, como investigador, o livro da estrebaria de K439; o cavalariço-mor entrega sem discutir e conta que sabe da folha cortada desde o fim daquele ano e calou por medo",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000194",
+      "confidence": "high",
+      "id": "K0837",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0839",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "O cavalariço-mor da Casa Caelwyn sabe que falta a folha da primavera de K439 no livro da estrebaria; notou no fim daquele ano e não contou a ninguém, por medo: quem corta folha do livro do cavalariço manda mais que o cavalariço",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0844",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Klein deixa a investigação com Thomas pelo resto do dia; Thomas copia o ano de K439 da estrebaria, devolve o livro e marca os cavalariços velhos para amanhã cedo",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000198",
+      "confidence": "high",
+      "id": "K0849",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000140"
+      }
     }
   ]
 }
