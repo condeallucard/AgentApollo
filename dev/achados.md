@@ -39,8 +39,8 @@
   margem sem efeito no dano; medido em `dev/playtest/margem_bench.py`, o autor
   escolheu a opção D: no golpe, "com sobra" (10–19) soma metade dos dados,
   "escala" (20+) e o 20 natural dobram, sem somar (`combat.json#critical.by_band`).
-  Replay: dano médio 48, duelo de 3–5 golpes (mediana 4). A falha crítica segue
-  em margem −10 ou no 1 natural. Turnos antigos guardam o grau que tinham.
+  Replay: dano médio 48, duelo de 3–5 golpes (mediana 4). A falha crítica ficou
+  simétrica, só no 1 natural (decisão do autor 2026-10-11). Turnos antigos guardam o grau que tinham.
 
 - 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
   `dev/session-handoff.md`) · **O sistema não tinha escala para o jogador cego

@@ -61,13 +61,13 @@ def degree(u: Universe, total: int, dc: int, natural: int | None = None) -> str:
     d = u.rules("checks")["degrees"]
     names = d["names"]  # [critical_failure, failure, success, critical_success]
     margin = int(total) - int(dc)
-    crit = int(d["critical_margin"])
-    crit_s = d.get("critical_success_margin", crit)  # None: crítico só pelo 20 natural
+    crit_s = d.get("critical_success_margin")  # None: crítico só pelo 20 natural
+    crit_f = d.get("critical_failure_margin")  # None: falha crítica só pelo 1 natural
     if crit_s is not None and margin >= int(crit_s):
         idx = 3
     elif margin >= 0:
         idx = 2
-    elif margin <= -crit:
+    elif crit_f is not None and margin <= -int(crit_f):
         idx = 0
     else:
         idx = 1

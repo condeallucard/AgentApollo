@@ -31,9 +31,10 @@
   "degrees": {
     "source": "rpg_adaptation",
     "note": "Graus de sucesso inspirados no PF2e; o SM só usa sucesso/falha e 'margem 5+' no clash",
-    "critical_margin": 10,
     "critical_success_margin": null,
-    "critical_success_note": "crítico só no 20 natural (padrão d20; combat.json#critical, decisão do autor 2026-10-04, reafirmada 2026-10-10): o 20 sobe um grau, e a margem 10+ é a faixa 'com sobra' de #margin_bands. Medido: pela margem, com vantagem contra CA 13, o Klein critava ~58% (dev/playtest/escala_replay.py). critical_margin segue valendo para a falha crítica",
+    "critical_failure_margin": null,
+    "critical_success_note": "crítico só no 20 natural (padrão d20; combat.json#critical, decisão do autor 2026-10-04, reafirmada 2026-10-10): o 20 sobe um grau, e a margem 10+ é a faixa 'com sobra' de #margin_bands. Medido: pela margem, com vantagem contra CA 13, o Klein critava ~58% (dev/playtest/escala_replay.py)",
+    "critical_failure_note": "falha crítica só no 1 natural, simétrica ao sucesso (decisão do autor 2026-10-11): margem −10 é falha comum. Com CA e CD que não crescem com o rank, o −10 só pesava em quem está muito abaixo, e lá a escala já decide (ranks.json#scale_resolution). Medido: 0 falhas críticas em 32 rolagens reais das duas campanhas",
     "natural_20": 1,
     "natural_1": -1,
     "names": ["critical_failure", "failure", "success", "critical_success"],

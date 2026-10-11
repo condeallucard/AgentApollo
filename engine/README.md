@@ -71,7 +71,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,
   `scale_resolution.{narrative_if_rank_diff_at_least, advantage_if_rank_diff, guild_rank_to_rank}`.
 - `rules/checks.json`: `skills.<id>.{name, attribute, arts}` (check --skill; etiqueta do menu),
-- `rules/checks.json`: `degrees.{critical_margin, critical_success_margin (null = só o 20 natural), natural_20, natural_1, names}`,
+- `rules/checks.json`: `degrees.{critical_success_margin (null = só o 20 natural), critical_failure_margin (null = só o 1 natural), natural_20, natural_1, names}`,
   `threat_dc.<rank>.{standard, boss}`, `social_dc.<categoria>.range`,
   `oracle.{likelihoods, why_min_chars, exceptional_fraction, margin_band, ability_words, ability_words_if_verb, articles}`.
 - `rules/magic.json`: `maturation_age`.

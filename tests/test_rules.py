@@ -55,13 +55,16 @@ class TablesTest(SandboxCase):
     def test_degrees_of_success(self):
         """Crítico só no 20 natural (padrão d20, combat.json#critical; decisão do autor 2026-10-04, reafirmada 2026-10-10):
         a margem 10+ é a faixa 'com sobra' (checks.json#margin_bands), não crítico. Com vantagem e CA baixa, a margem fazia
-        o Klein critar ~58% contra o Lorenz (dev/playtest/escala_replay.py)."""
+        o Klein critar ~58% contra o Lorenz (dev/playtest/escala_replay.py). Falha crítica simétrica, só no 1 natural
+        (decisão do autor 2026-10-11): margem −10 é falha comum; 0 falhas críticas em 32 rolagens reais."""
         self.assertEqual(R.degree(self.u, 25, 15), "success")
         self.assertEqual(R.degree(self.u, 35, 15), "success")
         self.assertEqual(R.degree(self.u, 25, 15, natural=20), "critical_success")
         self.assertEqual(R.degree(self.u, 15, 15), "success")
         self.assertEqual(R.degree(self.u, 14, 15), "failure")
-        self.assertEqual(R.degree(self.u, 5, 15), "critical_failure")
+        self.assertEqual(R.degree(self.u, 5, 15), "failure")
+        self.assertEqual(R.degree(self.u, 5, 15, natural=1), "critical_failure")
+        self.assertEqual(R.degree(self.u, 14, 15, natural=1), "critical_failure")
         self.assertEqual(R.degree(self.u, 14, 15, natural=20), "success")
         self.assertEqual(R.degree(self.u, 16, 15, natural=1), "failure")
 
