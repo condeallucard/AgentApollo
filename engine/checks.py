@@ -543,13 +543,19 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 attach_roll(c, turn, rec)
         return out
     if degree in ("success", "critical_success", "auto_success"):
-        if degree == "critical_success":  # dados em dobro, modificador não (rules/combat.json#critical)
-            dmg_parts = [(_double_dice(e), p + " (crítico: dados em dobro)") for e, p in dmg_parts]
-            if fixed:
-                fixed += int(combat["weapon_damage"][weapon])
+        # 20 natural ou faixa 'escala' dobram os dados; 'com sobra' soma metade; modificador nunca (rules/combat.json#critical)
+        extra = max(1.0 if degree == "critical_success" else 0.0, float((combat["critical"].get("by_band") or {}).get(hit.get("band"), 0)))
+        why = "crítico" if degree == "critical_success" else hit.get("band")
+        if extra >= 1:
+            dmg_parts = [(_double_dice(e), p + f" ({why}: dados em dobro)") for e, p in dmg_parts]
+        elif extra and dmg_parts:  # metade do total de dados, no tipo do maior grupo (por grupo, 1d8+1d8 viraria o dobro)
+            groups = [(int(n), int(s)) for e, _ in dmg_parts for n, s in re.findall(r"(\d+)d(\d+)", e)]
+            dmg_parts.append((f"{math.ceil(sum(n for n, _ in groups) * extra)}d{max(groups)[1]}", f"{why}: +{extra:g} dos dados"))
+        if fixed and extra:
+            fixed += math.ceil(int(combat["weapon_damage"][weapon]) * extra)
         damage += fixed
         if fixed:
-            lines.append(f"🎲 dano fixo {weapon}: {fixed}{' (crítico: base em dobro)' if degree == 'critical_success' else ''} (rules/combat.json#weapon_damage)")
+            lines.append(f"🎲 dano fixo {weapon}: {fixed}{f' ({why}: base +{extra:g})' if extra else ''} (rules/combat.json#weapon_damage)")
         for expr, purpose in dmg_parts:
             rec = _engine_roll(c, expr, purpose, turn, attacker, rng)
             rec.pop("_natural")

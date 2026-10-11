@@ -198,8 +198,22 @@ class AttackTest(CombatCase):
         res = checks.run_attack(self.reopen(), "npc_santo", "npc_lobo", weapon="espada", rng=scripted(10))
         self.assertEqual((res["degree"], res["rolls"][0]["band"]), ("auto_success", "com sobra"))  # 2 ranks
         self.assertIn("a sério", res["line"])  # a régua do rank vai junto (ranks.json#impact_scale)
+        self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["1d8+3", "7d8", "4d8"])  # com sobra: +½ dos 8 dados
         res = checks.run_attack(self.reopen(), "npc_rei", "npc_lobo", weapon="espada", rng=scripted(10))
         self.assertEqual(res["rolls"][0]["band"], "escala")  # 3 ranks
+        self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["2d8+4", "22d8"])  # escala: dados em dobro
+
+    def test_surplus_margin_adds_half_the_dice(self):
+        """Decisão do autor (2026-10-10): crítico só no 20 natural, e a margem 10–19 ('com sobra') rola metade dos dados a
+        mais, arredondado para cima, somando os grupos (rules/combat.json#critical.by_band; simulação no achado do crítico:
+        Santo com Estilo 50 de dano médio, nunca cai em ≤ 2 golpes). Lilia +4 vs CA 13: 19 → margem 10."""
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(19, 3))
+        self.assertEqual((res["degree"], res["rolls"][0]["band"]), ("success", "com sobra"))
+        self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["1d8+4", "1d8", "1d8"])  # 2 dados → +1, não o dobro
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", rng=scripted(19))
+        self.assertEqual(res["damage"], 5 + 1)  # sem dado: base 1 + FOR 2 + escola 2, e +½ da base (1, arredondado para cima)
 
     def test_unknown_weapon_is_refused(self):
         from engine.errors import EngineError

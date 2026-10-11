@@ -71,7 +71,8 @@ rolado sai com a linha 📐 — 0–4 **raspando** (o mínimo, e aparece: custou
 fôlego, posição ou tempo) · 5–9 **limpo** · 10–19 **com sobra** (UMA coisa a
 mais, que a ficção escolhe) · 20+ **escala** (muda a categoria). Narre a
 faixa, nem mais nem menos; a folga entrega mais do que a ficha já faz, nunca
-efeito novo. Vale no `check` e no `attack`.
+efeito novo. Vale no `check` e no `attack`; no golpe, a faixa também mexe
+no dano: com sobra = +½ dos dados, escala = dados em dobro (`combat.json#critical.by_band`).
 
 **Sem dado, a distância escolhe o tamanho:** 2 ranks acima = com sobra, 3+ =
 escala, com a régua do rank ("a sério"); atributo 2+ faixas acima da tarefa

@@ -10,8 +10,9 @@ Passos **a–h feitos** na `escala` (`2dda2ec` attack · `a1e0919` feito casual 
 técnicas · `38493bb` replay 21/21 · `842fc52` docs) e **juntados ao `main`**
 (passo i); worktree removido. O OOC geral ao DM foi entregue no chat Dev.
 Próximo: **passo j** (mecânica de falar a magia → `programa.md` do piloto →
-jogador cego). O crítico agora é só o 20 natural (decisão do autor; o Estilo
-fazia o Klein critar ~58% pela margem 10+; `dev/achados.md`, Resolvidos).
+jogador cego). O crítico agora é só o 20 natural, e no golpe a margem "com
+sobra" soma +½ dos dados (decisões do autor; o Estilo fazia o Klein critar ~58%
+pela margem 10+; `dev/achados.md`, Resolvidos; `dev/playtest/margem_bench.py`).
 
 ## 1. Onde está o trabalho
 

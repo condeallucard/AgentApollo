@@ -46,4 +46,7 @@ com o ajuste; o ritual do T000043 não muda; o T000063 rola e traz a faixa; T000
 casual sem dado; um mês de treino dá ≤ 1 marco e o 1º ano dá 2; gasto sem pendente e relógio à mão são
 recusados; contra o Lorenz com piso 160 o duelo dura 3–5 golpes (com PV 24, todo golpe o derrubaria) e o
 Infinito barra a espada dele. Com crítico pela margem 10+, a vantagem do Estilo fazia o Klein critar ~58%
-contra CA 13 (dano médio 65, duelo sempre de 3); com crítico só no 20 natural, dano médio 42: 21/21).
+contra CA 13 (dano médio 65, duelo sempre de 3); com crítico só no 20 natural e "com sobra" = +½ dos
+dados, dano médio 48 e duelo de 3–5 golpes: 21/21).
+`margem_bench.py` (2026-10-10 — o que a margem +10 faz no golpe, simulado em 4 cenários do elenco: só o 20
+dobra, margem 10 dobra (antigo: Santo crita 35–58%), +1 dado, +½ dos dados; o autor escolheu +½).

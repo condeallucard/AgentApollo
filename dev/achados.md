@@ -30,10 +30,12 @@
   dos golpes, o dano médio ia de ~39 (8d8+3) para 65 e o duelo fechava quase
   sempre em 3 golpes. O `combat.json#critical` já dizia "padrão d20" (decisão
   do autor 2026-10-04). **Resolvido (2026-10-10, o autor reafirmou):** crítico
-  só no 20 natural (`degrees.critical_success_margin: null`); a margem 10+ é a
-  faixa "com sobra". Replay: dano médio 42, duelo de 3–5 golpes (mediana 4,5).
-  A falha crítica segue em margem −10 ou no 1 natural. Turnos antigos guardam o
-  grau que tinham.
+  só no 20 natural (`degrees.critical_success_margin: null`). Isso deixou a
+  margem sem efeito no dano; medido em `dev/playtest/margem_bench.py`, o autor
+  escolheu a opção D: no golpe, "com sobra" (10–19) soma metade dos dados,
+  "escala" (20+) e o 20 natural dobram, sem somar (`combat.json#critical.by_band`).
+  Replay: dano médio 48, duelo de 3–5 golpes (mediana 4). A falha crítica segue
+  em margem −10 ou no 1 natural. Turnos antigos guardam o grau que tinham.
 
 - 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
   `dev/session-handoff.md`) · **O sistema não tinha escala para o jogador cego

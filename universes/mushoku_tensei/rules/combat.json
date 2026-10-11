@@ -7,7 +7,9 @@
   "critical": {
     "source": "rpg_adaptation",
     "note": "O SM não define crítico de arma; padrão d20 (decisão do autor 2026-10-04). Ferimento grave por crítico brutal segue em #death.grave_wounds",
-    "rule": "ataque com grau critical_success (checks.json#degrees): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base"
+    "rule": "ataque com grau critical_success (checks.json#degrees: só o 20 natural): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base",
+    "by_band": {"com sobra": 0.5, "escala": 1},
+    "by_band_note": "rpg_adaptation, decisão do autor 2026-10-10: a faixa da folga do golpe (checks.json#margin_bands, ou a distância de rank sem dado) soma essa fração dos dados de dano — 'com sobra' +½ (arredondado para cima, somando os grupos, no tipo do maior grupo), 'escala' e o 20 natural dobram; não somam entre si. Margem 10+ como crítico fazia o Santo critar 35–58% (CA não cresce com o rank); com +½, Santo com Estilo tira 50 em média e nunca cai em ≤ 2 golpes (dev/playtest/margem_bench.py; replay: dano médio 48, duelo de 3–5 golpes)"
   },
   "nonlethal": {
     "source": "rpg_adaptation",
