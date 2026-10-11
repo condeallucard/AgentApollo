@@ -26,12 +26,12 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
 | `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
-| `magic.py` | `cast`: custo de mana × sobrecarga, Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`) |
+| `magic.py` | `cast`: custo de mana × sobrecarga (acima de ×5, cada ×10 = +1 rank: ×50 = +2, ×500 = +3), Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--metodo "<princípio físico>"` = Física Aplicada do Reencarnado (+1 rank efetivo, 1×/cena; SM 5-A); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`) |
 | `sm_rules.py` | leis por região (`law_status`: `rules/laws.json` + `world/table_rules.json`, escopo mais específico vence; `CRIME_UNRECORDED` no apply); estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
-| `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
+| `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `PV_BELOW_RANK_FLOOR`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`, `CASUAL_FEATS_MISSING`; técnica — `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
 | `world.py` | tick determinístico: relógios, agendados, rumores; lista pendências para o agente (iniciativa diz se o NPC está em cena; morto não age) |
-| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`; `--skill` dá o atributo por `rules/checks.json#skills`, `--domain` dá a vantagem do antecedente por `config.background.domain_skills`; imprime a faixa 📏 do atributo), `initiative` (com escola), `attack` (acerto e dano de arma ou monstro pelas tabelas, crítico com dados em dobro, `--nonlethal` = PV 0 estabilizado; opera o PV no turno), `roll`, `oracle` (fato do mundo com `--why`; recusa capacidade de quem age — `ORACLE_IS_CHECK` — antes de rolar). Escala: `--vs`, `--vs-rank` sozinho, ou `threat:<rank>` com `--rank-of` |
+| `checks.py` | `check` (números da ficha + CD da tabela + procedência; `--dc death`; `--skill` dá o atributo por `rules/checks.json#skills`, `--domain` dá a vantagem do antecedente por `config.background.domain_skills`; `--tecnica` = Estilo da ficha, vantagem com condição e contra-jogo; imprime a faixa 📏 do atributo, com o deslocamento na AGI; sucesso rolado ganha a faixa 📐 da folga — `checks.json#margin_bands` —, e 2+ ranks ou 2+ faixas de atributo acima da tarefa não rolam: a distância escolhe a faixa e o feito casual mostra `stats.casual_feats`), `initiative` (com escola e técnica), `attack` (acerto e dano de arma ou monstro pelas tabelas, faixa 📐 da folga, `--tecnica`, crítico com dados em dobro, `--nonlethal` = PV 0 estabilizado; opera o PV no turno), `train` (relógio de treino: um d20 por semana contra CD fixa, a folga enche `training.<arte>.clock` e fecha marcos; exige `--turn`; o apply refaz a conta — `TRAINING_CLOCK`, `TRAINING_SPEND`), `roll`, `oracle` (fato do mundo com `--why`; recusa capacidade de quem age — `ORACLE_IS_CHECK` — antes de rolar). Escala: `--vs`, `--vs-rank` sozinho, ou `threat:<rank>` com `--rank-of` |
 | `knowledge.py` | conhecimento efetivo (próprio ∪ região ∪ facção) e "quem sabe" |
 | `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md` |
 | `memory.py` | recap, sessões, `RETOMAR.md` |
@@ -61,7 +61,13 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 - `universe.json`: `attributes`, `attribute_aliases`, `ranks`,
   `guild_ranks`, `max_reincarnated_per_campaign`, `presets`.
 - `rules/attributes.json`: `modifier.base`, `modifier.divisor`,
-  `derived.carry_capacity_kg.kg_per_point`.
+  `derived.carry_capacity_kg.kg_per_point`, `derived.hp_max.rank_floor`,
+  `scale_bands`, `task_bands.{casual_if_gap_at_least, social, threat}`,
+  `casual_feats.{from_band, images}`, `speed_by_band.{base_run_m_s, multipliers, beyond}`.
+- `rules/checks.json`: `margin_bands.{bands, by_gap}` (faixa da folga no check e no attack).
+- `rules/progression.json`: `training_clock.{dc, threshold_base, threshold_power, attributes}` (engine train).
+- `rules/swordsmanship.json`: `techniques.<escola>[].mechanics` (catálogo pelo nome),
+  `technique_mechanics.{vocabulary, origins}`.
 - `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,
   `scale_resolution.{narrative_if_rank_diff_at_least, advantage_if_rank_diff, guild_rank_to_rank}`.
 - `rules/checks.json`: `skills.<id>.{name, attribute, arts}` (check --skill; etiqueta do menu),

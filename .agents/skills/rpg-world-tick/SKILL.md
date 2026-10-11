@@ -27,6 +27,10 @@ Protocolo completo: `gm/time_and_world.md`. Contrato: `agents/world.md`.
 5. **Time skip**: avance em passos (semana/mês), processe todos os fluxos
    (treino, atributos, finanças, vínculos sem subir nível, família,
    mundo, fama) e **interrompa** se surgir decisão do jogador.
+   `/skip <período> foco treino` roda o relógio da arte:
+   `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`
+   (um d20 por semana; o marco que fechar fica pendente até o jogador escolher
+   o que ele vira: +1 atributo ou técnica nova, `rules/progression.json#training_clock`).
 6. **Voltar à cena** mostrando o tempo que passou.
 
 Facção ou ameaça nova entra primeiro no mapa político. Mantenha 3–5 fios vivos.

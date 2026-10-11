@@ -49,6 +49,9 @@ python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain físic
   dado; 1 acima → vantagem; abaixo → desvantagem.
 - `--adv` / `--dis` para vantagem/desvantagem de situação (guia de
   monstros, terreno). O antecedente vai por `--domain`, não por `--adv`.
+  A técnica com Estilo vai por `--tecnica <nome>` (no `check` e no
+  `attack`), só quando a condição dela vale na ficção; o ⚙️ mostra a
+  condição e o contra-jogo. Vantagens não somam; com desvantagem, anulam.
 - `--bonus N` para modificador situacional (aparece marcado).
 
 **Mostre ao jogador as duas linhas:**
@@ -61,6 +64,19 @@ python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain físic
 
 margem ≥ +10 → **crítico** · ≥ 0 → **sucesso** · < 0 → **falha** ·
 ≤ −10 → **falha crítica**; 20 natural sobe um grau, 1 natural desce um.
+
+**A folga mede a escala** (`rules/checks.json#margin_bands`): o sucesso
+rolado sai com a linha 📐 — 0–4 **raspando** (o mínimo, e aparece: custou
+fôlego, posição ou tempo) · 5–9 **limpo** · 10–19 **com sobra** (UMA coisa a
+mais, que a ficção escolhe) · 20+ **escala** (muda a categoria). Narre a
+faixa, nem mais nem menos; a folga entrega mais do que a ficha já faz, nunca
+efeito novo. Vale no `check` e no `attack`.
+
+**Sem dado, a distância escolhe o tamanho:** 2 ranks acima = com sobra, 3+ =
+escala, com a régua do rank ("a sério"); atributo 2+ faixas acima da tarefa
+(`attributes.json#task_bands`) é **feito casual** — o ✨ traz as imagens de
+`stats.casual_feats` da ficha, e a prosa sai delas (SM §6: narrar no piso da
+faixa, nunca abaixo).
 
 ## Quando NÃO rolar
 

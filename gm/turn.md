@@ -43,9 +43,15 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
 2. **Rules** (`agents/rules.md`): há resistência de verdade? Se não, sucesso
    limpo, sem dado. Se há: CD pela natureza do alvo (nunca pelo PC),
    resolução por escala, e o teste:
-   `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> --turn T…`
+   `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--tecnica <técnica>] [--rank-of <disc>] --dc <spec> --turn T…`
    (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação)
    Dano: `python3 -m engine roll <expr> --campaign <c> --turn T…`.
+   **A escala sai do engine, não do narrador** (`gm/dice_and_oracle.md`): a
+   linha 📐 diz quanto o sucesso entrega (raspando, limpo, com sobra,
+   escala), e o feito casual (sem dado) vem com as imagens da ficha.
+   `--tecnica` só com a técnica da ficha que tem Estilo e quando a condição
+   dela vale na ficção. Treino de semanas (`/skip foco treino`):
+   `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
    aconteceu, decida a reação com o conhecimento dele (`knows`). Registre
    `npc_decisions` com `uses_knowledge` e `perceived`.

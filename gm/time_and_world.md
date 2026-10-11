@@ -88,8 +88,9 @@ e testemunhas reais (quem estava lá).
    A cada passo, trate as pendências.
 3. Processe **todos os fluxos**: treino (`training.*.hours`, tempos de
    `rules/progression.json`; Santo+ sem tutor leva ×1,5, salvo traço
-   `self_taught`; o rank só sobe com o feito em cena), atributos por treino
-   físico, finanças (renda − custo de vida), vínculos (evoluem, mas o nível
+   `self_taught`; o rank só sobe com o feito em cena), relógio de treino da
+   arte em foco (`engine train … --weeks N`: o marco vira +1 atributo ou
+   técnica nova, escolha do jogador), finanças (renda − custo de vida), vínculos (evoluem, mas o nível
    **não sobe** em skip), família, mundo (política, guerras, preços,
    mortes), fama (rumores).
 4. **Interrompa** se surgir: carta que muda tudo, morte próxima, catástrofe,

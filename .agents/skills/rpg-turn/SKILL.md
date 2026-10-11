@@ -14,8 +14,14 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 3. **Registro**: `python3 -m engine turn new <c> --input "<texto>" --type <categoria.sub>`.
 4. **Resolver**:
    - teste: `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
-     (perícia de `rules/checks.json#skills` dá o atributo; antecedente só por `--domain`; ou `--attr` cru)
+     (perícia de `rules/checks.json#skills` dá o atributo; antecedente só por `--domain`; técnica com Estilo
+     por `--tecnica`, quando a condição dela vale; ou `--attr` cru)
    - régua 📏 do `turn new`: a prosa narra no piso dela (casual pelo atributo efetivo, a sério pelo rank da arte)
+   - 📐 do `check`/`attack`: o sucesso entrega a faixa da folga (raspando, limpo, com sobra, escala), nem mais nem
+     menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice_and_oracle.md`)
+   - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`;
+     marco pendente vira +1 atributo (reason `treino:<arte>`) ou técnica com `source: "treino:<arte>"`, e
+     `inc training.<arte>.clock.pendentes -1` no mesmo turno
    - feitiço: `python3 -m engine cast <c> --caster <id> --discipline <d> --rank <r> [--overcharge N] [--chant nome|curto|pleno|ritual] [--silent] --turn T…`
      (custo de mana, rank efetivo e dano pela ficha e tabelas; grava o gasto de mana)
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`

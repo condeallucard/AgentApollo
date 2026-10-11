@@ -199,11 +199,14 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
     "silent_casting": [],
     "sword": {"school": null, "rank": null},
     "touki": null,
-    "techniques": [],
+    "techniques": [{"name": "Lança Dupla", "rank": "intermediario", "effect": "duas lanças no mesmo gesto",
+                    "mechanics": {"advantage": {"when": "alvo que só defende de um lado", "counter": "barreira nos dois flancos"}},
+                    "source": "treino:agua"}],
     "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],  // "passive": true = bênção passiva, fora do UNUSED_TRAIT (origins.json#mandatory_use)
     "languages": ["lingua_humana"]
   },
-  "training": {"terra": {"hours": 40, "target_rank": "avancado", "tutor": null}},
+  "training": {"terra": {"hours": 40, "target_rank": "avancado", "tutor": null},
+               "agua": {"clock": {"progress": 37, "marcos": 1, "pendentes": 0}}},
   "inventory": {
     "carried": [{"id": "item_cajado", "name": "Cajado de carvalho", "qty": 1, "weight_kg": 2.0, "value_copper": 300, "tags": ["foco"]}],
     "equipped": {"main_hand": "item_cajado"}
@@ -234,17 +237,40 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`
-  (`HP_DERIVED`); `stats.ac` ≤ 10 + mod(AGI efetiva) + escola + `ac_bonus`
+  (`HP_DERIVED`), ou o piso do maior rank da ficha
+  (`derived.hp_max.rank_floor`: Santo 160, Rei 300; abaixo dele, aviso
+  `PV_BELOW_RANK_FLOOR`); `stats.ac` ≤ 10 + mod(AGI efetiva) + escola + `ac_bonus`
   dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`
   que cabe no máximo (`MANA_CATEGORY`, aviso). **Atributo efetivo** = ficha
   + Touki (FOR/AGI/VIT) + `mechanics` do traço (do catálogo
-  `origins.json#traits`, sobrescrito pela ficha) — o mesmo valor que
-  `check`/`attack` usam. Disciplinas (inclusive as da Herança) existem em
+  `origins.json#traits`, sobrescrito pela ficha) + delta de atributo das
+  técnicas — o mesmo valor que `check`/`attack` usam. Atributo efetivo na
+  faixa sobre-humana (21+, `attributes.json#casual_feats`) pede 2–3 imagens
+  em `stats.casual_feats` (`{"CAR": ["a sala se cala quando ele entra", …]}`),
+  que o `check` mostra no feito casual (aviso `CASUAL_FEATS_MISSING`). Disciplinas (inclusive as da Herança) existem em
   `magic.json#disciplines` (`BAD_DISCIPLINE`); Touki ∈ níveis de
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço
   `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
   e `name`. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
+- **Técnica** (`abilities.techniques[]`, `swordsmanship.json#technique_mechanics`):
+  `{name, rank, effect, mechanics, source}`. `mechanics` só no vocabulário
+  que o engine lê (`TECHNIQUE_MECHANICS`): `advantage {when, counter}`
+  (Estilo, declarado com `--tecnica` no `check` e no `attack`),
+  `initiative n`, `speed_band n` e deltas de atributo; a técnica do catálogo
+  do SM §20 traz a mecânica pelo nome. `source` = `tutor:<id>` |
+  `marco:<feito>` | `treino:<arte>` | `recompensa:R####` | `criada:<projeto>`.
+  Técnica nova sem mecânica ou sem origem é recusada; a antiga avisa
+  (`TECHNIQUE_INCOMPLETE`). Traço, técnica ou poder herdado com
+  `mechanics.speed_band` sobe a faixa de deslocamento
+  (`attributes.json#speed_by_band`; vale o maior).
+- **Relógio de treino** (`training.<arte>.clock`,
+  `progression.json#training_clock`): `{progress, marcos, pendentes}`, escrito
+  só pelo `engine train` (o apply refaz a conta pelos d20 do turno,
+  `TRAINING_CLOCK`). Gastar um marco = `inc stats.attributes.X 1` com reason
+  `treino:<arte>` ou técnica nova com `source: "treino:<arte>"`, mais
+  `inc training.<arte>.clock.pendentes -1` no mesmo turno; sem pendente,
+  `TRAINING_SPEND`. `training.<arte>.hours` segue para a promoção de rank.
 - **Contêiner dimensional:** item com `"container": "<id do traço>"` fica
   num traço do dono que declara `mechanics.dimensional_storage`
   (ex.: `bolso_do_viajante`, SM XI-4) e não conta na carga (`OVERLOADED`).
