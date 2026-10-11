@@ -79,6 +79,15 @@ python3 -m engine apply <c> T…
 - Recusado → nada foi gravado. Leia os erros, corrija o registro e
   aplique de novo. **Não narre um resultado recusado.**
 - Turno descartado: `python3 -m engine turn discard <c> T…`.
+- **Mandato e cargo gravam o escopo.** Quando um órgão (conselho, guilda,
+  coroa, casa) cria um cargo, uma investigação ou uma delegação, o fato diz
+  o que ele **pode ver, pedir ou ordenar, de quem, e com a ordem de quem**
+  ("a investigação de Thomas abre qualquer livro e quarto da Casa sem
+  pedir licença"). O que o fato não limita **não está limitado**: o GM não
+  inventa limite que o estado não tem. Um NPC pode contestar o escopo (é a
+  opinião e o interesse dele, papel NPC), mas a contestação é fala dele,
+  nunca regra do mundo; mudar o escopo pede o mesmo órgão, em cena
+  (achado klein_caelwyn T000130).
 - **Sem Python:** aplique cada operação editando os JSON, siga a
   checklist de `gm/state_changes.md`, marque `"status": "applied",
   "applied": "manual"` e incremente `revision` e `counters` em
