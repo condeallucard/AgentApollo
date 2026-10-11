@@ -566,6 +566,61 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     return out
 
 
+def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None = None,
+              rng: Callable[[int], int] | None = None) -> dict:
+    """Relógio de treino (rules/progression.json#training_clock): um d20 por semana, a folga enche o relógio.
+
+    Exige ``turn``: anexa as rolagens (blocos de até 100 d20) e um ``set`` de ``training.<arte>.clock`` partindo da ficha
+    com as operações já anexadas ao turno; o apply refaz a conta pelos dados (TRAINING_CLOCK)."""
+    from . import ops
+    from .apply import turn_rel
+
+    u = c.universe
+    if not turn:
+        raise EngineError("BAD_ARGS", "train exige --turn: o relógio muda a ficha, e rolar fora do turno seria escolher o dado")
+    if int(weeks) < 1:
+        raise EngineError("BAD_ARGS", "--weeks deve ser positivo")
+    known = {d for g in u.rules("magic")["disciplines"].values() if isinstance(g, list) for d in g}
+    if art != "espada" and art not in known:
+        raise EngineError("BAD_ART", f"arte de treino: espada ou disciplina de rules/magic.json#disciplines, não '{art}'")
+    ch = _who(c, actor, turn)
+    if ch is None:
+        raise EngineError("REF", f"ator inexistente: {actor}")
+    file, path = f"entities/characters/{actor}.json", f"training.{art}.clock"
+    doc = ch
+    for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
+        if o.get("file") == file and o.get("op") != "create":
+            try:
+                doc = ops.apply_op(doc, o)[0]
+            except EngineError:
+                pass  # operação inválida fica para o apply recusar
+    clock = ((doc.get("training") or {}).get(art) or {}).get("clock") or {}
+    mod, prov = R.training_mod(u, ch, art)
+    dc = int(u.rules("progression")["training_clock"]["dc"])
+    records, dice = [], []
+    for left in range(int(weeks), 0, -100):  # dice.roll aceita até 100 dados por expressão
+        rec = _engine_roll(c, f"{min(left, 100)}d20", f"treino:{art}", turn, actor, rng)
+        rec.pop("_natural")
+        rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod}
+        records.append(rec)
+        dice += rec["dice"]
+    new = R.training_advance(u, clock, dice, mod)
+    for rec in records:
+        attach_roll(c, turn, rec)
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    data.setdefault("state_changes", []).append({"by": "rules", "op": "set", "file": file, "path": path, "value": new,
+                                                 "reason": f"relogio_treino:{art}"})
+    c.write_now(rel, data)
+    gained = new["marcos"] - int(clock.get("marcos", 0))
+    line = (f"🏋️ {actor} treina {art} por {weeks} semana(s): d20{mod:+d} vs CD {dc} por semana → progresso {new['progress']}, "
+            f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
+    if new["pendentes"]:
+        line += (f"\n🎯 marco pendente: +1 atributo (reason 'treino:{art}') ou técnica nova com source 'treino:{art}', "
+                 f"e inc {path}.pendentes −1 no mesmo turno")
+    return {"line": line, "clock": new, "gained": gained, "rolls": records}
+
+
 def attach_roll(c: Campaign, turn: str, record: dict) -> None:
     from .apply import turn_rel
 

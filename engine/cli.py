@@ -162,6 +162,12 @@ def cmd_attack(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+def cmd_train(args) -> int:
+    c = Campaign.open(args.campaign)
+    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
 def cmd_narration(args) -> int:
     from . import narration
 
@@ -401,6 +407,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--discipline", help="golpe carregado por técnica herdada (traço com mechanics.heritage_strike): rank e custo dela")
     sp.add_argument("--nonlethal", action="store_true", help="golpe para derrubar: PV 0 = 'estabilizado' (inconsciente); lâmina com desvantagem")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
+
+    sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "
+                                 "(rules/progression.json#training_clock)")
+    sp.add_argument("campaign")
+    sp.add_argument("--actor", required=True)
+    sp.add_argument("--art", required=True, help="espada ou disciplina de rules/magic.json#disciplines")
+    sp.add_argument("--weeks", type=int, required=True)
+    sp.add_argument("--turn", required=True, help="turno proposto: anexa as rolagens e o set de training.<arte>.clock")
 
     sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30); --season fecha a estação")
     sp.add_argument("campaign")

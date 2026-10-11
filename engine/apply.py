@@ -650,6 +650,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5)
             if before is not None and not intent_type.startswith("creation."):
                 _check_release_unlock(c, rep, rel, b, after, reasons)
+            # relógio de treino só anda pelo dado, e o marco gasto sai dos pendentes (rules/progression.json#training_clock)
+            if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
+                _check_training(c, rep, rel, turn, b, after)
             # morte é permanente (SM §1, §15)
             if b.get("status") == "dead" and after.get("status") != "dead":
                 if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):
@@ -668,6 +671,43 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             for e in after.get("edges", []):
                 if int(e.get("bond", 0)) > int(old_edges.get(e.get("to"), 0)):
                     rep.error("BOND_IN_SKIP", f"{rel}: vínculo com {e.get('to')} não sobe em time skip (SM §32)")
+
+
+def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:
+    """Relógio = o de antes + as semanas roladas neste turno (engine train) − os marcos gastos com 'treino:<arte>'."""
+    u = c.universe
+    cid = after.get("id")
+    ops_here = [o for o in turn.get("state_changes", []) or [] if o.get("file") == rel]
+    old_tech = {t.get("name") for t in (before.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict)}
+    spent: dict[str, int] = {}
+    for o in ops_here:  # +1 atributo por marco
+        art = str(o.get("reason") or "").removeprefix("treino:") if str(o.get("reason") or "").startswith("treino:") else None
+        if art and o.get("op") == "inc" and str(o.get("path", "")).startswith("stats.attributes.") and isinstance(o.get("value"), int):
+            spent[art] = spent.get(art, 0) + max(0, o["value"])
+    for t in (after.get("abilities") or {}).get("techniques", []) or []:  # técnica nova com origem no treino
+        if isinstance(t, dict) and t.get("name") not in old_tech and str(t.get("source") or "").startswith("treino:"):
+            art = t["source"].removeprefix("treino:")
+            spent[art] = spent.get(art, 0) + 1
+    b_clocks, a_clocks = ({a: v.get("clock") for a, v in (doc.get("training") or {}).items() if isinstance(v, dict)} for doc in (before, after))
+    rolls = [r for r in turn.get("rolls", []) or [] if r.get("actor") == cid and isinstance(r.get("training"), dict)]
+    arts = set(spent) | {a for a in set(b_clocks) | set(a_clocks) if b_clocks.get(a) != a_clocks.get(a)} | {r["training"].get("art") for r in rolls}
+    for art in sorted(a for a in arts if a):
+        clock = b_clocks.get(art) or {}
+        mod = R.training_mod(u, before, art)[0]
+        for r in (r for r in rolls if r["training"].get("art") == art):
+            if r["training"].get("weekly_mod") != mod:
+                rep.error("TRAINING_CLOCK", f"{rel}: rolagem de treino em {art} com modificador {r['training'].get('weekly_mod')} ≠ {mod} da ficha")
+            clock = R.training_advance(u, clock, r.get("dice") or [], mod)
+        expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
+                    "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}
+        got = {k: int((a_clocks.get(art) or {}).get(k, 0)) for k in expected}
+        if expected["pendentes"] < 0:
+            rep.error("TRAINING_SPEND", f"{rel}: {spent[art]} marco(s) de treino em {art} gastos sem marco pendente "
+                                        f"(o relógio fecha marco pelo engine train; rules/progression.json#training_clock)")
+        elif got != expected:
+            rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.clock = {got}, mas o dado e os gastos dão {expected} — o relógio anda só "
+                                        f"pelo engine train, e cada marco gasto ('treino:{art}') baixa 1 pendente no mesmo turno "
+                                        f"(rules/progression.json#training_clock)")
 
 
 def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, after: dict, reasons: list[str]) -> None:

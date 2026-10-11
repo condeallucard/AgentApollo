@@ -227,6 +227,29 @@ def soul_ruler(u: Universe, background: dict | None) -> str | None:
     return f"{head}: {soul['voice']}" + (f" — {echo['rule']}" if echo.get("rule") else "")
 
 
+def training_mod(u: Universe, ch: dict, art: str) -> tuple[int, str]:
+    """Modificador do teste semanal de treino: atributo da arte + bônus do rank nela (rules/progression.json#training_clock)."""
+    tc = u.rules("progression")["training_clock"]
+    ab = ch.get("abilities") or {}
+    attr = max(tc["attributes"].get(art, tc["attributes"]["default"]), key=lambda a: effective_attribute(u, ch, a)[0])
+    value = effective_attribute(u, ch, attr)[0]
+    rank = (ab.get("sword") or {}).get("rank") if art == "espada" else (ab.get("disciplines") or {}).get(art)
+    rb = attack_bonus(u, rank) if rank else 0
+    rb = 0 if rb == "narrative" else int(rb)
+    return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art}={rank or '—'} → {rb:+d}"
+
+
+def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int) -> dict:
+    """Relógio depois das semanas roladas: a folga soma (falha desconta, piso 0) e o marco fecha no limiar."""
+    tc = u.rules("progression")["training_clock"]
+    prog, marcos, pend = (int((clock or {}).get(k, 0)) for k in ("progress", "marcos", "pendentes"))
+    for d in dice:
+        prog = max(0, prog + d + mod - int(tc["dc"]))
+        if prog >= int(tc["threshold_base"]) * (marcos + 1) ** int(tc["threshold_power"]):
+            prog, marcos, pend = 0, marcos + 1, pend + 1
+    return {"progress": prog, "marcos": marcos, "pendentes": pend}
+
+
 def speed(u: Universe, ch: dict) -> str | None:
     """Deslocamento pela faixa da AGI efetiva, subida pelo maior mechanics.speed_band de traço, técnica ou poder herdado
     (rules/attributes.json#speed_by_band); None para quem corre como gente comum."""
