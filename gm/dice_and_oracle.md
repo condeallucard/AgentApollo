@@ -155,6 +155,14 @@ lista é uma rede de segurança, não a regra: o que escapa dela está em
 
 Se a existência deu NÃO, não se rola a descoberta: não há o que achar ali.
 
+**A CD de achar segue quem escondeu.** Pista que alguém escondeu (registro
+adulterado, carta oculta, objeto guardado) tem a CD da passiva de quem
+escondeu, no atributo do jeito que escondeu: `--dc passive:<autor>:INT` em
+papel e registro, `:AGI` em objeto. Pista sem autor (rastro, ruína, resíduo)
+vai pela ameaça do rank (`threat:<rank>`). A faixa de ameaça não mede quem
+escondeu: CD crua aqui supõe um autor que a ficha não tem
+(`rules/checks.json#skills.*.hidden_dc`; achado klein_caelwyn T000125).
+
 ### 3. Pista central não morre num dado
 
 A pista de que o **fio ativo** precisa para andar (`threads.json`) nunca

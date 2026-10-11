@@ -160,6 +160,16 @@ class CheckProvenanceTest(SandboxCase):
         self.assertTrue(res["roll"]["manual"])
         self.assertIn("À MÃO", res["provenance"])
 
+    def test_hand_dc_to_find_what_someone_hid_points_to_their_passive(self):
+        """Achado klein_caelwyn T000125: CD 18 à mão para achar o que a tesoureira escondeu no livro-caixa, quando a régua
+        é a passiva dela (passive:npc_odilia:INT = 13). Investigação e Percepção com CD crua apontam a passiva."""
+        res = checks.run_check(self.c, PC, None, "18", skill="investigacao", rng=scripted(10))
+        self.assertIn("--dc passive:<quem escondeu>", res["provenance"])
+        res = checks.run_check(self.c, PC, None, "passive:npc_bruno:INT", skill="investigacao", rng=scripted(10))
+        self.assertNotIn("quem escondeu", res["provenance"])
+        res = checks.run_check(self.c, PC, "FOR", "18", rng=scripted(10))
+        self.assertNotIn("quem escondeu", res["provenance"])
+
     def test_scale_gives_advantage_against_lower_rank(self):
         # Ana: agua intermediário; Bruno: maior rank = fogo iniciante → diferença 1 → vantagem
         res = checks.run_check(self.c, PC, "INT", "passive:npc_bruno:INT", rank_of="agua", vs="npc_bruno", rng=scripted(4, 15))

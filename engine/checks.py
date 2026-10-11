@@ -178,6 +178,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if rank_bonus == "narrative":
         rank_bonus = 0
     dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+    if manual_dc and skill and entry.get("hidden_dc"):  # achado klein_caelwyn T000125: CD 18 à mão contra a passiva 13 da autora
+        dc_note += f" · se alguém escondeu, a CD é a passiva dele: --dc {entry['hidden_dc']} (rules/checks.json#skills)"
     is_pc = actor == c.meta.get("player_character")
     if is_pc and str(dc_spec).split(":")[0] == "social":
         _guard_social_check(c, turn, skill, attr, vs)
