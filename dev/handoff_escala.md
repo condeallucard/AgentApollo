@@ -3,6 +3,16 @@
 > Arquivo de retomada do chat Dev depois do `/clear`. Leia inteiro antes de agir.
 > O chat SESSÃO segue em **JOGO**: **não toque no `RETOMAR.md`** nem use a skill `fechar`.
 
+## 0. Estado (2026-10-10, fim do dia)
+
+Passos **a–h feitos** na `escala` (`2dda2ec` attack · `a1e0919` feito casual ·
+`4889510` piso de PV · `0c0c39b` deslocamento · `99297e3` treino · `aa6ec0a`
+técnicas · `38493bb` replay 21/21 · `842fc52` docs) e **juntados ao `main`**
+(passo i); worktree removido. O OOC geral ao DM foi entregue no chat Dev.
+Próximo: **passo j** (mecânica de falar a magia → `programa.md` do piloto →
+jogador cego). Observação aberta para o autor: crítico frequente entre Santos
+com Estilo (`dev/achados.md`).
+
 ## 1. Onde está o trabalho
 
 - **Branch `escala`** numa cópia isolada (git worktree):

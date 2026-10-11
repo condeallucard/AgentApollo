@@ -21,7 +21,31 @@
   Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
   skill `rpg-turn`.
 
+- 2026-10-10 · dev (`dev/playtest/escala_replay.py`, 10 duelos Klein × Lorenz) ·
+  **Para o autor decidir: crítico frequente entre Santos com Estilo.** Margem
+  10+ é crítico (dados em dobro, `rules/checks.json#degrees`). O Klein ataca
+  com +9 contra a CA 13 do Lorenz; com a vantagem da Corte Celeste, crita em
+  ~58% dos golpes, e o dano médio sobe de ~39 (8d8+3) para 65. O duelo ainda
+  dura 3 golpes com o piso de 160, mas quase sempre exatos. Opções: deixar
+  (Santo contra Santo distraído é assim); CA de Santo mais alta; ou crítico só
+  com 20 natural quando há vantagem. Arquivos: `rules/checks.json#degrees`,
+  `rules/combat.json#critical`.
+
 ## Resolvidos
+
+- 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
+  `dev/handoff_escala.md`) · **O sistema não tinha escala para o jogador cego
+  testar.** O sucesso não dizia o tamanho; 2+ ranks e atributo muito acima da
+  tarefa ainda rolavam; Santo de PV 10–24 caía com 1–2 golpes; atributo
+  sobre-humano não tinha imagem; deslocamento não existia; treino era só horas
+  narradas; técnica era só texto. **Resolvido (branch `escala`, 2026-10-10):**
+  folga 📐 no `check` e no `attack`; feito casual com `stats.casual_feats`
+  (`CASUAL_FEATS_MISSING`); piso de PV Santo 160 / Rei 300
+  (`PV_BELOW_RANK_FLOOR`); deslocamento por faixa de AGI (`speed_band`);
+  `engine train` com relógio verificado pelo apply (`TRAINING_CLOCK`,
+  `TRAINING_SPEND`); técnica com mecânica e origem (`--tecnica`,
+  `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE`). O replay de turnos reais
+  passa 21/21. Ajuste de ficha da `klein_caelwyn` vai por OOC.
 
 - 2026-10-10 · dev (leitura do SM §17–18 + `engine cast` na `klein_caelwyn`) ·
   **Sobrecarga ×10 saía mais fraca que ×5.** O `cast` do Klein com `--rank santo
