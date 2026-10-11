@@ -1,6 +1,6 @@
 """Replay de turnos reais da klein_caelwyn com as regras da escala, numa CÓPIA ISOLADA (o workspace real não é tocado).
 
-Rodar: python dev/playtest/escala_replay.py   (2026-10-10, passo g do dev/handoff_escala.md)
+Rodar: python dev/playtest/escala_replay.py   (2026-10-10, passo g do dev/session-handoff.md)
 Antes, aplica na cópia o ajuste de ficha que o OOC vai propor (piso de PV, imagens de CAR/CON, origem da Corte Celeste,
 speed_band do Ao; os textos e números aqui são de exemplo: na campanha, o DM propõe e o jogador aprova). Depois refaz
 T000043 (ritual), T000063/T000113/T000115 (testes), T000084 (treino) e um duelo contra o Lorenz, e confere contra o SM:

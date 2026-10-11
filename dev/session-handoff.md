@@ -1,6 +1,6 @@
 # Handoff — escala, feats e o jogador cego (Dev, 2026-10-10)
 
-> Arquivo de retomada do chat Dev depois do `/clear`. Leia inteiro antes de agir.
+> Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve). Leia inteiro antes de agir.
 > O chat SESSÃO segue em **JOGO**: **não toque no `RETOMAR.md`** nem use a skill `fechar`.
 
 ## 0. Estado (2026-10-10, fim do dia)

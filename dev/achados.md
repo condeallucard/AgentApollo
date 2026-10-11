@@ -34,7 +34,7 @@
 ## Resolvidos
 
 - 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
-  `dev/handoff_escala.md`) · **O sistema não tinha escala para o jogador cego
+  `dev/session-handoff.md`) · **O sistema não tinha escala para o jogador cego
   testar.** O sucesso não dizia o tamanho; 2+ ranks e atributo muito acima da
   tarefa ainda rolavam; Santo de PV 10–24 caía com 1–2 golpes; atributo
   sobre-humano não tinha imagem; deslocamento não existia; treino era só horas
