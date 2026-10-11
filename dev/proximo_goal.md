@@ -16,13 +16,24 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
 
 ## Fica com o autor (fora do /goal)
 
-- Revisar as faixas `rpg_adaptation` da rodada 1: bens miúdos (`rules/economy.json#items`),
-  `rules/combat.json#hp_recovery`, `rules/domain.json#military_proportionality` e
-  `#vassal_obligations`, `rules/narration.json#earth_terms`.
-- Revisar as réguas de mesa da rodada 2 que faltam: passo de devoção ±10 por turno
-  (`rules/domain.json#popular_sentiment.devotion`), prazos de migração 14/60 dias e faixas
-  10 %/2 % (`rules/domain.json#population_attraction`), e a leitura de que o Continente
-  Demônio aceita poligamia (`#marriage_and_family.polygamy_customs`).
+- **Revisões de 2026-10-11: tudo fica, como recomendado**, sobre 123 turnos da `klein_caelwyn`.
+  Quase nenhuma dessas regras foi usada, então as que o piloto exercita voltam com os dados dele
+  (`dev/playtest/rodada3/programa.md` §5):
+  - faixas `rpg_adaptation` da rodada 1:
+    - bens miúdos (`economy.json#items`): usados em 15 turnos, nenhum retcon de preço; fica;
+    - `combat.json#hp_recovery`: 0 usos (o Klein nunca perdeu PV); fica até o piloto;
+    - `domain.json#military_proportionality` (2 %/10 %) e `#vassal_obligations` (5–20 %): 0 usos;
+      ficam, e o piloto do Rei exercita;
+    - `narration.json#earth_terms`: 0 avisos, sem ruído; fica.
+  - da rodada 2:
+    - devoção ±10, migração 14/60 dias e 10 %/2 %, poligamia no Continente Demônio: 0 usos;
+      ficam, e voltam com os dados do piloto (fases 1 e 3).
+  - guia de nomes `cult_nomes`: fica.
+  - `policies/content.md` §1.5: fica (só a numeração da lista foi corrigida).
+  - diárias de escolta (`economy.json#escort.daily`): 2 escoltas curtas pagas pela faixa D
+    (35 e 40 cobres); a diária nunca foi usada; fica.
+- ~~Revisar as faixas `rpg_adaptation` da rodada 1~~ (revisadas em 2026-10-11, acima).
+- ~~Revisar as réguas de mesa da rodada 2 que faltam~~ (revisadas em 2026-10-11, acima).
   **Revisadas pelo autor em 2026-10-07**, sobre 104 turnos da `klein_caelwyn`:
   - vínculo ±1 por turno fica;
   - renome 60 para a reação da Igreja fica.
@@ -30,10 +41,8 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
   O defeito era outro: o vínculo mudou 7 vezes, todas até o T019, e o renome foi gravado uma
   vez só (T027). Por isso entrou a revisão de fim de sessão (`engine session review`, skill
   `rpg-end-session`), que lista vínculo parado e fama sem revisão; o DM decide cada item.
-- Revisar o guia de nomes (`canon/culture/costumes.json#cult_nomes`) e a decisão
-  de `policies/content.md` §1.5.
-- Revisar as diárias de escolta (`rules/economy.json#escort.daily`, 2026-10-05): derivadas
-  da faixa da quest ÷ dias típicos (curta ≈ 5, longa ≈ 25), sem número no SM.
+- ~~Revisar o guia de nomes e a decisão de `policies/content.md` §1.5~~ (fica, 2026-10-11).
+- ~~Revisar as diárias de escolta~~ (fica, 2026-10-11).
 - ~~Revisar o oráculo~~ **revisado pelo autor em 2026-10-07**, sobre as 33 consultas da
   `klein_caelwyn`:
   - faixa do "mas" (5 pontos de cada lado) fica;

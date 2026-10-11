@@ -39,6 +39,8 @@
      romântico espera a vida adulta dos envolvidos.
 3. **Consentimento na ficção.** Interesse de NPC é conquistado, nunca
    automático, e o "não" de um NPC é "não".
+4. **Temas pesados com peso e sem gratuidade.** Escravidão, guerra, pobreza
+   e perda aparecem com detalhe concreto, sem sermão e sem espetáculo.
 5. **Violência sexual existe no mundo, nunca em cena** (decisão do autor de
    2026-10-04). Em Mushoku Tensei
    há escravidão sexual (SM §31); um PC vilão pode cometer esse crime contra
@@ -50,8 +52,6 @@
    recusa combinar com `intimidade`/`sexual` (`CONTENT_ELIDED`) e confere
    que todos são adultos (`CONTENT_POLICY`) — menores e corpo infantil,
    nunca, nem como fato fora de cena.
-4. **Temas pesados com peso e sem gratuidade.** Escravidão, guerra, pobreza
-   e perda aparecem com detalhe concreto, sem sermão e sem espetáculo.
 
 ## 2. O que é configurável (sessão zero)
 
