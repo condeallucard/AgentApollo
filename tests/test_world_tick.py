@@ -9,6 +9,7 @@ eventos agendados disparam; rumores viajam com atraso pelo tipo de local
 
 from __future__ import annotations
 
+import json
 import unittest
 
 from support import PC, START_DAY, SandboxCase, character, create, op
@@ -310,6 +311,30 @@ class SceneClockTest(SandboxCase):
         to_evening = 19 * 60 - int(self.reopen().clock["minute"])
         self.assertNotIn("TIME_LABEL_CLOCK", codes(self.play(time={"advance_minutes": to_evening},
                                                              scene={"time_label": f"começo da noite do dia {day}"})))
+
+
+class SceneLocationTest(SandboxCase):
+    """Achado klein_caelwyn T000127: a cena ficou no solar por 6 turnos com a ficha do PC no palácio, e o validate calou.
+    Quem está presente tem a ficha no lugar da cena; o patrono aparece de fora sem sair do lugar dele."""
+
+    def mismatched(self):
+        return [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "SCENE_LOCATION_MISMATCH"]
+
+    def test_present_with_sheet_elsewhere_warns(self):
+        self.play(scene={"location": "loc_asura", "present": [PC]})
+        self.assertEqual(len(self.mismatched()), 1)
+        self.play(state_changes=[op("gm", "set", f"entities/characters/{PC}.json", "location", "loc_asura")])
+        self.assertEqual(self.mismatched(), [])
+
+    def test_patron_is_not_moved(self):
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "location", "loc_asura")],
+                  scene={"location": "loc_vila", "present": [PC, "npc_bruno"]})
+        self.assertEqual(len(self.mismatched()), 1)
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["patron"] = {"id": "npc_bruno", "presence": "presente"}  # só o id importa aqui
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.mismatched(), [])
 
 
 class ScheduledHourTest(SandboxCase):

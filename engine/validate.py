@@ -582,11 +582,17 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
         return
     if scene.get("location") and c.location(scene["location"]) is None:
         rep.error("REF", f"cena em local inexistente: {scene['location']}", "scene.json")
+    patron = ((c.meta.get("config") or {}).get("patron") or {})
     for who in scene.get("present", []):
         ch = c.character(who)
         if ch is None:
             rep.error("REF", f"presente inexistente: {who}", "scene.json")
-        elif ch.get("stub"):
+            continue
+        # o patrono aparece de fora do mundo, sem sair do lugar dele (rules/origins.json#patron.dials.presence_form)
+        if scene.get("location") and ch.get("location") != scene["location"] and who != (patron.get("id") if isinstance(patron, dict) else None):
+            rep.warn("SCENE_LOCATION_MISMATCH", f"{who} está em cena em {scene['location']}, e a ficha diz {ch.get('location')}: "
+                                                f"mova a ficha (set location) no turno que o leva (achado klein_caelwyn T000127)", "scene.json")
+        if ch.get("stub"):
             rep.error("STUB_IN_SCENE", f"{who} entra em cena ainda como esboço: complete a ficha (aparência, atributos, "
                                        f"'stub' fora) no mesmo turno da primeira aparição (SM §6)", "scene.json")
     off = cal_mod.label_mismatch(c.universe.calendar(), scene.get("time_label") or "", c.clock)
