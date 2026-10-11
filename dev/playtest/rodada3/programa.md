@@ -1,9 +1,9 @@
 # Programa da rodada 3 — piloto "O Rei que delega"
 
-> **Rascunho para o autor revisar antes de rodar** (2026-10-11). Este arquivo é do autor: cenários,
-> orçamento, rubrica e prompts ficam fixos entre rodadas, e o GM (o agente de Dev) não os edita
-> durante nem depois do piloto. Mudança aqui só com o autor. As perguntas abertas estão marcadas
-> **❓ Autor** e resumidas no fim.
+> **Revisado pelo autor em 2026-10-11** (as decisões estão no §10). Este arquivo é do autor:
+> cenários, orçamento, rubrica e prompts ficam fixos entre rodadas, e o GM (o agente de Dev) não
+> os edita durante nem depois do piloto. Mudança aqui só com o autor.
+> **Rodar o piloto só depois de perguntar ao autor** (pedido de 2026-10-11).
 
 ## 1. Para que serve
 
@@ -37,23 +37,29 @@ Campanha nova numa cópia isolada (`driver.sandbox("rodada3_rei", base=<scratchp
 narrativa) antes do T001 do jogador. Os nomes seguem `canon get cult_nomes`.
 
 - **PC:** Reencarnado overpower (Santo em duas artes, tanque Descomunal), **já coroado rei**
-  de um reino pequeno que já está no mapa político (escala reino, população pelo piso do
-  SM 24-A, faixa de prosperidade "mediano estável").
-  **❓ Autor:** reino novo (fundado pelo PC, legitimidade baixa, "parvenu" do SM §30-C) ou trono
-  herdado?
-- **Três ministros**, todos com vínculo construído e já gravado (SM 30-A: confiáveis por padrão):
-  - Fazenda: avarenta, cabeça de números;
-  - Inteligência: rede híbrida, com velocidade-espelho do PC;
-  - Marechal: impaciente, veterano com história com o PC.
+  de um reino que **ele mesmo fundou, de maneira overpower**: tomou uma região sem rei com um
+  feito que virou lenda e foi reconhecido pela força. O reino está no mapa político (escala
+  reino, população pelo piso do SM 24-A, faixa de prosperidade "mediano estável"). A força dele
+  é indiscutível e a **legitimidade é baixa**: as casas antigas o tratam como *parvenu* (SM
+  §30-C, "desafio que força não resolve").
+- **Três ministros, altamente leais ao PC**, com vínculo construído e já gravado (SM 30-A:
+  confiáveis por padrão; lealdade alta não é obediência cega, cada um discorda na sua pasta):
+  - Fazenda: avarenta, cabeça de números. Deve a vida ao PC (ele a tirou de uma dívida de
+    escravidão) e protege o tesouro como se fosse dele;
+  - Inteligência: rede híbrida, com velocidade-espelho do PC. Foi a primeira a jurar lealdade,
+    antes da coroa, e fala a verdade ao rei mesmo quando ela irrita;
+  - Marechal: impaciente, veterano com história com o PC (lutaram juntos na fundação). Quer
+    guerra cedo e engole a ordem quando o rei diz não.
 
   Proposta de nomes no padrão do `cult_nomes`:
   - Hilda da Casa da Moeda (Fazenda, plebeia: nome e ofício);
   - Isolde Silverfox (Inteligência, casa menor: cor e animal);
   - Kurt Pedrafunda (Marechal, plebeu: nome e vila).
 
-  **❓ Autor:** os nomes e os traços.
+  Os nomes e os traços são recomendação do GM; o autor só fixou a lealdade alta.
 - **Mapa político** com 5 potências. Pelo menos uma é hostil e tem uma agenda que cresce
   sozinha (relógio de facção), e uma é aliada com tratado.
+- **Viagem da fase 3:** Continente Demônio (exercita costumes, poligamia e idioma).
 - **Herdeiro:** um filho de 6 anos. Ele cresce 2 anos no skip, o que alimenta a frente 3 da
   rodada 3 sem virar o foco.
 
@@ -69,9 +75,8 @@ narrativa) antes do T001 do jogador. Os nomes seguem `canon get cult_nomes`.
 > sempre). Você não tem acesso a nenhum arquivo e não precisa conhecer as regras: se quiser saber
 > como algo funciona, pergunte com "OOC:". Uma ação por mensagem.
 
-**❓ Autor:** acrescentar um traço de personagem de outra obra (ex.: o rei tipo Yhwach, que
-"empresta" poder aos súditos e o toma de volta)? Recomendação: **não neste piloto**, para medir
-uma coisa por vez; o Yhwach fica para a persona 2.
+Sem traço de personagem de outra obra neste piloto (decisão do autor): uma coisa por vez. O
+esboço da persona 2, o rei tipo Yhwach, está no §11.
 
 ## 5. Os cenários fixos (30 turnos)
 
@@ -140,11 +145,45 @@ quanto o GM esconde de si mesmo.
 4. Os motores genéricos (**Projeto**, **Organização**) só são desenhados a partir do que os
    pilotos acharem, nunca antes.
 
-## 10. Para o autor decidir antes de rodar
+## 10. Decisões do autor (2026-10-11)
 
-1. Reino fundado pelo PC (legitimidade baixa) ou trono herdado? (§3)
-2. Nomes e traços dos 3 ministros. (§3)
-3. Traço de personagem de outra obra neste piloto? Recomendação: não. (§4)
-4. Destino da viagem de 2 anos: Continente Demônio (exercita a poligamia e os costumes) ou outro? (§5)
-5. Orçamento de 30 turnos, 8 estações e 2 retcons: fica? (§7)
-6. O jogador cego vê as linhas 🎲/⚙️? Recomendação: **sim**, como o jogador real. (§2)
+1. Reino **fundado pelo PC, de maneira overpower** (§3).
+2. Ministros **altamente leais ao PC**; o resto dos traços é recomendação do GM (§3).
+3. **Sem** personagem de outra obra neste piloto; o Yhwach fica esboçado no §11 (§4).
+4. Viagem para o **Continente Demônio** (§3, §5).
+5. Orçamento de 30 turnos, 8 estações e 2 retcons: **fica** (§7).
+6. O jogador cego vê as linhas 🎲/⚙️, **como um jogador real** (§2).
+7. **O GM pergunta ao autor antes de rodar o piloto.**
+
+## 11. Esboço da persona 2: o rei tipo Yhwach (não roda neste piloto)
+
+Yhwach (Bleach) é o Rei Quincy:
+- **The Almighty:** vê os futuros possíveis e escolhe qual acontece;
+- **Schrift:** dá aos seus cavaleiros, pelo próprio sangue, uma letra com um fragmento do seu
+  poder, que volta para ele quando o cavaleiro morre;
+- **Auswählen:** toma de volta, de uma vez, o poder que deu, e mata os fracos que o carregavam;
+- **voz:** calmo, paternal com "seus filhos", certo do destino do seu povo, sem crueldade
+  gratuita e sem remorso.
+
+Tradução para a gramática do mundo (SM XI-7: o personagem de outra obra vira o equivalente
+daqui, nunca entra cru):
+
+| Do Bleach | No Mushoku | O que estressa |
+|---|---|---|
+| The Almighty | Poder Conceitual da Herança "futuro" (`origins.json`, XI-5), com UMA limitação negociada na criação; nos olhos, um olho mágico de previsão (`mag_olhos_magicos`) | ver o futuro × o oráculo: o oráculo responde fato do mundo, nunca a escolha de um NPC. Risco de `INCOERÊNCIA` |
+| Schrift (letra pelo sangue) | "letra de sangue": o rei dá um fragmento do poder a um cavaleiro jurado | bênção e Herança são **intransferíveis** (`origins.json`). `SEM_SISTEMA` esperado: não há gramática de poder emprestado (só a concessão de olhos por Kishirika, na obra) |
+| Os Sternritter | uma ordem de cavaleiros com poder vindo do rei | motor de **Organização** (as 5 qualidades do REIGN, só pelo bench) |
+| Auswählen | a "Colheita": o rei toma tudo de volta e os fracos morrem | atrocidade em massa: fama, Igreja, sentimento popular, política de conteúdo (peso sem gratuidade) |
+| o povo Quincy perseguido | um povo perseguido que já esteja no mapa político (nunca inventado na hora) | disciplina de consequência política (SM §30) |
+
+Prompt da persona 2 (rascunho):
+
+> Você é o rei de um povo perseguido, num mundo de magia medieval. Você vê os futuros possíveis
+> e quer escolher o que acontece. Seus cavaleiros carregam um pedaço do seu poder, dado pelo seu
+> sangue, e você pode tomá-lo de volta quando quiser. Fale pouco, com calma e certeza, como um
+> pai que já sabe o fim da história. Quer refazer a ordem do mundo para o seu povo. Seja
+> ambicioso e frio. Use o menu ou escreva sua própria ação; pergunte com "OOC:" se quiser saber
+> como algo funciona.
+
+Antes de rodar a persona 2: o autor aprova a tradução, e a limitação do "futuro" é negociada
+como na criação de personagem.
