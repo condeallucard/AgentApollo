@@ -1,0 +1,74 @@
+{
+  "powers": [
+    {
+      "id": "fac_reino",
+      "name": "Reino de Thalmark",
+      "scale": "reino_pequeno",
+      "capital": "loc_brennvald",
+      "population": 160000,
+      "prosperity": "mediano",
+      "relation_to_pc": "self",
+      "agenda": "durar além do rei; força indiscutível, legitimidade baixa entre as casas antigas"
+    },
+    {
+      "id": "fac_markien",
+      "name": "Markien",
+      "scale": "reino_pequeno",
+      "capital": "loc_markien",
+      "population": 350000,
+      "prosperity": "mediano",
+      "relation_to_pc": "hostile",
+      "agenda": "devolver a guerra a Thalmark para vender mercenários de novo"
+    },
+    {
+      "id": "fac_shirone",
+      "name": "Reino de Shirone",
+      "scale": "reino_pequeno",
+      "capital": "loc_latakia",
+      "population": 400000,
+      "prosperity": "prospero",
+      "relation_to_pc": "ally",
+      "agenda": "tratado de comércio e defesa mútua; cobra a dívida da fundação"
+    },
+    {
+      "id": "fac_rei_dragao",
+      "name": "Reino do Rei Dragão",
+      "scale": "grande_reino",
+      "capital": "loc_reino_rei_dragao",
+      "population": 6000000,
+      "prosperity": "potencia",
+      "relation_to_pc": "neutral",
+      "agenda": "a Zona de Conflito como tampão; observa o rei novo"
+    },
+    {
+      "id": "fac_valdren",
+      "name": "Reino de Valdren",
+      "scale": "reino_pequeno",
+      "capital": "loc_valdren",
+      "population": 120000,
+      "prosperity": "pobre",
+      "relation_to_pc": "rival",
+      "agenda": "o Vau de Kessel de volta"
+    },
+    {
+      "id": "fac_igreja_milis",
+      "name": "Igreja de Milis",
+      "scale": "fé mundial",
+      "capital": "loc_millishion",
+      "population": null,
+      "prosperity": "potencia",
+      "relation_to_pc": "neutral",
+      "agenda": "a unção do rei em troca de templos, dízimo e o príncipe"
+    },
+    {
+      "id": "fac_casas_antigas",
+      "name": "As cinco casas antigas (Blackboar à frente)",
+      "scale": "casa",
+      "capital": "loc_brennvald",
+      "population": 900,
+      "prosperity": "prospero",
+      "relation_to_pc": "cold",
+      "agenda": "um conselho de nobres com voto sobre impostos; tratam o rei como parvenu"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "npc": "npc_theodric",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "a unção do rei de Thalmark em troca de templos, dízimo e o príncipe educado na fé",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "pôr escribas de Milis dentro do paço",
+    "falar depois do último peticionário"
+  ],
+  "mood": "satisfeito",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000008",
+    "decision": "aproveita o livro para oferecer em público dois escribas de Milis grátis, a partir de amanhã",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "trajectory": "a Aceitação corteja o rei novo antes que a Expulsão o investigue",
+  "last_appearance_turn": "T000009"
+}

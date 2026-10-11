@@ -1,0 +1,30 @@
+{
+  "last_tick": null,
+  "turns_since_npc_initiative": 1,
+  "scheduled": [
+    {
+      "id": "SCH0001",
+      "day": 162020,
+      "status": "pending",
+      "description": "a pessoa de Isolde entra a serviço na casa de campo dos Blackboar (ordem do rei no T000004: saber, sem agir sem aviso)",
+      "event": {
+        "type": "npc_offscreen",
+        "summary": "Uma pessoa da rede de Isolde entra a serviço na casa de campo dos Blackboar",
+        "location": "loc_thalmark",
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0002",
+      "day": 162089,
+      "status": "pending",
+      "description": "revisão do pedágio do Vau: Ulrich e Hilda contam os papéis da estação com o rei (promessa pública do T000006: volta atrás em público se a conta não fechar)",
+      "event": {
+        "type": "social",
+        "summary": "Fim da prova do pedágio do Vau: Ulrich e Hilda trazem os papéis da estação para o rei",
+        "location": "loc_paco_brennvald",
+        "importance": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "rumors": [
+    {
+      "id": "R0001",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "fac_igreja_milis"
+      ],
+      "statement": "na primeira audiência da primavera o rei mandou o cônego de Milis esperar depois do último barqueiro, e sentou sem coroa",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0002",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "loc_vau_kessel",
+        "fac_shirone"
+      ],
+      "statement": "o rei mudou o pedágio do Vau: o desconto de Shirone agora vai com a carga, em qualquer barco, e o barqueiro do Vau pode disputar o frete",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0003",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "statement": "o rei vai fazer com as próprias mãos medidas de pedra para o reino inteiro, e foi a rainha quem escolheu o alqueire",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0004",
+      "about_event": null,
+      "about": [
+        "pc_benedikt"
+      ],
+      "statement": "o rei mandou escrever cada sentença num livro, com o porquê, para que caso igual tenha decisão igual, seja quem for o juiz",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0005",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "npc_marthe"
+      ],
+      "statement": "o rei criou uma caixa da guarda: viúva de guarda morto em serviço recebe metade do soldo até o filho crescer, e a primeira foi a viúva do Vau",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    }
+  ]
+}

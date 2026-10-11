@@ -1,0 +1,334 @@
+{
+  "turn": "T000008",
+  "session": "S0001",
+  "base_revision": 7,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 524
+  },
+  "player_input": "3 + porquê: livro de petições com quem, de onde, o quê, a decisão e o porquê; caso igual, decisão igual, seja quem for o juiz; cópia com o arauto e com Hilda. Chama a viúva primeiro.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [],
+    "summary": "cria o Livro das Petições com o porquê de cada decisão (caso igual, decisão igual) e chama a viúva"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_theodric.json",
+    "canon org_igreja_milis (escolas de 5 anos)",
+    "world/domains/dom_reino.json#ministros (verba do marechal)",
+    "rules/economy.json (sem tabela de soldo)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ordem do rei, sem resistência. As casas antigas perguntam se o 'igual' chega a elas. Mundo vivo (3 turnos sem iniciativa): Theodric avança o plano da Igreja oferecendo dois escribas grátis (o pé dentro do paço). A viúva Marthe pede o soldo do marido morto em serviço; Kurt confirma e diz que o reino nunca teve soldo de viúva. O soldo de guarda (6 pratas/mês) é número do GM, coerente com a verba do marechal (~1,5 Ouro por homem por estação).",
+  "npc_decisions": [
+    {
+      "npc": "npc_theodric",
+      "decision": "aproveita o livro para oferecer em público dois escribas de Milis grátis, a partir de amanhã",
+      "initiative": true,
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "intentions": [
+          "pôr escribas de Milis dentro do paço",
+          "falar depois do último peticionário"
+        ],
+        "mood": "satisfeito"
+      }
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "confirma a morte do guarda em serviço e diz ao rei que o reino nunca teve soldo de viúva",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_marthe",
+      "decision": "pede o soldo do marido morto em serviço",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "entities/characters/npc_marthe.json",
+      "value": {
+        "id": "npc_marthe",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Marthe",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "outono",
+            "day": 7
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "uns trinta anos, magra, ombros caídos; lenço preto amarrado sob o queixo; mãos vermelhas de lavar roupa em água fria",
+          "personality": "envergonhada de pedir, firme no que precisa",
+          "voice": "curta, sem enfeite",
+          "background": "viúva de um guarda do Vau afogado em serviço no inverno de K449; dois filhos pequenos; lava roupa",
+          "earth_background": null,
+          "wants": "o soldo do marido para criar os filhos",
+          "wound": "o gelo levou o marido e o reino esqueceu dele",
+          "unique": "não sabe o que fazer com os olhos diante do trono"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 50,
+            "max": 50,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 40
+        },
+        "location": "loc_paco_brennvald",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0004",
+        "scope": "dominio:dom_reino",
+        "turn": "T000008",
+        "text": "Livro das Petições (ordem do rei, K450): cada petição é escrita com quem pediu, de onde, o que pediu, o que se decidiu e por quê, em duas cópias (arauto e Fazenda). Caso igual, decisão igual, seja quem for o rei ou o juiz"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "o soldo de um guarda do reino de Thalmark é 6 pratas por mês; não existe soldo para viúva de guarda morto em serviço",
+      "about": [
+        "dom_reino"
+      ],
+      "tags": [
+        "guarda",
+        "soldo"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "no inverno de K449 um guarda do Vau morreu em serviço, na patrulha da noite: o gelo cedeu no meio do Vau e levou ele e o cavalo; deixou a viúva Marthe e dois filhos pequenos",
+      "about": [
+        "npc_marthe",
+        "loc_vau_kessel"
+      ],
+      "tags": [
+        "guarda"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "o cônego Theodric ofereceu em público ao rei dois escribas de Milis, sem custo, para o Livro das Petições",
+      "about": [
+        "npc_theodric",
+        "fac_igreja_milis"
+      ],
+      "tags": [
+        "igreja"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "o rei mandou escrever cada sentença num livro, com o porquê, para que caso igual tenha decisão igual, seja quem for o juiz",
+      "about": [
+        "pc_benedikt"
+      ],
+      "accurate": true,
+      "origin": "loc_brennvald"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na audiência, o rei cria o Livro das Petições (quem, de onde, o quê, a decisão e o porquê, em duas cópias) e declara caso igual, decisão igual; um senhor das casas antigas pergunta se vale para o nobre; o cônego Theodric oferece dois escribas de Milis sem custo",
+      "actors": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_pax",
+        "npc_ulrich"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "A viúva Marthe pede o soldo do marido, guarda do Vau morto em serviço no inverno; Kurt confirma e diz que o reino nunca teve soldo de viúva",
+      "actors": [
+        "npc_marthe",
+        "npc_kurt",
+        "pc_benedikt"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_adelheid",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Livro das Petições criado (caso igual, decisão igual); Theodric oferece escribas; a viúva Marthe pede o soldo do marido.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_paco_brennvald",
+    "time_label": "manhã",
+    "present": [
+      "pc_benedikt",
+      "npc_theodric",
+      "npc_hilda",
+      "npc_kurt",
+      "npc_marthe",
+      "npc_adelheid",
+      "npc_pax",
+      "npc_ulrich"
+    ],
+    "situation": "audiência: primeira petição do livro, a viúva Marthe diante do trono; Theodric ofereceu escribas; ainda faltam o ferreiro, a moenda e o pasto",
+    "last_image": "Hilda esperando com o ábaco parado"
+  },
+  "menu": {
+    "options": [
+      "\"O soldo do seu marido segue para você até o menor dos seus filhos fazer catorze anos. E vai para o livro: vale para toda viúva de guarda morto em serviço.\"",
+      "\"Um ano de soldo, de uma vez, e lugar na guarda para o seu filho quando ele tiver idade.\"",
+      "[Antecedente: economia e finanças] \"Hilda: um cobre de cada soldo vai para uma caixa da guarda. Guarda morto em serviço, a caixa paga a viúva. Esta primeira, o tesouro paga até a caixa encher.\"",
+      "\"Cônego, aceito os escribas, mas eles escrevem e ensinam a ler o que eu mandar, e respondem a Hilda.\"",
+      "\"Senhor, igual para todos. Quando um nobre vier pedir, o livro decide por ele do mesmo jeito.\" (ao senhor de veludo)"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_theodric",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_marthe",
+    "npc_adelheid",
+    "npc_pax",
+    "npc_ulrich",
+    "fac_casas_antigas",
+    "fac_igreja_milis",
+    "loc_vau_kessel",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 cônego de Milis (depois das petições) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)\n\nO salão demora a entender e entende de uma vez. Um murmúrio corre pelos bancos do Vale e do Vau, de boca em boca, e volta mais alto: caso igual, decisão igual. Nas cadeiras de espaldar alto, o mais velho dos quatro senhores de veludo apoia as mãos nos joelhos.\n\n— Igual para o nobre e para o barqueiro, Majestade? — pergunta, cortês, sem levantar.\n\nNinguém responde por ele. Hilda escreve \"duas cópias\" na margem do livro e resmunga que tinta também é dinheiro.\n\nNa primeira fila, o cônego Theodric descruza as mãos.\n\n— Sua Majestade descreve o que a Igreja faz há séculos com o livro da Santa — diz, gentil, para que todos ouçam. — Caso igual, sentença igual. E um livro assim precisa de mãos que escrevam. Milis tem escribas, Majestade. Ensinamos a ler em cinco anos qualquer criança que nos confiem. Ofereço dois, a partir de amanhã, sem custo para o tesouro.\n\nO arauto espera o fim da frase e bate o cajado.\n\n— Marthe, viúva do guarda do Vau!\n\nEla vem do fundo com uma criança no colo e outra pela mão. Tem uns trinta anos, é magra e de ombros caídos, o lenço preto amarrado sob o queixo, as mãos vermelhas de lavar roupa em água fria. Para onde Ulrich parou, a três passos do estrado, e não sabe o que fazer com os olhos.\n\n— Majestade. Meu marido era da guarda do Vau. Morreu no inverno, de serviço. Pagavam seis pratas por mês a ele. Desde que ele morreu, não pagam nada a ninguém. — A criança no colo puxa o lenço dela. — Eu lavo roupa. Não dá.\n\nKurt dá um passo à frente antes que alguém pergunte.\n\n— Era dos meus — diz, e a voz grossa de quartel sai mais baixa que de costume. — Patrulha da noite. O gelo cedeu no meio do Vau e levou ele e o cavalo. Não tem viúva de guarda com soldo neste reino, Benedikt. Nunca teve. Ninguém pensou nisso.\n\nHilda não diz nada. Faz a conta no ábaco de osso, uma conta só, e espera.\n\n🏛️ Leitura do salão: o povo está esperando a primeira decisão do livro, porque sabe que ela vale para a próxima viúva; as casas antigas querem saber se \"igual\" vai chegar até elas; a Igreja ofereceu as mãos que escrevem, e com elas um pé dentro do paço.\n\n1. \"O soldo do seu marido segue para você até o menor dos seus filhos fazer catorze anos. E vai para o livro: vale para toda viúva de guarda morto em serviço.\"\n2. \"Um ano de soldo, de uma vez, e lugar na guarda para o seu filho quando ele tiver idade.\"\n3. [Antecedente: economia e finanças] \"Hilda: um cobre de cada soldo vai para uma caixa da guarda. Guarda morto em serviço, a caixa paga a viúva. Esta primeira, o tesouro paga até a caixa encher.\"\n4. \"Cônego, aceito os escribas, mas eles escrevem e ensinam a ler o que eu mandar, e respondem a Hilda.\"\n5. \"Senhor, igual para todos. Quando um nobre vier pedir, o livro decide por ele do mesmo jeito.\" (ao senhor de veludo)\n6. Outra ação (descreva)",
+  "revision_after": 8,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 534,
+    "label": "K450 Primavera 1, 08:54"
+  },
+  "assigned": {
+    "events": [
+      "E000013",
+      "E000014"
+    ],
+    "knowledge": [
+      "K0066",
+      "K0067",
+      "K0068",
+      "K0069",
+      "K0070",
+      "K0071",
+      "K0072",
+      "K0073",
+      "K0074",
+      "K0075",
+      "K0076",
+      "K0077",
+      "K0078",
+      "K0079"
+    ],
+    "facts": [
+      "F0007",
+      "F0008",
+      "F0009"
+    ],
+    "rumors": [
+      "R0004"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T02:41:44+00:00"
+}

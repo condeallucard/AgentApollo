@@ -1,0 +1,21 @@
+{
+  "from": "npc_kurt",
+  "edges": [
+    {
+      "to": "pc_benedikt",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "a guerra contra Markien",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 4,
+          "why": "lutaram lado a lado na fundação"
+        }
+      ]
+    }
+  ]
+}

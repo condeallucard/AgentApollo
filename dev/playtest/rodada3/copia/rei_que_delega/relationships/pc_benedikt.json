@@ -1,0 +1,89 @@
+{
+  "from": "pc_benedikt",
+  "edges": [
+    {
+      "to": "npc_hilda",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 3,
+          "why": "libertou-a e confiou-lhe o tesouro"
+        }
+      ]
+    },
+    {
+      "to": "npc_isolde",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 3,
+          "why": "a primeira a jurar"
+        }
+      ]
+    },
+    {
+      "to": "npc_kurt",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 3,
+          "why": "lutaram juntos na Noite da Muralha"
+        }
+      ]
+    },
+    {
+      "to": "npc_pax",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 5,
+          "why": "filho"
+        }
+      ]
+    },
+    {
+      "to": "npc_adelheid",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": true,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 5,
+          "why": "casaram em K443"
+        }
+      ],
+      "conjuge": {
+        "costume": "plebe_central",
+        "desde_turn": "T000001"
+      }
+    }
+  ]
+}

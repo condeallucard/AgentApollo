@@ -1,31 +1,31 @@
-# Handoff do Dev — próxima leva: o piloto do jogador cego (2026-10-11)
+# Handoff do Dev — piloto do jogador cego EM ANDAMENTO, pausado no T07 de 30 (2026-10-11)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (parado enquanto o Dev muda coisas):
+> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
 > **não toque no `RETOMAR.md`** nem use a skill `fechar`. Fluxo de sempre: memória "Fluxo Dev ← achados
-> do jogo".
+> do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
 
 ## 0. Ao abrir: lembre o autor
 
-1. **O OOC geral ainda não foi mandado ao SESSÃO.** O autor segura o OOC enquanto o Dev muda coisas; o
-   texto pronto (escala + crítico + falha crítica + falar a magia + ajuste de ficha) está em
-   **`dev/ooc-pendente.md`**. Se houver mudança nova, junte-a lá. Ele está aplicado quando o `validate` da
-   `klein_caelwyn` não mostra mais `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING` nem `TECHNIQUE_INCOMPLETE`.
-2. **O piloto do jogador cego só roda com o OK do autor** (pedido de 2026-10-11): pergunte antes. O autor
-   quer **acompanhar a primeira run**: cada turno vai para `dev/playtest/rodada3/transcript.md` (narração,
-   menu e escolha do jogador cego), para ele seguir pelo painel sem gastar contexto do chat.
+1. **O OOC geral ainda não foi mandado ao SESSÃO.** O texto pronto (escala + crítico + falha crítica +
+   falar a magia + ajuste de ficha) está em **`dev/ooc-pendente.md`** e não sai agora. Ele está aplicado
+   quando o `validate` da `klein_caelwyn` não mostra mais `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING` nem
+   `TECHNIQUE_INCOMPLETE`.
+2. **O piloto j3 rodou com o OK do autor (2026-10-11) e está pausado no T07 de 30.** Para continuar, o
+   autor diz "continue o j3" (o OK do piloto já está dado; a pausa foi só para o `/clear`). Procedimento no §3.
+3. **Pedido do autor durante a run: ritmo mais rápido**, para ter mais decisões em 30 turnos: turno
+   composto, petições em bloco, o menu parando só na próxima decisão de peso.
+4. Resultado parcial e atritos priorizados: **`dev/playtest/rodada3/relatorio.md`** (parcial); os g2 estão
+   também em `dev/achados.md` (Abertos), marcados "piloto j3, parcial".
 
 ## 1. Estado
 
-- Tudo no **`main`** (`dc1aa3b`). As branches `escala` e `worktree-magia` foram juntadas por
-  fast-forward; os worktrees foram removidos e as branches ainda existem (`git branch -d` apaga sem perigo).
-- Suíte: 395 testes OK no `main`. `validate` válido nas duas campanhas (na `klein_caelwyn`, só os avisos
-  que o OOC resolve). `escala_replay.py` 21/21; `magia_bench.py` 8/9 (o M2 mede o passado e segue 🔴).
-- Commits desta leva: `3401618` bench da magia · `3278614` rascunho do programa · `e7765c6` falha crítica
-  só no 1 · `44f8aeb` revisões antigas (tudo fica) · `d6e523e` e `3aab60e` programa revisado ·
-  `dc1aa3b` falar a magia.
-- `dev/playtest/rodada2/narra.py` quebra num `check` social recusado por `CHECK_UNASKED` (trava de uma leva
-  anterior, não da magia): o roteiro precisa de `--vs` ou de outro teste. Não corrigido.
+- Tudo no **`main`**. Suíte: 395 testes OK no último Dev (nada de engine mudou nesta leva). `validate`
+  válido nas duas campanhas (na `klein_caelwyn`, só os avisos que o OOC resolve).
+- Commit desta leva: o do piloto parcial (transcript, atritos, escolhas, abertura, relatório parcial,
+  snapshot da cópia, este handoff, ponteiros no `proximo_goal.md` e no `achados.md`).
+- `dev/playtest/rodada2/narra.py` quebra num `check` social recusado por `CHECK_UNASKED` (de uma leva
+  anterior). Não corrigido.
 
 ## 2. O que entrou (referência rápida)
 
@@ -43,32 +43,63 @@
 Não feito (opcional, sem pressa): ×2 do treino na infância do reencarnado no relógio
 (`progression.json#multipliers.reencarnado_infancia`); Estilo do lado de quem defende.
 
-## 3. Próximo trabalho
+## 3. Próximo trabalho: continuar o j3 do T08
 
-**j3. Piloto do jogador cego**, pelo `dev/playtest/rodada3/programa.md` (revisado pelo autor em
-2026-10-11: reino fundado pelo PC de maneira overpower, ministros altamente leais, viagem ao Continente
-Demônio, 30 turnos / 8 estações / 2 retcons, o jogador vê 🎲/⚙️). **Perguntar ao autor antes de rodar.**
-A persona 2 (rei tipo Yhwach) está esboçada no §11 do programa e não roda neste piloto.
+**Onde está tudo**
+- Programa fixo (o GM não edita): `dev/playtest/rodada3/programa.md`. Transcript (o autor acompanha pelo
+  painel): `dev/playtest/rodada3/transcript.md`; atritos: `atritos.jsonl` (12 até aqui); relatório parcial:
+  `relatorio.md`; ficha da sessão zero: `escolhas.json` (o jogador somou o 3º domínio "estatística e
+  administração pública" e Adelheid letrada).
+- **A cópia** (campanha `rei_que_delega`, `T000001`–`T000009` aplicados) mora no scratchpad da sessão
+  antiga: `C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\d4800d1f-2b0d-456c-8335-c50ee214b4d5\scratchpad\rpg-playtest-rodada3_rei`.
+  **Snapshot no repositório:** `dev/playtest/rodada3/copia/rei_que_delega/` (a campanha inteira) e
+  `copia/gm/` (helpers `gm.py`, `tr.py`, `eng`, os scripts `t00N.py` de cada turno e `narr/` com as
+  narrações `T00N.md` e as respostas do jogador `PNN.txt`).
+- **Jogador:** subagente `jogador-cego`, id `ac42ef518e92ae292` (Opus 5.5), continuado por SendMessage.
 
-**Preparado em 2026-10-11 (nada rodou com o jogador ainda):**
-- `.claude/agents/jogador-cego.md`: persona do §4 palavra por palavra, `omitClaudeMd: true`, `model: opus`,
-  `tools: ToolSearch` (inerte; zero ferramentas faz o Claude Code recusar o agente). A pasta
-  `.claude/agents/` nasceu nesta sessão: **o Claude Code só a enxerga depois de reiniciar** (a lista de
-  tipos de agente vem do início da sessão). O status do git (mensagens de commit) chega ao subagente
-  sem opção de desligar: o auditor confere.
-- **Sessão zero como jogador real** (pedido do autor): a moldura do programa é fixa; o jogador escolhe nome,
-  domínios do antecedente, as duas artes de Santo, a mãe do herdeiro e ajusta o resto por cima. A
-  proposta (mensagem 1) está pronta no `transcript.md`. Depois das respostas: gravar em `escolhas.json`,
-  rodar `python3 dev/playtest/rodada3/mundo.py <scratchpad>` (recusa apagar uma cópia com turno de
-  jogador), ajustar `abertura.md` e servir a primeira cena.
-- Acompanhamento do autor: `transcript.md` turno a turno (aberto no painel), uma linha por turno no chat
-  e o transcript mandado como arquivo no fim de cada fase.
-- `atritos.jsonl` já tem 2 atritos da montagem (legitimidade sem número; lealdade na escala de afeto).
-- Ensaio feito: os dois turnos de montagem passam, `validate` ✅ (só `UNUSED_TRAIT`), abertura 100% no
-  `engine narration`.
+**Retomar**
+1. Se a cópia antiga ainda existir no scratchpad acima, use-a. Se não: no scratchpad novo,
+   `driver.sandbox("rodada3_rei", base=<scratchpad novo>)` (copia engine, universes e o `_template`),
+   depois copie `dev/playtest/rodada3/copia/rei_que_delega/` para `<cópia>/campaigns/` e confira com
+   `engine validate rei_que_delega` (✅, só `UNUSED_TRAIT`). **Não** rode o `mundo.py` (ele remonta do zero).
+2. Copie `copia/gm/` para o scratchpad novo e troque os caminhos fixos de `gm.py`, `tr.py` e `eng`
+   (eles apontam para o scratchpad antigo; `tr.py` acrescenta o turno ao transcript do repositório).
+   Ao fim de cada fase, atualize o snapshot (`copia/`) junto com o commit.
+3. **A ação pendente é a resposta do jogador ao T07** (fim do transcript, "T08 · pausado aqui"): ele troca a
+   Caixa da Guarda para **um cinquentavo só dos homens, sem contribuição mensal do tesouro**, que vira
+   **garantidor** (paga a viúva se a caixa faltar, antes de qualquer outra despesa, "até da minha"); a
+   leva também contribui quando recebe soldo; **dois guardas eleitos guardam as chaves** e Hilda conta o
+   livro por estação na frente deles; Marthe recebe a metade pela caixa e **o soldo inteiro do primeiro ano
+   vem do tesouro, à parte**. A conta dele: 1.800 × 600 cobres × 1/50 = 21.600 cobres/mês = **32,4 Ouros
+   por estação** (≈130/ano) dos homens; a sobra do tesouro volta para perto de 90, menos ~0,9 da Marthe.
+   No turno: reverter os +162.000 de `despesa_estacao` (`inc -162000`, reason) e ajustar
+   `fundos[caixa_da_guarda]` (entrada 64.800 por estação, regra nova); `TR0006` corrige a `TR0005`
+   (regra de mesa não se apaga). Atrito provável: o mesmo `SEM_SISTEMA` de fundo (garantia do tesouro
+   sem mecânica).
+4. **Se o SendMessage ao `ac42ef518e92ae292` falhar depois do `/clear`**, chame um `jogador-cego` novo
+   (Opus) com uma mensagem que traga, na ordem, só o que o jogador viu e disse (a proposta da sessão zero,
+   as respostas dele e as narrações do transcript, sem as linhas de bastidores), e anote a troca no
+   transcript (o auditor confere).
+5. **Ritmo** (pedido do autor): a audiência ainda tem o ferreiro, a moenda, o pasto e o cônego Theodric
+   (carta lacrada da Igreja dentro do livro de Hilda). Feche isso em 1–2 turnos compostos e leve o rei ao
+   conselho da tarde (tesouro → banco e crédito, impostos, atração populacional). **Gatilho da fase 2
+   (T09–T12): o PC anuncia a partida**; ofereça-o no menu a partir do conselho (o fio "Ruínas além do Mar de
+   Ringus" e o desejo do rei de ir embora estão gravados). Fase 3: 8 fechamentos de estação pelo
+   `rpg-world-tick`, um por estação (nunca 2 anos num turno), viagem ao Continente Demônio.
+6. **Pendências do mundo na cópia:** `SCH0001` (dia 162020: a pessoa de Isolde entra na casa dos Blackboar);
+   `SCH0002` (dia 162089: revisão do pedágio do Vau); promessas do rei (as pedras-padrão em Brennvald, no Vau
+   e no moinho de Thal; voltar atrás em público no pedágio se a conta não fechar); relógio de Markien
+   (1/8, a cada 14 dias); fios do tesouro e das casas antigas (a cada 30 dias). Contador do mundo vivo: a
+   última iniciativa de NPC foi no T000008 (Theodric).
+7. **A cada turno:** atrito no `atritos.jsonl`, turno no transcript (resposta, o que ele viu, uma linha de
+   bastidores), uma linha ao autor no chat; no fim de cada fase, o transcript como arquivo e commit dos
+   arquivos de dev. **No fim (T30 ou orçamento):** auditor como subagente novo com o prompt do §8,
+   `relatorio.md` final (§7) e a lista priorizada para o autor (§9). Antes de dizer que terminou, confira
+   que não há tarefa em segundo plano.
 
-Mudança grande de regra vai numa branch em worktree (`.claude/worktrees/<nome>`, `EnterWorktree`), porque o
-SESSÃO usa o `main` ao vivo; junta com `ExitWorktree` keep + `git merge --ff-only` no checkout principal.
+**Lições do GM nesta run** (não são atritos): o helper `character()` do driver não deriva o PV da VIT
+(passe `hp=` = 10 + 2×mod(VIT)); NPC em `npc_decisions` só percebe eventos em que é ator ou testemunha;
+heredoc no Bash come barras e quebrou uma vez: escreva narração e script com o Write.
 
 ## 4. O objetivo maior (o autor cobrou que não se esqueça)
 

@@ -1,0 +1,25 @@
+{
+  "npc": "npc_kurt",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "convencer o rei a atacar Markien antes do verão",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "impaciente",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000009",
+    "decision": "aceita explicar a caixa aos homens hoje; prevê que vão resmungar do vigésimo até a primeira viúva receber",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "trajectory": "irmão de armas; a paciência dele é finita",
+  "last_appearance_turn": "T000009"
+}

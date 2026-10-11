@@ -1,0 +1,21 @@
+{
+  "from": "npc_isolde",
+  "edges": [
+    {
+      "to": "pc_benedikt",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "ser ouvida antes da decisão, não depois",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 4,
+          "why": "jurou lealdade antes da coroa"
+        }
+      ]
+    }
+  ]
+}

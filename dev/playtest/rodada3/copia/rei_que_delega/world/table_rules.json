@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "TR0001",
+      "scope": "dominio:dom_reino",
+      "turn": "T000004",
+      "text": "Arquivo da Inteligência (ordem do rei, K450): cada informação registrada por escrito com data, fonte e confiança de 1 a 5, em cifra, numa sala do paço de duas chaves (Isolde e o rei), para que o sucessor leia o que se sabia e por quê"
+    },
+    {
+      "id": "TR0002",
+      "scope": "dominio:dom_reino",
+      "turn": "T000006",
+      "text": "Pedágio do Vau de Kessel (decreto do rei, em prova até o fim da primavera de K450): o meio pedágio do tratado acompanha a carga do mercador de Shirone em qualquer barco; cada carga com desconto leva papel em duas vias (mercador, selo, carga, quantidade, destino), uma com o coletor e outra com o barqueiro; papel falso tira o desconto do barqueiro e do barco; carga do reino paga inteiro; revisão com Ulrich e Hilda no fim da estação"
+    },
+    {
+      "id": "TR0003",
+      "scope": "dominio:dom_reino",
+      "turn": "T000007",
+      "text": "Medida única do reino (decreto do rei, K450): um alqueire, uma vara e um peso, iguais no Vau, no Vale e em Brennvald; todo papel, imposto e venda de mercado contam por eles. O alqueire de referência é o de carvalho do moinho de Thal, escolhido pela rainha e pelos moleiros do Vale; o rei faz os padrões em pedra (praça de Brennvald, cais do Vau, moinho maior do Vale). No papel do pedágio, o mercador de Shirone escreve, o coletor confere e o barqueiro põe a marca dele"
+    },
+    {
+      "id": "TR0004",
+      "scope": "dominio:dom_reino",
+      "turn": "T000008",
+      "text": "Livro das Petições (ordem do rei, K450): cada petição é escrita com quem pediu, de onde, o que pediu, o que se decidiu e por quê, em duas cópias (arauto e Fazenda). Caso igual, decisão igual, seja quem for o rei ou o juiz"
+    },
+    {
+      "id": "TR0005",
+      "scope": "dominio:dom_reino",
+      "turn": "T000009",
+      "text": "Caixa da Guarda (Livro das Petições, primeira linha): todo guarda e soldado põe 1/20 do soldo por mês e o tesouro põe outro tanto; a caixa é da guarda e ninguém tira dela para outra coisa, nem o rei; viúva de guarda morto em serviço recebe metade do soldo até o filho mais novo fazer 14 anos; guarda aleijado em serviço, metade enquanto viver. A viúva Marthe recebe do tesouro o soldo inteiro no primeiro ano e depois a metade"
+    }
+  ]
+}

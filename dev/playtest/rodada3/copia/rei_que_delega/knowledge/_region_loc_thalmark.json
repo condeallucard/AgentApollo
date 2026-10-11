@@ -1,0 +1,24 @@
+{
+  "holder": "_region_loc_thalmark",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "o rei ergueu a Muralha numa noite só e matou o campeão de Markien com um golpe",
+      "about": [
+        "pc_benedikt"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

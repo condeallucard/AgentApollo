@@ -1,0 +1,167 @@
+{
+  "holder": "npc_isolde",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "K447, a Noite da Muralha: Benedikt ergue sozinho uma muralha de pedra de nove quilômetros entre três exércitos que disputavam o vale sem rei e, ao amanhecer, vence em duelo o capitão de Markien",
+      "about": [
+        "pc_benedikt",
+        "npc_kurt",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "K448: coroação de Benedikt I de Thalmark em Brennvald; as casas antigas comparecem e não se ajoelham",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_isolde",
+        "npc_kurt",
+        "npc_adelheid"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "um homem de Markien foi visto duas vezes na casa de campo dos Blackboar",
+      "about": [
+        "fac_markien"
+      ],
+      "source": "witnessed",
+      "via": null,
+      "confidence": "medium",
+      "secret": true,
+      "id": "K0014",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "A primeira audiência pública da primavera de K450 abre no Paço; o tesouro mal fecha",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_isolde",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0021",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "A sós no corredor, Isolde conta ao rei que um homem de Markien foi visto duas vezes na casa de campo dos Blackboar, lê a cadeira vazia como isca para o rei usar a força em público e aponta um cônego de Milis no salão",
+      "about": [
+        "pc_benedikt",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0024",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "um cônego de Milis chegou ontem pelo portão do rio, com carta selada, e pediu lugar na audiência",
+      "about": [
+        "fac_igreja_milis"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "a cadeira vazia dos Blackboar é isca: querem que o rei responda com força em público para as outras casas o chamarem de tirano",
+      "about": [
+        "fac_casas_antigas",
+        "pc_benedikt"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0026",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "A sós, o rei manda Isolde pôr alguém dentro da casa de campo dos Blackboar sem que ninguém aja sem avisá-lo, recusa a isca da cadeira vazia e ordena um arquivo escrito da Inteligência (data, fonte, confiança de 1 a 5); Isolde aceita, em cifra e com duas chaves",
+      "about": [
+        "pc_benedikt",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0028",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    }
+  ]
+}

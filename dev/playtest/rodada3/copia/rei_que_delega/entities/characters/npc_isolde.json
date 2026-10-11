@@ -1,0 +1,83 @@
+{
+  "id": "npc_isolde",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Isolde Silverfox",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 424,
+      "season": "inverno",
+      "day": 9
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "26 anos, alta, cabelo prateado cortado à altura do queixo, olhos verdes de raposa; roupa escura de casa menor, sem joia; anda sem fazer barulho",
+    "personality": "fria, leal acima de tudo; diz a verdade ao rei mesmo quando irrita",
+    "voice": "baixa, frases completas, nunca ri da própria piada",
+    "background": "caçula de uma casa menor arruinada pela guerra; jurou lealdade a Benedikt antes da coroa, na véspera da Noite da Muralha",
+    "earth_background": null,
+    "wants": "uma rede que veja o reino inteiro antes do inimigo",
+    "wound": "a casa dela caiu porque ninguém avisou a tempo",
+    "unique": "assobia uma nota só, baixinho, quando alguém mente na frente dela"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 15,
+      "VIT": 10,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 50,
+      "max": 50,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "vento": "intermediario"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 5000
+  },
+  "location": "loc_paco_brennvald",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_reino"
+  ]
+}

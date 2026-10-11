@@ -1,0 +1,36 @@
+{
+  "location": "loc_paco_brennvald",
+  "time_label": "manhã",
+  "present": [
+    "pc_benedikt",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_marthe",
+    "npc_adelheid",
+    "npc_pax",
+    "npc_theodric",
+    "npc_ulrich"
+  ],
+  "situation": "audiência: a primeira linha do Livro das Petições é a Caixa da Guarda; Hilda acaba de dizer que o vigésimo é demais; faltam o ferreiro, a moenda e o pasto, e o cônego espera",
+  "recent": [
+    "O rei põe a Igreja depois do povo e senta sem coroa; Ulrich do Vau pede o meio pedágio de Shirone para os barcos do Vau",
+    "Decreto do pedágio do Vau: o desconto de Shirone vai com a carga; papel em duas vias; prova até o fim da primavera. Adelheid aponta as medidas que não batem.",
+    "Medida única do reino decretada; o alqueire do moinho de Thal vira referência; o rei promete as pedras-padrão.",
+    "Livro das Petições criado (caso igual, decisão igual); Theodric oferece escribas; a viúva Marthe pede o soldo do marido.",
+    "Caixa da Guarda decretada; Marthe recebe o soldo inteiro no primeiro ano; Hilda: o vigésimo é demais e a sobra da primavera cai para 8 Ouros."
+  ],
+  "last_image": "o saquinho de couro no pescoço de Kurt parado",
+  "pending_menu": {
+    "options": [
+      "\"Então um centésimo. Corrija o livro: um centésimo dos homens e um centésimo do tesouro.\"",
+      "\"Fica o vigésimo. O que sobrar na caixa vira empréstimo a juro baixo para os próprios guardas.\"",
+      "[Antecedente: economia e finanças] \"Fica o vigésimo, mas só deles. O tesouro não põe nada; põe a garantia: se um dia a caixa faltar, o tesouro cobre.\"",
+      "\"Arauto: ferro, moenda e pasto vão para Hilda decidir pela verba dela, com o porquê no livro. Agora, o cônego.\"",
+      "Encerrar a audiência depois do cônego e chamar o conselho para a tarde: o tesouro inteiro na mesa."
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000009"
+  },
+  "pending_question": null,
+  "updated_turn": "T000009"
+}

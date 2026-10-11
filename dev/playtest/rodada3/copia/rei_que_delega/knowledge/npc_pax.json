@@ -1,0 +1,153 @@
+{
+  "holder": "npc_pax",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "A primeira audiência pública da primavera de K450 abre no Paço; o tesouro mal fecha",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_isolde",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0018",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "O rei volta ao salão; o cônego Theodric, da Igreja de Milis, adianta-se e pede em voz alta para ser ouvido antes das petições, com carta lacrada para o rei",
+      "about": [
+        "npc_theodric",
+        "pc_benedikt"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0032",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei recebe sem abrir a carta lacrada do cônego Theodric, entrega-a a Hilda e manda a Igreja falar depois do último peticionário, porque o povo chegou antes; senta no trono sem pôr a coroa",
+      "about": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0039",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei decreta que o meio pedágio do tratado acompanha a carga do mercador de Shirone em qualquer barco, com papel em duas vias e perda do desconto por papel falso, em prova até o fim da primavera, e promete voltar atrás em público se a conta não fechar; Ulrich aceita disputar o frete e avisa que metade dos barqueiros não escreve; Adelheid aponta que as medidas de Shirone, do Vau e do Vale não batem",
+      "about": [
+        "pc_benedikt",
+        "npc_ulrich",
+        "npc_adelheid",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0052",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei decreta a medida única do reino (alqueire, vara e peso), promete fazer ele mesmo os padrões em pedra em Brennvald, no Vau e no Vale, e pede à rainha e aos moleiros que escolham o alqueire; Adelheid aponta o alqueire de carvalho do moinho do pai e os moleiros confirmam em público; Ulrich escolhe a âncora como marca",
+      "about": [
+        "pc_benedikt",
+        "npc_adelheid",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0061",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei cria o Livro das Petições (quem, de onde, o quê, a decisão e o porquê, em duas cópias) e declara caso igual, decisão igual; um senhor das casas antigas pergunta se vale para o nobre; o cônego Theodric oferece dois escribas de Milis sem custo",
+      "about": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0069",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei decreta a Caixa da Guarda (1/20 do soldo de cada guarda e o mesmo do tesouro; metade do soldo à viúva de morto em serviço até o filho mais novo fazer 14, e ao aleijado enquanto viver) e dá à viúva Marthe o soldo inteiro no primeiro ano; Hilda conta cinco mortos desde a coroação e mostra que o vigésimo é demais e que a parte do tesouro come a sobra da primavera",
+      "about": [
+        "pc_benedikt",
+        "npc_marthe",
+        "npc_hilda",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0081",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    }
+  ]
+}

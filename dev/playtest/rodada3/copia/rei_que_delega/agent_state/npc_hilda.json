@@ -1,0 +1,25 @@
+{
+  "npc": "npc_hilda",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "fechar a estação sem pedir dinheiro a Shirone",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "tensa",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000009",
+    "decision": "conta cinco mortos em serviço desde a coroação e mostra ao rei que o vigésimo é demais e que a parte do tesouro come a sobra da estação",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "trajectory": "gratidão que vira zelo: leal, mas briga por cada moeda",
+  "last_appearance_turn": "T000009"
+}

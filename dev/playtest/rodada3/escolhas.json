@@ -1,5 +1,5 @@
 {
-  "_nota": "Proposta do GM para a sessão zero (Criação Express, gm/character_creation.md). O jogador cego ajusta por cima; o que ele mudar entra aqui e o mundo.py remonta a cópia antes do T001. A moldura fixa do programa.md §3 (rei, reino fundado overpower, três ministros leais, herdeiro de 6 anos) fica no mundo.py.",
+  "_nota": "Proposta do GM para a sessão zero (Criação Express, gm/character_creation.md). O jogador cego ajusta por cima; o que ele mudar entra aqui e o mundo.py remonta a cópia antes do T001. A moldura fixa do programa.md §3 (rei, reino fundado overpower, três ministros leais, herdeiro de 6 anos) fica no mundo.py. Sessão zero fechada pelo jogador cego em 2026-10-11: aceitou nome, artes e domínios, somou o domínio estatística e administração pública, Adelheid viva e letrada (aprendeu com ele), sem patrono.",
   "pc": {
     "nome": "Benedikt",
     "nome_regnal": "Benedikt I de Thalmark",
@@ -11,11 +11,12 @@
     "historia": "Filho de um ferreiro de vila no vale que veio a ser Thalmark. A guerra sem fim da Zona de Conflito queimou a vila quando ele tinha 15 anos; virou mercenário, depois espadachim e mago autodidata. Em K447, na Noite da Muralha, ergueu sozinho uma muralha de pedra entre três exércitos que disputavam o vale sem rei e, ao amanhecer, venceu em duelo o capitão de Markien que tentou passá-la. As vilas o aclamaram; em K448 foi coroado em Brennvald.",
     "quer": "instituições que funcionem sem ele, para poder ir embora viver aventuras",
     "ferida": "na vida anterior, alertou sobre a obra que desabou e ninguém ouviu; morreu nela",
-    "vida_anterior": "Engenheiro civil e economista de São Paulo, século XXI: projetou pontes e redes de saneamento, depois fez doutorado em economia do desenvolvimento e assessorou um banco de fomento. Morreu aos 41 no desabamento de uma obra que ele tinha mandado parar.",
+    "vida_anterior": "Engenheiro civil e economista de São Paulo, século XXI: projetou pontes e redes de saneamento, depois fez doutorado em economia do desenvolvimento e assessorou um banco de fomento. No banco de fomento vivia em planilha de governo: censo, cadastro de terras, tabelas de mortalidade, desenho de burocracia. Morreu aos 41 no desabamento de uma obra que ele tinha mandado parar.",
     "perfil": "especialista",
     "dominios": {
       "engenharia civil e saneamento": ["investigacao", "conhecimento"],
-      "economia e finanças": ["conhecimento", "persuasao"]
+      "economia e finanças": ["conhecimento", "persuasao"],
+      "estatística e administração pública": ["investigacao", "conhecimento"]
     },
     "atributos": {"FOR": 18, "AGI": 16, "VIT": 18, "INT": 20, "CON": 18, "CAR": 16},
     "marcos_fisicos": 4,
@@ -44,7 +45,7 @@
   "herdeiro": {"nome": "Pax", "nascimento": [444, "inverno", 3]},
   "mae_do_herdeiro": {"nome": "Adelheid", "viva": true, "nascimento": [425, "outono", 20],
                       "aparencia": "25 anos, baixa e firme, cabelo ruivo-escuro trançado, sardas, mãos de tecelã; olha nos olhos de quem fala com ela",
-                      "origem": "filha do moleiro do Vale de Thal; casou com Benedikt em K443, quando ele ainda era mercenário"},
+                      "origem": "filha do moleiro do Vale de Thal; casou com Benedikt em K443, quando ele ainda era mercenário; nesses sete anos aprendeu com ele a ler, escrever e fazer contas com os algarismos dele; entende de grão, de moenda, de pesagem e de como o povo do vale é enganado na medida"},
   "ministros": {
     "fazenda": "Hilda da Casa da Moeda",
     "inteligencia": "Isolde Silverfox",

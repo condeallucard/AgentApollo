@@ -1,0 +1,160 @@
+{
+  "id": "pc_benedikt",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Benedikt",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 422,
+      "season": "verao",
+      "day": 14
+    },
+    "physically_adult": null,
+    "origin": "reincarnated",
+    "appearance": "28 anos, 1,93 m, ombros de quem carregou pedra; mãos grandes e calejadas; cabelo castanho-escuro curto, barba aparada rente; olhos cinza-claros que medem tudo o que veem (vigas, distâncias, pessoas); cicatriz fina no queixo; veste lã cinza simples e a espada no quadril, a coroa só quando é obrigado",
+    "personality": "pragmático e direto; pensa em sistemas, não em pessoas, e se corrige quando percebe; impaciente com cerimônia; generoso com quem trabalha; ri de si mesmo",
+    "voice": "fala curta e concreta, números no meio da frase; pergunta 'quanto custa e quem paga' antes de 'é justo'",
+    "background": "Filho de um ferreiro de vila no vale que veio a ser Thalmark. A guerra sem fim da Zona de Conflito queimou a vila quando ele tinha 15 anos; virou mercenário, depois espadachim e mago autodidata. Em K447, na Noite da Muralha, ergueu sozinho uma muralha de pedra entre três exércitos que disputavam o vale sem rei e, ao amanhecer, venceu em duelo o capitão de Markien que tentou passá-la. As vilas o aclamaram; em K448 foi coroado em Brennvald.",
+    "earth_background": "Engenheiro civil e economista de São Paulo, século XXI: projetou pontes e redes de saneamento, depois fez doutorado em economia do desenvolvimento e assessorou um banco de fomento. No banco de fomento vivia em planilha de governo: censo, cadastro de terras, tabelas de mortalidade, desenho de burocracia. Morreu aos 41 no desabamento de uma obra que ele tinha mandado parar.",
+    "wants": "instituições que funcionem sem ele, para poder ir embora viver aventuras",
+    "wound": "na vida anterior, alertou sobre a obra que desabou e ninguém ouviu; morreu nela"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 18,
+      "AGI": 16,
+      "VIT": 18,
+      "INT": 20,
+      "CON": 18,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 160,
+      "max": 160
+    },
+    "mana": {
+      "current": 1500,
+      "max": 1500,
+      "category": "descomunal"
+    },
+    "ac": 13,
+    "physical_milestones": 4,
+    "casual_feats": {
+      "VIT": [
+        "atravessa a chuva gelada de camisa e não treme",
+        "leva um corte de raspão no braço e termina a frase antes de olhar",
+        "carrega sozinho uma viga de carvalho que dois homens arrastam"
+      ]
+    }
+  },
+  "abilities": {
+    "disciplines": {
+      "fogo": "avancado",
+      "agua": "avancado",
+      "terra": "santo",
+      "vento": "avancado",
+      "cura": "avancado",
+      "desintoxicacao": "avancado",
+      "golpe_divino": "avancado",
+      "barreira": "avancado",
+      "invocacao": "avancado"
+    },
+    "silent_casting": [
+      "agua",
+      "barreira",
+      "cura",
+      "desintoxicacao",
+      "fogo",
+      "golpe_divino",
+      "invocacao",
+      "terra",
+      "vento"
+    ],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "santo"
+    },
+    "touki": "desperto",
+    "techniques": [],
+    "traits": [
+      {
+        "id": "mestre_de_todas_as_artes",
+        "kind": "origin_blessing",
+        "tier": "supreme",
+        "name": "Mestre de Todas as Artes",
+        "effect": "vida adulta em AVANÇADO em todas as disciplinas + uma escola de espada + conjuração silenciosa; Santo+ ainda é jornada, mas autodidata (treina sem tutor no tempo normal)",
+        "mechanics": {
+          "self_taught": true
+        },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "corpo_abencoado",
+        "kind": "origin_blessing",
+        "tier": "major",
+        "name": "Corpo Abençoado",
+        "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento",
+        "mechanics": {
+          "VIT": 4
+        },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "avaliacao",
+        "kind": "origin_blessing",
+        "tier": "major",
+        "name": "Avaliação",
+        "effect": "olhar revela natureza/qualidade/condição de itens e criaturas; o detalhe cresce com o uso",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "maos_abencoadas",
+        "kind": "origin_blessing",
+        "tier": "minor",
+        "name": "Mãos Abençoadas",
+        "effect": "ofícios um degrau acima do treino",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "bolso_do_viajante",
+        "kind": "origin_blessing",
+        "tier": "minor",
+        "name": "Bolso do Viajante",
+        "effect": "inventário dimensional pessoal",
+        "mechanics": {
+          "dimensional_storage": true
+        },
+        "last_relevant_turn": null
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 400000
+  },
+  "location": "loc_paco_brennvald",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "Rei de Thalmark",
+    "o Rei da Muralha"
+  ],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_reino"
+  ]
+}

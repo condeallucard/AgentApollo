@@ -14,6 +14,17 @@
 Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (repositório local, sem remoto; só arquivos de dev, nunca campaigns/ nem RETOMAR.md). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, NÃO mude o RETOMAR.md se a campanha estiver em jogo (ele fica em JOGO); registre o resultado neste arquivo.
 ```
 
+## Piloto j3 do jogador cego (em andamento, pausado no T07 de 30, 2026-10-11)
+
+- Rodou com o OK do autor e foi pausado para o `/clear`. Para continuar: no chat Dev, "continue o j3";
+  o procedimento está no `dev/session-handoff.md` §3 (a cópia, o id do jogador, a ação pendente do T08).
+- Resultado parcial: `dev/playtest/rodada3/relatorio.md`. **12 atritos** (7 de gravidade 2, nenhum de 3),
+  ≈ 12,9 por 10 turnos em jogo. O sinal mais forte: **instituição sem motor** (arquivo da Inteligência,
+  Livro das Petições, Caixa da Guarda, medida única: tudo vira regra de mesa em texto, sem efeito), depois
+  economia do domínio sem valor por fonte e legitimidade e sentimento sem régua. Os g2 estão em
+  `dev/achados.md` (Abertos). Nada corrigido durante o episódio (`programa.md` §9).
+- Pedido do autor na run: ritmo mais rápido (turno composto, mais decisões por turno).
+
 ## Fica com o autor (fora do /goal)
 
 - **Revisões de 2026-10-11: tudo fica, como recomendado**, sobre 123 turnos da `klein_caelwyn`.

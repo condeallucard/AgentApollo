@@ -1,0 +1,33 @@
+from gm import *
+PC, TH, UL, HI, AD = "pc_benedikt", "npc_theodric", "npc_ulrich", "npc_hilda", "npc_adelheid"
+ops = [
+    {"by": "world", "op": "append", "file": "world/table_rules.json", "path": "rules", "value": {"id": "TR0002", "scope": "dominio:dom_reino", "turn": "T000006",
+        "text": "Pedágio do Vau de Kessel (decreto do rei, em prova até o fim da primavera de K450): o meio pedágio do tratado acompanha a carga do mercador de Shirone em qualquer barco; cada carga com desconto leva papel em duas vias (mercador, selo, carga, quantidade, destino), uma com o coletor e outra com o barqueiro; papel falso tira o desconto do barqueiro e do barco; carga do reino paga inteiro; revisão com Ulrich e Hilda no fim da estação"}},
+    {"by": "world", "op": "append", "file": "agent_state/world.json", "path": "scheduled", "value": {"id": "SCH0002", "day": 162089, "status": "pending",
+        "description": "revisão do pedágio do Vau: Ulrich e Hilda contam os papéis da estação com o rei (promessa pública do T000006: volta atrás em público se a conta não fechar)",
+        "event": {"type": "social", "summary": "Fim da prova do pedágio do Vau: Ulrich e Hilda trazem os papéis da estação para o rei", "location": "loc_paco_brennvald", "importance": 5}},
+     "reason": "decreto do rei na audiência (T000006)"},
+]
+go("T000006", "T006",
+   intent={"type": "social.talk", "actor": PC, "targets": [UL, HI], "summary": "decreto: o meio pedágio do tratado acompanha a carga de Shirone em qualquer barco, com papel em duas vias, em prova até o fim da primavera"},
+   relevant=True, consulted=["world/facts.json (pedágio 300/400/200)", "world/domains/dom_reino.json#tratados", "rules/domain.json#gdp (rotas comerciais)"],
+   resolution="Decreto do rei na própria audiência, sem resistência nem dado. A conta do rei confere com o fato gravado (a carga de Shirone quase não anda em barco do Vau): custo zero hoje para o tesouro; Hilda admite. O efeito real (frete que troca de casco, receita, prosperidade do Vau) fica para o fechamento da estação e para a revisão agendada. Consequências naturais da ficção: barqueiros iletrados, coletor único; Adelheid aponta as medidas diferentes (fato novo, saber dela, escolhido pelo jogador na sessão zero). Ritmo: o arauto lê as petições restantes em lista para o rei decidir em bloco (pedido do autor de acelerar).",
+   npc_decisions=[{"npc": UL, "decision": "aceita disputar o frete, mas avisa que metade dos barqueiros não escreve o próprio nome", "uses_knowledge": [], "perceived": ["@0"]},
+                  {"npc": HI, "decision": "confere a conta, admite que não custa os duzentos e aponta o custo do coletor único do Vau", "uses_knowledge": [], "perceived": ["@0"]},
+                  {"npc": AD, "decision": "pergunta em voz alta quem mede o quanto: as medidas de Shirone, do Vau e do Vale não batem", "uses_knowledge": [], "perceived": ["@0"]}],
+   state_changes=ops,
+   facts=[{"statement": "as medidas não batem no reino: o alqueire de Shirone é maior que o do Vale, e o do Vau é menor que o do moinho de Thal; no Vau, medida diferente é golpe antigo contra barqueiro e moleiro", "about": ["dom_reino", "loc_vau_kessel", "loc_vale_thal", "fac_shirone"], "tags": ["medidas", "comercio"], "domain": "world", "secret": False},
+          {"statement": "petições restantes da primeira audiência da primavera de K450: o soldo de um guarda morto no inverno para a viúva; ferro das pedreiras da Muralha a preço de reino para um ferreiro; a moenda de uma ponte caída disputada pelos moleiros do Vale; um pasto de beira de rio disputado por duas aldeias do Vau", "about": ["dom_reino"], "tags": ["audiencia"], "domain": "world", "secret": False}],
+   knowledge_changes=[{"holder": AD, "item": {"belief": "o alqueire de Shirone é maior que o do Vale, e o do Vau é menor que o do moinho do pai; a mesma carga vira três cargas no papel", "about": ["dom_reino", "fac_shirone"], "source": "witnessed", "confidence": "high"}}],
+   rumors=[{"statement": "o rei mudou o pedágio do Vau: o desconto de Shirone agora vai com a carga, em qualquer barco, e o barqueiro do Vau pode disputar o frete", "about": [PC, "loc_vau_kessel", "fac_shirone"], "accurate": True, "origin": "loc_brennvald"}],
+   events=[{"type": "social", "summary": "Na audiência, o rei decreta que o meio pedágio do tratado acompanha a carga do mercador de Shirone em qualquer barco, com papel em duas vias e perda do desconto por papel falso, em prova até o fim da primavera, e promete voltar atrás em público se a conta não fechar; Ulrich aceita disputar o frete e avisa que metade dos barqueiros não escreve; Adelheid aponta que as medidas de Shirone, do Vau e do Vale não batem",
+            "actors": [PC, UL, AD, HI], "location": "loc_paco_brennvald", "witnesses": ["npc_kurt", "npc_pax", TH], "importance": 5}],
+   memory={"episodic": "Decreto do pedágio do Vau: o desconto de Shirone vai com a carga; papel em duas vias; prova até o fim da primavera. Adelheid aponta as medidas que não batem.",
+           "persistent": [{"kind": "promise", "text": "O rei prometeu em público rever o pedágio do Vau com Ulrich e Hilda no fim da primavera e voltar atrás em público se a conta não fechar", "importance": 5, "related": [PC, UL, HI, "loc_vau_kessel"]}],
+           "resolve_persistent": [], "chronicle": None},
+   time={"advance_minutes": 15},
+   scene={"location": "loc_paco_brennvald", "time_label": "manhã", "present": [PC, TH, UL, HI, AD, "npc_kurt", "npc_pax"],
+          "situation": "audiência: o decreto do pedágio dado; o arauto leu as petições restantes (soldo da viúva, ferro, moenda, pasto); o cônego espera ser o último",
+          "last_image": "o cônego endireitando as costas atrás do último nome da lista"},
+   mentions=[PC, TH, UL, HI, AD, "npc_kurt", "npc_pax", "fac_shirone", "fac_casas_antigas", "loc_vau_kessel", "loc_vale_thal", "loc_paco_brennvald", "loc_muralha"],
+   content_flags=[])

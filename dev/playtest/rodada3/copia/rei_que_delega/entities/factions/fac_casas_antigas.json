@@ -1,0 +1,18 @@
+{
+  "id": "fac_casas_antigas",
+  "canon_ref": null,
+  "name": "As cinco casas antigas (Casa Blackboar à frente)",
+  "kind": "casa",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "fac_reino"
+  },
+  "agenda": "um conselho de nobres com voto sobre impostos, ou outro rei",
+  "members": [],
+  "clocks": [],
+  "heraldry": {
+    "animal": "javali",
+    "color": "negro",
+    "blazon": "javali negro em campo de ouro velho (Casa Blackboar, a primeira das cinco)"
+  }
+}

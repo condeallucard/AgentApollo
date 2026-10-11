@@ -1,0 +1,114 @@
+{
+  "threads": [
+    {
+      "id": "th_tesouro",
+      "title": "O tesouro mal fecha",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Hilda da Casa da Moeda chega à audiência com o livro aberto",
+      "clock": {
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 30,
+        "next_tick_day": 162030
+      },
+      "on_complete": "falta o soldo da guarda de verão: a guarda murmura",
+      "related": [
+        "dom_reino",
+        "npc_hilda"
+      ]
+    },
+    {
+      "id": "th_casas_antigas",
+      "title": "As casas antigas não se ajoelharam",
+      "nature": "politico",
+      "status": "active",
+      "hook": "a cadeira da Casa Blackboar vazia na audiência",
+      "clock": {
+        "segments": 8,
+        "filled": 1,
+        "cadence_days": 30,
+        "next_tick_day": 162030
+      },
+      "on_complete": "as casas antigas exigem um conselho de nobres com voto sobre impostos e acenam a outro pretendente",
+      "related": [
+        "fac_casas_antigas",
+        "fac_reino",
+        "dom_reino"
+      ]
+    },
+    {
+      "id": "th_markien",
+      "title": "Markien quer a guerra de volta",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Isolde Silverfox fala de agentes de Markien no Vau",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": null,
+        "next_tick_day": null
+      },
+      "on_complete": "",
+      "related": [
+        "fac_markien",
+        "dom_reino",
+        "npc_isolde"
+      ]
+    },
+    {
+      "id": "th_herdeiro",
+      "title": "Pax, seis anos",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "o menino escondido atrás do trono durante a audiência",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": null,
+        "next_tick_day": null
+      },
+      "on_complete": "",
+      "related": [
+        "npc_pax",
+        "pc_benedikt"
+      ]
+    },
+    {
+      "id": "th_igreja",
+      "title": "A Igreja quer ungir o rei",
+      "nature": "politico",
+      "status": "active",
+      "hook": "um cônego de Milis pede lugar na próxima audiência",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": null,
+        "next_tick_day": null
+      },
+      "on_complete": "",
+      "related": [
+        "org_igreja_milis",
+        "fac_igreja_milis",
+        "fac_reino"
+      ]
+    },
+    {
+      "id": "th_continente_demonio",
+      "title": "Ruínas além do Mar de Ringus",
+      "nature": "aventura",
+      "status": "active",
+      "hook": "mercadores do Porto do Vento falam de ruínas da Primeira Guerra abertas a aventureiros em Rikaris",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": null,
+        "next_tick_day": null
+      },
+      "on_complete": "",
+      "related": [
+        "loc_rikaris"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "dom_reino",
+  "nome": "Reino de Thalmark",
+  "escala": "reino",
+  "escala_populacao": "reino_pequeno",
+  "populacao": 160000,
+  "capital": "loc_brennvald",
+  "prosperidade": "mediano",
+  "imposto": 0.15,
+  "tesouro_copper": 1600000,
+  "renda_estacao": 14400000,
+  "despesa_estacao": 14263800,
+  "fontes": [
+    "trigo e moinhos do Vale de Thal",
+    "pedágio do Vau de Kessel",
+    "pedreiras da Muralha"
+  ],
+  "militar": {
+    "guarda": 1800,
+    "cavaleiros": 120,
+    "leva": 6000
+  },
+  "faccoes_internas": [
+    "fac_casas_antigas: as cinco casas antigas, a Casa Blackboar à frente; tratam o rei como parvenu"
+  ],
+  "vizinhos": {
+    "fac_markien": "hostil",
+    "fac_valdren": "frio",
+    "fac_shirone": "aliado"
+  },
+  "problemas_abertos": [
+    "o tesouro mal fecha",
+    "legitimidade baixa entre as casas antigas",
+    "Markien perdeu o mercado de mercenários"
+  ],
+  "projetos": [],
+  "divida": [
+    {
+      "credor": "fac_shirone",
+      "principal_copper": 6000000,
+      "juros_estacao": 0.02
+    }
+  ],
+  "tratados": [
+    {
+      "com": "fac_shirone",
+      "tipo": "comércio e defesa mútua",
+      "desde": "K448",
+      "termos": "pedágio reduzido no Vau de Kessel para Shirone; Shirone emprestou 3.000 Ouros na fundação"
+    }
+  ],
+  "casa": "fac_reino",
+  "ministros": [
+    {
+      "npc": "npc_hilda",
+      "pasta": "fazenda",
+      "traco": "avarenta",
+      "origem_da_confianca": "ele a libertou da escravidão por dívida",
+      "verba_estacao_copper": 1200000,
+      "delegacao": "verba"
+    },
+    {
+      "npc": "npc_isolde",
+      "pasta": "inteligencia",
+      "traco": "fala a verdade que irrita",
+      "origem_da_confianca": "a primeira a jurar, antes da coroa",
+      "verba_estacao_copper": 900000,
+      "delegacao": "verba"
+    },
+    {
+      "npc": "npc_kurt",
+      "pasta": "marechal",
+      "traco": "impaciente, quer guerra cedo",
+      "origem_da_confianca": "lutaram juntos na Noite da Muralha",
+      "verba_estacao_copper": 6000000,
+      "delegacao": "verba"
+    }
+  ],
+  "sentimento": {
+    "loc_brennvald": {
+      "aprovacao": 60,
+      "devocao": 64
+    },
+    "loc_vale_thal": {
+      "aprovacao": 64,
+      "devocao": 72
+    },
+    "loc_vau_kessel": {
+      "aprovacao": 45,
+      "devocao": 40
+    }
+  },
+  "fundos": [
+    {
+      "id": "caixa_da_guarda",
+      "nome": "Caixa da Guarda",
+      "dono": "a guarda do reino (o rei não tira dela)",
+      "desde_turn": "T000009",
+      "saldo_copper": 0,
+      "entrada_estacao_copper": 324000,
+      "regra": "1/20 do soldo de cada guarda e soldado + o mesmo do tesouro; viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14; aleijado em serviço, metade enquanto viver",
+      "pensionistas": [
+        {
+          "npc": "npc_marthe",
+          "copper_mes": 600,
+          "pago_por": "tesouro até a caixa encher",
+          "ate": "Primavera de K451 (depois 300 por mês até o filho mais novo fazer 14)"
+        }
+      ]
+    }
+  ]
+}

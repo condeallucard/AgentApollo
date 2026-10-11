@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Benedikt quer instituições que funcionem sem ele, para poder ir embora viver aventuras",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "wound",
+      "text": "na vida anterior, alertou sobre a obra que desabou e ninguém ouviu; morreu nela",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "decision",
+      "text": "Ordem do rei: ninguém age contra os Blackboar sem avisá-lo antes, nem Isolde nem Kurt; a cadeira vazia não se responde com força",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_isolde",
+        "npc_kurt",
+        "fac_casas_antigas"
+      ],
+      "events": [
+        "E000007",
+        "E000008"
+      ],
+      "created_turn": "T000004",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "promise",
+      "text": "O rei prometeu em público rever o pedágio do Vau com Ulrich e Hilda no fim da primavera e voltar atrás em público se a conta não fechar",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_ulrich",
+        "npc_hilda",
+        "loc_vau_kessel"
+      ],
+      "events": [
+        "E000011"
+      ],
+      "created_turn": "T000006",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0005",
+      "kind": "promise",
+      "text": "O rei prometeu em público fazer com as próprias mãos os padrões de pedra (alqueire, vara, peso) na praça de Brennvald, no cais do Vau e no moinho maior do Vale",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_adelheid",
+        "loc_brennvald",
+        "loc_vau_kessel",
+        "loc_vale_thal"
+      ],
+      "events": [
+        "E000012"
+      ],
+      "created_turn": "T000007",
+      "resolved_turn": null
+    }
+  ]
+}

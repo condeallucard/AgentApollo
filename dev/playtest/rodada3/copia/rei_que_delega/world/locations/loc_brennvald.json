@@ -1,0 +1,11 @@
+{
+  "id": "loc_brennvald",
+  "canon_ref": null,
+  "name": "Brennvald",
+  "kind": "cidade",
+  "parent": "loc_thalmark",
+  "fauna_band": null,
+  "description": "capital de pedra cinza na curva do rio; muralha velha remendada",
+  "size": "cidade_pequena",
+  "population": 14000
+}

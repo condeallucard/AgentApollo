@@ -1,0 +1,21 @@
+{
+  "npc": "npc_pax",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "ver a Muralha de perto",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "curioso",
+  "next_initiative": {
+    "day": 162006
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "admira o pai e quase não o vê",
+  "last_appearance_turn": "T000009"
+}

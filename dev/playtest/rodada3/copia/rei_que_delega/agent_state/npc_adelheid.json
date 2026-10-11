@@ -1,0 +1,25 @@
+{
+  "npc": "npc_adelheid",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "manter o filho longe da corte",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "orgulhosa e sem jeito",
+  "next_initiative": {
+    "day": 162005
+  },
+  "last_decision": {
+    "turn": "T000007",
+    "decision": "aceita escolher a medida e aponta o alqueire de carvalho do moinho do pai como o honesto, pedindo a confirmação dos moleiros em público",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "trajectory": "ama o marido; não perdoa ausência longa sem aviso",
+  "last_appearance_turn": "T000009"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "loc_vau_kessel",
+  "canon_ref": null,
+  "name": "Vau de Kessel",
+  "kind": "vila",
+  "parent": "loc_thalmark",
+  "fauna_band": null,
+  "description": "a passagem do rio na fronteira com Valdren; pedágio",
+  "size": "vila_grande",
+  "population": 2600
+}

@@ -1,0 +1,49 @@
+{
+  "holder": "npc_marthe",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "A viúva Marthe pede o soldo do marido, guarda do Vau morto em serviço no inverno; Kurt confirma e diz que o reino nunca teve soldo de viúva",
+      "about": [
+        "npc_marthe",
+        "npc_kurt",
+        "pc_benedikt"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Na audiência, o rei decreta a Caixa da Guarda (1/20 do soldo de cada guarda e o mesmo do tesouro; metade do soldo à viúva de morto em serviço até o filho mais novo fazer 14, e ao aleijado enquanto viver) e dá à viúva Marthe o soldo inteiro no primeiro ano; Hilda conta cinco mortos desde a coroação e mostra que o vigésimo é demais e que a parte do tesouro come a sobra da primavera",
+      "about": [
+        "pc_benedikt",
+        "npc_marthe",
+        "npc_hilda",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    }
+  ]
+}

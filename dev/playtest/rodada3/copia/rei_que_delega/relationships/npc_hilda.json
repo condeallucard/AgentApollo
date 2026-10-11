@@ -1,0 +1,21 @@
+{
+  "from": "npc_hilda",
+  "edges": [
+    {
+      "to": "pc_benedikt",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "que o rei não gaste o que não tem",
+      "wound": "medo de voltar a ser coisa",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 4,
+          "why": "ele a tirou da escravidão por dívida"
+        }
+      ]
+    }
+  ]
+}

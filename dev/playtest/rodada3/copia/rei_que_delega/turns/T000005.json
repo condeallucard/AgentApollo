@@ -1,0 +1,354 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 489
+  },
+  "player_input": "6: recebe a carta do cônego sem abrir, entrega a Hilda; a Igreja fala depois do último peticionário; senta no trono sem a coroa. — Arauto. O primeiro.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_theodric"
+    ],
+    "summary": "recebe a carta da Igreja sem abrir, põe o povo antes da Igreja e abre a audiência sem coroa"
+  },
+  "relevant": true,
+  "consulted": [
+    "world/domains/dom_reino.json (tratados, fontes)",
+    "rules/domain.json#popular_sentiment",
+    "gm/governance.md (Governo vivo)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decisão pública sem resistência (o rei manda na ordem da própria audiência). Brennvald vê o povo antes da Igreja: aprovação e devoção +2 (passo decidido pelo GM; a regra só dá o teto de 10 da devoção). O primeiro peticionário sai do tratado já gravado (pedágio reduzido para Shirone): Ulrich do Vau. Hilda abre o pedágio por origem (fato novo).",
+  "npc_decisions": [
+    {
+      "npc": "npc_theodric",
+      "decision": "aceita esperar com um sorriso paciente e senta na frente; nota que o rei não pôs a coroa",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "paciente",
+        "intentions": [
+          "falar depois do último peticionário, diante das casas antigas"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "guarda a carta fechada dentro do livro e sussurra ao rei quanto rende o pedágio do Vau e quanto custa o pedido",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "pede que o barco do Vau pague o mesmo pedágio que o de Shirone",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "entities/characters/npc_ulrich.json",
+      "value": {
+        "id": "npc_ulrich",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Ulrich do Vau",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 400,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "uns cinquenta anos, baixo e troncudo, rosto queimado de sol e de vento de rio, barba grisalha cortada em ponta; botas de couro molhadas, gorro de lã torcido nas mãos de dedos grossos, calejados de vara de barca",
+          "personality": "orgulhoso, direto, não pede esmola",
+          "voice": "rouca, de quem grita de uma margem para a outra",
+          "background": "mestre dos barqueiros do Vau de Kessel; fala por quarenta e duas famílias que vivem de frete",
+          "earth_background": null,
+          "wants": "que o barco do Vau pague o mesmo pedágio que o estrangeiro",
+          "wound": "",
+          "unique": "para a três passos do estrado, onde o povo do Vau acha que se para"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 10,
+            "VIT": 14,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 50,
+            "max": 50,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 600
+        },
+        "location": "loc_paco_brennvald",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "inc",
+      "file": "world/domains/dom_reino.json",
+      "path": "sentimento.loc_brennvald.aprovacao",
+      "value": 2,
+      "reason": "audiência pública: o rei põe o povo antes da Igreja (@0)"
+    },
+    {
+      "by": "world",
+      "op": "inc",
+      "file": "world/domains/dom_reino.json",
+      "path": "sentimento.loc_brennvald.devocao",
+      "value": 2,
+      "reason": "audiência pública: o rei põe o povo antes da Igreja (@0)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "o pedágio do Vau rende 900 Ouros por estação (300 Shirone, 400 Vau, 200 outros); meio pedágio para o Vau custa 200 por estação",
+        "about": [
+          "dom_reino",
+          "loc_vau_kessel"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ulrich",
+      "item": {
+        "belief": "a barca de Shirone paga meio pedágio e tira o frete dos barcos do Vau; três famílias venderam o barco no inverno",
+        "about": [
+          "loc_vau_kessel",
+          "fac_shirone"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "o pedágio do Vau de Kessel rende cerca de 900 Ouros por estação: 300 das barcas de Shirone (que pagam meio pedágio pelo tratado), 400 dos barcos do Vau e 200 de Valdren e de quem passa",
+      "about": [
+        "dom_reino",
+        "loc_vau_kessel",
+        "fac_shirone"
+      ],
+      "tags": [
+        "tesouro",
+        "pedagio"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "desde o tratado com Shirone, os mercadores de Shirone fretam as próprias barcas em vez das do Vau; no inverno de K449, três famílias de barqueiros do Vau venderam o barco",
+      "about": [
+        "loc_vau_kessel",
+        "fac_shirone"
+      ],
+      "tags": [
+        "pedagio",
+        "vau"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "na primeira audiência da primavera o rei mandou o cônego de Milis esperar depois do último barqueiro, e sentou sem coroa",
+      "about": [
+        "pc_benedikt",
+        "fac_igreja_milis"
+      ],
+      "accurate": true,
+      "origin": "loc_brennvald"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na audiência, o rei recebe sem abrir a carta lacrada do cônego Theodric, entrega-a a Hilda e manda a Igreja falar depois do último peticionário, porque o povo chegou antes; senta no trono sem pôr a coroa",
+      "actors": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_pax",
+        "npc_ulrich"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Ulrich, mestre dos barqueiros do Vau de Kessel, pede ao rei que o barco do Vau pague o mesmo meio pedágio das barcas de Shirone, que tomam o frete do Vau desde o tratado",
+      "actors": [
+        "npc_ulrich",
+        "pc_benedikt"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_theodric"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O rei põe a Igreja depois do povo e senta sem coroa; Ulrich do Vau pede o meio pedágio de Shirone para os barcos do Vau",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "location": "loc_paco_brennvald",
+    "time_label": "manhã",
+    "present": [
+      "pc_benedikt",
+      "npc_theodric",
+      "npc_ulrich",
+      "npc_hilda",
+      "npc_kurt",
+      "npc_pax",
+      "npc_adelheid"
+    ],
+    "situation": "audiência aberta; Ulrich do Vau fez o primeiro pedido (meio pedágio para os barcos do Vau); o cônego espera na primeira fila; a carta lacrada dentro do livro de Hilda",
+    "last_image": "o gorro torcido nas mãos de Ulrich"
+  },
+  "menu": {
+    "options": [
+      "\"Hilda, então de onde saem esses duzentos?\"",
+      "\"O tratado fica. Mas barco do Vau que levar carga do reino paga meio pedágio, como Shirone.\"",
+      "\"Mestre Ulrich, quero os números antes: quantos barcos, de quem, quanto cada um levou no inverno. Em dez dias, aqui.\"",
+      "[Antecedente: economia e finanças] \"E se os barqueiros do Vau se juntarem numa companhia só, com cotas, e disputarem o frete de Shirone no preço?\"",
+      "\"Arauto, anote o pedido. Resposta até o fim da estação. O próximo.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_theodric",
+    "npc_ulrich",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_pax",
+    "npc_adelheid",
+    "fac_shirone",
+    "fac_valdren",
+    "fac_casas_antigas",
+    "fac_igreja_milis",
+    "loc_vau_kessel",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 audiência pública (agora) · juros de Shirone e fechamento do tesouro (fim da primavera)\n\nTheodric inclina a cabeça, um sorriso pequeno e paciente, e aceita o banco que dois criados arrastam para a frente da primeira fila. Senta com as mãos cruzadas no colo e os olhos na coroa esquecida sobre a almofada. Hilda enfia a carta lacrada entre as páginas do livro do tesouro e fecha o livro em cima dela.\n\nO salão respira de outro jeito. Os do Vale batem a mão aberta no peito, dois, cinco, uma fileira inteira; um barqueiro do Vau solta uma risada curta e leva uma cotovelada do vizinho. Nas cadeiras de espaldar alto, um dos senhores de veludo se inclina para o outro.\n\n— Sem coroa — diz, sem baixar a voz o bastante.\n\n— E sem unção — responde o outro.\n\nO arauto bate o cajado.\n\n— Ulrich, mestre dos barqueiros do Vau de Kessel!\n\nQuem se adianta tem uns cinquenta anos, é baixo e troncudo, o rosto queimado de sol e de vento de rio, a barba grisalha cortada em ponta. As botas ainda pingam no chão de pedra. Torce o gorro de lã nas mãos de dedos grossos, calejados de vara de barca, e para a três passos do estrado, que é onde o povo do Vau acha que se para.\n\n— Majestade. — A voz é rouca, de quem grita de uma margem para a outra. — Quarenta e duas famílias vivem de frete no Vau. Desde o tratado, a barca de Shirone paga meio pedágio, e a nossa paga inteiro. Os mercadores de Shirone deixaram de fretar barco do Vau: trazem os deles, que saem mais baratos. Neste inverno, três famílias venderam o barco. — Aperta o gorro. — Não pedimos esmola. Pedimos pagar o mesmo que paga o estrangeiro.\n\nHilda se inclina para o trono e fala sem tirar os olhos do livro, baixo, só para o rei:\n\n— O pedágio do Vau dá novecentos Ouros por estação. Trezentos das barcas de Shirone, quatrocentos dos barcos do Vau, o resto de Valdren e de quem passa. Meio pedágio para o Vau custa duzentos por estação. Hoje sobram noventa.\n\nAtrás dela, Kurt resmunga alguma coisa sobre Valdren a cavalo do outro lado do rio. Ulrich espera, o gorro torcido nas mãos.\n\n🏛️ Leitura do salão: o Vale aplaudiu o povo antes da Igreja; o Vau quer ver se o rei paga a conta do próprio tratado; as casas antigas contaram a coroa na almofada.\n\n1. \"Hilda, então de onde saem esses duzentos?\"\n2. \"O tratado fica. Mas barco do Vau que levar carga do reino paga meio pedágio, como Shirone.\"\n3. \"Mestre Ulrich, quero os números antes: quantos barcos, de quem, quanto cada um levou no inverno. Em dez dias, aqui.\"\n4. [Antecedente: economia e finanças] \"E se os barqueiros do Vau se juntarem numa companhia só, com cotas, e disputarem o frete de Shirone no preço?\"\n5. \"Arauto, anote o pedido. Resposta até o fim da estação. O próximo.\"\n6. Outra ação (descreva)",
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 501,
+    "label": "K450 Primavera 1, 08:21"
+  },
+  "assigned": {
+    "events": [
+      "E000009",
+      "E000010"
+    ],
+    "knowledge": [
+      "K0036",
+      "K0037",
+      "K0038",
+      "K0039",
+      "K0040",
+      "K0041",
+      "K0042",
+      "K0043",
+      "K0044",
+      "K0045",
+      "K0046",
+      "K0047",
+      "K0048",
+      "K0049",
+      "K0050"
+    ],
+    "facts": [
+      "F0002",
+      "F0003"
+    ],
+    "rumors": [
+      "R0001"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T02:34:15+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "from": "npc_adelheid",
+  "edges": [
+    {
+      "to": "pc_benedikt",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": true,
+      "wants": "que ele fique, ou que leve os dois",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 5,
+          "why": "casou com ele em K443"
+        }
+      ],
+      "conjuge": {
+        "costume": "plebe_central",
+        "desde_turn": "T000001"
+      }
+    },
+    {
+      "to": "npc_pax",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000001",
+          "change": 5,
+          "why": "o filho"
+        }
+      ]
+    }
+  ]
+}

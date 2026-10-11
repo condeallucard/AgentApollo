@@ -1,0 +1,30 @@
+{
+  "npc": "npc_isolde",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "achar o agente de Markien dentro das casas antigas",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "pôr alguém dentro da casa de campo dos Blackboar",
+    "montar o arquivo escrito em cifra"
+  ],
+  "mood": "concentrada",
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000004",
+    "decision": "aceita o arquivo escrito, em cifra e numa sala de duas chaves, dá ao homem de Markien a nota três e vai pôr alguém dentro da casa dos Blackboar sem agir sem aviso",
+    "uses_knowledge": [
+      "K0014"
+    ]
+  },
+  "reflections": [],
+  "trajectory": "lealdade jurada; quer ser a primeira a saber de tudo",
+  "last_appearance_turn": "T000004"
+}
