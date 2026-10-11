@@ -1381,6 +1381,8 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
         if c.exists(rel):
             state = c.load_copy(rel)
             state["last_appearance_turn"] = turn["turn"]
+            if any(e.get("blessing") and m in (e.get("actors") or []) for e in turn.get("events") or []):
+                state["last_blessing_turn"] = turn["turn"]  # bênção dada ou oferecida (origins.json#patron.unasked_offer)
             c.stage(rel, state)
     from .narration import name_vocab, unregistered_names
 

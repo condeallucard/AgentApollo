@@ -466,7 +466,20 @@
       "small": "informação, empurrão de sorte, objeto menor, apresentação — concedidas com naturalidade, na personalidade dele",
       "large": "poder novo, artefato, salvamento, segredo do cosmos — conceder, negociar ou 'ainda não' com razão verdadeira (nunca 'não' arbitrário), conforme contrapartida e intervenção",
       "artifacts": "podem carregar fragmento/espírito do patrono (voz, vontade, opinião), a critério do perfil",
-      "every_request_is_a_bond_scene": true
+      "every_request_is_a_bond_scene": true,
+      "large_paths": "além do pedido em cena: no marco de arco e em sonho, ele oferece melhora de poder (técnica, atributo raro e coerente, artefato) no rank do que o PC fez (rules/rewards.json); 'ainda não' só com razão verdadeira dita a ele"
+    },
+    "unasked_offer": {
+      "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129–T000130): o SM XI-3 diz o que o patrono pode dar, não com que frequência oferece sem ser pedido; o patrono de graça jogado no mínimo virou só comentário",
+      "counterparts": ["graca_livre"],
+      "scene_importance_min": 6,
+      "rule": "toda cena de importância scene_importance_min+ em que ele aparece traz uma bênção pequena oferecida sem pedido (asked_blessings.small), na personalidade dele; grave como evento com 'blessing': {'size': 'pequena'|'grande', 'what': …} e o patrono em 'actors'. Sem oferta por silence_warning_turns[presence] turnos: PATRON_STINGY (validate ao abrir a sessão e apply)"
+    },
+    "knows": {
+      "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129): régua do que um deus de fora sabe",
+      "sees": "tudo o que tem mana dentro da atenção dele (onde o PC está e o que ele olhou), na hora, como os Seis Olhos: nada aparece depois",
+      "never": "não mente; não lê mente que não escolheu ler (ler é escolha dele, com custo ou motivo); não conhece o futuro",
+      "not_knowing": "'não sei' só como escolha de personalidade com motivo verdadeiro (provocar, ensinar, não interferir), nunca ignorância do que estava à vista dele"
     },
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
     "knows_dragon_god": false,

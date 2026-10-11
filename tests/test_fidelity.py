@@ -19,6 +19,7 @@ from engine import magic, memory
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.universe import clear_cache, get_universe
+from engine.validate import validate_campaign
 
 U = REPO / "universes" / "mushoku_tensei"
 SM_SEATS = ["Deus Técnica", "Deus Dragão", "Deus Luta", "Deus Morte", "Deus Espada", "Deus Norte", "posição histórica variável"]
@@ -275,6 +276,28 @@ class CreationStateTest(SandboxCase):
         self.assertIn("PATRON_SILENT", [w["code"] for w in res["warnings"]])
         res = self.play(mentions=["npc_patrono"])
         self.assertNotIn("PATRON_SILENT", [w["code"] for w in res["warnings"]])
+
+    def test_free_patron_who_never_offers_is_flagged(self):
+        """Achado klein_caelwyn T000129: o patrono 'presente' e de graça só comentava; nada dizia com que frequência ele
+        oferece sem ser pedido (rules/origins.json#patron.unasked_offer). O investidor não entra: a agenda dele é negociada."""
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "graca_livre", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
+                                                                               "mood": None, "next_initiative": None, "last_decision": None,
+                                                                               "reflections": []})],
+                  mentions=[PC, "npc_patrono"])
+        for _ in range(9):
+            self.play(mentions=["npc_patrono"])  # aparece e só comenta
+        codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
+        self.assertIn("PATRON_STINGY", codes)
+        self.assertNotIn("PATRON_SILENT", codes)
+        gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
+                "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
+        self.play(events=[gift], mentions=["npc_patrono"])
+        self.assertNotIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])
 
 
 class WorldStructuresTest(SandboxCase):

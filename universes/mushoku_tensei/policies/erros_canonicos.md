@@ -52,7 +52,7 @@
 | M1 | Os diais diluem o tom | o tom é inegociável; diais mudam só poder e deslocamento | `policies/content.md` |
 | M2 | Bênção substitui treino | atalho e teto; rank se conquista | engine (`TUTOR_REQUIRED`) |
 | M3 | Mais de um Reencarnado | um por campanha | engine (`TOO_MANY_REINCARNATED`) |
-| M4 | Deus Exterior resolve tudo / some | intervenção rara; presença vinculante | engine (`PATRON_SILENT`); `gm/patron.md` |
+| M4 | Deus Exterior resolve tudo / some | intervenção rara; presença vinculante | engine (`PATRON_SILENT`, `PATRON_STINGY`); `gm/patron.md` |
 | M5 | Mundo escala contra o PC / proposta de build contida | Justiça Absoluta; a criação erra para cima | `gm/character_creation.md` |
 | M6 | Poder militar resolve política | sucessão, nobreza e diplomacia seguem desafios reais | `gm/governance.md` |
 | M7 | Contrapartida do patrono vira side quest | trava absoluta | `gm/patron.md` |

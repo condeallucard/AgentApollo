@@ -49,7 +49,7 @@
 | §45 Bestiário e faixas de fauna | `canon/creatures/bestiario.json`, `rules/fauna.json`; engine (`FAUNA_BAND`, `MONSTER_RANK`) | ✅ |
 | XI-1 Contrato do Mundo Pleno | `policies/gm_conduct.md` §8, `rules/origins.json#mundo_pleno_dials` | ✅ |
 | XI-2 Criação Express | `gm/character_creation.md`, skill `rpg-start-campaign` | ✅ |
-| XI-3 Deus Exterior | `gm/patron.md`, `rules/origins.json#patron`, `canon/world/cosmologia.json#cosm_deus_exterior`; engine (`PATRON_INCOMPLETE`, `PATRON_SILENT`), skill `rpg-patron` | ✅ |
+| XI-3 Deus Exterior | `gm/patron.md`, `rules/origins.json#patron`, `canon/world/cosmologia.json#cosm_deus_exterior`; engine (`PATRON_INCOMPLETE`, `PATRON_SILENT`, `PATRON_STINGY`), skill `rpg-patron` | ✅ |
 | XI-4 Bênçãos de origem | `rules/origins.json#traits.origin_blessings`; engine (`UNUSED_TRAIT`) | ✅ |
 | XI-5, XI-5-A Herança, personagem existente | `rules/origins.json#origins.heritage`, `#existing_character_paths`; engine (`HERITAGE_SCHEMA`) | ✅ |
 | XI-6 Raças expandidas | `canon/races/povos.json`, `rules/races.json` | ✅ |

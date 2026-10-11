@@ -1,6 +1,6 @@
 ---
 name: rpg-patron
-description: Conduz o Deus Exterior (patrono do Reencarnado) em cena — aparições conforme o dial de presença, bênçãos pedidas, contrapartida, milagres e o custo que eles cobram. Use quando o jogador orar, chamar ou falar com o patrono, quando o recap avisar PATRON_SILENT, ou em marcos e quase-morte do PC.
+description: Conduz o Deus Exterior (patrono do Reencarnado) em cena — aparições conforme o dial de presença, bênçãos pedidas, contrapartida, milagres e o custo que eles cobram. Use quando o jogador orar, chamar ou falar com o patrono, quando o recap avisar PATRON_SILENT ou PATRON_STINGY, ou em marcos e quase-morte do PC.
 ---
 
 # Patrono em cena
@@ -17,6 +17,11 @@ Protocolo: `gm/patron.md` (SM XI-3). Dados: `campaign.json#config.patron`.
 3. **Bênção pedida** = cena de vínculo: pequena com naturalidade; grande →
    conceder, negociar (investidor: a agenda dele, em cena) ou "ainda não"
    com razão verdadeira. **Nunca** vira side quest obrigatória.
+   **De graça (`graca_livre`), ele oferece sem pedido**: uma bênção pequena
+   em toda cena de importância 6+ em que aparece (evento com `blessing` e
+   o patrono em `actors`); melhora de poder no marco de arco e em sonho.
+   Ele vê tudo o que tem mana à vista dele, nunca mente e não finge
+   ignorância (`gm/patron.md`, "O que ele sabe").
 4. **Turno**: `intent.type: social.patron`; `npc_decisions` do patrono;
    `mentions` com o id dele (registra a aparição); bênção concedida →
    `append abilities.traits` do PC com `last_relevant_turn`; milagre →

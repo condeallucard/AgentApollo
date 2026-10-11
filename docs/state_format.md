@@ -90,7 +90,8 @@ número livre de cada série.
 ```
 `time_label` é texto livre, mas o período ("começo da noite", "fim da manhã") e o "dia N"
 são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 1 h) dá
-`TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`.
+`TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`. Quem está em
+`present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
 serve igual (mesmos números, mesmas opções). Só o turno com `narrative` o

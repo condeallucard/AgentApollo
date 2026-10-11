@@ -37,6 +37,20 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   violação (M4); o engine avisa `PATRON_SILENT` (limite em
   `rules/origins.json#patron.silence_warning_turns`). Inclua o id dele em
   `mentions` quando ele aparece — isso registra a aparição.
+- **De graça, ele oferece** (`rules/origins.json#patron.unasked_offer`):
+  com contrapartida `graca_livre`, toda cena de importância 6+ em que ele
+  aparece traz uma **bênção pequena oferecida sem pedido** (informação,
+  sorte, objeto menor, apresentação), na personalidade dele. Grave como
+  evento com `"blessing": {"size": "pequena", "what": "…"}` e o patrono em
+  `actors`. Sem oferta pela mesma janela do `PATRON_SILENT`, o engine avisa
+  `PATRON_STINGY`. No **marco de arco** e em **sonho** ele também oferece
+  melhora de poder (técnica, atributo raro e coerente, artefato) no rank do
+  feito (`asked_blessings.large_paths`, `rules/rewards.json`).
+- **O que ele sabe** (`#patron.knows`): vê **tudo o que tem mana** dentro da
+  atenção dele, na hora, como os Seis Olhos; nunca mente; só lê uma mente se
+  escolher ler; não conhece o futuro. "Não sei" só como escolha de
+  personalidade com motivo verdadeiro, nunca ignorância do que estava à
+  vista dele. Registre o que ele viu em `knowledge/<id>.json`.
 - **A forma segue o dial (régua 🌌).** `ativo` é voz e sonho, sem corpo.
   `presente` é **corpo e lugar na cena**, fazendo alguma coisa; quando o PC
   fala com ele (também em pensamento), a resposta vem de onde ele está. O
