@@ -25,7 +25,7 @@ from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
-from .validate import EVENT_TYPES, MEMORY_KINDS, validate_campaign
+from .validate import EVENT_TYPES, MEMORY_KINDS, technique_issues, validate_campaign
 from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
@@ -653,6 +653,13 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             # relógio de treino só anda pelo dado, e o marco gasto sai dos pendentes (rules/progression.json#training_clock)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
                 _check_training(c, rep, rel, turn, b, after)
+                # técnica nova entra com mecânica que o engine lê e com origem (rules/swordsmanship.json#technique_mechanics)
+                known = {t.get("name") for t in (b.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict)}
+                for t in (after.get("abilities") or {}).get("techniques", []) or []:
+                    missing = technique_issues(c, t)[1] if isinstance(t, dict) and t.get("name") not in known else []
+                    if missing:
+                        rep.error("TECHNIQUE_INCOMPLETE", f"{rel}: técnica nova '{t.get('name')}': {'; '.join(missing)} "
+                                                          f"(rules/swordsmanship.json#technique_mechanics)")
             # morte é permanente (SM §1, §15)
             if b.get("status") == "dead" and after.get("status") != "dead":
                 if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):

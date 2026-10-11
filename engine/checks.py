@@ -136,7 +136,7 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
 def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
-              skill: str | None = None, domain: str | None = None) -> dict:
+              skill: str | None = None, domain: str | None = None, tecnica: str | None = None) -> dict:
     """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7)."""
     u = c.universe
@@ -165,6 +165,9 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                                                    f"{bg.get('domain_skills') or bg.get('domains') or 'nenhum'}; SM 5-A item 7)")
         mode = "adv" if mode != "dis" else "normal"
         domain_note = f"antecedente: {declared} → vantagem (SM 5-A item 7; config.background.domain_skills)"
+    style_note = _style(u, ch, actor, tecnica) if tecnica else None
+    if style_note:
+        mode = "adv" if mode != "dis" else "normal"
     attr = u.attribute(attr)
     base_value = int(ch["stats"]["attributes"][attr])
     value, notes = R.effective_attribute(u, ch, attr)
@@ -182,6 +185,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if domain_note:
         prov.append(domain_note)
+    if style_note:
+        prov.append(style_note)
     if rank:
         prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
     if bonus:
@@ -278,6 +283,18 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     return out
 
 
+def _style(u, ch: dict, actor: str, tecnica: str) -> str:
+    """Estilo declarado (--tecnica): técnica da ficha com mechanics.advantage; devolve a linha de procedência."""
+    tech = next((t for t in (ch.get("abilities") or {}).get("techniques", []) or []
+                 if isinstance(t, dict) and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
+    adv = R.technique_mechanics(u, tech).get("advantage") if tech else None
+    if not isinstance(adv, dict):
+        raise EngineError("TECHNIQUE", f"{actor}: '{tecnica}' não é técnica da ficha com mechanics.advantage "
+                                       f"(Estilo; rules/swordsmanship.json#technique_mechanics)")
+    return (f"estilo {tech['name']}: vantagem quando {adv.get('when')} (contra-jogo: {adv.get('counter')}; o GM atesta a condição; "
+            f"rules/swordsmanship.json#technique_mechanics)")
+
+
 def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
     """(valor da ficha, bônus efetivo) — Touki em FOR/AGI/VIT e traços com mecânica (rules.effective_attribute)."""
     base = int(ch["stats"]["attributes"][attr])
@@ -317,6 +334,11 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         prov = [f"AGI {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
         if sbonus:
             prov.append(f"escola {school} {sbonus:+d} (rules/swordsmanship.json#schools)")
+        for t in (ch.get("abilities") or {}).get("techniques", []) or []:
+            tb = int(R.technique_mechanics(u, t).get("initiative", 0) or 0) if isinstance(t, dict) else 0
+            if tb:
+                sbonus += tb
+                prov.append(f"técnica {t.get('name')} {tb:+d} (rules/swordsmanship.json#technique_mechanics)")
         rec = _engine_roll(c, f"1d20{mod + sbonus:+d}", "iniciativa", turn, actor, rng)
         rec.pop("_natural")
         rec.update({"initiative": True, "provenance": " · ".join(prov)})
@@ -380,7 +402,7 @@ def _heritage_cost(c: Campaign, ch: dict, discipline: str, rank: str) -> tuple[i
 
 def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
-               nonlethal: bool = False, discipline: str | None = None) -> dict:
+               nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
@@ -395,6 +417,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     ac = int(tgt["stats"]["ac"])
     monster = att.get("monster")
     prov: list[str] = []
+    if tecnica:  # antes de qualquer custo: técnica inválida não deixa mana gasta no turno
+        prov.append(_style(u, att, attacker, tecnica))
+        mode = "adv" if mode != "dis" else "normal"
     fixed = 0
     narrative = False
     if monster:

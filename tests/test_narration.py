@@ -154,7 +154,8 @@ class NarrationAuditTest(SandboxCase):
                  "rank": "intermediario", "stage": "contida"}
         self.play(intent={"type": "meta.config"}, config={"heritage": "on"}, state_changes=[
             op("rules", "set", f"entities/characters/{PC}.json", "abilities.heritage", [power]),
-            op("rules", "append", f"entities/characters/{PC}.json", "abilities.techniques", {"name": "Kyoshiki: Murasaki"}),
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.techniques",
+               {"name": "Kyoshiki: Murasaki", "mechanics": {"initiative": 1}, "source": "criada:teste"}),
             op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits", {"id": "olhos", "name": "Olhos de Rikugan"})])
         text = "Ela solta, sem esforço, o Jutsushiki Hanten, depois o Murasaki e os olhos de Rikugan; atrás, o Zorvath."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])

@@ -199,6 +199,14 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             cap = R.carry_capacity_kg(u, attrs["FOR"])
             if weight > cap:
                 rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)
+        for tech in ab.get("techniques", []) or []:
+            bad, missing = technique_issues(c, tech) if isinstance(tech, dict) else (["técnica é objeto com name"], [])
+            if bad:
+                rep.error("TECHNIQUE_MECHANICS", f"técnica '{tech.get('name') if isinstance(tech, dict) else tech}': {'; '.join(bad)} "
+                                                 f"(rules/swordsmanship.json#technique_mechanics)", where)
+            if missing:
+                rep.warn("TECHNIQUE_INCOMPLETE", f"técnica '{tech.get('name')}': {'; '.join(missing)} "
+                                                 f"(rules/swordsmanship.json#technique_mechanics)", where)
         for trait in ab.get("traits", []) or []:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
@@ -212,6 +220,29 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     if len(reincarnated) > limit:
         rep.error("TOO_MANY_REINCARNATED", f"{len(reincarnated)} reencarnados (máx. {limit}, SM §5): {reincarnated}", "entities/characters")
     return chars
+
+
+def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
+    """(fora do vocabulário, incompleta) de uma técnica da ficha (rules/swordsmanship.json#technique_mechanics)."""
+    u = c.universe
+    tm = u.rules("swordsmanship")["technique_mechanics"]
+    mech = R.technique_mechanics(u, tech)
+    bad = []
+    for k, v in mech.items():
+        if k == "advantage":
+            if not (isinstance(v, dict) and str(v.get("when") or "").strip() and str(v.get("counter") or "").strip()):
+                bad.append("advantage = {when, counter}, os dois escritos")
+        elif k not in ("initiative", "speed_band") and k not in u.attributes:
+            bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
+        elif not isinstance(v, int) or isinstance(v, bool):
+            bad.append(f"{k} = inteiro")
+    missing = [] if mech else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
+    kind, _, rest = str(tech.get("source") or "").partition(":")
+    if kind not in tm["origins"] or not rest.strip():
+        missing.append("sem source tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>")
+    elif kind == "tutor" and c.character(rest.strip()) is None:
+        missing.append(f"tutor inexistente: {rest.strip()}")
+    return bad, missing
 
 
 def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:

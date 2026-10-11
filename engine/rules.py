@@ -169,13 +169,21 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
         if bonus:
             value += bonus
             notes.append(f"+{bonus} Touki {touki}")
-    for t in (ch.get("abilities") or {}).get("traits", []) or []:
-        if isinstance(t, dict):
-            bonus = int(trait_mechanics(u, t).get(attr, 0) or 0)
-            if bonus:
-                value += bonus
-                notes.append(f"{bonus:+d} {t.get('id')}")
+    ab = ch.get("abilities") or {}
+    powers = [(t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
+    powers += [(t.get("name"), technique_mechanics(u, t)) for t in ab.get("techniques", []) or [] if isinstance(t, dict)]
+    for name, mech in powers:
+        bonus = int(mech.get(attr, 0) or 0)
+        if bonus:
+            value += bonus
+            notes.append(f"{bonus:+d} {name}")
     return value, notes
+
+
+def technique_mechanics(u: Universe, tech: dict) -> dict:
+    """Mecânica da técnica: a do catálogo do SM §20 pelo nome (rules/swordsmanship.json#techniques), sobrescrita pela da ficha."""
+    catalog = {fold(t["name"]): t for school in u.rules("swordsmanship")["techniques"].values() if isinstance(school, list) for t in school}
+    return {**((catalog.get(fold(tech.get("name") or "")) or {}).get("mechanics") or {}), **(tech.get("mechanics") or {})}
 
 
 def fold(text: str) -> str:
@@ -259,7 +267,8 @@ def speed(u: Universe, ch: dict) -> str | None:
     agi = effective_attribute(u, ch, "AGI")[0]
     ab = ch.get("abilities") or {}
     powers = [(t.get("name") or t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits") or [] if isinstance(t, dict)]
-    powers += [(p.get("name"), p.get("mechanics") or {}) for k in ("techniques", "heritage") for p in ab.get(k) or [] if isinstance(p, dict)]
+    powers += [(p.get("name"), technique_mechanics(u, p)) for p in ab.get("techniques") or [] if isinstance(p, dict)]
+    powers += [(p.get("name"), p.get("mechanics") or {}) for p in ab.get("heritage") or [] if isinstance(p, dict)]
     up, by = max(((int(m.get("speed_band") or 0), name) for name, m in powers), default=(0, None), key=lambda x: x[0])
     mults = sb["multipliers"]
     mult = mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)]

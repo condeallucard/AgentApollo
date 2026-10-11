@@ -19,7 +19,8 @@ from engine.errors import EngineError
 
 PCF = f"entities/characters/{PC}.json"
 CLOCK = "training.agua.clock"
-TECH = {"name": "Lança d'Água Dupla", "rank": "intermediario", "effect": "duas lanças no mesmo gesto", "source": "treino:agua"}
+TECH = {"name": "Lança d'Água Dupla", "rank": "intermediario", "effect": "duas lanças no mesmo gesto", "source": "treino:agua",
+        "mechanics": {"advantage": {"when": "alvo que só defende de um lado", "counter": "barreira que cobre os dois flancos"}}}
 
 
 def scripted(*values):

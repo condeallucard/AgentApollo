@@ -131,7 +131,7 @@ def cmd_check(args) -> int:
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
-                           skill=args.skill, domain=args.domain)
+                           skill=args.skill, domain=args.domain, tecnica=args.tecnica)
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("band"), res.get("casual"), res["scale"],
                                                        res.get("failure")) if x))
 
@@ -158,7 +158,7 @@ def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
-                           nonlethal=args.nonlethal, discipline=args.discipline)
+                           nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica)
     return _out(args, True, res, res["line"])
 
 
@@ -363,6 +363,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--attr", help="atributo (ou --skill, que o dá pela tabela)")
     sp.add_argument("--skill", help="perícia de rules/checks.json#skills (atletismo, persuasao…): dá o atributo")
     sp.add_argument("--domain", help="domínio do antecedente do PC que cobre a perícia → vantagem (config.background.domain_skills)")
+    sp.add_argument("--tecnica", help="Estilo: técnica da ficha com mechanics.advantage → vantagem quando a condição vale "
+                                      "(rules/swordsmanship.json#technique_mechanics)")
     sp.add_argument("--dc", required=True, help="threat:C[:boss] · social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · 15")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
     sp.add_argument("--vs", help="alvo (resolução por escala)")
@@ -406,6 +408,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--dis", action="store_true")
     sp.add_argument("--discipline", help="golpe carregado por técnica herdada (traço com mechanics.heritage_strike): rank e custo dela")
     sp.add_argument("--nonlethal", action="store_true", help="golpe para derrubar: PV 0 = 'estabilizado' (inconsciente); lâmina com desvantagem")
+    sp.add_argument("--tecnica", help="Estilo: técnica da ficha com mechanics.advantage → vantagem quando a condição vale")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "

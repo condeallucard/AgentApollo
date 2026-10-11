@@ -33,20 +33,39 @@
     "hard_rule": "magos de gabinete tipicamente não têm Touki; um mago que treinou espada de verdade pode despertá-lo"
   },
   "techniques": {
-    "source": "SM §20",
+    "source": "SM §20; mechanics = rpg_adaptation no vocabulário de #technique_mechanics (o SM já diz 'com vantagem'; a condição e o contra-jogo saem do efeito)",
     "deus_espada": [
-      {"name": "Golpe da Luz", "rank": "avancado", "effect": "ataque com vantagem que ignora reação de alvo de rank inferior", "uses": "1x/combate por nível acima de Avançado"},
-      {"name": "Corte Celeste", "rank": "santo", "effect": "Golpe da Luz vertical; racha escudo, elmo e o chão atrás"}
+      {"name": "Golpe da Luz", "rank": "avancado", "effect": "ataque com vantagem que ignora reação de alvo de rank inferior", "uses": "1x/combate por nível acima de Avançado",
+       "mechanics": {"advantage": {"when": "primeiro golpe da troca, antes de o alvo reagir", "counter": "não dar o primeiro golpe: distância, ou atacar antes"}}},
+      {"name": "Corte Celeste", "rank": "santo", "effect": "Golpe da Luz vertical; racha escudo, elmo e o chão atrás",
+       "mechanics": {"advantage": {"when": "golpe vertical sobre guarda alta, escudo ou elmo", "counter": "sair da linha do corte em vez de bloquear"}}}
     ],
     "deus_agua": [
-      {"name": "Fluxo", "rank": "avancado", "effect": "aparar redirecionando; sucesso pleno deixa o inimigo exposto"},
-      {"name": "Espelho d'Água", "rank": "santo", "effect": "sequência de aparas que devolve uma rajada inteira, contra múltiplos"},
-      {"name": "Quebra de Feitiço", "rank": "santo", "effect": "projéteis mágicos de rank igual/inferior podem ser defendidos com a lâmina"}
+      {"name": "Fluxo", "rank": "avancado", "effect": "aparar redirecionando; sucesso pleno deixa o inimigo exposto",
+       "mechanics": {"advantage": {"when": "contra-ataque logo depois de aparar um golpe corpo a corpo", "counter": "finta que não se deixa aparar, ou ataque à distância"}}},
+      {"name": "Espelho d'Água", "rank": "santo", "effect": "sequência de aparas que devolve uma rajada inteira, contra múltiplos",
+       "mechanics": {"advantage": {"when": "defender uma rajada ou vários atacantes ao mesmo tempo", "counter": "um golpe único e pesado, que não se divide"}}},
+      {"name": "Quebra de Feitiço", "rank": "santo", "effect": "projéteis mágicos de rank igual/inferior podem ser defendidos com a lâmina",
+       "mechanics": {"advantage": {"when": "defender com a lâmina projétil mágico de rank igual ou inferior", "counter": "magia em área ou de rank superior"}}}
     ],
     "deus_norte": [
-      {"name": "Roubo de Ritmo", "rank": "avancado", "effect": "finta composta; próximo ataque com vantagem dupla"},
-      {"name": "Arsenal do Mundo", "rank": "avancado", "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa"},
-      {"name": "Xeque Sujo", "rank": "santo", "effect": "1x/combate, ataque 'impossível' que ignora a CA de escola do alvo"}
+      {"name": "Roubo de Ritmo", "rank": "avancado", "effect": "finta composta; próximo ataque com vantagem dupla",
+       "mechanics": {"advantage": {"when": "ataque logo depois de uma finta que o alvo comprou", "counter": "não reagir à finta: quem só defende ou lê a mana"}}},
+      {"name": "Arsenal do Mundo", "rank": "avancado", "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+       "mechanics": {"advantage": {"when": "golpe com objeto do ambiente que o alvo não viu como arma", "counter": "terreno limpo, ou alvo que já viu o truque"}}},
+      {"name": "Xeque Sujo", "rank": "santo", "effect": "1x/combate, ataque 'impossível' que ignora a CA de escola do alvo",
+       "mechanics": {"advantage": {"when": "golpe contra quem confia na guarda da própria escola", "counter": "alvo sem escola, ou que já levou o xeque"}}}
     ]
+  },
+  "technique_mechanics": {
+    "source": "rpg_adaptation — feat com mecânica (PF2) e Estilo do Naruto RPG do autor (TESTES §32: vantagem gravada pelo treino, com a condição e o contra-jogo escritos, um por ação); o SM §20 já descreve técnica como 'ataque com vantagem', e o SM XI-4 diz que o que não importa em cena não existe",
+    "vocabulary": {
+      "advantage": "{when, counter}: Estilo — vantagem quando a condição vale (o GM atesta pela ficção), com o contra-jogo do inimigo; declarado com --tecnica no check e no attack; não acumula com outra vantagem e se anula com desvantagem",
+      "initiative": "n: soma na iniciativa",
+      "speed_band": "n: sobe n faixas de deslocamento (attributes.json#speed_by_band)",
+      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo"
+    },
+    "origins": ["tutor", "marco", "treino", "recompensa", "criada"],
+    "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso"
   }
 }
