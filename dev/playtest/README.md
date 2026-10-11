@@ -40,3 +40,10 @@ versão adaptada passa (a distância de rank escolhe o tamanho, sem dado); o rel
 subindo cria teto artificial e 10/216 combinações passam (CD 10 fixa, limiar 50·(n+1)²); deslocamento
 30× não deixa o som para trás, 50× deixa; PV 10–20 de Santo cai com 2 golpes de quem está 2 ranks abaixo;
 a sobrecarga hoje para em +1 rank e só a regra de ordem de grandeza bate o SM §16).
+`escala_replay.py` (2026-10-10 — rejoga turnos reais da `klein_caelwyn` com as regras da escala, depois
+de aplicar na cópia o ajuste de ficha do OOC: os avisos novos apontam só Klein, Gerhardt e Lorenz e somem
+com o ajuste; o ritual do T000043 não muda; o T000063 rola e traz a faixa; T000113 e T000115 viram feito
+casual sem dado; um mês de treino dá ≤ 1 marco e o 1º ano dá 2; gasto sem pendente e relógio à mão são
+recusados; contra o Lorenz com piso 160 o duelo dura 3 golpes (com PV 24, todo golpe o derrubaria) e o
+Infinito barra a espada dele. Observado: com a vantagem do Estilo, o Klein crita ~58% contra CA 13
+(margem 10+), e o dano médio sobe para 65: 21/21).
