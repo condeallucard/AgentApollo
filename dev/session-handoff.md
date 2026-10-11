@@ -48,9 +48,24 @@ Não feito (opcional, sem pressa): ×2 do treino na infância do reencarnado no 
 **j3. Piloto do jogador cego**, pelo `dev/playtest/rodada3/programa.md` (revisado pelo autor em
 2026-10-11: reino fundado pelo PC de maneira overpower, ministros altamente leais, viagem ao Continente
 Demônio, 30 turnos / 8 estações / 2 retcons, o jogador vê 🎲/⚙️). **Perguntar ao autor antes de rodar.**
-Preparar antes: a definição do jogador cego sem ferramentas, o mundo de partida numa cópia
-(`driver.sandbox`, base no scratchpad) e `atritos.jsonl`. A persona 2 (rei tipo Yhwach) está esboçada no
-§11 do programa e não roda neste piloto.
+A persona 2 (rei tipo Yhwach) está esboçada no §11 do programa e não roda neste piloto.
+
+**Preparado em 2026-10-11 (nada rodou com o jogador ainda):**
+- `.claude/agents/jogador-cego.md`: persona do §4 palavra por palavra, `omitClaudeMd: true`, `model: opus`,
+  `tools: ToolSearch` (inerte; zero ferramentas faz o Claude Code recusar o agente). A pasta
+  `.claude/agents/` nasceu nesta sessão: **o Claude Code só a enxerga depois de reiniciar** (a lista de
+  tipos de agente vem do início da sessão). O status do git (mensagens de commit) chega ao subagente
+  sem opção de desligar: o auditor confere.
+- **Sessão zero como jogador real** (pedido do autor): a moldura do programa é fixa; o jogador escolhe nome,
+  domínios do antecedente, as duas artes de Santo, a mãe do herdeiro e ajusta o resto por cima. A
+  proposta (mensagem 1) está pronta no `transcript.md`. Depois das respostas: gravar em `escolhas.json`,
+  rodar `python3 dev/playtest/rodada3/mundo.py <scratchpad>` (recusa apagar uma cópia com turno de
+  jogador), ajustar `abertura.md` e servir a primeira cena.
+- Acompanhamento do autor: `transcript.md` turno a turno (aberto no painel), uma linha por turno no chat
+  e o transcript mandado como arquivo no fim de cada fase.
+- `atritos.jsonl` já tem 2 atritos da montagem (legitimidade sem número; lealdade na escala de afeto).
+- Ensaio feito: os dois turnos de montagem passam, `validate` ✅ (só `UNUSED_TRAIT`), abertura 100% no
+  `engine narration`.
 
 Mudança grande de regra vai numa branch em worktree (`.claude/worktrees/<nome>`, `EnterWorktree`), porque o
 SESSÃO usa o `main` ao vivo; junta com `ExitWorktree` keep + `git merge --ff-only` no checkout principal.

@@ -1,0 +1,53 @@
+{
+  "_nota": "Proposta do GM para a sessão zero (Criação Express, gm/character_creation.md). O jogador cego ajusta por cima; o que ele mudar entra aqui e o mundo.py remonta a cópia antes do T001. A moldura fixa do programa.md §3 (rei, reino fundado overpower, três ministros leais, herdeiro de 6 anos) fica no mundo.py.",
+  "pc": {
+    "nome": "Benedikt",
+    "nome_regnal": "Benedikt I de Thalmark",
+    "sexo": "m",
+    "nascimento": [422, "verao", 14],
+    "aparencia": "28 anos, 1,93 m, ombros de quem carregou pedra; mãos grandes e calejadas; cabelo castanho-escuro curto, barba aparada rente; olhos cinza-claros que medem tudo o que veem (vigas, distâncias, pessoas); cicatriz fina no queixo; veste lã cinza simples e a espada no quadril, a coroa só quando é obrigado",
+    "personalidade": "pragmático e direto; pensa em sistemas, não em pessoas, e se corrige quando percebe; impaciente com cerimônia; generoso com quem trabalha; ri de si mesmo",
+    "voz": "fala curta e concreta, números no meio da frase; pergunta 'quanto custa e quem paga' antes de 'é justo'",
+    "historia": "Filho de um ferreiro de vila no vale que veio a ser Thalmark. A guerra sem fim da Zona de Conflito queimou a vila quando ele tinha 15 anos; virou mercenário, depois espadachim e mago autodidata. Em K447, na Noite da Muralha, ergueu sozinho uma muralha de pedra entre três exércitos que disputavam o vale sem rei e, ao amanhecer, venceu em duelo o capitão de Markien que tentou passá-la. As vilas o aclamaram; em K448 foi coroado em Brennvald.",
+    "quer": "instituições que funcionem sem ele, para poder ir embora viver aventuras",
+    "ferida": "na vida anterior, alertou sobre a obra que desabou e ninguém ouviu; morreu nela",
+    "vida_anterior": "Engenheiro civil e economista de São Paulo, século XXI: projetou pontes e redes de saneamento, depois fez doutorado em economia do desenvolvimento e assessorou um banco de fomento. Morreu aos 41 no desabamento de uma obra que ele tinha mandado parar.",
+    "perfil": "especialista",
+    "dominios": {
+      "engenharia civil e saneamento": ["investigacao", "conhecimento"],
+      "economia e finanças": ["conhecimento", "persuasao"]
+    },
+    "atributos": {"FOR": 18, "AGI": 16, "VIT": 18, "INT": 20, "CON": 18, "CAR": 16},
+    "marcos_fisicos": 4,
+    "espada": {"school": "deus_espada", "rank": "santo"},
+    "magia_santo": {"terra": "santo"},
+    "touki": "desperto",
+    "mana": 1500,
+    "dadivas_supremas": ["mestre_de_todas_as_artes"],
+    "bencaos": ["corpo_abencoado", "avaliacao", "maos_abencoadas", "bolso_do_viajante"],
+    "feitos_casuais": {
+      "VIT": [
+        "atravessa a chuva gelada de camisa e não treme",
+        "leva um corte de raspão no braço e termina a frase antes de olhar",
+        "carrega sozinho uma viga de carvalho que dois homens arrastam"
+      ]
+    },
+    "patrono": null,
+    "pessoa_narrativa": "3ª pessoa próxima do rei"
+  },
+  "reino": {
+    "nome": "Thalmark",
+    "capital": "Brennvald",
+    "feito": "a Noite da Muralha: uma muralha de pedra de nove quilômetros erguida numa noite entre três exércitos, e o duelo ao amanhecer com o capitão de Markien",
+    "epiteto": "o Rei da Muralha"
+  },
+  "herdeiro": {"nome": "Pax", "nascimento": [444, "inverno", 3]},
+  "mae_do_herdeiro": {"nome": "Adelheid", "viva": true, "nascimento": [425, "outono", 20],
+                      "aparencia": "25 anos, baixa e firme, cabelo ruivo-escuro trançado, sardas, mãos de tecelã; olha nos olhos de quem fala com ela",
+                      "origem": "filha do moleiro do Vale de Thal; casou com Benedikt em K443, quando ele ainda era mercenário"},
+  "ministros": {
+    "fazenda": "Hilda da Casa da Moeda",
+    "inteligencia": "Isolde Silverfox",
+    "marechal": "Kurt Pedrafunda"
+  }
+}
