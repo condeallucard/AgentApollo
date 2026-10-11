@@ -1,35 +1,29 @@
-# Handoff do Dev — próxima leva: falar a magia e o piloto do jogador cego (2026-10-10, noite)
+# Handoff do Dev — próxima leva: o piloto do jogador cego (2026-10-11)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO**: **não toque no `RETOMAR.md`** nem use a
-> skill `fechar`. Fluxo de sempre: memória "Fluxo Dev ← achados do jogo".
+> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (parado enquanto o Dev muda coisas):
+> **não toque no `RETOMAR.md`** nem use a skill `fechar`. Fluxo de sempre: memória "Fluxo Dev ← achados
+> do jogo".
 
-## 0. Ao abrir: lembre o autor destas decisões (antes de começar o trabalho)
+## 0. Ao abrir: lembre o autor
 
-1. **Falha crítica simétrica?** O crítico de sucesso virou só o 20 natural (padrão d20, `cc9939b`/`95486dd`),
-   mas a falha crítica continua em **margem −10 ou 1 natural** (`rules/checks.json#degrees.critical_margin`).
-   Pergunta: a falha crítica também fica só no 1 natural? Dado: nas 22 rolagens reais da `klein_caelwyn`
-   não houve nenhuma falha crítica. Ela importa porque é a única que traz o efeito oposto ao que o PC quis
-   (`degrees.failure_meaning`). Recomendação: simétrica (só o 1), pelo mesmo motivo do sucesso: com a CA e
-   as CDs que não crescem com o rank, o −10 pesa só em quem está muito abaixo, e lá a escala já decide.
-2. **O DM aplicou o OOC geral?** Conferir no transcript do SESSÃO (memória "Fluxo Dev", lição de ler o
-   `.jsonl`): turno `meta.ledger` com PV do Klein 300/300, Gerhardt 160/160, Lorenz 160/160;
-   `source: "tutor:npc_lorenz"` na Corte Celeste; imagens de feito casual de CAR e CON (o jogador
-   aprova); `speed_band` do Ao (1 = 3×, 2 = 10×; o jogador escolhe). `validate` limpo dos avisos
-   `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING`, `TECHNIQUE_INCOMPLETE` = aplicado.
-3. **Revisões antigas do autor** ainda em aberto em `dev/proximo_goal.md` (faixas `rpg_adaptation` da
-   rodada 1; devoção ±10, migração 14/60 dias e 10 %/2 %, poligamia no Continente Demônio; guia de nomes
-   `cult_nomes`; `policies/content.md` §1.5; diárias de escolta). Só lembrar; não bloqueiam o trabalho.
+1. **O OOC geral ainda não foi mandado ao SESSÃO.** O autor segura o OOC enquanto o Dev muda coisas, e o
+   último chat Dev deixou pronto um OOC único (escala + crítico + falha crítica + falar a magia + ajuste de
+   ficha). Se houver mudança nova, junte-a nesse OOC. Ele está aplicado quando o `validate` da
+   `klein_caelwyn` não mostra mais `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING` nem `TECHNIQUE_INCOMPLETE`.
+2. **O piloto do jogador cego só roda com o OK do autor** (pedido de 2026-10-11): pergunte antes.
 
 ## 1. Estado
 
-- Tudo no **`main`** (`cc9939b`). A branch `escala` foi juntada por fast-forward e o worktree removido; a
-  branch ainda existe (`git branch -d escala` apaga sem perigo).
-- Suíte: 388 testes OK no `main`. `validate` válido nas duas campanhas (na `klein_caelwyn`, só os avisos
-  que o OOC resolve). `python3 dev/playtest/escala_replay.py` passa 21/21.
-- Commits da leva: `2dda2ec` attack · `a1e0919` feito casual · `4889510` piso de PV · `0c0c39b`
-  deslocamento · `99297e3` treino · `aa6ec0a` técnicas · `38493bb` replay · `842fc52` docs · `8bdacca`
-  achados · `03f3cd9` handoff renomeado · `95486dd` crítico só no 20 · `cc9939b` margem do golpe.
+- Tudo no **`main`** (`dc1aa3b`). As branches `escala` e `worktree-magia` foram juntadas por
+  fast-forward; os worktrees foram removidos e as branches ainda existem (`git branch -d` apaga sem perigo).
+- Suíte: 395 testes OK no `main`. `validate` válido nas duas campanhas (na `klein_caelwyn`, só os avisos
+  que o OOC resolve). `escala_replay.py` 21/21; `magia_bench.py` 8/9 (o M2 mede o passado e segue 🔴).
+- Commits desta leva: `3401618` bench da magia · `3278614` rascunho do programa · `e7765c6` falha crítica
+  só no 1 · `44f8aeb` revisões antigas (tudo fica) · `d6e523e` e `3aab60e` programa revisado ·
+  `dc1aa3b` falar a magia.
+- `dev/playtest/rodada2/narra.py` quebra num `check` social recusado por `CHECK_UNASKED` (trava de uma leva
+  anterior, não da magia): o roteiro precisa de `--vs` ou de outro teste. Não corrigido.
 
 ## 2. O que entrou (referência rápida)
 
@@ -41,27 +35,20 @@
 | Deslocamento 1/1,25/1,5/3/10/50× por faixa de AGI; `speed_band` sobe | `attributes.json#speed_by_band` | — |
 | `engine train`: d20/semana vs CD 10, marco em 50·(n+1)², gasto baixa pendentes | `progression.json#training_clock` | `TRAINING_CLOCK`, `TRAINING_SPEND` |
 | Técnica com mecânica (`advantage {when, counter}` via `--tecnica`, `initiative`, `speed_band`, atributo) e origem | `swordsmanship.json#technique_mechanics` | `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE` |
-| Crítico só no 20 natural; no golpe, "com sobra" +½ dos dados, "escala" e 20 dobram | `checks.json#degrees`, `combat.json#critical.by_band` | — |
+| Crítico só no 20 natural; **falha crítica só no 1 natural**; no golpe, "com sobra" +½ dos dados, "escala" e 20 dobram | `checks.json#degrees`, `combat.json#critical.by_band` | — |
+| **Falar a magia:** `--forma` obrigatória, `--escala <rank>` acha rank e sobrecarga, `--mana N` é a potência, `--velocidade` só registro; quem conjura em silêncio encanta por padrão (canto pleno); efeito Deus só de conjurador Deus; mista `agua+vento` com CON CD 15 (falha = metade da mana) | `magic.json#speaking`, `#effect_ceiling`, `#mixed_magic`, `#amplification_chant.default_for_silent_casters`; `engine/magic.py#route_cast`, `#cast_on_turn` | `CAST_NO_FORM`, `SCALE_OUT_OF_REACH`, `MANA_DECLARED_SHORT`, `BAD_MIXED`, `MIXED_RANK_TOO_LOW`, `CAST_MIXED_CHECK` |
 
 Não feito (opcional, sem pressa): ×2 do treino na infância do reencarnado no relógio
-(`progression.json#multipliers.reencarnado_infancia`; o Klein já é adulto); Estilo do lado de quem
-defende (no Naruto vira desvantagem do atacante).
+(`progression.json#multipliers.reencarnado_infancia`); Estilo do lado de quem defende.
 
-## 3. Próximo trabalho, em ordem (cada passo: teste que reprova no código antigo e passa no novo, suíte, commit)
+## 3. Próximo trabalho
 
-**j1. Mecânica de falar a magia** (achado aberto em `dev/achados.md`). O `cast` nunca foi usado em 123
-turnos: a mana sai por `inc` à mão e o DM não sabe que feitiço o jogador soltou, porque o Mushoku cataloga
-poucas magias. Decisão do autor: o padrão é **encantado e anunciado**; silencioso é pedido do jogador.
-Esperado: o jogador declara pelas **3 decisões do SM §14** (forma, potência, velocidade) e o engine resolve
-rank, custo, sobrecarga e escala. Antes de desenhar: reler SM §14–§18; ler `engine/magic.py#plan_cast`
-(já tem sobrecarga por ordem de grandeza, canto, silenciosa, `--release`, `--metodo`) e
-`rules/magic.json#spells`; medir no histórico quantos `inc stats.mana.current` sem `reason: cast:` existem
-(candidato a aviso, como o `DAMAGE_UNSOURCED`); levar uma proposta ao autor antes de mudar regra.
-
-**j2. `dev/playtest/rodada3/programa.md`** do piloto "O Rei que delega" (já rei, 3 ministros, decreta,
-delega tesouro e exército, viaja 2 anos, volta para a crise; 30 turnos). **O autor revisa antes de rodar.**
-
-**j3. Piloto do jogador cego** (seção 4).
+**j3. Piloto do jogador cego**, pelo `dev/playtest/rodada3/programa.md` (revisado pelo autor em
+2026-10-11: reino fundado pelo PC de maneira overpower, ministros altamente leais, viagem ao Continente
+Demônio, 30 turnos / 8 estações / 2 retcons, o jogador vê 🎲/⚙️). **Perguntar ao autor antes de rodar.**
+Preparar antes: a definição do jogador cego sem ferramentas, o mundo de partida numa cópia
+(`driver.sandbox`, base no scratchpad) e `atritos.jsonl`. A persona 2 (rei tipo Yhwach) está esboçada no
+§11 do programa e não roda neste piloto.
 
 Mudança grande de regra vai numa branch em worktree (`.claude/worktrees/<nome>`, `EnterWorktree`), porque o
 SESSÃO usa o `main` ao vivo; junta com `ExitWorktree` keep + `git merge --ff-only` no checkout principal.
@@ -92,18 +79,22 @@ auditor lê depois e pega o que o GM não confessou.
 
 ## 5. Armadilhas deste ambiente
 
-- `engine check`/`attack`/`train` gravam no `dice/log.jsonl` da campanha mesmo sem turno: teste pelo CLI
-  só numa cópia (`dev/playtest/driver.py`, `sandbox(..., base=<scratchpad>)`).
+- `engine check`/`attack`/`train` (e o `cast --turn` da magia mista) gravam no `dice/log.jsonl` da
+  campanha: teste pelo CLI só numa cópia (`dev/playtest/driver.py`, `sandbox(..., base=<scratchpad>)`).
+  O `cast` sem `--turn` só calcula.
 - `Path.write_text` no Windows grava CRLF: use o Edit ou `write_bytes`. `json.dump` reformata o arquivo
   de regra inteiro: insira blocos como texto. Heredoc transforma `\\n` em quebra real.
-- Sessão em worktree recusa comando git encadeado ou com `$TMP`: comandos simples, `.tmp-*` no worktree;
-  lá o `test_skills_follow_the_open_standard` falha (sem o link `.claude/skills`), no `main` passa.
+- Sessão em worktree recusa comando git encadeado, com `$TMP` ou com script `python3 - <<EOF`: comandos
+  simples, o Edit, arquivos `.tmp-*` no worktree; lá o `test_skills_follow_the_open_standard` falha (sem o
+  link `.claude/skills`), no `main` passa.
+- `Universe.rank_index` começa em 1 (0 = ausente); `u.ranks` é lista de índice 0.
+- A suíte leva ~2,5 min: rode em segundo plano e espere a notificação.
 - Saída com emoji no Bash: `PYTHONIOENCODING=utf-8`.
 
 ## 6. Referências lidas
 
-- Sistema Mestre: §4, 4-B, 5-A, 6, 7, 12–20, 34–36, 39, XI-1, XI-4, XI-5, XI-5-A, XI-7. **Não lidas:**
-  §30 (governo), §37 (viagem).
+- Sistema Mestre: §4, 4-B, 5-A, 6, 7, 12–20, 30, 30-A, 30-A-1, 30-A-2, 30-B, 30-C, 34–37, 39 (erro 28),
+  XI-1, XI-4, XI-5, XI-5-A, XI-7.
 - Naruto RPG do autor (`C:\Users\Daniel\OneDrive\Documentos\NARUTO RPG`): `rules/TESTES.md` §9, 32,
   32-4 a 32-6 (Estilo); `rules/PROGRESSAO.md` §34; cabeçalho do `engine/organizacao.py`;
   `REFERENCIAS.md` §2 e 4-B. **Não lidos:** `dev/DERIVACOES.md`, `dm/RECOMPENSA.md`.
