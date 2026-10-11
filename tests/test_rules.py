@@ -53,7 +53,12 @@ class TablesTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "DC_OUT_OF_RANGE")
 
     def test_degrees_of_success(self):
-        self.assertEqual(R.degree(self.u, 25, 15), "critical_success")
+        """Crítico só no 20 natural (padrão d20, combat.json#critical; decisão do autor 2026-10-04, reafirmada 2026-10-10):
+        a margem 10+ é a faixa 'com sobra' (checks.json#margin_bands), não crítico. Com vantagem e CA baixa, a margem fazia
+        o Klein critar ~58% contra o Lorenz (dev/playtest/escala_replay.py)."""
+        self.assertEqual(R.degree(self.u, 25, 15), "success")
+        self.assertEqual(R.degree(self.u, 35, 15), "success")
+        self.assertEqual(R.degree(self.u, 25, 15, natural=20), "critical_success")
         self.assertEqual(R.degree(self.u, 15, 15), "success")
         self.assertEqual(R.degree(self.u, 14, 15), "failure")
         self.assertEqual(R.degree(self.u, 5, 15), "critical_failure")

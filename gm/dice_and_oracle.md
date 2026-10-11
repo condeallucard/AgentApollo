@@ -62,8 +62,9 @@ python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain físic
 
 ## Graus de sucesso (`rules/checks.json#degrees`)
 
-margem ≥ +10 → **crítico** · ≥ 0 → **sucesso** · < 0 → **falha** ·
-≤ −10 → **falha crítica**; 20 natural sobe um grau, 1 natural desce um.
+≥ 0 → **sucesso** · < 0 → **falha** · ≤ −10 → **falha crítica**; 20
+natural sobe um grau (é o único caminho do **crítico**: padrão d20), 1
+natural desce um. Margem 10+ sem o 20 é sucesso "com sobra", não crítico.
 
 **A folga mede a escala** (`rules/checks.json#margin_bands`): o sucesso
 rolado sai com a linha 📐 — 0–4 **raspando** (o mínimo, e aparece: custou

@@ -310,8 +310,8 @@ Formato: `🎲 CON 1d20+6 = [14]+6 = 20 vs CD 15 → SUCESSO (margem 5)` e a
 linha `⚙️` com a procedência (atributo e rank lidos da ficha X, CD da
 tabela Y). Override manual aparece marcado (`⚠️ À MÃO`), nunca escondido.
 
-**Graus:** margem ≥ +10 crítico; ≥ 0 sucesso; < 0 falha; ≤ −10 falha
-crítica; o natural 20/1 desloca um grau. **Resolução por escala:** 2+ ranks
+**Graus:** ≥ 0 sucesso; < 0 falha; ≤ −10 falha crítica; o natural 20/1
+desloca um grau, e o 20 é o único caminho do crítico (padrão d20). **Resolução por escala:** 2+ ranks
 acima = sucesso automático, sem dado.
 
 **Oráculo:** quando o estado não responde a uma pergunta factual, a

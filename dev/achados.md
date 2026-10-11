@@ -21,17 +21,19 @@
   Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
   skill `rpg-turn`.
 
-- 2026-10-10 · dev (`dev/playtest/escala_replay.py`, 10 duelos Klein × Lorenz) ·
-  **Para o autor decidir: crítico frequente entre Santos com Estilo.** Margem
-  10+ é crítico (dados em dobro, `rules/checks.json#degrees`). O Klein ataca
-  com +9 contra a CA 13 do Lorenz; com a vantagem da Corte Celeste, crita em
-  ~58% dos golpes, e o dano médio sobe de ~39 (8d8+3) para 65. O duelo ainda
-  dura 3 golpes com o piso de 160, mas quase sempre exatos. Opções: deixar
-  (Santo contra Santo distraído é assim); CA de Santo mais alta; ou crítico só
-  com 20 natural quando há vantagem. Arquivos: `rules/checks.json#degrees`,
-  `rules/combat.json#critical`.
-
 ## Resolvidos
+
+- 2026-10-10 · dev (`dev/playtest/escala_replay.py`, 10 duelos Klein × Lorenz) ·
+  **Crítico frequente entre Santos com Estilo.** Margem 10+ era crítico (dados
+  em dobro, `rules/checks.json#degrees`, herança do PF2). O Klein ataca com +9
+  contra a CA 13 do Lorenz; com a vantagem da Corte Celeste, critava em ~58%
+  dos golpes, o dano médio ia de ~39 (8d8+3) para 65 e o duelo fechava quase
+  sempre em 3 golpes. O `combat.json#critical` já dizia "padrão d20" (decisão
+  do autor 2026-10-04). **Resolvido (2026-10-10, o autor reafirmou):** crítico
+  só no 20 natural (`degrees.critical_success_margin: null`); a margem 10+ é a
+  faixa "com sobra". Replay: dano médio 42, duelo de 3–5 golpes (mediana 4,5).
+  A falha crítica segue em margem −10 ou no 1 natural. Turnos antigos guardam o
+  grau que tinham.
 
 - 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
   `dev/session-handoff.md`) · **O sistema não tinha escala para o jogador cego

@@ -42,7 +42,7 @@ Para cada ação:
    turno o `inc stats.hp.current` com `reason: roll:<ids>`, parando em 0.
    - **Desarmado** é 1 + mod; escola que trata o corpo como arma (Deus-Norte,
      `unarmed_as_weapon`) soma o extra do rank de espada.
-   - **Crítico** (margem 10+ ou 20 natural): dados de dano em dobro, sem
+   - **Crítico** (só o 20 natural que acerta; margem 10+ é a faixa "com sobra"): dados de dano em dobro, sem
      dobrar o modificador (`combat.json#critical`). Efeito extra (atordoar,
      derrubar) não vem do crítico: é manobra declarada, com teste próprio.
    - **Herança no golpe** (`--discipline <d>`, só com traço

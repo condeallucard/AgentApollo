@@ -32,6 +32,8 @@
     "source": "rpg_adaptation",
     "note": "Graus de sucesso inspirados no PF2e; o SM só usa sucesso/falha e 'margem 5+' no clash",
     "critical_margin": 10,
+    "critical_success_margin": null,
+    "critical_success_note": "crítico só no 20 natural (padrão d20; combat.json#critical, decisão do autor 2026-10-04, reafirmada 2026-10-10): o 20 sobe um grau, e a margem 10+ é a faixa 'com sobra' de #margin_bands. Medido: pela margem, com vantagem contra CA 13, o Klein critava ~58% (dev/playtest/escala_replay.py). critical_margin segue valendo para a falha crítica",
     "natural_20": 1,
     "natural_1": -1,
     "names": ["critical_failure", "failure", "success", "critical_success"],
@@ -39,7 +41,7 @@
     "failure_meaning": "falha do PC = a intenção dele não se cumpre, ou se cumpre menos; o efeito oposto ao que ele quis só vem de falha crítica, e só se esse risco foi dito antes de rolar (achado klein_caelwyn T000093: exibição respeitosa que falhou virou medo e 'Calamidade')"
   },
   "margin_bands": {
-    "source": "rpg_adaptation — 'a folga mede a escala' (Naruto RPG do autor, TESTES 32-6); o SM já separa na margem 5 (clash, §34) e o crítico vem na 10 (degrees). Medido em dev/playtest/bench_escala.py P1 e P2",
+    "source": "rpg_adaptation — 'a folga mede a escala' (Naruto RPG do autor, TESTES 32-6); o SM já separa na margem 5 (clash, §34); o crítico é só o 20 natural (degrees). Medido em dev/playtest/bench_escala.py P1 e P2",
     "bands": [
       {"min": 0, "name": "raspando", "means": "o mínimo, e aparece: custou fôlego, posição ou tempo"},
       {"min": 5, "name": "limpo", "means": "o que foi pedido, inteiro, sem sobra"},

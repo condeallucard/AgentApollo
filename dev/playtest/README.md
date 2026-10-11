@@ -44,6 +44,6 @@ a sobrecarga hoje para em +1 rank e só a regra de ordem de grandeza bate o SM �
 de aplicar na cópia o ajuste de ficha do OOC: os avisos novos apontam só Klein, Gerhardt e Lorenz e somem
 com o ajuste; o ritual do T000043 não muda; o T000063 rola e traz a faixa; T000113 e T000115 viram feito
 casual sem dado; um mês de treino dá ≤ 1 marco e o 1º ano dá 2; gasto sem pendente e relógio à mão são
-recusados; contra o Lorenz com piso 160 o duelo dura 3 golpes (com PV 24, todo golpe o derrubaria) e o
-Infinito barra a espada dele. Observado: com a vantagem do Estilo, o Klein crita ~58% contra CA 13
-(margem 10+), e o dano médio sobe para 65: 21/21).
+recusados; contra o Lorenz com piso 160 o duelo dura 3–5 golpes (com PV 24, todo golpe o derrubaria) e o
+Infinito barra a espada dele. Com crítico pela margem 10+, a vantagem do Estilo fazia o Klein critar ~58%
+contra CA 13 (dano médio 65, duelo sempre de 3); com crítico só no 20 natural, dano médio 42: 21/21).
