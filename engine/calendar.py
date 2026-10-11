@@ -53,6 +53,13 @@ def label(cal: dict, clock: dict) -> str:
     )
 
 
+def period_in(cal: dict, text: str) -> str | None:
+    """O período do dia (``day_periods``) citado no texto; o nome mais longo vence ("tarde da noite" antes de "tarde")."""
+    lab = (text or "").lower()
+    periods = cal.get("day_periods", {})
+    return next((p for p in sorted(periods, key=len, reverse=True) if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab)), None)
+
+
 def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     """O rótulo de hora da cena ("começo da noite do dia 3") contradiz o relógio? Períodos em ``day_periods``;
     "começo/início de" pega a primeira metade, "fim de" a segunda; folga de 1 h."""
@@ -61,7 +68,7 @@ def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     if m and int(m.group(1)) != int(clock["day"]):
         return f"'dia {m.group(1)}' na cena, relógio no dia {clock['day']}"
     periods = cal.get("day_periods", {})
-    name = next((p for p in sorted(periods, key=len, reverse=True) if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab)), None)
+    name = period_in(cal, lab)
     if not name:
         return None
     lo, hi = periods[name]

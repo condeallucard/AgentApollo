@@ -475,9 +475,18 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
     for rel in c.listdir("agent_state"):
         stem = PurePosixPath(rel).stem
         if stem == "world":  # evento agendado com tipo inválido só falharia no tick do dia marcado (achado klein_caelwyn T000097)
+            cal = c.universe.calendar()
             for s in c.load(rel).get("scheduled", []):
-                if s.get("status") == "pending" and s.get("event") and s["event"].get("type", "world") not in EVENT_TYPES:
+                if s.get("status") != "pending":
+                    continue
+                if s.get("event") and s["event"].get("type", "world") not in EVENT_TYPES:
                     rep.error("SCHEMA", f"{s.get('id')}: evento agendado com tipo inválido {s['event'].get('type')} {EVENT_TYPES}", rel)
+                if s.get("at") is not None and s["at"] not in cal.get("day_periods", {}):
+                    rep.error("SCHEMA", f"{s.get('id')}: 'at' {s['at']!r} não é período de calendar.json#day_periods", rel)
+                said = cal_mod.period_in(cal, s.get("description"))
+                if said and s.get("at") is None:  # sem hora, vence na virada do dia (achado klein_caelwyn T000125)
+                    rep.warn("SCHEDULED_NO_TIME", f"{s.get('id')}: o texto diz '{said}' e o agendado não tem 'at': grave "
+                                                  f"\"at\": \"{said}\" ou ele vence à meia-noite (docs/state_format.md)", rel)
             continue
         data = c.load(rel)
         if data.get("npc") != stem or stem not in chars:

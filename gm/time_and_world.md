@@ -21,7 +21,8 @@ python3 -m engine time advance <c> --days 3 --kind time.travel --note "Viagem at
 O engine faz o determinístico e **lista** o que pede decisão:
 - ⏰ relógios de facção e 🧵 de fios avançam pela cadência; cheios viram
   evento (`type: clock`) → **decida o que isso muda na ficção**;
-- 📅 eventos agendados vencidos disparam;
+- 📅 eventos agendados vencidos disparam (com `at`, só quando o relógio chega ao
+  período; vencido hoje onde o PC está vira lembrete: jogue a cena);
 - 🗣️ rumores chegam às regiões (viram conhecimento regional);
 - ▶ iniciativa vencida de NPCs (dizendo se o NPC está em cena), prazos de
   quest, condições que terminaram, troca de estação e **recuperação**: quem

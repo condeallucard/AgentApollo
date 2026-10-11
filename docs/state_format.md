@@ -394,8 +394,14 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 
 ```json
 {"last_tick": {"day": 162011, "minute": 540, "turn": "T000003"}, "turns_since_npc_initiative": 1,
- "scheduled": [{"id": "SCH0001", "day": 162030, "description": "Caravana de Ars chega a Roa", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
+ "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
+
+Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
+chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
+`SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente) é cena: o
+tick o fecha com `"reminder": true` e lembra "📅 agora, com o PC no lugar"; o evento sai do turno que a
+narra. Num salto de dias, o agendado que passou vira evento, como sempre.
 
 ## `quests/<id>.json` e `threads.json`
 

@@ -26,7 +26,7 @@ from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledg
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, technique_issues, validate_campaign
-from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach
+from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -134,6 +134,10 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
         tick = compute_tick(c, start_abs, end_abs, clock_after)
+    elif minutes:  # horas sem virar o dia: só o agendado com período (calendar.json#day_periods) pode vencer
+        tick = scheduled_tick(c, end_abs, clock_after)
+        tick = tick if tick["report"] else None
+    if tick:
         tick_events = [dict(e, auto_knowledge=e.get("auto_knowledge", False)) for e in tick["events"]]
         tick_ids = _append_events(c, turn, rep, tick_events, end_abs, clock_after)
         turn.pop("_auto_knowledge", None)

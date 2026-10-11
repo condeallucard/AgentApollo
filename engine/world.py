@@ -173,6 +173,52 @@ def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict |
     return out
 
 
+def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: list, report: list) -> bool:
+    """Agendado vencido dispara. Com ``at`` (período de ``calendar.json#day_periods``), só quando o relógio chega ao
+    começo do período; sem ``at``, na virada do dia. Vencido hoje onde o PC está (ficha, ou cena com ele presente) é
+    cena: vira lembrete e o evento sai do turno que a joga (achado klein_caelwyn T000125: o conselho "de manhã" fechado à meia-noite)."""
+    periods = c.universe.calendar().get("day_periods", {})
+    paid = rewards_paid(c)
+    pc = c.meta.get("player_character")
+    scene = c.load("scene.json", {})
+    here = {(c.character(pc) or {}).get("location")} | ({scene.get("location")} if pc in scene.get("present", []) else set())
+    fired = False
+    for s in ws.get("scheduled", []):
+        day = int(s.get("day", 10**9))
+        if s.get("status") != "pending" or day > end_abs:
+            continue
+        if day == end_abs and s.get("at") in periods and minute < periods[s["at"]][0] * 60:
+            continue
+        s["status"] = "done"
+        fired = True
+        if s.get("reward_of") and all(f in paid for f in _ids(s["reward_of"])):
+            report.append(f"📅 agendado já entregue em cena: {s.get('description')}")  # não repete a entrega (achado klein_caelwyn T000097)
+            continue
+        ev = dict(s.get("event") or {})
+        if day == end_abs and ev.get("location") and ev["location"] in here:  # vence hoje onde o PC está; num salto de dias, já passou
+            s["reminder"] = True
+            report.append(f"📅 agora, com o PC no lugar: {s.get('description')} — é cena: jogue-a; o evento sai do turno que a narra")
+            continue
+        report.append(f"📅 agendado: {s.get('description')}")
+        if ev:
+            ev.setdefault("type", "world")
+            ev.setdefault("summary", s.get("description"))
+            ev.setdefault("offscreen", True)
+            ev["day"] = day
+            events.append(ev)
+    return fired
+
+
+def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict) -> dict:
+    """Só os agendados, no turno que anda horas sem virar o dia (o tick inteiro roda na virada)."""
+    ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
+    events: list[dict] = []
+    report: list[str] = []
+    if _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report):
+        c.stage("agent_state/world.json", ws)
+    return {"events": events, "knowledge": [], "report": report, "pending": []}
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -230,21 +276,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
 
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
-    paid = rewards_paid(c)
-    for s in ws.get("scheduled", []):
-        if s.get("status") == "pending" and int(s.get("day", 10**9)) <= end_abs:
-            s["status"] = "done"
-            if s.get("reward_of") and all(f in paid for f in _ids(s["reward_of"])):
-                report.append(f"📅 agendado já entregue em cena: {s.get('description')}")  # não repete a entrega (achado klein_caelwyn T000097)
-                continue
-            report.append(f"📅 agendado: {s.get('description')}")
-            if s.get("event"):
-                ev = dict(s["event"])
-                ev.setdefault("type", "world")
-                ev.setdefault("summary", s.get("description"))
-                ev.setdefault("offscreen", True)
-                ev["day"] = int(s["day"])
-                events.append(ev)
+    _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report)
     ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
     c.stage("agent_state/world.json", ws)
 

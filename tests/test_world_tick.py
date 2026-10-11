@@ -15,6 +15,7 @@ from support import PC, START_DAY, SandboxCase, character, create, op
 
 from engine import turns as turns_mod
 from engine.knowledge import knowledge_of
+from engine.validate import validate_campaign
 from engine.world import next_initiative_day
 
 DAY = 1440
@@ -309,6 +310,48 @@ class SceneClockTest(SandboxCase):
         to_evening = 19 * 60 - int(self.reopen().clock["minute"])
         self.assertNotIn("TIME_LABEL_CLOCK", codes(self.play(time={"advance_minutes": to_evening},
                                                              scene={"time_label": f"começo da noite do dia {day}"})))
+
+
+class ScheduledHourTest(SandboxCase):
+    """Achado klein_caelwyn T000125: o conselho marcado "de manhã" virou evento fechado à meia-noite, horas antes de
+    acontecer em cena. Agendado com período (calendar.json#day_periods) vence quando o relógio chega lá; vencido hoje
+    onde o PC está é cena, vira lembrete; e o texto que cita um período sem ``at`` avisa."""
+
+    def schedule(self, location="loc_asura", **s):
+        item = {"id": "SCH0009", "day": self.reopen().today() + 1, "status": "pending", "description": "Conselho da vila",
+                "event": {"type": "social", "summary": "O conselho da vila se reúne", "location": location, "importance": 4}, **s}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", item)])
+
+    def sched(self):
+        return next(s for s in self.load("agent_state/world.json")["scheduled"] if s["id"] == "SCH0009")
+
+    def council_events(self):
+        return [e for e in self.load("events/S0001.json")["events"] if "conselho da vila" in e["summary"].lower()]
+
+    def test_period_waits_for_the_hour(self):
+        self.schedule(at="noite")
+        self.play(time={"advance_minutes": DAY})  # 8h do dia marcado
+        self.assertEqual(self.sched()["status"], "pending")
+        res = self.play(time={"advance_minutes": 10 * 60})  # 18h, mesmo dia: só o agendado roda
+        self.assertEqual(self.sched()["status"], "done")
+        self.assertTrue(any("Conselho da vila" in r for r in res["world_tick"]["report"]))
+        self.assertEqual(len(self.council_events()), 1)
+
+    def test_due_today_where_the_pc_is_becomes_a_reminder(self):
+        self.schedule(location="loc_vila")
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertTrue(self.sched()["reminder"])
+        self.assertTrue(any("com o PC no lugar" in r for r in res["world_tick"]["report"]))
+        self.assertEqual(self.council_events(), [])  # o evento sai do turno que joga a cena
+
+    def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
+        self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
+                                                        {"id": "SCH0009", "day": START_DAY + 1, "status": "pending",
+                                                         "description": "x", "at": "terceira hora"})])
+        self.schedule(description="Conselho da vila de manhã")
+        warned = [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "SCHEDULED_NO_TIME"]
+        self.assertEqual(len(warned), 1)
+        self.assertIn("manhã", warned[0])
 
 
 if __name__ == "__main__":
