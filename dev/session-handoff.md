@@ -7,11 +7,13 @@
 
 ## 0. Ao abrir: lembre o autor
 
-1. **O OOC geral ainda não foi mandado ao SESSÃO.** O autor segura o OOC enquanto o Dev muda coisas, e o
-   último chat Dev deixou pronto um OOC único (escala + crítico + falha crítica + falar a magia + ajuste de
-   ficha). Se houver mudança nova, junte-a nesse OOC. Ele está aplicado quando o `validate` da
+1. **O OOC geral ainda não foi mandado ao SESSÃO.** O autor segura o OOC enquanto o Dev muda coisas; o
+   texto pronto (escala + crítico + falha crítica + falar a magia + ajuste de ficha) está em
+   **`dev/ooc-pendente.md`**. Se houver mudança nova, junte-a lá. Ele está aplicado quando o `validate` da
    `klein_caelwyn` não mostra mais `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING` nem `TECHNIQUE_INCOMPLETE`.
-2. **O piloto do jogador cego só roda com o OK do autor** (pedido de 2026-10-11): pergunte antes.
+2. **O piloto do jogador cego só roda com o OK do autor** (pedido de 2026-10-11): pergunte antes. O autor
+   quer **acompanhar a primeira run**: cada turno vai para `dev/playtest/rodada3/transcript.md` (narração,
+   menu e escolha do jogador cego), para ele seguir pelo painel sem gastar contexto do chat.
 
 ## 1. Estado
 
