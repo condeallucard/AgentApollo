@@ -9,6 +9,9 @@ Só LÊ: regras de universes/, a ficha e os turnos reais da klein_caelwyn. Não 
   M3  rota pelo efeito (PROPOSTA --escala): o engine escolhe rank do feitiço e sobrecarga para chegar ao efeito
       pedido; critérios do SM com personas do piloto do jogador cego
   M4  canto por padrão (decisão do autor "encantado e anunciado"): o que cada leitura faz com as 20 conjurações
+
+Resultado (2026-10-11): antes da mudança 5/9; o autor aprovou 1–7 com o canto pleno, e depois dela 8/9. O M2 segue
+🔴 porque mede o histórico (a potência nunca foi declarada); o --mana vale daqui para a frente.
 """
 
 from __future__ import annotations
@@ -78,6 +81,8 @@ def route(caster: str, disc: str, target: str, **kw) -> dict:
 def show(r: dict) -> str:
     if r["ok"]:
         return f"{r['spell']} ×{r['oc']} → {r['eff']} por {r['cost']} de {r['tank']} mana"
+    if r["cost"] is None:
+        return f"não alcança: nenhuma sobrecarga de {r['spell']} chega lá (teto de efeito)"
     return f"não alcança: {r['spell']} ×{r['oc']} pediria {r['cost']} de {r['tank']}"
 
 
@@ -142,7 +147,8 @@ rk_imp = route("pc_klein", "terra", "imperial", silent=True)
 print(f"  · Klein, terra Santo com redutor ×0,2 dos Seis Olhos, silencioso: imperial {show(rk_imp)}; deus {show(rk_deus)}")
 rk_rit = route("pc_klein", "terra", "deus", chant="ritual", metodo="rotação e pressão: o ar implode no ponto")
 crit("SM §17: 'só escala CONTINENTAL toma dias reais a um conjurador de rank Deus'", not rk_rit["ok"] or rk_rit["cost"] >= 1000,
-     f"com canto ritual (minutos) + Física Aplicada, as regras JÁ APROVADAS dão: {show(rk_rit)} · deus = '{IMPACT['deus']}'")
+     f"Klein com canto ritual (minutos) + Física Aplicada: {show(rk_rit)} (antes do teto: santo ×5 → deus por 100) · "
+     f"deus = '{IMPACT['deus']}'")
 try:
     plan_cast(c, "p_engenheiro", "agua+vento", "avancado")
     mixed = True
@@ -159,8 +165,8 @@ for label, kw in (("hoje: sem --silent nem --chant", {}), ("leitura A: nome decl
     print(f"  {label}: {p['mode']} · rank efetivo {p['effective_rank']} · potência ×{p['potency_multiplier']}")
 p = plan_cast(c, "pc_klein", "terra", "santo", overcharge=2, chant="pleno")["cast"]
 print(f"  leitura B + ×2 pago (40 mana): rank efetivo {p['effective_rank']} (canto e mana se multiplicam, SM §17)")
-crit("SM §17: 'encantar algo que você domina em silêncio SEMPRE amplifica'",
-     plan_cast(c, "pc_klein", "terra", "santo")["cast"]["amplifies"],
-     "hoje o cast, sem --chant, registra 'encantamento' sem amplificar para quem tem silent_casting")
+dflt = plan_cast(c, "pc_klein", "terra", "santo")["cast"]
+crit("SM §17: 'encantar algo que você domina em silêncio SEMPRE amplifica'", dflt["amplifies"],
+     f"sem --silent nem --chant, o cast registra: {dflt['mode']} (antes: 'encantamento' sem amplificar)")
 
 print(f"\n{sum(ok for _, ok in VERDICT)}/{len(VERDICT)} critérios")

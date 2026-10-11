@@ -337,12 +337,13 @@ class MagicEngineTest(SandboxCase):
                                    "languages": ["lingua_humana"]}))])
 
     def test_cost_and_overcharge_follow_sm_18(self):
+        # silent=True mede a sobrecarga pura: sem ele, quem domina em silêncio encanta (canto pleno ×3, decisão de 2026-10-11)
         c = self.reopen()
-        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2)["cast"]
+        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2, silent=True)["cast"]
         self.assertEqual((r["cost"], r["effective_rank"], r["damage"], r["potency_multiplier"]), (200, "santo", "8d8", 1.75))
-        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", overcharge=5)["cast"]
+        r = magic.plan_cast(c, "npc_maga", "agua", "avancado", overcharge=5, silent=True)["cast"]
         self.assertEqual((r["cost"], r["effective_rank"]), (200, "santo"))  # ×5 = 1 rank acima
-        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=10)["cast"]
+        r = magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=10, silent=True)["cast"]
         self.assertTrue(r["narrative_event"])
         # ×10 é território de lenda (SM §18): nunca abaixo do ×5, que já vale 1 rank acima
         self.assertEqual(r["effective_rank"], "rei")
@@ -352,9 +353,10 @@ class MagicEngineTest(SandboxCase):
     def test_overcharge_is_order_of_magnitude_per_rank(self):
         # cada rank é ~uma ordem de grandeza (SM §35): ×5 = +1, ×50 = +2; antes o teto era +1 em qualquer sobrecarga
         c = self.reopen()
-        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=40)["cast"]["effective_rank"], "intermediario")
-        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=50)["cast"]["effective_rank"], "avancado")
-        self.assertEqual(magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=200)["cast"]["effective_rank"], "avancado")
+        rank = lambda oc: magic.plan_cast(c, "npc_maga", "agua", "iniciante", overcharge=oc, silent=True)["cast"]["effective_rank"]
+        self.assertEqual(rank(40), "intermediario")
+        self.assertEqual(rank(50), "avancado")
+        self.assertEqual(rank(200), "avancado")
 
     def test_applied_physics_is_the_reincarnated_method(self):
         # SM 5-A: o MÉTODO de outro mundo (a cor da chama pela temperatura) é do Reencarnado; nativo nenhum o tem (erro 31)
@@ -390,7 +392,7 @@ class MagicEngineTest(SandboxCase):
     def test_apply_checks_the_cast(self):
         tid = self.propose()
         c = self.reopen()
-        rec = magic.attach_cast(c, tid, magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2)["cast"])
+        rec = magic.attach_cast(c, tid, magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2, forma="temporal")["cast"])
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual(self.char("npc_maga")["stats"]["mana"]["current"], 1300)
         tid = self.propose()

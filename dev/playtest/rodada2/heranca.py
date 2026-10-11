@@ -15,7 +15,7 @@ attempt(C, "inicial com reason marco:<feito> sem nível", "RELEASE_UNLOCK", stat
 
 def cast_try(label, expect, args, extra=None, events=None, itype="combat.cast"):
     t = turn(C, label, itype)
-    r = E("cast", C, "--caster", PC, *args, "--turn", t, ok=False)
+    r = E("cast", C, "--caster", PC, "--forma", "a maré do fim", *args, "--turn", t, ok=False)
     if not r["ok"]:
         codes = [e["code"] for e in r["errors"]]
         good = expect in codes

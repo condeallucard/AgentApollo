@@ -140,12 +140,31 @@ def cmd_cast(args) -> int:
     from . import magic
 
     c = Campaign.open(args.campaign)
-    res = magic.plan_cast(c, args.caster, args.discipline, args.rank, overcharge=args.overcharge,
-                          chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo)
+    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo)
+    if args.escala or args.mana is not None:  # falar a magia: o engine escolhe rank e sobrecarga (rules/magic.json#speaking)
+        if args.overcharge is not None:
+            raise EngineError("BAD_ARGS", "com --escala ou --mana o engine escolhe a sobrecarga: tire --overcharge")
+        rank, oc = magic.route_cast(c, args.caster, args.discipline, rank=args.rank, escala=args.escala, mana=args.mana, **kw)
+    elif args.rank:
+        rank, oc = args.rank, args.overcharge or 1
+    else:
+        raise EngineError("BAD_ARGS", "diga o efeito pedido (--escala) ou o rank do feitiço (--rank)")
+    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade)
     if args.turn:
-        res["cast"] = magic.attach_cast(c, args.turn, res["cast"])
+        res = magic.cast_on_turn(c, args.turn, args.caster, args.discipline, rank, **kw)
+    else:
+        res = magic.plan_cast(c, args.caster, args.discipline, rank, **kw)
+    lines = [res["check"]["line"], res["check"]["provenance"]] if res.get("check") else []
+    lines += [res["line"], res["provenance"]]
+    if args.escala:
+        u = c.universe
+        what = [f"{t}: {d}" for t, d in (("dano/área", (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
+                                         ("obra", ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
+                                         ("cura", (u.rules("magic").get("healing_table") or {}).get(args.escala)
+                                          if args.discipline == "cura" else None)) if d]
+        lines.append(f"📐 efeito pedido {args.escala}: " + " · ".join(what) + " (narrar nesse tamanho)")
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
-    return _out(args, True, res, f"{res['line']}\n{res['provenance']}", warnings=warns)
+    return _out(args, True, res, "\n".join(lines), warnings=warns)
 
 
 def cmd_initiative(args) -> int:
@@ -379,9 +398,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("cast", cmd_cast, "conjurar: custo de mana, sobrecarga, canto, rank efetivo e dano pela ficha e tabelas")
     sp.add_argument("campaign")
     sp.add_argument("--caster", required=True)
-    sp.add_argument("--discipline", required=True, help="agua, fogo, terra, vento, cura…")
-    sp.add_argument("--rank", required=True, help="rank do feitiço (≤ rank da disciplina na ficha)")
-    sp.add_argument("--overcharge", type=int, default=1, help="1, 2, 3, 5 ou 10+ (SM §18)")
+    sp.add_argument("--discipline", required=True, help="agua, fogo, terra, vento, cura…; mista: agua+vento (Avançado nos dois + CON CD 15)")
+    sp.add_argument("--forma", required=True, help="a imagem do efeito (SM §14): vai ao registro")
+    sp.add_argument("--escala", help="o efeito pedido, como rank (ranks.json#impact_scale, #work_scale; magic.json#healing_table): "
+                                     "o engine escolhe o feitiço e a sobrecarga")
+    sp.add_argument("--mana", type=int, help="potência: quanta mana o conjurador põe (o maior degrau de sobrecarga que cabe)")
+    sp.add_argument("--velocidade", help="quão rápido dispara ou viaja (SM §14); só registro")
+    sp.add_argument("--rank", help="rank do feitiço (≤ rank da disciplina na ficha), quando não se usa --escala")
+    sp.add_argument("--overcharge", type=int, help="sobrecarga explícita: ×2 = +75%%, ×3 = +150%%, ×5 = +1 rank, cada ×10 = +1 (SM §18)")
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")

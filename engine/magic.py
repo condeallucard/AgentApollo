@@ -27,6 +27,17 @@ Leitura do SM codificada aqui (o que é número fica em rules/):
   (0 < m ≤ 1) multiplica o custo de feitiços na disciplina de um poder
   herdado, com ou sem liberação; arredonda para cima, mínimo 1
   (rules/origins.json#heritage.cost_reduction).
+
+Falar a magia (SM §14, rules/magic.json#speaking; decisões do autor de 2026-10-11):
+- a FORMA vai ao registro (o DM sabe que feitiço saiu); a VELOCIDADE só é gravada;
+- a POTÊNCIA é mana: ``route_cast`` usa o maior degrau de sobrecarga que cabe nela;
+- o efeito pedido (``escala``) escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor
+  sobrecarga que chega lá;
+- quem conjura em silêncio encanta por padrão, e o encantamento completo do rank é o canto pleno
+  (``amplification_chant.default_for_silent_casters``); silencioso é pedido do jogador;
+- o último rank da escada só sai de conjurador desse rank (``effect_ceiling``, SM §17);
+- magia mista ``agua+vento``: o mínimo de rank nos dois elementos e o teste de CON; falha = o
+  feitiço não sai e custa a fração de mana da regra (``mixed_magic``).
 """
 
 from __future__ import annotations
@@ -40,6 +51,8 @@ from .errors import EngineError
 CHANTS = ("nome", "curto", "pleno", "ritual")
 RELEASES = ("contida", "inicial", "total")
 CHANT_POTENCY = {"nome": 1.10, "curto": 1.50}
+FAILED = ("failure", "critical_failure")
+STEPS = (2, 3, 5, 10) + tuple(5 * 10 ** k for k in range(1, 8))  # onde o efeito da sobrecarga muda (overcharge_effect)
 
 
 def silent_ranks(ch: dict) -> dict[str, str | None]:
@@ -89,29 +102,52 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 
 
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
-              chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None) -> dict:
+              chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
+              forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
+              afford: bool = True) -> dict:
+    """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
+    sem recusar por mana (sondagem do ``route_cast``)."""
     u = c.universe
+    mr = u.rules("magic")
     ch = c.character(caster)
     if ch is None:
         raise EngineError("REF", f"conjurador inexistente: {caster}")
     if ch.get("stub"):
         raise EngineError("STUB_SHEET", f"{caster} é esboço: complete aparência e atributos antes de conjurar (docs/state_format.md)")
-    if overcharge not in (1, 2, 3, 5) and overcharge < 10:
-        raise EngineError("BAD_OVERCHARGE", "sobrecarga válida: 1, 2, 3, 5 ou 10+ (SM §18)")
+    if isinstance(overcharge, bool) or int(overcharge) < 1:
+        raise EngineError("BAD_OVERCHARGE", "sobrecarga é um inteiro ≥ 1: ×2 = +75 %, ×3 = +150 %, ×5 = +1 rank, "
+                                            "cada ×10 a mais = +1 (SM §18)")
     if chant is not None and chant not in CHANTS:
         raise EngineError("BAD_CHANT", f"canto válido: {', '.join(CHANTS)} (SM §17)")
     u.rank_index(spell_rank)
-    disc_rank = ((ch.get("abilities") or {}).get("disciplines") or {}).get(discipline)
+    discs = (ch.get("abilities") or {}).get("disciplines") or {}
+    parts = discipline.split("+")
+    mixed = mr.get("mixed_magic") if len(parts) > 1 else None
+    if mixed is not None:
+        elem = mr["disciplines"]["elementais"]
+        if len(parts) != 2 or parts[0] == parts[1] or any(p not in elem for p in parts):
+            raise EngineError("BAD_MIXED", f"magia mista junta dois elementos diferentes entre {', '.join(elem)} (SM §14)")
+        ranks = [discs.get(p) for p in parts]
+        floor = mixed["min_rank"]
+        if any(r is None or u.rank_index(r) < u.rank_index(floor) for r in ranks):
+            raise EngineError("MIXED_RANK_TOO_LOW", f"{caster} tem {parts[0]}={ranks[0] or '—'} e {parts[1]}={ranks[1] or '—'}; "
+                                                    f"mista pede {floor} nos dois (rules/magic.json#mixed_magic; SM §14)")
+        disc_rank = min(ranks, key=u.rank_index)
+    else:
+        disc_rank = discs.get(discipline)
     if disc_rank is None or u.rank_index(disc_rank) < u.rank_index(spell_rank):
         raise EngineError("RANK_TOO_LOW", f"{caster} tem {discipline}={disc_rank or '—'}; não conjura feitiço {spell_rank} (SM §15)")
 
     silents = silent_ranks(ch)
-    can_silent = discipline in silents and (silents[discipline] is None or u.rank_index(silents[discipline]) >= u.rank_index(spell_rank))
+    can_silent = all(p in silents and (silents[p] is None or u.rank_index(silents[p]) >= u.rank_index(spell_rank)) for p in parts)
     if silent and not can_silent:
         raise EngineError("SILENT_NOT_AVAILABLE", f"{caster} não conjura {discipline} {spell_rank} em silêncio (abilities.silent_casting; SM §17)")
-    amplifies = chant is not None and can_silent and not silent
     if silent and chant:
         raise EngineError("BAD_CHANT", "silencioso e canto são excludentes: escolha um")
+    defaulted = chant is None and not silent and can_silent
+    if defaulted:  # o padrão é encantado e anunciado; silencioso é pedido do jogador (decisão do autor 2026-10-11)
+        chant = mr["amplification_chant"]["default_for_silent_casters"]
+    amplifies = chant is not None and can_silent and not silent
 
     conds = u.rules("combat").get("conditions", {})
     for cond in ch.get("conditions", []) or []:
@@ -140,6 +176,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     reducer, reducer_src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
     if reducer_src:
         cost = max(1, math.ceil(cost * reducer))
+    failed = mixed is not None and mixed_degree in FAILED
+    if failed:  # o feitiço não sai e custa a fração da regra, como a interrupção (SM §17)
+        cost = max(1, math.ceil(cost * float(mixed["failure_mana_fraction"])))
     effective_oc = overcharge * (3 if amplifies and chant == "pleno" else 1)
     potency, extra_ranks, narrative = overcharge_effect(effective_oc)
     if amplifies and chant in CHANT_POTENCY:
@@ -156,19 +195,29 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     extra_ranks += int(stage.get("rank_bonus", 0))
     order = u.ranks
     eff_index = min(len(order) - 1, order.index(spell_rank) + extra_ranks)
+    capped = mr.get("effect_ceiling") is not None and eff_index == len(order) - 1 and order.index(disc_rank) < eff_index
+    if capped:  # o último rank só de conjurador desse rank (SM §17)
+        eff_index -= 1
     effective_rank = order[eff_index]
     damage = u.rules("ranks")["spell_damage"].get(effective_rank)
     if narrative:
         damage = "narrative"
+    if failed:
+        effective_rank, damage, narrative = None, None, False
 
     mana = (ch.get("stats") or {}).get("mana") or {}
     current = int(mana.get("current", 0))
-    if cost > current:
+    if afford and cost > current:
         raise EngineError("MANA_INSUFFICIENT", f"custo {cost} > mana atual {current} (SM §18)")
     after = current - cost
     mode = "silenciosa" if silent else (f"canto de amplificação ({chant})" if amplifies
                                          else "encantamento (anuncia; interrompível: CON CD 10 + dano)")
+    if amplifies and chant in ("pleno", "ritual"):
+        mode += " — anuncia; interrompível: CON CD 10 + dano"
     warnings = []
+    if capped:
+        warnings.append(f"efeito {order[-1]} só de conjurador {order[-1]} na disciplina (SM §17: escala continental é de "
+                        f"conjurador Deus): a amplificação parou em {effective_rank} (rules/magic.json#effect_ceiling)")
     if after == 0:
         warnings.append("mana a 0 = desmaio imediato, horas inconsciente (SM §18)")
     elif after < 0.25 * int(mana.get("max", current) or 1):
@@ -185,13 +234,19 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
            "overcharge": overcharge, "chant": chant, "silent": silent, "amplifies": amplifies,
            "cost": cost, "mana_before": current, "mana_after": after,
            "effective_rank": effective_rank, "potency_multiplier": round(potency, 3), "damage": damage,
-           "narrative_event": narrative, "mode": mode}
+           "narrative_event": narrative, "mode": mode,
+           "forma": (str(forma).strip() or None) if forma else None,
+           "velocidade": (str(velocidade).strip() or None) if velocidade else None}
+    if mixed is not None:
+        rec["mixed_check"] = mixed_degree
     if release is not None:
         rec["release"] = release
         rec["heritage_power"] = heritage_power(ch, discipline).get("name")
     if metodo is not None:
         rec["metodo"] = str(metodo).strip()
-    prov = [f"{discipline}={disc_rank} (ficha {caster})",
+    prov = [f"{discipline}={disc_rank} (ficha {caster})" if mixed is None else
+            f"mista {parts[0]}={ranks[0]} + {parts[1]}={ranks[1]} → feitiço até {disc_rank}; {mixed['check']['attribute']} CD "
+            f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}",
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)"]
     if release is not None:
@@ -200,16 +255,83 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
                        f"(rules/origins.json#heritage.release_stages.{release})")
     if metodo is not None:
         prov.append(f"Física Aplicada: '{rec['metodo']}' → +1 rank efetivo (SM 5-A, o método; 1×/cena)")
+    if defaulted:
+        prov.append(f"padrão: encantado e anunciado, canto {chant} (SM §17; silencioso só se o jogador pedir)")
+    if failed:
+        prov.append(f"teste falhou: o feitiço não sai e custa {mixed['failure_mana_fraction']:g} da mana (rules/magic.json#mixed_magic)")
     if reducer_src:
         prov.insert(3 if release is not None else 2,
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
     if damage and damage != "narrative":
         prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
-    line = (f"✨ {discipline} {spell_rank}" + (f" ×{overcharge}" if overcharge > 1 else "") +
-            (f" · liberação {release}" if release else "") + (f" · {mode}") +
-            f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank}" +
+    line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
+            (f" ×{overcharge}" if overcharge > 1 else "") +
+            (f" · liberação {release}" if release else "") + (f" · {mode}") + (" · FALHOU: não sai" if failed else "") +
+            f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
             (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else ""))
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
+
+
+def route_cast(c: Campaign, caster: str, discipline: str, *, rank: str | None = None, escala: str | None = None,
+               mana: int | None = None, **kw) -> tuple[str, int]:
+    """Falar a magia (SM §14; rules/magic.json#speaking): (rank do feitiço, sobrecarga) a partir do efeito pedido
+    (``escala``, lido nas escadas de efeito) ou do rank dito, e da mana declarada (``mana``, a potência). ``kw`` são os
+    mesmos de ``plan_cast`` (canto, silêncio, liberação, método), que continua sendo quem calcula e o apply recomputa."""
+    u = c.universe
+    if (rank is None) == (escala is None):
+        raise EngineError("BAD_ARGS", "diga o rank do feitiço (--rank) ou o efeito pedido (--escala), um dos dois")
+    spell = rank
+    if escala is not None:
+        top = plan_cast(c, caster, discipline, u.ranks[0], afford=False, **kw)["cast"]["caster_rank"]
+        spell = u.ranks[min(u.rank_index(top), u.rank_index(escala)) - 1]  # rank_index começa em 1
+    probe = plan_cast(c, caster, discipline, spell, afford=False, **kw)["cast"]
+    mult = 3 if probe["amplifies"] and probe["chant"] == "pleno" else 1  # o canto pleno conta ×3 (SM §17)
+    steps = sorted({1} | {math.ceil(t / mult) for t in STEPS})
+
+    def at(oc: int) -> dict | None:
+        try:
+            return plan_cast(c, caster, discipline, spell, overcharge=oc, afford=False, **kw)["cast"]
+        except EngineError as exc:
+            if exc.code == "BAD_OVERCHARGE":  # teto de cena da liberação (SM XI-5)
+                return None
+            raise
+
+    need = 1
+    if escala is not None:
+        hit = next((p for p in map(at, steps) if p is None or u.rank_index(p["effective_rank"]) >= u.rank_index(escala)), None)
+        if hit is None:
+            raise EngineError("SCALE_OUT_OF_REACH", f"{discipline} {spell}: nenhuma sobrecarga chega a efeito {escala} "
+                                                    f"(o último rank só de conjurador desse rank, rules/magic.json#effect_ceiling)")
+        if hit["cost"] > hit["mana_before"]:
+            raise EngineError("SCALE_OUT_OF_REACH", f"não alcança: {spell} ×{hit['overcharge']} pediria {hit['cost']} "
+                                                    f"de {hit['mana_before']} mana (SM §18)")
+        need = hit["overcharge"]
+    if mana is not None:
+        fits = [oc for oc, p in zip(steps, map(at, steps)) if p is not None and p["cost"] <= int(mana)]
+        best = max(fits, default=None)
+        if best is None or best < need:
+            raise EngineError("MANA_DECLARED_SHORT", f"{mana} de mana não paga {spell} ×{need} "
+                                                     f"(custa {at(need)['cost']}; rules/magic.json#speaking)")
+        need = best
+    return spell, need
+
+
+def cast_on_turn(c: Campaign, turn: str, caster: str, discipline: str, spell_rank: str, *, rng=None, **kw) -> dict:
+    """Valida, rola o teste da magia mista (se for), recalcula com o grau e anexa ao turno. Devolve o plano com o
+    registro anexado em ``cast`` e, na mista, a rolagem em ``check``."""
+    from .apply import turn_rel
+    from .checks import run_check
+
+    plan = plan_cast(c, caster, discipline, spell_rank, **kw)  # recusa antes de rolar
+    if "+" in discipline:
+        n = len(c.load(turn_rel(c, turn)).get("casts", []) or []) + 1
+        check = c.universe.rules("magic")["mixed_magic"]["check"]
+        res = run_check(c, caster, check["attribute"], "rule:magic#mixed_magic.check.dc", turn=turn, rng=rng,
+                        purpose=f"magia mista {discipline} (cast:c{n})")
+        plan = plan_cast(c, caster, discipline, spell_rank, mixed_degree=res["roll"]["degree"], **kw)
+        plan["check"] = res
+    plan["cast"] = attach_cast(c, turn, plan["cast"])
+    return plan
 
 
 def attach_cast(c: Campaign, turn: str, rec: dict) -> dict:
@@ -237,17 +359,29 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         rep.error("METHOD_ONCE", f"casts{methods}: Física Aplicada é 1×/cena (SM 5-A; rules/magic.json#applied_physics)")
     for i, rec in enumerate(turn.get("casts", []) or []):
         where = f"casts[{i}]"
+        if not str(rec.get("forma") or "").strip():
+            rep.error("CAST_NO_FORM", f"{where}: diga a forma do feitiço (--forma): a imagem do efeito vai ao registro "
+                                      f"(SM §14; rules/magic.json#speaking)")
+        degree, keys = None, ("cost", "effective_rank", "damage")
+        if "+" in str(rec.get("discipline", "")):
+            rolls = [r for r in turn.get("rolls", []) or [] if f"(cast:{rec.get('id')})" in str(r.get("purpose", ""))
+                     and r.get("actor") == rec.get("caster")]
+            if not rolls:
+                rep.error("CAST_MIXED_CHECK", f"{where}: magia mista sem o teste de CON no turno (engine cast --turn rola; "
+                                              f"rules/magic.json#mixed_magic)")
+                continue
+            degree, keys = rolls[0].get("degree"), keys + ("mixed_check",)
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
                               chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
-                              metodo=rec.get("metodo"))["cast"]
+                              metodo=rec.get("metodo"), mixed_degree=degree)["cast"]
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue
         except (KeyError, TypeError, ValueError) as exc:
             rep.error("CAST_SCHEMA", f"{where}: registro incompleto ({exc})")
             continue
-        for key in ("cost", "effective_rank", "damage"):
+        for key in keys:
             if fresh[key] != rec.get(key):
                 rep.error("CAST_MISMATCH", f"{where}: {key} declarado {rec.get(key)!r} ≠ {fresh[key]!r} pelas regras")
         spent = [op for op in turn.get("state_changes", []) or []

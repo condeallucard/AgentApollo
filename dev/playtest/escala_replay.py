@@ -52,7 +52,7 @@ check("status mostra o deslocamento: AGI 20 (1,5×) + Ao (+1 faixa) = 3× (SM §
 
 # 1 · T000043 — o ritual da ala leste: três barreiras rei silenciosas, 50 de mana cada
 print("\n1 · T000043 (ritual)")
-cast = E("cast", C, "--caster", "pc_klein", "--discipline", "barreira", "--rank", "rei", "--silent")["data"]["cast"]
+cast = E("cast", C, "--caster", "pc_klein", "--discipline", "barreira", "--rank", "rei", "--silent", "--forma", "trama de barreira da ala leste")["data"]["cast"]
 check("o feitiço comum não muda com a sobrecarga nova (custo 50, rank rei)", (cast["cost"], cast["effective_rank"]) == (50, "rei"),
       f"custo {cast['cost']}, rank {cast['effective_rank']}")
 

@@ -11,6 +11,19 @@
     "check": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
     "creative_forms": "Feitiços não são pacotes fixos; criatividade na forma é recompensada (SM §14)"
   },
+  "speaking": {
+    "source": "SM §14 (as três decisões) e §16 ('feitiço novo = elemento + rank + as três decisões'); decisões do autor de 2026-10-11 sobre o achado do encantamento",
+    "forma": "obrigatória em toda conjuração (--forma; CAST_NO_FORM): a imagem do efeito vai ao registro, e o DM sabe que feitiço saiu",
+    "potencia": "--mana N: o conjurador diz quanta mana põe; o engine usa o maior degrau de sobrecarga que cabe em N e não gasta a sobra",
+    "velocidade": "só registro (--velocidade) até o piloto do jogador cego mostrar atrito",
+    "escala": "--escala <rank>: o efeito pedido, lido em ranks.json#impact_scale (dano e área), ranks.json#work_scale (obra), magic.json#healing_table (cura) ou o rank do que a barreira barra; o engine escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (SCALE_OUT_OF_REACH se o tanque não paga)",
+    "check": "dev/playtest/magia_bench.py: 17 de 20 conjurações reais da klein_caelwyn batem com a escada; os 3 erros eram para cima; a potência nunca era declarada (20 de 20 com ×1)"
+  },
+  "effect_ceiling": {
+    "source": "SM §17 ('só escala CONTINENTAL… toma dias reais a um conjurador de rank Deus') e §18 ('lenda regional numa tarde'); decisão do autor de 2026-10-11",
+    "rule": "o último rank da escada só sai de conjurador desse rank na disciplina; sobrecarga, canto, método e liberação param no penúltimo",
+    "check": "dev/playtest/magia_bench.py M3: com canto ritual, Física Aplicada e ×5, o Klein chegava a efeito Deus por 100 de mana"
+  },
   "mana_categories": {
     "source": "SM §18",
     "pequena": 30, "media": 80, "grande": 200, "enorme": 500, "descomunal": 1500, "calamidade": 4000
@@ -49,9 +62,11 @@
     "canto_pleno": {"time": "1 rodada, interrompível", "effect": "conta como sobrecarga x3 sem pagar a mana extra"},
     "canto_ritual": {"time": "minutos, parado", "effect": "+1 rank efetivo (uma vez por cena)"},
     "stacks_with_overcharge": true,
-    "price": "anuncia o feitiço e reabre a janela de interrupção"
+    "price": "anuncia o feitiço e reabre a janela de interrupção",
+    "default_for_silent_casters": "pleno",
+    "default_note": "o padrão do mundo é encantar (SM §17) e o encantamento completo do rank é o canto pleno; quem domina em silêncio e encanta SEMPRE amplifica. Silencioso é pedido do jogador (decisão do autor de 2026-10-11)"
   },
-  "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "check": {"attribute": "CON", "dc": 15}, "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
+  "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "min_rank": "avancado", "check": {"attribute": "CON", "dc": 15}, "failure_mana_fraction": 0.5, "on_failure": "o feitiço não sai e custa metade da mana, como a interrupção do encantamento (SM §17; decisão do autor de 2026-10-11)", "spell_rank": "até o menor rank dos dois elementos", "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
   "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro"},
   "healing_table": {
     "source": "SM §15 (tabela canônica corrigida e definitiva do projeto)",

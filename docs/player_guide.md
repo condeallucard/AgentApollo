@@ -35,6 +35,28 @@ As rolagens aparecem assim:
 A segunda linha diz de onde veio cada número: o Mestre não escolhe dado
 nem CD.
 
+### Falar a magia
+
+Feitiço não é lista fechada: você diz **o que quer que aconteça**, em três
+decisões (como no mundo de Mushoku Tensei):
+
+- **Forma:** a imagem do efeito ("uma lança de gelo que gira", "a chuva
+  desaba só sobre o acampamento deles").
+- **Potência:** o tamanho, ou quanta mana você põe ("ponho mil de mana
+  nisso"). Mais mana deixa o mesmo feitiço maior; o Mestre diz quanto custa.
+- **Velocidade:** quão rápido sai ou viaja.
+
+O Mestre lê o tamanho do efeito na escada de ranks e o engine acha o resto:
+o rank do feitiço, a sobrecarga e o custo. Se o efeito passa do que seu
+tanque paga, ele diz.
+
+Por padrão, quem conjura **encanta em voz alta**: anuncia o feitiço, leva
+uma rodada e pode ser interrompido, mas quem já conjura aquilo em silêncio
+ganha força com o canto. **Conjurar em silêncio é pedido seu** ("em
+silêncio"). Misturar dois elementos (água e vento viram tempestade
+elétrica) pede rank Avançado nos dois e um teste; se falhar, o feitiço não
+sai e metade da mana se perde.
+
 ## Comandos de mesa
 
 | Comando | O que faz |

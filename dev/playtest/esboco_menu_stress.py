@@ -65,7 +65,7 @@ r = E("check", C, "--actor", "npc_vela", "--attr", "AGI", "--dc", "threat:D", ok
 check(f"esboço não rola teste ({[e['code'] for e in r['errors']]})", not r["ok"] and r["errors"][0]["code"] == "STUB_SHEET")
 r = E("check", C, "--actor", "pc_klein", "--attr", "CAR", "--dc", "passive:npc_vela:CON", ok=False)
 check(f"esboço não é alvo ({[e['code'] for e in r['errors']]})", not r["ok"] and r["errors"][0]["code"] == "STUB_SHEET")
-r = E("cast", C, "--caster", "npc_vela", "--discipline", "agua", "--rank", "iniciante", ok=False)
+r = E("cast", C, "--caster", "npc_vela", "--discipline", "agua", "--rank", "iniciante", "--forma", "bala d'água", ok=False)
 check(f"esboço não conjura ({[e['code'] for e in r['errors']]})", not r["ok"] and r["errors"][0]["code"] == "STUB_SHEET")
 r = apply(turn(C, "Vela entra na cena", "social.talk"), narrative=NARR, scene={"present": ["pc_klein", "npc_vela"]})
 check(f"esboço não entra em cena ({[e['code'] for e in r['errors']]})", not r["ok"] and "STUB_IN_SCENE" in [e["code"] for e in r["errors"]])

@@ -21,7 +21,9 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
    `threat:<rank>` aplicam a escala.
    Feitiço: `engine cast` (custo de mana × sobrecarga, Canto de Amplificação,
    rank efetivo e dano pela ficha e por `ranks.json`/`magic.json`; o `apply`
-   recusa custo divergente — `CAST_MISMATCH`).
+   recusa custo divergente — `CAST_MISMATCH`). O rank sai do efeito pedido
+   (`--escala`, lido na escada) e a potência da mana declarada (`--mana`),
+   nunca de cabeça; a forma vai ao registro (`CAST_NO_FORM`).
 5. Converte o resultado em operações (`by: rules`): PV, mana, dinheiro,
    itens, condições, ferimentos, progresso de quest, relações mecânicas.
 6. Preço: tabela + região + condições, e o já praticado

@@ -8,6 +8,10 @@
 
 ## Abertos
 
+(nenhum)
+
+## Resolvidos
+
 - 2026-10-10 · dev (decisão do autor sobre o achado do encantamento) · **A
   magia não passa pelo engine: falta a mecânica de falar a magia.** O autor
   decidiu que o padrão é encantado e anunciado; conjurar em silêncio é pedido
@@ -24,9 +28,21 @@
   Esperado: o jogador declara o feitiço pelas três decisões do SM §14 (forma,
   potência, velocidade), e o engine resolve rank, custo, sobrecarga e escala.
   Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
-  skill `rpg-turn`.
+  skill `rpg-turn`. **Resolvido (2026-10-11, decisões do autor 1–7, branch
+  `worktree-magia`):**
+  1. `--escala <rank>`: o DM lê o efeito na escada e o engine escolhe rank e
+     sobrecarga (`route_cast`);
+  2. `--mana N`: a potência usa o maior degrau que cabe, sem gastar a sobra;
+  3. `--forma` obrigatória (`CAST_NO_FORM`);
+  4. `--velocidade` só registro;
+  5. quem conjura em silêncio encanta por padrão com o canto pleno (SM §17);
+  6. o último rank só de conjurador desse rank (`effect_ceiling`; antes o
+     Klein chegava a efeito Deus por 100 de mana);
+  7. magia mista `agua+vento` com Avançado nos dois e CON CD 15 rolado pelo
+     `cast --turn`, e falha que custa metade da mana (`CAST_MIXED_CHECK`).
 
-## Resolvidos
+  O aviso de mana gasta à mão ficou de fora (dispararia 0 vezes no histórico).
+  O bench vai de 5/9 a 8/9; o M2 segue 🔴 porque mede o passado.
 
 - 2026-10-10 · dev (`dev/playtest/escala_replay.py`, 10 duelos Klein × Lorenz) ·
   **Crítico frequente entre Santos com Estilo.** Margem 10+ era crítico (dados

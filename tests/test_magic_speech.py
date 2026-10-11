@@ -1,0 +1,132 @@
+"""Falar a magia (SM §14: forma, potência, velocidade): o jogador declara o efeito e o engine acha rank e sobrecarga.
+
+Decisões do autor de 2026-10-11 sobre o achado do encantamento (dev/achados.md; bench dev/playtest/magia_bench.py):
+1 rota pelo efeito (--escala) · 2 potência em mana (--mana, maior degrau que cabe) · 3 forma obrigatória · 4 velocidade
+só registro · 5 quem conjura em silêncio encanta por padrão, e encantar o que domina em silêncio é o canto pleno (SM §17)
+· 6 efeito do último rank só de conjurador desse rank (SM §17) · 7 magia mista com CON CD 15; falha = metade da mana.
+"""
+
+from __future__ import annotations
+
+import unittest
+
+from support import SandboxCase, character, create
+
+from engine import magic
+from engine.apply import ValidationFailed, apply_turn
+from engine.errors import EngineError
+
+MAGA = "npc_maga"
+
+
+def maga(disciplines: dict, silent: list, mana: int = 1500, cid: str = MAGA) -> dict:
+    return dict(character(cid, disciplines=disciplines, mana=(mana, mana), attrs={"CON": 14}),
+                abilities={"disciplines": disciplines, "silent_casting": silent, "sword": {"school": None, "rank": None},
+                           "touki": None, "techniques": [], "traits": [], "languages": ["lingua_humana"]})
+
+
+class SpeakMagicTest(SandboxCase):
+    def setUp(self):
+        super().setUp()
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", f"entities/characters/{MAGA}.json",
+                   maga({"agua": "santo", "fogo": "avancado", "vento": "avancado"}, ["agua", "vento"]))])
+
+    def code(self, fn, *a, **kw) -> str:
+        with self.assertRaises(EngineError) as ctx:
+            fn(*a, **kw)
+        return ctx.exception.code
+
+    def test_silent_caster_chants_full_by_default(self):
+        """Decisão 5: o padrão do mundo é encantar (SM §17); quem domina em silêncio e encanta SEMPRE amplifica, e o
+        encantamento completo do rank é o canto pleno (×3 sem pagar a mana extra, 1 rodada, anuncia)."""
+        c = self.reopen()
+        r = magic.plan_cast(c, MAGA, "agua", "avancado")["cast"]
+        self.assertEqual((r["chant"], r["amplifies"], r["potency_multiplier"]), ("pleno", True, 2.5))
+        r = magic.plan_cast(c, MAGA, "agua", "avancado", silent=True)["cast"]
+        self.assertEqual((r["chant"], r["amplifies"], r["potency_multiplier"]), (None, False, 1.0))  # silêncio é pedido
+        r = magic.plan_cast(c, MAGA, "fogo", "avancado")["cast"]
+        self.assertEqual((r["chant"], r["amplifies"]), (None, False))  # fogo não é silencioso: encanta por necessidade
+
+    def test_route_by_effect_picks_rank_and_overcharge(self):
+        """Decisão 1: o DM lê o efeito na escada (ranks.json#impact_scale…) e o engine escolhe o feitiço no maior rank
+        ≤ min(ficha, escala) e a menor sobrecarga que chega lá; acima do tanque, não alcança."""
+        c = self.reopen()
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", escala="avancado", silent=True), ("avancado", 1))
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", escala="rei", silent=True), ("santo", 5))  # ×5 = +1 rank
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", escala="rei"), ("santo", 2))  # canto pleno: ×2 pago = ×6
+        self.assertEqual(self.code(magic.route_cast, c, MAGA, "agua", escala="imperial", silent=True), "SCALE_OUT_OF_REACH")
+        self.assertEqual(self.code(magic.route_cast, c, MAGA, "agua", rank="santo", escala="rei"), "BAD_ARGS")
+
+    def test_potency_in_mana_takes_the_largest_step_that_fits(self):
+        """Decisão 2: --mana N é a potência; o engine usa o maior degrau de sobrecarga que cabe em N e não gasta a sobra."""
+        c = self.reopen()
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", rank="avancado", mana=230, silent=True), ("avancado", 5))
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", rank="avancado", mana=100, silent=True), ("avancado", 2))
+        self.assertEqual(magic.route_cast(c, MAGA, "agua", escala="avancado", mana=1200, silent=True), ("avancado", 10))
+        self.assertEqual(self.code(magic.route_cast, c, MAGA, "agua", escala="rei", mana=300, silent=True), "MANA_DECLARED_SHORT")
+
+    def test_top_rank_effect_needs_a_caster_of_that_rank(self):
+        """Decisão 6: 'só escala CONTINENTAL toma dias reais a um conjurador de rank Deus' (SM §17). Antes, Santo com canto
+        ritual + ×50 chegava a Deus (o Klein por 100 de mana, com o redutor dos Seis Olhos); a amplificação para no penúltimo
+        rank."""
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_rainha.json", maga({"agua": "rei"}, ["agua"], cid="npc_rainha"))])
+        c = self.reopen()
+        r = magic.plan_cast(c, "npc_rainha", "agua", "rei", overcharge=5, chant="ritual")
+        self.assertEqual(r["cast"]["effective_rank"], "imperial")  # rei +1 ritual +1 ×5 = deus, que pede conjuradora Deus
+        self.assertTrue(any("SM §17" in w for w in r["warnings"]))
+        self.assertEqual(self.code(magic.route_cast, c, "npc_rainha", "agua", escala="deus", chant="ritual"), "SCALE_OUT_OF_REACH")
+        self.assertEqual(magic.route_cast(c, "npc_rainha", "agua", escala="imperial", chant="ritual"), ("rei", 1))
+
+    def test_form_is_required_and_speed_is_recorded(self):
+        """Decisões 3 e 4: a forma vai ao registro (o DM sabe que feitiço saiu); a velocidade só é gravada."""
+        tid = self.propose()
+        c = self.reopen()
+        plan = magic.plan_cast(c, MAGA, "agua", "avancado", silent=True, forma="lâmina de gelo girando rente ao chão",
+                               velocidade="rápida como flecha")
+        self.assertIn("lâmina de gelo", plan["line"])
+        rec = magic.attach_cast(c, tid, plan["cast"])
+        self.assertEqual(rec["velocidade"], "rápida como flecha")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        tid = self.propose()
+        c = self.reopen()
+        magic.attach_cast(c, tid, magic.plan_cast(c, MAGA, "agua", "avancado", silent=True)["cast"])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("CAST_NO_FORM", ctx.exception.report.codes())
+
+    def test_mixed_magic_needs_both_ranks_and_the_con_check(self):
+        """Decisão 7 (SM §14): mista exige Avançado nos dois elementos e CON CD 15; o feitiço fica no rank do menor. Falha
+        no teste = o feitiço não sai e custa metade da mana (como a interrupção, SM §17)."""
+        c = self.reopen()
+        r = magic.plan_cast(c, MAGA, "agua+vento", "avancado", forma="tempestade elétrica")["cast"]
+        self.assertEqual((r["caster_rank"], r["cost"], r["mixed_check"]), ("avancado", 40, None))
+        self.assertEqual(self.code(magic.plan_cast, c, MAGA, "agua+vento", "santo"), "RANK_TOO_LOW")
+        self.assertEqual(self.code(magic.plan_cast, c, MAGA, "agua+cura", "avancado"), "BAD_MIXED")
+        failed = magic.plan_cast(c, MAGA, "agua+vento", "avancado", mixed_degree="failure")["cast"]
+        self.assertEqual((failed["cost"], failed["effective_rank"], failed["damage"]), (20, None, None))
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_aprendiz.json", maga({"agua": "santo", "vento": "intermediario"}, [],
+                                                                         cid="npc_aprendiz"))])
+        self.assertEqual(self.code(magic.plan_cast, self.reopen(), "npc_aprendiz", "agua+vento", "intermediario"),
+                         "MIXED_RANK_TOO_LOW")
+
+    def test_apply_reads_the_mixed_check_from_the_turn(self):
+        tid = self.propose()
+        c = self.reopen()
+        rec = magic.cast_on_turn(c, tid, MAGA, "agua+vento", "avancado", forma="tempestade elétrica", rng=lambda n: 1)["cast"]
+        self.assertEqual((rec["mixed_check"], rec["cost"]), ("critical_failure", 20))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char(MAGA)["stats"]["mana"]["current"], 1480)
+        tid = self.propose()
+        c = self.reopen()
+        plan = magic.plan_cast(c, MAGA, "agua+vento", "avancado", forma="tempestade elétrica")
+        magic.attach_cast(c, tid, plan["cast"])
+        with self.assertRaises(ValidationFailed) as ctx:  # sem o teste de CON no turno
+            apply_turn(self.reopen(), tid)
+        self.assertIn("CAST_MIXED_CHECK", ctx.exception.report.codes())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -38,7 +38,7 @@ print("A:", apply(C, ta)["ok"])
 
 # T-B liberação inicial épica
 tb = turn(C, "Vou ao vau. Se a represa ceder, seguro a água — Maré Silenciosa, liberação inicial", "combat.cast")
-r = E("cast", C, "--caster", PC, "--discipline", "agua", "--rank", "rei", "--release", "inicial", "--turn", tb)
+r = E("cast", C, "--caster", PC, "--discipline", "agua", "--rank", "rei", "--release", "inicial", "--forma", "a maré sobe", "--turn", tb)
 line, prov = r["data"]["line"], r["data"]["provenance"]
 mana = r["data"]["cast"]
 MENU_B = ["Descer até a fenda e ver de perto o que rompeu a pedra", "Mandar os pescadores tirarem as famílias da margem baixa antes do anoitecer",

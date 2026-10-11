@@ -516,7 +516,10 @@ sem virar o dia), `config` (diais a mesclar em
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
-exige o `inc stats.mana.current` com `reason: cast:<id>`), `content_flags`
+exige o `inc stats.mana.current` com `reason: cast:<id>`; `forma` é obrigatória
+(`CAST_NO_FORM`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
+grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
+`CAST_MIXED_CHECK`), `content_flags`
 (`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de
 cada NPC que se despe no beat — `exposed`, ou todos os envolvidos sem a lista —,
 `BODY_UNDESCRIBED`) e `content_participants` (todos os

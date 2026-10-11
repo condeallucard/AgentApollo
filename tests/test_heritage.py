@@ -45,7 +45,7 @@ class HeritageTest(SandboxCase):
     def cast_turn(self, release: str | None, rank: str = "intermediario", extra=(), events=(), **kw) -> str:
         tid = self.propose(events=list(events))
         c = self.reopen()
-        magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, **kw)["cast"])
+        magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, forma="a maré sobe", **kw)["cast"])
         if extra:
             turn = c.load_copy(f"turns/{tid}.json")
             turn["state_changes"] += list(extra)

@@ -22,8 +22,13 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`;
      marco pendente vira +1 atributo (reason `treino:<arte>`) ou técnica com `source: "treino:<arte>"`, e
      `inc training.<arte>.clock.pendentes -1` no mesmo turno
-   - feitiço: `python3 -m engine cast <c> --caster <id> --discipline <d> --rank <r> [--overcharge N] [--chant nome|curto|pleno|ritual] [--silent] --turn T…`
-     (custo de mana, rank efetivo e dano pela ficha e tabelas; grava o gasto de mana)
+   - feitiço (falar a magia, `rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14).
+     Leia o tamanho do efeito na escada (`ranks.json#impact_scale`, `#work_scale`; cura: `magic.json#healing_table`)
+     e passe-o como `--escala`; o engine escolhe rank e sobrecarga:
+     `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] --turn T…`
+     (`--rank` no lugar de `--escala` quando o jogador nomeia o feitiço do rank). O padrão é encantado e anunciado
+     (quem domina em silêncio faz o canto pleno, 1 rodada); `--silent` só se o jogador pedir. Mista (`agua+vento`):
+     o `cast --turn` rola o CON CD 15 sozinho. Grava o gasto de mana; a linha 📐 diz o tamanho a narrar
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
    - 2+ ranks acima do alvo: narrativo, sem dado (`check --vs` resolve); PC muito
      acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
