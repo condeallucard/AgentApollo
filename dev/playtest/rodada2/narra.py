@@ -103,8 +103,8 @@ fill(C, tc, intent={"type": "social.talk", "actor": PC, "targets": ["npc_sigrun"
 print("C:", apply(C, tc)["ok"])
 
 # T-D teste social com rolagem (vida)
-td = turn(C, "No conselho, defendo reconstruir a represa em pedra de cantaria, mesmo custando o dobro", "social.persuade")
-r = E("check", C, "--actor", PC, "--attr", "CAR", "--dc", "social:profissional", "--purpose", "convencer o conselho da vila a pagar a cantaria", "--turn", td)
+td = turn(C, "[Persuasão · CAR] No conselho, defendo reconstruir a represa em pedra de cantaria, mesmo custando o dobro", "social.persuade")
+r = E("check", C, "--actor", PC, "--skill", "persuasao", "--dc", "social:profissional", "--purpose", "convencer o conselho da vila a pagar a cantaria", "--turn", td)
 rl = r["data"]
 roll = rl["roll"]
 ok = roll["degree"] in ("success", "critical_success")

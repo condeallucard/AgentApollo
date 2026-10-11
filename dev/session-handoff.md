@@ -24,8 +24,8 @@
   válido nas duas campanhas (na `klein_caelwyn`, só os avisos que o OOC resolve).
 - Commit desta leva: o do piloto parcial (transcript, atritos, escolhas, abertura, relatório parcial,
   snapshot da cópia, este handoff, ponteiros no `proximo_goal.md` e no `achados.md`).
-- `dev/playtest/rodada2/narra.py` quebra num `check` social recusado por `CHECK_UNASKED` (de uma leva
-  anterior). Não corrigido.
+- `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
+  escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 
 ## 2. O que entrou (referência rápida)
 
