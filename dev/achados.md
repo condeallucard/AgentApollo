@@ -13,9 +13,14 @@
   decidiu que o padrão é encantado e anunciado; conjurar em silêncio é pedido
   do jogador (o `cast` já faz assim). O defeito real é outro: o DM não sabe que
   feitiço o jogador soltou, porque o Mushoku cataloga poucas magias (Bola de
-  Fogo e poucas mais). Medido: o `cast` nunca foi usado em 123 turnos da
-  `klein_caelwyn` (a mana sai por `inc` à mão), e o maior gasto num feitiço foi
-  50 de 4000 (T000043). O tanque de Calamidade nunca foi usado em escala.
+  Fogo e poucas mais). ~~Medido: o `cast` nunca foi usado~~ **Remedido
+  (2026-10-11, `dev/playtest/magia_bench.py`):** o `cast` foi usado 20 vezes em
+  7 turnos, e os 25 gastos de mana da campanha saíram todos do engine (`cast:`,
+  `heranca:`, recuperação); a medição anterior estava errada. O defeito é este:
+  o rank sai da cabeça do DM (17 de 20 batem com `ranks.json#impact_scale`; os
+  3 erros são para cima, como seixo registrado como Avançado), a potência nunca
+  é declarada (20 de 20 com ×1, maior gasto 50 de 4000) e a forma não fica no
+  registro. O tanque de Calamidade nunca foi usado em escala.
   Esperado: o jogador declara o feitiço pelas três decisões do SM §14 (forma,
   potência, velocidade), e o engine resolve rank, custo, sobrecarga e escala.
   Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
