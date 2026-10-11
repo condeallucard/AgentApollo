@@ -32,6 +32,43 @@
 
 ## Resolvidos
 
+- 2026-10-11 · klein_caelwyn T000125 · **CD de "achar o que alguém escondeu" posta à mão.** Releitura do
+  livro-caixa: o GM pôs CD 18 pela faixa B de ameaça (`⚠️ À MÃO`). O jogador apontou que isso supõe quem
+  escondeu mais INT que Klein. O certo era a passiva de quem escreveu o registro (`passive:npc_odilia:INT` =
+  13; o 10 rolado falha do mesmo jeito, então o resultado ficou). Esperado: a regra de investigação
+  (`gm/dice_and_oracle.md`) dizer que pista escondida por alguém usa `passive:<autor>:ATR`, e o `check`
+  avisar quando a CD de `investigacao` é número cru. Suspeitos: `gm/dice_and_oracle.md`, `engine/checks.py`.
+  **Resolvido (`6d820ec`):** a regra de investigação diz que pista escondida por alguém usa a passiva de quem escondeu (INT em papel, AGI em objeto); `checks.json#skills.*.hidden_dc`, e a CD crua em Investigação/Percepção aponta a passiva no ⚙️.
+- 2026-10-11 · klein_caelwyn T000130 · **Mandato de investigação sem poderes escritos.** O conselho votou
+  (T000017) que "a investigação das tentativas fica com Sir Thomas", e o fato não diz o que ela pode ver,
+  pedir ou copiar. No T000130, o GM fez Aurel tratar a cópia do livro do tesouro como algo que exporia o
+  herdeiro. O jogador entende que a investigação sempre foi soberana e que isso era drama sem base. Esperado:
+  quando um órgão (conselho, guilda, coroa) cria uma investigação ou um cargo, o turno grava o escopo
+  (o que pode ver, de quem, com que ordem), e o GM não inventa limite que o estado não tem. Suspeitos:
+  `gm/turn.md` (fatos de mandato), `rules/social.json` ou `rules/domain.json` (cargos e mandatos).
+  **Resolvido (`d7a3288`):** `gm/turn.md` §4: mandato e cargo gravam o escopo no fato; o que o fato não limita não está limitado; NPC pode contestar, mas é fala dele.
+- 2026-10-11 · klein_caelwyn T000129–T000130 · **Patrono `presente` + `graca_livre` ajuda pouco.** O
+  jogador reclamou (de novo) que Apeiron só comenta: não oferece bênção pequena por conta própria, não traz
+  sonho nem melhora de poder, e "não sabe" das coisas sendo um deus do infinito. As regras dizem o que ele
+  pode dar (`origins.json#patron.asked_blessings`), mas não dizem com que frequência ele oferece sem ser
+  pedido, nem o que um deus de fora sabe (`gm/patron.md` só diz "registre o que ele sabe"). Resultado: o GM
+  joga no mínimo. Esperado: (1) uma cadência de oferta para `presente`/`graca_livre` (ex.: uma bênção pequena
+  oferecida por cena relevante, `PATRON_STINGY` no `recap` como o `PATRON_SILENT`); (2) uma régua do que o
+  patrono sabe (o que tem mana à vista dele desde que presta atenção; nunca mente; não lê mente sem escolher);
+  (3) uma via para bênção grande e melhora de poder (pedido, marco ou sonho). Decisão do autor. Suspeitos:
+  `rules/origins.json#patron`, `gm/patron.md`, `engine recap`.
+  **Resolvido (`9902854`, decisão do autor):** `origins.json#patron.unasked_offer` (bênção pequena oferecida em cena de importância 6+; evento com `blessing`; `PATRON_STINGY` na janela do `PATRON_SILENT`), `#patron.knows` (vê tudo com mana à vista, nunca mente, não finge ignorância) e `asked_blessings.large_paths` (melhora de poder no marco e no sonho).
+- 2026-10-11 · klein_caelwyn T000125 · **Agendado com hora entregue à meia-noite.** O SCH0014 ("conselho
+  de manhã", dia 162008) virou `done` e gravou o evento "o conselho se reúne" quando o relógio passou da
+  meia-noite, horas antes da reunião acontecer em cena. Esperado: agendado com hora (ou "de manhã") só
+  dispara quando o relógio chega lá, e agendado que é cena com o PC presente vira lembrete, não evento
+  fechado. Suspeito: o tick de agendados em `engine/world.py`.
+  **Resolvido (`96a11a2`):** agendado com `at` (período de `calendar.json#day_periods`) vence quando o relógio chega; vencido hoje onde o PC está vira lembrete, sem evento; `SCHEDULED_NO_TIME` quando o texto cita um período sem `at`.
+- 2026-10-11 · klein_caelwyn T000127 · **Ficha do PC fora da cena.** `pc_klein.location` ficou em
+  `loc_palacio_de_prata` desde a posse, enquanto a cena estava no solar (T000121–T000126), e o `validate`
+  não acusou. Corrigido no turno. Esperado: aviso quando o PC está em `scene.present` e a ficha aponta
+  outro local. Suspeito: `engine/validate.py`.
+  **Resolvido (`29dadf5`):** `SCENE_LOCATION_MISMATCH` no `validate` para quem está em cena com a ficha noutro lugar (o patrono fica de fora; 0 disparos no estado atual).
 - 2026-10-10 · dev (decisão do autor sobre o achado do encantamento) · **A
   magia não passa pelo engine: falta a mecânica de falar a magia.** O autor
   decidiu que o padrão é encantado e anunciado; conjurar em silêncio é pedido

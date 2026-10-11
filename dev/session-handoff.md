@@ -7,10 +7,9 @@
 
 ## 0. Ao abrir: lembre o autor
 
-1. **O OOC geral ainda não foi mandado ao SESSÃO.** O texto pronto (escala + crítico + falha crítica +
-   falar a magia + ajuste de ficha) está em **`dev/ooc-pendente.md`** e não sai agora. Ele está aplicado
-   quando o `validate` da `klein_caelwyn` não mostra mais `PV_BELOW_RANK_FLOOR`, `CASUAL_FEATS_MISSING` nem
-   `TECHNIQUE_INCOMPLETE`.
+1. ~~OOC geral pendente~~: mandado e aplicado pelo SESSÃO em 2026-10-11 (o `validate` da `klein_caelwyn`
+   não mostra mais os três avisos; `dev/ooc-pendente.md` apagado). Depois, cinco achados do jogo resolvidos
+   (`96a11a2`, `29dadf5`, `6d820ec`, `d7a3288`, `9902854`; ver `dev/achados.md`, Resolvidos).
 2. **O piloto j3 rodou com o OK do autor (2026-10-11) e está pausado no T07 de 30.** Para continuar, o
    autor diz "continue o j3" (o OK do piloto já está dado; a pausa foi só para o `/clear`). Procedimento no §3.
 3. **Pedido do autor durante a run: ritmo mais rápido**, para ter mais decisões em 30 turnos: turno
