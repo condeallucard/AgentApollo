@@ -261,6 +261,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     record["provenance"] = " · ".join(prov)
     band, impact = R.attribute_band(u, value)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
+    if attr == "AGI" and R.speed(u, ch):
+        scale_line += f" · {R.speed(u, ch)}"
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
     if mband:  # a folga mede a escala: o narrador entrega a faixa, nem mais nem menos (rules/checks.json#margin_bands)
         out["band"] = f"📐 {mband['name']}: {mband['means']}"

@@ -53,7 +53,8 @@ def cmd_status(args) -> int:
     c = Campaign.open(args.campaign)
     data = memory.recap(c)
     pc = data["pc"]
-    text = f"{data['campaign']['title']} · {data['date']} · rev {data['campaign']['revision']} · {pc['name']} em {pc['location']}"
+    text = (f"{data['campaign']['title']} · {data['date']} · rev {data['campaign']['revision']} · {pc['name']} em {pc['location']}"
+            + (f" · {pc['speed']}" if pc.get("speed") else ""))
     return _out(args, True, data, text)
 
 

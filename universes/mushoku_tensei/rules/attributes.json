@@ -63,6 +63,13 @@
     "images": [2, 3],
     "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa"
   },
+  "speed_by_band": {
+    "source": "SM §6 — AGI 21–25 corre mais que cavalo; 26–30 o olho comum não acompanha; 31–40 deixa o som para trás. rpg_interpretation: pessoa comum correndo ≈ 7 m/s. Medido em dev/playtest/bench_escala.py P5 (30× reprovou: não deixa o som para trás; 50× passa)",
+    "base_run_m_s": 7,
+    "multipliers": [1, 1.25, 1.5, 3, 10, 50, null],
+    "beyond": "além da escala: narrar como fenômeno",
+    "raised_by": "traço, técnica ou poder herdado com mechanics.speed_band n sobe n faixas; vale o maior, não somam"
+  },
   "scale_rules": [
     "Teste contra tarefa de faixa inferior = narrativo, sem rolagem (SM §6)",
     "Atributo 25+ narrado com feitos de faixa 18–20 é nerf: refazer (SM §6, §35)"

@@ -227,6 +227,27 @@ def soul_ruler(u: Universe, background: dict | None) -> str | None:
     return f"{head}: {soul['voice']}" + (f" — {echo['rule']}" if echo.get("rule") else "")
 
 
+def speed(u: Universe, ch: dict) -> str | None:
+    """Deslocamento pela faixa da AGI efetiva, subida pelo maior mechanics.speed_band de traço, técnica ou poder herdado
+    (rules/attributes.json#speed_by_band); None para quem corre como gente comum."""
+    sb = u.rules("attributes").get("speed_by_band")
+    if not sb or "AGI" not in ((ch.get("stats") or {}).get("attributes") or {}):
+        return None
+    agi = effective_attribute(u, ch, "AGI")[0]
+    ab = ch.get("abilities") or {}
+    powers = [(t.get("name") or t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits") or [] if isinstance(t, dict)]
+    powers += [(p.get("name"), p.get("mechanics") or {}) for k in ("techniques", "heritage") for p in ab.get(k) or [] if isinstance(p, dict)]
+    up, by = max(((int(m.get("speed_band") or 0), name) for name, m in powers), default=(0, None), key=lambda x: x[0])
+    mults = sb["multipliers"]
+    mult = mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)]
+    if mult == 1:
+        return None
+    via = f" (AGI {agi}" + (f", +{up} faixa por {by})" if up > 0 else ")")
+    if mult is None:
+        return f"deslocamento: {sb['beyond']}{via}"
+    return (f"deslocamento {mult:g}× (≈ {sb['base_run_m_s'] * mult:g} m/s)".replace(".", ",")) + via
+
+
 def scale_ruler(u: Universe, ch: dict) -> list[str]:
     """Régua do personagem para a prosa (SM §6 impacto cotidiano; SM §35 narrar no rank da ficha, nunca abaixo):
     o atributo efetivo com impacto cotidiano, no uso casual, e o rank das artes, no uso a sério."""
@@ -239,6 +260,8 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
         if impact:
             by_impact.setdefault((band, impact, value), []).append(f"{attr} {value}{' (' + ', '.join(notes) + ')' if notes else ''}")
     lines = [f"{' · '.join(names)} → {band}: {impact}" for (band, impact, _), names in sorted(by_impact.items(), key=lambda kv: -kv[0][2])]
+    if speed(u, ch):
+        lines.append(speed(u, ch))
     ab = ch.get("abilities") or {}
     arts = dict(ab.get("disciplines") or {})
     if (ab.get("sword") or {}).get("rank"):

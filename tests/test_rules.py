@@ -514,3 +514,24 @@ class SkillCheckTest(SandboxCase):
         """Impacto cotidiano (SM §6): a faixa do atributo efetivo sai junto com o dado, para a prosa narrar no piso."""
         res = checks.run_check(self.c, PC, "CAR", "15", rng=scripted(10))
         self.assertTrue(res["scale"].startswith("📏 CAR 12: gente comum"))
+
+    def test_speed_follows_the_agi_band(self):
+        """SM §6: AGI 21-25 corre mais que cavalo; 26-30 o olho comum não acompanha; 31-40 deixa o som para trás
+        (rules/attributes.json#speed_by_band; bench_escala P5: 30× reprovou, 50× passa). Poder com mechanics.speed_band
+        sobe a faixa; dois não somam."""
+        from support import character, op
+
+        self.assertIsNone(R.speed(self.u, character("npc_x")))  # gente comum: nada a dizer
+        self.assertIn("3× (≈ 21 m/s)", R.speed(self.u, character("npc_x", attrs={"AGI": 22})))
+        ao = character("npc_x", attrs={"AGI": 18})
+        ao["abilities"]["traits"] = [{"id": "passo", "name": "Passo", "mechanics": {"speed_band": 1}}]
+        self.assertIn("3× (≈ 21 m/s)", R.speed(self.u, ao))  # 1,5× sobe uma faixa
+        ao["abilities"]["heritage"] = [{"name": "Ao", "discipline": "terra", "mechanics": {"speed_band": 2}}]
+        self.assertIn("10× (≈ 70 m/s) (AGI 18, +2 faixa por Ao)", R.speed(self.u, ao))  # vale o maior; somados dariam 50×
+        self.assertIn("fenômeno", R.speed(self.u, character("npc_x", attrs={"AGI": 45})))
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.attributes.AGI", 22)])
+        self.assertIn("deslocamento 3×", checks.run_check(self.reopen(), PC, "AGI", "15", rng=scripted(10))["scale"])
+        self.assertTrue(any("deslocamento 3×" in line for line in R.scale_ruler(self.u, self.char())))
+        from engine import memory
+
+        self.assertIn("deslocamento 3×", memory.recap(self.reopen())["pc"]["speed"])  # o status mostra
