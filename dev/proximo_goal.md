@@ -24,6 +24,12 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
   economia do domínio sem valor por fonte e legitimidade e sentimento sem régua. Os g2 estão em
   `dev/achados.md` (Abertos). Nada corrigido durante o episódio (`programa.md` §9).
 - Pedido do autor na run: ritmo mais rápido (turno composto, mais decisões por turno).
+- **Para o próximo episódio (não muda o j3 no meio): o jogador cego trazendo furo de sistema**
+  (`dev/plano_cd_quem_resiste.md` §4, fase F6). A métrica automática já existe (`DC_SOURCE` no
+  `engine narration`). Faltam no `programa.md` da próxima rodada: item do auditor ("toda CD tem forma e
+  fonte coerentes com a ficção: quem resiste?"), traço da persona (pergunta "por que 18 para passar por
+  três bêbados?" quando o número não bate com a cena) e o código de atrito `NUMERO_SEM_FONTE`. O autor quer
+  que o piloto ache furos do tamanho do T000146 sozinho.
 
 ## Fica com o autor (fora do /goal)
 

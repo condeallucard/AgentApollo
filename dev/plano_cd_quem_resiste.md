@@ -150,3 +150,7 @@ Mudança grande de regra: vai numa branch em worktree e entra no `main` só depo
 2. **Grupo de vigias:** uma rolagem contra a maior passiva do grupo; o ⚙️ mostra cada uma.
 3. **Forma errada:** recusa (`DC_WRONG_FORM`).
 4. **Disputa ③:** agora, só a lista fechada do SM.
+5. **Gerhardt e Lorenz (Santo) no social: 17, sem compensação** (2026-10-12). E a orientação do autor que
+   vale para o projeto inteiro: **o SM é norte, não verdade total.** Ele nasceu quando o jogo era só
+   narração no Project do Claude; quando a engine diz outra coisa, vale a engine, e o sistema evolui. As
+   "linhas do SM" desta leva ficam porque medem bem, não porque o SM manda.

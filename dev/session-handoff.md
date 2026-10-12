@@ -16,11 +16,21 @@
    composto, petições em bloco, o menu parando só na próxima decisão de peso.
 4. Resultado parcial e atritos priorizados: **`dev/playtest/rodada3/relatorio.md`** (parcial); os g2 estão
    também em `dev/achados.md` (Abertos), marcados "piloto j3, parcial".
+5. **Leva de 2026-10-12 (feita, no `main`):** oito achados do jogo resolvidos, o maior o **furo da CD**
+   (T000146): a CD se deriva de quem resiste (`mundo:` / `vs:` / `--disputa`, `DC_WRONG_FORM`, `DC_SOURCE`);
+   plano, referências, decisões e réplica em `dev/plano_cd_quem_resiste.md` e `dev/playtest/cd_replay.py`.
+   O OOC foi entregue ao autor. **Pendente:** a fase F6 (jogador cego trazendo furo de sistema) no
+   `programa.md` da próxima rodada (`dev/proximo_goal.md`).
+6. **Orientação do autor (2026-10-12): o SM é norte, não verdade total.** Quando a engine diz outra coisa,
+   vale a engine; o sistema evolui. Mede-se contra o SM, mas não se obedece a ele por ser o SM.
+7. **j3 e a CD nova:** a cópia do piloto tem o engine dela (sem as formas). Se ela sumiu do scratchpad e for
+   remontada pelo `driver.sandbox`, o engine novo entra no meio do episódio: ou anote isso no relatório, ou
+   monte o sandbox a partir de `git worktree add <dir> dbfbae9` (o engine do começo do piloto).
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 395 testes OK no último Dev (nada de engine mudou nesta leva). `validate`
-  válido nas duas campanhas (na `klein_caelwyn`, só os avisos que o OOC resolve).
+- Tudo no **`main`** (`c7e4523` + o commit deste handoff). Suíte: 411 testes OK (2026-10-12). `validate`
+  válido nas duas campanhas (na `klein_caelwyn`, só `ECHO_MISSING` e `REWARD_DUE`, de jogo).
 - Commit desta leva: o do piloto parcial (transcript, atritos, escolhas, abertura, relatório parcial,
   snapshot da cópia, este handoff, ponteiros no `proximo_goal.md` e no `achados.md`).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
@@ -38,6 +48,8 @@
 | Técnica com mecânica (`advantage {when, counter}` via `--tecnica`, `initiative`, `speed_band`, atributo) e origem | `swordsmanship.json#technique_mechanics` | `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE` |
 | Crítico só no 20 natural; **falha crítica só no 1 natural**; no golpe, "com sobra" +½ dos dados, "escala" e 20 dobram | `checks.json#degrees`, `combat.json#critical.by_band` | — |
 | **Falar a magia:** `--forma` obrigatória, `--escala <rank>` acha rank e sobrecarga, `--mana N` é a potência, `--velocidade` só registro; quem conjura em silêncio encanta por padrão (canto pleno); efeito Deus só de conjurador Deus; mista `agua+vento` com CON CD 15 (falha = metade da mana) | `magic.json#speaking`, `#effect_ceiling`, `#mixed_magic`, `#amplification_chant.default_for_silent_casters`; `engine/magic.py#route_cast`, `#cast_on_turn` | `CAST_NO_FORM`, `SCALE_OUT_OF_REACH`, `MANA_DECLARED_SHORT`, `BAD_MIXED`, `MIXED_RANK_TOO_LOW`, `CAST_MIXED_CHECK` |
+| **CD derivada de quem resiste:** `mundo:<rank>` (= `threat:`), `vs:<id\|categoria>[,…]` (a maior passiva; social pela natureza `profile.social_category` ou pelo rank, físico pela ficha), `--disputa <caso> --vs <id>` (lista fechada); registro com `form`/`derived` | `checks.json#forms`, `#contests`, `skills.*.{against, social, resists_with}`; `engine/checks.py#_vs_dc`, `#run_contest` | `DC_WRONG_FORM`, `SOCIAL_CATEGORY`, `CONTEST_UNKNOWN`, `CONTEST_ATTRIBUTE`, `DC_SOURCE` |
+| Quest fechada sem dado do PC grava `resolved_by` (arte 2+ ranks acima ou `sem_resistencia`) · agendado com `at` (período) e lembrete · quem está em cena tem a ficha no local · patrono de graça oferece sem pedido | `ranks.json#scale_resolution`, `calendar.json#day_periods`, `origins.json#patron.unasked_offer` | `QUEST_SCALE`, `SCHEDULED_NO_TIME`, `SCENE_LOCATION_MISMATCH`, `PATRON_STINGY` |
 
 Não feito (opcional, sem pressa): ×2 do treino na infância do reencarnado no relógio
 (`progression.json#multipliers.reencarnado_infancia`); Estilo do lado de quem defende.
