@@ -26,6 +26,13 @@
 7. **j3 e a CD nova:** a cópia do piloto tem o engine dela (sem as formas). Se ela sumiu do scratchpad e for
    remontada pelo `driver.sandbox`, o engine novo entra no meio do episódio: ou anote isso no relatório, ou
    monte o sandbox a partir de `git worktree add <dir> dbfbae9` (o engine do começo do piloto).
+8. **Leva de 2026-10-12, tarde (feita, no `main`: `0983fd9`, `f531877`):** treino com os multiplicadores (reencarnado
+   criança ×2, Crescimento Acelerado ×2, juntos ×4) e 20 h de cena = 1 semana (`TRAINING_WEEK_DUE`); **defesa ativa do
+   SM §34** (aparar/esquivar depois do acerto, Estilo de quem defende, escolas vivas, finta e desarme, técnicas do §20,
+   zonas de combate). Pesquisa (5e, PF2, GURPS, Mythras, Savage Worlds) e bench em `dev/plano_defesa_e_estilo.md` e
+   `dev/playtest/estilo_bench.py`: a regra do Naruto (desvantagem a quem ataca) foi **reprovada** (Deus-Água 90%). O
+   OOC desta leva foi entregue ao autor. Pedido do autor: **mecânica de outro RPG, inclusive do Naruto, só depois de
+   olhar outros sistemas e medir** (ele acha o Naruto pior que este projeto).
 
 ## 1. Estado
 
@@ -48,11 +55,13 @@
 | Técnica com mecânica (`advantage {when, counter}` via `--tecnica`, `initiative`, `speed_band`, atributo) e origem | `swordsmanship.json#technique_mechanics` | `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE` |
 | Crítico só no 20 natural; **falha crítica só no 1 natural**; no golpe, "com sobra" +½ dos dados, "escala" e 20 dobram | `checks.json#degrees`, `combat.json#critical.by_band` | — |
 | **Falar a magia:** `--forma` obrigatória, `--escala <rank>` acha rank e sobrecarga, `--mana N` é a potência, `--velocidade` só registro; quem conjura em silêncio encanta por padrão (canto pleno); efeito Deus só de conjurador Deus; mista `agua+vento` com CON CD 15 (falha = metade da mana) | `magic.json#speaking`, `#effect_ceiling`, `#mixed_magic`, `#amplification_chant.default_for_silent_casters`; `engine/magic.py#route_cast`, `#cast_on_turn` | `CAST_NO_FORM`, `SCALE_OUT_OF_REACH`, `MANA_DECLARED_SHORT`, `BAD_MIXED`, `MIXED_RANK_TOO_LOW`, `CAST_MIXED_CHECK` |
+| **Defesa ativa:** `attack --apara` (rank de espada) ou `--esquiva` (AGI, só golpe físico) depois do acerto; `--tecnica-alvo`, `--defesa-total`, `--protetor`; Deus-Água vantagem e contra com folga ≥ 10, Deus-Espada nega a vantagem e soma 25% dos dados, Deus-Norte +2 em `finta`/`desarme` e rank em arma improvisada; só a Quebra de Feitiço apara feitiço (`check --dc ac: --apara`); zonas `engaged`/`far` no encontro | `combat.json#defense`, `#engagement`; `checks.json#contests.{finta,desarme}`; `swordsmanship.json#schools`, técnicas; `engine/checks.py#_defend` | `PARRY_NO_SWORD`, `PARRY_SPELL`, `PROTECTOR_FAR`, `NOT_ENGAGED`, `ENGAGEMENT` |
+| **Treino:** folga positiva × `clock_factor` (reencarnado criança, Crescimento Acelerado; ×4 juntos); 20 h de cena = 1 semana | `progression.json#multipliers`, `#training_clock.hours_per_week` | `TRAINING_AGE`, `TRAINING_WEEK_DUE` |
 | **CD derivada de quem resiste:** `mundo:<rank>` (= `threat:`), `vs:<id\|categoria>[,…]` (a maior passiva; social pela natureza `profile.social_category` ou pelo rank, físico pela ficha), `--disputa <caso> --vs <id>` (lista fechada); registro com `form`/`derived` | `checks.json#forms`, `#contests`, `skills.*.{against, social, resists_with}`; `engine/checks.py#_vs_dc`, `#run_contest` | `DC_WRONG_FORM`, `SOCIAL_CATEGORY`, `CONTEST_UNKNOWN`, `CONTEST_ATTRIBUTE`, `DC_SOURCE` |
 | Quest fechada sem dado do PC grava `resolved_by` (arte 2+ ranks acima ou `sem_resistencia`) · agendado com `at` (período) e lembrete · quem está em cena tem a ficha no local · patrono de graça oferece sem pedido | `ranks.json#scale_resolution`, `calendar.json#day_periods`, `origins.json#patron.unasked_offer` | `QUEST_SCALE`, `SCHEDULED_NO_TIME`, `SCENE_LOCATION_MISMATCH`, `PATRON_STINGY` |
 
-Não feito (opcional, sem pressa): ×2 do treino na infância do reencarnado no relógio
-(`progression.json#multipliers.reencarnado_infancia`); Estilo do lado de quem defende.
+Não feito (fica com o GM): contar a reação gasta por rodada e o "1x/combate" das técnicas (a linha ⏳ e o limite
+saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T08
 
