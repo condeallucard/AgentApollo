@@ -41,4 +41,5 @@ que a auditoria (`engine narration`) mede e o que a retomada relê.
   (exceção: a Voz do Canto, quando o jogador escolheu conjurar com canto);
 - resume em discurso indireto a fala que o jogador declarou;
 - expõe ids, arquivos ou ferramentas dentro da prosa;
+- antecipa a verdade de um fio de mistério (`threads.json#mystery.truth`) ou uma revelação ainda não achada;
 - viola a política de conteúdo.

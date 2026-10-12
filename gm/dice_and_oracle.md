@@ -200,6 +200,46 @@ testemunha, outro lugar, um NPC que age). O NÃO vale no **escopo da
 pergunta**: "alguém no cais sabe?" → NÃO fecha o cais, não o mistério.
 Formule a pergunta com lugar e momento.
 
+### 3-A. Fio de mistério: verdade antes, quadro à vista
+
+Regra: `rules/checks.json#mystery`. Ela nasceu do achado klein_caelwyn T000165:
+o disco de Ithriel nunca teve verdade, e 9 de 10 oráculos deram NÃO; o fio da
+flecha vagou 40 turnos por uma pista pescada, sem o jogador ver a ligação.
+O plano está em `dev/plano_fios_longos.md`.
+
+1. **Verdade antes das pistas.** Quando aparece um mistério (quem fez, o que é,
+   por quê), no mesmo turno ele vira fio com `mystery` em `threads.json`. O fio
+   leva a pergunta central (`question`) e a verdade (`truth.statement`). A
+   verdade sai de um **dado sobre candidatos que já estão no estado**
+   (`engine roll 1dN` numa lista declarada) ou de fato gravado, e
+   `truth.source` guarda o id (D/F/E/K). Sem isso, o engine avisa
+   `MYSTERY_NO_TRUTH`. O que não tem verdade não se apresenta como mistério: é
+   cor da cena, e se diz assim. Nunca se constrói a resposta aos pedaços pelo
+   oráculo ("o disco é um selo?").
+2. **Revelações com três caminhos.** Entre a pergunta e a verdade ficam de 3 a 5
+   revelações (`revelations`: `id` R1…, `text`, `paths`). Cada revelação tem 3
+   caminhos ou mais (pessoa, lugar, documento) ou `anywhere: true`; senão, o
+   aviso é `REVELATION_PATHS`. Quem vai por um caminho com a competência
+   **acha** a revelação. O dado decide o custo, o tempo e o extra, nunca se
+   ela existe (§3). Quando for achada, grave
+   `threads[id=<fio>].mystery.revelations[id=R<n>].found` com o fato.
+3. **Quadro à vista.** `open` traz de 1 a 3 perguntas abertas (`q` e `link`,
+   isto é, como cada uma responde à pergunta central). O recap mostra o quadro
+   com a verdade marcada 🔒 só GM. No `/fios`, o jogador vê tudo menos a
+   verdade e as revelações por achar. Quadro torto dá `MYSTERY_BOARD`.
+4. **Oráculo amarrado.** A pergunta sobre o mistério leva
+   `--thread <fio> --serves R<n>|Q<n>`. A linha 🧵 mostra ao jogador a que ela
+   serve. Fora do quadro, a pergunta é recusada sem dado (`ORACLE_SERVES`): a
+   pista lateral entra **primeiro** como pergunta aberta, com a ligação
+   escrita, e só depois vai ao oráculo. Pergunta do fio que toca a verdade ou
+   uma revelação é recusada mostrando-as (`ORACLE_HAS_FACTS`), porque a verdade
+   responde. Pergunta sem `--thread` que divide palavras com o quadro avisa
+   `ORACLE_FISHING`.
+5. **Fio que roda sem andar.** Se forem 4 perguntas do fio sem mudança no
+   quadro, o engine avisa `THREAD_STALE`. Nesse caso, ache a revelação pelo
+   caminho em que o PC está, troque a pergunta aberta ou diga ao jogador o que
+   falta.
+
 ### 4. Como consultar
 
 1. Fixe a faixa **antes**, pela âncora (`rules/checks.json#oracle.anchors`):

@@ -1067,32 +1067,83 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
     return out
 
 
-def recorded_facts(c: Campaign, question: str) -> list[tuple[str, str]]:
-    """Fatos gravados que tocam a pergunta (checks.json#oracle.recorded_facts); as respostas de oráculo também são fatos.
+def _oracle_words(rule: dict, s: str) -> set[str]:
+    common = set(rule.get("common_words", []))
+    return {w for w in re.findall(r"[a-zà-ÿ]{%d,}" % int(rule.get("min_word_len", 5)), s.lower()) if w not in common}
+
+
+def recorded_facts(c: Campaign, question: str, extra: list[tuple[str, str]] = ()) -> list[tuple[str, str]]:
+    """Fatos gravados que tocam a pergunta (checks.json#oracle.recorded_facts); as respostas de oráculo também são fatos,
+    e `extra` soma a verdade e as revelações do fio de mistério que a pergunta serve.
     ponytail: palavras em comum, não sentido; pega o mesmo assunto, não a contradição — quem lê o fato é o GM."""
     rule = R.oracle_rules(c.universe).get("recorded_facts") or {}
     if not rule:
         return []
-    common = set(rule.get("common_words", []))
-
-    def words(s: str) -> set[str]:
-        return {w for w in re.findall(r"[a-zà-ÿ]{%d,}" % int(rule.get("min_word_len", 5)), s.lower()) if w not in common}
-
     pool = [(f["id"], f["statement"]) for f in c.load("world/facts.json", {"facts": []}).get("facts", []) if not f.get("retracted")]
-    q = words(question)
-    hits = sorted(((len(q & words(s)), fid, s) for fid, s in pool), reverse=True)
+    q = _oracle_words(rule, question)
+    hits = sorted(((len(q & _oracle_words(rule, s)), fid, s) for fid, s in [*pool, *extra]), reverse=True)
     return [(fid, s) for n, fid, s in hits if n >= int(rule.get("min_shared", 4))][:int(rule.get("max_shown", 3))]
 
 
+def mystery_threads(c: Campaign) -> list[dict]:
+    return [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active" and t.get("mystery")]
+
+
+def mystery_texts(m: dict) -> list[str]:
+    """Tudo o que o quadro do fio diz (pergunta, perguntas abertas, revelações e caminhos, verdade): a régua da pescaria."""
+    revs = m.get("revelations") or []
+    return [m.get("question", ""), (m.get("truth") or {}).get("statement", ""), *(q.get("q", "") for q in m.get("open") or []),
+            *(r.get("text", "") for r in revs), *(p for r in revs for p in r.get("paths") or [])]
+
+
+def mystery_served(t: dict, serves: str | None) -> str:
+    """O que a pergunta serve no quadro: R<n> (revelação) ou Q<n> (pergunta aberta, 1 = a primeira). Nada fora do quadro."""
+    m = t["mystery"]
+    ref = (serves or "").strip().upper()
+    rev = next((r for r in m.get("revelations") or [] if str(r.get("id", "")).upper() == ref), None)
+    if rev:
+        return f"{rev['id']} {rev.get('text', '')}"
+    opens = m.get("open") or []
+    if re.fullmatch(r"Q\d+", ref) and 1 <= int(ref[1:]) <= len(opens):
+        return f"{ref} {opens[int(ref[1:]) - 1].get('q', '')}"
+    board = [str(r.get("id")) for r in m.get("revelations") or []] + [f"Q{i}" for i in range(1, len(opens) + 1)]
+    raise EngineError("ORACLE_SERVES", f"--serves {serves or '(vazio)'} não está no quadro de {t['id']} ({', '.join(board)}): "
+                                       "pista lateral entra primeiro como pergunta aberta do quadro, com a ligação à pergunta "
+                                       "central (checks.json#mystery.rule)")
+
+
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
-               rng: Callable[[int], int] | None = None, seen: bool = False) -> dict:
+               rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
+               serves: str | None = None) -> dict:
     """Fato do mundo que o estado não responde (gm/dice_and_oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
     u = c.universe
     chance = R.oracle_chance(u, likelihood)
     misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))
     if misuse:
         raise EngineError(*misuse)
-    known = [] if seen else recorded_facts(c, question)
+    mysteries = mystery_threads(c)
+    fio = served = None
+    if thread:
+        fio = next((t for t in mysteries if t["id"] == thread), None)
+        if fio is None:
+            raise EngineError("ORACLE_THREAD", f"{thread} não é fio de mistério ativo (threads.json#mystery)")
+        served = mystery_served(fio, serves)
+    fishing = []
+    if fio is None:
+        rf = R.oracle_rules(u).get("recorded_facts") or {}
+        q = _oracle_words(rf, question)
+        need = int(R.mystery_rules(u).get("fishing_min_shared", 3))
+        fishing = [t["id"] for t in mysteries
+                   if len(q & set().union(*(_oracle_words(rf, s) for s in mystery_texts(t["mystery"])))) >= need]
+    warnings = [{"code": "ORACLE_FISHING", "where": "threads.json", "message":
+                 f"a pergunta toca o fio de mistério {tid} sem --thread: diga a que ela serve (--thread {tid} --serves "
+                 "R<n>|Q<n>); pista lateral entra primeiro como pergunta do quadro (checks.json#mystery)"} for tid in fishing]
+    extra = []
+    if fio is not None:
+        m = fio["mystery"]
+        extra = [(f"verdade de {fio['id']}", (m.get("truth") or {}).get("statement", ""))] + \
+                [(f"{fio['id']}:{r.get('id')}", r.get("text", "")) for r in m.get("revelations") or []]
+    known = [] if seen else recorded_facts(c, question, extra)
     if known:
         raise EngineError("ORACLE_HAS_FACTS", "já gravado sobre isso — " + " · ".join(f"{fid}: {s}" for fid, s in known)
                           + " — se um responde, o fato vence e não se pergunta; se contradiz, é /retcon (facts retract); se não "
@@ -1112,6 +1163,10 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
                                        "total": value, "source": "engine", "purpose": f"oráculo: {question}", "turn": turn})
     record = {"question": question, "likelihood": likelihood, "chance": chance, "why": why.strip(), "roll": value,
               "answer": answer, "log_id": log["id"]}
+    if fio is not None:
+        record.update(thread=fio["id"], serves=served.split(" ", 1)[0])
+    elif fishing:
+        record["fishing"] = fishing
     if data is not None:
         data.setdefault("oracle", []).append(record)
         data.setdefault("facts", []).append({"statement": f"{question} → {answer}", "by": "oracle", "about": []})
@@ -1120,4 +1175,6 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     meaning = R.oracle_rules(u).get("margin_meaning", {}).get(answer)
     if meaning:
         line += f"\n   ({answer}: {meaning})"
-    return {"line": line, "oracle": record}
+    if fio is not None:
+        line += f"\n🧵 {fio['title']} · serve a {served}"
+    return {"line": line, "oracle": record, "warnings": warnings}

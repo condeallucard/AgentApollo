@@ -65,7 +65,7 @@ sai e metade da mana se perde.
 | `/inventario` | itens carregados e equipados |
 | `/relacoes` | vínculos com NPCs |
 | `/quests` | quests abertas e aceitas |
-| `/fios` | o que está em movimento no mundo |
+| `/fios` | o que está em movimento no mundo e, nos mistérios, o quadro: a pergunta, o que já se achou e o que falta perguntar |
 | `/diario` | resumo do que aconteceu (memória da campanha) |
 | `/skip <período> foco <atividade>` | pular tempo (ex.: `/skip 3 meses foco treino de Terra`) |
 | `/rolar <expr>` | rolagem livre (ex.: `/rolar 2d6`) |

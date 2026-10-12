@@ -88,3 +88,28 @@ múltiplos, quadro visível e oráculo amarrado. P4 + P6 respondem à queixa do 
   revelação e que nenhum feche em 1 ou 2 cenas sem decisão do PC.
 - **Agnóstico:** nada pelo tamanho desta campanha. Os segmentos e o teto vêm de `rules/*.json`, por natureza
   do fio.
+
+## 6. Decisão do autor e o que entrou (2026-10-12)
+
+**Decisão:** entra o núcleo P1 + P2 + P3 + P5, com a verdade fixada antes das pistas. P4, P6 e P7 ficam de
+fora por ora.
+
+**Réplica** (`dev/playtest/fios_replay.py`; o quadro foi montado à mão com o que o estado sabia na abertura):
+o aviso por palavras pega 8 de 10 perguntas do disco, com ruído 0 de 44. Na flecha, pega só 3 de 16, com
+ruído 0 de 24 a partir de 3 palavras. As perguntas da estrebaria (cavalos, Jost, Hans) não dividem palavra
+nenhuma com "quem pagou a flecha", e era justamente esse o problema. **Conclusão:** a palavra não pega a
+deriva. Quem pega é o `--serves` fechado: a pista lateral só vai ao oráculo depois de virar pergunta do
+quadro, com a ligação escrita e visível ao jogador. O `THREAD_STALE` também ajuda. O aviso por palavras
+fica como rede para a pergunta sem `--thread`.
+
+**O que entrou:** `rules/checks.json#mystery`; `threads.json#mystery` (`question`, `truth {statement,
+source}`, `revelations [{id, text, paths | anywhere, found}]`, `open [{q, link}]`); o `engine oracle
+--thread --serves` (`ORACLE_THREAD`, `ORACLE_SERVES`, `ORACLE_FISHING`, a verdade e as revelações somadas
+ao `ORACLE_HAS_FACTS`, a linha 🧵 ao jogador); o validate (`MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`,
+`REVELATION_PATHS`, `THREAD_STALE` depois de 4 perguntas do fio sem mudança no quadro); o quadro no recap,
+com a verdade 🔒 só GM; e `gm/dice_and_oracle.md` §3-A, o Narrador, `docs/state_format.md`, o
+`/fios` e a skill `rpg-turn`. Testes: `tests/test_mystery.py` (8, todos reprovam no código antigo).
+
+**Na campanha:** inerte até o DM montar um quadro (o `validate` da `klein_caelwyn` não mudou). O fio
+da flecha ganha o quadro por OOC, com a verdade da P1 fixada em jogo por dado sobre os candidatos do
+estado.

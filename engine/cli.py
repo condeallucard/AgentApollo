@@ -232,8 +232,9 @@ def cmd_roll(args) -> int:
 
 def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen)
-    return _out(args, True, res, res["line"])
+    res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
+                            thread=args.thread, serves=args.serves)
+    return _out(args, True, res, res["line"], warnings=res["warnings"])
 
 
 def cmd_time_advance(args) -> int:
@@ -488,6 +489,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")
     sp.add_argument("--seen", action="store_true", help="li os fatos gravados que o oráculo mostrou, e nenhum responde a pergunta")
+    sp.add_argument("--thread", help="fio de mistério que a pergunta serve (threads.json#mystery)")
+    sp.add_argument("--serves", help="R<n> (revelação) ou Q<n> (pergunta aberta) do quadro do fio")
 
     sp = add("time", None, "tempo: advance")
     tsub2 = sp.add_subparsers(dest="time_cmd", required=True)

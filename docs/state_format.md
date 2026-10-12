@@ -449,6 +449,23 @@ a faixa não é cobrada até a quest fechar, e concluir com `pending` é recusad
 
 `nature`: `politico | pessoal | economico | aventura | cosmico`.
 
+Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/dice_and_oracle.md` §3-A):
+
+```json
+"mystery": {"question": "Quem envenenou o poço do moinho?",
+  "truth": {"statement": "O moleiro envenenou o próprio poço para vender a terra", "source": "D000412"},
+  "revelations": [{"id": "R1", "text": "O veneno é raiz-de-lobo da horta do moleiro",
+                   "paths": ["horta", "boticário", "balde do poço"], "found": "F0120"},
+                  {"id": "R2", "text": "O moleiro deve a um comprador de terras", "anywhere": true}],
+  "open": [{"q": "A quem o moleiro deve?", "link": "a dívida é o motivo de envenenar a própria terra"}]}
+```
+
+`truth` é só do GM: o Narrador não a lê, e nada dela entra na narração antes de ser revelado. A
+revelação achada grava `found` (fato ou turno). O oráculo registra `thread` e `serves` (R<n>/Q<n>)
+ou `fishing` (os fios que a pergunta tocou sem `--thread`). Avisos: `MYSTERY_NO_TRUTH`,
+`MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; recusas do oráculo: `ORACLE_THREAD`,
+`ORACLE_SERVES`.
+
 ---
 
 ## `events/S<nnnn>.json` — LEDGER (append-only)

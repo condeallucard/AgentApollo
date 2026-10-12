@@ -128,7 +128,9 @@ porquê gravado (`--why`); a resposta vira fato. O oráculo responde **fato do
 mundo**, nunca se alguém **consegue** algo (isso é `check` com a ficha de
 quem age, com a regra de escala) nem o que um NPC quer ou aceita (papel
 NPC). Investigação: o oráculo diz se a pista **existe**, o teste diz se
-alguém a **acha**; pista de que o fio precisa nunca morre num dado. Entre inventar e pular tempo, pule; entre inventar e
+alguém a **acha**; pista de que o fio precisa nunca morre num dado. Mistério nasce com a verdade e o
+quadro (`threads.json#mystery`), e o oráculo dele diz a que serve (`--thread <fio> --serves R1|Q1`; §3-A
+do protocolo). Entre inventar e pular tempo, pule; entre inventar e
 perguntar, pergunte. Protocolo: `gm/dice_and_oracle.md`.
 
 ## 9. Papéis (sistema de agentes)

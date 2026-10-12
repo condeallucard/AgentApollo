@@ -128,6 +128,16 @@ def recap_text(data: dict) -> str:
         for t in data["threads"]:
             clk = t.get("clock") or {}
             lines.append(f"   {t['title']} [{t['nature']}] {clk.get('filled', '?')}/{clk.get('segments', '?')} — {t.get('hook', '')}")
+            m = t.get("mystery")
+            if m:  # o quadro do mistério (checks.json#mystery); /fios mostra ao jogador tudo menos a verdade
+                lines.append(f"      ❓ {m.get('question', '')}")
+                revs = m.get("revelations") or []
+                lines += [f"      ✔ {r.get('id')} {r.get('text', '')} ({r['found']})" for r in revs if r.get("found")]
+                lines += [f"      → Q{i} {q.get('q', '')} — {q.get('link', '')}" for i, q in enumerate(m.get("open") or [], 1)]
+                pend = [r.get("id") for r in revs if not r.get("found")]
+                if pend:
+                    lines.append(f"      ⋯ por achar: {', '.join(map(str, pend))} (só o GM vê o texto e os caminhos)")
+                lines.append(f"      🔒 verdade (só o GM, nunca na narração): {(m.get('truth') or {}).get('statement', '—')}")
     if data["quests"]:
         lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
     if data["npc_initiative_due"]:

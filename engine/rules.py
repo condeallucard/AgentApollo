@@ -425,6 +425,10 @@ def fauna_rank_index(u: Universe, rank: str) -> int:
     return order.index(rank) + 1
 
 
+def mystery_rules(u: Universe) -> dict:
+    return u.rules("checks").get("mystery") or {}
+
+
 def oracle_rules(u: Universe) -> dict:
     rules = u.rules("checks").get("oracle")
     if not rules or not rules.get("likelihoods"):

@@ -6,6 +6,7 @@ política). Erros bloqueiam o ``apply``; avisos não.
 
 from __future__ import annotations
 
+import re
 from pathlib import PurePosixPath
 
 from . import calendar as cal_mod
@@ -555,8 +556,52 @@ def _validate_threads(c: Campaign, rep: Report) -> None:
         clk = t.get("clock") or {}
         if clk and int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
             rep.error("CLOCK_OVERFLOW", f"fio {t.get('id')}: relógio além dos segmentos", "threads.json")
+        if t.get("mystery") and t.get("status") == "active":
+            _validate_mystery(c, t, rep)
     if active < 3:
         rep.warn("FEW_THREADS", f"{active} fios ativos; o mundo aberto pede 3–5 (SM §38)", "threads.json")
+
+
+def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
+    """Fio de mistério (checks.json#mystery; dev/plano_fios_longos.md): verdade antes das pistas, quadro e caminhos."""
+    rule = R.mystery_rules(c.universe)
+    m, tid = t["mystery"], t.get("id")
+    truth = m.get("truth") or {}
+    if not m.get("question") or not truth.get("statement") or \
+            not re.fullmatch(rule.get("truth_source_pattern", r"[DFEK]\d+"), str(truth.get("source", ""))):
+        rep.warn("MYSTERY_NO_TRUTH", f"fio {tid}: mistério sem pergunta central ou sem verdade com fonte (truth.source = o dado "
+                                     "ou o fato que a fixou, D/F/E/K); mistério sem verdade não se apresenta como mistério", "threads.json")
+    revs, opens = m.get("revelations") or [], m.get("open") or []
+    lo, hi = (rule.get("revelations") or {}).get("min", 3), (rule.get("revelations") or {}).get("max", 5)
+    if not lo <= len(revs) <= hi:
+        rep.warn("MYSTERY_BOARD", f"fio {tid}: {len(revs)} revelações; o quadro pede de {lo} a {hi}", "threads.json")
+    pending = [r for r in revs if not r.get("found")]
+    if pending and not 1 <= len(opens) <= int(rule.get("open_max", 3)):
+        rep.warn("MYSTERY_BOARD", f"fio {tid}: {len(opens)} perguntas abertas; com revelação por achar, o quadro mostra de 1 a "
+                                  f"{rule.get('open_max', 3)}", "threads.json")
+    for i, q in enumerate(opens, 1):
+        if not q.get("q") or not q.get("link"):
+            rep.warn("MYSTERY_BOARD", f"fio {tid}: pergunta aberta Q{i} sem 'q' ou sem 'link' (como ela responde à pergunta "
+                                      "central)", "threads.json")
+    for r in pending:
+        if not r.get("anywhere") and len(r.get("paths") or []) < int(rule.get("min_paths", 3)):
+            rep.warn("REVELATION_PATHS", f"fio {tid}: revelação {r.get('id')} com {len(r.get('paths') or [])} caminhos; "
+                                         f"pede {rule.get('min_paths', 3)} ou 'anywhere' (um NÃO fecha um caminho, não o fio)",
+                     "threads.json")
+    # Perguntas do fio desde a última mudança do quadro: o fio roda sem andar.
+    since = 0
+    for rel in c.listdir("turns"):
+        turn = c.load(rel)
+        if turn.get("status") != "applied":
+            continue
+        since += sum(1 for o in turn.get("oracle") or [] if o.get("thread") == tid or tid in (o.get("fishing") or []))
+        if any(op.get("file") == "threads.json" and f"id={tid}" in str(op.get("path", "")) and "mystery" in str(op.get("path", ""))
+               for op in turn.get("state_changes") or []):
+            since = 0
+    if since >= int(rule.get("stale_after", 4)):
+        rep.warn("THREAD_STALE", f"fio {tid}: {since} perguntas de oráculo desde a última mudança do quadro; atualize o quadro "
+                                 "(revelação achada, pergunta aberta respondida ou trocada) ou diga ao jogador o que falta",
+                 "threads.json")
 
 
 def _validate_events(c: Campaign, rep: Report) -> None:
