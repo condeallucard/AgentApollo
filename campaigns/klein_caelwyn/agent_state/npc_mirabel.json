@@ -34,11 +34,11 @@
   ],
   "mood": "decidida",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Pergunta ao pai o que ele ensinou ao herdeiro; ouve 'pergunte a ele' e decide que vai perguntar",
+    "turn": "T000145",
+    "decision": "Pede ao pai que conte o que ensinou ao herdeiro Caelwyn na galeria; Lorenz conta o Corte Celeste",
     "uses_knowledge": []
   },
   "reflections": [

@@ -35,11 +35,11 @@
   ],
   "mood": "atento",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Mantém os vigias da Rua dos Cordoeiros e põe um homem olhando, de longe, a porta de serviço do solar Caelwyn",
+    "turn": "T000145",
+    "decision": "Recebe a carta 'Ganhamos. Quatro a um.' e responde pela guilda: 'Amanhã à noite, na galeria. — L.'",
     "uses_knowledge": []
   },
   "reflections": [
@@ -52,5 +52,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000124"
+  "last_appearance_turn": "T000156"
 }

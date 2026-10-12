@@ -34,14 +34,12 @@
   ],
   "mood": "com tarefa",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Fica com a investigação pelo resto do dia: copia o ano de K439 do livro da estrebaria, devolve o livro ao cavalariço e marca para amanhã cedo conversar com os cavalariços velhos que já saíram da casa",
-    "uses_knowledge": [
-      "K0752"
-    ]
+    "turn": "T000154",
+    "decision": "Fica de olho na estrebaria com o mandado enquanto o herdeiro está no palácio; ninguém fala com o cavalariço-mor antes de o herdeiro decidir",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -68,7 +66,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000156",
   "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa",
-  "current_plan": "Amanhã cedo: falar com os cavalariços velhos que já saíram da casa sobre os dois cavalos de tiro da primavera de K439"
+  "current_plan": "Esperar o herdeiro decidir como falar com o cavalariço-mor; guardar o nome do cavalariço velho"
 }

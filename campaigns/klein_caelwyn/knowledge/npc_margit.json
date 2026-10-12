@@ -541,6 +541,144 @@
         "day": 162008,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "Sir Thomas sai do solar antes do sol para falar com os três cavalariços velhos que já saíram da casa",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K0861",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Liese pede a Margit que a acorde quando o irmão treinar e treina o pé de trás na estrebaria com Tobi contando",
+      "about": [
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0883",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Klein treina três horas de manhã no pátio; Liese treina o pé de trás no canto com Tobi contando",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0902",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0909",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Seraphine separa e escova a roupa do herdeiro para a audiência de amanhã",
+      "about": [
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000228",
+      "confidence": "high",
+      "id": "K0929",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Margit fecha a gola do herdeiro para a audiência e conta que Gerhardt disse no café que não vai: 'o rei chamou o Guardião, não a casa'; Thomas fica de olho na estrebaria com o mandado",
+      "about": [
+        "npc_margit",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0966",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Gerhardt diz no café do solar que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0970",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
     }
   ]
 }

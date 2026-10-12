@@ -315,6 +315,105 @@
         "day": 162007,
         "turn": "T000123"
       }
+    },
+    {
+      "belief": "Konrad paga dois aventureiros D para descerem toda noite desta semana no ralo da Rua do Malte",
+      "about": [
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K0885",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Konrad oferece ao Wyn a avaliação para B: um cartão B exclusivo, escolhido por ele, nesta semana",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0905",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Konrad dá ao Wyn a avaliação B: doze desertores num forte velho do bosque da estrada oeste, chefe Avançado e uma maga de fogo; 2500 cobres; passando, rank B no mesmo dia",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000224",
+      "confidence": "high",
+      "id": "K0918",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Ao nascer do sol, Konrad e o sargento do portão abrem o cofre da guilda: lacre inteiro, 5 pratas; Konrad assina o recibo e o dinheiro volta à coroa pela guarda",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K0957",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Konrad dá a avaliação B por passada: o Wyn vira rank B, recebe 2500 cobres e a placa nova",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K0960",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "id": "quest_b_avaliacao_forte",
+  "title": "Avaliação B: os desertores do forte do bosque da estrada oeste",
+  "type": "guild",
+  "rank": "B",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Trazer o chefe dos desertores, vivo ou a cabeça",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Trazer o que sobrar do dinheiro dos coletores da coroa",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 2,
+    "filled": 2
+  },
+  "deadline_day": 162015,
+  "reward": {
+    "copper": 2500,
+    "pending": false
+  },
+  "on_fail": "a avaliação falha e o Wyn segue C",
+  "on_ignore": "o cartão volta à gaveta de Konrad",
+  "reward_reason": "faixa B (1000–5000): bando com Avançado e maga, mortes da coroa; passando, rank B no balcão no mesmo dia (guild.json#promotion C→B por avaliação)",
+  "resolved_by": "sem_resistencia"
+}

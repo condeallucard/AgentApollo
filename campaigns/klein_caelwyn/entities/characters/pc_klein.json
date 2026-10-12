@@ -155,6 +155,20 @@
         "effect": "vantagem no próximo teste social com o cavalariço-mor; some depois desse teste",
         "source": "patrono:npc_apeiron",
         "last_relevant_turn": "T000139"
+      },
+      {
+        "id": "bencao_meio_segundo",
+        "name": "Sorte de Apeiron: meio segundo emprestado",
+        "effect": "uma vez: depois de ver o resultado de um teste do próprio Klein, ele rola de novo e fica com o melhor; some depois do uso",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000147"
+      },
+      {
+        "id": "bencao_olho_de_milis",
+        "name": "Sorte de Apeiron: o olho de Milis",
+        "effect": "vantagem no próximo teste de Intuição contra alguém da Igreja de Milis; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000155"
       }
     ],
     "heritage": [
@@ -213,8 +227,13 @@
   },
   "training": {
     "espada": {
-      "hours": 16,
+      "hours": 19,
       "target_rank": "rei",
+      "tutor": null
+    },
+    "barreira": {
+      "hours": 1,
+      "target_rank": "imperial",
       "tutor": null
     }
   },
@@ -238,17 +257,6 @@
         "value_copper": 2400,
         "tags": [
           "vestuario"
-        ]
-      },
-      {
-        "id": "item_placa_guilda_wyn",
-        "name": "Placa da guilda rank D em nome de 'Wyn'",
-        "qty": 1,
-        "weight_kg": 0.05,
-        "value_copper": 0,
-        "tags": [
-          "documento",
-          "segredo"
         ]
       },
       {
@@ -292,16 +300,6 @@
         "tags": [
           "chave",
           "presente"
-        ]
-      },
-      {
-        "id": "item_trouxa_comida",
-        "name": "Trouxa de pano com pão, queijo duro e duas maçãs (de Seraphine)",
-        "qty": 1,
-        "weight_kg": 0.8,
-        "value_copper": 2,
-        "tags": [
-          "comida"
         ]
       },
       {
@@ -418,6 +416,17 @@
           "documento",
           "segredo"
         ]
+      },
+      {
+        "id": "item_placa_guilda_wyn",
+        "name": "Placa da guilda rank B em nome de 'Wyn' (metal escuro, ainda com pó de lima)",
+        "qty": 1,
+        "weight_kg": 0.05,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
       }
     ],
     "equipped": {
@@ -426,26 +435,28 @@
     }
   },
   "money": {
-    "copper": 5861
+    "copper": 9161
   },
-  "location": "loc_solar_caelwyn",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
   "titles": [
     "Herdeiro da Casa Caelwyn",
     "Guardião das Proteções do Palácio de Prata",
     "Guardião das Proteções do Palácio de Prata (empossado diante da corte, dia 6 da primavera de K450)",
-    "Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do Palácio de Prata por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (declarada por Ulrich diante da corte, dia 6 da primavera de K450)"
+    "Palavra do Guardião: sem pedir à coroa, fechar qualquer ala do Palácio de Prata por um dia e vetar a entrada armada de qualquer pessoa, exceto a guarda real (declarada por Ulrich diante da corte, dia 6 da primavera de K450)",
+    "Servidor da Casa Real (decreto da rainha Ariel: ninguém o chama, examina, interroga ou investiga sem o selo dela)"
   ],
   "guild": {
-    "rank": "C",
+    "rank": "B",
     "completed": {
       "F": 10,
       "E": 1,
-      "C": 2,
-      "D": 6
+      "C": 5,
+      "D": 6,
+      "B": 1
     },
-    "consecutive": 17,
+    "consecutive": 21,
     "alias": "Wyn"
   },
   "faction_ids": [

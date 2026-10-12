@@ -5022,6 +5022,843 @@
         "day": 162008,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Seraphine leva ao quarto de Klein um prato com torta de mel e conta que o avô comeu calado: 'ninguém pediu o sal'",
+      "about": [
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K0858",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Sir Thomas sai do solar antes do sol para falar com os três cavalariços velhos que já saíram da casa",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K0862",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Primeira inspeção semanal do Guardião Klein: lê com os Seis Olhos a trama da porta leste do Palácio de Prata, íntegra e sem remendo, e assina o registro de Ulrich; Ulrich diz que os relatórios de Gerhardt dão o resto como firme e que gostaria de ter certeza",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000204",
+      "confidence": "high",
+      "id": "K0863",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Klein tira a faixa no pátio de honra e retece em uma tarde, encantado e sem custo à coroa, as 312 proteções do Palácio de Prata; a trama acende em todas as janelas e a cidade vê o palácio brilhar como lanterna",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0866",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Klein anda a muralha e o palácio inteiros lendo as proteções com os Seis Olhos: quase todas finas e remendadas por Gerhardt, nenhuma aberta; no tesouro, uma armadura de rank Rei em repouso",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000206",
+      "confidence": "high",
+      "id": "K0869",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Ulrich escreve no registro 'trezentas e doze, retecidas, sem custo à coroa' e diz ao Guardião que leva o feito a Sua Majestade no mesmo dia",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0872",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Apeiron oferece de graça a Klein uma sorte pequena: a primeira mão que mexer na trama nova do palácio, ele sente na hora e sabe onde",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K0874",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      },
+      "retracted": {
+        "turn": "T000147",
+        "reason": "retcon:a bênção 'fio do palácio' repetia o Anel das Muralhas; o jogador autorizou trocar"
+      }
+    },
+    {
+      "belief": "O Wyn deixa com Hilda duas cartas: a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.') e a Ithriel ('Obrigado pela lista. Tenho novidade. Conto pessoalmente. — W.')",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000209",
+      "confidence": "high",
+      "id": "K0876",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "belief": "No tesouro do Palácio de Prata, no subsolo do corpo central, há uma armadura completa (peitoral, ombreiras, elmo) com encantamento de proteção ativo de rank Rei, em repouso, além de dezenas de objetos de mana fraca",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0890",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Antes da retecedura, a maioria das 312 proteções do palácio estava fina e remendada em camadas por Gerhardt, nenhuma aberta, todas de mão Caelwyn; os relatórios dele à coroa diziam 'firme'",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0891",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "O Wyn acaba com os bandoleiros da estrada do vau: nove homens entregues vivos e amarrados no posto do vau; o virote do chefe para no ar",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000216",
+      "confidence": "high",
+      "id": "K0893",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "O Wyn traz de volta, de uma estalagem da estrada sul, o cofre dos tintureiros com o lacre inteiro e o tesoureiro que fugiu",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0895",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Thomas conta a Klein o que o cavalariço velho viu: o próprio cavalariço-mor levou os dois cavalos de tiro ao portão em K439, depois de mandar os de baixo para o feno; fora, dois homens e uma carroça",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0897",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Klein treina três horas de manhã no pátio; Liese treina o pé de trás no canto com Tobi contando",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0899",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "O Wyn leva a carta do banco de mercadores à vila do vau e traz a resposta às dez e meia",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000220",
+      "confidence": "high",
+      "id": "K0903",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Konrad oferece ao Wyn a avaliação para B: um cartão B exclusivo, escolhido por ele, nesta semana",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0906",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0908",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "O anel do disco não é trama de barreira nem selo de tecelão humano: nenhuma das 312 tramas do palácio tem nó parecido",
+      "about": [
+        "loc_camara_do_veio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0912",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "belief": "Thomas contou: na primavera de K439 o próprio cavalariço-mor (o mesmo de hoje) levou os dois cavalos de tiro ao portão, depois de mandar os de baixo para o feno; ninguém da família deu ordem na frente deles; do lado de fora, dois homens e uma carroça; Thomas prometeu ao velho deixar o nome dele fora do livro do conselho e longe de Gerhardt",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "told",
+      "via": "npc_thomas",
+      "confidence": "high",
+      "id": "K0913",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Correção do dia 10: o Wyn deixou com Hilda só a carta a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.'); não houve carta a Ithriel, nem novidade, nem resposta dela",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000223",
+      "confidence": "high",
+      "id": "K0916",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Konrad dá ao Wyn a avaliação B: doze desertores num forte velho do bosque da estrada oeste, chefe Avançado e uma maga de fogo; 2500 cobres; passando, rank B no mesmo dia",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000224",
+      "confidence": "high",
+      "id": "K0920",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Lorenz responde à carta: 'Amanhã à noite, na galeria. — L.'",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K0923",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O Wyn lê o forte dos desertores com os Seis Olhos: dez comuns, o chefe com Touki Avançado na torre, a maga de fogo na cozinha, dois prisioneiros vivos no porão; nenhum objeto com mana",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000226",
+      "confidence": "high",
+      "id": "K0924",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Klein entra pela grade da despensa do forte, de Capa do Veio, e tira sem ser visto os dois prisioneiros do porão (um pastor velho e o neto); o velho geme, a maga chuta o alçapão achando que são os presos e volta à panela",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000230",
+      "confidence": "high",
+      "id": "K0931",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Debaixo do carvalho, Klein cobre o pastor velho com a Capa do Veio e dá aos dois a trouxa de comida; o neto conta que foram presos na estrada com o rebanho e ninguém pagou o resgate",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000231",
+      "confidence": "high",
+      "id": "K0933",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Correção do dia 10, pátio de honra: com os pés na fonte, Apeiron ofereceu de graça a Klein meio segundo emprestado: uma vez, depois de ver como saiu uma coisa que tentou, Klein tenta de novo e fica com a melhor",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000232",
+      "confidence": "high",
+      "id": "K0935",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "O Wyn bate no portão do forte de mãos nos bolsos e diz 'Com licença. Vim buscar o chefe.': o pátio para, o do portão abre sem ordem, a maga senta com as mãos à vista, ninguém pega em arma",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000233",
+      "confidence": "high",
+      "id": "K0937",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Hagen Brask desce da torre, diz que doze contra um não dá, assume que ele mesmo matou os dois coletores da coroa e oferece a chave do baú se for levado vivo e de pé",
+      "about": [
+        "npc_hagen_brask",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K0940",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Correção de hora: a entrada no forte e a rendição de Hagen são no meio da tarde do dia 11 (15h), não no pôr do sol",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000235",
+      "confidence": "high",
+      "id": "K0943",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000149"
+      }
+    },
+    {
+      "belief": "Hagen entrega a chave do baú ao Wyn; o mais novo dos desertores tenta fugir e o Wyn já está na frente dele; no baú da torre sobram 5 pratas da coroa",
+      "about": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K0944",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "O Wyn leva os doze desertores amarrados a pé por oito horas até Ars, com o pastor, o neto e o baú da coroa na carroça de provisões e os dois cavalos dos coletores",
+      "about": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "source": "witnessed",
+      "event": "E000237",
+      "confidence": "high",
+      "id": "K0947",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "No portão oeste de Ars, a guarda recebe os doze desertores; o sargento do portão põe a mão no baú da coroa e quer ficar com ele, com recibo",
+      "about": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K0950",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "O sargento do portão oeste solta o baú da coroa e vai com o Wyn à guilda para contar; Konrad não está; o sargento põe o lacre da guarda no baú e diz que volta de manhã; a chave fica com o Wyn",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000239",
+      "confidence": "high",
+      "id": "K0952",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "Greta dá ao pastor e ao neto resgatados cama e comida por conta da Três Barris, até poderem andar: 'quem tirou bicho do meu porão e cobra de debaixo da minha rua não paga cama nesta casa; nem os dele'",
+      "about": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000240",
+      "confidence": "high",
+      "id": "K0955",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Ao nascer do sol, Konrad e o sargento do portão abrem o cofre da guilda: lacre inteiro, 5 pratas; Konrad assina o recibo e o dinheiro volta à coroa pela guarda",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K0958",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Konrad dá a avaliação B por passada: o Wyn vira rank B, recebe 2500 cobres e a placa nova",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K0961",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "O Wyn deixa uma prata com Greta para o pastor e o neto; o neto já perguntou duas vezes o nome dele",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000243",
+      "confidence": "high",
+      "id": "K0963",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Margit fecha a gola do herdeiro para a audiência e conta que Gerhardt disse no café que não vai: 'o rei chamou o Guardião, não a casa'; Thomas fica de olho na estrebaria com o mandado",
+      "about": [
+        "npc_margit",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0965",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Audiência no Palácio de Prata: a rainha Ariel diz que Asura não deixa dívida em aberto com quem acende o palácio inteiro e manda o Guardião Klein pedir o que lhe falta; um bispo da Aceitação e um templário da Expulsão observam",
+      "about": [
+        "npc_ariel",
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0973",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0977",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "Apeiron oferece de graça a Klein a sorte do olho de Milis: vantagem no próximo teste de Intuição contra alguém da Igreja de Milis",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000248",
+      "confidence": "high",
+      "id": "K0981",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "Klein agradece à rainha com uma reverência curta ('Obrigado, Majestade. Eu tô bem melhor agora.') e sai; a corte cochicha; Ulrich diz na porta que nunca tinha visto alguém pedir pouco e ganhar muito",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000249",
+      "confidence": "high",
+      "id": "K0983",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000156"
+      }
     }
   ]
 }

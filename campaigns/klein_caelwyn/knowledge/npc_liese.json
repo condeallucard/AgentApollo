@@ -447,6 +447,46 @@
         "day": 162006,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "Liese pede a Margit que a acorde quando o irmão treinar e treina o pé de trás na estrebaria com Tobi contando",
+      "about": [
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0882",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Klein treina três horas de manhã no pátio; Liese treina o pé de trás no canto com Tobi contando",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0900",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
     }
   ]
 }

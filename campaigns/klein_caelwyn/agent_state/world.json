@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162008,
-    "minute": 1087
+    "day": 162011,
+    "minute": 350
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -45,13 +45,14 @@
       "id": "SCH0004",
       "day": 162009,
       "description": "Primeira inspeção semanal do Guardião Klein nas proteções do Palácio de Prata (porta leste)",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "summary": "Dia da primeira inspeção semanal do Guardião das Proteções no Palácio de Prata",
         "location": "loc_palacio_de_prata",
         "importance": 3
-      }
+      },
+      "reminder": true
     },
     {
       "id": "SCH0005",
@@ -180,6 +181,47 @@
         "location": "loc_solar_caelwyn",
         "importance": 7
       }
+    },
+    {
+      "id": "SCH0007",
+      "day": 162010,
+      "at": "tarde",
+      "description": "Um pajem do palácio leva ao solar o chamado de Sua Majestade ao Guardião, depois que Ulrich levou à coroa a retecedura do palácio inteiro",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "summary": "O chamado de Sua Majestade ao Guardião Klein chega ao solar Caelwyn",
+        "location": "loc_solar_caelwyn",
+        "importance": 6
+      },
+      "reminder": true
+    },
+    {
+      "id": "SCH0008",
+      "day": 162016,
+      "at": "tarde",
+      "description": "Segunda inspeção semanal do Guardião Klein no Palácio de Prata, na mesma hora da primeira",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "summary": "Dia da segunda inspeção semanal do Guardião das Proteções no Palácio de Prata",
+        "location": "loc_palacio_de_prata",
+        "importance": 3
+      }
+    },
+    {
+      "id": "SCH0009",
+      "day": 162011,
+      "at": "manhã",
+      "description": "Audiência de Sua Majestade com o Guardião das Proteções, na segunda hora da manhã, na sala de audiências do Palácio de Prata",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "summary": "Audiência de Sua Majestade com o Guardião das Proteções",
+        "location": "loc_palacio_de_prata",
+        "importance": 7
+      },
+      "reminder": true
     }
   ]
 }

@@ -1550,6 +1550,1222 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerhardt janta à mesa da família pela primeira vez depois da condenação; a cadeira do herdeiro fica vazia e ele come calado",
+      "actors": [
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_seraphine",
+        "npc_aurel"
+      ],
+      "importance": 4,
+      "id": "E000201",
+      "turn": "T000141",
+      "day": 162009,
+      "minute": 855,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Seraphine leva ao quarto de Klein um prato com torta de mel e conta que o avô comeu calado: 'ninguém pediu o sal'",
+      "actors": [
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 2,
+      "id": "E000202",
+      "turn": "T000141",
+      "day": 162009,
+      "minute": 855,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Sir Thomas sai do solar antes do sol para falar com os três cavalariços velhos que já saíram da casa",
+      "actors": [
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_margit",
+        "pc_klein"
+      ],
+      "importance": 3,
+      "id": "E000203",
+      "turn": "T000141",
+      "day": 162009,
+      "minute": 855,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Primeira inspeção semanal do Guardião Klein: lê com os Seis Olhos a trama da porta leste do Palácio de Prata, íntegra e sem remendo, e assina o registro de Ulrich; Ulrich diz que os relatórios de Gerhardt dão o resto como firme e que gostaria de ter certeza",
+      "actors": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000204",
+      "turn": "T000141",
+      "day": 162009,
+      "minute": 855,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein tira a faixa no pátio de honra e retece em uma tarde, encantado e sem custo à coroa, as 312 proteções do Palácio de Prata; a trama acende em todas as janelas e a cidade vê o palácio brilhar como lanterna",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "A",
+      "id": "E000205",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Klein anda a muralha e o palácio inteiros lendo as proteções com os Seis Olhos: quase todas finas e remendadas por Gerhardt, nenhuma aberta; no tesouro, uma armadura de rank Rei em repouso",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000206",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ulrich escreve no registro 'trezentas e doze, retecidas, sem custo à coroa' e diz ao Guardião que leva o feito a Sua Majestade no mesmo dia",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "npc_ulrich",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000207",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein uma sorte pequena: a primeira mão que mexer na trama nova do palácio, ele sente na hora e sabe onde",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: a primeira vez que alguém mexer na trama nova do palácio, Klein sente na hora, onde estiver, e sabe em que ponto"
+      },
+      "id": "E000208",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn deixa com Hilda duas cartas: a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.') e a Ithriel ('Obrigado pela lista. Tenho novidade. Conto pessoalmente. — W.')",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 3,
+      "id": "E000209",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aurel conta a Seraphine o resultado do conselho do dia 9",
+      "actors": [
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000210",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Odília manda a Gerhardt, por escrito e assinada, a conta do custo da investigação da estação para a multa do conselho",
+      "actors": [
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000211",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Liese pede a Margit que a acorde quando o irmão treinar e treina o pé de trás na estrebaria com Tobi contando",
+      "actors": [
+        "npc_liese",
+        "npc_tobi"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_liese",
+        "npc_margit",
+        "npc_tobi"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000212",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Konrad paga dois aventureiros D para descerem toda noite desta semana no ralo da Rua do Malte",
+      "actors": [
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000213",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Greta marca a giz 'do Wyn' a mesa do canto da Três Barris",
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_greta"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000214",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Cordélia pergunta a Ithriel quem é o hóspede de cabelo branco; Ithriel diz só que é o Wyn e que paga em dia",
+      "actors": [
+        "npc_cordelia",
+        "npc_ithriel"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "npc_cordelia",
+        "npc_ithriel"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000215",
+      "turn": "T000142",
+      "day": 162009,
+      "minute": 1005,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn acaba com os bandoleiros da estrada do vau: nove homens entregues vivos e amarrados no posto do vau; o virote do chefe para no ar",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000216",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn traz de volta, de uma estalagem da estrada sul, o cofre dos tintureiros com o lacre inteiro e o tesoureiro que fugiu",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein"
+      ],
+      "importance": 3,
+      "id": "E000217",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Thomas conta a Klein o que o cavalariço velho viu: o próprio cavalariço-mor levou os dois cavalos de tiro ao portão em K439, depois de mandar os de baixo para o feno; fora, dois homens e uma carroça",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000218",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina três horas de manhã no pátio; Liese treina o pé de trás no canto com Tobi contando",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese",
+        "npc_tobi",
+        "npc_margit"
+      ],
+      "importance": 3,
+      "id": "E000219",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn leva a carta do banco de mercadores à vila do vau e traz a resposta às dez e meia",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 2,
+      "id": "E000220",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Konrad oferece ao Wyn a avaliação para B: um cartão B exclusivo, escolhido por ele, nesta semana",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 5,
+      "id": "E000221",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_margit",
+        "npc_gerhardt"
+      ],
+      "importance": 6,
+      "echo_of": "E000205",
+      "echo_kind": "convite",
+      "id": "E000222",
+      "turn": "T000143",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Correção do dia 10: o Wyn deixou com Hilda só a carta a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.'); não houve carta a Ithriel, nem novidade, nem resposta dela",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 3,
+      "id": "E000223",
+      "turn": "T000144",
+      "day": 162010,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Konrad dá ao Wyn a avaliação B: doze desertores num forte velho do bosque da estrada oeste, chefe Avançado e uma maga de fogo; 2500 cobres; passando, rank B no mesmo dia",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "importance": 5,
+      "id": "E000224",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz responde à carta: 'Amanhã à noite, na galeria. — L.'",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "importance": 3,
+      "id": "E000225",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "O Wyn lê o forte dos desertores com os Seis Olhos: dez comuns, o chefe com Touki Avançado na torre, a maga de fogo na cozinha, dois prisioneiros vivos no porão; nenhum objeto com mana",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000226",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mirabel pede ao pai que conte o que ensinou ao herdeiro Caelwyn; Lorenz conta o Corte Celeste",
+      "actors": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000227",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Seraphine separa e escova a roupa do herdeiro para a audiência de amanhã",
+      "actors": [
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "npc_margit"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000228",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Bertram guarda numa gaveta o caderno com o mapa da trama do palácio: os remendos que anotava não existem mais",
+      "actors": [
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_bertram"
+      ],
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000229",
+      "turn": "T000145",
+      "day": 162010,
+      "minute": 850,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Klein entra pela grade da despensa do forte, de Capa do Veio, e tira sem ser visto os dois prisioneiros do porão (um pastor velho e o neto); o velho geme, a maga chuta o alçapão achando que são os presos e volta à panela",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000230",
+      "turn": "T000146",
+      "day": 162010,
+      "minute": 890,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo do carvalho, Klein cobre o pastor velho com a Capa do Veio e dá aos dois a trouxa de comida; o neto conta que foram presos na estrada com o rebanho e ninguém pagou o resgate",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000231",
+      "turn": "T000146",
+      "day": 162010,
+      "minute": 890,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Correção do dia 10, pátio de honra: com os pés na fonte, Apeiron ofereceu de graça a Klein meio segundo emprestado: uma vez, depois de ver como saiu uma coisa que tentou, Klein tenta de novo e fica com a melhor",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Meio segundo emprestado: uma vez, Klein repete um teste próprio depois de ver o resultado e fica com o melhor"
+      },
+      "id": "E000232",
+      "turn": "T000147",
+      "day": 162010,
+      "minute": 890,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn bate no portão do forte de mãos nos bolsos e diz 'Com licença. Vim buscar o chefe.': o pátio para, o do portão abre sem ordem, a maga senta com as mãos à vista, ninguém pega em arma",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_hagen_brask",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000233",
+      "turn": "T000148",
+      "day": 162010,
+      "minute": 905,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hagen Brask desce da torre, diz que doze contra um não dá, assume que ele mesmo matou os dois coletores da coroa e oferece a chave do baú se for levado vivo e de pé",
+      "actors": [
+        "npc_hagen_brask",
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_hagen_brask",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000234",
+      "turn": "T000148",
+      "day": 162010,
+      "minute": 905,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Correção de hora: a entrada no forte e a rendição de Hagen são no meio da tarde do dia 11 (15h), não no pôr do sol",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein"
+      ],
+      "importance": 1,
+      "id": "E000235",
+      "turn": "T000149",
+      "day": 162010,
+      "minute": 905,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Hagen entrega a chave do baú ao Wyn; o mais novo dos desertores tenta fugir e o Wyn já está na frente dele; no baú da torre sobram 5 pratas da coroa",
+      "actors": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_hagen_brask",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000236",
+      "turn": "T000150",
+      "day": 162010,
+      "minute": 1400,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "O Wyn leva os doze desertores amarrados a pé por oito horas até Ars, com o pastor, o neto e o baú da coroa na carroça de provisões e os dois cavalos dos coletores",
+      "actors": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hagen_brask",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000237",
+      "turn": "T000150",
+      "day": 162010,
+      "minute": 1400,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No portão oeste de Ars, a guarda recebe os doze desertores; o sargento do portão põe a mão no baú da coroa e quer ficar com ele, com recibo",
+      "actors": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hagen_brask"
+      ],
+      "importance": 6,
+      "id": "E000238",
+      "turn": "T000150",
+      "day": 162010,
+      "minute": 1400,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O sargento do portão oeste solta o baú da coroa e vai com o Wyn à guilda para contar; Konrad não está; o sargento põe o lacre da guarda no baú e diz que volta de manhã; a chave fica com o Wyn",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000239",
+      "turn": "T000151",
+      "day": 162010,
+      "minute": 1425,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Greta dá ao pastor e ao neto resgatados cama e comida por conta da Três Barris, até poderem andar: 'quem tirou bicho do meu porão e cobra de debaixo da minha rua não paga cama nesta casa; nem os dele'",
+      "actors": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "npc_greta",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "echo_of": "E000093",
+      "echo_kind": "hospitalidade",
+      "id": "E000240",
+      "turn": "T000152",
+      "day": 162011,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Ao nascer do sol, Konrad e o sargento do portão abrem o cofre da guilda: lacre inteiro, 5 pratas; Konrad assina o recibo e o dinheiro volta à coroa pela guarda",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000241",
+      "turn": "T000152",
+      "day": 162011,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Konrad dá a avaliação B por passada: o Wyn vira rank B, recebe 2500 cobres e a placa nova",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "id": "E000242",
+      "turn": "T000152",
+      "day": 162011,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn deixa uma prata com Greta para o pastor e o neto; o neto já perguntou duas vezes o nome dele",
+      "actors": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "location": "loc_cervejaria_tres_barris",
+      "witnesses": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "importance": 2,
+      "id": "E000243",
+      "turn": "T000154",
+      "day": 162011,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Margit fecha a gola do herdeiro para a audiência e conta que Gerhardt disse no café que não vai: 'o rei chamou o Guardião, não a casa'; Thomas fica de olho na estrebaria com o mandado",
+      "actors": [
+        "npc_margit",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_margit",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000244",
+      "turn": "T000154",
+      "day": 162011,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerhardt diz no café do solar que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
+      "actors": [
+        "npc_gerhardt"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_gerhardt",
+        "npc_margit",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "importance": 3,
+      "id": "E000245",
+      "turn": "T000154",
+      "day": 162011,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Audiência no Palácio de Prata: a rainha Ariel diz que Asura não deixa dívida em aberto com quem acende o palácio inteiro e manda o Guardião Klein pedir o que lhe falta; um bispo da Aceitação e um templário da Expulsão observam",
+      "actors": [
+        "npc_ariel",
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 7,
+      "echo_of": "E000205",
+      "echo_kind": "oferta",
+      "id": "E000246",
+      "turn": "T000154",
+      "day": 162011,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência",
+      "actors": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "reward_of": "E000205",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "Servidor da Casa Real: jurisdição da coroa sobre o Guardião (nenhum tribunal, templo, ordem ou casa o chama, examina ou investiga sem o selo da rainha)",
+        "uso_hoje": "a Inquisição e a Ordem do Templo de Milis não podem chamar nem investigar Klein em Asura sem passar pela rainha"
+      },
+      "id": "E000247",
+      "turn": "T000155",
+      "day": 162011,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein a sorte do olho de Milis: vantagem no próximo teste de Intuição contra alguém da Igreja de Milis",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o olho de Milis (vantagem no próximo teste de Intuição contra alguém da Igreja de Milis)"
+      },
+      "id": "E000248",
+      "turn": "T000155",
+      "day": 162011,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein agradece à rainha com uma reverência curta ('Obrigado, Majestade. Eu tô bem melhor agora.') e sai; a corte cochicha; Ulrich diz na porta que nunca tinha visto alguém pedir pouco e ganhar muito",
+      "actors": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000249",
+      "turn": "T000156",
+      "day": 162011,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

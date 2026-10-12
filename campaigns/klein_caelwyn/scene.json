@@ -1,30 +1,30 @@
 {
-  "location": "loc_solar_caelwyn",
-  "time_label": "começo da noite do dia 9, quarto de Klein no Solar Caelwyn",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 12, escadaria de honra do Palácio de Prata",
   "present": [
     "pc_klein",
     "npc_apeiron"
   ],
-  "situation": "Fim do dia 9: investigação com Thomas (cavalariços velhos amanhã cedo); bilhete com Hilda para Ithriel; notas da porta leste relidas; o sino do jantar tocou, e Gerhardt janta à mesa pela primeira vez depois da condenação. Klein tem a sorte de Apeiron para a conversa com o cavalariço.",
+  "situation": "Audiência encerrada; decreto selado. Pendências do dia: cavalariço-mor (com Thomas e a sorte de Apeiron), Lorenz na galeria à noite, cartões B na guilda; treino de espada a 1 h de fechar a primeira semana do relógio.",
   "recent": [
-    "Dia 9, conselho, pena: Aurel abre propostas; Odília propõe multa (Gerhardt devolve ao marquês o custo da investigação da estação); Gerhardt aceita pagar o que for votado.",
-    "Dia 9, conselho: pena votada, multa 5 a 0 e regra do mandado 4 a 1 (Bertram contra); Gerhardt: 'inclusive para você'. Sessão encerrada. Apeiron fica de olho no livro da estrebaria.",
-    "Dia 9, corredor: Klein conta a Thomas dos cavalos e da folha cortada; Thomas escreve o pedido do livro da estrebaria e pergunta como Klein sabe. Apeiron: ninguém tocou no livro; dá sorte para ler o relevo (vantagem).",
-    "Dia 9, fim da manhã: escopo da investigação gravado. Thomas traz o livro da estrebaria (o cavalariço sabia da folha e calou por medo). Relevo a carvão: dois cavalos de tiro entraram e saíram no mesmo dia, levados por gente de fora; nomes ilegíveis; relevo estragado. Apeiron dá sorte para a próxima conversa com o cavalariço.",
-    "Dia 9, tarde: mesada da estação já paga (Odília); Guardião só no fim da primavera. Thomas com a investigação (cavalariços velhos amanhã cedo). Bilhete para Ithriel com Hilda. Treino 3 h (16 h rumo a Rei). Notas da porta leste relidas."
+    "Noite do 11 / alvorada do 12: pastor e neto na Três Barris por conta de Greta (eco da cobra). Baú no cofre; Konrad assina, dinheiro à coroa; Wyn rank B (+2500). Roupa da audiência escovada por Seraphine ('de faixa, gola fechada'). Audiência na segunda hora.",
+    "Hagen Brask: natureza social profissional (aprovada).",
+    "Dia 12, manhã: prata com Greta. Margit fecha a gola; Gerhardt não vai ('o rei chamou o Guardião'). Thomas vigia a estrebaria. Audiência: a rainha Ariel manda o Guardião pedir. Milis na sala: bispo sorridente (Aceitação), templário de cinza (Expulsão).",
+    "Dia 12, audiência: Klein não pediu nada ('já sofri com os olhos e os boatos'); Ariel leu e decretou que ninguém do reino o investiga sem o selo dela (recompensa A). Templário saiu sem reverência. Apeiron: sorte do olho de Milis.",
+    "Dia 12, manhã: Klein agradece e sai; Ulrich: nunca viu pedir pouco e ganhar muito."
   ],
-  "last_image": "as notas de Ulrich abertas na escrivaninha, com um desenho da trama da porta leste a carvão, e o sino do jantar tocando lá embaixo",
+  "last_image": "Ars inteira lá embaixo ao sol da manhã, e o sino da terceira hora tocando na torre do relógio retecida",
   "pending_menu": {
     "options": [
-      "Jantar com a família: a primeira mesa com Gerhardt depois da condenação",
-      "Descer à estrebaria antes do jantar e conversar com o cavalariço, com a sorte de Apeiron",
-      "Mandar um bilhete a Lorenz pelo homem que vigia a porta de serviço: \"Ganhamos. Quatro a um. Amanhã eu conto.\"",
-      "Pular o jantar, comer um doce no telhado da estrebaria e dormir cedo: amanhã é a porta leste",
-      "Chamar Thomas antes que ele vá dormir e combinar a ordem das perguntas aos cavalariços velhos"
+      "Voltar ao solar e descer à estrebaria com Thomas: está na hora do cavalariço-mor, com a sorte de Apeiron",
+      "Ir ao pátio do solar treinar a manhã inteira: boxe, corda, a forma de Lorenz",
+      "Passar no Favo de Ouro para comprar doce e ir à Três Barris ver como o pastor amanheceu",
+      "Ir à guilda ver o que Konrad separou de B e escolher um cartão para amanhã",
+      "Contar à família no solar o que a rainha decretou, com Gerhardt na mesa"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000140"
+    "served_turn": "T000156"
   },
   "pending_question": null,
-  "updated_turn": "T000140"
+  "updated_turn": "T000156"
 }

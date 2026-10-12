@@ -769,6 +769,26 @@
         "day": 162005,
         "turn": "T000110"
       }
+    },
+    {
+      "belief": "Mirabel pede ao pai que conte o que ensinou ao herdeiro Caelwyn; Lorenz conta o Corte Celeste",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000227",
+      "confidence": "high",
+      "id": "K0926",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
     }
   ]
 }

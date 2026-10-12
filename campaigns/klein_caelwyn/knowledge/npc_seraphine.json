@@ -450,6 +450,122 @@
         "day": 162006,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "Gerhardt janta à mesa da família pela primeira vez depois da condenação; a cadeira do herdeiro fica vazia e ele come calado",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K0855",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Seraphine leva ao quarto de Klein um prato com torta de mel e conta que o avô comeu calado: 'ninguém pediu o sal'",
+      "about": [
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K0857",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Aurel conta a Seraphine o resultado do conselho do dia 9",
+      "about": [
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000210",
+      "confidence": "high",
+      "id": "K0879",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Aurel contou: o conselho do dia 9 condenou Gerhardt 4 a 1, com multa (devolve a Aurel o custo da investigação da estação) e a regra de que ninguém da casa vigia ou investiga gente da casa sem mandado do conselho",
+      "about": [
+        "npc_gerhardt",
+        "npc_aurel"
+      ],
+      "source": "told",
+      "via": "npc_aurel",
+      "confidence": "high",
+      "id": "K0892",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Seraphine separa e escova a roupa do herdeiro para a audiência de amanhã",
+      "about": [
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000228",
+      "confidence": "high",
+      "id": "K0928",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Gerhardt diz no café do solar que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0972",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
     }
   ]
 }

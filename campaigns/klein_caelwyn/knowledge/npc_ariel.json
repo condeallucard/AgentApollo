@@ -1,0 +1,69 @@
+{
+  "holder": "npc_ariel",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Audiência no Palácio de Prata: a rainha Ariel diz que Asura não deixa dívida em aberto com quem acende o palácio inteiro e manda o Guardião Klein pedir o que lhe falta; um bispo da Aceitação e um templário da Expulsão observam",
+      "about": [
+        "npc_ariel",
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0974",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0978",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "Klein agradece à rainha com uma reverência curta ('Obrigado, Majestade. Eu tô bem melhor agora.') e sai; a corte cochicha; Ulrich diz na porta que nunca tinha visto alguém pedir pouco e ganhar muito",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000249",
+      "confidence": "high",
+      "id": "K0984",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000156"
+      }
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "turn": "T000145",
+  "session": "S0005",
+  "base_revision": 141,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 790
+  },
+  "player_input": "Voltar à guilda e aceitar hoje a avaliação B de Konrad",
+  "intent": {
+    "type": "quest.accept",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad"
+    ],
+    "summary": "O Wyn aceita a avaliação B de Konrad e vai ao forte dos desertores; lê o forte com os Seis Olhos antes de agir"
+  },
+  "relevant": true,
+  "consulted": [
+    "guild.json#promotion C→B (avaliação)",
+    "ranks.json#guild_rank_to_rank (B = Avançado)",
+    "economy.json#quest_rewards B 1000–5000",
+    "fauna.json loc_asura (ameaça B = gente)",
+    "regra de mesa dos Seis Olhos"
+  ],
+  "rolls": [
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "quantos prisioneiros no porão do forte",
+      "log_id": "D000113",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há prisioneiros vivos no forte dos desertores?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "mataram dois coletores da coroa; bando que cobra pedágio às vezes guarda reféns para resgate",
+      "roll": 40,
+      "answer": "SIM",
+      "log_id": "D000111"
+    },
+    {
+      "question": "Há no forte objeto com mana além das pessoas (arma encantada, pedra, amuleto)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "mercenários desertores com um espadachim Avançado e uma maga; espólio de dois coletores da coroa",
+      "roll": 64,
+      "answer": "NÃO",
+      "log_id": "D000112"
+    }
+  ],
+  "resolution": "Konrad escolhe o cartão B (decisão dele): doze desertores de uma companhia de mercenários num forte velho do bosque da estrada oeste; chefe espadachim Avançado, uma maga de fogo; mataram dois coletores da coroa; 2500 cobres, 5 dias. Viagem: um dia de cavalo, um quarto de hora para o Wyn. Leitura completa: 10 comuns, o chefe com Touki Avançado na torre, a maga Intermediária de fogo na cozinha, 2 prisioneiros vivos no porão (oráculo SIM, 1d4=2), nenhum objeto com mana (oráculo NÃO). B é um rank abaixo do Wyn na espada: há dado; luta vira combate estruturado. Iniciativas vencidas: Lorenz (bilhete), Hilda, Mirabel, Seraphine, Bertram, Ithriel, Apeiron. Fama: R0012 (o palácio) chegou a Ars: herdeiro +10 renome, +5 reputação; renome 60 = limiar da Igreja de Milis.",
+  "npc_decisions": [
+    {
+      "npc": "npc_konrad",
+      "decision": "Escolhe para a avaliação B o cartão dos doze desertores do forte do bosque da estrada oeste, que guardava para uma party A; o Wyn vai sozinho",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Recebe a carta 'Ganhamos. Quatro a um.' e responde pela guilda: 'Amanhã à noite, na galeria. — L.'",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Carimba a saída da avaliação e entrega ao Wyn o bilhete de Lorenz",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Pede ao pai que conte o que ensinou ao herdeiro Caelwyn na galeria; Lorenz conta o Corte Celeste",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Separa e escova a roupa do herdeiro para a audiência de amanhã, sem que ninguém peça",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Sabendo pelo rumor que o palácio inteiro foi retecido, guarda numa gaveta o caderno com o mapa da trama, porque os remendos que ele anotava não existem mais",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Segue a vida do Jardim Âmbar; não procura o Wyn",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado num carvalho diante do forte, descasca uma noz e resume o forte: doze, um que luta, uma que cozinha e dois que ninguém alimentou",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_forte_bosque_oeste.json",
+      "value": {
+        "id": "loc_forte_bosque_oeste",
+        "canon_ref": null,
+        "name": "Forte velho do bosque da estrada oeste",
+        "kind": "ruina",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "source_layer": "campanha",
+        "state": "Torre quadrada de pedra cinza, pátio murado, portão de tábua remendada; ocupado por doze desertores; dois prisioneiros no porão",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_b_avaliacao_forte.json",
+      "value": {
+        "id": "quest_b_avaliacao_forte",
+        "title": "Avaliação B: os desertores do forte do bosque da estrada oeste",
+        "type": "guild",
+        "rank": "B",
+        "giver": "npc_konrad",
+        "status": "accepted",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Trazer o chefe dos desertores, vivo ou a cabeça",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Trazer o que sobrar do dinheiro dos coletores da coroa",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 2,
+          "filled": 0
+        },
+        "deadline_day": 162015,
+        "reward": {
+          "copper": 2500,
+          "pending": true
+        },
+        "on_fail": "a avaliação falha e o Wyn segue C",
+        "on_ignore": "o cartão volta à gaveta de Konrad",
+        "reward_reason": "faixa B (1000–5000): bando com Avançado e maga, mortes da coroa; passando, rank B no balcão no mesmo dia (guild.json#promotion C→B por avaliação)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_forte_bosque_oeste",
+      "reason": "vai ao forte para a avaliação B"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars",
+      "value": {
+        "renome": 60,
+        "reputacao": 75,
+        "epithets": [
+          "o herdeiro de olhos de céu"
+        ]
+      },
+      "reason": "rumor:R0012 chegou a Ars (o palácio inteiro acendeu); +10 renome, +5 reputação"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há prisioneiros vivos no forte dos desertores? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há no forte objeto com mana além das pessoas (arma encantada, pedra, amuleto)? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No bosque da estrada oeste, a um dia de cavalo de Ars, há um forte velho (torre quadrada de pedra cinza, pátio murado, portão de tábua remendada) ocupado por doze desertores de uma companhia de mercenários que mataram dois coletores da coroa e cobram pedágio; o chefe é espadachim com Touki Avançado; há uma maga de fogo Intermediária; dez comuns",
+      "by": "gm",
+      "about": [
+        "loc_forte_bosque_oeste"
+      ],
+      "tags": [
+        "quest",
+        "bandidos"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "No porão do forte dos desertores, debaixo da cozinha, há dois prisioneiros vivos e fracos, sem comer naquele dia; no forte não há objeto com mana",
+      "by": "gm",
+      "about": [
+        "loc_forte_bosque_oeste"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Konrad dá ao Wyn a avaliação B: doze desertores num forte velho do bosque da estrada oeste, chefe Avançado e uma maga de fogo; 2500 cobres; passando, rank B no mesmo dia",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz responde à carta: 'Amanhã à noite, na galeria. — L.'",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_hilda",
+        "pc_klein"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "discovery",
+      "summary": "O Wyn lê o forte dos desertores com os Seis Olhos: dez comuns, o chefe com Touki Avançado na torre, a maga de fogo na cozinha, dois prisioneiros vivos no porão; nenhum objeto com mana",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Mirabel pede ao pai que conte o que ensinou ao herdeiro Caelwyn; Lorenz conta o Corte Celeste",
+      "actors": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Seraphine separa e escova a roupa do herdeiro para a audiência de amanhã",
+      "actors": [
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_seraphine",
+        "npc_margit"
+      ],
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "world",
+      "summary": "Bertram guarda numa gaveta o caderno com o mapa da trama do palácio: os remendos que anotava não existem mais",
+      "actors": [
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_bertram"
+      ],
+      "importance": 2,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 11, tarde: avaliação B aceita (12 desertores no forte do bosque oeste, chefe Avançado, maga de fogo, 2 prisioneiros no porão; 2500, 5 dias). Lorenz: amanhã à noite na galeria. Fama do herdeiro em Ars: 60 (limiar de Milis).",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Lorenz marcou com Klein: amanhã à noite (dia 12), na galeria, para ouvir o conselho",
+        "importance": 6
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "location": "loc_forte_bosque_oeste",
+    "time_label": "meio da tarde do dia 11, diante do forte velho do bosque da estrada oeste",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Avaliação B: doze desertores no forte (chefe Avançado na torre, maga de fogo na cozinha, dez comuns), dois prisioneiros fracos no porão; o dinheiro da coroa não aparece para os Seis Olhos. Klein ainda não foi visto.",
+    "last_image": "a fumaça da cozinha subindo do pátio, o vigia da torre olhando para o lado errado, e Apeiron descascando uma noz num galho"
+  },
+  "menu": {
+    "options": [
+      "Entrar pelo portão de mãos nos bolsos: \"Doze contra um. Vocês fazem a conta, ou eu faço?\" [Intimidação · CAR]",
+      "Tirar primeiro os dois do porão, sem ser visto, e só depois cuidar do resto [Furtividade · AGI]",
+      "Fechar o forte inteiro numa barreira, para ninguém sair, e entrar depois",
+      "Subir direto à torre e chamar o chefe para resolver no pátio, só os dois",
+      "Esperar o escuro e ver quem sai, quem dorme e onde está o dinheiro"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_lorenz"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Bosque da estrada oeste, diante do forte velho · 🕰️ Dia 11 da primavera de K450, meio da tarde · 📅 audiência com Sua Majestade (amanhã, segunda hora) · Lorenz na galeria (amanhã à noite) · próxima inspeção: dia 17\n\n**Começo da tarde · guilda de Ars**\n\nKonrad não pergunta se o Wyn tem certeza. Abre a gaveta de cima e põe no balcão um cartão de borda vermelha, já escrito na letra dele.\n\n— Este eu guardava para uma party A, se aparecesse uma. — Bate o dedo no papel. — Doze desertores de uma companhia de mercenários. Estão num forte velho no bosque da estrada oeste, a um dia de cavalo. Mataram dois coletores da coroa e cobram pedágio de quem passa. O chefe é espadachim Avançado. Tem uma maga de fogo com eles. — Mais uma batida. — Você vai sozinho. Traz o chefe, vivo ou a cabeça, e o que sobrar do dinheiro da coroa. Passou, o B sai no balcão hoje.\n\n💼 Avaliação B (exclusiva) · 2500 cobres · prazo: 5 dias\n\nHilda carimba a saída. Antes que o Wyn chegue à porta, ela tira um bilhete do escaninho dele: *Amanhã à noite, na galeria. — L.*\n\n**Meio da tarde · bosque da estrada oeste**\n\nUm dia de cavalo leva um quarto de hora a pé, para quem anda como o Wyn anda.\n\nO forte é de antes da estrada: uma torre quadrada de pedra cinza, um pátio murado com o portão de tábua remendada e fumaça de cozinha subindo de dentro. Há um vigia na torre e outro no portão, ambos olhando para o lado errado.\n\nAtravés da faixa, o forte aparece inteiro.\n\nSão doze. Dez têm mana de gente comum: alguns com mais corpo que outros, nenhum com Touki. No alto da torre, de costas para a janela, há um que tem: um Touki Avançado, denso e bem treinado, enrolado no corpo como corda. É o chefe. Na cozinha está a maga, com uma mana de fogo de Intermediária, mexendo a panela com uma colher de pau.\n\nNo porão, debaixo da cozinha, há mais duas manas comuns, fracas e paradas, de gente que não se mexe há tempo. São dois prisioneiros, vivos.\n\nFora as pessoas, nada tem mana: nenhuma arma encantada, nenhuma pedra, nenhum amuleto. O limite fica dito na mesma leitura: pedra, madeira, ferro, cofre e moeda não aparecem para este olho. Onde está o dinheiro da coroa, a leitura não diz.\n\n🔮 Há prisioneiros vivos no forte? (incerto, 50) → d100 40 → SIM · 🎲 1d4 = 2\n🔮 Há objeto com mana além das pessoas? (incerto, 50) → d100 64 → NÃO\n⚙️ leitura completa dos Seis Olhos (regra de mesa) · ameaça B = Avançado (rules/ranks.json#guild_rank_to_rank): um rank abaixo do Wyn na espada, então há dado; se virar luta, é combate estruturado\n\nApeiron está sentado no galho de um carvalho, com os pés balançando sobre o caminho, descascando uma noz que ninguém sabe de onde ele tirou.\n\n— Doze. Um que sabe lutar, uma que sabe cozinhar. E dois que ninguém lembrou de alimentar hoje.\n\n1. Entrar pelo portão de mãos nos bolsos: \"Doze contra um. Vocês fazem a conta, ou eu faço?\" [Intimidação · CAR]\n2. Tirar primeiro os dois do porão, sem ser visto, e só depois cuidar do resto [Furtividade · AGI]\n3. Fechar o forte inteiro numa barreira, para ninguém sair, e entrar depois\n4. Subir direto à torre e chamar o chefe para resolver no pátio, só os dois\n5. Esperar o escuro e ver quem sai, quem dorme e onde está o dinheiro\n6. Outra ação (descreva)",
+  "revision_after": 142,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 850,
+    "label": "K450 Primavera 11, 14:10"
+  },
+  "assigned": {
+    "events": [
+      "E000224",
+      "E000225",
+      "E000226",
+      "E000227",
+      "E000228",
+      "E000229"
+    ],
+    "knowledge": [
+      "K0918",
+      "K0919",
+      "K0920",
+      "K0921",
+      "K0922",
+      "K0923",
+      "K0924",
+      "K0925",
+      "K0926",
+      "K0927",
+      "K0928",
+      "K0929",
+      "K0930"
+    ],
+    "facts": [
+      "F0127",
+      "F0128",
+      "F0129",
+      "F0130"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0069"
+    ]
+  },
+  "applied_at": "2026-10-11T23:51:34+00:00"
+}

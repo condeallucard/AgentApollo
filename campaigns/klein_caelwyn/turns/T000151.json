@@ -1,0 +1,189 @@
+{
+  "turn": "T000151",
+  "session": "S0005",
+  "base_revision": 147,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1400
+  },
+  "player_input": "\"O contrato é da guilda. O baú vai comigo até o Konrad, e o senhor vem junto, se quiser contar de novo lá.\" Se quiser pegar é só pegar dele, isso não é comigo.",
+  "intent": {
+    "type": "quest.progress",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Levar o baú da coroa à guilda para Konrad, com o sargento do portão junto se quiser contar; 'se quiser pegar, é só pegar dele'"
+  },
+  "relevant": true,
+  "consulted": [
+    "F (sargento profissional quer o baú)",
+    "quest_b_avaliacao_forte (entregar na guilda)",
+    "gm/dice_and_oracle.md (teste social só com etiqueta ou --vs: Klein não tenta convencer, só leva)"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Konrad está na guilda a esta hora da noite?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "mestre de filial que mora em cima da guilda e tem dois D de ronda no ralo da Rua do Malte esta semana",
+      "roll": 82,
+      "answer": "NÃO",
+      "log_id": "D000122"
+    }
+  ],
+  "resolution": "Sem teste: Klein não tenta convencer o sargento, só pega a alça e diz o que vai fazer; a decisão é do sargento (profissional): ele tira a mão e vai junto contar, com dois guardas. Oráculo: Konrad não está na guilda (NÃO); o porteiro da noite diz que volta com o sol. O sargento põe lacre vermelho da guarda sobre o lacre dos coletores e registra o nome; a chave fica com Klein. A avaliação não fecha hoje: Konrad precisa assinar. Pastor e neto ainda sem lugar para dormir.",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado em cima do quadro de cartões, lembra que amanhã cedo tem rei e o mestre só volta com o sol",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_bau_coroa"
+      },
+      "reason": "o baú ganha o lacre da guarda"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bau_coroa",
+        "name": "Baú de ferro da coroa (torre branca na tampa) com 5 pratas em sacos lacrados dos coletores; lacre vermelho da guarda do portão oeste por cima; é da coroa",
+        "qty": 1,
+        "weight_kg": 12,
+        "value_copper": 500,
+        "tags": [
+          "coroa",
+          "quest",
+          "nao_e_dele",
+          "lacrado"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "leva o baú à guilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Konrad está na guilda a esta hora da noite? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na noite do dia 11 da primavera de K450, o sargento da guarda do portão oeste pôs o lacre vermelho da guarda sobre o lacre dos coletores no baú da coroa, com o nome dele no registro: quem tirar o lacre antes de o mestre da guilda assinar o recibo responde à coroa; a chave ficou com o Wyn",
+      "by": "gm",
+      "about": [
+        "loc_guilda_ars",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest",
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "O sargento do portão oeste solta o baú da coroa e vai com o Wyn à guilda para contar; Konrad não está; o sargento põe o lacre da guarda no baú e diz que volta de manhã; a chave fica com o Wyn",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 11, quase meia-noite: o sargento solta o baú e vai junto; Konrad só volta com o sol; baú com lacre da guarda; chave com Klein. Audiência com o rei amanhã na segunda hora.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "perto da meia-noite do dia 11, salão escuro da guilda de Ars",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Baú da coroa com lacre da guarda, chave com Klein; Konrad volta com o sol; o sargento volta de manhã; pastor e neto na carroça sem lugar para dormir; audiência com o rei na segunda hora.",
+    "last_image": "o lacre vermelho ainda mole sobre a torre branca do baú, o porteiro apontando o cofre da noite, e o pastor velho olhando o teto da guilda"
+  },
+  "menu": {
+    "options": [
+      "Deixar o baú lacrado no cofre da noite da guilda, com a chave no bolso, e voltar de manhã cedo, antes da audiência, para o Konrad assinar",
+      "\"Onde o Konrad mora?\" Pedir ao porteiro para mandar acordá-lo agora e fechar a avaliação hoje",
+      "Levar o baú para casa, no solar, e trazê-lo de manhã: \"O lacre vai inteiro, sargento. Pode vir conferir.\"",
+      "Arrumar onde o pastor e o neto dormem esta noite (a Três Barris, a guilda, o solar) antes de tudo",
+      "Deixar o baú e um bilhete para Konrad no escaninho, e só voltar à guilda depois da audiência com o rei"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_konrad"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Ars · 🕰️ Dia 11 da primavera de K450, perto da meia-noite · 📅 audiência com Sua Majestade (amanhã, segunda hora) · Lorenz na galeria (amanhã à noite) · avaliação B: prazo dia 15\n\n**Portão oeste**\n\nKlein não tira a mão do sargento da tampa. Só pega a alça do baú do outro lado.\n\n— O contrato é da guilda. O baú vai comigo até o Konrad, e o senhor vem junto, se quiser contar de novo lá. — Encolhe um ombro. — Se quiser pegar, é só pegar dele. Isso não é comigo.\n\nO sargento olha para a mão dele sobre o baú, depois para a mão do Wyn, depois para a fila de doze que o Wyn trouxe a pé por oito horas sem perder nenhum. Faz a conta e tira a mão.\n\n— Vou. — Põe o capacete reto. — E vou contar.\n\nChama dois homens. Os outros dois ficam com os presos.\n\n**A guilda**\n\nA guilda de noite é outro lugar. O salão está escuro, com as cadeiras de pernas para o ar em cima das mesas, e a única luz é a do porteiro da noite. É um velho de barrete que dorme sentado com uma clava no colo e acorda com a carroça parando na porta.\n\nKonrad não está.\n\n🔮 Konrad está na guilda a esta hora? (provável, 70) → d100 82 → NÃO\n\n— O mestre foi para casa depois da ronda do ralo — diz o porteiro, piscando para a lanterna. — Volta com o sol. — Olha para o sargento, para os dois guardas, para o baú com a torre branca e para o rapaz e o velho dormindo na carroça em cima da farinha. Fica um tempo sem dizer nada. — O que é isso tudo?\n\nO sargento não espera o Wyn responder. Tira do cinto um bastão de lacre vermelho da guarda.\n\n— O baú dorme lacrado. Lacre da guarda por cima do lacre dos coletores, e meu nome no registro. Quem tirar este lacre antes de o mestre de vocês assinar o recibo responde à coroa. — Olha para o Wyn. — A chave fica com quem tem a chave. Eu volto de manhã.\n\nO porteiro aponta para a porta de ferro atrás do balcão, o cofre da noite da guilda, como quem não quer ser consultado sobre nada.\n\nNa carroça, o pastor velho acordou e está olhando para o teto alto do salão. Nunca esteve dentro da guilda.\n\nApeiron está sentado de pernas cruzadas em cima do quadro de cartões, entre um pedido de javali e um de escolta.\n\n— Amanhã cedo tem rei. E o caolho só volta com o sol. — Balança o pé. — Seu dia de amanhã começou cheio.\n\n1. Deixar o baú lacrado no cofre da noite da guilda, com a chave no bolso, e voltar de manhã cedo, antes da audiência, para o Konrad assinar\n2. \"Onde o Konrad mora?\" Pedir ao porteiro para mandar acordá-lo agora e fechar a avaliação hoje\n3. Levar o baú para casa, no solar, e trazê-lo de manhã: \"O lacre vai inteiro, sargento. Pode vir conferir.\"\n4. Arrumar onde o pastor e o neto dormem esta noite (a Três Barris, a guilda, o solar) antes de tudo\n5. Deixar o baú e um bilhete para Konrad no escaninho, e só voltar à guilda depois da audiência com o rei\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 6 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 148,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1425,
+    "label": "K450 Primavera 11, 23:45"
+  },
+  "assigned": {
+    "events": [
+      "E000239"
+    ],
+    "knowledge": [
+      "K0952",
+      "K0953"
+    ],
+    "facts": [
+      "F0140",
+      "F0141"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T07:40:05+00:00"
+}

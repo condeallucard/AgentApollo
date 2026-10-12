@@ -429,6 +429,25 @@
         "day": 162008,
         "turn": "T000137"
       }
+    },
+    {
+      "belief": "Bertram guarda numa gaveta o caderno com o mapa da trama do palácio: os remendos que anotava não existem mais",
+      "about": [
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000229",
+      "confidence": "high",
+      "id": "K0930",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
     }
   ]
 }

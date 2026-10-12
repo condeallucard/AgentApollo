@@ -21,11 +21,11 @@
   ],
   "mood": "satisfeito",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Promove o Wyn de D para C pela via rápida da guilda e lhe dá a exclusiva C da escolta de prata",
+    "turn": "T000152",
+    "decision": "Com o sargento, abre o cofre, conta, assina o recibo e manda o dinheiro à coroa pela guarda; dá ao Wyn o rank B, o pagamento e a placa nova",
     "uses_knowledge": []
   },
   "reflections": [
@@ -38,5 +38,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123"
+  "last_appearance_turn": "T000156"
 }

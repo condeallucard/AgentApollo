@@ -396,6 +396,26 @@
         "day": 162007,
         "turn": "T000123"
       }
+    },
+    {
+      "belief": "Cordélia pergunta a Ithriel quem é o hóspede de cabelo branco; Ithriel diz só que é o Wyn e que paga em dia",
+      "about": [
+        "npc_cordelia",
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K0889",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+  "turn": "T000144",
+  "session": "S0005",
+  "base_revision": 140,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 790
+  },
+  "player_input": "Retire o fio de Ithriel, não tem novidade.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [
+      "npc_ithriel"
+    ],
+    "summary": "Retcon pedido pelo jogador: não houve carta a Ithriel nem novidade; o fio de Ithriel sai da mesa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retira o conhecimento K0876, K0877 (cartas com a de Ithriel) e K0912 (a novidade), e os fatos F0119, F0120 e F0124 (oráculos e fato da novidade). Evento compensatório: o Wyn deixou com Hilda só a carta a Lorenz. Ithriel não recebeu carta nem respondeu. As quests, o relatório de Thomas, o treino, a oferta de Konrad e o chamado da coroa continuam valendo.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "retract": "K0876",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    },
+    {
+      "holder": "npc_hilda",
+      "retract": "K0877",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    },
+    {
+      "holder": "pc_klein",
+      "retract": "K0912",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0119",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    },
+    {
+      "retract": "F0120",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    },
+    {
+      "retract": "F0124",
+      "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção do dia 10: o Wyn deixou com Hilda só a carta a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.'); não houve carta a Ithriel, nem novidade, nem resposta dela",
+      "actors": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Retcon (pedido do jogador): sem carta a Ithriel, sem novidade; o fio de Ithriel sai da mesa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da tarde do dia 11, pátio do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "O chamado da coroa chegou (audiência amanhã, segunda hora). Thomas trouxe: o cavalariço-mor levou os cavalos em K439. Klein tem a sorte de Apeiron para ele. Konrad ofereceu avaliação B nesta semana. Lorenz recebeu a carta.",
+    "last_image": "o rolo com o lacre real aberto na mão de Klein, o pajem ao lado do cavalo, e Gerhardt na janela do escritório de cima, sem descer"
+  },
+  "menu": null,
+  "mentions": [
+    "pc_klein",
+    "npc_hilda",
+    "npc_ithriel"
+  ],
+  "content_flags": [],
+  "narrative": "Retcon aplicado: no dia 10 o Wyn deixou com Hilda só a carta a Lorenz. Não houve carta a Ithriel, nem novidade, nem resposta dela.",
+  "revision_after": 141,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 790,
+    "label": "K450 Primavera 11, 13:10"
+  },
+  "assigned": {
+    "events": [
+      "E000223"
+    ],
+    "knowledge": [
+      "K0916",
+      "K0917"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-11T23:49:07+00:00"
+}

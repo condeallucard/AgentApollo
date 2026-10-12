@@ -9,11 +9,11 @@
   ],
   "mood": "intrigada",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Depois de percorrer a lista de anéis que já leu, manda pela guilda um bilhete ao Wyn: nenhum parecido, é escrita que ela nunca viu; que venha quando tiver o que dizer",
+    "turn": "T000145",
+    "decision": "Segue a vida do Jardim Âmbar; não procura o Wyn",
     "uses_knowledge": []
   },
   "reflections": [
@@ -42,6 +42,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000144",
   "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido"
 }

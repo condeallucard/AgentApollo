@@ -1065,6 +1065,84 @@
         "day": 162008,
         "turn": "T000137"
       }
+    },
+    {
+      "belief": "Gerhardt janta à mesa da família pela primeira vez depois da condenação; a cadeira do herdeiro fica vazia e ele come calado",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K0854",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Odília manda a Gerhardt, por escrito e assinada, a conta do custo da investigação da estação para a multa do conselho",
+      "about": [
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000211",
+      "confidence": "high",
+      "id": "K0881",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0910",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Gerhardt diz no café do solar que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0969",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "id": "quest_c_tesoureiro_fugido",
+  "title": "O tesoureiro dos tintureiros que fugiu com o cofre",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Trazer de volta o cofre da guilda dos tintureiros, com o lacre, e o tesoureiro",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162013,
+  "reward": {
+    "copper": 300,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa C (100–500): valor alto, fugitivo"
+}

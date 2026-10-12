@@ -1,0 +1,81 @@
+{
+  "id": "npc_hagen_brask",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Hagen Brask",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 407,
+      "season": "outono",
+      "day": 12
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Quarenta e poucos anos, baixo e largo de ombro, pescoço grosso de quem carregou lança; cabelo castanho raspado dos lados; cicatriz branca atravessando a sobrancelha esquerda; gibão de sargento de companhia com o lugar do brasão arrancado; espada embainhada no quadril",
+    "personality": "Prático, sabe contar; orgulho de soldado; assume o que fez",
+    "voice": "Fala alto para os homens ouvirem; frases curtas de quem dava ordem",
+    "background": "Ex-sargento de uma companhia de mercenários; desertou com doze e ocupou o forte velho do bosque da estrada oeste; matou dois coletores da coroa",
+    "earth_background": null,
+    "wants": "Não ser arrastado; morrer de pé, se tiver de morrer",
+    "wound": "",
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 14,
+      "VIT": 14,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 16,
+      "max": 16
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "avancado"
+    },
+    "touki": "desperto",
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_ars",
+  "conditions": [
+    "preso"
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

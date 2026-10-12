@@ -15,16 +15,14 @@
   ],
   "mood": "calculista",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Abre o livro e mostra ao herdeiro a linha da mesada da estação, já paga e assinada; lembra que os ouros do Guardião só entram quando a coroa pagar, no fim da primavera",
-    "uses_knowledge": [
-      "K0695"
-    ]
+    "turn": "T000142",
+    "decision": "Faz por escrito a conta do custo da investigação da estação e manda a Gerhardt, assinada, para a multa que o conselho votou",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000142",
   "trajectory": "não definida"
 }

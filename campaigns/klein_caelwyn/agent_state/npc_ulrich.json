@@ -14,14 +14,14 @@
   ],
   "mood": "formal",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Manda ao solar, por um pajem, o registro das proteções da porta leste e a hora da inspeção do dia 10, sem que ninguém peça",
+    "turn": "T000156",
+    "decision": "Acompanha o Guardião até a porta e diz que em trinta anos de corte nunca viu alguém pedir pouco e ganhar muito",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000112",
+  "last_appearance_turn": "T000156",
   "trajectory": "não definida"
 }

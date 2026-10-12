@@ -1,0 +1,15 @@
+{
+  "npc": "npc_ariel",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000155",
+    "decision": "Lê na recusa do Guardião o pedido sobre Milis (olha o bispo e o templário); paga os dezesseis ouros e decreta, sem ser pedida, que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela: quem quiser fazê-lo sofrer faz fila na porta dela",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000156"
+}

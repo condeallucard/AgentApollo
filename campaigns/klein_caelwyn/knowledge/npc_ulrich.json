@@ -249,6 +249,148 @@
         "day": 162006,
         "turn": "T000112"
       }
+    },
+    {
+      "belief": "Primeira inspeção semanal do Guardião Klein: lê com os Seis Olhos a trama da porta leste do Palácio de Prata, íntegra e sem remendo, e assina o registro de Ulrich; Ulrich diz que os relatórios de Gerhardt dão o resto como firme e que gostaria de ter certeza",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000204",
+      "confidence": "high",
+      "id": "K0864",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Klein tira a faixa no pátio de honra e retece em uma tarde, encantado e sem custo à coroa, as 312 proteções do Palácio de Prata; a trama acende em todas as janelas e a cidade vê o palácio brilhar como lanterna",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0867",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Ulrich escreve no registro 'trezentas e doze, retecidas, sem custo à coroa' e diz ao Guardião que leva o feito a Sua Majestade no mesmo dia",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0871",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "about": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0911",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Audiência no Palácio de Prata: a rainha Ariel diz que Asura não deixa dívida em aberto com quem acende o palácio inteiro e manda o Guardião Klein pedir o que lhe falta; um bispo da Aceitação e um templário da Expulsão observam",
+      "about": [
+        "npc_ariel",
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0975",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0979",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "Klein agradece à rainha com uma reverência curta ('Obrigado, Majestade. Eu tô bem melhor agora.') e sai; a corte cochicha; Ulrich diz na porta que nunca tinha visto alguém pedir pouco e ganhar muito",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000249",
+      "confidence": "high",
+      "id": "K0985",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000156"
+      }
     }
   ]
 }

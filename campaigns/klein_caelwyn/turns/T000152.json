@@ -1,0 +1,351 @@
+{
+ "turn": "T000152",
+ "session": "S0005",
+ "base_revision": 148,
+ "status": "applied",
+ "applied": "tool",
+ "clock_before": {
+  "absolute_day": 162010,
+  "minute": 1425
+ },
+ "player_input": "Arrumar onde o pastor e o neto dormem esta noite antes de tudo; deixar o baú lacrado no cofre da noite da guilda, com a chave no bolso, e voltar de manhã cedo, antes da audiência, para o Konrad assinar",
+ "intent": {
+  "type": "quest.complete",
+  "actor": "pc_klein",
+  "targets": [
+   "npc_greta",
+   "npc_konrad"
+  ],
+  "summary": "Arrumar cama para o pastor e o neto antes de tudo; baú lacrado no cofre da noite, chave no bolso; voltar com o sol para Konrad assinar"
+ },
+ "relevant": true,
+ "consulted": [
+  "K0518/K0686 (Greta sabe que o Wyn acabou com os bichos e a cobra)",
+  "ECHO_MISSING E000093",
+  "guild.json#promotion.fast_track",
+  "economy.json#quest_rewards B",
+  "QUEST_SCALE (resolved_by)"
+ ],
+ "rolls": [],
+ "oracle": [],
+ "resolution": "Sem dado. Escolha de pouso: a Três Barris (a menos presunçosa: o Wyn é conhecido lá; o solar revelaria o herdeiro). Iniciativa de Greta (mundo vivo) e eco do feito da cobra (E000093): cama e comida por conta da casa para o pastor e o neto, até poderem andar (hospitalidade). Baú no cofre da noite da guilda com o lacre da guarda; Klein dorme algumas horas no solar (roupa da audiência escovada por Seraphine). Com o sol, Konrad e o sargento abrem o cofre: lacre inteiro, 5 pratas; o dinheiro vai à coroa pela guarda, com recibo assinado por Konrad. Avaliação passada: rank B (decisão de Konrad), 2500 cobres. A quest fecha num turno sem dado: a resistência foi vencida antes, com a Furtividade rolada no T000146 e a Intimidação automática por faixa de CAR no T000148; a entrega em si não teve resistência.",
+ "npc_decisions": [
+  {
+   "npc": "npc_greta",
+   "decision": "Sem perguntar nada, dá cama e sopa ao pastor e ao neto por conta da casa, até poderem andar: quem tirou bicho do porão dela e a cobra de debaixo da rua não paga cama, nem os dele; devolve a capa dobrada ao Wyn",
+   "uses_knowledge": [
+    "K0518",
+    "K0686"
+   ],
+   "perceived": [],
+   "initiative": true
+  },
+  {
+   "npc": "npc_konrad",
+   "decision": "Com o sargento, abre o cofre, conta, assina o recibo e manda o dinheiro à coroa pela guarda; dá ao Wyn o rank B, o pagamento e a placa nova",
+   "uses_knowledge": [],
+   "perceived": []
+  },
+  {
+   "npc": "npc_apeiron",
+   "decision": "Sentado no caixote da Três Barris, diz que gosta de Greta porque ela não perguntou de onde eles vieram",
+   "uses_knowledge": [],
+   "perceived": []
+  }
+ ],
+ "state_changes": [
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "status",
+   "value": "completed"
+  },
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "objectives[id=o1].done",
+   "value": true
+  },
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "objectives[id=o2].done",
+   "value": true
+  },
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "progress.filled",
+   "value": 2
+  },
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "reward.pending",
+   "value": false
+  },
+  {
+   "by": "world",
+   "op": "set",
+   "file": "quests/quest_b_avaliacao_forte.json",
+   "path": "resolved_by",
+   "value": "sem_resistencia",
+   "reason": "a entrega não teve resistência; a do forte foi vencida no T000146 (Furtividade rolada) e no T000148 (Intimidação automática pela faixa de CAR)"
+  },
+  {
+   "by": "gm",
+   "op": "inc",
+   "file": "entities/characters/pc_klein.json",
+   "path": "money.copper",
+   "value": 2500,
+   "reason": "quest B concluída (quest_b_avaliacao_forte), faixa B 1000–5000"
+  },
+  {
+   "by": "rules",
+   "op": "set",
+   "file": "entities/characters/pc_klein.json",
+   "path": "guild.rank",
+   "value": "B",
+   "reason": "guilda:npc_konrad; avaliação C→B passada: chefe vivo, dinheiro da coroa de volta, doze presos, dois resgatados"
+  },
+  {
+   "by": "rules",
+   "op": "set",
+   "file": "entities/characters/pc_klein.json",
+   "path": "guild.completed.B",
+   "value": 1,
+   "reason": "avaliação B concluída"
+  },
+  {
+   "by": "rules",
+   "op": "inc",
+   "file": "entities/characters/pc_klein.json",
+   "path": "guild.consecutive",
+   "value": 1,
+   "reason": "quest B sem falha"
+  },
+  {
+   "by": "gm",
+   "op": "remove",
+   "file": "entities/characters/pc_klein.json",
+   "path": "inventory.carried",
+   "match": {
+    "id": "item_placa_guilda_wyn"
+   },
+   "reason": "Konrad recolhe a placa velha"
+  },
+  {
+   "by": "gm",
+   "op": "append",
+   "file": "entities/characters/pc_klein.json",
+   "path": "inventory.carried",
+   "value": {
+    "id": "item_placa_guilda_wyn",
+    "name": "Placa da guilda rank B em nome de 'Wyn' (metal escuro, ainda com pó de lima)",
+    "qty": 1,
+    "weight_kg": 0.05,
+    "value_copper": 0,
+    "tags": [
+     "documento",
+     "segredo"
+    ]
+   }
+  },
+  {
+   "by": "gm",
+   "op": "remove",
+   "file": "entities/characters/pc_klein.json",
+   "path": "inventory.carried",
+   "match": {
+    "id": "item_bau_coroa"
+   },
+   "reason": "baú entregue à guarda com recibo de Konrad"
+  },
+  {
+   "by": "gm",
+   "op": "remove",
+   "file": "entities/characters/pc_klein.json",
+   "path": "inventory.carried",
+   "match": {
+    "id": "item_chave_bau_coroa"
+   },
+   "reason": "a chave vai com o baú"
+  },
+  {
+   "by": "gm",
+   "op": "set",
+   "file": "entities/characters/pc_klein.json",
+   "path": "location",
+   "value": "loc_guilda_ars",
+   "reason": "volta à guilda com o sol"
+  }
+ ],
+ "knowledge_changes": [],
+ "facts": [
+  {
+   "statement": "O pastor velho e o neto resgatados do forte ficam no quarto dos fundos da Três Barris, com cama e comida por conta de Greta, até poderem andar",
+   "by": "gm",
+   "about": [
+    "loc_cervejaria_tres_barris",
+    "npc_greta"
+   ],
+   "tags": [
+    "hospitalidade"
+   ],
+   "domain": "world",
+   "secret": false
+  },
+  {
+   "statement": "No dia 12 da primavera de K450, ao nascer do sol, Konrad atestou a avaliação B do Wyn: o baú da coroa (5 pratas, lacre inteiro) voltou à coroa pela guarda do portão oeste, com recibo assinado por ele; o Wyn passou a rank B",
+   "by": "gm",
+   "about": [
+    "loc_guilda_ars",
+    "npc_konrad",
+    "pc_klein"
+   ],
+   "tags": [
+    "guilda",
+    "coroa"
+   ],
+   "domain": "world",
+   "secret": false
+  }
+ ],
+ "rumors": [],
+ "events": [
+  {
+   "type": "social",
+   "summary": "Greta dá ao pastor e ao neto resgatados cama e comida por conta da Três Barris, até poderem andar: 'quem tirou bicho do meu porão e cobra de debaixo da minha rua não paga cama nesta casa; nem os dele'",
+   "actors": [
+    "npc_greta",
+    "pc_klein"
+   ],
+   "location": "loc_cervejaria_tres_barris",
+   "witnesses": [
+    "npc_greta",
+    "pc_klein",
+    "npc_apeiron"
+   ],
+   "importance": 5,
+   "echo_of": "E000093",
+   "echo_kind": "hospitalidade"
+  },
+  {
+   "type": "quest",
+   "summary": "Ao nascer do sol, Konrad e o sargento do portão abrem o cofre da guilda: lacre inteiro, 5 pratas; Konrad assina o recibo e o dinheiro volta à coroa pela guarda",
+   "actors": [
+    "npc_konrad",
+    "pc_klein"
+   ],
+   "location": "loc_guilda_ars",
+   "witnesses": [
+    "npc_konrad",
+    "pc_klein",
+    "npc_apeiron"
+   ],
+   "importance": 4
+  },
+  {
+   "type": "quest",
+   "summary": "Konrad dá a avaliação B por passada: o Wyn vira rank B, recebe 2500 cobres e a placa nova",
+   "actors": [
+    "npc_konrad",
+    "pc_klein"
+   ],
+   "location": "loc_guilda_ars",
+   "witnesses": [
+    "npc_konrad",
+    "pc_klein",
+    "npc_apeiron"
+   ],
+   "importance": 6
+  }
+ ],
+ "memory": {
+  "episodic": "Noite do 11 / alvorada do 12: pastor e neto na Três Barris por conta de Greta (eco da cobra). Baú no cofre; Konrad assina, dinheiro à coroa; Wyn rank B (+2500). Roupa da audiência escovada por Seraphine ('de faixa, gola fechada'). Audiência na segunda hora.",
+  "persistent": [],
+  "resolve_persistent": [],
+  "chronicle": "O Wyn passou a rank B na guilda de Ars."
+ },
+ "time": {
+  "advance_minutes": 365
+ },
+ "scene": {
+  "location": "loc_guilda_ars",
+  "time_label": "amanhecer do dia 12, balcão da guilda de Ars",
+  "present": [
+   "pc_klein",
+   "npc_konrad",
+   "npc_apeiron"
+  ],
+  "situation": "Wyn rank B; dinheiro da coroa devolvido com recibo; pastor e neto na Três Barris. A audiência com Sua Majestade é na segunda hora; a roupa escovada por Seraphine está no solar.",
+  "last_image": "a placa B de metal escuro no balcão, ainda com pó de lima, e o sino da primeira hora tocando lá fora"
+ },
+ "menu": {
+  "options": [
+   "Ir ao solar, vestir a roupa que Seraphine escovou, faixa e gola fechada, e seguir ao palácio",
+   "Ir direto ao palácio como está, de faixa e com a roupa da estrada",
+   "\"Guarda um B bom para depois de amanhã, mestre. Hoje eu tô com o dia cheio.\" E sair comendo um doce da caixa do Favo de Ouro",
+   "Passar na Três Barris no caminho para ver o pastor e o neto, e deixar uma prata com Greta para eles",
+   "Passar no Favo de Ouro antes, para comprar doce: ninguém vê rei de estômago vazio"
+  ],
+  "free": "6. Outra ação (descreva)"
+ },
+ "mentions": [
+  "pc_klein",
+  "npc_greta",
+  "npc_konrad",
+  "npc_apeiron",
+  "npc_seraphine"
+ ],
+ "content_flags": [],
+ "narrative": "📍 Guilda de Ars · 🕰️ Dia 12 da primavera de K450, amanhecer · 📅 audiência com Sua Majestade (hoje, segunda hora) · Lorenz na galeria (hoje à noite) · próxima inspeção: dia 17\n\n**O cofre da noite**\n\nO baú entra no cofre da noite com o lacre vermelho ainda mole. O porteiro fecha a porta de ferro e passa a tranca dele. A chave do baú fica no bolso do Wyn. O sargento confere as duas coisas, faz uma marca no registro e vai embora com os dois guardas, dizendo que volta com o sol.\n\n**A Três Barris**\n\nA Rua do Malte já está dormindo, mas a Três Barris ainda tem luz por baixo da porta. Greta está virando os bancos em cima das mesas. Larga como um barril, os braços vermelhos arregaçados até os ombros, o lenço segurando o cabelo cor de palha. Ouve a carroça e vem à porta com o pano de prato na mão.\n\nVê o Wyn. Vê o velho de capa nos ombros e o rapaz de lábio partido. Não pergunta nada.\n\nAponta com o queixo para dentro.\n\n— Quarto de cima, o dos fundos. Tem duas camas. — Joga o pano no ombro. — E sopa, que eu ainda não joguei fora.\n\nO neto do pastor começa a dizer que eles não têm como pagar. Greta corta antes do fim.\n\n— Quem tirou bicho do meu porão e cobra de debaixo da minha rua não paga cama nesta casa. Nem os dele. — Olha o velho de cima a baixo, as mãos rachadas, os olhos fundos. — Ficam até poderem andar. Depois a gente vê.\n\nGreta tira a Capa do Veio dos ombros do velho, dobra em quatro e devolve ao Wyn sem comentar o cheiro de rio.\n\nO velho chora um pouco, sem barulho, com a cara virada para a parede. O neto o leva escada acima. Greta pendura o lampião da porta de volta e apaga a luz da rua.\n\n🤝 Greta: cama e comida por conta da casa para o pastor e o neto, até poderem andar\n\nNo caixote da porta, Apeiron está sentado com um caneco vazio na mão, que ninguém lhe deu.\n\n— Ela não perguntou de onde eles vieram. — Gira o caneco. — Gosto dessa.\n\n**O solar · madrugada**\n\nAlgumas horas de cama no quarto de cima do solar. A roupa que Seraphine escovou para a audiência está estendida na cadeira, com um bilhete na letra redonda dela: *De faixa, meu bem. Mas a gola fechada.*\n\n**A guilda · com o sol**\n\nKonrad chega com o primeiro sol. O olho cinza-ferro passa pelo salão e para no Wyn, encostado no balcão.\n\nPouco depois chega o sargento do portão, de capacete reto e barba feita. Os dois abrem o cofre da noite juntos. O lacre vermelho está inteiro. O Wyn tira a chave do bolso e abre o baú.\n\nKonrad conta os sacos. O sargento conta de novo. Cinco pratas, e o que faltou foi para comida e vinho, como Hagen disse.\n\n— O dinheiro é da coroa. A guilda só atesta. — Konrad molha a pena, escreve o recibo e assina embaixo do nome do sargento. Bate o dedo no papel. — Leva. Com o meu nome. Ninguém vai te cobrar nada.\n\nO sargento sai com o baú debaixo do braço e o recibo dobrado no cinto. Na porta, olha para trás, para o Wyn, e acena com a cabeça uma vez.\n\nKonrad abre a gaveta de cima, a mesma do cartão de borda vermelha, e põe no balcão um saco de moeda e uma placa nova. É de metal escuro, com um 'B' gravado, e ainda tem o pó da lima.\n\n— Chefe vivo. Dinheiro de volta. Doze presos sem um arranhão. Dois que ninguém tinha mandado salvar. — Uma batida no balcão a cada item. — Avaliação passada. Rank B, Wyn. A partir de hoje.\n\n💰 +2500 cobres → 9261 cobres · 🏅 guilda: rank B (avaliação de Konrad) · 21 quests seguidas\n⚙️ avaliação C→B por decisão do mestre da filial (rules/guild.json#promotion.fast_track); recompensa na faixa B (1000–5000)\n\nKonrad recolhe a placa velha com dois dedos, como quem tira um brinquedo de uma criança crescida.\n\n— Placa nova, quadro novo. A partir de amanhã tem cartão B com o seu nome na gaveta. — O olho único não pisca. — Vai dormir de vez em quando, Wyn. Ninguém ganha nada com você caindo de sono.\n\nLá fora, o sino da primeira hora toca. A audiência é na segunda.\n\n1. Ir ao solar, vestir a roupa que Seraphine escovou, faixa e gola fechada, e seguir ao palácio\n2. Ir direto ao palácio como está, de faixa e com a roupa da estrada\n3. \"Guarda um B bom para depois de amanhã, mestre. Hoje eu tô com o dia cheio.\" E sair comendo um doce da caixa do Favo de Ouro\n4. Passar na Três Barris no caminho para ver o pastor e o neto, e deixar uma prata com Greta para eles\n5. Passar no Favo de Ouro antes, para comprar doce: ninguém vê rei de estômago vazio\n6. Outra ação (descreva)",
+ "world_tick": {
+  "from_day": 162010,
+  "to_day": 162011,
+  "report": [],
+  "pending": [
+   "Iniciativa vencida: npc_gerhardt age fora de cena (skill rpg-npc-act)",
+   "Iniciativa vencida: npc_margit age fora de cena (skill rpg-npc-act)",
+   "Iniciativa vencida: npc_thomas age fora de cena (skill rpg-npc-act)",
+   "Reação à anomalia: org_igreja_milis sem fio ativo (renome alto: loc_ars) — Aceitação corteja e canoniza informalmente, Expulsão investiga e isola, ao mesmo tempo (L-ORG §3, §6; registre o fio com 'org_igreja_milis' em related)"
+  ],
+  "events": []
+ },
+ "revision_after": 149,
+ "clock_after": {
+  "absolute_day": 162011,
+  "minute": 350,
+  "label": "K450 Primavera 12, 05:50"
+ },
+ "assigned": {
+  "events": [
+   "E000240",
+   "E000241",
+   "E000242"
+  ],
+  "knowledge": [
+   "K0954",
+   "K0955",
+   "K0956",
+   "K0957",
+   "K0958",
+   "K0959",
+   "K0960",
+   "K0961",
+   "K0962"
+  ],
+  "facts": [
+   "F0142",
+   "F0143"
+  ],
+  "rumors": [],
+  "memory": []
+ },
+ "applied_at": "2026-10-12T07:49:10+00:00"
+}

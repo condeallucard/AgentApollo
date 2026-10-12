@@ -1,0 +1,225 @@
+{
+  "turn": "T000146",
+  "session": "S0005",
+  "base_revision": 142,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 850
+  },
+  "player_input": "Tirar primeiro os dois do porão, sem ser visto, e só depois cuidar do resto [Furtividade · AGI]",
+  "intent": {
+    "type": "explore.stealth",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Tirar os dois prisioneiros do porão do forte sem ser visto, antes de cuidar do resto"
+  },
+  "relevant": true,
+  "consulted": [
+    "F (forte: 12, chefe Avançado, maga Intermediária, 2 prisioneiros)",
+    "checks.json#threat_dc B 18",
+    "item_capa_do_veio (abafa mana para quem não tem olho mágico)",
+    "pedido do jogador: referência de estilo (Shibuya, aquecimento de boxe)"
+  ],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "quem são os prisioneiros: 1 mercador e o filho adulto, 2 casal de carreteiros, 3 escrivão dos coletores da coroa e um guarda da escolta, 4 duas irmãs tecelãs, 5 pastor velho e o neto adulto, 6 cobrador de pedágio da vila e o ajudante",
+      "log_id": "D000115",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_klein",
+      "purpose": "",
+      "attribute": "AGI",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça B padrão (rules/checks.json#threat_dc)",
+      "manual": false,
+      "skill": "furtividade",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 5,
+      "total": 22,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000116",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 18 +2 Touki desperto → mod +5 (ficha pc_klein) · CD 18 = ameaça B padrão (rules/checks.json#threat_dc) · escala: — vs avancado → normal (rules/ranks.json#scale_resolution)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O porão do forte tem acesso por fora (respiradouro ou grade no pé do muro)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "forte velho de pedra com porão debaixo da cozinha; porões de forte costumam ter respiradouro, mas grade larga de passar gente é menos comum",
+      "roll": 8,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000114"
+    }
+  ],
+  "resolution": "Capa do Veio vestida (a maga não tem olho mágico). Oráculo: há grade de despensa larga no pé do muro dos fundos, atrás da lenha (SIM excepcional). Prisioneiros: 1d6=5, um pastor velho e o neto de uns 19 anos, presos na estrada com o rebanho (as ovelhas foram comidas; ninguém pagou resgate). Furtividade AGI 22 vs CD 18 (ameaça B), raspando: o velho geme, a maga para e chuta o alçapão, acha que é dos presos e volta à panela; ninguém vê Klein. Os dois ficam sob o carvalho com a Capa do Veio e a trouxa de comida de Seraphine. O forte segue sem saber. Klein faz o aquecimento de boxe diante do forte (pedido do jogador).",
+  "npc_decisions": [
+    {
+      "npc": "npc_apeiron",
+      "decision": "Do galho do carvalho, comenta que agora sobrou só a parte fácil",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_trouxa_comida"
+      },
+      "reason": "pão, queijo e maçãs dados ao pastor e ao neto"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/locations/loc_forte_bosque_oeste.json",
+      "path": "changes",
+      "value": {
+        "turn": "T000146",
+        "description": "a grade da despensa no pé do muro dos fundos está dobrada; o porão está vazio, e os desertores ainda não sabem"
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_forte_bosque_oeste.json",
+      "path": "state",
+      "value": "Torre quadrada de pedra cinza, pátio murado, portão de tábua remendada; ocupado por doze desertores; o porão está vazio (grade dos fundos dobrada), e eles não sabem"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O porão do forte tem acesso por fora (respiradouro ou grade no pé do muro)? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Os dois prisioneiros do forte dos desertores eram um pastor velho e o neto, de uns dezenove anos, presos na estrada oeste com o rebanho; os desertores comeram as ovelhas e os guardaram para resgate que ninguém pagou; Klein os tirou pela grade da despensa sem ser visto e os deixou sob um carvalho diante do forte",
+      "by": "gm",
+      "about": [
+        "loc_forte_bosque_oeste",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Klein entra pela grade da despensa do forte, de Capa do Veio, e tira sem ser visto os dois prisioneiros do porão (um pastor velho e o neto); o velho geme, a maga chuta o alçapão achando que são os presos e volta à panela",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo do carvalho, Klein cobre o pastor velho com a Capa do Veio e dá aos dois a trouxa de comida; o neto conta que foram presos na estrada com o rebanho e ninguém pagou o resgate",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 11, fim da tarde: prisioneiros (pastor velho e neto) tirados do porão do forte pela grade dos fundos, sem ser visto (raspando: o velho gemeu, a maga chutou o alçapão). Estão sob o carvalho com a Capa do Veio e a comida. Klein aquece diante do forte.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_forte_bosque_oeste",
+    "time_label": "fim da tarde do dia 11, sob o carvalho diante do forte velho",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Os dois prisioneiros estão salvos sob o carvalho (Capa do Veio no velho). O forte não sabe de nada: dez no pátio, a maga na cozinha, o chefe na torre. Falta o chefe e o dinheiro da coroa.",
+    "last_image": "Klein quicando na ponta dos pés de frente para o forte, e o neto do pastor de boca cheia, parado, olhando"
+  },
+  "menu": {
+    "options": [
+      "Entrar pelo portão da frente, de mãos nos bolsos, e bater na tábua: \"Com licença. Vim buscar o chefe.\" [Intimidação · CAR]",
+      "Subir direto à janela da torre e cair no quarto do chefe antes que o pátio saiba",
+      "Fechar o forte numa barreira, para ninguém sair, e só então entrar",
+      "Começar pelo pátio: derrubar os dez no meio do dado, um por um, antes que entendam",
+      "\"Vocês sabem onde eles guardam o dinheiro da coroa?\" Perguntar antes ao rapaz e ao velho o que viram lá dentro"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_seraphine"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Bosque da estrada oeste, diante do forte velho · 🕰️ Dia 11 da primavera de K450, fim da tarde · 📅 audiência com Sua Majestade (amanhã, segunda hora) · Lorenz na galeria (amanhã à noite) · próxima inspeção: dia 17\n\n**O muro**\n\nO sol vem baixo e de lado, e a fumaça da cozinha sobe reta, porque não há vento. Lá dentro alguém afia uma faca na pedra, sem pressa, sempre no mesmo ritmo.\n\nKlein tira a Capa do Veio do Bolso do Vazio e põe nos ombros. O couro da cobra ainda cheira a rio. Para quem não tem olho mágico, a mana dele encolhe até ficar do tamanho da de qualquer um. A maga da cozinha não tem.\n\nNa torre, o vigia vira a cabeça para a estrada a cada vinte batidas e fica cinco olhando. O do portão boceja de quatro em quatro. Klein conta os dois ritmos por um minuto inteiro, encostado no carvalho, de mãos nos bolsos, como quem espera a vez numa fila. Os dois ritmos coincidem uma vez. A janela dura menos de meio segundo.\n\nPara ele, é tempo de sobra.\n\nEle sai da sombra e já está no alto do muro, agachado na pedra, sem que uma folha se mexa atrás dele.\n\nLá embaixo, o pátio está cheio. Dez homens de armadura de couro velha jogam dado num barril, consertam uma correia, mijam no canto. Ninguém olha para cima. Ninguém nunca olha para cima.\n\nPor um batimento, ele fica ali, acima de todos, com a faixa preta e o cabelo branco contra o céu laranja. Lê cada mana do pátio como quem lê os nomes numa lista de chamada. Nenhuma daquelas pessoas sabe que tem alguém no muro. O único que importa ali embaixo está no porão.\n\n**A grade**\n\nO porão tem uma grade de ferro no pé do muro dos fundos. É velha e larga, feita para arejar uma despensa que um dia guardou provisão para um cerco, e depois foi esquecida atrás de um monte de lenha. A ferrugem comeu metade dela.\n\n🔮 Há acesso ao porão por fora? (incerto, 50) → d100 8 → SIM (excepcional): uma grade de despensa larga, esquecida atrás da lenha\n\nKlein desce pelo lado de fora do muro sem tocar na pedra mais de duas vezes. Afasta a lenha, um tronco de cada vez. Põe as duas mãos nas barras e puxa devagar, muito devagar, até o ferro dobrar em vez de estalar. A ferrugem cai em pó laranja sobre as botas dele.\n\nLá dentro está escuro, e ele não precisa de luz.\n\nSão dois, encostados na parede de terra, amarrados pelos pulsos à mesma argola. Um velho de barba de pastor, com a pele das mãos rachada de sol, os olhos fundos e a respiração curta. Ao lado dele, um rapaz de uns dezenove anos, magro, com o lábio partido e uma corda de ovelha ainda enrolada no cinto. É o neto. Pela cor da mana dos dois, estão sem comer desde ontem.\n\n🎲 1d6 = 5 → um pastor velho e o neto\n\nO rapaz abre a boca quando vê, no escuro, uma faixa preta e um cabelo branco. Klein leva um dedo aos lábios. O rapaz fecha a boca.\n\nAcima deles, as tábuas do alçapão rangem com os passos da maga indo e vindo entre o fogo e a mesa. Ela cantarola uma música de taverna, desafinada. A colher de pau bate na borda da panela.\n\nKlein corta as cordas com a unha, fio por fio, para a corda não estalar. Primeiro o rapaz, que entende sem precisar de palavra e se arrasta até a grade sozinho. Depois o velho.\n\nO velho não consegue se arrastar. Quando Klein o pega no colo, o corpo dele lembra que dói, e ele geme.\n\nÉ um gemido baixo, mas no silêncio do porão soa alto.\n\n🎲 Furtividade: AGI 1d20+5 = [17]+5 = 22 vs CD 18 → SUCESSO, raspando (margem +4)\n⚙️ Furtividade → AGI (AGI 18 +2 Touki desperto → +5) · CD 18 = ameaça B (rules/checks.json#threat_dc) · contra Avançado: um rank de diferença, sem vantagem\n📐 raspando: passou, e custou\n\nLá em cima, a cantoria para.\n\nA colher para.\n\nA mana de fogo da maga gira devagar na direção do alçapão, como um bicho que levanta a cabeça. Klein não respira. Fica parado no meio do porão com um velho no colo, a mão espalmada de leve sobre a boca dele, e conta. Um. Dois. Três.\n\nUma bota bate duas vezes no alçapão, com força.\n\n— Calados aí embaixo, ou amanhã vocês também não comem!\n\nEla ri da própria piada. A colher volta à panela, e a cantoria recomeça um tom mais alto, para compensar.\n\nKlein solta o ar.\n\n**O carvalho**\n\nOs dois saem pela grade antes que ela chegue ao refrão. O vigia da torre está olhando para a estrada, o do portão está bocejando. Klein atravessa o descampado até as árvores com um no colo e o outro pelo braço, e o capim nem se deita atrás deles.\n\nDebaixo do carvalho, deita o velho entre as raízes e tira a capa dos próprios ombros para cobri-lo. Depois abre a trouxa de pano que a mãe pôs no bolso dele de manhã: pão, queijo duro e duas maçãs. Põe tudo no colo do rapaz.\n\nO rapaz olha para a comida e depois para ele. Não consegue decidir qual dos dois é mais difícil de acreditar.\n\n— Tinham… — começa, e a voz falha. — Tinham as nossas ovelhas. Pegaram a gente na estrada com o rebanho. As ovelhas foram para a panela. A gente ficou porque ninguém pagou.\n\nO velho já está mastigando, de olhos fechados, com as duas mãos em volta do pão.\n\nNo galho de cima, Apeiron joga fora a casca da noz.\n\n— Lugar fechado, gente fraca que não pode se machucar no meio, e você sem pressa nenhuma. — Inclina a cabeça para o forte. — Agora sobrou só a parte fácil.\n\n**Aquecimento**\n\nKlein vira de costas para as árvores e fica de frente para o forte.\n\nGira o pescoço para um lado e para o outro, até estalar. Sacode as mãos soltas ao lado do corpo, como quem tira água dos dedos. Rola os ombros duas vezes para trás.\n\nDepois sobe na ponta dos pés e começa a quicar. São pulinhos curtos e leves, de boxeador antes do sino, com o peso trocando de um pé para o outro e os calcanhares quase sem tocar o chão. Dois socos soltos no ar, sem força, só para lembrar o caminho. Um meio sorriso por baixo da faixa.\n\nO rapaz para de mastigar e fica olhando.\n\nDo forte, ninguém viu nada. A maga continua cantando. Os dez continuam no dado. No alto da torre, o chefe continua de costas para a janela, com o Touki enrolado no corpo.\n\n1. Entrar pelo portão da frente, de mãos nos bolsos, e bater na tábua: \"Com licença. Vim buscar o chefe.\" [Intimidação · CAR]\n2. Subir direto à janela da torre e cair no quarto do chefe antes que o pátio saiba\n3. Fechar o forte numa barreira, para ninguém sair, e só então entrar\n4. Começar pelo pátio: derrubar os dez no meio do dado, um por um, antes que entendam\n5. \"Vocês sabem onde eles guardam o dinheiro da coroa?\" Perguntar antes ao rapaz e ao velho o que viram lá dentro\n6. Outra ação (descreva)",
+  "revision_after": 143,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 890,
+    "label": "K450 Primavera 11, 14:50"
+  },
+  "assigned": {
+    "events": [
+      "E000230",
+      "E000231"
+    ],
+    "knowledge": [
+      "K0931",
+      "K0932",
+      "K0933",
+      "K0934"
+    ],
+    "facts": [
+      "F0131",
+      "F0132"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T06:30:53+00:00"
+}

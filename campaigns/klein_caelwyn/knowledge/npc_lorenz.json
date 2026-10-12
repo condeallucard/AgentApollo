@@ -792,6 +792,46 @@
         "day": 162007,
         "turn": "T000123"
       }
+    },
+    {
+      "belief": "Lorenz responde à carta: 'Amanhã à noite, na galeria. — L.'",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K0921",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Mirabel pede ao pai que conte o que ensinou ao herdeiro Caelwyn; Lorenz conta o Corte Celeste",
+      "about": [
+        "npc_mirabel",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000227",
+      "confidence": "high",
+      "id": "K0927",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
     }
   ]
 }

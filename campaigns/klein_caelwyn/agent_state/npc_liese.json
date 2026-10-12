@@ -8,11 +8,11 @@
   ],
   "mood": "curiosa",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000119",
-    "decision": "Pergunta o que o irmão fez desta vez",
+    "turn": "T000143",
+    "decision": "Acordada por Margit, treina o pé de trás no canto da estrebaria enquanto o irmão treina, com Tobi contando",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000143",
   "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; agora também quer estar perto quando ele treina, para aprender a seguir o passo dele"
 }

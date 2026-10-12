@@ -566,6 +566,26 @@
         "day": 162008,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Odília manda a Gerhardt, por escrito e assinada, a conta do custo da investigação da estação para a multa do conselho",
+      "about": [
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000211",
+      "confidence": "high",
+      "id": "K0880",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
     }
   ]
 }

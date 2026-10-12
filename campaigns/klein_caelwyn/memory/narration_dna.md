@@ -103,6 +103,11 @@
     como quem dá aula, até ao inimigo, no meio da luta.
   - **Na luta:** relaxado e provocador. Contra quem está à altura, ele se
     diverte de verdade.
+  - **Aquecimento antes da briga** (pedido do jogador, T000146; o meme "Goku
+    warm-up": o quique na ponta dos pés antes de avançar, também usado com Sung
+    Jinwoo e Grimmjow): gira o pescoço, sacode as mãos, quica leve trocando o
+    peso de um pé para o outro, dois socos soltos no ar e depois avança. Vale
+    como gesto de assinatura, quando o jogador pedir ou escolher.
   - **A virada.** Quando ameaçam alguém que ele protege, a piada some de
     uma vez: frase curta, voz baixa. O contraste com o desleixo é o que
     assusta. Por baixo há a solidão de ser o mais forte da sala e a vontade

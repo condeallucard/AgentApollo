@@ -38,6 +38,25 @@
         "day": 162006,
         "turn": "T000111"
       }
+    },
+    {
+      "belief": "O herdeiro Caelwyn tirou a faixa no pátio do Palácio de Prata, cantou em voz alta e reteceu numa tarde as proteções do palácio inteiro; todas as janelas acenderam azul e o palácio brilhou sobre a cidade como uma lanterna",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "source": "rumor",
+      "via": "R0012",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0914",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
     }
   ]
 }

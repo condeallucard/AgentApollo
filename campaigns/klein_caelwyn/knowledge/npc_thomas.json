@@ -1353,6 +1353,66 @@
         "day": 162008,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Sir Thomas sai do solar antes do sol para falar com os três cavalariços velhos que já saíram da casa",
+      "about": [
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K0860",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Thomas conta a Klein o que o cavalariço velho viu: o próprio cavalariço-mor levou os dois cavalos de tiro ao portão em K439, depois de mandar os de baixo para o feno; fora, dois homens e uma carroça",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0896",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Margit fecha a gola do herdeiro para a audiência e conta que Gerhardt disse no café que não vai: 'o rei chamou o Guardião, não a casa'; Thomas fica de olho na estrebaria com o mandado",
+      "about": [
+        "npc_margit",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0967",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
     }
   ]
 }

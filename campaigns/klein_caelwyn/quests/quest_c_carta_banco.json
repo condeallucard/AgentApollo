@@ -1,0 +1,28 @@
+{
+  "id": "quest_c_carta_banco",
+  "title": "Carta lacrada do banco de mercadores até a vila do vau, com resposta antes do meio-dia",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_konrad",
+  "status": "completed",
+  "accepted_by": "pc_klein",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Levar a carta e trazer a resposta antes do meio-dia",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": 162010,
+  "reward": {
+    "copper": 200,
+    "pending": false
+  },
+  "on_fail": "o cartão volta ao quadro",
+  "on_ignore": "o cartão volta ao quadro",
+  "reward_reason": "faixa C (100–500): correio de valor com prazo"
+}

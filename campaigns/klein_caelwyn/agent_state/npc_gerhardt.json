@@ -34,11 +34,11 @@
   ],
   "mood": "frio",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "Aceita a pena e a regra sem levantar a voz; lembra ao neto que a regra vale para ele também",
+    "turn": "T000154",
+    "decision": "No café, diz que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
     "uses_knowledge": []
   },
   "reflections": [
@@ -51,5 +51,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000156"
 }

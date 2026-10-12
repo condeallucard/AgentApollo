@@ -7,15 +7,12 @@
   ],
   "mood": "orgulhosa da freguesia",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Conta aos estivadores e às vendedoras do cais que foi o Wyn da Três Barris quem acabou com os bichos do ralo e com a cobra de debaixo da cidade, e que ele bebe na casa dela",
-    "uses_knowledge": [
-      "K0265",
-      "K0518"
-    ]
+    "turn": "T000154",
+    "decision": "Guarda a prata sem agradecer e conta que o neto perguntou duas vezes o nome do Wyn e que ela disse só 'Wyn'",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -27,5 +24,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000088"
+  "last_appearance_turn": "T000154"
 }

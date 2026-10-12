@@ -15,11 +15,11 @@
   ],
   "mood": "decidida",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000123",
-    "decision": "Encomenda a torta de maçã de que Klein gosta para depois do conselho, seja qual for o resultado",
+    "turn": "T000145",
+    "decision": "Separa e escova a roupa do herdeiro para a audiência de amanhã, sem que ninguém peça",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000154",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
 }

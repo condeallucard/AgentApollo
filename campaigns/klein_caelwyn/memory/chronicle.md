@@ -79,3 +79,18 @@
 - K450 Primavera 9: Thomas pede por escrito, como investigador, o livro da estrebaria de K439; o cavalariço-mor entrega sem discutir e conta que sabe da folha cortada desde o fim daquele ano e calou por medo (E000194)
 - K450 Primavera 9: No pátio, Klein lê a carvão o relevo da folha de baixo: dois cavalos de tiro entraram na primavera de K439 e saíram no mesmo dia, levados por gente de fora; os nomes não se leem e o carvão estraga o relevo (E000195)
 - K450 Primavera 9: Apeiron oferece de graça a Klein outra sorte: vantagem na próxima conversa com o cavalariço-mor (E000196)
+- K450 Primavera 10: Klein tira a faixa no pátio de honra e retece em uma tarde, encantado e sem custo à coroa, as 312 proteções do Palácio de Prata; a trama acende em todas as janelas e a cidade vê o palácio brilhar como lanterna (E000205)
+- K450 Primavera 10: Ulrich escreve no registro 'trezentas e doze, retecidas, sem custo à coroa' e diz ao Guardião que leva o feito a Sua Majestade no mesmo dia (E000207)
+- K450 Primavera 10: Apeiron oferece de graça a Klein uma sorte pequena: a primeira mão que mexer na trama nova do palácio, ele sente na hora e sabe onde (E000208)
+- K450 Primavera 10, 16:45: Klein reteceu numa tarde o Palácio de Prata inteiro, e a cidade viu o palácio acender.
+- K450 Primavera 11: Thomas conta a Klein o que o cavalariço velho viu: o próprio cavalariço-mor levou os dois cavalos de tiro ao portão em K439, depois de mandar os de baixo para o feno; fora, dois homens e uma carroça (E000218)
+- K450 Primavera 11: Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã (E000222)
+- K450 Primavera 11: Correção do dia 10, pátio de honra: com os pés na fonte, Apeiron ofereceu de graça a Klein meio segundo emprestado: uma vez, depois de ver como saiu uma coisa que tentou, Klein tenta de novo e fica com a melhor (E000232)
+- K450 Primavera 11: No portão oeste de Ars, a guarda recebe os doze desertores; o sargento do portão põe a mão no baú da coroa e quer ficar com ele, com recibo (E000238)
+- K450 Primavera 12: Konrad dá a avaliação B por passada: o Wyn vira rank B, recebe 2500 cobres e a placa nova (E000242)
+- K450 Primavera 12, 05:50: O Wyn passou a rank B na guilda de Ars.
+- K450 Primavera 12: Audiência no Palácio de Prata: a rainha Ariel diz que Asura não deixa dívida em aberto com quem acende o palácio inteiro e manda o Guardião Klein pedir o que lhe falta; um bispo da Aceitação e um templário da Expulsão observam (E000246)
+- K450 Primavera 12, 07:55: A rainha Ariel recebeu o Guardião e mandou que ele pedisse.
+- K450 Primavera 12: Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência (E000247)
+- K450 Primavera 12: Apeiron oferece de graça a Klein a sorte do olho de Milis: vantagem no próximo teste de Intuição contra alguém da Igreja de Milis (E000248)
+- K450 Primavera 12, 08:15: Diante de Milis, a rainha Ariel pôs o Guardião sob o selo dela.

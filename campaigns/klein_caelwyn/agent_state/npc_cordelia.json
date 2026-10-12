@@ -7,15 +7,13 @@
   ],
   "mood": "discreta, atenta",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Manda o porteiro e as moças da casa não falarem da visita de dia do hóspede de cabelo branco, nem com quem pergunte com educação",
-    "uses_knowledge": [
-      "K0504"
-    ]
+    "turn": "T000142",
+    "decision": "Pergunta a Ithriel quem é o hóspede de cabelo branco que lhe manda bilhetes pela guilda; Ithriel diz só que é o Wyn e que paga em dia, e Cordélia não insiste",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000088"
+  "last_appearance_turn": "T000142"
 }

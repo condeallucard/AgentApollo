@@ -14,17 +14,15 @@
   ],
   "mood": "próximo",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Assiste à leitura a carvão, avisa que a sorte foi usada e oferece de graça outra, para a próxima conversa com o cavalariço",
-    "uses_knowledge": [
-      "K0807"
-    ]
+    "turn": "T000156",
+    "decision": "Desce a escadaria de costas e comenta que rainha gostar é bom e perigoso: agora Klein é um pouquinho dela",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000156",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
-  "last_blessing_turn": "T000139"
+  "last_blessing_turn": "T000155"
 }

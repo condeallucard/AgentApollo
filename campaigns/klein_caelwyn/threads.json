@@ -89,6 +89,24 @@
       "related": [
         "pc_klein"
       ]
+    },
+    {
+      "id": "thread_olhos_de_milis",
+      "title": "Os dois olhos de Milis",
+      "nature": "politico",
+      "status": "active",
+      "hook": "O renome do herdeiro Caelwyn chegou a 60 em Ars: na audiência da rainha, um bispo da Aceitação sorri para ele e um templário da Expulsão não tira os olhos da faixa",
+      "clock": {
+        "segments": 6,
+        "filled": 0,
+        "cadence_days": 14,
+        "next_tick_day": 162025
+      },
+      "on_complete": "Milis decide o que o herdeiro é: santo a cortejar ou anomalia a isolar, as duas coisas ao mesmo tempo",
+      "related": [
+        "pc_klein",
+        "org_igreja_milis"
+      ]
     }
   ]
 }

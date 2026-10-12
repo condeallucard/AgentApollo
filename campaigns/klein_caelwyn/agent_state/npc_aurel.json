@@ -16,11 +16,11 @@
   ],
   "mood": "firme",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "Põe as duas propostas a voto, uma de cada vez, e encerra a sessão",
+    "turn": "T000142",
+    "decision": "À noite do dia 9, conta a Seraphine o resultado do conselho: Gerhardt condenado 4 a 1, a multa e a regra do mandado",
     "uses_knowledge": []
   },
   "reflections": [
@@ -48,6 +48,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000138",
+  "last_appearance_turn": "T000142",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

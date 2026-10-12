@@ -1,0 +1,673 @@
+{
+  "turn": "T000143",
+  "session": "S0005",
+  "base_revision": 139,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1005
+  },
+  "player_input": "A novidade foi o DM que colocou, então ele deve responder. Colocar Klein para fazer umas missões rápidas e treinando para subir de rank, treinar e ganhar dinheiro.",
+  "intent": {
+    "type": "world.downtime",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_konrad",
+      "npc_hilda",
+      "npc_thomas"
+    ],
+    "summary": "Turno composto: quests C rápidas como Wyn (bandoleiros do vau, tesoureiro fugido, carta do banco), treino da manhã, relatório de Thomas à noite; o GM responde a 'novidade' da carta a Ithriel; para no chamado da coroa"
+  },
+  "relevant": true,
+  "consulted": [
+    "guild.json#promotion (C→B por avaliação; fast_track por decisão de NPC)",
+    "economy.json#quest_rewards C 100–500",
+    "fauna.json loc_asura E–D (quest C em Asura = gente, não monstro)",
+    "SCH0007 (chamado da coroa, dia 11 à tarde)",
+    "magic.json#recovery full_sleep",
+    "jogador: a novidade é do GM, que responde"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_thomas",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = social 'comum' (faixa 8–10, rules/checks.json#social_dc)",
+      "manual": false,
+      "skill": "persuasao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 0,
+      "total": 10,
+      "margin": 1,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000107",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 10 → mod +0 (ficha npc_thomas) · CD 9 = social 'comum' (faixa 8–10, rules/checks.json#social_dc)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O desenho do anel com raízes no meio do disco é um diagrama de trama de barreira (um selo)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "o texto da borda fala de algo que dorme e não é nosso; anel fechado com raízes descendo lembra ancoragem; mas é escrita antiga do Continente Demônio, e Ithriel nunca viu igual",
+      "roll": 67,
+      "answer": "NÃO",
+      "log_id": "D000104"
+    },
+    {
+      "question": "Na trama mais velha do palácio (a porta leste, de antes dos remendos), há um nó em anel aberto com fios descendo, parecido com o desenho do disco?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Klein leu hoje as 312 proteções, as mais velhas de nove gerações Caelwyn; o disco é escrita do Continente Demônio, de outra gente",
+      "roll": 37,
+      "answer": "NÃO",
+      "log_id": "D000105"
+    },
+    {
+      "question": "Algum dos três cavalariços velhos estava de serviço no dia dos dois cavalos de tiro (primavera de K439) e lembra deles?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "cavalos que entram e saem no mesmo dia, levados por gente de fora, chamam atenção numa estrebaria; eram três dos que serviam na época",
+      "roll": 19,
+      "answer": "SIM",
+      "log_id": "D000106"
+    },
+    {
+      "question": "O cavalariço velho lembra de quem, da casa Caelwyn, deu a ordem de entregar os dois cavalos aos homens de fora?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "uma estrebaria de casa nobre não entrega cavalo a estranho sem ordem de alguém da casa; mas foi há onze anos e ele era cavalariço de baixo",
+      "roll": 92,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000108"
+    },
+    {
+      "question": "O cavalariço-mor de hoje já era o cavalariço-mor na primavera de K439?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "cargo de confiança em casa nobre dura décadas; ele sabia da folha cortada",
+      "roll": 62,
+      "answer": "SIM",
+      "log_id": "D000109"
+    }
+  ],
+  "resolution": "Quests C por escala, sem dado (PC Santo, 2+ ranks acima): bandoleiros do vau (9 vivos, 400), tesoureiro dos tintureiros com o cofre (300), carta do banco ida e volta (200); 6 quests C no total do rank → 5 (2+3), 20 seguidas. A novidade, respondida pelo GM com oráculo (o GM a pôs na opção; o jogador pediu): o anel do disco não é trama de barreira nem selo (NÃO), e nenhuma trama do palácio se parece com ele (NÃO, --seen): Klein, depois de ler as 312, sabe o que o desenho não é. Thomas: oráculo SIM (o mais velho lembra), Persuasão raspando (custou o dia e a promessa de deixar o nome fora do livro do conselho e longe de Gerhardt); ninguém da família deu ordem (NÃO excepcional): o próprio cavalariço-mor levou os cavalos ao portão e mandou os de baixo para o feno; os de fora: dois homens e uma carroça; o cavalariço-mor é o mesmo de K439 (SIM). Sono inteiro: mana 3550 → 4000. Treino 3 h (espada 19 h). Konrad oferece avaliação B (fast_track: decisão dele, pelos relatórios). Ithriel responde: depois do pôr do sol. Chamado da coroa chega (eco do feito E000205, convite): audiência amanhã na segunda hora.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Passa o dia achando os três cavalariços velhos; promete ao mais velho deixar o nome dele fora do livro do conselho e longe de Gerhardt, e conta ao herdeiro o que ouviu",
+      "uses_knowledge": [
+        "K0752"
+      ],
+      "perceived": [],
+      "agent_state": {
+        "current_plan": "Esperar o herdeiro decidir como falar com o cavalariço-mor; guardar o nome do cavalariço velho"
+      }
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Diz a Klein que a sorte que deu é para o cavalariço-mor e que chegou na hora certa",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Acordada por Margit, treina o pé de trás no canto da estrebaria enquanto o irmão treina, com Tobi contando",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Responde ao Wyn pela guilda: 'Venha quando quiser, depois do pôr do sol'",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Pelos relatórios (nove bandoleiros vivos, cofre com lacre, carta antes do meio-dia, além das C anteriores), oferece ao Wyn a avaliação para B: um cartão B exclusivo escolhido por ele, nesta semana; passando, o B sai no mesmo dia",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Leva à coroa no dia 10 a retecedura do palácio; escreve e manda por pajem o chamado de Sua Majestade ao Guardião para o dia 12, segunda hora",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Olha o pajem do palácio da janela do escritório e não desce",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_c_bandoleiros_vau.json",
+      "value": {
+        "id": "quest_c_bandoleiros_vau",
+        "title": "Os bandoleiros da estrada do vau",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Acabar com o bando de nove que para carroça depois do escuro (já mataram um carreteiro)",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162015,
+        "reward": {
+          "copper": 400,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa C (100–500): bando armado com besteiro, morte registrada"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 400,
+      "reason": "quest C concluída (quest_c_bandoleiros_vau), faixa C 100–500"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_c_tesoureiro_fugido.json",
+      "value": {
+        "id": "quest_c_tesoureiro_fugido",
+        "title": "O tesoureiro dos tintureiros que fugiu com o cofre",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Trazer de volta o cofre da guilda dos tintureiros, com o lacre, e o tesoureiro",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162013,
+        "reward": {
+          "copper": 300,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa C (100–500): valor alto, fugitivo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 300,
+      "reason": "quest C concluída (quest_c_tesoureiro_fugido), faixa C 100–500"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_c_carta_banco.json",
+      "value": {
+        "id": "quest_c_carta_banco",
+        "title": "Carta lacrada do banco de mercadores até a vila do vau, com resposta antes do meio-dia",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_konrad",
+        "status": "completed",
+        "accepted_by": "pc_klein",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Levar a carta e trazer a resposta antes do meio-dia",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": 162010,
+        "reward": {
+          "copper": 200,
+          "pending": false
+        },
+        "on_fail": "o cartão volta ao quadro",
+        "on_ignore": "o cartão volta ao quadro",
+        "reward_reason": "faixa C (100–500): correio de valor com prazo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 200,
+      "reason": "quest C concluída (quest_c_carta_banco), faixa C 100–500"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.C",
+      "value": 5,
+      "reason": "mais três quests C concluídas (dias 10 e 11)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três quests C seguidas sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino da manhã do dia 11: corda, boxe Deus-Norte, forma de Lorenz"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": 450,
+      "reason": "descanso: full_sleep (magic.json#recovery 1.0)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "volta ao solar no começo da tarde do dia 11"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162011,
+        "at": "manhã",
+        "description": "Audiência de Sua Majestade com o Guardião das Proteções, na segunda hora da manhã, na sala de audiências do Palácio de Prata",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "summary": "Audiência de Sua Majestade com o Guardião das Proteções",
+          "location": "loc_palacio_de_prata",
+          "importance": 7
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O anel do disco não é trama de barreira nem selo de tecelão humano: nenhuma das 312 tramas do palácio tem nó parecido",
+        "about": [
+          "loc_camara_do_veio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Thomas contou: na primavera de K439 o próprio cavalariço-mor (o mesmo de hoje) levou os dois cavalos de tiro ao portão, depois de mandar os de baixo para o feno; ninguém da família deu ordem na frente deles; do lado de fora, dois homens e uma carroça; Thomas prometeu ao velho deixar o nome dele fora do livro do conselho e longe de Gerhardt",
+        "about": [
+          "npc_thomas"
+        ],
+        "source": "told",
+        "via": "npc_thomas",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O desenho do anel com raízes no meio do disco é um diagrama de trama de barreira (um selo)? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na trama mais velha do palácio (a porta leste, de antes dos remendos), há um nó em anel aberto com fios descendo, parecido com o desenho do disco? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Algum dos três cavalariços velhos estava de serviço no dia dos dois cavalos de tiro (primavera de K439) e lembra deles? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O cavalariço velho lembra de quem, da casa Caelwyn, deu a ordem de entregar os dois cavalos aos homens de fora? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O cavalariço-mor de hoje já era o cavalariço-mor na primavera de K439? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O desenho do anel com raízes no meio do disco do veio não é diagrama de trama de barreira nem selo de tecelão humano, e nenhuma das 312 tramas do Palácio de Prata, nem a mais velha, tem nó parecido (leitura de Klein, Rei de barreira, no dia 10)",
+      "by": "gm",
+      "about": [
+        "pc_klein",
+        "loc_camara_do_veio"
+      ],
+      "tags": [
+        "disco",
+        "veio"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Na primavera de K439, quem levou os dois cavalos de tiro até o portão da estrebaria Caelwyn foi o próprio cavalariço-mor (o mesmo de hoje), depois de mandar os cavalariços de baixo para o feno; ninguém da família apareceu nem deu ordem na frente deles; do lado de fora, dois homens e uma carroça (testemunho do cavalariço velho a Sir Thomas, que prometeu manter o nome dele fora do livro do conselho e longe de Gerhardt)",
+      "by": "gm",
+      "about": [
+        "npc_thomas",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Sua Majestade recebe o Guardião das Proteções no dia 12 da primavera de K450, na segunda hora da manhã, na sala de audiências do Palácio de Prata (chamado escrito por Ulrich, com lacre real)",
+      "by": "gm",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "coroa",
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "O Wyn acaba com os bandoleiros da estrada do vau: nove homens entregues vivos e amarrados no posto do vau; o virote do chefe para no ar",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn traz de volta, de uma estalagem da estrada sul, o cofre dos tintureiros com o lacre inteiro e o tesoureiro que fugiu",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "pc_klein"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Thomas conta a Klein o que o cavalariço velho viu: o próprio cavalariço-mor levou os dois cavalos de tiro ao portão em K439, depois de mandar os de baixo para o feno; fora, dois homens e uma carroça",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina três horas de manhã no pátio; Liese treina o pé de trás no canto com Tobi contando",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese",
+        "npc_tobi",
+        "npc_margit"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn leva a carta do banco de mercadores à vila do vau e traz a resposta às dez e meia",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Konrad oferece ao Wyn a avaliação para B: um cartão B exclusivo, escolhido por ele, nesta semana",
+      "actors": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "npc_konrad",
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do palácio leva ao solar o chamado de Sua Majestade: audiência com o Guardião das Proteções amanhã, na segunda hora da manhã",
+      "actors": [
+        "npc_ulrich",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_margit",
+        "npc_gerhardt"
+      ],
+      "importance": 6,
+      "echo_of": "E000205",
+      "echo_kind": "convite"
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 10: bandoleiros do vau (9 vivos) e tesoureiro fugido; Thomas: o cavalariço-mor levou os cavalos em K439. Novidade a Ithriel: o anel não é trama nem selo. Dia 11: treino com Liese olhando; carta do banco; Konrad oferece avaliação B; Ithriel: depois do pôr do sol. Chamado da coroa: audiência amanhã, segunda hora.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Em K439 o próprio cavalariço-mor da Casa Caelwyn (o mesmo de hoje) levou os dois cavalos de tiro ao portão, mandando os de baixo para o feno; fora, dois homens e uma carroça; ninguém da família deu ordem na frente deles",
+        "importance": 9
+      },
+      {
+        "kind": "promise",
+        "text": "Thomas prometeu ao cavalariço velho que o nome dele não entra no livro do conselho e não chega a Gerhardt",
+        "importance": 6
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1225,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da tarde do dia 11, pátio do Solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "O chamado da coroa chegou (audiência amanhã, segunda hora). Thomas trouxe: o cavalariço-mor levou os cavalos em K439. Klein tem a sorte de Apeiron para ele. Ithriel espera o Wyn depois do pôr do sol. Konrad ofereceu avaliação B nesta semana. Lorenz recebeu a carta.",
+    "last_image": "o rolo com o lacre real aberto na mão de Klein, o pajem ao lado do cavalo, e Gerhardt na janela do escritório de cima, sem descer"
+  },
+  "menu": {
+    "options": [
+      "Ler o bilhete de Ithriel de novo e ir ao Jardim Âmbar depois do pôr do sol, para contar a novidade e ouvir o que ela acha",
+      "Descer agora à estrebaria e conversar com o cavalariço-mor, com a sorte de Apeiron: \"Os dois cavalos de tiro da primavera de K439. Foi o senhor que levou até o portão.\"",
+      "Responder ao pajem: \"Diga ao Conde que eu vou. E que vou de faixa.\"",
+      "Ir até Lorenz na Rua dos Cordoeiros e contar o conselho, como a carta prometeu",
+      "Voltar à guilda e aceitar hoje a avaliação B de Konrad"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_apeiron",
+    "npc_thomas",
+    "npc_ithriel",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_liese",
+    "npc_tobi",
+    "npc_margit",
+    "npc_ulrich",
+    "npc_gerhardt",
+    "npc_lorenz"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn, pátio · 🕰️ Dia 11 da primavera de K450, começo da tarde · 📅 audiência com Sua Majestade (amanhã, segunda hora) · avaliação B de Konrad · Ithriel espera o Wyn · próxima inspeção: dia 17\n\n**Noite do dia 10 · estrada do vau**\n\nDois cartões C saem do quadro antes que Hilda termine de pendurá-los.\n\nO primeiro é o dos bandoleiros da estrada do vau: nove homens que param carroça depois do escuro e já mataram um carreteiro. O chefe é um ex-soldado de besta. O Wyn chega antes deles à curva do salgueiro e senta numa pedra para esperar. Quando a besta sobe, o virote para no ar, a um palmo do peito dele, e cai. Os nove amanhecem no posto do vau amarrados uns aos outros pelo cinto, todos vivos e todos de cara no chão. O ex-soldado chora de raiva.\n\nO segundo é o do tesoureiro dos tintureiros, que fugiu com o cofre da guilda deles. Ele está numa estalagem da estrada sul, com o cofre debaixo da cama e a porta trancada por dentro. A tranca não segura o Wyn. O cofre volta com o lacre inteiro, e o tesoureiro volta junto, sem sapato.\n\n⚙️ quests C contra um PC Santo: 2+ ranks acima → resolução por escala, sem dado\n💰 +400 · +300 cobres → 6561 cobres · 🏅 guilda: 4 quests C (19 seguidas)\n\n**Noite · o solar**\n\nThomas entra pela porta dos fundos depois das dez, com a poeira de três bairros no gibão.\n\n— Achei os três. Dois não lembram de nada, ou não quiseram lembrar. O mais velho lembrava. — Senta no banco da cozinha sem pedir. — Levou o dia inteiro e uma promessa: o nome dele não entra no livro do conselho e não chega ao seu avô. Prometi.\n\n🔮 Algum dos três estava de serviço e lembra dos dois cavalos? (provável, 70) → d100 19 → SIM\n🎲 Thomas faz o velho falar: CAR 1d20+0 = [10] = 10 vs CD 9 → SUCESSO, raspando (margem +1)\n⚙️ Persuasão → CAR (ficha de Thomas, CAR 10) · CD 9 = social comum (rules/checks.json#social_dc)\n🔮 Ele lembra quem da casa deu a ordem de entregar os cavalos? (incerto, 50) → d100 92 → NÃO (excepcional)\n🔮 O cavalariço-mor de hoje já era o de K439? (provável, 70) → d100 62 → SIM\n\n— Ninguém deu ordem na frente dele. Ninguém da família apareceu. — Thomas esfrega a cicatriz com o polegar. — Quem levou os dois cavalos até o portão foi o próprio cavalariço-mor, com as mãos dele. Antes, mandou os meninos para o feno, todos. O velho viu porque voltou para buscar a faca. Os de fora ele não viu de perto: dois homens e uma carroça. Só isso.\n\nO cavalariço-mor de onze anos atrás é o mesmo de hoje.\n\nApeiron, sentado no parapeito da escada da cozinha, faz que sim com a cabeça, devagar, como quem acabou de ouvir a resposta de uma charada antiga.\n\n— A sorte que eu te dei é para aquele homem. Pelo jeito, chegou na hora certa.\n\nA novidade da carta para Ithriel também é verdade, só que pequena. Hoje Klein leu trezentas e doze tramas de barreira, da mais nova à mais velha, e nenhuma tem um nó parecido com o anel do disco. Nenhuma tem raiz descendo nem anel aberto no alto. O desenho não é trama de barreira, nem selo de tecelão humano. Ithriel já sabia que não é letra. Agora os dois sabem mais uma coisa que ele não é.\n\n🔮 O anel do disco é um diagrama de trama de barreira (um selo)? (incerto, 50) → d100 67 → NÃO\n🔮 A trama mais velha do palácio tem um nó parecido? (improvável, 30) → d100 37 → NÃO\n\nKlein dorme a noite inteira.\n\n💧 3550 → 4000 (sono inteiro)\n\n**Manhã do dia 11 · pátio do solar**\n\nMargit acordou Liese como ela pediu. Quando Klein desce para o aquecimento, a irmã já está no canto da estrebaria, descalça e de cabelo amarrado com barbante, com Tobi sentado no balde para contar.\n\nCorda, ombros, boxe Deus-Norte até os nós dos dedos arderem. A forma de Lorenz em martelo, dez vezes, devagar. Toda vez que ele firma o pé de trás, Liese firma o dela, meio segundo atrasada.\n\n⏱️ +3 h de treino de luta (Deus-Norte) → 19 h acumuladas rumo a Rei\n\n**Fim da manhã · guilda**\n\nUm cartão C de manhã: uma carta lacrada de um banco de mercadores até a vila do vau, com a resposta de volta antes do meio-dia. O Wyn volta às dez e meia. O bancário confere o lacre duas vezes, porque não acredita.\n\n💰 +200 cobres → 6761 cobres · 🏅 guilda: 5 quests C (20 seguidas)\n\nNo escaninho do Wyn há um bilhete numa letra fina e inclinada: *Venha quando quiser, depois do pôr do sol. — I.*\n\nKonrad sai do escritório antes que o Wyn chegue à porta. A placa de couro sobre o olho esquerdo, o olho cinza-ferro que quase não pisca, a placa com o 'A' gasto balançando na correia.\n\n— Nove bandoleiros vivos. Um cofre com o lacre inteiro. Uma carta que voltou antes de esfriar. — Bate o dedo no balcão a cada item. — Não vou te deixar mais um mês no C fingindo que é normal. Avaliação para B: um cartão B de verdade, exclusivo, eu escolho. Quando você quiser, nesta semana. Passando, o B sai no balcão no mesmo dia.\n\n**Começo da tarde · o solar**\n\nO Wyn volta a ser Klein na subida da cidade alta. No pátio, um pajem do palácio espera de pé ao lado do cavalo, com a torre branca no peito e um rolo lacrado na mão. Margit está ao lado dele, de braços cruzados, desconfiada do pajem por princípio.\n\nO lacre é real. A letra pequena é de Ulrich:\n\n*Sua Majestade recebe o Guardião das Proteções amanhã, na segunda hora da manhã, na sala de audiências do Palácio de Prata. A coroa soube ontem o que o palácio inteiro viu.*\n\nDa janela do escritório de cima, Gerhardt olha o pajem. Não desce.\n\n1. Ler o bilhete de Ithriel de novo e ir ao Jardim Âmbar depois do pôr do sol, para contar a novidade e ouvir o que ela acha\n2. Descer agora à estrebaria e conversar com o cavalariço-mor, com a sorte de Apeiron: \"Os dois cavalos de tiro da primavera de K439. Foi o senhor que levou até o portão.\"\n3. Responder ao pajem: \"Diga ao Conde que eu vou. E que vou de faixa.\"\n4. Ir até Lorenz na Rua dos Cordoeiros e contar o conselho, como a carta prometeu\n5. Voltar à guilda e aceitar hoje a avaliação B de Konrad\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162010,
+    "report": [
+      "📅 agora, com o PC no lugar: Um pajem do palácio leva ao solar o chamado de Sua Majestade ao Guardião, depois que Ulrich levou à coroa a retecedura do palácio inteiro — é cena: jogue-a; o evento sai do turno que a narra",
+      "🗣️ rumor R0012 chegou a loc_palacio_de_prata",
+      "🗣️ rumor R0012 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_apeiron age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bertram age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ithriel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorenz age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 140,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 790,
+    "label": "K450 Primavera 11, 13:10"
+  },
+  "assigned": {
+    "events": [
+      "E000216",
+      "E000217",
+      "E000218",
+      "E000219",
+      "E000220",
+      "E000221",
+      "E000222"
+    ],
+    "knowledge": [
+      "K0893",
+      "K0894",
+      "K0895",
+      "K0896",
+      "K0897",
+      "K0898",
+      "K0899",
+      "K0900",
+      "K0901",
+      "K0902",
+      "K0903",
+      "K0904",
+      "K0905",
+      "K0906",
+      "K0907",
+      "K0908",
+      "K0909",
+      "K0910",
+      "K0911",
+      "K0912",
+      "K0913",
+      "K0914",
+      "K0915"
+    ],
+    "facts": [
+      "F0119",
+      "F0120",
+      "F0121",
+      "F0122",
+      "F0123",
+      "F0124",
+      "F0125",
+      "F0126"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0067",
+      "M0068"
+    ]
+  },
+  "applied_at": "2026-10-11T22:27:43+00:00"
+}

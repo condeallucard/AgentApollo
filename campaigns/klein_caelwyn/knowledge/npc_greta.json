@@ -293,6 +293,65 @@
         "day": 162005,
         "turn": "T000088"
       }
+    },
+    {
+      "belief": "Greta marca a giz 'do Wyn' a mesa do canto da Três Barris",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000214",
+      "confidence": "high",
+      "id": "K0887",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Greta dá ao pastor e ao neto resgatados cama e comida por conta da Três Barris, até poderem andar: 'quem tirou bicho do meu porão e cobra de debaixo da minha rua não paga cama nesta casa; nem os dele'",
+      "about": [
+        "npc_greta",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000240",
+      "confidence": "high",
+      "id": "K0954",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "O Wyn deixa uma prata com Greta para o pastor e o neto; o neto já perguntou duas vezes o nome dele",
+      "about": [
+        "pc_klein",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000243",
+      "confidence": "high",
+      "id": "K0964",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000154"
+      }
     }
   ]
 }

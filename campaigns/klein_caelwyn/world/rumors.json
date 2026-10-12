@@ -405,6 +405,80 @@
         "loc_palacio_de_prata",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0012",
+      "about_event": "E000205",
+      "about": [
+        "pc_klein",
+        "loc_palacio_de_prata"
+      ],
+      "statement": "O herdeiro Caelwyn tirou a faixa no pátio do Palácio de Prata, cantou em voz alta e reteceu numa tarde as proteções do palácio inteiro; todas as janelas acenderam azul e o palácio brilhou sobre a cidade como uma lanterna",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162009,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162010
+        },
+        {
+          "to": "loc_ars",
+          "day": 162010
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162039
+        },
+        {
+          "to": "loc_asura",
+          "day": 162099
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162374
+        }
+      ],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0013",
+      "about_event": "E000247",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "org_igreja_milis"
+      ],
+      "statement": "Na audiência, o herdeiro Caelwyn não pediu nada à rainha além do salário em dia, e a rainha decretou na frente de um bispo de Milis que ninguém investiga o Guardião sem o selo dela",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162012
+        },
+        {
+          "to": "loc_ars",
+          "day": 162012
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162041
+        },
+        {
+          "to": "loc_asura",
+          "day": 162101
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162376
+        }
+      ],
+      "delivered": []
     }
   ]
 }

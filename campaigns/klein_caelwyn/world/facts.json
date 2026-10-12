@@ -1477,6 +1477,761 @@
         "day": 162008,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0101",
+      "statement": "A hora da inspeção que Ulrich escreveu é de manhã? → NÃO",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0102",
+      "statement": "Há algo fora do normal na trama da porta leste? → NÃO",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0103",
+      "statement": "Algum dos guardas da porta leste carrega objeto encantado? → NÃO",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0104",
+      "statement": "A hora é no começo da tarde (logo depois do almoço)? → SIM",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0105",
+      "statement": "Ulrich sabe de outro trecho das proteções do palácio que está fraco? → NÃO (excepcional)",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0106",
+      "statement": "Na primeira inspeção semanal do Guardião (dia 10 da primavera de K450, começo da tarde), a trama da porta leste do Palácio de Prata estava íntegra: velha, sem remendo, doze ancoragens firmes; Klein assinou o registro de Ulrich como 'íntegra'. Ulrich não conhece outro trecho fraco nas proteções: os relatórios de Gerhardt à coroa dizem que o resto está firme. Próxima inspeção na mesma hora, uma semana depois",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_ulrich",
+        "pc_klein",
+        "npc_gerhardt"
+      ],
+      "tags": [
+        "guardiao",
+        "protecoes"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0107",
+      "statement": "A maior parte das 312 proteções do palácio está fina ou remendada? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0108",
+      "statement": "Há alguma proteção aberta, que já não barra nada? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0109",
+      "statement": "Há mago da corte de rank Avançado ou mais no palácio agora? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0110",
+      "statement": "O tesouro do palácio guarda objeto encantado ativo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0111",
+      "statement": "Há no palácio alguma mana escondida ou fora do lugar, que não devia estar lá? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0112",
+      "statement": "Alguma proteção foi mexida por mão que não é Caelwyn? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0113",
+      "statement": "O objeto ativo do tesouro tem poder de rank Santo ou mais? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0114",
+      "statement": "O objeto do tesouro é um escudo (e não uma armadura)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0115",
+      "statement": "O Palácio de Prata tem um corpo central (Salão Grande, torre do relógio, escadarias, tesouro no subsolo), quatro alas (norte, sul, leste, oeste) e uma muralha com torres e portões",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "palacio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0116",
+      "statement": "Leitura dos Seis Olhos no dia 10 da primavera de K450, antes da retecedura: a maioria das 312 proteções do Palácio de Prata estava fina e remendada em camadas por Gerhardt, nenhuma aberta, todas só de mão Caelwyn; ala leste e porta leste inteiras; nenhum mago da corte Avançado ou acima no palácio nesse dia; nada com mana escondido ou fora do lugar",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "tags": [
+        "protecoes",
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0117",
+      "statement": "No tesouro do Palácio de Prata, no subsolo do corpo central, há algumas dezenas de objetos de mana fraca e parada (joias de presente, armas de cerimônia) e uma armadura completa (peitoral, ombreiras, elmo), num suporte, com um encantamento de proteção ativo de rank Rei, em repouso",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "tesouro",
+        "artefato"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0118",
+      "statement": "No dia 10 da primavera de K450, Klein Caelwyn, Guardião, tirou a faixa no pátio de honra e reteceu em uma tarde, encantado e sem custo à coroa, as 312 proteções do Palácio de Prata (corpo central, alas norte, oeste e sul, muralha, torres e portões; a ala leste já era dele); a trama acendeu em todas as janelas e a cidade viu o palácio brilhar",
+      "about": [
+        "loc_palacio_de_prata",
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "tags": [
+        "protecoes",
+        "guardiao",
+        "feito"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0119",
+      "statement": "O desenho do anel com raízes no meio do disco é um diagrama de trama de barreira (um selo)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "id": "F0120",
+      "statement": "Na trama mais velha do palácio (a porta leste, de antes dos remendos), há um nó em anel aberto com fios descendo, parecido com o desenho do disco? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "id": "F0121",
+      "statement": "Algum dos três cavalariços velhos estava de serviço no dia dos dois cavalos de tiro (primavera de K439) e lembra deles? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0122",
+      "statement": "O cavalariço velho lembra de quem, da casa Caelwyn, deu a ordem de entregar os dois cavalos aos homens de fora? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0123",
+      "statement": "O cavalariço-mor de hoje já era o cavalariço-mor na primavera de K439? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0124",
+      "statement": "O desenho do anel com raízes no meio do disco do veio não é diagrama de trama de barreira nem selo de tecelão humano, e nenhuma das 312 tramas do Palácio de Prata, nem a mais velha, tem nó parecido (leitura de Klein, Rei de barreira, no dia 10)",
+      "about": [
+        "pc_klein",
+        "loc_camara_do_veio"
+      ],
+      "tags": [
+        "disco",
+        "veio"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "gm"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "id": "F0125",
+      "statement": "Na primavera de K439, quem levou os dois cavalos de tiro até o portão da estrebaria Caelwyn foi o próprio cavalariço-mor (o mesmo de hoje), depois de mandar os cavalariços de baixo para o feno; ninguém da família apareceu nem deu ordem na frente deles; do lado de fora, dois homens e uma carroça (testemunho do cavalariço velho a Sir Thomas, que prometeu manter o nome dele fora do livro do conselho e longe de Gerhardt)",
+      "about": [
+        "npc_thomas",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "flecha_do_jardim",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0126",
+      "statement": "Sua Majestade recebe o Guardião das Proteções no dia 12 da primavera de K450, na segunda hora da manhã, na sala de audiências do Palácio de Prata (chamado escrito por Ulrich, com lacre real)",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "coroa",
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000143",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0127",
+      "statement": "Há prisioneiros vivos no forte dos desertores? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000145",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0128",
+      "statement": "Há no forte objeto com mana além das pessoas (arma encantada, pedra, amuleto)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000145",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0129",
+      "statement": "No bosque da estrada oeste, a um dia de cavalo de Ars, há um forte velho (torre quadrada de pedra cinza, pátio murado, portão de tábua remendada) ocupado por doze desertores de uma companhia de mercenários que mataram dois coletores da coroa e cobram pedágio; o chefe é espadachim com Touki Avançado; há uma maga de fogo Intermediária; dez comuns",
+      "about": [
+        "loc_forte_bosque_oeste"
+      ],
+      "tags": [
+        "quest",
+        "bandidos"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000145",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0130",
+      "statement": "No porão do forte dos desertores, debaixo da cozinha, há dois prisioneiros vivos e fracos, sem comer naquele dia; no forte não há objeto com mana",
+      "about": [
+        "loc_forte_bosque_oeste"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000145",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0131",
+      "statement": "O porão do forte tem acesso por fora (respiradouro ou grade no pé do muro)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000146",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0132",
+      "statement": "Os dois prisioneiros do forte dos desertores eram um pastor velho e o neto, de uns dezenove anos, presos na estrada oeste com o rebanho; os desertores comeram as ovelhas e os guardaram para resgate que ninguém pagou; Klein os tirou pela grade da despensa sem ser visto e os deixou sob um carvalho diante do forte",
+      "about": [
+        "loc_forte_bosque_oeste",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000146",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0133",
+      "statement": "Ainda sobra boa parte do dinheiro dos coletores da coroa no forte? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000148",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0134",
+      "statement": "O chefe dos desertores do forte do bosque oeste é Hagen Brask, ex-sargento de uma companhia de mercenários; diz que ele mesmo matou os dois coletores da coroa e que os outros só seguraram os cavalos; o que sobrou do dinheiro da coroa (falta pouco, gasto em comida e vinho) está num baú no quarto dele na torre, e a chave fica num cordão no pescoço dele",
+      "about": [
+        "loc_forte_bosque_oeste",
+        "npc_hagen_brask"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000148",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0135",
+      "statement": "A guarda do portão oeste de Ars quer ficar com o baú da coroa na entrega? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0136",
+      "statement": "Há no forte os cavalos dos coletores da coroa ou uma carroça? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0137",
+      "statement": "No baú da coroa do forte dos desertores sobravam 5 pratas (500 cobres) em sacos com o lacre de cera dos coletores, metade rasgados; Klein ficou com a chave",
+      "about": [
+        "loc_forte_bosque_oeste",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest",
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0138",
+      "statement": "Categorias de resistência dos extras do forte do bosque oeste (gravadas na primeira aparição): os dez desertores são 'comum'; a maga de fogo desertora é 'profissional'; o sargento da guarda do portão oeste de Ars é 'profissional'",
+      "about": [
+        "loc_forte_bosque_oeste",
+        "loc_ars"
+      ],
+      "tags": [
+        "categoria_social"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0139",
+      "statement": "Na noite do dia 11 da primavera de K450, o Wyn entregou na guarda do portão oeste de Ars os doze desertores do forte do bosque oeste, Hagen Brask entre eles, com os dois cavalos dos coletores da coroa; o sargento do portão quer o baú da coroa na guarda, com recibo",
+      "about": [
+        "loc_ars",
+        "npc_hagen_brask",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest",
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0140",
+      "statement": "Konrad está na guilda a esta hora da noite? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000151",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0141",
+      "statement": "Na noite do dia 11 da primavera de K450, o sargento da guarda do portão oeste pôs o lacre vermelho da guarda sobre o lacre dos coletores no baú da coroa, com o nome dele no registro: quem tirar o lacre antes de o mestre da guilda assinar o recibo responde à coroa; a chave ficou com o Wyn",
+      "about": [
+        "loc_guilda_ars",
+        "pc_klein"
+      ],
+      "tags": [
+        "quest",
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000151",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0142",
+      "statement": "O pastor velho e o neto resgatados do forte ficam no quarto dos fundos da Três Barris, com cama e comida por conta de Greta, até poderem andar",
+      "about": [
+        "loc_cervejaria_tres_barris",
+        "npc_greta"
+      ],
+      "tags": [
+        "hospitalidade"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000152",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0143",
+      "statement": "No dia 12 da primavera de K450, ao nascer do sol, Konrad atestou a avaliação B do Wyn: o baú da coroa (5 pratas, lacre inteiro) voltou à coroa pela guarda do portão oeste, com recibo assinado por ele; o Wyn passou a rank B",
+      "about": [
+        "loc_guilda_ars",
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "tags": [
+        "guilda",
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000152",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0144",
+      "statement": "Em K450 a rainha de Asura é Ariel Anemoi Asura, de uns quarenta e cinco anos (camada obra, escolhida pelo jogador; neste mundo Fittoa não caiu, então a subida dela não foi a da obra)",
+      "about": [
+        "npc_ariel",
+        "loc_asura"
+      ],
+      "tags": [
+        "coroa",
+        "obra"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000154",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0145",
+      "statement": "Na audiência do dia 12 da primavera de K450, a rainha Ariel disse ao Guardião que Asura não deixa dívida em aberto pela retecedura do palácio e mandou que ele pedisse o que lhe falta; um bispo de Milis (Aceitação) e um templário da Ordem do Templo (Expulsão) estavam na sala",
+      "about": [
+        "npc_ariel",
+        "pc_klein",
+        "loc_palacio_de_prata",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "coroa",
+        "milis"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000154",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0146",
+      "statement": "Decreto da rainha Ariel, dia 12 da primavera de K450, na sala de audiências do Palácio de Prata, escrito por Ulrich e selado por ela: o Guardião das Proteções (Klein Caelwyn) é servidor da Casa Real; nenhum tribunal, templo, ordem ou casa do reino de Asura o chama, examina, interroga ou investiga sem o selo da rainha; quem tiver pergunta sobre o Guardião, os olhos dele ou o que se diz deles, pergunta à rainha. Vale enquanto ele for Guardião. Não limita o que o próprio Klein faz nem lhe dá autoridade sobre ninguém",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "org_igreja_milis",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "coroa",
+        "milis",
+        "decreto",
+        "jurisdicao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000155",
+        "day": 162011,
+        "by": "gm"
+      }
     }
   ]
 }

@@ -1,0 +1,106 @@
+{
+  "turn": "T000149",
+  "session": "S0005",
+  "base_revision": 145,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 905
+  },
+  "player_input": "correção de hora da cena (relógio 15:05)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": null,
+    "targets": [],
+    "summary": "Correção da hora: o relógio marca 15:05; a cena do portão é no meio da tarde, não no pôr do sol (T000146 e T000148 rotularam errado)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Só a etiqueta de hora da cena muda para meio da tarde; nada mais. A narração mostrada ao jogador sai com a hora certa.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção de hora: a entrada no forte e a rendição de Hagen são no meio da tarde do dia 11 (15h), não no pôr do sol",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_forte_bosque_oeste",
+      "witnesses": [
+        "pc_klein"
+      ],
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "Retcon de hora: forte no meio da tarde do dia 11.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_forte_bosque_oeste",
+    "time_label": "meio da tarde do dia 11, pátio do forte velho do bosque da estrada oeste",
+    "present": [
+      "pc_klein",
+      "npc_hagen_brask",
+      "npc_apeiron"
+    ],
+    "situation": "O forte se rendeu sem luta; Hagen Brask segura a chave do baú da coroa e pede para ir vivo e de pé; dez desertores e a maga esperam a decisão; pastor e neto sob o carvalho.",
+    "last_image": "Hagen no meio do pátio com a chave de ferro na mão aberta, sem estender, e os dez olhando para ele"
+  },
+  "menu": {
+    "options": [
+      "Estender a mão para a chave: \"Vivo e de pé. Fechado.\" E depois levar os doze amarrados para o posto do vau, como os bandoleiros",
+      "\"Eles seguraram os cavalos de quem você matou. Isso também conta.\" Levar os doze para a guarda da coroa, sem separar ninguém",
+      "Pegar a chave e o chefe e deixar os outros onze irem embora a pé, sem armas, com um aviso: \"Se eu ouvir falar de vocês na estrada, eu volto.\"",
+      "\"Antes da chave. Quem está pagando vocês para ficar aqui?\" Perguntar se alguém da cidade sabia deste forte",
+      "\"Não precisa de corda.\" Deixar Hagen descer até Ars andando ao lado dele, de mãos livres, e ver o que ele faz com isso"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_hagen_brask",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Forte velho do bosque da estrada oeste, pátio · 🕰️ Dia 11 da primavera de K450, meio da tarde · 📅 audiência com Sua Majestade (amanhã, segunda hora) · Lorenz na galeria (amanhã à noite) · avaliação B: prazo dia 15\n\n**O portão**\n\nKlein atravessa o descampado pelo meio, sem se esconder, com as mãos nos bolsos e o sol da tarde de lado. A sombra dele chega ao portão antes dele.\n\nNo alto da torre, o vigia demora para entender o que está vendo. Abre a boca e não grita, porque não sabe o que gritar.\n\nKlein para diante da tábua remendada e bate duas vezes com o nó do dedo, como quem bate na porta de um vizinho.\n\n— Com licença. — A voz sai leve, quase cantada. — Vim buscar o chefe.\n\n🎲 Intimidação: sem rolagem, SUCESSO AUTOMÁTICO · com sobra\n⚙️ CAR 22 (sobre-humano) contra quem resiste, gente comum e um sargento profissional (CD 13, social profissional, rules/checks.json#social_dc) → 2 faixas acima: feito casual, sem dado (rules/attributes.json#task_bands)\n📐 com sobra → mais alvos: o forte inteiro, da cozinha ao alto da torre\n\nDo outro lado da tábua, o pátio para.\n\nNão é silêncio de susto, porque ninguém viu nada que assustasse. É o silêncio de uma sala quando entra alguém que não devia caber nela. O dado rola sozinho pela tampa do barril e cai na terra, e ninguém se abaixa para ver o número. O homem da correia percebe que está de pé e não lembra de ter levantado. O do portão tira a tranca. Ninguém mandou, mas ele tira, e a porta abre para dentro com um gemido de dobradiça seca.\n\nDez homens olham para um rapaz de faixa preta parado na soleira, de mãos nos bolsos. Nenhum olha para a própria arma, encostada a um passo de distância.\n\nNa cozinha, a cantoria acaba no meio de uma palavra. A maga aparece na porta com a colher ainda na mão. Olha o pátio, olha o portão, e senta no degrau devagar, com as duas mãos à vista sobre os joelhos. Ela sabe o que é mana grande, mesmo debaixo de uma capa de couro, e não tenta nada.\n\n**O chefe**\n\nA escada da torre range.\n\nHagen Brask desce sem pressa, porque pressa ali não adiantaria. É um homem de quarenta e poucos anos, largo de ombro e baixo, com o pescoço grosso de quem carregou lança muito tempo. O cabelo é castanho e raspado dos lados. Tem uma cicatriz branca que atravessa a sobrancelha esquerda e o gibão de sargento da companhia ainda no corpo, com o lugar do brasão arrancado. A espada vai embainhada no quadril, e a mão não chega perto dela.\n\nOs Seis Olhos veem o Touki enrolado nele como corda. Está apertado, pronto, e não sobe. Ele fica a cinco passos de Klein, no meio do pátio, e passa um bom tempo olhando a faixa.\n\n— Os dois do porão — diz, por fim. Não é pergunta. — Foi você.\n\nOlha para a cozinha. A maga desvia os olhos.\n\n— Eu sei contar. — Hagen solta o ar pelo nariz. — Doze contra um. Não dá. — Tira do pescoço um cordão com uma chave de ferro e segura na mão aberta. — O dinheiro da coroa está num baú no meu quarto, lá em cima. Falta pouco, comida e vinho. A chave é esta.\n\nEle não estende a chave. Ainda não.\n\n— Matei os dois coletores. Eu, não eles. Eles só seguraram os cavalos. — Fala para Klein, mas alto o bastante para o pátio ouvir. — Se vai me levar, me leva vivo e de pé, com as mãos amarradas na frente. Arrastado, não.\n\nOs dez estão olhando para o chefe agora. Um deles, o mais novo, engole em seco.\n\nNo carvalho, longe, Apeiron cruzou as pernas e parou de descascar noz.\n\n🔮 Ainda sobra boa parte do dinheiro da coroa? (provável, 70) → d100 62 → SIM · 🎲 1d6 = 3 → no quarto do chefe, na torre\n\n1. Estender a mão para a chave: \"Vivo e de pé. Fechado.\" E depois levar os doze amarrados para o posto do vau, como os bandoleiros\n2. \"Eles seguraram os cavalos de quem você matou. Isso também conta.\" Levar os doze para a guarda da coroa, sem separar ninguém\n3. Pegar a chave e o chefe e deixar os outros onze irem embora a pé, sem armas, com um aviso: \"Se eu ouvir falar de vocês na estrada, eu volto.\"\n4. \"Antes da chave. Quem está pagando vocês para ficar aqui?\" Perguntar se alguém da cidade sabia deste forte\n5. \"Não precisa de corda.\" Deixar Hagen descer até Ars andando ao lado dele, de mãos livres, e ver o que ele faz com isso\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 146,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 905,
+    "label": "K450 Primavera 11, 15:05"
+  },
+  "assigned": {
+    "events": [
+      "E000235"
+    ],
+    "knowledge": [
+      "K0943"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T06:45:11+00:00"
+}

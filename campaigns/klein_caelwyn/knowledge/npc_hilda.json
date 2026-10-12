@@ -372,6 +372,148 @@
         "day": 162008,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "O Wyn deixa com Hilda duas cartas: a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.') e a Ithriel ('Obrigado pela lista. Tenho novidade. Conto pessoalmente. — W.')",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000209",
+      "confidence": "high",
+      "id": "K0877",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      },
+      "retracted": {
+        "turn": "T000144",
+        "reason": "retcon:o jogador retirou o fio de Ithriel; a 'novidade' foi invenção do GM na opção do menu e não existe"
+      }
+    },
+    {
+      "belief": "Konrad paga dois aventureiros D para descerem toda noite desta semana no ralo da Rua do Malte",
+      "about": [
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K0886",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "O Wyn leva a carta do banco de mercadores à vila do vau e traz a resposta às dez e meia",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000220",
+      "confidence": "high",
+      "id": "K0904",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Konrad oferece ao Wyn a avaliação para B: um cartão B exclusivo, escolhido por ele, nesta semana",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0907",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Correção do dia 10: o Wyn deixou com Hilda só a carta a Lorenz ('Ganhamos. Quatro a um. Amanhã eu conto.'); não houve carta a Ithriel, nem novidade, nem resposta dela",
+      "about": [
+        "pc_klein",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000223",
+      "confidence": "high",
+      "id": "K0917",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Konrad dá ao Wyn a avaliação B: doze desertores num forte velho do bosque da estrada oeste, chefe Avançado e uma maga de fogo; 2500 cobres; passando, rank B no mesmo dia",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000224",
+      "confidence": "high",
+      "id": "K0919",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Lorenz responde à carta: 'Amanhã à noite, na galeria. — L.'",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K0922",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000145"
+      }
     }
   ]
 }

@@ -1,0 +1,228 @@
+{
+  "turn": "T000155",
+  "session": "S0005",
+  "base_revision": 151,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 475
+  },
+  "player_input": "\"Já sofri muito com meus olhos e pelos boatos, e pelo visto talvez eu sofra mais por causa disso. Nada. Paguem os dezesseis ouros em dia e eu fico feliz.\" Reverência; esperar o que ela faz (entrelinha: ajuda com Milis)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ariel"
+    ],
+    "summary": "Não pedir nada além dos 16 ouros em dia, dizendo que já sofreu com os olhos e os boatos e talvez sofra mais; reverência; esperar que a rainha leia a entrelinha (ajuda com Milis)"
+  },
+  "relevant": true,
+  "consulted": [
+    "E000205 (feito A, recompensa devida)",
+    "rules/rewards.json#categories.poder_politico",
+    "thread_olhos_de_milis",
+    "gm/patron.md (graca_livre, cena 6+)",
+    "agents/npc.md (Ariel: política, quer gente capaz presa por gratidão)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Klein não tenta convencer ninguém; quem age é a rainha, lendo a entrelinha (olhos e boatos, com o bispo e o templário na sala), e ninguém resiste a isso. Decisão de Ariel: pagar os 16 ouros e dar, sem pedido, a jurisdição da coroa sobre o Guardião (recompensa do feito A, poder político). Escopo gravado no fato. O bispo da Aceitação aceita sorrindo; o templário da Expulsão sai pela escada dos fundos sem reverência. Apeiron oferece sorte pequena (graca_livre, cena 6+).",
+  "npc_decisions": [
+    {
+      "npc": "npc_ariel",
+      "decision": "Lê na recusa do Guardião o pedido sobre Milis (olha o bispo e o templário); paga os dezesseis ouros e decreta, sem ser pedida, que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela: quem quiser fazê-lo sofrer faz fila na porta dela",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Escreve o decreto na hora e o estende à rainha para selar",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado no degrau do estrado, oferece de graça a sorte do olho de Milis",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "titles",
+      "value": "Servidor da Casa Real (decreto da rainha Ariel: ninguém o chama, examina, interroga ou investiga sem o selo dela)",
+      "reason": "concedido:npc_ariel"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "bencao_olho_de_milis",
+        "name": "Sorte de Apeiron: o olho de Milis",
+        "effect": "vantagem no próximo teste de Intuição contra alguém da Igreja de Milis; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000155"
+      },
+      "reason": "bênção pequena de graça (graca_livre, cena 6+)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Decreto da rainha Ariel, dia 12 da primavera de K450, na sala de audiências do Palácio de Prata, escrito por Ulrich e selado por ela: o Guardião das Proteções (Klein Caelwyn) é servidor da Casa Real; nenhum tribunal, templo, ordem ou casa do reino de Asura o chama, examina, interroga ou investiga sem o selo da rainha; quem tiver pergunta sobre o Guardião, os olhos dele ou o que se diz deles, pergunta à rainha. Vale enquanto ele for Guardião. Não limita o que o próprio Klein faz nem lhe dá autoridade sobre ninguém",
+      "by": "gm",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "org_igreja_milis",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "coroa",
+        "milis",
+        "decreto",
+        "jurisdicao"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na audiência, o herdeiro Caelwyn não pediu nada à rainha além do salário em dia, e a rainha decretou na frente de um bispo de Milis que ninguém investiga o Guardião sem o selo dela",
+      "about": [
+        "pc_klein",
+        "npc_ariel",
+        "org_igreja_milis"
+      ],
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "about_event": "E000247"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouros em dia'); a rainha Ariel olha o bispo e o templário de Milis e decreta que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela; o templário sai sem reverência",
+      "actors": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "reward_of": "E000205",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "Servidor da Casa Real: jurisdição da coroa sobre o Guardião (nenhum tribunal, templo, ordem ou casa o chama, examina ou investiga sem o selo da rainha)",
+        "uso_hoje": "a Inquisição e a Ordem do Templo de Milis não podem chamar nem investigar Klein em Asura sem passar pela rainha"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein a sorte do olho de Milis: vantagem no próximo teste de Intuição contra alguém da Igreja de Milis",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o olho de Milis (vantagem no próximo teste de Intuição contra alguém da Igreja de Milis)"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 12, audiência: Klein não pediu nada ('já sofri com os olhos e os boatos'); Ariel leu e decretou que ninguém do reino o investiga sem o selo dela (recompensa A). Templário saiu sem reverência. Apeiron: sorte do olho de Milis.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Decreto da rainha Ariel (dia 12): Klein é servidor da Casa Real; nenhum tribunal, templo, ordem ou casa de Asura o chama, examina ou investiga sem o selo dela, enquanto for Guardião",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Diante de Milis, a rainha Ariel pôs o Guardião sob o selo dela."
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "segunda hora da manhã do dia 12, sala de audiências do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ariel",
+      "npc_ulrich",
+      "npc_apeiron"
+    ],
+    "situation": "Decreto selado: Klein é servidor da Casa Real, sob a jurisdição da rainha. O bispo da Aceitação sorri; o templário da Expulsão saiu pela escada dos fundos. A corte cochicha.",
+    "last_image": "a rainha pressionando o selo no decreto ainda úmido, e a porta da galeria fechada atrás do homem de cinza"
+  },
+  "menu": {
+    "options": [
+      "Mais uma reverência, curta: \"Obrigado, Majestade. Eu tô bem melhor agora.\" E sair",
+      "Ir até o bispo de branco antes de sair: \"O senhor gosta de vitral, padre?\"",
+      "Sair pela escada dos fundos atrás do homem de cinza, de mãos nos bolsos, só para ver para onde ele vai",
+      "Pedir a Ulrich uma cópia do decreto, com o selo, para levar ao solar e mostrar ao avô",
+      "\"Majestade, posso perguntar uma coisa? Por que a senhora olhou para a galeria?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ariel",
+    "npc_ulrich",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala de audiências · 🕰️ Dia 12 da primavera de K450, segunda hora da manhã · 📅 Lorenz na galeria (hoje à noite) · cavalariço-mor (com a sorte de Apeiron) · próxima inspeção: dia 17\n\nKlein não olha para a galeria. Coça a nuca por cima da faixa, como quem procura as palavras e acha as mais simples.\n\n— Já sofri muito com os meus olhos e com os boatos. E, pelo visto, talvez eu sofra mais por causa disso. — Encolhe um ombro. — Nada. Paguem os dezesseis ouros em dia e eu fico feliz.\n\nE faz a reverência. É a reverência que Margit ensinou, só que um pouco mais curta do que Margit gostaria.\n\nA sala não sabe o que fazer com isso. Um cortesão ri pelo nariz e para no meio. Alguém atrás de uma coluna sussurra \"nada?\" para outro alguém.\n\nA rainha não ri.\n\nOs olhos azuis vão da faixa para o bispo de branco, que continua sorrindo, e depois sobem para a galeria, até o homem de cinza encostado na coluna. Ficam ali um instante a mais do que o necessário. Depois voltam para Klein.\n\nAriel desce o segundo degrau do estrado.\n\n— Dezesseis ouros em dia. — O meio sorriso volta. — A coroa paga, Guardião. E paga mais uma coisa, que o senhor não pediu, porque pedir não lhe cabe. — Ela não levanta a voz, mas a sala inteira ouve. — Conde Varn.\n\n*Toc.* Ulrich já está com a pena molhada.\n\n— Escreva. O Guardião das Proteções do Palácio de Prata é, a partir de hoje, servidor da Casa Real. Nenhum tribunal, templo, ordem ou casa do reino o chama, o examina, o interroga ou o investiga sem o meu selo. Quem tiver uma pergunta sobre o Guardião, sobre os olhos dele ou sobre o que se diz deles, faz a pergunta a mim.\n\nA pena de Ulrich corre. Ninguém respira alto.\n\nO bispo de branco inclina a cabeça, sem perder o sorriso nem um dente.\n\n— Naturalmente, Majestade. Uma graça tão rara pede guarda. — E olha para Klein com a mesma ternura de antes, como se nada tivesse mudado para ele.\n\nNa galeria, o homem de cinza se afasta da coluna. Não faz reverência. Desce a escada dos fundos sem pressa, e a porta da galeria fecha atrás dele sem barulho.\n\nAriel volta a sentar.\n\n— O senhor ainda vai sofrer com os boatos, Guardião. Isso eu não posso tirar de ninguém. — Cruza as mãos no colo. — Mas, a partir de hoje, quem quiser fazer o senhor sofrer vai ter que fazer fila na minha porta.\n\n🏛️ Recompensa (feito A: o palácio inteiro retecido): **Servidor da Casa Real**. Nenhum tribunal, templo, ordem ou casa de Asura chama, examina, interroga ou investiga Klein sem o selo da rainha; quem quiser perguntar sobre ele pergunta a ela. Vale enquanto ele for Guardião.\n⚙️ categoria: poder político, jurisdição (rules/rewards.json#categories.poder_politico) · a rainha leu a entrelinha sem teste: ela age, e ninguém resistia\n\nApeiron desceu da galeria pelo ar e está sentado no degrau mais baixo do estrado, a um palmo da barra do vestido da rainha, que não sabe que ele existe.\n\n— Ela leu. E leu rápido. — Olha para a porta por onde o homem de cinza saiu. — O de cinza vai voltar com mais gente, só que agora vai bater na porta dela primeiro. Toma uma coisa pequena, de graça: a primeira vez que alguém de Milis tentar te enganar ou ler o que você quer, você vê a mentira antes de ouvir o fim da frase.\n\nUm som some da sala, a pena de Ulrich por meio batimento, e volta.\n\n🌌 Sorte de Apeiron: o olho de Milis (vantagem no próximo teste de Intuição contra alguém da Igreja de Milis)\n\nUlrich sopra a tinta do decreto e o estende à rainha. Ela assina e pressiona o selo. Os cortesãos já cochicham, desta vez sem parar.\n\n1. Mais uma reverência, curta: \"Obrigado, Majestade. Eu tô bem melhor agora.\" E sair\n2. Ir até o bispo de branco antes de sair: \"O senhor gosta de vitral, padre?\"\n3. Sair pela escada dos fundos atrás do homem de cinza, de mãos nos bolsos, só para ver para onde ele vai\n4. Pedir a Ulrich uma cópia do decreto, com o selo, para levar ao solar e mostrar ao avô\n5. \"Majestade, posso perguntar uma coisa? Por que a senhora olhou para a galeria?\"\n6. Outra ação (descreva)",
+  "revision_after": 152,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 495,
+    "label": "K450 Primavera 12, 08:15"
+  },
+  "assigned": {
+    "events": [
+      "E000247",
+      "E000248"
+    ],
+    "knowledge": [
+      "K0977",
+      "K0978",
+      "K0979",
+      "K0980",
+      "K0981",
+      "K0982"
+    ],
+    "facts": [
+      "F0146"
+    ],
+    "rumors": [
+      "R0013"
+    ],
+    "memory": [
+      "M0071"
+    ]
+  },
+  "applied_at": "2026-10-12T08:18:04+00:00"
+}
