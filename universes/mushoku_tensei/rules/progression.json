@@ -55,7 +55,9 @@
     "attributes": {"espada": ["FOR", "AGI"], "default": ["INT"]},
     "attributes_note": "espada usa o maior de FOR/AGI efetivos; disciplina de magia usa INT",
     "spend": "o marco pendente vira um marco menor (#milestones.menor): +1 atributo (inc com reason 'treino:<arte>') ou técnica nova com source 'treino:<arte>'; no mesmo turno, inc training.<arte>.clock.pendentes −1 (engine TRAINING_SPEND/TRAINING_CLOCK)",
-    "hours_note": "training.<arte>.hours continua contando para a promoção de rank (#training_days)"
+    "hours_note": "training.<arte>.hours continua contando para a promoção de rank (#training_days)",
+    "hours_per_week": 20,
+    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio. O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)"
   },
   "milestones": {
     "menor": [
@@ -80,14 +82,20 @@
     "validation": "'matei 50 lobos' não é marco; 'sobrevivi dois anos no Continente Demônio' é"
   },
   "multipliers": {
+    "clock_rule": "no relógio de treino (#training_clock), a folga POSITIVA da semana é multiplicada pelo produto dos clock_factor que valem para a ficha naquela semana (origin = profile.origin; phase = idade em #life_phases na data da semana; trait = id em abilities.traits); a falha desconta sem fator. Reencarnado criança com Crescimento Acelerado: ×4 (decisão do autor, 2026-10-12). 'Rende em dobro' = o mesmo marco em metade do tempo; como o limiar cresce, os marcos de uma janela fixa não dobram",
     "reencarnado_infancia": {
       "factor": 2,
-      "note": "todo treino da infância rende em dobro (SM §5-A)"
+      "note": "todo treino da infância rende em dobro (SM §5-A)",
+      "clock_factor": 2,
+      "origin": "reincarnated",
+      "phase": "infancia"
     },
     "crescimento_acelerado": {
       "factor": 0.5,
       "applies_to": "training_days",
-      "note": "bênção maior: tempos de rank pela metade (SM XI-4)"
+      "note": "bênção maior: tempos de rank pela metade (SM XI-4); no relógio, a folga em dobro",
+      "clock_factor": 2,
+      "trait": "crescimento_acelerado"
     }
   },
   "life_phases": {

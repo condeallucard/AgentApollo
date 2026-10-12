@@ -154,6 +154,25 @@ for p in passing[:8]:
     print(f"      CD base {p[0]} · CD +{p[1]} por marco · limiar {p[2]}·(n+1)^{p[4]} · {'1 por estação' if p[3] else 'sem teto de calendário'}"
           f" → nativo 14→21 em ~{yrs:.0f} anos")
 
+
+def child(mod: int, factor: int, rng: random.Random, weeks: int = 52 * 7) -> int:
+    """Marcos de 7 anos de infância (3 → 10) no relógio escolhido; só a folga positiva leva o fator (progression.json#multipliers)."""
+    prog = got = 0
+    for _ in range(weeks):
+        gain = rng.randint(1, 20) + mod - 10
+        prog = max(0, prog + (gain * factor if gain > 0 else gain))
+        if prog >= 50 * (got + 1) ** 2:
+            prog, got = 0, got + 1
+    return got
+
+
+print("   infância (2026-10-12): nativo ×1, reencarnado ×2 (SM §5-A item 1), reencarnado com Crescimento Acelerado ×4 (decisão do autor)")
+for mod in (0, 3):
+    rng = random.Random(7)
+    med = [statistics.median([child(mod, f, rng) for _ in range(400)]) for f in (1, 2, 4)]
+    crit(f"criança d20{mod:+d} · 'o reencarnado é deliberadamente mais forte' (SM §5-A): ×2 e ×4 fecham mais marcos que o nativo",
+         med[0] < med[1] <= med[2], f"marcos ×1/×2/×4 = {med}")
+
 # ── P5: deslocamento por faixa de AGI ────────────────────────────────────────
 print("\nP5 · deslocamento por faixa de AGI (base: pessoa comum correndo ≈ 7 m/s — rpg_interpretation)")
 ANCHORS = [  # (faixa, frase do SM §6, piso em m/s — rpg_interpretation)

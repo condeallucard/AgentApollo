@@ -9,9 +9,10 @@ dados anexados: relógio que não bate com o dado, ou gasto sem marco pendente, 
 from __future__ import annotations
 
 import itertools
+import json
 import unittest
 
-from support import PC, SandboxCase, op
+from support import CID, PC, SandboxCase, op
 
 from engine import checks
 from engine.apply import ValidationFailed, apply_turn
@@ -37,11 +38,11 @@ class TrainingClockTest(SandboxCase):
     def test_slack_fills_the_clock_and_closes_a_milestone(self):
         """Ana INT 14 (+2) e água intermediário (+2): d20 20 dá folga 14 por semana; o 1º marco fecha em 50 (4ª semana)."""
         tid, res = self.train(4, 20)
-        self.assertEqual(res["clock"], {"progress": 0, "marcos": 1, "pendentes": 1})
+        self.assertEqual(res["clock"], {"progress": 0, "marcos": 1, "pendentes": 1, "hours_at": 0})
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
-        self.assertEqual(self.char()["training"]["agua"]["clock"], {"progress": 0, "marcos": 1, "pendentes": 1})
+        self.assertEqual(self.char()["training"]["agua"]["clock"], {"progress": 0, "marcos": 1, "pendentes": 1, "hours_at": 0})
         tid, res = self.train(14, 20)  # o 2º custa 200: 14 semanas dão 196
-        self.assertEqual(res["clock"], {"progress": 196, "marcos": 1, "pendentes": 1})
+        self.assertEqual(res["clock"], {"progress": 196, "marcos": 1, "pendentes": 1, "hours_at": 0})
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
     def test_failure_discounts_with_floor_zero(self):
@@ -71,6 +72,68 @@ class TrainingClockTest(SandboxCase):
         self.assertEqual(self.char()["training"]["agua"]["clock"]["pendentes"], 0)
         self.assert_refused("TRAINING_SPEND", state_changes=[op("rules", "inc", PCF, "stats.attributes.INT", 1, reason="treino:agua"),
                                                              op("rules", "inc", PCF, f"{CLOCK}.pendentes", -1, reason="treino:agua")])
+
+
+class TrainingYieldTest(SandboxCase):
+    """Multiplicadores do treino (rules/progression.json#multipliers, clock_factor): o reencarnado criança rende em dobro
+    (SM §5-A item 1), Crescimento Acelerado rende em dobro (SM XI-4), e os dois juntos dão ×4 (decisão do autor, 2026-10-12).
+    Só a folga positiva multiplica; a falha desconta igual. Ana: INT 14 (+2) e água intermediário (+2) → d20+4 vs CD 10."""
+
+    def sheet(self, year, season="primavera", origin="reincarnated", traits=()):
+        path = self.root / "campaigns" / CID / PCF
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["profile"].update(origin=origin, birth={"year": year, "season": season, "day": 1})
+        doc["abilities"]["traits"] = [{"id": t, "name": t} for t in traits]
+        path.write_bytes(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
+        meta = self.root / "campaigns" / CID / "campaign.json"
+        doc = json.loads(meta.read_text(encoding="utf-8"))
+        doc.setdefault("config", {})["background"] = {"previous_life": "contador", "profile": "especialista", "domains": ["contabilidade"]}
+        meta.write_bytes(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
+        self.reopen()
+
+    def train(self, weeks, *dice):
+        tid = self.propose(intent={"type": "training.art"})
+        res = checks.run_train(self.reopen(), PC, "agua", weeks, turn=tid, rng=scripted(*dice))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])  # o apply refaz a conta com o mesmo fator
+        return res
+
+    def test_reincarnated_child_yields_double(self):
+        self.sheet(445)  # 5 anos em K450
+        self.assertEqual(self.train(4, 10)["clock"]["progress"], 32)  # folga 4 × 2, quatro semanas
+
+    def test_blessing_stacks_to_four_in_childhood(self):
+        self.sheet(445, traits=["crescimento_acelerado"])
+        self.assertEqual(self.train(4, 10)["clock"], {"progress": 0, "marcos": 1, "pendentes": 1, "hours_at": 0})  # 16 por semana, 64 ≥ 50
+
+    def test_native_child_and_grown_reincarnated_train_plain(self):
+        self.sheet(445, origin="native")
+        self.assertEqual(self.train(4, 10)["clock"]["progress"], 16)
+        self.sheet(440)  # 10 anos: a infância acabou
+        self.assertEqual(self.train(4, 10)["clock"]["progress"], 32)  # 16 de antes + 16
+
+    def test_failure_is_not_multiplied(self):
+        self.sheet(445)
+        self.assertEqual(self.train(2, 20, 1)["clock"]["progress"], 23)  # +14 × 2 = 28, depois −5 sem fator
+
+    def test_scene_hours_become_a_due_week(self):
+        """Treino em cena soma horas; 20 h desde o último engine train = uma semana devida (decisão do autor, 2026-10-12;
+        achado do Dev: as 19 h do Klein nunca chegaram ao relógio)."""
+        from engine.validate import validate_campaign
+
+        def due():
+            return [w for w in validate_campaign(self.reopen()).warnings if w["code"] == "TRAINING_WEEK_DUE"]
+
+        self.play(state_changes=[op("rules", "set", PCF, "training.agua", {"hours": 19, "target_rank": "avancado", "tutor": None})])
+        self.assertEqual(due(), [])
+        self.play(state_changes=[op("rules", "inc", PCF, "training.agua.hours", 3, reason="treino em cena")])
+        self.assertEqual(len(due()), 1)
+        self.train(1, 10)  # a semana devida vira teste e consome 20 h
+        self.assertEqual(due(), [])
+        self.assertEqual(self.char()["training"]["agua"]["clock"]["hours_at"], 20)
+
+    def test_tenth_birthday_mid_training_ends_the_double(self):
+        self.sheet(440, season="verao")  # faz 10 anos no dia 90 do ano: semanas 0–12 dobram, 13–19 não
+        self.assertEqual(self.train(20, 7)["clock"]["progress"], 13 * 2 + 7)  # folga 1 por semana
 
 
 if __name__ == "__main__":

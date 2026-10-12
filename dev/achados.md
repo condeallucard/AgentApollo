@@ -29,8 +29,30 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
+- 2026-10-12 · revisão do Dev (klein_caelwyn T000049–T000143) · **Treino em cena nunca chega ao relógio.** O
+  Klein treinou 6 vezes em cena (19 h de espada, 1 h de barreira), gravadas em `training.<arte>.hours`, que só
+  conta para a promoção de rank; o `engine train` (1 teste = 1 semana) nunca rodou. Perda hoje ≈ zero (11 dias
+  de jogo, d20+10 dá ~10 de progresso por semana e o 1º marco pede 50), mas cresce com a campanha. Esperado: uma
+  semana de treino = N horas de prática focada, e o engine avisa quando as horas desde o último teste somam uma
+  semana. Suspeitos: `rules/progression.json#training_clock`, `engine session review`, `rpg-world-tick`.
+  **Resolvido (decisão do autor: 20 h):** `training_clock.hours_per_week`; o clock guarda `hours_at`; o validate
+  avisa `TRAINING_WEEK_DUE` e o `engine train` consome 20 h por semana. O Klein (19 h) ainda não dispara.
+- 2026-10-12 · revisão do Dev · **Defesa e Estilo rasos.** O Estilo só vale para quem rola (quem ataca); quem
+  defende não declara nada. Mecânicas de escola que o engine nunca lê: Deus-Água `parry_advantage` e
+  `counter_on_parry`, Deus-Norte `feint_disarm_bonus` e `improvised_weapon_penalty`. A `--disputa aparar` existe,
+  mas não se liga ao `attack`. Duas técnicas do Deus-Água (Espelho d'Água, Quebra de Feitiço) só valem
+  defendendo e nunca podem ser usadas. Medido (`dev/playtest/estilo_bench.py`): já hoje o Deus-Água vence 65–67%
+  dos duelos entre iguais, porque o +2 de dano do Deus-Espada é 5% de um golpe de Santo e as armas do Deus-Norte
+  não existem. Plano e decisões do autor em `dev/plano_defesa_e_estilo.md`.
 
 ## Resolvidos
+
+- 2026-10-12 · revisão do Dev · **Multiplicadores de treino mortos.** `progression.json#multipliers` tinha o ×2
+  do reencarnado na infância (SM §5-A item 1) e a bênção Crescimento Acelerado (SM XI-4), e nenhum código os lia:
+  a criança reencarnada treinava igual à nativa. **Resolvido:** a folga positiva da semana leva o produto dos
+  `clock_factor` que valem (origem, fase da vida na data da semana, traço); falha desconta sem fator; juntos dão
+  ×4 (decisão do autor). A rolagem guarda `from_day` e o apply refaz o fator. Infância de 7 anos com d20+3: 3
+  marcos (nativo), 5 (×2), 6 (×4) (`bench_escala.py` P4). O Klein (18 anos, nunca usou `engine train`) não muda.
 
 - 2026-10-12 · klein_caelwyn T000146 · **CD de furtividade contra gente sem ficha saiu da tabela
   errada.** Para passar sem ser visto pelos desertores, o GM usou `--dc threat:B` (18: CD para

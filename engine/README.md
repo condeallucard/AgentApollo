@@ -65,7 +65,8 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
   `scale_bands`, `task_bands.{casual_if_gap_at_least, social, threat}`,
   `casual_feats.{from_band, images}`, `speed_by_band.{base_run_m_s, multipliers, beyond}`.
 - `rules/checks.json`: `margin_bands.{bands, by_gap}` (faixa da folga no check e no attack).
-- `rules/progression.json`: `training_clock.{dc, threshold_base, threshold_power, attributes}` (engine train).
+- `rules/progression.json`: `training_clock.{dc, threshold_base, threshold_power, attributes}` (engine train);
+  `multipliers.<id>.{clock_factor, origin, phase, trait}` (fator da folga positiva no relógio).
 - `rules/swordsmanship.json`: `techniques.<escola>[].mechanics` (catálogo pelo nome),
   `technique_mechanics.{vocabulary, origins}`.
 - `rules/ranks.json`: `order`, `attack_bonus`, `spell_damage`, `mana_cost`,

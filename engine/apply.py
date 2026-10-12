@@ -738,7 +738,9 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
         for r in (r for r in rolls if r["training"].get("art") == art):
             if r["training"].get("weekly_mod") != mod:
                 rep.error("TRAINING_CLOCK", f"{rel}: rolagem de treino em {art} com modificador {r['training'].get('weekly_mod')} ≠ {mod} da ficha")
-            clock = R.training_advance(u, clock, r.get("dice") or [], mod)
+            dice = r.get("dice") or []
+            factors = R.training_yield(u, before, int(r["training"].get("from_day", c.today())), len(dice))[0]
+            clock = R.training_advance(u, clock, dice, mod, factors)
         expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
                     "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}
         got = {k: int((a_clocks.get(art) or {}).get(k, 0)) for k in expected}

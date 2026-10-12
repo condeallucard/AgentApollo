@@ -10,6 +10,7 @@ import math
 import re
 import unicodedata
 
+from .calendar import age_years
 from .errors import EngineError
 from .universe import Universe
 
@@ -249,12 +250,51 @@ def training_mod(u: Universe, ch: dict, art: str) -> tuple[int, str]:
     return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art}={rank or '—'} → {rb:+d}"
 
 
-def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int) -> dict:
-    """Relógio depois das semanas roladas: a folga soma (falha desconta, piso 0) e o marco fecha no limiar."""
+def training_yield(u: Universe, ch: dict, from_day: int, weeks: int) -> tuple[list[int], list[str]]:
+    """Fator da folga positiva em cada semana a partir de ``from_day`` (rules/progression.json#multipliers, clock_factor):
+    vale quando a origem, o traço e a fase da vida naquela semana batem com a ficha; fatores que valem se multiplicam."""
+    prog = u.rules("progression")
+    prof = ch.get("profile") or {}
+    traits = {t.get("id") for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+    factors, notes = [1] * weeks, []
+    for key, m in (prog.get("multipliers") or {}).items():
+        if not isinstance(m, dict) or not m.get("clock_factor"):
+            continue
+        if ("origin" in m and m["origin"] != prof.get("origin")) or ("trait" in m and m["trait"] not in traits):
+            continue
+        hits = [True] * weeks
+        if m.get("phase"):
+            if not prof.get("birth"):
+                raise EngineError("TRAINING_AGE", f"{ch.get('id')}: {key} depende da idade, e a ficha não tem profile.birth")
+            lo, hi = prog["life_phases"][m["phase"]]["ages"]
+            hits = [lo <= age_years(u.calendar(), prof["birth"], from_day + 7 * w) < (hi if hi is not None else math.inf)
+                    for w in range(weeks)]
+        if any(hits):
+            notes.append(f"folga ×{m['clock_factor']} ({key}{'' if all(hits) else f', {sum(hits)} de {weeks} semanas'})")
+        factors = [f * int(m["clock_factor"]) if h else f for f, h in zip(factors, hits)]
+    return factors, notes
+
+
+def training_weeks_due(u: Universe, ch: dict) -> list[tuple[str, int, int]]:
+    """(arte, semanas devidas, horas de cena ainda não viradas semana) — rules/progression.json#training_clock.hours_rule."""
+    per = int(u.rules("progression")["training_clock"]["hours_per_week"])
+    out = []
+    for art, t in (ch.get("training") or {}).items():
+        if isinstance(t, dict):
+            left = int(t.get("hours") or 0) - int((t.get("clock") or {}).get("hours_at", 0))
+            if left >= per:
+                out.append((art, left // per, left))
+    return out
+
+
+def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[int] | None = None) -> dict:
+    """Relógio depois das semanas roladas: a folga soma (só a positiva leva o fator de #multipliers; falha desconta,
+    piso 0) e o marco fecha no limiar."""
     tc = u.rules("progression")["training_clock"]
     prog, marcos, pend = (int((clock or {}).get(k, 0)) for k in ("progress", "marcos", "pendentes"))
-    for d in dice:
-        prog = max(0, prog + d + mod - int(tc["dc"]))
+    for i, d in enumerate(dice):
+        gain = d + mod - int(tc["dc"])
+        prog = max(0, prog + (gain * factors[i] if factors and gain > 0 else gain))
         if prog >= int(tc["threshold_base"]) * (marcos + 1) ** int(tc["threshold_power"]):
             prog, marcos, pend = 0, marcos + 1, pend + 1
     return {"progress": prog, "marcos": marcos, "pendentes": pend}

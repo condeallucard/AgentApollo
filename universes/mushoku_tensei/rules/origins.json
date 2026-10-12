@@ -311,7 +311,7 @@
         {
           "id": "crescimento_acelerado",
           "name": "Crescimento Acelerado",
-          "effect": "tempos de rank pela metade"
+          "effect": "tempos de rank pela metade; no relógio de treino, a folga em dobro (rules/progression.json#multipliers)"
         },
         {
           "id": "corpo_abencoado",

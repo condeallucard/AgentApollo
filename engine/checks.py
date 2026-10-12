@@ -779,14 +779,22 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     clock = ((doc.get("training") or {}).get(art) or {}).get("clock") or {}
     mod, prov = R.training_mod(u, ch, art)
     dc = int(u.rules("progression")["training_clock"]["dc"])
+    # as semanas começam hoje, depois das já roladas nesta arte neste turno; o dia vai no registro e o apply refaz o fator
+    done = sum(len(r.get("dice") or []) for r in c.load(turn_rel(c, turn), {}).get("rolls", []) or []
+               if r.get("actor") == actor and (r.get("training") or {}).get("art") == art)
+    factors, ynotes = R.training_yield(u, ch, c.today() + 7 * done, int(weeks))
     records, dice = [], []
     for left in range(int(weeks), 0, -100):  # dice.roll aceita até 100 dados por expressão
         rec = _engine_roll(c, f"{min(left, 100)}d20", f"treino:{art}", turn, actor, rng)
         rec.pop("_natural")
-        rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod}
+        rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod, "from_day": c.today() + 7 * (done + len(dice))}
         records.append(rec)
         dice += rec["dice"]
-    new = R.training_advance(u, clock, dice, mod)
+    new = R.training_advance(u, clock, dice, mod, factors)
+    hours = int(((doc.get("training") or {}).get(art) or {}).get("hours") or 0)
+    per = int(u.rules("progression")["training_clock"]["hours_per_week"])
+    new["hours_at"] = min(hours, int(clock.get("hours_at", 0)) + per * int(weeks))  # semanas consomem as horas de cena
+    prov = " · ".join([prov] + ynotes)
     for rec in records:
         attach_roll(c, turn, rec)
     rel = turn_rel(c, turn)

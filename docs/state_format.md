@@ -271,12 +271,19 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `mechanics.speed_band` sobe a faixa de deslocamento
   (`attributes.json#speed_by_band`; vale o maior).
 - **Relógio de treino** (`training.<arte>.clock`,
-  `progression.json#training_clock`): `{progress, marcos, pendentes}`, escrito
+  `progression.json#training_clock`): `{progress, marcos, pendentes, hours_at}`, escrito
   só pelo `engine train` (o apply refaz a conta pelos d20 do turno,
   `TRAINING_CLOCK`). Gastar um marco = `inc stats.attributes.X 1` com reason
   `treino:<arte>` ou técnica nova com `source: "treino:<arte>"`, mais
   `inc training.<arte>.clock.pendentes -1` no mesmo turno; sem pendente,
   `TRAINING_SPEND`. `training.<arte>.hours` segue para a promoção de rank.
+  A rolagem guarda `training.{art, dc, weekly_mod, from_day}`; a folga
+  positiva de cada semana leva o fator de `progression.json#multipliers`
+  (`clock_factor`: reencarnado na infância ×2, Crescimento Acelerado ×2,
+  juntos ×4), e o apply refaz o fator a partir do `from_day`.
+  `hours_at` = horas de treino em cena já viradas semana: com
+  `hours − hours_at ≥ 20` o validate avisa `TRAINING_WEEK_DUE`, e cada semana
+  rolada consome 20 h (`training_clock.hours_per_week`).
 - **Contêiner dimensional:** item com `"container": "<id do traço>"` fica
   num traço do dono que declara `mechanics.dimensional_storage`
   (ex.: `bolso_do_viajante`, SM XI-4) e não conta na carga (`OVERLOADED`).
