@@ -113,3 +113,18 @@ com a verdade 🔒 só GM; e `gm/dice_and_oracle.md` §3-A, o Narrador, `docs/st
 **Na campanha:** inerte até o DM montar um quadro (o `validate` da `klein_caelwyn` não mudou). O fio
 da flecha ganha o quadro por OOC, com a verdade da P1 fixada em jogo por dado sobre os candidatos do
 estado.
+
+## 7. O que sobrou: P4, P6 e P7 (2026-10-12, à noite)
+
+O autor pediu para resolver o que sobrou, se servisse ao RPG. Sem compensação retroativa pelo fio de Ithriel:
+só a regra daqui para frente.
+
+- **P4 e P6 entraram juntas, como "cena morta paga".** A trilha separada da P4 repetiria a garantia da P2
+  (o caminho listado entrega a revelação). O que faltava era a cena que termina em nada. Cena do fio
+  (`intent.thread` ou oráculo `--thread`) sem mudança no quadro é cena morta. Depois de 2 seguidas
+  (`#mystery.dead_scenes`), a próxima cena entrega a próxima revelação por outro caminho, com custo, e nunca
+  a verdade inteira. O `THREAD_STALE` passou a contar cenas, não perguntas. No disco, as cenas mortas T081 e
+  T083 teriam feito o T123 entregar uma revelação.
+- **P7 entrou como regra, sem código:** o mistério retirado a pedido do jogador vai para `dormant`, que já
+  não anda no tick. A verdade e o quadro ficam guardados. O PC que só deixa o fio de lado na ficção mantém
+  o fio ativo (AGENTS §11).

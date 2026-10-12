@@ -588,20 +588,22 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
             rep.warn("REVELATION_PATHS", f"fio {tid}: revelação {r.get('id')} com {len(r.get('paths') or [])} caminhos; "
                                          f"pede {rule.get('min_paths', 3)} ou 'anywhere' (um NÃO fecha um caminho, não o fio)",
                      "threads.json")
-    # Perguntas do fio desde a última mudança do quadro: o fio roda sem andar.
-    since = 0
+    # Cenas mortas seguidas (cena do fio sem mudança no quadro): a próxima entrega a revelação por outro caminho.
+    dead = 0
     for rel in c.listdir("turns"):
         turn = c.load(rel)
         if turn.get("status") != "applied":
             continue
-        since += sum(1 for o in turn.get("oracle") or [] if o.get("thread") == tid or tid in (o.get("fishing") or []))
         if any(op.get("file") == "threads.json" and f"id={tid}" in str(op.get("path", "")) and "mystery" in str(op.get("path", ""))
                for op in turn.get("state_changes") or []):
-            since = 0
-    if since >= int(rule.get("stale_after", 4)):
-        rep.warn("THREAD_STALE", f"fio {tid}: {since} perguntas de oráculo desde a última mudança do quadro; atualize o quadro "
-                                 "(revelação achada, pergunta aberta respondida ou trocada) ou diga ao jogador o que falta",
-                 "threads.json")
+            dead = 0
+        elif (turn.get("intent") or {}).get("thread") == tid or \
+                any(o.get("thread") == tid or tid in (o.get("fishing") or []) for o in turn.get("oracle") or []):
+            dead += 1
+    if dead >= int(rule.get("dead_scenes", 2)):
+        rep.warn("THREAD_STALE", f"fio {tid}: {dead} cenas do fio seguidas sem mudança no quadro; a próxima cena do fio entrega "
+                                 "a próxima revelação por outro caminho, com custo (o mundo age), nunca a verdade inteira "
+                                 "(checks.json#mystery.dead_scenes)", "threads.json")
 
 
 def _validate_events(c: Campaign, rep: Report) -> None:

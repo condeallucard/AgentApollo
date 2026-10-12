@@ -37,7 +37,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);
-     mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>` (§3-A)
+     mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>`, `intent.thread` na cena;
+     2 cenas mortas → a próxima entrega a revelação por outro caminho, com custo (§3-A)
    - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
    - mundo vivo: se o `recap` ou o `apply` acusarem o contador (`Mundo vivo`), um NPC age no turno
      seguinte (`"initiative": true`), presente ou de fora, pela `trajectory` dele; iniciativa é

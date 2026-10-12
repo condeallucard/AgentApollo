@@ -462,7 +462,9 @@ Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/dice_and_o
 
 `truth` é só do GM: o Narrador não a lê, e nada dela entra na narração antes de ser revelado. A
 revelação achada grava `found` (fato ou turno). O oráculo registra `thread` e `serves` (R<n>/Q<n>)
-ou `fishing` (os fios que a pergunta tocou sem `--thread`). Avisos: `MYSTERY_NO_TRUTH`,
+ou `fishing` (os fios que a pergunta tocou sem `--thread`). O turno que investiga o mistério grava
+`intent.thread` com o id do fio: cena do fio sem mudança no quadro é cena morta (`#mystery.dead_scenes`).
+Mistério retirado pelo jogador fica `dormant`, com a verdade guardada. Avisos: `MYSTERY_NO_TRUTH`,
 `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; recusas do oráculo: `ORACLE_THREAD`,
 `ORACLE_SERVES`.
 

@@ -117,16 +117,21 @@ class MysteryTest(SandboxCase):
         self.assertEqual(res["warnings"], [])
         self.assertNotIn("fishing", res["oracle"])
 
-    def test_thread_stale_until_the_board_moves(self):
-        """P3: perguntas do fio sem mudar o quadro (stale_after = 4) avisam THREAD_STALE; achar uma revelação zera."""
-        for i in range(4):
-            tid = self.propose()
-            checks.run_oracle(self.reopen(), "provavel", f"Há pegadas perto do balde na manhã {i}?", why=WHY, turn=tid,
-                              thread=TID, serves="R1", seen=True, rng=scripted(30))
-            apply_turn(self.reopen(), tid)
-            self.assertEqual("THREAD_STALE" in self.codes(), i == 3, i)
-        self.play(state_changes=[op("world", "set", "threads.json",
-                                    f"threads[id={TID}].mystery.revelations[id=R1].found", "F0001")])
+    def test_dead_scenes_until_the_board_moves(self):
+        """P4+P6 (checks.json#mystery.dead_scenes = 2): cena do fio (oráculo --thread ou intent.thread) sem mudança no quadro
+        é cena morta; duas seguidas avisam THREAD_STALE (a próxima entrega a revelação por outro caminho). Cena fora do
+        fio não conta; achar uma revelação zera. Achado klein_caelwyn T000081/T000083: o disco deu duas cenas em nada."""
+        tid = self.propose()
+        checks.run_oracle(self.reopen(), "provavel", "Há pegadas perto do balde de manhã?", why=WHY, turn=tid,
+                          thread=TID, serves="R1", rng=scripted(90))
+        apply_turn(self.reopen(), tid)
+        self.assertNotIn("THREAD_STALE", self.codes())
+        self.play()
+        self.assertNotIn("THREAD_STALE", self.codes(), "cena fora do fio não é cena morta do fio")
+        self.play(intent={"thread": TID})
+        self.assertIn("THREAD_STALE", self.codes())
+        self.play(intent={"thread": TID}, state_changes=[op("world", "set", "threads.json",
+                                                            f"threads[id={TID}].mystery.revelations[id=R1].found", "F0001")])
         self.assertNotIn("THREAD_STALE", self.codes())
 
     def test_recap_shows_the_board(self):

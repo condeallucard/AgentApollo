@@ -235,10 +235,20 @@ O plano está em `dev/plano_fios_longos.md`.
    uma revelação é recusada mostrando-as (`ORACLE_HAS_FACTS`), porque a verdade
    responde. Pergunta sem `--thread` que divide palavras com o quadro avisa
    `ORACLE_FISHING`.
-5. **Fio que roda sem andar.** Se forem 4 perguntas do fio sem mudança no
-   quadro, o engine avisa `THREAD_STALE`. Nesse caso, ache a revelação pelo
-   caminho em que o PC está, troque a pergunta aberta ou diga ao jogador o que
-   falta.
+5. **Cena morta paga.** Cena do fio é o turno que investiga o mistério: ele grava
+   `intent.thread` com o id do fio ou tem oráculo com `--thread`. Cena do fio sem
+   mudança no quadro é **cena morta**. Depois de 2 seguidas
+   (`checks.json#mystery.dead_scenes`), o engine avisa `THREAD_STALE`, e a
+   **próxima** cena do fio entrega a próxima revelação por outro caminho,
+   **com custo**: quem escondeu nota a busca, o NPC que traz a pista cobra, e o
+   tempo já passou. Nunca entrega a verdade inteira. A investigação não termina
+   em nada (achado T000081/T000083: o disco deu duas cenas em nada, e o
+   jogador perdeu o dia).
+6. **Retirar um mistério.** Quando o jogador pede, na mesa, para retirar o fio,
+   ele vai para `dormant`. A verdade e o quadro ficam guardados, o relógio para
+   (o tick só anda fio ativo) e o fio só volta se o jogador puxar. Já o PC que
+   apenas deixa o fio de lado na ficção mantém o fio ativo, e o relógio anda
+   (AGENTS §11).
 
 ### 4. Como consultar
 

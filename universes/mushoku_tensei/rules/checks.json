@@ -170,8 +170,9 @@
     "truth_source_pattern": "^[DFEK]\\d+$",
     "fishing_min_shared": 3,
     "fishing_measured": "dev/playtest/fios_replay.py: pergunta sem --thread que divide 3+ palavras com o quadro; no disco pega 8 de 10 sem ruído (0 de 44); na flecha só 3 de 16, porque a pista lateral não divide palavra com a pergunta central: quem pega a deriva é o --serves fechado e o stale_after",
-    "stale_after": 4,
-    "stale_note": "perguntas de oráculo do fio (--thread) desde a última mudança do quadro; a calibrar no jogo"
+    "dead_scenes": 2,
+    "dead_scenes_note": "P4+P6 juntas (decisão do autor de 2026-10-12: resolver o que sobrou, se servir ao RPG; a trilha separada da P4 repetiria a garantia da P2). Cena do fio = turno com intent.thread ou com oráculo --thread (ou pescaria do fio); cena morta = cena do fio sem mudança no quadro. Depois de dead_scenes seguidas, a próxima cena do fio entrega a próxima revelação por outro caminho, COM CUSTO (o mundo age: quem escondeu nota a busca, o NPC que traz a pista cobra, o tempo já passou) e nunca a verdade inteira: a cena de investigação não termina em nada (Ironsworn, Gather Information; GUMSHOE; Alexandrian, pistas proativas). Medido na klein_caelwyn: no disco, as cenas mortas T081 e T083 teriam feito o T123 entregar uma revelação",
+    "retire_rule": "P7: o jogador pede, na mesa, para retirar um mistério → status dormant: verdade e quadro ficam guardados, o relógio para (o tick só anda fio ativo) e o fio só volta se o jogador puxar. O PC que só deixa de lado na ficção mantém o fio ativo, e o relógio anda (AGENTS §11)"
   },
   "death_saves": {
     "source": "SM §34 + rpg_adaptation (CD)",
