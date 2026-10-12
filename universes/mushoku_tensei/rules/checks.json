@@ -22,7 +22,7 @@
     "conhecimento": {"name": "Conhecimento", "attribute": "INT", "verbs": "lembrar, identificar magia, escrita, história, criatura", "arts": ["disciplina"]},
     "medicina": {"name": "Medicina", "attribute": "INT", "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno", "arts": ["cura", "desintoxicacao"]},
     "percepcao": {"name": "Percepção", "attribute": "CON", "verbs": "notar, ouvir, sentir mana ou presença", "arts": [], "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>", "resists_with": "furtividade"},
-    "intuicao": {"name": "Intuição", "attribute": "CON", "verbs": "ler a pessoa, perceber a mentira, medir a intenção", "arts": [], "against": "pessoa", "resists_with": "enganacao"},
+    "intuicao": {"name": "Intuição", "attribute": "CON", "verbs": "ler a pessoa, perceber a mentira, medir a intenção", "arts": [], "against": "pessoa", "social": true, "resists_with": "enganacao"},
     "persuasao": {"name": "Persuasão", "attribute": "CAR", "verbs": "convencer, negociar, pedir, explicar para ganhar", "arts": [], "against": "pessoa", "social": true, "resists_with": "vontade"},
     "intimidacao": {"name": "Intimidação", "attribute": "CAR", "verbs": "assustar, ameaçar, impor presença", "arts": [], "against": "pessoa", "social": true, "resists_with": "vontade"},
     "enganacao": {"name": "Enganação", "attribute": "CAR", "verbs": "mentir, blefar, disfarçar a intenção", "arts": [], "against": "pessoa", "social": true, "resists_with": "intuicao"},
@@ -68,7 +68,10 @@
   "forms": {
     "source": "SM §35 (a ameaça mede monstro; PESSOAS pelo rank da arte; tabela fixa de mortais pela natureza) + rpg_adaptation do NARUTO RPG do autor (rules/TESTES.md §57: 'a forma não é escolha, ela se deriva'); decisões do autor em dev/plano_cd_quem_resiste.md §6",
     "rule": "antes do dado, quem resiste? Ninguém: mundo (--dc mundo:<rank>, a tabela de ameaça pelo rank do obstáculo). Alguém: pessoa (--dc vs:<id|categoria>[,…], a passiva de quem resiste; categoria = linha de social_dc no meio da faixa; grupo = a maior passiva). Os dois fazendo a mesma coisa: disputa (--disputa <caso> --vs <id>, só a lista fechada de 'contests')",
-    "vs_categories": "as categorias de social_dc (comum, profissional, elite_mortal, santo_mente_treinada, rei_entidade_menor, divino): a tabela de 'CD social e de mortais comuns' do SM §35"
+    "vs_categories": "as categorias de social_dc (comum, profissional, elite_mortal, santo_mente_treinada, rei_entidade_menor, divino): a tabela de 'CD social e de mortais comuns' do SM §35",
+    "social_from_nature": "perícia social (skills.*.social) contra quem tem ficha usa a NATUREZA dele, nunca o atributo (SM §35: 'usa a NATUREZA do NPC'; medido na klein_caelwyn: a passiva de CAR daria 11–12 a conselheiros veteranos que a tabela põe em 14–16): profile.social_category gravada uma vez, ou o rank da arte pela linha do SM (rank_category); vale a maior",
+    "rank_category": {"santo": "santo_mente_treinada", "rei": "rei_entidade_menor", "imperial": "rei_entidade_menor", "deus": "divino",
+                      "source": "SM §35 (linhas 'Praticante Santo+', 'Rei de arte', 'entidade divina'); imperial na linha do Rei e deus na divina = rpg_interpretation"}
   },
   "contests": {
     "source": "SM §34 — teste oposto nos casos que o SM nomeia; lista fechada (caso novo só em desenvolvimento, com a seção do SM)",

@@ -235,6 +235,11 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`). No agent state: `trajectory` (o rumo do afeto;
   "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
+- **Natureza social** (`profile.social_category`, opcional: comum, profissional,
+  elite_mortal…, a tabela do SM §35): a CD de Persuasão, Intimidação,
+  Enganação e Intuição contra esta ficha (`--dc vs:<id>`). Grava-se uma vez,
+  quando a pessoa entra em teste social, e não muda por cena; do Santo para
+  cima o rank já dá a linha (`rules/checks.json#forms`; `SOCIAL_CATEGORY`).
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`

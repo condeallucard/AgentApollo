@@ -12,7 +12,7 @@ import inspect
 import itertools
 import unittest
 
-from support import PC, SandboxCase
+from support import PC, SandboxCase, op
 
 from engine import checks
 from engine.apply import apply_turn
@@ -478,10 +478,23 @@ class WhoResistsTest(SandboxCase):
         self.assertFalse(checks.run_check(self.c, PC, "CAR", "social:elite_mortal:16", vs="npc_bruno", rng=scripted(10))["roll"]["derived"])
         self.assertFalse(checks.run_check(self.c, PC, "INT", "17", rng=scripted(10))["roll"]["derived"])
 
+    def test_social_against_a_sheet_reads_the_nature_not_the_attribute(self):
+        """Medido na klein_caelwyn: a passiva de CAR daria 11–12 a conselheiros veteranos que o SM §35 põe em 14–16 (elite
+        mortal). Perícia social contra ficha usa a natureza gravada (profile.social_category) ou o rank pela linha do SM."""
+        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno"), "SOCIAL_CATEGORY")
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 15)  # Bruno CAR 10 daria 10; a natureza dá 15
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "abilities.sword.rank", "santo",
+                                    reason="marco:teste")])
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_carla", skill="enganacao", vs="npc_carla", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 17)  # Santo: a linha 'Praticante Santo+ / mente treinada'
+
     def test_social_form_still_needs_the_player_or_someone_who_resists(self):
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "comum")])
         free = self.propose(player_input="Pedir ao guarda que me deixe passar")
         self.assertEqual(self.code(PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")
-        checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
+        checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
 
     def test_contest_is_a_closed_list_and_the_actor_must_beat_the_total(self):
         with self.assertRaises(EngineError) as ctx:
@@ -517,7 +530,7 @@ class SkillCheckTest(SandboxCase):
           "domain_skills": {"física": ["investigacao", "conhecimento"], "didática": ["persuasao"]}}
 
     def test_skill_gives_the_attribute(self):
-        res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", rng=scripted(10))
+        res = checks.run_check(self.c, PC, None, "vs:comum", skill="persuasao", vs="npc_bruno", rng=scripted(10))
         self.assertEqual(res["roll"]["attribute"], "CAR")
         self.assertEqual(res["roll"]["skill"], "persuasao")
         self.assertIn("Persuasão → CAR (rules/checks.json#skills)", res["provenance"])

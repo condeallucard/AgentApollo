@@ -153,11 +153,22 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
         ch = _who(c, who, turn)
         if ch is None:
             raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})")
-        val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
         ab = ch.get("abilities") or {}
         arts = dict(ab.get("disciplines") or {})
         if (ab.get("sword") or {}).get("rank"):
             arts["espada"] = ab["sword"]["rank"]
+        if entry.get("social"):  # SM §35: a natureza, nunca o atributo (rules/checks.json#forms.social_from_nature)
+            by_rank = (u.rules("checks")["forms"].get("rank_category") or {})
+            options = [(ch.get("profile") or {}).get("social_category")] + [by_rank.get(r) for r in arts.values()]
+            options = [o for o in options if o in cats]
+            if not options:
+                raise EngineError("SOCIAL_CATEGORY", f"{who}: teste social contra ficha usa a natureza dela (SM §35): grave uma vez "
+                                                     f"profile.social_category ({', '.join(sorted(cats))}), ou use vs:<categoria>")
+            cat = max(options, key=lambda k: R.social_dc(u, k))
+            v = R.social_dc(u, cat)
+            found.append((v, f"{who} {cat} {v} (natureza)", bands.get(cat)))
+            continue
+        val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
         ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
         rk = max(ranks, key=u.rank_index) if ranks else None
         rb = R.attack_bonus(u, rk) if rk else 0
