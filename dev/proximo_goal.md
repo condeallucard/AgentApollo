@@ -33,6 +33,10 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
 
 ## Fica com o autor (fora do /goal)
 
+- **Fio longo sem linha (2026-10-12):** entrou o núcleo P1+P2+P3+P5 (`1e894de`; `dev/plano_fios_longos.md`
+  §6). Ficaram de fora por ora: **P4** (trilha do jogador: investigação nunca dá "nada", o tempo gasto vira
+  progresso; é a compensação que o autor pediu), **P6** (teto de cenas sem avanço) e **P7** (largar o fio
+  com a verdade guardada). Volta a elas se o quadro e o `--serves` não bastarem no jogo; a P4 pede bench.
 - **Revisões de 2026-10-11: tudo fica, como recomendado**, sobre 123 turnos da `klein_caelwyn`.
   Quase nenhuma dessas regras foi usada, então as que o piloto exercita voltam com os dados dele
   (`dev/playtest/rodada3/programa.md` §5):

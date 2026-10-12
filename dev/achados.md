@@ -29,6 +29,8 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
+## Resolvidos
+
 - 2026-10-12 · klein_caelwyn T000125–T000164 (reclamação do jogador no T000165) · **Investigação sem
   linha: a pista lateral virou a investigação.** A pergunta do fio é quem pagou a flecha (outono de
   K439; Ossian recebeu "de uma casa de cima, em ouro", F0025). O livro-caixa não mostrou ouro sem destino
@@ -56,8 +58,13 @@
   jogo no T000165: quadro gravado na memória persistente (importância 10), com as duas perguntas que
   fecham o fio. Suspeitos: `gm/dice_and_oracle.md` (investigação), `threads.json` (sem campo de quadro),
   `engine recap`, skill `rpg-turn`.
-## Resolvidos
-
+  **Resolvido (decisão do autor: P1+P2+P3+P5 de `dev/plano_fios_longos.md`, verdade antes; `1e894de`):**
+  fio de mistério com `threads.json#mystery` (pergunta, verdade por dado ou fato com `truth.source`, 3–5
+  revelações com 3 caminhos, 1–3 perguntas abertas com a ligação); `oracle --thread --serves R<n>|Q<n>` (fora do
+  quadro é recusado, `ORACLE_SERVES`; sem `--thread` e tocando o quadro, `ORACLE_FISHING`; a verdade entra no
+  `ORACLE_HAS_FACTS`); validate `MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; quadro
+  no recap (verdade 🔒 só GM) e no `/fios`; `gm/dice_and_oracle.md` §3-A. Réplica: a palavra não pega a deriva
+  (flecha 3/16); quem pega é o `--serves` fechado. P4 (trilha e compensação), P6 e P7 ficaram de fora por ora.
 - 2026-10-12 · revisão do Dev (klein_caelwyn T000049–T000143) · **Treino em cena nunca chega ao relógio.** O
   Klein treinou 6 vezes em cena (19 h de espada, 1 h de barreira), gravadas em `training.<arte>.hours`, que só
   conta para a promoção de rank; o `engine train` (1 teste = 1 semana) nunca rodou. Perda hoje ≈ zero (11 dias
