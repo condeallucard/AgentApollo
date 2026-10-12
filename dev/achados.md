@@ -29,16 +29,43 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
+- 2026-10-12 · klein_caelwyn T000125–T000164 (reclamação do jogador no T000165) · **Investigação sem
+  linha: a pista lateral virou a investigação.** A pergunta do fio é quem pagou a flecha (outono de
+  K439; Ossian recebeu "de uma casa de cima, em ouro", F0025). O livro-caixa não mostrou ouro sem destino
+  no outono (F0081). O GM então perguntou ao oráculo "e fora do outono?" (F0083), achou os 7 ouros da
+  primavera e passou ~40 turnos puxando esse fio (estrebaria, folha cortada, relevo, cavalariço velho,
+  Jost, bilhetes, Hans, letra) **sem nunca dizer como ele se liga à flecha**. A ligação existe no estado
+  (Walter, o valete que em K450 perguntava por quem procura o flecheiro, F0064, é a mão dos bilhetes e
+  assinou o recibo dos 7 ouros), mas o jogador nunca a viu escrita, e ninguém mediu se a pista lateral
+  pagava a pergunta central. **Correção do autor (2026-10-12, chat Dev):** o GM leu errado a frase do
+  T000165. O fio de Ithriel **não** andava em linha: o autor o retirou no T000144 justamente porque o GM se
+  perdia nele, e a ida à câmara do veio (T000079–T000084, um dia de jogo) gastou o tempo do jogador sem
+  retorno nem compensação. Medido: das 10 perguntas ao oráculo sobre o disco (T071, T081, T083, T123,
+  T143), só 1 deu SIM ("Ithriel lê a escrita"); as outras 9 deram NÃO ou "NÃO, mas" ("é um selo?", "há
+  algo na câmara?", "ela achou um anel parecido?"). O disco nunca teve verdade gravada nem virou fio em
+  `threads.json`, então a regra "pista central não morre num dado" não o protegia. No fio da flecha, a
+  pista central (o livro do outono) foi ao oráculo no T000123 e morreu num NÃO; a solução (Walter) saiu
+  de um SIM do oráculo no T000164, e não de uma verdade preparada; o `hook` do fio ficou 40 turnos sem
+  atualizar e o relógio, em 0/8. **Leitura do autor: o GM se perde em fio longo, e não há sistema para
+  isso.** As três recomendações do GM, abaixo, são parte da resposta; o diagnóstico e o que mais falta
+  estão em `dev/plano_fios_longos.md`. **Esperado:**
+  (1) toda pista que o oráculo abre declara, no mesmo turno, a que pergunta do fio ela responde ou se é
+  lateral; (2) o fio de mistério mantém um quadro da investigação (o que se sabe, a cadeia e as perguntas
+  que faltam, de 1 a 3) que o recap mostra e cada achado atualiza; (3) pergunta de "pescaria" ao oráculo
+  ("há algo estranho fora do outono?") só com a ligação à pergunta central no `--why`. O GM corrigiu em
+  jogo no T000165: quadro gravado na memória persistente (importância 10), com as duas perguntas que
+  fecham o fio. Suspeitos: `gm/dice_and_oracle.md` (investigação), `threads.json` (sem campo de quadro),
+  `engine recap`, skill `rpg-turn`.
+## Resolvidos
+
 - 2026-10-12 · revisão do Dev (klein_caelwyn T000049–T000143) · **Treino em cena nunca chega ao relógio.** O
   Klein treinou 6 vezes em cena (19 h de espada, 1 h de barreira), gravadas em `training.<arte>.hours`, que só
   conta para a promoção de rank; o `engine train` (1 teste = 1 semana) nunca rodou. Perda hoje ≈ zero (11 dias
   de jogo, d20+10 dá ~10 de progresso por semana e o 1º marco pede 50), mas cresce com a campanha. Esperado: uma
   semana de treino = N horas de prática focada, e o engine avisa quando as horas desde o último teste somam uma
   semana. Suspeitos: `rules/progression.json#training_clock`, `engine session review`, `rpg-world-tick`.
-  **Resolvido (decisão do autor: 20 h):** `training_clock.hours_per_week`; o clock guarda `hours_at`; o validate
-  avisa `TRAINING_WEEK_DUE` e o `engine train` consome 20 h por semana. O Klein (19 h) ainda não dispara.
-## Resolvidos
-
+  **Resolvido (decisão do autor: 20 h; `0983fd9`):** `training_clock.hours_per_week`; o clock guarda `hours_at`; o
+  validate avisa `TRAINING_WEEK_DUE` e o `engine train` consome 20 h por semana. O Klein (19 h) ainda não dispara.
 - 2026-10-12 · revisão do Dev · **Defesa e Estilo rasos.** O Estilo só vale para quem rola (quem ataca); quem
   defende não declara nada. Mecânicas de escola que o engine nunca lê: Deus-Água `parry_advantage` e
   `counter_on_parry`, Deus-Norte `feint_disarm_bonus` e `improvised_weapon_penalty`. A `--disputa aparar` existe,
