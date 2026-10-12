@@ -1,0 +1,21 @@
+{
+  "from": "npc_odilia",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Equilibrar o tesouro da casa com um herdeiro que paga as próprias contas",
+      "wound": "",
+      "last_scene": "T000154",
+      "history": [
+        {
+          "turn": "T000157",
+          "change": 1,
+          "why": "votou com o herdeiro a condenação de Gerhardt e abriu no livro a conta à parte dos ouros do Guardião"
+        }
+      ]
+    }
+  ]
+}

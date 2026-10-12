@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
@@ -19,6 +19,11 @@
           "turn": "T000105",
           "change": 1,
           "why": "promessa cumprida dos dois lados: voltou ao pôr do sol com o relato, como prometeu (T084); o herdeiro confiou a ele a leitura sobre Lorenz e a condução da investigação (T085–T086)"
+        },
+        {
+          "turn": "T000157",
+          "change": 1,
+          "why": "o herdeiro deixou a investigação soberana com ele, defendeu o mandado no conselho e esperou o relatório dos cavalariços antes de agir"
         }
       ]
     }

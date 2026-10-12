@@ -36,7 +36,13 @@
         "K0448",
         "K0445"
       ]
+    },
+    {
+      "day": 162011,
+      "text": "B em três dias. A placa não acompanha o rapaz; quem tem de acompanhar é a gaveta.",
+      "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000156"
+  "last_appearance_turn": "T000158",
+  "trajectory": "De mestre que segura um cliente raro a padrinho do Wyn na guilda: guarda para ele o que não dá a ninguém"
 }

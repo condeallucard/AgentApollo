@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que as paredes do palácio aguentem sem surpresa",
@@ -14,6 +14,11 @@
           "turn": "T000105",
           "change": 1,
           "why": "respeita resultado: viu a ala leste retecida (T043), empossou o Guardião e entregou o anel e a Palavra 'para saber do problema antes que ele entre' (T095, T100)"
+        },
+        {
+          "turn": "T000157",
+          "change": 1,
+          "why": "reteceu o palácio inteiro sem custo à coroa e não pediu nada na audiência: 'nunca tinha visto o contrário'"
         }
       ]
     }

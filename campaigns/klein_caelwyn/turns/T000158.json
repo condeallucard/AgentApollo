@@ -1,0 +1,111 @@
+{
+  "turn": "T000158",
+  "session": "S0005",
+  "base_revision": 154,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 510
+  },
+  "player_input": "fechamento: trajetória e detalhe único dos vínculos 2",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Trajetória e detalhe único de Konrad, Lorenz e Ulrich (vínculo 2)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Grava trajectory de Konrad e Lorenz e profile.unique dos três, tirados do que já aconteceu em cena.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_konrad.json",
+      "path": "trajectory",
+      "value": "De mestre que segura um cliente raro a padrinho do Wyn na guilda: guarda para ele o que não dá a ninguém",
+      "reason": "vínculo 2 pede trajetória e detalhe único (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_lorenz.json",
+      "path": "trajectory",
+      "value": "De rival que mede a força do rapaz a sócio que paga o que deve ensinando: confia o que vê, não o que sente",
+      "reason": "vínculo 2 pede trajetória e detalhe único (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_konrad.json",
+      "path": "profile.unique",
+      "value": "Guarda na gaveta de cima os cartões que ninguém aguenta e só tira para quem vai voltar",
+      "reason": "vínculo 2 pede trajetória e detalhe único (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lorenz.json",
+      "path": "profile.unique",
+      "value": "Antes de uma conversa que importa, mostra as mãos vazias, sem dizer por quê",
+      "reason": "vínculo 2 pede trajetória e detalhe único (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ulrich.json",
+      "path": "profile.unique",
+      "value": "Manda o que o outro vai precisar antes que peçam, na letra pequena dele, porque odeia surpresa",
+      "reason": "vínculo 2 pede trajetória e detalhe único (TRAJECTORY_MISSING, PERSON_INCOMPLETE)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Trajetória e detalhe único de Konrad, Lorenz e Ulrich gravados.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_konrad",
+    "npc_lorenz",
+    "npc_ulrich"
+  ],
+  "content_flags": [],
+  "narrative": "Trajetória e detalhe único de Konrad, Lorenz e Ulrich gravados.",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 155,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 510,
+    "label": "K450 Primavera 12, 08:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T14:14:58+00:00"
+}

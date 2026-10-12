@@ -1,0 +1,21 @@
+{
+  "from": "npc_ariel",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Gente extraordinária presa à coroa por gratidão, não por medo",
+      "wound": "",
+      "last_scene": "T000155",
+      "history": [
+        {
+          "turn": "T000157",
+          "change": 1,
+          "why": "o Guardião reteceu o palácio e não pediu nada; ela o pôs sob o selo dela diante de Milis"
+        }
+      ]
+    }
+  ]
+}

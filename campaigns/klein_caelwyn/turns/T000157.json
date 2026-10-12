@@ -1,0 +1,356 @@
+{
+  "turn": "T000157",
+  "session": "S0005",
+  "base_revision": 153,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 510
+  },
+  "player_input": "/sair: fechamento da sessão S0005",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Fim da sessão S0005: reflexões de NPC e revisão de vínculo (aprovada pelo jogador)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Reflexões de Thomas, Lorenz, Ulrich, Ariel, Gerhardt, Greta e Konrad. Vínculos: Lorenz 1→2, Thomas 2→3, Ulrich 1→2; novos: Odília 1, Konrad 2, Greta 1, Ariel 1; os demais ficam. Fama: nada pendente na revisão.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_lorenz.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_klein",
+          "bond": 2,
+          "attitude": "friendly",
+          "romance": false,
+          "wants": "Medir a força dele",
+          "wound": "O dia em que ele nasceu",
+          "last_scene": "T000104",
+          "history": [
+            {
+              "turn": "T000105",
+              "change": 1,
+              "why": "respeita força: viu o duelo e sentiu a mana na posse (T095); a sós, recusou a chance aberta, mostrou as mãos vazias e contou o que os vigias viram (T104)"
+            },
+            {
+              "turn": "T000157",
+              "change": 1,
+              "why": "sociedade na Rua dos Cordoeiros; ensinou o Corte Celeste pela filha; o herdeiro não escondeu que o homem era o valete de Gerhardt e mandou dizer 'ganhamos, quatro a um'"
+            }
+          ]
+        }
+      ],
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_thomas.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_klein",
+          "bond": 3,
+          "attitude": "friendly",
+          "romance": false,
+          "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
+          "wound": "Não ter estado no jardim no dia da flecha",
+          "last_scene": "T000086",
+          "history": [
+            {
+              "turn": "T000021",
+              "change": 1,
+              "why": "o herdeiro o mandou procurar quem foi, onze anos depois"
+            },
+            {
+              "turn": "T000105",
+              "change": 1,
+              "why": "promessa cumprida dos dois lados: voltou ao pôr do sol com o relato, como prometeu (T084); o herdeiro confiou a ele a leitura sobre Lorenz e a condução da investigação (T085–T086)"
+            },
+            {
+              "turn": "T000157",
+              "change": 1,
+              "why": "o herdeiro deixou a investigação soberana com ele, defendeu o mandado no conselho e esperou o relatório dos cavalariços antes de agir"
+            }
+          ]
+        }
+      ],
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_ulrich.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_klein",
+          "bond": 2,
+          "attitude": "friendly",
+          "romance": false,
+          "wants": "Que as paredes do palácio aguentem sem surpresa",
+          "wound": "",
+          "last_scene": "T000100",
+          "history": [
+            {
+              "turn": "T000105",
+              "change": 1,
+              "why": "respeita resultado: viu a ala leste retecida (T043), empossou o Guardião e entregou o anel e a Palavra 'para saber do problema antes que ele entre' (T095, T100)"
+            },
+            {
+              "turn": "T000157",
+              "change": 1,
+              "why": "reteceu o palácio inteiro sem custo à coroa e não pediu nada na audiência: 'nunca tinha visto o contrário'"
+            }
+          ]
+        }
+      ],
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_odilia.json",
+      "value": {
+        "from": "npc_odilia",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Equilibrar o tesouro da casa com um herdeiro que paga as próprias contas",
+            "wound": "",
+            "last_scene": "T000154",
+            "history": [
+              {
+                "turn": "T000157",
+                "change": 1,
+                "why": "votou com o herdeiro a condenação de Gerhardt e abriu no livro a conta à parte dos ouros do Guardião"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_konrad.json",
+      "value": {
+        "from": "npc_konrad",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Manter o Wyn na guilda e dar a ele os cartões que ninguém mais aguenta",
+            "wound": "",
+            "last_scene": "T000152",
+            "history": [
+              {
+                "turn": "T000157",
+                "change": 2,
+                "why": "o Wyn trouxe a cobra, a câmara, a escolta de prata, nove bandoleiros e doze desertores vivos: Konrad o promoveu duas vezes e deu a Capa do Veio"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_greta.json",
+      "value": {
+        "from": "npc_greta",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o Wyn continue bebendo na casa dela",
+            "wound": "",
+            "last_scene": "T000154",
+            "history": [
+              {
+                "turn": "T000157",
+                "change": 1,
+                "why": "o Wyn tirou os bichos do porão e a cobra de debaixo da rua; ela hospedou de graça o pastor e o neto que ele trouxe"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ariel.json",
+      "value": {
+        "from": "npc_ariel",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Gente extraordinária presa à coroa por gratidão, não por medo",
+            "wound": "",
+            "last_scene": "T000155",
+            "history": [
+              {
+                "turn": "T000157",
+                "change": 1,
+                "why": "o Guardião reteceu o palácio e não pediu nada; ela o pôs sob o selo dela diante de Milis"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo do fim da sessão S0005 (engine session review), aprovada pelo jogador"
+    },
+    {
+      "by": "npc:npc_thomas",
+      "op": "append",
+      "file": "agent_state/npc_thomas.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "O cavalariço-mor levou os cavalos com as próprias mãos e mandou os meninos para o feno. Prometi ao velho que o nome dele não sai da minha boca. O herdeiro vai decidir como se fala com quem a gente vê todo dia.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_lorenz",
+      "op": "append",
+      "file": "agent_state/npc_lorenz.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "Quatro a um. O Caelwyn velho perdeu no próprio conselho, e o rapaz me mandou dizer antes de dizer a qualquer um. Hoje à noite, na galeria, eu quero saber o que ele vai fazer com isso.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_ulrich",
+      "op": "append",
+      "file": "agent_state/npc_ulrich.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "Trezentas e doze, sem custo, e na audiência ele pediu os dezesseis ouros em dia. Odeio surpresa. Esta eu teria pago para ver de novo.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_ariel",
+      "op": "append",
+      "file": "agent_state/npc_ariel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "Um rapaz que acende o palácio inteiro e pede o salário em dia não precisa de nada que eu tenha, e por isso mesmo eu quero que ele fique do meu lado. Milis vai bater na minha porta antes de bater na dele.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_gerhardt",
+      "op": "append",
+      "file": "agent_state/npc_gerhardt.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "O rei chamou o Guardião, não a casa. Quarenta e uma vezes eu fui de graça. Ele foi uma vez, e a coroa pôs o selo nele.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "append",
+      "file": "agent_state/npc_greta.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "Trouxe um velho e um menino morrendo de fome às onze da noite e não disse de onde. O Wyn é desses.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "npc:npc_konrad",
+      "op": "append",
+      "file": "agent_state/npc_konrad.json",
+      "path": "reflections",
+      "value": {
+        "day": 162011,
+        "text": "B em três dias. A placa não acompanha o rapaz; quem tem de acompanhar é a gaveta.",
+        "from_knowledge": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Fim da S0005: reflexões e revisão de vínculo (Lorenz 2, Thomas 3, Ulrich 2, Odília 1, Konrad 2, Greta 1, Ariel 1).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_thomas",
+    "npc_lorenz",
+    "npc_ulrich",
+    "npc_ariel",
+    "npc_gerhardt",
+    "npc_greta",
+    "npc_konrad",
+    "npc_odilia"
+  ],
+  "content_flags": [],
+  "narrative": "Fim da sessão S0005: reflexões de NPC e revisão de vínculo gravadas.",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 154,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 510,
+    "label": "K450 Primavera 12, 08:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T14:14:39+00:00"
+}

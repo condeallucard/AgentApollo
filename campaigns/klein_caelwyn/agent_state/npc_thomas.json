@@ -64,9 +64,14 @@
       "from_knowledge": [
         "K0641"
       ]
+    },
+    {
+      "day": 162011,
+      "text": "O cavalariço-mor levou os cavalos com as próprias mãos e mandou os meninos para o feno. Prometi ao velho que o nome dele não sai da minha boca. O herdeiro vai decidir como se fala com quem a gente vê todo dia.",
+      "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000156",
+  "last_appearance_turn": "T000157",
   "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa",
   "current_plan": "Esperar o herdeiro decidir como falar com o cavalariço-mor; guardar o nome do cavalariço velho"
 }

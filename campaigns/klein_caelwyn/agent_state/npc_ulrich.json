@@ -21,7 +21,13 @@
     "decision": "Acompanha o Guardião até a porta e diz que em trinta anos de corte nunca viu alguém pedir pouco e ganhar muito",
     "uses_knowledge": []
   },
-  "reflections": [],
-  "last_appearance_turn": "T000156",
+  "reflections": [
+    {
+      "day": 162011,
+      "text": "Trezentas e doze, sem custo, e na audiência ele pediu os dezesseis ouros em dia. Odeio surpresa. Esta eu teria pago para ver de novo.",
+      "from_knowledge": []
+    }
+  ],
+  "last_appearance_turn": "T000158",
   "trajectory": "não definida"
 }

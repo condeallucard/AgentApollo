@@ -20,7 +20,8 @@
     "background": "Camareiro-mor do Palácio de Prata; responde pelas proteções e pela casa do palácio diante da coroa",
     "earth_background": null,
     "wants": "Um palácio seguro que custe o mínimo",
-    "wound": ""
+    "wound": "",
+    "unique": "Manda o que o outro vai precisar antes que peçam, na letra pequena dele, porque odeia surpresa"
   },
   "stats": {
     "attributes": {

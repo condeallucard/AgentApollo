@@ -1,0 +1,21 @@
+{
+  "from": "npc_greta",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o Wyn continue bebendo na casa dela",
+      "wound": "",
+      "last_scene": "T000154",
+      "history": [
+        {
+          "turn": "T000157",
+          "change": 1,
+          "why": "o Wyn tirou os bichos do porão e a cobra de debaixo da rua; ela hospedou de graça o pastor e o neto que ele trouxe"
+        }
+      ]
+    }
+  ]
+}

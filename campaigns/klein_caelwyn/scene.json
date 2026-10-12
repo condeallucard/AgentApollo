@@ -7,24 +7,14 @@
   ],
   "situation": "Audiência encerrada; decreto selado. Pendências do dia: cavalariço-mor (com Thomas e a sorte de Apeiron), Lorenz na galeria à noite, cartões B na guilda; treino de espada a 1 h de fechar a primeira semana do relógio.",
   "recent": [
-    "Noite do 11 / alvorada do 12: pastor e neto na Três Barris por conta de Greta (eco da cobra). Baú no cofre; Konrad assina, dinheiro à coroa; Wyn rank B (+2500). Roupa da audiência escovada por Seraphine ('de faixa, gola fechada'). Audiência na segunda hora.",
-    "Hagen Brask: natureza social profissional (aprovada).",
     "Dia 12, manhã: prata com Greta. Margit fecha a gola; Gerhardt não vai ('o rei chamou o Guardião'). Thomas vigia a estrebaria. Audiência: a rainha Ariel manda o Guardião pedir. Milis na sala: bispo sorridente (Aceitação), templário de cinza (Expulsão).",
     "Dia 12, audiência: Klein não pediu nada ('já sofri com os olhos e os boatos'); Ariel leu e decretou que ninguém do reino o investiga sem o selo dela (recompensa A). Templário saiu sem reverência. Apeiron: sorte do olho de Milis.",
-    "Dia 12, manhã: Klein agradece e sai; Ulrich: nunca viu pedir pouco e ganhar muito."
+    "Dia 12, manhã: Klein agradece e sai; Ulrich: nunca viu pedir pouco e ganhar muito.",
+    "Fim da S0005: reflexões e revisão de vínculo (Lorenz 2, Thomas 3, Ulrich 2, Odília 1, Konrad 2, Greta 1, Ariel 1).",
+    "Trajetória e detalhe único de Konrad, Lorenz e Ulrich gravados."
   ],
   "last_image": "Ars inteira lá embaixo ao sol da manhã, e o sino da terceira hora tocando na torre do relógio retecida",
-  "pending_menu": {
-    "options": [
-      "Voltar ao solar e descer à estrebaria com Thomas: está na hora do cavalariço-mor, com a sorte de Apeiron",
-      "Ir ao pátio do solar treinar a manhã inteira: boxe, corda, a forma de Lorenz",
-      "Passar no Favo de Ouro para comprar doce e ir à Três Barris ver como o pastor amanheceu",
-      "Ir à guilda ver o que Konrad separou de B e escolher um cartão para amanhã",
-      "Contar à família no solar o que a rainha decretou, com Gerhardt na mesa"
-    ],
-    "free": "6. Outra ação (descreva)",
-    "served_turn": "T000156"
-  },
+  "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000156"
+  "updated_turn": "T000158"
 }

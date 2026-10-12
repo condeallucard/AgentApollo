@@ -10,6 +10,12 @@
     "decision": "Lê na recusa do Guardião o pedido sobre Milis (olha o bispo e o templário); paga os dezesseis ouros e decreta, sem ser pedida, que ninguém do reino chama, examina ou investiga o Guardião sem o selo dela: quem quiser fazê-lo sofrer faz fila na porta dela",
     "uses_knowledge": []
   },
-  "reflections": [],
-  "last_appearance_turn": "T000156"
+  "reflections": [
+    {
+      "day": 162011,
+      "text": "Um rapaz que acende o palácio inteiro e pede o salário em dia não precisa de nada que eu tenha, e por isso mesmo eu quero que ele fique do meu lado. Milis vai bater na minha porta antes de bater na dele.",
+      "from_knowledge": []
+    }
+  ],
+  "last_appearance_turn": "T000157"
 }
