@@ -126,6 +126,22 @@ pausada tem o próprio engine.
 Mudança grande de regra: vai numa branch em worktree e entra no `main` só depois da réplica
 (o SESSÃO joga no `main` ao vivo).
 
+## 5-A. Feito (2026-10-12, branch `cd-derivada`)
+
+- F1–F4 e F5: formas `mundo:` / `vs:` / `--disputa`, `DC_WRONG_FORM`, `form` e `derived` no registro,
+  `DC_SOURCE` na auditoria (`engine narration`), protocolo em `gm/dice_and_oracle.md` ("Quem resiste?"),
+  `agents/rules.md`, skill `rpg-turn`. Réplica `dev/playtest/cd_replay.py`: 26 CDs reais, 9 mudam, a forma
+  velha é recusada em 4, critérios do SM 5/5.
+- **O que a réplica ensinou e mudou o desenho:** perícia **social** contra ficha não pode usar a passiva
+  do atributo. Gerhardt, Odília e Bertram dariam 11–12 pelo CAR, quando o SM §35 põe conselheiro veterano
+  em 14–16 ("usa a NATUREZA do NPC"). Então o social lê `profile.social_category` (gravada uma vez) ou o rank
+  pela linha do SM (Santo+ 16–18, Rei 18–20); o físico (Furtividade, Atletismo…) lê a ficha.
+- **A escolha livre errava nos dois sentidos:** Gerhardt é mago de Barreira Santo; o DM usou elite (15), e
+  a linha "Praticante Santo+ / mente treinada" do SM dá 17.
+- **F6 (jogador cego) fica para o próximo episódio:** a métrica já é automática (`DC_SOURCE`); o item do
+  auditor, o traço da persona e o código `NUMERO_SEM_FONTE` entram no `programa.md` da próxima rodada
+  (o j3 não muda no meio).
+
 ## 6. Decisões do autor (2026-10-12, todas as recomendadas)
 
 1. **Número do extra sem ficha:** o meio da faixa do SM (comum 9, profissional 13, elite 15,

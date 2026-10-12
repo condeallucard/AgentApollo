@@ -50,3 +50,8 @@ contra CA 13 (dano médio 65, duelo sempre de 3); com crítico só no 20 natural
 dados, dano médio 48 e duelo de 3–5 golpes: 21/21).
 `margem_bench.py` (2026-10-10 — o que a margem +10 faz no golpe, simulado em 4 cenários do elenco: só o 20
 dobra, margem 10 dobra (antigo: Santo crita 35–58%), +1 dado, +½ dos dados; o autor escolheu +½).
+`cd_replay.py` (2026-10-12 — a CD derivada de quem resiste, `dev/plano_cd_quem_resiste.md`: as 26 CDs reais da
+`klein_caelwyn` fora de CA, pela forma nova. 9 mudam: furtividade contra gente sai da ameaça (12→9, 18→13, a
+forma velha é recusada); os números escolhidos na faixa social voltam ao meio; a passiva de Odília substitui o 18 à
+mão; e Gerhardt, mago de barreira Santo, sobe de elite 15 para a linha "Praticante Santo+" 17 — a escolha livre
+errava nos dois sentidos. Critérios do SM §34–35: 5/5).
