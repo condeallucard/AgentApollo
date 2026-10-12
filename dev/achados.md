@@ -8,20 +8,6 @@
 
 ## Abertos
 
-- 2026-10-12 · klein_caelwyn T000146 · **CD de furtividade contra gente sem ficha saiu da tabela
-  errada.** Para passar sem ser visto pelos desertores, o GM usou `--dc threat:B` (18: CD para
-  enfrentar uma ameaça B, `checks.json#threat_dc`). O certo era a Percepção passiva de quem vigia
-  (vigias comuns, maga Intermediária; `people_rule`: cada um pelo rank da própria arte), como já vale
-  para achar o que alguém escondeu (achado T000125). Os desertores não têm ficha, então `passive:<id>`
-  não tem de onde ler, e o engine aceitou o 18 sem reclamar. O jogador notou: 18 está na faixa do teto
-  mortal (`attributes.json#scale_bands`), e numa ficha comum (+0 a +2) passa uns 15 a 25% das vezes.
-  Esperado: (1) CD de Furtividade, Enganação ou Intimidação contra pessoas = a passiva ou a categoria
-  social de quem resiste, nunca o `threat_dc` do bando; (2) passiva para extra sem ficha, por categoria
-  (comum, profissional ou rank da arte); (3) o `check` avisa quando uma perícia contra pessoas usa
-  `threat:`. Suspeitos: `engine/checks.py` (spec da CD), `rules/checks.json` (passiva por categoria),
-  `gm/dice_and_oracle.md`.
-  **Em plano (2026-10-12):** o furo é maior que a furtividade: nada liga a CD a quem resiste. Plano, bench e decisões do autor em `dev/plano_cd_quem_resiste.md`.
-
 > **Piloto j3, parcial (T01–T07 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. Pelo `programa.md` §9, **nada se
 > corrige durante o episódio**: o relatório final consolida a lista e o autor escolhe a ordem.
@@ -46,6 +32,20 @@
 
 ## Resolvidos
 
+- 2026-10-12 · klein_caelwyn T000146 · **CD de furtividade contra gente sem ficha saiu da tabela
+  errada.** Para passar sem ser visto pelos desertores, o GM usou `--dc threat:B` (18: CD para
+  enfrentar uma ameaça B, `checks.json#threat_dc`). O certo era a Percepção passiva de quem vigia
+  (vigias comuns, maga Intermediária; `people_rule`: cada um pelo rank da própria arte), como já vale
+  para achar o que alguém escondeu (achado T000125). Os desertores não têm ficha, então `passive:<id>`
+  não tem de onde ler, e o engine aceitou o 18 sem reclamar. O jogador notou: 18 está na faixa do teto
+  mortal (`attributes.json#scale_bands`), e numa ficha comum (+0 a +2) passa uns 15 a 25% das vezes.
+  Esperado: (1) CD de Furtividade, Enganação ou Intimidação contra pessoas = a passiva ou a categoria
+  social de quem resiste, nunca o `threat_dc` do bando; (2) passiva para extra sem ficha, por categoria
+  (comum, profissional ou rank da arte); (3) o `check` avisa quando uma perícia contra pessoas usa
+  `threat:`. Suspeitos: `engine/checks.py` (spec da CD), `rules/checks.json` (passiva por categoria),
+  `gm/dice_and_oracle.md`.
+  **Em plano (2026-10-12):** o furo é maior que a furtividade: nada liga a CD a quem resiste. Plano, bench e decisões do autor em `dev/plano_cd_quem_resiste.md`.
+  **Resolvido (`9badbb5`, `a87f93f`, `0ac2f44`; decisões do autor no plano):** a CD se deriva de quem resiste (`checks.json#forms`): mundo (`mundo:<rank>`), pessoa (`vs:<id|categoria>`, a maior passiva; social pela natureza ou pelo rank, físico pela ficha), disputa (`--disputa`, lista fechada do SM). Ameaça ou número à mão em perícia de pessoa é recusado (`DC_WRONG_FORM`); `form`/`derived` no registro e `DC_SOURCE` na auditoria. Réplica nas 26 CDs reais: 9 mudam, 4 formas velhas recusadas, SM 5/5 (`dev/playtest/cd_replay.py`).
 - 2026-10-11 · klein_caelwyn T000143 · **Quest C narrada sem dado contra PC Santo.** O GM escreveu
   "quests C contra um PC Santo: 2+ ranks acima → sem dado", mas C = Avançado
   (`ranks.json#guild_rank_to_rank`): é 1 rank abaixo, então pede `check --vs-rank` (vantagem). O
