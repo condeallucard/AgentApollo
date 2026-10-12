@@ -126,10 +126,11 @@ pausada tem o próprio engine.
 Mudança grande de regra: vai numa branch em worktree e entra no `main` só depois da réplica
 (o SESSÃO joga no `main` ao vivo).
 
-## 6. Decisões do autor
+## 6. Decisões do autor (2026-10-12, todas as recomendadas)
 
 1. **Número do extra sem ficha:** o meio da faixa do SM (comum 9, profissional 13, elite 15,
-   Santo/mente 17, Rei 19)? Alternativas: o topo da faixa, ou a faixa livre como hoje.
-2. **Grupo de vigias:** contra a maior passiva do grupo? Alternativa: um teste por vigia.
-3. **Forma errada:** recusa? Alternativa: aviso.
-4. **Disputa ③ agora**, junto com o resto? Alternativa: depois, só ① e ② nesta leva.
+   Santo/mente 17, Rei 19), fixo. É o padrão que `social:<cat>` já usa; o `:N` escolhido na faixa
+   continua aceito, mas sai `derived: false` (conta na métrica).
+2. **Grupo de vigias:** uma rolagem contra a maior passiva do grupo; o ⚙️ mostra cada uma.
+3. **Forma errada:** recusa (`DC_WRONG_FORM`).
+4. **Disputa ③:** agora, só a lista fechada do SM.
