@@ -178,6 +178,14 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
    ou de corte, incluir leitura de facções.
+   **Opção é ação ou fala do PC sobre o que já está gravado, nunca
+   resultado.** Nem a opção nem a pergunta ao jogador carregam fato do
+   mundo que ainda não existe: "conta a outra pista", "tenho novidade",
+   "o que ele achou". Antes de escrever, pergunte "isso está no estado?";
+   se não está, a opção vira a ação de buscar ("ir perguntar",
+   "procurar no arquivo"). Se o jogador já escolheu uma opção assim, não
+   se pesca o fato com oráculo: o que não existe sai por `/retcon` da fala,
+   ou o PC diz o que de fato sabe (achado klein_caelwyn T000142–T000144).
 5. **Etiquetas (estilo Baldur's Gate 3) são exceção, não enfeite.** Uma
    opção só leva etiqueta em colchetes quando a cena pede de fato um teste
    ou uma capacidade específica **e** isso cabe na história naquele

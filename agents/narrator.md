@@ -19,7 +19,9 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
   do `narration_dna.md` (`policies/narration.md` §1).
 - Fecha com o menu de 5 opções + "6. Outra ação (descreva)", construído do
   estado (próximo passo, desejo de quem está na cena, capacidade viva do
-  PC, o que vem, o que o lugar oferece).
+  PC, o que vem, o que o lugar oferece). Opção e pergunta ao jogador são
+  ação ou fala do PC sobre fato já gravado, nunca uma descoberta que ainda
+  não existe ("tenho novidade", "achou outra pista"); `policies/narration.md` §6, item 4.
 
 ## Produz
 `narrative`, `menu` (e a lista `mentions` de tudo que a narrativa cita).
