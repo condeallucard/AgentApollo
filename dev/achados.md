@@ -32,6 +32,18 @@
 
 ## Resolvidos
 
+- 2026-10-11 · klein_caelwyn T000143 · **Quest C narrada sem dado contra PC Santo.** O GM escreveu
+  "quests C contra um PC Santo: 2+ ranks acima → sem dado", mas C = Avançado
+  (`ranks.json#guild_rank_to_rank`): é 1 rank abaixo, então pede `check --vs-rank` (vantagem). O
+  `apply` aceitou três quests C sem rolagem. Esperado: aviso quando uma quest C+ é concluída num turno
+  sem rolagem e o PC está a menos de 2 ranks dela. Suspeitos: `engine/apply.py` (quests), `gm/turn.md`.
+  **Resolvido (`28290b2`):** quest de guilda fechada sem dado do PC grava `resolved_by` (a arte 2+ ranks acima ou `"sem_resistencia"`); sem isso, `QUEST_SCALE` mostra a conta por arte. No histórico, dispara em T000058, T000123 e T000143; as quests D ficam caladas.
+- 2026-10-11 · klein_caelwyn T000142–T000144 · **Opção de menu com fato inventado.** O GM pôs numa
+  opção ("conta que achou outra pista do disco") um fato que não existia. O jogador escolheu, e o GM
+  teve que "achar" a novidade depois, pescando oráculos (dois NÃO). O jogador pediu retcon do fio.
+  Esperado: opção de menu e pergunta ao jogador só com fatos já gravados ou ações do PC, nunca uma
+  descoberta futura. Suspeitos: `agents/narrator.md` (menu), `policies/narration.md` §6.5.
+  **Resolvido (`5282907`):** `policies/narration.md` §6 item 4 e `agents/narrator.md`: opção e pergunta são ação ou fala sobre fato gravado; o que não está no estado vira a ação de buscar; fato ausente não se pesca com oráculo. Sem checagem no engine: um detector de palavras pegou 1 caso real em 565 opções e errou o T000074.
 - 2026-10-11 · klein_caelwyn T000125 · **CD de "achar o que alguém escondeu" posta à mão.** Releitura do
   livro-caixa: o GM pôs CD 18 pela faixa B de ameaça (`⚠️ À MÃO`). O jogador apontou que isso supõe quem
   escondeu mais INT que Klein. O certo era a passiva de quem escreveu o registro (`passive:npc_odilia:INT` =
