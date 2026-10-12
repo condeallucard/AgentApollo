@@ -1,6 +1,6 @@
 """Fio de mistério: verdade antes das pistas, quadro visível e oráculo amarrado ao fio.
 
-Regra: `rules/checks.json#mystery` (decisão do autor de 2026-10-12, `dev/plano_fios_longos.md` P1, P2, P3, P5).
+Regra: `rules/checks.json#mystery` (decisão do autor de 2026-10-12, `88334ff:dev/plano_fios_longos.md` P1, P2, P3, P5).
 Achado klein_caelwyn T000165: o disco de Ithriel nunca teve verdade (9 de 10 oráculos deram NÃO) e o fio da flecha
 vagou 40 turnos por uma pista lateral, achada por pescaria, sem o jogador ver a ligação.
 """

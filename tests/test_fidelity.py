@@ -2,7 +2,7 @@
 
 Hierarquia: projeto (os arquivos MUSHOKU_TENSEI_*) > obra original (só soma)
 > outros RPGs/sistema. Estes testes protegem os pontos onde a obra ou a wiki
-já contaminaram o projeto uma vez (dev/fidelidade_fonte.md) e as estruturas
+já contaminaram o projeto uma vez (88334ff:dev/fidelidade_fonte.md) e as estruturas
 do Sistema Mestre que viraram estado e checagem no engine.
 """
 

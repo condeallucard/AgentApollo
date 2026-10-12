@@ -1,4 +1,4 @@
-"""Réplica da CD derivada de quem resiste (achado klein_caelwyn T000146; dev/plano_cd_quem_resiste.md, fase F5).
+"""Réplica da CD derivada de quem resiste (achado klein_caelwyn T000146; 88334ff:dev/plano_cd_quem_resiste.md, fase F5).
 
 As 26 rolagens com CD (fora as de CA) da klein_caelwyn, de T000003 a T000148, refeitas pela forma nova numa cópia
 isolada: a CD de antes, a de agora, e se a forma velha seria recusada. Depois, os critérios do SM §34–35 ✅/🔴.

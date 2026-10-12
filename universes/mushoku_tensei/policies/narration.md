@@ -74,7 +74,7 @@ pode reagir ao que não viu acontecer.
 - Cada parágrafo traz movimento, imagem ou informação nova.
 - Proibido recapitular o que o jogador escreveu ou resumir a cena anterior —
   paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
-  consequência), não pela ação do PC (dev/medicao_narracao.md).
+  consequência), não pela ação do PC (88334ff:dev/medicao_narracao.md).
 - **Fala declarada pode abrir a cena.** Ela não é recapitulação: é o PC
   agindo em discurso direto (§1). Se é a fala que move a cena, o turno abre
   por ela, com o mundo reagindo no mesmo parágrafo ou no seguinte; o que

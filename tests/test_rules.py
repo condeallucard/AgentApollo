@@ -447,7 +447,7 @@ class WhoResistsTest(SandboxCase):
     quando a régua é a Percepção de quem olha. Nada ligava a CD a quem resiste: 3 de 30 CDs da campanha usaram a ameaça
     contra pessoas, todas para cima. Quem resiste? Ninguém: mundo (a tabela de ameaça). Alguém: a passiva dele (ficha) ou
     a linha da tabela de mortais do SM §35 no meio da faixa (extra); grupo = a maior. Os dois fazendo o mesmo: disputa,
-    só nos casos do SM (rules/checks.json#forms, #contests; dev/plano_cd_quem_resiste.md)."""
+    só nos casos do SM (rules/checks.json#forms, #contests; 88334ff:dev/plano_cd_quem_resiste.md)."""
 
     def code(self, *a, **kw):
         with self.assertRaises(EngineError) as ctx:

@@ -205,7 +205,7 @@ Formule a pergunta com lugar e momento.
 Regra: `rules/checks.json#mystery`. Ela nasceu do achado klein_caelwyn T000165:
 o disco de Ithriel nunca teve verdade, e 9 de 10 oráculos deram NÃO; o fio da
 flecha vagou 40 turnos por uma pista pescada, sem o jogador ver a ligação.
-O plano está em `dev/plano_fios_longos.md`.
+O plano (diagnóstico, referências, decisões) ficou no git: `git show 88334ff:dev/plano_fios_longos.md`.
 
 1. **Verdade antes das pistas.** Quando aparece um mistério (quem fez, o que é,
    por quê), no mesmo turno ele vira fio com `mystery` em `threads.json`. O fio

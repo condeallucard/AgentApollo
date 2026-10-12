@@ -28,7 +28,7 @@ torno de Mushoku Tensei com mudanças deliberadas. Hierarquia vigente:
 Onde esta auditoria fala em "divergência" do projeto em relação à obra,
 leia: "fato do mundo do projeto que difere da obra" (registrado em
 `adaptation/obra_original.json` para o agente não importar a obra). O
-diagnóstico da correção está em `dev/fidelidade_fonte.md`.
+diagnóstico da correção está em `88334ff:dev/fidelidade_fonte.md`.
 
 ## 1. Inventário
 
@@ -275,7 +275,7 @@ sobrecarregada (SM §16), Cumulonimbus (SM §16), uso típico da Ministra
 | C1 | **Triunvirato**: "Guilda de Magia + Universidade + Guilda Mercenária" | SM §2 vs L-GEO §1.3 e L-ORG §2 ("Guilda dos Magos + Universidade de Ranoa + Oficina de Neris"; Mercenária é braço armado) | Prevalece a lore (mais específica e posterior) |
 | C2 | **Posição de Asura**: "ao sul" | SM §44 vs SM §2 e L-GEO §1.2 ("OESTE") | Oeste (maioria das fontes) |
 | C3 | **Continente Demônio**: "nordeste" | SM §2 vs L-GEO §0 ("leste"; Divino é "nordeste") e SM §44 ("leste") | Leste |
-| C4 | **4º assento das Sete Potências**: SM §4 põe Deus Morte em 4º e a "posição histórica variável" em 7º; L-NPC diz que na obra o 4º é o Deus Demônio Laplace (selado) | SM §4 vs L-NPC §1 | **Revisado (2026-10-03): vale o SM §4.** A própria nota de reconciliação de L-NPC §1 resolve: o nome selado de Laplace é a "posição histórica variável" da lista de mesa. A decisão anterior (seguir a wiki) inverteu a hierarquia de fontes e foi desfeita — ver §0 e `dev/fidelidade_fonte.md` |
+| C4 | **4º assento das Sete Potências**: SM §4 põe Deus Morte em 4º e a "posição histórica variável" em 7º; L-NPC diz que na obra o 4º é o Deus Demônio Laplace (selado) | SM §4 vs L-NPC §1 | **Revisado (2026-10-03): vale o SM §4.** A própria nota de reconciliação de L-NPC §1 resolve: o nome selado de Laplace é a "posição histórica variável" da lista de mesa. A decisão anterior (seguir a wiki) inverteu a hierarquia de fontes e foi desfeita — ver §0 e `88334ff:dev/fidelidade_fonte.md` |
 | C5 | **"Os três últimos são títulos vivos"**, mas a lista põe os disputáveis em 4–6 e a posição variável em 7 | SM §4 (contradição interna) | Disputáveis = Morte, Espada, Norte (pelo nome), qualquer que seja a posição |
 | C6 | **Calibragem do tom adulto**: SM §1 ("calibra-se a exposição"), §8 Passo 0 ("níveis de ecchi"), §31 ("calibragem na sessão zero") **vs** SM §33 ("NÃO EXISTE CALIBRAGEM DE NÍVEL") | Interna | Os **limites fixos** de §33 valem sempre e não são configuráveis. A *exposição a temas pesados* (escravidão, violência) é configurável (`content.themes`), como dizem §1/§31. O "registro único" fica como padrão do narrador |
 | C7 | **Quick save** obrigatório no bloco CONFIG vs "quick save descontinuado" | SM §42 vs §42-A | Descontinuado: todo save é completo e atômico |

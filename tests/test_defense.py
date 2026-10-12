@@ -1,5 +1,5 @@
 """Defesa ativa e Estilo de quem defende (rules/combat.json#defense, #engagement; swordsmanship.json#schools e
-#technique_mechanics; dev/plano_defesa_e_estilo.md, decisões do autor de 2026-10-12).
+#technique_mechanics; 88334ff:dev/plano_defesa_e_estilo.md, decisões do autor de 2026-10-12).
 
 SM §34: "Reação (aparar, contra de escola)" e "APARAR/CONTRA: reação, teste oposto; Deus-Água com vantagem". SM §19 e §20 dão
 as escolas e as técnicas. Bruno: FOR 14 (+2), sem espada; Carla: espada intermediário (+2), atributos 10, CA 10; Ana: AGI 10.

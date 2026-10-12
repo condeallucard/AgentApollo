@@ -68,7 +68,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
         add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem linha 🎲: {unseen}" + ("" if prov else "; falta a linha ⚙️"))
     sourced = [r for r in turn.get("rolls", []) or [] if "derived" in r]  # registro anterior às formas não tem o campo
-    if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (dev/plano_cd_quem_resiste.md §4)
+    if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]
         add("DC_SOURCE", not loose, f"CD sem fonte (à mão ou escolhida na faixa): {', '.join(loose)}" if loose else "")
     prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^\s*(🎲|⚙️)", ln.strip()))  # procedência é mostrada de propósito

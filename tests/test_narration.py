@@ -86,7 +86,7 @@ class NarrationAuditTest(SandboxCase):
 
 
     def test_dc_without_source_is_counted(self):
-        """Achado klein_caelwyn T000146 (dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a
+        """Achado klein_caelwyn T000146 (88334ff:dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a
         métrica que o piloto do jogador cego conta; o número à mão aparece na auditoria do fim da sessão."""
         def dc_source(dc):
             tid = self.propose(narrative=GOOD, menu=MENU, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])
@@ -126,7 +126,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(self.audit(narrative=half, **scene)["BODY_SHOWN"])
 
     def test_persist_before_narrating(self):
-        """Rodada 2 (dev/medicao_narracao.md): a barqueira de trança loira descrita um turno antes de existir, e a
+        """Rodada 2 (88334ff:dev/medicao_narracao.md): a barqueira de trança loira descrita um turno antes de existir, e a
         multidão dizendo o epíteto antes do feito — a máquina só via o turno isolado."""
         early = ("Na margem, uma barqueira alta, de trança loira até a cintura, larga o remo.\n\n"
                  "— É ele — sussurra alguém. — O que segurou o rio.\n\n" + MENU_TXT)

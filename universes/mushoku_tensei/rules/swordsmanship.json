@@ -11,7 +11,7 @@
       "name": "Estilo Deus-Água",
       "focus": "defesa e contra-ataque — ler, aparar, devolver",
       "mechanics": {"ac": 2, "parry_advantage": true, "counter_on_parry": {"margin": 10}},
-      "mechanics_source": "rpg_adaptation (SM §19: '+CA, aparar com vantagem, contra-ataque em sucesso'; o contra sai com folga ≥ 10 na aparada, como o Riposte do PF2 na falha crítica — em toda aparada o Deus-Água vence 86% entre iguais; decisão do autor 2026-10-12, dev/plano_defesa_e_estilo.md)"
+      "mechanics_source": "rpg_adaptation (SM §19: '+CA, aparar com vantagem, contra-ataque em sucesso'; o contra sai com folga ≥ 10 na aparada, como o Riposte do PF2 na falha crítica — em toda aparada o Deus-Água vence 86% entre iguais; decisão do autor 2026-10-12, 88334ff:dev/plano_defesa_e_estilo.md)"
     },
     "deus_norte": {
       "name": "Estilo Deus-Norte",

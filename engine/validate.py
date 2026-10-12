@@ -563,7 +563,7 @@ def _validate_threads(c: Campaign, rep: Report) -> None:
 
 
 def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
-    """Fio de mistério (checks.json#mystery; dev/plano_fios_longos.md): verdade antes das pistas, quadro e caminhos."""
+    """Fio de mistério (checks.json#mystery; 88334ff:dev/plano_fios_longos.md): verdade antes das pistas, quadro e caminhos."""
     rule = R.mystery_rules(c.universe)
     m, tid = t["mystery"], t.get("id")
     truth = m.get("truth") or {}

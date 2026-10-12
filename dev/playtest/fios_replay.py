@@ -1,4 +1,4 @@
-"""Réplica do aviso de pescaria (dev/plano_fios_longos.md §5) nas perguntas reais da klein_caelwyn.
+"""Réplica do aviso de pescaria (88334ff:dev/plano_fios_longos.md §5) nas perguntas reais da klein_caelwyn.
 
 Monta, à mão, o quadro que o GM teria escrito ao abrir os dois fios (flecha no T123, disco no T071) e conta
 quantas perguntas de oráculo sem amarra o aviso pegaria: as do fio (deve pegar) e as de fora (ruído).
