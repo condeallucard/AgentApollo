@@ -50,7 +50,7 @@
   de um SIM do oráculo no T000164, e não de uma verdade preparada; o `hook` do fio ficou 40 turnos sem
   atualizar e o relógio, em 0/8. **Leitura do autor: o GM se perde em fio longo, e não há sistema para
   isso.** As três recomendações do GM, abaixo, são parte da resposta; o diagnóstico e o que mais falta
-  estão em `dev/plano_fios_longos.md`. **Esperado:**
+  estão em `88334ff:dev/plano_fios_longos.md`. **Esperado:**
   (1) toda pista que o oráculo abre declara, no mesmo turno, a que pergunta do fio ela responde ou se é
   lateral; (2) o fio de mistério mantém um quadro da investigação (o que se sabe, a cadeia e as perguntas
   que faltam, de 1 a 3) que o recap mostra e cada achado atualiza; (3) pergunta de "pescaria" ao oráculo
@@ -58,13 +58,18 @@
   jogo no T000165: quadro gravado na memória persistente (importância 10), com as duas perguntas que
   fecham o fio. Suspeitos: `gm/dice_and_oracle.md` (investigação), `threads.json` (sem campo de quadro),
   `engine recap`, skill `rpg-turn`.
-  **Resolvido (decisão do autor: P1+P2+P3+P5 de `dev/plano_fios_longos.md`, verdade antes; `1e894de`):**
+  **Resolvido (decisão do autor: P1+P2+P3+P5 de `88334ff:dev/plano_fios_longos.md`, verdade antes; `1e894de`):**
   fio de mistério com `threads.json#mystery` (pergunta, verdade por dado ou fato com `truth.source`, 3–5
   revelações com 3 caminhos, 1–3 perguntas abertas com a ligação); `oracle --thread --serves R<n>|Q<n>` (fora do
   quadro é recusado, `ORACLE_SERVES`; sem `--thread` e tocando o quadro, `ORACLE_FISHING`; a verdade entra no
   `ORACLE_HAS_FACTS`); validate `MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; quadro
   no recap (verdade 🔒 só GM) e no `/fios`; `gm/dice_and_oracle.md` §3-A. Réplica: a palavra não pega a deriva
-  (flecha 3/16); quem pega é o `--serves` fechado. P4 (trilha e compensação), P6 e P7 ficaram de fora por ora.
+  (flecha 3/16); quem pega é o `--serves` fechado. **O que sobrou (`88334ff`; o autor pediu para resolver, se
+  servisse ao RPG, e sem compensação retroativa):** P4 e P6 juntas como "cena morta paga". Cena do fio
+  (`intent.thread` ou oráculo `--thread`) sem mudança no quadro é cena morta; depois de 2 seguidas
+  (`#mystery.dead_scenes`, `THREAD_STALE`), a próxima entrega a próxima revelação por outro caminho, com custo, e
+  nunca a verdade inteira. P7 é regra: mistério retirado a pedido do jogador fica `dormant`, com a verdade
+  guardada.
 - 2026-10-12 · revisão do Dev (klein_caelwyn T000049–T000143) · **Treino em cena nunca chega ao relógio.** O
   Klein treinou 6 vezes em cena (19 h de espada, 1 h de barreira), gravadas em `training.<arte>.hours`, que só
   conta para a promoção de rank; o `engine train` (1 teste = 1 semana) nunca rodou. Perda hoje ≈ zero (11 dias
@@ -79,7 +84,7 @@
   mas não se liga ao `attack`. Duas técnicas do Deus-Água (Espelho d'Água, Quebra de Feitiço) só valem
   defendendo e nunca podem ser usadas. Medido (`dev/playtest/estilo_bench.py`): já hoje o Deus-Água vence 65–67%
   dos duelos entre iguais, porque o +2 de dano do Deus-Espada é 5% de um golpe de Santo e as armas do Deus-Norte
-  não existem. Plano e decisões do autor em `dev/plano_defesa_e_estilo.md`.
+  não existem. Plano e decisões do autor em `88334ff:dev/plano_defesa_e_estilo.md`.
   **Resolvido (decisões do autor no plano):** defesa ativa depois do acerto (`attack --apara | --esquiva`, `--tecnica-alvo`, `--defesa-total`, `--protetor`; `combat.json#defense`), escolas vivas (Deus-Água vantagem e contra com folga ≥ 10; Deus-Espada nega a vantagem e soma 25% dos dados; Deus-Norte +2 em `finta`/`desarme` e arma improvisada), técnicas fiéis ao SM §20 (Golpe da Luz, Xeque Sujo, Roubo de Ritmo 3d20, Espelho d'Água, Quebra de Feitiço só ela apara feitiço), zonas (`encounter.json` engaged/far, `NOT_ENGAGED`, `--oportunidade`, recuar), iniciativa lista reação e Estilos, trava de mecânica sem leitor. Bench: todos os duelos entre iguais entre 41 e 61%. Réplica: os 4 ataques reais da campanha dão o mesmo resultado.
 - 2026-10-12 · revisão do Dev · **Multiplicadores de treino mortos.** `progression.json#multipliers` tinha o ×2
   do reencarnado na infância (SM §5-A item 1) e a bênção Crescimento Acelerado (SM XI-4), e nenhum código os lia:
@@ -100,7 +105,7 @@
   (comum, profissional ou rank da arte); (3) o `check` avisa quando uma perícia contra pessoas usa
   `threat:`. Suspeitos: `engine/checks.py` (spec da CD), `rules/checks.json` (passiva por categoria),
   `gm/dice_and_oracle.md`.
-  **Em plano (2026-10-12):** o furo é maior que a furtividade: nada liga a CD a quem resiste. Plano, bench e decisões do autor em `dev/plano_cd_quem_resiste.md`.
+  **Em plano (2026-10-12):** o furo é maior que a furtividade: nada liga a CD a quem resiste. Plano, bench e decisões do autor em `88334ff:dev/plano_cd_quem_resiste.md`.
   **Resolvido (`9badbb5`, `a87f93f`, `0ac2f44`; decisões do autor no plano):** a CD se deriva de quem resiste (`checks.json#forms`): mundo (`mundo:<rank>`), pessoa (`vs:<id|categoria>`, a maior passiva; social pela natureza ou pelo rank, físico pela ficha), disputa (`--disputa`, lista fechada do SM). Ameaça ou número à mão em perícia de pessoa é recusado (`DC_WRONG_FORM`); `form`/`derived` no registro e `DC_SOURCE` na auditoria. Réplica nas 26 CDs reais: 9 mudam, 4 formas velhas recusadas, SM 5/5 (`dev/playtest/cd_replay.py`).
 - 2026-10-11 · klein_caelwyn T000143 · **Quest C narrada sem dado contra PC Santo.** O GM escreveu
   "quests C contra um PC Santo: 2+ ranks acima → sem dado", mas C = Avançado
@@ -917,7 +922,7 @@
 
 
 - 2026-10-04 · rodada 2 · medição da narração (4 turnos reais na sandbox
-  de Brisa; `dev/medicao_narracao.md`) · A auditoria deu 100 % em tudo,
+  de Brisa; `88334ff:dev/medicao_narracao.md`) · A auditoria deu 100 % em tudo,
   mas a rubrica achou dois erros de ordem: a multidão dizia o epíteto
   "o que segurou o rio" um turno antes do feito, e a barqueira Sigrun era
   descrita (trança loira até a cintura) um turno antes de existir na ficha.
@@ -1005,7 +1010,7 @@
   e o owner do selo precisa existir (`rules/laws.json#transfer`,
   `test_laws.py`).
 
-- 2026-10-04 · medição da narração (`dev/medicao_narracao.md`) · A
+- 2026-10-04 · medição da narração (`88334ff:dev/medicao_narracao.md`) · A
   abertura da demo não traz o menu 5+1 no texto (fica registrado; turno
   aplicado não se reescreve); o tick lembrava recuperação de ferimento
   feito depois da noite que o próprio turno atravessou. Corrigido: tick usa
@@ -1163,7 +1168,7 @@
 - 2026-10-03 · desenvolvimento · A primeira versão deixou a wiki vencer o
   Sistema Mestre (ordem das Potências, nome do Deus Dragão, Hitogami como
   entidade) e tratou as decisões do autor como "divergências". Corrigido com
-  o modelo de camadas projeto > obra > RPG (`dev/fidelidade_fonte.md`,
+  o modelo de camadas projeto > obra > RPG (`88334ff:dev/fidelidade_fonte.md`,
   `test_fidelity.py`).
 - 2026-10-03 · desenvolvimento · Quest D da demo pagava 3000 cobres (SM §24:
   10–50). Demo refeita; o engine agora recusa (`QUEST_REWARD`).

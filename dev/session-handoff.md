@@ -1,4 +1,4 @@
-# Handoff do Dev — piloto do jogador cego EM ANDAMENTO, pausado no T07 de 30 (2026-10-11)
+# Handoff do Dev — piloto do jogador cego pausado no T07 de 30; fio de mistério no main (2026-10-12, noite)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
@@ -18,7 +18,7 @@
    também em `dev/achados.md` (Abertos), marcados "piloto j3, parcial".
 5. **Leva de 2026-10-12 (feita, no `main`):** oito achados do jogo resolvidos, o maior o **furo da CD**
    (T000146): a CD se deriva de quem resiste (`mundo:` / `vs:` / `--disputa`, `DC_WRONG_FORM`, `DC_SOURCE`);
-   plano, referências, decisões e réplica em `dev/plano_cd_quem_resiste.md` e `dev/playtest/cd_replay.py`.
+   plano, referências, decisões e réplica em `88334ff:dev/plano_cd_quem_resiste.md` (no git) e `dev/playtest/cd_replay.py`.
    O OOC foi entregue ao autor. **Pendente:** a fase F6 (jogador cego trazendo furo de sistema) no
    `programa.md` da próxima rodada (`dev/proximo_goal.md`).
 6. **Orientação do autor (2026-10-12): o SM é norte, não verdade total.** Quando a engine diz outra coisa,
@@ -29,17 +29,29 @@
 8. **Leva de 2026-10-12, tarde (feita, no `main`: `0983fd9`, `f531877`):** treino com os multiplicadores (reencarnado
    criança ×2, Crescimento Acelerado ×2, juntos ×4) e 20 h de cena = 1 semana (`TRAINING_WEEK_DUE`); **defesa ativa do
    SM §34** (aparar/esquivar depois do acerto, Estilo de quem defende, escolas vivas, finta e desarme, técnicas do §20,
-   zonas de combate). Pesquisa (5e, PF2, GURPS, Mythras, Savage Worlds) e bench em `dev/plano_defesa_e_estilo.md` e
+   zonas de combate). Pesquisa (5e, PF2, GURPS, Mythras, Savage Worlds) e bench em `88334ff:dev/plano_defesa_e_estilo.md` (no git) e
    `dev/playtest/estilo_bench.py`: a regra do Naruto (desvantagem a quem ataca) foi **reprovada** (Deus-Água 90%). O
    OOC desta leva foi entregue ao autor. Pedido do autor: **mecânica de outro RPG, inclusive do Naruto, só depois de
    olhar outros sistemas e medir** (ele acha o Naruto pior que este projeto).
 
+9. **Leva de 2026-10-12, noite (feita, no `main`: `1e894de`, `88334ff` e seguintes):** o achado do T000165 com a
+   correção do autor (o fio de Ithriel **também** se perdia; ele o retirou por isso) virou o **fio de mistério**:
+   verdade antes das pistas (dado sobre candidatos do estado), 3–5 revelações com 3 caminhos, quadro de 1–3
+   perguntas com a ligação (recap e `/fios`), oráculo `--thread --serves R<n>|Q<n>` (fora do quadro é recusado),
+   **cena morta paga** (2 cenas do fio sem mudar o quadro → a próxima entrega a revelação por outro caminho, com
+   custo) e retirar = `dormant` com a verdade guardada. Regra: `gm/dice_and_oracle.md` §3-A e
+   `checks.json#mystery`. Decisões do autor: verdade antes; P1–P7 todas (P4+P6 juntas); **sem compensação
+   retroativa** pelo fio de Ithriel; **os 3 achados do j3 esperam** (não resolver por ora). O OOC desta leva
+   (montar o quadro do `thread_assassinos` e fixar a verdade por dado) foi entregue ao autor.
+10. **Limpeza pedida pelo autor:** planos já feitos saíram da árvore e ficam no git
+   (`git show 88334ff:dev/<plano>.md`: `plano_cd_quem_resiste`, `plano_defesa_e_estilo`, `plano_fios_longos`,
+   `fidelidade_fonte`, `medicao_narracao`); as citações nas regras e nos testes apontam para lá. Branches velhas
+   e a pasta `.claude/worktrees/estilo-treino` apagadas. Daqui em diante: plano feito sai da árvore no fim da leva.
+
 ## 1. Estado
 
-- Tudo no **`main`** (`c7e4523` + o commit deste handoff). Suíte: 411 testes OK (2026-10-12). `validate`
-  válido nas duas campanhas (na `klein_caelwyn`, só `ECHO_MISSING` e `REWARD_DUE`, de jogo).
-- Commit desta leva: o do piloto parcial (transcript, atritos, escolhas, abertura, relatório parcial,
-  snapshot da cópia, este handoff, ponteiros no `proximo_goal.md` e no `achados.md`).
+- Tudo no **`main`**. Suíte: 443 testes OK (2026-10-12, noite). `validate` válido nas duas campanhas (na
+  `klein_caelwyn`, só `ECHO_MISSING` e `REWARD_DUE`, de jogo; o fio de mistério fica inerte até o DM montar o quadro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 
@@ -59,6 +71,7 @@
 | **Treino:** folga positiva × `clock_factor` (reencarnado criança, Crescimento Acelerado; ×4 juntos); 20 h de cena = 1 semana | `progression.json#multipliers`, `#training_clock.hours_per_week` | `TRAINING_AGE`, `TRAINING_WEEK_DUE` |
 | **CD derivada de quem resiste:** `mundo:<rank>` (= `threat:`), `vs:<id\|categoria>[,…]` (a maior passiva; social pela natureza `profile.social_category` ou pelo rank, físico pela ficha), `--disputa <caso> --vs <id>` (lista fechada); registro com `form`/`derived` | `checks.json#forms`, `#contests`, `skills.*.{against, social, resists_with}`; `engine/checks.py#_vs_dc`, `#run_contest` | `DC_WRONG_FORM`, `SOCIAL_CATEGORY`, `CONTEST_UNKNOWN`, `CONTEST_ATTRIBUTE`, `DC_SOURCE` |
 | Quest fechada sem dado do PC grava `resolved_by` (arte 2+ ranks acima ou `sem_resistencia`) · agendado com `at` (período) e lembrete · quem está em cena tem a ficha no local · patrono de graça oferece sem pedido | `ranks.json#scale_resolution`, `calendar.json#day_periods`, `origins.json#patron.unasked_offer` | `QUEST_SCALE`, `SCHEDULED_NO_TIME`, `SCENE_LOCATION_MISMATCH`, `PATRON_STINGY` |
+| **Fio de mistério:** `threads.json#mystery` (pergunta, verdade com `source` D/F/E/K, revelações com 3 caminhos, 1–3 perguntas abertas com `link`); oráculo `--thread --serves`; cena do fio = `intent.thread` ou oráculo do fio; 2 cenas mortas → a próxima entrega a revelação por outro caminho, com custo; retirar = `dormant` | `checks.json#mystery`; `engine/checks.py#run_oracle`, `#mystery_served`; `engine/validate.py#_validate_mystery`; recap | `MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`, `ORACLE_THREAD`, `ORACLE_SERVES`, `ORACLE_FISHING` |
 
 Não feito (fica com o GM): contar a reação gasta por rodada e o "1x/combate" das técnicas (a linha ⏳ e o limite
 saem na ⚙️).

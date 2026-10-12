@@ -25,7 +25,7 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
   `dev/achados.md` (Abertos). Nada corrigido durante o episódio (`programa.md` §9).
 - Pedido do autor na run: ritmo mais rápido (turno composto, mais decisões por turno).
 - **Para o próximo episódio (não muda o j3 no meio): o jogador cego trazendo furo de sistema**
-  (`dev/plano_cd_quem_resiste.md` §4, fase F6). A métrica automática já existe (`DC_SOURCE` no
+  (`88334ff:dev/plano_cd_quem_resiste.md` §4, fase F6). A métrica automática já existe (`DC_SOURCE` no
   `engine narration`). Faltam no `programa.md` da próxima rodada: item do auditor ("toda CD tem forma e
   fonte coerentes com a ficção: quem resiste?"), traço da persona (pergunta "por que 18 para passar por
   três bêbados?" quando o número não bate com a cena) e o código de atrito `NUMERO_SEM_FONTE`. O autor quer
@@ -33,10 +33,6 @@ Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um
 
 ## Fica com o autor (fora do /goal)
 
-- **Fio longo sem linha (2026-10-12):** entrou o núcleo P1+P2+P3+P5 (`1e894de`; `dev/plano_fios_longos.md`
-  §6). Ficaram de fora por ora: **P4** (trilha do jogador: investigação nunca dá "nada", o tempo gasto vira
-  progresso; é a compensação que o autor pediu), **P6** (teto de cenas sem avanço) e **P7** (largar o fio
-  com a verdade guardada). Volta a elas se o quadro e o `--serves` não bastarem no jogo; a P4 pede bench.
 - **Revisões de 2026-10-11: tudo fica, como recomendado**, sobre 123 turnos da `klein_caelwyn`.
   Quase nenhuma dessas regras foi usada, então as que o piloto exercita voltam com os dados dele
   (`dev/playtest/rodada3/programa.md` §5):
