@@ -149,6 +149,26 @@ class EconomyAnchorsTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", Q, "reward.copper", 300), op("rules", "set", Q, "reward.pending", False),
                                  op("rules", "set", Q, "status", "completed")])
 
+    def test_quest_closed_without_roll_needs_the_art_two_ranks_above(self):
+        """Achado klein_caelwyn T000143: "quests C contra um PC Santo, 2+ ranks acima, sem dado"; mas C é Avançado
+        (ranks.json#scale_resolution.guild_rank_to_rank), 1 rank abaixo de Santo: pede check com vantagem. Quest concluída
+        sem dado do PC só é automática pela arte 2+ ranks acima, gravada em resolved_by, ou sem resistência real."""
+        def close(qid, **extra):
+            q = {"id": qid, "title": "Ratos no paiol", "type": "guild", "rank": "E", "giver": "npc_bruno", "status": "completed",
+                 "accepted_by": PC, "objectives": [{"id": "o1", "text": "limpar o paiol", "done": True}],
+                 "progress": {"segments": 1, "filled": 1}, "deadline_day": None, "reward": {"copper": 4, "other": []},
+                 "on_fail": "x", "on_ignore": "x", **extra}
+            res = self.play(state_changes=[create("rules", f"quests/{qid}.json", q)])
+            return [w["message"] for w in res["warnings"] if w["code"] == "QUEST_SCALE"]
+
+        self.assertEqual(len(close("quest_a")), 1)  # E = iniciante; água intermediário fica +1
+        self.assertIn("agua intermediario fica +1", close("quest_b", resolved_by="agua")[0])
+        self.assertEqual(close("quest_c", resolved_by="sem_resistencia"), [])
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "abilities.disciplines.agua", "avancado",
+                                    reason="teste")])
+        self.assertEqual(close("quest_d", resolved_by="agua"), [])
+        self.assertEqual(close("quest_e"), [])  # toda arte da ficha fica 2+ acima: a escala dispensa o nome
+
     def test_long_escort_pays_daily_times_days(self):
         # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
         def escort(days):

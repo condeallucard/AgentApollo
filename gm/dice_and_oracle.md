@@ -84,7 +84,10 @@ faixa, nunca abaixo).
 ## Quando NÃO rolar
 
 - Não há resistência real nem custo relevante: sucesso limpo.
-- Resolução por escala (2+ ranks acima).
+- Resolução por escala (2+ ranks acima), contados pela **arte que age**
+  contra o rank da tarefa; quest de guilda vale `guild_rank_to_rank` (C = Avançado,
+  então Santo fica só +1: rola com vantagem). Quest fechada assim grava a
+  arte em `resolved_by` (`QUEST_SCALE`).
 - Tarefa de faixa de atributo inferior (SM §6).
 - "A cena é importante" não é motivo para rolar nem para subir a CD.
 - **Teste social do PC** (CD `social:`) só existe se o jogador escolheu a

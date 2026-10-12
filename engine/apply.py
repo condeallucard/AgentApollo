@@ -108,6 +108,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
+    _check_quest_scale(c, turn, rep, original_docs)
     _check_marriages(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
@@ -457,6 +458,35 @@ def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
             if not any(r.startswith("causa:") for r in reasons) or not (events or mismanaged):
                 rep.error("BANK_RUN_UNCAUSED", f"{rel}: confiança do banco {b_conf}→{a_conf} sem reason 'causa:<…>' e causa real "
                                                f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
+
+
+def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quest de guilda concluída sem dado do PC só é automática pela arte que fica 2+ ranks acima do rank da quest
+    (SM §34; achado klein_caelwyn T000143: "PC Santo, 2+ acima" de quest C, que é Avançado, 1 rank abaixo)."""
+    u = c.universe
+    pc = c.meta.get("player_character")
+    if any(r.get("actor") == pc for r in turn.get("rolls") or []) or any(r.get("caster") == pc for r in turn.get("casts") or []):
+        return
+    ab = (c.character(pc) or {}).get("abilities") or {}
+    arts = dict(ab.get("disciplines") or {})
+    if (ab.get("sword") or {}).get("rank"):
+        arts["espada"] = ab["sword"]["rank"]
+    gap = int(u.rules("ranks")["scale_resolution"]["narrative_if_rank_diff_at_least"])
+    for rel, before in originals.items():
+        q = c.load(rel, {}) if rel.startswith("quests/") else {}
+        if q.get("status") != "completed" or (before or {}).get("status") == "completed" or q.get("rank") not in u.guild_ranks:
+            continue
+        task = R.guild_rank_as_rank(u, q["rank"])
+        diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
+        auto = [a for a, d in diff.items() if d >= gap]
+        how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice_and_oracle.md, "Quando NÃO rolar")
+        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)):
+            continue
+        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha")
+        rep.warn("QUEST_SCALE", f"{q.get('id')} ({q['rank']} = {task}) concluída sem dado do PC ({said}): só é automática pela arte "
+                                f"{gap}+ ranks acima ({', '.join(f'{a} {arts[a]}' for a in auto) or 'nenhuma'}), gravada em "
+                                f"resolved_by; com outra arte, role check --vs-rank {task}; sem resistência real, resolved_by "
+                                f"\"sem_resistencia\" (rules/ranks.json#scale_resolution)")
 
 
 def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
