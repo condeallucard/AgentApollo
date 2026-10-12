@@ -60,7 +60,7 @@ Para cada ação:
      matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com
      1 PV em 1d4 horas), não `morrendo`; com lâmina, ataque de chapa com
      desvantagem (`combat.json#nonlethal`).
-2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|threat:<rank>`.
+2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|mundo:<rank>`; contramagia: `check --disputa contramagia --vs <id>`.
    Custo de mana: `ranks.json#mana_cost` × sobrecarga (`inc` em
    `stats.mana.current`, `by: rules`).
 3. **Dano:** `roll <dado> --campaign <c> --turn T…` — feitiço

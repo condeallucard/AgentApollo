@@ -16,6 +16,9 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - teste: `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
      (perícia de `rules/checks.json#skills` dá o atributo; antecedente só por `--domain`; técnica com Estilo
      por `--tecnica`, quando a condição dela vale; ou `--attr` cru)
+   - **quem resiste?** a CD se deriva, não se escolhe: ninguém → `--dc mundo:<rank>`; alguém → `--dc vs:<id|categoria>`
+     (a passiva dele; extra = linha do SM §35; grupo = a maior); os dois fazendo o mesmo → `--disputa <caso> --vs <id>`.
+     A ameaça nunca mede quem olha (`DC_WRONG_FORM`; `gm/dice_and_oracle.md`, "Quem resiste?")
    - régua 📏 do `turn new`: a prosa narra no piso dela (casual pelo atributo efetivo, a sério pelo rank da arte)
    - 📐 do `check`/`attack`: o sucesso entrega a faixa da folga (raspando, limpo, com sobra, escala), nem mais nem
      menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice_and_oracle.md`)

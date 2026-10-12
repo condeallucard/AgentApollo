@@ -497,6 +497,9 @@ importância dele (`rules/rewards.json#rank_by_importance`).
              "source": "engine", "total": 19, "dc": 12, "dc_basis": "CA do bandido", "margin": 7, "degree": "success"},
             {"id": "r2", "actor": "pc_rudi", "purpose": "dano", "formula": "1d8", "dice": [6], "kept": 6, "modifier": 0,
              "source": "engine", "total": 6}],
+  // rolagem do check grava também "form" (mundo | pessoa | disputa | regra | mao: quem resistiu, rules/checks.json#forms)
+  // e "derived" (false = número à mão ou :N escolhido na faixa social). A disputa grava duas: a de quem resiste
+  // (sem dc) e a de quem age, com "dc" = total do outro + 1, "contest" e "margin" contra o total dele.
   "oracle": [],
   "resolution": "Acerta; 1d8 = 6 de dano",
   // oracle (quando há): {"question": "há…?", "likelihood": "improvavel", "chance": 30, "why": "…", "roll": 16,

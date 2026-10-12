@@ -21,9 +21,33 @@ jogador (`source: "player"`).
 ## Teste (check)
 
 ```bash
-python3 -m engine check <c> --actor pc_rudi --attr CON --rank-of agua --dc threat:C --turn T000012
-python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain física --dc 15 --turn T000012
+python3 -m engine check <c> --actor pc_rudi --attr CON --rank-of agua --dc mundo:C --turn T000012
+python3 -m engine check <c> --actor pc_rudi --skill furtividade --dc vs:npc_maga,comum --turn T000012
+python3 -m engine check <c> --actor pc_rudi --disputa contramagia --vs npc_maga --rank-of agua --turn T000012
 ```
+
+### Quem resiste? (a forma não é escolha, ela se deriva)
+
+Antes do dado, uma pergunta com uma resposta só, na ficção: **tem alguém do
+outro lado?** (`rules/checks.json#forms`; achado klein_caelwyn T000146).
+
+| Forma | Quando | CD |
+|---|---|---|
+| **Mundo** | ninguém resiste: decifrar, escalar, segurar a abóbada, fechadura, rio, pista sem autor | `--dc mundo:<rank>` (a tabela de ameaça pelo rank do **obstáculo**; `threat:` é o mesmo número) |
+| **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`: a **passiva de quem resiste**. Ficha: `vs:<id>` (10 + mod do atributo da perícia de resistência + rank da arte que ela admite). Extra sem ficha: `vs:<categoria>`, a linha da tabela de mortais do SM §35 no meio da faixa (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19). Grupo: `vs:a,b,comum`, a maior passiva |
+| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista fechada do SM (`#contests`: leitura_duelo, clash, contramagia, aparar). Quem age precisa superar o total do outro; o empate segue o caso |
+
+- **A tabela de ameaça mede monstro, não quem olha.** Perícia que sempre
+  tem alguém do outro lado (`against: pessoa`: Furtividade, Intuição,
+  Persuasão, Intimidação, Enganação) com `mundo:`/`threat:` ou número à mão
+  é recusada (`DC_WRONG_FORM`).
+- **A categoria do extra se grava** na primeira aparição (esboço ou nota da
+  cena) e não muda depois: a maga desertora é "profissional" hoje e amanhã.
+- O ⚙️ diz a forma (`contra o mundo: ninguém resiste`, `passiva de quem
+  resiste: …`). O jogador confere com a cena; se há alguém olhando e o ⚙️
+  diz "mundo", o erro está à vista.
+- Todo registro de rolagem grava `form` e `derived`: número à mão e `:N`
+  escolhido na faixa social saem `derived: false`.
 
 - **Atributo e rank vêm da ficha.** `--rank-of` = disciplina (`agua`,
   `fogo`…) ou `espada`. Touki e traços somam automaticamente.
@@ -39,12 +63,13 @@ python3 -m engine check <c> --actor pc_rudi --skill investigacao --domain físic
   declarado uma vez, com o jogador, num turno `meta.config`.
 - **Régua (📏):** o check imprime a faixa do atributo efetivo; o `turn new`
   e o `recap` imprimem a régua inteira do PC. É o piso da prosa.
-- **CD de tabela:** `threat:<F..S>[:boss]` · `social:<comum|profissional|elite_mortal|santo_mente_treinada|rei_entidade_menor|divino>[:N]`
+- **CD de tabela:** `mundo:<F..S>[:boss]` (= `threat:`) · `vs:<id|categoria>[,…]`
+  · `social:<comum|profissional|elite_mortal|santo_mente_treinada|rei_entidade_menor|divino>[:N]`
   · `ac:<id>` · `passive:<id>:<ATR>`. Número solto (`--dc 15`) aparece
-  marcado "⚠️ À MÃO".
+  marcado "⚠️ À MÃO" e é recusado em perícia de pessoa.
 - **Resolução por escala:** `--vs <id>` contra quem tem ficha; `--vs-rank
   <rank>` sozinho quando o alvo não tem ficha (rastro, fechadura, tarefa).
-  Com `--rank-of`, a CD `threat:<rank>` já aplica a escala sozinha: a
+  Com `--rank-of`, a CD `mundo:<rank>` já aplica a escala sozinha: a
   tarefa tem o rank da ameaça. 2+ ranks acima → sucesso automático, sem
   dado; 1 acima → vantagem; abaixo → desvantagem.
 - `--adv` / `--dis` para vantagem/desvantagem de situação (guia de
@@ -162,7 +187,7 @@ Se a existência deu NÃO, não se rola a descoberta: não há o que achar ali.
 adulterado, carta oculta, objeto guardado) tem a CD da passiva de quem
 escondeu, no atributo do jeito que escondeu: `--dc passive:<autor>:INT` em
 papel e registro, `:AGI` em objeto. Pista sem autor (rastro, ruína, resíduo)
-vai pela ameaça do rank (`threat:<rank>`). A faixa de ameaça não mede quem
+vai pela ameaça do rank (`mundo:<rank>`). A faixa de ameaça não mede quem
 escondeu: CD crua aqui supõe um autor que a ficha não tem
 (`rules/checks.json#skills.*.hidden_dc`; achado klein_caelwyn T000125).
 

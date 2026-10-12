@@ -15,6 +15,7 @@ import unittest
 from support import PC, SandboxCase
 
 from engine import checks
+from engine.apply import apply_turn
 from engine import dice as dice_mod
 from engine import rules as R
 from engine.errors import EngineError
@@ -441,6 +442,71 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class WhoResistsTest(SandboxCase):
+    """Achado klein_caelwyn T000146: furtividade contra desertores com --dc threat:B (18, a CD de ENFRENTAR um bando B),
+    quando a régua é a Percepção de quem olha. Nada ligava a CD a quem resiste: 3 de 30 CDs da campanha usaram a ameaça
+    contra pessoas, todas para cima. Quem resiste? Ninguém: mundo (a tabela de ameaça). Alguém: a passiva dele (ficha) ou
+    a linha da tabela de mortais do SM §35 no meio da faixa (extra); grupo = a maior. Os dois fazendo o mesmo: disputa,
+    só nos casos do SM (rules/checks.json#forms, #contests; dev/plano_cd_quem_resiste.md)."""
+
+    def code(self, *a, **kw):
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(self.c, *a, **kw)
+        return ctx.exception.code
+
+    def test_person_skill_refuses_the_threat_table_and_hand_dc(self):
+        for dc in ("threat:B", "mundo:B", "18"):
+            self.assertEqual(self.code(PC, None, dc, skill="furtividade"), "DC_WRONG_FORM", dc)
+        self.assertEqual(self.code(PC, "AGI", "vs:comum"), "BAD_DC")  # sem perícia não se sabe com o que se resiste
+
+    def test_extra_is_the_sm_row_and_a_sheet_reads_the_resisting_skill(self):
+        res = checks.run_check(self.c, PC, None, "vs:comum", skill="furtividade", rng=scripted(10))
+        self.assertEqual((res["roll"]["dc"], res["roll"]["form"], res["roll"]["derived"]), (9, "pessoa", True))
+        res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="furtividade", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 10)  # Percepção de Bruno: CON 10 → 10 + 0
+        self.assertIn("npc_bruno Percepção 10", res["provenance"])
+        res = checks.run_check(self.c, PC, None, "vs:npc_carla", skill="atletismo", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 12)  # Atletismo admite espada: FOR 10 + espada intermediário +2
+        res = checks.run_check(self.c, PC, None, "vs:npc_bruno,comum,profissional", skill="furtividade", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 13)  # o grupo passa pelo mais atento
+        self.assertIn("a maior", res["provenance"])
+
+    def test_world_form_is_said_and_a_chosen_number_is_not_derived(self):
+        res = checks.run_check(self.c, PC, "INT", "mundo:C", rng=scripted(10))
+        self.assertEqual((res["roll"]["dc"], res["roll"]["form"]), (15, "mundo"))
+        self.assertIn("contra o mundo: ninguém resiste", res["provenance"])
+        self.assertFalse(checks.run_check(self.c, PC, "CAR", "social:elite_mortal:16", vs="npc_bruno", rng=scripted(10))["roll"]["derived"])
+        self.assertFalse(checks.run_check(self.c, PC, "INT", "17", rng=scripted(10))["roll"]["derived"])
+
+    def test_social_form_still_needs_the_player_or_someone_who_resists(self):
+        free = self.propose(player_input="Pedir ao guarda que me deixe passar")
+        self.assertEqual(self.code(PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")
+        checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
+
+    def test_contest_is_a_closed_list_and_the_actor_must_beat_the_total(self):
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_contest(self.c, PC, "queda_de_braco", "npc_bruno")
+        self.assertEqual(ctx.exception.code, "CONTEST_UNKNOWN")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_contest(self.c, PC, "contramagia", "npc_bruno", attr="CAR")
+        self.assertEqual(ctx.exception.code, "CONTEST_ATTRIBUTE")
+        # contramagia: Ana CON 15 +2, água intermediário +2 = +4; Bruno CON 10, fogo iniciante +1; 1 rank acima → vantagem
+        res = checks.run_contest(self.c, PC, "contramagia", "npc_bruno", rng=scripted(10))
+        self.assertEqual((res["opponent_roll"]["total"], res["roll"]["total"], res["roll"]["mode"]), (11, 14, "adv"))
+        self.assertEqual((res["roll"]["dc"], res["roll"]["degree"], res["roll"]["form"]), (12, "success", "disputa"))
+        # aparar: Ana sem espada (AGI 10, +0) contra Carla (espada intermediário, +2): 14 contra 12+2 → empate, quem apara segura
+        res = checks.run_contest(self.c, PC, "aparar", "npc_carla", rng=scripted(12, 14))
+        self.assertEqual(res["roll"]["degree"], "failure")
+        self.assertIn("empate", res["tie"])
+
+    def test_contest_rolls_go_to_the_turn_and_apply(self):
+        tid = self.propose()
+        checks.run_contest(self.c, PC, "contramagia", "npc_bruno", turn=tid, rng=scripted(10))
+        rolls = self.c.load(f"turns/{tid}.json")["rolls"]
+        self.assertEqual([r["actor"] for r in rolls], ["npc_bruno", PC])
+        apply_turn(self.c, tid)  # as duas rolagens estão no log e no registro: ROLL_HIDDEN e ROLL_DEGREE passam
+
+
 class SkillCheckTest(SandboxCase):
     """Achado klein_caelwyn T000081: o check recebia --attr cru e o DM escolhia de cabeça; a vantagem do antecedente
     ia por --adv à mão (26 etiquetas [Antecedente] em 68 menus). A tabela rules/checks.json#skills diz o atributo,
@@ -451,7 +517,7 @@ class SkillCheckTest(SandboxCase):
           "domain_skills": {"física": ["investigacao", "conhecimento"], "didática": ["persuasao"]}}
 
     def test_skill_gives_the_attribute(self):
-        res = checks.run_check(self.c, PC, None, "15", skill="persuasao", rng=scripted(10))
+        res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", rng=scripted(10))
         self.assertEqual(res["roll"]["attribute"], "CAR")
         self.assertEqual(res["roll"]["skill"], "persuasao")
         self.assertIn("Persuasão → CAR (rules/checks.json#skills)", res["provenance"])

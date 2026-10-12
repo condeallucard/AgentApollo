@@ -16,7 +16,8 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import cli, memory, narration
+from engine import checks, cli, memory, narration
+from engine.apply import apply_turn
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
 MENU_TXT = "1. Seguir o rastro\n2. Voltar à vila\n3. Falar com Bruno\n4. Montar guarda\n5. Dormir\n6. Outra ação (descreva)"
@@ -83,6 +84,18 @@ class NarrationAuditTest(SandboxCase):
                             mentions=[PC, "npc_bruno", "npc_elsa"])
         self.assertFalse(checks["FIRST_LOOK"])
 
+
+    def test_dc_without_source_is_counted(self):
+        """Achado klein_caelwyn T000146 (dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a
+        métrica que o piloto do jogador cego conta; o número à mão aparece na auditoria do fim da sessão."""
+        def dc_source(dc):
+            tid = self.propose(narrative=GOOD, menu=MENU, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])
+            checks.run_check(self.c, PC, "INT", dc, turn=tid, rng=lambda sides: 10)
+            apply_turn(self.c, tid)
+            return {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [tid])["turns"][0]["checks"]}.get("DC_SOURCE")
+
+        self.assertFalse(dc_source("17"))
+        self.assertTrue(dc_source("mundo:C"))
 
     def test_pc_worn_item_is_the_players_to_remove(self):
         """Achado klein_caelwyn T000067: 'Ele tirou a faixa por último' sem o jogador pedir. Item que o PC usa por escolha

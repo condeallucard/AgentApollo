@@ -114,6 +114,7 @@ def band_index(u: Universe, value: int) -> int:
 def task_band(u: Universe, dc_spec: str) -> int | None:
     """Faixa da tarefa pela CD de tabela (social:<cat>, threat:<rank>); None se a CD não diz (rules/attributes.json#task_bands)."""
     head, _, rest = str(dc_spec).partition(":")
+    head = "threat" if head == "mundo" else head
     table = u.rules("attributes").get("task_bands", {}).get(head) if head in ("social", "threat") else None
     return table.get(rest.split(":")[0]) if isinstance(table, dict) else None
 

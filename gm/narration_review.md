@@ -22,6 +22,7 @@ python3 -m engine narration <c> --turn T…
 | `NO_RECAP` | a narração do primeiro parágrafo não repete o que o jogador escreveu (falas em travessão ou aspas não contam: fala declarada em discurso direto é cena) |
 | `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`; linha de mecânica e opção de menu não são fala; termo com maiúscula só casa com maiúscula; "Terra" disciplina, chão ou Terra Sagrada não conta) |
 | `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
+| `DC_SOURCE` | toda CD saiu de ficha ou tabela pela forma (`derived`): número à mão ou `:N` escolhido na faixa social falha; registro anterior às formas não conta (`rules/checks.json#forms`) |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
 | `PC_ITEM` | item que o PC usa por escolha (vestuário, equipado) não sai pela narração sem o jogador dizer; NPC que tira é evento |
 | `BODY_SHOWN` | em turno `nudez`, a prosa usa ao menos metade das palavras (mínimo 3) do `profile.body` de cada NPC que se despe no beat (`exposed`, ou todos os envolvidos) |

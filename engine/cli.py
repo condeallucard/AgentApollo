@@ -129,6 +129,12 @@ def cmd_apply(args) -> int:
 def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    if args.disputa or not args.dc:
+        if not (args.disputa and args.vs) or args.dc:
+            raise EngineError("BAD_ARGS", "diga quem resiste: --dc <forma> (mundo:C, vs:<quem>…) ou --disputa <caso> --vs <id>")
+        res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
+                                 vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie")) if x))
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica)
@@ -384,7 +390,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--domain", help="domínio do antecedente do PC que cobre a perícia → vantagem (config.background.domain_skills)")
     sp.add_argument("--tecnica", help="Estilo: técnica da ficha com mechanics.advantage → vantagem quando a condição vale "
                                       "(rules/swordsmanship.json#technique_mechanics)")
-    sp.add_argument("--dc", required=True, help="threat:C[:boss] · social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · 15")
+    sp.add_argument("--dc", help="quem resiste? ninguém: mundo:C[:boss] · alguém: vs:<id|categoria>[,…] (a maior passiva) · "
+                                 "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · rule:<arq>#<caminho> · 15 (à mão)")
+    sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests: leitura_duelo, clash, "
+                                      "contramagia, aparar), com --vs <id>; no lugar de --dc")
+    sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
+    sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
     sp.add_argument("--vs", help="alvo (resolução por escala)")
     sp.add_argument("--vs-rank", dest="vs_rank", help="rank do alvo (rank ou rank de guilda)")

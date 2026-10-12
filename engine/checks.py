@@ -95,7 +95,7 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
     if head.isdigit() or head == "fixed":
         value = int(parts[-1])
         return value, f"CD {value} ⚠️ À MÃO (sem tabela)", True
-    if head == "threat":
+    if head in ("threat", "mundo"):  # mundo: o mesmo número, dito pela forma (rules/checks.json#forms)
         boss = len(parts) > 2 and parts[2] == "boss"
         value = R.threat_dc(u, parts[1], boss)
         return value, f"CD {value} = ameaça {parts[1]}{' chefe' if boss else ' padrão'} (rules/checks.json#threat_dc)", False
@@ -130,7 +130,50 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
         attr = u.attribute(parts[2])
         value = 10 + R.modifier(u, target["stats"]["attributes"][attr])
         return value, f"CD {value} = 10 + mod {attr} de {parts[1]} (ficha)", False
-    raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (threat:C · social:profissional · ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
+    raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (mundo:C · vs:<id|categoria>[,…] · social:profissional · "
+                                f"ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
+
+
+def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tuple[int, str, int | None]:
+    """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
+    tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite;
+    grupo = a maior. Devolve (cd, procedência, faixa da tarefa) — achado klein_caelwyn T000146."""
+    u = c.universe
+    if not entry or not entry.get("resists_with"):
+        raise EngineError("BAD_DC", "vs:<quem> pede --skill com 'resists_with' (rules/checks.json#skills); atributo cru: passive:<id>:<ATR>")
+    _, rentry = R.skill(u, entry["resists_with"])
+    cats = {k for k in u.rules("checks")["social_dc"] if k != "source"}
+    bands = u.rules("attributes").get("task_bands", {}).get("social", {})
+    found = []
+    for who in [w.strip() for w in spec.split(":", 1)[1].split(",") if w.strip()]:
+        if who in cats:
+            v = R.social_dc(u, who)
+            found.append((v, f"{who} {v}", bands.get(who)))
+            continue
+        ch = _who(c, who, turn)
+        if ch is None:
+            raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})")
+        val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
+        ab = ch.get("abilities") or {}
+        arts = dict(ab.get("disciplines") or {})
+        if (ab.get("sword") or {}).get("rank"):
+            arts["espada"] = ab["sword"]["rank"]
+        ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
+        rk = max(ranks, key=u.rank_index) if ranks else None
+        rb = R.attack_bonus(u, rk) if rk else 0
+        rb = 0 if rb == "narrative" else int(rb)
+        v = 10 + R.modifier(u, val) + rb
+        found.append((v, f"{who} {rentry['name']} {v}" + (f" (rank {rk} {rb:+d})" if rb else ""), R.band_index(u, val)))
+    if not found:
+        raise EngineError("BAD_DC", "vs: sem ninguém: vs:<id> ou vs:<categoria>, grupo separado por vírgula")
+    dc = max(f[0] for f in found)
+    note = (f"CD {dc} = passiva de quem resiste: {' · '.join(f[1] for f in found)}" + (" → a maior" if len(found) > 1 else "")
+            + " (rules/checks.json#forms)")
+    return dc, note, max((f[2] for f in found if f[2] is not None), default=None)
+
+
+FORMS = {"threat": "mundo", "mundo": "mundo", "vs": "pessoa", "social": "pessoa", "passive": "pessoa", "ac": "pessoa",
+         "death": "regra", "rule": "regra"}
 
 
 def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
@@ -143,7 +186,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
-    skill_note = None
+    skill_note, entry = None, None
     if skill:
         skill, entry = R.skill(u, skill)
         if attr and u.attribute(attr) != entry["attribute"]:
@@ -177,12 +220,25 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     rank_bonus = R.attack_bonus(u, rank) if rank else 0
     if rank_bonus == "narrative":
         rank_bonus = 0
-    dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+    spec = str(dc_spec).split(":")
+    if entry and entry.get("against") == "pessoa" and (spec[0] in ("threat", "mundo", "fixed") or spec[0].isdigit()):
+        cats = ", ".join(k for k in u.rules("checks")["social_dc"] if k != "source")
+        raise EngineError("DC_WRONG_FORM", f"{entry['name']} sempre tem alguém do outro lado: a CD é a passiva de quem resiste, "
+                                           f"--dc vs:<id> (ficha) ou vs:<categoria> ({cats}); grupo: vs:a,b,comum (a maior). A ameaça "
+                                           f"mede monstro, não quem olha (SM §35; rules/checks.json#forms; achado klein_caelwyn T000146)")
+    task_band = None
+    if spec[0] == "vs":
+        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn), False
+    else:
+        dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+    if spec[0] in ("threat", "mundo"):
+        dc_note += " · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)"
     if manual_dc and skill and entry.get("hidden_dc"):  # achado klein_caelwyn T000125: CD 18 à mão contra a passiva 13 da autora
         dc_note += f" · se alguém escondeu, a CD é a passiva dele: --dc {entry['hidden_dc']} (rules/checks.json#skills)"
     is_pc = actor == c.meta.get("player_character")
-    if is_pc and str(dc_spec).split(":")[0] == "social":
-        _guard_social_check(c, turn, skill, attr, vs)
+    if is_pc and (spec[0] == "social" or (spec[0] == "vs" and entry.get("social"))):
+        ids = [w for w in spec[-1].split(",") if spec[0] == "vs" and c.character(w.strip())]  # quem tem ficha resiste de fato
+        _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None))
 
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if domain_note:
@@ -196,8 +252,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     prov.append(dc_note)
 
     scale = "normal"
-    spec = str(dc_spec).split(":")
-    if not vs and not vs_rank and rank and spec[0] == "threat" and len(spec) > 1:
+    if not vs and not vs_rank and rank and spec[0] in ("threat", "mundo") and len(spec) > 1:
         vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
     if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
         target = _who(c, vs, turn) if vs else {}
@@ -211,7 +266,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if scale == "auto_success":
         gap, why = u.rank_index(rank) - u.rank_index(trank), "ranks acima"
     else:  # SM §6: tarefa de faixa inferior = narrativo; a faixa sai da CD de tabela ou do atributo de quem resiste
-        tb = R.task_band(u, dc_spec)
+        tb = task_band if spec[0] == "vs" else R.task_band(u, dc_spec)
         if tb is None and spec[0] == "passive" and len(spec) > 2:
             opp = _who(c, spec[1], turn)
             tb = R.band_index(u, R.effective_attribute(u, opp, u.attribute(spec[2]))[0]) if opp else None
@@ -223,7 +278,9 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                         f"feito casual, sem dado (SM §6; rules/attributes.json#task_bands)")
 
     total_mod = mod + int(rank_bonus) + int(bonus)
-    record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus)}
+    record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus),
+              # derivada = saiu de ficha ou tabela sem escolha; :N na faixa social é escolha (métrica do piloto, plano_cd §3)
+              "form": FORMS.get(spec[0], "mao"), "derived": not manual_dc and not (spec[0] == "social" and len(spec) > 2)}
     if skill:
         record["skill"] = skill
     if vs:
@@ -282,6 +339,87 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
     if turn:
         attach_roll(c, turn, record)
+    return out
+
+
+def _contest_rank(u, ch: dict, kind: str | None, rank_of: str | None) -> tuple[str | None, str | None]:
+    """(arte, rank) que soma na disputa: 'espada', 'disciplina' (a pedida ou a maior) ou 'arte' (a pedida ou a maior de todas)."""
+    ab = ch.get("abilities") or {}
+    arts = {} if kind in (None, "espada") else dict(ab.get("disciplines") or {})
+    if kind in ("espada", "arte") and (ab.get("sword") or {}).get("rank"):
+        arts["espada"] = ab["sword"]["rank"]
+    if rank_of:
+        return (rank_of, arts[rank_of]) if rank_of in arts else (None, None)
+    return max(arts.items(), key=lambda kv: u.rank_index(kv[1])) if arts else (None, None)
+
+
+def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None = None, vs_attr: str | None = None,
+                rank_of: str | None = None, vs_rank_of: str | None = None, mode: str = "normal", purpose: str = "",
+                turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
+    """Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos que o SM
+    nomeia. Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie' do caso. A escala vem antes."""
+    u = c.universe
+    table = u.rules("checks").get("contests") or {}
+    spec = table.get(case)
+    if not isinstance(spec, dict):
+        raise EngineError("CONTEST_UNKNOWN", f"disputa fora da lista fechada do SM: {case} "
+                                             f"({', '.join(k for k, v in table.items() if isinstance(v, dict))}; rules/checks.json#contests)")
+    allowed = [u.attribute(a) for a in spec["attributes"]]
+    sides = []
+    for who, a, r_of in ((actor, attr, rank_of), (vs, vs_attr, vs_rank_of)):
+        ch = _who(c, who, turn)
+        if ch is None:
+            raise EngineError("REF", f"inexistente: {who}")
+        if a and u.attribute(a) not in allowed:
+            raise EngineError("CONTEST_ATTRIBUTE", f"'{case}' usa {'/'.join(allowed)}, não {u.attribute(a)} (rules/checks.json#contests)")
+        a = u.attribute(a) if a else max(allowed, key=lambda x: R.effective_attribute(u, ch, x)[0])
+        value = R.effective_attribute(u, ch, a)[0]
+        art, rank = _contest_rank(u, ch, spec.get("rank"), r_of)
+        rb = R.attack_bonus(u, rank) if rank else 0
+        sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)),
+                      "art": art, "rank": rank, "note": f"{who}: {a} {value} → {R.modifier(u, value):+d}"
+                      + (f" · {art} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")})
+    me, other = sides
+    scale = R.scale_resolution(u, me["rank"], other["rank"]) if me["rank"] and other["rank"] else "normal"
+    prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"]]
+    if scale != "normal":
+        prov.append(f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
+    base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case}
+    if scale == "auto_success":
+        record = dict(base, actor=actor, attribute=me["attr"], vs=vs, dc=None, dc_basis=f"disputa '{case}': 2+ ranks acima, sem dado",
+                      formula=None, dice=[], kept=None, modifier=me["mod"], total=None, margin=None, degree="auto_success", source="scale")
+        out = {"line": f"🎲 disputa {case}: sem rolagem — {DEGREE_PT['auto_success']}", "provenance": "⚙️ " + " · ".join(prov), "roll": record}
+        if turn:
+            attach_roll(c, turn, record)
+        return out
+    mode = {"advantage": "adv", "disadvantage": "dis"}.get(scale, mode)
+    rolls = []
+    for side, m in ((other, "normal"), (me, mode)):
+        expr = f"1d20{side['mod']:+d}"
+        res = dice_mod.roll(expr, mode=m, rng=rng)
+        log = dice_mod.append_log(c.root, {"expr": expr, "mode": m, "dice": res["dice"], "kept": res["kept"], "modifier": side["mod"],
+                                           "total": res["total"], "source": "engine", "purpose": base["purpose"], "turn": turn,
+                                           "actor": side["who"]})
+        rolls.append(dict(base, actor=side["who"], attribute=side["attr"], formula=expr, mode=m, dice=res["dice"], kept=res["kept"],
+                          modifier=side["mod"], total=res["total"], source="engine", log_id=log["id"], natural=res["natural"]))
+    theirs, mine = rolls
+    dc = theirs["total"] + 1
+    degree = R.degree(u, mine["total"], dc, mine.pop("natural"))
+    theirs.pop("natural")
+    margin = mine["total"] - theirs["total"]
+    mine.update({"vs": vs, "dc": dc, "dc_basis": f"CD {dc} = total de {vs} ({theirs['total']}) + 1: precisa superar (disputa '{case}')",
+                 "degree": degree, "margin": margin})
+    line = (f"🎲 disputa {case}: {actor} {mine['formula']} = [{', '.join(map(str, mine['dice']))}] = {mine['total']} × {vs} "
+            f"{theirs['formula']} = [{', '.join(map(str, theirs['dice']))}] = {theirs['total']} → {DEGREE_PT[degree]} (margem {margin:+d})")
+    out = {"line": line, "provenance": "⚙️ " + " · ".join(prov), "roll": mine, "opponent_roll": theirs}
+    if margin == 0:
+        out["tie"] = f"⚖️ empate: {spec['tie']}"
+    elif spec.get("through_margin") is not None:
+        out["tie"] = (f"⚡ margem {abs(margin)} ≥ {spec['through_margin']}: a técnica vencedora atravessa" if abs(margin) >= int(spec["through_margin"])
+                      else f"⚖️ margem {abs(margin)} < {spec['through_margin']}: {spec['tie']}")
+    if turn:
+        attach_roll(c, turn, theirs)
+        attach_roll(c, turn, mine)
     return out
 
 

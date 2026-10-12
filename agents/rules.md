@@ -11,14 +11,18 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
 1. Há resistência real ou custo relevante? Se não: sucesso limpo, sem dado.
 2. Resolução por escala (`ranks.json#scale_resolution`): 2+ ranks acima →
    automático.
-3. CD pela **natureza** do alvo: `threat:<rank>`, `social:<categoria>`,
-   `ac:<id>`, `passive:<id>:<ATR>` (`checks.json`), `death` (teste de morte)
-   ou qualquer CD numérica de tabela com `rule:<arquivo>#<caminho>` (ex.:
-   `rule:combat#hp_recovery.first_aid.dc`) — nunca um número solto.
+3. **Quem resiste?** (`checks.json#forms`, `gm/dice_and_oracle.md`). Ninguém:
+   `mundo:<rank>` (a tabela de ameaça pelo rank do obstáculo). Alguém: a
+   passiva dele, `vs:<id>` (ficha) ou `vs:<categoria>` (extra, a linha da
+   tabela de mortais do SM §35), grupo `vs:a,b` (a maior). Os dois fazendo o
+   mesmo: `--disputa <caso> --vs <id>` (lista fechada). Também `social:<categoria>`,
+   `ac:<id>`, `passive:<id>:<ATR>`, `death` ou `rule:<arquivo>#<caminho>` (ex.:
+   `rule:combat#hp_recovery.first_aid.dc`) — nunca um número solto, e nunca a
+   ameaça contra quem olha (`DC_WRONG_FORM`).
 4. Rola pelo engine (`check`, `roll`) com `--turn`; nunca de cabeça.
    Desfecho de tentativa (perceber, achar, convencer) é `check` com a ficha
    de quem tenta, nunca oráculo; sem alvo com ficha, `--vs-rank` ou a CD
-   `threat:<rank>` aplicam a escala.
+   `mundo:<rank>` aplicam a escala.
    Feitiço: `engine cast` (custo de mana × sobrecarga, Canto de Amplificação,
    rank efetivo e dano pela ficha e por `ranks.json`/`magic.json`; o `apply`
    recusa custo divergente — `CAST_MISMATCH`). O rank sai do efeito pedido
