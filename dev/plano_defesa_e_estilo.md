@@ -115,3 +115,14 @@ S2, S3 e S4 passam em todos. Leitura:
   `estilo_bench.py D3c+25%`). A 50% também passa (pior 61%), mas é mudança maior; fica a menor.
 - A esquiva não vale contra feitiço, e só a Quebra de Feitiço apara magia (o autor lembrou que quebrar feitiço é
   raro no mundo). Contra magia seguem barreira, contramagia (Santo+) e Touki Pleno.
+
+## 8. O que entrou (2026-10-12)
+
+`rules/combat.json#defense` e `#engagement`, `checks.json#contests.{finta, desarme}` (o `aparar` saiu da lista: é a reação
+do golpe), `swordsmanship.json#schools` e o catálogo de técnicas; `engine/checks.py` (`_defend`, `_check_engagement`,
+`_kit`), `engine/dice.py` (`adv3`), `engine/validate.py` (`ENGAGEMENT`, vocabulário novo); `tests/test_defense.py` (18 testes,
+todos reprovam no código anterior). Réplica: `validate` válido nas duas campanhas; os 4 ataques reais da `klein_caelwyn`
+(T000017, T000018, T000029, T000056) dão o mesmo resultado (erro, 20 natural, escala, crítico contra monstro).
+
+Fica para depois: a reação gasta não é contada pelo engine (o GM controla, a linha ⏳ avisa); o "1x/combate" das técnicas
+também é do GM; a esquiva contra feitiço ficou de fora por decisão do autor.

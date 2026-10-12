@@ -4,20 +4,20 @@
     "deus_espada": {
       "name": "Estilo Deus-Espada",
       "focus": "ofensa pura — velocidade, o primeiro golpe decisivo",
-      "mechanics": {"initiative": 2, "damage": 2, "ac": -1},
-      "mechanics_source": "rpg_adaptation (SM §19: '+iniciativa, +dano; penalidade defensiva')"
+      "mechanics": {"initiative": 2, "damage": 2, "damage_dice_fraction": 0.25, "denies_parry_advantage": true, "ac": -1},
+      "mechanics_source": "rpg_adaptation (SM §19: '+iniciativa, +dano; penalidade defensiva'; SM §20 Golpe da Luz 'mais rápido que reação humana': quem apara um Deus-Espada nunca tem vantagem; o +dano soma 25% dos dados do golpe, porque +2 fixo é 5% de um golpe de Santo — dev/playtest/estilo_bench.py D3c+25%, decisão de 2026-10-12)"
     },
     "deus_agua": {
       "name": "Estilo Deus-Água",
       "focus": "defesa e contra-ataque — ler, aparar, devolver",
-      "mechanics": {"ac": 2, "parry_advantage": true, "counter_on_parry": true},
-      "mechanics_source": "rpg_adaptation (SM §19: '+CA, aparar com vantagem, contra-ataque em sucesso')"
+      "mechanics": {"ac": 2, "parry_advantage": true, "counter_on_parry": {"margin": 10}},
+      "mechanics_source": "rpg_adaptation (SM §19: '+CA, aparar com vantagem, contra-ataque em sucesso'; o contra sai com folga ≥ 10 na aparada, como o Riposte do PF2 na falha crítica — em toda aparada o Deus-Água vence 86% entre iguais; decisão do autor 2026-10-12, dev/plano_defesa_e_estilo.md)"
     },
     "deus_norte": {
       "name": "Estilo Deus-Norte",
       "focus": "pragmatismo — ambiente, truques, qualquer arma, guerra psicológica",
-      "mechanics": {"improvised_weapon_penalty": 0, "feint_disarm_bonus": 2, "unarmed_as_weapon": true},
-      "mechanics_source": "rpg_adaptation (SM §19: 'sem penalidade de arma improvisada, +fintas/desarmes'; 'qualquer arma' inclui o corpo: o desarmado ganha o extra do rank de espada — decisão do autor 2026-10-04)"
+      "mechanics": {"improvised_keeps_rank": true, "contest_bonus": {"finta": 2, "desarme": 2}, "unarmed_as_weapon": true},
+      "mechanics_source": "rpg_adaptation (SM §19: 'sem penalidade de arma improvisada, +fintas/desarmes'; 'qualquer arma' inclui o corpo: o desarmado ganha o extra do rank de espada — decisão do autor 2026-10-04; arma improvisada tira o bônus de rank de quem não é Deus-Norte, como a proficiência do 5e; a finta do Deus-Norte é ação bônus, a dos outros é a ação principal — gm/combat.md)"
     }
   },
   "ranks": "a mesma escada de ranks.json por escola; o 'Deus' de cada escola é o titular do posto nas Sete Potências (disputável)",
@@ -35,8 +35,8 @@
   "techniques": {
     "source": "SM §20; mechanics = rpg_adaptation no vocabulário de #technique_mechanics (o SM já diz 'com vantagem'; a condição e o contra-jogo saem do efeito)",
     "deus_espada": [
-      {"name": "Golpe da Luz", "rank": "avancado", "effect": "ataque com vantagem que ignora reação de alvo de rank inferior", "uses": "1x/combate por nível acima de Avançado",
-       "mechanics": {"advantage": {"when": "primeiro golpe da troca, antes de o alvo reagir", "counter": "não dar o primeiro golpe: distância, ou atacar antes"}}},
+      {"name": "Golpe da Luz", "rank": "avancado", "effect": "ataque com vantagem que ignora reação de alvo de rank inferior",
+       "mechanics": {"advantage": {"when": "primeiro golpe da troca, antes de o alvo reagir", "counter": "não dar o primeiro golpe: distância, ou atacar antes"}, "ignores_parry_below": true, "limit": "1x/combate por nível acima de Avançado"}},
       {"name": "Corte Celeste", "rank": "santo", "effect": "Golpe da Luz vertical; racha escudo, elmo e o chão atrás",
        "mechanics": {"advantage": {"when": "golpe vertical sobre guarda alta, escudo ou elmo", "counter": "sair da linha do corte em vez de bloquear"}}}
     ],
@@ -44,26 +44,32 @@
       {"name": "Fluxo", "rank": "avancado", "effect": "aparar redirecionando; sucesso pleno deixa o inimigo exposto",
        "mechanics": {"advantage": {"when": "contra-ataque logo depois de aparar um golpe corpo a corpo", "counter": "finta que não se deixa aparar, ou ataque à distância"}}},
       {"name": "Espelho d'Água", "rank": "santo", "effect": "sequência de aparas que devolve uma rajada inteira, contra múltiplos",
-       "mechanics": {"advantage": {"when": "defender uma rajada ou vários atacantes ao mesmo tempo", "counter": "um golpe único e pesado, que não se divide"}}},
+       "mechanics": {"advantage": {"when": "defender uma rajada ou vários atacantes ao mesmo tempo", "counter": "um golpe único e pesado, que não se divide"}, "all_reactions": true}},
       {"name": "Quebra de Feitiço", "rank": "santo", "effect": "projéteis mágicos de rank igual/inferior podem ser defendidos com a lâmina",
-       "mechanics": {"advantage": {"when": "defender com a lâmina projétil mágico de rank igual ou inferior", "counter": "magia em área ou de rank superior"}}}
+       "mechanics": {"advantage": {"when": "defender com a lâmina projétil mágico de rank igual ou inferior", "counter": "magia em área ou de rank superior"}, "parries_spells": true}}
     ],
     "deus_norte": [
       {"name": "Roubo de Ritmo", "rank": "avancado", "effect": "finta composta; próximo ataque com vantagem dupla",
-       "mechanics": {"advantage": {"when": "ataque logo depois de uma finta que o alvo comprou", "counter": "não reagir à finta: quem só defende ou lê a mana"}}},
+       "mechanics": {"advantage": {"when": "ataque logo depois de uma finta que o alvo comprou", "counter": "não reagir à finta: quem só defende ou lê a mana", "dice": 3}}},
       {"name": "Arsenal do Mundo", "rank": "avancado", "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
        "mechanics": {"advantage": {"when": "golpe com objeto do ambiente que o alvo não viu como arma", "counter": "terreno limpo, ou alvo que já viu o truque"}}},
       {"name": "Xeque Sujo", "rank": "santo", "effect": "1x/combate, ataque 'impossível' que ignora a CA de escola do alvo",
-       "mechanics": {"advantage": {"when": "golpe contra quem confia na guarda da própria escola", "counter": "alvo sem escola, ou que já levou o xeque"}}}
+       "mechanics": {"advantage": {"when": "golpe contra quem confia na guarda da própria escola", "counter": "alvo sem escola, ou que já levou o xeque"}, "ignores_school_ac": true, "limit": "1x/combate"}}
     ]
   },
   "technique_mechanics": {
     "source": "rpg_adaptation — feat com mecânica (PF2) e Estilo do Naruto RPG do autor (TESTES §32: vantagem gravada pelo treino, com a condição e o contra-jogo escritos, um por ação); o SM §20 já descreve técnica como 'ataque com vantagem', e o SM XI-4 diz que o que não importa em cena não existe",
     "vocabulary": {
-      "advantage": "{when, counter}: Estilo — vantagem quando a condição vale (o GM atesta pela ficção), com o contra-jogo do inimigo; declarado com --tecnica no check e no attack; não acumula com outra vantagem e se anula com desvantagem",
+      "advantage": "{when, counter}: Estilo — vantagem quando a condição vale (o GM atesta pela ficção), com o contra-jogo do inimigo; de quem ataca com --tecnica no check e no attack; de quem defende com --tecnica-alvo, no aparar ou na esquiva (combat.json#defense); não acumula com outra vantagem e se anula com desvantagem",
       "initiative": "n: soma na iniciativa",
       "speed_band": "n: sobe n faixas de deslocamento (attributes.json#speed_by_band)",
-      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo"
+      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo",
+      "advantage.dice": "3: vantagem dupla, 3d20 e vale o maior (Elven Accuracy do 5e; Roubo de Ritmo, SM §20)",
+      "ignores_parry_below": "true: declarada no attack, alvo de rank de espada inferior não apara nem esquiva (Golpe da Luz)",
+      "ignores_school_ac": "true: declarada no attack, tira da CA do alvo o bônus positivo da escola dele (Xeque Sujo)",
+      "parries_spells": "true: com --apara no check --dc ac:, apara projétil mágico de rank ≤ o da espada (Quebra de Feitiço); sem ela ninguém apara feitiço",
+      "all_reactions": "true: declarada no aparar (--tecnica-alvo), apara todos os golpes da rodada, não só um (Espelho d'Água)",
+      "limit": "texto: limite de uso que o GM controla (sai na linha ⚙️)"
     },
     "origins": ["tutor", "marco", "treino", "recompensa", "criada"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso"

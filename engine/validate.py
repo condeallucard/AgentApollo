@@ -68,6 +68,7 @@ def validate_campaign(c: Campaign) -> Report:
     _validate_threads(c, rep)
     _validate_events(c, rep)
     _validate_scene(c, rep)
+    _validate_engagement(c, rep)
     _validate_memory(c, rep)
     _validate_facts_rumors(c, rep)
     _validate_turns(c, rep)
@@ -222,6 +223,25 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     return chars
 
 
+TECHNIQUE_FLAGS = ("ignores_parry_below", "ignores_school_ac", "parries_spells", "all_reactions")  # swordsmanship.json#technique_mechanics
+
+
+def _validate_engagement(c: Campaign, rep: Report) -> None:
+    """Zonas do encontro (rules/combat.json#engagement): engaged e far apontam para participantes e são simétricos."""
+    enc = c.load("world/encounter.json", {}) or {}
+    parts = {p.get("id"): p for p in enc.get("participants", []) or [] if isinstance(p, dict)}
+    for pid, p in parts.items():
+        for key in ("engaged", "far"):
+            for other in p.get(key, []) or []:
+                if other not in parts:
+                    rep.error("ENGAGEMENT", f"{pid}.{key} aponta para {other}, fora do encontro", "world/encounter.json")
+                elif pid not in (parts[other].get(key) or []):
+                    rep.error("ENGAGEMENT", f"{pid}.{key} tem {other}, mas {other}.{key} não tem {pid}: a zona é dos dois "
+                                            f"(rules/combat.json#engagement)", "world/encounter.json")
+        if set(p.get("engaged") or []) & set(p.get("far") or []):
+            rep.error("ENGAGEMENT", f"{pid}: engajado e longe do mesmo alvo", "world/encounter.json")
+
+
 def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     """(fora do vocabulário, incompleta) de uma técnica da ficha (rules/swordsmanship.json#technique_mechanics)."""
     u = c.universe
@@ -232,6 +252,14 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
         if k == "advantage":
             if not (isinstance(v, dict) and str(v.get("when") or "").strip() and str(v.get("counter") or "").strip()):
                 bad.append("advantage = {when, counter}, os dois escritos")
+            elif v.get("dice", 2) not in (2, 3):
+                bad.append("advantage.dice = 3 (vantagem dupla) ou ausente")
+        elif k in TECHNIQUE_FLAGS:
+            if v is not True:
+                bad.append(f"{k} = true")
+        elif k == "limit":
+            if not str(v or "").strip():
+                bad.append("limit = texto do limite de uso")
         elif k not in ("initiative", "speed_band") and k not in u.attributes:
             bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
         elif not isinstance(v, int) or isinstance(v, bool):

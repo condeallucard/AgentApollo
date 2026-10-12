@@ -20,9 +20,12 @@ Protocolo completo: `gm/combat.md`.
      (`--discipline`: golpe carregado pela Herança, se a ficha tem `heritage_strike`; alvo com `always_on_barrier` é barrado antes do dado)
      (`--tecnica`: Estilo da ficha, vantagem quando a condição vale; o 📐 diz o tamanho do acerto — com sobra +½ dos dados, escala dobra —, e sem dado por 2+ ranks a distância escolhe)
      (crítico dobra os dados; `--nonlethal` derruba sem matar: PV 0 = `estabilizado`)
+     (defesa depois do acerto: `--apara` com rank de espada ou `--esquiva`; `--tecnica-alvo`, `--defesa-total`, `--protetor <aliado>`; a reação do PC é do jogador; Deus-Água com folga ≥ 10 abre contra-ataque)
+     (corpo a corpo exige o alvo em `engaged` no `encounter.json`; quem sai andando leva `--oportunidade`, quem recua não)
      (acerto + dano das tabelas; o `inc stats.hp.current` com `reason: roll:<ids>` já entra no turno)
    - feitiço: `cast … --turn T…` + `check --attr CON --rank-of <disciplina> --dc ac:<alvo> --vs <alvo> --turn T…`
      + `roll <dano do cast> --turn T…` e `inc stats.hp.current` com `reason: roll:<id>`
+   - finta e desarme: `check --disputa finta|desarme --vs <id>` (Deus-Norte +2; finta vencida tira a defesa do próximo golpe)
    - condições, log no encontro
 5. **Morte/ferimento**: PV 0 → `morrendo`; `check --attr VIT --dc death --turn T…`
    e `set conditions[id=morrendo].saves` no mesmo turno (3 falhas = morte);

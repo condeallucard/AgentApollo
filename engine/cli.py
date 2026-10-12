@@ -134,12 +134,12 @@ def cmd_check(args) -> int:
             raise EngineError("BAD_ARGS", "diga quem resiste: --dc <forma> (mundo:C, vs:<quem>…) ou --disputa <caso> --vs <id>")
         res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
                                  vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
-        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie")) if x))
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x))
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
-                           skill=args.skill, domain=args.domain, tecnica=args.tecnica)
-    return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("band"), res.get("casual"), res["scale"],
-                                                       res.get("failure")) if x))
+                           skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo)
+    return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("band"), res.get("casual"),
+                                                       res["scale"], res.get("failure")) if x))
 
 
 def cmd_cast(args) -> int:
@@ -183,7 +183,9 @@ def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
-                           nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica)
+                           nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
+                           esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
+                           defesa_total=args.defesa_total, oportunidade=args.oportunidade)
     return _out(args, True, res, res["line"])
 
 
@@ -390,10 +392,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--domain", help="domínio do antecedente do PC que cobre a perícia → vantagem (config.background.domain_skills)")
     sp.add_argument("--tecnica", help="Estilo: técnica da ficha com mechanics.advantage → vantagem quando a condição vale "
                                       "(rules/swordsmanship.json#technique_mechanics)")
+    sp.add_argument("--apara", action="store_true", help="feitiço contra a CA (--dc ac:<alvo>): o alvo apara com Quebra de Feitiço")
+    sp.add_argument("--tecnica-alvo", help="Estilo de quem apara o feitiço → vantagem no aparar")
     sp.add_argument("--dc", help="quem resiste? ninguém: mundo:C[:boss] · alguém: vs:<id|categoria>[,…] (a maior passiva) · "
                                  "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · rule:<arq>#<caminho> · 15 (à mão)")
     sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests: leitura_duelo, clash, "
-                                      "contramagia, aparar), com --vs <id>; no lugar de --dc")
+                                      "contramagia, finta, desarme), com --vs <id>; no lugar de --dc")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
@@ -444,6 +448,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--discipline", help="golpe carregado por técnica herdada (traço com mechanics.heritage_strike): rank e custo dela")
     sp.add_argument("--nonlethal", action="store_true", help="golpe para derrubar: PV 0 = 'estabilizado' (inconsciente); lâmina com desvantagem")
     sp.add_argument("--tecnica", help="Estilo: técnica da ficha com mechanics.advantage → vantagem quando a condição vale")
+    sp.add_argument("--apara", action="store_true", help="o alvo apara depois do acerto (reação; rank de espada; rules/combat.json#defense)")
+    sp.add_argument("--esquiva", action="store_true", help="o alvo esquiva depois do acerto (reação; AGI, sem rank; só golpe físico)")
+    sp.add_argument("--tecnica-alvo", help="Estilo de quem defende: técnica dele → vantagem no aparar ou na esquiva")
+    sp.add_argument("--protetor", help="aliado no mesmo local que apara pelo alvo (com --apara)")
+    sp.add_argument("--defesa-total", action="store_true", help="quem defende gastou a ação principal em defesa: vantagem")
+    sp.add_argument("--oportunidade", action="store_true", help="ataque de oportunidade: o alvo sai do corpo a corpo (reação)")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "

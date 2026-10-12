@@ -37,6 +37,8 @@
   semana. Suspeitos: `rules/progression.json#training_clock`, `engine session review`, `rpg-world-tick`.
   **Resolvido (decisão do autor: 20 h):** `training_clock.hours_per_week`; o clock guarda `hours_at`; o validate
   avisa `TRAINING_WEEK_DUE` e o `engine train` consome 20 h por semana. O Klein (19 h) ainda não dispara.
+## Resolvidos
+
 - 2026-10-12 · revisão do Dev · **Defesa e Estilo rasos.** O Estilo só vale para quem rola (quem ataca); quem
   defende não declara nada. Mecânicas de escola que o engine nunca lê: Deus-Água `parry_advantage` e
   `counter_on_parry`, Deus-Norte `feint_disarm_bonus` e `improvised_weapon_penalty`. A `--disputa aparar` existe,
@@ -44,9 +46,7 @@
   defendendo e nunca podem ser usadas. Medido (`dev/playtest/estilo_bench.py`): já hoje o Deus-Água vence 65–67%
   dos duelos entre iguais, porque o +2 de dano do Deus-Espada é 5% de um golpe de Santo e as armas do Deus-Norte
   não existem. Plano e decisões do autor em `dev/plano_defesa_e_estilo.md`.
-
-## Resolvidos
-
+  **Resolvido (decisões do autor no plano):** defesa ativa depois do acerto (`attack --apara | --esquiva`, `--tecnica-alvo`, `--defesa-total`, `--protetor`; `combat.json#defense`), escolas vivas (Deus-Água vantagem e contra com folga ≥ 10; Deus-Espada nega a vantagem e soma 25% dos dados; Deus-Norte +2 em `finta`/`desarme` e arma improvisada), técnicas fiéis ao SM §20 (Golpe da Luz, Xeque Sujo, Roubo de Ritmo 3d20, Espelho d'Água, Quebra de Feitiço só ela apara feitiço), zonas (`encounter.json` engaged/far, `NOT_ENGAGED`, `--oportunidade`, recuar), iniciativa lista reação e Estilos, trava de mecânica sem leitor. Bench: todos os duelos entre iguais entre 41 e 61%. Réplica: os 4 ataques reais da campanha dão o mesmo resultado.
 - 2026-10-12 · revisão do Dev · **Multiplicadores de treino mortos.** `progression.json#multipliers` tinha o ×2
   do reencarnado na infância (SM §5-A item 1) e a bênção Crescimento Acelerado (SM XI-4), e nenhum código os lia:
   a criança reencarnada treinava igual à nativa. **Resolvido:** a folga positiva da semana leva o produto dos

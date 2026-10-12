@@ -507,10 +507,14 @@ class WhoResistsTest(SandboxCase):
         res = checks.run_contest(self.c, PC, "contramagia", "npc_bruno", rng=scripted(10))
         self.assertEqual((res["opponent_roll"]["total"], res["roll"]["total"], res["roll"]["mode"]), (11, 14, "adv"))
         self.assertEqual((res["roll"]["dc"], res["roll"]["degree"], res["roll"]["form"]), (12, "success", "disputa"))
-        # aparar: Ana sem espada (AGI 10, +0) contra Carla (espada intermediário, +2): 14 contra 12+2 → empate, quem apara segura
-        res = checks.run_contest(self.c, PC, "aparar", "npc_carla", rng=scripted(12, 14))
+        # desarme: Ana sem espada (FOR 8, AGI 10 → +0) contra Carla (espada intermediário, +2): 14 contra 12+2 → empate, ninguém solta
+        res = checks.run_contest(self.c, PC, "desarme", "npc_carla", rng=scripted(12, 14))
         self.assertEqual(res["roll"]["degree"], "failure")
         self.assertIn("empate", res["tie"])
+        # aparar deixou de ser disputa: é a reação ao golpe (engine attack --apara; rules/combat.json#defense)
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_contest(self.c, PC, "aparar", "npc_carla", rng=scripted(12, 14))
+        self.assertEqual(ctx.exception.code, "CONTEST_UNKNOWN")
 
     def test_contest_rolls_go_to_the_turn_and_apply(self):
         tid = self.propose()

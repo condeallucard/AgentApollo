@@ -1,0 +1,206 @@
+"""Defesa ativa e Estilo de quem defende (rules/combat.json#defense, #engagement; swordsmanship.json#schools e
+#technique_mechanics; dev/plano_defesa_e_estilo.md, decisões do autor de 2026-10-12).
+
+SM §34: "Reação (aparar, contra de escola)" e "APARAR/CONTRA: reação, teste oposto; Deus-Água com vantagem". SM §19 e §20 dão
+as escolas e as técnicas. Bruno: FOR 14 (+2), sem espada; Carla: espada intermediário (+2), atributos 10, CA 10; Ana: AGI 10.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import re
+import unittest
+from pathlib import Path
+
+from support import CID, PC, SandboxCase
+
+from engine import checks
+from engine.errors import EngineError
+from engine.validate import technique_issues, validate_campaign
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def scripted(*values):
+    it = itertools.cycle(values)
+    return lambda sides: next(it)
+
+
+class DefenseTest(SandboxCase):
+    def patch(self, cid, fn):
+        path = self.root / "campaigns" / CID / "entities" / "characters" / f"{cid}.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        fn(doc)
+        path.write_bytes(json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
+        self.reopen()
+
+    def sword(self, cid, rank=None, school=None, techniques=()):
+        def fn(d):
+            d["abilities"]["sword"] = {"school": school, "rank": rank}
+            d["abilities"]["techniques"] = [{"name": t, "source": "tutor:npc_carla"} for t in techniques]
+        self.patch(cid, fn)
+
+    def hit(self, attacker="npc_bruno", target="npc_carla", *dice, **kw):
+        kw.setdefault("weapon", "espada")
+        return checks.run_attack(self.reopen(), attacker, target, rng=scripted(*dice), **kw)
+
+    # ── aparar (SM §34) ─────────────────────────────────────────────────────────
+    def test_parry_is_an_opposed_roll_after_the_hit(self):
+        res = self.hit("npc_bruno", "npc_carla", 15, 16, apara=True)  # golpe 15+2 = 17; aparar 16+0+2 = 18
+        self.assertTrue(res["defended"])
+        self.assertEqual(res["damage"], 0)
+        res = self.hit("npc_bruno", "npc_carla", 15, 5, 4, apara=True)  # aparar 7 < 17: o golpe passa
+        self.assertFalse(res.get("defended"))
+        self.assertEqual(res["damage"], 6)  # 1d8 (4) + FOR 2
+
+    def test_natural_20_cannot_be_parried(self):
+        """GURPS: o crítico tira a defesa ativa (combat.json#defense.no_defense)."""
+        res = self.hit("npc_bruno", "npc_carla", 20, apara=True)
+        self.assertIn("20 natural", res["line"])
+        self.assertGreater(res["damage"], 0)
+
+    def test_parry_needs_a_sword_and_dodge_does_not(self):
+        with self.assertRaises(EngineError) as e:
+            self.hit("npc_bruno", PC, 15, apara=True)
+        self.assertEqual(e.exception.code, "PARRY_NO_SWORD")
+        res = self.hit("npc_bruno", PC, 15, 18, esquiva=True)  # esquiva: AGI 10 (+0), sem rank: 18 ≥ 17
+        self.assertTrue(res["defended"])
+        self.assertEqual(res["rolls"][-1]["defense"], "esquiva")
+
+    # ── escolas (SM §19) ────────────────────────────────────────────────────────
+    def test_water_parries_with_advantage_and_counters_only_with_margin_10(self):
+        self.sword("npc_carla", "intermediario", "deus_agua")
+        res = self.hit("npc_bruno", "npc_carla", 10, 3, 20, apara=True)  # golpe 12; aparar [3, 20] → 22: folga 10
+        self.assertEqual(len(res["rolls"][-1]["dice"]), 2)
+        self.assertIn("contra-ataque", res["line"])
+        res = self.hit("npc_bruno", "npc_carla", 10, 3, 19, apara=True)  # folga 9: aparado, sem contra
+        self.assertTrue(res["defended"])
+        self.assertNotIn("contra-ataque", res["line"])
+
+    def test_sword_god_denies_the_water_advantage(self):
+        """SM §20: o Golpe da Luz é mais rápido que a reação humana (denies_parry_advantage)."""
+        self.sword("npc_carla", "intermediario", "deus_agua")
+        self.sword("npc_bruno", None, "deus_espada")
+        res = self.hit("npc_bruno", "npc_carla", 10, 15, apara=True)
+        self.assertEqual(len(res["rolls"][-1]["dice"]), 1)
+        self.assertIn("mais rápido que a reação", res["line"])
+
+    def test_sword_god_damage_scales_with_rank_dice(self):
+        """+2 fixo é 5% de um golpe de Santo; o Deus-Espada soma 25% dos dados (estilo_bench D3c+25%)."""
+        self.sword("npc_bruno", "santo", "deus_espada")
+        res = self.hit("npc_bruno", PC, 15, 4)
+        self.assertTrue(any(r.get("purpose", "").startswith("escola deus_espada") and r["formula"].startswith("2d8") for r in res["rolls"]))
+
+    def test_north_god_feint_wins_and_the_next_blow_cannot_be_parried(self):
+        self.sword("npc_bruno", None, "deus_norte")
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", turn=tid, rng=scripted(10, 15))
+        self.assertIn("escola deus_norte +2", res["provenance"])  # contest_bonus (SM §19 '+fintas')
+        self.assertIn("effect", res)
+        res = checks.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20, 4))
+        self.assertIn("comprou a finta", res["line"])
+        self.assertGreater(res["damage"], 0)
+        res = checks.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20))
+        self.assertTrue(res["defended"])  # a finta vale só para o golpe seguinte
+
+    def test_improvised_weapon_drops_the_rank_except_for_the_north(self):
+        res = checks.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
+        self.assertEqual(res["rolls"][0]["modifier"], 0)
+        self.sword("npc_carla", "intermediario", "deus_norte")
+        res = checks.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
+        self.assertEqual(res["rolls"][0]["modifier"], 2)
+
+    # ── técnicas (SM §20) ───────────────────────────────────────────────────────
+    def test_light_strike_ignores_the_parry_of_a_lower_rank(self):
+        self.sword("npc_bruno", "santo", "deus_espada", ["Golpe da Luz"])
+        self.sword("npc_carla", "avancado", "deus_agua")
+        res = self.hit("npc_bruno", "npc_carla", 10, 10, 10, apara=True, tecnica="Golpe da Luz")
+        self.assertIn("Golpe da Luz", res["line"])
+        self.assertNotIn("defense", res["rolls"][-1])
+        self.assertIn("1x/combate", res["line"])  # o limite sai na linha ⚙️
+
+    def test_dirty_check_ignores_the_school_ac(self):
+        self.sword("npc_bruno", None, "deus_norte", ["Xeque Sujo"])
+        self.sword("npc_carla", "intermediario", "deus_agua")
+        res = self.hit("npc_bruno", "npc_carla", 10, 10, 4, tecnica="Xeque Sujo")
+        self.assertEqual(res["rolls"][0]["dc"], 8)  # CA 10 da ficha − 2 da escola
+
+    def test_rhythm_theft_rolls_double_advantage(self):
+        """'Próximo ataque com vantagem dupla' (SM §20) = 3d20, o maior (Elven Accuracy do 5e)."""
+        self.sword("npc_bruno", None, "deus_norte", ["Roubo de Ritmo"])
+        res = self.hit("npc_bruno", "npc_carla", 5, 6, 7, 4, tecnica="Roubo de Ritmo")
+        self.assertEqual(res["rolls"][0]["dice"], [5, 6, 7])
+        self.assertEqual(res["rolls"][0]["kept"], 7)
+
+    def test_defender_style_gives_advantage_on_the_parry(self):
+        self.sword("npc_carla", "intermediario", None, ["Espelho d'Água"])
+        res = self.hit("npc_bruno", "npc_carla", 15, 3, 18, apara=True, tecnica_alvo="Espelho d'Água")
+        self.assertEqual(res["rolls"][-1]["dice"], [3, 18])
+        self.assertNotIn("reação de npc_carla gasta", res["line"])  # all_reactions: apara a rodada inteira
+        with self.assertRaises(EngineError):
+            self.hit("npc_bruno", "npc_carla", 15, tecnica_alvo="Espelho d'Água")  # Estilo de quem defende só na defesa
+
+    def test_spells_are_parried_only_with_spell_breaker(self):
+        """O autor: quebrar feitiço é raro no mundo. Sem Quebra de Feitiço, ninguém apara feitiço."""
+        with self.assertRaises(EngineError) as e:
+            checks.run_check(self.reopen(), "npc_bruno", "CON", "ac:npc_carla", rank_of="fogo", apara=True, rng=scripted(15))
+        self.assertEqual(e.exception.code, "PARRY_SPELL")
+        self.sword("npc_carla", "intermediario", None, ["Quebra de Feitiço"])
+        res = checks.run_check(self.reopen(), "npc_bruno", "CON", "ac:npc_carla", rank_of="fogo", apara=True, rng=scripted(15, 18))
+        self.assertTrue(res["roll"]["defended"])  # feitiço 16 (15+0+1); aparar 20
+
+    # ── proteger, defesa total ──────────────────────────────────────────────────
+    def test_protector_parries_for_an_ally_in_reach(self):
+        res = self.hit("npc_bruno", PC, 15, 16, apara=True, protetor="npc_carla")
+        self.assertTrue(res["defended"])
+        self.assertEqual(res["rolls"][-1]["actor"], "npc_carla")
+        with self.assertRaises(EngineError) as e:
+            self.hit("npc_bruno", PC, 15, apara=True, protetor="npc_davi")  # Davi está em Ars
+        self.assertEqual(e.exception.code, "PROTECTOR_FAR")
+
+    def test_total_defense_gives_advantage(self):
+        res = self.hit("npc_bruno", "npc_carla", 15, 3, 16, apara=True, defesa_total=True)
+        self.assertEqual(res["rolls"][-1]["dice"], [3, 16])
+
+    # ── engajamento (13th Age, 5e Disengage) ────────────────────────────────────
+    def encounter(self, bruno, carla):
+        path = self.root / "campaigns" / CID / "world" / "encounter.json"
+        path.write_bytes(json.dumps({"id": "enc_0001", "active": True, "round": 1, "order": ["npc_bruno", "npc_carla"],
+                                     "participants": [{"id": "npc_bruno", "side": "a", "initiative": 10, "engaged": bruno},
+                                                      {"id": "npc_carla", "side": "b", "initiative": 9, "engaged": carla}],
+                                     "log": []}).encode("utf-8"))
+        self.reopen()
+
+    def test_melee_needs_engagement_and_zones_are_mutual(self):
+        self.encounter([], [])
+        with self.assertRaises(EngineError) as e:
+            self.hit("npc_bruno", "npc_carla", 15)
+        self.assertEqual(e.exception.code, "NOT_ENGAGED")
+        self.hit("npc_bruno", "npc_carla", 15, 4, weapon="arco")  # à distância não precisa
+        self.encounter(["npc_carla"], ["npc_bruno"])
+        self.assertIn("oportunidade", self.hit("npc_bruno", "npc_carla", 15, 4, oportunidade=True)["line"])
+        self.assertNotIn("ENGAGEMENT", [e["code"] for e in validate_campaign(self.reopen()).errors])
+        self.encounter(["npc_carla"], [])
+        self.assertIn("ENGAGEMENT", [e["code"] for e in validate_campaign(self.reopen()).errors])
+
+    # ── trava: mecânica sem leitor ──────────────────────────────────────────────
+    def test_every_mechanic_key_has_a_reader(self):
+        """Achado do Dev (2026-10-12): parry_advantage, counter_on_parry e feint_disarm_bonus estavam na regra e nenhum código
+        os lia. Toda chave de mecânica de escola ou do catálogo de técnicas precisa aparecer no engine."""
+        rules = json.loads((REPO / "universes/mushoku_tensei/rules/swordsmanship.json").read_text(encoding="utf-8"))
+        keys = {k for s in rules["schools"].values() for k in s.get("mechanics", {})}
+        keys |= {k for school in rules["techniques"].values() if isinstance(school, list) for t in school for k in t.get("mechanics", {})}
+        engine = "".join(p.read_text(encoding="utf-8") for p in (REPO / "engine").glob("*.py"))
+        self.assertEqual([k for k in sorted(keys) if not re.search(rf"[\"']{re.escape(k)}[\"']", engine)], [])
+
+    def test_technique_vocabulary_accepts_the_new_flags(self):
+        good = {"name": "Golpe Novo", "source": "tutor:npc_carla", "mechanics": {
+            "advantage": {"when": "x", "counter": "y", "dice": 3}, "ignores_school_ac": True, "limit": "1x/combate"}}
+        self.assertEqual(technique_issues(self.reopen(), good)[0], [])
+        bad = dict(good, mechanics={"ignores_school_ac": 1, "advantage": {"when": "x", "counter": "y", "dice": 4}})
+        self.assertEqual(len(technique_issues(self.reopen(), bad)[0]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

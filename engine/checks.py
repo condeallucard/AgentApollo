@@ -190,9 +190,11 @@ FORMS = {"threat": "mundo", "mundo": "mundo", "vs": "pessoa", "social": "pessoa"
 def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_of: str | None = None, mode: str = "normal",
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
-              skill: str | None = None, domain: str | None = None, tecnica: str | None = None) -> dict:
+              skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
+              tecnica_alvo: str | None = None) -> dict:
     """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
-    antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7)."""
+    antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
+    --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells)."""
     u = c.universe
     ch = _who(c, actor, turn)
     if ch is None:
@@ -217,11 +219,12 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             raise EngineError("ANTECEDENT_DOMAIN", f"o antecedente dá vantagem só ao PC, com --skill, num domínio de config.background.domains "
                                                    f"que cubra a perícia em config.background.domain_skills (declarados: "
                                                    f"{bg.get('domain_skills') or bg.get('domains') or 'nenhum'}; SM 5-A item 7)")
-        mode = "adv" if mode != "dis" else "normal"
+        mode = _with_adv(mode)
         domain_note = f"antecedente: {declared} → vantagem (SM 5-A item 7; config.background.domain_skills)"
-    style_note = _style(u, ch, actor, tecnica) if tecnica else None
-    if style_note:
-        mode = "adv" if mode != "dis" else "normal"
+    style_note, smech = None, {}
+    if tecnica:
+        style_note, smech = _style(u, ch, actor, tecnica)
+        mode = _with_adv(mode, smech)
     attr = u.attribute(attr)
     base_value = int(ch["stats"]["attributes"][attr])
     value, notes = R.effective_attribute(u, ch, attr)
@@ -305,9 +308,9 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         line = f"🎲 {attr}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {mband['name']} ({gap} {why})"
     else:
         if scale == "advantage":
-            mode = "adv" if mode != "dis" else "normal"
+            mode = _with_adv(mode)
         elif scale == "disadvantage":
-            mode = "dis" if mode != "adv" else "normal"
+            mode = _with_dis(mode)
         expr = f"1d20{total_mod:+d}"
         finish = None
         source = "engine"
@@ -322,7 +325,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         record.update({"formula": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": total_mod,
                        "total": res["total"], "margin": margin, "degree": degree, "source": source})
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
-        adv = {"adv": " (vantagem)", "dis": " (desvantagem)"}.get(mode, "")
+        adv = MODE_PT.get(mode, "")
         line = f"🎲 {attr} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
         mband = R.margin_band(u, margin) if margin >= 0 else None
         if mband:
@@ -334,6 +337,16 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                                                "purpose": purpose, "turn": turn, "actor": actor})
             record["log_id"] = log["id"]
     record["provenance"] = " · ".join(prov)
+    defense = None
+    if apara:
+        if spec[0] != "ac" or len(spec) < 2 or not rank:
+            raise EngineError("BAD_ARGS", "--apara no check é só contra feitiço que ataca a CA: --rank-of <disciplina> --dc ac:<alvo> "
+                                          "(Quebra de Feitiço; golpe físico é engine attack --apara)")
+        if record["degree"] in ("success", "critical_success"):
+            defense = _defend(c, turn, rng, how="apara", attacker=actor, att=ch, att_rank=rank, tmech=smech, defender=spec[1],
+                              de=_who(c, spec[1], turn), target=spec[1], hit_total=record["total"], natural=record["kept"],
+                              tecnica_alvo=tecnica_alvo, spell_rank=rank)
+            record["defended"] = defense["defended"]
     band, impact = R.attribute_band(u, value)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
     if attr == "AGI" and R.speed(u, ch):
@@ -348,8 +361,12 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         out["casual"] = "✨ feito casual da ficha: " + " · ".join(casual)
     if is_pc and record["degree"] in ("failure", "critical_failure"):  # falha é menos efeito, não o oposto (degrees.failure_meaning)
         out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
+    if defense:
+        out["defense"] = "\n".join(defense["lines"])
     if turn:
         attach_roll(c, turn, record)
+        if defense and defense["record"]:
+            attach_roll(c, turn, defense["record"])
     return out
 
 
@@ -387,9 +404,12 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         value = R.effective_attribute(u, ch, a)[0]
         art, rank = _contest_rank(u, ch, spec.get("rank"), r_of)
         rb = R.attack_bonus(u, rank) if rank else 0
-        sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)),
+        school, smech = _school(u, ch)
+        cb = int((smech.get("contest_bonus") or {}).get(case, 0))  # Deus-Norte: +fintas/desarmes (SM §19)
+        sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)) + cb,
                       "art": art, "rank": rank, "note": f"{who}: {a} {value} → {R.modifier(u, value):+d}"
-                      + (f" · {art} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")})
+                      + (f" · {art} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")
+                      + (f" · escola {school} {cb:+d} (rules/swordsmanship.json#schools)" if cb else "")})
     me, other = sides
     scale = R.scale_resolution(u, me["rank"], other["rank"]) if me["rank"] and other["rank"] else "normal"
     prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"]]
@@ -423,6 +443,8 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     line = (f"🎲 disputa {case}: {actor} {mine['formula']} = [{', '.join(map(str, mine['dice']))}] = {mine['total']} × {vs} "
             f"{theirs['formula']} = [{', '.join(map(str, theirs['dice']))}] = {theirs['total']} → {DEGREE_PT[degree]} (margem {margin:+d})")
     out = {"line": line, "provenance": "⚙️ " + " · ".join(prov), "roll": mine, "opponent_roll": theirs}
+    if spec.get("effect") and degree in ("success", "critical_success"):
+        out["effect"] = f"🎯 {spec['effect']}"
     if margin == 0:
         out["tie"] = f"⚖️ empate: {spec['tie']}"
     elif spec.get("through_margin") is not None:
@@ -434,16 +456,136 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     return out
 
 
-def _style(u, ch: dict, actor: str, tecnica: str) -> str:
-    """Estilo declarado (--tecnica): técnica da ficha com mechanics.advantage; devolve a linha de procedência."""
+MODE_PT = {"adv": " (vantagem)", "adv3": " (vantagem dupla)", "dis": " (desvantagem)"}
+
+
+def _with_adv(mode: str, mech: dict | None = None) -> str:
+    """Soma uma vantagem: não acumula, anula a desvantagem; advantage.dice 3 = vantagem dupla (3d20, o maior)."""
+    if mode == "dis":
+        return "normal"
+    double = mode == "adv3" or int(((mech or {}).get("advantage") or {}).get("dice", 2)) == 3
+    return "adv3" if double else "adv"
+
+
+def _with_dis(mode: str) -> str:
+    return "normal" if mode in ("adv", "adv3") else "dis"
+
+
+def _style(u, ch: dict, actor: str, tecnica: str) -> tuple[str, dict]:
+    """Estilo declarado (--tecnica, --tecnica-alvo): técnica da ficha com mechanics.advantage; devolve a linha de procedência
+    e a mecânica inteira (catálogo + ficha)."""
     tech = next((t for t in (ch.get("abilities") or {}).get("techniques", []) or []
                  if isinstance(t, dict) and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
-    adv = R.technique_mechanics(u, tech).get("advantage") if tech else None
+    mech = R.technique_mechanics(u, tech) if tech else {}
+    adv = mech.get("advantage")
     if not isinstance(adv, dict):
         raise EngineError("TECHNIQUE", f"{actor}: '{tecnica}' não é técnica da ficha com mechanics.advantage "
                                        f"(Estilo; rules/swordsmanship.json#technique_mechanics)")
-    return (f"estilo {tech['name']}: vantagem quando {adv.get('when')} (contra-jogo: {adv.get('counter')}; o GM atesta a condição; "
-            f"rules/swordsmanship.json#technique_mechanics)")
+    return (f"estilo {tech['name']}: vantagem{' dupla' if int(adv.get('dice', 2)) == 3 else ''} quando {adv.get('when')} "
+            f"(contra-jogo: {adv.get('counter')}; o GM atesta a condição"
+            + (f"; limite: {mech['limit']}" if mech.get("limit") else "") + "; rules/swordsmanship.json#technique_mechanics)"), mech
+
+
+def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | None, oportunidade: bool) -> None:
+    """Golpe corpo a corpo num encontro ativo que marca engajamento exige o alvo em corpo a corpo (rules/combat.json#engagement);
+    o ataque de oportunidade também (o alvo está saindo, e a saída só grava no turno)."""
+    enc = c.load("world/encounter.json", {}) or {}
+    me = next((p for p in enc.get("participants", []) or [] if isinstance(p, dict) and p.get("id") == attacker), None)
+    if not enc.get("active") or me is None or "engaged" not in me or weapon in RANGED_WEAPONS:
+        return
+    if target not in me["engaged"]:
+        raise EngineError("NOT_ENGAGED", f"{target} não está em corpo a corpo com {attacker} (world/encounter.json engaged: "
+                                         f"{me['engaged'] or 'ninguém'}): ande uma zona antes (rules/combat.json#engagement)"
+                                         + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
+
+
+def _feinted(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
+    """O alvo comprou a finta de quem ataca neste turno e ainda não levou o golpe seguinte (rules/checks.json#contests.finta)."""
+    from .apply import turn_rel
+
+    rolls = (c.load(turn_rel(c, turn), {}) if turn else {}).get("rolls", []) or []
+    won = [i for i, r in enumerate(rolls) if r.get("contest") == "finta" and r.get("actor") == attacker and r.get("vs") == target
+           and r.get("degree") in ("success", "critical_success", "auto_success")]
+    return bool(won) and not any(r.get("attack") and r.get("actor") == attacker and r.get("purpose") == f"ataque em {target}"
+                                 for r in rolls[won[-1] + 1:])
+
+
+def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att: dict, att_rank: str | None, tmech: dict,
+            defender: str, de: dict, target: str, hit_total: int, natural: int | None, tecnica_alvo: str | None = None,
+            defesa_total: bool = False, spell_rank: str | None = None) -> dict:
+    """Defesa ativa contra o golpe que acertou (rules/combat.json#defense): aparar (rank de espada) ou esquivar (AGI, sem rank).
+    Devolve {defended, lines, record}; record None quando não houve dado."""
+    u = c.universe
+    verb = "aparar" if how == "apara" else "esquivar"
+    drank = actor_rank(de, "espada") if how == "apara" else target_rank(c, de, None, None)
+    if how == "apara" and not drank:
+        raise EngineError("PARRY_NO_SWORD", f"{defender} não tem rank de espada: não apara (a reação dele é --esquiva; rules/combat.json#defense)")
+    if spell_rank is not None:
+        if not any(R.technique_mechanics(u, t).get("parries_spells") for t in (de.get("abilities") or {}).get("techniques", []) or []
+                   if isinstance(t, dict)):
+            raise EngineError("PARRY_SPELL", f"{defender}: feitiço só se apara com técnica parries_spells (Quebra de Feitiço); "
+                                             f"ninguém esquiva feitiço por esta regra (rules/combat.json#defense.spells)")
+        if u.rank_index(spell_rank) > u.rank_index(drank):
+            return {"defended": False, "record": None,
+                    "lines": [f"🛡️ feitiço {spell_rank} acima da espada {drank} de {defender}: não se apara (Quebra de Feitiço, SM §20)"]}
+    if natural == 20:
+        return {"defended": False, "record": None, "lines": [f"🛡️ 20 natural: golpe perfeito, {defender} não pode {verb} "
+                                                              f"(rules/combat.json#defense.no_defense)"]}
+    if defender == target and _feinted(c, turn, attacker, target):
+        return {"defended": False, "record": None, "lines": [f"🎭 {target} comprou a finta de {attacker}: não pode {verb} este golpe "
+                                                              f"(rules/checks.json#contests.finta)"]}
+    if tmech.get("ignores_parry_below") and att_rank and drank and u.rank_index(drank) < u.rank_index(att_rank):
+        return {"defended": False, "record": None, "lines": [f"⚡ golpe mais rápido que a reação: {defender} ({drank}) abaixo de "
+                                                              f"{att_rank} não pode {verb} (Golpe da Luz, SM §20)"]}
+    dschool, dmech = _school(u, de)
+    aschool, amech = _school(u, att)
+    mode, prov, all_reactions = "normal", [], defesa_total
+    if how == "apara" and dmech.get("parry_advantage"):
+        if amech.get("denies_parry_advantage"):
+            prov.append(f"escola {aschool} de {attacker}: mais rápido que a reação, sem a vantagem de {dschool} (SM §20)")
+        else:
+            mode = _with_adv(mode)
+            prov.append(f"escola {dschool}: aparar com vantagem (SM §19)")
+    if tecnica_alvo:
+        line, smech = _style(u, de, defender, tecnica_alvo)
+        mode = _with_adv(mode, smech)
+        prov.append(line)
+        all_reactions = all_reactions or bool(smech.get("all_reactions"))
+    if defesa_total:
+        mode = _with_adv(mode)
+        prov.append("defesa total: gastou a ação principal em se defender (rules/combat.json#defense.total_defense)")
+    scale = R.scale_resolution(u, drank, att_rank)
+    if scale == "auto_success":
+        return {"defended": True, "record": None, "lines": [f"🛡️ {defender} ({drank}) 2+ ranks acima de {att_rank}: "
+                                                             f"{'aparado' if how == 'apara' else 'esquivado'} sem dado (SM §34)"]}
+    mode = _with_adv(mode) if scale == "advantage" else _with_dis(mode) if scale == "disadvantage" else mode
+    if scale != "normal":
+        prov.append(f"escala: {drank} vs {att_rank} → {scale} (rules/ranks.json#scale_resolution)")
+    if how == "apara":
+        attr = max(("FOR", "AGI"), key=lambda a: R.effective_attribute(u, de, a)[0])
+        rb = R.attack_bonus(u, drank)
+        rb = 0 if rb == "narrative" else int(rb)
+    else:
+        attr, rb = "AGI", 0
+    value = R.effective_attribute(u, de, attr)[0]
+    dmod = R.modifier(u, value) + rb
+    prov.insert(0, f"{attr} {value} → {R.modifier(u, value):+d}" + (f" · espada {drank} → {rb:+d}" if rb else "") + f" (ficha {defender})")
+    rec = _engine_roll(c, f"1d20{dmod:+d}", f"{verb} golpe de {attacker}", turn, defender, rng, mode)
+    rec.pop("_natural")
+    margin = rec["total"] - hit_total
+    defended = margin >= 0
+    rec.update({"defense": how, "vs_total": hit_total, "margin": margin, "defended": defended, "provenance": " · ".join(prov)})
+    done = ("aparado" if how == "apara" else "esquivado") if defended else "passa"
+    lines = [f"🛡️ {defender} {'apara' if how == 'apara' else 'esquiva'}: {rec['formula']}{MODE_PT.get(mode, '')} = "
+             f"[{', '.join(map(str, rec['dice']))}] = {rec['total']} vs golpe {hit_total} → {done} (margem {margin:+d})",
+             "⚙️ " + rec["provenance"]]
+    if not all_reactions:
+        lines.append(f"⏳ reação de {defender} gasta nesta rodada (rules/combat.json#defense.reaction)")
+    counter = dmech.get("counter_on_parry")
+    if how == "apara" and defended and isinstance(counter, dict) and margin >= int(counter.get("margin", 0)):
+        lines.append(f"↩️ contra-ataque: folga {margin} ≥ {counter['margin']} ({dschool}, SM §19): {defender} golpeia {attacker} agora, "
+                     f"fora do turno — engine attack --attacker {defender} --target {attacker}")
+    return {"defended": defended, "lines": lines, "record": rec}
 
 
 def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
@@ -499,11 +641,26 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         lines.append(f"🎲 iniciativa {actor}: {rec['formula']} = [{rec['dice'][0]}]{rec['modifier']:+d} = {rec['total']}  ⚙️ {rec['provenance']}")
     order = [r["actor"] for r in sorted(results, key=lambda r: (-r["total"], -r["modifier"]))]
     lines.append("➡️ ordem: " + " → ".join(order))
+    for actor in order:  # o que cada um tem na mão, para o Estilo não sumir da luta (achado do Dev: 4 ataques do Klein, 0 com Estilo)
+        lines.append(f"🎴 {actor}: {_kit(c.universe, _who(c, actor, turn))}")
     return {"line": "\n".join(lines), "order": order, "rolls": results}
 
 
+def _kit(u, ch: dict) -> str:
+    """Reação e Estilos da ficha (rules/combat.json#defense; swordsmanship.json#technique_mechanics)."""
+    srank = actor_rank(ch, "espada")
+    kit = [f"reação: {'--apara (espada ' + srank + ') ou ' if srank else ''}--esquiva"]
+    for t in (ch.get("abilities") or {}).get("techniques", []) or []:
+        adv = R.technique_mechanics(u, t).get("advantage") if isinstance(t, dict) else None
+        if isinstance(adv, dict):
+            kit.append(f"Estilo {t['name']} (quando {adv.get('when')})")
+    return " · ".join(kit)
+
+
 LIGHT_WEAPONS = ("adaga", "arco", "espada_curta")
-BLUNT_WEAPONS = ("desarmado", "cajado")  # batem sem cortar: não letal sem desvantagem (combat.json#nonlethal)
+RANGED_WEAPONS = ("arco",)
+WEAPON_META = ("source", "note", "plus", "improvised_note")
+BLUNT_WEAPONS = ("desarmado", "cajado", "improvisada")  # batem sem cortar: não letal sem desvantagem (combat.json#nonlethal)
 
 
 def _double_dice(expr: str) -> str:
@@ -553,8 +710,14 @@ def _heritage_cost(c: Campaign, ch: dict, discipline: str, rank: str) -> tuple[i
 
 def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
-               nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None) -> dict:
+               nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None, apara: bool = False,
+               esquiva: bool = False, tecnica_alvo: str | None = None, protetor: str | None = None, defesa_total: bool = False,
+               oportunidade: bool = False) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
+
+    Defesa ativa (rules/combat.json#defense): ``apara`` (rank de espada) ou ``esquiva`` (AGI) depois do acerto, com o Estilo de
+    quem defende (``tecnica_alvo``), ``defesa_total`` e ``protetor`` (aliado que apara pelo alvo). ``oportunidade``: o golpe é a
+    reação de quem tem o alvo saindo do corpo a corpo (rules/combat.json#engagement).
 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
     ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem.
@@ -568,9 +731,37 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     ac = int(tgt["stats"]["ac"])
     monster = att.get("monster")
     prov: list[str] = []
+    tmech: dict = {}
+    if apara and esquiva:
+        raise EngineError("BAD_ARGS", "uma reação por golpe: --apara ou --esquiva (rules/combat.json#defense)")
+    if (tecnica_alvo or defesa_total or protetor) and not (apara or esquiva):
+        raise EngineError("BAD_ARGS", "--tecnica-alvo, --defesa-total e --protetor valem na defesa: com --apara ou --esquiva")
+    if protetor and not apara:
+        raise EngineError("BAD_ARGS", "o protetor apara pelo aliado (--apara); tomar o golpe no lugar dele é --target <protetor>")
+    defender, de = target, tgt
+    if protetor:
+        de = _who(c, protetor, turn)
+        if de is None:
+            raise EngineError("REF", f"protetor inexistente: {protetor}")
+        if de.get("location") != tgt.get("location"):
+            raise EngineError("PROTECTOR_FAR", f"{protetor} ({de.get('location')}) não está no local de {target} ({tgt.get('location')}): "
+                                               f"só apara por quem está ao alcance (rules/combat.json#defense.protector)")
+        defender = protetor
+    if tecnica_alvo:  # técnica inválida de quem defende recusa antes de qualquer dado
+        _style(u, de, defender, tecnica_alvo)
     if tecnica:  # antes de qualquer custo: técnica inválida não deixa mana gasta no turno
-        prov.append(_style(u, att, attacker, tecnica))
-        mode = "adv" if mode != "dis" else "normal"
+        line, tmech = _style(u, att, attacker, tecnica)
+        prov.append(line)
+        mode = _with_adv(mode, tmech)
+    if tmech.get("ignores_school_ac"):
+        tschool, tsm = _school(u, tgt)
+        cut = max(0, int(tsm.get("ac", 0)))
+        if cut:
+            ac -= cut
+            prov.append(f"ignora a CA da escola {tschool} de {target}: −{cut} (Xeque Sujo, SM §20)")
+    _check_engagement(c, attacker, target, weapon, oportunidade)
+    if oportunidade:
+        prov.append(f"ataque de oportunidade: {target} sai do corpo a corpo; reação de {attacker} gasta (rules/combat.json#engagement)")
     fixed = 0
     narrative = False
     if monster:
@@ -580,8 +771,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         dmg_parts = [(monster.get("damage", table["damage"]), "dano do monstro")]
         prov.append(f"monstro {monster['guild_rank']}: ataque {hit_mod:+d}, dano {dmg_parts[0][0]} (rules/combat.json#monster_by_rank)")
     else:
-        if not weapon or weapon not in combat["weapon_damage"] or weapon in ("source", "note", "plus"):
-            raise EngineError("BAD_WEAPON", f"--weapon ∈ {[k for k in combat['weapon_damage'] if k not in ('source', 'note', 'plus')]}")
+        if not weapon or weapon not in combat["weapon_damage"] or weapon in WEAPON_META:
+            raise EngineError("BAD_WEAPON", f"--weapon ∈ {[k for k in combat['weapon_damage'] if k not in WEAPON_META]}")
         attr = u.attribute(attr or ("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
         base, touki = _effective_attr(u, att, attr)
         mod = R.modifier(u, base + touki)
@@ -606,6 +797,10 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         rbonus = R.attack_bonus(u, rank) if rank else 0
         rbonus = 0 if rbonus == "narrative" else int(rbonus)
         school, mech = _school(u, att)
+        improvised = weapon == "improvisada" and not discipline and not mech.get("improvised_keeps_rank")
+        if improvised and rank:  # sem a proficiência do rank (5e); o Deus-Norte não perde (SM §19)
+            rbonus = 0
+            prov.append(f"arma improvisada: sem o bônus nem o extra de espada {rank} (rules/combat.json#weapon_damage.improvised_note)")
         sdmg = int(mech.get("damage", 0))
         hit_mod = mod + rbonus
         prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
@@ -615,7 +810,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         flat = mod + sdmg
         # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
         body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline))
-        extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) else None
+        extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) and not improvised else None
         if "d" in die:
             dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
         elif extra and extra not in ("0", "narrative"):
@@ -632,8 +827,14 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
                     + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "")
                     + (f" + extra {rank} (corpo como arma)" if body and dmg_parts else "") + " (rules/combat.json)")
+        frac = float(mech.get("damage_dice_fraction", 0) or 0)
+        groups = [(int(n), int(z)) for e, _ in dmg_parts for n, z in re.findall(r"(\d+)d(\d+)", e)]
+        if frac and groups and int(sum(n for n, _ in groups) * frac):  # +dano que escala com o rank (estilo_bench D3c+25%)
+            k = int(sum(n for n, _ in groups) * frac)
+            dmg_parts.append((f"{k}d{max(groups)[1]}", f"escola {school}: +{frac:g} dos dados"))
+            prov.append(f"escola {school}: +{k}d{max(groups)[1]} ({frac:g} dos dados do golpe; rules/swordsmanship.json#schools)")
         if nonlethal and weapon not in BLUNT_WEAPONS:
-            mode = "dis" if mode != "adv" else "normal"
+            mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
     trank = target_rank(c, tgt, "espada", None)
     # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
@@ -661,9 +862,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         degree = "auto_success"
     else:
         if scale == "advantage":
-            mode = "adv" if mode != "dis" else "normal"
+            mode = _with_adv(mode)
         elif scale == "disadvantage":
-            mode = "dis" if mode != "adv" else "normal"
+            mode = _with_dis(mode)
         hit = _engine_roll(c, f"1d20{hit_mod:+d}", f"ataque em {target}", turn, attacker, rng, mode)
         natural = hit.pop("_natural")
         degree = R.degree(u, hit["total"], ac, natural)
@@ -671,14 +872,30 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     hit.update({"attack": True, "provenance": " · ".join(prov)})
     records.append(hit)
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
-             "⚙️ " + hit["provenance"]]
-    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
+             "⚙️ " + hit["provenance"]]    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
     mband = (R.gap_band(u, u.rank_index(rank) - u.rank_index(trank)) if degree == "auto_success"
              else R.margin_band(u, hit["margin"]) if hit["margin"] >= 0 else None)
     if mband:
         hit["band"] = mband["name"]
         lines.append(f"📐 {mband['name']}: {mband['means']}" + (f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
                                                                 if degree == "auto_success" else ""))
+    defended = False
+    if (apara or esquiva) and degree in ("success", "critical_success"):
+        d = _defend(c, turn, rng, how="apara" if apara else "esquiva", attacker=attacker, att=att, att_rank=rank, tmech=tmech,
+                    defender=defender, de=de, target=target, hit_total=hit["total"], natural=hit["kept"],
+                    tecnica_alvo=tecnica_alvo, defesa_total=defesa_total)
+        if d["record"]:
+            records.append(d["record"])
+        lines += d["lines"]
+        defended = d["defended"]
+    elif (apara or esquiva) and degree == "auto_success":
+        lines.append(f"🛡️ golpe {rank} 2+ ranks acima: {defender} não se defende, a escala decide (SM §34)")
+    if defended:
+        out = {"line": "\n".join(lines), "degree": degree, "defended": True, "damage": 0, "rolls": records}
+        if turn:
+            for rec in records:
+                attach_roll(c, turn, rec)
+        return out
     damage = 0
     santo = u.rank_index("santo")
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo

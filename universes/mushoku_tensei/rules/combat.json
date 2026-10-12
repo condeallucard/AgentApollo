@@ -29,7 +29,9 @@
     "lanca": "1d8",
     "machado": "1d10",
     "montante": "2d6",
-    "plus": "mod(FOR) (ou AGI em arma leve/à distância)"
+    "improvisada": "1d4",
+    "plus": "mod(FOR) (ou AGI em arma leve/à distância)",
+    "improvised_note": "arma improvisada (banco, garrafa, bainha): sem o bônus nem o dano extra do rank de espada, salvo escola com improvised_keeps_rank (Deus-Norte, SM §19)"
   },
   "sword_rank_extra_damage": {
     "source": "rpg_adaptation",
@@ -50,6 +52,25 @@
   "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
   "interrupt_caster": {"attribute": "CON", "dc": "10 + dano", "on_fail": "perde o feitiço e metade da mana"},
   "parry": "reação, teste oposto; Deus-Água com vantagem",
+  "defense": {
+    "source": "SM §34 (Reação: aparar, contra de escola; APARAR/CONTRA: reação, teste oposto; Deus-Água com vantagem), §19, §20; números e esquiva = rpg_adaptation medida em dev/playtest/estilo_bench.py (referências: GURPS defesa ativa, Mythras, PF2 Riposte, 5e Dodge/Protection; decisões do autor 2026-10-12, dev/plano_defesa_e_estilo.md)",
+    "aparar": "engine attack --apara: depois do acerto, quem tem rank de espada rola d20 + mod(FOR/AGI) + bônus do rank; total ≥ o do golpe = aparado, sem dano. Vantagem: escola com parry_advantage (menos contra escola com denies_parry_advantage), Estilo de quem defende (--tecnica-alvo) ou defesa total; escala entre o rank de espada de quem apara e o do golpe (1 acima: vantagem; 1 abaixo: desvantagem; 2+ acima: apara sem dado)",
+    "esquiva": "engine attack --esquiva: reação de quem não apara, só contra golpe físico (nunca feitiço): d20 + mod(AGI), sem rank; mesmas vantagens, escala pelo rank do alvo",
+    "no_defense": "20 natural não se apara nem se esquiva (GURPS: crítico tira a defesa ativa); golpe 2+ ranks acima é narrativo; finta vencida neste turno pelo atacante contra o alvo tira a defesa do próximo golpe; Golpe da Luz (ignores_parry_below) contra rank de espada inferior",
+    "reaction": "uma reação por rodada (aparar, esquivar, proteger ou ataque de oportunidade); o GM controla. Defesa total ou Espelho d'Água (all_reactions): todas as defesas da rodada",
+    "counter": "escola com counter_on_parry: aparada com folga ≥ margin abre o contra-ataque fora do turno (engine attack de quem aparou em quem atacou)",
+    "protector": "--protetor <id> com --apara: um aliado no mesmo local apara pelo alvo (gasta a reação dele; a escola e o Estilo são do protetor). Tomar o golpe no lugar do aliado é mudar o alvo: --target <protetor>",
+    "total_defense": "--defesa-total: o defensor gastou a ação principal em se defender (não ataca na rodada): vantagem no aparar ou na esquiva, contra todos os golpes da rodada",
+    "spells": "feitiço contra a CA (check --dc ac:) só se apara com técnica parries_spells (Quebra de Feitiço) e rank do feitiço ≤ o da espada; ninguém esquiva feitiço por esta regra (o autor: quebrar feitiço é raro no mundo)"
+  },
+  "engagement": {
+    "source": "rpg_adaptation — zonas relativas do 13th Age (engajado / perto / longe) e Disengage do 5e; SM §20: 'o espadachim atravessa a magia e chega no mago'",
+    "state": "world/encounter.json: participants[].engaged = ids em corpo a corpo com ele (simétrico); participants[].far = ids longe dele (simétrico); o resto está perto",
+    "melee": "golpe corpo a corpo (arma que não é arco) num encontro ativo exige o alvo em engaged (NOT_ENGAGED); ataque de oportunidade é a exceção",
+    "move": "um movimento anda uma zona (longe → perto → engajado); AGI efetiva na faixa de 3× ou mais (attributes.json#speed_by_band) anda duas; 10× ou mais, qualquer distância",
+    "opportunity": "sair do corpo a corpo andando dá a cada inimigo engajado com ele um ataque de oportunidade (engine attack --oportunidade, gasta a reação)",
+    "withdraw": "recuar: ação principal; sai do corpo a corpo sem ataque de oportunidade"
+  },
   "conditions": {
     "queimando": {"per_turn": "1d6", "end": "ação para apagar; fogo Rei+ não apaga por meios comuns", "per_turn_source": "rpg_adaptation"},
     "congelando": {"per_turn": "-1 AGI", "end": "AGI 0 = imobilizado"},

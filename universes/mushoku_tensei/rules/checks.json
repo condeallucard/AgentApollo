@@ -75,11 +75,12 @@
   },
   "contests": {
     "source": "SM §34 — teste oposto nos casos que o SM nomeia; lista fechada (caso novo só em desenvolvimento, com a seção do SM)",
-    "rule": "os dois rolam d20 + mod do atributo do caso (+ rank da arte, se o caso soma); quem age precisa SUPERAR o total do outro; empate segue 'tie'. A escala vem antes (2+ ranks: sem dado; 1 rank: vantagem a quem está acima)",
+    "rule": "os dois rolam d20 + mod do atributo do caso (+ rank da arte, se o caso soma); quem age precisa SUPERAR o total do outro; empate segue 'tie'. A escala vem antes (2+ ranks: sem dado; 1 rank: vantagem a quem está acima). A escola soma contest_bonus no caso (Deus-Norte: +2 em finta e desarme). Aparar não é disputa: é a reação ao golpe (rules/combat.json#defense, engine attack --apara)",
     "leitura_duelo": {"attributes": ["CON", "INT"], "rank": null, "tie": "ninguém dita o terreno: a abertura começa neutra", "source": "SM §34 Duelos de elite, 1. LEITURA (PER/INT oposto); 'tie' rpg_adaptation"},
     "clash": {"attributes": ["FOR", "AGI", "CON"], "rank": "arte", "through_margin": 5, "tie": "anulação mútua e onda de choque: a área paga", "source": "SM §34 Clash de técnicas (margem 5+ atravessa; menor, anulação mútua)"},
     "contramagia": {"attributes": ["CON"], "rank": "disciplina", "tie": "detonação prematura entre os dois", "source": "SM §34 Defesa mágica: contramagia (teste oposto de CON; empate = detonação)"},
-    "aparar": {"attributes": ["FOR", "AGI"], "rank": "espada", "tie": "o golpe para na guarda: quem apara segura", "source": "SM §34 APARAR/CONTRA (reação, teste oposto); 'tie' rpg_adaptation"}
+    "finta": {"attributes": ["AGI", "INT"], "rank": "espada", "tie": "o alvo não compra: a guarda fica", "effect": "quem finta vence: o próximo golpe dele no alvo, neste turno, não se apara nem se esquiva (rules/combat.json#defense)", "source": "SM §19 (+fintas do Deus-Norte), §20 Roubo de Ritmo; disputa rápida da finta do GURPS; 'tie' rpg_adaptation"},
+    "desarme": {"attributes": ["FOR", "AGI"], "rank": "espada", "tie": "as lâminas travam: ninguém solta", "effect": "quem desarma vence: a arma do alvo cai (o GM grava inventory.equipped); sem ela, ele luta desarmado ou com improvisada", "source": "SM §19 (+desarmes do Deus-Norte); 'tie' rpg_adaptation"}
   },
   "social_dc": {
     "source": "SM §35 — pela NATUREZA do NPC, nunca pela importância da cena",

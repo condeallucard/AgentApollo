@@ -41,14 +41,14 @@ def parse(expr: str) -> tuple[int, int, int]:
 
 
 def roll(expr: str, mode: str = "normal", rng: Callable[[int], int] | None = None) -> dict:
-    """Rola ``expr``. ``mode``: normal | adv | dis (vantagem só em 1d20)."""
+    """Rola ``expr``. ``mode``: normal | adv | adv3 (vantagem dupla: 3d20, o maior) | dis (vantagem só em 1d20)."""
     rng = rng or default_rng
     count, sides, mod = parse(expr)
-    if mode in ("adv", "dis"):
+    if mode in ("adv", "adv3", "dis"):
         if not (count == 1 and sides == 20):
             raise EngineError("BAD_DICE", "vantagem/desvantagem só vale para 1d20")
-        dice = [rng(20), rng(20)]
-        kept = max(dice) if mode == "adv" else min(dice)
+        dice = [rng(20) for _ in range(3 if mode == "adv3" else 2)]
+        kept = min(dice) if mode == "dis" else max(dice)
     else:
         dice = [rng(sides) for _ in range(count)]
         kept = sum(dice)

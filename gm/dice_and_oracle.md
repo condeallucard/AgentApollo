@@ -35,7 +35,7 @@ outro lado?** (`rules/checks.json#forms`; achado klein_caelwyn T000146).
 |---|---|---|
 | **Mundo** | ninguém resiste: decifrar, escalar, segurar a abóbada, fechadura, rio, pista sem autor | `--dc mundo:<rank>` (a tabela de ameaça pelo rank do **obstáculo**; `threat:` é o mesmo número) |
 | **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`: a **passiva de quem resiste**. Ficha: `vs:<id>` (10 + mod do atributo da perícia de resistência + rank da arte que ela admite; perícia **social** usa a natureza, `profile.social_category` ou o rank do Santo para cima, nunca o atributo, como manda o SM §35). Extra sem ficha: `vs:<categoria>`, a linha da tabela de mortais do SM §35 no meio da faixa (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19). Grupo: `vs:a,b,comum`, a maior passiva |
-| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista fechada do SM (`#contests`: leitura_duelo, clash, contramagia, aparar). Quem age precisa superar o total do outro; o empate segue o caso |
+| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista fechada do SM (`#contests`: leitura_duelo, clash, contramagia, finta, desarme; aparar é reação do `attack --apara`). Quem age precisa superar o total do outro; o empate segue o caso |
 
 - **A tabela de ameaça mede monstro, não quem olha.** Perícia que sempre
   tem alguém do outro lado (`against: pessoa`: Furtividade, Intuição,

@@ -60,7 +60,42 @@ Para cada ação:
      matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com
      1 PV em 1d4 horas), não `morrendo`; com lâmina, ataque de chapa com
      desvantagem (`combat.json#nonlethal`).
+   - **Defesa ativa** (`combat.json#defense`, SM §34 "Reação: aparar, contra
+     de escola"): quem apanha reage **depois do acerto**, no mesmo comando.
+     `--apara` (quem tem rank de espada: d20 + FOR/AGI + rank, total ≥ o
+     golpe = aparado) ou `--esquiva` (qualquer um, só golpe físico: d20 +
+     AGI, sem rank). Uma reação por rodada (o engine avisa quando gasta).
+     - A reação do **PC é do jogador**: pergunte no começo da luta ("apara
+       quando puder?") e siga a ordem de pé; NPC reage pelo papel NPC.
+     - Vantagem: Deus-Água (`parry_advantage`, menos contra Deus-Espada),
+       `--tecnica-alvo <técnica>` (Estilo de quem defende, condição atestada
+       pelo GM) ou `--defesa-total` (ele gastou a ação principal em se
+       defender). Não acumula.
+     - Sem defesa: 20 natural, golpe 2+ ranks acima, finta vencida neste
+       turno, Golpe da Luz contra rank de espada inferior.
+     - Deus-Água com folga ≥ 10 na aparada: o engine abre o
+       **contra-ataque** (outro `attack`, fora do turno).
+     - **Proteger:** `--apara --protetor <aliado>` (no mesmo local, gasta a
+       reação dele). Tomar o golpe no lugar dele: `--target <protetor>`.
+   - **Finta e desarme** (`check --disputa finta|desarme --vs <id>`): o
+     Deus-Norte soma +2 e finta como **ação bônus**; os outros fintam com a
+     ação principal. Finta vencida: o próximo golpe dele no alvo, neste
+     turno, não se apara nem se esquiva. Desarme vencido: a arma cai (grave
+     `inventory.equipped`).
+   - **Estilo** (`--tecnica <técnica>`): vantagem quando a condição vale. A
+     iniciativa lista a reação e os Estilos de cada um; quando a condição
+     de um Estilo do PC vale na cena, a opção do menu leva a etiqueta
+     (`[Corte Celeste · Estilo]`). Arma improvisada (`--weapon improvisada`)
+     tira o rank de quem não é Deus-Norte.
+   - **Zonas** (`combat.json#engagement`): `encounter.json` guarda, por
+     participante, `engaged` (corpo a corpo) e `far` (longe), os dois
+     simétricos. Golpe corpo a corpo exige o alvo em `engaged`. Movimento
+     anda uma zona (AGI de 3× anda duas; 10×, qualquer). Sair do corpo a
+     corpo andando: cada inimigo engajado pode `attack --oportunidade`
+     (reação); **recuar** (ação principal) sai sem oportunidade.
 2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|mundo:<rank>`; contramagia: `check --disputa contramagia --vs <id>`.
+   Só a Quebra de Feitiço apara feitiço: `check … --dc ac:<alvo> --apara`
+   (rank do feitiço ≤ o da espada de quem apara). Ninguém esquiva feitiço.
    Custo de mana: `ranks.json#mana_cost` × sobrecarga (`inc` em
    `stats.mana.current`, `by: rules`).
 3. **Dano:** `roll <dado> --campaign <c> --turn T…` — feitiço

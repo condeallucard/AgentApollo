@@ -12,6 +12,10 @@ Desenhos:
         D3a em toda aparada (SM ao pé da letra) · D3b com folga ≥ 5 · D3c com folga ≥ 10 (PF2: o Riposte só sai na
         falha crítica de quem ataca)
 
+  Variantes "+": o Deus-Espada nega a vantagem de quem apara (Golpe da Luz) e o Deus-Norte finta como ação bônus (+2; vencida,
+  o golpe não se apara). "+25%"/"+50%": o +dano do Deus-Espada soma essa fração dos dados do golpe.
+  O que entrou no engine (decisões do autor, 2026-10-12): D3c+25% (rules/combat.json#defense; swordsmanship.json#schools).
+
 Critérios (frase do SM → medida):
   S2  §19 Deus-Água 'DEFESA': entre iguais, é a escola mais difícil de acertar
   S3  §19 Deus-Espada 'OFENSA PURA … penalidade defensiva': entre iguais, é a que mais acerta dano por rodada e a mais fácil
