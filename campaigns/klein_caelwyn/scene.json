@@ -1,20 +1,33 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "manhã do dia 12, escadaria de honra do Palácio de Prata",
+  "location": "loc_taverna_lanterna_velha",
+  "time_label": "noite do dia 14, salão da Lanterna Velha",
   "present": [
     "pc_klein",
+    "npc_gerda",
+    "npc_kira",
+    "npc_nadia",
     "npc_apeiron"
   ],
-  "situation": "Audiência encerrada; decreto selado. Pendências do dia: cavalariço-mor (com Thomas e a sorte de Apeiron), Lorenz na galeria à noite, cartões B na guilda; treino de espada a 1 h de fechar a primeira semana do relógio.",
+  "situation": "O Wyn, de óculos, acaba de entrar na Lanterna Velha. Gerda (humana, ferreira) desafia a sala para queda de braço; Kira (povo-cão) o encara do balcão, farejando; Nadia (meio-elfa) lê um contrato sozinha no canto.",
   "recent": [
-    "Dia 12, manhã: prata com Greta. Margit fecha a gola; Gerhardt não vai ('o rei chamou o Guardião'). Thomas vigia a estrebaria. Audiência: a rainha Ariel manda o Guardião pedir. Milis na sala: bispo sorridente (Aceitação), templário de cinza (Expulsão).",
-    "Dia 12, audiência: Klein não pediu nada ('já sofri com os olhos e os boatos'); Ariel leu e decretou que ninguém do reino o investiga sem o selo dela (recompensa A). Templário saiu sem reverência. Apeiron: sorte do olho de Milis.",
-    "Dia 12, manhã: Klein agradece e sai; Ulrich: nunca viu pedir pouco e ganhar muito.",
-    "Fim da S0005: reflexões e revisão de vínculo (Lorenz 2, Thomas 3, Ulrich 2, Odília 1, Konrad 2, Greta 1, Ariel 1).",
-    "Trajetória e detalhe único de Konrad, Lorenz e Ulrich gravados."
+    "Dia 14, noite: o Wyn no Jardim Âmbar, de óculos; Cordélia apresenta Rosa (risonha, do sul), Elsa (ruiva, leitora, calma) e Marta (lavadeira do cais, franca, descalça).",
+    "Dia 14, noite: o Wyn agradece e sai do Jardim Âmbar. Lanterna Velha (Rua das Lanternas): Gerda, anã ferreira da queda de braço; Kira, caçadora do povo-cão que farejou quando ele entrou; Nadia, mercenária kijin sozinha no canto.",
+    "Retcon (pedido do jogador): na Lanterna Velha, Gerda é humana, Nadia é meio-elfa e Kira é do povo-cão; demografia de Ars pela regra das raças.",
+    "Fim da S0006: vínculos Thomas 4, Seraphine 5, Apeiron 4, Gerhardt 0, Odília 2; fama de Ars sem mudança (o processo foi à coroa, não à rua).",
+    "Detalhe único de Odília gravado."
   ],
-  "last_image": "Ars inteira lá embaixo ao sol da manhã, e o sino da terceira hora tocando na torre do relógio retecida",
-  "pending_menu": null,
+  "last_image": "A mão de Gerda batendo na mesa, a cauda de Kira parada no ar e as orelhas finas de Nadia por cima de um contrato",
+  "pending_menu": {
+    "options": [
+      "Sentar na frente de Gerda e pôr o cotovelo na mesa: \"Eu sou o próximo. Mas aviso que eu trapaceio.\"",
+      "Ir ao balcão ao lado de Kira: \"Que cheiro eu tenho, pra você me olhar assim?\"",
+      "Levar duas canecas à mesa de Nadia e sentar sem pedir licença: \"Ninguém senta aqui? Melhor pra mim.\"",
+      "Pedir um suco adoçado no balcão e ficar só olhando a sala, para ver quem vem até ele",
+      "Pedir ao alaudista uma música e ver quem levanta para dançar"
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000178"
+  },
   "pending_question": null,
-  "updated_turn": "T000158"
+  "updated_turn": "T000180"
 }

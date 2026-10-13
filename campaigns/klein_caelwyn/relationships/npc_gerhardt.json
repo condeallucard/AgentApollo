@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 0,
       "attitude": "neutral",
       "romance": false,
       "wants": "Um herdeiro obediente e vestido direito",
@@ -19,6 +19,11 @@
           "turn": "T000105",
           "change": 1,
           "why": "o herdeiro aceitou o ofício e reteceu a ala leste numa tarde: 'a melhor coisa para a casa desde que enterrou o bisavô' (T043–T044); na posse, pela primeira vez algo no canto da boca (T095)"
+        },
+        {
+          "turn": "T000179",
+          "change": -1,
+          "why": "desmascarado pelo neto com o caderno e a carta; sentenciado pela casa; o neto deixou de chamá-lo de vovô"
         }
       ]
     }

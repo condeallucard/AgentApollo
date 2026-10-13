@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 3,
+      "bond": 4,
       "attitude": "friendly",
       "romance": false,
       "wants": "Ver o que ele faz com o infinito",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000179",
+          "change": 1,
+          "why": "'Obrigado por isso, amigão' depois do olhar da cidade; 'Gostei também'"
+        }
+      ]
     }
   ]
 }

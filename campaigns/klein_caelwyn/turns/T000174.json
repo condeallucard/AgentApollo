@@ -1,0 +1,239 @@
+{
+  "turn": "T000174",
+  "session": "S0006",
+  "base_revision": 170,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1245
+  },
+  "player_input": "Subir com a mãe e ficar com ela o resto da noite. Dizer a Apeiron, em pensamento: Gostei. Obrigado por isso, amigão",
+  "intent": {
+    "type": "rest.night",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_seraphine",
+      "npc_apeiron"
+    ],
+    "summary": "Subir e passar o resto da noite com a mãe; agradecer a Apeiron em pensamento"
+  },
+  "relevant": true,
+  "consulted": [
+    "fatos da sentença (T000172)",
+    "perfil de Seraphine (a noite do berço)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Noite na sala pequena com Seraphine e Aurel; Klein dorme ali. Ao amanhecer, Gerhardt e Walter partem para o feudo na carruagem da casa, com Thomas no portão.",
+  "npc_decisions": [
+    {
+      "npc": "npc_seraphine",
+      "decision": "Faz o filho deitar a cabeça no colo dela no sofá, como quando ele era pequeno, e conta, sem chorar, da noite do berço: que ela pôs a mão no peito dele para ver se respirava e que desde então dorme com a porta aberta; depois o deixa dormir",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Senta na poltrona em frente, com o anel novo girando no dedo, e não diz nada a noite toda; cochila sentado",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado no peitoril da janela da sala pequena, responde ao agradecimento sem virar o rosto: 'Amigão? Gostei também.' e fica olhando o pátio até amanhecer",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Parte ao amanhecer na carruagem da casa, com Walter na boleia, sem se despedir de ninguém; olha uma vez para a janela da sala pequena",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Fica no portão até a carruagem dobrar a rua; depois vai a Ulrich com o processo e à guilda por Ossian",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerhardt.json",
+      "path": "location",
+      "value": "loc_feudo_caelwyn",
+      "reason": "sentença: parte ao amanhecer do dia 14 para o feudo, sem voltar a Ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_walter.json",
+      "path": "location",
+      "value": "loc_feudo_caelwyn",
+      "reason": "sentença: vai com Gerhardt e não sai do feudo"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_walter.json",
+      "path": "conditions",
+      "match": {
+        "id": "preso"
+      },
+      "reason": "sai do quarto trancado para cumprir a sentença no feudo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Ao amanhecer do dia 14 da primavera de K450, Gerhardt e Walter partiram do solar para o feudo Caelwyn na carruagem da casa, sem se despedir; Thomas viu do portão",
+      "by": "gm",
+      "about": [
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_thomas"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala pequena, Seraphine põe a cabeça do filho no colo e conta a noite do berço: pôs a mão no peito dele para ver se respirava e dorme de porta aberta desde então; Aurel fica na poltrona a noite toda; Klein dorme ali",
+      "actors": [
+        "npc_seraphine",
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_seraphine",
+        "npc_aurel",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "faction",
+      "summary": "Ao amanhecer, Gerhardt e Walter partem para o feudo na carruagem da casa, sem despedida; Thomas olha do portão",
+      "actors": [
+        "npc_gerhardt",
+        "npc_walter"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_walter",
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 13 para 14: noite na sala pequena; Seraphine conta do berço (a mão no peito, a porta aberta desde então); Aurel na poltrona. 'Amigão? Gostei também.' Ao amanhecer, Gerhardt e Walter partem para o feudo.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": "Gerhardt deixou Ars ao amanhecer, para não voltar."
+  },
+  "time": {
+    "advance_minutes": 540,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "amanhecer do dia 14, sala pequena do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_seraphine",
+      "npc_aurel",
+      "npc_apeiron"
+    ],
+    "situation": "Gerhardt e Walter acabam de partir. Thomas vai a Ulrich com o processo e à guilda por Ossian. A casa acorda com Aurel na cabeceira.",
+    "last_image": "O barulho da carruagem sumindo na rua, e a mão de Seraphine ainda no cabelo branco do filho"
+  },
+  "menu": {
+    "options": [
+      "Ir com Thomas: primeiro Ulrich, com o processo, depois a guilda",
+      "Tomar café com a família, com Aurel na cabeceira pela primeira vez",
+      "Ir à guilda pegar um dos cartões B: a vida continua",
+      "Ler Ars inteira com os olhos novos, de manhã, só para ver a cidade acordar",
+      "Passar no Favo de Ouro e levar doce para a mãe"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_seraphine",
+    "npc_aurel",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_walter",
+    "npc_thomas",
+    "npc_ulrich",
+    "npc_ossian"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Sala pequena, solar Caelwyn · 🕰️ Dia 14 da primavera de K450, amanhecer · 📅 Thomas leva o processo a Ulrich e vai à guilda por Ossian · inspeção da porta leste, dia 17\n\nA sala pequena tem cheiro de lã e de cera de vela. Seraphine não pergunta nada quando o filho entra. Senta no sofá, bate duas vezes na almofada do colo e espera, como fazia quando ele tinha cinco anos e os olhos ainda brilhavam demais para dormir.\n\nAurel está na poltrona em frente, com o anel novo no dedo. Gira o anel. Não diz nada a noite toda.\n\nSeraphine passa os dedos pelo cabelo branco do filho, devagar.\n\n— Naquela noite eu acordei e achei que ele estava rezando. — A voz é leve, como sempre. — Depois vi a faca. Ele caiu para trás quando eu gritei, e saiu correndo, e eu nem olhei para onde. Pus a mão no seu peito para ver se você respirava. — Os dedos param um instante e continuam. — Desde aquela noite eu durmo com a porta aberta. Dezoito anos. — Ri baixinho, sem graça. — Hoje acho que vou fechar.\n\nNão chora. Continua mexendo no cabelo dele até a respiração do filho ficar lenta.\n\nNo peitoril da janela, de costas para a sala e de frente para o pátio escuro, Apeiron está sentado com os joelhos encolhidos.\n\n*Gostei. Obrigado por isso, amigão.*\n\nApeiron não vira o rosto.\n\n— Amigão? — Um tempo. — Gostei também.\n\nE fica olhando o pátio até o céu clarear.\n\n**Amanhecer**\n\nO barulho acorda Klein antes da luz: rodas no pátio, cascos, a porta da cocheira. Pela janela, a carruagem da casa atravessa o portão. Walter vai na boleia, encolhido no manto. Lá dentro, pela janela do coche, um perfil reto como uma lança vira o rosto uma única vez para a janela da sala pequena e depois olha para a frente.\n\nNo portão, Thomas espera a carruagem dobrar a rua. Depois enfia o processo dobrado no gibão e sai a pé, na direção do palácio.\n\nAurel dormiu sentado na poltrona. Seraphine dormiu com a mão no cabelo do filho.\n\n⏱️ +9 h (noite inteira de sono)\n\n1. Ir com Thomas: primeiro Ulrich, com o processo, depois a guilda\n2. Tomar café com a família, com Aurel na cabeceira pela primeira vez\n3. Ir à guilda pegar um dos cartões B: a vida continua\n4. Ler Ars inteira com os olhos novos, de manhã, só para ver a cidade acordar\n5. Passar no Favo de Ouro e levar doce para a mãe\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_apeiron age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_aurel age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bertram age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_cordelia age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ithriel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_konrad age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_liese age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorenz age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mirabel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_odilia age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_seraphine age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ulrich age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 171,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 345,
+    "label": "K450 Primavera 14, 05:45"
+  },
+  "assigned": {
+    "events": [
+      "E000275",
+      "E000276"
+    ],
+    "knowledge": [
+      "K1086",
+      "K1087",
+      "K1088",
+      "K1089",
+      "K1090",
+      "K1091",
+      "K1092",
+      "K1093",
+      "K1094"
+    ],
+    "facts": [
+      "F0187"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T23:14:01+00:00"
+}

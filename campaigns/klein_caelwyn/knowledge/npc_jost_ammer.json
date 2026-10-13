@@ -1,0 +1,69 @@
+{
+  "holder": "npc_jost_ammer",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na manhã do dia 12, sob a vigia de Sir Thomas, o cavalariço-mor Jost Ammer não sai da saleta da estrebaria e pergunta uma vez se o herdeiro vem; Klein chega do palácio e o encontra de pé, esperando",
+      "about": [
+        "npc_jost_ammer",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K0989",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Na saleta da estrebaria, Jost Ammer conta ao herdeiro que em K439 recebeu por bilhete sem assinatura a ordem de levar os dois cavalos de tiro ao portão, foi ameaçado por bilhete depois e recebeu outro na manhã do dia 10 ('Continua sem ver'); reconhece Hans, ruivo do feno do Mercado do Rio, como um dos homens da carroça; entrega os dois bilhetes que guardou",
+      "about": [
+        "pc_klein",
+        "npc_jost_ammer",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K0992",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000160"
+      }
+    },
+    {
+      "belief": "Sir Thomas leva a investigação dos bilhetes: guarda os bilhetes, tira o nome de Jost do livro, pede a Odília os livros de K439 para comparar a letra, acha Hans no Mercado do Rio sem falar com ele e põe vigias na banca e na estrebaria",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_jost_ammer"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K0999",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000161"
+      }
+    }
+  ]
+}

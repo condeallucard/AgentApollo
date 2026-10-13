@@ -1,0 +1,15 @@
+{
+  "npc": "npc_kira",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000177",
+    "decision": "Fareja o ar quando o Wyn entra, vira as orelhas para ele e fica olhando, curiosa, sem disfarçar",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000178"
+}

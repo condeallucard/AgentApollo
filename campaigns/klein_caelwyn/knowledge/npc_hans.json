@@ -1,0 +1,68 @@
+{
+  "holder": "npc_hans",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No escritório de Gerhardt, com Thomas, Walter e Hans: Hans conta o saco de 7 ouros no feno levado à forja de Ossian; Walter, com a licença de Gerhardt, confessa o recibo, os bilhetes, o ouro e a faca do berço de K432, tudo por ordem de Gerhardt, e que Ossian atirou a flecha e fugiu; Gerhardt assume as duas ordens por medo de Milis",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_hans",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000266",
+      "confidence": "high",
+      "id": "K1043",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "Gerhardt responde ao herdeiro como quer resolver: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo; se sair destas paredes, Milis ganha",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000267",
+      "confidence": "high",
+      "id": "K1049",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "Com o meio segundo de Apeiron, Klein varre Ars inteira com os Seis Olhos por uma hora e confirma que a mana do homem do muro (Ossian) não está na cidade; sai suado e com dor atrás dos olhos",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000269",
+      "confidence": "high",
+      "id": "K1058",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000170"
+      }
+    }
+  ]
+}

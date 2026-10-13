@@ -1,0 +1,277 @@
+{
+  "turn": "T000175",
+  "session": "S0006",
+  "base_revision": 171,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 345
+  },
+  "player_input": "Tomar café com a família, com Aurel na cabeceira pela primeira vez. Ir com Thomas: primeiro Ulrich, com o processo, depois deixar Klein andando pela cidade. (Depois ir num bordel para relaxar; revisar se tem dinheiro.)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_aurel",
+      "npc_seraphine",
+      "npc_liese",
+      "npc_thomas",
+      "npc_ulrich"
+    ],
+    "summary": "Café com a família, com Aurel na cabeceira; com Thomas ao palácio levar o processo a Ulrich; andar pela cidade; ao anoitecer, o Jardim Âmbar"
+  },
+  "relevant": true,
+  "consulted": [
+    "world/prices.json#noite_casa_jardim_ambar (200 cobres)",
+    "E000137 (eco devido)",
+    "fato da sentença (T000172)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Café: Aurel na cabeceira pela primeira vez (iniciativa: põe o filho à direita, no lugar que era do tio); Liese pergunta pelo avô; Seraphine conta que dormiu de porta fechada. Palácio: Ulrich recebe o processo, lê duas vezes e diz que vai à rainha hoje; eco da posse de Guardião (E000137, cidade/corte): Ulrich entrega ao Guardião a chave de um aposento próprio na torre do relógio, para quando quiser (hospitalidade). Thomas segue para a guilda por Ossian. Klein anda pela cidade a tarde inteira. Ao anoitecer, no portão do Jardim Âmbar. Dinheiro: 9161 cobres; a noite da casa custa duas pratas (200).",
+  "npc_decisions": [
+    {
+      "npc": "npc_aurel",
+      "decision": "Senta-se na cabeceira pela primeira vez e manda Margit pôr o lugar do filho à direita dele, onde Gerhardt sentava; diz só: 'Aqui.'",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Pergunta, com a boca cheia, aonde o vovô foi tão cedo de carruagem; aceita a resposta da mãe e pede o mel",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Responde a Liese que o vovô foi morar no feudo, e conta à mesa, rindo, que dormiu de porta fechada pela primeira vez em dezoito anos",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Recebe o processo das mãos de Thomas, lê duas vezes de pé, bate a bengala uma vez e diz que leva à rainha hoje; depois, por conta própria, entrega ao Guardião a chave de um aposento na torre do relógio, que a coroa reserva a ele desde a posse",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Deixa o palácio e vai à guilda pedir a Konrad que pergunte às filiais por Ossian",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_cordelia",
+      "decision": "Ao anoitecer, recebe o hóspede de cabelo branco no portão do jardim com uma taça de vinho na mão, sem pressa",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Passa a tarde andando ao lado de Klein, de mãos nos bolsos, apontando bancas de doce",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_chave_torre_relogio",
+        "name": "Chave do aposento do Guardião na torre do relógio do Palácio de Prata (dada por Ulrich em nome da coroa)",
+        "qty": 1,
+        "weight_kg": 0.05,
+        "value_copper": 0,
+        "tags": [
+          "chave"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_casa_jardim_ambar",
+      "reason": "ao anoitecer, no portão do Jardim Âmbar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No dia 14 da primavera de K450, Ulrich recebeu de Sir Thomas o processo da Casa Caelwyn contra Gerhardt e disse que o leva à rainha no mesmo dia",
+      "by": "gm",
+      "about": [
+        "npc_ulrich",
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_ariel"
+      ],
+      "tags": [
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "A coroa reserva ao Guardião das Proteções um aposento próprio na torre do relógio do Palácio de Prata; Ulrich entregou a chave a Klein no dia 14 da primavera de K450",
+      "by": "gm",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Primeiro café com Aurel na cabeceira: ele põe o filho à direita, onde Gerhardt sentava; Liese pergunta pelo avô; Seraphine conta que dormiu de porta fechada",
+      "actors": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_liese",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_liese",
+        "npc_margit",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Ulrich recebe o processo da Casa Caelwyn e vai à rainha hoje; entrega ao Guardião a chave de um aposento próprio na torre do relógio",
+      "actors": [
+        "npc_ulrich",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "echo_of": "E000137",
+      "echo_kind": "hospitalidade"
+    },
+    {
+      "type": "travel",
+      "summary": "Klein anda pela cidade a tarde inteira e chega ao anoitecer ao portão do Jardim Âmbar",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron",
+        "npc_cordelia"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 14: café com Aurel na cabeceira (Klein à direita); Liese pergunta pelo avô; Seraphine dormiu de porta fechada. Ulrich leva o processo à rainha hoje e dá ao Guardião a chave de um aposento na torre do relógio. Thomas na guilda por Ossian. Tarde andando por Ars; anoitecer no portão do Jardim Âmbar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 720
+  },
+  "scene": {
+    "location": "loc_casa_jardim_ambar",
+    "time_label": "anoitecer do dia 14, portão do Jardim Âmbar",
+    "present": [
+      "pc_klein",
+      "npc_cordelia",
+      "npc_apeiron"
+    ],
+    "situation": "Klein no portão do Jardim Âmbar, de faixa; Cordélia o recebe com vinho. A noite custa duas pratas; ele tem 9161 cobres.",
+    "last_image": "As lanternas cor de âmbar acendendo uma a uma no jardim, e a taça de vinho estendida por Cordélia"
+  },
+  "menu": {
+    "options": [
+      "Trocar a faixa pelos óculos ali mesmo, como o Wyn, e pedir por Ithriel",
+      "Entrar de faixa, como ele mesmo, e deixar Cordélia escolher alguém novo",
+      "Pegar a taça, sentar no jardim e beber sem pressa antes de escolher",
+      "Pedir por Ithriel de faixa mesmo",
+      "Pensar melhor e voltar para casa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_liese",
+    "npc_margit",
+    "npc_thomas",
+    "npc_ulrich",
+    "npc_cordelia",
+    "npc_apeiron",
+    "npc_ithriel",
+    "npc_gerhardt",
+    "npc_ariel",
+    "npc_konrad",
+    "npc_ossian"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Portão do Jardim Âmbar · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Ulrich leva o processo à rainha, hoje · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\n**O café**\n\nA mesa do café é a mesma de sempre: pão escuro, mel, queijo, a chaleira de cobre de Margit. Mas a cabeceira está diferente. Aurel se senta nela devagar, como quem experimenta uma cadeira que não sabe se aguenta, e aponta com o queixo o lugar à direita dele, onde Gerhardt sentava.\n\n— Aqui.\n\nMargit põe o prato do herdeiro ali sem comentar. Bate a colher duas vezes na tigela, o que, vindo dela, é um discurso.\n\nLiese, doze anos, cabelo cortado reto no queixo e um joelho ralado aparecendo embaixo da mesa, fala de boca cheia:\n\n— Aonde o vovô foi tão cedo de carruagem?\n\n— Foi morar no feudo, meu bem — diz Seraphine, e passa o mel para ela. Depois olha para o filho e ri baixinho. — Sabe que eu dormi de porta fechada? A primeira vez em dezoito anos. Acordei achando que tinha esquecido alguma coisa.\n\nLiese pede mais mel. A casa come.\n\n**O palácio**\n\nUlrich recebe Klein e Thomas no gabinete dele, ao lado da sala de audiências. Lê o processo inteiro de pé, duas vezes, com os olhos pequenos fazendo contas linha por linha. Quando chega à faca do berço, a bengala para no ar. No fim, bate com ela no chão uma vez.\n\n— Vai à rainha hoje. — Dobra os papéis. — A casa fez o que uma casa faz. A coroa vai fazer o que a coroa faz.\n\nThomas se despede com um aceno curto e sai para a guilda, atrás de notícia de Ossian nas filiais.\n\nUlrich abre uma gaveta e tira uma chave de ferro escuro, comprida, com a torre branca da casa real no anel.\n\n— A torre do relógio tem um aposento no último andar, embaixo do sino. A coroa o reserva ao Guardião desde a posse. — Põe a chave na mão de Klein. — Ninguém sobe sem você. Nem eu.\n\n🔑 Chave do aposento do Guardião, na torre do relógio do Palácio de Prata\n\n**A cidade**\n\nKlein passa a tarde andando por Ars sem destino, com as mãos nos bolsos. Atravessa a ponte e o Mercado do Rio, onde Hans vende feno sem levantar os olhos, e desce a Rua dos Cordoeiros, onde a forja penúltima antes do cais continua fechada. Apeiron vai ao lado dele, de mãos nos bolsos também, apontando cada banca de doce como quem aponta monumento.\n\nA cidade, pela primeira vez, não grita. Está ali atrás dos olhos, inteira e quieta.\n\n**O Jardim Âmbar**\n\nO sol se põe quando ele chega ao portão. Dentro, as lanternas cor de âmbar acendem uma a uma entre os arbustos, e há cheiro de jasmim e vinho quente.\n\nCordélia o espera no portão: alta, de quadris largos sob a seda cor de vinho, cabelo preto preso no pente de tartaruga e a pinta escura acima do lábio. Oferece vinho antes de qualquer conversa. Estende uma taça para ele, sem pressa.\n\n— O hóspede de cabelo branco. — A voz é baixa. — Faz dias.\n\n💰 9161 cobres no bolso · a noite da casa custa duas pratas (200 cobres)\n\nApeiron ficou do lado de fora do portão, encostado no muro, assobiando para o céu.\n\n⏱️ +12 h\n\n1. Trocar a faixa pelos óculos ali mesmo, como o Wyn, e pedir por Ithriel\n2. Entrar de faixa, como ele mesmo, e deixar Cordélia escolher alguém novo\n3. Pegar a taça, sentar no jardim e beber sem pressa antes de escolher\n4. Pedir por Ithriel de faixa mesmo\n5. Pensar melhor e voltar para casa\n6. Outra ação (descreva)",
+  "revision_after": 172,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1065,
+    "label": "K450 Primavera 14, 17:45"
+  },
+  "assigned": {
+    "events": [
+      "E000277",
+      "E000278",
+      "E000279"
+    ],
+    "knowledge": [
+      "K1095",
+      "K1096",
+      "K1097",
+      "K1098",
+      "K1099",
+      "K1100",
+      "K1101",
+      "K1102",
+      "K1103",
+      "K1104",
+      "K1105",
+      "K1106",
+      "K1107"
+    ],
+    "facts": [
+      "F0188",
+      "F0189"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T23:27:11+00:00"
+}

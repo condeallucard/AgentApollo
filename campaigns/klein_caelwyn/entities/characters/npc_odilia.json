@@ -20,7 +20,8 @@
     "background": "Prima de Gerhardt e guardiã do tesouro da Casa Caelwyn há trinta anos",
     "earth_background": null,
     "wants": "Que a casa pare de gastar mais do que rende",
-    "wound": "A casa ter vendido terras para pagar dívidas de corte"
+    "wound": "A casa ter vendido terras para pagar dívidas de corte",
+    "unique": "Calcula juros de cabeça, na hora, e arredonda sempre para cima a favor do tesouro"
   },
   "stats": {
     "attributes": {

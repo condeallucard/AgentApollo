@@ -1,0 +1,25 @@
+{
+  "holder": "npc_nadia",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O Wyn entra na Lanterna Velha, na Rua das Lanternas; Gerda vence uma queda de braço, Kira fareja quando ele entra, Nadia lê um contrato sozinha no canto",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1121",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000177"
+      }
+    }
+  ]
+}

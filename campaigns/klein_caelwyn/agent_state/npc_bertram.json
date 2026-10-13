@@ -18,11 +18,11 @@
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Sabendo pelo rumor que o palácio inteiro foi retecido, guarda numa gaveta o caderno com o mapa da trama, porque os remendos que ele anotava não existem mais",
+    "turn": "T000173",
+    "decision": "Vota Aurel, porque o marquês na cabeceira é o costume do tempo do pai dele; vota contra a controladoria: um cavaleiro de serviço com poder sobre o sangue da casa",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000137",
+  "last_appearance_turn": "T000173",
   "trajectory": "não definida"
 }

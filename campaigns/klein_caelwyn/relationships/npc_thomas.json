@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 3,
+      "bond": 4,
       "attitude": "friendly",
       "romance": false,
       "wants": "Achar quem mandou a flecha e pagar a dívida do jardim",
@@ -24,6 +24,11 @@
           "turn": "T000157",
           "change": 1,
           "why": "o herdeiro deixou a investigação soberana com ele, defendeu o mandado no conselho e esperou o relatório dos cavalariços antes de agir"
+        },
+        {
+          "turn": "T000179",
+          "change": 1,
+          "why": "conduziu o conselho e a investigação até o fim; o herdeiro propôs para ele a Controladoria independente e o chamou de corajoso diante da casa"
         }
       ]
     }

@@ -28,7 +28,7 @@
       "AGI": 18,
       "VIT": 14,
       "INT": 20,
-      "CON": 18,
+      "CON": 19,
       "CAR": 18
     },
     "hp": {
@@ -99,12 +99,14 @@
         "id": "seis_olhos",
         "kind": "heritage",
         "name": "Seis Olhos (Rikugan)",
-        "effect": "visão absoluta de mana; parte da alma: arrancados viram vidro morto e a Técnica Reversa os refaz; quem tenta roubá-los toca o Vazio e Apeiron reage",
+        "effect": "visão absoluta de mana; parte da alma: arrancados viram vidro morto e a Técnica Reversa os refaz; quem tenta roubá-los toca o Vazio e Apeiron reage. Desde o dia 13 da primavera de K450: lê uma cidade inteira (ou área do mesmo tamanho) num fôlego, e acha sem dado, dentro desse alcance, uma assinatura de mana que já conhece; o limite continua: morto não tem mana",
         "mechanics": {
           "CON": 4,
-          "heritage_cost_multiplier": 0.2
+          "heritage_cost_multiplier": 0.2,
+          "alcance": "cidade",
+          "assinatura_conhecida": "acha sem dado dentro do alcance"
         },
-        "last_relevant_turn": "T000113"
+        "last_relevant_turn": "T000173"
       },
       {
         "id": "poder_conceitual_heranca",
@@ -150,25 +152,18 @@
         "last_relevant_turn": null
       },
       {
-        "id": "bencao_sorte_cavalarico",
-        "name": "Sorte de Apeiron: o cavalariço",
-        "effect": "vantagem no próximo teste social com o cavalariço-mor; some depois desse teste",
-        "source": "patrono:npc_apeiron",
-        "last_relevant_turn": "T000139"
-      },
-      {
-        "id": "bencao_meio_segundo",
-        "name": "Sorte de Apeiron: meio segundo emprestado",
-        "effect": "uma vez: depois de ver o resultado de um teste do próprio Klein, ele rola de novo e fica com o melhor; some depois do uso",
-        "source": "patrono:npc_apeiron",
-        "last_relevant_turn": "T000147"
-      },
-      {
         "id": "bencao_olho_de_milis",
         "name": "Sorte de Apeiron: o olho de Milis",
         "effect": "vantagem no próximo teste de Intuição contra alguém da Igreja de Milis; some depois desse teste",
         "source": "patrono:npc_apeiron",
         "last_relevant_turn": "T000155"
+      },
+      {
+        "id": "bencao_mentira_de_walter",
+        "name": "Sorte de Apeiron: a mentira de Walter",
+        "effect": "vantagem no próximo teste de Intuição contra Walter; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000164"
       }
     ],
     "heritage": [
@@ -227,9 +222,15 @@
   },
   "training": {
     "espada": {
-      "hours": 19,
+      "hours": 28,
       "target_rank": "rei",
-      "tutor": null
+      "tutor": null,
+      "clock": {
+        "progress": 17,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 20
+      }
     },
     "barreira": {
       "hours": 1,
@@ -427,17 +428,27 @@
           "documento",
           "segredo"
         ]
+      },
+      {
+        "id": "item_chave_torre_relogio",
+        "name": "Chave do aposento do Guardião na torre do relógio do Palácio de Prata (dada por Ulrich em nome da coroa)",
+        "qty": 1,
+        "weight_kg": 0.05,
+        "value_copper": 0,
+        "tags": [
+          "chave"
+        ]
       }
     ],
     "equipped": {
-      "eyes": "item_faixa_preta",
+      "eyes": "item_oculos_escuros",
       "finger": "item_anel_das_muralhas"
     }
   },
   "money": {
     "copper": 9161
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_taverna_lanterna_velha",
   "conditions": [],
   "injuries": [],
   "titles": [

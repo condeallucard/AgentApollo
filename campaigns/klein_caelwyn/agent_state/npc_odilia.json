@@ -18,11 +18,11 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Faz por escrito a conta do custo da investigação da estação e manda a Gerhardt, assinada, para a multa que o conselho votou",
+    "turn": "T000173",
+    "decision": "Vota Aurel; vota a controladoria a favor, desde que os pedidos ao tesouro continuem por escrito e assinados",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000157",
+  "last_appearance_turn": "T000173",
   "trajectory": "não definida"
 }

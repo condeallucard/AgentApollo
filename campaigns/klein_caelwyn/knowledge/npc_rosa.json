@@ -1,0 +1,49 @@
+{
+  "holder": "npc_rosa",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No pavilhão do fundo do Jardim Âmbar, Cordélia apresenta ao Wyn (de óculos escuros) três cortesãs livres que quiseram conhecê-lo: Rosa, Elsa e Marta",
+      "about": [
+        "npc_cordelia",
+        "pc_klein",
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000280",
+      "confidence": "high",
+      "id": "K1110",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "O Wyn agradece a Cordélia, Rosa, Elsa e Marta e sai do Jardim Âmbar sem escolher ninguém; Cordélia diz que a casa não cobra conversa",
+      "about": [
+        "pc_klein",
+        "npc_cordelia"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000177"
+      }
+    }
+  ]
+}

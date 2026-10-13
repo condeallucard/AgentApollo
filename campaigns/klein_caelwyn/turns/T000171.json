@@ -1,0 +1,288 @@
+{
+  "turn": "T000171",
+  "session": "S0006",
+  "base_revision": 167,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 890
+  },
+  "player_input": "Conselho hoje à noite, a casa vota entre a proposta do julgamento aqui ou na coroa. E dizemos a proposta de Gerhardt. Thomas amanhã irei esperar de você ir a guilda e mandar Konrad perguntas às filias por Ossian. Você conduz o conselho, Thomas, você é o líder da Investigação, e diga pro meus pais também antes do conselho chegar eles merecem saber. E na última reunião eu disse que eu mesmo iria acabar com a raça de quem estivesse envolvido, e pensar que foi o meu próprio avô.",
+  "intent": {
+    "type": "social.council",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_thomas",
+      "npc_aurel",
+      "npc_seraphine",
+      "npc_bertram",
+      "npc_odilia",
+      "npc_gerhardt"
+    ],
+    "summary": "Thomas conta aos pais antes do conselho e conduz o conselho da noite; a casa vota entre a proposta de Gerhardt (julgamento da casa) e a coroa; Thomas vai amanhã à guilda pedir a Konrad que pergunte às filiais por Ossian"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0011",
+    "F0088 (o acusado não vota)",
+    "F0096",
+    "F0097",
+    "fatos da confissão (T000168, T000169)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: votos são decisão de cada conselheiro (papel NPC, lição do T000135). Thomas conta a Aurel e Seraphine; Seraphine reconhece o homem ajoelhado do berço. No conselho, Thomas lê os fatos e as duas propostas. Gerhardt não vota (costume). Bertram: casa. Odília: casa, com os 7 ouros devolvidos do bolso de Gerhardt. Aurel: coroa. Thomas: coroa. Empate de 2 a 2; falta o voto do herdeiro, que decide. Walter fica trancado com guarda; Hans vai para casa vigiado. Thomas vai amanhã à guilda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Conta aos pais na sala pequena antes do conselho, em frases curtas; manda trancar Walter num quarto com guarda e Hans para casa com um homem atrás; conduz o conselho lendo os fatos e as duas propostas; vota coroa: 'Quem manda matar o herdeiro responde ao rei.'; vai à guilda amanhã",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Ao ouvir do berço, entende que o homem ajoelhado com a faca era Walter, que lhe serviu chá por dezoito anos; não chora; pega a mão do filho e diz que a decisão é dele",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Suspira antes de ouvir, ouve tudo e, no conselho, pela primeira vez vota contra o que protege a casa: coroa, 'ele tentou matar o meu filho duas vezes; a casa que ele quis salvar não tem o direito de julgá-lo'",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Vota casa, alto demais: a Casa Caelwyn não se lava diante da corte; repete 'diante da corte'",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Vota casa, pelo nome e pelo custo de um julgamento na corte, e exige que os sete ouros voltem ao tesouro do bolso de Gerhardt, com juros de onze anos",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Senta-se no lugar do acusado, não vota pelo costume e não fala durante a votação",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado no lustre apagado da sala do conselho, não faz piada",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hans.json",
+      "path": "location",
+      "value": "loc_mercado_do_rio",
+      "reason": "Thomas manda Hans para casa, vigiado"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_walter.json",
+      "path": "conditions",
+      "value": {
+        "id": "preso",
+        "name": "Trancado num quarto do solar com guarda, por ordem de Sir Thomas",
+        "since_turn": "T000171"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Seraphine reconheceu, pelo relato da confissão, que o homem ajoelhado com a faca ao lado do berço em K432 era Walter, o valete que lhe serviu chá por dezoito anos",
+      "by": "gm",
+      "about": [
+        "npc_seraphine",
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "k432"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Conselho da Casa Caelwyn, noite do dia 13 da primavera de K450, conduzido por Sir Thomas: entre julgar Gerhardt pela casa (proposta dele: anel ao conselho, feudo, nunca mais Ars; Walter para onde a casa mandar) ou entregá-lo à coroa, votaram casa Bertram e Odília (esta exigindo os sete ouros de volta, do bolso de Gerhardt, com juros de onze anos) e coroa Aurel e Thomas; Gerhardt não vota; falta o voto do herdeiro, que desempata",
+      "by": "gm",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_bertram",
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Sir Thomas vai no dia 14 da primavera de K450 à guilda pedir a Konrad que pergunte às filiais por Ossian, flecheiro que saiu de Ars com ouro em K439",
+      "by": "gm",
+      "about": [
+        "npc_thomas",
+        "npc_konrad",
+        "npc_ossian"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala pequena, antes do conselho, Thomas conta a Aurel e Seraphine as duas tentativas e a confissão; Seraphine entende que o homem do berço era Walter",
+      "actors": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_apeiron"
+      ],
+      "importance": 8
+    },
+    {
+      "type": "faction",
+      "summary": "Conselho da Casa Caelwyn conduzido por Thomas: julgar Gerhardt pela casa ou pela coroa; Bertram e Odília votam casa, Aurel e Thomas votam coroa, Gerhardt não vota; dois a dois, falta o voto do herdeiro",
+      "actors": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_odilia",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_odilia",
+        "npc_gerhardt",
+        "npc_apeiron"
+      ],
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 13, noite: Thomas conta aos pais (Seraphine reconhece Walter no homem do berço). Conselho: casa (Bertram, Odília, com os 7 ouros de volta com juros) x coroa (Aurel, Thomas). 2 a 2; o voto do herdeiro desempata. Walter trancado; Hans em casa, vigiado; Thomas à guilda amanhã por Ossian.",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Sir Thomas vai no dia 14 à guilda pedir a Konrad que pergunte às filiais por Ossian; o herdeiro espera o resultado",
+        "importance": 7
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "No conselho da noite, a casa empatou: julgar Gerhardt em casa ou entregá-lo à coroa. O herdeiro desempata."
+  },
+  "time": {
+    "advance_minutes": 280
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "noite do dia 13, sala do conselho do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_aurel",
+      "npc_bertram",
+      "npc_odilia",
+      "npc_gerhardt",
+      "npc_apeiron"
+    ],
+    "situation": "Votação empatada em 2 a 2 (casa: Bertram e Odília; coroa: Aurel e Thomas); Gerhardt no lugar do acusado, sem voto; o herdeiro desempata.",
+    "last_image": "Cinco pares de olhos na faixa de Klein, e o anel de prata de Gerhardt no meio da mesa do conselho"
+  },
+  "menu": {
+    "options": [
+      "Votar casa: \"A proposta dele. O anel fica na mesa, ele vai pro feudo e nunca mais pisa em Ars. O Walter vai junto. E a Odília cobra os sete ouros com juros.\"",
+      "Votar coroa: \"O rei julga. Ele quis salvar a casa de Milis, então que a coroa veja o que ele fez com ela.\"",
+      "Votar casa, mas mudar a pena antes: \"Casa, sim. Mas a pena quem dita sou eu.\" e dizer qual",
+      "Antes de votar, perguntar a Gerhardt na frente de todos se ele se arrepende",
+      "Antes de votar, dizer o que vai acontecer com o Walter, porque a mão que não desceu também conta"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_bertram",
+    "npc_odilia",
+    "npc_gerhardt",
+    "npc_walter",
+    "npc_hans",
+    "npc_apeiron",
+    "npc_konrad",
+    "npc_ossian",
+    "fac_casa_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Sala do conselho, solar Caelwyn · 🕰️ Dia 13 da primavera de K450, noite · 📅 Thomas na guilda por Ossian, amanhã · inspeção da porta leste, dia 17\n\n**A sala pequena · fim da tarde**\n\nThomas manda trancar Walter num quarto da ala dos criados, com um homem na porta, e manda Hans para casa com outro homem atrás dele. Depois sobe à sala pequena, onde Aurel lê ao pé da janela e Seraphine borda, e conta tudo. Fala como sempre fala, em frases curtas, uma de cada vez, e para depois de cada uma.\n\nAurel suspira antes da primeira, como faz antes de toda má notícia. Na terceira, já não suspira mais. Fica parado com o livro aberto no colo, numa página que não vira.\n\nQuando Thomas chega ao berço, Seraphine para a agulha no meio do ponto.\n\n— Ajoelhado. — Ela diz para ninguém. — Ele estava ajoelhado, e a faca tremia. Eu achei que ele estava rezando. — Olha para a porta, para o corredor, para a ala dos criados. — Ele me trouxe chá hoje de manhã.\n\nNão chora. Larga o bastidor, atravessa a sala e pega a mão do filho com as duas mãos.\n\n— A decisão é sua, meu bem. Seja qual for, eu estou do seu lado.\n\n**O conselho · noite**\n\nÉ a mesma sala do dia 9: a mesa comprida e a Coruja Branca na parede. Mas desta vez Gerhardt não está na cabeceira. Está no lugar do acusado, reto, de mãos vazias. O anel de prata está no meio da mesa, onde todo mundo pode vê-lo.\n\nBertram, apoiado na bengala de ébano, já sabe o que vai ouvir e não quer ouvir. Odília tem o livro-caixa contra o peito, como sempre, e os óculos redondos baixados na ponta do nariz. Aurel se senta ao lado do filho, mais perto do que de costume.\n\nThomas se põe de pé à cabeceira, porque hoje quem conduz é ele. Lê o caderno, a carta do Templo e as duas confissões, sem enfeitar nada. Depois põe as duas propostas na mesa:\n\n— A dele: o anel ao conselho, o feudo, nunca mais Ars, e Walter para onde a casa mandar. Ou a coroa.\n\nKlein está esparramado na cadeira, com as mãos nos bolsos e a cabeça para trás, olhando o teto.\n\n— Na última reunião eu disse que eu mesmo ia acabar com a raça de quem estivesse envolvido. — A voz sai leve, quase rindo. Depois a leveza some de uma vez. — E pensar que era o meu próprio avô.\n\nNinguém respira.\n\nBertram vota primeiro, alto demais, como sempre.\n\n— Casa! A Casa Caelwyn não se lava diante da corte. Diante da corte!\n\n— Casa — diz Odília. Ajeita os óculos. — Um julgamento na corte custa o nome, e o nome é a única coisa que esta casa ainda tem que rende. E os sete ouros voltam ao tesouro. Do bolso dele, com onze anos de juros.\n\nAurel não suspira. Olha para o tio do outro lado da mesa pela primeira vez na noite.\n\n— Coroa. — Fala baixo, devagar, medindo, como mede tudo. — Ele tentou matar o meu filho duas vezes. A casa que ele quis salvar não tem o direito de julgá-lo.\n\nBertram abre a boca. Fecha de novo.\n\nThomas não se senta para votar.\n\n— Coroa. Quem manda matar o herdeiro responde ao rei.\n\nGerhardt não vota. É o costume da casa. Não diz nada e não olha para ninguém além do neto.\n\nDois a dois.\n\nNo lustre apagado em cima da mesa, Apeiron está sentado com os pés pendurados entre os braços de bronze. Não faz piada.\n\nTodo mundo na sala olha para a faixa de Klein.\n\n⏱️ +4 h 40 min\n\n1. Votar casa: \"A proposta dele. O anel fica na mesa, ele vai pro feudo e nunca mais pisa em Ars. O Walter vai junto. E a Odília cobra os sete ouros com juros.\"\n2. Votar coroa: \"O rei julga. Ele quis salvar a casa de Milis, então que a coroa veja o que ele fez com ela.\"\n3. Votar casa, mas mudar a pena antes: \"Casa, sim. Mas a pena quem dita sou eu.\" e dizer qual\n4. Antes de votar, perguntar a Gerhardt na frente de todos se ele se arrepende\n5. Antes de votar, dizer o que vai acontecer com o Walter, porque a mão que não desceu também conta\n6. Outra ação (descreva)",
+  "revision_after": 168,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1170,
+    "label": "K450 Primavera 13, 19:30"
+  },
+  "assigned": {
+    "events": [
+      "E000270",
+      "E000271"
+    ],
+    "knowledge": [
+      "K1059",
+      "K1060",
+      "K1061",
+      "K1062",
+      "K1063",
+      "K1064",
+      "K1065",
+      "K1066",
+      "K1067",
+      "K1068",
+      "K1069",
+      "K1070"
+    ],
+    "facts": [
+      "F0180",
+      "F0181",
+      "F0182"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0079"
+    ]
+  },
+  "applied_at": "2026-10-12T22:36:54+00:00"
+}

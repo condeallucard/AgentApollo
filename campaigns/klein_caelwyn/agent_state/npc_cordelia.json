@@ -10,10 +10,10 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Pergunta a Ithriel quem é o hóspede de cabelo branco que lhe manda bilhetes pela guilda; Ithriel diz só que é o Wyn e que paga em dia, e Cordélia não insiste",
+    "turn": "T000177",
+    "decision": "Aceita o agradecimento com um meio sorriso, diz que a casa não cobra conversa e que o portão continua aberto",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000142"
+  "last_appearance_turn": "T000177"
 }

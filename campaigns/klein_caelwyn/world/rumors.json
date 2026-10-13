@@ -478,7 +478,10 @@
           "day": 162376
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
     }
   ]
 }

@@ -11,8 +11,8 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Acordada por Margit, treina o pé de trás no canto da estrebaria enquanto o irmão treina, com Tobi contando",
+    "turn": "T000175",
+    "decision": "Pergunta, com a boca cheia, aonde o vovô foi tão cedo de carruagem; aceita a resposta da mãe e pede o mel",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000143",
+  "last_appearance_turn": "T000175",
   "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; agora também quer estar perto quando ele treina, para aprender a seguir o passo dele"
 }

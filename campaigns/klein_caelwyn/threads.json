@@ -60,7 +60,7 @@
       "title": "Quem quis a criança de olhos azuis morta?",
       "nature": "aventura",
       "status": "active",
-      "hook": "O homem que perguntava pela rua quem procura o flecheiro é o valete de Gerhardt, mandado por ele desde o conselho que votou a investigação ('não fico sem saber o que acontece na casa'). Klein pediu processo no conselho (dia 9). Lorenz mantém os vigias: quem pagou a flecha ainda não apareceu, e 'um avô que manda perguntar quem procura sabe que há algo para achar'. Apeiron não sabe quem pagou",
+      "hook": "Sentença da casa (dia 13, 3 a 1, o herdeiro não votou por ser a vítima): Gerhardt entrega o anel, vai para o feudo ao amanhecer e nunca mais pisa em Ars; Walter vai com ele e não sai de lá; onze ouros ao tesouro; o processo formal vai à coroa por Ulrich, para informar. A cadeira de chefe está vaga. Falta a mão que atirou: Ossian não está em Ars (vivo longe ou morto); Thomas pergunta às filiais da guilda.",
       "clock": {
         "segments": 8,
         "filled": 0,
@@ -71,7 +71,71 @@
       "related": [
         "pc_klein",
         "fac_casa_valdric"
-      ]
+      ],
+      "mystery": {
+        "question": "Quem quis a criança de olhos azuis morta (a faca do berço em K432 e a flecha do jardim no outono de K439), quem pagou e por quê?",
+        "truth": {
+          "statement": "Gerhardt mandou Walter tirar os 7 ouros do tesouro na primavera de K439, disfarçados de dois cavalos; Hans e o cunhado levaram o ouro, escondido no feno, à forja de Ossian, que aceitou a encomenda paga em ouro, fez a flecha e ele mesmo atirou no jardim no outono; depois fugiu com o resto do ouro. Em K432, a faca do berço foi Walter, por ordem de Gerhardt; Seraphine acordou e ele fugiu. O motivo de Gerhardt nas duas: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio. Walter escreveu os bilhetes por ordem dele (D000134: 3 → Gerhardt; D000135: 1 → a carroça; D000138: 3 → a faca foi Gerhardt por Walter; D000139: 1 → Ossian atirou; D000140: 2 → Ossian morreu longe de Ars, pouco depois de fugir com o ouro)",
+          "source": "D000134"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "Os 7 ouros da primavera de K439, o único ouro sem destino do livro-caixa, saíram por recibo de Walter, disfarçados de dois cavalos; Walter é a mão dos bilhetes que mandaram e ameaçaram o cavalariço",
+            "paths": [
+              "livro-caixa de K439",
+              "bilhetes de Jost",
+              "Jost Ammer"
+            ],
+            "found": "F0164"
+          },
+          {
+            "id": "R2",
+            "text": "Hans e o cunhado levaram os 7 ouros, escondidos no feno, à forja de Ossian: o ouro dos cavalos pagou a flecha",
+            "paths": [
+              "Hans, no Mercado do Rio",
+              "Walter, interrogado",
+              "Rua dos Cordoeiros"
+            ],
+            "found": "T000168"
+          },
+          {
+            "id": "R3",
+            "text": "Gerhardt mandou Walter (o ouro, os bilhetes e, em K450, a vigia de quem procura o flecheiro), com o motivo: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio",
+            "paths": [
+              "Walter, interrogado",
+              "papéis e escritório de Gerhardt, pelo mandado de Thomas",
+              "Gerhardt, confrontado com o recibo"
+            ],
+            "found": "T000167"
+          },
+          {
+            "id": "R4",
+            "text": "Ossian atirou a flecha ele mesmo e fugiu com o resto do ouro; a faca do berço (K432) foi Walter, por ordem de Gerhardt",
+            "paths": [
+              "Walter, interrogado",
+              "Gerhardt, confrontado",
+              "Hans"
+            ],
+            "found": "T000168"
+          },
+          {
+            "id": "R5",
+            "text": "Ossian morreu longe de Ars, pouco depois de fugir com o ouro",
+            "paths": [
+              "a guilda: Konrad pergunta às filiais por um flecheiro que chegou com ouro em K439",
+              "a Rua dos Cordoeiros: a cordoeira, os vizinhos da forja, cartas da família",
+              "Lorenz, que investigou o flecheiro em K439"
+            ]
+          }
+        ],
+        "open": [
+          {
+            "q": "Ossian não está em Ars: está vivo em outro lugar ou morto?",
+            "link": "é a mão que atirou a flecha; a sentença das duas tentativas pede a mão também"
+          }
+        ]
+      }
     },
     {
       "id": "thread_atencao",

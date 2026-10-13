@@ -76,6 +76,11 @@
 - Distância não é desculpa para esconder: se a mana está ao alcance da
   cena, a leitura é completa.
 
+## Nomes de NPC (pedido do jogador, T000160)
+- Nome novo no estilo de Mushoku Tensei ou medieval europeu **simples**:
+  curto, fácil de ler e de lembrar (Paul, Lilia, Hans, Walter, Gustav,
+  Greta, Otto). Evitar sobrenome raro ou de pronúncia travada.
+
 ## Vozes
 - **Klein**: personalidade parecida com a do Satoru Gojo, de Jujutsu
   Kaisen (pesquisada em 2026-10-07, pedido do jogador), temperada pela vida

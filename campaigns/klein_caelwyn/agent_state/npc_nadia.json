@@ -1,0 +1,15 @@
+{
+  "npc": "npc_nadia",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000177",
+    "decision": "Continua lendo um contrato na mesa do canto; percebe que o Wyn não desviou da mesa dela, como os outros",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000178"
+}

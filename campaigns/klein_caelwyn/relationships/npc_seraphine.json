@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 4,
+      "bond": 5,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que ele escolha a própria vida",
       "wound": "Não ter conseguido impedir o noivado",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000179",
+          "change": 1,
+          "why": "contou a noite do berço com a cabeça do filho no colo; dormiu de porta fechada pela primeira vez em dezoito anos"
+        }
+      ]
     }
   ]
 }

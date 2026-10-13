@@ -1,0 +1,77 @@
+{
+  "id": "npc_kira",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Kira",
+    "race": "race_bestial",
+    "sex": "f",
+    "birth": {
+      "year": 426,
+      "season": "outono",
+      "day": 19
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Mulher da raça bestial (povo-cão da Grande Floresta), uns vinte e quatro anos, 1,75 m, corpo de caçadora, atlético e de curvas fartas, busto cheio sob um colete de couro verde; pele bronzeada; cabelo castanho com uma mecha branca, preso alto; orelhas de cão em pé, cor de avelã; cauda espessa que mexe sozinha quando ela ri; olhos âmbar",
+    "personality": "Calorosa, curiosa, sem pudor de toque (é a linguagem do povo dela); fiel; detesta mentira",
+    "voice": "Animada, fala com as mãos e com a cauda",
+    "background": "Caçadora da Grande Floresta que vende peles em Ars na primavera",
+    "earth_background": null,
+    "wants": "Achar um cheiro que valha a pena seguir",
+    "wound": "",
+    "unique": "Fareja o ar quando alguém interessante entra"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 14,
+      "VIT": 12,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 2000
+  },
+  "location": "loc_taverna_lanterna_velha",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

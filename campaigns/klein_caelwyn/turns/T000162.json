@@ -1,0 +1,167 @@
+{
+  "turn": "T000162",
+  "session": "S0006",
+  "base_revision": 158,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1110
+  },
+  "player_input": "Tomar um banho me arrumar e ir à galeria encontrar Lorenz e contar dos bilhetes e do Hans",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz"
+    ],
+    "summary": "Banho, roupa limpa e ir à galeria lateral do Palácio de Prata contar a Lorenz dos bilhetes da estrebaria e de Hans"
+  },
+  "relevant": true,
+  "consulted": [
+    "K0660",
+    "K0668",
+    "K0741",
+    "K0921",
+    "F0096"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: contar a um sócio não tem resistência. Lorenz ouve e, pelo plano dele (a caça a quem pagou a flecha), propõe o mesmo rodízio da Rua dos Cordoeiros no Mercado do Rio e oferece perguntar ao homem que vigia a porta de serviço do solar o que viu na noite do dia 9 para o 10; depois cobra o 'quatro a um' da carta. Correção do jogador: a forma do Corte Celeste repetida com o punho no T000110 era treino e não foi contada; +1 h na espada (28 h; 8 h de cena para a próxima semana do relógio).",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Mostra as mãos vazias, ouve sem interromper e diz que quem escreve no prego dorme debaixo do telhado Caelwyn; propõe no Mercado do Rio o mesmo rodízio da Rua dos Cordoeiros (manhã dos Valdric, tarde de Thomas) e oferece perguntar ao homem que vigia a porta de serviço do solar o que viu na noite do dia 9 para o 10; depois pede que o herdeiro conte o 'quatro a um'",
+      "uses_knowledge": [
+        "K0668",
+        "K0741",
+        "K0921"
+      ],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado no peitoril da janela da galeria, com os pés para fora, olha a cidade e comenta que o urso gostou de ser chamado",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 1,
+      "reason": "correção pedida pelo jogador: a forma do Corte Celeste repetida com o punho no T000110 era treino e não foi contada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "galeria lateral do palácio, encontro com Lorenz"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na galeria lateral do Palácio de Prata, à noite, Klein conta a Lorenz que em K439 alguém mandou por bilhete sem nome levar dois cavalos de tiro da estrebaria Caelwyn a dois homens com uma carroça, ameaçou depois por bilhete quem levou e, um dia depois de Thomas pegar o livro da estrebaria, deixou outro no prego ('Continua sem ver'), na mesma letra; um dos homens é Hans, ruivo, que vende feno no Mercado do Rio; Thomas achou a banca e não falou com ele",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz diz que quem escreve no prego dorme debaixo do telhado Caelwyn; propõe no Mercado do Rio o rodízio da Rua dos Cordoeiros e oferece perguntar ao vigia da porta de serviço do solar o que viu na noite do dia 9 para o 10; pede o 'quatro a um'",
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 12, noite: banho e galeria do palácio. Klein conta a Lorenz dos bilhetes e de Hans. Lorenz: quem escreve dorme sob o telhado Caelwyn; propõe rodízio no Mercado do Rio e oferece perguntar ao vigia da porta de serviço pela noite do dia 9; cobra o 'quatro a um'. (+1 h de espada: correção do T110.)",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 110
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "noite do dia 12, galeria lateral do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_apeiron"
+    ],
+    "situation": "Klein contou a Lorenz dos bilhetes e de Hans. Lorenz propõe rodízio no Mercado do Rio, oferece perguntar ao vigia da porta de serviço pela noite do dia 9 e espera ouvir o 'quatro a um'.",
+    "last_image": "As mãos enormes de Lorenz abertas sobre o parapeito, e as janelas da galeria acesas por dentro com a trama nova"
+  },
+  "menu": {
+    "options": [
+      "Contar o conselho inteiro: \"Quatro a um, e o velho ainda fez constar que eu ameacei ele. Multa e regra do mandado. Agora ninguém da casa vigia ninguém sem o conselho, nem ele.\"",
+      "\"Pergunta pro seu homem da porta, sim. A noite do dia nove é a que interessa.\"",
+      "Aceitar o rodízio: \"Mercado do Rio, manhã sua, tarde do Thomas. Ninguém fala com o ruivo antes de eu decidir.\"",
+      "Perguntar a Lorenz se ele, em onze anos, já ouviu falar de Hans ou de uma carroça de feno ligada à Rua dos Cordoeiros",
+      "Contar da audiência de hoje e do decreto da rainha, e ver o que o urso acha do bispo e do templário"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_apeiron",
+    "npc_thomas",
+    "npc_hans",
+    "loc_mercado_do_rio",
+    "npc_gerhardt"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Galeria lateral do Palácio de Prata · 🕰️ Dia 12 da primavera de K450, noite · 📅 Thomas e a letra dos bilhetes, hoje à noite · cartões B na guilda · inspeção da porta leste, dia 17\n\n**Solar · começo da noite**\n\nA tina de cobre da ala de cima já está cheia quando ele sobe. Margit mandou esquentar a água assim que viu o círculo de pó no pátio. O suor do dia sai com o sabão de cinza. Roupa limpa, cabelo ainda úmido, a faixa nova bem firme sobre os olhos, e ele desce a colina a pé, sem pressa, enquanto Ars acende as lamparinas uma por uma.\n\n**A galeria**\n\nA galeria lateral é a mesma do dia da posse: comprida, de piso de pedra clara, sem guarda, com janelas altas que dão para a cidade. Agora as janelas guardam a trama que ele reteceu anteontem, acesa por dentro do vidro. A luz azul, que só os Seis Olhos veem, corre pelas bordas dos caixilhos como água num canal.\n\nLorenz Valdric está de pé no meio dela, largo como uma porta, de gibão negro e faixa carmesim, com o Urso Negro no fecho do manto. Quando Klein entra, ele faz o que sempre faz antes de uma conversa que importa: mostra as mãos vazias, as palmas para cima, e depois as apoia no parapeito da janela.\n\nApeiron já está lá, sentado no peitoril da janela do lado, com os pés balançando para fora, sobre trinta metros de nada.\n\n— O urso veio cedo — diz, só para Klein. — Gosta de ser chamado.\n\nKlein encosta na parede ao lado de Lorenz, mãos nos bolsos.\n\n— Boa noite, urso. Trouxe novidade, e não é a do quatro a um. — Inclina a cabeça para a janela, para a cidade lá embaixo. — Em K439, alguém que conhece a minha estrebaria mandou levar dois cavalos de tiro até o portão, para dois homens com uma carroça. Por bilhete, sem nome. Depois ameaçou quem levou, também por bilhete. E anteontem, um dia depois de o Thomas pegar o livro da estrebaria, deixou outro no prego: \"Continua sem ver.\" Mesma letra. — Dá de ombros. — Um dos homens da carroça é um tal de Hans. Ruivo, vende feno no Mercado do Rio. O Thomas já achou a banca e não falou com ele.\n\nLorenz não interrompe. Quando Klein termina, fica um tempo olhando a cidade, com os dedos tamborilando uma vez no parapeito.\n\n— Bilhete no prego da estrebaria, um dia depois do livro. — A voz é grave e curta. — Quem escreve dorme debaixo do seu telhado, Caelwyn.\n\nNão é pergunta.\n\n— O Mercado do Rio é rua de todo mundo. Um homem a mais lá não chama atenção. — Vira o rosto para Klein. — Manhã minha, tarde do seu Thomas, como na Rua dos Cordoeiros. — Pausa. — E eu tenho um homem olhando a sua porta de serviço desde o dia sete. Posso perguntar o que ele viu na noite do nove para o dez.\n\nEntão a boca sobe um pouco no canto, sem chegar aos olhos.\n\n— Agora conta o quatro a um.\n\n🏋️ correção: a forma do Corte Celeste repetida com o punho, no dia 6, era treino e não tinha sido contada · espada 28 h · 8 h guardadas para a próxima semana do relógio\n\n⏱️ +1 h 50 min\n\n1. Contar o conselho inteiro: \"Quatro a um, e o velho ainda fez constar que eu ameacei ele. Multa e regra do mandado. Agora ninguém da casa vigia ninguém sem o conselho, nem ele.\"\n2. \"Pergunta pro seu homem da porta, sim. A noite do dia nove é a que interessa.\"\n3. Aceitar o rodízio: \"Mercado do Rio, manhã sua, tarde do Thomas. Ninguém fala com o ruivo antes de eu decidir.\"\n4. Perguntar a Lorenz se ele, em onze anos, já ouviu falar de Hans ou de uma carroça de feno ligada à Rua dos Cordoeiros\n5. Contar da audiência de hoje e do decreto da rainha, e ver o que o urso acha do bispo e do templário\n6. Outra ação (descreva)",
+  "revision_after": 159,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1220,
+    "label": "K450 Primavera 12, 20:20"
+  },
+  "assigned": {
+    "events": [
+      "E000254",
+      "E000255"
+    ],
+    "knowledge": [
+      "K1001",
+      "K1002",
+      "K1003",
+      "K1004",
+      "K1005",
+      "K1006"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T17:57:04+00:00"
+}

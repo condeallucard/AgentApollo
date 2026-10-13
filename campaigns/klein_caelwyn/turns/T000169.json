@@ -1,0 +1,314 @@
+{
+  "turn": "T000169",
+  "session": "S0006",
+  "base_revision": 165,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 810
+  },
+  "player_input": "Entendi. Gerhardt, como você quer resolver? Pedir para Sir Thomas pegar onde o Ossian está, e também peço para o DM rodar CON de Klein, pelo visto Klein já viu esse Ossian e agora sabendo quem é ele pode ver e saber onde a pessoa está. Para ter todo mundo antes de você me dar uma decisão dessa.",
+  "intent": {
+    "type": "explore.investigate",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_thomas"
+    ],
+    "summary": "Perguntar a Gerhardt como ele quer resolver; mandar Thomas achar Ossian; varrer Ars com os Seis Olhos atrás da mana do homem do muro",
+    "thread": "thread_assassinos"
+  },
+  "relevant": true,
+  "consulted": [
+    "thread_assassinos.mystery",
+    "seis_olhos",
+    "F0005",
+    "F0025"
+  ],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "verdade: onde está Ossian — 1-2 morto (fugiu com o ouro em K439 e morreu longe), 3-5 vivo fora de Ars (fugiu de Asura com o ouro), 6 vivo em Ars sob outro nome",
+      "log_id": "D000140",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_klein",
+      "purpose": "Seis Olhos: varrer Ars inteira atrás da assinatura de mana do homem do muro do jardim (K439)",
+      "attribute": "CON",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça B padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+6",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 6,
+      "total": 7,
+      "margin": -11,
+      "degree": "critical_failure",
+      "source": "engine",
+      "log_id": "D000141",
+      "provenance": "CON 18 +4 seis_olhos → mod +6 (ficha pc_klein) · CD 18 = ameaça B padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Verdade antes da pista: onde está Ossian, candidatos do estado (morto depois de fugir com o ouro 1–2; vivo fora de Ars 3–5; vivo em Ars sob outro nome 6): D000140 = 2, morto longe de Ars. Os Seis Olhos viram em K439 a mana de quem estava no muro (visão absoluta de mana desde o berço), e Klein a lembra. Varredura de Ars inteira (CON vs CD 18, ameaça B: a cidade é escala acima da cena): 1 natural, 7, falha crítica; o risco do contrário não foi dito antes, então só não se cumpre: a cidade é barulho demais e ele não confirma nem nega. A sorte 'meio segundo emprestado' pode repetir o teste. Gerhardt (papel NPC: orgulho da casa, medo de Milis) responde: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo, sem voltar a Ars; se sair destas paredes, Milis ganha. Thomas começa amanhã a busca de Ossian (Rua dos Cordoeiros, Lorenz, a guilda).",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Responde à pergunta do neto sem pedir clemência: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo sem voltar a Ars; se isso sair destas paredes, Milis ganha o que queria; Walter vai para onde a casa mandar",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Diz que começa amanhã a busca de Ossian pela Rua dos Cordoeiros, por Lorenz e pela guilda",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta, depois da varredura, que a cidade é barulhenta demais para achar uma vela de onze anos atrás, e lembra que o meio segundo ainda está com Klein",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].mystery",
+      "value": {
+        "question": "Quem quis a criança de olhos azuis morta (a faca do berço em K432 e a flecha do jardim no outono de K439), quem pagou e por quê?",
+        "truth": {
+          "statement": "Gerhardt mandou Walter tirar os 7 ouros do tesouro na primavera de K439, disfarçados de dois cavalos; Hans e o cunhado levaram o ouro, escondido no feno, à forja de Ossian, que aceitou a encomenda paga em ouro, fez a flecha e ele mesmo atirou no jardim no outono; depois fugiu com o resto do ouro. Em K432, a faca do berço foi Walter, por ordem de Gerhardt; Seraphine acordou e ele fugiu. O motivo de Gerhardt nas duas: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio. Walter escreveu os bilhetes por ordem dele (D000134: 3 → Gerhardt; D000135: 1 → a carroça; D000138: 3 → a faca foi Gerhardt por Walter; D000139: 1 → Ossian atirou; D000140: 2 → Ossian morreu longe de Ars, pouco depois de fugir com o ouro)",
+          "source": "D000134"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "Os 7 ouros da primavera de K439, o único ouro sem destino do livro-caixa, saíram por recibo de Walter, disfarçados de dois cavalos; Walter é a mão dos bilhetes que mandaram e ameaçaram o cavalariço",
+            "paths": [
+              "livro-caixa de K439",
+              "bilhetes de Jost",
+              "Jost Ammer"
+            ],
+            "found": "F0164"
+          },
+          {
+            "id": "R2",
+            "text": "Hans e o cunhado levaram os 7 ouros, escondidos no feno, à forja de Ossian: o ouro dos cavalos pagou a flecha",
+            "paths": [
+              "Hans, no Mercado do Rio",
+              "Walter, interrogado",
+              "Rua dos Cordoeiros"
+            ],
+            "found": "T000168"
+          },
+          {
+            "id": "R3",
+            "text": "Gerhardt mandou Walter (o ouro, os bilhetes e, em K450, a vigia de quem procura o flecheiro), com o motivo: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio",
+            "paths": [
+              "Walter, interrogado",
+              "papéis e escritório de Gerhardt, pelo mandado de Thomas",
+              "Gerhardt, confrontado com o recibo"
+            ],
+            "found": "T000167"
+          },
+          {
+            "id": "R4",
+            "text": "Ossian atirou a flecha ele mesmo e fugiu com o resto do ouro; a faca do berço (K432) foi Walter, por ordem de Gerhardt",
+            "paths": [
+              "Walter, interrogado",
+              "Gerhardt, confrontado",
+              "Hans"
+            ],
+            "found": "T000168"
+          },
+          {
+            "id": "R5",
+            "text": "Ossian morreu longe de Ars, pouco depois de fugir com o ouro",
+            "paths": [
+              "a guilda: Konrad pergunta às filiais por um flecheiro que chegou com ouro em K439",
+              "a Rua dos Cordoeiros: a cordoeira, os vizinhos da forja, cartas da família",
+              "Lorenz, que investigou o flecheiro em K439",
+              "os Seis Olhos, se Klein varrer a cidade inteira e ela não tiver a assinatura (não acha a morte, só a ausência)"
+            ]
+          }
+        ],
+        "open": [
+          {
+            "q": "Onde está Ossian hoje?",
+            "link": "é a mão que atirou a flecha; a sentença das duas tentativas pede a mão também"
+          }
+        ]
+      },
+      "reason": "verdade ampliada: Ossian morreu longe (D000140); R2+R4 juntas, R5 nova com 4 caminhos; Q: onde está Ossian"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "Gerhardt confessou as duas tentativas (dia 13). Ele propõe: pela casa, não pela coroa, entrega o anel e vai para o feudo. Falta a sentença e a mão que atirou: onde está Ossian? Thomas começa a busca no dia 14; os Seis Olhos não seguraram a cidade inteira.",
+      "reason": "proposta de Gerhardt e busca de Ossian"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em K439, aos sete anos, Klein viu com os Seis Olhos a mana de quem atirou do muro do jardim, e a lembra",
+      "by": "gm",
+      "about": [
+        "pc_klein",
+        "npc_ossian"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "No dia 13 da primavera de K450, Gerhardt disse ao herdeiro como quer resolver: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo, sem voltar a Ars; Walter vai para onde a casa mandar",
+      "by": "gm",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "npc_walter"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Gerhardt responde ao herdeiro como quer resolver: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo; se sair destas paredes, Milis ganha",
+      "actors": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_hans",
+        "npc_apeiron"
+      ],
+      "importance": 8
+    },
+    {
+      "type": "quest",
+      "summary": "Klein tenta varrer Ars inteira com os Seis Olhos atrás da mana do homem do muro de K439 e não segura a cidade: não confirma nem nega",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 13, escritório: Gerhardt quer resolver pela casa, não pela coroa (anel ao conselho, feudo, sem Ars). Thomas busca Ossian a partir de amanhã. Klein lembra a mana do muro, varre Ars e não segura a cidade (falha crítica); o meio segundo ainda está com ele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da tarde do dia 13, escritório de Gerhardt no solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_gerhardt",
+      "npc_walter",
+      "npc_hans",
+      "npc_apeiron"
+    ],
+    "situation": "Gerhardt propôs a sentença (casa, não coroa; anel ao conselho; feudo). Ossian não foi achado em Ars pela varredura; Thomas busca a partir de amanhã. A decisão é do herdeiro.",
+    "last_image": "Gerhardt com o anel do conselho já tirado do dedo, pousado sobre o caderno aberto"
+  },
+  "menu": {
+    "options": [
+      "Gastar o meio segundo emprestado e varrer Ars de novo",
+      "Aceitar a proposta dele: conselho hoje à noite, o anel na mesa, o feudo, e a coroa fora disso",
+      "\"Não, vovô. Você não escolhe mais.\" Mandar Thomas a Ulrich: a coroa julga as duas tentativas",
+      "Conselho hoje à noite, e a casa vota entre a proposta dele e a coroa",
+      "Subir e contar ao pai e à mãe antes de decidir qualquer coisa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_gerhardt",
+    "npc_walter",
+    "npc_hans",
+    "npc_apeiron",
+    "npc_ossian",
+    "npc_lorenz",
+    "npc_konrad",
+    "org_igreja_milis",
+    "npc_ulrich"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Escritório de Gerhardt, solar Caelwyn · 🕰️ Dia 13 da primavera de K450, começo da tarde · 📅 busca de Ossian, amanhã · sentença de Gerhardt e Walter · inspeção da porta leste, dia 17\n\nKlein tira as mãos dos bolsos e apoia os cotovelos nos joelhos, inclinado para a mesa.\n\n— Gerhardt, como você quer resolver?\n\nÉ a primeira vez em dezoito anos que ele não diz \"vovô\".\n\nGerhardt registra. Os olhos azul-claros se estreitam um fio e voltam ao lugar.\n\n— Pela casa. Não pela coroa. — Gira o anel do conselho no dedo uma vez e o tira. Põe a prata em cima do caderno aberto, sobre a linha dos sete ouros. — Eu entrego isto ao conselho e vou para o feudo. Não volto a Ars. Walter vai para onde a casa mandar. — Faz uma pausa perfeita. — Se isso sair destas paredes, a Casa Caelwyn vai a julgamento diante de toda a corte, e Milis ganha exatamente o que queria.\n\nNão acrescenta nada. Não pede nada.\n\nKlein se vira para a porta.\n\n— Thomas, acha o Ossian.\n\n— Amanhã cedo. Rua dos Cordoeiros, Lorenz, a guilda.\n\n**O muro**\n\nEntão Klein fecha os olhos atrás da faixa.\n\nEle lembra. Tinha sete anos, estava no jardim, e lá no alto do muro havia uma mana estreita e cinzenta, apertada como um punho, com um tremor no lado direito, o lado do braço do arco. Antes de a flecha sair, ela já estava parada no ar. Onze anos depois, a forma ainda está guardada nele, nítida como uma assinatura.\n\nEle abre a visão para fora do solar, para a rua, para o bairro, para Ars inteira.\n\nA cidade entra de uma vez. São dezenas de milhares de luzes: gente, animais, lamparinas encantadas, o rio carregando mana velha, a guilda que brilha como um forno, o palácio no alto, aceso pela trama que ele mesmo reteceu. É uma maré sem borda. A assinatura cinzenta se desmancha no meio dela antes que ele consiga segurar a primeira rua. Ele tenta de novo e a cidade transborda pelas beiradas. Não dá para dizer se ela está ali ou não.\n\n🎲 Seis Olhos (CON): 1d20+6 = [1]+6 = 7 vs CD 18 → FALHA CRÍTICA (margem −11)\n⚙️ CON 22 (+4 Seis Olhos) → mod +6 (ficha de Klein) · CD 18 = ameaça B (a cidade inteira passa da escala da cena) · falha: não confirma nem nega; nada se volta contra ele (o risco não foi dito antes)\n🧵 Quem quis a criança de olhos azuis morta? · serve a pergunta aberta: onde está Ossian hoje?\n\nEle abre os olhos. A sala volta: o tapete com a coruja, Walter de joelhos, Hans com o chapéu, Gerhardt com a mão vazia de anel.\n\nApeiron está sentado na beira da mesa de Gerhardt, de pernas cruzadas, ao lado do anel.\n\n— A cidade grita demais para achar uma vela de onze anos atrás — diz, só para Klein. — Mas o meio segundo que eu te emprestei ainda está aí, se você quiser olhar de novo.\n\n⏱️ +20 min\n\n1. Gastar o meio segundo emprestado e varrer Ars de novo\n2. Aceitar a proposta dele: conselho hoje à noite, o anel na mesa, o feudo, e a coroa fora disso\n3. \"Não, vovô. Você não escolhe mais.\" Mandar Thomas a Ulrich: a coroa julga as duas tentativas\n4. Conselho hoje à noite, e a casa vota entre a proposta dele e a coroa\n5. Subir e contar ao pai e à mãe antes de decidir qualquer coisa\n6. Outra ação (descreva)",
+  "revision_after": 166,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 830,
+    "label": "K450 Primavera 13, 13:50"
+  },
+  "assigned": {
+    "events": [
+      "E000267",
+      "E000268"
+    ],
+    "knowledge": [
+      "K1045",
+      "K1046",
+      "K1047",
+      "K1048",
+      "K1049",
+      "K1050",
+      "K1051",
+      "K1052"
+    ],
+    "facts": [
+      "F0177",
+      "F0178"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T22:16:44+00:00"
+}

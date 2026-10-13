@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 2,
       "attitude": "neutral",
       "romance": false,
       "wants": "Equilibrar o tesouro da casa com um herdeiro que paga as próprias contas",
@@ -14,6 +14,11 @@
           "turn": "T000157",
           "change": 1,
           "why": "votou com o herdeiro a condenação de Gerhardt e abriu no livro a conta à parte dos ouros do Guardião"
+        },
+        {
+          "turn": "T000179",
+          "change": 1,
+          "why": "votou com o meio-termo do herdeiro: 'o nome que rende nesta casa agora é o dele'"
         }
       ]
     }

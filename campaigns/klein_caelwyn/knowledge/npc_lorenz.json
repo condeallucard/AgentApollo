@@ -832,6 +832,84 @@
         "day": 162010,
         "turn": "T000145"
       }
+    },
+    {
+      "belief": "Na galeria lateral do Palácio de Prata, à noite, Klein conta a Lorenz que em K439 alguém mandou por bilhete sem nome levar dois cavalos de tiro da estrebaria Caelwyn a dois homens com uma carroça, ameaçou depois por bilhete quem levou e, um dia depois de Thomas pegar o livro da estrebaria, deixou outro no prego ('Continua sem ver'), na mesma letra; um dos homens é Hans, ruivo, que vende feno no Mercado do Rio; Thomas achou a banca e não falou com ele",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000254",
+      "confidence": "high",
+      "id": "K1002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Lorenz diz que quem escreve no prego dorme debaixo do telhado Caelwyn; propõe no Mercado do Rio o rodízio da Rua dos Cordoeiros e oferece perguntar ao vigia da porta de serviço do solar o que viu na noite do dia 9 para o 10; pede o 'quatro a um'",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000255",
+      "confidence": "high",
+      "id": "K1005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Na galeria, Klein conta a Lorenz o conselho do dia 9: Gerhardt condenado por 4 a 1, a ameaça do herdeiro que consta no livro, a multa e a regra do mandado (ninguém da casa vigia ninguém sem o conselho); e que na audiência um bispo de Milis sorriu para ele e um templário não piscou",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K1008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Lorenz diz que um velho que perde no próprio conselho ou se recolhe ou morde, e que em Milis quem sorri primeiro cobra depois; vai perguntar ao vigia da porta de serviço pela noite do dia 9 e mandar recado",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000257",
+      "confidence": "high",
+      "id": "K1011",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000163"
+      }
     }
   ]
 }

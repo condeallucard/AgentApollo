@@ -1,0 +1,351 @@
+{
+  "turn": "T000168",
+  "session": "S0006",
+  "base_revision": 164,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 720
+  },
+  "player_input": "Thomas, chame Walter e Hans. Vamos terminar a saber como isso chega ao Ossian e principalmente como finalizar isso de vez. Quem me atacou as duas vezes quando criança. Vamos resolver agora, já que eu sou só um par de olhos. Eu, você, Gerhardt, Walter e Hans. A resposta sai daqui hoje. Infelizmente, com Gerhardt sabendo agora ou resolvemos agora, ou então não saberemos as movimentações que podem acontecer.",
+  "intent": {
+    "type": "social.interrogate",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerhardt",
+      "npc_walter",
+      "npc_hans",
+      "npc_thomas"
+    ],
+    "summary": "Thomas traz Walter e Hans ao escritório de Gerhardt; Klein quer, hoje, como o ouro chegou ao Ossian e quem o atacou nas duas vezes",
+    "thread": "thread_assassinos"
+  },
+  "relevant": true,
+  "consulted": [
+    "thread_assassinos.mystery",
+    "F0005",
+    "F0025",
+    "F0164",
+    "F0170-F0172 (caderno e carta)",
+    "K0017"
+  ],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "verdade: faca do berço K432 — 1-4 Gerhardt (mesmo medo dos olhos, por Walter), 5-6 Casa Valdric (perdeu peso na corte no nascimento, K0018)",
+      "log_id": "D000138",
+      "id": "r1"
+    },
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "verdade: quem atirou a flecha — 1 Ossian (pago em ouro, sumiu), 2 o outro homem da carroça",
+      "log_id": "D000139",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Verdade ampliada antes das pistas (pedido do jogador: as duas tentativas): faca do berço K432, candidatos do estado Gerhardt por Walter (1–4) e Casa Valdric (5–6, K0018): D000138 = 3, Gerhardt, Walter segurou a faca; quem atirou a flecha, Ossian (1) ou o outro homem da carroça (2): D000139 = 1, Ossian. Sem teste: com o caderno e a carta na mesa, Gerhardt decide (papel NPC, orgulho da casa acima de tudo) não negar e manda Walter falar; Walter e Hans são gente comum diante de CAR 22 com a prova à vista (escala, sem dado; a sorte de Walter não é gasta). Achado R3 (Hans: o ouro foi no feno à forja de Ossian) e R5 (Ossian atirou e fugiu com o resto do ouro; a faca do berço foi Walter, por ordem de Gerhardt). O quadro fecha: a pergunta central está respondida. O que fazer com Gerhardt e Walter é a decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Manda o homem da porta trazer Walter e o homem do mercado trazer Hans 'em nome da casa Caelwyn'; fica na porta do escritório durante tudo",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Vem com o homem de Thomas achando que é sobre feno; ao ver o valete e o caderno, conta tudo o que sabe do saco no feno e da forja de Ossian para não ser o culpado",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Não nega diante da prova; senta-se atrás da própria mesa, manda Walter falar ('Diga, Walter. A casa já sabe.') e, no fim, assume as duas ordens com a frase da carta: fez o que o chefe da casa tinha de fazer para que ela não ardesse; não pede nada",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": false
+    },
+    {
+      "npc": "npc_walter",
+      "decision": "Olha para Gerhardt, recebe a licença e confessa tudo: o recibo, os bilhetes, a entrega do ouro a Hans, a faca do berço em K432 e que não conseguiu descer a mão antes de a senhora acordar",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Desce do parapeito e fica de pé ao lado da cadeira de Klein, sem piada",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hans.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "trazido do Mercado do Rio pelo homem de Thomas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hans.json",
+      "path": "profile.personality",
+      "value": "Medroso e prático; falou tudo para não ser o culpado",
+      "reason": "visto de perto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].mystery",
+      "value": {
+        "question": "Quem quis a criança de olhos azuis morta (a faca do berço em K432 e a flecha do jardim no outono de K439), quem pagou e por quê?",
+        "truth": {
+          "statement": "Gerhardt mandou Walter tirar os 7 ouros do tesouro na primavera de K439, disfarçados de dois cavalos; Hans e o cunhado levaram o ouro, escondido no feno, à forja de Ossian, que aceitou a encomenda paga em ouro, fez a flecha e ele mesmo atirou no jardim no outono; depois fugiu com o resto do ouro. Em K432, a faca do berço foi Walter, por ordem de Gerhardt; Seraphine acordou e ele fugiu. O motivo de Gerhardt nas duas: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio. Walter escreveu os bilhetes por ordem dele (D000134: 3 → Gerhardt; D000135: 1 → a carroça; D000138: 3 → a faca foi Gerhardt por Walter; D000139: 1 → Ossian atirou)",
+          "source": "D000134"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "Os 7 ouros da primavera de K439, o único ouro sem destino do livro-caixa, saíram por recibo de Walter, disfarçados de dois cavalos; Walter é a mão dos bilhetes que mandaram e ameaçaram o cavalariço",
+            "paths": [
+              "livro-caixa de K439",
+              "bilhetes de Jost",
+              "Jost Ammer"
+            ],
+            "found": "F0164"
+          },
+          {
+            "id": "R2",
+            "text": "Em K450, Walter, mandado por Gerhardt, perguntava na Rua dos Cordoeiros por quem procura o flecheiro Ossian",
+            "paths": [
+              "vigias de Lorenz",
+              "Thomas na Rua dos Cordoeiros",
+              "escritório de Gerhardt"
+            ],
+            "found": "F0064"
+          },
+          {
+            "id": "R3",
+            "text": "Hans e o cunhado levaram os 7 ouros, escondidos no feno, à forja de Ossian: o ouro dos cavalos pagou a flecha",
+            "paths": [
+              "Hans, no Mercado do Rio",
+              "Walter, interrogado",
+              "Rua dos Cordoeiros"
+            ],
+            "found": "T000168"
+          },
+          {
+            "id": "R4",
+            "text": "Gerhardt mandou Walter, com o motivo: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio",
+            "paths": [
+              "Walter, interrogado",
+              "papéis e escritório de Gerhardt, pelo mandado de Thomas",
+              "Gerhardt, confrontado com o recibo"
+            ],
+            "found": "T000167"
+          },
+          {
+            "id": "R5",
+            "text": "Ossian atirou a flecha ele mesmo e fugiu com o resto do ouro; a faca do berço (K432) foi Walter, por ordem de Gerhardt",
+            "paths": [
+              "Walter, interrogado",
+              "Gerhardt, confrontado",
+              "Hans (o que Ossian disse ao receber o ouro)"
+            ],
+            "found": "T000168"
+          }
+        ],
+        "open": []
+      },
+      "reason": "verdade ampliada às duas tentativas (D000138, D000139), R1+R2 juntas, R3 e R5 achadas; quadro fechado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "Resolvido no escritório de Gerhardt (dia 13): Gerhardt mandou as duas tentativas, por medo de Milis; Walter segurou a faca do berço em K432 e tirou os 7 ouros em K439; Hans levou o ouro no feno a Ossian, que atirou a flecha e fugiu com o resto. Falta a sentença: o que o herdeiro, a casa e a coroa fazem com Gerhardt e Walter.",
+      "reason": "quadro fechado"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em K439, Hans e o cunhado levaram de carroça, para a estrebaria Caelwyn, dois cavalos de tiro velhos e saíram com eles no mesmo dia, levando um saco com 7 ouros escondido no feno; entregaram o saco a Ossian, na forja da Rua dos Cordoeiros, por duas pratas cada; Hans não sabia para que era o ouro",
+      "by": "gm",
+      "about": [
+        "npc_hans",
+        "npc_walter",
+        "npc_ossian",
+        "loc_rua_cordoeiros"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Confissão de Walter no escritório de Gerhardt (dia 13 da primavera de K450), diante de Gerhardt, do herdeiro, de Sir Thomas e de Hans: por ordem de Gerhardt, tirou os 7 ouros com recibo, escreveu os bilhetes ao cavalariço e deu o saco a Hans; Ossian atirou ele mesmo a flecha no jardim e fugiu com o resto do ouro; em K432 foi ele, Walter, que esteve ao lado do berço com a faca, por ordem de Gerhardt, e não desceu a mão antes de a senhora Seraphine acordar",
+      "by": "gm",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt",
+        "pc_klein",
+        "npc_ossian",
+        "npc_seraphine"
+      ],
+      "tags": [
+        "investigacao",
+        "k432",
+        "k439"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Gerhardt Caelwyn assumiu diante do herdeiro, de Sir Thomas, de Walter e de Hans as duas ordens (a faca de K432 e a flecha de K439), pelo medo de que a criança de olhos que pareciam divinos trouxesse a Igreja de Milis sobre a casa; não pediu nada",
+      "by": "gm",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No escritório de Gerhardt, com Thomas, Walter e Hans: Hans conta o saco de 7 ouros no feno levado à forja de Ossian; Walter, com a licença de Gerhardt, confessa o recibo, os bilhetes, o ouro e a faca do berço de K432, tudo por ordem de Gerhardt, e que Ossian atirou a flecha e fugiu; Gerhardt assume as duas ordens por medo de Milis",
+      "actors": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_hans",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_hans",
+        "npc_apeiron"
+      ],
+      "importance": 10
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 13, escritório de Gerhardt: Hans conta o saco de ouro no feno até Ossian; Walter confessa (recibo, bilhetes, ouro, a faca do berço em K432) por ordem de Gerhardt; Ossian atirou e fugiu; Gerhardt assume as duas ordens: 'para que a casa não ardesse'. Falta a sentença.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Gerhardt mandou matar Klein duas vezes (faca do berço em K432, por Walter; flecha de K439, por Ossian, pago com 7 ouros do tesouro levados por Hans), com medo de que os olhos trouxessem Milis sobre a casa; confessou no escritório no dia 13, diante de Thomas, Walter e Hans. A sentença de Gerhardt e Walter está nas mãos do herdeiro, do conselho e, se ele quiser, da coroa. Ossian segue foragido",
+        "importance": 10
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Gerhardt confessou: as duas tentativas contra o herdeiro foram ordem dele."
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "começo da tarde do dia 13, escritório de Gerhardt no solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_gerhardt",
+      "npc_walter",
+      "npc_hans",
+      "npc_apeiron"
+    ],
+    "situation": "Confissão feita: Gerhardt mandou as duas tentativas; Walter segurou a faca e tirou o ouro; Hans levou o ouro a Ossian, que atirou e fugiu. Todos esperam o que o herdeiro decide.",
+    "last_image": "Gerhardt sentado reto atrás da própria mesa, as mãos abertas sobre o caderno, e Walter de joelhos no tapete com a Coruja Branca"
+  },
+  "menu": {
+    "options": [
+      "\"Thomas, conselho hoje à noite. Quem decide a pena do chefe é a casa, e o livro vai ter tudo.\"",
+      "Levar Gerhardt e Walter à justiça da coroa: mandar Thomas a Ulrich, pedindo audiência com a rainha",
+      "Frio, sem sorriso, para Gerhardt: \"Você tinha razão numa coisa, vovô. A casa não vai arder. Você é que vai sair dela.\"",
+      "Para Hans: \"Você levou um saco sem saber o que tinha dentro. Pode ir. Mas não sai de Ars.\"",
+      "Subir agora e contar ao pai e à mãe, antes de qualquer outra pessoa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_gerhardt",
+    "npc_walter",
+    "npc_hans",
+    "npc_apeiron",
+    "npc_ossian",
+    "npc_seraphine",
+    "org_igreja_milis",
+    "npc_ulrich",
+    "npc_ariel",
+    "loc_mercado_do_rio",
+    "loc_rua_cordoeiros"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Escritório de Gerhardt, solar Caelwyn · 🕰️ Dia 13 da primavera de K450, começo da tarde · 📅 sentença de Gerhardt e Walter · inspeção da porta leste, dia 17\n\nKlein não se levanta. Fala para Thomas sem tirar os olhos do avô na porta.\n\n— Thomas, chama o Walter e o Hans. — Encosta na cadeira, as mãos nos bolsos. — Vamos resolver agora, já que eu sou só um par de olhos. Eu, você, ele, o Walter e o Hans. A resposta sai daqui hoje. — Um sorriso pequeno, sem graça nenhuma. — Agora que ele sabe, ou é hoje, ou eu nunca vou saber o que ele move amanhã.\n\nThomas sai. Gerhardt não. Atravessa o próprio escritório devagar, contorna a mesa onde está o caderno aberto e se senta atrás dela, reto como uma lança, com as mãos abertas sobre a madeira. Não toca no caderno.\n\nWalter chega primeiro, trazido pelo homem que dormiu na porta dele. Homem comum de meia-idade, de roupa escura de criado. Para na soleira, vê o caderno, vê a carta de lacre cinza, vê o herdeiro na cadeira. A mana dele dá um pulo e se encolhe.\n\nHans chega uma hora depois, alto e ossudo, ruivo, com a barba espetada e os braços arranhados de feno. Vem achando que é conversa de fornecedor e tira o chapéu no corredor. Quando vê o valete branco feito parede, entende que não é.\n\nApeiron desceu do parapeito. Está de pé ao lado da cadeira de Klein, sem piada nenhuma.\n\n**O feno**\n\nHans fala primeiro, depressa, olhando para Thomas como quem procura o mais baixo da sala.\n\n— Dois cavalos velhos, de tiro. A gente entrou com eles e saiu com eles, foi o combinado. No portão, ele — aponta Walter com o queixo — pôs um saco no feno da carroça. Pesado, de moeda. Era pra levar na forja do flecheiro, o Ossian, na Rua dos Cordoeiros. Duas pratas pra mim, duas pro meu cunhado. Eu não abri o saco, senhor. Juro pela minha mãe.\n\n🧵 Quem quis a criança de olhos azuis morta? · revelação achada pelo caminho de Hans: o ouro dos cavalos foi no feno até a forja de Ossian\n\n**O valete**\n\nWalter não fala. Olha para Gerhardt.\n\nGerhardt não muda de voz.\n\n— Diga, Walter. A casa já sabe.\n\nE Walter diz tudo, com as palavras atropelando umas às outras como no dia em que confessou a Rua dos Cordoeiros. O recibo dos sete ouros, por ordem do senhor. Os bilhetes ao cavalariço, por ordem do senhor. O saco no feno. E, no outono, o flecheiro: o próprio Ossian subiu no muro do jardim, atirou, e a flecha parou no ar a um palmo do menino. Na mesma semana, Ossian fugiu com o resto do ouro e nunca mais apareceu.\n\nWalter respira e para. Depois continua, mais baixo, olhando para o tapete.\n\n— E antes. Muito antes. O berço. — A voz quebra. — Fui eu, jovem senhor. Com a faca. Por ordem do senhor. Fiquei parado ali do lado, e a mão não descia, não descia… e a senhora acordou.\n\nEle cai de joelhos no tapete, bem em cima da Coruja Branca bordada.\n\n**O chefe da casa**\n\nGerhardt espera o valete terminar. Depois pega a carta do Templo de cima da mesa, com dois dedos, e a vira para o neto, com o verso para cima. *Esta casa não vai arder por causa de um par de olhos.*\n\n— O Templo escreveu a esta casa quando você tinha seis anos e perguntou o que nós guardávamos. — Nenhuma palavra fora do lugar. — Eu vi o que Milis faz com casas que guardam o que não entende. Atravessei três gerações de declínio para manter esta de pé. Dei as duas ordens. Fiz o que o chefe desta casa tinha de fazer.\n\nPõe a carta de volta, alinhada com a borda do caderno.\n\nNão pede nada. Não pergunta nada. Espera.\n\nThomas, na porta, tem a mão no punho da espada curta e não a tira. Hans aperta o chapéu contra o peito. Walter chora em silêncio sobre a coruja.\n\nTodos na sala olham para Klein.\n\n⏱️ +1 h 30 min\n\n1. \"Thomas, conselho hoje à noite. Quem decide a pena do chefe é a casa, e o livro vai ter tudo.\"\n2. Levar Gerhardt e Walter à justiça da coroa: mandar Thomas a Ulrich, pedindo audiência com a rainha\n3. Frio, sem sorriso, para Gerhardt: \"Você tinha razão numa coisa, vovô. A casa não vai arder. Você é que vai sair dela.\"\n4. Para Hans: \"Você levou um saco sem saber o que tinha dentro. Pode ir. Mas não sai de Ars.\"\n5. Subir agora e contar ao pai e à mãe, antes de qualquer outra pessoa\n6. Outra ação (descreva)",
+  "revision_after": 165,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 810,
+    "label": "K450 Primavera 13, 13:30"
+  },
+  "assigned": {
+    "events": [
+      "E000266"
+    ],
+    "knowledge": [
+      "K1039",
+      "K1040",
+      "K1041",
+      "K1042",
+      "K1043",
+      "K1044"
+    ],
+    "facts": [
+      "F0174",
+      "F0175",
+      "F0176"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0078"
+    ]
+  },
+  "applied_at": "2026-10-12T21:49:46+00:00"
+}

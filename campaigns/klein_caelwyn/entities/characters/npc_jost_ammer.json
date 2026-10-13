@@ -1,0 +1,79 @@
+{
+  "id": "npc_jost_ammer",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Jost Ammer",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 390,
+      "season": "outono",
+      "day": 4
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Uns sessenta anos, baixo e largo de ombros, pernas tortas de quem montou antes de andar; rosto vermelho de sol, nariz quebrado mais de uma vez, bigode grisalho amarelado de fumo e cabelo ralo; avental de couro sobre a túnica azul-celeste desbotada da casa",
+    "personality": "Calado, trabalhador, medroso diante de quem manda; cuida melhor dos cavalos que de si",
+    "voice": "Rouca e baixa, frases curtas, chama o herdeiro de 'jovem senhor'",
+    "background": "Cavalariço-mor da Casa Caelwyn desde antes de K439; na primavera de K439 levou dois cavalos de tiro ao portão da estrebaria para dois homens com uma carroça, depois de mandar os de baixo para o feno; sabe da folha cortada no livro da estrebaria e calou por medo",
+    "earth_background": null,
+    "wants": "Que K439 fique enterrado e que o deixem com os cavalos",
+    "wound": "",
+    "unique": "Quando está nervoso, limpa sempre o mesmo ponto do mesmo arreio",
+    "social_category": "comum"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 11,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 9,
+      "CAR": 9
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 10,
+      "max": 10,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 800
+  },
+  "location": "loc_solar_caelwyn",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

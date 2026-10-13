@@ -1,0 +1,77 @@
+{
+  "id": "npc_elsa",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Elsa",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 420,
+      "season": "verao",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Trinta anos, alta e esguia, ombros retos; cabelo ruivo-escuro numa trança grossa até a cintura; sardas no nariz e no colo; olhos verdes calmos; vestido verde-escuro de linho fino, de mangas longas; um livro pequeno sempre na mão",
+    "personality": "Calma, observadora, de humor seco; escolhe com cuidado",
+    "voice": "Baixa, pausada; faz perguntas que parecem simples e não são",
+    "background": "Cortesã livre do Jardim Âmbar, por contrato; filha de um copista de Ars, lê tudo o que acha",
+    "earth_background": null,
+    "wants": "Uma biblioteca sua, nem que seja de uma estante",
+    "wound": "",
+    "unique": "Marca a página do livro com o dedo enquanto conversa"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 14,
+      "CON": 10,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 10,
+      "max": 10,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 1500
+  },
+  "location": "loc_casa_jardim_ambar",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

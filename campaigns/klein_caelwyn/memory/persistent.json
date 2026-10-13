@@ -1260,6 +1260,145 @@
       ],
       "created_turn": "T000155",
       "resolved_turn": null
+    },
+    {
+      "id": "M0072",
+      "kind": "mystery",
+      "text": "Os bilhetes da estrebaria: em K439 alguém mandou Jost por bilhete sem assinatura levar os dois cavalos de tiro ao portão; ameaçou por bilhete depois; e na manhã do dia 10 de K450, um dia depois de Thomas levar o livro, deixou no prego vazio 'Continua sem ver', na mesma letra. Quem escreve está na casa ou entra nela. Klein tem dois bilhetes; Hans, ruivo do feno do Mercado do Rio, era um dos homens da carroça",
+      "importance": 9,
+      "status": "resolved",
+      "related": [],
+      "events": [
+        "E000251"
+      ],
+      "created_turn": "T000160",
+      "resolved_turn": "T000167"
+    },
+    {
+      "id": "M0073",
+      "kind": "promise",
+      "text": "Sir Thomas compara na noite do dia 12 a letra dos bilhetes da estrebaria com os livros de K439 do tesouro e conta ao herdeiro; um homem dele vigia Hans no Mercado do Rio e outro, escondido, o prego da saleta da estrebaria",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000252",
+        "E000253"
+      ],
+      "created_turn": "T000161",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0074",
+      "kind": "promise",
+      "text": "Lorenz vai perguntar ao vigia da porta de serviço do solar o que ele viu na noite do dia 9 para o 10 e mandar recado ao herdeiro",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000256",
+        "E000257",
+        "E000258"
+      ],
+      "created_turn": "T000163",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0075",
+      "kind": "mystery",
+      "text": "A letra dos bilhetes da estrebaria é a de Walter, valete de Gerhardt: ele assina os recibos do senhor no livro-caixa de K439 e assinou o recibo dos 7 ouros dos dois cavalos. Falta saber se escreveu por ordem de alguém e para onde foi o ouro",
+      "importance": 9,
+      "status": "resolved",
+      "related": [],
+      "events": [
+        "E000259",
+        "E000260"
+      ],
+      "created_turn": "T000164",
+      "resolved_turn": "T000167"
+    },
+    {
+      "id": "M0076",
+      "kind": "mystery",
+      "text": "QUADRO DA INVESTIGAÇÃO — quem pagou a flecha do jardim (outono de K439)? 1) Ossian fez a flecha por encomenda 'de uma casa de cima, paga em ouro' e sumiu (Rua dos Cordoeiros). 2) No livro-caixa Caelwyn de K439, o único ouro sem destino são 7 ouros da primavera, lançados como dois cavalos que nunca comeram; o recibo é de Walter, valete de Gerhardt. 3) Os cavalos foram o disfarce: entraram e saíram da estrebaria no mesmo dia, com dois homens e uma carroça (Hans, ruivo do feno do Mercado do Rio, é um deles); Walter mandou o cavalariço por bilhete, ameaçou-o e voltou a ameaçar no dia 10 de K450. 4) Em K450, Walter, mandado por Gerhardt, perguntava na Rua dos Cordoeiros quem procura o flecheiro. Walter liga o dinheiro à flecha. FALTAM DUAS: (a) os 7 ouros chegaram a Ossian? (Hans e o caminho do ouro); (b) Walter agiu por ordem de quem: Gerhardt ou outro? Thomas apura (b) pelos papéis de Gerhardt; homem em Walter.",
+      "importance": 10,
+      "status": "resolved",
+      "related": [],
+      "events": [
+        "E000261",
+        "E000262"
+      ],
+      "created_turn": "T000165",
+      "resolved_turn": "T000166"
+    },
+    {
+      "id": "M0077",
+      "kind": "mystery",
+      "text": "Gerhardt mandou Walter tirar os 7 ouros em K439 (caderno dele) com medo de Milis (carta do Templo de K438 e a linha no verso). Falta: o ouro chegou ao Ossian? (Hans)",
+      "importance": 10,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000263",
+        "E000264",
+        "E000265"
+      ],
+      "created_turn": "T000167",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0078",
+      "kind": "decision",
+      "text": "Gerhardt mandou matar Klein duas vezes (faca do berço em K432, por Walter; flecha de K439, por Ossian, pago com 7 ouros do tesouro levados por Hans), com medo de que os olhos trouxessem Milis sobre a casa; confessou no escritório no dia 13, diante de Thomas, Walter e Hans. A sentença de Gerhardt e Walter está nas mãos do herdeiro, do conselho e, se ele quiser, da coroa. Ossian segue foragido",
+      "importance": 10,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000266"
+      ],
+      "created_turn": "T000168",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0079",
+      "kind": "promise",
+      "text": "Sir Thomas vai no dia 14 à guilda pedir a Konrad que pergunte às filiais por Ossian; o herdeiro espera o resultado",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000270",
+        "E000271"
+      ],
+      "created_turn": "T000171",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0080",
+      "kind": "consequence",
+      "text": "Gerhardt foi sentenciado pela casa (dia 13): sem anel, no feudo para sempre, com Walter; onze ouros pagos; o processo formal vai à coroa por Ulrich no dia 14. A cadeira de chefe do conselho Caelwyn está vaga. A coroa vai saber; o que ela fará com isso é dela",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000272"
+      ],
+      "created_turn": "T000172",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0081",
+      "kind": "decision",
+      "text": "Aurel é o chefe do conselho Caelwyn; Thomas é a Controladoria da casa (investiga e age de ofício, sem pedir ao conselho; o julgamento continua do conselho). Os Seis Olhos de Klein leem uma cidade inteira num fôlego e acham sem dado uma assinatura conhecida dentro dela",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000273",
+        "E000274"
+      ],
+      "created_turn": "T000173",
+      "resolved_turn": null
     }
   ]
 }

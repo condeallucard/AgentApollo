@@ -17,12 +17,12 @@
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Desce a escadaria de costas e comenta que rainha gostar é bom e perigoso: agora Klein é um pouquinho dela",
+    "turn": "T000177",
+    "decision": "Entra atrás de Klein, senta-se em cima do balcão de cobre e balança as pernas",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000156",
+  "last_appearance_turn": "T000178",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
-  "last_blessing_turn": "T000155"
+  "last_blessing_turn": "T000173"
 }

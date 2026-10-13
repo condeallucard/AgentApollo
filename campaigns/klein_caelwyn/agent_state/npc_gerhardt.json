@@ -37,8 +37,8 @@
     "day": 162014
   },
   "last_decision": {
-    "turn": "T000154",
-    "decision": "No café, diz que não vai à audiência: 'o rei chamou o Guardião, não a casa'",
+    "turn": "T000174",
+    "decision": "Parte ao amanhecer na carruagem da casa, com Walter na boleia, sem se despedir de ninguém; olha uma vez para a janela da sala pequena",
     "uses_knowledge": []
   },
   "reflections": [
@@ -56,5 +56,5 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000157"
+  "last_appearance_turn": "T000175"
 }

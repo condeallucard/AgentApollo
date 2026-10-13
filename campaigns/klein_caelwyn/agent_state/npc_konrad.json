@@ -24,8 +24,8 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000152",
-    "decision": "Com o sargento, abre o cofre, conta, assina o recibo e manda o dinheiro à coroa pela guarda; dá ao Wyn o rank B, o pagamento e a placa nova",
+    "turn": "T000167",
+    "decision": "Diz que feno não passa pelo balcão dele e que não há Hans no livro da guilda; guarda os cartões B na gaveta sem reclamar",
     "uses_knowledge": []
   },
   "reflections": [
@@ -43,6 +43,6 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000158",
+  "last_appearance_turn": "T000175",
   "trajectory": "De mestre que segura um cliente raro a padrinho do Wyn na guilda: guarda para ele o que não dá a ninguém"
 }

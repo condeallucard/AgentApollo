@@ -16,11 +16,11 @@
   ],
   "mood": "firme",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "À noite do dia 9, conta a Seraphine o resultado do conselho: Gerhardt condenado 4 a 1, a multa e a regra do mandado",
+    "turn": "T000175",
+    "decision": "Senta-se na cabeceira pela primeira vez e manda Margit pôr o lugar do filho à direita dele, onde Gerhardt sentava; diz só: 'Aqui.'",
     "uses_knowledge": []
   },
   "reflections": [
@@ -48,6 +48,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000142",
+  "last_appearance_turn": "T000175",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

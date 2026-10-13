@@ -1,0 +1,357 @@
+{
+  "turn": "T000164",
+  "session": "S0006",
+  "base_revision": 160,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1275
+  },
+  "player_input": "[Investigação · INT] Puxar o tamborete e ler você mesmo os livros de K439, linha por linha, atrás da letra. Ir dormir: amanhã cedo, guilda e os cartões B de Konrad",
+  "intent": {
+    "type": "explore.investigate",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Ler os livros de K439 do tesouro linha por linha atrás da mão dos bilhetes (depois, ir dormir: guilda cedo)"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0064",
+    "F0065",
+    "F0084",
+    "F0157",
+    "oracle T000163"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "achar nos livros de K439 a mão dos bilhetes (autor desconhecido: pista pela ameaça do rank, mesma CD de Thomas)",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 5,
+      "total": 25,
+      "margin": 13,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000130",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 20 → mod +5 (ficha pc_klein) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A escrita na mão dos bilhetes nos livros de K439 traz um nome escrito por extenso junto dela?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "vistos e anotações de margem em livro de tesouro costumam levar rubrica, não nome; quem manda bilhete sem nome cuida da própria letra",
+      "roll": 21,
+      "answer": "SIM",
+      "log_id": "D000131"
+    },
+    {
+      "question": "O nome escrito junto da mão dos bilhetes nos livros de K439 é de alguém da família Caelwyn (de sangue ou por casamento)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "quem escreve com nome no livro do tesouro é família com voz no conselho ou criado de confiança que presta contas; o bilhete no prego pode ser de quem manda ou de quem escreve por ele",
+      "roll": 70,
+      "answer": "NÃO",
+      "log_id": "D000132"
+    },
+    {
+      "question": "O nome junto da mão dos bilhetes nos livros de K439 é o do valete de Gerhardt?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "o valete é o criado de confiança estabelecido que circula pela casa e já foi mandado atrás de quem procura o flecheiro, e valete assina recibo no tesouro pelas despesas do senhor; mas a casa tem outros criados que prestam contas",
+      "roll": 35,
+      "answer": "SIM",
+      "log_id": "D000133"
+    }
+  ],
+  "resolution": "Investigação (INT 20) contra CD 12 (ameaça D, autor desconhecido): 20 natural, 25, crítico com sobra. Oráculo: a escrita traz nome por extenso (improvável, d100 21, SIM); não é da família (incerto, d100 70, NÃO); é o valete de Gerhardt (incerto, d100 35, SIM). Nome: Walter. Klein acha a mão dos bilhetes nos recibos que Walter assina no livro-caixa pelas despesas do senhor. A sobra (mais fundo): ao lado da saída de 7 ouros como dois cavalos, na primavera de K439, há um recibo na letra de Walter, com o nome dele. A cena para na descoberta: ir dormir, como o jogador disse, vira a opção 1, porque a descoberta abre uma decisão nova.",
+  "npc_decisions": [
+    {
+      "npc": "npc_thomas",
+      "decision": "Lê o nome no recibo, olha para a porta e diz uma frase: Walter serve o velho desde antes da flecha",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Para de bocejar, senta direito e oferece de graça uma sorte pequena: quando Walter mentir, Klein vai saber qual parte",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_walter.json",
+      "value": {
+        "id": "npc_walter",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Walter",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 405,
+            "season": "inverno",
+            "day": 9
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Homem comum de meia-idade, de roupa escura de criado; a mana pula quando tem medo",
+          "personality": "Obediente, assustadiço diante de quem manda",
+          "voice": "Atropela as palavras quando acuado",
+          "background": "Valete de Gerhardt Caelwyn desde antes de K439; assina com o nome os recibos das despesas do senhor no livro-caixa da casa; em K450 foi mandado por Gerhardt à Rua dos Cordoeiros perguntar por quem procura o flecheiro e confessou; a letra dele é a dos bilhetes da estrebaria (K439 e dia 10 de K450); recebeu, por recibo, os 7 ouros dos dois cavalos em K439",
+          "earth_background": null,
+          "wants": "",
+          "wound": "",
+          "unique": "Olha para trás nas pontes"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 12,
+            "max": 12,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 600
+        },
+        "location": "loc_solar_caelwyn",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_caelwyn"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "bencao_mentira_de_walter",
+        "name": "Sorte de Apeiron: a mentira de Walter",
+        "effect": "vantagem no próximo teste de Intuição contra Walter; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000164"
+      },
+      "reason": "bênção pequena de graça (graca_livre, cena 6+)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O valete de Gerhardt Caelwyn chama-se Walter",
+      "by": "gm",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt"
+      ],
+      "tags": [
+        "solar"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "Nos livros de K439 do tesouro Caelwyn, Walter, valete de Gerhardt, assina com o nome por extenso os recibos das despesas do senhor; a letra desses recibos é a mesma dos bilhetes da estrebaria (a ordem dos cavalos de K439, a ameaça e o 'Continua sem ver' do dia 10 de K450)",
+      "by": "gm",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "No livro-caixa Caelwyn de K439, ao lado da saída de 7 ouros lançada como compra de dois cavalos (primavera), há um recibo na letra de Walter, com o nome dele: 'Recebidos sete ouros, para os dois cavalos. Walter.'",
+      "by": "gm",
+      "about": [
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No quarto de Thomas, à noite, Klein lê os livros de K439 do tesouro e acha a mão dos bilhetes nos recibos que Walter, valete de Gerhardt, assina pelas despesas do senhor; ao lado da saída de 7 ouros como dois cavalos há um recibo de Walter: 'Recebidos sete ouros, para os dois cavalos. Walter.'",
+      "actors": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 8
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron oferece de graça a Klein a sorte da mentira de Walter: vantagem no próximo teste de Intuição contra Walter",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: a mentira de Walter (vantagem no próximo teste de Intuição contra Walter)"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 12, noite, quarto de Thomas: Klein lê os livros de K439 e acha a letra dos bilhetes nos recibos de Walter, o valete de Gerhardt; ao lado dos 7 ouros dos cavalos, recibo de Walter. Thomas: 'Walter serve o velho desde antes da flecha.'",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "A letra dos bilhetes da estrebaria é a de Walter, valete de Gerhardt: ele assina os recibos do senhor no livro-caixa de K439 e assinou o recibo dos 7 ouros dos dois cavalos. Falta saber se escreveu por ordem de alguém e para onde foi o ouro",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "O herdeiro achou a letra dos bilhetes nos recibos do valete de Gerhardt."
+  },
+  "time": {
+    "advance_minutes": 120
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "noite funda do dia 12, quarto de Sir Thomas na ala dos criados do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Klein achou nos livros de K439 a letra dos bilhetes: é a de Walter, valete de Gerhardt, e há um recibo dele dos 7 ouros dos cavalos. Walter dorme no solar. Klein tinha planejado dormir; amanhã cedo, guilda e cartões B.",
+    "last_image": "O dedo de Klein parado sobre um nome pequeno no pé da página: Walter"
+  },
+  "menu": {
+    "options": [
+      "Ir dormir como tinha planejado e deixar Walter para amanhã; cedo, guilda e os cartões B",
+      "\"Thomas, um homem seu de olho no Walter esta noite. Ninguém fala com ele antes de mim.\"",
+      "Guardar o livro aberto no Bolso do Vazio, para nenhuma página sumir durante a noite",
+      "Ir agora atrás de Walter, com o recibo dos sete ouros na mão",
+      "Ir agora ao escritório de Gerhardt, com o livro aberto no recibo"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_thomas",
+    "npc_walter",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_odilia"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Quarto de Sir Thomas, ala dos criados do solar Caelwyn · 🕰️ Dia 12 da primavera de K450, noite funda · 📅 recado de Lorenz sobre o vigia · cartões B na guilda, amanhã cedo · inspeção da porta leste, dia 17\n\nKlein puxa o tamborete com o pé, senta de lado na mesa de Thomas e abre o primeiro livro no colo.\n\nThomas leu procurando uma letra parecida com a dos bilhetes. Klein lê de outro jeito. Primeiro desmonta os bilhetes: o \"r\" que fecha em laço, o \"s\" de cauda curta, a barra do \"t\" sempre um pouco à direita, a pena que aperta mais no começo da palavra que no fim. Quem escreveu tentou inclinar a letra para trás, para parecer outra mão. Mas a inclinação muda, e o jeito de apertar a pena, não.\n\nDepois as páginas. Quase tudo no livro-caixa é a letra redonda e firme de Odília, trinta anos da mesma mão. As outras são poucas: um visto de Aurel aqui, uma conta de Bertram ali, e, espalhados pelo ano inteiro, recibos curtos no pé das páginas. *Recebido para as despesas do senhor.* *Recebido para o alfaiate do senhor.* Uma letra miúda e reta, com o \"r\" fechando em laço.\n\nTodos assinados com o mesmo nome por extenso.\n\n🎲 Investigação: INT 1d20+5 = [20]+5 = 25 vs CD 12 → SUCESSO CRÍTICO (margem +13) · com sobra\n⚙️ Investigação → INT 20 → mod +5 (ficha de Klein) · CD 12 = ameaça D (o autor dos bilhetes é desconhecido; ninguém resiste por ficha)\n🔮 A escrita nessa mão traz nome por extenso? (improvável, 30) → d100 21 → SIM\n🔮 O nome é de alguém da família Caelwyn? (incerto, 50) → d100 70 → NÃO\n🔮 É o valete de Gerhardt? (incerto, 50) → d100 35 → SIM\n\nThomas, que passou três horas nesses livros, vê o herdeiro virar páginas como quem folheia um almanaque. De repente, Klein para.\n\nA sobra está na primavera. Na linha da saída de sete ouros, lançada por Odília como compra de dois cavalos, há embaixo, no pé da página, um recibo na mesma letra miúda e reta:\n\n*Recebidos sete ouros, para os dois cavalos. Walter.*\n\nThomas se inclina por cima do ombro dele. Lê o nome. Olha para a porta do quarto, para o corredor escuro da ala dos criados, e de novo para o nome.\n\n— Walter serve o velho desde antes da flecha.\n\nNa cama esticada, Apeiron parou de bocejar. Está sentado direito, com as mãos nos joelhos.\n\n— Esse aí vai mentir — diz, só para Klein. — Gente que olha para trás na ponte sempre mente. — Estala os dedos sem som. — Fica com essa, de graça: quando ele mentir, você vai saber qual parte.\n\n🌌 Sorte de Apeiron: a mentira de Walter (vantagem no próximo teste de Intuição contra Walter)\n\nO solar dorme em volta deles. Em algum lugar debaixo do mesmo telhado, Walter também.\n\n⏱️ +2 h\n\n1. Ir dormir como tinha planejado e deixar Walter para amanhã; cedo, guilda e os cartões B\n2. \"Thomas, um homem seu de olho no Walter esta noite. Ninguém fala com ele antes de mim.\"\n3. Guardar o livro aberto no Bolso do Vazio, para nenhuma página sumir durante a noite\n4. Ir agora atrás de Walter, com o recibo dos sete ouros na mão\n5. Ir agora ao escritório de Gerhardt, com o livro aberto no recibo\n6. Outra ação (descreva)",
+  "revision_after": 161,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1395,
+    "label": "K450 Primavera 12, 23:15"
+  },
+  "assigned": {
+    "events": [
+      "E000259",
+      "E000260"
+    ],
+    "knowledge": [
+      "K1016",
+      "K1017",
+      "K1018",
+      "K1019",
+      "K1020"
+    ],
+    "facts": [
+      "F0162",
+      "F0163",
+      "F0164",
+      "F0165",
+      "F0166",
+      "F0167"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0075"
+    ]
+  },
+  "applied_at": "2026-10-12T20:11:56+00:00"
+}

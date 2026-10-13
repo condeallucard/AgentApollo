@@ -1,0 +1,267 @@
+{
+  "turn": "T000163",
+  "session": "S0006",
+  "base_revision": 159,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1220
+  },
+  "player_input": "Contar o conselho inteiro: \"Quatro a um, e o velho ainda fez constar que eu ameacei ele. Multa e regra do mandado. Agora ninguém da casa vigia ninguém sem o conselho, nem ele.\" E dizer que o meu rumor já chegou em Millis, pelo visto. E ir pro próximo item da agenda",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_thomas"
+    ],
+    "summary": "Contar a Lorenz o conselho (4 a 1, multa, regra do mandado) e que o rumor chegou a Milis; voltar ao solar para o próximo item da agenda: o que Thomas achou na letra dos bilhetes"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0084",
+    "F0088",
+    "F0096",
+    "F0157",
+    "K0741"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_thomas",
+      "purpose": "Thomas achar, nos livros de K439, a mão dos bilhetes (a noite inteira, sem pressa; autor desconhecido: pista pela ameaça do rank)",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 0,
+      "total": 10,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000129",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_thomas) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Existe, em algum dos livros de K439 do tesouro Caelwyn, escrita na mesma mão dos bilhetes da estrebaria (lançamento, anotação de margem ou assinatura)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "o livro-caixa de K439 está quase todo numa mão só, a do tesouro (F0084); quem escreve bilhete sem nome costuma disfarçar a letra; mas livro de casa grande leva anotações e vistos de quem manda",
+      "roll": 16,
+      "answer": "SIM",
+      "log_id": "D000128"
+    }
+  ],
+  "resolution": "Lorenz ouve o conselho e Milis e decide perguntar ao vigia da porta de serviço de qualquer jeito, mandando a resposta por recado; o rodízio no Mercado do Rio espera a palavra do herdeiro. No solar, Thomas comparou a noite toda: oráculo diz que a mão dos bilhetes EXISTE nos livros de K439 do tesouro (improvável, d100 16, SIM); Thomas (INT 11) falha no teste contra CD 12 (ameaça D: autor desconhecido) e não a acha. A pista fica nos livros, achável por outra leitura.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Diz que um velho que perde no próprio conselho ou se recolhe ou morde, e que Milis tem paciência de pedra: quem sorri primeiro cobra depois; vai perguntar ao vigia da porta de serviço pela noite do dia 9 para o 10 de qualquer jeito e manda a resposta por recado; espera a palavra do herdeiro sobre o rodízio no Mercado do Rio",
+      "uses_knowledge": [
+        "K0741",
+        "K0725"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Diz ao herdeiro, numa frase, que comparou a letra com todas as mãos dos livros e não achou, e que os olhos dele não são de escrivão; deixa os livros abertos na mesa",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Vai na frente pela escada do solar, sentado no corrimão, escorregando para baixo de costas",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lorenz.json",
+      "path": "location",
+      "value": "loc_casa_valdric_ars",
+      "reason": "Lorenz volta da galeria para casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "volta da galeria ao solar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na noite do dia 12 da primavera de K450, Sir Thomas comparou a letra dos bilhetes da estrebaria com os livros de K439 do tesouro e não achou a mão; os livros ficaram com ele",
+      "by": "gm",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Lorenz vai perguntar ao homem que vigia a porta de serviço do solar Caelwyn o que ele viu na noite do dia 9 para o 10 da primavera de K450 e mandar a resposta ao herdeiro por recado",
+      "by": "gm",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na galeria, Klein conta a Lorenz o conselho do dia 9: Gerhardt condenado por 4 a 1, a ameaça do herdeiro que consta no livro, a multa e a regra do mandado (ninguém da casa vigia ninguém sem o conselho); e que na audiência um bispo de Milis sorriu para ele e um templário não piscou",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz diz que um velho que perde no próprio conselho ou se recolhe ou morde, e que em Milis quem sorri primeiro cobra depois; vai perguntar ao vigia da porta de serviço pela noite do dia 9 e mandar recado",
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_palacio_de_prata",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "quest",
+      "summary": "No solar, à noite, Sir Thomas diz ao herdeiro que comparou a letra dos bilhetes com todas as mãos dos livros de K439 do tesouro e não achou",
+      "actors": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 12, noite: Klein conta a Lorenz o conselho e Milis. Lorenz: o velho se recolhe ou morde; Milis sorri e cobra depois; vai perguntar ao vigia pela noite do dia 9 e manda recado; rodízio no mercado espera a palavra de Klein. No solar, Thomas não achou a letra nos livros de K439 ('meus olhos não são de escrivão'); os livros estão abertos na mesa dele.",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Lorenz vai perguntar ao vigia da porta de serviço do solar o que ele viu na noite do dia 9 para o 10 e mandar recado ao herdeiro",
+        "importance": 7
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 55
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "noite do dia 12, quarto de Sir Thomas na ala dos criados do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_apeiron"
+    ],
+    "situation": "Thomas não achou a letra dos bilhetes nos livros de K439 do tesouro; os livros estão abertos na mesa dele, com os bilhetes por cima. Lorenz manda recado sobre o vigia. Amanhã: cartões B na guilda.",
+    "last_image": "Os livros de couro azul abertos sob a lamparina, e os dois bilhetes amarelados por cima, como duas folhas caídas"
+  },
+  "menu": {
+    "options": [
+      "[Investigação · INT] Puxar o tamborete e ler você mesmo os livros de K439, linha por linha, atrás da letra",
+      "\"Vai dormir, Thomas. Deixa os livros comigo, eu olho com calma amanhã.\"",
+      "Pedir a Thomas que amanhã pergunte a Odília quem, além dela, escreve nos livros do tesouro, sem mostrar os bilhetes",
+      "Ir dormir: amanhã cedo, guilda e os cartões B de Konrad",
+      "Subir ao telhado com um doce roubado da cozinha e perguntar a Apeiron o que ele acha dessa letra"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_thomas",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_odilia",
+    "npc_hans",
+    "loc_mercado_do_rio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Quarto de Sir Thomas, ala dos criados do solar Caelwyn · 🕰️ Dia 12 da primavera de K450, noite · 📅 recado de Lorenz sobre o vigia · cartões B na guilda, amanhã · inspeção da porta leste, dia 17\n\n**A galeria**\n\nKlein solta a cabeça para trás, contra a parede, e conta olhando para o teto.\n\n— Quatro a um, e o velho ainda fez constar que eu ameacei ele. Multa e regra do mandado. Agora ninguém da casa vigia ninguém sem o conselho, nem ele. — Um sorriso torto. — E pelo visto o meu boato já chegou em Milis. Hoje na audiência tinha um bispo sorrindo pra mim feito tio em casamento, e um templário de cinza que não piscou uma vez.\n\nLorenz ouve o conselho com a cabeça meio baixa, do jeito de quem pesa uma espada que não é dele. Quando chega a parte do mandado, solta o ar pelo nariz. Quase é um riso.\n\n— Um velho que perde no próprio conselho faz uma de duas coisas. — Ergue um dedo, depois outro. — Se recolhe. Ou morde.\n\nNa parte de Milis, o rosto dele fecha.\n\n— Milis tem paciência de pedra. Quem sorri primeiro, cobra depois. — Tira as mãos do parapeito. — Vou perguntar ao meu homem da porta de qualquer jeito, sobre a noite do nove. Mando recado. O mercado eu deixo para quando o senhor disser.\n\nFaz um meio aceno com a cabeça, curto, de igual para igual, e sai pela ponta da galeria com o manto do Urso Negro balançando. No peitoril, Apeiron acena de volta, mesmo sabendo que Lorenz não o vê.\n\n**Solar · ala dos criados**\n\nO solar já dorme quando ele volta. Só uma janela da ala dos criados ainda tem luz.\n\nO quarto de Thomas tem uma cama de soldado bem esticada, uma espada pendurada no prego e uma mesa pequena tomada pelos livros de couro azul do tesouro, abertos lado a lado sob a lamparina. Os dois bilhetes estão em cima, um em cada livro, como duas folhas caídas. Thomas está sentado diante deles, de mangas arregaçadas, e esfrega os olhos com o polegar e o indicador quando o herdeiro aparece na porta.\n\n🔮 Existe, nos livros de K439 do tesouro, escrita na mesma mão dos bilhetes? (improvável, 30) → d100 16 → SIM\n🎲 Investigação (Thomas): INT 1d20+0 = 10 vs CD 12 → FALHA (margem −2)\n⚙️ Investigação → INT 11 → mod +0 (ficha de Thomas) · CD 12 = ameaça D (o autor dos bilhetes é desconhecido; ninguém resiste por ficha)\n\n— Comparei com todas as mãos dos livros e não achei a letra. — Fecha um dos livros com cuidado. — Meus olhos não são de escrivão.\n\nApeiron desceu a escada na frente, escorregando de costas pelo corrimão. Agora está sentado na cama esticada de Thomas, e o lençol continua liso sob ele.\n\n— Soldado lendo letra é escrivão segurando espada — diz, só para Klein, e boceja.\n\n⏱️ +55 min\n\n1. [Investigação · INT] Puxar o tamborete e ler você mesmo os livros de K439, linha por linha, atrás da letra\n2. \"Vai dormir, Thomas. Deixa os livros comigo, eu olho com calma amanhã.\"\n3. Pedir a Thomas que amanhã pergunte a Odília quem, além dela, escreve nos livros do tesouro, sem mostrar os bilhetes\n4. Ir dormir: amanhã cedo, guilda e os cartões B de Konrad\n5. Subir ao telhado com um doce roubado da cozinha e perguntar a Apeiron o que ele acha dessa letra\n6. Outra ação (descreva)",
+  "revision_after": 160,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1275,
+    "label": "K450 Primavera 12, 21:15"
+  },
+  "assigned": {
+    "events": [
+      "E000256",
+      "E000257",
+      "E000258"
+    ],
+    "knowledge": [
+      "K1007",
+      "K1008",
+      "K1009",
+      "K1010",
+      "K1011",
+      "K1012",
+      "K1013",
+      "K1014",
+      "K1015"
+    ],
+    "facts": [
+      "F0159",
+      "F0160",
+      "F0161"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0074"
+    ]
+  },
+  "applied_at": "2026-10-12T18:08:47+00:00"
+}

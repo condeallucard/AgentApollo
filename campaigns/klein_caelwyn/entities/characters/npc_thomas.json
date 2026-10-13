@@ -60,7 +60,30 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "item_bilhete_ordem_k439",
+        "name": "Bilhete sem assinatura de K439, guardado por Jost: 'Dois cavalos de tiro ao portão, amanhã na segunda hora, para os homens da carroça. Os meninos no feno. Queime isto.'",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      },
+      {
+        "id": "item_bilhete_dia_10",
+        "name": "Bilhete sem assinatura achado por Jost no prego vazio da saleta, manhã do dia 10 da primavera de K450, na mesma letra do de K439: 'Continua sem ver.'",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      }
+    ],
     "equipped": {}
   },
   "money": {

@@ -1,0 +1,425 @@
+{
+  "turn": "T000176",
+  "session": "S0006",
+  "base_revision": 172,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1065
+  },
+  "player_input": "Quero ver pessoas novas, DM. Pode ser aqui ou em outro que você me mostrou. E claro, vou entrar como Wyn, nada mais.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_cordelia"
+    ],
+    "summary": "Entrar como Wyn (óculos no lugar da faixa) e pedir a Cordélia para conhecer cortesãs novas"
+  },
+  "relevant": true,
+  "consulted": [
+    "perfil de Cordélia (as cortesãs escolhem os hóspedes)",
+    "world/prices.json#noite_casa_jardim_ambar",
+    "policies/content.md (adultos)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Klein troca a faixa pelos óculos escuros no portão (o Wyn). Cordélia, que deixa as cortesãs escolherem os hóspedes, leva ao pavilhão do jardim três livres esta noite que aceitaram conhecer o hóspede de cabelo branco: Rosa, Elsa e Marta, todas adultas. A escolha é do jogador; a aceitação final é de cada uma.",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia",
+      "decision": "Leva o Wyn ao pavilhão do fundo do jardim, manda servir vinho quente e chama as três que estão livres e quiseram conhecê-lo; lembra que na casa dela quem escolhe são elas também",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_rosa",
+      "decision": "Vem rindo, senta no braço do divã e pergunta se é verdade que o Wyn tirou uma cobra do tamanho de três barcos do nada",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_elsa",
+      "decision": "Vem por último, com um livro na mão, e pergunta por que alguém usa óculos escuros à noite",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Senta no chão de pernas cruzadas, descalça, e diz que só fica se ele não for do tipo que manda",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Fica do lado de fora do portão, encostado no muro, e não entra",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.equipped.eyes",
+      "value": "item_oculos_escuros",
+      "reason": "o jogador: entra como Wyn, com os óculos no lugar da faixa"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rosa.json",
+      "value": {
+        "id": "npc_rosa",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rosa",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 424,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Vinte e seis anos, estatura média, curvas cheias; pele morena de sol, cabelo preto encaracolado solto até o meio das costas, preso de um lado por uma flor de laranjeira; olhos castanhos grandes; vestido cor de laranja amarrado no ombro; ri antes de falar",
+          "personality": "Alegre, direta, provoca e gosta de quem provoca de volta",
+          "voice": "Rápida, com sotaque do sul de Asura",
+          "background": "Cortesã livre do Jardim Âmbar, por contrato; veio do sul, de uma família de pescadores",
+          "earth_background": null,
+          "wants": "Juntar o bastante para abrir uma casa de chá no cais",
+          "wound": "",
+          "unique": "Ri antes de falar"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 9,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 10,
+            "max": 10,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 1500
+        },
+        "location": "loc_casa_jardim_ambar",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_elsa.json",
+      "value": {
+        "id": "npc_elsa",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Elsa",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Trinta anos, alta e esguia, ombros retos; cabelo ruivo-escuro numa trança grossa até a cintura; sardas no nariz e no colo; olhos verdes calmos; vestido verde-escuro de linho fino, de mangas longas; um livro pequeno sempre na mão",
+          "personality": "Calma, observadora, de humor seco; escolhe com cuidado",
+          "voice": "Baixa, pausada; faz perguntas que parecem simples e não são",
+          "background": "Cortesã livre do Jardim Âmbar, por contrato; filha de um copista de Ars, lê tudo o que acha",
+          "earth_background": null,
+          "wants": "Uma biblioteca sua, nem que seja de uma estante",
+          "wound": "",
+          "unique": "Marca a página do livro com o dedo enquanto conversa"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 14,
+            "CON": 10,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 10,
+            "max": 10,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 1500
+        },
+        "location": "loc_casa_jardim_ambar",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_marta.json",
+      "value": {
+        "id": "npc_marta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Marta",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 427,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Vinte e três anos, baixa e forte, ombros e braços de quem já carregou peso; cabelo castanho-claro curto, na altura do queixo; olhos cinza; um sorriso torto com um dente lascado; vestido azul simples, descalça no jardim",
+          "personality": "Franca, sem cerimônia, rápida de riso e de raiva; detesta fingimento",
+          "voice": "Alta e clara, fala o que pensa",
+          "background": "Cortesã livre do Jardim Âmbar, por contrato; foi lavadeira no cais antes de entrar na casa",
+          "earth_background": null,
+          "wants": "Ninguém mandando nela nunca mais",
+          "wound": "",
+          "unique": "Anda descalça e não esconde o dente lascado"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 12,
+            "VIT": 12,
+            "INT": 10,
+            "CON": 9,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 10,
+            "max": 10,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 1500
+        },
+        "location": "loc_casa_jardim_ambar",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No Jardim Âmbar, Rosa, Elsa e Marta são cortesãs livres por contrato da casa de Cordélia, adultas, que escolhem os hóspedes",
+      "by": "gm",
+      "about": [
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta",
+        "npc_cordelia",
+        "loc_casa_jardim_ambar"
+      ],
+      "tags": [
+        "jardim_ambar"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pavilhão do fundo do Jardim Âmbar, Cordélia apresenta ao Wyn (de óculos escuros) três cortesãs livres que quiseram conhecê-lo: Rosa, Elsa e Marta",
+      "actors": [
+        "npc_cordelia",
+        "pc_klein",
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 14, noite: o Wyn no Jardim Âmbar, de óculos; Cordélia apresenta Rosa (risonha, do sul), Elsa (ruiva, leitora, calma) e Marta (lavadeira do cais, franca, descalça).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_casa_jardim_ambar",
+    "time_label": "noite do dia 14, pavilhão do fundo do Jardim Âmbar",
+    "present": [
+      "pc_klein",
+      "npc_cordelia",
+      "npc_rosa",
+      "npc_elsa",
+      "npc_marta"
+    ],
+    "situation": "O Wyn conhece Rosa, Elsa e Marta no pavilhão, com vinho quente; a escolha é dele e a aceitação é delas. A noite custa duas pratas.",
+    "last_image": "Três taças de vinho quente na mesa baixa, a trança ruiva de Elsa, a flor de laranjeira de Rosa e os pés descalços de Marta no tapete"
+  },
+  "menu": {
+    "options": [
+      "Para Rosa, sorrindo: \"A cobra? Era maior. Eu conto inteira, se você tiver a noite toda.\"",
+      "Para Elsa: \"Os óculos? Eu enxergo demais. À noite, é educação.\" E perguntar o que ela está lendo",
+      "Para Marta, sentando no chão também, de pernas cruzadas: \"Eu não mando nem no meu cavalo. Fica.\"",
+      "Ficar com o vinho e conversar com as três um pouco antes de escolher",
+      "Perguntar a Cordélia se alguma das três aceitaria passar a noite inteira, e quanto custa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_cordelia",
+    "npc_rosa",
+    "npc_elsa",
+    "npc_marta",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Pavilhão do Jardim Âmbar · 🕰️ Dia 14 da primavera de K450, noite · 📅 Ulrich leva o processo à rainha · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\nNo portão, Klein tira a faixa, dobra e a guarda no bolso. Põe os óculos de lente escura. O herdeiro Caelwyn some e fica o Wyn, de cabelo branco e um meio sorriso.\n\nCordélia não comenta a troca. Na casa dela, ninguém comenta essas coisas.\n\n— Gente nova. — Ela repete o pedido como quem prova um vinho. — Na minha casa, quem escolhe são elas também, Wyn. Vou ver quem quer conhecer você.\n\nLeva-o pelo caminho de pedras até o pavilhão do fundo do jardim: um teto de madeira sobre colunas finas, cortinas de gaze presas com fita, um divã baixo, almofadas no chão e uma mesa com vinho quente e cascas de laranja. As lanternas cor de âmbar balançam devagar na brisa.\n\nElas chegam uma de cada vez.\n\n**Rosa** vem rindo antes de chegar, e o riso entra primeiro que ela. Tem uns vinte e seis anos, curvas cheias sob um vestido cor de laranja amarrado num ombro só, pele morena de sol e cabelo preto encaracolado solto até o meio das costas, com uma flor de laranjeira presa de um lado. Senta no braço do divã, perto demais, de propósito.\n\n— Então é você? — O sotaque é do sul. — Dizem no cais que o Wyn tirou do nada uma cobra do tamanho de três barcos. É verdade, ou é conversa de bêbado?\n\n**Marta** não senta no divã. Senta no tapete, de pernas cruzadas e descalça. Tem uns vinte e três anos, é baixa e forte, com ombros de quem já carregou cesto de roupa molhada no cais. O cabelo castanho-claro é curto, na altura do queixo, os olhos são cinza, e o sorriso torto mostra um dente lascado que ela não faz questão de esconder.\n\n— Eu fico se você não for do tipo que manda. — Pega uma taça sem esperar que alguém sirva. — Já tive patrão demais na vida.\n\n**Elsa** chega por último, sem pressa, com um livro pequeno na mão e o dedo marcando a página. Tem uns trinta anos, é alta e esguia, de ombros retos, e uma trança ruivo-escura grossa desce até a cintura. Tem sardas no nariz que descem pelo colo, onde o decote do vestido verde-escuro de linho fino as deixa aparecer. Os olhos verdes são calmos e medem o hóspede de cima a baixo, devagar.\n\n— Por que alguém usa óculos escuros à noite? — pergunta, como quem pergunta a hora.\n\nCordélia serve as quatro taças, deixa a jarra na mesa e se retira até a entrada do caminho.\n\n— A noite é de duas pratas — diz, já de costas. — O resto é com vocês.\n\nDo lado de fora do portão, encostado no muro, Apeiron assobia uma música que ninguém escuta.\n\n⏱️ +25 min\n\n1. Para Rosa, sorrindo: \"A cobra? Era maior. Eu conto inteira, se você tiver a noite toda.\"\n2. Para Elsa: \"Os óculos? Eu enxergo demais. À noite, é educação.\" E perguntar o que ela está lendo\n3. Para Marta, sentando no chão também, de pernas cruzadas: \"Eu não mando nem no meu cavalo. Fica.\"\n4. Ficar com o vinho e conversar com as três um pouco antes de escolher\n5. Perguntar a Cordélia se alguma das três aceitaria passar a noite inteira, e quanto custa\n6. Outra ação (descreva)",
+  "revision_after": 173,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1090,
+    "label": "K450 Primavera 14, 18:10"
+  },
+  "assigned": {
+    "events": [
+      "E000280"
+    ],
+    "knowledge": [
+      "K1108",
+      "K1109",
+      "K1110",
+      "K1111",
+      "K1112"
+    ],
+    "facts": [
+      "F0190"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T23:42:39+00:00"
+}

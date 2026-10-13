@@ -14,11 +14,11 @@
   ],
   "mood": "formal",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Acompanha o Guardião até a porta e diz que em trinta anos de corte nunca viu alguém pedir pouco e ganhar muito",
+    "turn": "T000175",
+    "decision": "Recebe o processo das mãos de Thomas, lê duas vezes de pé, bate a bengala uma vez e diz que leva à rainha hoje; depois, por conta própria, entrega ao Guardião a chave de um aposento na torre do relógio, que a coroa reserva a ele desde a posse",
     "uses_knowledge": []
   },
   "reflections": [
@@ -28,6 +28,6 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000158",
+  "last_appearance_turn": "T000175",
   "trajectory": "não definida"
 }

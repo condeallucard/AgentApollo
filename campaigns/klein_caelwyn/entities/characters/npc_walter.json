@@ -1,0 +1,79 @@
+{
+  "id": "npc_walter",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Walter",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 405,
+      "season": "inverno",
+      "day": 9
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Homem comum de meia-idade, de roupa escura de criado; a mana pula quando tem medo",
+    "personality": "Obediente, assustadiço diante de quem manda",
+    "voice": "Atropela as palavras quando acuado",
+    "background": "Valete de Gerhardt Caelwyn desde antes de K439; assina com o nome os recibos das despesas do senhor no livro-caixa da casa; em K450 foi mandado por Gerhardt à Rua dos Cordoeiros perguntar por quem procura o flecheiro e confessou; a letra dele é a dos bilhetes da estrebaria (K439 e dia 10 de K450); recebeu, por recibo, os 7 ouros dos dois cavalos em K439",
+    "earth_background": null,
+    "wants": "",
+    "wound": "",
+    "unique": "Olha para trás nas pontes"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 12,
+      "max": 12,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 600
+  },
+  "location": "loc_feudo_caelwyn",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_caelwyn"
+  ]
+}

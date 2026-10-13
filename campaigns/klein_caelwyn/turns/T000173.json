@@ -1,0 +1,273 @@
+{
+  "turn": "T000173",
+  "session": "S0006",
+  "base_revision": 169,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1215
+  },
+  "player_input": "Dizer a eles, olhar para o pai: Nisso eu posso votar. Eu tenho um palácio e meus negócios, meu pai é vivo, eu não sou herdeiro ainda. Por fim, os corajosos devem ser exaltados nesta casa. Meu voto é para Aurel ficar na cadeira e Thomas poder trabalhar independente como controladoria da união, se alguém se corromper, ou quiser matar alguém e ele perceber, ele tem poder para fazer o que foi feito hoje de forma independente e sem parar e sem ter que pedir nada a este conselho, porque isso atrapalha a autonomia máxima de investigação. (OOC: recompensa de marco que mude a ficha, upgrade de bênção)",
+  "intent": {
+    "type": "social.council",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_aurel",
+      "npc_thomas",
+      "npc_odilia",
+      "npc_bertram"
+    ],
+    "summary": "Votar Aurel para a cadeira de chefe e Thomas como controladoria independente da casa, com poder de investigar e agir de ofício sem pedir ao conselho"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0096",
+    "F0097",
+    "fato da cadeira vaga (T000172)",
+    "rules/rewards.json (bencao_melhoria, attribute)",
+    "E000186"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: votos são decisão de cada conselheiro. Cadeira: Aurel, por 4 a 0 (Klein, Odília, Bertram, Thomas; Aurel não vota em si). Controladoria: 3 a 1 (Klein, Aurel, Odília a favor, com os pedidos ao tesouro por escrito, como já é; Bertram contra; Thomas não vota em si), e Thomas aceita. Escopo gravado (regra de mandato). Recompensa do marco: feito novo (as duas tentativas desvendadas e o chefe da casa sentenciado; escala de região, B) junto com a dívida do conselho (E000186, C), pagos acima do rank com a bênção que cresce (A, patrono): os Seis Olhos passam a ler uma cidade inteira num fôlego e acham sem dado, dentro desse alcance, uma assinatura de mana que Klein já conhece; +1 CON (o corpo acompanha os olhos). A falha da varredura de hoje é o porquê na ficção.",
+  "npc_decisions": [
+    {
+      "npc": "npc_odilia",
+      "decision": "Vota Aurel; vota a controladoria a favor, desde que os pedidos ao tesouro continuem por escrito e assinados",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Vota Aurel, porque o marquês na cabeceira é o costume do tempo do pai dele; vota contra a controladoria: um cavaleiro de serviço com poder sobre o sangue da casa",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aurel",
+      "decision": "Não vota em si; aceita a cadeira com um suspiro, põe o anel no dedo e vota a favor da controladoria",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Vota Aurel; não vota sobre si; aceita a controladoria com uma frase: 'Ninguém mais passa por esta casa sem eu ver.'",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Quando a sala esvazia, desce da cadeira de Gerhardt, tira a faixa de Klein com dois dedos e põe o polegar nas pálpebras dele; os Seis Olhos crescem",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=seis_olhos].effect",
+      "value": "visão absoluta de mana; parte da alma: arrancados viram vidro morto e a Técnica Reversa os refaz; quem tenta roubá-los toca o Vazio e Apeiron reage. Desde o dia 13 da primavera de K450: lê uma cidade inteira (ou área do mesmo tamanho) num fôlego, e acha sem dado, dentro desse alcance, uma assinatura de mana que já conhece; o limite continua: morto não tem mana",
+      "reason": "recompensa: bênção que cresce (patrono), feito das duas tentativas + E000186"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=seis_olhos].mechanics",
+      "value": {
+        "CON": 4,
+        "heritage_cost_multiplier": 0.2,
+        "alcance": "cidade",
+        "assinatura_conhecida": "acha sem dado dentro do alcance"
+      },
+      "reason": "recompensa: bênção que cresce"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits[id=seis_olhos].last_relevant_turn",
+      "value": "T000173",
+      "reason": "bênção ampliada"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.attributes.CON",
+      "value": 1,
+      "reason": "recompensa:bencao_melhoria — os Seis Olhos crescem e o corpo que os carrega acompanha"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Desde a noite do dia 13 da primavera de K450, Aurel Caelwyn é o chefe do conselho da Casa Caelwyn (votado 4 a 0; ele não votou em si) e usa o anel",
+      "by": "gm",
+      "about": [
+        "npc_aurel",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "Escopo da Controladoria da Casa Caelwyn (votada no conselho da noite do dia 13 da primavera de K450, 3 a 1, Bertram contra; Thomas não votou sobre si; proposta do herdeiro): Sir Thomas Ellerin investiga de ofício, sem pedir licença ao conselho, qualquer membro, criado, livro ou negócio da casa, chefe e herdeiro inclusive, por corrupção, desvio ou ameaça à vida de alguém da casa; abre e copia qualquer livro, registro, arquivo ou quarto; vigia e segue gente da casa; tranca o criado da casa pego em flagrante até o conselho julgar; convoca o conselho para julgar o que achar; os pedidos ao tesouro vão por escrito e assinados; não julga nem pune, porque o julgamento é do conselho; fora da casa, só a força do nome Caelwyn; só o conselho muda este escopo",
+      "by": "gm",
+      "about": [
+        "npc_thomas",
+        "fac_casa_caelwyn",
+        "pc_klein"
+      ],
+      "tags": [
+        "conselho",
+        "mandato"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "faction",
+      "summary": "O herdeiro desvenda as duas tentativas contra a própria vida (a faca de K432 e a flecha de K439) até o chefe da casa, e a Casa Caelwyn sentencia Gerhardt e manda o processo à coroa; no mesmo conselho, Aurel assume a cadeira e Thomas vira controlador independente da casa, pela proposta do herdeiro",
+      "actors": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_bertram",
+        "npc_apeiron"
+      ],
+      "importance": 9,
+      "feat": true,
+      "feat_rank": "B"
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho vazia, Apeiron tira a faixa de Klein e põe o polegar nas pálpebras dele: os Seis Olhos passam a ler uma cidade inteira num fôlego e a achar, dentro dela, uma assinatura de mana já conhecida",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 8,
+      "reward_of": [
+        "E000186",
+        "E000273"
+      ],
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "Seis Olhos: o olhar da cidade",
+        "uso_hoje": "lê Ars inteira num fôlego e acha sem dado, dentro dela, qualquer assinatura de mana que já conhece (a varredura de hoje, sem custo nem teste)",
+        "attribute": "CON +1: os Seis Olhos crescem e o corpo que os carrega acompanha"
+      },
+      "blessing": {
+        "size": "grande",
+        "what": "Seis Olhos: o olhar da cidade (bênção que cresce)"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 13, noite: Aurel chefe do conselho (4 a 0); Thomas controlador independente (3 a 1, Bertram contra). Sala vazia: Apeiron amplia os Seis Olhos (cidade num fôlego; assinatura conhecida sem dado) e CON +1.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Aurel é o chefe do conselho Caelwyn; Thomas é a Controladoria da casa (investiga e age de ofício, sem pedir ao conselho; o julgamento continua do conselho). Os Seis Olhos de Klein leem uma cidade inteira num fôlego e acham sem dado uma assinatura conhecida dentro dela",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Aurel assumiu a cabeceira; Thomas virou o olho da casa; os olhos do herdeiro cresceram."
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "noite do dia 13, sala do conselho vazia do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Aurel chefe, Thomas controlador; Gerhardt parte ao amanhecer com Walter. Os Seis Olhos acabaram de crescer. Amanhã Thomas leva o processo a Ulrich e vai à guilda por Ossian.",
+    "last_image": "A faixa dobrada em cima da mesa do conselho, e a cidade inteira acesa atrás das pálpebras de Klein"
+  },
+  "menu": {
+    "options": [
+      "Abrir os olhos novos e ler Ars inteira agora, só para ver como é",
+      "Ir à janela ver Gerhardt e Walter atravessarem o pátio ao amanhecer",
+      "Subir com a mãe e ficar com ela o resto da noite",
+      "Ir dormir: amanhã cedo, Thomas, Ulrich e a guilda",
+      "Perguntar a Apeiron, em pensamento, por que agora"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_aurel",
+    "npc_thomas",
+    "npc_odilia",
+    "npc_bertram",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_walter",
+    "npc_seraphine",
+    "npc_ulrich",
+    "npc_ossian",
+    "fac_casa_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Sala do conselho, solar Caelwyn · 🕰️ Dia 13 da primavera de K450, noite · 📅 Gerhardt parte ao amanhecer · Thomas leva o processo a Ulrich e vai à guilda, amanhã · inspeção da porta leste, dia 17\n\nKlein se vira na cadeira e olha para o pai.\n\n— Nisso eu posso votar. Eu tenho um palácio pra cuidar e os meus negócios. O meu pai está vivo, e eu ainda não sou o chefe de nada. — Depois para Thomas, no batente. — E os corajosos devem ser exaltados nesta casa. Meu voto: Aurel na cadeira. E Thomas trabalhando independente, como controladoria da casa. Se alguém se corromper, ou quiser matar alguém, e ele perceber, ele tem poder de fazer o que fez hoje sozinho, sem parar e sem pedir nada a este conselho. Pedir licença atrapalha a autonomia da investigação.\n\nAurel o olha como se o visse pela primeira vez em muito tempo.\n\n— A favor de Aurel — diz Odília, sem levantar os olhos do livro.\n\n— Aurel! — Bertram bate a bengala. — O marquês na cabeceira. Como no tempo do meu pai.\n\n— Aurel — diz Thomas.\n\nAurel não vota em si. Suspira, e é um suspiro diferente dos outros, mais curto. Estica a mão, pega o anel de prata do meio da mesa e o põe no dedo. Fica um pouco largo.\n\nDepois, a controladoria.\n\n— A favor — diz Aurel.\n\n— A favor. — Odília fecha o livro com um estalo. — Desde que os pedidos ao tesouro continuem por escrito e assinados. Controlador também tem que prestar conta.\n\n— Contra! — Bertram, vermelho. — Um cavaleiro de serviço com poder sobre o sangue desta casa? Sobre o sangue!\n\nThomas não vota sobre si. Espera os três a um e diz uma frase só, a mesma frase que já é a decisão:\n\n— Ninguém mais passa por esta casa sem eu ver.\n\n📜 Aurel, chefe do conselho (4 a 0) · Thomas, Controladoria da Casa Caelwyn (3 a 1): investiga e age de ofício, sem pedir licença; o julgamento continua do conselho\n\n**A sala vazia**\n\nUm por um, eles saem. Odília leva o livro, Bertram resmunga pelo corredor, e Aurel para na porta, põe a mão no ombro do filho por um segundo e vai procurar Seraphine. Thomas sai por último, para escrever o processo da coroa.\n\nApeiron desce da cadeira de Gerhardt e para na frente de Klein. Sem pedir, tira a faixa dele com dois dedos, dobra e a deixa na mesa.\n\n— Hoje você segurou a cidade com meio segundo emprestado — diz. — Emprestar é chato.\n\nPõe os dois polegares nas pálpebras de Klein, leve como quem fecha os olhos de alguém que dorme.\n\nNão há som. Um som que sempre esteve ali para de existir: o zumbido baixo da mana do solar, que Klein nunca tinha notado que ouvia.\n\nEntão ele vê.\n\nNão a sala. A cidade inteira, de uma vez, sem esforço, como quem olha uma maquete em cima da mesa: o bairro alto, o rio, a ponte, o cais, a Rua dos Cordoeiros, o Mercado do Rio, o palácio aceso lá no alto. Dezenas de milhares de luzes, e nenhuma transborda. Cada uma está no lugar, separada, legível. Se ele pensa numa mana que já conhece, ela acende sozinha no meio da maré. A de Thomas, no quarto da ala dos criados, com a pena na mão. A de Seraphine, na sala pequena, com Aurel ao lado.\n\nQuando Apeiron tira os polegares, a sala volta. A cidade não vai embora: fica ali, atrás dos olhos, esperando.\n\n— Pronto — diz Apeiron, e se senta na mesa. — Agora para de pedir emprestado.\n\n🌌 Bênção que cresce · Seis Olhos: o olhar da cidade — lê uma cidade inteira num fôlego e acha sem dado, dentro dela, uma assinatura de mana que já conhece (o limite continua: morto não tem mana)\n⬆️ CON 18 → 19 (efetiva 22 → 23): o corpo acompanha os olhos\n\n⏱️ +30 min\n\n1. Abrir os olhos novos e ler Ars inteira agora, só para ver como é\n2. Ir à janela ver Gerhardt e Walter atravessarem o pátio ao amanhecer\n3. Subir com a mãe e ficar com ela o resto da noite\n4. Ir dormir: amanhã cedo, Thomas, Ulrich e a guilda\n5. Perguntar a Apeiron, em pensamento, por que agora\n6. Outra ação (descreva)",
+  "revision_after": 170,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1245,
+    "label": "K450 Primavera 13, 20:45"
+  },
+  "assigned": {
+    "events": [
+      "E000273",
+      "E000274"
+    ],
+    "knowledge": [
+      "K1078",
+      "K1079",
+      "K1080",
+      "K1081",
+      "K1082",
+      "K1083",
+      "K1084",
+      "K1085"
+    ],
+    "facts": [
+      "F0185",
+      "F0186"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0081"
+    ]
+  },
+  "applied_at": "2026-10-12T23:06:47+00:00"
+}

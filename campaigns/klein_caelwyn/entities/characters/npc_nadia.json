@@ -1,0 +1,77 @@
+{
+  "id": "npc_nadia",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Nadia",
+    "race": "race_mestico",
+    "sex": "f",
+    "birth": {
+      "year": 416,
+      "season": "primavera",
+      "day": 28
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "profissional",
+    "appearance": "Meio-elfa de uns trinta e quatro anos, 1,84 m, alta como a mãe elfa, de ombros retos e corpo cheio de curvas sob uma camisa de linho cinza e um corpete de couro escuro; pele clara; cabelo loiro-prateado liso até a cintura; orelhas meio longas, de ponta fina, que ela não esconde; olhos verde-claros; uma espada longa encostada na parede ao lado",
+    "personality": "Reservada, orgulhosa, de humor seco; cansada de ser olhada como meio de alguma coisa",
+    "voice": "Grave e baixa, poucas palavras",
+    "background": "Guarda de caravana meio-elfa, filha de elfa e de mercador humano; entre contratos em Ars; nem os elfos nem os humanos a contam como deles",
+    "earth_background": null,
+    "wants": "Uma mesa onde ninguém pergunte de quem ela é filha",
+    "wound": "",
+    "unique": "Lê contratos inteiros antes de assinar, até a última linha"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 16,
+      "AGI": 12,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 2000
+  },
+  "location": "loc_taverna_lanterna_velha",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

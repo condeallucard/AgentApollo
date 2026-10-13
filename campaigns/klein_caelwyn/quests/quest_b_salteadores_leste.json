@@ -1,0 +1,33 @@
+{
+  "id": "quest_b_salteadores_leste",
+  "title": "Os salteadores da estrada leste",
+  "type": "guild",
+  "rank": "B",
+  "giver": "npc_konrad",
+  "status": "open",
+  "accepted_by": null,
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Acabar com o bando que roubou três carroças na estrada leste (uns quinze homens; o chefe é espadachim de rank Avançado)",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Trazer de volta o que sobrar das carroças",
+      "done": false
+    }
+  ],
+  "progress": {
+    "segments": 3,
+    "filled": 0
+  },
+  "deadline_day": 162025,
+  "reward": {
+    "copper": 2500,
+    "pending": false
+  },
+  "on_fail": "a estrada leste fica sem comércio até a coroa mandar soldados",
+  "on_ignore": "o bando ataca a quarta carroça",
+  "reward_reason": "faixa B (1000–5000): bando armado com um Avançado (guild.json#quest_types B: ameaças reais)"
+}

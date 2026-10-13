@@ -1,0 +1,315 @@
+{
+  "turn": "T000160",
+  "session": "S0006",
+  "base_revision": 156,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 540
+  },
+  "player_input": "[Persuasão · CAR] Sentar no banco ao lado dele, sem pressa, com a sorte de Apeiron: \"Pode largar o peitoral, ele já está limpo. Os dois cavalos de tiro da primavera de K439. Foi o senhor que levou até o portão. Eu só quero saber pra quem.\"",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_jost_ammer"
+    ],
+    "summary": "Sentar ao lado de Jost, sem pressa, e pedir que diga para quem levou os dois cavalos de tiro em K439"
+  },
+  "relevant": true,
+  "consulted": [
+    "F0100",
+    "F0122",
+    "F0123",
+    "F0125",
+    "bencao_sorte_cavalarico",
+    "rules/checks.json#forms"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "Jost dizer para quem levou os cavalos em K439 (sorte de Apeiron: vantagem)",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_jost_ammer",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 6,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 18 +4 poder_conceitual_heranca → mod +6 (ficha pc_klein) · CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution) · faixa: CAR 22 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A ordem de entregar os dois cavalos chegou a Jost por um intermediário (criado ou bilhete), e não da boca de alguém da família?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o cavalariço velho viu que ninguém da família apareceu nem deu ordem; casa grande manda por criado; os 7 ouros saíram do tesouro como compra de cavalos",
+      "roll": 8,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000123"
+    },
+    {
+      "question": "Jost foi ameaçado depois de K439 para ficar calado?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "calou por medo sobre a folha cortada (F0100); quem corta folha de livro garante o silêncio de quem viu",
+      "roll": 6,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000124"
+    },
+    {
+      "question": "Jost sabe de onde eram, ou reconheceria, os dois homens da carroça?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "ele os viu de perto no portão, ao contrário do cavalariço velho; mas eram de fora da casa",
+      "roll": 20,
+      "answer": "SIM",
+      "log_id": "D000125"
+    }
+  ],
+  "resolution": "Persuasão (CAR 22) contra a passiva de Jost (comum, CD 9): três faixas acima, sucesso automático pela escala, muda a categoria: Jost conta tudo o que sabe e entrega a prova. A sorte de Apeiron estava declarada, mas não chegou a rolar; some com o teste, como diz o efeito. Oráculo: a ordem veio por bilhete sem assinatura (excepcional: ele guardou o bilhete); foi ameaçado para calar (excepcional: a ameaça voltou na manhã do dia 10, um dia depois de Thomas levar o livro, na mesma letra); reconhece um dos homens da carroça (Hans, ruivo, vendia feno no Mercado do Rio).",
+  "npc_decisions": [
+    {
+      "npc": "npc_jost_ammer",
+      "decision": "Larga o peitoral, conta tudo e tira da bota velha os dois bilhetes que guardou; entrega ao herdeiro e pede duas coisas: não ser tirado da estrebaria e não ter o nome no livro do conselho",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Ouve da porta sem interromper; no fim diz uma frase só sobre o prego: quem deixa bilhete ali sabe onde fica o prego",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que a sorte foi gasta à toa, porque o rapaz nem precisou dela",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_jost_ammer.json",
+      "path": "profile.social_category",
+      "value": "comum",
+      "reason": "natureza social de Jost (SM §35)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits",
+      "match": {
+        "id": "bencao_sorte_cavalarico"
+      },
+      "reason": "teste social com o cavalariço-mor feito (sucesso pela escala); a sorte some com o teste"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bilhete_ordem_k439",
+        "name": "Bilhete sem assinatura de K439, guardado por Jost: 'Dois cavalos de tiro ao portão, amanhã na segunda hora, para os homens da carroça. Os meninos no feno. Queime isto.'",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bilhete_dia_10",
+        "name": "Bilhete sem assinatura achado por Jost no prego vazio da saleta, manhã do dia 10 da primavera de K450, na mesma letra do de K439: 'Continua sem ver.'",
+        "qty": 1,
+        "weight_kg": 0.01,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "segredo"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em K439 a ordem de levar os dois cavalos de tiro ao portão chegou a Jost Ammer por bilhete sem assinatura, preso no prego do livro na saleta da estrebaria: 'Dois cavalos de tiro ao portão, amanhã na segunda hora, para os homens da carroça. Os meninos no feno. Queime isto.' Jost não queimou; guardou numa bota velha",
+      "by": "gm",
+      "about": [
+        "npc_jost_ammer",
+        "pc_klein",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "k439",
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Dias depois dos cavalos, em K439, Jost achou a folha do livro da estrebaria cortada e, no prego, outro bilhete na mesma letra: 'Você não viu cavalo nenhum.' Queimou esse",
+      "by": "gm",
+      "about": [
+        "npc_jost_ammer",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "k439",
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Na manhã do dia 10 da primavera de K450, um dia depois de Sir Thomas levar o livro da estrebaria, Jost achou no prego vazio da saleta um terceiro bilhete, na mesma letra: 'Continua sem ver.' Quem escreve sabe do prego e entrou na estrebaria depois do conselho do dia 9",
+      "by": "gm",
+      "about": [
+        "npc_jost_ammer",
+        "pc_klein",
+        "npc_thomas",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true
+    },
+    {
+      "statement": "Um dos dois homens da carroça de K439 era Hans, um ruivo que vendia feno ao solar e tinha banca no Mercado do Rio; o outro Jost não conhecia",
+      "by": "gm",
+      "about": [
+        "npc_jost_ammer",
+        "loc_mercado_do_rio"
+      ],
+      "tags": [
+        "k439"
+      ],
+      "domain": "world",
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na saleta da estrebaria, Jost Ammer conta ao herdeiro que em K439 recebeu por bilhete sem assinatura a ordem de levar os dois cavalos de tiro ao portão, foi ameaçado por bilhete depois e recebeu outro na manhã do dia 10 ('Continua sem ver'); reconhece Hans, ruivo do feno do Mercado do Rio, como um dos homens da carroça; entrega os dois bilhetes que guardou",
+      "actors": [
+        "pc_klein",
+        "npc_jost_ammer",
+        "npc_thomas"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_jost_ammer",
+        "npc_thomas",
+        "npc_apeiron"
+      ],
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 12, manhã, saleta da estrebaria: Jost conta tudo. Ordem de K439 por bilhete sem assinatura (guardado); ameaça por bilhete (queimado); terceiro bilhete na manhã do dia 10, 'Continua sem ver' (guardado). Hans, ruivo do feno do Mercado do Rio, era um dos homens da carroça. Jost pede para ficar na estrebaria e fora do livro.",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Os bilhetes da estrebaria: em K439 alguém mandou Jost por bilhete sem assinatura levar os dois cavalos de tiro ao portão; ameaçou por bilhete depois; e na manhã do dia 10 de K450, um dia depois de Thomas levar o livro, deixou no prego vazio 'Continua sem ver', na mesma letra. Quem escreve está na casa ou entra nela. Klein tem dois bilhetes; Hans, ruivo do feno do Mercado do Rio, era um dos homens da carroça",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Na estrebaria, o cavalariço-mor entregou ao herdeiro os bilhetes de K439."
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "manhã do dia 12, saleta da estrebaria do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_thomas",
+      "npc_jost_ammer",
+      "npc_apeiron"
+    ],
+    "situation": "Jost contou tudo e entregou os dois bilhetes; pede para ficar na estrebaria e fora do livro do conselho. Klein tem os bilhetes na mão; Thomas no batente.",
+    "last_image": "Os dois bilhetes amarelados no joelho de Klein, a mesma letra inclinada nos dois, e a égua baia com a cabeça encostada no ombro dele"
+  },
+  "menu": {
+    "options": [
+      "\"Ninguém tira o senhor daqui, os cavalos gostam mais do senhor que de mim. Thomas, o nome dele fica fora do livro, igual ao do outro.\"",
+      "Perguntar a Jost quem, na casa, sabia em K439 que o livro da estrebaria ficava naquele prego",
+      "Pedir a Thomas que, pelo mandado, traga por escrito os livros de K439 do tesouro, para comparar a letra dos bilhetes com as mãos da casa",
+      "Ir ao Mercado do Rio procurar Hans, o ruivo do feno",
+      "Guardar os bilhetes e combinar com Thomas um homem escondido na estrebaria à noite, de olho no prego"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_jost_ammer",
+    "npc_thomas",
+    "npc_apeiron",
+    "loc_mercado_do_rio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Saleta da estrebaria do solar Caelwyn · 🕰️ Dia 12 da primavera de K450, manhã · 📅 Lorenz na galeria, hoje à noite · cartões B na guilda · inspeção da porta leste, dia 17\n\nKlein entra na saleta sem pressa, as mãos nos bolsos, e senta no banco baixo ao lado de Jost como quem senta para descansar as pernas. O banco range. Ele inclina a cabeça para o peitoral.\n\n— Pode largar o peitoral, ele já está limpo. — A voz sai leve, quase preguiçosa. — Os dois cavalos de tiro da primavera de K439. Foi o senhor que levou até o portão. Eu só quero saber pra quem.\n\n🎲 Persuasão: sem rolagem, SUCESSO AUTOMÁTICO pela escala contra CD 9\n⚙️ Persuasão → CAR 22 (mod +6, ficha de Klein) · CD 9 = passiva de quem resiste (gente comum) · três faixas acima: feito casual, sem dado\n\nA saleta muda antes que Jost responda. O ar pesado de couro e medo fica simplesmente mais leve, como se alguém tivesse aberto uma janela que não existe. A égua baia do fundo sai de perto de Apeiron, atravessa a baia, enfia a cabeça pela porta da saleta e encosta o focinho no ombro de Klein.\n\nJost olha para a égua. Os ombros dele descem dois dedos. Põe o peitoral no chão, devagar, como se pudesse quebrar.\n\n— Foi bilhete, jovem senhor. Sem nome. Preso no prego do livro, ali. — Aponta o prego vazio. — \"Dois cavalos de tiro ao portão, amanhã na segunda hora, para os homens da carroça. Os meninos no feno. Queime isto.\"\n\nEngole em seco.\n\n— Não queimei.\n\nAbaixa-se, tira de debaixo do banco uma bota velha sem par, enfia a mão até o bico e puxa dois papéis dobrados em quatro, amarelados, um mais que o outro.\n\n— Uns dias depois, a folha do livro estava cortada. E no prego, outro, na mesma letra: \"Você não viu cavalo nenhum.\" Esse eu queimei. Tive medo. — Estende os dois papéis para Klein. — Este é o primeiro. E este eu achei anteontem de manhã. No prego vazio. Um dia depois de Sir Thomas levar o livro.\n\nO segundo papel diz só três palavras, na mesma letra inclinada: *Continua sem ver.*\n\n🔮 A ordem veio por intermediário, não da boca de alguém da família? (provável, 70) → d100 8 → SIM (excepcional): bilhete, e ele guardou\n🔮 Jost foi ameaçado para calar? (provável, 70) → d100 6 → SIM (excepcional): a ameaça voltou no dia 10\n🔮 Jost sabe de onde eram os homens da carroça? (incerto, 50) → d100 20 → SIM\n\n— Os de fora eram dois — Jost continua, mais baixo. — Um eu não conhecia. O outro era o Hans. Ruivo. Vendia feno pra casa, tinha banca no Mercado do Rio. — Esfrega as mãos no avental. — Jovem senhor. Não me tirem dos cavalos. E não ponham meu nome no livro do conselho.\n\nNo batente, Thomas não se mexeu durante a conversa inteira. Agora diz uma frase.\n\n— Quem deixa bilhete naquele prego sabe onde fica o prego.\n\nLá do fundo, sentado na manjedoura vazia, Apeiron limpa as mãos na túnica, do jeito de quem perdeu uma aposta boba.\n\n— Gastei a sorte à toa. Você nem precisou de mim.\n\n🌌 a sorte de Apeiron com o cavalariço se foi com o teste\n\n⏱️ +20 min\n\n1. \"Ninguém tira o senhor daqui, os cavalos gostam mais do senhor que de mim. Thomas, o nome dele fica fora do livro, igual ao do outro.\"\n2. Perguntar a Jost quem, na casa, sabia em K439 que o livro da estrebaria ficava naquele prego\n3. Pedir a Thomas que, pelo mandado, traga por escrito os livros de K439 do tesouro, para comparar a letra dos bilhetes com as mãos da casa\n4. Ir ao Mercado do Rio procurar Hans, o ruivo do feno\n5. Guardar os bilhetes e combinar com Thomas um homem escondido na estrebaria à noite, de olho no prego\n6. Outra ação (descreva)",
+  "revision_after": 157,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 560,
+    "label": "K450 Primavera 12, 09:20"
+  },
+  "assigned": {
+    "events": [
+      "E000251"
+    ],
+    "knowledge": [
+      "K0991",
+      "K0992",
+      "K0993",
+      "K0994"
+    ],
+    "facts": [
+      "F0148",
+      "F0149",
+      "F0150",
+      "F0151",
+      "F0152",
+      "F0153",
+      "F0154"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0072"
+    ]
+  },
+  "applied_at": "2026-10-12T16:51:50+00:00"
+}

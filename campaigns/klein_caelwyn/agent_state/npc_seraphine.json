@@ -15,11 +15,11 @@
   ],
   "mood": "decidida",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Separa e escova a roupa do herdeiro para a audiência de amanhã, sem que ninguém peça",
+    "turn": "T000175",
+    "decision": "Responde a Liese que o vovô foi morar no feudo, e conta à mesa, rindo, que dormiu de porta fechada pela primeira vez em dezoito anos",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000154",
+  "last_appearance_turn": "T000175",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
 }

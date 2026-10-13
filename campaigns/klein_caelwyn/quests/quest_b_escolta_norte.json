@@ -1,0 +1,33 @@
+{
+  "id": "quest_b_escolta_norte",
+  "title": "Escolta longa: as carroças da Casa dos Tecidos até a fronteira do Norte Central",
+  "type": "guild",
+  "rank": "B",
+  "giver": "npc_konrad",
+  "status": "open",
+  "accepted_by": null,
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Levar seis carroças de tecido de Ars até a primeira cidade do Norte Central",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Voltar com o recibo do comprador",
+      "done": false
+    }
+  ],
+  "progress": {
+    "segments": 4,
+    "filled": 0
+  },
+  "deadline_day": 162040,
+  "reward": {
+    "copper": 3500,
+    "pending": false
+  },
+  "on_fail": "a carga se perde e a Casa dos Tecidos cobra da guilda",
+  "on_ignore": "outra party B aceita em 5 dias",
+  "reward_reason": "faixa B (1000–5000): escolta longa, semanas fora, Norte Central tem fauna C–B (rules/fauna.json#bands)"
+}

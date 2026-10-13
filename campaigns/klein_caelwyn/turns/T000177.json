@@ -1,0 +1,461 @@
+{
+  "turn": "T000177",
+  "session": "S0006",
+  "base_revision": 173,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1090
+  },
+  "player_input": "É, fica muito forçado. Klein é gentil e vai para Taverna melhor e posso conhecer alguém de verdade, e que esteja nas minhas preferências. O DM tem que descrever melhor e Mushoku Tensei tem muitas raças, eu não vou assumir que todo mundo é humano.",
+  "intent": {
+    "type": "travel.local",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_cordelia"
+    ],
+    "summary": "Agradecer a Cordélia e sair, gentil, do Jardim Âmbar; ir a uma taverna melhor, como o Wyn, para conhecer alguém de verdade"
+  },
+  "relevant": true,
+  "consulted": [
+    "memory/sessao_zero.md (traço íntimo: adultas de corpo adulto; fascínio por outras raças)",
+    "rules/races.json",
+    "canon cult_intimidade (povo bestial: toque como linguagem)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Klein agradece a Cordélia e às três e sai sem constrangimento (Cordélia: a casa não cobra conversa). Vai à Lanterna Velha, taverna de viajantes na Rua das Lanternas (registrada agora). Na sala: Gerda (anã ferreira, vencendo queda de braço), Kira (caçadora do povo-cão, que fareja quando ele entra) e Nadia (mercenária kijin, sozinha numa mesa de que a sala se afasta). Interesse se conquista; ninguém está à espera dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia",
+      "decision": "Aceita o agradecimento com um meio sorriso, diz que a casa não cobra conversa e que o portão continua aberto",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_gerda",
+      "decision": "Derruba o braço de um mercenário duas vezes maior na mesa comprida e grita quem é o próximo",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_kira",
+      "decision": "Fareja o ar quando o Wyn entra, vira as orelhas para ele e fica olhando, curiosa, sem disfarçar",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_nadia",
+      "decision": "Continua lendo um contrato na mesa do canto; percebe que o Wyn não desviou da mesa dela, como os outros",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Entra atrás de Klein, senta-se em cima do balcão de cobre e balança as pernas",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_taverna_lanterna_velha.json",
+      "value": {
+        "id": "loc_taverna_lanterna_velha",
+        "canon_ref": null,
+        "name": "A Lanterna Velha",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Taverna de dois andares no meio da Rua das Lanternas, de vigas escuras e lareira grande; mesas compridas de carvalho, um balcão de cobre, lanternas de vidro colorido no teto; frequentada por viajantes de muitos povos: aventureiros, mercadores do Norte, caçadores da Grande Floresta, mercenários entre contratos; um alaudista no canto",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gerda.json",
+      "value": {
+        "id": "npc_gerda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gerda",
+          "race": "race_anao",
+          "sex": "f",
+          "birth": {
+            "year": 386,
+            "season": "inverno",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Anã de uns sessenta e poucos anos (jovem para o povo dela), corpo adulto de 1,35 m, baixa e larga, quadris largos e busto farto apertado num colete de couro de ferreira; braços grossos, sardentos e marcados de pequenas queimaduras; cabelo cor de cobre em duas tranças grossas com anéis de ferro; rosto redondo, bochechas vermelhas, olhos castanhos que riem antes da boca",
+          "personality": "Barulhenta, competitiva, generosa; respeita quem perde bem",
+          "voice": "Alta, rouca, de gargalhada que enche a sala",
+          "background": "Ferreira anã da Região do Norte, de passagem por Ars para vender lâminas",
+          "earth_background": null,
+          "wants": "Ver se a lâmina dela aguenta o que um Santo da espada faria",
+          "wound": "",
+          "unique": "Aposta queda de braço com quem duvidar dela"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 10,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 9,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 2000
+        },
+        "location": "loc_taverna_lanterna_velha",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_kira.json",
+      "value": {
+        "id": "npc_kira",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Kira",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 426,
+            "season": "outono",
+            "day": 19
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Mulher da raça bestial (povo-cão da Grande Floresta), uns vinte e quatro anos, 1,75 m, corpo de caçadora, atlético e de curvas fartas, busto cheio sob um colete de couro verde; pele bronzeada; cabelo castanho com uma mecha branca, preso alto; orelhas de cão em pé, cor de avelã; cauda espessa que mexe sozinha quando ela ri; olhos âmbar",
+          "personality": "Calorosa, curiosa, sem pudor de toque (é a linguagem do povo dela); fiel; detesta mentira",
+          "voice": "Animada, fala com as mãos e com a cauda",
+          "background": "Caçadora da Grande Floresta que vende peles em Ars na primavera",
+          "earth_background": null,
+          "wants": "Achar um cheiro que valha a pena seguir",
+          "wound": "",
+          "unique": "Fareja o ar quando alguém interessante entra"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 14,
+            "VIT": 12,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 2000
+        },
+        "location": "loc_taverna_lanterna_velha",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_nadia.json",
+      "value": {
+        "id": "npc_nadia",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Nadia",
+          "race": "race_kijin",
+          "sex": "f",
+          "birth": {
+            "year": 410,
+            "season": "primavera",
+            "day": 28
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "profissional",
+          "appearance": "Kijin (ogro-nobre) de uns quarenta anos (jovem para o povo dela), 2,05 m, ombros largos e corpo forte e cheio de curvas sob uma camisa de linho cinza e um corpete de couro escuro; pele clara com um tom acinzentado; cabelo preto liso até a cintura; dois chifres curtos cor de marfim na linha da testa; olhos vermelho-escuros; uma espada larga encostada na parede ao lado dela",
+          "personality": "Reservada, orgulhosa, de humor seco; cansada de que a temam pelo tamanho",
+          "voice": "Grave e baixa, poucas palavras",
+          "background": "Mercenária kijin de passagem, entre contratos; costuma sentar sozinha porque a sala se afasta dela",
+          "earth_background": null,
+          "wants": "Uma mesa onde ninguém mude de cadeira quando ela senta",
+          "wound": "",
+          "unique": "Lê contratos inteiros antes de assinar, até a última linha"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 16,
+            "AGI": 12,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 2000
+        },
+        "location": "loc_taverna_lanterna_velha",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_taverna_lanterna_velha",
+      "reason": "vai à Lanterna Velha, na Rua das Lanternas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A Lanterna Velha é uma taverna de viajantes de muitos povos no meio da Rua das Lanternas, em Ars",
+      "by": "gm",
+      "about": [
+        "loc_taverna_lanterna_velha",
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [
+        "ars"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Wyn agradece a Cordélia, Rosa, Elsa e Marta e sai do Jardim Âmbar sem escolher ninguém; Cordélia diz que a casa não cobra conversa",
+      "actors": [
+        "pc_klein",
+        "npc_cordelia"
+      ],
+      "location": "loc_casa_jardim_ambar",
+      "witnesses": [
+        "pc_klein",
+        "npc_cordelia",
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "travel",
+      "summary": "O Wyn entra na Lanterna Velha, na Rua das Lanternas; Gerda vence uma queda de braço, Kira fareja quando ele entra, Nadia lê um contrato sozinha no canto",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira",
+        "npc_nadia",
+        "npc_apeiron"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 14, noite: o Wyn agradece e sai do Jardim Âmbar. Lanterna Velha (Rua das Lanternas): Gerda, anã ferreira da queda de braço; Kira, caçadora do povo-cão que farejou quando ele entrou; Nadia, mercenária kijin sozinha no canto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 35
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 14, salão da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_gerda",
+      "npc_kira",
+      "npc_nadia",
+      "npc_apeiron"
+    ],
+    "situation": "O Wyn, de óculos, acaba de entrar na Lanterna Velha. Gerda desafia a sala para queda de braço; Kira o encara do balcão, farejando; Nadia lê sozinha no canto.",
+    "last_image": "A mão de Gerda batendo na mesa, a cauda de Kira parada no ar e os chifres de Nadia por cima de um contrato"
+  },
+  "menu": {
+    "options": [
+      "Sentar na frente de Gerda e pôr o cotovelo na mesa: \"Eu sou o próximo. Mas aviso que eu trapaceio.\"",
+      "Ir ao balcão ao lado de Kira: \"Que cheiro eu tenho, pra você me olhar assim?\"",
+      "Levar duas canecas à mesa de Nadia e sentar sem pedir licença: \"Ninguém senta aqui? Melhor pra mim.\"",
+      "Pedir um suco adoçado no balcão e ficar só olhando a sala, para ver quem vem até ele",
+      "Pedir ao alaudista uma música e ver quem levanta para dançar"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_cordelia",
+    "npc_rosa",
+    "npc_elsa",
+    "npc_marta",
+    "npc_gerda",
+    "npc_kira",
+    "npc_nadia",
+    "npc_apeiron",
+    "loc_taverna_lanterna_velha",
+    "loc_rua_das_lanternas"
+  ],
+  "content_flags": [],
+  "narrative": "📍 A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 14 da primavera de K450, noite · 📅 Ulrich leva o processo à rainha · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\nKlein deixa a taça cheia na mesa baixa e se levanta.\n\n— Desculpa, gente. A noite é bonita, mas não é isso que eu vim procurar.\n\nRosa ri, Marta dá de ombros, e Elsa abre o livro de novo, de onde tinha parado. Na entrada do caminho, Cordélia o vê passar com um meio sorriso.\n\n— A casa não cobra conversa, Wyn. O portão continua aberto.\n\n**A Rua das Lanternas**\n\nA Rua das Lanternas faz jus ao nome. Há lanternas de vidro colorido penduradas de uma fachada a outra, por cima da rua, e as pedras do chão ficam verdes, vermelhas e azuis por onde se pisa. No meio dela, uma porta larga de carvalho escuro, aberta, deixa sair calor, música e cheiro de carne assada: a Lanterna Velha.\n\nDentro, a taverna tem dois andares de vigas escuras e uma lareira onde caberia um boi. As mesas compridas de carvalho estão cheias de gente de todo canto: mercadores do Norte de gola de pele, aventureiros de placa no pescoço, dois homens do mar de pele azulada jogando dados, um alaudista magro no canto tocando alguma coisa alegre. Ninguém olha duas vezes para um rapaz de cabelo branco e óculos escuros. Aqui, um a mais de qualquer coisa não chama atenção.\n\nTrês pessoas chamam a atenção dele.\n\nNa mesa comprida do meio, a sala inteira grita em volta de uma queda de braço. De um lado, um mercenário careca de braço grosso como uma perna. Do outro, uma **anã**. Tem 1,35 m de altura e ocupa a cadeira inteira: baixa e larga, de quadris largos e busto farto apertado num colete de couro de ferreira. Os braços são grossos, sardentos, salpicados de pequenas queimaduras de forja. O cabelo cor de cobre desce em duas tranças grossas com anéis de ferro, e o rosto redondo está vermelho de cerveja e de esforço. Ela ri antes de vencer. O braço do mercenário bate na mesa, e as canecas pulam.\n\n— Próximo! — A voz enche a sala. — Quem mais acha que a Gerda é baixinha?\n\nNo balcão de cobre, uma mulher do **povo-cão** da Grande Floresta virou a cabeça quando ele entrou. Tem 1,75 m e corpo de caçadora, atlético e de curvas fartas, com um colete de couro verde aberto no pescoço, a pele bronzeada de sol e cabelo castanho com uma mecha branca, preso alto. As orelhas de cão, cor de avelã, estão em pé e viradas para a porta, para ele. As narinas se mexem. Ela fareja o ar uma vez, duas, e os olhos âmbar se estreitam, interessados, sem disfarçar nada. A cauda espessa, que balançava, para no ar.\n\nE no canto mais escuro, numa mesa onde ninguém senta, com três cadeiras vazias em volta e espaço demais, está uma **kijin**. Sentada, já é mais alta que os homens de pé. Em pé, deve passar de dois metros. Tem ombros largos e corpo forte e cheio de curvas sob uma camisa de linho cinza e um corpete de couro escuro, pele clara com um tom acinzentado, cabelo preto e liso até a cintura e dois chifres curtos cor de marfim nascendo na linha da testa. Uma espada larga está encostada na parede ao lado dela. Lê um contrato com os olhos vermelho-escuros, linha por linha, e um mercador que ia sentar na mesa ao lado muda de ideia e vai para outra. Ela percebe. Não levanta os olhos.\n\nKlein, ao contrário dos outros, não desviou da mesa dela. Isso ela também percebe.\n\nApeiron entrou atrás dele e se sentou em cima do balcão de cobre, ao lado da caneca da mulher-cão, balançando as pernas.\n\n— Agora sim — diz, só para Klein. — Gente.\n\n⏱️ +35 min\n\n1. Sentar na frente de Gerda e pôr o cotovelo na mesa: \"Eu sou o próximo. Mas aviso que eu trapaceio.\"\n2. Ir ao balcão ao lado de Kira: \"Que cheiro eu tenho, pra você me olhar assim?\"\n3. Levar duas canecas à mesa de Nadia e sentar sem pedir licença: \"Ninguém senta aqui? Melhor pra mim.\"\n4. Pedir um suco adoçado no balcão e ficar só olhando a sala, para ver quem vem até ele\n5. Pedir ao alaudista uma música e ver quem levanta para dançar\n6. Outra ação (descreva)",
+  "revision_after": 174,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1125,
+    "label": "K450 Primavera 14, 18:45"
+  },
+  "assigned": {
+    "events": [
+      "E000281",
+      "E000282"
+    ],
+    "knowledge": [
+      "K1113",
+      "K1114",
+      "K1115",
+      "K1116",
+      "K1117",
+      "K1118",
+      "K1119",
+      "K1120",
+      "K1121",
+      "K1122"
+    ],
+    "facts": [
+      "F0191"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-13T02:25:36+00:00"
+}

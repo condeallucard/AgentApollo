@@ -5859,6 +5859,703 @@
         "day": 162011,
         "turn": "T000156"
       }
+    },
+    {
+      "belief": "Na manhã do dia 12, sob a vigia de Sir Thomas, o cavalariço-mor Jost Ammer não sai da saleta da estrebaria e pergunta uma vez se o herdeiro vem; Klein chega do palácio e o encontra de pé, esperando",
+      "about": [
+        "npc_jost_ammer",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K0987",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Na saleta da estrebaria, Jost Ammer conta ao herdeiro que em K439 recebeu por bilhete sem assinatura a ordem de levar os dois cavalos de tiro ao portão, foi ameaçado por bilhete depois e recebeu outro na manhã do dia 10 ('Continua sem ver'); reconhece Hans, ruivo do feno do Mercado do Rio, como um dos homens da carroça; entrega os dois bilhetes que guardou",
+      "about": [
+        "pc_klein",
+        "npc_jost_ammer",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K0991",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000160"
+      }
+    },
+    {
+      "belief": "Klein treina no pátio do solar do meio da manhã ao pôr do sol: boxe, corda e o Corte Celeste de Lorenz traduzido para o punho",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K0995",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "Sir Thomas leva a investigação dos bilhetes: guarda os bilhetes, tira o nome de Jost do livro, pede a Odília os livros de K439 para comparar a letra, acha Hans no Mercado do Rio sem falar com ele e põe vigias na banca e na estrebaria",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_jost_ammer"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K0998",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "Na galeria lateral do Palácio de Prata, à noite, Klein conta a Lorenz que em K439 alguém mandou por bilhete sem nome levar dois cavalos de tiro da estrebaria Caelwyn a dois homens com uma carroça, ameaçou depois por bilhete quem levou e, um dia depois de Thomas pegar o livro da estrebaria, deixou outro no prego ('Continua sem ver'), na mesma letra; um dos homens é Hans, ruivo, que vende feno no Mercado do Rio; Thomas achou a banca e não falou com ele",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000254",
+      "confidence": "high",
+      "id": "K1001",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Lorenz diz que quem escreve no prego dorme debaixo do telhado Caelwyn; propõe no Mercado do Rio o rodízio da Rua dos Cordoeiros e oferece perguntar ao vigia da porta de serviço do solar o que viu na noite do dia 9 para o 10; pede o 'quatro a um'",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000255",
+      "confidence": "high",
+      "id": "K1004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Na galeria, Klein conta a Lorenz o conselho do dia 9: Gerhardt condenado por 4 a 1, a ameaça do herdeiro que consta no livro, a multa e a regra do mandado (ninguém da casa vigia ninguém sem o conselho); e que na audiência um bispo de Milis sorriu para ele e um templário não piscou",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K1007",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Lorenz diz que um velho que perde no próprio conselho ou se recolhe ou morde, e que em Milis quem sorri primeiro cobra depois; vai perguntar ao vigia da porta de serviço pela noite do dia 9 e mandar recado",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000257",
+      "confidence": "high",
+      "id": "K1010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "No solar, à noite, Sir Thomas diz ao herdeiro que comparou a letra dos bilhetes com todas as mãos dos livros de K439 do tesouro e não achou",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000258",
+      "confidence": "high",
+      "id": "K1013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "No quarto de Thomas, à noite, Klein lê os livros de K439 do tesouro e acha a mão dos bilhetes nos recibos que Walter, valete de Gerhardt, assina pelas despesas do senhor; ao lado da saída de 7 ouros como dois cavalos há um recibo de Walter: 'Recebidos sete ouros, para os dois cavalos. Walter.'",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000259",
+      "confidence": "high",
+      "id": "K1016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Apeiron oferece de graça a Klein a sorte da mentira de Walter: vantagem no próximo teste de Intuição contra Walter",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000260",
+      "confidence": "high",
+      "id": "K1019",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Klein manda Thomas apurar se Gerhardt está envolvido ou se Walter agiu sozinho antes de fechar a investigação, e pôr um homem em Walter; Thomas põe um homem na porta de Walter e começa no dia 13 pelos papéis de Gerhardt",
+      "about": [
+        "pc_klein",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000261",
+      "confidence": "high",
+      "id": "K1021",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 13, Konrad põe no balcão da guilda três cartões B com o nome do Wyn: escolta longa da Casa dos Tecidos até o Norte Central, salteadores da estrada leste com um Avançado, caravana de sal sumida no sul",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000262",
+      "confidence": "high",
+      "id": "K1024",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Konrad diz ao Wyn que não há Hans no livro da guilda; os cartões B voltam à gaveta",
+      "about": [
+        "npc_konrad",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000263",
+      "confidence": "high",
+      "id": "K1029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "No escritório de Gerhardt, pelo mandado, Thomas acha o caderno de contas pessoal de Gerhardt ('Primavera de K439 — sete ouros a Walter. Os cavalos.') e uma carta da Ordem do Templo de K438 sobre o menino de olhos que brilham, com a linha de Gerhardt no verso: 'Esta casa não vai arder por causa de um par de olhos.'",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000264",
+      "confidence": "high",
+      "id": "K1032",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Gerhardt volta ao escritório e encontra o herdeiro e Thomas com o caderno e a carta abertos; diz da porta que o mandado abre a gaveta dele, não a boca",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000265",
+      "confidence": "high",
+      "id": "K1035",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "No escritório de Gerhardt, com Thomas, Walter e Hans: Hans conta o saco de 7 ouros no feno levado à forja de Ossian; Walter, com a licença de Gerhardt, confessa o recibo, os bilhetes, o ouro e a faca do berço de K432, tudo por ordem de Gerhardt, e que Ossian atirou a flecha e fugiu; Gerhardt assume as duas ordens por medo de Milis",
+      "about": [
+        "pc_klein",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_hans",
+        "npc_thomas"
+      ],
+      "source": "witnessed",
+      "event": "E000266",
+      "confidence": "high",
+      "id": "K1039",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "Gerhardt responde ao herdeiro como quer resolver: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo; se sair destas paredes, Milis ganha",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000267",
+      "confidence": "high",
+      "id": "K1045",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "Klein tenta varrer Ars inteira com os Seis Olhos atrás da mana do homem do muro de K439 e não segura a cidade: não confirma nem nega",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000268",
+      "confidence": "high",
+      "id": "K1051",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "Com o meio segundo de Apeiron, Klein varre Ars inteira com os Seis Olhos por uma hora e confirma que a mana do homem do muro (Ossian) não está na cidade; sai suado e com dor atrás dos olhos",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000269",
+      "confidence": "high",
+      "id": "K1053",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000170"
+      }
+    },
+    {
+      "belief": "Na sala pequena, antes do conselho, Thomas conta a Aurel e Seraphine as duas tentativas e a confissão; Seraphine entende que o homem do berço era Walter",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K1059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "Conselho da Casa Caelwyn conduzido por Thomas: julgar Gerhardt pela casa ou pela coroa; Bertram e Odília votam casa, Aurel e Thomas votam coroa, Gerhardt não vota; dois a dois, falta o voto do herdeiro",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_odilia",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K1064",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro não vota por ser a vítima e propõe o meio-termo; Thomas conduz e o conselho aprova por 3 a 1 (Bertram contra): a sentença que Gerhardt propôs (anel, feudo, nunca mais Ars; Walter junto), onze ouros ao tesouro e o processo formal enviado à coroa para informar; Gerhardt aceita, assina a ordem dos ouros e diz ao neto: 'A casa está de pé.'",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K1071",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "O herdeiro desvenda as duas tentativas contra a própria vida (a faca de K432 e a flecha de K439) até o chefe da casa, e a Casa Caelwyn sentencia Gerhardt e manda o processo à coroa; no mesmo conselho, Aurel assume a cadeira e Thomas vira controlador independente da casa, pela proposta do herdeiro",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K1078",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na sala do conselho vazia, Apeiron tira a faixa de Klein e põe o polegar nas pálpebras dele: os Seis Olhos passam a ler uma cidade inteira num fôlego e a achar, dentro dela, uma assinatura de mana já conhecida",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000274",
+      "confidence": "high",
+      "id": "K1084",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na sala pequena, Seraphine põe a cabeça do filho no colo e conta a noite do berço: pôs a mão no peito dele para ver se respirava e dorme de porta aberta desde então; Aurel fica na poltrona a noite toda; Klein dorme ali",
+      "about": [
+        "npc_seraphine",
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1086",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Ao amanhecer, Gerhardt e Walter partem para o feudo na carruagem da casa, sem despedida; Thomas olha do portão",
+      "about": [
+        "npc_gerhardt",
+        "npc_walter"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1093",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Primeiro café com Aurel na cabeceira: ele põe o filho à direita, onde Gerhardt sentava; Liese pergunta pelo avô; Seraphine conta que dormiu de porta fechada",
+      "about": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_liese",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1095",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "Ulrich recebe o processo da Casa Caelwyn e vai à rainha hoje; entrega ao Guardião a chave de um aposento próprio na torre do relógio",
+      "about": [
+        "npc_ulrich",
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1101",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "Klein anda pela cidade a tarde inteira e chega ao anoitecer ao portão do Jardim Âmbar",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1105",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "No pavilhão do fundo do Jardim Âmbar, Cordélia apresenta ao Wyn (de óculos escuros) três cortesãs livres que quiseram conhecê-lo: Rosa, Elsa e Marta",
+      "about": [
+        "npc_cordelia",
+        "pc_klein",
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000280",
+      "confidence": "high",
+      "id": "K1108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "O Wyn agradece a Cordélia, Rosa, Elsa e Marta e sai do Jardim Âmbar sem escolher ninguém; Cordélia diz que a casa não cobra conversa",
+      "about": [
+        "pc_klein",
+        "npc_cordelia"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1113",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "O Wyn entra na Lanterna Velha, na Rua das Lanternas; Gerda vence uma queda de braço, Kira fareja quando ele entra, Nadia lê um contrato sozinha no canto",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Correção da noite do dia 14 na Lanterna Velha: Gerda é humana, ferreira de Ars; Nadia é meio-elfa, guarda de caravana; os dois jogadores de dados são caçadores do povo-gato, não gente do mar",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000178"
+      }
     }
   ]
 }

@@ -2232,6 +2232,821 @@
         "day": 162011,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0147",
+      "statement": "O cavalariço-mor da Casa Caelwyn chama-se Jost Ammer, uns sessenta anos; é o mesmo de K439",
+      "about": [
+        "npc_jost_ammer",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0148",
+      "statement": "Em K439 a ordem de levar os dois cavalos de tiro ao portão chegou a Jost Ammer por bilhete sem assinatura, preso no prego do livro na saleta da estrebaria: 'Dois cavalos de tiro ao portão, amanhã na segunda hora, para os homens da carroça. Os meninos no feno. Queime isto.' Jost não queimou; guardou numa bota velha",
+      "about": [
+        "npc_jost_ammer",
+        "pc_klein",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "k439",
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0149",
+      "statement": "Dias depois dos cavalos, em K439, Jost achou a folha do livro da estrebaria cortada e, no prego, outro bilhete na mesma letra: 'Você não viu cavalo nenhum.' Queimou esse",
+      "about": [
+        "npc_jost_ammer",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "k439",
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0150",
+      "statement": "Na manhã do dia 10 da primavera de K450, um dia depois de Sir Thomas levar o livro da estrebaria, Jost achou no prego vazio da saleta um terceiro bilhete, na mesma letra: 'Continua sem ver.' Quem escreve sabe do prego e entrou na estrebaria depois do conselho do dia 9",
+      "about": [
+        "npc_jost_ammer",
+        "pc_klein",
+        "npc_thomas",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "estrebaria"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0151",
+      "statement": "Um dos dois homens da carroça de K439 era Hans, um ruivo que vendia feno ao solar e tinha banca no Mercado do Rio; o outro Jost não conhecia",
+      "about": [
+        "npc_jost_ammer",
+        "loc_mercado_do_rio"
+      ],
+      "tags": [
+        "k439"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0152",
+      "statement": "A ordem de entregar os dois cavalos chegou a Jost por um intermediário (criado ou bilhete), e não da boca de alguém da família? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0153",
+      "statement": "Jost foi ameaçado depois de K439 para ficar calado? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0154",
+      "statement": "Jost sabe de onde eram, ou reconheceria, os dois homens da carroça? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000160",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0155",
+      "statement": "Sir Thomas, como investigador, decidiu que o nome de Jost Ammer fica fora do livro do conselho, como o do cavalariço velho",
+      "about": [
+        "npc_thomas",
+        "npc_jost_ammer"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000161",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0156",
+      "statement": "No dia 12 da primavera de K450, à tarde, Sir Thomas achou Hans na banca de feno do Mercado do Rio e não falou com ele; deixou um homem olhando a banca e outro escondido na estrebaria do solar à noite, de olho no prego da saleta",
+      "about": [
+        "npc_thomas",
+        "npc_hans",
+        "loc_mercado_do_rio",
+        "loc_solar_caelwyn"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000161",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0157",
+      "statement": "Pelo pedido escrito de Sir Thomas, Odília mandou os livros de K439 do tesouro; Thomas compara a letra dos bilhetes com as mãos da casa na noite do dia 12",
+      "about": [
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000161",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0158",
+      "statement": "Hans, o ruivo do feno, ainda tem banca no Mercado do Rio em K450? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000161",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0159",
+      "statement": "Na noite do dia 12 da primavera de K450, Sir Thomas comparou a letra dos bilhetes da estrebaria com os livros de K439 do tesouro e não achou a mão; os livros ficaram com ele",
+      "about": [
+        "npc_thomas",
+        "pc_klein"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000163",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0160",
+      "statement": "Lorenz vai perguntar ao homem que vigia a porta de serviço do solar Caelwyn o que ele viu na noite do dia 9 para o 10 da primavera de K450 e mandar a resposta ao herdeiro por recado",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000163",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0161",
+      "statement": "Existe, em algum dos livros de K439 do tesouro Caelwyn, escrita na mesma mão dos bilhetes da estrebaria (lançamento, anotação de margem ou assinatura)? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000163",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0162",
+      "statement": "O valete de Gerhardt Caelwyn chama-se Walter",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt"
+      ],
+      "tags": [
+        "solar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0163",
+      "statement": "Nos livros de K439 do tesouro Caelwyn, Walter, valete de Gerhardt, assina com o nome por extenso os recibos das despesas do senhor; a letra desses recibos é a mesma dos bilhetes da estrebaria (a ordem dos cavalos de K439, a ameaça e o 'Continua sem ver' do dia 10 de K450)",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0164",
+      "statement": "No livro-caixa Caelwyn de K439, ao lado da saída de 7 ouros lançada como compra de dois cavalos (primavera), há um recibo na letra de Walter, com o nome dele: 'Recebidos sete ouros, para os dois cavalos. Walter.'",
+      "about": [
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0165",
+      "statement": "A escrita na mão dos bilhetes nos livros de K439 traz um nome escrito por extenso junto dela? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0166",
+      "statement": "O nome escrito junto da mão dos bilhetes nos livros de K439 é de alguém da família Caelwyn (de sangue ou por casamento)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0167",
+      "statement": "O nome junto da mão dos bilhetes nos livros de K439 é o do valete de Gerhardt? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000164",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0168",
+      "statement": "Sir Thomas pôs um homem na porta de Walter na noite do dia 12 da primavera de K450; Walter dormiu no quartinho ao lado do quarto de Gerhardt e não saiu",
+      "about": [
+        "npc_thomas",
+        "npc_walter"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000165",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0169",
+      "statement": "Pela ordem do herdeiro, Sir Thomas apura, antes de fechar a investigação, se Gerhardt está envolvido ou se Walter agiu sozinho; começa no dia 13 pelos papéis de Gerhardt, pelo mandado",
+      "about": [
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000165",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0170",
+      "statement": "A guilda de Ars não tem registro de Hans, o ruivo do feno (Konrad: feno não passa pelo balcão)",
+      "about": [
+        "npc_hans",
+        "npc_konrad"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000167",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0171",
+      "statement": "No caderno de contas pessoal de Gerhardt Caelwyn, guardado no escritório dele no solar, há a linha: 'Primavera de K439 — sete ouros a Walter. Os cavalos.'",
+      "about": [
+        "npc_gerhardt",
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000167",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0172",
+      "statement": "Gerhardt guardava com o caderno uma carta da Ordem do Templo de Milis, lacrada em cera cinza, do inverno de K438, perguntando ao chefe da Casa Caelwyn pelo menino cujos olhos a criadagem diz que brilham; no verso, na letra de Gerhardt: 'Esta casa não vai arder por causa de um par de olhos.'",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "k439",
+        "milis",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000167",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0173",
+      "statement": "O livro da guilda de Ars tem registro de Hans, o ruivo do feno, com carroça contratada pela guilda? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000167",
+        "day": 162012,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0174",
+      "statement": "Em K439, Hans e o cunhado levaram de carroça, para a estrebaria Caelwyn, dois cavalos de tiro velhos e saíram com eles no mesmo dia, levando um saco com 7 ouros escondido no feno; entregaram o saco a Ossian, na forja da Rua dos Cordoeiros, por duas pratas cada; Hans não sabia para que era o ouro",
+      "about": [
+        "npc_hans",
+        "npc_walter",
+        "npc_ossian",
+        "loc_rua_cordoeiros"
+      ],
+      "tags": [
+        "k439",
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000168",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0175",
+      "statement": "Confissão de Walter no escritório de Gerhardt (dia 13 da primavera de K450), diante de Gerhardt, do herdeiro, de Sir Thomas e de Hans: por ordem de Gerhardt, tirou os 7 ouros com recibo, escreveu os bilhetes ao cavalariço e deu o saco a Hans; Ossian atirou ele mesmo a flecha no jardim e fugiu com o resto do ouro; em K432 foi ele, Walter, que esteve ao lado do berço com a faca, por ordem de Gerhardt, e não desceu a mão antes de a senhora Seraphine acordar",
+      "about": [
+        "npc_walter",
+        "npc_gerhardt",
+        "pc_klein",
+        "npc_ossian",
+        "npc_seraphine"
+      ],
+      "tags": [
+        "investigacao",
+        "k432",
+        "k439"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000168",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0176",
+      "statement": "Gerhardt Caelwyn assumiu diante do herdeiro, de Sir Thomas, de Walter e de Hans as duas ordens (a faca de K432 e a flecha de K439), pelo medo de que a criança de olhos que pareciam divinos trouxesse a Igreja de Milis sobre a casa; não pediu nada",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000168",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0177",
+      "statement": "Em K439, aos sete anos, Klein viu com os Seis Olhos a mana de quem atirou do muro do jardim, e a lembra",
+      "about": [
+        "pc_klein",
+        "npc_ossian"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000169",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0178",
+      "statement": "No dia 13 da primavera de K450, Gerhardt disse ao herdeiro como quer resolver: pela casa, não pela coroa; entrega o anel ao conselho e vai para o feudo, sem voltar a Ars; Walter vai para onde a casa mandar",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein",
+        "npc_walter"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000169",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0179",
+      "statement": "No dia 13 da primavera de K450, Klein leu Ars inteira com os Seis Olhos: a mana do homem que atirou do muro em K439 (Ossian) não está na cidade. Os olhos não separam 'longe' de 'morto', porque morto não tem mana",
+      "about": [
+        "pc_klein",
+        "npc_ossian",
+        "loc_ars"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000170",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0180",
+      "statement": "Seraphine reconheceu, pelo relato da confissão, que o homem ajoelhado com a faca ao lado do berço em K432 era Walter, o valete que lhe serviu chá por dezoito anos",
+      "about": [
+        "npc_seraphine",
+        "npc_walter",
+        "pc_klein"
+      ],
+      "tags": [
+        "k432"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000171",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0181",
+      "statement": "Conselho da Casa Caelwyn, noite do dia 13 da primavera de K450, conduzido por Sir Thomas: entre julgar Gerhardt pela casa (proposta dele: anel ao conselho, feudo, nunca mais Ars; Walter para onde a casa mandar) ou entregá-lo à coroa, votaram casa Bertram e Odília (esta exigindo os sete ouros de volta, do bolso de Gerhardt, com juros de onze anos) e coroa Aurel e Thomas; Gerhardt não vota; falta o voto do herdeiro, que desempata",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_bertram",
+        "npc_odilia",
+        "pc_klein"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000171",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0182",
+      "statement": "Sir Thomas vai no dia 14 da primavera de K450 à guilda pedir a Konrad que pergunte às filiais por Ossian, flecheiro que saiu de Ars com ouro em K439",
+      "about": [
+        "npc_thomas",
+        "npc_konrad",
+        "npc_ossian"
+      ],
+      "tags": [
+        "investigacao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000171",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0183",
+      "statement": "Sentença do conselho da Casa Caelwyn, noite do dia 13 da primavera de K450, conduzido por Sir Thomas, por 3 a 1 (Odília, Aurel e Thomas a favor; Bertram contra; Gerhardt, réu, e o herdeiro, vítima, não votam): Gerhardt entrega o anel de chefe ao conselho, vai para o feudo ao amanhecer do dia 14 e nunca mais pisa em Ars; Walter vai com ele e não sai do feudo; Gerhardt paga ao tesouro onze ouros (os sete de K439 com juros); o processo formal da casa é enviado à coroa, por Ulrich, para informar, não para pedir julgamento",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel",
+        "npc_bertram",
+        "pc_klein"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000172",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0184",
+      "statement": "Desde a noite do dia 13 da primavera de K450, a cadeira de chefe do conselho da Casa Caelwyn está vaga; o anel de Gerhardt está com o conselho",
+      "about": [
+        "fac_casa_caelwyn",
+        "npc_gerhardt"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000172",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0185",
+      "statement": "Desde a noite do dia 13 da primavera de K450, Aurel Caelwyn é o chefe do conselho da Casa Caelwyn (votado 4 a 0; ele não votou em si) e usa o anel",
+      "about": [
+        "npc_aurel",
+        "fac_casa_caelwyn"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000173",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0186",
+      "statement": "Escopo da Controladoria da Casa Caelwyn (votada no conselho da noite do dia 13 da primavera de K450, 3 a 1, Bertram contra; Thomas não votou sobre si; proposta do herdeiro): Sir Thomas Ellerin investiga de ofício, sem pedir licença ao conselho, qualquer membro, criado, livro ou negócio da casa, chefe e herdeiro inclusive, por corrupção, desvio ou ameaça à vida de alguém da casa; abre e copia qualquer livro, registro, arquivo ou quarto; vigia e segue gente da casa; tranca o criado da casa pego em flagrante até o conselho julgar; convoca o conselho para julgar o que achar; os pedidos ao tesouro vão por escrito e assinados; não julga nem pune, porque o julgamento é do conselho; fora da casa, só a força do nome Caelwyn; só o conselho muda este escopo",
+      "about": [
+        "npc_thomas",
+        "fac_casa_caelwyn",
+        "pc_klein"
+      ],
+      "tags": [
+        "conselho",
+        "mandato"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000173",
+        "day": 162012,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0187",
+      "statement": "Ao amanhecer do dia 14 da primavera de K450, Gerhardt e Walter partiram do solar para o feudo Caelwyn na carruagem da casa, sem se despedir; Thomas viu do portão",
+      "about": [
+        "npc_gerhardt",
+        "npc_walter",
+        "npc_thomas"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000174",
+        "day": 162013,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0188",
+      "statement": "No dia 14 da primavera de K450, Ulrich recebeu de Sir Thomas o processo da Casa Caelwyn contra Gerhardt e disse que o leva à rainha no mesmo dia",
+      "about": [
+        "npc_ulrich",
+        "npc_thomas",
+        "npc_gerhardt",
+        "npc_ariel"
+      ],
+      "tags": [
+        "coroa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000175",
+        "day": 162013,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0189",
+      "statement": "A coroa reserva ao Guardião das Proteções um aposento próprio na torre do relógio do Palácio de Prata; Ulrich entregou a chave a Klein no dia 14 da primavera de K450",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000175",
+        "day": 162013,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0190",
+      "statement": "No Jardim Âmbar, Rosa, Elsa e Marta são cortesãs livres por contrato da casa de Cordélia, adultas, que escolhem os hóspedes",
+      "about": [
+        "npc_rosa",
+        "npc_elsa",
+        "npc_marta",
+        "npc_cordelia",
+        "loc_casa_jardim_ambar"
+      ],
+      "tags": [
+        "jardim_ambar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162013,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0191",
+      "statement": "A Lanterna Velha é uma taverna de viajantes de muitos povos no meio da Rua das Lanternas, em Ars",
+      "about": [
+        "loc_taverna_lanterna_velha",
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [
+        "ars"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000177",
+        "day": 162013,
+        "by": "gm"
+      }
     }
   ]
 }

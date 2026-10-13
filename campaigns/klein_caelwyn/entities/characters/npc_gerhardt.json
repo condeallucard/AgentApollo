@@ -65,9 +65,9 @@
     "equipped": {}
   },
   "money": {
-    "copper": 120000
+    "copper": 98000
   },
-  "location": "loc_solar_caelwyn",
+  "location": "loc_feudo_caelwyn",
   "conditions": [],
   "injuries": [],
   "titles": [],

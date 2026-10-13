@@ -38,9 +38,12 @@
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Recebe a carta 'Ganhamos. Quatro a um.' e responde pela guilda: 'Amanhã à noite, na galeria. — L.'",
-    "uses_knowledge": []
+    "turn": "T000163",
+    "decision": "Diz que um velho que perde no próprio conselho ou se recolhe ou morde, e que Milis tem paciência de pedra: quem sorri primeiro cobra depois; vai perguntar ao vigia da porta de serviço pela noite do dia 9 para o 10 de qualquer jeito e manda a resposta por recado; espera a palavra do herdeiro sobre o rodízio no Mercado do Rio",
+    "uses_knowledge": [
+      "K0741",
+      "K0725"
+    ]
   },
   "reflections": [
     {
@@ -57,6 +60,6 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000158",
+  "last_appearance_turn": "T000169",
   "trajectory": "De rival que mede a força do rapaz a sócio que paga o que deve ensinando: confia o que vê, não o que sente"
 }

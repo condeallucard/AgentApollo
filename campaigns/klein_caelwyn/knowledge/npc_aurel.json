@@ -1125,6 +1125,142 @@
         "day": 162011,
         "turn": "T000154"
       }
+    },
+    {
+      "belief": "Na sala pequena, antes do conselho, Thomas conta a Aurel e Seraphine as duas tentativas e a confissão; Seraphine entende que o homem do berço era Walter",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_seraphine",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K1061",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "Conselho da Casa Caelwyn conduzido por Thomas: julgar Gerhardt pela casa ou pela coroa; Bertram e Odília votam casa, Aurel e Thomas votam coroa, Gerhardt não vota; dois a dois, falta o voto do herdeiro",
+      "about": [
+        "npc_thomas",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_odilia",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K1066",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro não vota por ser a vítima e propõe o meio-termo; Thomas conduz e o conselho aprova por 3 a 1 (Bertram contra): a sentença que Gerhardt propôs (anel, feudo, nunca mais Ars; Walter junto), onze ouros ao tesouro e o processo formal enviado à coroa para informar; Gerhardt aceita, assina a ordem dos ouros e diz ao neto: 'A casa está de pé.'",
+      "about": [
+        "npc_thomas",
+        "npc_odilia",
+        "npc_aurel",
+        "npc_bertram",
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K1074",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "O herdeiro desvenda as duas tentativas contra a própria vida (a faca de K432 e a flecha de K439) até o chefe da casa, e a Casa Caelwyn sentencia Gerhardt e manda o processo à coroa; no mesmo conselho, Aurel assume a cadeira e Thomas vira controlador independente da casa, pela proposta do herdeiro",
+      "about": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K1079",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na sala pequena, Seraphine põe a cabeça do filho no colo e conta a noite do berço: pôs a mão no peito dele para ver se respirava e dorme de porta aberta desde então; Aurel fica na poltrona a noite toda; Klein dorme ali",
+      "about": [
+        "npc_seraphine",
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Primeiro café com Aurel na cabeceira: ele põe o filho à direita, onde Gerhardt sentava; Liese pergunta pelo avô; Seraphine conta que dormiu de porta fechada",
+      "about": [
+        "npc_aurel",
+        "npc_seraphine",
+        "npc_liese",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1096",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000175"
+      }
     }
   ]
 }

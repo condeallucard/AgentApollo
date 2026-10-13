@@ -1,0 +1,194 @@
+{
+  "turn": "T000166",
+  "session": "S0006",
+  "base_revision": 162,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 450
+  },
+  "player_input": "OOC: ajuste do Dev (commits 1e894de, f60bcfe): passar o quadro M0076 para threads.mystery e fixar a verdade por dado",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Ajuste do Dev: o quadro M0076 vira threads[thread_assassinos].mystery, com a verdade fixada por dado sobre candidatos do estado"
+  },
+  "relevant": true,
+  "consulted": [
+    "M0076",
+    "F0025",
+    "F0064",
+    "F0084",
+    "F0096",
+    "F0163",
+    "F0164",
+    "K0017",
+    "thread_os_dois_olhos_de_milis",
+    "rules/checks.json#mystery",
+    "gm/dice_and_oracle.md#3-A"
+  ],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "verdade (b) quem mandou Walter: 1-4 Gerhardt, 5-6 Bertram",
+      "log_id": "D000134",
+      "id": "r1"
+    },
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "verdade (a) caminho do ouro: 1 carroça de Hans, 2 Walter em mão",
+      "log_id": "D000135",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Candidatos que o estado sustenta. (b) Quem mandou Walter: Gerhardt (é o senhor de Walter; o recibo dos 7 ouros está no canal de despesas dele; mandou Walter vigiar quem procura o flecheiro e cobriu a conversa com barreira de silêncio; recuou do processo) = 1–4 no 1d6; Bertram (o voto certo de Gerhardt; o único contra a regra do mandado; poderia usar o valete do primo, que circula pela casa e assina recibos, com Gerhardt encobrindo depois) = 5–6. Motivo sustentado para os dois: a criança de olhos que a cidade chama de divinos traria a Igreja de Milis sobre uma casa em declínio (rumor K0017; o fio de Milis já olha para Klein). (a) Caminho do ouro até Ossian: 1 = pela carroça (Hans e o outro levaram os 7 ouros à forja); 2 = Walter em mão no outono, e a carroça só tirou o ouro da casa sem rastro. Rolagens D000134 (1d6) e D000135 (1d2); a verdade fica só no fio. Revelações já achadas viram R1–R3 com o fato; R4 e R5, por achar, respondem a Q1 e Q2.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].mystery",
+      "value": {
+        "question": "Quem pagou a flecha do jardim (outono de K439) e por quê?",
+        "truth": {
+          "statement": "Gerhardt mandou Walter tirar os 7 ouros do tesouro na primavera de K439, disfarçados de dois cavalos; Hans e o outro homem da carroça levaram o ouro a Ossian, que aceitou a encomenda paga em ouro e fez a flecha do outono. O motivo de Gerhardt: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio. Walter escreveu os bilhetes por ordem dele (D000134: 3 → Gerhardt; D000135: 1 → a carroça)",
+          "source": "D000134"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "Os 7 ouros da primavera de K439, o único ouro sem destino do livro-caixa, saíram do tesouro por recibo de Walter, disfarçados de dois cavalos que entraram e saíram da estrebaria no mesmo dia",
+            "paths": [
+              "livro-caixa de K439",
+              "livro da estrebaria",
+              "Jost Ammer"
+            ],
+            "found": "F0164"
+          },
+          {
+            "id": "R2",
+            "text": "Walter é a mão dos bilhetes da estrebaria: mandou o cavalariço levar os cavalos, o ameaçou e voltou a ameaçar depois do conselho do dia 9",
+            "paths": [
+              "bilhetes de Jost",
+              "recibos de Walter no livro-caixa",
+              "Jost Ammer"
+            ],
+            "found": "F0163"
+          },
+          {
+            "id": "R3",
+            "text": "Em K450, Walter, mandado por Gerhardt, perguntava na Rua dos Cordoeiros por quem procura o flecheiro Ossian",
+            "paths": [
+              "vigias de Lorenz",
+              "Thomas na Rua dos Cordoeiros",
+              "escritório de Gerhardt"
+            ],
+            "found": "F0064"
+          },
+          {
+            "id": "R4",
+            "text": "Hans e o outro homem da carroça levaram os 7 ouros à forja de Ossian na Rua dos Cordoeiros: o ouro dos cavalos pagou a flecha",
+            "paths": [
+              "Hans, no Mercado do Rio",
+              "Walter, interrogado",
+              "Rua dos Cordoeiros: a cordoeira e os vizinhos da forja de Ossian",
+              "o outro homem da carroça, por Hans"
+            ]
+          },
+          {
+            "id": "R5",
+            "text": "Gerhardt mandou Walter, com o motivo: a criança de olhos que pareciam divinos traria a Igreja de Milis sobre uma casa em declínio",
+            "paths": [
+              "Walter, interrogado",
+              "papéis e escritório de Gerhardt, pelo mandado de Thomas",
+              "Gerhardt, confrontado com o recibo",
+              "Odília: quem autorizava os recibos de Walter"
+            ]
+          }
+        ],
+        "open": [
+          {
+            "q": "Q1: Os 7 ouros chegaram ao Ossian?",
+            "link": "se chegaram, o ouro da casa pagou a flecha, e quem mandou tirar o ouro mandou a flecha"
+          },
+          {
+            "q": "Q2: Walter agiu por ordem de quem: Gerhardt ou outro?",
+            "link": "quem mandou Walter tirar o ouro é quem pagou a flecha, e o porquê vem com a ordem"
+          }
+        ]
+      },
+      "reason": "ajuste do Dev (gm/dice_and_oracle.md §3-A): o quadro M0076 vira mystery; verdade por D000134/D000135"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_assassinos].hook",
+      "value": "Walter, o valete de Gerhardt, tirou do tesouro em K439 os 7 ouros disfarçados de dois cavalos, mandou o cavalariço por bilhete e o ameaça até hoje; em K450 vigiava quem procura o flecheiro. Faltam duas: o ouro chegou ao Ossian (Hans, o ruivo do feno, levou a carroça)? E Walter agiu por ordem de quem? Thomas abre os papéis de Gerhardt pelo mandado; um homem dele vigia Walter, outro Hans.",
+      "reason": "hook parado desde o dia 9"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0076"
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 163,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 450,
+    "label": "K450 Primavera 13, 07:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-12T21:36:45+00:00"
+}

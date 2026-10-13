@@ -1,0 +1,17 @@
+{
+  "npc": "npc_jost_ammer",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": {
+    "day": 162014
+  },
+  "last_decision": {
+    "turn": "T000161",
+    "decision": "Volta para os cavalos depois que Thomas diz que o nome dele fica fora do livro",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000161"
+}
