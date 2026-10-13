@@ -31,6 +31,17 @@
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
 ## Resolvidos
 
+- 2026-10-12 · klein_caelwyn T000178–T000181 (reclamação do jogador no T000181) · **Corpo do NPC não
+  segue a raça.** O retcon do T178 trocou a raça de Nadia (para meio-elfa) e manteve o corpo da raça
+  anterior (1,84 m, "corpo cheio de curvas"); o jogador estranhou. `rules/races.json` não tem faixa de
+  altura nem de compleição por raça (só `individual_variation`), e nada no `apply` lembra de rever
+  `profile.appearance` quando `profile.race` muda. Corrigido em jogo no T181 (1,68 m, esguia). Falta:
+  faixa física por raça (altura, compleição típica) para ancorar a descrição e um aviso no `apply`
+  quando `profile.race` muda sem `profile.appearance` no mesmo turno.
+  **Fechado sem código (decisão do autor, 2026-10-13):** o aviso proposto não pegaria o caso (o T178 reescreveu
+  `profile.appearance` no mesmo turno; o erro foi editar a descrição da raça antiga em vez de escrever outra); faixa
+  de corpo por raça contraria `races.json#individual_variation` (SM §43: a raça dá fisiologia e cultura, não molde
+  de corpo); 2 trocas de raça em 181 turnos, ambas no mesmo retcon, corrigidas em um turno.
 - 2026-10-12 · klein_caelwyn T000125–T000164 (reclamação do jogador no T000165) · **Investigação sem
   linha: a pista lateral virou a investigação.** A pergunta do fio é quem pagou a flecha (outono de
   K439; Ossian recebeu "de uma casa de cima, em ouro", F0025). O livro-caixa não mostrou ouro sem destino
