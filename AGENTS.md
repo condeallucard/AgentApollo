@@ -96,6 +96,7 @@ python3 -m engine status   <c>            # estado atual
 python3 -m engine recap    <c>            # bloco de retomada (cena, menu em aberto)
 python3 -m engine turn new <c>            # cria turns/T*.json já com id/revisão/relógio
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
+python3 -m engine scale    <c> --actor <id> --rank-of espada --vs-rank B   # escala sem dado: narrado, vantagem, pleno (SM §34)
 python3 -m engine check    <c> --actor <id> --skill furtividade --dc vs:<quem>   # ninguém resiste: mundo:C; disputa: --disputa <caso> --vs <id>; antecedente: --domain; Estilo: --tecnica
 python3 -m engine cast     <c> --caster <id> --discipline agua --forma "…" --escala santo [--mana N] [--silent] [--release total] [--metodo "…"]   # ou --rank; mista: agua+vento
 python3 -m engine attack   <c> --attacker <id> --target <id> [--weapon espada] [--discipline terra] [--tecnica <t>] [--nonlethal] --turn <T>

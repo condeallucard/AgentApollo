@@ -186,6 +186,19 @@ class CheckProvenanceTest(SandboxCase):
         res = checks.run_check(self.c, PC, "INT", "threat:B", rank_of="agua", vs="npc_davi", vs_rank="A")
         self.assertEqual(res["roll"]["mode"], "dis")
 
+    def test_scale_query_rolls_nothing(self):
+        """Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou atletismo contra mundo:B e o jogador viu
+        uma CD sem sentido. `engine scale` responde a escala (ranks.json#scale_resolution) sem dado nem log."""
+        before = len(dice_mod.read_log(self.c.root))
+        self.assertEqual(checks.run_scale(self.c, "npc_carla", "espada", vs_rank="F")["scale"], "advantage")
+        res = checks.run_scale(self.c, PC, "agua", vs="npc_bruno")
+        self.assertEqual((res["scale"], res["target_rank"]), ("advantage", "iniciante"))
+        self.assertEqual(checks.run_scale(self.c, PC, "agua", vs_rank="A")["scale"], "disadvantage")
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta de escala não rola dado")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_scale(self.c, PC, "agua")
+        self.assertEqual(ctx.exception.code, "BAD_ARGS")
+
     def test_scale_without_a_target_sheet(self):
         """Rodada do oráculo (2026-10-05): Klein (Rei) lendo um rastro de rank D rolou dado — '--vs-rank' sem '--vs' era
         ignorado em silêncio, e a CD de ameaça não dizia o rank da tarefa. Faixa inferior é narrativa (SM §34)."""

@@ -69,6 +69,27 @@ def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: 
                                            "(gm/dice_and_oracle.md, 'Quando NÃO rolar')")
 
 
+SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado nem dado",
+            "advantage": "1 rank acima: combate estruturado, com vantagem",
+            "normal": "mesmo rank: combate pleno",
+            "disadvantage": "abaixo: desvantagem; vencer exige plano, terreno, sacrifício ou milagre"}
+
+
+def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None) -> dict:
+    """Escala sem dado (SM §34; ranks.json#scale_resolution): só compara os ranks, não rola nem grava.
+    Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou um check de atletismo contra mundo:B."""
+    if not vs and not vs_rank:
+        raise EngineError("BAD_ARGS", "diga contra quem: --vs <id> ou --vs-rank <rank|letra da guilda>")
+    ch, target = _who(c, actor), _who(c, vs) if vs else {}
+    if ch is None or target is None:
+        raise EngineError("REF", f"personagem inexistente: {actor if ch is None else vs}")
+    rank, trank = actor_rank(ch, rank_of), target_rank(c, target, rank_of, vs_rank)
+    scale = R.scale_resolution(c.universe, rank, trank)
+    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}) vs {vs or 'oponente'} ({trank or '—'}) → {SCALE_PT[scale]} "
+            "(rules/ranks.json#scale_resolution; sem dado)")
+    return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank}
+
+
 def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
     """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora).
     Esboço (``stub``: nome citado, nunca visto) não tem números: não rola nem é alvo até ser completado."""

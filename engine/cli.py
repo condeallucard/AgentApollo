@@ -126,6 +126,11 @@ def cmd_apply(args) -> int:
     return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
 
 
+def cmd_scale(args) -> int:
+    res = checks.run_scale(Campaign.open(args.campaign), args.actor, args.rank_of, vs=args.vs, vs_rank=args.vs_rank)
+    return _out(args, True, res, res["line"])
+
+
 def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
@@ -384,6 +389,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("apply", cmd_apply, "validar e aplicar um turno")
     sp.add_argument("campaign")
     sp.add_argument("turn", help="T000004 ou caminho do arquivo")
+
+    sp = add("scale", cmd_scale, "escala sem dado: narrado, vantagem, pleno ou desvantagem (SM §34)")
+    sp.add_argument("campaign")
+    sp.add_argument("--actor", required=True)
+    sp.add_argument("--rank-of", required=True, help="arte que age: espada ou a disciplina")
+    sp.add_argument("--vs", help="oponente com ficha")
+    sp.add_argument("--vs-rank", help="rank do oponente sem ficha (avancado) ou letra da guilda (B)")
 
     sp = add("check", cmd_check, "teste com números da ficha e CD da tabela")
     sp.add_argument("campaign")

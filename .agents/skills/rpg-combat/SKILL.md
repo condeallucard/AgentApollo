@@ -7,8 +7,9 @@ description: Conduz combate estruturado no RPG (iniciativa, ataques, feitiços, 
 
 Protocolo completo: `gm/combat.md`.
 
-1. **Escala primeiro**: `check … --vs <alvo>`; 2+ ranks acima →
-   sucesso automático, narrativo, sem combate estruturado.
+1. **Escala primeiro**: `scale <c> --actor <id> --rank-of <arte> --vs <alvo>`
+   (sem ficha: `--vs-rank avancado` ou a letra da guilda); não rola dado. 2+
+   ranks acima → sucesso automático, narrativo, sem combate estruturado.
 2. **Abrir** (turno `combat.start`): `create world/encounter.json`
    (`by: world`), inimigos em `entities/characters/` (monstros com
    `monster.{guild_rank, species}` e números da tabela do rank), evento `encounter` com `creature_rank` e

@@ -7,7 +7,10 @@
 
 - **2+ ranks acima** do oponente: **narrativo**, sem dados (resolução por
   escala). Registre o resultado como um turno comum, com eventos e
-  consequências.
+  consequências. A escala sai de `engine scale <c> --actor <id> --rank-of
+  <arte> --vs <id> | --vs-rank <rank|letra>`: não é teste e não rola dado
+  (achado T000189: um `check` usado para saber a escala mostrou ao jogador
+  uma CD sem sentido).
 - **Duelo de elite** (Santo+ vs Santo+): fases leitura → abertura →
   escalada → decisão (`combat.json#elite_duel`); a decisão vale.
 - **Batalha em massa:** camadas estratégica/tática/consequência; moral
