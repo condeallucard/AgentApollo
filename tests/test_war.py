@@ -5,7 +5,7 @@ consequência com mapa, mortos e tratados; campanha de atração: rumor em dias-
 primeiros migrantes em semanas, onda em meses, recrutar de aliado destrói o tratado,
 reação geopolítica garantida), SM §34 (batalha em massa: INT dos comandantes, moral
 2d6 + liderança, "guerra deixa fatura narrativa SEMPRE") e rules/domain.json#war,
-#population_attraction. Achados da rodada 2 do Mundo Pleno (dev/achados.md): sem
+#population_attraction. Achados da rodada 2 do Mundo Pleno (dev/achados_feitos.md): sem
 estrutura, uma guerra contra potência inexistente, encerrada sem batalha nem mortos, e
 2.500 → 20.000 habitantes num turno passavam calados.
 """

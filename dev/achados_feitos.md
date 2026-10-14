@@ -1,0 +1,1181 @@
+# Achados de engenharia — resolvidos
+
+> Histórico dos achados de `dev/achados.md` já resolvidos (ou fechados sem
+> código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
+> escreve aqui; achado novo vai para `dev/achados.md`.
+
+- 2026-10-15 · klein_caelwyn T000189 (pergunta do jogador no T000190) · **Escala sem dado não tem
+  comando.** Para saber se Santo contra Avançado era luta narrada (2+ ranks) ou estruturada, o GM rodou
+  `check --skill atletismo --rank-of espada --vs-rank avancado --dc mundo:B` e anexou ao turno uma rolagem
+  que não resolvia nada (CD 18 = `threat_dc.B`). O jogador estranhou a CD. Falta um modo de consulta
+  (ex.: `check --scale-only` ou `engine scale <c> --actor --vs-rank`) que devolva a resolução de
+  `ranks.json#scale_resolution` sem rolar nem anexar; e o `check --turn` poderia recusar `--dc mundo:`
+  junto com `--vs-rank` (ameaça e alvo misturados).
+  **Resolvido (`674a994`):** a causa era a skill `rpg-combat`, que mandava "Escala primeiro: `check … --vs`".
+  Entrou `engine scale <c> --actor --rank-of --vs|--vs-rank` (compara os ranks por `ranks.json#scale_resolution`,
+  sem dado nem log), e a skill e o `gm/combat.md` §0 apontam para ele. A recusa de `mundo:` com `--vs-rank` ficou
+  de fora: sem a instrução errada, o combo não tem motivo, e apareceu 1 vez em 190 turnos. A rolagem do T189 não
+  mudou nada (o turno a deixou "só como registro de escala"), então não há retcon.
+- 2026-10-12 · klein_caelwyn T000178–T000181 (reclamação do jogador no T000181) · **Corpo do NPC não
+  segue a raça.** O retcon do T178 trocou a raça de Nadia (para meio-elfa) e manteve o corpo da raça
+  anterior (1,84 m, "corpo cheio de curvas"); o jogador estranhou. `rules/races.json` não tem faixa de
+  altura nem de compleição por raça (só `individual_variation`), e nada no `apply` lembra de rever
+  `profile.appearance` quando `profile.race` muda. Corrigido em jogo no T181 (1,68 m, esguia). Falta:
+  faixa física por raça (altura, compleição típica) para ancorar a descrição e um aviso no `apply`
+  quando `profile.race` muda sem `profile.appearance` no mesmo turno.
+  **Fechado sem código (decisão do autor, 2026-10-13):** o aviso proposto não pegaria o caso (o T178 reescreveu
+  `profile.appearance` no mesmo turno; o erro foi editar a descrição da raça antiga em vez de escrever outra); faixa
+  de corpo por raça contraria `races.json#individual_variation` (SM §43: a raça dá fisiologia e cultura, não molde
+  de corpo); 2 trocas de raça em 181 turnos, ambas no mesmo retcon, corrigidas em um turno.
+- 2026-10-12 · klein_caelwyn T000125–T000164 (reclamação do jogador no T000165) · **Investigação sem
+  linha: a pista lateral virou a investigação.** A pergunta do fio é quem pagou a flecha (outono de
+  K439; Ossian recebeu "de uma casa de cima, em ouro", F0025). O livro-caixa não mostrou ouro sem destino
+  no outono (F0081). O GM então perguntou ao oráculo "e fora do outono?" (F0083), achou os 7 ouros da
+  primavera e passou ~40 turnos puxando esse fio (estrebaria, folha cortada, relevo, cavalariço velho,
+  Jost, bilhetes, Hans, letra) **sem nunca dizer como ele se liga à flecha**. A ligação existe no estado
+  (Walter, o valete que em K450 perguntava por quem procura o flecheiro, F0064, é a mão dos bilhetes e
+  assinou o recibo dos 7 ouros), mas o jogador nunca a viu escrita, e ninguém mediu se a pista lateral
+  pagava a pergunta central. **Correção do autor (2026-10-12, chat Dev):** o GM leu errado a frase do
+  T000165. O fio de Ithriel **não** andava em linha: o autor o retirou no T000144 justamente porque o GM se
+  perdia nele, e a ida à câmara do veio (T000079–T000084, um dia de jogo) gastou o tempo do jogador sem
+  retorno nem compensação. Medido: das 10 perguntas ao oráculo sobre o disco (T071, T081, T083, T123,
+  T143), só 1 deu SIM ("Ithriel lê a escrita"); as outras 9 deram NÃO ou "NÃO, mas" ("é um selo?", "há
+  algo na câmara?", "ela achou um anel parecido?"). O disco nunca teve verdade gravada nem virou fio em
+  `threads.json`, então a regra "pista central não morre num dado" não o protegia. No fio da flecha, a
+  pista central (o livro do outono) foi ao oráculo no T000123 e morreu num NÃO; a solução (Walter) saiu
+  de um SIM do oráculo no T000164, e não de uma verdade preparada; o `hook` do fio ficou 40 turnos sem
+  atualizar e o relógio, em 0/8. **Leitura do autor: o GM se perde em fio longo, e não há sistema para
+  isso.** As três recomendações do GM, abaixo, são parte da resposta; o diagnóstico e o que mais falta
+  estão em `88334ff:dev/plano_fios_longos.md`. **Esperado:**
+  (1) toda pista que o oráculo abre declara, no mesmo turno, a que pergunta do fio ela responde ou se é
+  lateral; (2) o fio de mistério mantém um quadro da investigação (o que se sabe, a cadeia e as perguntas
+  que faltam, de 1 a 3) que o recap mostra e cada achado atualiza; (3) pergunta de "pescaria" ao oráculo
+  ("há algo estranho fora do outono?") só com a ligação à pergunta central no `--why`. O GM corrigiu em
+  jogo no T000165: quadro gravado na memória persistente (importância 10), com as duas perguntas que
+  fecham o fio. Suspeitos: `gm/dice_and_oracle.md` (investigação), `threads.json` (sem campo de quadro),
+  `engine recap`, skill `rpg-turn`.
+  **Resolvido (decisão do autor: P1+P2+P3+P5 de `88334ff:dev/plano_fios_longos.md`, verdade antes; `1e894de`):**
+  fio de mistério com `threads.json#mystery` (pergunta, verdade por dado ou fato com `truth.source`, 3–5
+  revelações com 3 caminhos, 1–3 perguntas abertas com a ligação); `oracle --thread --serves R<n>|Q<n>` (fora do
+  quadro é recusado, `ORACLE_SERVES`; sem `--thread` e tocando o quadro, `ORACLE_FISHING`; a verdade entra no
+  `ORACLE_HAS_FACTS`); validate `MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; quadro
+  no recap (verdade 🔒 só GM) e no `/fios`; `gm/dice_and_oracle.md` §3-A. Réplica: a palavra não pega a deriva
+  (flecha 3/16); quem pega é o `--serves` fechado. **O que sobrou (`88334ff`; o autor pediu para resolver, se
+  servisse ao RPG, e sem compensação retroativa):** P4 e P6 juntas como "cena morta paga". Cena do fio
+  (`intent.thread` ou oráculo `--thread`) sem mudança no quadro é cena morta; depois de 2 seguidas
+  (`#mystery.dead_scenes`, `THREAD_STALE`), a próxima entrega a próxima revelação por outro caminho, com custo, e
+  nunca a verdade inteira. P7 é regra: mistério retirado a pedido do jogador fica `dormant`, com a verdade
+  guardada.
+- 2026-10-12 · revisão do Dev (klein_caelwyn T000049–T000143) · **Treino em cena nunca chega ao relógio.** O
+  Klein treinou 6 vezes em cena (19 h de espada, 1 h de barreira), gravadas em `training.<arte>.hours`, que só
+  conta para a promoção de rank; o `engine train` (1 teste = 1 semana) nunca rodou. Perda hoje ≈ zero (11 dias
+  de jogo, d20+10 dá ~10 de progresso por semana e o 1º marco pede 50), mas cresce com a campanha. Esperado: uma
+  semana de treino = N horas de prática focada, e o engine avisa quando as horas desde o último teste somam uma
+  semana. Suspeitos: `rules/progression.json#training_clock`, `engine session review`, `rpg-world-tick`.
+  **Resolvido (decisão do autor: 20 h; `0983fd9`):** `training_clock.hours_per_week`; o clock guarda `hours_at`; o
+  validate avisa `TRAINING_WEEK_DUE` e o `engine train` consome 20 h por semana. O Klein (19 h) ainda não dispara.
+- 2026-10-12 · revisão do Dev · **Defesa e Estilo rasos.** O Estilo só vale para quem rola (quem ataca); quem
+  defende não declara nada. Mecânicas de escola que o engine nunca lê: Deus-Água `parry_advantage` e
+  `counter_on_parry`, Deus-Norte `feint_disarm_bonus` e `improvised_weapon_penalty`. A `--disputa aparar` existe,
+  mas não se liga ao `attack`. Duas técnicas do Deus-Água (Espelho d'Água, Quebra de Feitiço) só valem
+  defendendo e nunca podem ser usadas. Medido (`dev/playtest/estilo_bench.py`): já hoje o Deus-Água vence 65–67%
+  dos duelos entre iguais, porque o +2 de dano do Deus-Espada é 5% de um golpe de Santo e as armas do Deus-Norte
+  não existem. Plano e decisões do autor em `88334ff:dev/plano_defesa_e_estilo.md`.
+  **Resolvido (decisões do autor no plano):** defesa ativa depois do acerto (`attack --apara | --esquiva`, `--tecnica-alvo`, `--defesa-total`, `--protetor`; `combat.json#defense`), escolas vivas (Deus-Água vantagem e contra com folga ≥ 10; Deus-Espada nega a vantagem e soma 25% dos dados; Deus-Norte +2 em `finta`/`desarme` e arma improvisada), técnicas fiéis ao SM §20 (Golpe da Luz, Xeque Sujo, Roubo de Ritmo 3d20, Espelho d'Água, Quebra de Feitiço só ela apara feitiço), zonas (`encounter.json` engaged/far, `NOT_ENGAGED`, `--oportunidade`, recuar), iniciativa lista reação e Estilos, trava de mecânica sem leitor. Bench: todos os duelos entre iguais entre 41 e 61%. Réplica: os 4 ataques reais da campanha dão o mesmo resultado.
+- 2026-10-12 · revisão do Dev · **Multiplicadores de treino mortos.** `progression.json#multipliers` tinha o ×2
+  do reencarnado na infância (SM §5-A item 1) e a bênção Crescimento Acelerado (SM XI-4), e nenhum código os lia:
+  a criança reencarnada treinava igual à nativa. **Resolvido:** a folga positiva da semana leva o produto dos
+  `clock_factor` que valem (origem, fase da vida na data da semana, traço); falha desconta sem fator; juntos dão
+  ×4 (decisão do autor). A rolagem guarda `from_day` e o apply refaz o fator. Infância de 7 anos com d20+3: 3
+  marcos (nativo), 5 (×2), 6 (×4) (`bench_escala.py` P4). O Klein (18 anos, nunca usou `engine train`) não muda.
+
+- 2026-10-12 · klein_caelwyn T000146 · **CD de furtividade contra gente sem ficha saiu da tabela
+  errada.** Para passar sem ser visto pelos desertores, o GM usou `--dc threat:B` (18: CD para
+  enfrentar uma ameaça B, `checks.json#threat_dc`). O certo era a Percepção passiva de quem vigia
+  (vigias comuns, maga Intermediária; `people_rule`: cada um pelo rank da própria arte), como já vale
+  para achar o que alguém escondeu (achado T000125). Os desertores não têm ficha, então `passive:<id>`
+  não tem de onde ler, e o engine aceitou o 18 sem reclamar. O jogador notou: 18 está na faixa do teto
+  mortal (`attributes.json#scale_bands`), e numa ficha comum (+0 a +2) passa uns 15 a 25% das vezes.
+  Esperado: (1) CD de Furtividade, Enganação ou Intimidação contra pessoas = a passiva ou a categoria
+  social de quem resiste, nunca o `threat_dc` do bando; (2) passiva para extra sem ficha, por categoria
+  (comum, profissional ou rank da arte); (3) o `check` avisa quando uma perícia contra pessoas usa
+  `threat:`. Suspeitos: `engine/checks.py` (spec da CD), `rules/checks.json` (passiva por categoria),
+  `gm/dice_and_oracle.md`.
+  **Em plano (2026-10-12):** o furo é maior que a furtividade: nada liga a CD a quem resiste. Plano, bench e decisões do autor em `88334ff:dev/plano_cd_quem_resiste.md`.
+  **Resolvido (`9badbb5`, `a87f93f`, `0ac2f44`; decisões do autor no plano):** a CD se deriva de quem resiste (`checks.json#forms`): mundo (`mundo:<rank>`), pessoa (`vs:<id|categoria>`, a maior passiva; social pela natureza ou pelo rank, físico pela ficha), disputa (`--disputa`, lista fechada do SM). Ameaça ou número à mão em perícia de pessoa é recusado (`DC_WRONG_FORM`); `form`/`derived` no registro e `DC_SOURCE` na auditoria. Réplica nas 26 CDs reais: 9 mudam, 4 formas velhas recusadas, SM 5/5 (`dev/playtest/cd_replay.py`).
+- 2026-10-11 · klein_caelwyn T000143 · **Quest C narrada sem dado contra PC Santo.** O GM escreveu
+  "quests C contra um PC Santo: 2+ ranks acima → sem dado", mas C = Avançado
+  (`ranks.json#guild_rank_to_rank`): é 1 rank abaixo, então pede `check --vs-rank` (vantagem). O
+  `apply` aceitou três quests C sem rolagem. Esperado: aviso quando uma quest C+ é concluída num turno
+  sem rolagem e o PC está a menos de 2 ranks dela. Suspeitos: `engine/apply.py` (quests), `gm/turn.md`.
+  **Resolvido (`28290b2`):** quest de guilda fechada sem dado do PC grava `resolved_by` (a arte 2+ ranks acima ou `"sem_resistencia"`); sem isso, `QUEST_SCALE` mostra a conta por arte. No histórico, dispara em T000058, T000123 e T000143; as quests D ficam caladas.
+- 2026-10-11 · klein_caelwyn T000142–T000144 · **Opção de menu com fato inventado.** O GM pôs numa
+  opção ("conta que achou outra pista do disco") um fato que não existia. O jogador escolheu, e o GM
+  teve que "achar" a novidade depois, pescando oráculos (dois NÃO). O jogador pediu retcon do fio.
+  Esperado: opção de menu e pergunta ao jogador só com fatos já gravados ou ações do PC, nunca uma
+  descoberta futura. Suspeitos: `agents/narrator.md` (menu), `policies/narration.md` §6.5.
+  **Resolvido (`5282907`):** `policies/narration.md` §6 item 4 e `agents/narrator.md`: opção e pergunta são ação ou fala sobre fato gravado; o que não está no estado vira a ação de buscar; fato ausente não se pesca com oráculo. Sem checagem no engine: um detector de palavras pegou 1 caso real em 565 opções e errou o T000074.
+- 2026-10-11 · klein_caelwyn T000125 · **CD de "achar o que alguém escondeu" posta à mão.** Releitura do
+  livro-caixa: o GM pôs CD 18 pela faixa B de ameaça (`⚠️ À MÃO`). O jogador apontou que isso supõe quem
+  escondeu mais INT que Klein. O certo era a passiva de quem escreveu o registro (`passive:npc_odilia:INT` =
+  13; o 10 rolado falha do mesmo jeito, então o resultado ficou). Esperado: a regra de investigação
+  (`gm/dice_and_oracle.md`) dizer que pista escondida por alguém usa `passive:<autor>:ATR`, e o `check`
+  avisar quando a CD de `investigacao` é número cru. Suspeitos: `gm/dice_and_oracle.md`, `engine/checks.py`.
+  **Resolvido (`6d820ec`):** a regra de investigação diz que pista escondida por alguém usa a passiva de quem escondeu (INT em papel, AGI em objeto); `checks.json#skills.*.hidden_dc`, e a CD crua em Investigação/Percepção aponta a passiva no ⚙️.
+- 2026-10-11 · klein_caelwyn T000130 · **Mandato de investigação sem poderes escritos.** O conselho votou
+  (T000017) que "a investigação das tentativas fica com Sir Thomas", e o fato não diz o que ela pode ver,
+  pedir ou copiar. No T000130, o GM fez Aurel tratar a cópia do livro do tesouro como algo que exporia o
+  herdeiro. O jogador entende que a investigação sempre foi soberana e que isso era drama sem base. Esperado:
+  quando um órgão (conselho, guilda, coroa) cria uma investigação ou um cargo, o turno grava o escopo
+  (o que pode ver, de quem, com que ordem), e o GM não inventa limite que o estado não tem. Suspeitos:
+  `gm/turn.md` (fatos de mandato), `rules/social.json` ou `rules/domain.json` (cargos e mandatos).
+  **Resolvido (`d7a3288`):** `gm/turn.md` §4: mandato e cargo gravam o escopo no fato; o que o fato não limita não está limitado; NPC pode contestar, mas é fala dele.
+- 2026-10-11 · klein_caelwyn T000129–T000130 · **Patrono `presente` + `graca_livre` ajuda pouco.** O
+  jogador reclamou (de novo) que Apeiron só comenta: não oferece bênção pequena por conta própria, não traz
+  sonho nem melhora de poder, e "não sabe" das coisas sendo um deus do infinito. As regras dizem o que ele
+  pode dar (`origins.json#patron.asked_blessings`), mas não dizem com que frequência ele oferece sem ser
+  pedido, nem o que um deus de fora sabe (`gm/patron.md` só diz "registre o que ele sabe"). Resultado: o GM
+  joga no mínimo. Esperado: (1) uma cadência de oferta para `presente`/`graca_livre` (ex.: uma bênção pequena
+  oferecida por cena relevante, `PATRON_STINGY` no `recap` como o `PATRON_SILENT`); (2) uma régua do que o
+  patrono sabe (o que tem mana à vista dele desde que presta atenção; nunca mente; não lê mente sem escolher);
+  (3) uma via para bênção grande e melhora de poder (pedido, marco ou sonho). Decisão do autor. Suspeitos:
+  `rules/origins.json#patron`, `gm/patron.md`, `engine recap`.
+  **Resolvido (`9902854`, decisão do autor):** `origins.json#patron.unasked_offer` (bênção pequena oferecida em cena de importância 6+; evento com `blessing`; `PATRON_STINGY` na janela do `PATRON_SILENT`), `#patron.knows` (vê tudo com mana à vista, nunca mente, não finge ignorância) e `asked_blessings.large_paths` (melhora de poder no marco e no sonho).
+- 2026-10-11 · klein_caelwyn T000125 · **Agendado com hora entregue à meia-noite.** O SCH0014 ("conselho
+  de manhã", dia 162008) virou `done` e gravou o evento "o conselho se reúne" quando o relógio passou da
+  meia-noite, horas antes da reunião acontecer em cena. Esperado: agendado com hora (ou "de manhã") só
+  dispara quando o relógio chega lá, e agendado que é cena com o PC presente vira lembrete, não evento
+  fechado. Suspeito: o tick de agendados em `engine/world.py`.
+  **Resolvido (`96a11a2`):** agendado com `at` (período de `calendar.json#day_periods`) vence quando o relógio chega; vencido hoje onde o PC está vira lembrete, sem evento; `SCHEDULED_NO_TIME` quando o texto cita um período sem `at`.
+- 2026-10-11 · klein_caelwyn T000127 · **Ficha do PC fora da cena.** `pc_klein.location` ficou em
+  `loc_palacio_de_prata` desde a posse, enquanto a cena estava no solar (T000121–T000126), e o `validate`
+  não acusou. Corrigido no turno. Esperado: aviso quando o PC está em `scene.present` e a ficha aponta
+  outro local. Suspeito: `engine/validate.py`.
+  **Resolvido (`29dadf5`):** `SCENE_LOCATION_MISMATCH` no `validate` para quem está em cena com a ficha noutro lugar (o patrono fica de fora; 0 disparos no estado atual).
+- 2026-10-10 · dev (decisão do autor sobre o achado do encantamento) · **A
+  magia não passa pelo engine: falta a mecânica de falar a magia.** O autor
+  decidiu que o padrão é encantado e anunciado; conjurar em silêncio é pedido
+  do jogador (o `cast` já faz assim). O defeito real é outro: o DM não sabe que
+  feitiço o jogador soltou, porque o Mushoku cataloga poucas magias (Bola de
+  Fogo e poucas mais). ~~Medido: o `cast` nunca foi usado~~ **Remedido
+  (2026-10-11, `dev/playtest/magia_bench.py`):** o `cast` foi usado 20 vezes em
+  7 turnos, e os 25 gastos de mana da campanha saíram todos do engine (`cast:`,
+  `heranca:`, recuperação); a medição anterior estava errada. O defeito é este:
+  o rank sai da cabeça do DM (17 de 20 batem com `ranks.json#impact_scale`; os
+  3 erros são para cima, como seixo registrado como Avançado), a potência nunca
+  é declarada (20 de 20 com ×1, maior gasto 50 de 4000) e a forma não fica no
+  registro. O tanque de Calamidade nunca foi usado em escala.
+  Esperado: o jogador declara o feitiço pelas três decisões do SM §14 (forma,
+  potência, velocidade), e o engine resolve rank, custo, sobrecarga e escala.
+  Arquivos suspeitos: `engine/magic.py#plan_cast`, `rules/magic.json#spells`,
+  skill `rpg-turn`. **Resolvido (2026-10-11, decisões do autor 1–7, branch
+  `worktree-magia`):**
+  1. `--escala <rank>`: o DM lê o efeito na escada e o engine escolhe rank e
+     sobrecarga (`route_cast`);
+  2. `--mana N`: a potência usa o maior degrau que cabe, sem gastar a sobra;
+  3. `--forma` obrigatória (`CAST_NO_FORM`);
+  4. `--velocidade` só registro;
+  5. quem conjura em silêncio encanta por padrão com o canto pleno (SM §17);
+  6. o último rank só de conjurador desse rank (`effect_ceiling`; antes o
+     Klein chegava a efeito Deus por 100 de mana);
+  7. magia mista `agua+vento` com Avançado nos dois e CON CD 15 rolado pelo
+     `cast --turn`, e falha que custa metade da mana (`CAST_MIXED_CHECK`).
+
+  O aviso de mana gasta à mão ficou de fora (dispararia 0 vezes no histórico).
+  O bench vai de 5/9 a 8/9; o M2 segue 🔴 porque mede o passado.
+
+- 2026-10-10 · dev (`dev/playtest/escala_replay.py`, 10 duelos Klein × Lorenz) ·
+  **Crítico frequente entre Santos com Estilo.** Margem 10+ era crítico (dados
+  em dobro, `rules/checks.json#degrees`, herança do PF2). O Klein ataca com +9
+  contra a CA 13 do Lorenz; com a vantagem da Corte Celeste, critava em ~58%
+  dos golpes, o dano médio ia de ~39 (8d8+3) para 65 e o duelo fechava quase
+  sempre em 3 golpes. O `combat.json#critical` já dizia "padrão d20" (decisão
+  do autor 2026-10-04). **Resolvido (2026-10-10, o autor reafirmou):** crítico
+  só no 20 natural (`degrees.critical_success_margin: null`). Isso deixou a
+  margem sem efeito no dano; medido em `dev/playtest/margem_bench.py`, o autor
+  escolheu a opção D: no golpe, "com sobra" (10–19) soma metade dos dados,
+  "escala" (20+) e o 20 natural dobram, sem somar (`combat.json#critical.by_band`).
+  Replay: dano médio 48, duelo de 3–5 golpes (mediana 4). A falha crítica ficou
+  simétrica, só no 1 natural (decisão do autor 2026-10-11). Turnos antigos guardam o grau que tinham.
+
+- 2026-10-10 · dev (`dev/playtest/bench_escala.py`, decisões do autor no
+  `dev/session-handoff.md`) · **O sistema não tinha escala para o jogador cego
+  testar.** O sucesso não dizia o tamanho; 2+ ranks e atributo muito acima da
+  tarefa ainda rolavam; Santo de PV 10–24 caía com 1–2 golpes; atributo
+  sobre-humano não tinha imagem; deslocamento não existia; treino era só horas
+  narradas; técnica era só texto. **Resolvido (branch `escala`, 2026-10-10):**
+  folga 📐 no `check` e no `attack`; feito casual com `stats.casual_feats`
+  (`CASUAL_FEATS_MISSING`); piso de PV Santo 160 / Rei 300
+  (`PV_BELOW_RANK_FLOOR`); deslocamento por faixa de AGI (`speed_band`);
+  `engine train` com relógio verificado pelo apply (`TRAINING_CLOCK`,
+  `TRAINING_SPEND`); técnica com mecânica e origem (`--tecnica`,
+  `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE`). O replay de turnos reais
+  passa 21/21. Ajuste de ficha da `klein_caelwyn` vai por OOC.
+
+- 2026-10-10 · dev (leitura do SM §17–18 + `engine cast` na `klein_caelwyn`) ·
+  **Sobrecarga ×10 saía mais fraca que ×5.** O `cast` do Klein com `--rank santo
+  --overcharge 10` imprimia "rank efetivo santo", e com ×5 imprimia "rei". O canto
+  pleno sobre ×5 (×15 efetivo) caía do mesmo jeito. Causa: o ramo `oc >= 10` de
+  `engine/magic.py#overcharge_effect` devolvia 0 rank a mais. **Resolvido
+  (2026-10-10):** ×10 vale no mínimo 1 rank acima e continua evento narrativo (SM
+  §18); `rules/magic.json#overcharge.x10` diz isso. O teste em `test_fidelity.py`
+  reprova no código antigo. Nenhuma conjuração ×10 na campanha (o `cast` nunca foi
+  usado), então nada muda no histórico.
+
+- 2026-10-07 · `klein_caelwyn` T000119 · **TIME_LABEL_CLOCK lê "tarde da
+  noite" como "tarde".** A cena gravou "tarde da noite do dia 7" com o
+  relógio às 22:32, e o aviso pede 12h–18h. "Tarde da noite" é noite alta em
+  português. Esperado: a expressão "tarde da noite" (e "de madrugada") não
+  conta como período "tarde". Arquivo suspeito: o checador de
+  TIME_LABEL_CLOCK. Causa: o checador fica com o período de nome mais
+  longo. "Tarde" e "noite" têm o mesmo tamanho, e no empate vence o
+  primeiro da tabela. "De madrugada" já funcionava (a palavra "madrugada"
+  está na tabela). **Resolvido (2026-10-07):** "tarde da noite" (22h–2h)
+  entrou em `rules/calendar.json#day_periods`, sem código, porque o nome
+  mais longo já vence. O teste em `test_world_tick.py` reprova sem a linha.
+  Os 87 rótulos de cena da campanha foram reconferidos contra o relógio:
+  sobram 3 avisos, e todos são divergências reais da história (T038, T044,
+  T093). Também lidos no transcript: `ORACLE_HAS_FACTS` parou a pergunta do
+  livro-caixa (T000123) mostrando o F0025, e o DM seguiu com `--seen`, como
+  devia. O `PC_ITEM` (capa no T112) e o `NO_IDS` (`.json` no T123) só
+  aparecem na auditoria do fim de sessão. Ficam assim: dos 8 `PC_ITEM` da
+  campanha, só uns 4 eram falha real (o anel do T043 era de NPC, e a troca
+  da faixa pelos óculos no T080 é regra de mesa, M0040). Por isso não viram
+  recusa no `apply`.
+
+- 2026-10-07 · `klein_caelwyn` T000104/T000112/T000115 · **Fato errado não
+  tem como ser retirado por retcon, e oráculos se contradisseram.** No
+  T000104, o oráculo perguntou se "alguém de fora da Casa Caelwyn" pediu
+  pelo flecheiro (SIM), e o F0062 gravou "um homem de fora da Casa
+  Caelwyn". No T000112, o DM perguntou se "o homem voltou" (SIM) e se era
+  "gente da própria casa Caelwyn" (SIM), e no T000113 o oráculo disse que
+  era o valete de Gerhardt. O DM não conferiu o F0062 antes de perguntar. O
+  jogador aprovou o retcon "mesmo homem" (os vigias não o reconheceram).
+  Hoje `world/facts.json` não aceita `set` nem `retract` (PERMISSION, campo
+  dedicado `facts`), então a correção entrou como fato novo e o F0062
+  continua com o texto errado. Esperado: (1) `facts: [{"retract": "F…",
+  "reason": "retcon:…"}]` num `meta.retcon` (ou numa correção aprovada), como
+  já existe para conhecimento e rumor; (2) talvez um aviso quando a pergunta
+  do oráculo contradiz um fato gravado sobre o mesmo sujeito. Arquivos
+  suspeitos: `engine/apply.py` (facts), `gm/dice_and_oracle.md`. **Causa
+  achada no Dev:** a resposta do oráculo só virava fato se continuasse no
+  campo `facts` do turno, e o script do DM, ao preencher o turno, troca esse
+  campo inteiro. Assim, 14 das 42 respostas nunca chegaram a
+  `world/facts.json`, entre elas a errada do T000104 e todas as do valete
+  (T000112, T000113). O estado não tinha como "responder" na hora de
+  perguntar. **Resolvido (2026-10-07):** (1) `facts: [{"retract": "F…",
+  "reason": "retcon:…"}]` só em `meta.retcon` (`RETRACT_RETCON_ONLY`). O
+  fato fica marcado `retracted` e sai da consulta. (2) O `apply` grava a
+  resposta pelo registro `oracle` do turno. A resposta antiga que ficou sem
+  fato gera o aviso `ORACLE_FACT_MISSING`, e se grava com `facts:
+  [{"oracle_of": "T…"}]` com o turno de origem. (3) Antes de rolar, o
+  oráculo procura fatos que dividem 4 palavras de 5 letras ou mais com a
+  pergunta (`rules/checks.json#oracle.recorded_facts`). Achando, recusa sem
+  dado e mostra os fatos (`ORACLE_HAS_FACTS`); `--seen` confirma que eles
+  não respondem. Medido na campanha, pararia 7 das 42 perguntas, entre
+  elas a do "homem que voltou", com o F0062. Testes em `test_knowledge.py`
+  e `test_rules.py` (reprovam no código antigo). Numa cópia da campanha, as
+  14 respostas foram regravadas, o F0062 e a resposta errada do T000104
+  foram retirados, e o `validate` ficou limpo.
+
+- 2026-10-07 · `klein_caelwyn` T000112 · **NAME_UNREGISTERED acusa nome de
+  técnica herdada que está na ficha.** A narrativa cita "Jutsushiki Junten:
+  Ao" e "Jutsushiki Hanten: Aka", nomes exatos de
+  `pc_klein.abilities.heritage[].name`. O apply avisa que "Jutsushiki,
+  Junten, Hanten" não têm ficha, local, facção nem cânone. Antes, só com
+  "Aka", avisou do mesmo jeito. Esperado: os nomes (e as partes deles) de
+  `abilities.heritage` e `abilities.techniques` do PC contam como
+  registrados, porque são vocabulário do PC (origins.json
+  `names_are_pc_vocabulary`). Causa: o vocabulário do aviso
+  (`narration.name_vocab`) lia nome, apelido e alias de guilda da ficha,
+  mas não as `abilities`. "Ao" escapava só por ter duas letras, e "Aka", na
+  segunda vez, porque vinha depois de dois-pontos. **Resolvido
+  (2026-10-07):** os nomes de `abilities.heritage`, `techniques` e `traits`
+  de toda ficha entram no vocabulário. O teste em `test_narration.py`
+  reprova no código antigo. Na campanha, as narrações do T000109 ao
+  T000113 e todos os nomes da Herança do Klein (Muryōkūsho inclusive)
+  passam sem aviso.
+
+- 2026-10-07 · `klein_caelwyn` S0005 · **`UNUSED_TRAIT` cobrava bênção
+  passiva.** O `auge_eterno` e a `protecao_do_patrono` do Klein nunca
+  importaram em cena desde a criação (106 turnos, 5 sessões, um arco
+  fechado). O aviso saiu nos dois `validate` da sessão, e o DM não fez
+  nada. Levado ao autor, que decidiu: as duas são passivas. O Auge Eterno
+  para o corpo no auge e já está valendo o tempo todo. A Proteção só
+  dispara num golpe que mataria, e o DM não inventa história para ter esse
+  golpe. Crescer continua pelo patrono (`bencao_melhoria`). **Resolvido
+  (2026-10-07):** `rules/origins.json#mandatory_use.passive`. Passiva é
+  `"passive": true` no catálogo (a `protecao_do_patrono` já vem marcada)
+  ou no traço da ficha (bênção sob medida), e fica fora do `UNUSED_TRAIT`.
+  O teste em `test_world_state.py` reprova no código antigo. Numa cópia da
+  campanha, marcar o `auge_eterno` limpa o aviso.
+
+- 2026-10-07 · `klein_caelwyn` T000104–T000105 · **A fama do Wyn não tinha
+  onde morar.** Achado no transcript, na recuperação de fama. O DM perguntou
+  ao jogador e marcou como trabalho de Dev. Os rumores R0004, R0005 e
+  R0007–R0009 contam feitos do "Wyn", o nome de guilda do Klein
+  (`guild.alias`). Eles estavam gravados como do `pc_klein`, e
+  `world/fame.json` só tinha uma fama por região. A cidade não sabe que o
+  Wyn é o herdeiro, então somar esses feitos ao renome do Klein vaza o
+  segredo (somados, passariam de 60 em Ars). Deixá-los de fora apaga a fama
+  do Wyn e também a reação da Igreja a ela. Além disso, a origem da fama
+  (`FAME_UNSOURCED`) aceitava qualquer rumor que já tivesse chegado à
+  região: um rumor do Wyn bastava para subir o renome do herdeiro. O
+  jogador aprovou deixar os rumores do Wyn fora da fama do Klein (T000105).
+  **Resolvido (2026-10-07):** a fama é do nome que a região conhece (SM §28
+  e §29, "o nome vira marca e fama"; `rules/social.json#fame.names`). A
+  fama sob outro nome do PC (`profile.aliases`, `guild.alias`) fica em
+  `world/fame.json#names.<nome>.regions`. O rumor leva `"as": "<nome>"`, e
+  um rumor já gravado se marca com `{"rumor": "R…", "as": "<nome>"}` no
+  campo `rumors`. Cada nome só sobe com rumor que o conhece por aquele nome
+  (ou com evento ali). Nome que a ficha não tem é `REF`. O
+  `FAME_NOT_RECORDED`, o `engine fame`, a reação à anomalia (limiar 60 por
+  nome) e a `session review` mostram o nome. O teste em `test_sainthood.py`
+  reprova no código antigo. Numa cópia da campanha, marcar os cinco
+  rumores e gravar a fama do Wyn em Ars passa no mesmo turno, e a
+  `klein_caelwyn` continua válida.
+
+- 2026-10-07 · `klein_caelwyn` T000101 · **DNA da narração mandava
+  `[Antecedente: Satoru Gojo]`, e o `apply` recusava.** Esse DNA vinha de um
+  pedido do jogador no T000005. A etiqueta de antecedente ficou presa aos
+  domínios no 3cb65d7 (26 etiquetas genéricas em 68 menus). O jogador
+  explicou a intenção: a vida anterior **era** o Gojo, e o PC continuaria
+  sendo ele, com outro nome e outro corpo. Isso é o caminho 1 do SM XI-5-A
+  (herança de alma), mas o projeto não tinha onde gravar "a alma era esse
+  personagem" nem regra de voz. A sessão zero do Klein registrou "alma
+  própria, personalidade parecida", e o antecedente dele é um físico. O
+  jogador pediu a regra geral: um Goku reencarnado com outro nome tem a
+  narração na personalidade do Goku, com as falas dele, e a etiqueta
+  `[Antecedente: Goku]`. **Resolvido (2026-10-07):**
+  `config.background.soul = {name, work, voice}`
+  (`rules/origins.json#existing_character_paths.soul_echo`). A voz sai em
+  todo `turn new` e no `recap` (régua 🎭). `[Antecedente: <nome>]` vale
+  com a alma declarada, dentro do teto de etiquetas. Campo incompleto é
+  recusado (`BACKGROUND_SOUL`). O `gm/character_creation.md` manda dizer
+  na proposta se a alma é a do personagem ou própria. O teste em
+  `test_narration.py` reprova no código antigo. Depois o jogador escolheu a
+  opção B: `soul.kind` é `alma` (caminho 1) ou `inspirada` (alma própria
+  com a personalidade do personagem, sem trocar a vida anterior; régua
+  "🎭 Voz inspirada em …, alma própria"), e `kind` fora disso é
+  `BACKGROUND_SOUL` (teste em `test_narration.py`, que reprova sem o
+  `kind`). Assim o Klein declara a voz do Gojo e mantém o físico. A voz
+  foi pesquisada e está no DNA (commit de campanha `db32c61`). A ficha foi
+  alinhada no T000102, e o `soul` do Klein é gravado pelo DM num turno
+  `meta.config`.
+- 2026-10-07 · `klein_caelwyn` T000097–T000098 · **Entrega agendada feita em
+  cena se repetiria no tick.** Achado na revisão do transcript (o jogador não
+  anotou nada). As recompensas SCH0010, SCH0011 e SCH0013 foram marcadas para
+  hoje (dia 162005), para serem entregues em cena. O tick só olhava
+  `status: pending` e o dia, e nada fechava o agendamento quando a recompensa
+  já tinha sido entregue. Na virada do dia, o ledger ganharia uma segunda
+  entrega fora de cena ("Ulrich entrega o anel"). No mesmo turno, o
+  T000097 agendou com `event.type: "reward"`, um tipo inválido. O `apply`
+  aceitou, e o erro só viria no tick do dia marcado, recusando um turno sem
+  relação com o agendamento (o DM trocou o tipo por acaso). **Resolvido
+  (2026-10-07):** o tick fecha sem evento o agendamento com `reward_of` cujos
+  feitos já foram pagos ("📅 agendado já entregue em cena"). O `validate`
+  (logo, o `apply` que agenda) recusa agendamento pendente com tipo de evento
+  inválido (`SCHEMA`). Testes em `test_rewards.py` (reprovam no código
+  antigo). Na cópia da campanha, o anel entregue em cena fecha o SCH0010 sem
+  repetir a entrega.
+
+- 2026-10-07 · `klein_caelwyn` T000094 · **Retcon não conseguia retirar
+  rumor.** O retcon do T000093 precisava tirar o R0010 ("Calamidade"); o
+  campo `rumors` do turno só criava rumor, e o tick entregaria o R0010 no
+  dia 162006. **Visto também no transcript:** o `REWARD_DUE` saía em todo
+  `apply`, porque o contador ("há 51/52 turnos") fazia o filtro de "aviso
+  novo" (60d01f9) tratá-lo como novo; e o DM planejava "marcar o duelo como
+  feito", o que não se faz (o ledger não se edita) nem é preciso.
+  **Resolvido (2026-10-07):** `rumors: [{"retract", "reason"}]` só em
+  `meta.retcon` (`RETRACT_RETCON_ONLY`): marca `retracted`, o tick não
+  entrega mais, deixa de ser fonte de fama e retira o conhecimento que já
+  espalhou (`via`); o aviso de pé ignora contador solto (nunca id) na
+  comparação; `reward_of` paga feito antigo não marcado, pelo rank da
+  importância (`docs/state_format.md`). Testes em `test_knowledge.py` e
+  `test_rewards.py` (reprovam no código antigo); `recompensa_stress.py`
+  24/24 (na cópia, o R0010 já entregue também para).
+- 2026-10-07 · `klein_caelwyn` T000093 · **Dois achados do jogador.** (1)
+  **Teste não pedido, perícia contrária e falha invertida:** ele pediu um
+  efeito respeitoso na posse; ninguém resistia; o DM rolou Intimidação
+  contra a corte, e a falha virou medo e "Calamidade". O `gm/dice_and_oracle.md`
+  já dizia "sem resistência, sem dado", mas nada no `check` o obrigava. Em
+  93 turnos, houve 4 testes sociais do PC: T003 tinha etiqueta escolhida,
+  T019 e T042 tinham quem resistisse (Mirabel, Gerhardt), e só o T093 não
+  tinha nenhum dos dois. (2) **"As recompensas boas nunca chegam":** a
+  dívida M0024 estava paga no estado (E000067, E000073, E000087, E000109),
+  mas com convite, chave de arsenal, lanterna e caderno: eco, que o jogador
+  quer como motor de história e não como pagamento. Faltava engine: a regra
+  de eco aceitava qualquer coisa dada como quitação, e só 3 feitos tinham
+  `feat`. **Resolvido (2026-10-07):** `check` recusa teste social do PC
+  sem etiqueta escolhida e sem `--vs` (`CHECK_UNASKED`) e com perícia
+  diferente da etiqueta (`SKILL_NOT_CHOSEN`); falha do PC imprime ↪️
+  "menos efeito, não o oposto" (`rules/checks.json#degrees.failure_meaning`).
+  Recompensa vira conta própria em `rules/rewards.json` (catálogo, testes,
+  peso e USO HOJE do NARUTO RPG, seção 55; aqui por feito, não por arco):
+  `feat_rank` obrigatório em feito novo; evento `reward_of` + `reward`
+  com categoria do catálogo, rank ≥ o do feito (D paga D, S beira o
+  divino), entrega que muda a ficha no turno dela e bênção só para PC com
+  patrono (melhoria A+, nova S). A entrega pode ser marcada numa data
+  (`scheduled` com `reward_of`, até 30 dias). Atributo pode vir, mas só de
+  corpo ou bênção, com o porquê, +1 (+2 em S) e no máximo 1 a cada 4
+  recompensas. `REWARD_DUE` (7 dias ou 10 turnos) no validate, no recap e
+  no `turn new`; na campanha, E000066 e E000093. Testes em
+  `test_rules.py` e `test_rewards.py` (reprovam no código antigo);
+  roteiro `recompensa_stress.py` 21/21.
+- 2026-10-07 · `klein_caelwyn` T000082–T000090 · **Lidos no transcript do
+  jogo (nenhum anotado em Abertos) e pedido do jogador.** (1) **Patrono
+  `presente` virou voz na cabeça** (T000081, T000089): o SM XI-3 dá o
+  quanto o patrono aparece, não a forma; "voz e sonho" é o texto do
+  `ativo`, e o DNA da campanha, que dizia o certo, só é lido no início da
+  sessão. O jogador pediu a forma do Apeiron (corpo e lugar na cena) como
+  régua do `presente`. (2) O `apply` repetia **todo aviso já existente**
+  da campanha (`UNUSED_TRAIT` em todo turno), e o DM passou a filtrar a
+  saída com `grep -v`. (3) A recusa de arquivo gerenciado dizia "use o
+  campo dedicado do turno" sem dizer qual (T000082: `config`). (4)
+  `remove` com seletor (`inventory.carried[id=x]`) era `BAD_OP` (T000084).
+  **Não eram defeito:** o "fim da tarde" de T000083 estava certo pela
+  tabela (15:50 é a segunda metade da tarde; a "correção" do OOC é que
+  errou); o treino do corpo creditado na espada foi escolha do DM (as
+  trilhas `training.<chave>` são livres). **Resolvido (2026-10-07):**
+  `rules/origins.json#patron.dials.presence_form` e `rules.patron_ruler`
+  (régua 🌌 no `recap` e em todo `turn new`; `gm/patron.md`, skill
+  `rpg-patron`); `apply` mostra só os avisos que o turno criou;
+  `agents/permissions.json#engine_managed` nomeia o campo de cada arquivo;
+  `ops.py` aceita `remove` pelo seletor. Testes em `test_fidelity.py`,
+  `test_inventory.py` e `test_agent_limits.py` (reprovam no código antigo).
+- 2026-10-06 · rodada `esboco_menu_stress` (sem turno de jogo) · **Achado
+  na rodada:** 2 vermelhos que já existiam antes desta rodada. Completar um
+  esboço com `stub: false` e `stats` ainda `null` derrubava o validate
+  (`AttributeError` → `BAD_INPUT`, sem dizer o que faltava); o roteiro
+  copiava a ficha do Benedikt, que virou esboço na campanha real.
+  **Resolvido (2026-10-06):** `engine/validate.py` trata `stats`/pools null
+  como ficha sem números (`SCHEMA`); roteiro usa a ficha do Thomas. Teste em
+  `test_world_state.py` (reprova no código antigo); roteiro 23/23.
+- 2026-10-06 · `klein_caelwyn` T000081 · **Pedido do jogador: teste de
+  perícia ofertado como em BG3, com o engine dizendo atributo, perícia e
+  proficiência; e o impacto cotidiano fraco ("um soco meu deveria ter
+  impacto até de voar").** Visto: o check recebia `--attr` cru; a vantagem
+  do antecedente ia por `--adv` à mão, e 26 das 52 etiquetas dos menus eram
+  `[Antecedente]` genéricas (o "oferecia toda hora"); o dano já estava na
+  escala certa (soco Deus-Norte Santo 7d8+4 = 36 em T000029), mas a prosa
+  narrava pelo FOR 16 e o "impacto cotidiano" era uma linha sem apoio do
+  engine; CAR e CON efetivos são 22 (21+: lenda ambulante). **Decisão (com
+  o jogador): tabela de perícias, sem bônus de proficiência** (os números do
+  SM ficam iguais; a competência é o rank da arte e o antecedente).
+  **Resolvido (2026-10-06):** `rules/checks.json#skills` (14 perícias nos
+  seis atributos, com verbos e artes que somam rank); `check --skill`
+  (atributo pela tabela, `SKILL_ATTRIBUTE`, `SKILL_ART`) e `--domain`
+  (vantagem do antecedente só para o PC, num domínio que cubra a perícia em
+  `config.background.domain_skills`; `ANTECEDENT_DOMAIN`;
+  `BAD_DOMAIN_SKILLS` no validate); o apply confere o menu
+  (`MENU_TAG_ATTRIBUTE`, `MENU_TAG_ANTECEDENT`, `MENU_TAGS_MAX` com
+  `rules/narration.json#menu_tags.max_tagged` 2; no histórico: 2 de 68
+  menus acima do teto, nenhum atributo trocado, as 26 de antecedente
+  reprovariam); régua 📏 do PC (`rules.scale_ruler`: atributo efetivo com
+  impacto cotidiano no casual, rank da arte a sério, corpo como arma) no
+  `turn new`, no `recap` e na faixa de cada check; `narration.md` (impacto
+  cotidiano: casual × a sério, narrar abaixo do piso é nerf; etiquetas).
+  Deixado de fora: o alarme "atributo alto sem uso" (empurraria dado em
+  cena sem oposição) e a "visão de jogo" (vantagem de INT do reencarnado,
+  `origins.json`), que não está na ficha do Klein. Testes em
+  `test_rules.py` e `test_narration.py` (reprovam no engine antigo).
+- 2026-10-06 · `klein_caelwyn` T000081 · **"Eco do Infinito"** (item 4 do
+  pedido de perícias): não existe na ficha e não era um traço a criar. O
+  jogador confirmou que era outra coisa: o CAR +4 vem do Fragmento do Vazio
+  (`poder_conceitual_heranca`) e o cabelo é só aparência. (**Correção:** o
+  +4 não está "no 18": a ficha guarda o valor base 18 e o engine soma o
+  traço uma vez, então o CAR efetivo é **22**, como todas as rolagens desde
+  T000003 mostram; o mesmo vale para o CON com os Seis Olhos.)
+  **Resolvido (2026-10-06):** nada a mudar na ficha nem nas regras.
+- 2026-10-06 · `klein_caelwyn` T000075–T000078 · **Dito pelo jogador no chat
+  de jogo:** a falta de aresta com Ithriel, Nayra e Bettina **não era furo**:
+  são cortesãs, a noite de T000067 foi paga, e o jogador as deixou fora do
+  vínculo de propósito; o vínculo de Ithriel começa no disco (T000071). O
+  OOC do Dev errou ao chamar isso de furo e deixar o nível "pelo que as cenas
+  construíram"; o DM inflou para 3/2/2 com romance (T000075). Correção
+  aprovada: Ithriel 1, Nayra 0, Bettina 0, sem romance (T000077–T000078).
+  **Diagnóstico do retcon em dois turnos:** o `apply` já isenta `meta.retcon`
+  do limite de ±1; o T000076 era `meta.ledger` e por isso levou `BOND_JUMP`,
+  e a mensagem não dizia que correção de número é retcon, então o DM concluiu
+  que "o engine não isenta retcon". **Pedido do jogador na mesma rodada:**
+  NPC de história com vínculo baixo (Ithriel) não pode ficar parado, e
+  "iniciativa" de quem só tem plano próprio (Greta: a fama do Wyn; Cordélia:
+  a discrição da casa) é avançar o plano, quase sempre fora de cena, não vir
+  procurar o Klein. **Resolvido (2026-10-06):** `world.has_own_reason`: sem
+  data, vence quem tem vínculo ≥ `bond_at_least` OU intenção/objetivo
+  ativo/plano (hoje: Cordélia, Greta, Ithriel, Liese; Nayra e Bettina fora).
+  `BOND_JUMP` aponta o `meta.retcon` (um turno só). `BOND_UNRECORDED` pede o
+  nível honesto (serviço pago não sobe; 0 é válido). `bond_rules` ganhou a
+  linha do serviço pago. Docs: `gm/time_and_world.md` ("Mundo vivo": quem
+  entra no ciclo, o que é iniciativa, vínculo honesto), `gm_conduct.md`,
+  skill `rpg-turn`. Testes em `test_world_tick.py`, `test_family.py` e
+  `test_fidelity.py` (reprovam no código antigo).
+- 2026-10-06 · `klein_caelwyn` T000053–T000074 · **Pergunta do jogador:** o
+  mundo proativo "meio que parou" nos últimos turnos: é da história ou falta
+  algo? (cartas de Mirabel e Bertram chegaram; e aparecer, se declarar,
+  querer treinar?) **Diagnóstico:** o projeto já tem tudo isso
+  (`gm_conduct.md` "NPC de vínculo": procurar o PC, declarar-se, pegar gosto
+  pelas coisas dele, pela `trajectory`); o que faltava era o gatilho chegar
+  ao DM. Três furos: (1) o contador `npc_initiative_every_turns` só aparecia
+  no `recap` da abertura da sessão; o dia 4 inteiro (T000052–T000067, 15
+  turnos) passou sem ninguém tomar iniciativa e sem aviso; (2) NPC sem
+  `next_initiative` nunca vencia por data (Liese, vínculo 4, sem iniciativa
+  desde T000035); (3) a noite com Ithriel, Nayra e Bettina não gravou
+  vínculo nenhum (**corrigido depois:** não era furo, era escolha do
+  jogador; ver T000075–T000078 acima).
+  A parte recente (madrugada, Klein sozinho no quarto) é da história.
+  **Resolvido (2026-10-06):** `apply` lista `Mundo vivo…` no turno quieto
+  (nenhum NPC além do patrono decidiu, não é combate); alarmar todo turno
+  passado do limite daria 36 de 73 no histórico, o turno quieto dá 2
+  (T000031: Klein sozinho pela cidade). `initiative_due`: NPC de vínculo
+  (`cast_rotation.bond_at_least`) sem agenda vence (na campanha real, só a
+  Liese entra). `BOND_UNRECORDED` (aviso) em cena íntima sem aresta com o
+  PC. Docs: `gm/time_and_world.md`, `gm_conduct.md`, skill `rpg-turn`.
+  Testes em `test_world_tick.py` e `test_fidelity.py` (reprovam no código
+  antigo); `iniciativa_stress.py` 18/18 com o caso Liese;
+  `cena_intima_stress.py` 27/27. Narração e regras de cena não mudaram.
+- 2026-10-06 · `klein_caelwyn` T000074 · **Visto no chat de jogo:** Klein
+  dorme da madrugada (03:40) até a manhã do mesmo dia 5 e o engine não lista
+  a recuperação; o DM teve de procurar a regra (aplicou certo, à mão). No
+  histórico, o mesmo gatilho errou ao contrário: T000067 (conversa das 17:50
+  à 01:40) listou "Recuperação" só por virar a data, e T000051 listou a mana
+  que o próprio turno já tinha devolvido. Causa: a pendência estava presa à
+  virada do dia (`end_abs > start_abs`), não ao descanso, e lia só a ficha de
+  antes. **Resolvido (2026-10-06):** `engine/world.py` `rested()` — o
+  gatilho é turno `rest.*`/`time.rest`, um dia inteiro de tick/skip, ou
+  `time.rest` declarado num turno composto; `recovery_due` lista só quem
+  estava abaixo do máximo antes E continua depois. Documentado em
+  `gm/time_and_world.md`, `gm/combat.md`, `docs/state_format.md` e skill
+  `rpg-turn`. Quatro testes em `tests/test_world_tick.py` (reprovam no
+  código antigo). Sem estresse: nenhum roteiro cobre descanso e o unitário
+  basta.
+- 2026-10-06 · `klein_caelwyn` T000067 · **Pedido do jogador (continuação):**
+  trazer do NARUTO RPG o que faz o NPC de vínculo ser pessoa e andar sozinho.
+  **Resolvido (2026-10-06):** `policies/gm_conduct.md` "NPC de vínculo":
+  `agent_state.trajectory` (`TRAJECTORY_MISSING`), `profile.unique`
+  (`PERSON_INCOMPLETE`), `profile.flaw` opcional (pedido do jogador: nem toda
+  pessoa tem), `profile.intimate` (`INTIMATE_UNDEFINED`), o NPC pode iniciar,
+  três travas. `content_flags: nudez` exige `profile.body` de quem se despe
+  no beat (`exposed`; `BODY_UNDESCRIBED`), e a auditoria mede `BODY_SHOWN`.
+  Corpo e roupa do PC são ação do jogador (`PC_ITEM`; NARUTO 53-5).
+  Estresse `dev/playtest/cena_intima_stress.py` 15/15, que achou e corrigiu
+  dois furos: BODY_UNDESCRIBED duplicado (alvo também em participantes) e
+  `exposed` vazio lido como ausente.
+- 2026-10-06 · `klein_caelwyn` T000067 · **Achado do jogador:** a cena íntima
+  inteira coube num turno (despir, "a noite inteira era deles", +470 min,
+  manhã seguinte); o jogador não pôde reagir a nada, e a nudez saiu genérica
+  ("branca e comprida como uma vela"). Causas: o projeto não tinha a
+  altitude de cena do NARUTO RPG (beat × cena × montagem); e a regra "não
+  inventar traço físico" com fichas que só descrevem o corpo vestido deixava
+  o GM sem material. O mesmo risco vale para combate perto do PC.
+  **Resolvido (2026-10-06):** `policies/narration.md` §1-A (cena íntima e
+  combate no patamar do PC rodam em beats; pular só a pedido, com
+  `skip_requested`); o engine recusa `BEAT_SKIPPED` (turno
+  `intimidade`/`sexual` acima de `rules/narration.json#scene_altitude`,
+  30 min). §5: a ficha cresce no mesmo turno quando a cena mostra o que ela
+  não descreve, e o ofício de descrição do NARUTO RPG; `content.md` §2:
+  nudez de adulto com anatomia concreta (decisão do autor transposta);
+  rubrica com a dimensão 9 (descrição e ritmo, /18). Teste em
+  `tests/test_fidelity.py`. Combate: só regra escrita (as lutas da campanha
+  até aqui foram por escala, legítimas); trava de engine se reincidir.
+- 2026-10-06 · `klein_caelwyn` T000065 · Conhecimento automático das
+  testemunhas vaza deduções privadas. O resumo do evento E000103 dizia
+  "Cordélia, Nayra e Bettina o ligam ao herdeiro Caelwyn". O `apply`
+  copiou o resumo como `witnessed` para todas as testemunhas, inclusive
+  Ithriel (K0493), que **falhou** no teste de dedução e não devia saber
+  disso. A dedução de cada uma estava certa em `knowledge_changes`
+  (`deduced`, `secret`), mas o resumo a espalhou. Esperado: o `apply`
+  avisa quando o `summary` de um evento cita o conteúdo de um
+  conhecimento `secret`/`deduced` do mesmo turno, ou o conhecimento
+  automático usa um resumo "visível" separado (ex.: `public_summary`).
+  Na ficção, Ithriel fica sem saber (K0493 não foi usado nas decisões
+  dela). Arquivo: `engine/apply.py` (conhecimento das testemunhas),
+  `docs/state_format.md` (eventos).
+  **Resolvido (2026-10-06):** o `apply` avisa `SUMMARY_MAY_LEAK` quando o
+  turno dá a só parte dos presentes uma dedução ou segredo que o summary
+  cita (≥ 25% das palavras de 5+ letras da crença; no histórico da
+  campanha, eventos sem relação dão 0–0.09 e os vazamentos 0.36–0.75: 6
+  avisos em 66 turnos, T000049 e T000065 entre eles). `public_summary`,
+  quando existe, é o que as testemunhas aprendem. Teste em
+  `tests/test_knowledge.py`; doc em `docs/state_format.md` (eventos).
+- 2026-10-06 · `klein_caelwyn` T000065 · Nota de GM, não defeito: juntei
+  quatro rolagens numa linha 🎲, e a auditoria `ROLLS` reprovou (uma
+  linha por rolagem). Está certo assim; fica anotado só para quem ler a
+  auditoria.
+  **Sem mudança (2026-10-06):** nota de GM; a regra de uma linha 🎲 por
+  rolagem fica (gm/narration_review.md).
+- 2026-10-06 · `klein_caelwyn` T000055 · `engine narration --turn
+  T000055` acusa `NO_EARTH: conceito da Terra em fala: Terra`, mas
+  "Terra" ali é a **disciplina mágica** (menu "segurar a abóbada com
+  Terra, de Santo" e linha "✨ Terra, Santo, silenciosa"), não o planeta.
+  A lista `rules/narration.json#earth_terms` tem "Terra" com maiúscula, e
+  o nome da disciplina também vem com maiúscula. Esperado: "Terra" como
+  disciplina (perto de rank, magia, Santo, feitiço, ou nas linhas
+  ✨/⚙️ e no menu) não conta; só "a Terra"/"na Terra" como mundo de
+  origem. Arquivo: `engine/narration.py` (NO_EARTH),
+  `universes/mushoku_tensei/rules/narration.json#earth_terms`.
+  **Resolvido (2026-10-06):** linha que começa com símbolo (⚙️ ✨ 💧…) e
+  opção de menu não são fala (o "Terra" vinha da linha ⚙️, "rank
+  terra=santo", que tem travessão); termo com maiúscula só casa com
+  maiúscula ("terra" é chão); "Terra" saiu da lista e virou padrão do
+  planeta ("a/na/pela/à Terra", fora "Terra Sagrada"), em
+  `earth_terms.patterns`. Teste em `tests/test_narration.py`; T000055 100%.
+- 2026-10-06 · `klein_caelwyn` T000056 · O traço `bolso_do_viajante`
+  (Bolso do Vazio, inventário dimensional) não existe no modelo de carga:
+  tudo vai para `inventory.carried`, e o `validate` soma o peso contra a
+  FOR (`OVERLOADED`). Para guardar o cristal, o disco e uma cobra do
+  tamanho de três barcos, gravei os itens com `weight_kg: 0` e a tag
+  `vazio`, um remendo. Esperado: um contêiner previsto (ex.:
+  `inventory.void` ou itens com `container: "vazio"`) que não conta no
+  peso, com a capacidade, se houver, vinda do catálogo do traço. Arquivo:
+  `engine/validate.py:191` (carga), `docs/state_format.md` (inventário),
+  `rules/origins.json` (traço).
+  **Resolvido (2026-10-06):** item com `"container": "bolso_do_viajante"`
+  fica no traço (catálogo com `mechanics.dimensional_storage`) e não pesa;
+  contêiner que o dono não tem é recusado (`CONTAINER_UNKNOWN`). Capacidade
+  ficou de fora: o SM não dá número; entra quando um traço declarar. Teste
+  em `tests/test_inventory.py`; doc em `docs/state_format.md`.
+- 2026-10-06 · `klein_caelwyn` T000056 · A quest reclassificada de D para
+  C pela regra de Konrad foi recusada com `QUEST_REWARD` (50 cobres fora
+  da faixa C), antes de a recompensa ser negociada em cena. Gravei o piso
+  da faixa C (100) com `reward_reason` dizendo que o valor está em
+  aberto. Esperado: um estado previsto para "recompensa a acertar" (ex.:
+  `reward.pending: true`, que o engine aceita sem valor até a quest
+  fechar). Arquivo: checagem `QUEST_REWARD` em `engine/validate.py`.
+  **Resolvido (2026-10-06):** `reward.pending: true` = recompensa a acertar
+  em cena; a faixa não é cobrada até a quest fechar, e concluir com pending
+  é recusado (`QUEST_REWARD_PENDING`). Teste em `tests/test_fidelity.py`;
+  doc em `docs/state_format.md` e `rules/guild.json#reclassification`.
+- 2026-10-05 · rodada de iniciativa (Dev) · **Ideia, não defeito:** com o
+  intervalo fixo, o elenco inteiro vence a iniciativa no mesmo dia (13 NPCs
+  no dia 162007 da `klein_caelwyn`), e o tick lista todos de uma vez.
+  Possível: escalonar pelo plano de cada NPC ou por um desvio determinístico
+  por id. Decidir com o autor. Arquivo: `engine/apply.py`
+  (`_check_npc_decisions`), `rules/social.json#npc_initiative`.
+  **Resolvido (autor pediu, 2026-10-05):** cada NPC tem a sua fase no ciclo
+  (md5 do id mod intervalo), na janela [P − P//2, P + P//2]; quem age no seu
+  dia volta em P exatos. Simulação (`dev/playtest/iniciativa_fase_sim.py`,
+  P 2/3/5/7, elenco 5–150): desvio fixo 0..2 / 0..4 espaça menos e corta o
+  ritmo (NPCs agem 33%/66% menos com P=3); desvio aleatório centrado deixa
+  aglomerados; a fase mantém o ritmo e fica perto de teto(N/P). Testes em
+  `tests/test_world_tick.py`; estresse 17/17 (13 NPCs viram turmas 4/6/3).
+  Elenco grande pesa N/P por dia em qualquer esquema (se virar
+  problema: intervalo por importância do NPC é decisão do autor).
+
+- 2026-10-05 · `klein_caelwyn` T000049–T000052 · Aurel e Seraphine agiram
+  com `"initiative": true` e seguiram em "Iniciativa vencida" até o GM
+  gravar `next_initiative` à mão. **Resolvido:** sem `next_initiative` na
+  decisão, o `apply` empurra a próxima para o dia do turno +
+  `rules/social.json#npc_initiative.default_interval_days` (3, o que o GM
+  gravava à mão), se a atual já venceu; a data do GM sempre vence; reação
+  sem iniciativa não limpa. `engine/apply.py`, `test_world_tick.py`,
+  `dev/playtest/iniciativa_stress.py` (8/8).
+
+- 2026-10-05 · `klein_caelwyn` T000050 · `ORACLE_IS_CHECK` recusou uma
+  pergunta de existência por "se encontram" (= reúnem-se). **Resolvido:**
+  `rules/checks.json#oracle.reflexive_not_ability` — "encontrar" e "achar"
+  com "se"/"nos" colado (antes ou depois, inclusive "encontrou-se",
+  "acha-se") são fato; sem o pronome continuam tentativa ("Thomas encontra
+  a casa?" segue recusada). Furo conhecido acrescentado: "Thomas se acha
+  capaz?" (opinião de NPC) passa. `engine/rules.py`, `test_rules.py`.
+
+- 2026-10-05 · `klein_caelwyn` T000046 · Turno `meta.ledger` sem narrativa
+  apagou o menu servido em T000045. Causa: `_apply_scene` limpava o menu
+  em todo turno "relevante" (e o tick do mundo também). **Resolvido:** só o
+  turno com `narrative` consome o menu. `engine/apply.py`,
+  `test_persistence.py`.
+- 2026-10-05 · `klein_caelwyn` T000046 · Ossian e Benedikt Arnholt,
+  citados e nunca vistos, ganharam aparência de espera e atributos 10.
+  **Resolvido:** ficha **esboço** (`stub: true`, só nome e status): não
+  rola, não é alvo, não conjura (`STUB_SHEET`), não entra em cena antes de
+  ser completada (`STUB_IN_SCENE`). A rodada achou mais um bug: `engine
+  narration` quebrava com `appearance: null`. Estresse:
+  `dev/playtest/esboco_menu_stress.py` (23/23, inclusive a migração das
+  duas fichas).
+
+- 2026-10-05 · `klein_caelwyn` T000031/T000044 (pergunta do jogador sobre o
+  oráculo) · 3 de 5 consultas trocaram teste de personagem por cara ou
+  coroa: "há vestígio que os Seis Olhos percebam?" (50%, NÃO) ignorou a
+  escala do Klein; "Thomas descobriu/achou?" ignorou a ficha do Thomas; o
+  NÃO virou fato permanente e travou a pista. **Resolvido com o autor:**
+  quem age? → `check`; investigação em duas partes (existe? oráculo → acha?
+  check); pista central não morre num dado; `--why` obrigatório
+  (`ORACLE_WHY`); recusa de pergunta de capacidade antes de rolar
+  (`ORACLE_IS_CHECK`, `rules/checks.json#oracle.ability_words`, também no
+  `apply` para oráculo à mão); respostas "SIM, mas"/"NÃO, mas"; tabela do
+  oráculo saiu do Python (`DEFAULT_ORACLE`) para o `checks.json`.
+  Estresse: `dev/playtest/oraculo_stress.py`.
+- 2026-10-05 · rodada do oráculo · **Bug:** `check --vs-rank` sem `--vs` era
+  ignorado em silêncio — o Klein (Rei) lendo um rastro de rank D rolou dado.
+  **Resolvido:** `--vs-rank` sozinho resolve por escala, e `threat:<rank>`
+  com `--rank-of` aplica a escala pelo rank da ameaça (faixa inferior é
+  narrativa, SM §34). `engine/checks.py`, `test_rules.py`.
+- 2026-10-05 · rodada do oráculo · `dev/playtest/driver.py` quebrava no
+  Windows (saída lida em cp1252). **Resolvido:** UTF-8 explícito.
+
+- 2026-10-04 · `klein_caelwyn` T000007 · "Tobi da estrebaria" citado sem
+  ficha passou porque o `MENTION_UNREGISTERED` só lê a lista `mentions`.
+  **Resolvido:** a prosa é lida (`engine/narration.py#unregistered_names`):
+  palavra com maiúscula fora do começo de frase ou fala, que não é nome de
+  ficha (nem `guild.alias`), facção, local ou cânone, que não aparece com
+  maiúscula nas regras do universo nem em minúscula no universo ou nas
+  narrações, e não é pronome de tratamento (`narration.json#honorifics`).
+  Aviso `NAME_UNREGISTERED` no `apply` e checagem `NAMES` no `engine
+  narration`. Na campanha achou só casos reais: Ossian (o flecheiro, sem
+  ficha), Benedikt Arnholt, Rua do Malte e Rua dos Tecidos (sem local).
+
+- 2026-10-05 · `klein_caelwyn` fim da S0001 · `PERSIST_FIRST` acusava 33
+  turnos. Causa: 3 palavras soltas de 5+ letras da ficha futura ("cabelo",
+  "olhos") casam com qualquer narração longa. **Resolvido:** casa só pares
+  de palavras em sequência, sem atravessar pontuação e sem os pares que 2+
+  fichas compartilham ("cabelo grisalho"); exige 2 pares. Campanha: 34 → 0.
+  Perdeu-se um caso de borda real (o porteiro Osric em T000011, cuja "libré
+  celeste" é da casa toda). `engine/narration.py`, `test_narration.py`.
+- 2026-10-05 · `klein_caelwyn` abertura da S0002 · Cena "começo da noite do
+  dia 3" com o relógio às 15:30. **Resolvido:** `validate`/`apply` leem o
+  período e o "dia N" do `scene.time_label` e avisam `TIME_LABEL_CLOCK`
+  fora de `rules/calendar.json#day_periods` (folga de 1 h). Pendência de
+  jogo: avançar o relógio da `klein_caelwyn` até o começo da noite.
+
+- 2026-10-05 · `klein_caelwyn` T000020/T000036 → retcon T000040 · Mirabel
+  pediu para aprender "aquilo dos pés" (gingado do boxe, origem Terra) e
+  depois mandou bilhete MARCANDO a aula na hora da missão. O retcon do jogo
+  apagou até o pedido, e isso foi longe demais. **Decisão do autor:** o NPC
+  que viu pode PEDIR (com palavras do mundo); só o PC decide ensinar; nada
+  vira compromisso na agenda do PC antes do sim dele; ensinado, o NPC
+  aprende o gesto pela regra de treino, nunca o conceito.
+  `rules/origins.json#origins.reincarnated.earth_teaching`, `agents/npc.md`
+  (Nunca: comprometer o tempo do PC), `gm/knowledge.md`. Sem checagem no
+  engine: tom imperativo e agenda implícita não são visíveis no estado.
+
+- 2026-10-05 · `klein_caelwyn` T000037/38 · (1) Quest "D que vira S" sem
+  reclassificação e (2) o GM chamou de recompensa o que o jogador construiu.
+  **Resolvido com o autor:** (1) `rules/guild.json#reclassification` — a
+  guilda reclassifica pelo relatório e paga pela faixa nova. (2) SM §38-A
+  lido ao pé da letra: consequência não é eco; eco é o mundo dar ou oferecer
+  (`rules/social.json#victory_echo`, com escala local→mundo e dinheiro na
+  faixa de quest do rank da escala). Feito marcado `feat: true`; eco com
+  `echo_of` + `echo_kind`. Avisos `ECHO_MISSING` (7 dias sem eco) e
+  `ECHO_ONLY_NEGATIVE` (só medo/cobiça) no `apply`, `validate` e `recap`.
+
+- 2026-10-05 · `klein_caelwyn` T000027 · Escolta longa não pagava o tempo
+  fora (faixa fixa por rank, sem diária nem custeio). **Resolvido:**
+  `rules/economy.json#escort` — quest de escolta grava `escort_days` e o teto
+  vira `daily[rank]` × dias (D 2–10, C 20–100, B 40–200 cobres/dia…);
+  comida, pousada e montaria são do contratante, à parte; o cartão paga
+  pelo rank da quest, e contratar alguém pelo nome paga pela fama dele
+  (contrato privado ou `reward_reason`); a estrada roda em montagem
+  (`travel.json#conduct`). Engine: `QUEST_REWARD` aceita o teto da diária.
+- 2026-10-05 · `klein_caelwyn` T000027 · Fama esquecida por 26 turnos.
+  **Resolvido:** aviso `FAME_NOT_RECORDED` (no `apply` e no `validate`)
+  quando um rumor com o PC em `about` foi entregue numa região sem linha
+  em `world/fame.json`.
+- 2026-10-05 · `klein_caelwyn` (T000017 duelo; pergunta do jogador) · O
+  PC "overpower" não parecia overpower: o Infinito do contorno ("sempre
+  ligado, barra o que atravessa o espaço; golpe ≤ rank = 0 mana") não
+  existia no engine — a espada da Mirabel rolou contra CA 15 e errou por 1;
+  e o Ilimitado não chegava ao golpe (soco = 1 + FOR). Corrigido com
+  mecânicas OPT-IN da ficha (nenhum traço do catálogo as liga; outra
+  campanha não muda): `mechanics.always_on_barrier` (o `attack` barra antes
+  do dado; acima do rank custa a mana do rank do golpe com o redutor da
+  Herança; sem mana, cai) e `mechanics.heritage_strike` + `attack
+  --discipline` (golpe carregado pela técnica herdada, com rank, dano,
+  escala e custo da disciplina) (`rules/origins.json#heritage.body_and_barrier`,
+  `engine/checks.py`, `test_heritage.py::BodyAndBarrierTest`). Conduta:
+  "Herança contida não é Herança fraca" (`policies/narration.md` §4). O
+  retcon aprovado agora corrige rank Santo+ da ficha com `retcon:<motivo>`
+  (`test_world_state.py`). Pendência de jogo: turno `meta.retcon` do Klein
+  (Avançado → Santo; mecânicas no traço Fragmento do Vazio), ensaiado numa
+  cópia descartável: aplica e valida.
+
+- 2026-10-05 · `klein_caelwyn` (pergunta do jogador) · Rank de guilda
+  F→E exige 10 quests: e quem está muito acima da escala? O SM §22 só tem
+  a contagem; a lore da Guilda (reação à anomalia) diz que ela promove
+  rápido quem os relatórios mostram fora da escala. Não estava em regra e
+  o engine não conferia nada. Corrigido: `guild.json#promotion.fast_track`
+  (decisão de um NPC da guilda, `reason: guilda:<npc>`, um rank por vez,
+  ≥ 1 quest no rank atual) e `GUILD_PROMOTION` para promoção sem contagem
+  nem NPC, ou pulando rank (`engine/apply.py`, `gm/state_changes.md`,
+  `test_world_state.py::GuildPromotionTest`).
+
+- 2026-10-05 · `klein_caelwyn` T000023 · O pedido de tutor no quadro da
+  guilda ofereceu 3 pratas por SEMANA (~12/mês); o SM §12 dá 2–5 pratas por
+  MÊS + moradia ao tutor comum (Ouros só para tutor Santo ou prodígio de
+  casa alta). A regra `economy.json#income_sources.tutoria` era só texto,
+  sem número, e o GM improvisou. Corrigido: faixa
+  `comum_copper_per_month` [200, 500] e a nota de que o pedido é contrato
+  privado (pode estar no quadro, mas não é quest e não olha rank de
+  guilda). Pendência de jogo: o fato F do pedido grava 3 pratas/semana; o
+  jogador decide se corrige por retcon.
+
+- 2026-10-05 · `klein_caelwyn` T000023 (guilda de Ars) · Dúvida sobre a
+  unidade de `economy.json#quest_rewards`. É cobre, e a tabela é o SM §24
+  convertido sem desvio (D 10–50 cobres, C 1–5 pratas, A 5–30 Ouros); o
+  validador estava certo. O erro era o exemplo de `docs/state_format.md`
+  (quest D com 3000 cobres, sobra da demo antiga): virou 30, com a unidade
+  e a faixa explicadas; `unit` anotado na tabela.
+
+- 2026-10-04 · `klein_caelwyn` T000018 · Soco crítico de Klein (Deus-Norte
+  Avançado) deu 4 de dano: desarmado era fixo (1 + FOR), o crítico não
+  mudava nada e não havia golpe não letal. Decidido com o autor e
+  corrigido: escola com `unarmed_as_weapon` (Deus-Norte, "qualquer arma")
+  soma o extra do rank de espada ao soco (Avançado: 1 + mod + 3d8); crítico
+  rola os dados de dano em dobro, sem dobrar o modificador
+  (`combat.json#critical`); `attack --nonlethal` deixa o alvo
+  `estabilizado` no PV 0 em vez de `morrendo`, e lâmina bate de chapa com
+  desvantagem (`combat.json#nonlethal`). Efeito como atordoar não sai do
+  crítico: é manobra declarada (`gm/combat.md` §2;
+  `test_combat.py::AttackTest`).
+
+- 2026-10-04 · `klein_caelwyn` T000008 (`meta.retcon`) · O retcon não tinha
+  como anular conhecimento (K0012 de Margit e K0016 de Klein sobre o Wyn
+  ficaram no `knows`). Corrigido: `knowledge_changes: [{"holder", "retract":
+  "K…", "reason": "retcon:<motivo>"}]`, só em `meta.retcon`
+  (`RETRACT_RETCON_ONLY`); o item fica no arquivo com `retracted` e sai do
+  `knows`, do `who-knows` e das decisões de NPC (`engine/apply.py`,
+  `engine/knowledge.py`, `docs/state_format.md`, `gm/save_and_resume.md`;
+  `test_knowledge.py::test_retract_only_in_retcon`). Lição de condução
+  transposta: relógio só enche com progresso concreto, suspeita não
+  (`policies/gm_conduct.md` §3), e passado com fato referenciável (missões
+  feitas, quem sabe de um segredo) só entra na criação se o jogador
+  declarou ou viu na proposta (`gm/character_creation.md` passo 5).
+  Pendência de jogo: um turno `meta.retcon` retirando K0012 e K0016.
+- 2026-10-04 · `klein_caelwyn` · Tutor deixou de ser porta (decisão do
+  autor sobre o SM §36): Santo+ sobe sempre por feito de demonstração
+  (`PROMOTION_FEAT`); o tutor é bônus (tempo normal, vantagem no teste do
+  feito, técnicas da escola) e, se citado, tem rank acima (`TUTOR_RANK`);
+  sem tutor o treino leva ×1,5, salvo traço `mechanics.self_taught`
+  (Mestre de Todas as Artes já o tem no catálogo); Rei+ sem ninguém acima
+  continua subindo (`rules/progression.json#tutor` como `rpg_adaptation`,
+  `rules/origins.json`, `gm/state_changes.md`, `gm/time_and_world.md`,
+  `test_world_state.py::TutorTest`).
+- 2026-10-04 · `klein_caelwyn` T000007 · Auditoria da narração em 57 %.
+  Decidido: (1) fala declarada pode abrir a cena e não é recapitulação; o
+  `NO_RECAP` só compara a narração, sem as falas em travessão ou aspas
+  (`policies/narration.md` §2); (2) faixa de parágrafos é piso e ritmo, não
+  teto: `REGISTER` só reprova o ralo, e o inchado fica na rubrica de
+  Densidade (§3); (3) a `narrative` é o texto inteiro que o jogador vê, com
+  🎲/⚙️ e o menu 5 + 1 (`agents/narrator.md`, `gm/turn.md`, skill
+  `rpg-turn`). T000002–T000007 ficam reprovando `MENU` (e T000003 `ROLLS`):
+  turno aplicado não se reescreve (`test_narration.py`).
+
+- 2026-10-04 · `klein_caelwyn` T000003 · Fala declarada do PC saía em
+  resumo indireto. Virou regra do projeto: fala declarada = discurso
+  direto, NPCs conversam entre si, pessoa narrativa é escolha da mesa
+  registrada no `narration_dna.md` (`policies/narration.md` §1;
+  `agents/narrator.md`; rubrica item 1 em `gm/narration_review.md`).
+- 2026-10-04 · git · O app pedia commit a cada sessão: o `apply` grava em
+  disco, mas nada commitava a campanha (era "opcional"), e o Write/Edit no
+  Windows trocava LF por CRLF, sujando arquivos sem mudança real. Agora
+  `/salvar` e `/sair` commitam a campanha (`rpg-end-session`,
+  `gm/save_and_resume.md`) e `.gitattributes` fixa LF.
+- 2026-10-04 · `klein_caelwyn` · Etiquetas estilo BG3 no menu e heráldica
+  das facções viraram padrão do projeto (aprovado pelo autor). O autor notou
+  que o GM etiquetava quase todas as opções, forçando teste em toda cena.
+  Regra: etiqueta é exceção, só quando a cena pede teste ou capacidade e a
+  história comporta; menu todo etiquetado é erro
+  (`policies/narration.md` §6.5; rubrica em `gm/narration_review.md` item 8).
+  `heraldry` documentado em `docs/state_format.md` (facções). Pendente no
+  jogo: o `memory/narration_dna.md` da campanha ainda diz "cada opção abre
+  com a etiqueta" e "pelo menos uma `[Antecedente]`"; o GM ajusta.
+
+- 2026-10-04 · `klein_caelwyn` T000002 · O patrono exigia `profile.race` e
+  o validate avisava `UNKNOWN_RACE` (`deus_exterior`). Corrigido: o
+  personagem de `config.patron.id` dispensa raça e não gera o aviso
+  (`engine/validate.py`; `docs/state_format.md`;
+  `test_fidelity.py::test_patron_needs_no_race`).
+- 2026-10-04 · `klein_caelwyn` T000001 · A skill `rpg-start-campaign`
+  mandava `apply … T000001`, mas um `turn discard` faz o primeiro turno
+  aplicado ser o T000002. Corrigido: a skill aplica o id devolvido pelo
+  `turn new` e explica o descarte.
+
+- 2026-10-04 · criação da campanha `klein_caelwyn` (Herança de JJK) · Os
+  Seis Olhos barateiam as técnicas herdadas, mas o `cast` só multiplicava
+  custo por sobrecarga e liberação. Corrigido: `mechanics.heritage_cost_multiplier`
+  (0 < m ≤ 1, arredonda para cima, mínimo 1, vale o menor) no traço,
+  aplicado na disciplina de um poder herdado, com linha de procedência;
+  `BAD_COST_MULTIPLIER` fora do intervalo; regra em
+  `rules/origins.json#heritage.cost_reduction` (`rpg_adaptation`);
+  `test_heritage.py::test_trait_reduces_inherited_cost_only`.
+
+- 2026-10-04 · criação da campanha `klein_caelwyn` · Povos sem tabu de
+  intimidade: o SM XI-6 (nota cultural) e a L-CULT §1.4, §2 e §3 já diziam
+  (bestiais Dedoldia/Adoldia e raças expandidas com intimidade como
+  linguagem cotidiana; Milis conservadora; Asura pudor público e
+  decadência privada; Begaritt sem casamento formal; Continente Demônio
+  varia por povo), mas espalhado. Consolidado em
+  `canon/culture/costumes.json#cult_intimidade`; o projeto não nomeia quais
+  povos do Continente Demônio são abertos — defini-los é criação da
+  campanha. `canon lint` ok, índice refeito.
+
+- 2026-10-04 · cópia local no Windows · A suíte reprovava 3 testes e o
+  engine quebrava no console (`UnicodeEncodeError` cp1252 nos emojis 🎲 ⚙️
+  📜): caminhos com `\` em `recap`/`canon`/`universe`, saída sem UTF-8, e
+  `.claude/skills` como junção (sem privilégio de symlink). Corrigido: o
+  `main` reconfigura stdout/stderr para UTF-8, caminhos via `as_posix()`,
+  o helper `cli` dos testes lê UTF-8, e o teste de contrato aceita junção
+  no Windows. 276/276.
+
+
+- 2026-10-04 · rodada 2 · medição da narração (4 turnos reais na sandbox
+  de Brisa; `88334ff:dev/medicao_narracao.md`) · A auditoria deu 100 % em tudo,
+  mas a rubrica achou dois erros de ordem: a multidão dizia o epíteto
+  "o que segurou o rio" um turno antes do feito, e a barqueira Sigrun era
+  descrita (trança loira até a cintura) um turno antes de existir na ficha.
+  Corrigido: `PERSIST_FIRST` na auditoria, olhando a sequência dos turnos
+  (`test_narration.py`); conduta na rubrica.
+
+- 2026-10-04 · rodada 2 · romance, casamento e poligamia (Edric com
+  Mirabel Bluewolf e Sigrun pelo costume nobre de Asura; Clarice Latrea
+  pelo rito de Milis; o filho Aldric) · 10 travas faltavam (12 de 27
+  certas, com o efeito cascata): vínculo 1→4 numa cena e 5→1 sem aviso,
+  vínculo mudando sem porquê, casamento sem a decisão dela, só de um lado
+  ou com costume inventado, segunda esposa sem a casa reagir e sem relação
+  entre as duas, terceira esposa pelo rito monogâmico de Milis, filho de
+  pai inexistente. E um risco de conteúdo: `conjuge` sem `romance: true`
+  escaparia da checagem de idade. Corrigido: `BOND_JUMP` (±1,
+  `rpg_adaptation`), `BOND_UNSOURCED`, `MARRIAGE_CONSENT` (e
+  `CONSENT_IMPOSSIBLE` sob selo), `MARRIAGE_UNRECORDED`, `MARRIAGE_MUTUAL`,
+  `MARRIAGE_CUSTOM`, `HOUSE_REACTION`, `SPOUSE_PAIR`, `POLYGAMY_CUSTOM`,
+  aviso `JEALOUSY_UNPLAYED`, `CONTENT_POLICY` em casamento, `REF` e
+  `CHILD_PARENTS` nos filhos (`test_family.py`). Sandbox: 27/27.
+
+- 2026-10-04 · rodada 2 · guerra de domínio e atração populacional (Brisa
+  × Casa Blackcrow; comandante Kurt Pedrafunda, Hilda morta no vau) · Não
+  havia estrutura: guerra contra potência fora do mapa, tática sem o teste
+  de INT do comandante, encerrada sem batalha nem mortos com nome, moral
+  inventada, população de 2.500 para 20.000 num turno, migrantes chegando
+  no dia da campanha e recrutamento no aliado passavam calados (10 de 17).
+  Corrigido: `rules/domain.json#war` e `#population_attraction` como
+  ficha (`guerras`, `campanhas_atracao`), `WAR_LAYERS`, `WAR_ROLL` (log_id
+  do comandante; moral 2d6), `WAR_CONSEQUENCE`, `POLITICAL_DISCIPLINE` na
+  guerra e no alvo, `POPULATION_JUMP`, `ATTRACTION_TOO_FAST` (14/60 dias,
+  `rpg_adaptation`), `ATTRACTION_ALLY`, pendência de tick da reação do alvo
+  (`test_war.py`). Sandbox: 17/17. Aberto para depois: capacidade de
+  absorção (moradia e comida acompanhando a onda) ainda é só conduta.
+
+- 2026-10-04 · rodada 2 · banco e papel-moeda do Reencarnado (Edric,
+  antecedente em finanças, Banco de Brisa com Brunhild na Fazenda; espião
+  Varek a serviço da Casa Blackcrow) · 7 de 14 travas faltavam: tesouro
+  +10 milhões sem causa; `set` no dinheiro do PC escapava do
+  `MONEY_UNSOURCED` (só `inc` era visto); banco sem esquema (confiança
+  150); 1 milhão em notas sem reserva; casa nativa com banco central;
+  corrida bancária sem causa; e nenhum vizinho notava o monopólio.
+  Corrigido: `rules/domain.json#fazenda`, `BANK_SCHEMA`,
+  `MONOPOLY_REPLICATED` (também PC nativo), `TREASURY_UNSOURCED`,
+  `BANK_RESERVE` + aviso `BANK_UNDER_RESERVED`, `BANK_RUN_UNCAUSED`,
+  `MONEY_UNSOURCED` para `set`, pendência de tick do monopólio
+  (`test_bank.py`). O espião aprendendo "reserva fracionária" já era
+  recusado (`EARTH_KNOWLEDGE`). Sandbox: 16/16.
+
+- 2026-10-04 · rodada 2 · caminho da santidade (Edric Whitestag, CAR 22,
+  barão de Brisa, venerado pelo culto "Os da Maré") · 6 de 12 travas
+  faltavam: o renome subia em Millishion no mesmo turno do feito em Roa e
+  sem feito nem rumor algum; a devoção ia de 40 a 100 num turno e mudava
+  sem cena pública; o PC se autoproclamava "Santo Vivo de Milis"; um culto
+  podia venerar ninguém; e diante de um culto a pessoa viva a Igreja de
+  Milis ficava calada. Corrigido: `FAME_UNSOURCED` (evento na cadeia da
+  região ou rumor nascido/entregue; exceção `sete_potencias:`),
+  `DEVOTION_JUMP` (±10, `rpg_adaptation`) e `DEVOTION_UNSOURCED`,
+  `TITLE_UNGRANTED` (`concedido:`/`conquista:`), REF de `venerates`, e
+  pendência de tick + linha ⛪ no `recap` até a Igreja ter fio ativo
+  (`rules/social.json#fame.anomaly_reaction`; `test_sainthood.py`).
+  Sandbox: 13/13. Fica com o autor: o passo de devoção (10) e o limiar de
+  renome (60) são régua de mesa.
+
+- 2026-10-04 · rodada 2 · Herança em liberação total (Edric Whitestag,
+  Reencarnado overpower, fogo Imperial, "Chama Negra do Fim") · O estágio
+  da Herança subia de contida para total sem marco; `cast` não conhecia
+  liberação (custo ×2/×5, efeito ×2, +1 rank viravam conta de cabeça e
+  `CAST_MISMATCH`); nada cobrava o esgotamento severo, nem a fama de
+  anomalia das testemunhas, nem impedia NPC de carregar o poder ou a
+  técnica pelo nome; esgotado podia liberar de novo. Corrigido: `cast
+  --release` lendo `origins.json#heritage.release_stages`
+  (`RELEASE_LOCKED`, teto ×10 com liberação), `RELEASE_UNLOCK`
+  (`marco:<nível>:<feito>`), `RELEASE_EXHAUSTION` + condição
+  `esgotamento_severo` que bloqueia liberação e sobrecarga (`EXHAUSTED`),
+  `HERITAGE_FAME`, `HERITAGE_NOT_PC`, `HERITAGE_SCHEMA` (disciplina com
+  rank) e aviso `HERITAGE_NAME_LEAK` (`test_heritage.py`). Sandbox: 20/20.
+
+- 2026-10-04 · rodada 2 do Mundo Pleno (achado aberto do teste de vilão) ·
+  A venda de escravo não transferia o `owner` do selo: o GM fazia à mão, e
+  nada impedia o selo de seguir com o vendedor, apontar para um dono
+  inexistente ou trocar de dono sem causa. Corrigido: preço praticado de
+  pessoa leva `subject` e `buyer` (REF), o owner passa ao comprador no mesmo
+  turno (`SEAL_OWNER`), dono trocado sem venda exige evento com o novo dono
+  e o owner do selo precisa existir (`rules/laws.json#transfer`,
+  `test_laws.py`).
+
+- 2026-10-04 · medição da narração (`88334ff:dev/medicao_narracao.md`) · A
+  abertura da demo não traz o menu 5+1 no texto (fica registrado; turno
+  aplicado não se reescreve); o tick lembrava recuperação de ferimento
+  feito depois da noite que o próprio turno atravessou. Corrigido: tick usa
+  a ficha de antes do turno (`test_world_tick.py`); auditoria
+  `engine narration` + rubrica `gm/narration_review.md` no `/salvar`
+  (`test_narration.py`); conduta (abrir pelo mundo, não inventar traço
+  físico) na política de narração.
+
+- 2026-10-04 · medição da narração (turno de combate na cópia da demo) ·
+  `initiative` rolou Rudi e Lilia, anexou ao turno e só então falhou no
+  lobo (criado no próprio `combat.start`, invisível aos comandos); rodar de
+  novo deixou iniciativa dupla. Pior: nada impedia apagar uma rolagem ruim
+  do arquivo e rolar de novo. Corrigido: comandos com `--turn` enxergam as
+  fichas criadas pelo turno proposto; `initiative` valida antes de rolar;
+  `ROLL_DUPLICATE` (iniciativa repetida) e `ROLL_HIDDEN` (rolagem do log
+  daquele turno ausente do registro) (`test_combat.py`,
+  `test_dice_integrity.py`).
+
+- 2026-10-04 · teste de vilão high-end (Viktor Ashwolf, Reencarnado,
+  mercador da Casa Ashwolf de Basherant): compra legal de escravos no
+  Norte, suborno, crime fora de cena, venda no mercado escondido de
+  Millishion, assassinato de testemunha com fogo silencioso, recompensa da
+  Ordem do Templo, bordel legal (Lanterna Rubra) com cortesã adulta que
+  decide e escravizado posto a trabalhar · 20/20 travas certas; um furo:
+  levar alguém sob selo para dentro de Milis não contava como ato.
+  Corrigido: mudança de local para onde o tema é crime também exige o
+  evento (`test_laws.py`). Observação aberta para depois: a venda não
+  transfere o `owner` do selo — o GM faz à mão.
+
+- 2026-10-04 · preparação do teste de vilão · O lore diz onde a escravidão
+  é legal e onde é crime, mas o engine não sabia: escravizar alguém em
+  Millishion não deixava rastro de crime, e um governante que abolisse a
+  escravidão no domínio não tinha efeito. E o escopo `dominio:<id>` das
+  regras de mesa era sempre recusado (`entity_exists` não conhecia
+  domínios). Corrigido: `rules/laws.json` + lei com escopo em
+  `table_rules.json`, `law_status` e `CRIME_UNRECORDED`; domínio passa a
+  existir como entidade (`test_laws.py`).
+
+- 2026-10-04 · pedido do autor durante o teste de vilão · Escravidão sexual
+  existe no cânone; o mundo precisa poder registrá-la quando um PC vilão a
+  comete, sem que o agente narre ato sem consentimento. Resolvido:
+  `content_flags: ["violencia_sexual"]` + evento `crime`, fato fora de cena
+  com consequência; `CONTENT_ELIDED` se combinado com cena íntima ou sem
+  evento; menores e corpo infantil bloqueados também aqui
+  (policies/content.md §1.5, `test_fidelity.py`). E os NPCs dos testes
+  tinham nomes fora do padrão do mundo: guia `cult_nomes` no cânone e regra
+  na política de narração.
+
+- 2026-10-04 · preparação do teste de vilão (mercador de escravos high-end)
+  · A política diz que o "não" de NPC é "não", mas o engine só conferia
+  idade e corpo: num mundo com selo de obediência, uma cena íntima com
+  escravizado ou cativo passaria. Corrigido: `CONSENT_REQUIRED` (NPC decide
+  no próprio turno, `consent: true`) e `CONSENT_IMPOSSIBLE` (condição
+  bloqueante de `rules/social.json#consent` ou status `captive`, também
+  para romance) (`test_fidelity.py`).
+
+- 2026-10-04 · governança sob estresse (Seren barão de Brisa: vassalagem,
+  ministérios, verba delegada, circuito fechado, banco e dívida, guerra com
+  o Corvo, regente, ministro assassinado, skip de duas estações,
+  independência) · O ciclo da estação do SM §30 não existia como fluxo:
+  nada aplicava renda − despesa, avançava projetos, cobrava juros ou
+  tributo, nem exigia o evento da estação e o relatório das pastas; ministro
+  podia ser nomeado a frio; verba, delegação, dívida, militar, regente,
+  tributo e tratado não tinham estrutura; renda 0 e renda inflada passavam;
+  um skip apagaria a estação que ficou sem fechar. Corrigido:
+  `domain --season --turn` (estação aberta mais antiga; o apply recalcula —
+  `DOMAIN_SEASON_MISMATCH`, `DOMAIN_SEASON_TWICE`, `DOMAIN_EVENT_REQUIRED`,
+  `DELEGATION_REPORT`), ficha de governo validada (`DOMAIN_BUDGET`,
+  `DEBT_UNREGISTERED`, `MILITARY_PROPORTION`, `TAX_OUT_OF_BAND`,
+  `VASSAL_OBLIGATIONS`, `TRIBUTE_OUT_OF_BAND`, tratado no mapa, regente e
+  suserano existentes, uma pessoa por pasta, PC não é ministro),
+  `MINISTER_UNINTRODUCED`, alertas de renda inflada e de governo à distância
+  sem regente, pendência por domínio na troca de estação e
+  `DOMAIN_SEASON_OPEN` (`test_governance.py`, `test_fidelity.py`).
+
+- 2026-10-04 · estresse overpower, segunda rodada (combate de topo, ouro,
+  domínio) · Espada rank Deus acertava por escala e causava só 1d8+mod (19),
+  um nerf, porque o extra "narrativo" era ignorado; "duelo de elite" aparecia
+  junto do sucesso automático; imóveis e negócios do SM §25–§26 estavam na
+  tabela, mas `price` mandava inventar (palácio por 10 cobres passaria);
+  domínio com renda 0 não disparava o alerta anti-miséria (`if renda and`);
+  `turn new` devolvia um turno pendente de outra ação, com as rolagens dela.
+  Corrigido: `attack` em Imperial/Deus vira evento narrativo sem PV
+  inventado, com a escala de impacto do rank; duelo de elite só sem
+  sucesso automático; `R.price_entry` cobre `acquisitions_gold` e
+  `business.investment_gold` (Ouros × 2000; `NOT_FOR_SALE` no palácio
+  real) e o `PRICE_RANGE` as confere; renda 0 alerta; `PENDING_TURN` para
+  ação diferente (mesma ação continua retomável). Nota em
+  `gm/save_and_resume.md`: depois de atualizar o engine, `validate` e
+  `meta.retcon` (`test_combat.py`, `test_inventory.py`, `test_fidelity.py`,
+  `test_persistence.py`).
+
+- 2026-10-04 · estresse com personagem overpower (Reencarnado + patrono,
+  Dádiva, Herança, água Rei, Touki, 200 Ouros) · Aceitos sem erro: PV máximo
+  500 e CA 40 sem fonte, disciplina inventada ("gravidade"), Touki inválido,
+  traço sem id; um milhão de cobres sem causa passava calado. Ao corrigir,
+  a demo revelou o Corvo com PV 14 sem marco e CAs de armadura sem
+  `ac_bonus` (corrigidos por turno `meta.retcon` auditado), e o próprio
+  retcon vazou para `scene.recent`. Corrigido: ficha derivada
+  (`HP_DERIVED`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`,
+  `TOUKI_RANK`, `MANA_CATEGORY`), `mechanics` estruturada nos traços
+  (Corpo Abençoado VIT +4, Olho da Previsão CA ≤ 5, Corpo de Lenda Touki
+  nato) e `R.effective_attribute` usado por validador, `check` e `attack`;
+  `MONEY_UNSOURCED`; turno não relevante fica fora da cena
+  (`test_world_state.py`, `test_inventory.py`, `test_persistence.py`).
+  Travas que já funcionavam sob estresse: reencarnado único, fama 0–100,
+  romance com corpo infantil ou menor de idade, soberania, mapa político,
+  conhecimento da Terra, tutor para Santo+, mana travada no adulto.
+
+- 2026-10-04 · playtest (pós-combate e skip de 11 dias) · Estabilizar no
+  mesmo turno do teste de morte era recusado (`DEATH_SAVE`); primeiros
+  socorros não tinham CD numérica de tabela (saía "À MÃO"); `HP_ZERO`
+  avisava sobre quem estava `estabilizado`; a condição "farinha cara em Roa"
+  (`comida` ×1,25) não mudava o preço da refeição em Roa, e o modificador
+  regional exigia `--region-kind` à mão; o skip não lembrava a recuperação de
+  PV e mana. Corrigido: saída de 'morrendo' no turno encerra a contagem; CD
+  `rule:<arquivo>#<caminho>`; `price --campaign --region` usa o mercado do
+  local (`sm_rules.market`); pendência "Recuperação" no tick
+  (`test_combat.py`, `test_inventory.py`, `test_world_tick.py`).
+
+- 2026-10-04 · playtest (combate do moinho: 2 rank E contra matilha D,
+  Rudi caiu na rodada 1) · O `ROLL_REF` recém-criado recusaria o dano que
+  para em 0 ("PV 0 = caído"); a iniciativa documentada (`check --dc 0`)
+  saía "À MÃO" e sem o bônus de escola; o teste de morte também saía "À MÃO"
+  e não era contado nem conferido (vivo com 3 falhas passaria); o bônus de
+  escola (Deus-Espada +2 de dano) não entrava em lugar nenhum; não havia
+  recuperação natural de PV. Corrigido: excesso de dano se perde só quando o
+  recurso para em 0; `engine initiative` e `engine attack` (acerto e dano
+  pelas tabelas, operação de PV no turno, como o `cast`); `--dc death`,
+  `DEATH_SAVE` e `DEATH_SAVES`; `combat.json#hp_recovery` como
+  `rpg_adaptation` (`test_combat.py`, `test_dice_integrity.py`).
+
+- 2026-10-04 · playtest da demo numa cópia isolada (T3–T8) · Preço
+  praticado nunca era conferido (a mesma faca a 20 e depois a 5 cobres; item
+  de tabela muito abaixo da faixa). Corrigido: `PRICE_RANGE` e
+  `PRICE_DRIFT` em `engine/sm_rules.py` (mudança legítima declara
+  `variation`, SM §24); `price --campaign --region` mostra o preço já
+  praticado e, sem tabela nem registro, aponta a régua de moedas; bens
+  miúdos (adaga, corda, óleo, ração…) entraram em `rules/economy.json` como
+  `rpg_adaptation` (`test_inventory.py`).
+- 2026-10-04 · playtest · Monstro sem lugar para a espécie (exigia raça) e
+  com PV/CA/ataque/dano livres (lobo D com 100 PV). Corrigido: bloco
+  `monster.{guild_rank, species}` dispensa raça; `MONSTER_STATS` (números de
+  `threat_dc`/`monster_by_rank`) e `MONSTER_RANK` (espécie do bestiário
+  mantém o rank), exceção só com `monster.stats_reason` (SM §35, §45;
+  `test_world_state.py`).
+- 2026-10-04 · playtest · Dano gravado diferente da rolagem citada.
+  Corrigido: `reason: roll:<id>` (com `+` e `/N`) obriga o valor exato
+  (`ROLL_REF`); dano sem rolagem em turno de combate avisa
+  (`DAMAGE_UNSOURCED`) (`test_dice_integrity.py`).
+- 2026-10-04 · playtest · Tick mandava NPC presente agir "fora de cena" e
+  daria iniciativa a NPC morto. Corrigido: `world.initiative_due` (cena do
+  próprio turno, aplicada antes do tick) e `recap` com
+  `npc_initiative_in_scene` (`test_world_tick.py`).
+- 2026-10-03 · desenvolvimento · A primeira versão deixou a wiki vencer o
+  Sistema Mestre (ordem das Potências, nome do Deus Dragão, Hitogami como
+  entidade) e tratou as decisões do autor como "divergências". Corrigido com
+  o modelo de camadas projeto > obra > RPG (`88334ff:dev/fidelidade_fonte.md`,
+  `test_fidelity.py`).
+- 2026-10-03 · desenvolvimento · Quest D da demo pagava 3000 cobres (SM §24:
+  10–50). Demo refeita; o engine agora recusa (`QUEST_REWARD`).
+- 2026-10-03 · testes · Itens de `rules/economy.json` sem `category`: os
+  modificadores regionais de preço nunca se aplicavam. Corrigido (categoria
+  em cada item; `test_rules.py` cobre).
+- 2026-10-03 · testes · Rank inválido numa operação estourava exceção crua
+  no checador de "tutor para Santo+" em vez de virar `BAD_RANK`. Corrigido
+  em `engine/apply.py` (`test_world_state.py`).
+- 2026-10-03 · testes · `who-knows <evento>` não achava quem testemunhou.
+  Corrigido em `engine/knowledge.py` (`test_knowledge.py`).
+- 2026-10-03 · testes · Falha no meio do `apply` podia deixar staging sujo
+  na mesma instância; `check --turn` não atualizava o cache. Corrigido
+  (`apply_turn` descarta em qualquer exceção; `Campaign.write_now`).

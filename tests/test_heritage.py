@@ -5,9 +5,9 @@ Regras: rules/origins.json#heritage.release_stages — contida (custo normal), i
 (+1 rank, ×5 custo, destrave por marco MAIOR/SUPREMO, esgotamento severo ao fim);
 teto de cena = total + canto pleno + sobrecarga ×10; intransferível por alma (nativo
 nenhum aprende, o mundo apelida com palavras próprias). Achados da rodada 2 do Mundo
-Pleno (dev/achados.md): o estágio subia sem marco, o `cast` não conhecia liberação, e
+Pleno (dev/achados_feitos.md): o estágio subia sem marco, o `cast` não conhecia liberação, e
 nada impedia um NPC de carregar o poder ou a técnica pelo nome. Criação do Klein Caelwyn
-(dev/achados.md, 2026-10-04): o traço de eficiência da obra-fonte (os Seis Olhos) não tinha
+(dev/achados_feitos.md, 2026-10-04): o traço de eficiência da obra-fonte (os Seis Olhos) não tinha
 como baratear o custo herdado — rules/origins.json#heritage.cost_reduction.
 """
 

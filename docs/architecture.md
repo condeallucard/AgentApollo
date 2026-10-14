@@ -89,7 +89,8 @@ campaigns/_template/           esqueleto de campanha nova
 campaigns/<id>/                UMA CAMPANHA = UM SAVE VIVO (§4)
 tools/roll                     dados em shell POSIX (fallback sem Python)
 tests/                         unittest (biblioteca padrão)
-dev/achados.md                 caixa de entrada de achados de engenharia feitos em jogo
+dev/achados.md                 caixa de entrada: só os achados de engenharia abertos, feitos em jogo
+dev/achados_feitos.md          histórico dos achados resolvidos no Dev (o mais novo no topo)
 docs/                          auditoria, pesquisa, arquitetura, formato de estado, guia do jogador
 ```
 

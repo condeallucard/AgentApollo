@@ -6,7 +6,7 @@ recíproco, de costume do mundo, só entre adultos, com o NPC decidindo e cerim�
 registrada; quem já está na casa reage à entrada de alguém novo e cada par de cônjuges
 tem relação própria; poligamia só por costume que a aceita (o voto de Milis é
 monogâmico); filhos de pais reais e adultos. Achados da rodada 2 do Mundo Pleno
-(dev/achados.md): vínculo 1→4 numa cena, casamento sem a decisão dela ou só de um lado,
+(dev/achados_feitos.md): vínculo 1→4 numa cena, casamento sem a decisão dela ou só de um lado,
 segunda esposa sem a casa reagir, poligamia no rito de Milis, filho de pai inexistente.
 """
 

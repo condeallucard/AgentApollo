@@ -4,7 +4,7 @@ Regras: SM §30-A-2 (banco central, crédito, papel-moeda com lastro e dívida p
 monopólio do PC reencarnado num mundo pré-científico; vizinhos só veem o resultado e
 reagem por inveja, aliança e espionagem; colapso de confiança só com causa real), SM §24
 (anti-inflação: ouro não nasce de decreto) e rules/domain.json#fazenda. Achados da
-rodada 2 do Mundo Pleno (dev/achados.md): tesouro +10 milhões sem causa, notas emitidas
+rodada 2 do Mundo Pleno (dev/achados_feitos.md): tesouro +10 milhões sem causa, notas emitidas
 sem reserva, banco com confiança 150, casa nativa copiando o banco central, corrida
 bancária sem causa e o mundo calado diante do monopólio.
 """

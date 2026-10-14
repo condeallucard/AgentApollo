@@ -9,7 +9,7 @@
 
 1. ~~OOC geral pendente~~: mandado e aplicado pelo SESSÃO em 2026-10-11 (o `validate` da `klein_caelwyn`
    não mostra mais os três avisos; `dev/ooc-pendente.md` apagado). Depois, cinco achados do jogo resolvidos
-   (`96a11a2`, `29dadf5`, `6d820ec`, `d7a3288`, `9902854`; ver `dev/achados.md`, Resolvidos).
+   (`96a11a2`, `29dadf5`, `6d820ec`, `d7a3288`, `9902854`; ver `dev/achados_feitos.md`).
 2. **O piloto j3 rodou com o OK do autor (2026-10-11) e está pausado no T07 de 30.** Para continuar, o
    autor diz "continue o j3" (o OK do piloto já está dado; a pausa foi só para o `/clear`). Procedimento no §3.
 3. **Pedido do autor durante a run: ritmo mais rápido**, para ter mais decisões em 30 turnos: turno
@@ -50,6 +50,9 @@
 11. **Leva de 2026-10-13/14 (feita, no `main`):** achado do corpo de NPC por raça (T178–T181) **fechado sem código**
    (`c4b3eb6`; contraria `races.json#individual_variation`). Achado da escala (T189) resolvido com **`engine scale`**
    (`674a994`): a escala sai sem dado, e a skill `rpg-combat` não manda mais rolar `check` para isso. OOC entregue.
+12. **2026-10-14, pedido do autor:** `dev/achados.md` agora só tem os **abertos** (achado novo no fim); os
+   resolvidos foram para **`dev/achados_feitos.md`** (o mais novo no topo). Motivo: o DM gravou o achado do
+   T190–T192 (Infinito nerfado) no topo de Resolvidos. Ao resolver um achado, mova a entrada para lá.
 
 ## 1. Estado
 

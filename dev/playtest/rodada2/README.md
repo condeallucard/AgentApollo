@@ -2,7 +2,7 @@
 
 Roteiros jogados pelo `driver.py`, sempre numa cópia isolada em `/tmp/rpg-playtest-<nome>`
 (nunca a demo nem o workspace real). Cada um imprime ✅/🔴 por caso e o placar final;
-os achados e as correções estão em `dev/achados.md` (Resolvidos de 2026-10-04, rodada 2).
+os achados e as correções estão em `dev/achados_feitos.md` (2026-10-04, rodada 2).
 
 | Roteiro | Frente | Placar depois da correção |
 |---|---|---|

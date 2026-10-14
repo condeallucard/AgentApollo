@@ -1,8 +1,7 @@
 # Próximo /goal — estresse do Mundo Pleno, rodada 3
 
-> Pronto para colar. A rodada 1 e a rodada 2 (2026-10-04) estão em `dev/achados.md`
-> (Resolvidos); os roteiros da rodada 2 em
-> `dev/playtest/rodada2/`.
+> Pronto para colar. A rodada 1 e a rodada 2 (2026-10-04) estão em `dev/achados_feitos.md`;
+> os roteiros da rodada 2 em `dev/playtest/rodada2/`.
 
 ```
 /goal Modo desenvolvimento. Leia AGENTS.md, RETOMAR.md, dev/achados.md e dev/playtest/README.md. Continue o estresse do Mundo Pleno SEMPRE em cópias isoladas (dev/playtest/driver.py e dev/playtest/rodada2/base.py — nunca a demo nem o workspace real), com personagens high-end/overpower e nomes no padrão de `python3 -m engine canon get cult_nomes`:

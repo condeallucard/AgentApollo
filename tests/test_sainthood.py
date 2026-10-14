@@ -5,7 +5,7 @@ Regras: SM §28 (fama viaja por boca — local em dias, regional em meses; exce�
 aprovação, nasce de feito testemunhado, presença e lenda), SM §29 (título se recebe),
 L-ORG §3/§6 e canon org_igreja_milis (reação teológica à anomalia: a Aceitação corteja,
 a Expulsão investiga — ao mesmo tempo). Achados da rodada 2 do Mundo Pleno
-(dev/achados.md): Millishion "ouvia" o feito de Roa no mesmo turno, a devoção ia de
+(dev/achados_feitos.md): Millishion "ouvia" o feito de Roa no mesmo turno, a devoção ia de
 40 a 100 num turno sem ninguém ver, o PC se autoproclamava Santo Vivo, um culto podia
 venerar ninguém e o mundo seguia calado diante de um culto a pessoa viva.
 """
