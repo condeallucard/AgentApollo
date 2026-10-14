@@ -53,6 +53,9 @@
 12. **2026-10-14, pedido do autor:** `dev/achados.md` agora só tem os **abertos** (achado novo no fim); os
    resolvidos foram para **`dev/achados_feitos.md`** (o mais novo no topo). Motivo: o DM gravou o achado do
    T190–T192 (Infinito nerfado) no topo de Resolvidos. Ao resolver um achado, mova a entrada para lá.
+   Esse achado foi resolvido em `7f4452f`, sem regra da mesa: `profile.combat_style` e a barreira sempre ligada
+   ("só para o que entra") na régua 📏, mais a linha do `attack` barrado e a regra do menu em `narration.md` §4.
+   OOC entregue: o DM grava o `combat_style` do Klein com o texto aprovado pelo jogador.
 
 ## 1. Estado
 

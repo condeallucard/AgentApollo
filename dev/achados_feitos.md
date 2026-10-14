@@ -4,6 +4,26 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-15 · klein_caelwyn T000190–T000192 (reclamação do jogador no T000193, válida) · **GM nerfou o
+  Infinito e o estilo de luta do PC.** O menu do T192 ofereceu "abrir o Infinito só para a espada dele e
+  aparar de verdade" e "gingar sem aparar", como se o Infinito ligado impedisse o corpo a corpo; o do T190
+  ofereceu usar a espada do inimigo. A ficha já dizia o certo ("o que ele autoriza passa"; escola Deus-Norte,
+  corpo é arma), e a sessão zero pediu Klein apelão como Gojo: luta de mãos nuas com o Infinito sempre
+  ligado, apara com ele, bate com ele ligado. O GM leu "barrado antes do dado" como trava para o próprio
+  PC. Dificuldades do GM: (1) nada na ficha diz em uma linha *como o PC luta* (estilo, arma ou não, como
+  apara), e a régua do `recap`/`turn new` não mostra isso; (2) o `attack` diz "barrado" para o golpe que
+  chega, mas não diz que o golpe que sai do PC passa, e o GM inventou a dúvida; (3) o "warm up" do jogador
+  era uma referência (meme do Goku) que o GM não conhecia e preencheu com aquecimento de boxe, sem
+  perguntar. Proposta: campo `profile.combat_style` (ou na voz do PC) impresso na régua 📏 do `turn new`, e
+  uma linha no `attack` contra quem tem `always_on_barrier` lembrando que o barrado é só o que entra;
+  referência cultural que o GM não conhece se pergunta em uma linha, sem inventar. Regra de mesa gravada na
+  campanha no T000193.
+  **Resolvido (`7f4452f`), sem regra da mesa:** a regra já existia (SM §39 erro 32), mas nada a punha na
+  frente do GM ao montar o menu. Entrou `profile.combat_style` (opcional; como o personagem luta, nas palavras
+  do jogador) na régua 📏 do `turn new` e do `recap`; o traço `always_on_barrier` aparece na régua com
+  `origins.json#…always_on_barrier.outgoing` (só para o que entra), e o `attack` barrado diz que o portador
+  segue agindo; `narration.md` §4 (opção não tira do PC o que a ficha dá) e `gm_conduct.md` §7 (referência do
+  jogador que o GM não conhece se pergunta). Medido: 2 opções assim em 193 turnos, então sem detector.
 - 2026-10-15 · klein_caelwyn T000189 (pergunta do jogador no T000190) · **Escala sem dado não tem
   comando.** Para saber se Santo contra Avançado era luta narrada (2+ ranks) ou estruturada, o GM rodou
   `check --skill atletismo --rank-of espada --vs-rank avancado --dc mundo:B` e anexou ao turno uma rolagem

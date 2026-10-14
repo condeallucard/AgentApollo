@@ -33,17 +33,3 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-- 2026-10-15 · klein_caelwyn T000190–T000192 (reclamação do jogador no T000193, válida) · **GM nerfou o
-  Infinito e o estilo de luta do PC.** O menu do T192 ofereceu "abrir o Infinito só para a espada dele e
-  aparar de verdade" e "gingar sem aparar", como se o Infinito ligado impedisse o corpo a corpo; o do T190
-  ofereceu usar a espada do inimigo. A ficha já dizia o certo ("o que ele autoriza passa"; escola Deus-Norte,
-  corpo é arma), e a sessão zero pediu Klein apelão como Gojo: luta de mãos nuas com o Infinito sempre
-  ligado, apara com ele, bate com ele ligado. O GM leu "barrado antes do dado" como trava para o próprio
-  PC. Dificuldades do GM: (1) nada na ficha diz em uma linha *como o PC luta* (estilo, arma ou não, como
-  apara), e a régua do `recap`/`turn new` não mostra isso; (2) o `attack` diz "barrado" para o golpe que
-  chega, mas não diz que o golpe que sai do PC passa, e o GM inventou a dúvida; (3) o "warm up" do jogador
-  era uma referência (meme do Goku) que o GM não conhecia e preencheu com aquecimento de boxe, sem
-  perguntar. Proposta: campo `profile.combat_style` (ou na voz do PC) impresso na régua 📏 do `turn new`, e
-  uma linha no `attack` contra quem tem `always_on_barrier` lembrando que o barrado é só o que entra;
-  referência cultural que o GM não conhece se pergunta em uma linha, sem inventar. Regra de mesa gravada na
-  campanha no T000193.
