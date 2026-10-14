@@ -31,6 +31,18 @@
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
 ## Resolvidos
 
+- 2026-10-15 · klein_caelwyn T000189 (pergunta do jogador no T000190) · **Escala sem dado não tem
+  comando.** Para saber se Santo contra Avançado era luta narrada (2+ ranks) ou estruturada, o GM rodou
+  `check --skill atletismo --rank-of espada --vs-rank avancado --dc mundo:B` e anexou ao turno uma rolagem
+  que não resolvia nada (CD 18 = `threat_dc.B`). O jogador estranhou a CD. Falta um modo de consulta
+  (ex.: `check --scale-only` ou `engine scale <c> --actor --vs-rank`) que devolva a resolução de
+  `ranks.json#scale_resolution` sem rolar nem anexar; e o `check --turn` poderia recusar `--dc mundo:`
+  junto com `--vs-rank` (ameaça e alvo misturados).
+  **Resolvido (`674a994`):** a causa era a skill `rpg-combat`, que mandava "Escala primeiro: `check … --vs`".
+  Entrou `engine scale <c> --actor --rank-of --vs|--vs-rank` (compara os ranks por `ranks.json#scale_resolution`,
+  sem dado nem log), e a skill e o `gm/combat.md` §0 apontam para ele. A recusa de `mundo:` com `--vs-rank` ficou
+  de fora: sem a instrução errada, o combo não tem motivo, e apareceu 1 vez em 190 turnos. A rolagem do T189 não
+  mudou nada (o turno a deixou "só como registro de escala"), então não há retcon.
 - 2026-10-12 · klein_caelwyn T000178–T000181 (reclamação do jogador no T000181) · **Corpo do NPC não
   segue a raça.** O retcon do T178 trocou a raça de Nadia (para meio-elfa) e manteve o corpo da raça
   anterior (1,84 m, "corpo cheio de curvas"); o jogador estranhou. `rules/races.json` não tem faixa de

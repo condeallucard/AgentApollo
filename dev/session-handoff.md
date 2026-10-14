@@ -1,4 +1,4 @@
-# Handoff do Dev — piloto do jogador cego pausado no T07 de 30; fio de mistério no main (2026-10-12, noite)
+# Handoff do Dev — piloto do jogador cego pausado no T07 de 30; fio de mistério e escala sem dado no main (2026-10-14)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
@@ -47,11 +47,14 @@
    (`git show 88334ff:dev/<plano>.md`: `plano_cd_quem_resiste`, `plano_defesa_e_estilo`, `plano_fios_longos`,
    `fidelidade_fonte`, `medicao_narracao`); as citações nas regras e nos testes apontam para lá. Branches velhas
    e a pasta `.claude/worktrees/estilo-treino` apagadas. Daqui em diante: plano feito sai da árvore no fim da leva.
+11. **Leva de 2026-10-13/14 (feita, no `main`):** achado do corpo de NPC por raça (T178–T181) **fechado sem código**
+   (`c4b3eb6`; contraria `races.json#individual_variation`). Achado da escala (T189) resolvido com **`engine scale`**
+   (`674a994`): a escala sai sem dado, e a skill `rpg-combat` não manda mais rolar `check` para isso. OOC entregue.
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 443 testes OK (2026-10-12, noite). `validate` válido nas duas campanhas (na
-  `klein_caelwyn`, só `ECHO_MISSING` e `REWARD_DUE`, de jogo; o fio de mistério fica inerte até o DM montar o quadro).
+- Tudo no **`main`**. Suíte: 444 testes OK (2026-10-14). `validate` válido nas duas campanhas (na
+  `klein_caelwyn`, só `PATRON_STINGY`, de jogo; o quadro da flecha já está montado desde o T000166).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 
