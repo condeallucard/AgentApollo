@@ -183,6 +183,22 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertEqual((res["degree"], res["rolls"]), ("blocked", []))
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
 
+    def test_barrier_only_stops_what_comes_in(self):
+        """Achado klein_caelwyn T000190–T000192: com o 'barrado' na tela, o GM ofereceu 'abrir a barreira para aparar
+        de verdade', como se ela travasse o portador. A régua do turn new e a linha do attack dizem que ela só para o
+        que entra (rules/origins.json#heritage.body_and_barrier.always_on_barrier.outgoing; SM §39 erro 32)."""
+        from engine import rules as R
+
+        u = self.reopen().universe
+        self.assertFalse(any("barreira sempre ligada" in line for line in R.scale_ruler(u, self.char())))
+        self.trait(always_on_barrier="agua")
+        ruler = R.scale_ruler(u, self.char())
+        self.assertTrue(any(line.startswith("barreira sempre ligada — Infinito (agua intermediario): só para o que entra")
+                            for line in ruler), ruler)
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        self.assertIn(f"{PC} segue agindo: a barreira só para o que entra", res["line"])
+
     def test_barrier_above_its_rank_costs_mana_and_falls_without_it(self):
         self.trait(always_on_barrier="agua")
         tid = self.propose(intent={"type": "combat.attack"})

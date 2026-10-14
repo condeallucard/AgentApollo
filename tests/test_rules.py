@@ -624,6 +624,15 @@ class SkillCheckTest(SandboxCase):
         self.assertEqual(data["pc_ruler"], ruler)
         self.assertIn("📏 Régua do PC", memory.recap_text(data))
 
+    def test_ruler_carries_the_players_combat_style(self):
+        """Achado klein_caelwyn T000190–T000192: o menu pôs a espada do inimigo na mão do PC que luta de mãos nuas.
+        O jeito de lutar que o jogador declarou (profile.combat_style) sai na régua do turn new, a cada turno; sem o
+        campo, nada muda."""
+        self.assertFalse(any(line.startswith("estilo de luta") for line in R.scale_ruler(self.u, self.char())))
+        ch = self.char()
+        ch["profile"]["combat_style"] = "mãos nuas, nunca arma"
+        self.assertIn("estilo de luta (do jogador; o menu respeita): mãos nuas, nunca arma", R.scale_ruler(self.u, ch))
+
     def test_check_prints_the_scale_of_the_attribute(self):
         """Impacto cotidiano (SM §6): a faixa do atributo efetivo sai junto com o dado, para a prosa narrar no piso."""
         res = checks.run_check(self.c, PC, "CAR", "15", rng=scripted(10))

@@ -104,7 +104,8 @@
           "field": "abilities.traits[].mechanics.always_on_barrier = \"<disciplina>\" (o rank vem da ficha nessa disciplina)",
           "rule": "engine attack contra o portador: golpe de rank ≤ ao da disciplina para antes do dado, sem custo; acima, custa a mana do rank do golpe (com o redutor da Herança se a disciplina é herdada) e para do mesmo jeito; sem mana para pagar, a barreira cai e o golpe passa. Sem rank (gente comum) = barrado",
           "spells": "feitiço contra o portador não passa pelo attack: o GM aplica a mesma régua (rank do feitiço × rank da barreira, custo pela tabela) com cast/roll no turno",
-          "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)"
+          "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)",
+          "outgoing": "só para o que entra: golpe, agarrão, toque e feitiço do portador saem com ela ligada; abrir ou desligar a barreira nunca é preço, condição nem opção de menu para ele lutar (interpretação generosa, SM §39 erro 32; achado klein_caelwyn T000190–T000192)"
         },
         "heritage_strike": {
           "field": "abilities.traits[].mechanics.heritage_strike = [\"<disciplina>\", ...] (cada uma com técnica herdada em abilities.heritage)",

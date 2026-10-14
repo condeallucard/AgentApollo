@@ -37,7 +37,7 @@
 | 29 | Rolar contra o que não ameaça / inimigo levanta "por drama" | resolução por escala; a decisão do duelo vale | engine (`check --vs`: sucesso automático) |
 | 30 | Épico no registro de rotina | registro épico (5–8 parágrafos, testemunhas, silêncio) | `policies/narration.md` §3 |
 | 31 | Nativo raciocinando como cientista / aprendendo a Herança | mundo pré-científico; irreplicável | `canon` MT-CAN-20; `rules/origins.json` |
-| 32 | Ambiguidade de poder usada como nerf | interpretação generosa | `policies/gm_conduct.md` §8 |
+| 32 | Ambiguidade de poder usada como nerf | interpretação generosa | `policies/gm_conduct.md` §8; `policies/narration.md` §4 (opção de menu); régua 📏 do `turn new` (`profile.combat_style`, barreira sempre ligada) |
 | 33 | Diais esquecidos na troca de chat | bloco de config em todo save | engine (`campaign.json#config`; `recap` mostra ⚙️ CONFIG) |
 | 34 | Continente Demônio só de chifrudos | Raça Demônio = rótulo político, mosaico humanoide | `canon` MT-CAN-18, `race_povos_demonio` |
 | 35 | Monstro-spawn / mesma caçada 3x / adaptação como escalada | fauna com ecologia, variedade, adaptação só de comportamento | `rules/fauna.json`; `gm/combat.md` |

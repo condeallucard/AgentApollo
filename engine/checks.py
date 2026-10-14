@@ -871,7 +871,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
             prov.append(f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
                         f"(rules/origins.json#heritage.body_and_barrier)")
-            return {"line": f"🛡️ {attacker} → {target}: barrado por {bname}, sem dado\n⚙️ " + " · ".join(prov),
+            return {"line": f"🛡️ {attacker} → {target}: barrado por {bname}, sem dado ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
+                            + " · ".join(prov),
                     "degree": "blocked", "damage": 0, "blocked": True, "rolls": []}
         prov.append(f"{bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
     scale = R.scale_resolution(u, rank, trank)

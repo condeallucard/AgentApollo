@@ -186,6 +186,12 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    "procurar no arquivo"). Se o jogador já escolheu uma opção assim, não
    se pesca o fato com oráculo: o que não existe sai por `/retcon` da fala,
    ou o PC diz o que de fato sabe (achado klein_caelwyn T000142–T000144).
+   **Opção não tira do PC o que a ficha lhe dá** (SM §39 erro 32): nada de
+   abrir ou desligar poder sempre ligado como preço ou condição para agir,
+   nem de opção que contrarie o estilo de luta da régua 📏
+   (`profile.combat_style`), como pôr arma na mão de quem luta sem ela. Na
+   dúvida sobre o que o poder permite, a leitura generosa; limite novo se
+   negocia fora da cena (achado klein_caelwyn T000190–T000192).
 5. **Etiquetas (estilo Baldur's Gate 3) são exceção, não enfeite.** Uma
    opção só leva etiqueta em colchetes quando a cena pede de fato um teste
    ou uma capacidade específica **e** isso cabe na história naquele

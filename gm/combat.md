@@ -57,7 +57,8 @@ Para cada ação:
      usam o rank da disciplina no acerto, no dano e na escala, e custam a
      mana do rank (com o redutor da Herança).
    - **Barreira sempre ligada** do alvo (traço `always_on_barrier`): o
-     `attack` barra antes do dado; feitiço contra ele, o GM aplica a mesma
+     `attack` barra antes do dado, e só o que entra (o portador bate, agarra e
+     conjura com ela ligada); feitiço contra ele, o GM aplica a mesma
      régua à mão (`rules/origins.json#heritage.body_and_barrier`).
    - **Não letal** (`--nonlethal`, quando o jogador quer derrubar sem
      matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com

@@ -354,6 +354,16 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
     mech = ((u.rules("swordsmanship").get("schools") or {}).get(school) or {}).get("mechanics", {}) if school else {}
     if mech.get("unarmed_as_weapon") and arts.get("espada"):
         lines.append(f"o corpo é arma (escola {school}): golpe desarmado a sério na escala da espada {arts['espada']}, não na do atributo")
+    # o menu nasce olhando a régua: sem estas linhas o GM tratou a barreira como trava e pôs arma na mão de quem luta sem (achado klein_caelwyn T000190–T000192)
+    style = (ch.get("profile") or {}).get("combat_style")
+    if style:
+        lines.append(f"estilo de luta (do jogador; o menu respeita): {style}")
+    for t in ab.get("traits") or []:
+        disc = isinstance(t, dict) and (t.get("mechanics") or {}).get("always_on_barrier")
+        if disc:
+            rule = ((u.rules("origins").get("origins") or {}).get("heritage") or {}).get("body_and_barrier") or {}
+            outgoing = (rule.get("always_on_barrier") or {}).get("outgoing", "só para o que entra")
+            lines.append(f"barreira sempre ligada — {t.get('name') or t.get('id')} ({disc} {arts.get(disc, 'sem rank')}): {outgoing}")
     return lines
 
 

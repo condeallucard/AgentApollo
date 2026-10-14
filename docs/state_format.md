@@ -240,6 +240,10 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   Enganação e Intuição contra esta ficha (`--dc vs:<id>`). Grava-se uma vez,
   quando a pessoa entra em teste social, e não muda por cena; do Santo para
   cima o rank já dá a linha (`rules/checks.json#forms`; `SOCIAL_CATEGORY`).
+- **Estilo de luta** (`profile.combat_style`, opcional, sobretudo no PC): como
+  o personagem luta, nas palavras do jogador (ex.: "mãos nuas, nunca arma; a
+  barreira fica ligada e é o aparar dele"). Sai na régua 📏 do `turn new` e
+  do `recap`; o menu não o contraria (`policies/narration.md` §4).
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`

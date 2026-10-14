@@ -128,7 +128,10 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
   decisão real, revelação ou cena de vínculo.
 - **Entre inventar e pular tempo, pula-se o tempo** (lição do projeto
   narutorpg): se o estado não tem o detalhe, oráculo (`gm/dice_and_oracle.md`)
-  ou pergunta ao jogador — nunca preencher por conveniência.
+  ou pergunta ao jogador — nunca preencher por conveniência. Vale para a
+  referência do jogador que o GM não reconhece (meme, cena de outra obra):
+  pergunta-se em uma linha, sem trocar por algo parecido (achado
+  klein_caelwyn T000191: o "warm up" do Goku virou aquecimento de boxe).
 
 ## 8. Mundo Pleno (SM XI)
 

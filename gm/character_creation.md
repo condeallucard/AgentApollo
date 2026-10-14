@@ -52,6 +52,9 @@ sempre em profundidade total. Só o **personagem** tem diais.
      criação = +2 atributo ou um dom menor);
    - **contornos** dos poderes conceituais, já com a leitura generosa
      (os únicos pontos que PRECISAM de acordo);
+   - **como o PC luta**, nas palavras do jogador (arma ou mãos nuas, como
+     apara, o que fica sempre ligado), em `profile.combat_style`: a régua
+     do turno o repete e o menu não o contraria;
    - **perfil do patrono esboçado** (se houver): nome, domínio,
      personalidade, motivo de ter escolhido esta alma, três diais
      (`gm/patron.md`);
