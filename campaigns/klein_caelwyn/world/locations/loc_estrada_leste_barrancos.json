@@ -1,0 +1,11 @@
+{
+  "id": "loc_estrada_leste_barrancos",
+  "canon_ref": null,
+  "name": "Barrancos da estrada leste",
+  "kind": "estrada",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "source_layer": "campanha",
+  "state": "Bem além de meio dia de cavalo a leste de Ars, a estrada desce entre dois barrancos de pedra e pinheiro; lugar bom para emboscada",
+  "changes": []
+}

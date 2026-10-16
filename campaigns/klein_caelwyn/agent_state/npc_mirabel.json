@@ -34,11 +34,11 @@
   ],
   "mood": "decidida",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Pede ao pai que conte o que ensinou ao herdeiro Caelwyn na galeria; Lorenz conta o Corte Celeste",
+    "turn": "T000202",
+    "decision": "Fica vermelha de raiva por ter sido pega, admite que copia o passo do duelo sem entender; o diagnóstico da mana bate na ferida dela; de costas, pergunta se pouca mana quer dizer nunca ou se o golpe foi feito para outra pessoa",
     "uses_knowledge": []
   },
   "reflections": [
@@ -49,8 +49,13 @@
         "K0195",
         "K0112"
       ]
+    },
+    {
+      "day": 162015,
+      "text": "Ele disse o que a casa sempre disse, a mana, mas disse que a técnica estava certa. Ninguém tinha dito a segunda parte.",
+      "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000123",
+  "last_appearance_turn": "T000202",
   "trajectory": "Da moeda de troca à espadachim dona de si: quer entender e alcançar a técnica dele; o afeto não está definido"
 }

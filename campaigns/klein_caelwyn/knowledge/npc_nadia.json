@@ -20,6 +20,126 @@
         "day": 162013,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn pede um suco no balcão; Kira, do povo-cão, vem farejá-lo de perto e pergunta se ele é o Wyn da cobra; Gerda o desafia da mesa para a queda de braço; Nadia olha uma vez e volta ao contrato",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn confirma a Kira quem é e dá o suco a ela; responde a Gerda que só com aposta de verdade; Gerda vem ao balcão e aposta a rodada da sala contra a melhor lâmina da banca dela",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1133",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn vence Gerda na queda de braço (três anos invicta na mesa dela) e paga a rodada da sala mesmo ganhando; Gerda o convida à forja dela amanhã de manhã para testar a lâmina que nunca vendeu",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000286",
+      "confidence": "high",
+      "id": "K1139",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn diz a Kira que os olhos dele veem demais e que não gosta de falar disso; ela respeita, segura a mão dele e o convida para andar até o cais",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1150",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Nadia assina o contrato e sai da Lanterna Velha para a rua",
+      "about": [
+        "npc_nadia"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1153",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Wyn, o de cabelo branco que ganhou de Gerda, estava de mão dada com a mulher-cão na mesa do meio",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1155",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
     }
   ]
 }

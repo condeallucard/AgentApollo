@@ -1,0 +1,160 @@
+{
+  "turn": "T000184",
+  "session": "S0007",
+  "base_revision": 180,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1143
+  },
+  "player_input": "Dizer a Gerda que amanhã vai buscar a lâmina, apenas, e que vai julgar de maneira leve e amigável. Virar o rosto para Kira, a um palmo dela: 'Você vai me farejar a noite toda? Não que eu esteja reclamando.'",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerda",
+      "npc_kira"
+    ],
+    "summary": "Klein diz a Gerda que amanhã só busca a lâmina e a julga de leve, amigável; depois provoca Kira por farejá-lo"
+  },
+  "relevant": true,
+  "consulted": [
+    "entities npc_gerda (quer a verdade sobre a lâmina)",
+    "entities npc_kira (calorosa, sem pudor de toque, detesta mentira; quer achar um cheiro que valha seguir)",
+    "canon/races/povos.json race_bestial (contato físico é gramática de afeto)",
+    "policies/content.md (adultos; interesse se conquista)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: conversa sem resistência. Gerda aceita o 'de leve' com a condição de não mentir e volta ao meio da sala, deixando a mesa aos dois. Kira responde à provocação ficando perto, diz que o povo dela fareja quem quer conhecer, e pergunta por que ele usa óculos escuros de noite: decisão do PC (verdade, desvio ou mentira).",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerda",
+      "decision": "Aceita que o Wyn busque a lâmina amanhã e julgue de leve, desde que não minta sobre defeito; volta ao meio da sala atrás de outro desafiante e deixa a mesa para ele e Kira",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_kira",
+      "decision": "Fica a um palmo dele, diz que ele cheira ao suco dela e que o povo dela fareja quem quer conhecer; bate com a unha na lente dos óculos e pergunta por que ele usa óculos escuros de noite dentro da taverna",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Apoia o queixo nas mãos na ponta da mesa e comenta que a pergunta dela é melhor que a da cobra",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerda",
+      "item": {
+        "belief": "O Wyn vem amanhã buscar a lâmina e promete julgar de leve, sem mentir sobre defeito",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O Wyn não se incomoda de ser farejado; usa óculos escuros de noite, dentro da taverna, e ela não sabe por quê",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn combina com Gerda buscar a lâmina amanhã e julgar de leve; Gerda o deixa com Kira, que diz que o povo dela fareja quem quer conhecer e pergunta por que ele usa óculos escuros de noite",
+      "actors": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "O Wyn combina buscar a lâmina de Gerda amanhã e julgar de leve (ela: 'mentir, não'). A sós na mesa, Kira diz que o povo dela fareja quem quer conhecer e pergunta por que ele usa óculos escuros de noite.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 14, mesa do meio da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_gerda",
+      "npc_kira",
+      "npc_nadia",
+      "npc_apeiron"
+    ],
+    "situation": "Gerda voltou ao meio da sala; na mesa, Kira está a um palmo do Wyn e perguntou por que ele usa óculos escuros de noite. Ela espera a resposta.",
+    "last_image": "A unha de Kira batendo na lente escura, tic, e os olhos âmbar presos nela"
+  },
+  "menu": {
+    "options": [
+      "Contar uma meia-verdade, sem tirar os óculos: \"Meus olhos veem demais. Com luz, então, é um inferno. Os óculos são pra eu conseguir dormir de noite.\"",
+      "Devolver com charme: \"Se eu tirar, você para de olhar pra mim e começa a olhar pros meus olhos. Prefiro assim.\"",
+      "Baixar os óculos só para ela, um segundo, por cima da lente, e subir de novo: \"Por isso.\"",
+      "Dizer a verdade sem dizer tudo: \"Porque o meu rosto é conhecido, e hoje eu queria ser só o Wyn.\"",
+      "Pegar a unha dela com dois dedos, sorrindo: \"Pergunta difícil. Troco por uma resposta sua: o que você está fazendo em Ars?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_kira",
+    "npc_gerda",
+    "npc_apeiron",
+    "loc_taverna_lanterna_velha"
+  ],
+  "content_flags": [],
+  "narrative": "📍 A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 14 da primavera de K450, noite · 📅 forja de Gerda amanhã de manhã · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\nKlein apoia o queixo na mão e sorri para Gerda.\n\n— Amanhã eu passo lá e busco a lâmina. Só isso. — Ele dá de ombros. — E eu julgo de leve, tá? Amigável. Ninguém sai chorando da própria forja por minha causa.\n\nGerda aperta os olhos.\n\n— De leve, tudo bem. — Ela aponta o dedo grosso para o nariz dele. — Mentir, não. Se ela tiver defeito, você me diz qual.\n\nEla espera o aceno dele, bate duas vezes na mesa e se levanta. O mercenário careca já está de volta à cadeira, esfregando o pulso, querendo revanche *dela*. Gerda volta para o meio da sala, gritando por outro desafiante, e deixa a mesa para os dois.\n\nKlein vira o rosto para o lado. Kira continua ali, com o queixo no ombro dele, e o nariz dela fica a um palmo do dele.\n\n— Você vai me farejar a noite toda? — pergunta. — Não que eu esteja reclamando.\n\nAs orelhas dela se viram para a frente. A cauda, que balançava solta, diminui o ritmo, devagar e larga.\n\n— Agora você cheira ao meu suco. — Ela ri baixo e não se afasta nem um dedo. — Entre o meu povo, a gente fareja quem quer conhecer. Quem a gente não quer, a gente nem chega perto. — Ela deixa isso no ar um instante. Depois levanta a mão e bate de leve, com a ponta da unha, na lente escura dos óculos dele. *Tic.* — Mas tem uma coisa que eu não farejo. Por que um homem que ganha da Gerda sem suar usa óculos escuros de noite, dentro de uma taverna?\n\nEla não pergunta por perguntar. Os olhos âmbar ficam presos na lente, esperando, e Klein lembra do que ela disse no balcão: que ele não cheira a quem mente.\n\nNa ponta da mesa, Apeiron apoia o queixo nas duas mãos, como quem assiste a uma peça boa.\n\n— Ah — diz, só para Klein. — Essa pergunta é melhor que a da cobra.\n\n1. Contar uma meia-verdade, sem tirar os óculos: \"Meus olhos veem demais. Com luz, então, é um inferno. Os óculos são pra eu conseguir dormir de noite.\"\n2. Devolver com charme: \"Se eu tirar, você para de olhar pra mim e começa a olhar pros meus olhos. Prefiro assim.\"\n3. Baixar os óculos só para ela, um segundo, por cima da lente, e subir de novo: \"Por isso.\"\n4. Dizer a verdade sem dizer tudo: \"Porque o meu rosto é conhecido, e hoje eu queria ser só o Wyn.\"\n5. Pegar a unha dela com dois dedos, sorrindo: \"Pergunta difícil. Troco por uma resposta sua: o que você está fazendo em Ars?\"\n6. Outra ação (descreva)",
+  "revision_after": 181,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1148,
+    "label": "K450 Primavera 14, 19:08"
+  },
+  "assigned": {
+    "events": [
+      "E000287"
+    ],
+    "knowledge": [
+      "K1143",
+      "K1144",
+      "K1145",
+      "K1146",
+      "K1147"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T04:30:33+00:00"
+}

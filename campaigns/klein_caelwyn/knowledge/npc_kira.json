@@ -20,6 +20,370 @@
         "day": 162013,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn pede um suco no balcão; Kira, do povo-cão, vem farejá-lo de perto e pergunta se ele é o Wyn da cobra; Gerda o desafia da mesa para a queda de braço; Nadia olha uma vez e volta ao contrato",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1125",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "O rapaz de cabelo branco e óculos escuros cheira a perfume de casa de flores, mas a ninguém em especial; pode ser o Wyn dos rumores",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "id": "K1128",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn confirma a Kira quem é e dá o suco a ela; responde a Gerda que só com aposta de verdade; Gerda vem ao balcão e aposta a rodada da sala contra a melhor lâmina da banca dela",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1131",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O rapaz de cabelo branco disse que é o Wyn, o da cobra de debaixo da cidade; não cheira a quem mente",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1134",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn vence Gerda na queda de braço (três anos invicta na mesa dela) e paga a rodada da sala mesmo ganhando; Gerda o convida à forja dela amanhã de manhã para testar a lâmina que nunca vendeu",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000286",
+      "confidence": "high",
+      "id": "K1138",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "O Wyn venceu Gerda na queda de braço e nem suou",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1141",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn combina com Gerda buscar a lâmina amanhã e julgar de leve; Gerda o deixa com Kira, que diz que o povo dela fareja quem quer conhecer e pergunta por que ele usa óculos escuros de noite",
+      "about": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000287",
+      "confidence": "high",
+      "id": "K1145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "O Wyn não se incomoda de ser farejado; usa óculos escuros de noite, dentro da taverna, e ela não sabe por quê",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1147",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn diz a Kira que os olhos dele veem demais e que não gosta de falar disso; ela respeita, segura a mão dele e o convida para andar até o cais",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1149",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Nadia assina o contrato e sai da Lanterna Velha para a rua",
+      "about": [
+        "npc_nadia"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1152",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Wyn diz que os olhos dele veem demais e que a luz é um inferno; não é mentira, mas não é tudo, e ele não gosta de falar disso",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K1154",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Wyn sai da Lanterna Velha de mão dada com Kira e anda com ela até o cais do Mercado do Rio; no píer, ela encosta a cabeça no ombro dele e deixa o próximo passo com ele",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "O Wyn relaxa no escuro e no silêncio; aceitou vir ao cais de mão dada com ela",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1159",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "No píer, o Wyn recusa a noite com carinho e promete voltar amanhã; Kira marca o balcão da Lanterna Velha na noite do dia 15",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000291",
+      "confidence": "high",
+      "id": "K1161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "O Wyn disse 'hoje não' e prometeu voltar amanhã à noite para ela o farejar de novo",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K1163",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "O Wyn volta à Lanterna Velha como prometeu; Kira, de cabelo solto, já tinha pedido o suco de mel dele, fareja o dia nele sem perguntar da faixa e diz que ficou meio triste de não precisar ir atrás do cheiro dele",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000308",
+      "confidence": "high",
+      "id": "K1226",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "O Wyn voltou como prometeu, de faixa preta; hoje cheirava a pinheiro, estrada, sangue alheio, fumaça de moinho e medo de muita gente, nenhum dele",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "O Wyn cumpre a promessa e passa um tempo curto com Kira no balcão da Lanterna Velha; os dois combinam de se ver outro dia",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000199"
+      }
+    },
+    {
+      "belief": "O Wyn cumpriu a promessa e voltou; combinaram de se ver outro dia",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K1233",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000199"
+      }
     }
   ]
 }

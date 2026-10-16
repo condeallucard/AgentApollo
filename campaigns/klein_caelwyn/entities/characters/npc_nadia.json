@@ -15,7 +15,7 @@
     "physically_adult": true,
     "origin": "native",
     "social_category": "profissional",
-    "appearance": "Meio-elfa de uns trinta e quatro anos, 1,84 m, alta como a mãe elfa, de ombros retos e corpo cheio de curvas sob uma camisa de linho cinza e um corpete de couro escuro; pele clara; cabelo loiro-prateado liso até a cintura; orelhas meio longas, de ponta fina, que ela não esconde; olhos verde-claros; uma espada longa encostada na parede ao lado",
+    "appearance": "Meio-elfa de uns trinta e quatro anos, 1,68 m, esguia e longilínea como o sangue élfico pede: braços e pernas compridos de músculo seco de quem carrega espada, seios médios e firmes sob o corpete de couro escuro, cintura fina, quadris estreitos; camisa de linho cinza; pele clara; cabelo loiro-prateado liso até a cintura; orelhas meio longas, de ponta fina, que ela não esconde; olhos verde-claros; uma espada longa encostada na parede ao lado",
     "personality": "Reservada, orgulhosa, de humor seco; cansada de ser olhada como meio de alguma coisa",
     "voice": "Grave e baixa, poucas palavras",
     "background": "Guarda de caravana meio-elfa, filha de elfa e de mercador humano; entre contratos em Ars; nem os elfos nem os humanos a contam como deles",
@@ -64,7 +64,7 @@
   "money": {
     "copper": 2000
   },
-  "location": "loc_taverna_lanterna_velha",
+  "location": "loc_rua_das_lanternas",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "Pôr um Valdric dentro da casa que tomou o lugar dos Valdric",
     "wound": "A corte ter se curvado para um bebê",
-    "unique": "Antes de uma conversa que importa, mostra as mãos vazias, sem dizer por quê"
+    "unique": "Antes de uma conversa que importa, mostra as mãos vazias, sem dizer por quê",
+    "topics": [
+      "os vigias da Rua dos Cordoeiros e o que Gerhardt sabia",
+      "a paciência de Milis",
+      "o peso dos Valdric na corte"
+    ]
   },
   "stats": {
     "attributes": {

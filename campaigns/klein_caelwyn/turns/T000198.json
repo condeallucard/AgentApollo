@@ -1,0 +1,228 @@
+{
+  "turn": "T000198",
+  "session": "S0007",
+  "base_revision": 194,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 1056
+  },
+  "player_input": "Antes de sair, escrever duas linhas a Lorenz aceitando o jantar de amanhã, e então ir à Lanterna",
+  "intent": {
+    "type": "social.encontro",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_kira"
+    ],
+    "summary": "Klein aceita por carta o jantar de Lorenz e vai à Lanterna Velha encontrar Kira, como prometeu"
+  },
+  "relevant": true,
+  "consulted": [
+    "memória: promessa a Kira (noite do dia 15, balcão da Lanterna)",
+    "convite de Lorenz (eco de E000273)",
+    "M0040 (faixa padrão; óculos só quando o jogador disser)",
+    "rotação de elenco (Seraphine 22 turnos)",
+    "mundo vivo (3 turnos)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A carta vai pelo moço da casa, e Seraphine aparece (rotação de elenco). Na Lanterna, Kira age por iniciativa: pediu o suco dele, fareja o dia inteiro nele sem perguntar da faixa e diz que ficou meio triste de não precisar ir atrás dele. Fica esperando o que ele faz.",
+  "npc_decisions": [
+    {
+      "npc": "npc_seraphine",
+      "decision": "Vê o lacre Valdric, diz que vai querer saber o que Mirabel perguntou, leva a carta para o moço da casa, toca a faixa do filho como quando ele era pequeno e não pergunta aonde ele vai",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_kira",
+      "decision": "Espera no balcão de roupa trocada e cabelo solto, já com o suco de mel pedido para ele; fareja o dia dele (pinheiro, estrada, sangue alheio, moinho, medo dos outros), não pergunta da faixa, diz que ficou meio triste de não precisar ir atrás do cheiro dele e espera",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_gerda",
+      "decision": "Discute têmpera com dois ferreiros e ergue a caneca para o Wyn sem parar de falar",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Disputa com um mercenário bêbado a última fatia de torta de maçã e ganha",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_taverna_lanterna_velha",
+      "reason": "vai à Lanterna Velha encontrar Kira"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kira.json",
+      "path": "location",
+      "value": "loc_taverna_lanterna_velha",
+      "reason": "espera o Wyn no balcão"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_kira.json",
+      "path": "money.copper",
+      "value": -1,
+      "reason": "pagou o suco com mel do Wyn"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro Caelwyn aceitou por carta o jantar na casa Valdric na noite do dia 16, e Mirabel pode trazer a pergunta",
+        "about": [
+          "pc_klein",
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_seraphine",
+      "item": {
+        "belief": "Klein aceitou um jantar com os Valdric amanhã e saiu à noite de faixa",
+        "about": [
+          "pc_klein",
+          "npc_lorenz"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O Wyn voltou como prometeu, de faixa preta; hoje cheirava a pinheiro, estrada, sangue alheio, fumaça de moinho e medo de muita gente, nenhum dele",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Klein aceita por carta o jantar de Lorenz na casa Valdric, na noite do dia 16",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn volta à Lanterna Velha como prometeu; Kira, de cabelo solto, já tinha pedido o suco de mel dele, fareja o dia nele sem perguntar da faixa e diz que ficou meio triste de não precisar ir atrás do cheiro dele",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Klein aceita o jantar de Lorenz (Seraphine vê o lacre). Na Lanterna, Kira espera de cabelo solto com o suco dele, fareja o dia nele e diz que ficou meio triste de não precisar ir atrás dele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 15, balcão da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_kira",
+      "npc_gerda",
+      "npc_apeiron"
+    ],
+    "situation": "O Wyn, de faixa, está no balcão ao lado de Kira, que pediu o suco dele, farejou o dia dele e espera a um palmo, de queixo na mão. Gerda discute têmpera na mesa do meio.",
+    "last_image": "O queixo de Kira na mão, o cabelo solto e a cauda batendo devagar no banco"
+  },
+  "menu": {
+    "options": [
+      "Farejar de volta, bem perto do pescoço dela: \"Mel, couro e rio. E você tava me esperando faz tempo.\"",
+      "Contar do dia, leve, como se fosse pouco: \"Prendi uns salteadores. Um deles chorou. Não fui eu que bati nele, juro.\"",
+      "Pegar a mão dela no balcão: \"Ontem você perguntou com o nariz. Hoje a resposta é sim.\"",
+      "Erguer o copo para ela: \"Doce demais, do jeito que eu gosto. Igual a você.\" e ver o que a cauda faz",
+      "Chamar Kira para fora outra vez: \"O rio ainda tá lá. Vamos ver se ele também lembra de mim.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_seraphine",
+    "npc_kira",
+    "npc_gerda",
+    "npc_nadia",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_taverna_lanterna_velha"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn → A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 15 da primavera de K450, noite · 📅 jantar Valdric amanhã à noite · guarda volta com os presos amanhã cedo · inspeção da porta leste, dia 17\n\nKlein escreve de pé, na mesinha do corredor, com a pena de Margit:\n\n*Marquês, aceito. Amanhã à noite estou aí, e a Mirabel pode trazer a pergunta.*\n*Klein.*\n\nDobra, pinga a cera e aperta o selo da casa. Quando levanta os olhos, a mãe está parada no fim do corredor, de xale nos ombros, olhando o lacre na mão dele.\n\n— Valdric — diz Seraphine. Não pergunta. Sorri de canto. — Seu pai vai querer saber o que o marquês serviu. Eu vou querer saber o que a filha perguntou.\n\nEla pega a carta da mão dele para mandar pelo moço da casa, encosta dois dedos na faixa dele, de leve, como fazia quando ele era pequeno, e volta para dentro. Não pergunta aonde ele vai a esta hora.\n\n**A Lanterna Velha.** A sala está cheia e quente como ontem. Gerda está na mesa do meio, sem queda de braço esta noite. Discute alto com dois ferreiros sobre têmpera, batendo o dedo na mesa, e quando vê o cabelo branco na porta ergue a caneca sem parar de falar. O canto escuro onde Nadia lia o contrato está vazio, com outra gente.\n\nKira está no balcão de cobre.\n\nEla não se vira quando a porta abre. As orelhas se viram primeiro, as duas ao mesmo tempo, e só depois o resto dela. Está com outra roupa: o colete verde foi trocado por uma blusa de linho cor de mel, de cordão frouxo no decote, e o cabelo castanho está solto pela primeira vez, com a mecha branca caindo pela frente. Tem um copo de barro na frente dela, intocado.\n\n— Pedi o seu — diz ela, e empurra o copo pelo cobre até o banco vazio ao lado. É suco, com mel. Bastante mel. — Doce demais. Do jeito que você gosta.\n\nKlein senta. Ela se inclina na mesma hora e fareja o pescoço dele, perto, uma vez, devagar, de olhos fechados. A cauda, que estava parada, começa a balançar.\n\n— Hoje você suou. — Abre os olhos âmbar. — Pinheiro. Poeira de estrada. Sangue, mas não seu. Fumaça de moinho. — O nariz desce um dedo, até a gola. — E medo. Muito medo, de muita gente. Nenhum seu. — Ela se afasta só o bastante para olhar a faixa preta, e não os óculos de ontem. — E hoje é faixa.\n\nEla não pergunta sobre a faixa. Disse ontem que não ia perguntar mais, e não pergunta. Apoia o queixo na mão, com o cotovelo no balcão, a um palmo dele.\n\n— Você voltou — diz, simples, como quem constata o tempo. — Eu disse que ia atrás do seu cheiro se você não viesse. Fiquei meio triste de não precisar.\n\nE espera, com a cauda batendo devagar no banco.\n\nApeiron entrou atrás dele e agora disputa com um mercenário bêbado a última fatia de torta de maçã na ponta do balcão. Está ganhando.\n\n1. Farejar de volta, bem perto do pescoço dela: \"Mel, couro e rio. E você tava me esperando faz tempo.\"\n2. Contar do dia, leve, como se fosse pouco: \"Prendi uns salteadores. Um deles chorou. Não fui eu que bati nele, juro.\"\n3. Pegar a mão dela no balcão: \"Ontem você perguntou com o nariz. Hoje a resposta é sim.\"\n4. Erguer o copo para ela: \"Doce demais, do jeito que eu gosto. Igual a você.\" e ver o que a cauda faz\n5. Chamar Kira para fora outra vez: \"O rio ainda tá lá. Vamos ver se ele também lembra de mim.\"\n6. Outra ação (descreva)",
+  "revision_after": 195,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 1086,
+    "label": "K450 Primavera 15, 18:06"
+  },
+  "assigned": {
+    "events": [
+      "E000307",
+      "E000308"
+    ],
+    "knowledge": [
+      "K1222",
+      "K1223",
+      "K1224",
+      "K1225",
+      "K1226",
+      "K1227",
+      "K1228",
+      "K1229",
+      "K1230"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T22:43:04+00:00"
+}

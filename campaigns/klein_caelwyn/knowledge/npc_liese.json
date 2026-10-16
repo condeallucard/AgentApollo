@@ -509,6 +509,46 @@
         "day": 162013,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Klein treina de mãos nuas no pátio do solar até o anoitecer; Liese assiste do muro",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1219",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Klein treina de mãos nuas no pátio a tarde inteira; Liese tenta imitar o passo dele",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000314",
+      "confidence": "high",
+      "id": "K1245",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
     }
   ]
 }

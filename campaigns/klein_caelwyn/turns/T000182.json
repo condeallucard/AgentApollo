@@ -1,0 +1,174 @@
+{
+  "turn": "T000182",
+  "session": "S0007",
+  "base_revision": 178,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1130
+  },
+  "player_input": "Erguer a caneca para Gerda por cima da cabeça de Kira (por educação; Klein gosta de ficar no canto dele): 'Só se a gente apostar alguma coisa de verdade.' Depois confirmar com um sorriso e empurrar o suco para Kira: 'Sou eu. A cobra era menor do que dizem. Prova, é de mel.'",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerda",
+      "npc_kira"
+    ],
+    "summary": "Klein fica no balcão por gosto e responde ao desafio de Gerda com um brinde educado ('só com aposta de verdade'); confirma a Kira que é o Wyn e lhe dá o suco"
+  },
+  "relevant": true,
+  "consulted": [
+    "knows npc_gerda (K1126: ouviu Kira perguntar se ele é o Wyn da cobra; rumores K0517/K0686)",
+    "entities npc_gerda (wants: ver se a lâmina dela aguenta um Santo)",
+    "entities npc_kira (detesta mentira; contato físico é gramática do povo dela)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: fala e gesto sem resistência. Gerda decide a aposta pela vontade dela: rodada da sala contra a melhor lâmina da banca, e que o Wyn diga se ela aguenta. Kira bebe o suco, fica junto e aposta nele. A queda de braço só se resolve se o PC aceitar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerda",
+      "decision": "Liga o nome ao rumor da cobra, atravessa a sala até o balcão e propõe a aposta: se ela ganhar, o Wyn paga a rodada da sala; se ele ganhar, leva a melhor lâmina da banca dela, a que ela nunca vendeu, e diz se ela aguenta a mão de alguém como ele",
+      "uses_knowledge": [
+        "K1126",
+        "K0517",
+        "K0686"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_kira",
+      "decision": "Bebe o suco inteiro, acha doce demais, encosta o braço no dele, diz que ele não cheira a quem mente e aposta nele; se ele perder, paga a rodada junto",
+      "uses_knowledge": [
+        "K0686"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_nadia",
+      "decision": "Não levanta os olhos, mas para de virar a página para ouvir",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Comenta que Gerda não quer ganhar, quer saber o que forjou",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O rapaz de cabelo branco disse que é o Wyn, o da cobra de debaixo da cidade; não cheira a quem mente",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "npc_gerda",
+      "item": {
+        "belief": "O rapaz do suco é o Wyn, o da cobra; aceitou a queda de braço só com aposta de verdade",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn confirma a Kira quem é e dá o suco a ela; responde a Gerda que só com aposta de verdade; Gerda vem ao balcão e aposta a rodada da sala contra a melhor lâmina da banca dela",
+      "actors": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda",
+        "npc_nadia"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "O Wyn fica no balcão; diz a Kira que é ele e dá o suco; Gerda vem com a aposta: rodada da sala contra a melhor lâmina dela, e quer saber se ela aguenta. Kira aposta nele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 14, balcão da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_gerda",
+      "npc_kira",
+      "npc_nadia",
+      "npc_apeiron"
+    ],
+    "situation": "No balcão, o Wyn tem Kira encostada no braço e Gerda na frente, com a aposta posta: rodada da sala contra a melhor lâmina dela. A sala inteira olha.",
+    "last_image": "A caneca de Gerda batida no cobre e a sala inteira virada para o balcão"
+  },
+  "menu": {
+    "options": [
+      "Aceitar sem sair do lugar, pondo o cotovelo no balcão: \"Aqui mesmo. Não gosto de andar.\"",
+      "Ir até a mesa do meio, mãos nos bolsos: \"Fechado. Mas a lâmina eu quero ver antes.\"",
+      "Perguntar a Gerda pela lâmina primeiro: \"Por que você nunca vendeu essa?\"",
+      "Aceitar, mas trocar o prêmio: \"Se eu ganhar, a rodada é minha do mesmo jeito. Só me traz a lâmina pra eu testar.\"",
+      "Recusar com educação e pagar a rodada assim mesmo: \"Hoje não. Mas a sala bebe por mim.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_kira",
+    "npc_gerda",
+    "npc_nadia",
+    "npc_apeiron",
+    "loc_taverna_lanterna_velha"
+  ],
+  "content_flags": [],
+  "narrative": "📍 A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 14 da primavera de K450, noite · 📅 Ulrich leva o processo à rainha · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\nKlein não sai do balcão. Ergue o copo de barro por cima da cabeça de Kira, na direção da mesa do meio, num brinde educado de quem prefere ficar onde está.\n\n— Só se a gente apostar alguma coisa de verdade.\n\nDepois baixa o copo e o empurra pelo cobre até a mão de Kira. Sorri.\n\n— Sou eu. A cobra era menor do que dizem. Prova, é de mel.\n\nKira pega o copo com as duas mãos, cheira antes de beber, e bebe metade de uma vez. A cauda bate duas vezes no banco.\n\n— Doce demais. — Bebe o resto mesmo assim. — Menor? No cais dizem três barcos. — Ela encosta o braço no dele, quente, como se fossem amigos de anos, e baixa a voz. — Mas você não cheira a quem mente. Então era menor. Uns dois barcos e meio.\n\nNa mesa do meio, Gerda ouviu as duas coisas: a aposta e o nome. Ela olha de Kira para o cabelo branco, e o riso dela muda de tamanho.\n\n— O Wyn? O da cobra? — Ela atravessa a sala de caneca na mão, abrindo caminho com o ombro entre os mercenários, e para na frente do balcão, meio palmo mais baixa que Kira sentada. — Aposta de verdade, então. Se eu ganhar, você paga a rodada da sala inteira. Se você ganhar, leva a melhor lâmina da minha banca, a que eu nunca vendi. — Ela bate a caneca no cobre. — E me diz, de verdade, se ela aguenta a mão de alguém como você. É isso que eu quero saber faz três anos.\n\nAtrás dela, a sala inteira se vira para o balcão. Alguém já grita o nome do Wyn. No canto, Nadia não levanta os olhos desta vez, mas parou de virar a página.\n\nKira cutuca a costela dele com o cotovelo.\n\n— Eu aposto em você. — E, mais baixo, com o nariz perto da orelha dele: — Mas se você perder, a rodada é minha também.\n\nApeiron, ainda sentado no balcão, lambe o mel do dedo e balança as pernas.\n\n— Ela não quer ganhar de você — diz, só para Klein. — Ela quer saber o que forjou. Isso é melhor que aposta.\n\n1. Aceitar sem sair do lugar, pondo o cotovelo no balcão: \"Aqui mesmo. Não gosto de andar.\"\n2. Ir até a mesa do meio, mãos nos bolsos: \"Fechado. Mas a lâmina eu quero ver antes.\"\n3. Perguntar a Gerda pela lâmina primeiro: \"Por que você nunca vendeu essa?\"\n4. Aceitar, mas trocar o prêmio: \"Se eu ganhar, a rodada é minha do mesmo jeito. Só me traz a lâmina pra eu testar.\"\n5. Recusar com educação e pagar a rodada assim mesmo: \"Hoje não. Mas a sala bebe por mim.\"\n6. Outra ação (descreva)",
+  "revision_after": 179,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1133,
+    "label": "K450 Primavera 14, 18:53"
+  },
+  "assigned": {
+    "events": [
+      "E000285"
+    ],
+    "knowledge": [
+      "K1130",
+      "K1131",
+      "K1132",
+      "K1133",
+      "K1134",
+      "K1135"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-13T03:17:51+00:00"
+}

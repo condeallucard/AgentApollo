@@ -1,0 +1,77 @@
+{
+  "id": "npc_matthias",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Matthias",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 412,
+      "season": "inverno",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comerciante",
+    "appearance": "Mercador de uns trinta e oito anos, casaco bom de lã, barba de mercador bem aparada",
+    "personality": "Prático, paga o que deve na hora",
+    "voice": "Firme, sem rodeio",
+    "background": "Dono da casa de vinhos do Rio Alto, em Ars; os onze barris roubados pelo bando de Rolf eram dele",
+    "earth_background": null,
+    "wants": "Que a estrada leste volte a ser segura",
+    "wound": "",
+    "unique": "Paga em pratas contadas, nunca em promessa"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 12,
+      "CON": 10,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 3000
+  },
+  "location": "loc_guilda_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1,0 +1,82 @@
+{
+  "id": "npc_bodo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bodo",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 400,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Homem gordo de uns cinquenta anos, barba feita, mãos limpas demais para um moleiro",
+    "personality": "Calculista e covarde; vê quem passa e escolhe",
+    "voice": "Macia, de vendedor",
+    "background": "Dono do moinho de Erlen; receptador do bando de Rolf: guardava a carga, pagava um terço e escolhia as carroças",
+    "earth_background": null,
+    "wants": "Não ir para a forca",
+    "wound": "",
+    "unique": "Conta prata em pilhas em cima do livro de contas"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 8,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 9,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_ars",
+  "conditions": [
+    {
+      "id": "preso",
+      "note": "sob custódia da guarda da porta leste de Ars desde o dia 15"
+    }
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1,0 +1,496 @@
+{
+  "turn": "T000200",
+  "session": "S0007",
+  "base_revision": 196,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 360
+  },
+  "player_input": "(skip, dia 16) Receber a B dos salteadores, treinar, pegar mais dinheiro; parar no jantar Valdric",
+  "intent": {
+    "type": "skip.dia",
+    "actor": "pc_klein",
+    "targets": [
+      "quest_b_salteadores_leste"
+    ],
+    "summary": "Skip do dia 16: recuperação da noite, ecos devidos, pagamento da B dos salteadores, treino; para no jantar Valdric"
+  },
+  "relevant": true,
+  "consulted": [
+    "agendado: a guarda traz presos e carga (dia 16 de manhã)",
+    "ECHO_MISSING E000186 (feito C do conselho) e eco devido de E000301 (feito B, Rolf)",
+    "rules/social.json#victory_echo; rules/economy.json#quest_rewards (C 100–500; B 1000–5000)",
+    "engine train espada 1 semana",
+    "iniciativas vencidas: Aurel, Ulrich"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 0,
+      "total": 10,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_klein",
+      "log_id": "D000158",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 11,
+        "from_day": 162015
+      },
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Recuperação: mana 3992 → 4000. Ecos: Aurel dá 3 pratas pelo conselho (prêmio, faixa C); Matthias, da casa de vinhos dona dos onze barris, dá 10 pratas pela carga (prêmio, faixa B). Ulrich avisa que a rainha arquivou o processo de Gerhardt e que o feudo basta. A guarda entrega os presos e a carga; a guilda paga 2500 e a quest se fecha. Treino: +7 h e 1 semana do relógio (17 → 28). O skip para no convite do jantar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aurel",
+      "decision": "No café, empurra ao filho uma bolsinha com três pratas pelo conselho: 'A casa não paga quem a salva. O pai paga.'",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Manda ao Guardião um bilhete: a rainha leu o processo de Gerhardt, guardou-o no arquivo e considera o feudo pena bastante; a inspeção segue amanhã",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Confere presos e carga com o sargento, paga a B e deixa à vista do Wyn o cartão da caravana de sal",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_matthias",
+      "decision": "Alcança o Wyn na porta da guilda e lhe dá dez pratas pelos onze barris que já dava por perdidos",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Desce do muro e tenta imitar o passo do irmão no chão",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 28,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 33
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": 8,
+      "reason": "recuperação do sono do dia 15 para 16 (rules/magic.json#recovery)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 300,
+      "reason": "eco do conselho (E000186): Aurel dá três pratas"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_matthias.json",
+      "value": {
+        "id": "npc_matthias",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Matthias",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 412,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comerciante",
+          "appearance": "Mercador de uns trinta e oito anos, casaco bom de lã, barba de mercador bem aparada",
+          "personality": "Prático, paga o que deve na hora",
+          "voice": "Firme, sem rodeio",
+          "background": "Dono da casa de vinhos do Rio Alto, em Ars; os onze barris roubados pelo bando de Rolf eram dele",
+          "earth_background": null,
+          "wants": "Que a estrada leste volte a ser segura",
+          "wound": "",
+          "unique": "Paga em pratas contadas, nunca em promessa"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 12,
+            "CON": 10,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 3000
+        },
+        "location": "loc_guilda_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 1000,
+      "reason": "eco do feito de Rolf (E000301): prêmio de Matthias pelos onze barris"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "objectives[id=o2].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "progress.filled",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": 2500,
+      "reason": "quest B concluída (quest_b_salteadores_leste), faixa B 1000–5000"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.completed.B",
+      "value": 1,
+      "reason": "quest B concluída"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "quest B sem falha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": 1,
+      "reason": "acordou do nocaute com 1 PV (rules/combat.json#nonlethal)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "conditions",
+      "value": [
+        {
+          "id": "preso",
+          "note": "sob custódia da guarda de Ars desde o dia 16"
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 7,
+      "reason": "treino no pátio, tarde do dia 16"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A rainha leu o processo de Gerhardt, arquivou-o e considera o feudo pena bastante",
+        "about": [
+          "npc_gerhardt",
+          "npc_ariel"
+        ],
+        "source": "told",
+        "via": "npc_ulrich",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Lorenz espera o herdeiro para o jantar ao sino da sétima hora do dia 16",
+        "about": [
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "via": "npc_lorenz",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A rainha arquivou o processo de Gerhardt Caelwyn e considera o exílio no feudo pena bastante",
+      "about": [
+        "npc_gerhardt",
+        "npc_ariel"
+      ],
+      "source": "npc_ulrich"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O Wyn de cabelo branco acabou numa manhã com o bando da estrada leste: dezesseis presos numa corrente de pedra e o chefe, um espadachim, dobrado por um soco",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "about_event": "E000301"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No café, Aurel dá ao filho três pratas pelo conselho que condenou Gerhardt",
+      "actors": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "importance": 4,
+      "echo_of": "E000186",
+      "echo_kind": "premio"
+    },
+    {
+      "type": "quest",
+      "summary": "A guarda traz a Ars Rolf, os quinze salteadores e a carga de Erlen; a guilda confere e paga ao Wyn a B dos salteadores",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Matthias, da casa de vinhos do Rio Alto, dá ao Wyn dez pratas pelos onze barris recuperados",
+      "actors": [
+        "npc_matthias",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_matthias",
+        "npc_konrad"
+      ],
+      "importance": 4,
+      "echo_of": "E000301",
+      "echo_kind": "premio"
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina de mãos nuas no pátio a tarde inteira; Liese tenta imitar o passo dele",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 16: Aurel dá 3 pratas pelo conselho; a rainha arquiva o processo; a guilda paga a B (2500); Matthias dá 10 pratas pelos barris; treino (relógio 17 → 28). Bolso: 12920. Para no jantar Valdric.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 720
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "fim da tarde do dia 16, solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein acabou o treino; o jantar na casa Valdric é ao sino da sétima hora; o cartão da caravana de sal espera na guilda.",
+    "last_image": "Liese tropeçando no passo do irmão no chão do pátio"
+  },
+  "menu": {
+    "options": [
+      "Ir ao jantar Valdric de faixa, como sempre",
+      "Ir ao jantar de óculos, para uma noite mais leve",
+      "Passar na Favo de Ouro e levar doces finos de presente à casa Valdric",
+      "Levar a espada de Gerda de presente a Mirabel, que é espadachim",
+      "Chegar cedo e pedir a Mirabel para ver o treino dela antes do jantar"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_aurel",
+    "npc_seraphine",
+    "npc_ulrich",
+    "npc_konrad",
+    "npc_matthias",
+    "npc_rolf",
+    "npc_kira",
+    "npc_liese",
+    "npc_lorenz",
+    "npc_mirabel",
+    "loc_guilda_ars",
+    "loc_solar_caelwyn",
+    "quest_b_salteadores_leste",
+    "quest_b_caravana_sal"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn → guilda → pátio do solar · 🕰️ Dia 16 da primavera de K450, do amanhecer ao fim da tarde · 📅 jantar Valdric hoje à noite · inspeção da porta leste amanhã à tarde · caravana de sal até o dia 21\n\n**A noite de ontem** foi curta. Klein bebeu o suco no balcão da Lanterna, conversou um pouco com Kira, e os dois combinaram de se ver outro dia. Ela tinha fardos para vender cedo. Ele dormiu no solar a noite inteira.\n\n**O café.** Aurel está na cabeceira, onde agora senta todo dia. Quando Klein chega, o pai empurra pela toalha uma bolsinha de couro, sem cerimônia, entre o pão e o mel.\n\n— Pelo conselho. — Não levanta os olhos da xícara. — A casa não paga quem a salva. O pai paga.\n\nSão três pratas. Seraphine finge não ter visto e sorri para o mel.\n\nNo meio do café, Ulrich manda um bilhete curto do palácio: a rainha leu o processo de Gerhardt, guardou-o no arquivo da coroa e considera o feudo pena bastante. Não há mais nada a fazer. A inspeção da porta leste segue amanhã à tarde, como sempre.\n\n**A guilda.** A guarda chegou com o sol. A corrente de pedra entra pela porta leste com quinze homens cabisbaixos e Rolf no meio, acordado, de mãos atadas, andando torto por causa do fígado. Atrás vêm as carroças de Erlen: tecido, sal, os onze barris de vinho. A guilda conta presos e carga com o sargento, item por item. Konrad assina e paga no balcão.\n\n💰 Quest B dos salteadores da estrada leste: **+2.500 cobres**\n\nQuando Klein já vai saindo, um homem de casaco bom e barba de mercador o alcança na porta. É Matthias, da casa de vinhos do Rio Alto. Os onze barris eram dele, e ele já os dava por perdidos.\n\n— Os barris voltaram inteiros — diz, e põe um saco de moedas na mão do Wyn. — A guilda paga o serviço. Eu pago o vinho.\n\n💰 Prêmio da casa de vinhos pela carga recuperada: **+1.000 cobres** (dez pratas)\n\nKonrad tira da gaveta o cartão da caravana de sal que não chegou e o deixa no balcão, virado para o Wyn, sem dizer nada.\n\n**O pátio.** Klein treina a tarde inteira: sombra, gingado, a guarda alta, o passo do Deus-Norte, o Corte Celeste de mão aberta. Liese aparece de novo no muro e, desta vez, desce e tenta imitar o passo dele no chão, tropeçando.\n\n🎲 Relógio de treino (espada, 1 semana): 1d20+11 = **21** vs CD 10 → **+11 de progresso** (17 → 28 de 50)\n⚙️ AGI 20 → +5 · rank Santo → +6 (rules/progression.json#training_clock) · horas: 33 → 40\n\nO sol baixa. O moço da casa Valdric deixa um recado na porta: o marquês espera o herdeiro ao toque do sino da sétima hora.\n\n💰 Bolso de Klein: 9.120 → **12.920 cobres**\n\n1. Ir ao jantar Valdric de faixa, como sempre\n2. Ir ao jantar de óculos, para uma noite mais leve\n3. Passar na Favo de Ouro e levar doces finos de presente à casa Valdric\n4. Levar a espada de Gerda de presente a Mirabel, que é espadachim\n5. Chegar cedo e pedir a Mirabel para ver o treino dela antes do jantar\n6. Outra ação (descreva)",
+  "revision_after": 197,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1080,
+    "label": "K450 Primavera 16, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000311",
+      "E000312",
+      "E000313",
+      "E000314"
+    ],
+    "knowledge": [
+      "K1234",
+      "K1235",
+      "K1236",
+      "K1237",
+      "K1238",
+      "K1239",
+      "K1240",
+      "K1241",
+      "K1242",
+      "K1243",
+      "K1244",
+      "K1245",
+      "K1246",
+      "K1247"
+    ],
+    "facts": [
+      "F0205"
+    ],
+    "rumors": [
+      "R0015"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-16T22:29:57+00:00"
+}

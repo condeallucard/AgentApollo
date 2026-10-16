@@ -8,11 +8,11 @@
   ],
   "mood": "curiosa",
   "next_initiative": {
-    "day": 162012
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Pergunta, com a boca cheia, aonde o vovô foi tão cedo de carruagem; aceita a resposta da mãe e pede o mel",
+    "turn": "T000200",
+    "decision": "Desce do muro e tenta imitar o passo do irmão no chão",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000200",
   "trajectory": "Laço de irmã: quer ir junto quando o irmão sair escondido; agora também quer estar perto quando ele treina, para aprender a seguir o passo dele"
 }

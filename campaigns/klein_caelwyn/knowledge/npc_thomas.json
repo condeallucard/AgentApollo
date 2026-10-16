@@ -1771,6 +1771,29 @@
         "day": 162013,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Konrad manda a segunda cobrança da abóbada sob o rio à câmara da cidade, em nome do Wyn; Thomas começa a Controladoria no tesouro com Odília; Gerhardt se recolhe no feudo",
+      "about": [
+        "npc_konrad",
+        "npc_hilda",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "source": "witnessed",
+      "event": "E000293",
+      "confidence": "high",
+      "id": "K1171",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000188"
+      }
     }
   ]
 }

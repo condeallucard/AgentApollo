@@ -37,9 +37,9 @@
       "id": "clk_casamento",
       "name": "Termos do casamento Caelwyn–Valdric",
       "segments": 4,
-      "filled": 0,
+      "filled": 1,
       "cadence_days": 15,
-      "next_tick_day": 162015,
+      "next_tick_day": 162030,
       "on_complete": "Os dois conselhos fixam a data do casamento e a anunciam à corte"
     }
   ]

@@ -3,17 +3,22 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Manter o Wyn na guilda e dar a ele os cartões que ninguém mais aguenta",
       "wound": "",
-      "last_scene": "T000152",
+      "last_scene": "T000200",
       "history": [
         {
           "turn": "T000157",
           "change": 2,
           "why": "o Wyn trouxe a cobra, a câmara, a escolta de prata, nove bandoleiros e doze desertores vivos: Konrad o promoveu duas vezes e deu a Capa do Veio"
+        },
+        {
+          "turn": "T000203",
+          "change": 1,
+          "why": "o Wyn derrubou o bando de Rolf e o receptador numa manhã e trouxe tudo vivo; Konrad pagou a B e já pôs o próximo cartão no balcão"
         }
       ]
     }

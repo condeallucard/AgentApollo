@@ -14,15 +14,15 @@
   ],
   "mood": "próximo",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000177",
-    "decision": "Entra atrás de Klein, senta-se em cima do balcão de cobre e balança as pernas",
+    "turn": "T000202",
+    "decision": "Puxa os pés no alto do poste para Mirabel não esbarrar",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000178",
+  "last_appearance_turn": "T000202",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
-  "last_blessing_turn": "T000173"
+  "last_blessing_turn": "T000194"
 }

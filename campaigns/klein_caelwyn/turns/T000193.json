@@ -1,0 +1,166 @@
+{
+  "turn": "T000193",
+  "session": "S0007",
+  "base_revision": 189,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 573
+  },
+  "player_input": "Aparar usando o Infinito, como Gojo faz: o espaço é de Klein. (OOC: o DM está criando um problema do Infinito que não existe; Gojo luta com ele ligado; o warm up era o do Goku; registrar regra e achados)",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_rolf"
+    ],
+    "summary": "Rodada 3: Rolf ataca primeiro com uma estocada na faixa; Klein apara com o Infinito, como Gojo, num tapa de boxe que não encosta no aço"
+  },
+  "relevant": true,
+  "consulted": [
+    "engine attack npc_rolf → pc_klein: barrado pelo Fragmento do Vazio, sem dado (0 mana)",
+    "ficha pc_klein: poder_conceitual_heranca (barra o que vem; o que ele autoriza passa; nada impede o que sai dele)",
+    "pedido do jogador (sessão zero e T000193): Klein luta como Gojo, mãos nuas, Infinito sempre ligado, apara com ele"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Rolf muda de linha e faz uma estocada na faixa. O Infinito barra sem dado, e na prosa isso é o aparar de Klein: a mão sobe, a lâmina escorrega num nada e passa longe. Rolf fica aberto, a um palmo. A ação de Klein nesta rodada é do jogador. Fica gravada a regra de mesa: o Infinito nunca é trava para o corpo a corpo de Klein.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Muda de golpe: baixa a guarda fingindo desistir e sobe uma estocada reta na faixa; aparada pelo nada, fica aberto e diz que o Wyn nem encostou",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Ri baixinho e diz que agora sim, assim é que se usa",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 3
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 3,
+        "actor": "npc_rolf",
+        "action": "finge baixar a guarda e estoca na faixa",
+        "result": "aparado pelo Infinito (tapa de boxe sem tocar o aço), sem dado; Rolf aberto a um palmo"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "O rapaz de faixa desvia a espada com a mão aberta sem tocar no aço; nada que vai até ele chega",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Rolf estoca na faixa do Wyn; o Wyn apara com a mão aberta sem tocar no aço e deixa Rolf aberto a um palmo",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Rodada 3: Rolf estoca na faixa; o Wyn apara com o Infinito num tapa de boxe e Rolf fica aberto. Regra de mesa nova: o Infinito ligado nunca trava o corpo a corpo de Klein.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Regra de mesa (pedido do jogador, sessão zero e T000193): Klein luta como Gojo. Mãos nuas, nunca arma (Deus-Norte, gingado de boxe). O Infinito fica ligado a luta inteira: barra o que vem e não impede nada do que sai dele. Klein bate, agarra e apara com ele ligado, e o aparar dele é o Infinito (o golpe escorrega num nada a um dedo da mão). O GM nunca põe 'abrir ou desligar o Infinito' como custo, condição ou opção para lutar. 'Warm up' é a referência do jogador ao aquecimento do Goku: o GM pergunta o que não conhece, sem inventar",
+        "importance": 9,
+        "about": [
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "location": "loc_estrada_leste_barrancos",
+    "time_label": "meio da manhã do dia 15, barrancos da estrada leste",
+    "present": [
+      "pc_klein",
+      "npc_rolf",
+      "npc_apeiron"
+    ],
+    "situation": "Rodada 3, vez de Klein: Rolf está aberto a um palmo dele, com a espada esticada além do ombro de Klein, depois da estocada aparada. Os quinze seguem presos na pedra.",
+    "last_image": "A espada de Rolf passando longe da orelha de Klein e a guarda dele aberta"
+  },
+  "menu": {
+    "options": [
+      "Jab, jab, direto no rosto de Rolf, rápido, para derrubar sem matar",
+      "Gancho no fígado, por baixo da espada esticada, para dobrar Rolf sem matar",
+      "Pegar a lâmina esticada entre dois dedos e partir com o polegar: \"Esta não foi a Gerda que fez, né?\"",
+      "Encostar um dedo na testa de Rolf, sem bater: \"Acabou. Larga, e você vai preso inteiro.\"",
+      "Voltar a saltitar e deixar ele tentar mais uma: \"De novo. Eu espero.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_rolf",
+    "npc_apeiron",
+    "loc_estrada_leste_barrancos"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Barrancos da estrada leste · 🕰️ Dia 15 da primavera de K450, meio da manhã · 📅 Kira na Lanterna Velha à noite · jantar Valdric, dia 16 · inspeção da porta leste, dia 17\n\n**Rodada 3.** Rolf age primeiro.\n\nEle não repete o golpe que parou no ar. Muda tudo: abaixa a guarda de repente, como quem desiste, e do nada a ponta sobe numa estocada reta, rápida como cobra, mirando a faixa preta, no meio dos olhos. É o golpe que ninguém espera de quem acabou de baixar a espada.\n\n🛡️ Rolf → Klein: **aparado pelo Infinito, sem dado**\n⚙️ golpe Avançado contra o Infinito de rank Rei: 0 de mana (rules/origins.json#heritage.body_and_barrier)\n\nKlein nem para de saltitar. A mão da frente sobe aberta, num tapa curto de boxeador, e empurra a estocada para o lado. A palma não encosta no aço. A lâmina bate num nada a um dedo da mão dele, escorrega por esse nada como chuva num vidro e passa assobiando ao lado da orelha, longe. O espaço em volta de Klein é dele, e ele o usa como usaria a luva.\n\nRolf é puxado pelo próprio peso meio passo para a frente e fica perto demais, com a guarda aberta e a espada esticada além do ombro de Klein. Os olhos dele, que não piscavam, piscam.\n\n— Você nem encostou — diz, rouco.\n\n— Encostei sim. — Klein sorri, os punhos de volta na altura do queixo. — Você que não sentiu.\n\nNo alto do barranco, Apeiron ri baixinho.\n\n— Agora sim — diz, só para Klein. — Assim é que se usa.\n\n*(Vez de Klein, com Rolf aberto, a um palmo.)*\n\n1. Jab, jab, direto no rosto de Rolf, rápido, para derrubar sem matar\n2. Gancho no fígado, por baixo da espada esticada, para dobrar Rolf sem matar\n3. Pegar a lâmina esticada entre dois dedos e partir com o polegar: \"Esta não foi a Gerda que fez, né?\"\n4. Encostar um dedo na testa de Rolf, sem bater: \"Acabou. Larga, e você vai preso inteiro.\"\n5. Voltar a saltitar e deixar ele tentar mais uma: \"De novo. Eu espero.\"\n6. Outra ação (descreva)",
+  "revision_after": 190,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 574,
+    "label": "K450 Primavera 15, 09:34"
+  },
+  "assigned": {
+    "events": [
+      "E000300"
+    ],
+    "knowledge": [
+      "K1199",
+      "K1200",
+      "K1201",
+      "K1202"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0084"
+    ]
+  },
+  "applied_at": "2026-10-14T22:05:34+00:00"
+}

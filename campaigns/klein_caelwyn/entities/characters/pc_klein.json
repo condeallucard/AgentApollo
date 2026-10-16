@@ -20,7 +20,8 @@
     "background": "Herdeiro da Casa Caelwyn (marquesado de Asura). Nasceu com os Seis Olhos e mana de Calamidade; sobreviveu a duas tentativas de assassinato na infância. Registrado na guilda de Ars com o nome falso 'Wyn'.",
     "earth_background": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e o conceito de infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
     "wants": "Independência da Casa Caelwyn (dinheiro, nome e o direito de recusar noivados); depois, uma escola de magia aberta a nobre e plebeu",
-    "wound": "O melhor amigo da vida passada seguiu por um caminho escuro e ele não foi atrás"
+    "wound": "O melhor amigo da vida passada seguiu por um caminho escuro e ele não foi atrás",
+    "combat_style": "Mãos nuas, nunca arma (Deus-Norte, gingado de boxe). O Infinito fica ligado a luta inteira e é o aparar dele: o golpe para ou escorrega num nada a um dedo da mão. Ele bate, agarra e apara com o Infinito ligado; abrir ou desligar nunca é custo nem opção."
   },
   "stats": {
     "attributes": {
@@ -164,6 +165,13 @@
         "effect": "vantagem no próximo teste de Intuição contra Walter; some depois desse teste",
         "source": "patrono:npc_apeiron",
         "last_relevant_turn": "T000164"
+      },
+      {
+        "id": "bencao_rastro_carrocas",
+        "name": "Sorte de Apeiron: o rastro das carroças",
+        "effect": "vantagem no próximo teste para achar o que sobrou das três carroças roubadas pelo bando de Rolf; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000194"
       }
     ],
     "heritage": [
@@ -222,14 +230,14 @@
   },
   "training": {
     "espada": {
-      "hours": 28,
+      "hours": 40,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
-        "progress": 17,
+        "progress": 28,
         "marcos": 0,
         "pendentes": 0,
-        "hours_at": 20
+        "hours_at": 33
       }
     },
     "barreira": {
@@ -262,7 +270,7 @@
       },
       {
         "id": "item_caixa_doces",
-        "name": "Caixa de doces sortidos da Favo de Ouro (5 restantes)",
+        "name": "Caixa de doces sortidos da Favo de Ouro (2 restantes)",
         "qty": 1,
         "weight_kg": 0.6,
         "value_copper": 12,
@@ -438,17 +446,28 @@
         "tags": [
           "chave"
         ]
+      },
+      {
+        "id": "item_espada_gerda",
+        "name": "Espada longa de Gerda (aço de Ars, punho de couro trançado, anel de ferro no pomo; têmpera desigual a um palmo da guarda: trinca sob força de Santo)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 1200,
+        "tags": [
+          "arma",
+          "espada"
+        ]
       }
     ],
     "equipped": {
-      "eyes": "item_oculos_escuros",
+      "eyes": "item_faixa_preta",
       "finger": "item_anel_das_muralhas"
     }
   },
   "money": {
-    "copper": 9161
+    "copper": 12920
   },
-  "location": "loc_taverna_lanterna_velha",
+  "location": "loc_casa_valdric_ars",
   "conditions": [],
   "injuries": [],
   "titles": [
@@ -465,9 +484,9 @@
       "E": 1,
       "C": 5,
       "D": 6,
-      "B": 1
+      "B": 2
     },
-    "consecutive": 21,
+    "consecutive": 22,
     "alias": "Wyn"
   },
   "faction_ids": [

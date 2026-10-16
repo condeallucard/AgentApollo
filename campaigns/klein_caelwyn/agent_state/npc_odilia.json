@@ -15,14 +15,14 @@
   ],
   "mood": "calculista",
   "next_initiative": {
-    "day": 162012
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Vota Aurel; vota a controladoria a favor, desde que os pedidos ao tesouro continuem por escrito e assinados",
+    "turn": "T000188",
+    "decision": "Recebe Thomas no tesouro com o livro aberto e a pena na mão; lança os onze ouros de Gerhardt e exige que cada pedido dele venha por escrito",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000173",
+  "last_appearance_turn": "T000188",
   "trajectory": "não definida"
 }

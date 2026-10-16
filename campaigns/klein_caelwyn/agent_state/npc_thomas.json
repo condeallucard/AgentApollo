@@ -34,11 +34,11 @@
   ],
   "mood": "com tarefa",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Deixa o palácio e vai à guilda pedir a Konrad que pergunte às filiais por Ossian",
+    "turn": "T000188",
+    "decision": "Começa a Controladoria: senta com Odília no tesouro e abre os livros desde K439, página por página",
     "uses_knowledge": []
   },
   "reflections": [
@@ -71,7 +71,7 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000188",
   "trajectory": "Do cavaleiro que deve o dia do jardim ao homem de confiança do herdeiro: a pista entrou pela porta da própria casa, e agora a lealdade à casa e ao herdeiro podem não ser a mesma coisa",
   "current_plan": "Esperar o herdeiro decidir como falar com o cavalariço-mor; guardar o nome do cavalariço velho"
 }

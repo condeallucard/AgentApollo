@@ -1,0 +1,220 @@
+{
+  "turn": "T000191",
+  "session": "S0007",
+  "base_revision": 187,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 571
+  },
+  "player_input": "Fazer o warm up (Klein luta como boxeador, sem armas; o aparar dele é de boxe). Dizer 'Vamos lá então.' e sumir: tirar o menino primeiro, estar atrás do da faca antes de alguém piscar e arrancar a faca da mão dele",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_rolf"
+    ],
+    "summary": "Rodada 1: Klein faz o aquecimento de boxe, diz 'Vamos lá, então' e some para tirar o menino da faca"
+  },
+  "relevant": true,
+  "consulted": [
+    "engine initiative (Rolf 22, Klein 7)",
+    "engine attack npc_rolf → pc_klein: barrado pelo Fragmento do Vazio (Infinito rei contra golpe Avançado, 0 mana)",
+    "rules/ranks.json#scale_resolution (Klein contra o salteador da faca: 2+ ranks, sem dado)",
+    "pedido do jogador: Klein não usa armas, luta e apara como boxeador"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 5,
+      "total": 7,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "pc_klein",
+      "log_id": "D000149",
+      "initiative": true,
+      "provenance": "AGI 18 +2 efetivo → mod +5 (ficha pc_klein)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 5,
+      "total": 22,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_rolf",
+      "log_id": "D000150",
+      "initiative": true,
+      "provenance": "AGI 15 +2 efetivo → mod +3 (ficha npc_rolf) · escola deus_espada +2 (rules/swordsmanship.json#schools)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Rolf vence a iniciativa e, ao sinal, ataca junto com seis flechas e a faca. O Infinito barra a espada e as flechas sem dado (0 mana). Na vez de Klein, a faca do salteador (2+ ranks abaixo) perde pela escala: Klein abre a mão dele, joga a faca na mata e põe o menino com o velho atrás da roda. O menino fica só com o risco de antes.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Ao ouvir 'vamos lá', baixa os dois dedos: manda as flechas e a faca e entra com o golpe do Deus-Espada no pescoço do Wyn; a lâmina para a um dedo e ele fica parado, de espada estendida, com a mana batendo rápido",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Bate palmas devagar, três vezes, e diz que o aquecimento foi bonito e inútil",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 1
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "order",
+      "value": [
+        "npc_rolf",
+        "pc_klein"
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "engaged",
+      "value": []
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 1,
+        "actor": "npc_rolf",
+        "action": "golpe do Deus-Espada no pescoço do Wyn, ao mesmo tempo que seis flechas e a faca no menino",
+        "result": "barrado pelo Infinito, sem dado (0 mana)"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 1,
+        "actor": "pc_klein",
+        "action": "aquecimento de boxe; some e tira a faca do salteador por trás",
+        "result": "sem dado (2+ ranks): faca jogada na mata, menino com o velho atrás da roda, só o risco de antes"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "A espada dele e seis flechas pararam no ar a um dedo do rapaz de faixa, sem bater em nada; o rapaz tirou o menino da faca antes de alguém ver",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Nos barrancos, Rolf ataca o Wyn com o golpe do Deus-Espada e seis flechas; tudo para no ar sem tocá-lo; o Wyn some e tira o menino da faca do salteador, devolvendo-o ao velho",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Rodada 1: aquecimento de boxe; Rolf ataca primeiro (22 vs 7), espada e flechas param no Infinito; o Wyn tira o menino da faca e o põe com o velho. O bando congela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "location": "loc_estrada_leste_barrancos",
+    "time_label": "meio da manhã do dia 15, barrancos da estrada leste",
+    "present": [
+      "pc_klein",
+      "npc_rolf",
+      "npc_apeiron"
+    ],
+    "situation": "O menino está salvo com o velho atrás da roda. O salteador da faca está sentado na terra. Seis flechas caídas onde o Wyn estava. Rolf, de espada estendida para o vazio, não se move; os quinze não respiram.",
+    "last_image": "Rolf de espada estendida para lugar nenhum e as seis flechas caídas na terra"
+  },
+  "menu": {
+    "options": [
+      "Pôr a guarda de boxe na frente de Rolf, saltitando: \"Sua vez de novo. Agora eu também vou.\"",
+      "Prender com terra as pernas dos quinze de uma vez, antes que alguém pense em correr, e deixar Rolf sozinho na estrada",
+      "Falar com Rolf, de mãos nos bolsos: \"Manda eles largarem. Ainda dá pra ninguém sangrar hoje.\"",
+      "Um jab só, rápido, no queixo de Rolf, para derrubar sem matar",
+      "Erguer uma barreira em volta da carroça, do velho, do menino e dos guardas antes de qualquer outra coisa"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_rolf",
+    "npc_apeiron",
+    "loc_estrada_leste_barrancos"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Barrancos da estrada leste · 🕰️ Dia 15 da primavera de K450, meio da manhã · 📅 Kira na Lanterna Velha à noite · jantar Valdric, dia 16 · inspeção da porta leste, dia 17\n\nKlein tira as mãos dos bolsos.\n\nNão é para lutar, ainda. Ele gira os ombros, um, depois o outro. Inclina o pescoço até estalar. Dá dois saltinhos na ponta dos pés, leves, como quem pula corda, e solta dois jabs no ar, rápidos, que estalam a um palmo da cara de ninguém. Seis flechas acompanham cada movimento dele. O menino olha, de boca aberta, por cima da faca.\n\n— Vamos lá, então.\n\n🎲 Iniciativa: Rolf 1d20+5 = [17]+5 = **22** · Klein 1d20+5 = [2]+5 = **7**\n⚙️ AGI efetiva → mod (fichas) · Rolf: escola Deus-Espada +2 (rules/swordsmanship.json#schools)\n\nRolf é mais rápido que a frase. Os dois dedos da mão esquerda descem, e três coisas acontecem ao mesmo tempo.\n\nAs seis cordas estalam juntas.\n\nO magro de barba rala puxa a faca.\n\nE Rolf entra. É o golpe do Deus-Espada, sem aviso e sem desperdício: um passo só e a espada longa vem da guarda alta direto ao pescoço de Klein, rápida o bastante para cortar a frase no meio. É o golpe de quem já matou com ele.\n\n🛡️ Rolf → Klein: **barrado pelo Infinito, sem dado**\n⚙️ golpe Avançado contra o Infinito de rank Rei: 0 de mana (rules/origins.json#heritage.body_and_barrier)\n\nA lâmina para a um dedo da pele.\n\nNão bate em nada. Não há escudo, nem brilho, nem som de metal. Ela simplesmente não chega. Rolf empurra com o corpo inteiro, os dentes trincados, e a ponta treme no ar, chegando cada vez mais perto de um lugar onde nunca vai chegar. As seis flechas fazem o mesmo, em volta da cabeça e do peito de Klein: param no ar, uma de cada lado, uma de frente, e ficam penduradas ali, girando devagar, como se o ar tivesse ficado espesso.\n\nE Klein já não está ali.\n\n⚙️ Klein contra o da faca: 2+ ranks de distância → **sem dado**, resolvido pela escala (rules/ranks.json#scale_resolution)\n\nA faca do magro saiu meio dedo da pele do menino quando uma mão se fecha no pulso dele, por trás. Não aperta para quebrar. Aperta só o bastante. Os dedos do salteador se abrem sozinhos, e a faca cai na palma de Klein, que a joga longe, na mata, sem olhar para onde. Com a outra mão, ele pega o menino pela gola, tira-o do chão e o põe nos braços do velho, atrás da roda da carroça, num movimento só.\n\nSó então a poeira de onde ele estava antes se mexe.\n\nO menino tem um risco fino e vermelho no pescoço, da mão tremida de antes. Nada mais. O velho o aperta contra o peito e começa a chorar alto.\n\nO magro olha a própria mão vazia, depois o rapaz de faixa preta parado ao lado dele, com as mãos de novo nos bolsos. As pernas dele cedem e ele senta na terra.\n\nNo meio da estrada, as seis flechas caíram na terra, todas juntas, no lugar onde Klein estava. Rolf tropeçou meio passo para a frente quando a espada encontrou só ar, e agora está parado com ela estendida, apontada para lugar nenhum. Não se move. A mana dele, que estava firme e quieta, agora bate rápido.\n\nOs quinze não respiram.\n\nNo alto do barranco, Apeiron bate palmas, devagar, três vezes.\n\n— Bonito o aquecimento — diz. — Inútil, mas bonito.\n\n1. Pôr a guarda de boxe na frente de Rolf, saltitando: \"Sua vez de novo. Agora eu também vou.\"\n2. Prender com terra as pernas dos quinze de uma vez, antes que alguém pense em correr, e deixar Rolf sozinho na estrada\n3. Falar com Rolf, de mãos nos bolsos: \"Manda eles largarem. Ainda dá pra ninguém sangrar hoje.\"\n4. Um jab só, rápido, no queixo de Rolf, para derrubar sem matar\n5. Erguer uma barreira em volta da carroça, do velho, do menino e dos guardas antes de qualquer outra coisa\n6. Outra ação (descreva)",
+  "revision_after": 188,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 572,
+    "label": "K450 Primavera 15, 09:32"
+  },
+  "assigned": {
+    "events": [
+      "E000298"
+    ],
+    "knowledge": [
+      "K1191",
+      "K1192",
+      "K1193",
+      "K1194"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T21:27:17+00:00"
+}

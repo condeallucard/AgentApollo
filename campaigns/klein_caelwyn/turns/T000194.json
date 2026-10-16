@@ -1,0 +1,318 @@
+{
+  "turn": "T000194",
+  "session": "S0007",
+  "base_revision": 190,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 574
+  },
+  "player_input": "Gancho no fígado, por baixo da espada esticada, para dobrar Rolf sem matar. Pensar para Apeiron: 'Pega essa referência!'. Quando o gancho entra, dizer baixo e firme: 'Detroit Smash.' Se der certo: 'Acabou. Larga, e você vai preso inteiro.'",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_rolf"
+    ],
+    "summary": "Rodada 3: gancho no fígado de Rolf, não letal, ao som de 'Detroit Smash'; Klein manda Rolf largar; pensa a referência para Apeiron"
+  },
+  "relevant": true,
+  "consulted": [
+    "engine attack pc_klein → npc_rolf (desarmado, não letal; Rolf esquiva com desvantagem)",
+    "rules/origins.json#patron.unasked_offer (cena 6+, PATRON_STINGY)",
+    "quests/quest_b_salteadores_leste.json"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20+9",
+      "mode": "adv",
+      "dice": [
+        19,
+        16
+      ],
+      "kept": 19,
+      "modifier": 9,
+      "total": 28,
+      "source": "engine",
+      "purpose": "ataque em npc_rolf",
+      "actor": "pc_klein",
+      "log_id": "D000151",
+      "dc": 12,
+      "dc_basis": "CA de npc_rolf (ficha)",
+      "margin": 16,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 14 +2 efetivo → mod +3 (ficha pc_klein) · espada=santo → +6 (rules/ranks.json#attack_bonus) · dano 1 + mod +3 + extra santo (corpo como arma) (rules/combat.json) · CA 12 de npc_rolf (ficha) · escala: santo vs avancado → advantage",
+      "band": "com sobra",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+3",
+      "mode": "dis",
+      "dice": [
+        13,
+        13
+      ],
+      "kept": 13,
+      "modifier": 3,
+      "total": 16,
+      "source": "engine",
+      "purpose": "esquivar golpe de pc_klein",
+      "actor": "npc_rolf",
+      "log_id": "D000152",
+      "defense": "esquiva",
+      "vs_total": 28,
+      "margin": -12,
+      "defended": false,
+      "provenance": "AGI 17 → +3 (ficha npc_rolf) · escala: avancado vs santo → disadvantage (rules/ranks.json#scale_resolution)",
+      "id": "r2"
+    },
+    {
+      "formula": "7d8+4",
+      "mode": "normal",
+      "dice": [
+        7,
+        6,
+        8,
+        3,
+        1,
+        6,
+        1
+      ],
+      "kept": 32,
+      "modifier": 4,
+      "total": 36,
+      "source": "engine",
+      "purpose": "dano desarmado + extra espada santo (escola deus_norte)",
+      "actor": "pc_klein",
+      "log_id": "D000153",
+      "id": "r3"
+    },
+    {
+      "formula": "4d8",
+      "mode": "normal",
+      "dice": [
+        1,
+        8,
+        1,
+        3
+      ],
+      "kept": 13,
+      "modifier": 0,
+      "total": 13,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "pc_klein",
+      "log_id": "D000154",
+      "id": "r4"
+    }
+  ],
+  "oracle": [],
+  "resolution": "O gancho acerta com sobra (28 contra CA 12). A esquiva de Rolf falha (16) e o dano de 36+13 o deixa nocauteado sem morrer: estabilizado, acorda com 1 PV em 1d4 horas. Com sobra = mais rápido. O encontro fecha: Rolf caído e os quinze presos, o bando acabado (objetivo 1). Faltam o que sobrou das três carroças (objetivo 2) e levar os presos. Apeiron, chamado em pensamento, não conhece a referência e oferece de graça uma bênção pequena: vantagem para achar as carroças.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Tenta sair do gancho de lado, não consegue, dobra e apaga",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Responde ao pensamento do lado de Rolf caído: não pegou a referência, mas o nome tem força e o menino pegou; oferece de graça a sorte do rastro das três carroças roubadas",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": -18,
+      "reason": "roll:r2+r3+r4"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "conditions",
+      "value": {
+        "id": "estabilizado",
+        "cause": "nao_letal"
+      },
+      "reason": "nao_letal:pc_klein"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "engaged",
+      "value": []
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 3,
+        "actor": "pc_klein",
+        "action": "gancho no fígado, desarmado, não letal ('Detroit Smash')",
+        "result": "28 vs CA 12, com sobra; esquiva 16 falha; 49 de dano; Rolf a 0 PV, estabilizado. Encontro encerrado"
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "objectives[id=o1].done",
+      "value": true
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "progress.filled",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "bencao_rastro_carrocas",
+        "name": "Sorte de Apeiron: o rastro das carroças",
+        "effect": "vantagem no próximo teste para achar o que sobrou das três carroças roubadas pelo bando de Rolf; some depois desse teste",
+        "source": "patrono:npc_apeiron",
+        "last_relevant_turn": "T000194"
+      },
+      "reason": "bênção pequena de graça (graca_livre, rules/origins.json#patron.unasked_offer)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "Foi dobrado por um soco no fígado do rapaz de faixa, de mãos vazias, que disse 'Detroit Smash' e mandou largar a espada",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Nos barrancos da estrada leste, o Wyn derruba Rolf, chefe dos salteadores e espadachim Avançado, com um gancho no fígado de mãos vazias ('Detroit Smash'), sem matar; os quinze do bando ficam presos na pedra e se rendem",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "feat": true,
+      "feat_rank": "B"
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron, chamado em pensamento, diz que não pegou a referência mas que o nome tem força, e dá a Klein de graça a sorte do rastro das três carroças roubadas",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o rastro das carroças (vantagem no próximo teste para achar o que sobrou das três carroças roubadas)"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O Wyn nocauteia Rolf com um gancho no fígado ('Detroit Smash'), sem matar; o bando se rende preso na pedra. Apeiron não pega a referência e dá a sorte do rastro das carroças.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "location": "loc_estrada_leste_barrancos",
+    "time_label": "fim da manhã do dia 15, barrancos da estrada leste",
+    "present": [
+      "pc_klein",
+      "npc_rolf",
+      "npc_apeiron"
+    ],
+    "situation": "Rolf está nocauteado de lado na estrada; os quinze, presos na pedra e rendidos; o velho, o menino e os dois guardas a salvo atrás da carroça de lã (cavalo morto, um guarda com a perna sangrando). Falta achar o que sobrou das três carroças roubadas e levar os presos a Ars.",
+    "last_image": "O menino repetindo 'Detroit Smash' sem som, atrás da roda"
+  },
+  "menu": {
+    "options": [
+      "Curar a perna do guarda ferido e o risco no pescoço do menino antes de qualquer coisa",
+      "Perguntar ao bando, de pé no meio deles, onde estão as três carroças: \"Quem me disser primeiro anda com as pernas inteiras até Ars.\"",
+      "Amarrar todo mundo numa fila de pedra e levar os dezesseis a pé até Ars, devagar, com a carroça de lã junto",
+      "Correr até Ars, trazer a guarda da porta leste com carroças para os presos e voltar",
+      "Ler a mata em volta com os Seis Olhos, procurando as carroças pela sorte de Apeiron"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_rolf",
+    "npc_apeiron",
+    "loc_estrada_leste_barrancos",
+    "quest_b_salteadores_leste"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Barrancos da estrada leste · 🕰️ Dia 15 da primavera de K450, meio da manhã · 📅 Kira na Lanterna Velha à noite · jantar Valdric, dia 16 · inspeção da porta leste, dia 17\n\n**Rodada 3, vez de Klein.**\n\nRolf está aberto, com a espada esticada além do ombro de Klein e o peso ainda no pé da frente. Klein pensa uma coisa só, rápida, para o alto do barranco:\n\n*Pega essa referência!*\n\nE entra. Ele baixa o corpo num gingado curto por baixo do braço esticado, o joelho de trás dobra, o quadril gira, e o punho direito sobe em gancho curto, de baixo para cima, por baixo das costelas, no lado direito de Rolf.\n\n— *Detroit Smash* — diz Klein, baixo e firme, no instante em que o golpe entra.\n\n🎲 Gancho (desarmado, Deus-Norte) 1d20+9 = **28** vs CA 12 → **acerta, com sobra**\n⚙️ FOR 14 +2 efetivo → +3 · rank Santo → +6 (rules/ranks.json#attack_bonus) · Santo contra Avançado → vantagem\n🛡️ Rolf tenta se esquivar: 1d20+3 (desvantagem) = [13, 13] = 16 vs 28 → **não sai**\n🎲 dano: 7d8+4 = [7, 6, 8, 3, 1, 6, 1]+4 = 36 · com sobra, +½ dos dados: 4d8 = [1, 8, 1, 3] = 13\n💥 Rolf: PV 18 → **0, nocauteado sem matar** (estabilizado; acorda com 1 PV em 1d4 horas)\n📐 com sobra: mais rápido. O golpe entra antes que a espada comece a voltar\n\nRolf nem chegou a recolher a espada. O gancho entra no fígado com um som surdo, de saco de areia, e o ar sai dele todo de uma vez, num gemido sem voz. Ele se dobra em volta do punho de Klein como uma folha dobrada ao meio. O corpo inteiro trava, e a espada escapa dos dedos e cai na terra, de ponta, e tomba.\n\nKlein segura Rolf pelo ombro antes que ele caia de cara e se inclina perto do ouvido dele:\n\n— Acabou. Larga, e você vai preso inteiro.\n\nRolf não larga nada, porque não tem mais nada na mão. Os olhos dele, que não piscavam, rolam para cima. Klein o deita de lado na estrada, devagar, como quem deita alguém bêbado, e endireita a cabeça dele para não engolir a língua. Ele respira. Vai acordar com dor e preso.\n\nNos barrancos, ninguém fala. Quinze homens presos na pedra até o joelho acabam de ver o chefe, que nunca tinha perdido, dobrado por um soco de um rapaz de mãos vazias. Um dos que estavam pendurados na encosta começa a chorar baixinho. O magro sentado na terra põe as mãos na cabeça sem ninguém mandar.\n\nAtrás da roda da carroça, o menino espia por cima do braço do velho, de olhos arregalados, e repete sem som, só com a boca: *Detroit Smash.*\n\nNo alto do barranco, Apeiron desce. Não pula nem anda: num instante está sentado no barranco, no outro está agachado na beira da estrada, ao lado de Rolf, cutucando a espada caída com a ponta do dedo.\n\n— Não peguei — diz, honesto, só para Klein. — Não faço ideia do que seja. Mas o nome tem força, e o menino pegou. — Ele inclina a cabeça na direção da estrada vazia, para leste e para oeste. — Toma uma coisa, de graça. Esses aí roubaram três carroças antes desta, e carroça não some. Na hora em que você for procurar o que sobrou delas, a sorte vai estar do seu lado.\n\n🌌 **Bênção pequena de Apeiron, de graça:** *Sorte de Apeiron: o rastro das carroças.* Vantagem no próximo teste para achar o que sobrou das três carroças roubadas. Some depois desse teste.\n\nO encontro acabou. O sol ainda nem chegou ao meio do céu.\n\n1. Curar a perna do guarda ferido e o risco no pescoço do menino antes de qualquer coisa\n2. Perguntar ao bando, de pé no meio deles, onde estão as três carroças: \"Quem me disser primeiro anda com as pernas inteiras até Ars.\"\n3. Amarrar todo mundo numa fila de pedra e levar os dezesseis a pé até Ars, devagar, com a carroça de lã junto\n4. Correr até Ars, trazer a guarda da porta leste com carroças para os presos e voltar\n5. Ler a mata em volta com os Seis Olhos, procurando as carroças pela sorte de Apeiron\n6. Outra ação (descreva)",
+  "revision_after": 191,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 576,
+    "label": "K450 Primavera 15, 09:36"
+  },
+  "assigned": {
+    "events": [
+      "E000301",
+      "E000302"
+    ],
+    "knowledge": [
+      "K1203",
+      "K1204",
+      "K1205",
+      "K1206",
+      "K1207",
+      "K1208"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T22:12:09+00:00"
+}

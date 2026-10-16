@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** klein_caelwyn
-- **Próximo passo:** Abrir a sessão S0007 (python3 -m engine session open klein_caelwyn) e continuar em JOGO: dia 14 da primavera de K450, noite, salão da Lanterna Velha (Rua das Lanternas), Klein como o Wyn, de óculos. Servir o menu em aberto de scene.json igual (Gerda humana ferreira na queda de braço; Kira do povo-cão no balcão; Nadia meio-elfa sozinha no canto), com o cabeçalho e um parágrafo de 'anteriormente' (memory/sessions/S0006.md). Há iniciativa de NPC vencida para o próximo turno de cena. Elenco pela demografia da região (rules/races.json#cast_rule); interesse se conquista; cena íntima só entre adultos, em beats (policies/content.md). Pendências: Thomas e as filiais da guilda por Ossian (pergunta aberta do fio; oráculo do fio com --thread thread_assassinos --serves); a coroa recebe o processo de Gerhardt; eco devido do feito E000273 (7 dias); inspeção da porta leste no dia 17; cartões B na gaveta de Konrad; espada a 8 h da próxima semana do relógio. Nunca citar ID na prosa.
-- **Escrito em:** 2026-10-13 02:36 UTC
+- **Próximo passo:** Abrir a sessão S0008 (python3 -m engine session open klein_caelwyn) e continuar em JOGO: dia 16 da primavera de K450, fim da tarde, pátio da casa Valdric, meia hora antes do jantar; Klein de faixa no muro; servir o menu em aberto de scene.json igual (Mirabel perguntou se pouca mana quer dizer nunca), com o cabeçalho e um parágrafo de 'anteriormente' (memory/sessions/S0007.md). Klein luta como Gojo (profile.combat_style; regra de mesa do T000193). NPC é pessoa: marca só no gatilho, conversa pelos topics. Pendências: jantar com Lorenz e Mirabel; inspeção da porta leste no dia 17 à tarde; caravana de sal (B, até o dia 21); recompensa devida do feito E000301; Apeiron oferece bênção pequena na próxima cena 6+; iniciativa de NPC no próximo turno de cena. Nunca citar ID na prosa.
+- **Escrito em:** 2026-10-16 23:54 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap klein_caelwyn`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

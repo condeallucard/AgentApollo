@@ -6556,6 +6556,829 @@
         "day": 162013,
         "turn": "T000178"
       }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn pede um suco no balcão; Kira, do povo-cão, vem farejá-lo de perto e pergunta se ele é o Wyn da cobra; Gerda o desafia da mesa para a queda de braço; Nadia olha uma vez e volta ao contrato",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1124",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn confirma a Kira quem é e dá o suco a ela; responde a Gerda que só com aposta de verdade; Gerda vem ao balcão e aposta a rodada da sala contra a melhor lâmina da banca dela",
+      "about": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1130",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn vence Gerda na queda de braço (três anos invicta na mesa dela) e paga a rodada da sala mesmo ganhando; Gerda o convida à forja dela amanhã de manhã para testar a lâmina que nunca vendeu",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000286",
+      "confidence": "high",
+      "id": "K1136",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "A forja de Gerda fica na cidade baixa, a última antes da ponte velha; ela acende o fogo cedo e espera o Wyn amanhã de manhã para testar a lâmina que nunca vendeu",
+      "about": [
+        "npc_gerda"
+      ],
+      "source": "told",
+      "via": "npc_gerda",
+      "confidence": "high",
+      "id": "K1142",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn combina com Gerda buscar a lâmina amanhã e julgar de leve; Gerda o deixa com Kira, que diz que o povo dela fareja quem quer conhecer e pergunta por que ele usa óculos escuros de noite",
+      "about": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000287",
+      "confidence": "high",
+      "id": "K1143",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Na Lanterna Velha, o Wyn diz a Kira que os olhos dele veem demais e que não gosta de falar disso; ela respeita, segura a mão dele e o convida para andar até o cais",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1148",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Nadia assina o contrato e sai da Lanterna Velha para a rua",
+      "about": [
+        "npc_nadia"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1151",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Wyn sai da Lanterna Velha de mão dada com Kira e anda com ela até o cais do Mercado do Rio; no píer, ela encosta a cabeça no ombro dele e deixa o próximo passo com ele",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1156",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "Kira é de Adoldia, na Grande Floresta; vende peles em Ars toda primavera (quarto ano); dorme numa pensão da beira do rio, em cima de uma loja de cordas; vai embora no fim da estação",
+      "about": [
+        "npc_kira"
+      ],
+      "source": "told",
+      "via": "npc_kira",
+      "confidence": "high",
+      "id": "K1158",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "No píer, o Wyn recusa a noite com carinho e promete voltar amanhã; Kira marca o balcão da Lanterna Velha na noite do dia 15",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000291",
+      "confidence": "high",
+      "id": "K1160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "Kira espera o Wyn amanhã à noite (dia 15) no balcão da Lanterna Velha; se ele não for, ela diz que vai atrás do cheiro dele",
+      "about": [
+        "npc_kira"
+      ],
+      "source": "told",
+      "via": "npc_kira",
+      "confidence": "high",
+      "id": "K1162",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "Lorenz Valdric manda ao herdeiro Caelwyn um bilhete de mão própria: brinda o conselho que pôs Aurel na cabeceira e o convida a jantar na casa Valdric na noite do dia 16, com Mirabel",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000292",
+      "confidence": "high",
+      "id": "K1167",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Lorenz convida o herdeiro a jantar na casa Valdric na noite do dia 16, para brindar o conselho; Mirabel quer perguntar uma coisa de espada",
+      "about": [
+        "npc_lorenz",
+        "npc_mirabel"
+      ],
+      "source": "told",
+      "via": "npc_lorenz",
+      "confidence": "high",
+      "id": "K1174",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Na forja dela, Gerda entrega ao Wyn a melhor lâmina pela aposta; ele mostra, de leve, a têmpera desigual a um palmo da guarda",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1176",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "O Wyn aceita na guilda a quest B dos salteadores da estrada leste",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000295",
+      "confidence": "high",
+      "id": "K1179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn acha o bando de quinze salteadores e o chefe Avançado atacando a quarta carroça, com um velho, um menino e dois guardas no meio",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1182",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "O bando da estrada leste ataca agora a quarta carroça (de lã) nos barrancos, bem além de meio dia de cavalo: quinze salteadores e um chefe espadachim Avançado de gibão verde; reféns: um carroceiro velho, um menino de uns doze anos, dois guardas (um caído com a perna sangrando)",
+      "about": [
+        "quest_b_salteadores_leste"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1186",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn aparece entre Rolf e o guarda e manda largar a espada; Rolf assenta a guarda, seis arcos miram o Wyn e um salteador põe a faca no pescoço do menino",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "Nos barrancos, Rolf ataca o Wyn com o golpe do Deus-Espada e seis flechas; tudo para no ar sem tocá-lo; o Wyn some e tira o menino da faca do salteador, devolvendo-o ao velho",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1191",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "Rolf manda o bando fugir e fica para segurar o Wyn; o Wyn canta baixo e a terra prende as pernas dos quinze salteadores até o joelho; depois ergue os punhos diante de Rolf",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000192"
+      }
+    },
+    {
+      "belief": "Rolf estoca na faixa do Wyn; o Wyn apara com a mão aberta sem tocar no aço e deixa Rolf aberto a um palmo",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1199",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn derruba Rolf, chefe dos salteadores e espadachim Avançado, com um gancho no fígado de mãos vazias ('Detroit Smash'), sem matar; os quinze do bando ficam presos na pedra e se rendem",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000301",
+      "confidence": "high",
+      "id": "K1203",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "Apeiron, chamado em pensamento, diz que não pegou a referência mas que o nome tem força, e dá a Klein de graça a sorte do rastro das três carroças roubadas",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1206",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "O Wyn cura a perna do guarda e o risco no pescoço do menino; o bando confessa que a carga das três carroças está com Bodo, o moleiro de Erlen, a leste, que escolhe as carroças; o Wyn amarra os quinze numa corrente de pedra e põe Rolf desacordado na carroça de lã",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1209",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "A carga das três carroças roubadas (tecido, sal, vinho em barril) está quase inteira no celeiro de trás do moinho de Bodo, em Erlen, duas horas de cavalo a leste dos barrancos; Bodo é receptador, paga a Rolf um terço e escolhe as carroças a atacar; as carroças vazias foram queimadas",
+      "about": [
+        "quest_b_salteadores_leste",
+        "loc_erlen"
+      ],
+      "source": "told",
+      "via": "npc_rolf",
+      "confidence": "high",
+      "id": "K1211",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "O Wyn avisa a guarda da porta leste e Konrad; a guarda manda cavaleiros e carroças aos barrancos e a Erlen; a guilda paga quando tudo chegar",
+      "about": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000304",
+      "confidence": "high",
+      "id": "K1212",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Em Erlen, o Wyn prende Bodo, o moleiro receptador, sozinho no moinho, lacra com barreira o celeiro com a carga das três carroças e entrega Bodo, o livro de contas e a prata à guarda de Ars",
+      "about": [
+        "pc_klein",
+        "npc_bodo"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1215",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Klein treina de mãos nuas no pátio do solar até o anoitecer; Liese assiste do muro",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1218",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Klein aceita por carta o jantar de Lorenz na casa Valdric, na noite do dia 16",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1222",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "O Wyn volta à Lanterna Velha como prometeu; Kira, de cabelo solto, já tinha pedido o suco de mel dele, fareja o dia nele sem perguntar da faixa e diz que ficou meio triste de não precisar ir atrás do cheiro dele",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000308",
+      "confidence": "high",
+      "id": "K1225",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "O Wyn cumpre a promessa e passa um tempo curto com Kira no balcão da Lanterna Velha; os dois combinam de se ver outro dia",
+      "about": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000199"
+      }
+    },
+    {
+      "belief": "No café, Aurel dá ao filho três pratas pelo conselho que condenou Gerhardt",
+      "about": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000311",
+      "confidence": "high",
+      "id": "K1234",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "A guarda traz a Ars Rolf, os quinze salteadores e a carga de Erlen; a guilda confere e paga ao Wyn a B dos salteadores",
+      "about": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000312",
+      "confidence": "high",
+      "id": "K1237",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Matthias, da casa de vinhos do Rio Alto, dá ao Wyn dez pratas pelos onze barris recuperados",
+      "about": [
+        "npc_matthias",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000313",
+      "confidence": "high",
+      "id": "K1241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Klein treina de mãos nuas no pátio a tarde inteira; Liese tenta imitar o passo dele",
+      "about": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "source": "witnessed",
+      "event": "E000314",
+      "confidence": "high",
+      "id": "K1244",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "A rainha leu o processo de Gerhardt, arquivou-o e considera o feudo pena bastante",
+      "about": [
+        "npc_gerhardt",
+        "npc_ariel"
+      ],
+      "source": "told",
+      "via": "npc_ulrich",
+      "confidence": "high",
+      "id": "K1246",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Lorenz espera o herdeiro para o jantar ao sino da sétima hora do dia 16",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "told",
+      "via": "npc_lorenz",
+      "confidence": "high",
+      "id": "K1247",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Na casa Valdric, o herdeiro Caelwyn chega cedo para ver Mirabel treinar; ela falha sete vezes no Corte Celeste, repete o passo do duelo e pergunta o que ele vê que ela não vê",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1248",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "Pelos Seis Olhos, o Corte Celeste de Mirabel falha porque a reserva de mana dela acaba meio palmo antes da lâmina; o Touki desperto queima forte nos braços, a técnica está certa",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro diz a Mirabel que a técnica dela está certa e a mana é que acaba antes da lâmina; ela admite copiar o passo do duelo e pergunta se pouca mana quer dizer nunca",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1253",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Mirabel copia sozinha o passo do duelo desde então, sem entender; disse ao pai que não era nada",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "told",
+      "via": "npc_mirabel",
+      "confidence": "high",
+      "id": "K1257",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Em Ars, os rumores da queda de braço da Lanterna e do bando da estrada leste aumentam o nome do Wyn",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000317",
+      "confidence": "high",
+      "id": "K1258",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000203"
+      }
     }
   ]
 }

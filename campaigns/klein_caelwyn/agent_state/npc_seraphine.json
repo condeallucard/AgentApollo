@@ -18,8 +18,8 @@
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Responde a Liese que o vovô foi morar no feudo, e conta à mesa, rindo, que dormiu de porta fechada pela primeira vez em dezoito anos",
+    "turn": "T000198",
+    "decision": "Vê o lacre Valdric, diz que vai querer saber o que Mirabel perguntou, leva a carta para o moço da casa, toca a faixa do filho como quando ele era pequeno e não pergunta aonde ele vai",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000200",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
 }

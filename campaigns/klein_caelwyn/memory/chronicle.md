@@ -120,3 +120,5 @@
 - K450 Primavera 14: Ao amanhecer, Gerhardt e Walter partem para o feudo na carruagem da casa, sem despedida; Thomas olha do portão (E000276)
 - K450 Primavera 14, 05:45: Gerhardt deixou Ars ao amanhecer, para não voltar.
 - K450 Primavera 14: Ulrich recebe o processo da Casa Caelwyn e vai à rainha hoje; entrega ao Guardião a chave de um aposento próprio na torre do relógio (E000278)
+- K450 Primavera 15: Nos barrancos da estrada leste, o Wyn derruba Rolf, chefe dos salteadores e espadachim Avançado, com um gancho no fígado de mãos vazias ('Detroit Smash'), sem matar; os quinze do bando ficam presos na pedra e se rendem (E000301)
+- K450 Primavera 15: Apeiron, chamado em pensamento, diz que não pegou a referência mas que o nome tem força, e dá a Klein de graça a sorte do rastro das três carroças roubadas (E000302)

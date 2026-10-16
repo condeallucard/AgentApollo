@@ -3058,6 +3058,244 @@
         "day": 162013,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "Na forja dela, Gerda entrega ao Wyn a melhor lâmina pela aposta; ele mostra, de leve, a têmpera desigual a um palmo da guarda",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1178",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn acha o bando de quinze salteadores e o chefe Avançado atacando a quarta carroça, com um velho, um menino e dois guardas no meio",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1183",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn aparece entre Rolf e o guarda e manda largar a espada; Rolf assenta a guarda, seis arcos miram o Wyn e um salteador põe a faca no pescoço do menino",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1189",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "Nos barrancos, Rolf ataca o Wyn com o golpe do Deus-Espada e seis flechas; tudo para no ar sem tocá-lo; o Wyn some e tira o menino da faca do salteador, devolvendo-o ao velho",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1193",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "Rolf manda o bando fugir e fica para segurar o Wyn; o Wyn canta baixo e a terra prende as pernas dos quinze salteadores até o joelho; depois ergue os punhos diante de Rolf",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1197",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000192"
+      }
+    },
+    {
+      "belief": "Rolf estoca na faixa do Wyn; o Wyn apara com a mão aberta sem tocar no aço e deixa Rolf aberto a um palmo",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Nos barrancos da estrada leste, o Wyn derruba Rolf, chefe dos salteadores e espadachim Avançado, com um gancho no fígado de mãos vazias ('Detroit Smash'), sem matar; os quinze do bando ficam presos na pedra e se rendem",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000301",
+      "confidence": "high",
+      "id": "K1205",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "Apeiron, chamado em pensamento, diz que não pegou a referência mas que o nome tem força, e dá a Klein de graça a sorte do rastro das três carroças roubadas",
+      "about": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1207",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "O Wyn cura a perna do guarda e o risco no pescoço do menino; o bando confessa que a carga das três carroças está com Bodo, o moleiro de Erlen, a leste, que escolhe as carroças; o Wyn amarra os quinze numa corrente de pedra e põe Rolf desacordado na carroça de lã",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1210",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "Em Erlen, o Wyn prende Bodo, o moleiro receptador, sozinho no moinho, lacra com barreira o celeiro com a carga das três carroças e entrega Bodo, o livro de contas e a prata à guarda de Ars",
+      "about": [
+        "pc_klein",
+        "npc_bodo"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1217",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Na casa Valdric, o herdeiro Caelwyn chega cedo para ver Mirabel treinar; ela falha sete vezes no Corte Celeste, repete o passo do duelo e pergunta o que ele vê que ela não vê",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1250",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro diz a Mirabel que a técnica dela está certa e a mana é que acaba antes da lâmina; ela admite copiar o passo do duelo e pergunta se pouca mana quer dizer nunca",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1255",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000202"
+      }
     }
   ]
 }

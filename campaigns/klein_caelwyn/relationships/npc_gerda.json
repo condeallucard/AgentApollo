@@ -1,0 +1,21 @@
+{
+  "from": "npc_gerda",
+  "edges": [
+    {
+      "to": "pc_klein",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Uma lâmina que não trinque na mão dele",
+      "wound": "",
+      "last_scene": "T000189",
+      "history": [
+        {
+          "turn": "T000203",
+          "change": 1,
+          "why": "ganhou a queda de braço e pagou a rodada, e disse a verdade sobre a lâmina, de leve"
+        }
+      ]
+    }
+  ]
+}

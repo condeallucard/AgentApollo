@@ -1,0 +1,345 @@
+{
+  "turn": "T000189",
+  "session": "S0007",
+  "base_revision": 185,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 390
+  },
+  "player_input": "(skip, dia 15) Forja de Gerda: buscar a lâmina e julgar de leve; guilda: aceitar uma B por dinheiro; fazer a quest; treinar a espada o resto do dia; parar na noite, antes de Kira",
+  "intent": {
+    "type": "skip.dia",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerda",
+      "npc_konrad",
+      "quest_b_salteadores_leste"
+    ],
+    "summary": "Skip do dia 15 com foco em dinheiro: buscar e julgar de leve a lâmina de Gerda, aceitar a B dos salteadores (2500 cobres) e caçar o bando; o skip para ao achar o bando atacando a quarta carroça"
+  },
+  "relevant": true,
+  "consulted": [
+    "quests/quest_b_salteadores_leste.json",
+    "rules/economy.json#items.espada_boa (1200 cobres)",
+    "rules/ranks.json#scale_resolution (santo vs avancado: 1 rank, vantagem; não é luta narrada)",
+    "Seis Olhos (M0036: tudo com mana na leitura, limite dito)",
+    "oráculos: defeito da lâmina (sim); bando perto (não); esconderijo (não, excepcional)"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "escala: Klein (espada santo) contra o bando com chefe Avançado",
+      "attribute": "FOR",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça B padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "atletismo",
+      "formula": "1d20+9",
+      "mode": "adv",
+      "dice": [
+        17,
+        10
+      ],
+      "kept": 17,
+      "modifier": 9,
+      "total": 26,
+      "margin": 8,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000146",
+      "provenance": "Atletismo → FOR (rules/checks.json#skills) · FOR 14 +2 Touki desperto → mod +3 (ficha pc_klein) · rank espada=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 18 = ameaça B padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs avancado → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O bando dos salteadores da estrada leste está acampado a menos de meio dia de cavalo de Ars, perto da estrada?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "roubou três carroças na mesma estrada e a quest diz que vai atacar a quarta; bando que vive de estrada fica perto dela",
+      "roll": 90,
+      "answer": "NÃO",
+      "log_id": "D000145"
+    },
+    {
+      "question": "O bando da estrada leste se esconde numa construção (ruína, mina velha ou forte abandonado) em vez de acampamento a céu aberto?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "quinze homens com três carroças roubadas precisam de abrigo para a carga; mas bando que se move muito acampa no mato",
+      "roll": 100,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000147"
+    },
+    {
+      "question": "Há um defeito de forja (tensão, têmpera ou liga) na melhor lâmina de Gerda, a que ela nunca vendeu?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Gerda é ferreira boa de cidade baixa, sem rank de mestre; nenhum ferreiro comum tempera para a força de um Santo, e ela mesma desconfia (quer saber se aguenta)",
+      "roll": 35,
+      "answer": "SIM",
+      "log_id": "D000148"
+    }
+  ],
+  "resolution": "Forja: o oráculo dá defeito de têmpera; Klein (Santo da espada) o acha sem teste, porque ninguém resiste a quem lê uma lâmina na própria mão, e diz a Gerda de leve. Ela entrega a espada pela aposta. Guilda: o Wyn aceita a B dos salteadores; a câmara ainda não pagou a abóbada. Estrada: o bando não está perto de Ars nem escondido. O NÃO excepcional vira o bando na estrada agora, atacando a quarta carroça (o on_ignore da quest acontecendo), muito além de meio dia de cavalo. O check de atletismo contra mundo:B ficou só como registro de escala; a luta não se resolve neste turno. O skip para: há luta com um Avançado (1 rank abaixo, combate estruturado) e reféns, e a decisão é do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerda",
+      "decision": "Ouve o veredito, confirma pelo polegar que sabia que havia algo, ri meio contrariada e entrega a espada ao Wyn pela aposta; pede que ele volte para quebrar a próxima",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Tira da gaveta os três cartões B para o Wyn, assina a saída dos salteadores e resmunga que a câmara paga quando quiser",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Senta na beira do barranco ao lado de Klein e diz que ele chegou na hora",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_espada_gerda",
+        "name": "Espada longa de Gerda (aço de Ars, punho de couro trançado, anel de ferro no pomo; têmpera desigual a um palmo da guarda: trinca sob força de Santo)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 1200,
+        "tags": [
+          "arma",
+          "espada"
+        ]
+      },
+      "reason": "prêmio da aposta da queda de braço (T000183)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "status",
+      "value": "accepted"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_b_salteadores_leste.json",
+      "path": "accepted_by",
+      "value": "pc_klein"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_estrada_leste_barrancos.json",
+      "value": {
+        "id": "loc_estrada_leste_barrancos",
+        "canon_ref": null,
+        "name": "Barrancos da estrada leste",
+        "kind": "estrada",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "source_layer": "campanha",
+        "state": "Bem além de meio dia de cavalo a leste de Ars, a estrada desce entre dois barrancos de pedra e pinheiro; lugar bom para emboscada",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_estrada_leste_barrancos",
+      "reason": "corre a estrada leste atrás do bando"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerda",
+      "item": {
+        "belief": "O Wyn diz que a melhor lâmina dela tem têmpera desigual a um palmo da guarda: aguenta mão de gente a vida inteira, trinca sob força de alguém do tamanho dele",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "O Wyn aceitou a B dos salteadores da estrada leste no dia 15 de manhã",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "O bando da estrada leste ataca agora a quarta carroça (de lã) nos barrancos, bem além de meio dia de cavalo: quinze salteadores e um chefe espadachim Avançado de gibão verde; reféns: um carroceiro velho, um menino de uns doze anos, dois guardas (um caído com a perna sangrando)",
+        "about": [
+          "quest_b_salteadores_leste"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A melhor lâmina de Gerda tem têmpera desigual a um palmo da guarda: aguenta uso comum, trinca sob força de Santo",
+      "about": [
+        "npc_gerda"
+      ],
+      "source": "oracle T000189"
+    },
+    {
+      "statement": "Na manhã do dia 15, o bando da estrada leste ataca a quarta carroça (de lã) nos barrancos, bem além de meio dia de cavalo de Ars; o bando não tem esconderijo fixo",
+      "about": [
+        "quest_b_salteadores_leste"
+      ],
+      "source": "oracle T000189"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Na forja dela, Gerda entrega ao Wyn a melhor lâmina pela aposta; ele mostra, de leve, a têmpera desigual a um palmo da guarda",
+      "actors": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_apeiron"
+      ],
+      "importance": 3
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn aceita na guilda a quest B dos salteadores da estrada leste",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 2
+    },
+    {
+      "type": "encounter",
+      "summary": "Nos barrancos da estrada leste, o Wyn acha o bando de quinze salteadores e o chefe Avançado atacando a quarta carroça, com um velho, um menino e dois guardas no meio",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 15: Gerda entrega a lâmina (têmpera desigual, dita de leve); o Wyn aceita a B dos salteadores; acha o bando atacando a quarta carroça nos barrancos da estrada leste, com reféns. O skip para aí.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "location": "loc_estrada_leste_barrancos",
+    "time_label": "meio da manhã do dia 15, barrancos da estrada leste",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Do alto do barranco, o Wyn vê o bando cercar a quarta carroça: um guarda de pé com a lança, outro caído, um velho e um menino de joelhos; o chefe Avançado acaba de sacar a espada e manda o guarda largar a lança. Ninguém o viu ainda.",
+    "last_image": "A espada do chefe saindo da bainha e o menino agarrado no velho"
+  },
+  "menu": {
+    "options": [
+      "Descer do barranco entre o chefe e o guarda, mãos nos bolsos: \"Larga você a espada. Eu vivo do mesmo jeito.\"",
+      "Pegar os quinze de uma vez com terra: prender as pernas de todo mundo no chão antes que alguém se mexa, e só depois descer para o chefe",
+      "Cair primeiro em cima do chefe, rápido, e deixar o resto do bando para depois",
+      "Pôr uma barreira em volta da carroça, do velho, do menino e dos guardas, e então descer",
+      "Ficar em cima do barranco e falar lá de cima, em voz alta: \"Quem largar a arma agora vai preso. Quem não largar vai preso com dor.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_gerda",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_margit",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_solar_caelwyn",
+    "loc_guilda_ars",
+    "loc_estrada_leste_barrancos"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Solar Caelwyn → forja de Gerda → guilda → estrada leste · 🕰️ Dia 15 da primavera de K450, do amanhecer ao meio da manhã · 📅 Kira na Lanterna Velha à noite · jantar Valdric, dia 16 · inspeção da porta leste, dia 17\n\n**O solar, ao amanhecer.** Margit espera na porta do quarto com as botas engraxadas para o dia 17 e um bilhete de lacre azul. É de Lorenz, de mão própria. Ele brinda ao conselho que pôs Aurel na cabeceira e convida o herdeiro para jantar na casa Valdric amanhã à noite. No pé da folha, numa linha só: *Mirabel quer perguntar uma coisa de espada.* Klein guarda o bilhete no bolso sem responder ainda. No parapeito da janela, Apeiron reclama que a cerveja da Lanterna tinha gosto de balde.\n\n**A forja de Gerda.** A última casa antes da ponte velha já solta fumaça. Gerda está de avental de couro, de mangas arregaçadas, e o fogo já ruge. Ela olha a faixa nos olhos dele, ergue uma sobrancelha e não pergunta nada. Tira de um pano oleado, em cima da bancada, uma espada longa de aço de Ars: lâmina larga, gume reto, punho de couro escuro trançado, um anel de ferro no pomo igual aos das tranças dela.\n\nKlein faz três cortes no ar no pátio da forja, devagar. No quarto, põe um pouco mais de força, a sério, e para no meio do golpe. Escuta a lâmina.\n\n🔮 Oráculo (provável, 70%): há um defeito de forja na lâmina? → d100 = 35 → **sim**\n⚙️ faixa provável: ferreira boa de cidade baixa, sem rank de mestre; nenhum ferreiro comum tempera para a força de um Santo\n\n— Ela é boa. De verdade. — Klein gira a espada e encosta o dedo a um palmo da guarda. — Mas aqui a têmpera ficou desigual. Pra mão de gente, aguenta a vida inteira. Se alguém do meu tamanho bater com tudo, ela trinca bem aqui. — Ele sorri. — Não chora, tá? É defeito de quem quis fazer demais, não de quem fez de menos.\n\nGerda pega a espada, encosta o polegar no ponto e fica um tempo calada.\n\n— Eu sabia que tinha alguma coisa — diz por fim, e ri, meio contrariada, meio aliviada. — Três anos olhando e eu sabia. — Devolve a espada para ele, pelo punho. — Leva. Aposta é aposta. E quando eu fizer uma que não trinque, você volta aqui pra quebrar.\n\n**A guilda.** Hilda acabou de voltar da câmara da cidade com a segunda cobrança da abóbada, sem dinheiro nenhum. Konrad tira da gaveta os três cartões B como quem guarda doce para sobrinho. O Wyn pega o dos salteadores da estrada leste: quinze homens, o chefe é espadachim Avançado, três carroças roubadas, 2.500 cobres. Konrad assina a saída.\n\n— A câmara paga quando quiser — resmunga. — A gaveta, não.\n\n**A estrada leste.** Fora do portão, Klein corre. A estrada vira uma linha borrada embaixo dele. Os Seis Olhos varrem as matas dos dois lados, procurando um nó de mana de gente parada. Meio dia de cavalo passa em minutos, e nada: nenhuma fogueira, nenhuma cova de acampamento perto da estrada.\n\n🔮 Oráculo (provável, 70%): o bando acampa a menos de meio dia de Ars? → d100 = 90 → **não**\n🔮 Oráculo (incerto, 50%): o bando se esconde numa construção? → d100 = 100 → **não, excepcional**: não há esconderijo nenhum, porque o bando está na estrada agora\n🎲 registro de escala, atletismo com espada Santo contra a ameaça B: 1d20+9 (vantagem) = [17, 10]→26 vs CD 18 → sucesso, margem +8 · ⚙️ Santo contra Avançado é 1 rank: vantagem, não luta narrada sem dado\n\nBem mais adiante, onde a estrada desce entre dois barrancos de pedra e pinheiro, os olhos acham o que procuravam: quinze manas pequenas juntas, uma mais firme na frente delas, e mais quatro, fracas e assustadas, no meio. Nada mais com mana nos barrancos, nenhum mago, nenhum objeto encantado. O que não tem mana (corda esticada, buraco, alguém deitado quieto no mato) os olhos não mostram daqui.\n\nKlein para em cima do barranco.\n\nLá embaixo, a quarta carroça está atravessada na estrada, com um cavalo morto nos varais e uma flecha no pescoço. É uma carroça de lã, de lona amarrada. O carroceiro, um velho, está de joelhos na terra com as mãos na cabeça, e um menino de uns doze anos agarrado nele. Um guarda contratado está caído de bruços, vivo, com a perna sangrando. O outro ainda está de pé, de costas para a roda, de lança em punho, contra um círculo de homens de couro e ferro velho. Ele treme.\n\nOs salteadores são quinze: arcos curtos, machados, um ou dois de lança. Riem. Dois já cortam as cordas da lona.\n\nE na frente do círculo, sem pressa nenhuma, um homem alto de gibão de couro verde-escuro tira a espada da bainha. É o único ali com a mana firme e o corpo assentado de quem treinou de verdade. Avançado. Ele fala com o guarda em voz baixa, quase educada:\n\n— Larga a lança e você vive. Não larga e o menino vê.\n\nNinguém olhou para cima ainda.\n\nApeiron se senta na beira do barranco ao lado de Klein, com as pernas penduradas sobre o vazio.\n\n— Ah — diz. — Chegou na hora.\n\n1. Descer do barranco entre o chefe e o guarda, mãos nos bolsos: \"Larga você a espada. Eu vivo do mesmo jeito.\"\n2. Pegar os quinze de uma vez com terra: prender as pernas de todo mundo no chão antes que alguém se mexa, e só depois descer para o chefe\n3. Cair primeiro em cima do chefe, rápido, e deixar o resto do bando para depois\n4. Pôr uma barreira em volta da carroça, do velho, do menino e dos guardas, e então descer\n5. Ficar em cima do barranco e falar lá de cima, em voz alta: \"Quem largar a arma agora vai preso. Quem não largar vai preso com dor.\"\n6. Outra ação (descreva)",
+  "revision_after": 186,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 570,
+    "label": "K450 Primavera 15, 09:30"
+  },
+  "assigned": {
+    "events": [
+      "E000294",
+      "E000295",
+      "E000296"
+    ],
+    "knowledge": [
+      "K1176",
+      "K1177",
+      "K1178",
+      "K1179",
+      "K1180",
+      "K1181",
+      "K1182",
+      "K1183",
+      "K1184",
+      "K1185",
+      "K1186"
+    ],
+    "facts": [
+      "F0195",
+      "F0196",
+      "F0197",
+      "F0198",
+      "F0199"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T20:52:42+00:00"
+}

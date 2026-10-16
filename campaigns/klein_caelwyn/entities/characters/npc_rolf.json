@@ -1,0 +1,85 @@
+{
+  "id": "npc_rolf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Rolf",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 410,
+      "season": "outono",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Humano de uns quarenta anos, alto, barba curta grisalha, cicatriz que fecha metade da sobrancelha esquerda, olhos que não piscam; gibão de couro verde-escuro; espada longa",
+    "personality": "Frio, medido, não desperdiça golpe nem palavra; respeita força que não entende",
+    "voice": "Baixa, quase educada",
+    "background": "Espadachim Avançado do Deus-Espada que virou chefe de salteadores na estrada leste de Asura",
+    "earth_background": null,
+    "wants": "Sair da estrada com a carga e os homens vivos",
+    "wound": "",
+    "unique": "Levanta dois dedos e o bando obedece"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 15,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 1,
+      "max": 18
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 1
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": "desperto",
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_ars",
+  "conditions": [
+    {
+      "id": "preso",
+      "note": "sob custódia da guarda de Ars desde o dia 16"
+    }
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}
