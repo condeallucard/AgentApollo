@@ -46,7 +46,9 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
 4. **Escala** — o rank e os atributos da ficha aparecem (16+ notado, 21+
    lenda); nada narrado abaixo do rank (anti-nerf).
 5. **Mundo vivo** — NPC com a voz e o conhecimento da ficha dele; o lugar
-   reage; quem não está na cena não sabe.
+   reage; quem não está na cena não sabe; NPC fala dos assuntos dele, e a
+   marca (`unique`) não vira bordão (o mesmo gesto em beats seguidos
+   reprova).
 6. **Fidelidade ao registro** — nada além do aplicado: nenhum traço físico,
    nome, preço ou fato inventado na hora.
 7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão

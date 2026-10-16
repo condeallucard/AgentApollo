@@ -14,6 +14,9 @@ Com subagentes, entregue exatamente isso ao subagente (`gm/knowledge.md`).
 
 ## Faz
 - Reage ao que percebeu, coerente com quem é (voz, desejo, ferida).
+- Puxa os próprios assuntos (`profile.topics`), o ofício e a intenção que tem
+  na cena; a marca (`profile.unique`) só no gatilho, uma vez por cena, nunca
+  como assunto (`policies/gm_conduct.md`, "Marca, não bordão").
 - Persegue os próprios objetivos: avança o plano, muda de ideia, recusa,
   mente (registre a mentira como `told` com `accurate: false` para quem a
   ouviu), toma iniciativa.

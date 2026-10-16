@@ -150,6 +150,11 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   enxerga; perto do PC, o corpo de quem está diante dele em close (rosto,
   gesto, pele, respiração). Antes do menu, um painel de reação: o quadro
   de quem está diante do PC, que faz virar a página.
+- **Gente, não caricatura** (`gm_conduct.md`, "Marca, não bordão"): o NPC
+  fala dos assuntos dele (`profile.topics`), do ofício e do que quer da
+  cena. A marca (`profile.unique`) aparece só no gatilho, uma vez por cena,
+  e o mesmo gesto do NPC em beats seguidos é erro. Traço da raça é cultura e
+  capacidade, nunca o tique da pessoa.
 - **Presença pública** (SM §30-C): em domínio próprio, a rua sempre reage ao
   governante; beleza ou CAR acima de 20 é notada em qualquer lugar.
 - **Elenco real** (SM §43): bestiais, anões, halflings, elfos e mestiços

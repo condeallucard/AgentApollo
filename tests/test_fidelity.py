@@ -590,5 +590,39 @@ class BondPersonTest(SandboxCase):
         self.assertNotIn("PERSON_INCOMPLETE", codes)  # sem profile.flaw: opcional
 
 
+class NpcTopicsTest(SandboxCase):
+    """Achado klein_caelwyn T000181–T000198: a Kira tinha um traço (fareja o ar) e nenhum assunto, e em 8 de 9 cenas o GM
+    a fez farejar o PC. O LLM caricatura quando a conversa é genérica e a ficha não dá outro assunto (CoMPosT, Cheng et
+    al., EMNLP 2023). NPC presente com profile.unique tem 2+ profile.topics (policies/gm_conduct.md, "Marca, não
+    bordão"); quem não está em cena, quem ainda não tem marca e o patrono ficam de fora."""
+
+    SHEET = "entities/characters/npc_bruno.json"
+
+    def warned(self):
+        return [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "NPC_NO_TOPICS"]
+
+    def test_present_npc_with_a_mark_needs_topics(self):
+        self.play(state_changes=[op("rules", "set", self.SHEET, "profile.unique", "assobia a mesma moda de colheita quando mente")],
+                  scene={"present": [PC, "npc_bruno"]})
+        self.assertEqual(len(self.warned()), 1)
+        self.play(state_changes=[op("rules", "set", self.SHEET, "profile.topics", ["o preço do trigo"])])
+        self.assertEqual(len(self.warned()), 1)  # um assunto só vira o novo bordão
+        self.play(state_changes=[op("rules", "set", self.SHEET, "profile.topics", ["o preço do trigo", "a filha que foi para Ars"])])
+        self.assertEqual(self.warned(), [])
+
+    def test_absent_unmarked_or_patron_does_not_warn(self):
+        self.play(scene={"present": [PC, "npc_bruno"]})  # sem marca: ainda não individualizado
+        self.assertEqual(self.warned(), [])
+        self.play(state_changes=[op("rules", "set", self.SHEET, "profile.unique", "assobia quando mente")], scene={"present": [PC]})
+        self.assertEqual(self.warned(), [])
+        self.play(scene={"present": [PC, "npc_bruno"]})
+        self.assertEqual(len(self.warned()), 1)
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["patron"] = {"id": "npc_bruno", "presence": "presente"}  # o patrono tem régua própria
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.warned(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

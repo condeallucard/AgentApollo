@@ -230,7 +230,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
   `money`, `location`) e `stub: false`.
 - **Pessoa** (`policies/gm_conduct.md`, "NPC de vínculo"): `profile.unique`
-  (o detalhe que só ela tem; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
+  (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
+  `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso
+  `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`). No agent state: `trajectory` (o rumo do afeto;

@@ -667,6 +667,14 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
         if scene.get("location") and ch.get("location") != scene["location"] and who != (patron.get("id") if isinstance(patron, dict) else None):
             rep.warn("SCENE_LOCATION_MISMATCH", f"{who} está em cena em {scene['location']}, e a ficha diz {ch.get('location')}: "
                                                 f"mova a ficha (set location) no turno que o leva (achado klein_caelwyn T000127)", "scene.json")
+        prof = ch.get("profile") or {}
+        topics = prof.get("topics")
+        if (ch.get("kind") == "npc" and prof.get("unique") and who != (patron.get("id") if isinstance(patron, dict) else None)
+                and not (isinstance(topics, list) and len([t for t in topics if isinstance(t, str) and t.strip()]) >= 2)):
+            # a marca sem assunto vira bordão: o LLM caricatura a conversa genérica (achado klein_caelwyn T000181–T000198)
+            rep.warn("NPC_NO_TOPICS", f"{who} está em cena com profile.unique e sem 2–3 profile.topics (assuntos que a pessoa "
+                                      f"puxa sozinha: ofício, opinião, preocupação; policies/gm_conduct.md, 'Marca, não bordão')",
+                     "scene.json")
         if ch.get("stub"):
             rep.error("STUB_IN_SCENE", f"{who} entra em cena ainda como esboço: complete a ficha (aparência, atributos, "
                                        f"'stub' fora) no mesmo turno da primeira aparição (SM §6)", "scene.json")

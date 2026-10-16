@@ -55,12 +55,38 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e
   não abre arco sozinha; arco é escolha do jogador.
 
+### Todo NPC com ficha: pessoa, não caricatura (achado `klein_caelwyn` T000181–T000198)
+
+Pesquisa em `docs/research/npc_design.md`. O erro tem nome: flanderização,
+o traço leve que cresce até engolir a pessoa.
+
+- **Marca, não bordão.** `profile.unique` é a marca que identifica a pessoa e
+  tem gatilho ("quando alguém interessante entra"). Ela aparece quando o
+  gatilho acontece, no máximo uma vez por cena, nunca em beats seguidos e
+  nunca como assunto da conversa. O porquê da marca, se a ficha o tiver,
+  vale mais que repeti-la.
+- **Assunto próprio.** `profile.topics`: 2–3 assuntos concretos que a pessoa
+  puxa sozinha (o ofício e como foi o dia nele, uma opinião, uma preocupação
+  ou notícia da vida dela). A conversa à toa sai daí, do ofício em ação e da
+  intenção dela na cena (`agent_state.intentions`), nunca da marca. Na
+  conversa genérica o modelo exagera o traço que define a pessoa
+  (CoMPosT, Cheng et al., EMNLP 2023). O engine avisa `NPC_NO_TOPICS` para
+  quem está em cena com marca e sem assunto.
+- **Ficha de vários lados.** `personality`, `wants`, `unique` e `topics`
+  falam de coisas diferentes. `wants` é concreto e alcançável, uma coisa do
+  mundo ("vender os fardos antes do verão"), nunca o traço reescrito.
+- **A raça é pano de fundo.** O que a raça dá (faro, toque como afeto,
+  longevidade) aparece como capacidade e cultura, do jeito que um adulto
+  daquele povo vive isso, e nunca como o assunto ou o tique da pessoa
+  (`rules/races.json#individual_variation`).
+
 ### NPC de vínculo (transposto do NARUTO RPG, `dm/MUNDO-VIVO.md` 45-C-3 e 45-C-4)
 
 Vale para todo NPC com vínculo ≥ `rules/social.json#cast_rotation.bond_at_least`
 com o PC (achado do jogador, `klein_caelwyn` T000067).
 
-- **Nasce pessoa, não função.** Além de aparência, voz, `wants` e `wound`:
+- **Nasce pessoa, não função.** Além de aparência, voz, `wants`, `wound` e
+  `topics` (acima):
   `profile.unique`, o detalhe que só essa pessoa tem (se a linha serviria
   para qualquer outro NPC do mesmo papel, ainda não é ele); `profile.flaw`,
   defeito ou vício, **só se ela tiver um** (nem toda pessoa tem);
