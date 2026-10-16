@@ -50,7 +50,7 @@
 | 42 | Canto reduzido a "+50 %" | o canto é cena | `policies/narration.md` §4 |
 | 43 | Um arco principal empurrando o jogador | 3–5 fios; jogador escolhe; consequência natural | engine (`FEW_THREADS`; relógios de fio) |
 | M1 | Os diais diluem o tom | o tom é inegociável; diais mudam só poder e deslocamento | `policies/content.md` |
-| M2 | Bênção substitui treino | atalho e teto; rank se conquista | engine (`TUTOR_REQUIRED`) |
+| M2 | Bênção substitui treino | atalho e teto; rank se conquista | engine (`PROMOTION_FEAT`: Santo+ sobe por feito; o tutor é bônus, `TUTOR_RANK`) |
 | M3 | Mais de um Reencarnado | um por campanha | engine (`TOO_MANY_REINCARNATED`) |
 | M4 | Deus Exterior resolve tudo / some | intervenção rara; presença vinculante | engine (`PATRON_SILENT`, `PATRON_STINGY`); `gm/patron.md` |
 | M5 | Mundo escala contra o PC / proposta de build contida | Justiça Absoluta; a criação erra para cima | `gm/character_creation.md` |

@@ -170,7 +170,8 @@ class SandboxCase(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.mkdtemp(prefix="rpg-test-")
         self.root = Path(self._tmp)
-        shutil.copytree(REPO / "universes", self.root / "universes")
+        # source/ é matéria-prima do autor: o jogo nunca a carrega (AGENTS §16), e copiá-la era ~38% da cópia
+        shutil.copytree(REPO / "universes", self.root / "universes", ignore=shutil.ignore_patterns("source"))
         shutil.copytree(REPO / "agents", self.root / "agents")
         (self.root / "campaigns").mkdir()
         shutil.copytree(REPO / "campaigns" / "_template", self.root / "campaigns" / "_template")

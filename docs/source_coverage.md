@@ -37,7 +37,7 @@
 | §32 Romance, casamento, poligamia, família | `rules/social.json#bond_levels`, `#marriage_and_family`; engine (bond 0–5) | ✅ |
 | §33 Tom adulto | `policies/content.md` (com a decisão do autor de 2026-10-03 sobre cenas íntimas entre adultos); engine (`CONTENT_POLICY`) | ✅ |
 | §34–§35 Combate, CD, Justiça Absoluta, escala de impacto | `rules/combat.json`, `rules/checks.json`, `rules/ranks.json`, `gm/combat.md`; `engine check`; engine (`MONSTER_STATS`, `ROLL_REF`) | ✅ |
-| §36 Progressão | `rules/progression.json`; engine (`TUTOR_REQUIRED`) | ✅ |
+| §36 Progressão | `rules/progression.json`; engine (`PROMOTION_FEAT`: Santo+ sobe por feito; o tutor é bônus, `TUTOR_RANK`) | ✅ |
 | §37 Viagem, ritmo de arco | `rules/travel.json`, `policies/gm_conduct.md` §7 | ✅ |
 | §38, §38-A Guia do Mestre, mundo vivo/aberto, registros, anime, arco-mestre | `policies/gm_conduct.md`, `policies/narration.md`, `gm/governance.md`; engine (iniciativa, `FEW_THREADS`, rotação de elenco) | ✅ |
 | §39 Erros 1–43 | `policies/erros_canonicos.md` | ✅ |

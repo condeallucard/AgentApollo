@@ -40,6 +40,21 @@ class ContractFilesTest(unittest.TestCase):
         for must in ("python3 -m engine", "RETOMAR.md", "narrativa não é a fonte da verdade"):
             self.assertIn(must.lower(), text.lower(), must)
 
+    def test_cited_engine_codes_exist(self):
+        """Regra que promete uma trava do engine cita um código que ele emite. O tutor virou bônus em 6be0e48
+        (TUTOR_REQUIRED → PROMOTION_FEAT) e o erros_canonicos.md seguiu garantindo a trava velha (revisão 2026-10-16)."""
+        engine_src = "".join(p.read_text(encoding="utf-8") for p in (REPO / "engine").glob("*.py"))
+        sources = " ".join(p.name for p in REPO.glob("universes/*/source/*"))  # MUSHOKU_TENSEI_LORE_* é nome de arquivo
+        docs = [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob("agents/*.md"), *REPO.glob(".agents/skills/*/SKILL.md"),
+                *REPO.glob("docs/*.md"), REPO / "engine" / "README.md", *REPO.glob("universes/*/policies/*.md"),
+                *REPO.glob("universes/*/rules/*.json")]
+        ghosts = {}
+        for doc in docs:
+            for code in set(re.findall(r"`([A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+)`", doc.read_text(encoding="utf-8"))):
+                if f'"{code}"' not in engine_src and code not in sources:
+                    ghosts.setdefault(code, []).append(doc.relative_to(REPO).as_posix())
+        self.assertEqual(ghosts, {})
+
     def test_explicit_play_request_beats_dev_cursor(self):
         """AGENTS §2: /novo e /continuar <id> são MODO JOGO mesmo com RETOMAR.md em DESENVOLVIMENTO."""
         text = (REPO / "AGENTS.md").read_text(encoding="utf-8")

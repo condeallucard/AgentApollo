@@ -33,7 +33,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      (quem domina em silêncio faz o canto pleno, 1 rodada); `--silent` só se o jogador pedir. Mista (`agua+vento`):
      o `cast --turn` rola o CON CD 15 sozinho. Grava o gasto de mana; a linha 📐 diz o tamanho a narrar
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
-   - 2+ ranks acima do alvo: narrativo, sem dado (`check --vs` resolve); PC muito
+   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar; a tentativa
+     com ficha, `check --vs`, também sai sem dado); PC muito
      acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);

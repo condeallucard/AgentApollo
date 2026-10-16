@@ -35,7 +35,7 @@ diagnóstico da correção está em `88334ff:dev/fidelidade_fonte.md`.
 | Arquivo | Linhas | Papel real | Destino |
 |---|---:|---|---|
 | `MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md` | 4.521 | Manual do mestre para RPG **em chat com LLM**: regras, tabelas, diretrizes de narração, protocolo de save, database de mundo | Dividido entre `universes/mushoku_tensei/rules/` (dados mecânicos), `adaptation/` (escolhas do RPG), `policies/` (narração/conteúdo) e prompts de agente |
-| `MUSHOKU_TENSEI_LORE_CRONOLOGIA.md` | 224 | Eras históricas, calendário K, divergências de campanha | `canon/` (fatos) + `adaptation/divergences` |
+| `MUSHOKU_TENSEI_LORE_CRONOLOGIA.md` | 224 | Eras históricas, calendário K, divergências de campanha | `canon/` (fatos) + `adaptation/obra_original.json` |
 | `MUSHOKU_TENSEI_LORE_GEOGRAFIA.md` | 413 | Continentes, reinos, cidades, rotas | `canon/world/` |
 | `MUSHOKU_TENSEI_LORE_CULTURA.md` | 264 | Religião, nobreza, casamento, tabus, escravidão | `canon/culture/` |
 | `MUSHOKU_TENSEI_LORE_ORGANIZACOES.md` | 206 | Guilda, Triunvirato, Igreja, escolas, mercenários; agenda e "reação à anomalia" | `canon/organizations/` + agendas iniciais de facção (`adaptation/`) |
@@ -341,7 +341,7 @@ cima do canon**, nunca como fato canônico:
 
 | Divergência | Fonte | Camada |
 |---|---|---|
-| Hitogami removido do mundo | SM §4-A, XI-3; L-CRON | `adaptation/divergences.json` (o canon registra que, na obra, a entidade existe) |
+| Hitogami removido do mundo | SM §4-A, XI-3; L-CRON | `adaptation/obra_original.json` (o canon registra que, na obra, a entidade existe) |
 | Deus Exterior como patrono do Reencarnado | SM XI-3 | Conteúdo criado para o RPG |
 | Deus Dragão original morre dos ferimentos; o herdeiro vai ao futuro sem missão | L-CRON Era 2 | Divergência |
 | Laplace (Técnica) busca "qualquer deus digno", não o Hitogami | L-CRON Era 5, L-NPC 1.1 | Divergência |

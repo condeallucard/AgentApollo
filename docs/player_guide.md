@@ -75,7 +75,11 @@ sai e metade da mana se perde.
 | `/ooc <texto>` | fala fora do personagem |
 | `/retcon <o quê>` | pedir correção de algo já acontecido (só com sua aprovação, como evento novo) |
 
-Comandos em linguagem natural também valem ("mostra minha ficha").
+Comandos em linguagem natural também valem ("mostra minha ficha"). **A barra
+é opcional.** Agente que reserva a barra para os próprios comandos (o
+Claude Code recusa `/ooc` porque não é skill) recebe o comando sem ela:
+`ficha`, `skip 3 dias foco treino`, `OOC: …`. Só `/fechar` e `/retomar`
+são skills e levam a barra.
 
 ## O que esperar do mundo
 

@@ -13,9 +13,9 @@ precedido de um parágrafo de "anteriormente". Não re-narre a cena.
 ## 1. INTERPRETAR
 
 - Quem age (normalmente o PC), sobre quem/o quê, como, com que objetivo.
-- **Comando de mesa?** (`/ficha`, `/skip`…) → `docs/player_guide.md`;
-  consultas não geram turno.
-- **Fala fora do personagem** (`/ooc` ou inequívoca) → responda sem agir.
+- **Comando de mesa?** (`/ficha`, `/skip`…, com ou sem barra) →
+  `docs/player_guide.md`; consultas não geram turno.
+- **Fala fora do personagem** (`/ooc`, `OOC:` ou inequívoca) → responda sem agir.
 - **Ambiguidade que muda consequência** → pergunte uma coisa só; senão,
   adote a leitura menos presunçosa da intenção declarada.
 - **Relevante?** Sim, se: muda estado; exige rolagem ou oráculo;
