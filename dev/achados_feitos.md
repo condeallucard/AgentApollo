@@ -4,6 +4,25 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-16 · klein_caelwyn T000181–T000198 (reclamação do jogador no T000199, válida) · **Traço único
+  virou a personalidade inteira do NPC.** Kira (povo-cão) tem `unique: "Fareja o ar quando alguém
+  interessante entra"` e o cânone diz que o contato físico é a gramática de afeto do povo bestial. O GM
+  juntou as duas coisas e fez uma adulta cheirar o pescoço do PC em quase todo turno (T181, T182, T184,
+  T185, T186, T198), até ler o dia dele pelo cheiro. Não é comportamento normal de adulto bestial: o
+  traço é tique de cena (uma vez, como sinal), não o jeito de falar dela, e "contato físico" é toque de
+  afeto (mão, ombro, abraço), não farejar gente. O jogador disse que o GM "está viajando". Dificuldades do
+  GM: (1) `profile.unique` não diz com que frequência aparece, e o GM o trata como bordão a repetir;
+  (2) a ficha de NPC não tem o que dá variedade (ofício em ação, opiniões, assuntos, o que ela quer da
+  noite), então o GM preenche com o traço; (3) `canon/races/povos.json` não separa o que é traço da raça
+  do que é caricatura. Proposta: `unique` com nota "uma vez por cena, no máximo"; campos `profile.topics`
+  (2–3 assuntos que o NPC puxa) e `profile.habits` comuns de adulto; e uma linha no `policies/narration.md`
+  contra o bordão físico repetido (mesmo gesto do NPC em turnos seguidos = erro).
+  **Resolvido (`a50337e`), com pesquisa (`docs/research/npc_design.md`) e decisões do autor:** `profile.topics`
+  (2–3 assuntos que a pessoa puxa sozinha) e o aviso `NPC_NO_TOPICS` para NPC em cena com `unique` e sem eles;
+  "marca, não bordão" (no gatilho, uma vez por cena, nunca em beats seguidos nem como assunto); ficha de vários
+  lados, `wants` concreto, a raça como pano de fundo (`gm_conduct.md`, `races.json#individual_variation`); rubrica.
+  `profile.habits` ficou nos `topics` e no ofício. Detector de eco medido e descartado (73 de 163 turnos, ruído).
+  A Kira não muda: o autor já resolveu a cena com o DM, e a regra vale para os NPCs novos.
 - 2026-10-15 · klein_caelwyn T000190–T000192 (reclamação do jogador no T000193, válida) · **GM nerfou o
   Infinito e o estilo de luta do PC.** O menu do T192 ofereceu "abrir o Infinito só para a espada dele e
   aparar de verdade" e "gingar sem aparar", como se o Infinito ligado impedisse o corpo a corpo; o do T190
