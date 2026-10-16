@@ -56,10 +56,16 @@
    Esse achado foi resolvido em `7f4452f`, sem regra da mesa: `profile.combat_style` e a barreira sempre ligada
    ("só para o que entra") na régua 📏, mais a linha do `attack` barrado e a regra do menu em `narration.md` §4.
    OOC entregue: o DM grava o `combat_style` do Klein com o texto aprovado pelo jogador.
+13. **Leva de 2026-10-16 (feita, no `main`):** achado da Kira (traço virou a personalidade) resolvido micro e
+   macro com pesquisa (`docs/research/npc_design.md`): `profile.topics` + `NPC_NO_TOPICS`, "marca, não bordão"
+   (`a50337e`). A Kira não muda (o autor resolveu a cena com o DM). Revisão do projeto (`d47d7b4`,
+   `docs/research/revisao_projeto.md`): barra opcional nos comandos de mesa, `TUTOR_REQUIRED` fantasma + teste,
+   referência quebrada, `engine scale` na `rpg-turn`, suíte 423 s → 252 s. **Proposta ao autor, não feita:** poda
+   das regras com orçamento por arquivo (as regras cresceram 39% em 10 dias; IFScale, context rot).
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 444 testes OK (2026-10-14). `validate` válido nas duas campanhas (na
+- Tudo no **`main`**. Suíte: 449 testes OK (2026-10-16). `validate` válido nas duas campanhas (na
   `klein_caelwyn`, só `PATRON_STINGY`, de jogo; o quadro da flecha já está montado desde o T000166).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
@@ -178,7 +184,7 @@ auditor lê depois e pega o que o GM não confessou.
   simples, o Edit, arquivos `.tmp-*` no worktree; lá o `test_skills_follow_the_open_standard` falha (sem o
   link `.claude/skills`), no `main` passa.
 - `Universe.rank_index` começa em 1 (0 = ausente); `u.ranks` é lista de índice 0.
-- A suíte leva ~2,5 min: rode em segundo plano e espere a notificação.
+- A suíte leva ~4 min (252 s; a cópia dos testes pula `source/`): rode em segundo plano e espere a notificação.
 - Saída com emoji no Bash: `PYTHONIOENCODING=utf-8`.
 
 ## 6. Referências lidas
