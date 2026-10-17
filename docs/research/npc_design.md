@@ -32,6 +32,10 @@
 - Ficha de vários lados; `wants` concreto; a raça como pano de fundo.
 - Rubrica (`gm/narration_review.md` §2.5): o mesmo gesto em beats seguidos
   reprova.
+- (Achado T000201–T000202) A marca não vira opção de menu, e o saber da Terra
+  por trás de uma marca que nasceu de um gesto do PC é do jogador
+  (`origins.json#…earth_teaching.player_brings`). Detector "opção cita a
+  marca" medido: 5 de 805 opções, todas falso positivo, e não pega o T201.
 
 ## 3. O que ficou de fora, e por quê
 
