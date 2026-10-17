@@ -6,3 +6,13 @@ __pycache__/
 # Recriar no Windows: mklink /J .claude\skills .agents\skills
 .claude/skills
 .claude/settings.local.json
+
+# worktrees das sessões do agente (cada uma é um checkout próprio)
+.claude/worktrees/
+
+# segredos: nunca vão para o repositório
+.env
+.env.*
+*.pem
+*.key
+secrets/
