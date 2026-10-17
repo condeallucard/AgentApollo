@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "Ser dona da própria espada e do próprio nome",
     "wound": "A casa a tratar como moeda",
-    "unique": "Repete sozinha, no treino, o passo de pés com que Klein a desviou no duelo (T000052)"
+    "unique": "Repete sozinha, no treino, o passo de pés com que Klein a desviou no duelo (T000052)",
+    "topics": [
+      "o Corte Celeste que o pai ensinou e ela ainda não alcança",
+      "a casa que a mede pela mana, e não pela espada",
+      "o próprio nome, fora de qualquer noivado"
+    ]
   },
   "stats": {
     "attributes": {
@@ -66,7 +71,7 @@
   "money": {
     "copper": 3000
   },
-  "location": "loc_ars",
+  "location": "loc_casa_valdric_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -21,11 +21,11 @@
   ],
   "mood": "satisfeito",
   "next_initiative": {
-    "day": 162012
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000167",
-    "decision": "Diz que feno não passa pelo balcão dele e que não há Hans no livro da guilda; guarda os cartões B na gaveta sem reclamar",
+    "turn": "T000200",
+    "decision": "Confere presos e carga com o sargento, paga a B e deixa à vista do Wyn o cartão da caravana de sal",
     "uses_knowledge": []
   },
   "reflections": [
@@ -41,8 +41,13 @@
       "day": 162011,
       "text": "B em três dias. A placa não acompanha o rapaz; quem tem de acompanhar é a gaveta.",
       "from_knowledge": []
+    },
+    {
+      "day": 162015,
+      "text": "A gaveta tinha razão: o rapaz pega o cartão de manhã e devolve o bando antes do almoço. Agora vou dar-lhe a caravana de sal.",
+      "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000200",
   "trajectory": "De mestre que segura um cliente raro a padrinho do Wyn na guilda: guarda para ele o que não dá a ninguém"
 }

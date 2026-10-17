@@ -4,23 +4,23 @@
   "type": "guild",
   "rank": "B",
   "giver": "npc_konrad",
-  "status": "open",
-  "accepted_by": null,
+  "status": "completed",
+  "accepted_by": "pc_klein",
   "objectives": [
     {
       "id": "o1",
       "text": "Acabar com o bando que roubou três carroças na estrada leste (uns quinze homens; o chefe é espadachim de rank Avançado)",
-      "done": false
+      "done": true
     },
     {
       "id": "o2",
       "text": "Trazer de volta o que sobrar das carroças",
-      "done": false
+      "done": true
     }
   ],
   "progress": {
     "segments": 3,
-    "filled": 0
+    "filled": 3
   },
   "deadline_day": 162025,
   "reward": {

@@ -57,6 +57,8 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
    e sem espetáculo; o banquete e a fome no mesmo peso.
 8. **Menu** — as 5 opções saem do estado: próximo passo, desejo de quem está
    na cena, capacidade viva do PC, o que vem, o que o lugar oferece.
+   Nenhuma opção com a marca de um NPC nem com o saber da Terra que o jogador
+   não trouxe.
    Etiquetas só onde a cena pede teste ou capacidade e a história comporta;
    menu todo etiquetado reprova (`policies/narration.md` §6.5).
 9. **Descrição e ritmo** — o que o PC nota, concreto (cor, forma, textura,

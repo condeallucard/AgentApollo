@@ -4,6 +4,24 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-16 · klein_caelwyn T000201 (reclamação do jogador no T000202, válida) · **Marca de NPC
+  escrita com conhecimento da Terra e virada em gancho.** A marca de Mirabel ("repete o passo de pés com que
+  Klein a desviou no duelo") disparou no treino, e o GM a descreveu como "meio giro curto no calcanhar",
+  um pivô de boxe que ninguém do mundo nomeia nem usa com espada, e ainda pôs no menu uma opção para o
+  PC perguntar por ele. Quem conhece aquilo é o reencarnado, então quem traz o assunto é o jogador. O GM
+  tinha muita coisa para pôr na cena e escolheu justamente o detalhe que só faz sentido com saber de fora.
+  Dificuldades do GM: (1) a marca que nasce de um gesto do PC (cópia de técnica da Terra) não diz como o
+  NPC a enxerga com as palavras dele; (2) nada lembra o GM de que o narrador também não usa vocabulário
+  da Terra para descrever o que um NPC faz, além da fala do NPC; (3) a opção de menu nasceu da própria
+  marca, contra o "nunca como assunto". Proposta: quando a marca vem de algo do PC reencarnado, a ficha
+  guarda como o NPC a vê ("o passo estranho do herdeiro"), e o narrador descreve só o efeito visível; e
+  uma checagem no menu: opção que cita a marca do NPC = aviso.
+  **Resolvido (`e774c89`), lendo a fala do jogador no SESSÃO ("o DM poderia colocar muita coisa, e pegou logo algo de
+  conhecimento exterior"):** o vocabulário não era o problema (a ficha da Mirabel já fala com palavras do mundo); o
+  foco e o gancho eram. `origins.json#…earth_teaching.player_brings` (o saber da Terra é do jogador: nem foco, nem
+  gancho; a prosa mostra o que um nativo veria), "Marca, não bordão" ganhou "nunca como opção de menu", e
+  `narration.md` §6.4 e a rubrica (Menu) dizem o mesmo. O detector "opção cita a marca" foi medido: 5 de 805
+  opções, todas falso positivo, e não pega o T201; ficou regra.
 - 2026-10-16 · klein_caelwyn T000181–T000198 (reclamação do jogador no T000199, válida) · **Traço único
   virou a personalidade inteira do NPC.** Kira (povo-cão) tem `unique: "Fareja o ar quando alguém
   interessante entra"` e o cânone diz que o contato físico é a gramática de afeto do povo bestial. O GM

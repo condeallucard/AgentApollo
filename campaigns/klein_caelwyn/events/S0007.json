@@ -1,0 +1,853 @@
+{
+  "session": "S0007",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn pede um suco no balcão; Kira, do povo-cão, vem farejá-lo de perto e pergunta se ele é o Wyn da cobra; Gerda o desafia da mesa para a queda de braço; Nadia olha uma vez e volta ao contrato",
+      "actors": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda",
+        "npc_nadia"
+      ],
+      "importance": 2,
+      "id": "E000284",
+      "turn": "T000181",
+      "day": 162013,
+      "minute": 1130,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn confirma a Kira quem é e dá o suco a ela; responde a Gerda que só com aposta de verdade; Gerda vem ao balcão e aposta a rodada da sala contra a melhor lâmina da banca dela",
+      "actors": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda",
+        "npc_nadia"
+      ],
+      "importance": 3,
+      "id": "E000285",
+      "turn": "T000182",
+      "day": 162013,
+      "minute": 1133,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn vence Gerda na queda de braço (três anos invicta na mesa dela) e paga a rodada da sala mesmo ganhando; Gerda o convida à forja dela amanhã de manhã para testar a lâmina que nunca vendeu",
+      "actors": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira",
+        "npc_nadia"
+      ],
+      "importance": 4,
+      "id": "E000286",
+      "turn": "T000183",
+      "day": 162013,
+      "minute": 1143,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn combina com Gerda buscar a lâmina amanhã e julgar de leve; Gerda o deixa com Kira, que diz que o povo dela fareja quem quer conhecer e pergunta por que ele usa óculos escuros de noite",
+      "actors": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira"
+      ],
+      "importance": 3,
+      "id": "E000287",
+      "turn": "T000184",
+      "day": 162013,
+      "minute": 1148,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn diz a Kira que os olhos dele veem demais e que não gosta de falar disso; ela respeita, segura a mão dele e o convida para andar até o cais",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_nadia"
+      ],
+      "importance": 3,
+      "id": "E000288",
+      "turn": "T000185",
+      "day": 162013,
+      "minute": 1158,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Nadia assina o contrato e sai da Lanterna Velha para a rua",
+      "actors": [
+        "npc_nadia"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_nadia"
+      ],
+      "importance": 1,
+      "id": "E000289",
+      "turn": "T000185",
+      "day": 162013,
+      "minute": 1158,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn sai da Lanterna Velha de mão dada com Kira e anda com ela até o cais do Mercado do Rio; no píer, ela encosta a cabeça no ombro dele e deixa o próximo passo com ele",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_mercado_do_rio",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "importance": 3,
+      "id": "E000290",
+      "turn": "T000186",
+      "day": 162013,
+      "minute": 1203,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No píer, o Wyn recusa a noite com carinho e promete voltar amanhã; Kira marca o balcão da Lanterna Velha na noite do dia 15",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_mercado_do_rio",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "importance": 3,
+      "id": "E000291",
+      "turn": "T000187",
+      "day": 162014,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz Valdric manda ao herdeiro Caelwyn um bilhete de mão própria: brinda o conselho que pôs Aurel na cabeceira e o convida a jantar na casa Valdric na noite do dia 16, com Mirabel",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "echo_of": "E000273",
+      "echo_kind": "convite",
+      "id": "E000292",
+      "turn": "T000188",
+      "day": 162014,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Konrad manda a segunda cobrança da abóbada sob o rio à câmara da cidade, em nome do Wyn; Thomas começa a Controladoria no tesouro com Odília; Gerhardt se recolhe no feudo",
+      "actors": [
+        "npc_konrad",
+        "npc_hilda",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "importance": 2,
+      "id": "E000293",
+      "turn": "T000188",
+      "day": 162014,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na forja dela, Gerda entrega ao Wyn a melhor lâmina pela aposta; ele mostra, de leve, a têmpera desigual a um palmo da guarda",
+      "actors": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_apeiron"
+      ],
+      "importance": 3,
+      "id": "E000294",
+      "turn": "T000189",
+      "day": 162014,
+      "minute": 570,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn aceita na guilda a quest B dos salteadores da estrada leste",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 2,
+      "id": "E000295",
+      "turn": "T000189",
+      "day": 162014,
+      "minute": 570,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Nos barrancos da estrada leste, o Wyn acha o bando de quinze salteadores e o chefe Avançado atacando a quarta carroça, com um velho, um menino e dois guardas no meio",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000296",
+      "turn": "T000189",
+      "day": 162014,
+      "minute": 570,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Nos barrancos da estrada leste, o Wyn aparece entre Rolf e o guarda e manda largar a espada; Rolf assenta a guarda, seis arcos miram o Wyn e um salteador põe a faca no pescoço do menino",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000297",
+      "turn": "T000190",
+      "day": 162014,
+      "minute": 571,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Nos barrancos, Rolf ataca o Wyn com o golpe do Deus-Espada e seis flechas; tudo para no ar sem tocá-lo; o Wyn some e tira o menino da faca do salteador, devolvendo-o ao velho",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000298",
+      "turn": "T000191",
+      "day": 162014,
+      "minute": 572,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rolf manda o bando fugir e fica para segurar o Wyn; o Wyn canta baixo e a terra prende as pernas dos quinze salteadores até o joelho; depois ergue os punhos diante de Rolf",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000299",
+      "turn": "T000192",
+      "day": 162014,
+      "minute": 573,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rolf estoca na faixa do Wyn; o Wyn apara com a mão aberta sem tocar no aço e deixa Rolf aberto a um palmo",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000300",
+      "turn": "T000193",
+      "day": 162014,
+      "minute": 574,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Nos barrancos da estrada leste, o Wyn derruba Rolf, chefe dos salteadores e espadachim Avançado, com um gancho no fígado de mãos vazias ('Detroit Smash'), sem matar; os quinze do bando ficam presos na pedra e se rendem",
+      "actors": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_rolf",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "feat": true,
+      "feat_rank": "B",
+      "id": "E000301",
+      "turn": "T000194",
+      "day": 162014,
+      "minute": 576,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron, chamado em pensamento, diz que não pegou a referência mas que o nome tem força, e dá a Klein de graça a sorte do rastro das três carroças roubadas",
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o rastro das carroças (vantagem no próximo teste para achar o que sobrou das três carroças roubadas)"
+      },
+      "id": "E000302",
+      "turn": "T000194",
+      "day": 162014,
+      "minute": 576,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn cura a perna do guarda e o risco no pescoço do menino; o bando confessa que a carga das três carroças está com Bodo, o moleiro de Erlen, a leste, que escolhe as carroças; o Wyn amarra os quinze numa corrente de pedra e põe Rolf desacordado na carroça de lã",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_estrada_leste_barrancos",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000303",
+      "turn": "T000195",
+      "day": 162014,
+      "minute": 616,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Wyn avisa a guarda da porta leste e Konrad; a guarda manda cavaleiros e carroças aos barrancos e a Erlen; a guilda paga quando tudo chegar",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 4,
+      "id": "E000304",
+      "turn": "T000197",
+      "day": 162014,
+      "minute": 1056,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "crime",
+      "summary": "Em Erlen, o Wyn prende Bodo, o moleiro receptador, sozinho no moinho, lacra com barreira o celeiro com a carga das três carroças e entrega Bodo, o livro de contas e a prata à guarda de Ars",
+      "actors": [
+        "pc_klein",
+        "npc_bodo"
+      ],
+      "location": "loc_erlen",
+      "witnesses": [
+        "pc_klein",
+        "npc_bodo",
+        "npc_apeiron"
+      ],
+      "importance": 5,
+      "id": "E000305",
+      "turn": "T000197",
+      "day": 162014,
+      "minute": 1056,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina de mãos nuas no pátio do solar até o anoitecer; Liese assiste do muro",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "importance": 2,
+      "id": "E000306",
+      "turn": "T000197",
+      "day": 162014,
+      "minute": 1056,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Klein aceita por carta o jantar de Lorenz na casa Valdric, na noite do dia 16",
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_seraphine"
+      ],
+      "importance": 3,
+      "id": "E000307",
+      "turn": "T000198",
+      "day": 162014,
+      "minute": 1086,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn volta à Lanterna Velha como prometeu; Kira, de cabelo solto, já tinha pedido o suco de mel dele, fareja o dia nele sem perguntar da faixa e diz que ficou meio triste de não precisar ir atrás do cheiro dele",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "importance": 4,
+      "id": "E000308",
+      "turn": "T000198",
+      "day": 162014,
+      "minute": 1086,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Wyn cumpre a promessa e passa um tempo curto com Kira no balcão da Lanterna Velha; os dois combinam de se ver outro dia",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "importance": 3,
+      "id": "E000309",
+      "turn": "T000199",
+      "day": 162015,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "A guarda traz a Ars os presos do bando de Rolf e a carga de Erlen; a guilda confere",
+      "location": "loc_ars",
+      "importance": 4,
+      "offscreen": true,
+      "day": 162015,
+      "id": "E000310",
+      "turn": "T000199",
+      "minute": 360,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No café, Aurel dá ao filho três pratas pelo conselho que condenou Gerhardt",
+      "actors": [
+        "npc_aurel",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_aurel",
+        "npc_seraphine"
+      ],
+      "importance": 4,
+      "echo_of": "E000186",
+      "echo_kind": "premio",
+      "id": "E000311",
+      "turn": "T000200",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "A guarda traz a Ars Rolf, os quinze salteadores e a carga de Erlen; a guilda confere e paga ao Wyn a B dos salteadores",
+      "actors": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 5,
+      "id": "E000312",
+      "turn": "T000200",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Matthias, da casa de vinhos do Rio Alto, dá ao Wyn dez pratas pelos onze barris recuperados",
+      "actors": [
+        "npc_matthias",
+        "pc_klein"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_matthias",
+        "npc_konrad"
+      ],
+      "importance": 4,
+      "echo_of": "E000301",
+      "echo_kind": "premio",
+      "id": "E000313",
+      "turn": "T000200",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina de mãos nuas no pátio a tarde inteira; Liese tenta imitar o passo dele",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "importance": 2,
+      "id": "E000314",
+      "turn": "T000200",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na casa Valdric, o herdeiro Caelwyn chega cedo para ver Mirabel treinar; ela falha sete vezes no Corte Celeste, repete o passo do duelo e pergunta o que ele vê que ela não vê",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000315",
+      "turn": "T000201",
+      "day": 162015,
+      "minute": 1125,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro diz a Mirabel que a técnica dela está certa e a mana é que acaba antes da lâmina; ela admite copiar o passo do duelo e pergunta se pouca mana quer dizer nunca",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000316",
+      "turn": "T000202",
+      "day": 162015,
+      "minute": 1135,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Em Ars, os rumores da queda de braço da Lanterna e do bando da estrada leste aumentam o nome do Wyn",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [],
+      "importance": 3,
+      "id": "E000317",
+      "turn": "T000203",
+      "day": 162015,
+      "minute": 1135,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

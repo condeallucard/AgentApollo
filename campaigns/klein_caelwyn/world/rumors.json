@@ -482,6 +482,79 @@
         "loc_palacio_de_prata",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0014",
+      "about_event": "E000286",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "statement": "Na Lanterna Velha, o Wyn de cabelo branco ganhou a queda de braço da Gerda ferreira sem suar e pagou a rodada da casa mesmo assim",
+      "accurate": true,
+      "origin": "loc_taverna_lanterna_velha",
+      "started_day": 162013,
+      "reach": [
+        {
+          "to": "loc_taverna_lanterna_velha",
+          "day": 162014
+        },
+        {
+          "to": "loc_ars",
+          "day": 162014
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162043
+        },
+        {
+          "to": "loc_asura",
+          "day": 162103
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162378
+        }
+      ],
+      "delivered": [
+        "loc_taverna_lanterna_velha",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0015",
+      "about_event": "E000301",
+      "about": [
+        "pc_klein",
+        "npc_rolf"
+      ],
+      "statement": "O Wyn de cabelo branco acabou numa manhã com o bando da estrada leste: dezesseis presos numa corrente de pedra e o chefe, um espadachim, dobrado por um soco",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162015,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162016
+        },
+        {
+          "to": "loc_ars",
+          "day": 162016
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162045
+        },
+        {
+          "to": "loc_asura",
+          "day": 162105
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162380
+        }
+      ],
+      "delivered": []
     }
   ]
 }

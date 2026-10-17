@@ -3047,6 +3047,205 @@
         "day": 162013,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0192",
+      "statement": "A forja de Gerda fica na cidade baixa de Ars, a última antes da ponte velha; lá está a melhor lâmina dela, que ela nunca vendeu",
+      "about": [
+        "npc_gerda"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000183",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0193",
+      "statement": "Kira, do povo-cão de Adoldia, vende peles em Ars toda primavera há quatro anos e dorme numa pensão da beira do rio, em cima de uma loja de cordas, até o fim da estação",
+      "about": [
+        "npc_kira"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000186",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0194",
+      "statement": "A câmara da cidade de Ars já pagou à guilda a cobrança da abóbada sob o rio, em nome do Wyn, até o amanhecer do dia 15? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000188",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0195",
+      "statement": "A melhor lâmina de Gerda tem têmpera desigual a um palmo da guarda: aguenta uso comum, trinca sob força de Santo",
+      "about": [
+        "npc_gerda"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162014,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0196",
+      "statement": "Na manhã do dia 15, o bando da estrada leste ataca a quarta carroça (de lã) nos barrancos, bem além de meio dia de cavalo de Ars; o bando não tem esconderijo fixo",
+      "about": [
+        "quest_b_salteadores_leste"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162014,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0197",
+      "statement": "O bando dos salteadores da estrada leste está acampado a menos de meio dia de cavalo de Ars, perto da estrada? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0198",
+      "statement": "O bando da estrada leste se esconde numa construção (ruína, mina velha ou forte abandonado) em vez de acampamento a céu aberto? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0199",
+      "statement": "Há um defeito de forja (tensão, têmpera ou liga) na melhor lâmina de Gerda, a que ela nunca vendeu? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0200",
+      "statement": "Bodo, dono do moinho de Erlen (duas horas de cavalo a leste dos barrancos da estrada leste), é o receptador do bando de Rolf: guarda no celeiro a carga quase inteira das três carroças roubadas, paga um terço a Rolf e escolhe as carroças a atacar",
+      "about": [
+        "loc_erlen",
+        "quest_b_salteadores_leste"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000195",
+        "day": 162014,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0201",
+      "statement": "A carga das três carroças roubadas ainda está guardada pelo bando em algum lugar da estrada leste, sem ter sido vendida? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000195",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0202",
+      "statement": "O lugar onde o bando guarda a carga fica entre os barrancos e Ars, perto do caminho de volta? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000195",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0203",
+      "statement": "Bodo, o moleiro receptador de Erlen, está preso pela guarda da porta leste de Ars desde o dia 15, com o livro de contas e a prata do moinho, sob recibo; a carga das três carroças está lacrada no celeiro dele até a guarda buscar",
+      "about": [
+        "npc_bodo",
+        "loc_erlen"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000197",
+        "day": 162014,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0204",
+      "statement": "Há homens armados de Bodo no moinho de Erlen, além dos empregados do moinho? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000197",
+        "day": 162014,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0205",
+      "statement": "A rainha arquivou o processo de Gerhardt Caelwyn e considera o exílio no feudo pena bastante",
+      "about": [
+        "npc_gerhardt",
+        "npc_ariel"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000200",
+        "day": 162015,
+        "by": "event"
+      }
     }
   ]
 }

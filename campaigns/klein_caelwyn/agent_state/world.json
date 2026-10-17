@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162013,
-    "minute": 345
+    "day": 162015,
+    "minute": 360
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 4,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -222,6 +222,19 @@
         "importance": 7
       },
       "reminder": true
+    },
+    {
+      "id": "SCH0015",
+      "day": 162015,
+      "at": "manhã",
+      "description": "A guarda da porta leste chega a Ars com os dezesseis presos dos barrancos (Rolf e os quinze) e as carroças da carga de Erlen; a guilda conta tudo e Konrad paga a B dos salteadores ao Wyn",
+      "status": "done",
+      "event": {
+        "type": "quest",
+        "summary": "A guarda traz a Ars os presos do bando de Rolf e a carga de Erlen; a guilda confere",
+        "location": "loc_ars",
+        "importance": 4
+      }
     }
   ]
 }

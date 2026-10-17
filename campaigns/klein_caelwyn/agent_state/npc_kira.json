@@ -4,12 +4,21 @@
   "plan": null,
   "intentions": [],
   "mood": null,
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162017
+  },
   "last_decision": {
-    "turn": "T000177",
-    "decision": "Fareja o ar quando o Wyn entra, vira as orelhas para ele e fica olhando, curiosa, sem disfarçar",
+    "turn": "T000199",
+    "decision": "Aceita marcar para outro dia e volta cedo para a pensão: amanhã tem fardos para vender no Mercado do Rio",
     "uses_knowledge": []
   },
-  "reflections": [],
-  "last_appearance_turn": "T000178"
+  "reflections": [
+    {
+      "day": 162015,
+      "text": "Ele voltou quando disse que voltaria. Não é coisa comum em Ars.",
+      "from_knowledge": []
+    }
+  ],
+  "last_appearance_turn": "T000200",
+  "trajectory": "Da curiosidade da primeira noite a conhecida que espera o Wyn voltar; o afeto não está definido"
 }

@@ -14,14 +14,14 @@
   ],
   "mood": "convencida",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Carimba a saída da avaliação e entrega ao Wyn o bilhete de Lorenz",
+    "turn": "T000188",
+    "decision": "Leva a segunda cobrança à câmara da cidade antes de abrir o balcão e prega no quadro dois cartões D novos",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000145",
+  "last_appearance_turn": "T000197",
   "trajectory": "não definida"
 }

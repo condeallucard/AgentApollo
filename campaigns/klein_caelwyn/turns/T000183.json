@@ -1,0 +1,254 @@
+{
+  "turn": "T000183",
+  "session": "S0007",
+  "base_revision": 179,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1133
+  },
+  "player_input": "Aceitar, mas trocar o prêmio: 'Se eu ganhar, a rodada é minha do mesmo jeito. Só me traz a lâmina pra eu testar.'",
+  "intent": {
+    "type": "social.desafio",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_gerda"
+    ],
+    "summary": "Klein aceita a queda de braço com Gerda, mas paga a rodada da sala de qualquer jeito; o prêmio é poder testar a lâmina dela"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/checks.json#skills (atletismo → FOR)",
+    "rules/checks.json#forms (vs: passiva de Gerda)",
+    "entities npc_gerda (FOR 15; wants: ver se a lâmina aguenta um Santo)",
+    "world/prices.json (suco a 1 cobre; caneca de cerveja ancorada igual)"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_klein",
+      "purpose": "queda de braço contra Gerda",
+      "attribute": "FOR",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_gerda Atletismo 12 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "atletismo",
+      "vs": "npc_gerda",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 3,
+      "total": 17,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000143",
+      "provenance": "Atletismo → FOR (rules/checks.json#skills) · FOR 14 +2 Touki desperto → mod +3 (ficha pc_klein) · CD 12 = passiva de quem resiste: npc_gerda Atletismo 12 (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Queda de braço: quem resiste é Gerda (passiva de Atletismo 12). Klein rola 17, sucesso limpo (margem +5): segura parado e depois desce o braço dela. Paga a rodada da sala: 40 cobres (40 canecas a 1 cobre). Gerda perde bem e convida o Wyn à forja dela, na cidade baixa, amanhã de manhã, para testar a lâmina que nunca vendeu.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerda",
+      "decision": "Aceita a troca do prêmio rindo, exige a mesa dela, empurra com tudo e perde; ri sem raiva, anuncia a rodada e diz que a lâmina não sai da forja: o Wyn vai à forja dela, na cidade baixa, a última antes da ponte velha, amanhã de manhã, e ela quer a verdade sobre a lâmina mesmo que doa",
+      "uses_knowledge": [
+        "K1129"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_kira",
+      "decision": "Segue o Wyn colada no ombro dele, comemora batendo na mesa, abraça-o pelas costas e nota, admirada, que ele nem suou",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_nadia",
+      "decision": "Aceita a caneca da rodada, ergue-a um dedo na direção do Wyn com um aceno só, bebe e volta ao contrato",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Senta na ponta da mesa, cheira a caneca de um distraído e comenta que pagar quando ganha faz a sala lembrar dele",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": -40,
+      "reason": "rodada da sala na Lanterna Velha (40 canecas), paga depois de ganhar a queda de braço"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "caneca_cerveja_taverna",
+        "region": "loc_ars",
+        "price_copper": 1,
+        "turn": "T000183",
+        "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); caneca de cerveja de taverna da cidade baixa, igual ao suco do T000181"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerda",
+      "item": {
+        "belief": "O Wyn venceu a queda de braço sem esforço visível e pagou a rodada mesmo ganhando; vem à forja dela amanhã de manhã testar a lâmina",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O Wyn venceu Gerda na queda de braço e nem suou",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A forja de Gerda fica na cidade baixa, a última antes da ponte velha; ela acende o fogo cedo e espera o Wyn amanhã de manhã para testar a lâmina que nunca vendeu",
+        "about": [
+          "npc_gerda"
+        ],
+        "source": "told",
+        "via": "npc_gerda",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A forja de Gerda fica na cidade baixa de Ars, a última antes da ponte velha; lá está a melhor lâmina dela, que ela nunca vendeu",
+      "about": [
+        "npc_gerda"
+      ],
+      "source": "npc_gerda"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na Lanterna Velha, o Wyn de cabelo branco ganhou a queda de braço da Gerda ferreira sem suar e pagou a rodada da casa mesmo assim",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "accurate": true,
+      "origin": "loc_taverna_lanterna_velha",
+      "about_event": "E000286"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn vence Gerda na queda de braço (três anos invicta na mesa dela) e paga a rodada da sala mesmo ganhando; Gerda o convida à forja dela amanhã de manhã para testar a lâmina que nunca vendeu",
+      "actors": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_gerda",
+        "npc_kira",
+        "npc_nadia"
+      ],
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Wyn vence Gerda na queda de braço (17 vs 12, limpo) e paga a rodada da sala (40 cobres). Gerda o convida à forja dela amanhã de manhã para testar a lâmina; Kira o abraça pelas costas; Nadia ergue a caneca para ele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 14, mesa do meio da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_gerda",
+      "npc_kira",
+      "npc_nadia",
+      "npc_apeiron"
+    ],
+    "situation": "O Wyn venceu Gerda e pagou a rodada; está na mesa do meio com Gerda na frente (convite à forja amanhã de manhã) e Kira abraçada pelas costas. Nadia ergueu a caneca para ele do canto.",
+    "last_image": "O queixo de Kira no ombro dele e, no canto, a caneca de Nadia erguida um dedo"
+  },
+  "menu": {
+    "options": [
+      "Dizer a Gerda que vai, e puxar assunto da forja: \"Amanhã cedo, então. Me conta da lâmina. Por que você nunca vendeu?\"",
+      "Virar o rosto para Kira, a um palmo dela: \"Você vai me farejar a noite toda? Não que eu esteja reclamando.\"",
+      "Pedir licença às duas e levar a própria caneca até a mesa de Nadia: \"Obrigado pelo brinde. Posso devolver de perto?\"",
+      "Voltar para o balcão, para o canto dele, e deixar a sala vir se quiser",
+      "Chamar Kira para a forja amanhã também: \"Você vem? Quero um nariz bom do meu lado.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_kira",
+    "npc_gerda",
+    "npc_nadia",
+    "npc_apeiron",
+    "loc_taverna_lanterna_velha"
+  ],
+  "content_flags": [],
+  "narrative": "📍 A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 14 da primavera de K450, noite · 📅 Ulrich leva o processo à rainha · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\n— Se eu ganhar, a rodada é minha do mesmo jeito — diz Klein. — Só me traz a lâmina pra eu testar.\n\nGerda pisca. Depois ri tão alto que o alaudista erra a nota.\n\n— Você paga se perder *e* se ganhar? — Ela aponta para ele, olhando a sala. — Ouviram isso? Fechado, cabelo branco. Mas na minha mesa. Lá é onde eu ganho.\n\nKlein deixa o balcão com um suspiro de quem gostava do banco. Kira vem atrás, colada no ombro dele, e a sala abre um corredor até a mesa do meio. O mercenário careca cede a cadeira e fica de pé atrás, de braços cruzados.\n\nGerda senta, planta o cotovelo na marca gasta da madeira e abre a mão. A palma é dura como couro de sela, cheia de calo de martelo. Klein encaixa a mão na dela. A dele parece fina perto da outra.\n\n— Já! — grita alguém.\n\n🎲 Atletismo (FOR) 1d20+3 = [14]+3 = 17 vs CD 12 → **sucesso, margem +5 · limpo**\n⚙️ FOR 14 +2 Touki desperto → +3 (ficha) · CD 12 = passiva de Atletismo de Gerda\n\nGerda empurra com o corpo inteiro. O ombro dela entra no golpe, a cadeira range, o rosto redondo fica vermelho até as orelhas. Por um instante, o braço de Klein não se mexe para lado nenhum. A sala, que já gritava, fica meio segundo sem saber o que gritar: o magrelo do suco segura a ferreira parada no meio, sem tremer.\n\nEntão Klein começa a descer o braço dela. Sem pressa, um palmo de cada vez, enquanto ela trinca os dentes e empurra de novo. As costas da mão de Gerda tocam a madeira com um baque seco.\n\nA sala explode. O mercenário careca solta um palavrão de respeito. Kira bate as duas mãos na mesa e depois abraça Klein pelas costas, com o queixo no ombro dele e a cauda batendo nas cadeiras.\n\nGerda fica olhando a própria mão aberta na mesa. Depois sacode o braço e ri, sem raiva nenhuma.\n\n— Três anos sem perder nesta mesa. — Ela se levanta e grita para o balcão: — Rodada da casa! É ele que paga!\n\nKlein põe quarenta cobres no balcão, uma caneca para cada um da sala. As canecas descem de mão em mão.\n\n— A lâmina não sai da forja — diz Gerda, voltando a sentar na frente dele, agora inclinada para perto. — Não é coisa de carregar para taverna. Forja da Gerda, cidade baixa, a última antes da ponte velha. Amanhã de manhã eu acendo o fogo cedo. — Ela bate na mesa com o nó dos dedos. — E você me diz a verdade sobre ela. Mesmo que doa.\n\nA caneca da rodada chega ao canto escuro. Nadia olha a caneca, olha a mesa do meio. Ergue-a um dedo na direção de Klein, num único aceno de cabeça, e bebe. Depois volta ao contrato.\n\nKira, ainda com o queixo no ombro dele, fareja o pescoço dele de novo.\n\n— Você nem suou — diz baixinho, admirada. — Nem um pouco.\n\nApeiron, que veio do balcão e está sentado na ponta da mesa, de pernas cruzadas, rouba a caneca de alguém distraído e cheira.\n\n— Viu? — diz, só para Klein. — Pagar quando ganha. Agora a sala inteira lembra de você.\n\n1. Dizer a Gerda que vai, e puxar assunto da forja: \"Amanhã cedo, então. Me conta da lâmina. Por que você nunca vendeu?\"\n2. Virar o rosto para Kira, a um palmo dela: \"Você vai me farejar a noite toda? Não que eu esteja reclamando.\"\n3. Pedir licença às duas e levar a própria caneca até a mesa de Nadia: \"Obrigado pelo brinde. Posso devolver de perto?\"\n4. Voltar para o balcão, para o canto dele, e deixar a sala vir se quiser\n5. Chamar Kira para a forja amanhã também: \"Você vem? Quero um nariz bom do meu lado.\"\n6. Outra ação (descreva)",
+  "revision_after": 180,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1143,
+    "label": "K450 Primavera 14, 19:03"
+  },
+  "assigned": {
+    "events": [
+      "E000286"
+    ],
+    "knowledge": [
+      "K1136",
+      "K1137",
+      "K1138",
+      "K1139",
+      "K1140",
+      "K1141",
+      "K1142"
+    ],
+    "facts": [
+      "F0192"
+    ],
+    "rumors": [
+      "R0014"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-13T03:28:14+00:00"
+}

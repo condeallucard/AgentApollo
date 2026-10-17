@@ -14,11 +14,11 @@
   ],
   "mood": "contrariada, firme",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000154",
-    "decision": "Manda o herdeiro subir, fecha a gola dele ela mesma e conta o que Gerhardt disse no café",
+    "turn": "T000197",
+    "decision": "Reclama da poeira nas botas engraxadas",
     "uses_knowledge": []
   },
   "reflections": [
@@ -30,6 +30,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000197",
   "trajectory": "Do cuidado de aia ao orgulho que não admite: aceita que o menino virou homem, mas não desiste da gola fechada"
 }

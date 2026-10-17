@@ -1,4 +1,4 @@
-# Handoff do Dev — piloto do jogador cego pausado no T07 de 30; fio de mistério e escala sem dado no main (2026-10-14)
+# Handoff do Dev — poda das regras em sessão própria; j3 pausado no T07 de 30; NPC pessoa e saber da Terra no main (2026-10-16)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
@@ -62,7 +62,14 @@
    `docs/research/revisao_projeto.md`): barra opcional nos comandos de mesa, `TUTOR_REQUIRED` fantasma + teste,
    referência quebrada, `engine scale` na `rpg-turn`, suíte 423 s → 252 s. **Proposta ao autor, não feita:** poda
    das regras com orçamento por arquivo (as regras cresceram 39% em 10 dias; IFScale, context rot).
-14. **Poda das regras (2026-10-16, `1f9db2e`):** 189 → 175,8 KB sem mudar sentido (meta aceita pelo autor).
+14. **Leva de 2026-10-16, noite (feita, no `main`, `e774c89`):** achado T201–T202 (a marca da Mirabel virou opção de
+   menu e puxou saber de reencarnado): `origins.json#…earth_teaching.player_brings`, marca nunca como opção. OOC
+   entregue. **A poda (item 13) virou sessão própria, já rodando:** "Poda das regras do DM com orçamento por
+   arquivo" (`local_acc1e5b7-a665-45c7-a0e2-41123c01d7b4`, worktree próprio, branch própria). Ela foi avisada de que o
+   `main` ganhou `e774c89` nos mesmos arquivos e junta o `main` antes de terminar; o fast-forward no `main` só com
+   o OK do autor. Ao reabrir o Dev, pergunte ao autor como ela está (ou leia o chat dela) antes de mexer em
+   `policies/`, `gm/` ou nas skills, para não brigar com a branch dela.
+15. **Poda das regras (2026-10-16, `1f9db2e`):** 189 → 175,8 KB sem mudar sentido (meta aceita pelo autor).
    `tests/test_project.py` tem teto por arquivo e do total (`RULE_BUDGET`, ≤ 179 000 bytes): regra nova
    substitui ou muda de lugar. "Mandato e cargo" foi para `gm/governance.md` "Cargos e mandatos". Plano e
    replay: `git show 1f9db2e:dev/plano_poda.md`. Os 9 atritos do replay estão em `dev/achados.md` (Abertos).

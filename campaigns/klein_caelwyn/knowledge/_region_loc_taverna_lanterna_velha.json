@@ -1,0 +1,25 @@
+{
+  "holder": "_region_loc_taverna_lanterna_velha",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Na Lanterna Velha, o Wyn de cabelo branco ganhou a queda de braço da Gerda ferreira sem suar e pagou a rodada da casa mesmo assim",
+      "about": [
+        "pc_klein",
+        "npc_gerda"
+      ],
+      "source": "rumor",
+      "via": "R0014",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1164",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000187"
+      }
+    }
+  ]
+}

@@ -1399,6 +1399,59 @@
       ],
       "created_turn": "T000173",
       "resolved_turn": null
+    },
+    {
+      "id": "M0082",
+      "kind": "promise",
+      "text": "O Wyn prometeu a Kira voltar na noite do dia 15 para o balcão da Lanterna Velha",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000291"
+      ],
+      "created_turn": "T000187",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0083",
+      "kind": "promise",
+      "text": "Convite de Lorenz: jantar na casa Valdric na noite do dia 16, com Mirabel (eco de E000273); ainda sem resposta",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000292",
+        "E000293"
+      ],
+      "created_turn": "T000188",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0084",
+      "kind": "decision",
+      "text": "Regra de mesa (pedido do jogador, sessão zero e T000193): Klein luta como Gojo. Mãos nuas, nunca arma (Deus-Norte, gingado de boxe). O Infinito fica ligado a luta inteira: barra o que vem e não impede nada do que sai dele. Klein bate, agarra e apara com ele ligado, e o aparar dele é o Infinito (o golpe escorrega num nada a um dedo da mão). O GM nunca põe 'abrir ou desligar o Infinito' como custo, condição ou opção para lutar. 'Warm up' é a referência do jogador ao aquecimento do Goku: o GM pergunta o que não conhece, sem inventar",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000300"
+      ],
+      "created_turn": "T000193",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0085",
+      "kind": "mystery",
+      "text": "Bodo, o moleiro de Erlen, é o receptador do bando de Rolf e escolhia as carroças; a carga das três está no celeiro dele",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000303"
+      ],
+      "created_turn": "T000195",
+      "resolved_turn": null
     }
   ]
 }

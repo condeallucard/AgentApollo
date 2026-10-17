@@ -1,0 +1,304 @@
+{
+  "turn": "T000188",
+  "session": "S0007",
+  "base_revision": 184,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 390
+  },
+  "player_input": "(mundo) Iniciativas vencidas ao amanhecer do dia 15, durante o skip pedido pelo jogador",
+  "intent": {
+    "type": "world.tick",
+    "actor": null,
+    "targets": [],
+    "summary": "Tick do amanhecer do dia 15: as iniciativas vencidas dos NPCs fora de cena, pela trajectory e pelas intenções de cada um"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/* (trajectory, goals, intentions)",
+    "oráculo: a câmara ainda não pagou a abóbada",
+    "rules/social.json#victory_echo (eco devido de E000273, feito B, até o dia 20)"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A câmara da cidade de Ars já pagou à guilda a cobrança da abóbada sob o rio, em nome do Wyn, até o amanhecer do dia 15?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a guilda vistoriou e confirmou os pilares por volta do dia 8 e Konrad insiste na cobrança (K0604); câmara de cidade paga devagar, mas o risco de enchente na cidade baixa era real e a guilda tem peso",
+      "roll": 67,
+      "answer": "NÃO",
+      "log_id": "D000144"
+    }
+  ],
+  "resolution": "Cada NPC avança o próprio plano, fora de cena. Lorenz manda o eco devido do feito do conselho (convite ao herdeiro para jantar na casa Valdric na noite do dia 16, com Mirabel). Konrad, sem o dinheiro da câmara, manda a segunda cobrança. Nada disso para o skip: o convite pode ser respondido até amanhã.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Manda ao solar Caelwyn, de manhã cedo, um bilhete de mão própria ao herdeiro: brinda o conselho que pôs Aurel na cabeceira e convida Klein a jantar na casa Valdric na noite do dia 16; Mirabel quer perguntar uma coisa de espada. Motivo: aliança com a casa nova, sem Gerhardt no caminho",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Treina o Corte Celeste no pátio da casa Valdric desde o amanhecer e pede ao pai para estar no jantar com o herdeiro",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Sem resposta da câmara da cidade, manda Hilda levar a segunda cobrança da abóbada em nome do Wyn, com o carimbo da vistoria; separa os três cartões B na gaveta para quando o Wyn aparecer",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Leva a segunda cobrança à câmara da cidade antes de abrir o balcão e prega no quadro dois cartões D novos",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_thomas",
+      "decision": "Começa a Controladoria: senta com Odília no tesouro e abre os livros desde K439, página por página",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_odilia",
+      "decision": "Recebe Thomas no tesouro com o livro aberto e a pena na mão; lança os onze ouros de Gerhardt e exige que cada pedido dele venha por escrito",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Escreve uma carta curta a Gerhardt no feudo, por costume de quarenta anos, sem falar do conselho, e a manda pelo correio da casa",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_gerhardt",
+      "decision": "Chega ao feudo, manda abrir a casa velha e se recolhe ao escritório de lá; não escreve a ninguém",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_margit",
+      "decision": "Engraxa as botas do herdeiro para a inspeção do dia 17 e recebe o bilhete de Lorenz na porta, para entregar a ele",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Pede a Margit que a acorde quando o irmão for treinar; Margit diz que ele já saiu",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_jost_ammer",
+      "decision": "Troca as ferraduras dos cavalos de tiro e não fala mais do livro com ninguém",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Conta na Três Barris o rumor da queda de braço da Lanterna Velha como se tivesse visto",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_cordelia",
+      "decision": "Diz às cortesãs do Jardim Âmbar que o hóspede de cabelo branco saiu sem escolher ninguém e que isso fica dentro da casa",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Passa a manhã com o decalque do anel do disco à luz da janela, à espera de o Wyn voltar com o que dizer",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Volta ao lado de Klein ao amanhecer, sentado no parapeito da janela do quarto, reclamando da cerveja da Lanterna",
+      "uses_knowledge": [],
+      "perceived": [],
+      "initiative": true
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Lorenz convida o herdeiro a jantar na casa Valdric na noite do dia 16, para brindar o conselho; Mirabel quer perguntar uma coisa de espada",
+        "about": [
+          "npc_lorenz",
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "via": "npc_lorenz",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "A câmara da cidade ainda não pagou a abóbada do Wyn; a segunda cobrança foi pela mão de Hilda no dia 15",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Lorenz Valdric manda ao herdeiro Caelwyn um bilhete de mão própria: brinda o conselho que pôs Aurel na cabeceira e o convida a jantar na casa Valdric na noite do dia 16, com Mirabel",
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "npc_margit",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "echo_of": "E000273",
+      "echo_kind": "convite"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Konrad manda a segunda cobrança da abóbada sob o rio à câmara da cidade, em nome do Wyn; Thomas começa a Controladoria no tesouro com Odília; Gerhardt se recolhe no feudo",
+      "actors": [
+        "npc_konrad",
+        "npc_hilda",
+        "npc_thomas",
+        "npc_odilia",
+        "npc_gerhardt"
+      ],
+      "location": "loc_ars",
+      "witnesses": [
+        "npc_konrad",
+        "npc_hilda",
+        "npc_thomas",
+        "npc_odilia"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Amanhecer do dia 15: Lorenz convida o herdeiro a jantar na casa Valdric no dia 16 (eco do conselho); Konrad manda a segunda cobrança da abóbada; Thomas abre os livros com Odília; Gerhardt se recolhe no feudo.",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Convite de Lorenz: jantar na casa Valdric na noite do dia 16, com Mirabel (eco de E000273); ainda sem resposta",
+        "importance": 6,
+        "about": [
+          "npc_lorenz",
+          "npc_mirabel",
+          "pc_klein"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "amanhecer do dia 15, solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_margit",
+      "npc_apeiron"
+    ],
+    "situation": "Klein acorda no solar; Margit tem o bilhete de Lorenz para ele; Apeiron reclama da cerveja no parapeito.",
+    "last_image": "O lacre azul dos Valdric na mão de Margit"
+  },
+  "menu": {
+    "options": [
+      "Ir à forja de Gerda buscar a lâmina",
+      "Passar na guilda e ver os cartões B de Konrad",
+      "Treinar a espada no pátio do solar",
+      "Responder ao bilhete de Lorenz",
+      "Ir à Favo de Ouro comprar doces"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_thomas",
+    "npc_odilia",
+    "npc_gerhardt",
+    "npc_margit",
+    "npc_apeiron"
+  ],
+  "content_flags": [],
+  "narrative": "(Tick do mundo dentro do skip; a prosa vai no turno seguinte.)",
+  "world_tick": {
+    "from_day": 162014,
+    "to_day": 162014,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 185,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 390,
+    "label": "K450 Primavera 15, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000292",
+      "E000293"
+    ],
+    "knowledge": [
+      "K1166",
+      "K1167",
+      "K1168",
+      "K1169",
+      "K1170",
+      "K1171",
+      "K1172",
+      "K1173",
+      "K1174",
+      "K1175"
+    ],
+    "facts": [
+      "F0194"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0083"
+    ]
+  },
+  "applied_at": "2026-10-14T20:49:48+00:00"
+}

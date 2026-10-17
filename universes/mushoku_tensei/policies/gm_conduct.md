@@ -62,8 +62,11 @@ o traço leve que cresce até engolir a pessoa.
 
 - **Marca, não bordão.** `profile.unique` é a marca que identifica a pessoa e
   tem gatilho ("quando alguém interessante entra"). Ela aparece quando o
-  gatilho acontece, no máximo uma vez por cena, nunca em beats seguidos e
-  nunca como assunto da conversa. O porquê da marca, se a ficha o tiver,
+  gatilho acontece, no máximo uma vez por cena, nunca em beats seguidos,
+  nunca como assunto da conversa e nunca como opção de menu (quem a comenta
+  é o jogador). A marca que nasce de um gesto do PC se escreve e se narra
+  como o NPC a vê; o saber da Terra por trás dela é do jogador
+  (`rules/origins.json#…earth_teaching.player_brings`). O porquê da marca, se a ficha o tiver,
   vale mais que repeti-la.
 - **Assunto próprio.** `profile.topics`: 2–3 assuntos concretos que a pessoa
   puxa sozinha (o ofício e como foi o dia nele, uma opinião, uma preocupação

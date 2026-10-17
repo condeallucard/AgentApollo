@@ -1,0 +1,148 @@
+{
+  "turn": "T000199",
+  "session": "S0007",
+  "base_revision": 195,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 1086
+  },
+  "player_input": "(OOC: pular a noite com Kira; relacionamento fica para outro dia; seguir o skip no dia seguinte)",
+  "intent": {
+    "type": "skip.noite",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_kira"
+    ],
+    "summary": "Skip pedido pelo jogador: a noite com Kira fica curta; o relacionamento fica para outro dia; Klein dorme e o skip segue no dia 16"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem cena: Klein bebe o suco, conversam um pouco, ele diz que amanhã o dia é longo, e os dois combinam de se ver outro dia; ele dorme no solar. Nada se define entre os dois.",
+  "npc_decisions": [
+    {
+      "npc": "npc_kira",
+      "decision": "Aceita marcar para outro dia e volta cedo para a pensão: amanhã tem fardos para vender no Mercado do Rio",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "volta ao solar para dormir"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kira.json",
+      "path": "location",
+      "value": "loc_mercado_do_rio",
+      "reason": "volta à pensão da beira do rio"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O Wyn cumpriu a promessa e voltou; combinaram de se ver outro dia",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Wyn cumpre a promessa e passa um tempo curto com Kira no balcão da Lanterna Velha; os dois combinam de se ver outro dia",
+      "actors": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira"
+      ],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 15: o Wyn cumpre a promessa a Kira; conversa curta; combinam outro dia. Klein dorme no solar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 714,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "amanhecer do dia 16, solar Caelwyn",
+    "present": [
+      "pc_klein"
+    ],
+    "situation": "Klein acorda no solar no dia 16; a guarda deve chegar com os presos e a carga; à noite, jantar na casa Valdric.",
+    "last_image": "O copo de suco vazio no balcão de cobre"
+  },
+  "menu": null,
+  "mentions": [
+    "pc_klein",
+    "npc_kira",
+    "loc_taverna_lanterna_velha",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "(Skip pedido pelo jogador: a noite com Kira fica curta e o relacionamento fica para outro dia. A prosa segue no turno do dia 16.)",
+  "world_tick": {
+    "from_day": 162014,
+    "to_day": 162015,
+    "report": [
+      "⏰ Casa Caelwyn: 'Termos do casamento Caelwyn–Valdric' 1/4",
+      "📅 agendado: A guarda da porta leste chega a Ars com os dezesseis presos dos barrancos (Rolf e os quinze) e as carroças da carga de Erlen; a guilda conta tudo e Konrad paga a B dos salteadores ao Wyn"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aurel age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ulrich age fora de cena (skill rpg-npc-act)",
+      "Recuperação em 11h de descanso: pc_klein mana 3992/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": [
+      "E000310"
+    ]
+  },
+  "revision_after": 196,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 360,
+    "label": "K450 Primavera 16, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000309",
+      "E000310"
+    ],
+    "knowledge": [
+      "K1231",
+      "K1232",
+      "K1233"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-16T22:28:15+00:00"
+}

@@ -34,11 +34,11 @@
   ],
   "mood": "frio",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000174",
-    "decision": "Parte ao amanhecer na carruagem da casa, com Walter na boleia, sem se despedir de ninguém; olha uma vez para a janela da sala pequena",
+    "turn": "T000188",
+    "decision": "Chega ao feudo, manda abrir a casa velha e se recolhe ao escritório de lá; não escreve a ninguém",
     "uses_knowledge": []
   },
   "reflections": [
@@ -56,5 +56,5 @@
       "from_knowledge": []
     }
   ],
-  "last_appearance_turn": "T000175"
+  "last_appearance_turn": "T000188"
 }

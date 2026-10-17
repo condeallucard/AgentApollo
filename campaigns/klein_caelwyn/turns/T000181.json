@@ -1,0 +1,205 @@
+{
+  "turn": "T000181",
+  "session": "S0007",
+  "base_revision": 177,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1125
+  },
+  "player_input": "Pedir um suco adoçado no balcão e ficar só olhando a sala, para ver quem vem até ele. (OOC: descrição de novo, direta, com tamanho de busto; a meio-elfa de 1,84 m não combina com a raça depois da troca)",
+  "intent": {
+    "type": "social.observar",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_kira",
+      "npc_gerda",
+      "npc_nadia"
+    ],
+    "summary": "Klein, como o Wyn, pede um suco adoçado no balcão da Lanterna Velha e fica olhando a sala para ver quem vem até ele; o jogador pede a descrição de novo, direta, e a correção do corpo de Nadia à raça"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/races.json#individual_variation",
+    "canon/races/povos.json (race_bestial: contato físico é gramática de afeto; race_mestico)",
+    "knows npc_kira (rumores do Wyn de cabelo branco: K0517, K0686)",
+    "world/prices.json (ancoragem: 1 cobre ≈ refeição pobre)",
+    "policies/content.md (adultas; descrição sem ato)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: ninguém resiste a pedir um suco, e quem se aproxima é decisão de cada NPC. Correção pedida pelo jogador: Nadia passa a 1,68 m, esguia, de corpo de meio-elfa (o corpo de 1,84 m vinha da raça anterior ao retcon do T178). O suco custa 1 cobre (preço praticado novo). Kira, que já farejava, age por conta própria (iniciativa do mundo vivo): vem para o lado dele, fareja de perto e liga o cabelo branco ao Wyn dos rumores. Gerda ouve 'suco' e o desafia da mesa. Nadia levanta os olhos uma vez e volta ao contrato.",
+  "npc_decisions": [
+    {
+      "npc": "npc_kira",
+      "decision": "Desliza pelo balcão até encostar o ombro no dele, fareja o pescoço dele de perto sem pedir licença (é o jeito do povo dela), diz que ele cheira a perfume de casa de flores mas a ninguém em especial, e pergunta se ele é o Wyn, o da cobra de debaixo da cidade",
+      "uses_knowledge": [
+        "K0517",
+        "K0686",
+        "K1120"
+      ],
+      "perceived": [],
+      "initiative": true
+    },
+    {
+      "npc": "npc_gerda",
+      "decision": "Ouve o pedido de suco, bate na mesa e chama o 'cabelo branco do suco' para a queda de braço, para a sala rir",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_nadia",
+      "decision": "Levanta os olhos do contrato quando Gerda grita, olha o rapaz do suco por um momento, sem expressão, e volta à linha onde parou",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Mete o dedo no pote de mel do balcão, lambe e comenta que a de orelhas achou Klein primeiro",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nadia.json",
+      "path": "profile.appearance",
+      "value": "Meio-elfa de uns trinta e quatro anos, 1,68 m, esguia e longilínea como o sangue élfico pede: braços e pernas compridos de músculo seco de quem carrega espada, seios médios e firmes sob o corpete de couro escuro, cintura fina, quadris estreitos; camisa de linho cinza; pele clara; cabelo loiro-prateado liso até a cintura; orelhas meio longas, de ponta fina, que ela não esconde; olhos verde-claros; uma espada longa encostada na parede ao lado",
+      "reason": "retcon pedido pelo jogador (T000181): corpo de meio-elfa; o de 1,84 m vinha da raça anterior ao retcon do T000178"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "money.copper",
+      "value": -1,
+      "reason": "suco adoçado com mel no balcão da Lanterna Velha"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "suco_adocado_taverna",
+        "region": "loc_ars",
+        "price_copper": 1,
+        "turn": "T000181",
+        "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); caneca de suco com mel numa taverna da cidade baixa"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_kira",
+      "item": {
+        "belief": "O rapaz de cabelo branco e óculos escuros cheira a perfume de casa de flores, mas a ninguém em especial; pode ser o Wyn dos rumores",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_gerda",
+      "item": {
+        "belief": "Um rapaz magro de cabelo branco e óculos escuros pediu suco na Lanterna Velha",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Lanterna Velha, o Wyn pede um suco no balcão; Kira, do povo-cão, vem farejá-lo de perto e pergunta se ele é o Wyn da cobra; Gerda o desafia da mesa para a queda de braço; Nadia olha uma vez e volta ao contrato",
+      "actors": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda"
+      ],
+      "location": "loc_taverna_lanterna_velha",
+      "witnesses": [
+        "pc_klein",
+        "npc_kira",
+        "npc_gerda",
+        "npc_nadia"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Na Lanterna Velha, o Wyn pede suco e espera. Kira vem até ele, fareja e pergunta se ele é o Wyn da cobra; Gerda o chama para a queda de braço; Nadia (corrigida: 1,68 m, esguia) olha uma vez.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_taverna_lanterna_velha",
+    "time_label": "noite do dia 14, balcão da Lanterna Velha",
+    "present": [
+      "pc_klein",
+      "npc_gerda",
+      "npc_kira",
+      "npc_nadia",
+      "npc_apeiron"
+    ],
+    "situation": "O Wyn, de óculos, está no balcão com um suco de mel. Kira encostou o ombro no dele e perguntou se ele é o Wyn da cobra; Gerda o chama para a queda de braço; Nadia voltou ao contrato.",
+    "last_image": "O nariz de Kira a um dedo do pescoço dele e a mão de Gerda aberta na mesa, esperando"
+  },
+  "menu": {
+    "options": [
+      "Farejar Kira de volta, do mesmo jeito, bem perto: \"Agora é a minha vez. Justo, né?\"",
+      "Confirmar com um sorriso e empurrar o suco para ela: \"Sou eu. A cobra era menor do que dizem. Prova, é de mel.\"",
+      "Erguer a caneca para Gerda por cima da cabeça de Kira: \"Só se a gente apostar alguma coisa de verdade.\"",
+      "Pegar Kira pela mão e levar até a mesa de Gerda: \"Vem. Você vai querer ver isso de perto.\"",
+      "Erguer o suco num brinde de longe para Nadia e ver se ela responde"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_kira",
+    "npc_gerda",
+    "npc_nadia",
+    "npc_apeiron",
+    "loc_taverna_lanterna_velha"
+  ],
+  "content_flags": [],
+  "narrative": "📍 A Lanterna Velha, Rua das Lanternas · 🕰️ Dia 14 da primavera de K450, noite · 📅 Ulrich leva o processo à rainha · Thomas e as filiais da guilda · inspeção da porta leste, dia 17\n\n⚙️ Correção pedida pelo jogador: Nadia passa a 1,68 m, esguia, com corpo de meio-elfa. A altura antiga vinha da raça de antes da troca.\n\nKlein apoia os cotovelos no balcão de cobre, a dois palmos da caneca da mulher-cão.\n\n— Um suco — diz ao taberneiro. — Com mel. Bastante mel.\n\nO taberneiro olha os óculos escuros, olha o rapaz, e serve sem comentar. Um cobre. O suco vem turvo e doce, num copo de barro. Klein se vira de costas para o balcão e fica olhando a sala.\n\n**Gerda**, na mesa do meio: humana, 1,52 m, baixa, larga e compacta. Seios grandes e pesados, apertados no colete de couro de ferreira, quadris largos, coxas grossas. Braços tão grossos quanto os de muito homem da sala, sardentos e cheios de marcas de forja. Tranças cor de cobre, rosto redondo e vermelho.\n\n**Kira**, no balcão, ao lado dele: povo-cão, 1,75 m, corpo de caçadora. Ombros firmes, barriga dura, seios grandes e empinados sob o colete verde aberto no pescoço, quadris cheios, pernas longas de quem corre mato o dia inteiro. Pele bronzeada, cabelo castanho preso alto com uma mecha branca, orelhas cor de avelã e uma cauda espessa da mesma cor.\n\n**Nadia**, no canto: meio-elfa, 1,68 m, esguia e longilínea. Braços e pernas compridos, de músculo seco de quem carrega espada. Seios médios e firmes sob o corpete escuro, cintura fina, quadris estreitos. Pele clara, cabelo loiro-prateado liso até a cintura, orelhas de ponta fina à mostra, olhos verde-claros.\n\nPelos Seis Olhos, atrás das lentes, as três têm a mana pequena de gente comum. Nada nelas se esconde.\n\nNão leva nem um minuto.\n\nKira escorrega pelo balcão até o ombro dela encostar no dele, quente pelo couro. Não pede licença. Inclina a cabeça e fareja o pescoço dele, a um dedo da pele, duas vezes, devagar, como quem lê. A cauda volta a balançar.\n\n— Perfume de casa de flores — diz, com o nariz ainda perto. — Mas de ninguém. Você passou por lá e não ficou com nenhuma. — Ela se afasta só o bastante para olhar o cabelo dele, depois os óculos. Os olhos âmbar se acendem. — Cabelo branco. Óculos. Você é o Wyn? O da cobra de debaixo da cidade?\n\nAntes que ele responda, uma mão bate na mesa do meio e as canecas pulam.\n\n— Suco?! — Gerda está de pé, com o cotovelo ainda na madeira. — Na Lanterna? Ô, cabelo branco do suco! Vem cá perder pra mim, que a sala precisa rir!\n\nMetade da sala ri. Kira não tira os olhos dele. No canto, Nadia levanta a cabeça do contrato e olha o rapaz do suco por um instante, sem expressão nenhuma. Depois volta para a linha onde tinha parado.\n\nApeiron, sentado no balcão, mete o dedo no pote de mel do taberneiro e lambe.\n\n— A de orelhas te achou primeiro — diz, só para Klein. — Nariz bom. Eu apostaria nela.\n\n1. Farejar Kira de volta, do mesmo jeito, bem perto: \"Agora é a minha vez. Justo, né?\"\n2. Confirmar com um sorriso e empurrar o suco para ela: \"Sou eu. A cobra era menor do que dizem. Prova, é de mel.\"\n3. Erguer a caneca para Gerda por cima da cabeça de Kira: \"Só se a gente apostar alguma coisa de verdade.\"\n4. Pegar Kira pela mão e levar até a mesa de Gerda: \"Vem. Você vai querer ver isso de perto.\"\n5. Erguer o suco num brinde de longe para Nadia e ver se ela responde\n6. Outra ação (descreva)",
+  "revision_after": 178,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1130,
+    "label": "K450 Primavera 14, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000284"
+    ],
+    "knowledge": [
+      "K1124",
+      "K1125",
+      "K1126",
+      "K1127",
+      "K1128",
+      "K1129"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-13T02:57:40+00:00"
+}

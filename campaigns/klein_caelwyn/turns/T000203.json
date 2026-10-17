@@ -1,0 +1,215 @@
+{
+  "turn": "T000203",
+  "session": "S0007",
+  "base_revision": 199,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1135
+  },
+  "player_input": "(meta) Fim da sessão S0007: reflexões, revisão de vínculo e fama",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": null,
+    "targets": [],
+    "summary": "Fim da sessão S0007: reflexões; vínculos (Konrad 3; Kira e Gerda ganham aresta: 2 e 1); fama do Wyn em Ars sobe pelo bando de Rolf (renome 40 → 48)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Revisão do session review. Sobem: Konrad (2 → 3). Ganham aresta: Kira (2, conhecida calorosa) e Gerda (1, respeito de aposta). Ficam: Apeiron 4, Mirabel 3, Liese 5, Lorenz 2, os da casa. Rolf, Bodo e Matthias ficam sem aresta (encontro de quest). Fama: o nome Wyn em Ars ganha renome pelo feito B de Rolf e pelos rumores R0014/R0015 (40 → 48). A reputação fica em 60.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_konrad.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_klein",
+          "bond": 3,
+          "attitude": "friendly",
+          "romance": false,
+          "wants": "Manter o Wyn na guilda e dar a ele os cartões que ninguém mais aguenta",
+          "wound": "",
+          "last_scene": "T000200",
+          "history": [
+            {
+              "turn": "T000157",
+              "change": 2,
+              "why": "o Wyn trouxe a cobra, a câmara, a escolta de prata, nove bandoleiros e doze desertores vivos: Konrad o promoveu duas vezes e deu a Capa do Veio"
+            },
+            {
+              "turn": "T000203",
+              "change": 1,
+              "why": "o Wyn derrubou o bando de Rolf e o receptador numa manhã e trouxe tudo vivo; Konrad pagou a B e já pôs o próximo cartão no balcão"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_kira.json",
+      "value": {
+        "from": "npc_kira",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ver de novo o Wyn, sem pressa",
+            "wound": "",
+            "last_scene": "T000199",
+            "history": [
+              {
+                "turn": "T000203",
+                "change": 2,
+                "why": "cumpriu a promessa de voltar ao balcão; ela o chamou ao rio e ele foi"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gerda.json",
+      "value": {
+        "from": "npc_gerda",
+        "edges": [
+          {
+            "to": "pc_klein",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Uma lâmina que não trinque na mão dele",
+            "wound": "",
+            "last_scene": "T000189",
+            "history": [
+              {
+                "turn": "T000203",
+                "change": 1,
+                "why": "ganhou a queda de braço e pagou a rodada, e disse a verdade sobre a lâmina, de leve"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_konrad.json",
+      "path": "reflections",
+      "value": {
+        "day": 162015,
+        "text": "A gaveta tinha razão: o rapaz pega o cartão de manhã e devolve o bando antes do almoço. Agora vou dar-lhe a caravana de sal.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_mirabel.json",
+      "path": "reflections",
+      "value": {
+        "day": 162015,
+        "text": "Ele disse o que a casa sempre disse, a mana, mas disse que a técnica estava certa. Ninguém tinha dito a segunda parte.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_kira.json",
+      "path": "reflections",
+      "value": {
+        "day": 162015,
+        "text": "Ele voltou quando disse que voltaria. Não é coisa comum em Ars.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rolf.json",
+      "path": "reflections",
+      "value": {
+        "day": 162015,
+        "text": "Quinze anos de estrada e nunca encostei nele. Nem quem me derrubou usou espada.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "names.Wyn.regions.loc_ars.renome",
+      "value": 48,
+      "reason": "feito B (E000301, barrancos da estrada leste, na cadeia de loc_ars) e rumores R0014 e R0015 em Ars"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Em Ars, os rumores da queda de braço da Lanterna e do bando da estrada leste aumentam o nome do Wyn",
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_ars",
+      "witnesses": [],
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Fim de S0007: Konrad vínculo 3; Kira 2 e Gerda 1 (arestas novas); renome do Wyn em Ars 48.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 200,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1135,
+    "label": "K450 Primavera 16, 18:55"
+  },
+  "assigned": {
+    "events": [
+      "E000317"
+    ],
+    "knowledge": [
+      "K1258"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-16T23:54:05+00:00"
+}

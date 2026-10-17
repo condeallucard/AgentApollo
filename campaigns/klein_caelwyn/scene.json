@@ -1,33 +1,31 @@
 {
-  "location": "loc_taverna_lanterna_velha",
-  "time_label": "noite do dia 14, salão da Lanterna Velha",
+  "location": "loc_casa_valdric_ars",
+  "time_label": "fim da tarde do dia 16, pátio da casa Valdric",
   "present": [
     "pc_klein",
-    "npc_gerda",
-    "npc_kira",
-    "npc_nadia",
+    "npc_mirabel",
     "npc_apeiron"
   ],
-  "situation": "O Wyn, de óculos, acaba de entrar na Lanterna Velha. Gerda (humana, ferreira) desafia a sala para queda de braço; Kira (povo-cão) o encara do balcão, farejando; Nadia (meio-elfa) lê um contrato sozinha no canto.",
+  "situation": "Mirabel, de costas, com a mão no poste, perguntou se pouca mana quer dizer nunca ou se o Corte Celeste foi feito para outra pessoa. Falta meia hora para o jantar.",
   "recent": [
-    "Dia 14, noite: o Wyn no Jardim Âmbar, de óculos; Cordélia apresenta Rosa (risonha, do sul), Elsa (ruiva, leitora, calma) e Marta (lavadeira do cais, franca, descalça).",
-    "Dia 14, noite: o Wyn agradece e sai do Jardim Âmbar. Lanterna Velha (Rua das Lanternas): Gerda, anã ferreira da queda de braço; Kira, caçadora do povo-cão que farejou quando ele entrou; Nadia, mercenária kijin sozinha no canto.",
-    "Retcon (pedido do jogador): na Lanterna Velha, Gerda é humana, Nadia é meio-elfa e Kira é do povo-cão; demografia de Ars pela regra das raças.",
-    "Fim da S0006: vínculos Thomas 4, Seraphine 5, Apeiron 4, Gerhardt 0, Odília 2; fama de Ars sem mudança (o processo foi à coroa, não à rua).",
-    "Detalhe único de Odília gravado."
+    "Dia 16: Aurel dá 3 pratas pelo conselho; a rainha arquiva o processo; a guilda paga a B (2500); Matthias dá 10 pratas pelos barris; treino (relógio 17 → 28). Bolso: 12920. Para no jantar Valdric.",
+    "Klein chega cedo à casa Valdric e vê Mirabel treinar o Corte Celeste sem alcançar; os Seis Olhos mostram que a reserva de mana dela acaba antes da lâmina. Ela pergunta o que ele vê que ela não vê.",
+    "Klein diz a Mirabel que a técnica está certa e a mana acaba antes da lâmina; explica que o giro é de luta de mão. Ela admite copiar o passo e pergunta se pouca mana quer dizer nunca ou golpe feito para outra pessoa.",
+    "Fim de S0007: Konrad vínculo 3; Kira 2 e Gerda 1 (arestas novas); renome do Wyn em Ars 48.",
+    "Ajuste meta: trajetória de Kira (TRAJECTORY_MISSING)"
   ],
-  "last_image": "A mão de Gerda batendo na mesa, a cauda de Kira parada no ar e as orelhas finas de Nadia por cima de um contrato",
+  "last_image": "A palma de Mirabel no poste cortado e os olhos dela por cima do ombro, secos",
   "pending_menu": {
     "options": [
-      "Sentar na frente de Gerda e pôr o cotovelo na mesa: \"Eu sou o próximo. Mas aviso que eu trapaceio.\"",
-      "Ir ao balcão ao lado de Kira: \"Que cheiro eu tenho, pra você me olhar assim?\"",
-      "Levar duas canecas à mesa de Nadia e sentar sem pedir licença: \"Ninguém senta aqui? Melhor pra mim.\"",
-      "Pedir um suco adoçado no balcão e ficar só olhando a sala, para ver quem vem até ele",
-      "Pedir ao alaudista uma música e ver quem levanta para dançar"
+      "\"Quer dizer outro jeito. O golpe do seu pai gasta mana como quem tem de sobra. Você precisa de um que gaste menos e chegue igual.\"",
+      "Descer do muro e pedir a espada dela: \"Me deixa ver o caminho do Touki de perto. Só olhar, sem cortar nada.\"",
+      "\"Quer dizer que você tem até amanhã pra me mostrar mais dez. Eu volto e a gente acha onde economizar.\"",
+      "Ser honesto e seco, como ela: \"Com essa mana, o golpe do seu pai, desse jeito, nunca. Um golpe seu, talvez.\"",
+      "Guardar a resposta para a mesa: \"Seu pai fez esse golpe. Vamos perguntar pra ele onde dá pra cortar caminho.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000178"
+    "served_turn": "T000202"
   },
   "pending_question": null,
-  "updated_turn": "T000180"
+  "updated_turn": "T000204"
 }

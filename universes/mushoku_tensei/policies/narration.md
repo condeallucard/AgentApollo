@@ -189,6 +189,10 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    (`profile.combat_style`), como pôr arma na mão de quem luta sem ela. Na
    dúvida sobre o que o poder permite, a leitura generosa; limite novo se
    negocia fora da cena.
+   **Opção não traz o que é do jogador:** nem a marca de um NPC (quem a
+   comenta é o jogador), nem o saber da Terra do PC (o que um gesto é, de
+   onde vem); a prosa mostra o que um nativo veria
+   (`rules/origins.json#…earth_teaching.player_brings`).
 5. **Etiquetas (estilo Baldur's Gate 3) são exceção, não enfeite.** A
    maioria das opções é ação simples, sem etiqueta: menu sem etiqueta é
    normal, menu todo etiquetado é erro. No máximo

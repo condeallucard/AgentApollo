@@ -1,0 +1,15 @@
+{
+  "npc": "npc_bodo",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000197",
+    "decision": "Tenta fechar o livro e levantar, não consegue e se entrega suando; vomita na entrada de Ars",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000197"
+}

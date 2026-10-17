@@ -1,0 +1,406 @@
+{
+  "turn": "T000197",
+  "session": "S0007",
+  "base_revision": 193,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 616
+  },
+  "player_input": "Correr até Ars sozinho agora, avisar Konrad e a guarda da porta leste para buscarem os presos, e ir direto a Erlen (Klein tem essa velocidade). Depois voltar ao skip.",
+  "intent": {
+    "type": "skip.composto",
+    "actor": "pc_klein",
+    "targets": [
+      "quest_b_salteadores_leste",
+      "loc_erlen"
+    ],
+    "summary": "Composto: correr a Ars e avisar a guarda e Konrad, ir a Erlen, prender Bodo e lacrar a carga, voltar e treinar até o anoitecer; para antes de Kira"
+  },
+  "relevant": true,
+  "consulted": [
+    "oráculo: homens armados no moinho (não, excepcional: Bodo sozinho)",
+    "Seis Olhos (M0036): leitura de Erlen, com o limite dito",
+    "engine cast c1 (barreira iniciante, lacre)",
+    "rules/progression.json#training_clock (20 h por semana; 28 → 33)",
+    "Bodo: 2+ ranks abaixo, sem dado"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há homens armados de Bodo no moinho de Erlen, além dos empregados do moinho?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "receptador de vila pequena trabalha escondido e paga o bando para a força; homens armados no moinho chamariam atenção na vila",
+      "roll": 89,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000157"
+    }
+  ],
+  "resolution": "A guarda da porta leste manda cavaleiros e carroças aos barrancos e a Erlen, e Konrad manda a guilda junto: paga quando a guarda trouxer tudo, hoje à noite ou amanhã cedo. Em Erlen, Bodo está sozinho (oráculo excepcional) e é preso sem luta. A carga, quase inteira, fica lacrada no celeiro com barreira. Klein leva Bodo, o livro de contas e a prata à guarda, com recibo. Treina 5 h no pátio. O composto para ao anoitecer: a promessa a Kira e o bilhete de Lorenz sem resposta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_konrad",
+      "decision": "Ouve tudo sem interromper, manda Hilda avisar que a guilda vai com a guarda contar presos e carga, e diz que paga quando a guarda trouxer tudo",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bodo",
+      "decision": "Tenta fechar o livro e levantar, não consegue e se entrega suando; vomita na entrada de Ars",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_liese",
+      "decision": "Senta no muro do pátio para ver o irmão treinar e imita os pés dele",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_margit",
+      "decision": "Reclama da poeira nas botas engraxadas",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Deita no muro do pátio olhando o céu e avisa que é hora",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "stats.mana.current",
+      "value": -1,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_bodo.json",
+      "value": {
+        "id": "npc_bodo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bodo",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 400,
+            "season": "verao",
+            "day": 10
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Homem gordo de uns cinquenta anos, barba feita, mãos limpas demais para um moleiro",
+          "personality": "Calculista e covarde; vê quem passa e escolhe",
+          "voice": "Macia, de vendedor",
+          "background": "Dono do moinho de Erlen; receptador do bando de Rolf: guardava a carga, pagava um terço e escolhia as carroças",
+          "earth_background": null,
+          "wants": "Não ir para a forca",
+          "wound": "",
+          "unique": "Conta prata em pilhas em cima do livro de contas"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 8,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 9,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_ars",
+        "conditions": [
+          {
+            "id": "preso",
+            "note": "sob custódia da guarda da porta leste de Ars desde o dia 15"
+          }
+        ],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_erlen.json",
+      "path": "state",
+      "value": "Vila de vinte casas em volta de um moinho de água, num vale raso a leste dos barrancos da estrada leste; o moinho de Bodo está de roda parada e o celeiro de trás, com a carga das três carroças roubadas (tecido, sal, onze barris de vinho de uma casa de Ars), lacrado com barreira do Wyn até a guarda chegar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_solar_caelwyn",
+      "reason": "volta ao solar e treina no pátio"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 5,
+      "reason": "treino no pátio do solar, 5 h (mãos nuas, Deus-Norte)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "inventory.carried[id=item_caixa_doces].name",
+      "value": "Caixa de doces sortidos da Favo de Ouro (2 restantes)",
+      "reason": "comeu três no almoço"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0015",
+        "day": 162015,
+        "at": "manhã",
+        "description": "A guarda da porta leste chega a Ars com os dezesseis presos dos barrancos (Rolf e os quinze) e as carroças da carga de Erlen; a guilda conta tudo e Konrad paga a B dos salteadores ao Wyn",
+        "status": "pending",
+        "event": {
+          "type": "quest",
+          "summary": "A guarda traz a Ars os presos do bando de Rolf e a carga de Erlen; a guilda confere",
+          "location": "loc_ars",
+          "importance": 4
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "O Wyn derrubou o bando de Rolf antes do almoço do dia 15, prendeu os dezesseis nos barrancos e achou a carga no celeiro de Bodo, o moleiro receptador de Erlen",
+        "about": [
+          "pc_klein",
+          "npc_rolf",
+          "npc_bodo"
+        ],
+        "source": "told",
+        "via": "pc_klein",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_bodo",
+      "item": {
+        "belief": "Um rapaz de cabelo branco e faixa preta, que diz que Rolf está dormindo, o prendeu no moinho e o levou para a guarda de Ars",
+        "about": [
+          "pc_klein",
+          "npc_rolf"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Bodo, o moleiro receptador de Erlen, está preso pela guarda da porta leste de Ars desde o dia 15, com o livro de contas e a prata do moinho, sob recibo; a carga das três carroças está lacrada no celeiro dele até a guarda buscar",
+      "about": [
+        "npc_bodo",
+        "loc_erlen"
+      ],
+      "source": "T000197"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "O Wyn avisa a guarda da porta leste e Konrad; a guarda manda cavaleiros e carroças aos barrancos e a Erlen; a guilda paga quando tudo chegar",
+      "actors": [
+        "pc_klein",
+        "npc_konrad"
+      ],
+      "location": "loc_guilda_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_konrad",
+        "npc_hilda"
+      ],
+      "importance": 4
+    },
+    {
+      "type": "crime",
+      "summary": "Em Erlen, o Wyn prende Bodo, o moleiro receptador, sozinho no moinho, lacra com barreira o celeiro com a carga das três carroças e entrega Bodo, o livro de contas e a prata à guarda de Ars",
+      "actors": [
+        "pc_klein",
+        "npc_bodo"
+      ],
+      "location": "loc_erlen",
+      "witnesses": [
+        "pc_klein",
+        "npc_bodo",
+        "npc_apeiron"
+      ],
+      "importance": 5
+    },
+    {
+      "type": "training",
+      "summary": "Klein treina de mãos nuas no pátio do solar até o anoitecer; Liese assiste do muro",
+      "actors": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "location": "loc_solar_caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_liese"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 15 à tarde: a guarda vai buscar os presos e a carga; Bodo preso e entregue com o livro e a prata; celeiro lacrado; Konrad paga quando a guarda trouxer tudo. Klein treina 5 h (espada 33 h). Anoitece: Kira espera e Lorenz não teve resposta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 440
+  },
+  "scene": {
+    "location": "loc_solar_caelwyn",
+    "time_label": "anoitecer do dia 15, pátio do solar Caelwyn",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Klein acabou o treino no pátio ao anoitecer. A guarda ainda não voltou com os presos. O bilhete de Lorenz (jantar amanhã) está sem resposta. Kira espera no balcão da Lanterna Velha, pela promessa.",
+    "last_image": "Apeiron deitado no muro do pátio, olhando o céu escurecer: 'Hora'"
+  },
+  "menu": {
+    "options": [
+      "Trocar a faixa pelos óculos e ir à Lanterna Velha encontrar Kira, como prometeu",
+      "Antes de sair, escrever duas linhas a Lorenz aceitando o jantar de amanhã, e então ir à Lanterna",
+      "Escrever a Lorenz recusando o jantar com educação, e ir à Lanterna",
+      "Passar na Favo de Ouro antes e levar uma caixa de doces para Kira",
+      "Ir à Lanterna Velha agora mesmo, de faixa, sem trocar nada"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_konrad",
+    "npc_hilda",
+    "npc_bodo",
+    "npc_liese",
+    "npc_margit",
+    "npc_apeiron",
+    "npc_rolf",
+    "loc_erlen",
+    "loc_guilda_ars",
+    "loc_solar_caelwyn",
+    "quest_b_salteadores_leste"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Barrancos → Ars → Erlen → Ars → solar Caelwyn · 🕰️ Dia 15 da primavera de K450, do fim da manhã ao anoitecer · 📅 Kira na Lanterna Velha hoje à noite · jantar Valdric, dia 16 · inspeção da porta leste, dia 17\n\n**Os barrancos.** Klein põe o guarda curado de vigia na ponta da corrente de pedra.\n\n— Ninguém anda, ninguém come o outro. Volto com gente.\n\nE some para oeste. A poeira demora a assentar.\n\n**A porta leste de Ars.** O sargento da porta está comendo pão com toucinho quando um rapaz de cabelo branco e faixa preta aparece na frente dele, sem ter vindo de lugar nenhum. O pão para no meio do caminho. Klein fala devagar, para dar tempo de anotar: quinze salteadores e o chefe, Rolf, presos numa corrente de pedra nos barrancos da estrada leste, com um guarda de vigia e uma carroça de lã. E a carga das três carroças roubadas no celeiro do moinho de Erlen, duas horas mais adiante. O sargento larga o pão e começa a gritar nomes.\n\n**A guilda.** Konrad ouve tudo em pé, de braços cruzados, e não interrompe nenhuma vez. No fim, solta o ar pelo nariz.\n\n— Saiu de manhã com o cartão. — Bate o dedo no balcão. — Volta antes do almoço com o bando no chão e o receptador com nome. — Ele chama Hilda. — Manda dizer ao sargento que a guilda vai junto contar os presos e a carga. Paga-se quando a guarda trouxer tudo. Hoje à noite, ou amanhã cedo.\n\n**Erlen.** É uma vila de vinte casas em volta de um moinho de água, num vale raso a leste dos barrancos. Klein para no alto da estrada e respira uma vez com os Seis Olhos abertos.\n\n⚙️ Leitura dos Seis Olhos (tudo o que tem mana, de uma vez): umas oitenta manas pequenas de gente comum, espalhadas pelas casas e pelos campos; nenhum mago; nenhum objeto encantado; no moinho, uma única mana, parada, de alguém sentado. O limite: sal, tecido e vinho não têm mana, e o celeiro só se vê com olho comum.\n\n🔮 Oráculo (improvável, 30%): há homens armados de Bodo no moinho? → d100 = 89 → **não, excepcional**: nem os empregados estão lá; Bodo está sozinho\n\nO moinho está de roda parada. Os empregados foram para a festa de plantio da vila vizinha, e Bodo ficou. Klein o acha no escritório do moinho: um homem gordo de uns cinquenta anos, de barba feita e mãos limpas demais para um moleiro, contando moedas de prata em pilhas em cima de um livro de contas. Ele ergue os olhos, vê a faixa preta na porta e não entende nada.\n\n— Rolf mandou lembranças — diz Klein, com as mãos nos bolsos. — Ele está dormindo.\n\nBodo entende. Tenta fechar o livro, mas Klein já está do outro lado da mesa, com dois dedos em cima da página, e o livro não fecha. Bodo tenta levantar, e uma mão leve no ombro dele o senta de novo. Ele começa a suar.\n\nO celeiro de trás está como o magro disse: rolos de tecido empilhados até o teto, sacos de sal, onze barris de vinho com a marca de uma casa de Ars, tudo coberto de lona. Klein fecha a porta do celeiro e põe a mão nela.\n\n— *Fecha. Abre para quem vem de Ars.*\n\n✨ Barreira, rank Iniciante (Klein é Rei na barreira), canto pleno · custo 1 de mana · 📐 lacre de uma porta\n\nKlein leva Bodo, o livro de contas e as pilhas de prata. Corre de volta devagar, no ritmo de um cavalo a galope, para o moleiro não vomitar. Bodo vomita mesmo assim, na entrada de Ars. O sargento recebe o moleiro e o livro com recibo da guarda, e manda duas carroças a mais para Erlen.\n\n**O pátio do solar.** Klein almoça três doces da caixa da Favo de Ouro em pé, na cozinha, enquanto Margit reclama da poeira nas botas engraxadas. Depois treina sozinho no pátio até o sol baixar: sombra, gingado, jabs no ar, a guarda alta, o passo do Deus-Norte e o Corte Celeste com a mão aberta, do jeito que Lorenz ensinou, mas sem espada. Liese aparece no meio da tarde, senta no muro do pátio e fica olhando o irmão sem dizer nada, imitando os pés dele com os dela, balançados no ar.\n\n⚙️ Treino da espada (Deus-Norte, mãos nuas): +5 h (28 → 33); faltam 7 h para fechar a próxima semana do relógio\n\n**Anoitecer.** As lanternas da cidade acendem. Pelo lado da porta leste ainda não se ouve nenhuma carroça. O bilhete de Lorenz continua no bolso, sem resposta. E, na Rua das Lanternas, um balcão de cobre espera alguém que prometeu voltar.\n\nApeiron está deitado no muro do pátio, onde Liese estava, olhando o céu escurecer.\n\n— Hora — diz.\n\n1. Trocar a faixa pelos óculos e ir à Lanterna Velha encontrar Kira, como prometeu\n2. Antes de sair, escrever duas linhas a Lorenz aceitando o jantar de amanhã, e então ir à Lanterna\n3. Escrever a Lorenz recusando o jantar com educação, e ir à Lanterna\n4. Passar na Favo de Ouro antes e levar uma caixa de doces para Kira\n5. Ir à Lanterna Velha agora mesmo, de faixa, sem trocar nada\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_klein",
+      "discipline": "barreira",
+      "spell_rank": "iniciante",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 1,
+      "mana_before": 3993,
+      "mana_after": 3992,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 2.5,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "lacre na porta do celeiro de Bodo: fecha para todos, abre para a guarda que vem de Ars",
+      "velocidade": null,
+      "id": "c1"
+    }
+  ],
+  "revision_after": 194,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 1056,
+    "label": "K450 Primavera 15, 17:36"
+  },
+  "assigned": {
+    "events": [
+      "E000304",
+      "E000305",
+      "E000306"
+    ],
+    "knowledge": [
+      "K1212",
+      "K1213",
+      "K1214",
+      "K1215",
+      "K1216",
+      "K1217",
+      "K1218",
+      "K1219",
+      "K1220",
+      "K1221"
+    ],
+    "facts": [
+      "F0203",
+      "F0204"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-14T22:34:08+00:00"
+}

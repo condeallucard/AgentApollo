@@ -1,0 +1,21 @@
+{
+  "npc": "npc_rolf",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000194",
+    "decision": "Tenta sair do gancho de lado, não consegue, dobra e apaga",
+    "uses_knowledge": []
+  },
+  "reflections": [
+    {
+      "day": 162015,
+      "text": "Quinze anos de estrada e nunca encostei nele. Nem quem me derrubou usou espada.",
+      "from_knowledge": []
+    }
+  ],
+  "last_appearance_turn": "T000200"
+}

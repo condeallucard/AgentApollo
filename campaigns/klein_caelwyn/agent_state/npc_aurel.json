@@ -16,11 +16,11 @@
   ],
   "mood": "firme",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Senta-se na cabeceira pela primeira vez e manda Margit pôr o lugar do filho à direita dele, onde Gerhardt sentava; diz só: 'Aqui.'",
+    "turn": "T000200",
+    "decision": "No café, empurra ao filho uma bolsinha com três pratas pelo conselho: 'A casa não paga quem a salva. O pai paga.'",
     "uses_knowledge": []
   },
   "reflections": [
@@ -48,6 +48,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000200",
   "trajectory": "De pai calado a pai em voz alta: protege o filho cumprindo a promessa de não assinar a vida de ninguém da casa"
 }

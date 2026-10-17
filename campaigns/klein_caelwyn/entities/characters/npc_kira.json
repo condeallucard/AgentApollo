@@ -62,9 +62,9 @@
     "equipped": {}
   },
   "money": {
-    "copper": 2000
+    "copper": 1999
   },
-  "location": "loc_taverna_lanterna_velha",
+  "location": "loc_mercado_do_rio",
   "conditions": [],
   "injuries": [],
   "titles": [],

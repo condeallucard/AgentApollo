@@ -52,6 +52,20 @@
       "price_copper": 200,
       "turn": "T000067",
       "basis": "mesmo preço da entrada (T000064): duas pratas por cortesã, por noite"
+    },
+    {
+      "item": "suco_adocado_taverna",
+      "region": "loc_ars",
+      "price_copper": 1,
+      "turn": "T000181",
+      "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); caneca de suco com mel numa taverna da cidade baixa"
+    },
+    {
+      "item": "caneca_cerveja_taverna",
+      "region": "loc_ars",
+      "price_copper": 1,
+      "turn": "T000183",
+      "basis": "sem item na tabela: ancorado em purchasing_power_anchor (1 cobre ≈ refeição pobre); caneca de cerveja de taverna da cidade baixa, igual ao suco do T000181"
     }
   ]
 }

@@ -789,6 +789,82 @@
         "day": 162010,
         "turn": "T000145"
       }
+    },
+    {
+      "belief": "Na casa Valdric, o herdeiro Caelwyn chega cedo para ver Mirabel treinar; ela falha sete vezes no Corte Celeste, repete o passo do duelo e pergunta o que ele vê que ela não vê",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn chegou uma hora antes do jantar só para vê-la treinar e ficou calado no muro",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1251",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro diz a Mirabel que a técnica dela está certa e a mana é que acaba antes da lâmina; ela admite copiar o passo do duelo e pergunta se pouca mana quer dizer nunca",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1254",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "O herdeiro diz que a técnica dela do Corte Celeste está certa e que é a mana que acaba antes da lâmina; e que o giro no calcanhar é de luta de mão, para sair de um soco e voltar batendo",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K1256",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000202"
+      }
     }
   ]
 }
