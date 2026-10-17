@@ -35,7 +35,7 @@
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
 
 > **Replay da poda (2026-10-16).** Um DM de contexto limpo jogou T000205–T000209 numa cópia da
-> `klein_caelwyn` (`dev/plano_poda.md` §7, no git). Nenhum furo veio da poda; estes já existiam.
+> `klein_caelwyn` (`git show 1f9db2e:dev/plano_poda.md` §7). Nenhum furo veio da poda; estes já existiam.
 
 - 2026-10-16 · replay da poda (T000209) · **Oráculo de um fio com palavras de outro.** A pergunta "alguém
   perguntou pela criança de olhos azuis?" usa o quadro de `thread_assassinos`, mas pertence a

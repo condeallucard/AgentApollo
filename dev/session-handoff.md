@@ -62,6 +62,10 @@
    `docs/research/revisao_projeto.md`): barra opcional nos comandos de mesa, `TUTOR_REQUIRED` fantasma + teste,
    referência quebrada, `engine scale` na `rpg-turn`, suíte 423 s → 252 s. **Proposta ao autor, não feita:** poda
    das regras com orçamento por arquivo (as regras cresceram 39% em 10 dias; IFScale, context rot).
+14. **Poda das regras (2026-10-16, `1f9db2e`):** 189 → 175,8 KB sem mudar sentido (meta aceita pelo autor).
+   `tests/test_project.py` tem teto por arquivo e do total (`RULE_BUDGET`, ≤ 179 000 bytes): regra nova
+   substitui ou muda de lugar. "Mandato e cargo" foi para `gm/governance.md` "Cargos e mandatos". Plano e
+   replay: `git show 1f9db2e:dev/plano_poda.md`. Os 9 atritos do replay estão em `dev/achados.md` (Abertos).
 
 ## 1. Estado
 

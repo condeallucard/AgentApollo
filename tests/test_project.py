@@ -34,7 +34,7 @@ def cli(*args, root=None):
 
 
 # Orçamento das regras que o DM lê, em bytes UTF-8: o tamanho depois da poda de 2026-10-16 + ~5%
-# (dev/plano_poda.md, no git). Mais instrução, menos cumprimento (IFScale, docs/research/revisao_projeto.md §3).
+# (git show 1f9db2e:dev/plano_poda.md). Mais instrução, menos cumprimento (IFScale, docs/research/revisao_projeto.md §3).
 RULE_BUDGET = {
     "AGENTS.md": 15500, "gm/canon_and_sources.md": 3000, "gm/character_creation.md": 8700, "gm/checklist.md": 2700,
     "gm/combat.md": 8800, "gm/dice_and_oracle.md": 14500, "gm/governance.md": 10400, "gm/knowledge.md": 2400,
