@@ -41,17 +41,13 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
 1. `python3 -m engine turn new <c> --input "<texto do jogador>" --type <categoria.sub>`
    cria `turns/T*.json` com id, revisão-base, sessão e relógio.
 2. **Rules** (`agents/rules.md`): há resistência de verdade? Se não, sucesso
-   limpo, sem dado. Se há: CD pela natureza do alvo (nunca pelo PC),
-   resolução por escala, e o teste:
-   `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--tecnica <técnica>] [--rank-of <disc>] --dc <spec> --turn T…`
-   (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação)
+   limpo, sem dado. Se há, a CD pela forma de quem resiste (nunca pelo PC) e
+   o teste (`gm/dice_and_oracle.md`):
+   `python3 -m engine check <c> --actor <id> --skill <perícia> --dc <spec> --turn T…`
+   (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação).
    Dano: `python3 -m engine roll <expr> --campaign <c> --turn T…`.
-   **A escala sai do engine, não do narrador** (`gm/dice_and_oracle.md`): a
-   linha 📐 diz quanto o sucesso entrega (raspando, limpo, com sobra,
-   escala), e o feito casual (sem dado) vem com as imagens da ficha.
-   `--tecnica` só com a técnica da ficha que tem Estilo e quando a condição
-   dela vale na ficção. Treino de semanas (`/skip foco treino`):
-   `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`.
+   **A escala sai do engine, não do narrador:** a linha 📐 diz quanto o
+   sucesso entrega, e o feito casual (sem dado) vem com as imagens ✨ da ficha.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
    aconteceu, decida a reação com o conhecimento dele (`knows`). Registre
    `npc_decisions` com `uses_knowledge` e `perceived`.
@@ -79,15 +75,8 @@ python3 -m engine apply <c> T…
 - Recusado → nada foi gravado. Leia os erros, corrija o registro e
   aplique de novo. **Não narre um resultado recusado.**
 - Turno descartado: `python3 -m engine turn discard <c> T…`.
-- **Mandato e cargo gravam o escopo.** Quando um órgão (conselho, guilda,
-  coroa, casa) cria um cargo, uma investigação ou uma delegação, o fato diz
-  o que ele **pode ver, pedir ou ordenar, de quem, e com a ordem de quem**
-  ("a investigação de Thomas abre qualquer livro e quarto da Casa sem
-  pedir licença"). O que o fato não limita **não está limitado**: o GM não
-  inventa limite que o estado não tem. Um NPC pode contestar o escopo (é a
-  opinião e o interesse dele, papel NPC), mas a contestação é fala dele,
-  nunca regra do mundo; mudar o escopo pede o mesmo órgão, em cena
-  (achado klein_caelwyn T000130).
+- **Cargo, investigação ou delegação criados em cena** gravam o escopo no
+  fato (`gm/governance.md`, "Cargos e mandatos").
 - **Sem Python:** aplique cada operação editando os JSON, siga a
   checklist de `gm/state_changes.md`, marque `"status": "applied",
   "applied": "manual"` e incremente `revision` e `counters` em
@@ -118,17 +107,7 @@ spell, defend, flee) · `explore.*` (search, travel, investigate) ·
 `train.*` · `rest.*` · `quest.*` · `time.*` (skip, travel, rest) ·
 `world.*` (tick, npc) · `creation.*` · `meta.*` (retcon).
 
-## Erros frequentes
+## Recusado pelo `apply`
 
-| Erro do engine | Causa | Correção |
-|---|---|---|
-| `STALE_REVISION` | o turno foi escrito antes de outro ser aplicado | `turn discard` e `turn new` |
-| `PERMISSION` | papel escrevendo fora do contrato | troque o `by` ou o canal (ex.: conhecimento vai em `knowledge_changes`) |
-| `NPC_UNKNOWN_KNOWLEDGE` | NPC usou algo que não sabe | refaça a decisão com `knows` |
-| `RETRACT_RETCON_ONLY` | `retract` de conhecimento fora de `meta.retcon` | esquecer na ficção é item novo; anular só por `/retcon` aprovado |
-| `MENTION_UNREGISTERED` | a narrativa cita entidade não registrada | crie a entidade (`create`) no mesmo turno |
-| `ROLL_UNVERIFIED` | rolagem "engine" sem log | role pelo engine com `--turn` |
-| `ROLL_REF` | a operação grava número diferente da rolagem que cita | grave o total rolado (`reason: roll:<id>`) |
-| `PRICE_DRIFT` / `PRICE_RANGE` | preço praticado muda sem causa ou sai da tabela | mantenha o registrado ou declare `variation` (SM §24) |
-| `MONSTER_STATS` | PV/CA/ataque/dano do monstro fora do rank | números de `monster_by_rank`/`threat_dc`, ou `monster.stats_reason` |
-| `POST_STATE_INVALID` | o estado resultante quebraria uma invariante | leia o erro seguinte e ajuste |
+A mensagem diz a correção; as que não são óbvias estão na tabela de
+recuperação de `gm/save_and_resume.md`.

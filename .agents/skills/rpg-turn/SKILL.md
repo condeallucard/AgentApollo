@@ -23,19 +23,17 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - 📐 do `check`/`attack`: o sucesso entrega a faixa da folga (raspando, limpo, com sobra, escala), nem mais nem
      menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice_and_oracle.md`)
    - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`;
-     marco pendente vira +1 atributo (reason `treino:<arte>`) ou técnica com `source: "treino:<arte>"`, e
-     `inc training.<arte>.clock.pendentes -1` no mesmo turno
-   - feitiço (falar a magia, `rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14).
-     Leia o tamanho do efeito na escada (`ranks.json#impact_scale`, `#work_scale`; cura: `magic.json#healing_table`)
-     e passe-o como `--escala`; o engine escolhe rank e sobrecarga:
+     o marco pendente vira o que o jogador escolher (+1 atributo, `reason: treino:<arte>`, ou técnica com
+     `source: "treino:<arte>"`) e `inc training.<arte>.clock.pendentes -1` no mesmo turno
+   - feitiço (`rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14); leia o tamanho do
+     efeito na escada (`ranks.json#impact_scale`, `#work_scale`; cura: `magic.json#healing_table`) e passe-o:
      `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] --turn T…`
-     (`--rank` no lugar de `--escala` quando o jogador nomeia o feitiço do rank). O padrão é encantado e anunciado
-     (quem domina em silêncio faz o canto pleno, 1 rodada); `--silent` só se o jogador pedir. Mista (`agua+vento`):
-     o `cast --turn` rola o CON CD 15 sozinho. Grava o gasto de mana; a linha 📐 diz o tamanho a narrar
+     (`--rank` se o jogador nomeia o feitiço do rank). O padrão é encantado e anunciado, mesmo para quem domina
+     o silêncio (canto pleno, 1 rodada); `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
+     grava a mana e diz na 📐 o tamanho a narrar
    - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
-   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar; a tentativa
-     com ficha, `check --vs`, também sai sem dado); PC muito
-     acima das tarefas: **turno composto** (3–5 ações, para em decisão real)
+   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); PC muito acima das
+     tarefas: **turno composto** (3–5 ações, para em decisão real)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);
      mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>`, `intent.thread` na cena;
@@ -46,11 +44,9 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      avançar o próprio plano, não necessariamente procurar o PC (`gm/time_and_world.md`)
 5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
    `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
-   `events` (com `witnesses`; feito público do PC com importância ≥ 6 leva
-   `"feat": true` e `"feat_rank"`, e o que o mundo der ou oferecer depois em
-   reação leva `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`;
-   a recompensa do feito, que muda a ficha, leva `"reward_of"` + `"reward"`,
-   `rules/rewards.json`; 🎁 no `turn new` = recompensa devida),
+   `events` (com `witnesses`; feito público do PC, importância ≥ 6: `"feat": true` + `"feat_rank"`; eco do
+   mundo: `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`; recompensa que muda a ficha:
+   `"reward_of"` + `"reward"`, `rules/rewards.json`; 🎁 no `turn new` = recompensa devida),
    `memory`, `time` (dormiu num turno composto? `"rest": "full_sleep"`
    e a recuperação de PV/mana no mesmo turno), `scene`, `menu`,
    `mentions`, `narrative` (escrita a partir da resolução; o texto inteiro

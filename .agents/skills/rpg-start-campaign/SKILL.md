@@ -21,12 +21,9 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
      temas pesados).
    - Pesquise a obra-fonte se houver Herança, personagem existente ou
      patrono inspirado em figura existente.
-   - **Proponha o build completo em UMA mensagem**, errando para CIMA:
-     origem e início, antecedente (Reencarnado), raça e região, família,
-     atributos, caminho e ranks, mana, Herança mapeada, Dádiva recomendada
-     + alternativas, bênçãos, contornos com leitura generosa, **perfil do
-     patrono** (nome, domínio, personalidade, motivo, 3 diais —
-     `gm/patron.md`), descrição física concreta, motivação e arrependimento.
+   - **Proponha o build completo em UMA mensagem**, errando para CIMA (o que
+     vai nela: `gm/character_creation.md` §2, item 3, inclusive o perfil do
+     patrono e a descrição física concreta).
    - O jogador ajusta por cima; o que não comentar está aceito.
    - **No máximo 3–4 perguntas** de decisão real em toda a criação; o resto
      você decide com a leitura mais generosa e documenta.

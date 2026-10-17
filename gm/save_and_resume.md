@@ -43,6 +43,8 @@ em andamento. Por isso:
 | `validate` vermelho | corrigir antes de narrar (turno `meta.fix`, `by: gm`) |
 | turno `proposed` sobrando | aplicar (se completo e ainda válido) ou `turn discard` |
 | `STALE_REVISION` | `turn discard` + `turn new` (outro turno foi aplicado antes) |
+| `PERMISSION` | papel escrevendo fora do contrato: troque o `by` ou o canal (conhecimento vai em `knowledge_changes`) |
+| `ROLL_UNVERIFIED` | rolagem "engine" sem log: role pelo engine com `--turn` |
 | arquivo JSON corrompido | `git diff`/`git checkout` do arquivo; nunca "reescrever de memória" |
 | jogador quer desfazer | `/retcon`: só com aprovação explícita, como evento compensatório (`type: retcon`), nunca apagando eventos; conhecimento que não deveria existir sai por `knowledge_changes: [{"holder", "retract": "K…", "reason": "retcon:<motivo>"}]` |
 

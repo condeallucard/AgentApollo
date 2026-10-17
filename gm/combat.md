@@ -9,8 +9,7 @@
   escala). Registre o resultado como um turno comum, com eventos e
   consequências. A escala sai de `engine scale <c> --actor <id> --rank-of
   <arte> --vs <id> | --vs-rank <rank|letra>`: não é teste e não rola dado
-  (achado T000189: um `check` usado para saber a escala mostrou ao jogador
-  uma CD sem sentido).
+  (um `check` mostraria ao jogador uma CD sem sentido).
 - **Duelo de elite** (Santo+ vs Santo+): fases leitura → abertura →
   escalada → decisão (`combat.json#elite_duel`); a decisão vale.
 - **Batalha em massa:** camadas estratégica/tática/consequência; moral
@@ -120,11 +119,10 @@ operações) — o que importa é persistir antes de narrar.
 - PV 0 → condição `morrendo`; teste de morte a cada rodada:
   `check <c> --actor <id> --attr VIT --dc death --turn T…` (CD da tabela).
   O resultado entra na ficha no mesmo turno:
-  `set conditions[id=morrendo].saves {"successes": n, "failures": n}` — o
-  engine recusa teste rolado e não registrado (`DEATH_SAVE`) e personagem
-  vivo com 3 falhas (`DEATH_SAVES`: `status dead` + evento `death`). 20
-  natural devolve 1 PV; dano enquanto morrendo conta 1 falha; 3 sucessos →
-  `estabilizado` (`checks.json#death_saves`).
+  `set conditions[id=morrendo].saves {"successes": n, "failures": n}`; 3
+  falhas = `status dead` + evento `death`. 20 natural devolve 1 PV; dano
+  enquanto morrendo conta 1 falha; 3 sucessos → `estabilizado`
+  (`checks.json#death_saves`).
 - Primeiros socorros: `check --attr INT --dc rule:combat#hp_recovery.first_aid.dc`;
   sucesso troca `morrendo` por `estabilizado` no mesmo turno.
 - Recuperação natural de PV (sono, repouso):

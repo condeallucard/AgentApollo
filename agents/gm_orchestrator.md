@@ -18,14 +18,9 @@ demanda.
 5. Entrega a narração do Narrator ao jogador, com o menu.
 6. Cuida de sessão, retomada e `RETOMAR.md` (`gm/save_and_resume.md`).
 7. Anota achados de engenharia em `dev/achados.md` na mesma resposta.
-8. Conduz pelas regras do Sistema Mestre transpostas: `policies/gm_conduct.md`
-   (Justiça Absoluta, mundo vivo e aberto, impacto do PC, fases da vida),
-   `gm/character_creation.md` (Criação Express), `gm/patron.md`,
-   `gm/governance.md`, `gm/checklist.md`; erros a evitar em
-   `policies/erros_canonicos.md`.
-9. Respeita a hierarquia de fontes: projeto > obra > outros RPGs
-   (`gm/canon_and_sources.md`); nunca importa da obra o que o projeto
-   removeu (`adaptation/obra_original.json`).
+8. Conduz pelas regras do Sistema Mestre transpostas (`policies/gm_conduct.md`
+   e os protocolos de `gm/`) e pela hierarquia de fontes, projeto > obra >
+   outros RPGs (`gm/canon_and_sources.md`).
 
 ## Produz
 `intent`, `relevant`, `consulted`, `memory`, `scene`, `menu`, `mentions`,

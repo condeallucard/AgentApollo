@@ -50,37 +50,25 @@ e testemunhas reais (quem estava lá).
   assunto, convida, pede para treinar, declara-se) ou alguém de fora
   (aparece, manda recado, procura o PC), pela `trajectory` dele.
 - **Quem entra no ciclo de iniciativa.** Quem tem `next_initiative` vence na
-  data, qualquer que seja o vínculo (é assim que Thomas, Lorenz e Mirabel
-  seguem agindo com vínculo 0–1). Sem data, vence no próximo tick quem tem
+  data, qualquer que seja o vínculo. Sem data, vence no próximo tick quem tem
   vínculo ≥ `rules/social.json#cast_rotation.bond_at_least` **ou** um motivo
-  ativo em `agent_state` (intenção, objetivo ativo ou plano). Depois que
-  age com `"initiative": true`, a data se grava sozinha. Vínculo baixo sem
+  ativo em `agent_state` (intenção, objetivo ativo ou plano). Vínculo baixo sem
   motivo (serviço pago, elenco de passagem) fica fora; para pôr alguém no
   ciclo, grave a intenção dele ou a data.
 - **Iniciativa não é vir procurar o PC.** É o NPC avançar o próprio plano,
   quase sempre fora de cena e na escala dele: a taberneira espalha a
   história do herói (fama, rumor), a dona da casa recusa vender informação
   a quem vigia o PC. Só procura o PC quem tem motivo ligado a ele (a
-  estudiosa que quer ler o disco de dia, a irmã com medo de ser deixada).
+  estudiosa que quer ver o achado dele, a irmã com medo de ser deixada).
 - **Vínculo é o nível honesto que as cenas construíram** (`bond_rules`):
-  serviço pago não sobe vínculo, e 0 (conhecido, sem romance) é registro
-  válido. Cena íntima sem aresta avisa `BOND_UNRECORDED`. Número gravado
-  errado se corrige por `/retcon`, num turno `meta.retcon` só (o limite de
-  ±1 por turno não vale para retcon; `meta.ledger` não é retcon).
-  Marque `"initiative": true` na decisão para zerar o contador. Sem
-  `next_initiative` na decisão, a próxima iniciativa do NPC vai sozinha
-  para o dia do ciclo dele, perto de hoje +
-  `rules/social.json#npc_initiative.default_interval_days` (se a atual já
-  venceu): cada NPC tem a sua fase, e o elenco vence em turmas, não todo
-  no mesmo dia. Grave a data quando o plano dele pedir outra.
-- Iniciativa tem tamanho: entra na altitude da cena e não abre arco
-  sozinha (narutorpg 45-C-2). Teste: "se o PC ignorar, isto some?"
-- Toda ação pública relevante do PC gera reação de ao menos uma facção ou
-  NPC no turno ou na sessão seguinte.
-- Fios: mantenha 3–5 ativos de naturezas diferentes (o `validate` avisa);
-  fio ignorado avança e gera **consequência natural**, nunca punição.
-- Facção nova ou ameaça política nova entra **primeiro** no mapa político
-  (`world/political_map.json`), com relação e agenda; só depois age.
+  serviço pago não sobe, e 0 (conhecido, sem romance) é registro válido.
+  Número gravado errado se corrige por `/retcon` (turno `meta.retcon`).
+- **A data da próxima iniciativa:** `"initiative": true` na decisão zera o
+  contador; sem `next_initiative`, a próxima vai sozinha para o dia do ciclo
+  do NPC (perto de hoje + `rules/social.json#npc_initiative.default_interval_days`),
+  e o elenco vence em turmas. Grave a data quando o plano dele pedir outra.
+- Tamanho da iniciativa ("se o PC ignorar, isto some?"), reação a ação
+  pública, 3–5 fios e mapa político primeiro: `policies/gm_conduct.md` §3–§5.
 
 ## Time skip (`/skip <período> foco <atividade>`, SM §13)
 

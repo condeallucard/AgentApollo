@@ -46,7 +46,7 @@ Cada achado acrescenta um parágrafo, e quase nada sai.
   Regra que o engine cobra não precisa de parágrafo, só de uma linha e do
   código.
 
-Proposta ao autor (não feita): poda com orçamento. (a) Teste de tamanho por
+Feita em 2026-10-16 (189 → 175,8 KB, teto por arquivo e do total em `tests/test_project.py`; plano e replay em `dev/plano_poda.md`, no git). Proposta original: poda com orçamento. (a) Teste de tamanho por
 arquivo de regra, como o que já existe para o `AGENTS.md` (≤ 320 linhas):
 regra nova substitui ou muda de lugar, em vez de só somar. (b) A regra que o
 engine já cobra encolhe para uma linha com o código. (c) Caso de borda vai

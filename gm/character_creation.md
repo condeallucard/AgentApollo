@@ -41,7 +41,7 @@ sempre em profundidade total. Só o **personagem** tem diais.
      **saem** deles (PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; CA =
      10 + mod(AGI efetiva) + escola + armadura) — overpower se escreve com
      atributos, marcos, Touki e bênçãos com `mechanics`, nunca com número
-     solto (o engine confere: `HP_DERIVED`, `AC_UNSOURCED`);
+     solto (o engine confere);
    - caminho (mago · espadachim com escola · híbrido · não-combatente) e
      ranks iniciais; capacidade de mana (Fator Laplace do Reencarnado:
      mínimo Enorme 500 ao chegar à vida adulta);
@@ -105,12 +105,10 @@ Maior (vantagem definidora) · Dádiva Suprema (quebra deliberada de uma regra
 do mundo, uma ou mais por PC). O d6 de sorte da alma é **opção**, nunca teto.
 **Regra do slot:** para Reencarnados, dádiva que é só capacidade de mana é
 redundante com o Fator Laplace e não ocupa Suprema.
-**Uso obrigatório:** toda bênção registrada importa em cena; um arco sem
-aparecer é violação do GM; bênção fraca demais é renegociada para cima na
-hora. Registre cada uma em `abilities.traits` com `last_relevant_turn`
-(o `validate` avisa `UNUSED_TRAIT`). Bênção passiva (sempre ligada, ou que
-só dispara numa condição que o GM não provoca) leva `"passive": true` e
-fica fora do aviso; a do catálogo já vem marcada (`rules/origins.json`).
+**Uso obrigatório** (`policies/gm_conduct.md` §8): registre cada bênção em
+`abilities.traits` com `last_relevant_turn`; a passiva leva `"passive": true`
+(a do catálogo já vem marcada). Bênção fraca demais é renegociada para cima
+na hora.
 
 ## 5. O primeiro turno (registra tudo antes de narrar)
 
@@ -124,8 +122,7 @@ fica fora do aviso; a do catálogo já vem marcada (`rules/origins.json`).
   `background` (`{previous_life, profile, domains}` — obrigatório para
   Reencarnado), `starting_power`, `travel`, `patron` (objeto completo, ou
   `null`), `supreme_gifts`, `blessings`, `heritage`, `pace`, `difficulty`,
-  `content.themes`. O engine mescla em `campaign.json#config` e confere
-  (`BACKGROUND_REQUIRED`, `PATRON_INCOMPLETE`, `HERITAGE_SCHEMA`);
+  `content.themes`. O engine mescla em `campaign.json#config` e confere;
 - o **patrono** como entidade (`create entities/characters/<id>.json`,
   kind `npc`, `location: loc_mundo_seis_faces`), com `relationships/` e
   `agent_state/` — ele é NPC do mundo vivo;

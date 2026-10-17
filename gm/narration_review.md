@@ -14,20 +14,22 @@ python3 -m engine narration <c> --turn T…
 
 | Critério | O que confere |
 |---|---|
-| `MENU` | as 5 opções do registro, numeradas, + "6. Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
-| `ROLLS` | cada rolagem com linha 🎲 (o total) e ⚙️ quando há CD |
-| `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa (as linhas 🎲/⚙️ podem citar a ficha) |
-| `AGENCY` | nada de sentir, pensar ou decidir pelo PC (`rules/narration.json#agency_patterns`) |
-| `REGISTER` | piso de parágrafos do registro — vida 2, tensão 3, épico 5; sem teto (diálogo abre um parágrafo por fala; o inchado é a dimensão Densidade da rubrica) |
-| `NO_RECAP` | a narração do primeiro parágrafo não repete o que o jogador escreveu (falas em travessão ou aspas não contam: fala declarada em discurso direto é cena) |
-| `NO_EARTH` | nenhuma fala com conceito da Terra (`rules/narration.json#earth_terms`; linha de mecânica e opção de menu não são fala; termo com maiúscula só casa com maiúscula; "Terra" disciplina, chão ou Terra Sagrada não conta) |
-| `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC aparece numa linha |
-| `DC_SOURCE` | toda CD saiu de ficha ou tabela pela forma (`derived`): número à mão ou `:N` escolhido na faixa social falha; registro anterior às formas não conta (`rules/checks.json#forms`) |
+| `MENU` | 5 opções numeradas + "6. Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
+| `ROLLS` | cada rolagem com 🎲, e ⚙️ quando há CD |
+| `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa |
+| `AGENCY` | nada de sentir, pensar ou decidir pelo PC |
+| `REGISTER` | piso de parágrafos (vida 2, tensão 3, épico 5), sem teto |
+| `NO_RECAP` | o primeiro parágrafo não repete o jogador (fala em discurso direto não conta) |
+| `NO_EARTH` | nenhuma fala com conceito da Terra |
+| `CONSEQUENCE` | mudança de PV, mana ou dinheiro do PC numa linha |
+| `DC_SOURCE` | toda CD saiu de ficha ou tabela pela forma |
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
-| `PC_ITEM` | item que o PC usa por escolha (vestuário, equipado) não sai pela narração sem o jogador dizer; NPC que tira é evento |
-| `BODY_SHOWN` | em turno `nudez`, a prosa usa ao menos metade das palavras (mínimo 3) do `profile.body` de cada NPC que se despe no beat (`exposed`, ou todos os envolvidos) |
-| `PERSIST_FIRST` | nada é narrado antes de existir: NPC com a aparência da ficha (≥ 2 pares de palavras em sequência, sem pares que 2+ fichas compartilham) antes do turno que o cria, epíteto antes de entrar em `world/fame.json` |
-| `NAMES` | nome próprio na prosa (maiúscula fora do começo de frase ou fala) tem ficha, local, facção, cânone ou alias; no `apply` vira o aviso `NAME_UNREGISTERED` |
+| `PC_ITEM` | item que o PC usa por escolha não sai sem o jogador dizer |
+| `BODY_SHOWN` | em turno `nudez`, a prosa usa o `profile.body` de quem se despe |
+| `PERSIST_FIRST` | nada é narrado antes de existir no estado (aparência de NPC, epíteto) |
+| `NAMES` | nome próprio na prosa tem registro; no `apply`, aviso `NAME_UNREGISTERED` |
+
+Cada falha traz o porquê; a regra fina está em `rules/narration.json`.
 
 🟢 ≥ 90 % · 🟡 70–89 % · 🔴 < 70 %.
 

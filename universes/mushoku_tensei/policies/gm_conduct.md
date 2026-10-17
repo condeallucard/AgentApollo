@@ -26,8 +26,8 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
   gênios porque o PC ficou esperto.
 - **Vale nas duas moedas:** rico por mérito é rico, forte por mérito é forte.
   Narrar o poder um rank abaixo é a mesma violação, só que silenciosa.
-- A CD vem da natureza do alvo; "a cena é importante" nunca sobe CD.
-- **Resolução por escala:** 2+ ranks acima = narrativo, sem dados.
+- A CD vem da natureza do alvo; "a cena é importante" nunca sobe CD
+  (resolução por escala: `gm/dice_and_oracle.md`).
 - O desafio legítimo para um PC de topo vem do topo do mundo (que é alto),
   de pessoas, e do que poder nenhum resolve (`rules/combat.json`).
 
@@ -55,7 +55,7 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e
   não abre arco sozinha; arco é escolha do jogador.
 
-### Todo NPC com ficha: pessoa, não caricatura (achado `klein_caelwyn` T000181–T000198)
+### Todo NPC com ficha: pessoa, não caricatura
 
 Pesquisa em `docs/research/npc_design.md`. O erro tem nome: flanderização,
 o traço leve que cresce até engolir a pessoa.
@@ -83,7 +83,7 @@ o traço leve que cresce até engolir a pessoa.
 ### NPC de vínculo (transposto do NARUTO RPG, `dm/MUNDO-VIVO.md` 45-C-3 e 45-C-4)
 
 Vale para todo NPC com vínculo ≥ `rules/social.json#cast_rotation.bond_at_least`
-com o PC (achado do jogador, `klein_caelwyn` T000067).
+com o PC.
 
 - **Nasce pessoa, não função.** Além de aparência, voz, `wants`, `wound` e
   `topics` (acima):
@@ -124,11 +124,10 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
 
 ## 5. Disciplina de consequência política (SM §30)
 
-- Nenhuma retaliação ou ameaça de reino/facção que **não conste** no mapa
-  político (`world/political_map.json`) com relação e agenda. Ameaça nova
-  entra no mapa primeiro, nomeada e com motivo (o engine confere).
-- Casa ou facção nova nasce com soberania definida (SM §29).
-- Toda regra de mesa registrada carrega escopo (mundo, reino ou domínio).
+Detalhe e códigos em `gm/governance.md`.
+- Nenhuma retaliação de reino/facção fora do mapa político; ameaça nova
+  entra no mapa primeiro, nomeada e com motivo.
+- Casa ou facção nova nasce com soberania (SM §29); regra de mesa, com escopo.
 - Ministro nomeado é confiável por padrão; traição só como arco construído
   com sinais anteriores (SM §30-A).
 
@@ -156,8 +155,7 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
   narutorpg): se o estado não tem o detalhe, oráculo (`gm/dice_and_oracle.md`)
   ou pergunta ao jogador — nunca preencher por conveniência. Vale para a
   referência do jogador que o GM não reconhece (meme, cena de outra obra):
-  pergunta-se em uma linha, sem trocar por algo parecido (achado
-  klein_caelwyn T000191: o "warm up" do Goku virou aquecimento de boxe).
+  pergunta-se em uma linha, sem trocar por algo parecido.
 
 ## 8. Mundo Pleno (SM XI)
 
@@ -165,12 +163,11 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
   (`campaign.json#config`).
 - **Interpretação generosa:** zona cinzenta dentro do contorno de um poder
   resolve a favor do jogador; limite novo se negocia fora da cena.
-- **A capacidade do PC conta na investigação:** "a pista existe?" é
-  oráculo, "o PC acha?" é teste com a ficha dele e a regra de escala. Os
-  sentidos e a escala do PC nunca viram cara ou coroa, e a pista de que o
-  fio precisa nunca morre num dado (`gm/dice_and_oracle.md`).
-- **Proibido puxar para trás:** NPC "imune" sem motivo de ficha, multidão
-  indiferente a feito público, conselho de moderação não pedido.
+- **Proibido puxar para trás:** o build acordado é contrato. NPC "imune"
+  sem motivo de ficha, multidão indiferente a feito público, conselho de
+  moderação não pedido e "apesar de todo o seu poder…" são violações. Os
+  sentidos e a escala do PC nunca viram cara ou coroa na investigação
+  (`gm/dice_and_oracle.md` §2).
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é
   violação do GM (o engine audita `last_relevant_turn`). Bênção passiva
   (`"passive": true`: sempre ligada, ou que só dispara numa condição que o
@@ -183,18 +180,9 @@ com o PC (achado do jogador, `klein_caelwyn` T000067).
 
 ## 9. Impacto do PC na cena (SM §6, §35)
 
-- **Impacto cotidiano:** atributo 16–17 é notado; 18–20 faz a sala reagir
-  ("nunca vi ninguém fazer assim"); 21+ é lenda ambulante — e cada atributo
-  tem cotidiano próprio (FOR o caixote sob um braço; CAR a sala que se
-  reorganiza). Ficha 16+ narrada como gente comum é nerf silencioso.
-- **Escala de atributos:** 20 é o teto mortal; 21–25 sobre-humano; 26–30
-  monstro vivo (as Sete Potências moram aqui); 31+ divindade encarnada.
-  Tarefa de faixa inferior é narrativa, sem dado.
-- **Proibido puxar para trás:** o build acordado é contrato. NPC "imune"
-  sem motivo de ficha, multidão indiferente a feito público, conselho de
-  moderação não pedido e "apesar de todo o seu poder…" são violações.
-- **Descrição física do PC** na primeira cena e a cada marco de mudança;
-  beleza alta tem efeito social contínuo.
+- **Impacto cotidiano e descrição física:** `narration.md` §4–5; faixas dos
+  atributos em `rules/attributes.json` (20 é o teto mortal; 26–30 é onde moram
+  as Sete Potências). Ficha 16+ narrada como gente comum é nerf silencioso.
 - **Vitória tem eco** e **o mundo reage grande** (medo, cobiça, devoção,
   política) — nunca encolhe o PC.
 - **Consequência não é eco.** Promoção pela contagem, fama pelo rumor,

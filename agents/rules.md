@@ -11,14 +11,10 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
 1. Há resistência real ou custo relevante? Se não: sucesso limpo, sem dado.
 2. Resolução por escala (`ranks.json#scale_resolution`): 2+ ranks acima →
    automático.
-3. **Quem resiste?** (`checks.json#forms`, `gm/dice_and_oracle.md`). Ninguém:
-   `mundo:<rank>` (a tabela de ameaça pelo rank do obstáculo). Alguém: a
-   passiva dele, `vs:<id>` (ficha) ou `vs:<categoria>` (extra, a linha da
-   tabela de mortais do SM §35), grupo `vs:a,b` (a maior). Os dois fazendo o
-   mesmo: `--disputa <caso> --vs <id>` (lista fechada). Também `social:<categoria>`,
-   `ac:<id>`, `passive:<id>:<ATR>`, `death` ou `rule:<arquivo>#<caminho>` (ex.:
-   `rule:combat#hp_recovery.first_aid.dc`) — nunca um número solto, e nunca a
-   ameaça contra quem olha (`DC_WRONG_FORM`).
+3. **Quem resiste?** A CD se deriva da forma: ninguém → `mundo:<rank>`;
+   alguém → a passiva dele (`vs:<id|categoria>`); os dois fazendo o mesmo →
+   `--disputa` (`gm/dice_and_oracle.md`, "Quem resiste?"). Nunca um número
+   solto, nunca a ameaça contra quem olha.
 4. Rola pelo engine (`check`, `roll`) com `--turn`; nunca de cabeça.
    Desfecho de tentativa (perceber, achar, convencer) é `check` com a ficha
    de quem tenta, nunca oráculo; sem alvo com ficha, `--vs-rank` ou a CD

@@ -33,7 +33,53 @@ def cli(*args, root=None):
     return out
 
 
+# Orçamento das regras que o DM lê, em bytes UTF-8: o tamanho depois da poda de 2026-10-16 + ~5%
+# (dev/plano_poda.md, no git). Mais instrução, menos cumprimento (IFScale, docs/research/revisao_projeto.md §3).
+RULE_BUDGET = {
+    "AGENTS.md": 15500, "gm/canon_and_sources.md": 3000, "gm/character_creation.md": 8700, "gm/checklist.md": 2700,
+    "gm/combat.md": 8800, "gm/dice_and_oracle.md": 14500, "gm/governance.md": 10400, "gm/knowledge.md": 2400,
+    "gm/memory.md": 2700, "gm/narration_review.md": 4100, "gm/patron.md": 5400, "gm/README.md": 1600,
+    "gm/save_and_resume.md": 5200, "gm/state_changes.md": 4900, "gm/time_and_world.md": 5500, "gm/turn.md": 5700,
+    "agents/_template.md": 500, "agents/gm_orchestrator.md": 2100, "agents/narrator.md": 2400, "agents/npc.md": 2800,
+    "agents/README.md": 1600, "agents/rules.md": 3300, "agents/world.md": 2300,
+    ".agents/skills/fechar/SKILL.md": 1300, ".agents/skills/retomar/SKILL.md": 1100,
+    ".agents/skills/rpg-combat/SKILL.md": 3200, ".agents/skills/rpg-domain/SKILL.md": 1900,
+    ".agents/skills/rpg-end-session/SKILL.md": 2300, ".agents/skills/rpg-npc-act/SKILL.md": 2400,
+    ".agents/skills/rpg-patron/SKILL.md": 2000, ".agents/skills/rpg-resume/SKILL.md": 1600,
+    ".agents/skills/rpg-start-campaign/SKILL.md": 2800, ".agents/skills/rpg-turn/SKILL.md": 5600,
+    ".agents/skills/rpg-world-tick/SKILL.md": 2300, "universes/mushoku_tensei/policies/content.md": 8000,
+    "universes/mushoku_tensei/policies/erros_canonicos.md": 8700,
+    "universes/mushoku_tensei/policies/gm_conduct.md": 13100,
+    "universes/mushoku_tensei/policies/narration.md": 14400,
+}
+RULE_TOTAL = 179_000
+
+
+def rule_sizes():
+    files = [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob("agents/*.md"), *REPO.glob(".agents/skills/*/SKILL.md"),
+             *REPO.glob("universes/*/policies/*.md")]
+    return {p.relative_to(REPO).as_posix(): len(p.read_text(encoding="utf-8").encode("utf-8")) for p in files}
+
+
+def over_budget(sizes):
+    bad = [f"{p}: {n} > {RULE_BUDGET.get(p, 0)} bytes" for p, n in sorted(sizes.items()) if n > RULE_BUDGET.get(p, 0)]
+    if sum(sizes.values()) > RULE_TOTAL:
+        bad.append(f"total: {sum(sizes.values())} > {RULE_TOTAL} bytes")
+    return bad
+
+
 class ContractFilesTest(unittest.TestCase):
+    def test_rule_files_stay_within_budget(self):
+        self.assertEqual(over_budget(rule_sizes()), [], "regra nova substitui ou muda de lugar; arquivo novo de regra "
+                                                         "entra em RULE_BUDGET com o OK do autor")
+
+    def test_budget_flags_growth_and_unbudgeted_files(self):
+        self.assertEqual(over_budget({"AGENTS.md": 100, "gm/turn.md": 100}), [])
+        bad = over_budget({"AGENTS.md": RULE_BUDGET["AGENTS.md"] + 1, "gm/novo.md": 10})
+        self.assertEqual(len(bad), 2, bad)
+        self.assertEqual(len(over_budget({p: n for p, n in RULE_BUDGET.items()})), 1)  # todo arquivo no teto estoura o total
+
+
     def test_agents_md_is_the_lean_contract(self):
         text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
         self.assertLessEqual(len(text.splitlines()), 320, "AGENTS.md deve continuar enxuto (detalhe vai para gm/ e docs/)")

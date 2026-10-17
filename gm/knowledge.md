@@ -26,13 +26,8 @@ python3 -m engine knows <c> <npc>
 
 ## Montando o contexto do papel NPC
 
-Entregue ao papel NPC (ou ao subagente) **apenas**:
-1. a ficha dele (`entities/characters/<npc>.json`);
-2. a saída de `knows <c> <npc>`;
-3. o agent state dele (`agent_state/<npc>.json`);
-4. o que ele **percebe** agora (os eventos deste turno em que ele é
-   testemunha; quem está presente; o que é visível).
-
+Entregue ao papel NPC (ou ao subagente) **apenas** o que `agents/npc.md`
+lista em "Lê": a ficha, `knows`, o agent state e o que ele percebe agora.
 Nada mais: nem a ficha do PC, nem segredos de outros, nem o cânone que ele
 não conheceria. Na decisão, cite os ids usados (`uses_knowledge`) e os
 eventos percebidos (`perceived`, `@0` = primeiro evento deste turno). O

@@ -18,10 +18,8 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
   Fala declarada pelo jogador vai em discurso direto, na pessoa narrativa
   do `narration_dna.md` (`policies/narration.md` §1).
 - Fecha com o menu de 5 opções + "6. Outra ação (descreva)", construído do
-  estado (próximo passo, desejo de quem está na cena, capacidade viva do
-  PC, o que vem, o que o lugar oferece). Opção e pergunta ao jogador são
-  ação ou fala do PC sobre fato já gravado, nunca uma descoberta que ainda
-  não existe ("tenho novidade", "achou outra pista"); `policies/narration.md` §6, item 4.
+  estado: ação ou fala do PC sobre fato já gravado, nunca descoberta que
+  ainda não existe (`policies/narration.md` §6, item 4).
 
 ## Produz
 `narrative`, `menu` (e a lista `mentions` de tudo que a narrativa cita).

@@ -19,7 +19,7 @@ Protocolo completo: `gm/combat.md`.
 4. **Rodada** (um turno do engine por rodada ou por ação):
    - ataque físico ou de monstro: `attack <c> --attacker <id> --target <id> [--weapon espada|desarmado] [--discipline <d>] [--tecnica <técnica>] [--nonlethal] --turn T…`
      (`--discipline`: golpe carregado pela Herança, se a ficha tem `heritage_strike`; alvo com `always_on_barrier` é barrado antes do dado; ela só para o que entra, e o portador ataca com ela ligada)
-     (`--tecnica`: Estilo da ficha, vantagem quando a condição vale; o 📐 diz o tamanho do acerto — com sobra +½ dos dados, escala dobra —, e sem dado por 2+ ranks a distância escolhe)
+     (`--tecnica`: Estilo da ficha, vantagem quando a condição vale; o 📐 diz o tamanho do acerto e do dano)
      (crítico dobra os dados; `--nonlethal` derruba sem matar: PV 0 = `estabilizado`)
      (defesa depois do acerto: `--apara` com rank de espada ou `--esquiva`; `--tecnica-alvo`, `--defesa-total`, `--protetor <aliado>`; a reação do PC é do jogador; Deus-Água com folga ≥ 10 abre contra-ataque)
      (corpo a corpo exige o alvo em `engaged` no `encounter.json`; quem sai andando leva `--oportunidade`, quem recua não)
