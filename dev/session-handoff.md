@@ -1,4 +1,4 @@
-# Handoff do Dev — piloto do jogador cego pausado no T07 de 30; fio de mistério e escala sem dado no main (2026-10-14)
+# Handoff do Dev — poda das regras em sessão própria; j3 pausado no T07 de 30; NPC pessoa e saber da Terra no main (2026-10-16)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
