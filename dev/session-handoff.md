@@ -1,7 +1,7 @@
-# Handoff do Dev — poda das regras em sessão própria; j3 pausado no T07 de 30; NPC pessoa e saber da Terra no main (2026-10-16)
+# Handoff do Dev — achados do Grok Bot resolvidos; montador de turno esperando o merge; j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
+> Leia inteiro antes de agir; **comece pelo item 17**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -82,6 +82,25 @@
    com a fonte "Grok Bot", e o autor recebe um recado para o Grok Bot tirar o item da lista dele. Primeiro
    achado dele resolvido: **um cursor por mesa** (`campaigns/<c>/RETOMAR.md`, `dev/RETOMAR.md`;
    `engine retomar` sem `--mode` lista os cursores; o da raiz é o formato antigo e sai no próximo `/sair`).
+17. **Leva de 2026-10-17/18 (Grok Bot, sessão zero de `ulrich_silverhawk`; feita, no `main` e no `origin`).**
+   Lacunas 1–34, críticas a–e, criação passo a passo e nome repetido, todas com decisão do autor pelo pop-up:
+   `e45b6e1` (Herança ancorada em traço `discipline: "heranca"`, `mana_absorb` com teto de um descanso leve
+   por dia, dom emprestado `dom:<pc>` + `stats.mana.reserved`, piso por dial, `canon search`, teste de fonte
+   única) e `d13262e` (escola própria na ficha com teto, `WEAPON_NOT_CARRIED` + `conjured_weapon`, `parry_with`,
+   `ac_max` não soma, **patrono só o PC vê** `PATRON_HIDDEN`/`revealed_to`, `traits[].stage` com
+   `BLESSING_STAGE`, PV de barreira pela tabela). Registro: `docs/research/grokbot_sessao0.md`. OOC do SESSÃO
+   e recado do Grok entregues ao autor (perguntar se colou).
+   **Pendente: o montador de turno** (`turn add op|event|npc|know|fact|menu|set`, crítica b), feito na sessão
+   "Montador de turno pelo engine" (`local_ff5f7f95-e081-4d4c-950b-586b6ab4a06a`), branch
+   `refs/heads/claude/montador-de-turno-f1518e`, worktree `.claude/worktrees/montador-de-turno-f1518e`. O
+   autor aprovou levar ao `main`; o merge direto no `main` foi **negado pelo modo automático** (o `main` é o
+   checkout vivo do SESSÃO). Pedi à sessão dele para juntar o `main` (`d13262e`, `da57a7f`) no branch e rodar
+   a suíte. Ao reabrir: ler a resposta dela (`list_events`), conferir que o branch contém o `main`, e o autor
+   avança o `main` com `git merge --ff-only refs/heads/claude/montador-de-turno-f1518e` (aprovando o pedido de
+   permissão) e `git push origin main`; depois suíte, `validate` nas duas campanhas, OOC do `turn add` para o
+   SESSÃO e recado ao Grok; por fim arquivar o chat dele (com o OK do autor). O app recusa o fetch dele porque
+   o `origin` mudou: Ajuda → Troubleshooting → Review Pinned Git Origins.
+   Seguem esperando: j3 (T07) e os 3 achados dele, F6 do jogador cego.
 
 ## 1. Estado
 
