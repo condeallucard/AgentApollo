@@ -97,10 +97,64 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
             if not all(p.get(k) for k in ("name", "effect", "discipline")) or p.get("stage") not in RELEASE_STAGES:
                 rep.error("HERITAGE_SCHEMA", f"poder herdado precisa de name, effect, discipline e stage ({'/'.join(RELEASE_STAGES)}) (SM XI-5)",
                           c.character_path(pc["id"]))
+            elif p["discipline"] == R.ANCHOR_DISCIPLINE:
+                traits = {t.get("id") for t in (pc.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+                if p.get("anchor") not in traits or not R.discipline_rank(u, pc, R.ANCHOR_DISCIPLINE):
+                    rep.error("HERITAGE_SCHEMA", f"{p['name']}: poder ancorado precisa de anchor = id de um traço da ficha e de um rank "
+                                                 f"na ficha (rules/origins.json#origins.heritage.anchor)", c.character_path(pc["id"]))
             elif p["discipline"] not in ((pc.get("abilities") or {}).get("disciplines") or {}):
                 rep.error("HERITAGE_SCHEMA", f"{p['name']}: disciplina {p['discipline']} sem rank na ficha — o poder herdado É magia deste "
                                              f"mundo, com rank atual documentado (SM XI-5)", c.character_path(pc["id"]))
+    _power_floor(c, rep, cfg, pc)
     _heritage_exclusive(c, rep, chars, pc)
+    _lent_power(c, rep, chars, pc)
+
+
+def _lent_power(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:
+    """Dom emprestado (rules/origins.json#origins.heritage.lent_power): traço do NPC com source 'dom:<PC>' anda junto
+    com a reserva na mana do PC; o dom de quem morreu volta."""
+    where = c.character_path(pc["id"])
+    mana = (pc.get("stats") or {}).get("mana") or {}
+    reserved = [r for r in mana.get("reserved") or [] if isinstance(r, dict)]
+    keys = {(r.get("to"), r.get("trait")) for r in reserved}
+    for cid, ch in chars.items():
+        for t in (ch.get("abilities") or {}).get("traits", []) or []:
+            if (isinstance(t, dict) and t.get("source") == f"dom:{pc['id']}" and ch.get("status") != "dead"
+                    and (cid, t.get("id")) not in keys):
+                rep.error("LENT_POWER", f"{cid}: dom '{t.get('id')}' de {pc['id']} sem a reserva em stats.mana.reserved do PC "
+                                        f"(rules/origins.json#origins.heritage.lent_power)", c.character_path(cid))
+    for r in reserved:
+        ch = chars.get(r.get("to"))
+        if not isinstance(r.get("amount"), int) or isinstance(r.get("amount"), bool) or r["amount"] <= 0:
+            rep.error("LENT_POWER", f"stats.mana.reserved: amount é inteiro positivo ({r})", where)
+        elif ch is None or ch.get("status") == "dead":
+            rep.warn("LENT_POWER_BACK", f"o dom '{r.get('trait')}' de {r.get('to')} volta: tire a reserva de stats.mana.reserved "
+                                        f"(rules/origins.json#origins.heritage.lent_power)", where)
+        elif r.get("trait") not in {t.get("id") for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}:
+            rep.error("LENT_POWER", f"reserva para o dom '{r.get('trait')}', que {r.get('to')} não tem", where)
+    total = sum(r["amount"] for r in reserved if isinstance(r.get("amount"), int) and not isinstance(r.get("amount"), bool))
+    if total and isinstance(mana.get("current"), (int, float)) and isinstance(mana.get("max"), (int, float)) \
+            and mana["current"] > mana["max"] - total:
+        rep.error("LENT_POWER", f"mana atual {mana['current']} > máximo {mana['max']} − {total} emprestados", where)
+
+
+def _power_floor(c: Campaign, rep: Report, cfg: dict, pc: dict) -> None:
+    """Piso do dial de poder (rules/origins.json#mundo_pleno_dials.starting_power_floor): aviso, nunca teto."""
+    u = c.universe
+    floor = (u.rules("origins").get("mundo_pleno_dials", {}).get("starting_power_floor") or {}).get(cfg.get("starting_power"))
+    if not isinstance(floor, dict):
+        return
+    ab = pc.get("abilities") or {}
+    arts = {**(ab.get("disciplines") or {}), "espada": (ab.get("sword") or {}).get("rank")}
+    arts = {k: r for k, r in arts.items() if r in u.ranks}
+    low = [] if arts and max(map(u.rank_index, arts.values())) >= u.rank_index(floor["top_rank"]) else [f"maior rank < {floor['top_rank']}"]
+    low += [f"{k}={r} < {floor['every_rank']}" for k, r in arts.items() if u.rank_index(r) < u.rank_index(floor["every_rank"])]
+    attrs = (pc.get("stats") or {}).get("attributes") or {}
+    low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in ("INT", "CON", "CAR") if int(attrs.get(a) or 0) < floor["mental_base"]]
+    if low:
+        rep.warn("POWER_BELOW_DIAL", f"{pc['id']} abaixo do piso do dial '{cfg.get('starting_power')}': {'; '.join(low)} — a proposta "
+                                     f"erra para cima (rules/origins.json#mundo_pleno_dials.starting_power_floor; SM XI-2)",
+                 c.character_path(pc["id"]))
 
 
 def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:

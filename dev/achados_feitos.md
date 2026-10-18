@@ -16,6 +16,19 @@
   `dev/plano_montador_turno.md`; replay: `dev/playtest/montador_replay.py` (5/5 turnos reais com o mesmo estado).
   Testes: `tests/test_turn_builder.py`.
 
+- 2026-10-17 · Grok Bot, sessão zero de `ulrich_silverhawk` (`origin/mestre-grokbot`, `c5f8c6f` e `2c588fb`)
+  · **21 lacunas de regra num build overpower com Herança conceitual, criação passo a passo pedida, nome
+  repetido e cinco críticas estruturais.** Conferi cada afirmação no código e todas batiam, menos a de "176 KB
+  por turno": esse é o total das regras, e o caminho quente tem ~41 KB. **Resolvido** em `e45b6e1`, com as
+  decisões do autor pelo pop-up. O poder sem disciplina natural ancora num traço (`discipline: "heranca"`); a
+  absorção tem teto de um descanso leve por dia (`ABSORB_CAP`); o dom emprestado reserva a mana do PC
+  (`LENT_POWER`); há piso por dial (`POWER_BELOW_DIAL`); o teleporte da Herança vale com contorno; os filhos não
+  herdam; a barreira vence o limite da obra-fonte; há maldição sob medida, vínculo declarado na criação e
+  criação passo a passo a pedido; e entraram o `canon search` e o teste de fonte única. Ficaram como estão o PV
+  no topo, o especialista × generalista e o caminho quente. O montador de turno (crítica b) roda em sessão
+  própria (branch `montador-de-turno`). Pesquisa, decisões, bench e o que ficou de fora:
+  `docs/research/grokbot_sessao0.md`.
+
 - 2026-10-17 · Grok Bot, sessão zero (`origin/mestre-grokbot:dev/achados_grokbot.md`) · **`RETOMAR.md` é
   global, não por campanha.** O cursor era um só na raiz, e o `/fechar` de uma mesa (SESSÃO, Grok Bot, Dev)
   sobrescrevia o da outra; por isso o Dev nem podia gravar o seu. **Resolvido** em `eb29a0a`, com a decisão

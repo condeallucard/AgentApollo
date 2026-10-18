@@ -328,6 +328,13 @@ def cmd_canon(args) -> int:
         notes = u.obra_notes()
         clean["obra_original"] = [notes[d] for d in rec.get("obra_notes", []) if d in notes]
         return _out(args, True, clean, json.dumps(clean, ensure_ascii=False, indent=2))
+    if args.action == "search":
+        if not args.id:
+            raise EngineError("BAD_ARGS", "canon search <palavra>")
+        hits = canon_mod.search(u, args.id)
+        text = "\n".join([f"🔎 {len(hits)} registro(s) com '{args.id}' (depois: canon get <id>):"]
+                         + [f"- {h['id']} · {h['type']} · {h['name']}" for h in hits])
+        return _out(args, True, {"hits": hits}, text)
     if args.action == "index":
         data = canon_mod.build_index(u)
         return _out(args, True, {"count": data["count"]}, f"📚 índice com {data['count']} registros")
@@ -567,8 +574,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--campaign")
     sp.add_argument("--next")
 
-    sp = add("canon", cmd_canon, "cânone: get | index | lint")
-    sp.add_argument("action", choices=["get", "index", "lint"])
+    sp = add("canon", cmd_canon, "cânone: get | search | index | lint")
+    sp.add_argument("action", choices=["get", "search", "index", "lint"])
     sp.add_argument("id", nargs="?")
     sp.add_argument("--universe", default="mushoku_tensei")
 

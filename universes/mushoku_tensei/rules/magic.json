@@ -84,7 +84,7 @@
   },
   "other_healing": {
     "desintoxicacao": "veneno/doença — mesma escada de gravidade",
-    "golpe_divino": "dano a incorpóreos e mortos-vivos",
+    "golpe_divino": "dano a incorpóreos e mortos-vivos, só a eles (vivo não é alvo)",
     "barreira": "escudos; anti-magia localizada nos ranks altos (combat.json#barrier)"
   },
   "spells": {

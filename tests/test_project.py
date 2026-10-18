@@ -61,6 +61,20 @@ def rule_sizes():
     return {p.relative_to(REPO).as_posix(): len(p.read_text(encoding="utf-8").encode("utf-8")) for p in files}
 
 
+def repeated_sentences(texts: dict, min_words: int = 12) -> dict:
+    """Frase de regra (12+ palavras, sem acento, caixa nem marcação) que aparece em mais de um arquivo. Comando do
+    engine citado é ponteiro, não regra."""
+    from engine.rules import fold
+
+    seen: dict = {}
+    for name, text in texts.items():
+        for s in re.split(r"(?<=[.;:!?])\s+|\s-\s", re.sub(r"\s+", " ", re.sub(r"[`*_>#|]", " ", fold(text)))):
+            words = s.split()
+            if len(words) >= min_words and not s.startswith("python3 -m engine"):
+                seen.setdefault(" ".join(words), set()).add(name)
+    return {s: sorted(f) for s, f in seen.items() if len(f) > 1}
+
+
 def over_budget(sizes):
     bad = [f"{p}: {n} > {RULE_BUDGET.get(p, 0)} bytes" for p, n in sorted(sizes.items()) if n > RULE_BUDGET.get(p, 0)]
     if sum(sizes.values()) > RULE_TOTAL:
@@ -79,6 +93,15 @@ class ContractFilesTest(unittest.TestCase):
         self.assertEqual(len(bad), 2, bad)
         self.assertEqual(len(over_budget({p: n for p, n in RULE_BUDGET.items()})), 1)  # todo arquivo no teto estoura o total
 
+
+    def test_each_rule_has_one_source(self):
+        """Crítica (e) do Grok Bot (2026-10-17): a mesma regra escrita em vários arquivos diverge com o tempo. Cada frase de
+        regra vive num arquivo; os outros apontam para ele (a poda de 1f9db2e tirou o grosso)."""
+        files = rule_sizes()
+        self.assertEqual(repeated_sentences({p: (REPO / p).read_text(encoding="utf-8") for p in files}), {})
+        rule = "Ao afirmar algo do mundo, cite o registro ou o invariante do cânone com o id dele, sempre."
+        self.assertEqual(len(repeated_sentences({"a.md": rule, "b.md": f"Intro. **{rule}**"})), 1)
+        self.assertEqual(repeated_sentences({"a.md": rule, "b.md": "python3 -m engine train <c> --actor x " * 3}), {})
 
     def test_campaign_commit_survives_the_per_table_cursor(self):
         """Cursor por mesa (achado do Grok Bot, 2026-10-17): depois que o engine tira o RETOMAR.md da raiz,

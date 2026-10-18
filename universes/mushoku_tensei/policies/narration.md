@@ -162,7 +162,8 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - **Nomes do mundo** (`canon get cult_nomes`): NPC novo nasce com nome no
   padrão do povo e da região (casa nobre COR + ANIMAL, clã como sobrenome,
   demônio de som espelhado, plebeu com ofício ou vila); nunca nome
-  moderno, genérico ou de placeholder.
+  moderno, genérico ou de placeholder. Os exemplos do registro mostram o
+  estilo: invente no padrão, não tire nome da lista.
 
 ## 6. Forma da resposta
 
