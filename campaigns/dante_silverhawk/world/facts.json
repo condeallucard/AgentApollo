@@ -371,6 +371,51 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0021",
+      "statement": "Pacto do gabinete (proposto por Edric, mão estendida, ainda sem resposta de Dante): em Wishiru, diante do castelão dos Eurus, Edric nomeia Dante herdeiro pelo costume e Dante casa com Clara Goldhart como herdeiro; Edric conta a Greta ele mesmo antes do pôr do sol do dia 2 da primavera de K450; 'reino' não sai do gabinete; exército só com ordem do suserano; Hugo não é humilhado de novo diante de ninguém; ninguém da casa toca no mensageiro dos Goldhart",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "fac_casa_silverhawk",
+        "fac_casa_goldhart",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica",
+        "heranca",
+        "casamento"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000013",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0022",
+      "statement": "Edric decidiu deixar partir ao amanhecer o mensageiro dos Goldhart com a carta de Mestre Ivo ao castelão dos Eurus: parar a carta seria confessar medo, e ele quer que o castelão veja o filho ao lado dele em Wishiru",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000013",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

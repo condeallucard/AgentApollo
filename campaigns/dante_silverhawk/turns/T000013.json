@@ -1,0 +1,314 @@
+{
+  "turn": "T000013",
+  "session": "S0002",
+  "base_revision": 12,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 35
+  },
+  "player_input": "(6, livre) A Edric: — Tem uma coisa que você se esqueceu. Minha família é essa. Meu pai, minha mãe e eu. Se isso virar a linhagem da casa principal, você terá que dizer isso a Greta. / — E acho que seria o melhor movimento para mim e para você. Mas sim, eu não nego, eu sou realeza. Essa casa vai prosperar até que naturalmente a gente vire um reino. É o que eu quero. / — Os outros não vão nem aguentar o que vai vir depois do jantar de hoje. Se eu não estiver no poder, você vai saber que os Goldhart amanhã partem com um relatório de que nem Santo toca na mana do seu terceiro filho, para o castelão dos Eurus. Informação útil de graça para o senhor. / — Mas eu sou legal aos que ficarem comigo, sempre fui, isso eu não preciso nem provar; se não, você estaria morto. Mesmo eu sendo filho de consorte, muitos no meu lugar não te salvariam.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric"
+    ],
+    "summary": "Responde sim com condição: a família dele é Edric, Isolde e ele; Greta tem de saber; quer que a casa vire reino; entrega a informação da carta de Ivo; lembra que salvou o pai na estrada"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/attributes.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante responde sim com condição e pede ao pai que se comprometa a nomeá-lo herdeiro e a contar a Greta",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 7,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão: Dante quer que o pai se comprometa a nomeá-lo herdeiro e a contar a Greta, contra o plano de decidir só em Wishiru (resistência real). CD 16 = 10 + CAR de Edric (+2) + elite_mortal (+4); o engine põe CD 16 na faixa 'profissional treinado' e CAR 24 fica 2 faixas acima: casual, com sobra (achado ainda aberto). Sobra 'mais rápido': conta a Greta amanhã. Edric aceita o núcleo e põe os termos dele pelo papel NPC; a carta ele deixa ir. Fala de Dante em quatro partes intercaladas (preferência nova do jogador); fala guardada uma vez (input), o evento a resume. Improviso sem fato: Greta 'uma vida inteira sem queixa' (caracterização)",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Persuadido (sucesso automático pela escala, com sobra: mais rápido, conta a Greta amanhã e não depois de Wishiru). Pesa: o sim com condição serve ao objetivo (herdeiro capaz antes da doença); 'reino' fere o cálculo dele e vira proibição; a exigência de Greta ele aceita, mas quer contar ele mesmo; a carta de Ivo ele deixa ir por cálculo (parar o mensageiro é confessar medo, e o castelão vai querer ver o filho); o lembrete da vida salva fere o orgulho e vira lição ('credor'). Dita termos e estende a mão",
+      "uses_knowledge": [
+        "K0018",
+        "K0001"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "decidido, ferido no orgulho, aliviado",
+        "intentions": [
+          "Fechar o pacto com a mão",
+          "Contar a Greta antes do pôr do sol",
+          "Que a tosse não saia do gabinete"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "plan",
+      "value": {
+        "goal": "G2",
+        "steps": [
+          {
+            "text": "Decretar à mesa a leitura do contrato em Wishiru diante do castelão dos Eurus",
+            "status": "done"
+          },
+          {
+            "text": "Ouvir no gabinete se o terceiro casa com a Goldhart pela casa",
+            "status": "done"
+          },
+          {
+            "text": "Saber do terceiro se, herdeiro, ele põe a casa antes da dele",
+            "status": "done"
+          },
+          {
+            "text": "Fechar o pacto do gabinete: os termos dele e os do filho (a mão estendida)",
+            "status": "pending"
+          },
+          {
+            "text": "Contar a Greta, ele mesmo, antes do pôr do sol do dia 2 (SCH do pacto)",
+            "status": "pending"
+          },
+          {
+            "text": "Levar o contrato e Dante a Wishiru antes do fim da primavera (SCH0004)",
+            "status": "pending"
+          },
+          {
+            "text": "Diante do castelão, nomear Dante herdeiro pelo costume (F0002); Dante casa com a Goldhart como herdeiro",
+            "status": "pending"
+          }
+        ],
+        "current_step": 3
+      },
+      "reason": "o terceiro disse sim com condição; os termos estão na mesa"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0007",
+        "day": 162001,
+        "description": "Edric conta a Greta que Dante será o herdeiro, antes do pôr do sol",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_edric",
+            "npc_greta"
+          ],
+          "importance": 7
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante sabe da carta de Mestre Ivo ao castelão dos Eurus e não diz como sabe",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Pacto do gabinete (proposto por Edric, mão estendida, ainda sem resposta de Dante): em Wishiru, diante do castelão dos Eurus, Edric nomeia Dante herdeiro pelo costume e Dante casa com Clara Goldhart como herdeiro; Edric conta a Greta ele mesmo antes do pôr do sol do dia 2 da primavera de K450; 'reino' não sai do gabinete; exército só com ordem do suserano; Hugo não é humilhado de novo diante de ninguém; ninguém da casa toca no mensageiro dos Goldhart",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "fac_casa_silverhawk",
+        "fac_casa_goldhart",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica",
+        "heranca",
+        "casamento"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Edric decidiu deixar partir ao amanhecer o mensageiro dos Goldhart com a carta de Mestre Ivo ao castelão dos Eurus: parar a carta seria confessar medo, e ele quer que o castelão veja o filho ao lado dele em Wishiru",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde à pergunta do herdeiro (fala inteira no input do turno, em quatro partes): a família dele é o pai, a mãe e ele, e Greta tem de saber; quer que a casa vire reino; conta que os Goldhart partem amanhã com o relatório de Ivo ao castelão dos Eurus; lembra que salvou o pai na estrada",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric ouve em silêncios: diz que Greta vai responder 'naturalmente'; proíbe 'reino' fora da sala; pergunta como Dante sabe da carta e aceita o silêncio ('quatro anos atrás você também não disse'); decide deixar o mensageiro partir para o castelão ver o filho ao lado dele em Wishiru; responde ao lembrete da estrada: 'Rei que cobra a vida que salvou não é rei. É credor.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric dita os termos do pacto e estende a mão: em Wishiru, diante do castelão, diz herdeiro e Dante casa com a Goldhart como herdeiro; ele mesmo conta a Greta amanhã antes do pôr do sol; 'reino' não sai da sala e exército só com o suserano; Hugo não é humilhado de novo; ninguém toca no mensageiro dos Goldhart; a tosse continua em segredo",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante diz sim com condição (a família é o pai, a mãe e ele; Greta tem de saber; quer um reino; conta da carta de Ivo; lembra a estrada); Edric proíbe 'reino', deixa a carta ir, ensina 'rei que cobra é credor', dita os termos (herdeiro em Wishiru, conta a Greta amanhã, Hugo sem humilhação) e estende a mão",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Pacto do gabinete na mesa: Edric nomeia Dante herdeiro em Wishiru e conta a Greta antes do pôr do sol do dia 2, com os termos dele (reino só na sala, exército só pelo suserano, Hugo sem humilhação, mensageiro intocado); a mão estendida espera a resposta",
+        "importance": 9,
+        "related": [
+          "npc_edric",
+          "pc_dante",
+          "npc_greta"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "time_label": "tarde da noite, gabinete do visconde no Solar Silverhawk",
+    "situation": "Gabinete de Edric, quase uma da manhã. Dante disse sim com condição; Edric aceitou e ditou os termos: herdeiro em Wishiru, casamento com Clara como herdeiro, ele conta a Greta antes do pôr do sol, reino só na sala, exército só pelo suserano, Hugo sem humilhação, ninguém toca no mensageiro dos Goldhart (que parte ao amanhecer). A mão do pai está estendida sobre a mesa, esperando",
+    "last_image": "A mão grande e trêmula do pai estendida por cima da mesa, entre o contrato de selo inteiro e o filho; o braseiro; a única luz na ala dos hóspedes",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Apertar a mão do pai: — Aceito, meu pai. Os seus termos e os meus.",
+      "Apertar a mão e pôr mais um termo: — Aceito. E quando o senhor contar a Greta, eu quero estar na sala.",
+      "Não apertar ainda, olhando o lenço guardado no peito dele: — Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.",
+      "Apertar a mão e pedir pela mãe: — Aceito. E minha mãe vai conosco a Wishiru.",
+      "[Aden] Perguntar a Aden, em pensamento, sem soltar os olhos do pai: *Pai, o que você viu na mana dele agora?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_aden",
+    "npc_greta",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "fac_casa_goldhart",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, gabinete do visconde · primavera de K450, dia 2 · tarde da noite*\n\nDante não responde logo. Deixa a pergunta do pai assentar no gabinete, entre a lamparina e o braseiro, o tempo de uma brasa se partir em duas.\n\n— Tem uma coisa que você se esqueceu. Minha família é essa. Meu pai, minha mãe e eu. Se isso virar a linhagem da casa principal, você terá que dizer isso a Greta.\n\nO nome cai na mesa como uma peça de xadrez.\n\nEdric não se mexe. A mão aberta continua sobre o contrato e sobre o lenço, e só o polegar, devagar, alisa a fita dourada, de um lado para o outro.\n\n— Greta me deu dois filhos e uma vida inteira sem uma queixa em voz alta — diz, e não é para o filho que diz. — E você quer que eu diga a ela que o filho da consorte leva o nome.\n\nUma pausa curta.\n\n— Eu sei o que ela vai responder. — O canto da boca dele se repuxa, sem humor nenhum. — Naturalmente.\n\n— E acho que seria o melhor movimento para mim e para você. Mas sim, eu não nego, eu sou realeza. Essa casa vai prosperar até que naturalmente a gente vire um reino. É o que eu quero.\n\nDesta vez o visconde olha para a porta.\n\nOlha como se as paredes do próprio solar tivessem ouvidos, como se o corredor lá fora ainda estivesse cheio de criados e hóspedes. Só então volta ao filho.\n\n— Eu disse: na frente de ninguém. — A voz sai seca. — Pelo visto, eu sou ninguém.\n\nE, mais baixo, inclinado sobre a mesa, quase um segredo:\n\n— Nesta sala, uma vez. Fora dela, nunca. Em Asura, quem fala em reino perde a cabeça antes de perder o título.\n\nJunto ao braseiro, Aden ergue o rosto das brasas. Não diz nada. As mangas vazias se mexem uma única vez, como se um vento passasse só por ele, e voltam a pender.\n\n— Os outros não vão nem aguentar o que vai vir depois do jantar de hoje. Se eu não estiver no poder, você vai saber que os Goldhart amanhã partem com um relatório de que nem Santo toca na mana do seu terceiro filho, para o castelão dos Eurus. Informação útil de graça para o senhor.\n\nE Edric Silverhawk para.\n\nNão é a parada de quem pensa. É a de quem levou um golpe que não viu sair. Os olhos azul-acinzentados ficam no filho um tempo longo, longo demais, pesando outra coisa agora, não o herdeiro: o homem.\n\n— Que relatório.\n\nNão é pergunta. Depois é:\n\n— Como você sabe disso?\n\nO filho não responde. O silêncio fica entre os dois, e o pai o lê como leu tantos outros na vida, em julgamentos, em mesas de conselho, em estradas.\n\n— Quatro anos atrás você também não me disse como. — Ele solta o ar pelo nariz. — Está bem. Guarde.\n\nLevanta-se. Vai até a janela estreita do gabinete, a que dá para o pátio e, mais além, para a ala dos hóspedes, onde uma única luz ainda arde atrás de uma veneziana. Fica de costas, as mãos cruzadas atrás do corpo, a mão da taça tremendo dentro da outra.\n\n— Se eu paro o mensageiro dos Goldhart na minha estrada — diz para o vidro —, eu conto ao castelão tudo o que a carta diz e mais um pouco: que esta casa tem medo do que tem.\n\nUma brasa estala.\n\n— Deixo ir. Que o castelão leia. Quando chegarmos a Wishiru, ele vai querer ver o filho que um Santo não toca. — Vira o rosto pela metade. — E vai ver esse filho ao meu lado.\n\n— Mas eu sou legal aos que ficarem comigo, sempre fui, isso eu não preciso nem provar; se não, você estaria morto. Mesmo eu sendo filho de consorte, muitos no meu lugar não te salvariam.\n\nO visconde se vira inteiro.\n\nA tosse sobe, e ele a engole. Dá para ver o esforço na garganta, nas veias do pescoço, nos olhos que ficam úmidos por um instante e secam de novo pela força do costume. Quando fala, não grita. O grito já foi gasto esta noite. Fala baixo, e é pior.\n\n— Eu sei quem me tirou daquela estrada.\n\nUm passo para perto da mesa.\n\n— E vou te dar a única lição que eu ainda tenho para dar, meu terceiro. Rei que cobra a vida que salvou não é rei. É credor. — Outro passo. — E credor ninguém segue. Paga e vai embora.\n\nO silêncio que vem depois é diferente dos outros. Não pesa. Assenta.\n\nEdric senta-se de novo. Puxa o contrato para si, olha o selo dos Goldhart ainda inteiro, e não o rompe. Quando volta a falar, é em decretos, um por vez, como no salão.\n\n— Então ouça os meus termos, já que disse os seus.\n\n— Em Wishiru, diante do castelão, eu digo herdeiro. Você casa com a Goldhart como herdeiro desta casa.\n\n— Greta, eu conto amanhã. Eu, não você. Antes do pôr do sol.\n\n— \"Reino\" não sai desta sala. Exército, só quando o suserano mandar.\n\n— Hugo, você não humilha de novo diante de ninguém. Ele vai te odiar o bastante sem ajuda.\n\n— E a carta do mago sai ao amanhecer. Ninguém desta casa toca no mensageiro.\n\nA tosse, então, vence. Curta, molhada. O lenço volta à boca e sai com uma mancha nova ao lado da velha. Desta vez ele o dobra em quatro, com a prática de meses, e o guarda no peito da camisa.\n\n— Isso continua não saindo desta sala.\n\nE estende a mão por cima da mesa. A mão grande, a da taça, a que treme um pouco. Fica ali, aberta, no meio da luz da lamparina, entre o contrato e o filho.\n\nO braseiro. A luz única na ala dos hóspedes. As mangas brancas de Aden, imóveis. A mão do pai, esperando.\n\n`🎲 Persuasão: sem dado, sucesso automático pela escala contra CD 16 · com sobra`\n`⚙️ Carisma 24 (mod +7), vantagem de quem conhece governo e corte · CD 16 = 10 + Carisma do visconde (+2) + ofício de nobre veterano (+4) · duas faixas acima da tarefa: feito casual`\n\n1. Apertar a mão do pai: — Aceito, meu pai. Os seus termos e os meus.\n2. Apertar a mão e pôr mais um termo: — Aceito. E quando o senhor contar a Greta, eu quero estar na sala.\n3. Não apertar ainda, olhando o lenço guardado no peito dele: — Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.\n4. Apertar a mão e pedir pela mãe: — Aceito. E minha mãe vai conosco a Wishiru.\n5. [Aden] Perguntar a Aden, em pensamento, sem soltar os olhos do pai: *Pai, o que você viu na mana dele agora?*\n6. Outra ação (descreva)",
+  "revision_after": 13,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 60,
+    "label": "K450 Primavera 2, 01:00"
+  },
+  "assigned": {
+    "events": [
+      "E000024",
+      "E000025",
+      "E000026"
+    ],
+    "knowledge": [
+      "K0152",
+      "K0153",
+      "K0154",
+      "K0155",
+      "K0156",
+      "K0157",
+      "K0158"
+    ],
+    "facts": [
+      "F0021",
+      "F0022"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0006"
+    ]
+  },
+  "applied_at": "2026-10-18T23:26:00+00:00",
+  "seal": "0849c432ea6ff687e1a95320d3ee206ca4389a87baa12fff98c6ca4ba17b3916"
+}

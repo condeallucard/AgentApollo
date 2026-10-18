@@ -27,36 +27,42 @@
       },
       {
         "text": "Saber do terceiro se, herdeiro, ele põe a casa antes da dele",
+        "status": "done"
+      },
+      {
+        "text": "Fechar o pacto do gabinete: os termos dele e os do filho (a mão estendida)",
         "status": "pending"
       },
       {
-        "text": "Levar o contrato e um filho a Wishiru antes do fim da primavera (SCH do decreto)",
+        "text": "Contar a Greta, ele mesmo, antes do pôr do sol do dia 2 (SCH do pacto)",
         "status": "pending"
       },
       {
-        "text": "Diante do castelão, dizer o papel do filho: genro dos Goldhart ou herdeiro pelo costume (F0002)",
+        "text": "Levar o contrato e Dante a Wishiru antes do fim da primavera (SCH0004)",
+        "status": "pending"
+      },
+      {
+        "text": "Diante do castelão, nomear Dante herdeiro pelo costume (F0002); Dante casa com a Goldhart como herdeiro",
         "status": "pending"
       }
     ],
-    "current_step": 2
+    "current_step": 3
   },
   "intentions": [
-    "Ouvir se, herdeiro, o terceiro põe a casa antes da dele",
+    "Fechar o pacto com a mão",
+    "Contar a Greta antes do pôr do sol",
     "Que a tosse não saia do gabinete"
   ],
-  "mood": "exposto, decidido",
+  "mood": "decidido, ferido no orgulho, aliviado",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000012",
-    "decision": "Persuadido (sucesso automático pela escala, com sobra: mais fundo): ri de 'realeza', grita a defesa de Isolde (consorte, não concubina), diz que escolheu Dante para os Goldhart, avisa que exército sem o suserano é forca, confessa a ferida (o mais capaz não é o legítimo) e responde: leva Dante; abre os dois papéis (genro ou herdeiro pelo costume) e põe a condição: herdeiro põe a casa antes da dele",
+    "turn": "T000013",
+    "decision": "Persuadido (sucesso automático pela escala, com sobra: mais rápido, conta a Greta amanhã e não depois de Wishiru). Pesa: o sim com condição serve ao objetivo (herdeiro capaz antes da doença); 'reino' fere o cálculo dele e vira proibição; a exigência de Greta ele aceita, mas quer contar ele mesmo; a carta de Ivo ele deixa ir por cálculo (parar o mensageiro é confessar medo, e o castelão vai querer ver o filho); o lembrete da vida salva fere o orgulho e vira lição ('credor'). Dita termos e estende a mão",
     "uses_knowledge": [
       "K0018",
-      "K0001",
-      "K0026",
-      "K0101",
-      "K0111"
+      "K0001"
     ]
   },
   "reflections": [
@@ -71,5 +77,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000012"
+  "last_appearance_turn": "T000013"
 }

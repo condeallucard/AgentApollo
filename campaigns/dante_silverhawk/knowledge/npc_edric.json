@@ -374,6 +374,82 @@
         "day": 162001,
         "turn": "T000012"
       }
+    },
+    {
+      "belief": "Dante responde à pergunta do herdeiro (fala inteira no input do turno, em quatro partes): a família dele é o pai, a mãe e ele, e Greta tem de saber; quer que a casa vire reino; conta que os Goldhart partem amanhã com o relatório de Ivo ao castelão dos Eurus; lembra que salvou o pai na estrada",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0152",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Edric ouve em silêncios: diz que Greta vai responder 'naturalmente'; proíbe 'reino' fora da sala; pergunta como Dante sabe da carta e aceita o silêncio ('quatro anos atrás você também não disse'); decide deixar o mensageiro partir para o castelão ver o filho ao lado dele em Wishiru; responde ao lembrete da estrada: 'Rei que cobra a vida que salvou não é rei. É credor.'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0155",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Edric dita os termos do pacto e estende a mão: em Wishiru, diante do castelão, diz herdeiro e Dante casa com a Goldhart como herdeiro; ele mesmo conta a Greta amanhã antes do pôr do sol; 'reino' não sai da sala e exército só com o suserano; Hugo não é humilhado de novo; ninguém toca no mensageiro dos Goldhart; a tosse continua em segredo",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Dante sabe da carta de Mestre Ivo ao castelão dos Eurus e não diz como sabe",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0158",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000013"
+      }
     }
   ]
 }

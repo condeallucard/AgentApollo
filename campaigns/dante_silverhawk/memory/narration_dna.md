@@ -49,3 +49,7 @@
 ## Trechos-exemplo reais (cont.)
 - (T000004) "A água encontra uma pele que não é só pele: sob ela corre a rede azulada do Blut Vene, acesa como sempre e quieta como sempre, e o fio bate nela como orvalho batendo em vidro."
 - (T000004) "— Obrigado, irmão. / É só isso. E é pior do que qualquer resposta."
+
+## Fala longa do jogador (pedido do jogador, 2026-10-18, T000013)
+- Fala longa do PC nunca sai num bloco só: reparta nas partes que o jogador deu (ou nas frases), na ordem dele e com as palavras dele, intercaladas com a reação do NPC (batidas, tosse, interrupção, silêncio, o patrono junto ao braseiro, o mundo lá fora). Nenhuma fala nova do PC entre as partes; o que o PC não diz vira silêncio, e o NPC lê o silêncio.
+- No turno, a fala inteira fica uma vez só (no `input`); o resumo do evento a cita em poucas palavras.

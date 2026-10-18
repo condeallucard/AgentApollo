@@ -290,6 +290,72 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde à pergunta do herdeiro (fala inteira no input do turno, em quatro partes): a família dele é o pai, a mãe e ele, e Greta tem de saber; quer que a casa vire reino; conta que os Goldhart partem amanhã com o relatório de Ivo ao castelão dos Eurus; lembra que salvou o pai na estrada",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000024",
+      "turn": "T000013",
+      "day": 162001,
+      "minute": 60,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric ouve em silêncios: diz que Greta vai responder 'naturalmente'; proíbe 'reino' fora da sala; pergunta como Dante sabe da carta e aceita o silêncio ('quatro anos atrás você também não disse'); decide deixar o mensageiro partir para o castelão ver o filho ao lado dele em Wishiru; responde ao lembrete da estrada: 'Rei que cobra a vida que salvou não é rei. É credor.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000025",
+      "turn": "T000013",
+      "day": 162001,
+      "minute": 60,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric dita os termos do pacto e estende a mão: em Wishiru, diante do castelão, diz herdeiro e Dante casa com a Goldhart como herdeiro; ele mesmo conta a Greta amanhã antes do pôr do sol; 'reino' não sai da sala e exército só com o suserano; Hugo não é humilhado de novo; ninguém toca no mensageiro dos Goldhart; a tosse continua em segredo",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "id": "E000026",
+      "turn": "T000013",
+      "day": 162001,
+      "minute": 60,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
