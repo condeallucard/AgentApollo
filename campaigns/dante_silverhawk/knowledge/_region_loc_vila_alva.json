@@ -19,6 +19,24 @@
         "day": 162000,
         "turn": "T000001"
       }
+    },
+    {
+      "belief": "Há quatro anos uma estrela azul desceu sobre a caravana do visconde na estrada do Sul, e quem matou a fera foi o terceiro filho, um menino de catorze anos, com flechas de luz: 'o da estrela azul'",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0001",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0132",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

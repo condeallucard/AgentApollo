@@ -223,6 +223,25 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "Na ala dos hóspedes, à meia-noite, Mestre Ivo escreve com mana uma mensagem; o destinatário não está à vista",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

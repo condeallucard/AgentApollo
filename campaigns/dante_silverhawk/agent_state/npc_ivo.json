@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Relatar ao castelão dos Eurus que o terceiro filho tem uma casca de mana que um Santo não atravessa",
+    "Mandar o relatório ao castelão dos Eurus antes do amanhecer",
     "Pedir para ver o treino"
   ],
-  "mood": "assustado",
+  "mood": "assustado, metódico",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000009",
-    "decision": "Reflexão de fim de sessão",
+    "turn": "T000010",
+    "decision": "Na ala dos hóspedes, à meia-noite, escreve com mana o relatório ao castelão dos Eurus sobre a casca de mana do terceiro filho",
     "uses_knowledge": [
-      "K0024",
-      "K0108"
+      "K0024"
     ]
   },
   "reflections": [
@@ -35,5 +34,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000008"
+  "last_appearance_turn": "T000010"
 }

@@ -204,6 +204,26 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "Dante aceita o convite de Leon: 'Pergunte amanhã, Leon. Na biblioteca. Eu vou.'; Leon marca depois do desjejum, na mesa da janela da biblioteca",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0116",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

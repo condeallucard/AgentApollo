@@ -1,33 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
+  "time_label": "meia-noite, gabinete do visconde no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_isolde",
-    "npc_otto",
-    "npc_mila",
+    "npc_edric",
     "npc_aden"
   ],
-  "situation": "O jantar acabou. Edric proibiu o duelo de Hugo, decretou que o contrato com os Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera e chamou Dante ao gabinete quando a casa dormir. Clara voltou a neutra e quase sorriu; Hugo saiu humilhado; Leon pediu conversa amanhã na biblioteca; Isolde pediu que ele ouça mais do que fala",
+  "situation": "Meia-noite no gabinete de Edric. O visconde mostrou a tosse com sangue e mandou calar, abriu as dívidas que a prata dos Goldhart paga, disse que leva o contrato e um filho a Wishiru ('o papel diz genro, o resto é comigo') e perguntou uma vez se Dante casa com a Goldhart pela casa. Aden ofereceu seguir a mensagem com mana que Ivo escreve agora; a resposta está com Dante. Amanhã depois do desjejum: Leon na biblioteca",
   "recent": [
-    "Respostas do jogador: Água/Desintoxicação Santo; fama da Noite das Flechas Azuis; Usurpação como 4ª Suprema travada até marco médio",
     "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta",
     "Cânone: Auswählen sobre os seus × Usurpação contra inimigos (Sankt Altar); ferida M0003 esclarecida; ponte do Sul é dos Goldhart",
     "Aden ri calado ('Pais, sempre'); Dante reconhece a resposta de Clara ('Somos dois, um bom começo') e ela quase sorri; Dante pede desculpas pelo 'comportamento de criança' de Hugo, que o desafia; Edric proíbe, decreta o contrato em Wishiru antes do fim da primavera e chama Dante ao gabinete; Leon pede conversa na biblioteca",
-    "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001"
+    "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001",
+    "Dante aceita a biblioteca com Leon amanhã; Otto leva a vela; Aden não lê o visconde, diz que o peito dele vaza e oferece seguir a carta com mana de Ivo; no gabinete, Edric conta o que viu no jantar, abre as dívidas da casa, teme Wishiru, mostra o lenço com sangue ('Desde o inverno. Isso não sai desta sala.') e pergunta se Dante casa com a Goldhart pela casa"
   ],
-  "last_image": "O salão se esvaziando em velas apagadas de duas em duas, Clara parada um instante na porta, e Aden de pé diante do vidro escuro, olhando a estrada do Sul",
+  "last_image": "O lenço aberto com a mancha de sangue sobre a fita dourada do contrato, a lamparina, o braseiro, e o pai esperando a resposta",
   "pending_menu": {
     "options": [
-      "Esperar a casa dormir e ir ao gabinete do pai: — O senhor me chamou, meu pai. Estou ouvindo.",
-      "Antes do gabinete, alcançar Clara no corredor: — Você também não pediu. Então pergunte você agora, a sós.",
-      "Parar Hugo na escada, antes que ele suba: — O pai disse não, irmão. Eu obedeço. E você?",
-      "[Aden] Perguntar a Aden, em pensamento, a caminho do gabinete: *Pai, o que o visconde quer de mim?*",
-      "Responder a Leon antes que ele vá: — Pergunte amanhã, Leon. Na biblioteca. Eu vou."
+      "Responder ao pai, pela casa: — Caso, meu pai. Pela casa.",
+      "Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?",
+      "Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?",
+      "[Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*",
+      "Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000008"
+    "served_turn": "T000010"
   },
   "pending_question": null,
-  "updated_turn": "T000009"
+  "updated_turn": "T000010"
 }

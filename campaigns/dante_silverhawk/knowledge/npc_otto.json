@@ -205,6 +205,45 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "Dante aceita o convite de Leon: 'Pergunte amanhã, Leon. Na biblioteca. Eu vou.'; Leon marca depois do desjejum, na mesa da janela da biblioteca",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0113",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "À meia-noite, Otto espera Dante no corredor da ala do visconde com a vela acesa e avisa do degrau que range",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

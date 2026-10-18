@@ -1,0 +1,165 @@
+{
+  "session": "S0002",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita o convite de Leon: 'Pergunte amanhã, Leon. Na biblioteca. Eu vou.'; Leon marca depois do desjejum, na mesa da janela da biblioteca",
+      "witnesses": [
+        "npc_isolde",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk",
+      "id": "E000011",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À meia-noite, Otto espera Dante no corredor da ala do visconde com a vela acesa e avisa do degrau que range",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_otto"
+      ],
+      "importance": 2,
+      "location": "loc_solar_silverhawk",
+      "id": "E000012",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ala dos hóspedes, à meia-noite, Mestre Ivo escreve com mana uma mensagem; o destinatário não está à vista",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000013",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A caminho do gabinete, Dante pergunta a Aden em pensamento o que o visconde quer dele; Aden não leu a mente de Edric (escolha dele), conta que viu na mana o peito do visconde vazar há tempo e diz 'O que ele quer, ele diz. Ouça.'; depois, sem ser pedido, oferece seguir a mensagem que Mestre Ivo escreve agora com mana e contar a quem vai",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: seguir esta noite a mensagem com mana de Mestre Ivo e contar a Dante quem a recebe (oferecida, sem pedido; o jogador decide)"
+      },
+      "location": "loc_solar_silverhawk",
+      "id": "E000014",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, à meia-noite, Edric diz a Dante o que viu no jantar (o mago calado com duas palavras, a Goldhart desarmada, Hugo calado por um pedido de desculpas que não vai perdoar), conta que a casa deve e que a prata dos Goldhart paga as dívidas pelo nome, e que a cozinha espalhou a Noite das Flechas Azuis até Wishiru: 'O mago não veio pela noiva.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk",
+      "id": "E000015",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric tosse sangue diante de Dante e, desta vez, não esconde: estende o lenço manchado sobre o contrato, diz 'Desde o inverno' e ordena que isso não saia da sala",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000016",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric diz que levará o contrato e um filho a Wishiru ('O papel diz genro. O resto é comigo.') e pergunta uma vez a Dante, como a um homem: 'Você casa com a Goldhart pela casa?'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000017",
+      "turn": "T000010",
+      "day": 162001,
+      "minute": 15,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

@@ -59,6 +59,63 @@
         "day": 162000,
         "turn": "T000001"
       }
+    },
+    {
+      "belief": "Na ala dos hóspedes, à meia-noite, Mestre Ivo escreve com mana uma mensagem; o destinatário não está à vista",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0119",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "A caminho do gabinete, Dante pergunta a Aden em pensamento o que o visconde quer dele; Aden não leu a mente de Edric (escolha dele), conta que viu na mana o peito do visconde vazar há tempo e diz 'O que ele quer, ele diz. Ouça.'; depois, sem ser pedido, oferece seguir a mensagem que Mestre Ivo escreve agora com mana e contar a quem vai",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0121",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "O peito de Edric vaza na mana: a vida dele escorre por uma doença antiga no pulmão",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "fact": "F0003",
+      "id": "K0130",
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

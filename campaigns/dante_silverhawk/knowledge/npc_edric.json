@@ -223,6 +223,82 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "No gabinete, à meia-noite, Edric diz a Dante o que viu no jantar (o mago calado com duas palavras, a Goldhart desarmada, Hugo calado por um pedido de desculpas que não vai perdoar), conta que a casa deve e que a prata dos Goldhart paga as dívidas pelo nome, e que a cozinha espalhou a Noite das Flechas Azuis até Wishiru: 'O mago não veio pela noiva.'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0124",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Edric tosse sangue diante de Dante e, desta vez, não esconde: estende o lenço manchado sobre o contrato, diz 'Desde o inverno' e ordena que isso não saia da sala",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0126",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Edric diz que levará o contrato e um filho a Wishiru ('O papel diz genro. O resto é comigo.') e pergunta uma vez a Dante, como a um homem: 'Você casa com a Goldhart pela casa?'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0128",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "A casa Silverhawk deve (três invernos ruins); a prata dos Goldhart paga as dívidas em troca do sobrenome",
+      "about": [
+        "fac_casa_silverhawk",
+        "fac_casa_goldhart"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "fact": "F0014",
+      "id": "K0129",
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }

@@ -17,11 +17,11 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000008",
-    "decision": "Recolhe a taça e brinca: 'Gabinete à meia-noite, meu senhor. Levo vela, ou o senhor acende sozinho?'",
+    "turn": "T000010",
+    "decision": "Espera Dante no corredor à meia-noite com a vela que ofereceu e o avisa do terceiro degrau que range",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; não definida além disso",
-  "last_appearance_turn": "T000008"
+  "last_appearance_turn": "T000010"
 }

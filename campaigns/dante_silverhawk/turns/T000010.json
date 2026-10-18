@@ -1,0 +1,361 @@
+{
+  "turn": "T000010",
+  "session": "S0002",
+  "base_revision": 9,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1188
+  },
+  "player_input": "(1) Opção 5: — Pergunte amanhã, Leon. Na biblioteca. Eu vou. (2) Opção 4: a caminho do gabinete, em pensamento a Aden: *Pai, o que o visconde quer de mim?* (3) Esperar a casa dormir (meia-noite) e ir ao gabinete do pai, opção 1: — O senhor me chamou, meu pai. Estou ouvindo.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon",
+      "npc_aden",
+      "npc_edric"
+    ],
+    "summary": "Aceita o convite de Leon para a biblioteca amanhã; a caminho do gabinete pergunta a Aden o que o visconde quer; à meia-noite apresenta-se a Edric no gabinete e ouve"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/patron.md",
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/attributes.json",
+    "gm/dice_and_oracle.md",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. (1) Aceitar o convite de Leon: ninguém resiste. (2) Conversa com o patrono: Aden não lê mente que não escolheu ler (origins.json#patron.knows) e escolhe não ler a do pai do filho; Olhos do Pai I dá uma verdade da mana (o peito vaza); PATRON_STINGY pedia oferta sem pedido numa cena 6+ (patron.unasked_offer): bênção pequena de informação, seguir a mensagem com mana de Ivo; oferecida só, o jogador decide no menu. (3) No gabinete Dante só se apresenta e ouve; Edric age pela iniciativa vencida (dia 162001) e decide mostrar a tosse a quem chamou, sem esconder: nenhum teste de percepção contra esconder (e, se houvesse, Dante AGI 25 com Vislumbre contra tarefa de gente comum é 2+ faixas, feito casual, attributes.json#task_bands). Edric revela: o que viu no jantar, as dívidas pagas pela prata dos Goldhart (F0014), o risco da estrela azul em Wishiru, a doença (F0003) com ordem de silêncio, e que leva o contrato e um filho a Wishiru; guarda o plano (genro ou herdeiro, F0002). Improvisos menores: os motivos da dívida (três invernos ruins, telhado da capela, homens da estrada).",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Aliviado com o sim, marca a conversa para depois do desjejum na mesa da janela da biblioteca e agradece",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "agent_state": {
+        "mood": "aliviado, ansioso",
+        "intentions": [
+          "Perguntar a Dante, na biblioteca depois do desjejum, o que houve de verdade na Noite das Flechas Azuis"
+        ],
+        "next_initiative": {
+          "day": 162001
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Espera Dante no corredor à meia-noite com a vela que ofereceu e o avisa do terceiro degrau que range",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Na ala dos hóspedes, à meia-noite, escreve com mana o relatório ao castelão dos Eurus sobre a casca de mana do terceiro filho",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "agent_state": {
+        "mood": "assustado, metódico",
+        "intentions": [
+          "Mandar o relatório ao castelão dos Eurus antes do amanhecer",
+          "Pedir para ver o treino"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Não lê a mente de Edric (escolha: é o pai do filho, não dele); usa Olhos do Pai I: conta que o peito do visconde vaza há tempo; manda ouvir; vê o mago escrevendo com mana e oferece, sem ser pedido, seguir a mensagem e contar a quem vai",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, atento, protetor",
+        "intentions": [
+          "Seguir a mensagem do mago se o filho disser sim",
+          "Contar a Dante a verdade do que vê na mana, uma vez por cena"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Iniciativa (mundo vivo, dia 162001): no gabinete, sem testemunhas, diz ao terceiro o que viu no jantar, abre as dívidas da casa e o perigo da Noite das Flechas Azuis em Wishiru; deixa a tosse aparecer de propósito e ordena silêncio; diz que leva o contrato e um filho a Wishiru e pergunta uma vez se Dante casa com a Goldhart pela casa. Guarda qual dos dois papéis (genro ou herdeiro, F0002) vai dizer em Wishiru",
+      "uses_knowledge": [
+        "K0018",
+        "K0026",
+        "K0082",
+        "K0101",
+        "K0111",
+        "K0025",
+        "K0001"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "cansado, decidido",
+        "intentions": [
+          "Ouvir a resposta do terceiro antes de escolher o papel em Wishiru",
+          "Que a tosse não saia do gabinete"
+        ]
+      },
+      "perceived": [
+        "@4",
+        "@5",
+        "@6"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "A casa Silverhawk deve (três invernos ruins); a prata dos Goldhart paga as dívidas em troca do sobrenome",
+        "about": [
+          "fac_casa_silverhawk",
+          "fac_casa_goldhart"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "fact": "F0014"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "O peito de Edric vaza na mana: a vida dele escorre por uma doença antiga no pulmão",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "fact": "F0003"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden viu na mana que o peito do pai vaza há tempo",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "fact": "F0003"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita o convite de Leon: 'Pergunte amanhã, Leon. Na biblioteca. Eu vou.'; Leon marca depois do desjejum, na mesa da janela da biblioteca",
+      "witnesses": [
+        "npc_isolde",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "À meia-noite, Otto espera Dante no corredor da ala do visconde com a vela acesa e avisa do degrau que range",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_otto"
+      ],
+      "importance": 2,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na ala dos hóspedes, à meia-noite, Mestre Ivo escreve com mana uma mensagem; o destinatário não está à vista",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "A caminho do gabinete, Dante pergunta a Aden em pensamento o que o visconde quer dele; Aden não leu a mente de Edric (escolha dele), conta que viu na mana o peito do visconde vazar há tempo e diz 'O que ele quer, ele diz. Ouça.'; depois, sem ser pedido, oferece seguir a mensagem que Mestre Ivo escreve agora com mana e contar a quem vai",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: seguir esta noite a mensagem com mana de Mestre Ivo e contar a Dante quem a recebe (oferecida, sem pedido; o jogador decide)"
+      },
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, à meia-noite, Edric diz a Dante o que viu no jantar (o mago calado com duas palavras, a Goldhart desarmada, Hugo calado por um pedido de desculpas que não vai perdoar), conta que a casa deve e que a prata dos Goldhart paga as dívidas pelo nome, e que a cozinha espalhou a Noite das Flechas Azuis até Wishiru: 'O mago não veio pela noiva.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric tosse sangue diante de Dante e, desta vez, não esconde: estende o lenço manchado sobre o contrato, diz 'Desde o inverno' e ordena que isso não saia da sala",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric diz que levará o contrato e um filho a Wishiru ('O papel diz genro. O resto é comigo.') e pergunta uma vez a Dante, como a um homem: 'Você casa com a Goldhart pela casa?'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante aceita a biblioteca com Leon amanhã; Otto leva a vela; Aden não lê o visconde, diz que o peito dele vaza e oferece seguir a carta com mana de Ivo; no gabinete, Edric conta o que viu no jantar, abre as dívidas da casa, teme Wishiru, mostra o lenço com sangue ('Desde o inverno. Isso não sai desta sala.') e pergunta se Dante casa com a Goldhart pela casa",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 267
+  },
+  "scene": {
+    "situation": "Meia-noite no gabinete de Edric. O visconde mostrou a tosse com sangue e mandou calar, abriu as dívidas que a prata dos Goldhart paga, disse que leva o contrato e um filho a Wishiru ('o papel diz genro, o resto é comigo') e perguntou uma vez se Dante casa com a Goldhart pela casa. Aden ofereceu seguir a mensagem com mana que Ivo escreve agora; a resposta está com Dante. Amanhã depois do desjejum: Leon na biblioteca",
+    "last_image": "O lenço aberto com a mancha de sangue sobre a fita dourada do contrato, a lamparina, o braseiro, e o pai esperando a resposta",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ],
+    "time_label": "meia-noite, gabinete do visconde no Solar Silverhawk"
+  },
+  "menu": {
+    "options": [
+      "Responder ao pai, pela casa: — Caso, meu pai. Pela casa.",
+      "Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?",
+      "Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?",
+      "[Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*",
+      "Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_isolde",
+    "npc_otto",
+    "npc_aden",
+    "npc_edric",
+    "npc_ivo",
+    "npc_hugo",
+    "npc_greta",
+    "npc_clara",
+    "fac_casa_goldhart",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*\n\nLeon já está na porta do salão, meio corpo no corredor, quando a voz do irmão mais novo o alcança. Dante não ergue a voz. Nunca ergue. Mesmo assim, ela chega.\n\n— Pergunte amanhã, Leon. Na biblioteca. Eu vou.\n\nLeon para. Vira-se devagar, como quem não acredita na própria sorte, e os óculos de aro de prata pegam a luz das últimas velas. Os dedos manchados de tinta apertam a manga da túnica.\n\n— Depois do desjejum — diz, depressa, as palavras tropeçando umas nas outras. — Eu guardo a mesa da janela, a do lado dos tratados de Wishiru. Ninguém vai lá cedo. Ninguém vai lá nunca, na verdade, só eu. — Quase sorri, e baixa os olhos antes de terminar. — Obrigado, Dante.\n\nE vai, mais leve do que veio, os passos sumindo na direção da ala da viscondessa.\n\nIsolde acompanha o filho de Greta com os olhos até a porta. Não diz nada. Os dois dedos dela batem uma vez no tampo de carvalho, leves, e ela se levanta.\n\nA casa demora a dormir. Criados arrastam bancos, a cozinha lava a prata do jantar entre risos abafados, Hugo bate uma porta no andar de cima e depois outra. Pouco a pouco o Solar Silverhawk vai se apagando, janela por janela, até sobrar só o vento da estrada do Sul batendo nas venezianas.\n\n*Solar Silverhawk, ala do visconde · primavera de K450, dia 2 · meia-noite*\n\nNo corredor escuro há uma vela acesa que ninguém pediu.\n\nOtto está ao lado dela, sem ter feito som nenhum para chegar, a libré azul ainda passada como se o dia não tivesse acabado.\n\n— Trouxe mesmo assim, meu senhor — sussurra, e estende o castiçal. — O terceiro degrau da escada do visconde range. Pise na beira.\n\nDepois some do jeito que veio, e o corredor volta a ser só pedra, retratos e a chama curta da vela.\n\nAden caminha ao lado. Não faz barulho, porque não tem peso que faça, e o manto branco não se mexe com o vento das frestas. Os olhos fechados passam pelos retratos dos Silverhawk mortos um por um, e a cabeça dele se inclina de leve a cada moldura, contando.\n\nO pensamento de Dante vai até ele no meio do corredor.\n\n*Pai, o que o visconde quer de mim?*\n\nAden para diante da porta do gabinete. As mangas vazias pendem quietas. A voz vem dali, de meio passo à frente, em três batidas:\n\n*Não li. Não leio. Escolha minha.*\n\nUma pausa. A cabeça se volta para a fresta da porta, para a luz de lamparina que escorre por baixo dela.\n\n*Mas vi o peito dele. Vaza. Faz tempo.*\n\nE, mais baixo ainda, quase carinho:\n\n*O que ele quer, ele diz. Ouça.*\n\nEle não se move logo. O rosto se vira para o outro lado do solar, para a ala dos hóspedes, como quem escuta uma pena arranhando papel a três paredes de distância.\n\n*O mago escreve. Agora. Com mana.*\n\nE então, sem ser pedido, porque é assim que ele dá:\n\n*Quer saber a quem? Eu vou. E conto.*\n\nNão insiste. Fica onde está, esperando, as mangas vazias imóveis, como um rei que estende a mão que não tem.\n\nO gabinete cheira a carvão e a tinta velha. Uma lamparina a óleo só, um braseiro baixo, livros de contas empilhados até a borda da mesa de carvalho escuro. No centro dela, o contrato, a fita dourada dos Goldhart e o selo de cera ainda inteiro.\n\nEdric está sentado atrás de tudo isso, sem o gibão, em camisa. Sem o falcão de prata no ombro, parece mais velho, mais estreito, um homem de cinquenta e quatro anos numa cadeira grande demais.\n\n— O senhor me chamou, meu pai. Estou ouvindo.\n\n— Feche a porta.\n\nÉ o mesmo decreto curto do salão. Mas aqui, entre as quatro paredes, a voz que enche salões cabe numa xícara.\n\nEle não pede que o filho se sente. Fica olhando para ele um tempo longo, como olhava para a mesa inteira no jantar, pesando.\n\n— Hoje, à minha mesa, você calou um mago com duas palavras. — Não sorri. — Desarmou a Goldhart com uma frase, depois de quase perdê-la com outra. E calou seu irmão pedindo desculpas por ele. — Uma pausa. — Essa última, Hugo vai levar anos para perdoar.\n\nAbre o livro de contas de cima, sem olhar para as páginas. Sabe de cor.\n\n— A casa deve. Três invernos ruins, o telhado da capela, os homens da estrada. A prata dos Goldhart paga tudo, até o último cobre. Eles querem o nosso nome. — Fecha o livro. — É a única coisa que esta casa ainda tem inteira.\n\nO carvão estala no braseiro. Aden, junto dele, inclina a cabeça para as brasas, contando.\n\n— Quatro anos atrás eu mandei uma caravana inteira calar a boca. A caravana calou. A minha cozinha, não. — Os olhos azul-acinzentados não se desviam. — Agora em Wishiru se fala de uma estrela azul na estrada do Sul. E hoje um mago dos Goldhart passou o jantar inteiro medindo o pulso do meu terceiro filho.\n\nSilêncio.\n\n— O mago não veio pela noiva.\n\nA tosse vem então.\n\nNão a tosse seca do salão. Vem funda, de baixo das costelas, e dobra o visconde para a frente na cadeira. Ele leva o lenço à boca. Desta vez não se vira. Desta vez não esconde.\n\nQuando abaixa o lenço, há no linho branco uma mancha vermelha do tamanho de uma moeda, aberta como uma rosa por cima do falcão bordado.\n\nEdric olha para ela. Depois olha para o filho.\n\nNão dobra o lenço. Estende-o aberto sobre a mesa, por cima do contrato, a mancha voltada para cima, entre os dois.\n\n— Desde o inverno.\n\nE, num sussurro que é ordem:\n\n— Isso não sai desta sala.\n\nEle apoia a mão grande, a da taça, a que treme um pouco, sobre o papel e sobre o linho ao mesmo tempo.\n\n— Em Wishiru, diante do castelão, eu levo este papel. E levo um filho. — Uma batida. — O papel diz genro. O resto é comigo.\n\nEntão se recosta, e o rosto sai da luz da lamparina pela metade.\n\n— Eu pergunto uma vez, meu terceiro, e quero a resposta de um homem, não de um filho. Você casa com a Goldhart pela casa?\n\nA lamparina. O lenço aberto sobre a fita dourada. A brasa que estala. Na ala dos hóspedes, uma pena que não para.\n\nO pai, esperando.\n\n1. Responder ao pai, pela casa: — Caso, meu pai. Pela casa.\n2. Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?\n3. Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?\n4. [Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*\n5. Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162001,
+    "report": [
+      "🗣️ rumor R0001 chegou a loc_vila_alva"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_leon age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 10,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 15,
+    "label": "K450 Primavera 2, 00:15"
+  },
+  "assigned": {
+    "events": [
+      "E000011",
+      "E000012",
+      "E000013",
+      "E000014",
+      "E000015",
+      "E000016",
+      "E000017"
+    ],
+    "knowledge": [
+      "K0112",
+      "K0113",
+      "K0114",
+      "K0115",
+      "K0116",
+      "K0117",
+      "K0118",
+      "K0119",
+      "K0120",
+      "K0121",
+      "K0122",
+      "K0123",
+      "K0124",
+      "K0125",
+      "K0126",
+      "K0127",
+      "K0128",
+      "K0129",
+      "K0130",
+      "K0131",
+      "K0132"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T16:21:21+00:00",
+  "seal": "02f176f99b55d5917ccddb1a2556fcf908204023dbb29a386ea6af75b85adda1"
+}

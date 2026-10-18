@@ -224,6 +224,140 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "Dante aceita o convite de Leon: 'Pergunte amanhã, Leon. Na biblioteca. Eu vou.'; Leon marca depois do desjejum, na mesa da janela da biblioteca",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "À meia-noite, Otto espera Dante no corredor da ala do visconde com a vela acesa e avisa do degrau que range",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0117",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "A caminho do gabinete, Dante pergunta a Aden em pensamento o que o visconde quer dele; Aden não leu a mente de Edric (escolha dele), conta que viu na mana o peito do visconde vazar há tempo e diz 'O que ele quer, ele diz. Ouça.'; depois, sem ser pedido, oferece seguir a mensagem que Mestre Ivo escreve agora com mana e contar a quem vai",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "No gabinete, à meia-noite, Edric diz a Dante o que viu no jantar (o mago calado com duas palavras, a Goldhart desarmada, Hugo calado por um pedido de desculpas que não vai perdoar), conta que a casa deve e que a prata dos Goldhart paga as dívidas pelo nome, e que a cozinha espalhou a Noite das Flechas Azuis até Wishiru: 'O mago não veio pela noiva.'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Edric tosse sangue diante de Dante e, desta vez, não esconde: estende o lenço manchado sobre o contrato, diz 'Desde o inverno' e ordena que isso não saia da sala",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0125",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Edric diz que levará o contrato e um filho a Wishiru ('O papel diz genro. O resto é comigo.') e pergunta uma vez a Dante, como a um homem: 'Você casa com a Goldhart pela casa?'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Aden viu na mana que o peito do pai vaza há tempo",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "fact": "F0003",
+      "id": "K0131",
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000010"
+      }
     }
   ]
 }
