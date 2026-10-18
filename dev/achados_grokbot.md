@@ -59,3 +59,7 @@
 - 2026-10-18 · dante_silverhawk · **Perguntas ao jogador em aberto (não aplicadas)**: (a) Água/Desintoxicação Santo
   vs Avançado aprovado; (b) fama regional da Noite das Flechas Azuis (proposta: Vila Alva renome 15 / reputação 60);
   (c) Usurpação como 4ª Suprema vs Sankt Altar inicial. Sugestão: fechar no próximo turno meta.
+- 2026-10-18 · dante_silverhawk T000004 · **Estado editado à mão por falta de peça no montador.** Sem peça
+  `thread` no `turn add`, o fio lento da Igreja de Millis foi acrescentado direto em `threads.json`, contra o
+  AGENTS §7 ("nunca edite JSON de estado à mão"). O `validate` passou, mas o fio não tem evento no ledger.
+  Sugestão: peça `thread` (criar/avançar) no `turn add`, e o `validate` acusar fio sem evento de origem.
