@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-17 · Grok Bot, sessão zero (`origin/mestre-grokbot:dev/achados_grokbot.md`) · **`RETOMAR.md` é
+  global, não por campanha.** O cursor era um só na raiz, e o `/fechar` de uma mesa (SESSÃO, Grok Bot, Dev)
+  sobrescrevia o da outra; por isso o Dev nem podia gravar o seu. **Resolvido** em `eb29a0a`, com a decisão
+  do autor (um cursor por mesa): `session close` grava `campaigns/<c>/RETOMAR.md`, `retomar --mode dev` grava
+  `dev/RETOMAR.md`, `engine retomar` sem `--mode` lista todos, e o da raiz continua lido até a mesa dele
+  fechar de novo. O commit de campanha virou `git add -A campaigns/<c> $(git ls-files --deleted -- RETOMAR.md)`,
+  porque a forma antiga falha quando a raiz já saiu do git. Pesquisa: um arquivo por escritor, como o towncrier
+  (sem conflito de merge); o `merge=union` foi descartado porque faz linha apagada voltar. Testes:
+  `test_cursor_is_per_table`, `test_campaign_commit_survives_the_per_table_cursor`.
+
 - 2026-10-16 · klein_caelwyn T000201 (reclamação do jogador no T000202, válida) · **Marca de NPC
   escrita com conhecimento da Terra e virada em gancho.** A marca de Mirabel ("repete o passo de pés com que
   Klein a desviou no duelo") disparou no treino, e o GM a descreveu como "meio giro curto no calcanhar",
