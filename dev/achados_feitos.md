@@ -4,6 +4,35 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, `dante_silverhawk` T000003–T000009 (`origin/mestre-grokbot`, `7fa93f7`; 19 abertos) ·
+  **Resolvidos** em `28b2b2a`, com as decisões do autor pelo pop-up de 2026-10-18; registro e fontes em
+  `docs/research/grokbot_dante_t3_t9.md`.
+  - **CD 17 do Ivo (T000004):** a regra jogava qualquer Santo, de qualquer arte, na "mente treinada". Decisão do autor
+    ("no D&D é comparado"; "meu Carisma contra o dele"): a resistência social contra ficha é 10 + mod do CAR (CON contra
+    Enganação) + o treino do ofício (`social_dc.<categoria>.training`, +0 a +10); o rank de arte não conta; a "Vontade"
+    (adaptação, sem base no SM) deixa de ser a resistência social e fica só como teste de quem resiste a medo ou
+    pressão (o antecedente do Dante a usa em `domain_skills`; tirá-la travaria a campanha); `social_category` fora da tabela dá `SOCIAL_CATEGORY` no `validate`
+    (a `klein_caelwyn` tem um: Matthias, "comerciante"). Vale para trás: Gerhardt e Lorenz deixam o 17 de 2026-10-12.
+  - **Tom grosseiro (T000006):** como o Grok decidiu; uma linha em `gm/dice_and_oracle.md`.
+  - **Fala do PC no menu e intenção sem palavras (T000004, T000006):** `policies/narration.md` §1 (opção de fala traz a
+    fala e vai ao pé da letra; com só a intenção, uma frase mínima sem nada não declarado). Sem aviso do engine.
+  - **Cabeçalho (T000004, T000006):** o `turn new` e o `turn add` imprimem o 🧭 (📍 · 🕰️ · 📅 só agendado com
+    `agenda: true`); `policies/narration.md` §6 item 1.
+  - **Montador (T000004–T000008):** peças `rumor`, `schedule`, `thread`; `turn add --help` com a tabela; rumor com
+    `--event @n`. O "estado editado à mão" do fio não aconteceu (foi `op append` no turno). Prazo do plano = agendado.
+  - **Nomes (T000004, T000006, T000008):** `aliases` de facção e de local; "Vossa" nos tratamentos; "Dan" vai em
+    `profile.aliases` (já existia).
+  - **`NO_IDS` na ⚙️ entre crases (T000006):** a linha de mecânica em `code` não é prosa.
+  - **Memória sem emenda (T000007):** `memory.amend` acrescenta nota; o recap a mostra.
+  - **Suprema travada (T000005):** `traits[].locked_until`, fora do `UNUSED_TRAIT`, destrava por marco (`TRAIT_LOCKED`).
+  - **Revisão de vínculo só lista (T000009):** "fica" = linha em `history` com `change: 0`.
+  - **Sem código:** iniciativa do mundo vivo (T000008, só registro).
+  - **Achado da revisão "o SM é norte" (pedido do autor):** a lista de disputas era fechada no SM e recusava queda de
+    braço e corrida. Aberta para casos de mesa com fonte (`facc401`): `queda_de_braco` (FOR), `corrida` (AGI),
+    `debate` (CAR + ofício), `jogo_de_estrategia` (INT); no caso sem arte, a faixa do atributo é a escala.
+  Testes: `tests/test_rules.py`, `test_narration.py`, `test_persistence.py`, `test_heritage.py`,
+  `test_turn_builder.py` (os 7 novos reprovam no código anterior).
+
 - 2026-10-18 · Grok Bot, criação de `dante_silverhawk` (`origin/mestre-grokbot`, `6aeeeb4`;
   `dev/grokbot_sessao0_notas.md`, "Criação da campanha") · **Turno de criação com 106 KB e as lacunas C1–C4 e
   1–12.** **Resolvido** em `46a4921`, com as decisões do autor (pop-up de 2026-10-18; "o DM se perde em sessão
