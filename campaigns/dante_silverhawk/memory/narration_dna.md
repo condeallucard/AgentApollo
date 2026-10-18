@@ -53,3 +53,6 @@
 ## Fala longa do jogador (pedido do jogador, 2026-10-18, T000013)
 - Fala longa do PC nunca sai num bloco só: reparta nas partes que o jogador deu (ou nas frases), na ordem dele e com as palavras dele, intercaladas com a reação do NPC (batidas, tosse, interrupção, silêncio, o patrono junto ao braseiro, o mundo lá fora). Nenhuma fala nova do PC entre as partes; o que o PC não diz vira silêncio, e o NPC lê o silêncio.
 - No turno, a fala inteira fica uma vez só (no `input`); o resumo do evento a cita em poucas palavras.
+
+## Feitiços com nome livre (decisão do autor, 18/10)
+Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxicação etc.) é limitada pelo rank: o rank é o teto do que Dante manipula. O nome e o canto que ele diz em cena são livres e não vão para a ficha, mas têm consequência na história: um Kirchenlied cantado perto de Milis pode fazer a Igreja vê-lo como santo (fio lento de Milis).
