@@ -352,6 +352,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         raise EngineError("BAD_PIECE", "nenhum pedaço (op|event|npc|know|fact|menu|set)")
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
+    # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo
+    # (o apply final ainda o pega); se o JSON à mão com erro virar comum, validar o lote também sem os pendentes
     if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
         new = [e for e in errors if _key(e) not in old]
