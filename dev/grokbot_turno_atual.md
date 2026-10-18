@@ -1,101 +1,103 @@
-# dante_silverhawk · turno atual: T000013
+# dante_silverhawk · turno atual: T000014
 
 *Solar Silverhawk, gabinete do visconde · primavera de K450, dia 2 · tarde da noite*
 
-Dante não responde logo. Deixa a pergunta do pai assentar no gabinete, entre a lamparina e o braseiro, o tempo de uma brasa se partir em duas.
+A mão do pai continua estendida. A do filho não sobe para encontrá-la.
 
-— Tem uma coisa que você se esqueceu. Minha família é essa. Meu pai, minha mãe e eu. Se isso virar a linhagem da casa principal, você terá que dizer isso a Greta.
+Os olhos de Dante descem do rosto de Edric para o peito da camisa, onde o lenço dobrado em quatro faz um volume pequeno, quadrado, por cima do coração.
 
-O nome cai na mesa como uma peça de xadrez.
+— Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.
 
-Edric não se mexe. A mão aberta continua sobre o contrato e sobre o lenço, e só o polegar, devagar, alisa a fita dourada, de um lado para o outro.
+Edric não recolhe a mão logo. Ela fica no ar mais um batimento, como se não tivesse entendido a ordem, e só então desce até a mesa e se apoia ali, pesada.
 
-— Greta me deu dois filhos e uma vida inteira sem uma queixa em voz alta — diz, e não é para o filho que diz. — E você quer que eu diga a ela que o filho da consorte leva o nome.
+— Curandeiros de Wishiru vieram no inverno — diz, baixo. — Dois. Um levou vinte moedas de prata e me receitou vinho quente. O outro olhou o lenço e não cobrou nada. — O canto da boca se repuxa. — Foi o pior dos dois.
 
-Uma pausa curta.
+Ele olha para o filho por um tempo longo. O orgulho trabalha no rosto dele, visível como uma cãibra. Depois, o cálculo vence, como sempre vence.
 
-— Eu sei o que ela vai responder. — O canto da boca dele se repuxa, sem humor nenhum. — Naturalmente.
+Os dedos grossos desabotoam a camisa, um botão por vez. O peito que aparece ainda é largo, de espadachim, mas há uma sombra nele, uma magreza nova entre as costelas, e a respiração entra curta, rasa, como quem respira por cima de uma pedra.
 
-— E acho que seria o melhor movimento para mim e para você. Mas sim, eu não nego, eu sou realeza. Essa casa vai prosperar até que naturalmente a gente vire um reino. É o que eu quero.
+Dante estende a mão aberta sobre o peito do pai, sem tocá-lo.
 
-Desta vez o visconde olha para a porta.
+E fala. Não alto. Mas cada palavra cai no gabinete com o peso de um sino que ainda não tocou.
 
-Olha como se as paredes do próprio solar tivessem ouvidos, como se o corredor lá fora ainda estivesse cheio de criados e hóspedes. Só então volta ao filho.
+— Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing.
 
-— Eu disse: na frente de ninguém. — A voz sai seca. — Pelo visto, eu sou ninguém.
+O coro vem de longe.
 
-E, mais baixo, inclinado sobre a mesa, quase um segredo:
+Só Dante o ouve: vozes sem corpo, muitas, altas e graves ao mesmo tempo, subindo de algum lugar que não é este mundo, uma ópera inteira cantada atrás de uma parede de séculos. E por baixo delas, devagar, solene, o SINO.
 
-— Nesta sala, uma vez. Fora dela, nunca. Em Asura, quem fala em reino perde a cabeça antes de perder o título.
+Uma badalada.
 
-Junto ao braseiro, Aden ergue o rosto das brasas. Não diz nada. As mangas vazias se mexem uma única vez, como se um vento passasse só por ele, e voltam a pender.
+A luz azul nasce na palma de Dante. Não é a luz amarelada da lamparina, nem a vermelha do braseiro. É azul de céu antes da tempestade, fria e limpa, e enche o gabinete inteiro de uma vez, os livros de contas, o contrato, a fita dourada, o rosto do visconde. Desce para dentro do peito dele como água desce numa raiz seca.
 
-— Os outros não vão nem aguentar o que vai vir depois do jantar de hoje. Se eu não estiver no poder, você vai saber que os Goldhart amanhã partem com um relatório de que nem Santo toca na mana do seu terceiro filho, para o castelão dos Eurus. Informação útil de graça para o senhor.
+Duas badaladas.
 
-E Edric Silverhawk para.
+Edric arqueja. A tosse sobe, a pior da noite, funda, e ele a deixa vir. O que sai não é sangue. É uma fuligem escura, um sopro sujo que a luz azul apanha no ar e desfaz em nada, como cinza que o vento leva. Por dentro, onde a mão de Dante não toca, a mesma luz corre devagar pelo pulmão ferido desde o inverno e fecha o que estava aberto, fio por fio.
 
-Não é a parada de quem pensa. É a de quem levou um golpe que não viu sair. Os olhos azul-acinzentados ficam no filho um tempo longo, longo demais, pesando outra coisa agora, não o herdeiro: o homem.
+Três badaladas. E o coro se cala, e o sino se cala, e o gabinete volta a ser de carvão e tinta velha.
 
-— Que relatório.
+O visconde respira.
 
-Não é pergunta. Depois é:
+Fundo. Até o fim. O peito se enche como não se enchia desde que a neve caiu, e ele fica parado, a mão no tampo da mesa, ouvindo a própria respiração como quem ouve uma voz que achava morta.
 
-— Como você sabe disso?
+Junto ao braseiro, Aden ergueu o rosto. As mangas vazias estão quietas, mas alguma coisa na postura do velho mudou, como se um peso tivesse saído dos ombros dele. A voz vem dali, em três batidas, quase um sorriso:
 
-O filho não responde. O silêncio fica entre os dois, e o pai o lê como leu tantos outros na vida, em julgamentos, em mesas de conselho, em estradas.
+*Deu. Sem cobrar. Isso.*
 
-— Quatro anos atrás você também não me disse como. — Ele solta o ar pelo nariz. — Está bem. Guarde.
+Lá fora, do outro lado do pátio, a única luz da ala dos hóspedes já se apagou. Não há ninguém à janela. A noite inteira viu a luz azul, e a noite não conta nada a ninguém.
 
-Levanta-se. Vai até a janela estreita do gabinete, a que dá para o pátio e, mais além, para a ala dos hóspedes, onde uma única luz ainda arde atrás de uma veneziana. Fica de costas, as mãos cruzadas atrás do corpo, a mão da taça tremendo dentro da outra.
+Edric abotoa a camisa. Um botão por vez, de novo, mas agora as mãos não tremem.
 
-— Se eu paro o mensageiro dos Goldhart na minha estrada — diz para o vidro —, eu conto ao castelão tudo o que a carta diz e mais um pouco: que esta casa tem medo do que tem.
+— Quatro anos atrás, na estrada, foi esta luz. — Não pergunta. — E não é a de Milis.
 
-Uma brasa estala.
+Uma pausa.
 
-— Deixo ir. Que o castelão leia. Quando chegarmos a Wishiru, ele vai querer ver o filho que um Santo não toca. — Vira o rosto pela metade. — E vai ver esse filho ao meu lado.
+— Em Wishiru há sacerdotes de Milis em toda esquina. — Os olhos azul-acinzentados estão úmidos, e ele não faz nada para escondê-los. — Não cante isso perto deles.
 
-— Mas eu sou legal aos que ficarem comigo, sempre fui, isso eu não preciso nem provar; se não, você estaria morto. Mesmo eu sendo filho de consorte, muitos no meu lugar não te salvariam.
+Tira o lenço do peito da camisa. Olha a mancha velha, a mancha nova. Joga o linho no braseiro, e o falcão bordado escurece e some nas brasas.
 
-O visconde se vira inteiro.
+— Isto também não sai desta sala.
 
-A tosse sobe, e ele a engole. Dá para ver o esforço na garganta, nas veias do pescoço, nos olhos que ficam úmidos por um instante e secam de novo pela força do costume. Quando fala, não grita. O grito já foi gasto esta noite. Fala baixo, e é pior.
+E estende a mão outra vez, por cima da mesa. A mesma mão grande, a da taça.
 
-— Eu sei quem me tirou daquela estrada.
+Agora, firme.
 
-Um passo para perto da mesa.
+Dante a aperta. A do pai é calejada, quente, e aperta de volta com uma força que o filho não sentia nele havia meses.
 
-— E vou te dar a única lição que eu ainda tenho para dar, meu terceiro. Rei que cobra a vida que salvou não é rei. É credor. — Outro passo. — E credor ninguém segue. Paga e vai embora.
+— Os meus termos e os seus — diz Edric. — Amanhã eu falo com Greta. — Solta a mão e se recosta, e pela primeira vez na noite parece que a cadeira tem o tamanho certo. — Vá dormir, meu terceiro. Herdeiro com olheira não convence castelão.
 
-O silêncio que vem depois é diferente dos outros. Não pesa. Assenta.
+O corredor está escuro. A vela de Otto ainda queima num nicho da escada, quase no fim. Dante sobe pela beira do terceiro degrau, e a tábua não range.
 
-Edric senta-se de novo. Puxa o contrato para si, olha o selo dos Goldhart ainda inteiro, e não o rompe. Quando volta a falar, é em decretos, um por vez, como no salão.
+No quarto, o sono vem como sempre vem para ele: fundo, inteiro, sem sonho. A rede azul do Blut Vene, acesa a vida toda sob a pele, se apaga com ele, e por cinco horas o terceiro filho do visconde dorme como qualquer outro homem, sem barreira nenhuma.
 
-— Então ouça os meus termos, já que disse os seus.
+Aden fica sentado no parapeito da janela a noite toda, contando as estrelas que somem.
 
-— Em Wishiru, diante do castelão, eu digo herdeiro. Você casa com a Goldhart como herdeiro desta casa.
+*Solar Silverhawk, quarto de Dante · primavera de K450, dia 2 · manhã*
 
-— Greta, eu conto amanhã. Eu, não você. Antes do pôr do sol.
+O que acorda Dante é o sol, não o barulho. O barulho já passou.
 
-— "Reino" não sai desta sala. Exército, só quando o suserano mandar.
+Otto está ao pé da cama, a libré azul passada, uma bacia de água morna nas mãos e o rosto de quem guarda uma fofoca boa demais para o próprio peito.
 
-— Hugo, você não humilha de novo diante de ninguém. Ele vai te odiar o bastante sem ajuda.
+— Bom dia, meu senhor. — Põe a bacia no lavatório. — O mensageiro dos Goldhart saiu antes do sol, pela estrada do Sul. Cavalo bom, alforje lacrado, ninguém da casa tocou nele. Mila viu da torre.
 
-— E a carta do mago sai ao amanhecer. Ninguém desta casa toca no mensageiro.
+Pausa, o tempo de dobrar uma toalha.
 
-A tosse, então, vence. Curta, molhada. O lenço volta à boca e sai com uma mancha nova ao lado da velha. Desta vez ele o dobra em quatro, com a prática de meses, e o guarda no peito da camisa.
+— E o visconde desceu ao desjejum antes de todo mundo. Pediu pão, queijo e mais pão. — Os olhos castanhos brilham. — A cozinha está dizendo que ele comeu feito homem de trinta, meu senhor. E que não tossiu nem uma vez.
 
-— Isso continua não saindo desta sala.
+Ele deixa a toalha no braço da cadeira e vai até a porta. Para ali.
 
-E estende a mão por cima da mesa. A mão grande, a da taça, a que treme um pouco. Fica ali, aberta, no meio da luz da lamparina, entre o contrato e o filho.
+— O senhor Leon já está na biblioteca. Desde antes do pão, pelo que dizem. Guardou a mesa da janela.
 
-O braseiro. A luz única na ala dos hóspedes. As mangas brancas de Aden, imóveis. A mão do pai, esperando.
+Na janela do quarto, Aden desceu do parapeito. Olha a estrada do Sul, por onde a carta já vai longe, e depois olha para o filho.
 
-`🎲 Persuasão: sem dado, sucesso automático pela escala contra CD 16 · com sobra`
-`⚙️ Carisma 24 (mod +7), vantagem de quem conhece governo e corte · CD 16 = 10 + Carisma do visconde (+2) + ofício de nobre veterano (+4) · duas faixas acima da tarefa: feito casual`
+`✨ Desintoxicação, encantada em canto pleno: a doença do pulmão sai · Cura, em silêncio: o pulmão fecha por dentro`
+`⚙️ Desintoxicação e Cura de rank Santo na ficha · canto pleno = sobrecarga ×3 sem mana extra (efeito Avançado: doença e órgão danificado) · mana 4000 → 3940 (40 + 20, a cura pela metade pela Coleta de Mana Pura) · descanso da noite: mana cheia`
+`🎲 Oráculo (improvável): alguém na ala dos hóspedes viu a luz azul? Não (excepcional): a luz de lá já tinha se apagado`
+`🤝 Edric Silverhawk: atitude neutra → amistosa · vínculo 2 → 3 (o pior dia dele, a cura, a mão apertada)`
 
-1. Apertar a mão do pai: — Aceito, meu pai. Os seus termos e os meus.
-2. Apertar a mão e pôr mais um termo: — Aceito. E quando o senhor contar a Greta, eu quero estar na sala.
-3. Não apertar ainda, olhando o lenço guardado no peito dele: — Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.
-4. Apertar a mão e pedir pela mãe: — Aceito. E minha mãe vai conosco a Wishiru.
-5. [Aden] Perguntar a Aden, em pensamento, sem soltar os olhos do pai: *Pai, o que você viu na mana dele agora?*
+1. Ir à biblioteca, onde Leon espera desde antes do pão: — Bom dia, Leon. Estou aqui. Pode perguntar.
+2. Antes de Leon, procurar a mãe: — Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.
+3. Descer ao desjejum e encontrar Clara à mesa: — Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?
+4. Ir ao pátio de treino antes de tudo, sozinho, e deixar o corpo acordar com a espada de luz na mão.
+5. [Aden] Perguntar a Aden, em pensamento, antes de sair do quarto: *Pai, como está a mana do visconde esta manhã?*
 6. Outra ação (descreva)

@@ -119,6 +119,32 @@
   25 min = 01:00, "tarde da noite"); a cena começa à meia-noite. Usei o período do engine na linha em itálico e deixei o 📅 fora
   (o DNA não diz como ele entra no formato itálico). Sugestão: dizer no DNA/política se a linha mostra o começo ou o fim do
   turno e se leva o 📅.
+- 2026-10-18 · dante_silverhawk T000014 · **Feitiço com nome do jogador sem entrada na ficha.** "Kirchenlied: Extra Healing" (o
+  jogador escreveu "Kierchenlied"; normalizei para "Kirchenlied", a grafia do `narration_dna`) não existe como técnica nem alias:
+  a ficha tem Cura e Desintoxicação Santo, silenciosas, e o canto Quincy só como estética (`magic.json#amplification_chant.inherited`).
+  Resolvi pelo poder registrado mais próximo: doença natural (F0003; Aden viu "doença antiga no pulmão", não maldição nem veneno)
+  = Desintoxicação ("veneno/doença", `magic.json#other_healing`), órgão danificado = degrau Avançado; Desintoxicação em canto pleno
+  (×3 sem mana extra, 40) + Cura silenciosa (20). Não criei técnica. Sugestão: um `aliases` em `abilities.disciplines` (ou uma
+  lista `abilities.named_spells: [{name, discipline, escala, chant}]`) para o nome que o jogador dá ao feitiço, lido pelo `cast
+  --power` e pelo vocabulário da narração; ou dizer que o nome é só estética e não precisa de registro.
+- 2026-10-18 · dante_silverhawk T000014 · **`cast` de cura imprime dano.** As duas curas saíram com "dano 4d8 × 2.5" e o tamanho
+  de devastação ("varre uma praça"), que não servem para cura; só a segunda linha 📐 trouxe a escala da `healing_table`. E o gasto
+  da Coleta de Mana Pura (×0,5) entrou na cura silenciosa e não na encantada. Sugestão: `cast` de cura/desintoxicação sem a linha
+  de dano e com a escala de cura; conferir se o ×0,5 da Herança vale com canto.
+- 2026-10-18 · dante_silverhawk T000014 · **Sono no mesmo turno do gasto não recupera mana.** Cura (−60) e sono (`time.rest`, 6 h)
+  no mesmo turno: o `recovery_due` olha o estado de ANTES do turno (cheio), então não listou a recuperação, e a narração dizia mana
+  cheia. Corrigi num turno meta (T000015, +60, `magic.json#recovery.full_sleep`). Sugestão: o descanso declarado no fim do turno
+  (`time.rest`) recuperar o gasto feito antes dele no mesmo turno, ou avisar "gasto antes do descanso, recupere".
+- 2026-10-18 · dante_silverhawk T000014 · **`TURN_LARGE` com rolagem já anexada.** O jogador mandou quatro ações (pedido, feitiço,
+  mão, sono). O aviso manda dividir, mas o oráculo (d100) e os dois `cast` já estavam no T000014: descartar para dividir seria
+  rolar de novo. Apliquei com 19 KB. Sugestão: `turn split <T> --from-piece N` (move pedaços para um turno novo sem perder as
+  rolagens), ou o aviso sair no `turn new` quando o `input` tem várias ações.
+- 2026-10-18 · dante_silverhawk T000016 · **`npc --agent-state` substitui a lista `reflections`.** A reflexão de Edric do T000009 sumiu
+  quando o T000016 gravou a nova (o merge troca a lista). Devolvi as duas no T000017 (`op set … reflections`). Sugestão: `reflections`
+  (e talvez `intentions`) por append no `--agent-state`, ou uma flag `--append`.
+- 2026-10-18 · dante_silverhawk T000017 · **Gancho de fio desatualizado.** O `hook` do fio da sucessão dizia "Edric esconde uma tosse
+  com sangue" depois da cura; atualizei por `op set`. Sugestão: o `validate` (ou o fechar) lembrar de rever `hook` de fio cujo fato
+  citado mudou (difícil de automatizar; talvez só listar os ganchos no `session review`).
 - 2026-10-18 · dante_silverhawk T000012 · **Improvisos gravados como fato.** Narrados e então gravados no mesmo turno: F0017
   (motivos da dívida, do T000010, no meta T000011), F0018 (os Goldhart pediram um Silverhawk; Edric escolheu Dante), F0019
   (Isolde consorte com papel e selo; "concubina" proibida sob o teto), F0020 (a carta de Ivo sai ao amanhecer com o
