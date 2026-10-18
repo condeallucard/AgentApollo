@@ -1,4 +1,4 @@
-# Handoff do Dev — achados do Grok Bot resolvidos; montador de turno esperando o merge; j3 pausado no T07 de 30 (2026-10-18)
+# Handoff do Dev — achados do Grok Bot resolvidos e montador de turno no main; achados novos do Grok; j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir; **comece pelo item 17**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
@@ -90,16 +90,10 @@
    `ac_max` não soma, **patrono só o PC vê** `PATRON_HIDDEN`/`revealed_to`, `traits[].stage` com
    `BLESSING_STAGE`, PV de barreira pela tabela). Registro: `docs/research/grokbot_sessao0.md`. OOC do SESSÃO
    e recado do Grok entregues ao autor (perguntar se colou).
-   **Pendente: o montador de turno** (`turn add op|event|npc|know|fact|menu|set`, crítica b), feito na sessão
-   "Montador de turno pelo engine" (`local_ff5f7f95-e081-4d4c-950b-586b6ab4a06a`), branch
-   `refs/heads/claude/montador-de-turno-f1518e`, worktree `.claude/worktrees/montador-de-turno-f1518e`. O
-   autor aprovou levar ao `main`; o merge direto no `main` foi **negado pelo modo automático** (o `main` é o
-   checkout vivo do SESSÃO). Pedi à sessão dele para juntar o `main` (`d13262e`, `da57a7f`) no branch e rodar
-   a suíte. Ao reabrir: ler a resposta dela (`list_events`), conferir que o branch contém o `main`, e o autor
-   avança o `main` com `git merge --ff-only refs/heads/claude/montador-de-turno-f1518e` (aprovando o pedido de
-   permissão) e `git push origin main`; depois suíte, `validate` nas duas campanhas, OOC do `turn add` para o
-   SESSÃO e recado ao Grok; por fim arquivar o chat dele (com o OK do autor). O app recusa o fetch dele porque
-   o `origin` mudou: Ajuda → Troubleshooting → Review Pinned Git Origins.
+   **Montador de turno no `main`** (`0d9a018`, fast-forward com o OK do autor; suíte 473 OK; chat dele arquivado,
+   worktree e branch apagados): `turn add op|event|npc|know|fact|menu|set`, cada lote validado pelo `apply`
+   sem gravar (`gm/turn.md` §4, `engine/README.md`, `docs/research/turn_builder.md`). OOC do `turn add` para o
+   SESSÃO e recado ao Grok entregues ao autor no fechamento (perguntar se colou).
    **Achados novos do Grok, ainda não lidos a fundo** (chegaram no fechamento, `origin/mestre-grokbot`
    `d4847de`, `6aeeeb4`): a campanha `dante_silverhawk` foi criada (T000001–T000002); o jogador decidiu a 29
    (o patrono Aden só o PC vê, como a regra que entrou em `d13262e`); dois achados abertos: **turno aplicado
