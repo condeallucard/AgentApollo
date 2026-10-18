@@ -32,3 +32,16 @@
   o nome "Mirabel", que já é NPC da `klein_caelwyn`. Não é erro de regra, mas o guia `cult_nomes` não tem
   sorteio nem checagem de colisão. Sugestão: `engine canon get cult_nomes` sortear nomes, ou `validate`
   avisar nome igual ao de outra campanha.
+- 2026-10-17 · revisão inicial (Chief) · **Críticas estruturais, ainda abertas.**
+  (a) **Regras pesadas:** o caminho de leitura do turno tem ~176 KB depois da poda (1f9db2e: 189 → 175,8 KB),
+  e só a proposta da sessão zero exigiu ~185 KB. Sugestão: um `gm/turno_rapido.md` de até 15 KB com o
+  essencial e o resto sob demanda por índice.
+  (b) **JSON do turno escrito à mão (~11 KB):** caro e propenso a erro (ver `HP_DERIVED` e
+  `NPC_DID_NOT_PERCEIVE` no relatório do j3). Sugestão: subcomandos do engine que montam o turno
+  (`turn add-op`, `turn add-npc`) para o GM não digitar o esqueleto inteiro.
+  (c) **Modo dev misturado com o jogo:** AGENTS.md, skills e `dev/` convivem no caminho do GM. Sugestão:
+  separar `AGENTS.md` em contrato de jogo e de desenvolvimento.
+  (d) **Pool de dados sem uso:** `dice/pool.txt` é o terceiro fallback e nunca é usado. Sugestão: tirar do
+  contrato ou documentar quando entra.
+  (e) **Orientação espalhada** entre AGENTS.md, `gm/`, `policies/` e skills, com a mesma regra repetida
+  em vários lugares. Sugestão: uma fonte única por regra e os outros arquivos só apontando para ela.
