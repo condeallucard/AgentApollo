@@ -6,6 +6,8 @@ política). Erros bloqueiam o ``apply``; avisos não.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from pathlib import PurePosixPath
 
@@ -213,6 +215,11 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
                 continue
+            off_when = R.trait_mechanics(u, trait).get("barrier_off_when")
+            if off_when is not None and (not isinstance(off_when, list) or not all(isinstance(x, str) for x in off_when)
+                                         or set(off_when) - set(u.rules("combat").get("conditions", {}))):
+                rep.error("SCHEMA", f"traço '{trait['id']}': barrier_off_when é lista de condições de rules/combat.json#conditions "
+                                    f"({off_when!r})", where)
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
             if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
@@ -274,6 +281,18 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     return bad, missing
 
 
+def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
+    """(fórmula, piso do rank, VIT efetiva, índice do maior rank) do PV máximo (SM §6; rules/attributes.json#derived.hp_max)."""
+    u = c.universe
+    stats, ab = ch["stats"], ch.get("abilities") or {}
+    vit, _ = R.effective_attribute(u, ch, "VIT")
+    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
+    sword = (ab.get("sword") or {}).get("rank")
+    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
+    floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
+    return expected, max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0), vit, top
+
+
 def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     """Números derivados da ficha (SM §6, rules/attributes.json#derived): PV pela fórmula, CA com fonte, disciplinas,
     Touki e categoria de mana coerentes. Personagem forte é forte pela ficha, não por número solto."""
@@ -292,11 +311,7 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     natural = any(R.trait_mechanics(u, t).get("touki_nato") for t in ab.get("traits", []) or [] if isinstance(t, dict))
     if touki in levels and not natural and (sword is None or (_rank_ok(c, sword) and u.rank_index(sword) < u.rank_index("avancado"))):
         rep.error("TOUKI_RANK", "Touki desperta com espada Avançado+ e combate real (SM §20); traço de Touki nato declara mechanics.touki_nato", where)
-    vit, _ = R.effective_attribute(u, ch, "VIT")
-    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
-    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
-    floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
-    floor = max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0)
+    expected, floor, vit, top = hp_max(c, ch)
     if stats["hp"].get("max") not in (expected, max(expected, floor)):
         rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = 10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos "
                                 f"({stats.get('physical_milestones', 0)})" + (f", nem o piso do rank {floor}" if floor > expected else "")
@@ -305,15 +320,15 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         rep.warn("PV_BELOW_RANK_FLOOR", f"PV máximo {stats['hp']['max']} < piso {floor} do rank {u.ranks[top - 1]}: Santo+ não cai com poucos golpes "
                                         f"de quem está abaixo (SM §34; rules/attributes.json#derived.hp_max.rank_floor)", where)
     agi, _ = R.effective_attribute(u, ch, "AGI")
-    school = (ab.get("sword") or {}).get("school")
-    school_ac = int(((u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics") or {}).get("ac", 0)) if school else 0
+    school, smech = R.school_mechanics(u, ch)
+    school_ac = int(smech.get("ac", 0) or 0)
+    for issue in R.own_school_issues(u, ch):
+        rep.error("SCHOOL_MECHANICS", f"abilities.sword.mechanics: {issue} (rules/swordsmanship.json#own_school)", where)
     equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
     armor = sum(int(i.get("ac_bonus", 0) or 0) for i in (ch.get("inventory") or {}).get("carried", []) if i.get("id") in equipped)
-    traits_ac = 0
-    for t in ab.get("traits", []) or []:
-        if isinstance(t, dict):
-            m = R.trait_mechanics(u, t)
-            traits_ac += int(m.get("ac", m.get("ac_max", 0)) or 0)
+    mechs = [R.trait_mechanics(u, t) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
+    # ac soma; ac_max (ver o golpe vindo) não soma entre traços: vale o maior (rules/attributes.json#derived.ac.traits)
+    traits_ac = sum(int(m.get("ac", 0) or 0) for m in mechs) + max((int(m.get("ac_max", 0) or 0) for m in mechs if "ac" not in m), default=0)
     ceiling = 10 + R.modifier(u, agi) + school_ac + armor + traits_ac
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
         rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi}) + escola {school_ac:+d} + armadura equipada "
@@ -720,10 +735,46 @@ def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
                 rep.error("REF", f"rumor {r.get('id')}: local inexistente {reach.get('to')}", "world/rumors.json")
 
 
+def turn_seal(turn: dict) -> str:
+    """Hash do registro sem o próprio selo, pelo conteúdo (a formatação do arquivo não conta)."""
+    body = json.loads(json.dumps({k: v for k, v in turn.items() if k != "seal"}, ensure_ascii=False))
+    return hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def seal_issue(meta: dict, turn: dict) -> str | None:
+    """Turno aplicado com selo (ou do `sealed_from` em diante) cujo conteúdo mudou depois do apply (AGENTS.md §4).
+    Os turnos de antes do selo ficam como estão (decisão do autor, 2026-10-18), e o aplicado à mão (`applied: manual`,
+    sem Python) não tem selo: o validate audita o conteúdo dele."""
+    tid = str(turn.get("turn"))
+    since = meta.get("sealed_from")
+    if turn.get("seal") is None and (turn.get("applied") == "manual" or not (since and tid >= since)):
+        return None
+    if turn.get("status") != "applied":
+        return None
+    if turn.get("seal") == turn_seal(turn):
+        return None
+    return (f"turno {tid} aplicado foi alterado depois do apply (o selo não confere): restaure o arquivo do git; se o "
+            f"original se perdeu, reconstrua o registro e rode `turn reseal <c> {tid} --reason \"…\"` com o /retcon aprovado")
+
+
 def _validate_turns(c: Campaign, rep: Report) -> None:
+    by_id = {}
     for rel in c.listdir("turns"):
         t = c.load(rel)
+        by_id[PurePosixPath(rel).stem] = t
         if t.get("status") not in TURN_STATUS:
             rep.error("SCHEMA", f"status de turno inválido: {t.get('status')}", rel)
         if t.get("status") == "proposed":
             rep.warn("PENDING_TURN", f"turno {t.get('turn')} proposto e não aplicado: aplique ou descarte", rel)
+        issue = seal_issue(c.meta, t)
+        if issue:
+            rep.error("TURN_TAMPERED", issue, rel)
+    # abaixo do contador, todo turno foi aplicado ou descartado: registro sumido ou proposto é sobrescrita (achado do Grok Bot)
+    counter = int(c.meta["counters"]["turn"])
+    for n in range(1, counter):
+        tid = f"T{n:06d}"
+        t = by_id.get(tid)
+        if t is None or t.get("turn") != tid or t.get("status") not in ("applied", "discarded"):
+            what = "sumiu" if t is None else f"é {t.get('turn')} {t.get('status')}"
+            rep.error("TURN_TAMPERED", f"{tid} está abaixo do contador ({counter}), mas o registro {what}: um turno fechado foi "
+                                       f"sobrescrito ou apagado; restaure o arquivo do git", f"turns/{tid}.json")

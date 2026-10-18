@@ -22,10 +22,10 @@ from .errors import EngineError, Report
 from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
-from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
+from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, who_knows
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
-from .validate import EVENT_TYPES, MEMORY_KINDS, technique_issues, validate_campaign
+from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
@@ -38,6 +38,9 @@ def _words(text: str) -> set[str]:
 
 
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
+# campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
+ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
+                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
 
 
 class ApplyResult(dict):
@@ -53,20 +56,24 @@ def turn_rel(c: Campaign, ref: str) -> str:
     return safe_rel(ref)
 
 
-def apply_turn(c: Campaign, ref: str) -> ApplyResult:
-    """Tudo ou nada: qualquer falha descarta o que estava em staging."""
+def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
+    """Tudo ou nada: qualquer falha descarta o que estava em staging. ``dry_run`` valida tudo e descarta no fim
+    (o montador de turno valida cada lote assim, sem cópia das regras: engine/turns.py#add_pieces)."""
     try:
-        return _apply_turn(c, ref)
+        return _apply_turn(c, ref, dry_run)
     except BaseException:
         c.discard()
         raise
 
 
-def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
+def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     rel = turn_rel(c, ref)
     turn = c.load_copy(rel)
     meta = c.load_copy("campaign.json")
     if turn.get("status") == "applied":
+        issue = seal_issue(meta, turn)
+        if issue:
+            raise EngineError("TURN_TAMPERED", issue)
         return ApplyResult(ok=True, already_applied=True, turn=turn.get("turn"), written=[], warnings=[])
     if turn.get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"turno {turn.get('turn')} está '{turn.get('status')}'")
@@ -106,6 +113,8 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
     _check_absorption(c, turn, rep)
+    _check_patron_hidden(c, turn, rep)
+    _check_blessing_stage(c, turn, rep, original_docs)
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
@@ -129,7 +138,8 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
-    f_ids = _apply_facts(c, turn, rep, end_abs)
+    f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
+    _resolve_truth_refs(c, rep, event_ids, f_index)
     r_ids = _apply_rumors(c, turn, rep, end_abs)
 
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
@@ -155,6 +165,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += pending
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
+    _check_turn_size(c, turn, rep)
 
     if not rep.ok:
         c.discard()
@@ -169,8 +180,10 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     turn["clock_after"] = {"absolute_day": end_abs, "minute": clock_after.get("minute", 0), "label": cal_mod.label(cal, clock_after)}
     turn["assigned"] = {"events": event_ids, "knowledge": k_ids, "facts": f_ids, "rumors": r_ids, "memory": m_ids}
     turn["applied_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    turn["seal"] = turn_seal(turn)  # o registro aplicado não muda mais (validate e apply conferem: TURN_TAMPERED)
     c.stage(rel, turn)
     staged_meta = c.load_copy("campaign.json")
+    staged_meta.setdefault("sealed_from", turn["turn"])
     staged_meta["revision"] = new_rev
     staged_meta["current"]["turn"] = turn["turn"]
     staged_meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1
@@ -181,9 +194,29 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
         raise _fail(post)
+    if dry_run:
+        c.discard()
+        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[],
+                           warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
                        assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
+
+
+def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
+    """Teto do que o DM escreve num turno (universe.json#turn_size_cap): turno grande demais faz o DM se perder em sessão
+    longa (achado do Grok Bot, dante_silverhawk T000001 com 106 KB; decisão do autor, 2026-10-18)."""
+    cap = c.universe.manifest.get("turn_size_cap")
+    if not cap:
+        return
+    creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
+    limit = int(cap["creation" if creation else "default"])
+    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and not k.startswith("_")},
+                          ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if size > limit:
+        rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
+            " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
+            "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative"))
 
 
 def _warning_key(w: dict) -> tuple:
@@ -772,6 +805,39 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
 
 
+def _check_patron_hidden(c: Campaign, turn: dict, rep: Report) -> None:
+    """Só o PC vê o patrono (rules/origins.json#patron.visibility): evento em que ele age não tem outra testemunha,
+    a não ser quem o jogador já escolheu mostrar (config.patron.revealed_to, um marco)."""
+    meta = c.load("campaign.json")
+    patron = (meta.get("config") or {}).get("patron")
+    if not isinstance(patron, dict) or not patron.get("id"):
+        return
+    shown = {r.get("id") for r in patron.get("revealed_to") or [] if isinstance(r, dict)}
+    for i, e in enumerate(turn.get("events", []) or []):
+        if patron["id"] in (e.get("actors") or []):
+            others = (set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {patron["id"], meta.get("player_character")} - shown
+            if others:
+                rep.error("PATRON_HIDDEN", f"events[{i}]: {', '.join(sorted(others))} veria(m) {patron['id']}, que só o PC vê; mostrá-lo é "
+                                           f"marco a pedido do jogador (config.patron.revealed_to; rules/origins.json#patron.visibility)")
+
+
+def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Estágio de bênção sobe 1 por recompensa 'Bênção que cresce' com o id do traço (rules/rewards.json#categories.bencao_melhoria)."""
+    grants = [((e.get("reward") or {}).get("item")) for e in turn.get("events", []) or []
+              if (e.get("reward") or {}).get("category") == "bencao_melhoria"]
+    for rel, before in originals.items():
+        if not rel.startswith("entities/characters/") or not isinstance(before, dict):
+            continue
+        old = {t.get("id"): t.get("stage") for t in (before.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+        for t in (c.load(rel, {}).get("abilities") or {}).get("traits", []) or []:
+            if not isinstance(t, dict) or t.get("id") not in old or not isinstance(t.get("stage"), int):
+                continue
+            rise = t["stage"] - int(old[t["id"]] or 1)
+            if rise > grants.count(t["id"]):
+                rep.error("BLESSING_STAGE", f"{rel}: {t['id']} sobe {rise} estágio(s) com {grants.count(t['id'])} recompensa(s) "
+                                            f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
+
+
 def _check_absorption(c: Campaign, turn: dict, rep: Report) -> None:
     """Absorção (rules/origins.json#origins.heritage.absorption): inc em stats.mana.current com reason 'absorcao:<traço>',
     só com traço mana_absorb; o dia (relógio) não passa de um descanso leve × mana máxima."""
@@ -818,6 +884,20 @@ def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dic
         if stage.get("witnesses_fame") and witnessed and "world/fame.json" not in originals:
             rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
                                        f"— testemunhas = fama de anomalia (SM XI-5, §28)")
+    # o feito de antes da campanha (evento com 'happened', na criação) que destravou o estágio também foi visto: semeia a
+    # fama como em jogo (decisão do autor, 2026-10-18; achado do Grok Bot, dante_silverhawk item 8)
+    pc = c.meta.get("player_character")
+    rel = c.character_path(pc or "")
+    seen = any(e.get("happened") and set(e.get("witnesses") or []) - {pc} for e in turn.get("events", []) or [])
+    if not (seen and rel in originals and "world/fame.json" not in originals):
+        return
+    before = {p.get("name"): p.get("stage") for p in ((originals[rel] or {}).get("abilities") or {}).get("heritage", []) or []
+              if isinstance(p, dict)}
+    rose = [p.get("name") for p in (c.load(rel).get("abilities") or {}).get("heritage", []) or []
+            if isinstance(p, dict) and stages.get(p.get("stage") or "", {}).get("witnesses_fame") and before.get(p.get("name")) != p.get("stage")]
+    if rose:
+        rep.error("HERITAGE_FAME", f"{', '.join(rose)}: o feito de antes que destravou o estágio teve testemunha, e world/fame.json "
+                                   f"não muda — grave a fama na região (número proposto pelo GM, aprovado pelo jogador; SM XI-5, §28)")
 
 
 def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict) -> None:
@@ -955,10 +1035,14 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
     for i, raw in enumerate(events):
         ev = dict(raw)
         if ev.get("type") not in EVENT_TYPES:
-            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')}")
+            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')} (válidos: {', '.join(EVENT_TYPES)})")
             continue
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
+                                                   and ((turn.get("intent") or {}).get("type") or "").startswith("creation.")):
+            rep.error("EVENT_HAPPENED", f"evento {i}: 'happened' (a data narrada, texto) é só do feito de antes da campanha, "
+                                        f"num turno creation.*; em jogo o evento é do relógio")
         eid = c.next_id("event", "E", 6)
         ev["id"] = eid
         ev["turn"] = turn["turn"]
@@ -1027,11 +1111,16 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         known = knowledge_ids(c, npc)
         for kid in d.get("uses_knowledge", []) or []:
             if kid not in known:
-                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele (knows)")
+                # medido: o K era de outro ou era o id que o próprio turno ia dar (docs/research/turn_builder.md §1)
+                owners = sorted({h["holder"] for h in who_knows(c, kid) if h["item"].get("id") == kid})
+                why = (f"é de {', '.join(owners)}" if owners else
+                       "ainda não existe: o conhecimento deste turno só ganha id no apply (o que ele percebe agora vai em perceived)")
+                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele: {why} (knows)")
         for ref in d.get("perceived", []) or []:
             ev = _resolve_event(turn, ref, event_ids, c)
             if ev is None:
-                rep.error("REF", f"{where}: evento percebido inexistente {ref}")
+                rep.error("REF", f"{where}: evento percebido inexistente {ref} (perceived é id de evento: E…, ou @n = o n-ésimo "
+                                 f"evento deste turno; descrição vai na decisão)")
             elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
         rel = f"agent_state/{npc}.json"
@@ -1068,8 +1157,9 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         if item.get("source") not in SOURCES:
             rep.error("SCHEMA", f"{where}: source inválida {item.get('source')}")
             continue
-        if item["source"] == "told" and not (item.get("via") and c.entity_exists(item["via"])):
-            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou")
+        via = str(item.get("via") or "")
+        if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
+            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")
         if item.get("domain") == "earth":
             ch = c.character(holder)
             if ch is None or ch.get("profile", {}).get("origin") != "reincarnated":
@@ -1121,8 +1211,9 @@ def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: di
     c.stage(rel, data)
 
 
-def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
-    ids = []
+def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> tuple[list[str], dict[int, str]]:
+    """Ids dos fatos gravados e o id de cada facts[n] do turno (o '@f<n>' da verdade do mistério)."""
+    ids, by_index = [], {}
     facts = list(turn.get("facts", []) or [])
     # a resposta do oráculo vira fato pelo registro dele, não pelo 'facts' que o turno preenchido pode ter trocado
     # (achado klein_caelwyn T000112: 14 de 42 respostas tinham sumido)
@@ -1130,7 +1221,7 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str
     facts += [{"statement": s, "by": "oracle", "about": []} for o in turn.get("oracle") or []
               if (s := f"{o.get('question')} → {o.get('answer')}") not in have]
     if not facts:
-        return ids
+        return ids, by_index
     data = c.load_copy("world/facts.json", {"facts": []})
     for i, f in enumerate(facts):
         if f.get("retract"):  # fato que nunca deveria ter sido gravado: só em /retcon aprovado, como conhecimento e rumor
@@ -1169,8 +1260,31 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str
                "established": {"turn": turn["turn"], "day": end_abs, "by": f.get("by", "event")}}
         data["facts"].append(rec)
         ids.append(fid)
+        by_index[i] = fid
     c.stage("world/facts.json", data)
-    return ids
+    return ids, by_index
+
+
+def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids: dict[int, str]) -> None:
+    """truth.source '@f<n>' (facts[n] do turno) ou '@<n>' (events[n]) vira o id que o apply acabou de dar: o mistério
+    nasce no mesmo turno do fato que fixa a verdade (achado do Grok Bot, dante_silverhawk C3; checks.json#mystery)."""
+    data = c.load_copy("threads.json", None)
+    changed = False
+    for t in (data or {}).get("threads", []) or []:
+        truth = (t.get("mystery") or {}).get("truth") if isinstance(t.get("mystery"), dict) else None
+        src = truth.get("source") if isinstance(truth, dict) else None
+        if not (isinstance(src, str) and src.startswith("@")):
+            continue
+        m = re.fullmatch(r"@(f?)(\d+)", src)
+        n = int(m.group(2)) if m else -1
+        rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
+        if rid is None:
+            rep.error("REF", f"fio {t.get('id')}: truth.source {src} não é fato nem evento deste turno "
+                             f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
+            continue
+        truth["source"], changed = rid, True
+    if changed:
+        c.stage("threads.json", data)
 
 
 def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, turn: dict) -> None:
@@ -1276,7 +1390,7 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     for ev in c.load(ev_rel, {"events": []}).get("events", []):
         if ev.get("id") in event_ids and int(ev.get("importance", 0)) >= 6:
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
-            when = f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
             off = " [fora de cena]" if ev.get("offscreen") else ""
             lines.append(f"- {when}{off}: {ev['summary']} ({ev['id']})")
     if mem.get("chronicle"):

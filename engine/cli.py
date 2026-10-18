@@ -99,10 +99,39 @@ def cmd_turn_new(args) -> int:
     return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "rewards_due": due}, text)
 
 
+def cmd_turn_add(args) -> int:
+    pieces = list(args.piece)
+    if pieces[-1:] == ["--json"]:  # o REMAINDER engole o --json do fim da linha
+        pieces.pop()
+        args.json = True
+    c = Campaign.open(args.campaign)
+    if len(pieces) == 1 and pieces[0].startswith("@"):  # arquivo UTF-8: o pipe do PowerShell 5.1 troca acento por '?'
+        try:
+            with open(pieces[0][1:], encoding="utf-8") as fh:
+                lines = fh.read().splitlines()
+        except OSError as exc:
+            raise EngineError("BAD_PIECE", f"{pieces[0]}: {exc}") from None
+    else:
+        lines = [pieces] if pieces else sys.stdin.read().splitlines()
+    try:
+        res = turns.add_pieces(c, lines)
+    except ValidationFailed as exc:
+        return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
+    text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (f" · eventos {' '.join(res['events'])}" if res["events"] else "")]
+    text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
+    return _out(args, True, res, "\n".join(text), warnings=res["warnings"])
+
+
 def cmd_turn_discard(args) -> int:
     c = Campaign.open(args.campaign)
     tid = turns.discard_turn(c, args.turn)
     return _out(args, True, {"turn": tid}, f"🗑️  {tid} descartado")
+
+
+def cmd_turn_reseal(args) -> int:
+    c = Campaign.open(args.campaign)
+    tid = turns.reseal_turn(c, args.turn, args.reason or "")
+    return _out(args, True, {"turn": tid}, f"🔏 {tid} selado de novo (motivo gravado em resealed)")
 
 
 def cmd_apply(args) -> int:
@@ -151,7 +180,7 @@ def cmd_cast(args) -> int:
     from . import magic
 
     c = Campaign.open(args.campaign)
-    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo)
+    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo, power=args.power)
     if args.escala or args.mana is not None:  # falar a magia: o engine escolhe rank e sobrecarga (rules/magic.json#speaking)
         if args.overcharge is not None:
             raise EngineError("BAD_ARGS", "com --escala ou --mana o engine escolhe a sobrecarga: tire --overcharge")
@@ -384,7 +413,7 @@ def build_parser() -> argparse.ArgumentParser:
                               ("validate", cmd_validate, "auditar a campanha")):
         add(name, func, help_).add_argument("campaign")
 
-    sp = add("turn", None, "turnos: new | discard")
+    sp = add("turn", None, "turnos: new | add | discard | reseal")
     tsub = sp.add_subparsers(dest="turn_cmd", required=True)
     tn = tsub.add_parser("new", help="criar o próximo registro de turno")
     tn.add_argument("campaign")
@@ -392,11 +421,23 @@ def build_parser() -> argparse.ArgumentParser:
     tn.add_argument("--type", help="intent.type (ex.: social.persuade)")
     tn.add_argument("--json", action="store_true")
     tn.set_defaults(func=cmd_turn_new)
+    tadd = tsub.add_parser("add", help="pedaços no turno proposto (op|event|npc|know|fact|menu|set), validados pelo apply sem gravar; "
+                                       "sem pedaço lê um por linha da entrada; @arquivo lê do arquivo")
+    tadd.add_argument("campaign")
+    tadd.add_argument("piece", nargs=argparse.REMAINDER)
+    tadd.add_argument("--json", action="store_true")
+    tadd.set_defaults(func=cmd_turn_add)
     td = tsub.add_parser("discard", help="descartar turno proposto")
     td.add_argument("campaign")
     td.add_argument("turn")
     td.add_argument("--json", action="store_true")
     td.set_defaults(func=cmd_turn_discard)
+    trs = tsub.add_parser("reseal", help="selar de novo um turno aplicado reconstruído (TURN_TAMPERED), só com /retcon aprovado")
+    trs.add_argument("campaign")
+    trs.add_argument("turn")
+    trs.add_argument("--reason", required=True)
+    trs.add_argument("--json", action="store_true")
+    trs.set_defaults(func=cmd_turn_reseal)
 
     sp = add("apply", cmd_apply, "validar e aplicar um turno")
     sp.add_argument("campaign")
@@ -449,6 +490,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
+    sp.add_argument("--power", help="qual poder herdado se libera, quando a disciplina tem poderes em estágios diferentes")
     sp.add_argument("--metodo", help="Física Aplicada do Reencarnado: o princípio físico declarado (+1 rank efetivo, 1×/cena; SM 5-A)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 
@@ -564,7 +606,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    for stream in (sys.stdout, sys.stderr):  # console do Windows (cp1252) quebrava nos emojis 🎲 ⚙️
+    for stream in (sys.stdin, sys.stdout, sys.stderr):  # console do Windows (cp1252) quebrava nos emojis 🎲 ⚙️ e no acento do turn add
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     parser = build_parser()

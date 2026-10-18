@@ -17,6 +17,7 @@
     "rule": "engine attack --nonlethal: o dano conta normal; no PV 0 o alvo fica 'estabilizado' (inconsciente; acorda com 1 PV em 1d4 horas, #hp_recovery.stabilized), não 'morrendo'",
     "blade_penalty": "arma de lâmina ou ponta (tudo fora de desarmado e cajado) ataca de chapa: desvantagem"
   },
+  "weapon_carried": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33)", "rule": "engine attack --weapon <arma>: a arma está no inventário (item com \"weapon\": \"<arma>\") ou é conjurada por um traço (mechanics.conjured_weapon = \"<arma>\" ou lista); senão WEAPON_NOT_CARRIED. Desarmado e improvisada sempre valem", "conjured": "a arma conjurada não é desarmada (é o poder do portador) e some quando a mana dele acaba; é lâmina para o não letal se a arma do traço é lâmina"},
   "weapon_damage": {
     "source": "rpg_adaptation",
     "note": "O SM define dano de feitiço mas não de arma (auditoria L2)",
@@ -53,6 +54,7 @@
   "interrupt_caster": {"attribute": "CON", "dc": "10 + dano", "on_fail": "perde o feitiço e metade da mana"},
   "parry": "reação, teste oposto; Deus-Água com vantagem",
   "defense": {
+    "parry_with": "traço com mechanics.parry_with = \"<disciplina>\": apara usando o rank dessa disciplina no lugar do rank de espada, pela mesma regra (dado, Estilo, feitiço só com técnica que apare feitiço); opt-in da ficha, como a barreira sempre ligada (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))",
     "source": "SM §34 (Reação: aparar, contra de escola; APARAR/CONTRA: reação, teste oposto; Deus-Água com vantagem), §19, §20; números e esquiva = rpg_adaptation medida em dev/playtest/estilo_bench.py (referências: GURPS defesa ativa, Mythras, PF2 Riposte, 5e Dodge/Protection; decisões do autor 2026-10-12, 88334ff:dev/plano_defesa_e_estilo.md)",
     "aparar": "engine attack --apara: depois do acerto, quem tem rank de espada rola d20 + mod(FOR/AGI) + bônus do rank; total ≥ o do golpe = aparado, sem dano. Vantagem: escola com parry_advantage (menos contra escola com denies_parry_advantage), Estilo de quem defende (--tecnica-alvo) ou defesa total; escala entre o rank de espada de quem apara e o do golpe (1 acima: vantagem; 1 abaixo: desvantagem; 2+ acima: apara sem dado)",
     "esquiva": "engine attack --esquiva: reação de quem não apara, só contra golpe físico (nunca feitiço): d20 + mod(AGI), sem rank; mesmas vantagens, escala pelo rank do alvo",
@@ -78,6 +80,7 @@
     "atordoado": {"effect": "perde a próxima ação"},
     "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
     "medo": {"effect": "não avança; foge se piorar"},
+    "dormindo": {"effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira", "end": "barulho, dor ou ser sacudido", "source": "rpg_adaptation"},
     "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"}
   },
   "death": {
@@ -111,7 +114,7 @@
   },
   "barrier": {
     "source": "SM §34",
-    "hp_per_rank_index": 10,
+    "scale": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33)", "hp_rule": "PV da barreira = 2 × a média de ranks.json#spell_damage do rank de quem a ergue (Avançado 36, Santo 72, Rei 108): segura dois golpes do mesmo rank em todo rank. O SM §34 dava 10 × rank, que cresce devagar demais perto do dano", "harmful_area": "barreira que fere quem atravessa (ex.: Sankt Zwinger) = barreira + dano do rank (spell_damage) a quem cruza a borda; paga os dois feitiços do rank, e o dano sai por cast/roll no turno"},
     "rank_index": {"iniciante": 1, "intermediario": 2, "avancado": 3, "santo": 4, "rei": 5, "imperial": 6, "deus": 7},
     "min_rank": "avancado",
     "shatters_if_attack_rank_diff": 2

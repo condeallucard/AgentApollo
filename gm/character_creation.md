@@ -67,7 +67,7 @@ sempre em profundidade total. Só o **personagem** tem diais.
    generosa e documenta na ficha — ajustável depois sem cerimônia.
    O que o GM decide sozinho é **ficha** (números, contornos, retrato).
    **Passado com fato referenciável** — missões já feitas, quem sabe de um
-   segredo, dívidas, inimigos — só entra no primeiro turno se o jogador
+   segredo, dívidas, inimigos — só entra na criação se o jogador
    declarou ou viu na proposta; senão vira gancho em aberto.
 
 **Regra de ouro:** na proposta, o GM erra para CIMA. Propor contido e
@@ -112,37 +112,31 @@ redundante com o Fator Laplace e não ocupa Suprema.
 (a do catálogo já vem marcada). Bênção fraca demais é renegociada para cima
 na hora.
 
-## 5. O primeiro turno (registra tudo antes de narrar)
+## 5. A criação em etapas (registra tudo antes de narrar)
 
-`turn new … --type creation.setup`, com `intent.actor: null`:
+Três turnos `creation.*` (`intent.actor: null`), cada um montado pelo `turn add`
+(`gm/turn.md` §4), uma ficha por lote (`op create <id> --from <id>.json`), até
+32 KB (`TURN_LARGE`) e aplicado: a sessão zero pode parar entre eles.
 
-- `create` do PC (`entities/characters/<pc>.json`; template em
-  `universes/<u>/templates/character.json`) — descrição física obrigatória;
-  `abilities.silent_casting` (Reencarnado com treino precoce: as disciplinas
-  dominadas), `abilities.traits` (bênçãos), `abilities.heritage` (se XI-5);
-- campo **`config`** do turno com o BLOCO DE CONFIG (SM §42): `origin`,
-  `background` (`{previous_life, profile, domains}` — obrigatório para
-  Reencarnado), `starting_power`, `travel`, `patron` (objeto completo, ou
-  `null`), `supreme_gifts`, `blessings`, `heritage`, `pace`, `difficulty`,
-  `content.themes`. O engine mescla em `campaign.json#config` e confere;
-- o **patrono** como entidade (`create entities/characters/<id>.json`,
-  kind `npc`, `location: loc_mundo_seis_faces`), com `relationships/` e
-  `agent_state/` — ele é NPC do mundo vivo;
-- NPCs iniciais (família, tutor, rival), locais criados (com `fauna_band` e,
-  se tiver população, `size` + `population` acima do piso do SM §24-A),
-  facções com **soberania** (SM §29), 3–5 fios de naturezas diferentes, mapa
-  político se houver política, quests locais (recompensa na faixa do rank,
-  SM §24), conhecimento inicial, agent states, memória persistente
-  (motivação, arrependimento);
-- Herança já em `inicial`: o feito que a abriu está na proposta aceita e
-  entra como evento, com reason `marco:medio:<feito>`; vínculo de antes, só
-  o declarado (`rules/social.json#romance`);
-- `scene` + `menu`; `narrative` com a descrição concreta do PC.
+1. **`creation.setup`**: o PC (template `universes/<u>/templates/character.json`;
+   descrição física obrigatória; `abilities.silent_casting` do treino precoce,
+   `traits`, `heritage` se XI-5); o campo **`config`** com o BLOCO DE CONFIG
+   (SM §42: `origin`, `background` `{previous_life, profile, domains}` —
+   obrigatório para Reencarnado —, `starting_power`, `travel`, `patron`
+   completo ou `null`, `supreme_gifts`, `blessings`, `heritage`, `pace`,
+   `difficulty`, `content.themes`); o **patrono** (`kind: npc`,
+   `location: loc_mundo_seis_faces`, números no molde da `npc_apeiron`,
+   com `relationships/` e `agent_state/`). Herança já em `inicial`: o feito
+   que a abriu entra como evento com `happened` (a data narrada) e reason
+   `marco:medio:<feito>`; com testemunha, grava `world/fame.json`.
+2. **`creation.npc`**: família, tutor, rival, conhecimento e agent states;
+   quem contou sem ficha é `via: "fora:<quem>"`; vínculo de antes, só o
+   declarado (`rules/social.json#romance`).
+3. **`creation.world`**: locais (`fauna_band`; `size` + `population` acima do
+   piso do SM §24-A), facções com **soberania** (SM §29), 3–5 fios de naturezas
+   diferentes (verdade do mistério: `truth.source: "@f<n>"`), mapa político,
+   quests (recompensa na faixa, SM §24), memória persistente; `scene`, `menu`
+   e `narrative` com a descrição concreta do PC.
 
-```bash
-python3 -m engine apply <c> T000001
-python3 -m engine validate <c>
-```
-
-Depois, preencha `memory/narration_dna.md` com o estilo que a mesa quer
-(SM §42-A) e narre a abertura.
+`python3 -m engine apply <c> <turno>` em cada uma; `validate` no fim.
+Depois, preencha `memory/narration_dna.md` (SM §42-A) e narre a abertura.

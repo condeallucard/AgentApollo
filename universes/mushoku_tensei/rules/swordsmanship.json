@@ -1,5 +1,6 @@
 {
   "source": "SM §19, §20",
+  "own_school": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33)", "field": "abilities.sword = {school: \"<id que não está em schools>\", rank, mechanics: {…}}", "rule": "escola criada pelo personagem: a mecânica vem da ficha, com o vocabulário das escolas do mundo; cada número vai até o maior das escolas do catálogo e cada regra composta (counter_on_parry, contest_bonus) vem igual à de uma delas; chave fora do vocabulário ou acima do teto: SCHOOL_MECHANICS. Escola do catálogo não leva mechanics na ficha. O rank sobe pelo feito de demonstração; tutor é bônus, não porta (rules/progression.json#tutor)", "damage": "técnica não tem dano: o dano de um estilo vem da escola (damage, damage_dice_fraction) ou da Herança (heritage_strike)"},
   "schools": {
     "deus_espada": {
       "name": "Estilo Deus-Espada",

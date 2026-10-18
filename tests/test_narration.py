@@ -173,6 +173,17 @@ class NarrationAuditTest(SandboxCase):
         text = "Ela solta, sem esforço, o Jutsushiki Hanten, depois o Murasaki e os olhos de Rikugan; atrás, o Zorvath."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
+    def test_titles_and_stage_names_are_registered(self):
+        """Achado do Grok Bot (dante_silverhawk T000001, C2): 'Viscondessa' (título de nobreza) e 'Vislumbre' (nome de
+        estágio de um traço) caíam no NAME_UNREGISTERED. Título de nobreza é termo de tratamento
+        (narration.json#honorifics); título da ficha e apelido do traço (aliases) são vocabulário da ficha."""
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("rules", "append", f"entities/characters/{PC}.json", "titles", "Maré Serena", reason="concedido:npc_bruno"),
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits",
+               {"id": "previsao", "name": "Olho da Previsão", "aliases": ["Vislumbre"]})])
+        text = "Na sala, a Viscondessa e o Barão esperam; Ana, a Maré Serena, vê pelo Vislumbre o Zorvath chegar."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
+
     def test_persist_first_ignores_loose_words(self):
         """Achado klein_caelwyn S0001: 33 turnos acusados porque 3 palavras soltas ("olhos", "cabelo", "veludo") de uma ficha
         futura apareciam em qualquer narração longa. Só a sequência descreve alguém, e não atravessa pontuação."""

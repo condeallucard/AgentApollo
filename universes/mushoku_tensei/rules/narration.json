@@ -13,8 +13,10 @@
     "epico": {"paragraphs": [5, 8], "epic_if_importance_at_least": 7}
   },
   "honorifics": {
-    "source": "rpg_adaptation — pronomes de tratamento com maiúscula que não são nome de ninguém (checagem NAMES / NAME_UNREGISTERED)",
-    "terms": ["Lady", "Lorde", "Sir", "Dom", "Dona", "Mestre", "Mestra", "Excelência", "Senhoria", "Alteza", "Majestade", "Santidade", "Eminência"]
+    "source": "rpg_adaptation — pronomes de tratamento e títulos de nobreza com maiúscula que não são nome de ninguém (checagem NAMES / NAME_UNREGISTERED; títulos: achado do Grok Bot, dante_silverhawk T000001)",
+    "terms": ["Lady", "Lorde", "Sir", "Dom", "Dona", "Mestre", "Mestra", "Excelência", "Senhoria", "Alteza", "Majestade", "Santidade", "Eminência",
+              "Imperador", "Imperatriz", "Rei", "Rainha", "Príncipe", "Princesa", "Duque", "Duquesa", "Marquês", "Marquesa", "Conde", "Condessa",
+              "Visconde", "Viscondessa", "Barão", "Baronesa", "Cavaleiro", "Dama"]
   },
   "earth_terms": {
     "source": "SM §5-A (nativos não usam conceitos da Terra) — lista de referência, rpg_adaptation; cresce com o jogo",

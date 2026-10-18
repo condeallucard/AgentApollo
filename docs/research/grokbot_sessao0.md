@@ -72,3 +72,42 @@ graça até o teto. Nada fica infinito.
 - PV como piso + fórmula: mudaria a ficha do Klein no meio da S0008, por um ganho de ~6%.
 - `gm/turno_rapido.md`: repetiria regras, que é justamente a crítica (e).
 - Checar nome entre campanhas: as campanhas são mundos separados.
+
+## Segunda leva: lacunas 22–34 (`e0321cb`, revisão do build)
+
+Conferi cada afirmação no código e todas batiam. A "suspeita de número" não é bug. O golpe de rank Rei
+com espada dá 1d8 + 11d8 + mod, igual aos 12d8 de um feitiço Rei (`ranks.json#spell_damage`); é a
+paridade da nota de `combat.json#sword_rank_extra_damage`, e contra o piso de PV de 300 são uns 5 golpes.
+
+| Item | Decisão do autor | Onde |
+|---|---|---|
+| Escola própria (22, 23) | escola na ficha com o teto do catálogo; técnica sem dano | `swordsmanship.json#own_school`, `SCHOOL_MECHANICS` |
+| Arma conjurada (24) | a arma está no inventário ou é conjurada por traço | `combat.json#weapon_carried`, `WEAPON_NOT_CARRIED` |
+| Aparar pela Herança (25) | traço `parry_with` usa o rank da disciplina | `combat.json#defense.parry_with` |
+| PV da barreira e área que fere (28) | PV = 2 golpes médios do mesmo rank; área = barreira + dano a quem cruza | `combat.json#barrier.scale` |
+| Canto herdado e item carregado (27) | o texto é estética; a carga paga mana e tempo do canto pleno | `magic.json#amplification_chant.inherited`, `#circles.charged_item` |
+| Patrono visível (29) | **só o PC vê**; mostrar é marco a pedido do jogador | `origins.json#patron.visibility`, `PATRON_HIDDEN`, `PATRON_REVEAL` |
+| Estágio de bênção (30) | campo `stage`, sobe só com a recompensa | `rewards.json#…bencao_melhoria.stage`, `BLESSING_STAGE` |
+| CA de visão (33) | `ac_max` não soma entre traços, vale o maior | `attributes.json#derived.ac.traits` |
+| Miko nobre (32) | não é posse, mas é cobiçado | `origins.json#traits.birth_blessings.social_rule` |
+| Nomes de lugar (34) | deixa livre | — |
+
+Fechados sem decisão: bênção do patrono na criação é livre e o rank mínimo vale em jogo (31: já era
+`no_slot_limit`); a ordem barreira × aparar já está definida, porque a barreira para antes do dado e o
+aparar vem depois do acerto (26).
+
+**Fontes:** bônus do mesmo tipo vale o maior, o bônus tipado do Pathfinder 2e
+([Archives of Nethys](https://2e.aonprd.com/Rules.aspx?ID=2279), [RPGBOT](https://rpgbot.net/p2/how-to-play/math));
+o 5e faz o mesmo só com efeitos de mesmo nome, DMG p. 252
+([discussão](https://www.enworld.org/threads/combining-magical-effects.491333/)), por isso o modelo é o do PF2e.
+
+**Medições:**
+- Arma no inventário: na `klein_caelwyn`, 9 turnos com ataque, todos desarmados. A checagem nova não
+  barraria nenhum. Nos testes, 24 fixtures atacavam com espada sem tê-la e ganharam a arma (`support.ARMS`).
+- Patrono como ator na Klein: 15 eventos, só 1 com outra testemunha (Margit, T000089). A checagem roda
+  só no `apply`, então os turnos antigos ficam como estão.
+- PV da barreira, SM × novo: Avançado 30 → 36, Santo 40 → 72, Rei 50 → 108, contra golpes médios de
+  18, 36 e 54. Com o SM, a barreira de mesmo rank segurava 1,7, 1,1 e 0,9 golpe; agora segura 2 em todo
+  rank.
+- Escola própria: o teto é por número, então ela pode juntar o melhor das três escolas (CA +2,
+  iniciativa +2, dano +2). É generoso de propósito (a proposta erra para cima) e fica de olho no jogo.

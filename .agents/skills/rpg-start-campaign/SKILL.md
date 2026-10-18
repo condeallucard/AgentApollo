@@ -30,12 +30,13 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
    Detalhes: `gm/character_creation.md`. Limites de conteúdo fixos:
    `policies/content.md`.
 
-3. **Primeiro turno** (`turn new … --type creation.setup`, `intent.actor:
-   null`): `create` do PC e do patrono (se houver), NPCs iniciais, locais,
-   facções **com soberania**, 3–5 fios, mapa político, quests (recompensa na
-   faixa do rank), conhecimento, agent states, memória persistente; campo
-   `config` com o bloco ⚙️ CONFIG completo (antecedente obrigatório para
-   Reencarnado); `scene` e `menu`. Depois:
+3. **A criação em etapas** (`gm/character_creation.md` §5): três turnos
+   `creation.*` pelo `turn add`, uma ficha por lote, até 32 KB cada:
+   `creation.setup` (PC, patrono, `config` com o bloco ⚙️ CONFIG completo,
+   antecedente obrigatório para Reencarnado), `creation.npc` (elenco,
+   conhecimento, agent states), `creation.world` (locais, facções **com
+   soberania**, 3–5 fios, mapa político, quests na faixa do rank, memória
+   persistente, `scene` e `menu`). Aplique cada um:
    ```bash
    python3 -m engine apply <id> <turno>   # o id que o `turn new` devolveu
    python3 -m engine validate <id>

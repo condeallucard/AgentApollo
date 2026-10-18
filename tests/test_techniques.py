@@ -11,7 +11,7 @@ from __future__ import annotations
 import itertools
 import unittest
 
-from support import PC, SandboxCase, character, create, op
+from support import ARMS, PC, SandboxCase, character, create, op
 
 from engine import checks
 from engine import rules as R
@@ -45,7 +45,7 @@ class TechniqueTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "TECHNIQUE")
 
     def test_sm_catalog_technique_brings_its_mechanics_to_the_attack(self):
-        lilia = character("npc_lilia", attrs={"FOR": 15}, sword_rank="avancado")
+        lilia = character("npc_lilia", attrs={"FOR": 15}, sword_rank="avancado", carried=ARMS)
         lilia["abilities"]["techniques"] = [{"name": "Golpe da Luz", "rank": "avancado", "source": "tutor:npc_bruno"}]
         lobo = character("npc_lobo_x", hp=30, mana=(0, 0))
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_lilia.json", lilia),

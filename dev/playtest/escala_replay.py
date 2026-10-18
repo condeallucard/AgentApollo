@@ -41,6 +41,11 @@ check("os avisos novos disparam na campanha real", warned() == sorted(NEW), ", "
 attempt(C, "ajuste da escala", "OK", "meta.ledger", menu=None, narrative="", state_changes=[
     op(K, "stats.hp.max", 300), op(K, "stats.hp.current", 300), op(L, "stats.hp.max", 160), op(L, "stats.hp.current", 160),
     op(G, "stats.hp.max", 160), op(G, "stats.hp.current", 160),
+    # o duelo do bench é de espada: na cópia, os dois a carregam (rules/combat.json#weapon_carried, 2026-10-17)
+    op(K, "inventory.carried", {"id": "item_espada_bench", "name": "Espada de treino", "qty": 1, "weight_kg": 1.5,
+                                "value_copper": 800, "weapon": "espada"}, "append"),
+    op(L, "inventory.carried", {"id": "item_espada_bench", "name": "Espada de treino", "qty": 1, "weight_kg": 1.5,
+                                "value_copper": 800, "weapon": "espada"}, "append"),
     op(K, "stats.casual_feats", {"CAR": ["a sala se cala quando ele tira a faixa", "o guarda abre o portão sem perguntar"],
                                  "CON": ["lê o salão inteiro pela mana sem parar de andar", "sente o feitiço antes do primeiro gesto"]}),
     op(K, "abilities.techniques[name=Corte Celeste].source", "tutor:npc_lorenz"),

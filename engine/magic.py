@@ -84,6 +84,20 @@ def heritage_power(ch: dict, discipline: str) -> dict | None:
     return None
 
 
+def _release_power(ch: dict, caster: str, discipline: str, name: str | None) -> dict:
+    """Poder herdado que se libera: o estágio é do poder (SM XI-5). Com estágios diferentes na disciplina, --power diz
+    qual (achado do Grok Bot, dante_silverhawk item 6: valia o estágio do primeiro)."""
+    cands = [p for p in (ch.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict) and p.get("discipline") == discipline]
+    if name is not None:
+        cands = [p for p in cands if p.get("name") == name]
+    if not cands:
+        raise EngineError("RELEASE_LOCKED", f"{caster} não tem poder herdado {name + ' ' if name else ''}em {discipline} (abilities.heritage; SM XI-5)")
+    if len({p.get("stage") for p in cands}) > 1:
+        raise EngineError("HERITAGE_AMBIGUOUS", f"{discipline} tem poderes herdados em estágios diferentes: diga qual com --power "
+                                              f"({', '.join(repr(p.get('name')) for p in cands)})")
+    return cands[0]
+
+
 def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     """Menor ``mechanics.heritage_cost_multiplier`` entre os traços (1.0 sem nenhum) e o id do traço que o deu."""
     best, source = 1.0, None
@@ -103,7 +117,7 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
-              forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
+              power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
               afford: bool = True) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``)."""
@@ -160,11 +174,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         her = u.rules("origins")["origins"]["heritage"]
         if release not in RELEASES:
             raise EngineError("BAD_RELEASE", f"estágio de liberação válido: {', '.join(RELEASES)} (SM XI-5)")
-        power = heritage_power(ch, discipline)
-        if power is None:
-            raise EngineError("RELEASE_LOCKED", f"{caster} não tem poder herdado em {discipline} (abilities.heritage; SM XI-5)")
-        if RELEASES.index(release) > RELEASES.index(power.get("stage", "contida")):
-            raise EngineError("RELEASE_LOCKED", f"{power.get('name')}: estágio destravado é '{power.get('stage')}', não '{release}' "
+        chosen = _release_power(ch, caster, discipline, power)
+        if RELEASES.index(release) > RELEASES.index(chosen.get("stage", "contida")):
+            raise EngineError("RELEASE_LOCKED", f"{chosen.get('name')}: estágio destravado é '{chosen.get('stage')}', não '{release}' "
                                                 f"(destrave por marco, rules/origins.json#heritage.release_stages)")
         if overcharge > int(her.get("max_overcharge_with_release", 10)):
             raise EngineError("BAD_OVERCHARGE", f"com liberação a sobrecarga para em ×{her.get('max_overcharge_with_release', 10)}: "
@@ -241,7 +253,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         rec["mixed_check"] = mixed_degree
     if release is not None:
         rec["release"] = release
-        rec["heritage_power"] = heritage_power(ch, discipline).get("name")
+        rec["heritage_power"] = chosen.get("name")
     if metodo is not None:
         rec["metodo"] = str(metodo).strip()
     prov = [f"{discipline}={disc_rank} (ficha {caster})" if mixed is None else
@@ -374,7 +386,7 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
                               chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
-                              metodo=rec.get("metodo"), mixed_degree=degree)["cast"]
+                              metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree)["cast"]
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue

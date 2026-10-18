@@ -49,8 +49,8 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
    **A escala sai do engine, não do narrador:** a linha 📐 diz quanto o
    sucesso entrega, e o feito casual (sem dado) vem com as imagens ✨ da ficha.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
-   aconteceu, decida a reação com o conhecimento dele (`knows`). Registre
-   `npc_decisions` com `uses_knowledge` e `perceived`.
+   aconteceu, decida a reação com o conhecimento dele (`knows`) e registre
+   com o pedaço `npc` (`--uses`).
 4. **World** (`agents/world.md`): quanto tempo passou? Algum gatilho? Já
    passaram `config.npc_initiative_every_turns` turnos sem iniciativa de
    NPC (o `recap` avisa)? Se sim, um NPC estabelecido age agora.
@@ -61,20 +61,30 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
 
 ## 4. ATUALIZAR (persistir antes de narrar)
 
-Preencha o registro do turno (formato em `docs/state_format.md`):
-`intent`, `resolution`, `state_changes` (com `by`), `npc_decisions`,
-`knowledge_changes`, `facts`, `rumors`, `events` (com `witnesses`),
-`memory`, `time.advance_minutes`, `scene`, `menu`, `mentions`,
-`content_flags` e a `narrative` (escrita **a partir** da resolução; é o
-texto inteiro mostrado ao jogador, com 🎲/⚙️ e o menu — `agents/narrator.md`).
+Monte o registro com `turn add`, um pedaço por linha (gramática em
+`engine/README.md`; o JSON à mão segue valendo, `docs/state_format.md`):
 
 ```bash
+python3 -m engine turn add <c> <<'FIM'
+op inc pc_x money.copper -50 --reason compra
+event social "Ana pede ajuda a Bruno" --witnesses npc_bruno
+npc npc_bruno "aceita" --uses K0012
+menu "…" "…" "…" "…" "…"
+set scene.situation "…"
+set narrative --from narr.md
+FIM
 python3 -m engine apply <c> T…
 ```
 
-- Recusado → nada foi gravado. Leia os erros, corrija o registro e
-  aplique de novo. **Não narre um resultado recusado.**
-- Turno descartado: `python3 -m engine turn discard <c> T…`.
+O engine deduz arquivo, ator, local, `perceived` e PV de ficha nova; `set`
+cobre o resto (`intent.*`, `resolution`, `memory.*`, `time.*`, `mentions`).
+Cada lote passa pelo `apply` sem gravar: com erro, nada é gravado e a
+mensagem dá a linha e a correção. A `narrative` é o texto inteiro mostrado
+ao jogador, escrita **a partir** da resolução, com 🎲/⚙️ e o menu.
+
+- Recusado → nada foi gravado. Leia os erros (os não óbvios: tabela de
+  `gm/save_and_resume.md`), corrija e aplique de novo, ou `turn discard
+  <c> T…`. **Não narre um resultado recusado.**
 - **Cargo, investigação ou delegação criados em cena** gravam o escopo no
   fato (`gm/governance.md`, "Cargos e mandatos").
 - **Sem Python:** aplique cada operação editando os JSON, siga a
@@ -84,11 +94,10 @@ python3 -m engine apply <c> T…
 
 ## 5. REGISTRAR
 
-O `apply` já grava: eventos no ledger, conhecimento automático das
-testemunhas, linha episódica, memória persistente, crônica (importância
-≥ 6), cena e menu em `scene.json`, contadores do mundo vivo e, se o dia
-mudou, o **tick do mundo**. Leia as pendências (`▶ pendente`) e trate-as
-no turno seguinte ou num turno `world.tick`.
+O `apply` grava ledger, conhecimento das testemunhas, memória, cena com o
+menu, contadores do mundo vivo e, se o dia mudou, o **tick do mundo**. Leia
+as pendências (`▶ pendente`) e trate-as no turno seguinte ou num turno
+`world.tick`.
 
 ## 6. NARRAR
 
@@ -106,8 +115,3 @@ spell, defend, flee) · `explore.*` (search, travel, investigate) ·
 `magic.*` (cast, ritual, craft) · `trade.*` (buy, sell, negotiate) ·
 `train.*` · `rest.*` · `quest.*` · `time.*` (skip, travel, rest) ·
 `world.*` (tick, npc) · `creation.*` · `meta.*` (retcon).
-
-## Recusado pelo `apply`
-
-A mensagem diz a correção; as que não são óbvias estão na tabela de
-recuperação de `gm/save_and_resume.md`.

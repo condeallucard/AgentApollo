@@ -9,6 +9,8 @@
   "ranks": ["iniciante", "intermediario", "avancado", "santo", "rei", "imperial", "deus"],
   "guild_ranks": ["F", "E", "D", "C", "B", "A", "S"],
   "max_reincarnated_per_campaign": 1,
+  "turn_size_cap": {"default": 16000, "creation": 32000, "source": "rpg_adaptation",
+                    "note": "bytes do que o DM escreve num turno (JSON compacto, sem os campos do engine); acima, TURN_LARGE (aviso). 16 KB = 2× a mediana da klein_caelwyn (7,9 KB em 202 turnos; dispara em 6, todos compostos); a criação vai em etapas de até 32 KB (achado do Grok Bot, dante_silverhawk T000001 com 106 KB; decisão do autor, 2026-10-18)"},
   "rules_dir": "rules",
   "policies": {
     "narration": "policies/narration.md",

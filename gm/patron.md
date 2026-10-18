@@ -54,8 +54,9 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   fala com ele (também em pensamento), a resposta vem de onde ele está. O
   sinal de intervenção (um som que some) acompanha a aparição, não a
   substitui. Patrono `presente` narrado só como voz na cabeça é o dial
-  errado. O detalhe da campanha (quem o vê, onde costuma ficar) fica no
-  DNA da narração.
+  errado. Só o PC o vê e ouve: mostrá-lo a alguém é marco a pedido do
+  jogador (`config.patron.revealed_to`; `PATRON_HIDDEN`). Onde costuma
+  ficar é DNA da narração.
 - **Nem mudo, nem onipresente:** intervenção direta de poder é difícil e
   raríssima para um deus de fora. Aparição material calibrada: o
   patrono-pai forte aparece no casamento e segura o ombro no luto — sem

@@ -12,8 +12,8 @@
     "tutor": {"name": "Tutor", "what": "alguém acima do PC naquela arte decide ensinar de forma continuada (training.<arte>.tutor)"},
     "acesso": {"name": "Acesso que vira poder", "what": "biblioteca, arquivo, cofre ou sala selada; só conta se o que sai de lá é técnica ou artefato, entregue no mesmo turno"},
     "contrato": {"name": "Contrato", "what": "invocação, espírito ou familiar que se liga ao PC"},
-    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono amplia uma bênção que o PC já tem", "requires_patron": true, "min_rank": "A"},
-    "bencao_nova": {"name": "Bênção nova", "what": "o patrono concede uma bênção nova", "requires_patron": true, "min_rank": "S"},
+    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono amplia uma bênção que o PC já tem", "requires_patron": true, "min_rank": "A", "stage": "abilities.traits[].stage (1, 2, 3…) com o mechanics do estágio: sobe 1 por recompensa desta categoria cujo item é o id do traço; sem ela, BLESSING_STAGE (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))"},
+    "bencao_nova": {"name": "Bênção nova", "what": "o patrono concede uma bênção nova", "requires_patron": true, "min_rank": "S", "creation": "na criação as bênçãos do patrono são livres (origins.json#traits.origin_blessings.no_slot_limit: o conceito manda); o rank mínimo vale em jogo"},
     "poder_politico": {"name": "Poder político", "what": "voto, jurisdição, veto ou cadeira que mexe no tabuleiro; só com o PC já no jogo político, e só dá poder (cargo com obrigação não é recompensa)",
                        "sheet": ["entities/characters/{pc}.json", "world/domains/*", "entities/factions/*", "world/political_map.json"]}
   },

@@ -1,7 +1,7 @@
-# Handoff do Dev — poda das regras em sessão própria; j3 pausado no T07 de 30; NPC pessoa e saber da Terra no main (2026-10-16)
+# Handoff do Dev — achados do Grok Bot resolvidos (selo do turno, criação em etapas); j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
+> Leia inteiro antes de agir; **comece pelo item 18**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -82,6 +82,37 @@
    com a fonte "Grok Bot", e o autor recebe um recado para o Grok Bot tirar o item da lista dele. Primeiro
    achado dele resolvido: **um cursor por mesa** (`campaigns/<c>/RETOMAR.md`, `dev/RETOMAR.md`;
    `engine retomar` sem `--mode` lista os cursores; o da raiz é o formato antigo e sai no próximo `/sair`).
+17. **Leva de 2026-10-17/18 (Grok Bot, sessão zero de `ulrich_silverhawk`; feita, no `main` e no `origin`).**
+   Lacunas 1–34, críticas a–e, criação passo a passo e nome repetido, todas com decisão do autor pelo pop-up:
+   `e45b6e1` (Herança ancorada em traço `discipline: "heranca"`, `mana_absorb` com teto de um descanso leve
+   por dia, dom emprestado `dom:<pc>` + `stats.mana.reserved`, piso por dial, `canon search`, teste de fonte
+   única) e `d13262e` (escola própria na ficha com teto, `WEAPON_NOT_CARRIED` + `conjured_weapon`, `parry_with`,
+   `ac_max` não soma, **patrono só o PC vê** `PATRON_HIDDEN`/`revealed_to`, `traits[].stage` com
+   `BLESSING_STAGE`, PV de barreira pela tabela). Registro: `docs/research/grokbot_sessao0.md`. OOC do SESSÃO
+   e recado do Grok entregues ao autor (perguntar se colou).
+   **Montador de turno no `main`** (`0d9a018`, fast-forward com o OK do autor; suíte 473 OK; chat dele arquivado,
+   worktree e branch apagados): `turn add op|event|npc|know|fact|menu|set`, cada lote validado pelo `apply`
+   sem gravar (`gm/turn.md` §4, `engine/README.md`, `docs/research/turn_builder.md`). OOC do `turn add` para o
+   SESSÃO e recado ao Grok entregues ao autor no fechamento (perguntar se colou).
+   **Achados novos do Grok, ainda não lidos a fundo** (chegaram no fechamento, `origin/mestre-grokbot`
+   `d4847de`, `6aeeeb4`): a campanha `dante_silverhawk` foi criada (T000001–T000002); o jogador decidiu a 29
+   (o patrono Aden só o PC vê, como a regra que entrou em `d13262e`); dois achados abertos: **turno aplicado
+   pode ser sobrescrito em silêncio** (integridade do estado: o primeiro da próxima leva) e turno de criação
+   escrito à mão com 106 KB (o montador ataca isso). Seguir o fluxo de sempre com eles.
+   Seguem esperando: j3 (T07) e os 3 achados dele, F6 do jogador cego.
+18. **Leva de 2026-10-18 (feita, no `main`): os dois achados novos do Grok e as lacunas da criação da
+   `dante_silverhawk`**, com as decisões do autor pelo pop-up. `5151395`: **selo do turno aplicado** (`seal`,
+   `campaign.json#sealed_from`, `TURN_TAMPERED` no `validate` e no `apply` idempotente; id abaixo do contador sumido
+   ou proposto também; turnos antigos e `applied: manual` ficam fora; `turn reseal --reason` com /retcon), sem trava
+   por campanha ("uma mesa tem um GM por vez", AGENTS §9), e o `attack --turn <aplicado>` que gravava o custo da
+   Herança no registro. `46a4921`: **teto `TURN_LARGE`** de 16 KB (`universe.json#turn_size_cap`; 2× a
+   mediana da `klein_caelwyn`, 5 de 201 turnos comuns) e **criação em três etapas** de até 32 KB pelo montador
+   (`gm/character_creation.md` §5, skill `rpg-start-campaign` §3); `via: "fora:<quem>"`; títulos e `aliases` de traço
+   no vocabulário; `truth.source: "@f<n>"`; `happened` no feito de antes (`EVENT_HAPPENED`); o feito visto semeia
+   fama (`HERITAGE_FAME`); `barrier_off_when` + `dormindo`; `cast --power` (`HERITAGE_AMBIGUOUS`; redutor segue por
+   disciplina). Registro em `dev/achados_feitos.md`. `dev/plano_montador_turno.md` saiu da árvore
+   (`b85dd9d:dev/plano_montador_turno.md`). OOC do SESSÃO e recado ao Grok entregues ao autor no chat (perguntar
+   se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
 
 ## 1. Estado
 

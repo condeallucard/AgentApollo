@@ -156,8 +156,77 @@ class AtomicityTest(SandboxCase):
             apply_turn(c, tid)
 
 
+class TurnSealTest(SandboxCase):
+    """Achado do Grok Bot (dante_silverhawk T000001, 2026-10-18): um segundo agente reescreveu por script um turno já
+    aplicado e nada acusou. O apply sela o registro (hash do conteúdo); o validate e o apply idempotente conferem
+    (eventos aplicados nunca são editados, AGENTS.md §4; correção só por /retcon). Decisão do autor: selo no
+    registro, sem trava por campanha, selo só daqui em diante."""
+
+    def edit(self, tid: str, **fields) -> None:
+        rel = f"turns/{tid}.json"
+        turn = self.c.load_copy(rel)
+        turn.update(fields)
+        self.c.write_now(rel, turn)
+
+    def codes(self) -> list[str]:
+        return validate_campaign(self.reopen()).codes()
+
+    def test_edited_applied_turn_is_caught(self):
+        tid = self.play(narrative="A vila acorda.")["turn"]
+        self.assertNotIn("TURN_TAMPERED", self.codes())
+        self.edit(tid, narrative="A vila dorme.")
+        self.assertIn("TURN_TAMPERED", self.codes())
+        with self.assertRaises(EngineError) as ctx:  # o apply idempotente não diz "já aplicado" sobre registro alterado
+            apply_turn(self.reopen(), tid)
+        self.assertEqual(ctx.exception.code, "TURN_TAMPERED")
+
+    def test_applied_turn_replaced_or_removed_is_caught(self):
+        tid = self.play()["turn"]
+        blank = turns_mod.blank_turn(self.c, "outra ação")
+        blank["turn"] = tid  # o caso do Grok: registro novo, proposto, por cima do aplicado
+        self.c.write_now(f"turns/{tid}.json", blank)
+        self.assertIn("TURN_TAMPERED", self.codes())
+        self.c.remove_now(f"turns/{tid}.json")
+        self.assertIn("TURN_TAMPERED", self.codes())
+
+    def test_turns_applied_before_the_seal_stay_valid(self):
+        """Campanha de antes do selo (a klein_caelwyn, 202 turnos): registro sem seal e campaign.json sem sealed_from."""
+        self.edit("T000001", seal=None)
+        meta = self.c.load_copy("campaign.json")
+        meta.pop("sealed_from")
+        self.c.write_now("campaign.json", meta)
+        self.assertNotIn("TURN_TAMPERED", self.codes())
+        tid = self.play()["turn"]
+        self.assertEqual(self.load("campaign.json")["sealed_from"], tid)
+        self.assertNotIn("TURN_TAMPERED", self.codes())
+        self.edit(tid, narrative="outra")
+        self.assertIn("TURN_TAMPERED", self.codes())
+
+    def test_turn_applied_by_hand_has_no_seal_to_check(self):
+        """Sem Python o GM aplica à mão e marca applied: manual (gm/turn.md §4): não há selo, e isso não é sobrescrita."""
+        tid = self.propose()
+        turn = self.c.load_copy(f"turns/{tid}.json")
+        turn.update(status="applied", applied="manual")
+        self.c.write_now(f"turns/{tid}.json", turn)
+        meta = self.c.load_copy("campaign.json")
+        meta["revision"] += 1
+        meta["counters"]["turn"] += 1
+        self.c.write_now("campaign.json", meta)
+        self.assertNotIn("TURN_TAMPERED", self.codes())
+
+    def test_reseal_needs_a_reason_and_leaves_a_trail(self):
+        tid = self.play()["turn"]
+        self.edit(tid, narrative="reconstruída a partir do estado")
+        with self.assertRaises(EngineError) as ctx:
+            turns_mod.reseal_turn(self.reopen(), tid, "")
+        self.assertEqual(ctx.exception.code, "BAD_ARGS")
+        turns_mod.reseal_turn(self.reopen(), tid, "/retcon aprovado: registro reconstruído")
+        self.assertNotIn("TURN_TAMPERED", self.codes())
+        self.assertEqual(self.load(f"turns/{tid}.json")["resealed"][0]["reason"], "/retcon aprovado: registro reconstruído")
+
+
 class SessionTest(SandboxCase):
-    SUMMARY = "\n".join(f"{s}\n- algo\n" for s in memory.SUMMARY_SECTIONS)
+    SUMMARY ="\n".join(f"{s}\n- algo\n" for s in memory.SUMMARY_SECTIONS)
 
     def test_session_review_lists_bonds_and_fame_left_unreviewed(self):
         """Revisão do autor (2026-10-07; klein_caelwyn): em 104 turnos o vínculo mudou 7 vezes, todas até T019, e o renome foi

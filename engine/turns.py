@@ -1,15 +1,25 @@
-"""Registros de turno: criar, descartar e o atalho de passagem de tempo.
+"""Registros de turno: criar, montar por pedaços, descartar e o atalho de passagem de tempo.
 
-A CLI (`turn new`, `turn discard`, `time advance`) e os testes usam estas
-funções; o agente sem Python segue o mesmo formato à mão
+A CLI (`turn new`, `turn add`, `turn discard`, `time advance`) e os testes usam
+estas funções; o agente sem Python segue o mesmo formato à mão
 (`docs/state_format.md`).
 """
 
 from __future__ import annotations
 
-from .apply import ApplyResult, apply_turn, turn_rel
+import argparse
+import copy
+import json
+import re
+import shlex
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .apply import ENGINE_FIELDS, ApplyResult, ValidationFailed, apply_turn, turn_rel
 from .campaign import Campaign
-from .errors import EngineError
+from .errors import EngineError, Report
+from .ops import OPS, apply_op
+from .validate import hp_max, turn_seal
 
 
 def next_turn_id(c: Campaign) -> str:
@@ -19,6 +29,8 @@ def next_turn_id(c: Campaign) -> str:
 def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor: str | None = "") -> dict:
     meta = c.meta
     clock = c.clock
+    if actor == "" and (intent_type or "").startswith("creation."):
+        actor = None  # o turno de criação não tem ator (gm/character_creation.md §5)
     return {
         "turn": next_turn_id(c), "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed",
         "applied": None, "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)},
@@ -48,6 +60,314 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
     return tid, False
 
 
+# ---------------------------------------------------------------- montador (turn add)
+FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
+           ("quest_", "quests"), ("loc_", "world/locations"))
+LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
+FREE = "6. Outra ação (descreva)"
+WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts)\[(\d+)\]|\bevento (\d+)\b")
+
+
+class _PieceParser(argparse.ArgumentParser):
+    def error(self, message):  # o lote inteiro é recusado, nunca o processo
+        raise EngineError("BAD_PIECE", message)
+
+
+def piece_parser() -> argparse.ArgumentParser:
+    p = _PieceParser(prog="turn add <c>", add_help=False)
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|menu|set")
+    o = sub.add_parser("op", add_help=False)
+    o.add_argument("kind", choices=OPS)
+    o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
+    o.add_argument("rest", nargs="*", help="[caminho] [valor JSON ou texto]")
+    o.add_argument("--reason")
+    o.add_argument("--by", default="gm")
+    o.add_argument("--match")
+    o.add_argument("--from", dest="src")
+    e = sub.add_parser("event", add_help=False)
+    e.add_argument("type")
+    e.add_argument("summary")
+    for flag in ("--actors", "--witnesses", "--location", "--public", "--extra"):
+        e.add_argument(flag)
+    e.add_argument("--importance", type=int)
+    e.add_argument("--offscreen", action="store_true")
+    n = sub.add_parser("npc", add_help=False)
+    n.add_argument("npc")
+    n.add_argument("decision")
+    for flag in ("--uses", "--perceived", "--agent-state"):
+        n.add_argument(flag)
+    n.add_argument("--initiative", action="store_true")
+    n.add_argument("--consent", action="store_true")
+    k = sub.add_parser("know", add_help=False)
+    k.add_argument("holder")
+    k.add_argument("belief")
+    k.add_argument("--source", required=True)
+    for flag in ("--about", "--via", "--fact"):
+        k.add_argument(flag)
+    k.add_argument("--confidence", default="high")
+    k.add_argument("--secret", action="store_true")
+    k.add_argument("--false", action="store_true", dest="inaccurate")
+    f = sub.add_parser("fact", add_help=False)
+    f.add_argument("statement")
+    for flag in ("--about", "--tags", "--by", "--domain"):
+        f.add_argument(flag)
+    f.add_argument("--secret", action="store_true")
+    m = sub.add_parser("menu", add_help=False)
+    m.add_argument("options", nargs="+")
+    m.add_argument("--free", default=FREE)
+    s = sub.add_parser("set", add_help=False)
+    s.add_argument("field")
+    s.add_argument("value", nargs="?")
+    s.add_argument("--from", dest="src")
+    s.add_argument("--append", action="store_true")
+    return p
+
+
+def _ids(text: str | None) -> list[str]:
+    return [x.strip() for x in (text or "").split(",") if x.strip()]
+
+
+def _obj(text: str, flag: str):
+    try:
+        return json.loads(text)
+    except ValueError as exc:
+        raise EngineError("BAD_PIECE", f"{flag}: JSON inválido ({exc})") from None
+
+
+def _value(raw: str | None, src: str | None):
+    """Valor JSON se for JSON (número, lista, objeto, true), senão o texto; --from lê de arquivo (.json = JSON)."""
+    if src:
+        try:
+            text = Path(src).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise EngineError("BAD_PIECE", f"--from: {exc}") from None
+        return _obj(text, "--from") if src.endswith(".json") else text.rstrip("\n")
+    try:
+        return json.loads(raw)
+    except (TypeError, ValueError):
+        return raw
+
+
+def _file_of(target: str) -> str:
+    if target.endswith(".json"):
+        return target
+    if "/" in target:
+        return target + ".json"
+    for prefix, folder in FOLDERS:
+        if target.startswith(prefix):
+            return f"{folder}/{target}.json"
+    raise EngineError("BAD_PIECE", f"alvo '{target}': id com prefixo {'/'.join(p for p, _ in FOLDERS)} ou caminho "
+                                   f"(agent_state/npc_x, relationships/npc_x, threads.json)")
+
+
+def _derive_hp(c: Campaign, sheet) -> None:
+    """Ficha nova sem PV ganha o da regra (SM §6): fórmula pela VIT ou o piso do rank (decisão do autor, 2026-10-18)."""
+    stats = sheet.get("stats") if isinstance(sheet, dict) and not sheet.get("stub") and not sheet.get("monster") else None
+    if not isinstance(stats, dict) or not isinstance((stats.get("attributes") or {}).get("VIT"), int):
+        return
+    hp = stats["hp"] = stats.get("hp") or {}
+    if isinstance(hp, dict) and hp.get("max") is None:
+        expected, floor, _, _ = hp_max(c, sheet)
+        hp["max"] = max(expected, floor)
+        hp.setdefault("current", hp["max"])
+
+
+def _op(c: Campaign, turn: dict, a) -> tuple:
+    rel = _file_of(a.target)
+    op = {"by": a.by, "op": a.kind, "file": rel}
+    rest = list(a.rest)
+    if a.kind == "create":
+        if len(rest) + bool(a.src) != 1:
+            raise EngineError("BAD_PIECE", "create <alvo> <documento JSON> (ou --from arquivo.json)")
+        op["value"] = _value(rest[0] if rest else None, a.src)
+        if rel.startswith("entities/characters/"):
+            _derive_hp(c, op["value"])
+    else:
+        if not rest:
+            raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: falta o caminho")
+        op["path"] = rest.pop(0)
+        if a.kind == "remove":
+            if rest:
+                raise EngineError("BAD_PIECE", "remove <alvo> <caminho> [--match JSON]: sem valor")
+            if a.match:
+                op["match"] = _obj(a.match, "--match")
+        elif len(rest) + bool(a.src) != 1:
+            raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: um valor só (texto com espaço vai entre aspas)")
+        else:
+            op["value"] = _value(rest[0] if rest else None, a.src)
+    if a.reason:
+        op["reason"] = a.reason
+    turn.setdefault("state_changes", []).append(op)
+    return "state_changes", len(turn["state_changes"]) - 1, rel
+
+
+def _event(c: Campaign, turn: dict, a) -> tuple:
+    ev = {"type": a.type, "summary": a.summary, "witnesses": _ids(a.witnesses)}  # ator e local sem valor: _late_defaults
+    if a.actors is not None:
+        ev["actors"] = _ids(a.actors)
+    if a.location:
+        ev["location"] = a.location
+    if a.importance is not None:
+        ev["importance"] = a.importance
+    if a.public:
+        ev["public_summary"] = a.public
+    if a.offscreen:
+        ev["offscreen"] = True
+    if a.extra:
+        extra = _obj(a.extra, "--extra")
+        if not isinstance(extra, dict):
+            raise EngineError("BAD_PIECE", "--extra: objeto JSON (ex.: {\"feat\": true, \"feat_rank\": \"B\"})")
+        ev.update(extra)
+    turn.setdefault("events", []).append(ev)
+    return "events", len(turn["events"]) - 1, None
+
+
+def _npc(c: Campaign, turn: dict, a) -> tuple:
+    d = {"npc": a.npc, "decision": a.decision, "uses_knowledge": _ids(a.uses)}  # perceived sem valor: _late_defaults
+    if a.perceived is not None:
+        d["perceived"] = _ids(a.perceived)
+    if a.initiative:
+        d["initiative"] = True
+    if a.consent:
+        d["consent"] = True
+    if a.agent_state:
+        d["agent_state"] = _obj(a.agent_state, "--agent-state")
+    turn.setdefault("npc_decisions", []).append(d)
+    return "npc_decisions", len(turn["npc_decisions"]) - 1, None
+
+
+def _know(c: Campaign, turn: dict, a) -> tuple:
+    item = {"belief": a.belief, "about": _ids(a.about), "source": a.source, "confidence": a.confidence}
+    for key, value in (("via", a.via), ("fact", a.fact), ("secret", a.secret or None), ("accurate", False if a.inaccurate else None)):
+        if value is not None:
+            item[key] = value
+    turn.setdefault("knowledge_changes", []).append({"holder": a.holder, "item": item})
+    return "knowledge_changes", len(turn["knowledge_changes"]) - 1, None
+
+
+def _fact(c: Campaign, turn: dict, a) -> tuple:
+    fact = {"statement": a.statement, "about": _ids(a.about), "tags": _ids(a.tags), "secret": a.secret}
+    fact.update({k: v for k, v in (("by", a.by), ("domain", a.domain)) if v})
+    turn.setdefault("facts", []).append(fact)
+    return "facts", len(turn["facts"]) - 1, None
+
+
+def _menu(c: Campaign, turn: dict, a) -> tuple:
+    turn["menu"] = {"options": a.options, "free": a.free}
+    return "menu", None, None
+
+
+def _set(c: Campaign, turn: dict, a) -> tuple:
+    head = re.split(r"[.\[]", a.field, maxsplit=1)[0]
+    if head in ENGINE_FIELDS:
+        raise EngineError("BAD_PIECE", f"'{head}' é do engine: rolagem vem de check/roll/attack --turn, feitiço de cast --turn, "
+                                       f"oráculo de oracle --turn; o resto o apply preenche")
+    if (a.value is None) == (a.src is None):
+        raise EngineError("BAD_PIECE", "set <campo> <valor> (ou --from arquivo)")
+    value = _value(a.value, a.src)
+    if isinstance(value, str) and a.field in LIST_FIELDS and not a.src:
+        value = _ids(value)
+    new, _, _ = apply_op(turn, {"op": "append" if a.append else "set", "path": a.field, "value": value})
+    turn.clear()
+    turn.update(new)
+    return a.field, None, None
+
+
+PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "menu": _menu, "set": _set}
+
+
+def _late_defaults(c: Campaign, turn: dict, origin: list[dict]) -> None:
+    """O que se deriva sai no fim do lote, para a ordem dos pedaços não mudar o turno (o replay achou eventos com o
+    local velho quando o `set scene.location` vinha depois): ator do turno, local da cena (fora de cena não tem
+    padrão) e perceived = os eventos do turno em que o NPC está (decisão do autor, 2026-10-18)."""
+    loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
+    actor = (turn.get("intent") or {}).get("actor")
+    events = turn.get("events") or []
+    for o in origin:
+        if o["field"] == "events":
+            ev = events[o["index"]]
+            ev.setdefault("actors", [actor] if actor else [])
+            if loc and not ev.get("offscreen"):
+                ev.setdefault("location", loc)
+        elif o["field"] == "npc_decisions":
+            d = turn["npc_decisions"][o["index"]]
+            d.setdefault("perceived", [f"@{i}" for i, e in enumerate(events) if d["npc"] in (e.get("actors") or []) + (e.get("witnesses") or [])])
+
+
+def _dry_run(c: Campaign, rel: str, turn: dict) -> tuple[list[dict], list[dict]]:
+    c.stage(rel, turn)
+    try:
+        return [], apply_turn(c, rel, dry_run=True).get("warnings", [])
+    except ValidationFailed as exc:
+        return exc.report.errors, exc.report.warnings
+    except EngineError as exc:
+        return [{"code": exc.code, "message": exc.message, "where": None}], []
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:  # pedaço com tipo errado não derruba o engine
+        return [{"code": "BAD_INPUT", "message": f"{type(exc).__name__}: {exc}", "where": None}], []
+    finally:
+        c.discard()
+
+
+def _key(e: dict) -> tuple:
+    return e.get("code"), e.get("message"), e.get("where")
+
+
+def _blame(err: dict, origin: list[dict]) -> dict:
+    """A linha do lote que causou o erro (o índice que o pedaço ganhou, ou o arquivo da operação)."""
+    m = WHERE.search(err.get("message") or "")
+    spot = None if not m else (m.group(1), int(m.group(2))) if m.group(1) else ("events", int(m.group(3)))
+    hit = next((o for o in origin if (o["field"], o["index"]) == spot or (o["file"] and o["file"] == err.get("where"))), None)
+    return dict(err, message=f"linha {hit['line']} ({hit['text']}): {err['message']}") if hit else err
+
+
+def add_pieces(c: Campaign, lines: list) -> dict:
+    """Acrescenta pedaços ao turno proposto. Cada linha é um pedaço (str no formato da CLI, ou lista de argumentos).
+    O lote é validado pelo próprio apply sem gravar: erro novo recusa o lote inteiro, nada é gravado
+    (decisão do autor, 2026-10-18); erro que já estava no turno sai como pendente."""
+    tid = next_turn_id(c)
+    rel = f"turns/{tid}.json"
+    before = c.load_copy(rel) if c.exists(rel) else None
+    if not before or before.get("status") != "proposed":
+        raise EngineError("NO_PROPOSED_TURN", f"não há turno proposto {tid}: crie com `turn new <c> --input \"…\" --type …`")
+    turn = copy.deepcopy(before)
+    parser = piece_parser()
+    origin = []
+    for n, line in enumerate(lines, 1):
+        if isinstance(line, str) and line.lstrip().startswith("#"):
+            continue
+        try:
+            argv = shlex.split(line) if isinstance(line, str) else [str(x) for x in line]
+        except ValueError as exc:  # aspas sem par
+            raise EngineError("BAD_PIECE", f"linha {n}: {exc}; nada gravado") from None
+        if not argv:
+            continue
+        text = shlex.join(argv)
+        text = text if len(text) <= 80 else text[:77] + "…"
+        try:
+            a = parser.parse_args(argv)
+            field, index, file = PIECES[a.piece](c, turn, a)
+        except EngineError as exc:
+            raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}; nada gravado") from None
+        origin.append({"line": n, "text": text, "field": field, "index": index, "file": file})
+    if not origin:
+        raise EngineError("BAD_PIECE", "nenhum pedaço (op|event|npc|know|fact|menu|set)")
+    _late_defaults(c, turn, origin)
+    errors, warnings = _dry_run(c, rel, turn)
+    # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo
+    # (o apply final ainda o pega); se o JSON à mão com erro virar comum, validar o lote também sem os pendentes
+    if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
+        old = {_key(e) for e in _dry_run(c, rel, before)[0]}
+        new = [e for e in errors if _key(e) not in old]
+        if new:
+            rep = Report()
+            rep.errors = [_blame(e, origin) for e in new if e["code"] != "POST_STATE_INVALID"] or new
+            rep.warnings = warnings
+            raise ValidationFailed(rep)
+    c.write_now(rel, turn)
+    events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
+    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings}
+
+
 def discard_turn(c: Campaign, ref: str) -> str:
     rel = turn_rel(c, ref)
     data = c.load_copy(rel)
@@ -60,6 +380,22 @@ def discard_turn(c: Campaign, ref: str) -> str:
     c.stage("campaign.json", meta)
     c.commit()
     return data.get("turn")
+
+
+def reseal_turn(c: Campaign, ref: str, reason: str) -> str:
+    """Sela de novo um registro aplicado que foi reconstruído (TURN_TAMPERED sem o original no git): só com /retcon
+    aprovado, e o motivo e o selo antigo ficam no registro."""
+    if not (reason or "").strip():
+        raise EngineError("BAD_ARGS", "turn reseal exige --reason (o /retcon aprovado que reconstruiu o registro)")
+    rel = turn_rel(c, ref)
+    data = c.load_copy(rel)
+    if data.get("status") != "applied":
+        raise EngineError("TURN_NOT_APPLIED", f"só se sela de novo turno aplicado ({data.get('turn')} está {data.get('status')})")
+    data.setdefault("resealed", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                            "reason": reason.strip(), "seal_was": data.get("seal")})
+    data["seal"] = turn_seal(data)
+    c.write_now(rel, data)
+    return data["turn"]
 
 
 def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str | None = None) -> ApplyResult:
