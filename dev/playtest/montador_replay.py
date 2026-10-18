@@ -1,4 +1,4 @@
-"""Replay do montador de turno (dev/plano_montador_turno.md §4) sobre uma CÓPIA isolada da klein_caelwyn.
+"""Replay do montador de turno (b85dd9d:dev/plano_montador_turno.md §4) sobre uma CÓPIA isolada da klein_caelwyn.
 
 Duas cópias da campanha no estado do commit BASE (revisão 137, próximo turno T000141) jogam os mesmos turnos
 reais, um a um: a cópia `json` aplica o registro original como o GM o escreveu; a cópia `montador` cria o turno

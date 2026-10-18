@@ -2,7 +2,7 @@
 
 > Pergunta: como dar ao GM comandos do engine que montam o registro do turno,
 > para ele não digitar o JSON inteiro à mão? Crítica (b) do Grok Bot
-> (`origin/mestre-grokbot:dev/achados_grokbot.md`). Plano: `dev/plano_montador_turno.md`.
+> (`origin/mestre-grokbot:dev/achados_grokbot.md`). Plano: `b85dd9d:dev/plano_montador_turno.md`.
 
 ## 1. O que o GM escreve hoje (medição)
 

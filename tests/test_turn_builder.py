@@ -1,7 +1,7 @@
 """Montador de turno (`turn add`): o GM monta o registro por pedaços, cada lote validado na hora.
 
 Regras: o `apply` é o único que grava estado e valida (AGENTS.md §4, §7); o montador só edita o turno
-proposto, e a validação do lote é o próprio `apply` sem gravar (dev/plano_montador_turno.md §2). Decisões do
+proposto, e a validação do lote é o próprio `apply` sem gravar (b85dd9d:dev/plano_montador_turno.md §2). Decisões do
 autor (2026-10-18): lote com erro é recusado inteiro; o engine preenche `perceived`, local e ator do evento e o
 PV de ficha nova (SM §6). As recusas testadas são as medidas na klein_caelwyn (docs/research/turn_builder.md §1).
 """

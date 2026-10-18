@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok Bot resolvidos e montador de turno no main; achados novos do Grok; j3 pausado no T07 de 30 (2026-10-18)
+# Handoff do Dev — achados do Grok Bot resolvidos (selo do turno, criação em etapas); j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 17**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 18**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -100,6 +100,19 @@
    pode ser sobrescrito em silêncio** (integridade do estado: o primeiro da próxima leva) e turno de criação
    escrito à mão com 106 KB (o montador ataca isso). Seguir o fluxo de sempre com eles.
    Seguem esperando: j3 (T07) e os 3 achados dele, F6 do jogador cego.
+18. **Leva de 2026-10-18 (feita, no `main`): os dois achados novos do Grok e as lacunas da criação da
+   `dante_silverhawk`**, com as decisões do autor pelo pop-up. `5151395`: **selo do turno aplicado** (`seal`,
+   `campaign.json#sealed_from`, `TURN_TAMPERED` no `validate` e no `apply` idempotente; id abaixo do contador sumido
+   ou proposto também; turnos antigos e `applied: manual` ficam fora; `turn reseal --reason` com /retcon), sem trava
+   por campanha ("uma mesa tem um GM por vez", AGENTS §9), e o `attack --turn <aplicado>` que gravava o custo da
+   Herança no registro. `46a4921`: **teto `TURN_LARGE`** de 16 KB (`universe.json#turn_size_cap`; 2× a
+   mediana da `klein_caelwyn`, 5 de 201 turnos comuns) e **criação em três etapas** de até 32 KB pelo montador
+   (`gm/character_creation.md` §5, skill `rpg-start-campaign` §3); `via: "fora:<quem>"`; títulos e `aliases` de traço
+   no vocabulário; `truth.source: "@f<n>"`; `happened` no feito de antes (`EVENT_HAPPENED`); o feito visto semeia
+   fama (`HERITAGE_FAME`); `barrier_off_when` + `dormindo`; `cast --power` (`HERITAGE_AMBIGUOUS`; redutor segue por
+   disciplina). Registro em `dev/achados_feitos.md`. `dev/plano_montador_turno.md` saiu da árvore
+   (`b85dd9d:dev/plano_montador_turno.md`). OOC do SESSÃO e recado ao Grok entregues ao autor no chat (perguntar
+   se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
 
 ## 1. Estado
 

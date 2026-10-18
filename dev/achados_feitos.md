@@ -4,6 +4,35 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, criação de `dante_silverhawk` (`origin/mestre-grokbot`, `6aeeeb4`;
+  `dev/grokbot_sessao0_notas.md`, "Criação da campanha") · **Turno de criação com 106 KB e as lacunas C1–C4 e
+  1–12.** **Resolvido** em `46a4921`, com as decisões do autor (pop-up de 2026-10-18; "o DM se perde em sessão
+  longa"): aviso `TURN_LARGE` acima de 16 KB do que o DM escreve num turno (`universe.json#turn_size_cap`; 2× a
+  mediana da `klein_caelwyn`, 7,9 KB; pega 5 de 201 turnos comuns, todos compostos) e **criação em três etapas** de
+  até 32 KB pelo montador, uma ficha por lote (`gm/character_creation.md` §5; os 71 KB escritos no Dante dariam
+  23,7 + 27,5 + 18,4 KB); `via: "fora:<quem>"` para quem contou sem ficha (C1); títulos de nobreza
+  (`narration.json#honorifics`), `titles` e `aliases` de traço no vocabulário de nomes (C2); `truth.source: "@f<n>"`
+  ou `"@<n>"` do próprio turno (C3); `happened` no feito de antes, só em `creation.*` (`EVENT_HAPPENED`), com a
+  data narrada na crônica (7); o feito de antes visto que destravou o estágio grava a fama (`HERITAGE_FAME`, 8);
+  `mechanics.barrier_off_when` + condição `dormindo` (4); estágio de liberação por poder, `cast --power`
+  (`HERITAGE_AMBIGUOUS`), com o redutor de custo ainda por disciplina, como o Klein usa (6); `turn new` de criação
+  sem ator (11); patrono sem `attributes`, como a `npc_apeiron` (9). **Sem código:** C4 (o `UNUSED_TRAIT` é o
+  lembrete do uso obrigatório); 1, 3 e 5 já estavam no `main` (`d13262e`: escola própria, `revealed_to`,
+  `BLESSING_STAGE`; o Grok criou a campanha antes dele); 2 (o piso do dial é regra: avisar o jogador); 10 (nomes
+  aprovados). Testes: `tests/test_creation.py`, `test_heritage.py`, `test_narration.py`.
+
+- 2026-10-18 · Grok Bot, `dante_silverhawk` T000001 (`origin/mestre-grokbot`, `6aeeeb4`) · **Turno aplicado pode
+  ser sobrescrito em silêncio.** Dois agentes montaram a criação ao mesmo tempo e o segundo reescreveu por script o
+  `turns/T000001.json` já aplicado; o estado ficou certo, mas o registro se perdeu. **Resolvido** em `5151395`, com as
+  decisões do autor (selo no registro, sem trava por campanha, selo só daqui em diante): o `apply` grava `seal`
+  (sha256 do conteúdo) e `campaign.json#sealed_from`; o `validate` e o `apply` idempotente acusam `TURN_TAMPERED`
+  quando o registro muda, some ou volta a proposto abaixo do contador; turnos de antes do selo e os `applied: manual`
+  ficam fora; `turn reseal <c> <T> --reason` para registro reconstruído com /retcon. Achado junto, do próprio
+  engine: `attack --turn <aplicado>` gravava o custo da Herança ou da barreira no registro antes de recusar
+  (`checks.py#_stage_inc`). Medido: nenhum turno alterado no histórico do git; nenhum falso positivo nas três
+  campanhas. Pesquisa: concorrência otimista dos event stores (a `base_revision` já é isso) e a trava velha do
+  `index.lock` do git. Testes: `tests/test_persistence.py#TurnSealTest`, `test_heritage.py`.
+
 - 2026-10-18 · Grok Bot, crítica (b) (`origin/mestre-grokbot:dev/achados_grokbot.md`) · **JSON do turno escrito
   à mão (~11 KB), caro e propenso a erro.** Medido na `klein_caelwyn`: 23% dos `apply` recusados (68 de 299), ~25
   deles nas decisões de NPC (K de outro dono ou id ainda por dar; `perceived` com descrição ou com o `E…`
@@ -13,7 +42,7 @@
   proposto por pedaços (`op`, `event`, `npc`, `know`, `fact`, `menu`, `set`) e valida cada lote pelo próprio
   `apply` sem gravar (`dry_run`), sem copiar regra. As mensagens de `NPC_UNKNOWN_KNOWLEDGE`, `perceived` e tipo de
   evento passaram a dizer a correção, nos dois caminhos. Pesquisa: `docs/research/turn_builder.md`; plano:
-  `dev/plano_montador_turno.md`; replay: `dev/playtest/montador_replay.py` (5/5 turnos reais com o mesmo estado).
+  `b85dd9d:dev/plano_montador_turno.md`; replay: `dev/playtest/montador_replay.py` (5/5 turnos reais com o mesmo estado).
   Testes: `tests/test_turn_builder.py`.
 
 - 2026-10-17 · Grok Bot, revisão do build de `ulrich_silverhawk` (`origin/mestre-grokbot`, `e0321cb`) · **13
