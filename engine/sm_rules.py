@@ -87,6 +87,13 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                 rep.error("PATRON_DIAL", f"patron.counterpart inválido: {patron['counterpart']} (SM XI-3)", where)
             if c.character(patron["id"]) is None:
                 rep.error("REF", f"o patrono {patron['id']} precisa existir como entidade (entities/characters/) — é NPC do mundo vivo (SM XI-3)", where)
+            tiers = [k for k in u.rules("progression").get("milestones", {}) if k not in ("validation", "source")]
+            for r in patron.get("revealed_to") or []:
+                ok = (isinstance(r, dict) and c.entity_exists(r.get("id") or "") and str(r.get("marco") or "").split(":", 1)[0] in tiers
+                      and len(str(r.get("marco")).split(":", 1)) == 2 and str(r["marco"]).split(":", 1)[1].strip())
+                if not ok:
+                    rep.error("PATRON_REVEAL", f"patron.revealed_to: {r!r} = {{id, marco: '<{'|'.join(tiers)}>:<o que aconteceu>'}}: "
+                                               f"mostrar o patrono é marco a pedido do jogador (rules/origins.json#patron.visibility)", where)
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
     if cfg.get("heritage") == "on":

@@ -39,6 +39,7 @@ Iniciativa: `python3 -m engine initiative <c> --actors pc_x,npc_y,npc_lobo_1 --t
 
 Para cada ação:
 1. **Ataque físico ou de monstro:** `attack <c> --attacker <id> --target <id> [--weapon espada] [--nonlethal] --turn T…`
+   (a arma está no inventário ou é conjurada por traço: `WEAPON_NOT_CARRIED`)
    rola o acerto (mod + rank, escala por rank) e, se acertar, o dano (arma
    + mod + escola + extra do rank; monstro pela tabela do rank) e já põe no
    turno o `inc stats.hp.current` com `reason: roll:<ids>`, parando em 0.
@@ -65,7 +66,8 @@ Para cada ação:
      desvantagem (`combat.json#nonlethal`).
    - **Defesa ativa** (`combat.json#defense`, SM §34 "Reação: aparar, contra
      de escola"): quem apanha reage **depois do acerto**, no mesmo comando.
-     `--apara` (quem tem rank de espada: d20 + FOR/AGI + rank, total ≥ o
+     `--apara` (quem tem rank de espada, ou traço `parry_with` com o rank da
+     disciplina: d20 + FOR/AGI + rank, total ≥ o
      golpe = aparado) ou `--esquiva` (qualquer um, só golpe físico: d20 +
      AGI, sem rank). Uma reação por rodada (o engine avisa quando gasta).
      - A reação do **PC é do jogador**: pergunte no começo da luta ("apara

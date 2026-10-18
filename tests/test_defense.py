@@ -13,7 +13,7 @@ import re
 import unittest
 from pathlib import Path
 
-from support import CID, PC, SandboxCase
+from support import ARMS, CID, PC, SandboxCase
 
 from engine import checks
 from engine.errors import EngineError
@@ -28,6 +28,11 @@ def scripted(*values):
 
 
 class DefenseTest(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        for cid in ("npc_bruno", "npc_carla", PC):
+            self.patch(cid, lambda d: d["inventory"]["carried"].extend(ARMS))
+
     def patch(self, cid, fn):
         path = self.root / "campaigns" / CID / "entities" / "characters" / f"{cid}.json"
         doc = json.loads(path.read_text(encoding="utf-8"))

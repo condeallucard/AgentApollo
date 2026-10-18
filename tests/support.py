@@ -74,6 +74,11 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
     }
 
 
+# quem ataca com arma a carrega (rules/combat.json#weapon_carried)
+ARMS = [{"id": "item_espada", "name": "Espada longa", "qty": 1, "weight_kg": 1.5, "value_copper": 800, "weapon": "espada"},
+        {"id": "item_arco", "name": "Arco curto", "qty": 1, "weight_kg": 1.0, "value_copper": 300, "weapon": "arco"}]
+
+
 def create(by: str, rel: str, value: dict) -> dict:
     return {"by": by, "op": "create", "file": rel, "value": value}
 

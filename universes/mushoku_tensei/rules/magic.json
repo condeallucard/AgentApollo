@@ -57,6 +57,7 @@
   },
   "amplification_chant": {
     "source": "SM §17 — silencioso que ESCOLHE encantar",
+    "inherited": "canto de outra obra (Herança) vale pelo tipo (nome declarado, curto, pleno, ritual): o texto é estética da narração, nunca condição (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))",
     "nome_declarado": {"time": "nenhum", "effect": "+10% potência"},
     "canto_curto": {"time": "ação bônus", "effect": "+50% potência OU precisão/alcance dobrados"},
     "canto_pleno": {"time": "1 rodada, interrompível", "effect": "conta como sobrecarga x3 sem pagar a mana extra"},
@@ -67,7 +68,7 @@
     "default_note": "o padrão do mundo é encantar (SM §17) e o encantamento completo do rank é o canto pleno; quem domina em silêncio e encanta SEMPRE amplifica. Silencioso é pedido do jogador (decisão do autor de 2026-10-11)"
   },
   "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "min_rank": "avancado", "check": {"attribute": "CON", "dc": 15}, "failure_mana_fraction": 0.5, "on_failure": "o feitiço não sai e custa metade da mana, como a interrupção do encantamento (SM §17; decisão do autor de 2026-10-11)", "spell_rank": "até o menor rank dos dois elementos", "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
-  "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro"},
+  "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro", "charged_item": "item carregado (pergaminho, tubo de mana): preparar paga a mana do feitiço e leva o tempo do canto pleno; soltar é uma ação, sem canto, uma vez; rank mínimo avançado (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))"},
   "healing_table": {
     "source": "SM §15 (tabela canônica corrigida e definitiva do projeto)",
     "iniciante": "cortes, contusões, ferimentos superficiais",

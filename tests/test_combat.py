@@ -13,7 +13,7 @@ from __future__ import annotations
 import itertools
 import unittest
 
-from support import PC, SandboxCase, character, create, op
+from support import ARMS, PC, SandboxCase, character, create, op
 
 from engine import checks
 from engine.apply import ValidationFailed, apply_turn
@@ -37,7 +37,7 @@ def wolf(cid="npc_lobo"):
 class CombatCase(SandboxCase):
     def setUp(self):
         super().setUp()
-        lilia = character("npc_lilia", name="Lilia", attrs={"FOR": 15, "AGI": 15}, hp=12, sword_rank="intermediario")
+        lilia = character("npc_lilia", name="Lilia", attrs={"FOR": 15, "AGI": 15}, hp=12, sword_rank="intermediario", carried=ARMS)
         lilia["abilities"]["sword"]["school"] = "deus_espada"
         self.play(intent={"type": "creation.npc"}, state_changes=[
             create("rules", "entities/characters/npc_lilia.json", lilia),
@@ -123,7 +123,7 @@ class AttackTest(CombatCase):
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
     def north(self):
-        norte = character("npc_norte", name="Kurt", attrs={"FOR": 15, "AGI": 15}, hp=20, sword_rank="intermediario")
+        norte = character("npc_norte", name="Kurt", attrs={"FOR": 15, "AGI": 15}, hp=20, sword_rank="intermediario", carried=ARMS)
         norte["abilities"]["sword"]["school"] = "deus_norte"
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_norte.json", norte)])
 
@@ -162,7 +162,7 @@ class AttackTest(CombatCase):
 
     def test_god_rank_damage_is_narrative_not_a_small_number(self):
         """Anti-nerf (SM §35; combat.json#sword_rank_extra_damage): espada Deus não vira '1d8+mod' — resolve na escala."""
-        god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus")
+        god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_espada_deus.json", god)])
         tid = self.propose(intent={"type": "combat.attack"})
         res = checks.run_attack(self.reopen(), "npc_espada_deus", "npc_lilia", weapon="espada", turn=tid, rng=scripted(10))
@@ -173,8 +173,8 @@ class AttackTest(CombatCase):
         self.assertNotIn("elite_duel", res["line"])  # Deus contra intermediário: a escala decide, não há duelo
 
     def test_elite_duel_is_flagged(self):
-        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo")
-        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei")
+        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo", carried=ARMS)
+        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
                                                                  create("rules", "entities/characters/npc_rei.json", rei)])
         res = checks.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
@@ -191,8 +191,8 @@ class AttackTest(CombatCase):
 
     def test_hit_without_roll_takes_its_size_from_the_rank_gap(self):
         """2+ ranks não rola (SM §34, erro 29) e o tamanho sai da distância, como no check (bench_escala P2): lobo D = intermediário."""
-        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo")
-        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei")
+        santo = character("npc_santo", name="Santo", attrs={"FOR": 16}, sword_rank="santo", carried=ARMS)
+        rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
                                                                  create("rules", "entities/characters/npc_rei.json", rei)])
         res = checks.run_attack(self.reopen(), "npc_santo", "npc_lobo", weapon="espada", rng=scripted(10))

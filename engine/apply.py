@@ -107,6 +107,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
     _check_absorption(c, turn, rep)
+    _check_patron_hidden(c, turn, rep)
+    _check_blessing_stage(c, turn, rep, original_docs)
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
@@ -775,6 +777,39 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
             if not tiers & set(need):
                 rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
+
+
+def _check_patron_hidden(c: Campaign, turn: dict, rep: Report) -> None:
+    """Só o PC vê o patrono (rules/origins.json#patron.visibility): evento em que ele age não tem outra testemunha,
+    a não ser quem o jogador já escolheu mostrar (config.patron.revealed_to, um marco)."""
+    meta = c.load("campaign.json")
+    patron = (meta.get("config") or {}).get("patron")
+    if not isinstance(patron, dict) or not patron.get("id"):
+        return
+    shown = {r.get("id") for r in patron.get("revealed_to") or [] if isinstance(r, dict)}
+    for i, e in enumerate(turn.get("events", []) or []):
+        if patron["id"] in (e.get("actors") or []):
+            others = (set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {patron["id"], meta.get("player_character")} - shown
+            if others:
+                rep.error("PATRON_HIDDEN", f"events[{i}]: {', '.join(sorted(others))} veria(m) {patron['id']}, que só o PC vê; mostrá-lo é "
+                                           f"marco a pedido do jogador (config.patron.revealed_to; rules/origins.json#patron.visibility)")
+
+
+def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Estágio de bênção sobe 1 por recompensa 'Bênção que cresce' com o id do traço (rules/rewards.json#categories.bencao_melhoria)."""
+    grants = [((e.get("reward") or {}).get("item")) for e in turn.get("events", []) or []
+              if (e.get("reward") or {}).get("category") == "bencao_melhoria"]
+    for rel, before in originals.items():
+        if not rel.startswith("entities/characters/") or not isinstance(before, dict):
+            continue
+        old = {t.get("id"): t.get("stage") for t in (before.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+        for t in (c.load(rel, {}).get("abilities") or {}).get("traits", []) or []:
+            if not isinstance(t, dict) or t.get("id") not in old or not isinstance(t.get("stage"), int):
+                continue
+            rise = t["stage"] - int(old[t["id"]] or 1)
+            if rise > grants.count(t["id"]):
+                rep.error("BLESSING_STAGE", f"{rel}: {t['id']} sobe {rise} estágio(s) com {grants.count(t['id'])} recompensa(s) "
+                                            f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
 
 
 def _check_absorption(c: Campaign, turn: dict, rep: Report) -> None:

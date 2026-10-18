@@ -541,6 +541,11 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     u = c.universe
     verb = "aparar" if how == "apara" else "esquivar"
     drank = actor_rank(de, "espada") if how == "apara" else target_rank(c, de, None, None)
+    parry_with = None
+    if how == "apara" and not drank:  # apara pela disciplina do traço (rules/combat.json#defense.parry_with)
+        ptid, pdisc = _trait_mechanic(u, de, "parry_with")
+        drank = R.discipline_rank(u, de, pdisc) if ptid else None
+        parry_with = f"apara com {pdisc}={drank} (traço {ptid}; rules/combat.json#defense.parry_with)" if drank else None
     if how == "apara" and not drank:
         raise EngineError("PARRY_NO_SWORD", f"{defender} não tem rank de espada: não apara (a reação dele é --esquiva; rules/combat.json#defense)")
     if spell_rank is not None:
@@ -562,7 +567,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
                                                               f"{att_rank} não pode {verb} (Golpe da Luz, SM §20)"]}
     dschool, dmech = _school(u, de)
     aschool, amech = _school(u, att)
-    mode, prov, all_reactions = "normal", [], defesa_total
+    mode, prov, all_reactions = "normal", [parry_with] if parry_with else [], defesa_total
     if how == "apara" and dmech.get("parry_advantage"):
         if amech.get("denies_parry_advantage"):
             prov.append(f"escola {aschool} de {attacker}: mais rápido que a reação, sem a vantagem de {dschool} (SM §20)")
@@ -619,8 +624,7 @@ def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
 
 
 def _school(u, ch: dict) -> tuple[str | None, dict]:
-    school = ((ch.get("abilities") or {}).get("sword") or {}).get("school")
-    return school, (u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics", {}) if school else {}
+    return R.school_mechanics(u, ch)
 
 
 def _engine_roll(c: Campaign, expr: str, purpose: str, turn: str | None, actor: str | None, rng, mode: str = "normal") -> dict:
@@ -796,6 +800,14 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     else:
         if not weapon or weapon not in combat["weapon_damage"] or weapon in WEAPON_META:
             raise EngineError("BAD_WEAPON", f"--weapon ∈ {[k for k in combat['weapon_damage'] if k not in WEAPON_META]}")
+        conjured = next((t.get("id") for t in (att.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)
+                         and weapon in (lambda w: w if isinstance(w, list) else [w])(R.trait_mechanics(u, t).get("conjured_weapon"))), None)
+        carried = any(isinstance(i, dict) and i.get("weapon") == weapon for i in (att.get("inventory") or {}).get("carried", []) or [])
+        if weapon not in ("desarmado", "improvisada") and not conjured and not carried:
+            raise EngineError("WEAPON_NOT_CARRIED", f"{attacker} não tem {weapon}: item com \"weapon\": \"{weapon}\" no inventário ou traço "
+                                                    f"com mechanics.conjured_weapon (rules/combat.json#weapon_carried)")
+        if conjured and not carried:
+            prov.append(f"{weapon} conjurada pelo traço {conjured}: não é desarmada, some sem mana (rules/combat.json#weapon_carried)")
         attr = u.attribute(attr or ("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
         base, touki = _effective_attr(u, att, attr)
         mod = R.modifier(u, base + touki)
