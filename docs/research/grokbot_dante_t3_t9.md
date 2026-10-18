@@ -39,6 +39,12 @@ Sem aviso do engine: 48 de 815 opções da Klein têm verbo de fala sem a fala, 
 [Microsoft, Event Sourcing](https://docs.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)).
 `memory.amend` acrescenta uma nota com o turno; o recap a mostra embaixo da memória.
 
+**Disputas (achado da revisão "o SM é norte").** O autor pediu para rever onde o SM segurou melhoria. A lista de
+disputas exigia seção do SM para caso novo, e o próprio teste usava "queda de braço" como caso recusado. Entraram 4
+casos de mesa com fonte (teste oposto do D&D 5e, PHB "Contests"; Quick Contest do GURPS): queda de braço (FOR),
+corrida (AGI), debate diante de quem julga (CAR + ofício) e jogo de estratégia (INT). No caso sem arte, a escala é a
+faixa do atributo (2+ faixas acima, sem dado), como no `check`.
+
 ## O resto
 
 - **Cabeçalho (T000004, T000006):** o engine monta a linha (📍 lugar · 🕰️ dia e período no fim do turno · 📅 até 4

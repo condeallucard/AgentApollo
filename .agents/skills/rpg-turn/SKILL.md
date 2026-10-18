@@ -43,7 +43,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      seguinte (`--initiative`), presente ou de fora, pela `trajectory` dele; iniciativa é
      avançar o próprio plano, não necessariamente procurar o PC (`gm/time_and_world.md`)
 5. **Montar** o registro: `python3 -m engine turn add <c>`, um pedaço por linha (`gm/turn.md` §4): `op`,
-   `event` (com `--witnesses`), `npc`, `know`, `fact`, `menu`, `set` (`intent.*`, `resolution`, `scene.*`,
+   `event` (com `--witnesses`), `npc`, `know`, `fact`, `rumor`, `schedule`, `thread`, `menu`, `set` (`intent.*`, `resolution`, `scene.*`,
    `memory.*`, `time.*`, `mentions`, `narrative --from <arquivo>`). Feito público do PC, importância ≥ 6:
    `--extra '{"feat": true, "feat_rank": "B"}'`; eco do mundo: `"echo_of"` + `"echo_kind"`
    (`rules/social.json#victory_echo`); recompensa que muda a ficha: `"reward_of"` + `"reward"`

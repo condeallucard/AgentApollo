@@ -407,13 +407,15 @@ def _contest_rank(u, ch: dict, kind: str | None, rank_of: str | None) -> tuple[s
 def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None = None, vs_attr: str | None = None,
                 rank_of: str | None = None, vs_rank_of: str | None = None, mode: str = "normal", purpose: str = "",
                 turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
-    """Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos que o SM
-    nomeia. Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie' do caso. A escala vem antes."""
+    """Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos da lista
+    (os do SM e os de mesa com fonte). Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie'
+    do caso. A escala vem antes: rank da arte, ou a faixa do atributo no caso sem arte."""
     u = c.universe
     table = u.rules("checks").get("contests") or {}
+    social = u.rules("checks")["social_dc"]
     spec = table.get(case)
     if not isinstance(spec, dict):
-        raise EngineError("CONTEST_UNKNOWN", f"disputa fora da lista fechada do SM: {case} "
+        raise EngineError("CONTEST_UNKNOWN", f"disputa fora da lista: {case} "
                                              f"({', '.join(k for k, v in table.items() if isinstance(v, dict))}; rules/checks.json#contests)")
     allowed = [u.attribute(a) for a in spec["attributes"]]
     sides = []
@@ -429,15 +431,23 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         rb = R.attack_bonus(u, rank) if rank else 0
         school, smech = _school(u, ch)
         cb = int((smech.get("contest_bonus") or {}).get(case, 0))  # Deus-Norte: +fintas/desarmes (SM §19)
-        sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)) + cb,
+        cat = (ch.get("profile") or {}).get("social_category") or "comum"
+        tb = int((social.get(cat) or {}).get("training", 0)) if spec.get("training") else 0  # debate: o ofício soma
+        sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)) + cb + tb,
                       "art": art, "rank": rank, "note": f"{who}: {a} {value} → {R.modifier(u, value):+d}"
                       + (f" · {art} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")
-                      + (f" · escola {school} {cb:+d} (rules/swordsmanship.json#schools)" if cb else "")})
+                      + (f" · escola {school} {cb:+d} (rules/swordsmanship.json#schools)" if cb else "")
+                      + (f" · ofício {cat} {tb:+d}" if tb else "")})
     me, other = sides
     scale = R.scale_resolution(u, me["rank"], other["rank"]) if me["rank"] and other["rank"] else "normal"
+    if spec.get("rank") is None:  # caso sem arte: a faixa do atributo é a escala (rules/attributes.json#task_bands)
+        gap = R.band_index(u, me["value"]) - R.band_index(u, other["value"])
+        far = int(u.rules("attributes")["task_bands"].get("casual_if_gap_at_least", 2))
+        scale = "auto_success" if gap >= far else "disadvantage" if gap <= -far else "normal"
     prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"]]
     if scale != "normal":
-        prov.append(f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
+        prov.append(f"escala: {me['attr']} {me['value']} vs {other['value']} em faixas → {scale} (rules/attributes.json#task_bands)"
+                    if spec.get("rank") is None else f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
     base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case}
     if scale == "auto_success":
         record = dict(base, actor=actor, attribute=me["attr"], vs=vs, dc=None, dc_basis=f"disputa '{case}': 2+ ranks acima, sem dado",

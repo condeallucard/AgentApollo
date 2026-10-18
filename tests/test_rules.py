@@ -516,9 +516,22 @@ class WhoResistsTest(SandboxCase):
         self.assertEqual(self.code(PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")
         checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
 
+    def test_table_contests_with_a_source_scale_by_attribute_band(self):
+        """rules/checks.json#contests (decisão do autor, 2026-10-18: a lista fechada no SM recusava queda de braço e corrida):
+        caso de mesa com fonte; sem arte, a faixa do atributo é a escala; no debate, o ofício soma como na resistência social."""
+        res = checks.run_contest(self.c, PC, "queda_de_braco", "npc_bruno", rng=scripted(15, 10))
+        self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"], res["roll"]["mode"]), (-1, 2, "normal"))
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "stats.attributes.FOR", 18, reason="marco:teste")])
+        self.assertEqual(checks.run_contest(self.reopen(), "npc_bruno", "queda_de_braco", PC)["roll"]["degree"], "auto_success")
+        self.assertEqual(checks.run_contest(self.reopen(), PC, "queda_de_braco", "npc_bruno", rng=scripted(10))["roll"]["mode"], "dis")
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
+        res = checks.run_contest(self.reopen(), PC, "debate", "npc_bruno", rng=scripted(10))
+        self.assertEqual(res["opponent_roll"]["modifier"], 4)  # CAR 10 → +0, elite +4
+        self.assertIn("ofício elite_mortal +4", res["provenance"])
+
     def test_contest_is_a_closed_list_and_the_actor_must_beat_the_total(self):
         with self.assertRaises(EngineError) as ctx:
-            checks.run_contest(self.c, PC, "queda_de_braco", "npc_bruno")
+            checks.run_contest(self.c, PC, "duelo_de_poesia", "npc_bruno")
         self.assertEqual(ctx.exception.code, "CONTEST_UNKNOWN")
         with self.assertRaises(EngineError) as ctx:
             checks.run_contest(self.c, PC, "contramagia", "npc_bruno", attr="CAR")
