@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .apply import ENGINE_FIELDS, ApplyResult, ValidationFailed, apply_turn, turn_rel
+from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, apply_op
@@ -73,9 +74,25 @@ class _PieceParser(argparse.ArgumentParser):
         raise EngineError("BAD_PIECE", message)
 
 
+PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
+  op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
+      alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
+  event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON
+  npc <id> <decisão>               --uses K… --perceived --initiative --consent --agent-state JSON
+  know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
+  fact <afirmação>                 --about --tags --by --domain --secret
+  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N> (rumor antigo)
+  schedule <dia|+N> <descrição>    --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
+  thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
+  menu <1> <2> <3> <4> <5>         --free
+  set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
+                                   memory.episodic, memory.persistent, memory.amend, narrative…)
+o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
+
+
 def piece_parser() -> argparse.ArgumentParser:
     p = _PieceParser(prog="turn add <c>", add_help=False)
-    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|menu|set")
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|thread|menu|set")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
     o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
@@ -112,6 +129,28 @@ def piece_parser() -> argparse.ArgumentParser:
     for flag in ("--about", "--tags", "--by", "--domain"):
         f.add_argument(flag)
     f.add_argument("--secret", action="store_true")
+    r = sub.add_parser("rumor", add_help=False)
+    r.add_argument("statement")
+    r.add_argument("--origin", required=True)
+    for flag in ("--about", "--event", "--as", "--since"):
+        r.add_argument(flag)
+    r.add_argument("--accurate", action="store_true")
+    sc = sub.add_parser("schedule", add_help=False)
+    sc.add_argument("day")
+    sc.add_argument("description")
+    for flag in ("--at", "--type", "--location", "--actors"):
+        sc.add_argument(flag)
+    sc.add_argument("--importance", type=int)
+    sc.add_argument("--agenda", action="store_true")
+    th = sub.add_parser("thread", add_help=False)
+    th.add_argument("id")
+    th.add_argument("title")
+    for flag in ("--nature", "--hook"):
+        th.add_argument(flag, required=True)
+    for flag in ("--on-complete", "--related"):
+        th.add_argument(flag)
+    th.add_argument("--clock", type=int)
+    th.add_argument("--cadence", type=int)
     m = sub.add_parser("menu", add_help=False)
     m.add_argument("options", nargs="+")
     m.add_argument("--free", default=FREE)
@@ -252,6 +291,53 @@ def _fact(c: Campaign, turn: dict, a) -> tuple:
     return "facts", len(turn["facts"]) - 1, None
 
 
+def _rumor(c: Campaign, turn: dict, a) -> tuple:
+    r = {"statement": a.statement, "origin": a.origin, "about": _ids(a.about), "accurate": a.accurate}
+    r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as"))) if v})
+    if a.since:  # rumor antigo: dia absoluto ou -N dias (achado do Grok Bot, dante_silverhawk T000010)
+        if not re.fullmatch(r"-?\d+", a.since.strip()):
+            raise EngineError("BAD_PIECE", f"rumor --since: dia absoluto ou -N dias atrás (não '{a.since}')")
+        r["started_day"] = c.today() + int(a.since) if a.since.strip().startswith("-") else int(a.since)
+    turn.setdefault("rumors", []).append(r)
+    return "rumors", len(turn["rumors"]) - 1, None
+
+
+def _world_op(turn: dict, rel: str, path: str, value: dict) -> tuple:
+    turn.setdefault("state_changes", []).append({"by": "world", "op": "append", "file": rel, "path": path, "value": value})
+    return "state_changes", len(turn["state_changes"]) - 1, rel
+
+
+def _schedule(c: Campaign, turn: dict, a) -> tuple:
+    """Agendado com id do engine (o GM inventava o SCH; achado do Grok Bot, dante_silverhawk T000008): dia absoluto ou +N."""
+    day = a.day.strip()
+    if not re.fullmatch(r"\+?\d+", day):
+        raise EngineError("BAD_PIECE", f"schedule: dia absoluto ou +N dias (não '{day}')")
+    periods = c.universe.calendar().get("day_periods", {})
+    if a.at and a.at not in periods:
+        raise EngineError("BAD_PIECE", f"schedule --at: um período de rules/calendar.json#day_periods ({', '.join(periods)})")
+    taken = re.findall(r"SCH(\d+)", json.dumps(c.load("agent_state/world.json", {}).get("scheduled", [])) + json.dumps(turn.get("state_changes", [])))
+    ev = {"type": a.type or "world"}
+    ev.update({k: v for k, v in (("location", a.location), ("actors", _ids(a.actors)), ("importance", a.importance)) if v})
+    s = {"id": f"SCH{max(map(int, taken), default=0) + 1:04d}", "day": c.today() + int(day[1:]) if day.startswith("+") else int(day),
+         "description": a.description, "status": "pending", "event": ev}
+    if a.at:
+        s["at"] = a.at
+    if a.agenda:  # o PC sabe: entra no 📅 do cabeçalho (o agendado do mundo fica com o GM)
+        s["agenda"] = True
+    return _world_op(turn, "agent_state/world.json", "scheduled", s)
+
+
+def _thread(c: Campaign, turn: dict, a) -> tuple:
+    t = {"id": a.id, "title": a.title, "nature": a.nature, "status": "active", "hook": a.hook, "related": _ids(a.related)}
+    if a.clock:
+        t["clock"] = {"segments": a.clock, "filled": 0}
+        if a.cadence:
+            t["clock"].update(cadence_days=a.cadence, next_tick_day=c.today() + a.cadence)
+    if a.on_complete:
+        t["on_complete"] = a.on_complete
+    return _world_op(turn, "threads.json", "threads", t)
+
+
 def _menu(c: Campaign, turn: dict, a) -> tuple:
     turn["menu"] = {"options": a.options, "free": a.free}
     return "menu", None, None
@@ -273,7 +359,33 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
     return a.field, None, None
 
 
-PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "menu": _menu, "set": _set}
+PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
+          "thread": _thread, "menu": _menu, "set": _set}
+
+
+def header_line(c: Campaign, turn: dict) -> str:
+    """A linha que abre todo turno narrado (decisão do autor, 2026-10-18; policies/narration.md §6 item 1): 📍 lugar · 🕰️ dia e
+    período · 📅 até 4 agendados, no fim do turno (relógio + time.advance_minutes), com nomes do mundo e sem id."""
+    cal = c.universe.calendar()
+    clock = cal_mod.advance(cal, c.clock, int((turn.get("time") or {}).get("advance_minutes") or 0))
+    loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
+    place = ((c.location(loc) if loc else None) or {}).get("name") or "?"
+    h = int(clock.get("minute", 0)) / 60
+    fits = [(hi - lo, p) for p, (lo, hi) in cal.get("day_periods", {}).items() if lo <= h < hi or lo <= h + 24 < hi]
+    period = min(fits)[1] if fits else f"{int(h):02d}h"
+    labels = cal.get("season_labels", {})
+    season = labels.get(clock["season"], clock["season"]).lower()
+    today = int(clock["absolute_day"])
+
+    def when(s: dict) -> str:
+        _, sea, dd = cal_mod.from_absolute(cal, int(s["day"]))
+        d = int(s["day"]) - today
+        day = "hoje" if d == 0 else "amanhã" if d == 1 else f"dia {dd} da {labels.get(sea, sea).lower()}"
+        return day + (f", {s['at']}" if s.get("at") else "")
+    agenda = sorted((s for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []
+                     if s.get("agenda") and s.get("status") == "pending" and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
+    line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de K{clock['year']}, {period}"
+    return line + (" · 📅 " + " · ".join(f"{s.get('description')} ({when(s)})" for s in agenda) if agenda else "")
 
 
 def _late_defaults(c: Campaign, turn: dict, origin: list[dict]) -> None:
@@ -350,7 +462,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}; nada gravado") from None
         origin.append({"line": n, "text": text, "field": field, "index": index, "file": file})
     if not origin:
-        raise EngineError("BAD_PIECE", "nenhum pedaço (op|event|npc|know|fact|menu|set)")
+        raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
     # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo
@@ -365,7 +477,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             raise ValidationFailed(rep)
     c.write_now(rel, turn)
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
-    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings}
+    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings,
+            "header": header_line(c, turn)}
 
 
 def discard_turn(c: Campaign, ref: str) -> str:

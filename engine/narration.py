@@ -23,7 +23,7 @@ def _prose(narrative: str) -> list[str]:
     paras = []
     for block in re.split(r"\n\s*\n", narrative or ""):
         lines = [ln for ln in block.strip().splitlines()
-                 if ln.strip() and not re.match(r"^\s*(🎲|⚙️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
+                 if ln.strip() and not re.match(r"^\s*`?(🎲|⚙️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
         if lines:
             paras.append(" ".join(lines))
     return paras
@@ -71,7 +71,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]
         add("DC_SOURCE", not loose, f"CD sem fonte (à mão ou escolhida na faixa): {', '.join(loose)}" if loose else "")
-    prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^\s*(🎲|⚙️)", ln.strip()))  # procedência é mostrada de propósito
+    prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
     leaks = sorted(set(m.group(0) for m in IDS.finditer(prose_lines)))
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
     agency = [m.group(0) for p in rules["agency_patterns"]["patterns"] for m in re.finditer(p, text, re.I)]
@@ -161,10 +161,8 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
         ab = ch.get("abilities") or {}  # técnica, herança e traço da ficha (com apelidos, ex. nome de estágio): vocabulário de quem os tem
         known |= _words(" ".join(" ".join([str(x.get("name"))] + [str(a) for a in x.get("aliases") or []]) if isinstance(x, dict) else str(x)
                                  for k in ("heritage", "techniques", "traits") for x in ab.get(k) or []))
-    for f in c.factions().values():
-        known |= _words(f.get("name"))
-    for rel in c.listdir("world/locations"):
-        known |= _words(c.load(rel).get("name"))
+    for rec in list(c.factions().values()) + [c.load(rel) for rel in c.listdir("world/locations")]:  # apelido de corte, nome popular
+        known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
     for rec in c.universe.canon().values():
         known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
     known |= _words(" ".join(c.universe.rules("narration").get("honorifics", {}).get("terms", [])))
@@ -185,7 +183,7 @@ def unregistered_names(text: str, vocab: tuple[set[str], set[str]]) -> list[str]
     known, lower = vocab
     found: dict[str, None] = {}
     for ln in (text or "").splitlines():
-        if re.match(r"^\s*(🎲|⚙️|\d\.\s)", ln.strip()):
+        if re.match(r"^`?(🎲|⚙️|\d\.\s)", ln.strip()):
             continue
         for m in NAME.finditer(ln):
             pre = ln[:m.start()].rstrip()

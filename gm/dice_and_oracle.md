@@ -33,8 +33,8 @@ outro lado?** (`rules/checks.json#forms`).
 | Forma | Quando | CD |
 |---|---|---|
 | **Mundo** | ninguém resiste: decifrar, escalar, segurar a abóbada, fechadura, rio, pista sem autor | `--dc mundo:<rank>` (a tabela de ameaça pelo rank do **obstáculo**; `threat:` é o mesmo número) |
-| **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`, a **passiva de quem resiste**: ficha `vs:<id>` (o engine calcula; perícia **social** usa a natureza, nunca o atributo, SM §35); extra sem ficha `vs:<categoria>` (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19); grupo `vs:a,b,comum`, a maior |
-| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista do SM (`#contests`: leitura_duelo, clash, contramagia, finta, desarme; aparar é `attack --apara`) |
+| **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`, a **passiva de quem resiste**: ficha `vs:<id>` (o engine calcula; perícia **social**: o CAR dele, ou o CON contra Enganação, + o treino do ofício, `profile.social_category`; rank de arte não conta); extra sem ficha `vs:<categoria>` (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19); grupo `vs:a,b,comum`, a maior |
+| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista de `#contests` (do SM: leitura_duelo, clash, contramagia, finta, desarme; de mesa: queda_de_braco, corrida, debate, jogo_de_estrategia; aparar é `attack --apara`) |
 
 - **A tabela de ameaça mede monstro, não quem olha:** perícia de pessoa
   (Furtividade, Intuição, Persuasão, Intimidação, Enganação) com `mundo:`
@@ -109,6 +109,8 @@ faixa, nunca abaixo).
   recusa (`CHECK_UNASKED`) e a régua 📏 decide o impacto. Com etiqueta, a
   perícia é a dela (`SKILL_NOT_CHOSEN`); sem, segue o verbo da intenção do
   jogador, nunca o que a contraria (pedido respeitoso não é Intimidação).
+  O tom (grosseiro, gentil) não mexe na CD nem dá vantagem: vai para a
+  reação do NPC (atitude, vínculo, o "não" dele, que dispensa o dado).
 - **Falha é menos efeito, não o oposto** (`#degrees.failure_meaning`; o
   `check` imprime ↪️): a intenção não se cumpre ou se cumpre menos. O
   contrário do que ele quis só vem de falha crítica, e só se esse risco foi

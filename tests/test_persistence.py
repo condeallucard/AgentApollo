@@ -241,10 +241,11 @@ class SessionTest(SandboxCase):
         self.assertEqual([b["npc"] for b in rev["bonds"]], ["npc_bruno"])
         self.assertEqual([f["summary"] for f in rev["fame"]], ["Ana seca o poço envenenado"])
         self.assertIn("npc_bruno", memory.session_review_text(rev))
-        self.play(state_changes=[op("npc:npc_bruno", "inc", rel, f"edges[to={PC}].bond", 1),
-                                 op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", {"turn": "T", "change": 1, "why": "o poço"}),
-                                 op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
+        self.play(state_changes=[op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
                   events=[dict(feat, summary="Ana mostra à vila o poço limpo")])
+        self.assertEqual([b["npc"] for b in memory.session_review(self.reopen())["bonds"]], ["npc_bruno"])
+        # "fica" também é revisão (achado do Grok Bot, dante_silverhawk T000009): linha em history com change 0 e o porquê
+        self.play(state_changes=[op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "uma noite só"})])
         rev = memory.session_review(self.reopen())
         self.assertEqual((rev["bonds"], rev["fame"]), ([], []))
 
@@ -346,8 +347,16 @@ class ConsequencesPersistTest(SandboxCase):
         self.assertIn("Otto", json.dumps(c.load("world/facts.json"), ensure_ascii=False))
         self.assertIn("Ana prometeu", memory.recap_text(memory.recap(c)))
 
-        # resolver a promessa num turno posterior também persiste
+        # esclarecer sem reescrever (achado do Grok Bot, dante_silverhawk M0003): a nota se acrescenta e o recap a mostra
         mid = promise[0]["id"]
+        with self.assertRaises(ValidationFailed):
+            self.play(c, memory={"episodic": "nota", "amend": [{"id": "M9999", "note": "não existe"}]})
+        self.play(c, memory={"episodic": "nota", "amend": [{"id": mid, "note": "a justiça é a do conselho, não a da espada"}]})
+        item = next(m for m in self.reopen().load("memory/persistent.json")["items"] if m["id"] == mid)
+        self.assertEqual((item["text"], item["notes"][0]["note"]), ("Ana prometeu levar o agiota à justiça", "a justiça é a do conselho, não a da espada"))
+        self.assertIn("↳ a justiça é a do conselho", memory.recap_text(memory.recap(self.reopen())))
+
+        # resolver a promessa num turno posterior também persiste
         self.play(c, memory={"episodic": "promessa cumprida", "persistent": [], "resolve_persistent": [mid], "chronicle": None})
         item = next(m for m in self.reopen().load("memory/persistent.json")["items"] if m["id"] == mid)
         self.assertEqual(item["status"], "resolved")

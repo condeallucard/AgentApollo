@@ -114,6 +114,53 @@ class TurnBuilderTest(SandboxCase):
                 self.assertIn(code, [e["code"] for e in errs])
                 self.assertIn(hint, " ".join(e["message"] for e in errs))
 
+    def test_old_rumor_piece_takes_days_ago_or_a_day(self):
+        """Achado do Grok Bot (dante_silverhawk T000010): rumor antigo pelo montador, --since -N (dias atrás) ou o dia."""
+        tid, rel = self.new("o que se conta na vila")
+        today = self.c.today()
+        turns.add_pieces(self.c, ['rumor "Uma luz azul caiu na estrada" --origin loc_vila --since -40',
+                                  f'rumor "O moinho é assombrado" --origin loc_vila --since {today - 400}',
+                                  "set narrative 'A vila conta.'"])
+        apply_turn(self.reopen(), tid)
+        self.assertEqual([r["started_day"] for r in self.reopen().load("world/rumors.json")["rumors"][-2:]], [today - 40, today - 400])
+
+    def test_rumor_schedule_and_thread_pieces(self):
+        """Achados do Grok Bot (dante_silverhawk T000004–T000008): rumor, agendado e fio só entravam com JSON por set/op, e o id
+        do agendado o GM inventava. As peças montam o mesmo registro; o engine dá o id SCH, o dia (+N) e o próximo tique do fio,
+        e o '@n' do rumor vira o evento deste turno."""
+        tid, rel = self.new("conto na praça como os lobos fugiram")
+        today = self.c.today()
+        turns.add_pieces(self.c, [
+            'event social "Ana conta na praça como os lobos fugiram" --witnesses npc_bruno',
+            'rumor "A moça da vila espantou os lobos sozinha" --origin loc_vila --about pc_ana --event @0',
+            'schedule +3 "O moleiro paga a dívida" --at manhã --location loc_vila --actors npc_bruno --agenda',
+            'schedule 99999 "A feira de outono"',
+            'thread th_lobos "Os lobos voltam" --nature aventura --hook "a matilha perdeu o vau" --clock 4 --cadence 10',
+            "set narrative 'A praça escuta.'",
+        ])
+        res = apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual(c.load("world/rumors.json")["rumors"][-1]["about_event"], res["assigned"]["events"][0])
+        sch = c.load("agent_state/world.json")["scheduled"]
+        self.assertEqual([(s["id"], s["day"], s.get("at")) for s in sch[1:]], [("SCH0002", today + 3, "manhã"), ("SCH0003", 99999, None)])
+        self.assertEqual(sch[1]["event"], {"type": "world", "location": "loc_vila", "actors": ["npc_bruno"]})
+        thread = c.load("threads.json")["threads"][-1]
+        self.assertEqual(thread["clock"], {"segments": 4, "filled": 0, "cadence_days": 10, "next_tick_day": today + 10})
+        # cabeçalho do turno (decisão do autor, 2026-10-18): o engine monta; no 📅 só o que o PC sabe (--agenda)
+        head = turns.header_line(c, {"time": {"advance_minutes": 30}})
+        self.assertRegex(head, r"^📍 Vila de Teste · 🕰️ Dia \d+ da \w+ de K\d+, [\w -]+ · 📅 O moleiro paga a dívida \(dia \d+ da \w+, manhã\)$")
+        self.assertNotIn("feira", head.lower())
+        self.new()
+        for line in ('schedule amanhã "x"', 'schedule +1 "x" --at almoço'):
+            with self.assertRaises(EngineError):
+                turns.add_pieces(self.c, [line])
+        with self.assertRaises(ValidationFailed):  # natureza fora da lista: o validate do fio recusa o lote
+            turns.add_pieces(self.c, ['thread th_x "X" --nature romance --hook "y"'])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
+            cli.main(["turn", "add", "--help"])
+        self.assertIn("schedule <dia|+N>", out.getvalue())
+
     def test_new_sheet_gets_the_derived_hp(self):
         """PV de ficha nova é conta da regra (SM §6; rules/attributes.json#derived.hp_max), não número do GM:
         sem PV, o engine põe a fórmula pela VIT ou o piso do rank (medido: 6 recusas HP_DERIVED)."""

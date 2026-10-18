@@ -24,10 +24,10 @@ O `$(…)` leva a remoção do cursor antigo da raiz.
 2. Reflexões de NPC com vínculo ou papel na sessão (`gm/memory.md`), e no
    mesmo turno a **revisão de vínculo e fama**: `python3 -m engine session
    review <c>` lista o NPC com cena e vínculo parado e o feito ou rumor do PC
-   sem mudança de fama. Para cada um, decida: o vínculo sobe ±1 (com a linha
-   em `history`), fica ou desce; o renome e a reputação da região mudam
-   (com feito ali ou rumor que chegou) ou ficam. O engine só lista; o lado
-   do PC nos vínculos é do jogador.
+   sem mudança de fama. Para cada um, decida: o vínculo sobe ±1, fica ou
+   desce, sempre com a linha em `history` (fica = change 0); o renome e a
+   reputação da região mudam (com feito ali ou rumor que chegou) ou ficam.
+   O engine só lista; o lado do PC nos vínculos é do jogador.
 3. Escreva `campaigns/<c>/memory/sessions/S<n>.md` com as seções
    **Aconteceu**, **Mudou no mundo**, **Fios abertos**, **Onde parou**,
    **Próximos ganchos** — e a linha `📏 narração: auditoria N % · rubrica

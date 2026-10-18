@@ -72,6 +72,21 @@ class HeritageTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "total")
 
+    def test_locked_trait_waits_for_its_milestone(self):
+        """traits[].locked_until (achado do Grok Bot, dante_silverhawk T000005: a Usurpação, travada até o marco médio, ficava
+        num campo que o engine ignorava e acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,
+        como o estágio da Herança (RELEASE_UNLOCK)."""
+        lock = {"id": "usurpacao", "name": "Usurpação", "kind": "supreme", "locked_until": "marco:medio"}
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", lock)])
+        unused = [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"]
+        self.assertFalse([m for m in unused if "usurpacao" in m], unused)
+        path = "abilities.traits[id=usurpacao].locked_until"
+        self.assert_refused("TRAIT_LOCKED", state_changes=[op("rules", "set", PCF, path, None)])
+        self.assert_refused("TRAIT_LOCKED", state_changes=[op("rules", "set", PCF, path, None, reason="marco:menor:aprendeu a ler")])
+        self.play(state_changes=[op("rules", "set", PCF, path, None, reason="marco:maior:venceu o wyrm")])
+        self.assertIsNone(self.char()["abilities"]["traits"][-1]["locked_until"])
+        self.assert_refused("SCHEMA", intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, path, "medio")])
+
     def test_release_costs_and_ceiling(self):
         c = self.reopen()
         with self.assertRaises(EngineError) as ctx:

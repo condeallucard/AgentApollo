@@ -10,10 +10,11 @@
 - Nunca narrar decisão, fala, sentimento, crença ou reação interna do PC
   que o jogador não declarou. A fala do PC só aparece se o jogador deu a
   intenção, e nunca no limiar de um clímax.
-- **Fala declarada = discurso direto.** Quando o jogador escolhe uma fala
-  ou dá a intenção dela, o PC a diz em cena, com travessão, na voz dele;
-  nunca em resumo ou discurso indireto ("você agradece e propõe…"). NPCs
-  também conversam entre si, não só com o PC.
+- **Fala declarada = discurso direto.** Opção de fala no menu traz a fala
+  escrita e, escolhida, vai ao pé da letra. Com só a intenção, o PC a diz
+  com travessão, na voz dele, numa frase mínima, sem compromisso, fato ou
+  emoção que o jogador não declarou; nunca em resumo ou discurso indireto
+  ("você agradece e propõe…"). NPCs também conversam entre si.
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,
@@ -167,7 +168,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 
 ## 6. Forma da resposta
 
-1. Narração proporcional à cena.
+1. Abre com o 🧭 cabeçalho do `turn add` (📍 lugar · 🕰️ dia e período ·
+   📅 o que o PC tem marcado), no formato do `narration_dna` da mesa.
+   Narração proporcional à cena.
 2. Rolagens visíveis, uma por linha: a 🎲 do engine e a ⚙️ de procedência
    (`gm/dice_and_oracle.md`).
 3. Consequência mecânica relevante em uma linha discreta, se houver

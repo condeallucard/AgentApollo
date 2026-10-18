@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok Bot resolvidos (selo do turno, criação em etapas); j3 pausado no T07 de 30 (2026-10-18)
+# Handoff do Dev — achados do Grok (dante T3–T10) resolvidos; iniciativa com hora, rumor antigo; j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 19** (achados novos do Grok), depois o 18. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 21**, depois o 20. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -113,7 +113,32 @@
    disciplina). Registro em `dev/achados_feitos.md`. `dev/plano_montador_turno.md` saiu da árvore
    (`b85dd9d:dev/plano_montador_turno.md`). OOC do SESSÃO e recado ao Grok entregues ao autor no chat (perguntar
    se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
-19. **Achados novos do Grok, chegados no fechamento (ainda não lidos a fundo):** `origin/mestre-grokbot` em
+20. **Leva de 2026-10-18, tarde (feita, no `main`, `28b2b2a` e seguintes): os 19 achados do item 19**, com as decisões
+   do autor pelo pop-up (registro em `dev/achados_feitos.md` e `docs/research/grokbot_dante_t3_t9.md`). O maior: **a
+   resistência social contra ficha é 10 + mod do CAR (CON contra Enganação) + o treino do ofício**
+   (`checks.json#social_dc.*.training`, comum +0 … divino +10; `forms.social_vs_sheet`); **o rank de arte não conta**
+   (vale para trás: Gerhardt e Lorenz saem do 17). Orientação do autor reforçada: **o SM é norte; reveja onde ele
+   segurou melhoria** (a revisão desta leva abriu a lista de disputas: queda de braço, corrida, debate, jogo de
+   estratégia). Também: peças `rumor`/`schedule`/`thread` e `turn add --help`; cabeçalho 🧭 do engine (📅 só com
+   `agenda: true`); `aliases` de facção e local; "Vossa"; ⚙️ em crases; `memory.amend`; `traits[].locked_until`
+   (`TRAIT_LOCKED`); vínculo "fica" = `history` com `change: 0`; fala do PC no menu (narration.md §1); tom social.
+   **Orçamento das regras no limite** (178 953 de 179 000 bytes): a próxima regra substitui texto ou pede teto novo ao
+   autor. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). **Chegaram no meio da leva (resolvidos
+   no item 21):** `origin/mestre-grokbot` `76fabf3` (`git diff 7fa93f7 origin/mestre-grokbot -- dev/achados_grokbot.md`), 6
+   itens do T000010: iniciativa marcada para um período vence na virada do dia (`next_initiative` sem hora); oferta de
+   bênção sem estado (oferecida, aceita, recusada); oferta sem pedido x uso de bênção já concedida (`gm/patron.md`, sem
+   folga de bytes); rumor em duas camadas (o de origem avisa que "chegou" à própria origem; o rumor vago antigo sem
+   registro); 2 só de registro. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+21. **Leva de 2026-10-18, noite (feita, no `main`, `63764a6`): os 6 itens do Grok do T000010**, numa sessão lateral, com as
+   decisões do autor pelo pop-up (todas as recomendadas; registro em `dev/achados_feitos.md` e
+   `docs/research/grokbot_dante_t10.md`). `next_initiative.at` (período, como o agendado: vence no começo do período; o
+   turno de horas a lista); `rumors[].started_day` no passado (`turn add rumor --since -N|<dia>`: o que o tempo já cobriu
+   chega no mesmo apply); a linha do tick na origem diz "espalhou-se". **Bênção:** o autor corrigiu no meio ("a pequena
+   vai embora; o que fica é o upgrade por marco; o patrono dá quando quiser; criar regra não agnóstica é erro"): oferta
+   sem estado e "não repetir uso" fecham sem regra; só a frase de `gm/patron.md` e da skill `rpg-patron` (só a grande e a
+   de marco viram traço). Regras: 178 950 de 179 000 bytes. OOC do SESSÃO e recado ao Grok entregues ao autor no fim da
+   sessão lateral (perguntar se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
    resolvidos. Abertos novos (~20, `dante_silverhawk` T000003–T000009): Suprema travada sem campo no esquema;
@@ -126,8 +151,8 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 449 testes OK (2026-10-16). `validate` válido nas duas campanhas (na
-  `klein_caelwyn`, só `PATRON_STINGY`, de jogo; o quadro da flecha já está montado desde o T000166).
+- Tudo no **`main`**. Suíte: 498 testes OK (2026-10-18). `validate` válido nas campanhas (na `klein_caelwyn`,
+  `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 
@@ -145,7 +170,7 @@
 | **Falar a magia:** `--forma` obrigatória, `--escala <rank>` acha rank e sobrecarga, `--mana N` é a potência, `--velocidade` só registro; quem conjura em silêncio encanta por padrão (canto pleno); efeito Deus só de conjurador Deus; mista `agua+vento` com CON CD 15 (falha = metade da mana) | `magic.json#speaking`, `#effect_ceiling`, `#mixed_magic`, `#amplification_chant.default_for_silent_casters`; `engine/magic.py#route_cast`, `#cast_on_turn` | `CAST_NO_FORM`, `SCALE_OUT_OF_REACH`, `MANA_DECLARED_SHORT`, `BAD_MIXED`, `MIXED_RANK_TOO_LOW`, `CAST_MIXED_CHECK` |
 | **Defesa ativa:** `attack --apara` (rank de espada) ou `--esquiva` (AGI, só golpe físico) depois do acerto; `--tecnica-alvo`, `--defesa-total`, `--protetor`; Deus-Água vantagem e contra com folga ≥ 10, Deus-Espada nega a vantagem e soma 25% dos dados, Deus-Norte +2 em `finta`/`desarme` e rank em arma improvisada; só a Quebra de Feitiço apara feitiço (`check --dc ac: --apara`); zonas `engaged`/`far` no encontro | `combat.json#defense`, `#engagement`; `checks.json#contests.{finta,desarme}`; `swordsmanship.json#schools`, técnicas; `engine/checks.py#_defend` | `PARRY_NO_SWORD`, `PARRY_SPELL`, `PROTECTOR_FAR`, `NOT_ENGAGED`, `ENGAGEMENT` |
 | **Treino:** folga positiva × `clock_factor` (reencarnado criança, Crescimento Acelerado; ×4 juntos); 20 h de cena = 1 semana | `progression.json#multipliers`, `#training_clock.hours_per_week` | `TRAINING_AGE`, `TRAINING_WEEK_DUE` |
-| **CD derivada de quem resiste:** `mundo:<rank>` (= `threat:`), `vs:<id\|categoria>[,…]` (a maior passiva; social pela natureza `profile.social_category` ou pelo rank, físico pela ficha), `--disputa <caso> --vs <id>` (lista fechada); registro com `form`/`derived` | `checks.json#forms`, `#contests`, `skills.*.{against, social, resists_with}`; `engine/checks.py#_vs_dc`, `#run_contest` | `DC_WRONG_FORM`, `SOCIAL_CATEGORY`, `CONTEST_UNKNOWN`, `CONTEST_ATTRIBUTE`, `DC_SOURCE` |
+| **CD derivada de quem resiste:** `mundo:<rank>` (= `threat:`), `vs:<id\|categoria>[,…]` (a maior passiva; social = CAR, ou CON contra Enganação, + o ofício `profile.social_category`, sem rank; físico pela ficha), `--disputa <caso> --vs <id>` (lista com fonte; sem arte, a faixa do atributo é a escala); registro com `form`/`derived` | `checks.json#forms`, `#contests`, `skills.*.{against, social, resists_with}`; `engine/checks.py#_vs_dc`, `#run_contest` | `DC_WRONG_FORM`, `SOCIAL_CATEGORY`, `CONTEST_UNKNOWN`, `CONTEST_ATTRIBUTE`, `DC_SOURCE` |
 | Quest fechada sem dado do PC grava `resolved_by` (arte 2+ ranks acima ou `sem_resistencia`) · agendado com `at` (período) e lembrete · quem está em cena tem a ficha no local · patrono de graça oferece sem pedido | `ranks.json#scale_resolution`, `calendar.json#day_periods`, `origins.json#patron.unasked_offer` | `QUEST_SCALE`, `SCHEDULED_NO_TIME`, `SCENE_LOCATION_MISMATCH`, `PATRON_STINGY` |
 | **Fio de mistério:** `threads.json#mystery` (pergunta, verdade com `source` D/F/E/K, revelações com 3 caminhos, 1–3 perguntas abertas com `link`); oráculo `--thread --serves`; cena do fio = `intent.thread` ou oráculo do fio; 2 cenas mortas → a próxima entrega a revelação por outro caminho, com custo; retirar = `dormant` | `checks.json#mystery`; `engine/checks.py#run_oracle`, `#mystery_served`; `engine/validate.py#_validate_mystery`; recap | `MYSTERY_NO_TRUTH`, `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`, `ORACLE_THREAD`, `ORACLE_SERVES`, `ORACLE_FISHING` |
 
