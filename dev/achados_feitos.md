@@ -16,8 +16,8 @@
   data narrada na crônica (7); o feito de antes visto que destravou o estágio grava a fama (`HERITAGE_FAME`, 8);
   `mechanics.barrier_off_when` + condição `dormindo` (4); estágio de liberação por poder, `cast --power`
   (`HERITAGE_AMBIGUOUS`), com o redutor de custo ainda por disciplina, como o Klein usa (6); `turn new` de criação
-  sem ator (11); patrono sem `attributes`, como a `npc_apeiron` (9). **Sem código:** C4 (o `UNUSED_TRAIT` é o
-  lembrete do uso obrigatório); 1, 3 e 5 já estavam no `main` (`d13262e`: escola própria, `revealed_to`,
+  sem ator (11). **Sem código:** 9 (a ficha do patrono segue o molde da `npc_apeiron`: atributos 20, mana 4000
+  "calamidade"; o Grok fez certo, e o §5 diz isso); C4 (o `UNUSED_TRAIT` é o lembrete do uso obrigatório); 1, 3 e 5 já estavam no `main` (`d13262e`: escola própria, `revealed_to`,
   `BLESSING_STAGE`; o Grok criou a campanha antes dele); 2 (o piso do dial é regra: avisar o jogador); 10 (nomes
   aprovados). Testes: `tests/test_creation.py`, `test_heritage.py`, `test_narration.py`.
 

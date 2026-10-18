@@ -125,7 +125,7 @@ Três turnos `creation.*` (`intent.actor: null`), cada um montado pelo `turn add
    obrigatório para Reencarnado —, `starting_power`, `travel`, `patron`
    completo ou `null`, `supreme_gifts`, `blessings`, `heritage`, `pace`,
    `difficulty`, `content.themes`); o **patrono** (`kind: npc`,
-   `location: loc_mundo_seis_faces`, sem `attributes`, como a `npc_apeiron`,
+   `location: loc_mundo_seis_faces`, números no molde da `npc_apeiron`,
    com `relationships/` e `agent_state/`). Herança já em `inicial`: o feito
    que a abriu entra como evento com `happened` (a data narrada) e reason
    `marco:medio:<feito>`; com testemunha, grava `world/fame.json`.
