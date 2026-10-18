@@ -182,7 +182,7 @@
   "traits": {
     "birth_blessings": {
       "source": "SM §7 (Miko — criança abençoada)",
-      "social_rule": "Mikos plebeus são POSSE do reino onde nasceram; toda bênção tem um porém embutido + o porém social",
+      "social_rule": "Mikos plebeus são POSSE do reino onde nasceram; o Miko nobre não é posse, mas a coroa e as casas o disputam (casamento, serviço, vigilância); toda bênção tem um porém embutido + o porém social",
       "examples": [
         {
           "id": "forca_abencoada",
@@ -452,11 +452,12 @@
         "presente": "conversável quando invocado, dentro da paciência e personalidade dele; opina, provoca, aconselha",
         "binding": true
       },
+      "visibility": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33)", "rule": "o patrono só o PC vê e ouve, em qualquer presença: evento em que ele age (actors) com outra testemunha é PATRON_HIDDEN. Mostrá-lo a alguém é marco e parte do segredo do Reencarnado, só a pedido do jogador: config.patron.revealed_to = [{id, marco: \"<medio|maior|supremo>:<o que aconteceu>\"}] (PATRON_REVEAL)"},
       "presence_form": {
         "source": "rpg_adaptation: o SM XI-3 dá o quanto o patrono aparece (dial 1) e permite aparição material (dial 3), mas não a forma de cada nível; régua de mesa pedida pelo jogador (achado klein_caelwyn T000081/T000089: o patrono 'presente' virou voz dentro da cabeça, que é a forma do 'ativo')",
         "distante": "fora de cena: só marco e quase-morte o trazem; no resto, sinal mudo (um reflexo, um cheiro, uma moeda que cai do lado certo)",
         "ativo": "voz e sonho, sem corpo em cena: fala de dentro, comenta sem ser chamado nos momentos relevantes",
-        "presente": "com corpo e lugar na cena (sentado, encostado, de pé num canto), sempre fazendo alguma coisa, visível a quem o perfil da campanha diz; comenta sem ser chamado e, invocado (também em pensamento), responde do lugar onde está; o sinal de intervenção (um som que some) acompanha a aparição, não a substitui; nunca só voz dentro da cabeça, que é o 'ativo'"
+        "presente": "com corpo e lugar na cena (sentado, encostado, de pé num canto), sempre fazendo alguma coisa, visível só ao PC (patron.visibility); comenta sem ser chamado e, invocado (também em pensamento), responde do lugar onde está; o sinal de intervenção (um som que some) acompanha a aparição, não a substitui; nunca só voz dentro da cabeça, que é o 'ativo'"
       },
       "counterpart": {
         "graca_livre": "dá porque quer (pai, torcedor, devedor); sem fatura — escolha legítima",

@@ -316,6 +316,20 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`LENT_POWER`); NPC morto com reserva avisa `LENT_POWER_BACK`.
 - `config.starting_power` com piso (`origins.json#mundo_pleno_dials.starting_power_floor`):
   ficha abaixo avisa `POWER_BELOW_DIAL`.
+- Escola própria: `abilities.sword = {school, rank, mechanics}` com o
+  vocabulário e o teto das escolas do catálogo (`SCHOOL_MECHANICS`;
+  `swordsmanship.json#own_school`). Escola do catálogo não leva `mechanics`.
+- Arma: item com `"weapon": "<arma>"` em `inventory.carried`, ou traço com
+  `mechanics.conjured_weapon`; sem isso, `attack --weapon` recusa
+  (`WEAPON_NOT_CARRIED`; desarmado e improvisada sempre valem).
+- Traço com `mechanics.parry_with: "<disciplina>"` apara com o rank dela
+  (`combat.json#defense.parry_with`). `ac_max` de traço não soma entre
+  traços: vale o maior.
+- `abilities.traits[].stage` (bênção que cresce): sobe 1 por recompensa
+  `bencao_melhoria` com `item` = id do traço (`BLESSING_STAGE`).
+- `config.patron.revealed_to = [{id, marco: "<medio|…>:<o que aconteceu>"}]`:
+  quem o jogador escolheu deixar ver o patrono (`PATRON_REVEAL`); fora dele,
+  evento em que o patrono age com outra testemunha é `PATRON_HIDDEN`.
 - `stats.mana.max` só sobe com idade abaixo da maturação
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).

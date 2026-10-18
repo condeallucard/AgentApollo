@@ -305,15 +305,15 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         rep.warn("PV_BELOW_RANK_FLOOR", f"PV máximo {stats['hp']['max']} < piso {floor} do rank {u.ranks[top - 1]}: Santo+ não cai com poucos golpes "
                                         f"de quem está abaixo (SM §34; rules/attributes.json#derived.hp_max.rank_floor)", where)
     agi, _ = R.effective_attribute(u, ch, "AGI")
-    school = (ab.get("sword") or {}).get("school")
-    school_ac = int(((u.rules("swordsmanship")["schools"].get(school) or {}).get("mechanics") or {}).get("ac", 0)) if school else 0
+    school, smech = R.school_mechanics(u, ch)
+    school_ac = int(smech.get("ac", 0) or 0)
+    for issue in R.own_school_issues(u, ch):
+        rep.error("SCHOOL_MECHANICS", f"abilities.sword.mechanics: {issue} (rules/swordsmanship.json#own_school)", where)
     equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
     armor = sum(int(i.get("ac_bonus", 0) or 0) for i in (ch.get("inventory") or {}).get("carried", []) if i.get("id") in equipped)
-    traits_ac = 0
-    for t in ab.get("traits", []) or []:
-        if isinstance(t, dict):
-            m = R.trait_mechanics(u, t)
-            traits_ac += int(m.get("ac", m.get("ac_max", 0)) or 0)
+    mechs = [R.trait_mechanics(u, t) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
+    # ac soma; ac_max (ver o golpe vindo) não soma entre traços: vale o maior (rules/attributes.json#derived.ac.traits)
+    traits_ac = sum(int(m.get("ac", 0) or 0) for m in mechs) + max((int(m.get("ac_max", 0) or 0) for m in mechs if "ac" not in m), default=0)
     ceiling = 10 + R.modifier(u, agi) + school_ac + armor + traits_ac
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
         rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi}) + escola {school_ac:+d} + armadura equipada "

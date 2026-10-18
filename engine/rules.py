@@ -171,6 +171,38 @@ def discipline_rank(u: Universe, ch: dict, discipline: str | None) -> str | None
     return max(ranks, key=u.rank_index, default=None)
 
 
+def school_mechanics(u: Universe, ch: dict) -> tuple[str | None, dict]:
+    """Escola e mecânica: a do catálogo; escola própria (fora dele) traz a dela na ficha (swordsmanship.json#own_school)."""
+    sword = (ch.get("abilities") or {}).get("sword") or {}
+    school = sword.get("school")
+    if not school:
+        return None, {}
+    catalog = u.rules("swordsmanship")["schools"]
+    return school, (catalog[school].get("mechanics") or {}) if school in catalog else (sword.get("mechanics") or {})
+
+
+def own_school_issues(u: Universe, ch: dict) -> list[str]:
+    """Escola própria: vocabulário e teto do catálogo (cada número até o maior; regra composta igual à de uma escola)."""
+    sword = (ch.get("abilities") or {}).get("sword") or {}
+    catalog = [s.get("mechanics") or {} for s in u.rules("swordsmanship")["schools"].values()]
+    mech = sword.get("mechanics")
+    if not mech:
+        return []
+    if sword.get("school") in u.rules("swordsmanship")["schools"]:
+        return [f"{sword['school']} é escola do mundo: a mecânica é a do catálogo, não a da ficha"]
+    issues = []
+    for k, v in mech.items():
+        known = [m[k] for m in catalog if k in m]
+        if not known:
+            issues.append(f"{k} fora do vocabulário das escolas")
+        elif isinstance(v, bool) or not isinstance(v, (int, float)):
+            if not isinstance(v, bool) and v not in known:
+                issues.append(f"{k} = {v!r}: regra composta vem igual à de uma escola do catálogo ({known})")
+        elif v > max(x for x in known if isinstance(x, (int, float)) and not isinstance(x, bool)):
+            issues.append(f"{k} = {v} passa do maior do catálogo ({max(known)})")
+    return issues
+
+
 def trait_mechanics(u: Universe, trait: dict) -> dict:
     """Mecânica do traço: a do catálogo, sobrescrita pela registrada na ficha."""
     base = (trait_catalog(u).get(trait.get("id")) or {}).get("mechanics") or {}
