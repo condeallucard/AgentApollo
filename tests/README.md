@@ -14,6 +14,7 @@ checagem tem o caso que reprova e o caso que passa.
 |---|---|---|
 | Persistência, save/load, reinício | `test_persistence.py` | estado sobrevive a fechar/reabrir; recap vem do disco; JSON canônico; sessão abre/fecha só com resumo; um `RETOMAR.md` por mesa |
 | Atomicidade | `test_persistence.py` | turno recusado não grava nada; idempotência; `STALE_REVISION`; `TURN_ID`; descarte |
+| Montador de turno | `test_turn_builder.py` | `turn add`: lote bom passa no `apply`; lote com erro não grava nada e diz a linha; cada recusa medida na klein_caelwyn sai no pedaço; `perceived`, ator, local e PV de ficha nova preenchidos; a ordem das linhas não muda o turno; JSON à mão vira pendente, não bloqueio; CLI por argumento e por entrada |
 | Consequências após reiniciar | `test_persistence.py`, `test_world_tick.py` | promessas, fatos, crônica, relógios e iniciativa continuam após reabrir |
 | Regras × JSON | `test_rules.py` | modificador, bônus/custo por rank, CDs, graus, escala, rank de quest, preço sem o PC, romance, procedência do `check`, oráculo vira fato |
 | Dados verificáveis | `test_dice_integrity.py` | `ROLL_UNVERIFIED`, `ROLL_MATH`, `ROLL_DEGREE`, pool conferido, `tools/roll` |

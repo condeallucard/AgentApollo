@@ -158,6 +158,7 @@ Python 3.10+, **somente biblioteca padrão** (JSON é nativo). Chamada única:
 | `new <id> --preset P` | cria campanha a partir de `campaigns/_template/` + preset |
 | `status <c>` / `recap <c>` | estado atual / bloco de retomada (cena, menu em aberto, fios, pendências) |
 | `turn new <c>` | cria `turns/T*.json` com id, revisão-base e relógio já preenchidos |
+| `turn add <c> [pedaço]` | monta o turno proposto por pedaços (`op`, `event`, `npc`, `know`, `fact`, `menu`, `set`); cada lote passa pelo `apply` sem gravar e, com erro novo, nada é gravado |
 | `apply <c> <turno>` | **valida e aplica atomicamente** o turno (tudo ou nada); idempotente |
 | `validate <c>` | audita a campanha inteira (invariantes, referências, conteúdo) |
 | `roll <expr>` | dado do sistema (`secrets`), registrável no turno (`--turn`) |
@@ -220,7 +221,7 @@ Limites duros (o engine confere o que é mecanizável):
 2. CONSULTAR     estado, regras e conhecimento pertinentes (status, knows, canon get)
 3. RESOLVER      Rules: check/roll pelo engine · NPC: decisões com o conhecimento deles
                  World: tempo gasto, gatilhos, iniciativa do mundo vivo
-4. ATUALIZAR     escrever turns/T*.json (turn new) → apply (valida + grava)
+4. ATUALIZAR     turns/T*.json: turn new → turn add (pedaços) → apply (valida + grava)
 5. REGISTRAR     o apply grava ledger, conhecimento das testemunhas, episódica,
                  persistente, crônica e a cena (scene.json, com o menu)
 6. NARRAR        só o que foi aplicado; parar antes das decisões do PC; menu 5 + 1

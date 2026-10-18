@@ -518,6 +518,9 @@ importância dele (`rules/rewards.json#rank_by_importance`).
 
 ## `turns/T<nnnnnn>.json` — registro do turno
 
+O caminho padrão monta o registro por pedaços (`turn add`, `engine/README.md`); o formato abaixo é o mesmo,
+e editá-lo à mão continua valendo.
+
 ```json
 {
   "turn": "T000004",

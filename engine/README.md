@@ -25,7 +25,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
-| `turns.py` | criar e descartar registros de turno; passagem de tempo (`time advance`) |
+| `turns.py` | criar, montar por pedaços (`turn add`, abaixo) e descartar registros de turno; passagem de tempo (`time advance`) |
 | `magic.py` | `cast`: custo de mana × sobrecarga (acima de ×5, cada ×10 = +1 rank: ×50 = +2, ×500 = +3), Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--metodo "<princípio físico>"` = Física Aplicada do Reencarnado (+1 rank efetivo, 1×/cena; SM 5-A); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`). Falar a magia (`rules/magic.json#speaking`): `--forma` obrigatória (`CAST_NO_FORM`), `--velocidade` só registro, `--escala <rank>` escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (`route_cast`, `SCALE_OUT_OF_REACH`), `--mana N` usa o maior degrau que cabe (`MANA_DECLARED_SHORT`); quem conjura em silêncio encanta por padrão com o canto pleno; o último rank só de conjurador desse rank (`effect_ceiling`); mista `agua+vento` (`BAD_MIXED`, `MIXED_RANK_TOO_LOW`) rola o CON pelo `cast --turn` (`cast_on_turn`) e o apply o lê do turno (`CAST_MIXED_CHECK`) |
 | `sm_rules.py` | leis por região (`law_status`: `rules/laws.json` + `world/table_rules.json`, escopo mais específico vence; `CRIME_UNRECORDED` no apply); estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
@@ -40,6 +40,31 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `rules.py` | regras genéricas lidas das tabelas (modificador, graus, escala, preço, fauna, conteúdo) |
 | `calendar.py` | calendário de estações fixas e dia absoluto |
 | `dice.py` | RNG do sistema, log verificável (`dice/log.jsonl`), pool pré-rolado |
+
+## Montador de turno (`turn add`)
+
+Edita só o turno **proposto** (o próximo id, criado por `turn new`); quem grava estado continua sendo o `apply`.
+Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`#` no começo comenta), ou
+`@arquivo` (UTF-8; o pipe do PowerShell 5.1 troca acento por `?`). Linha com aspas como no shell.
+
+| Pedaço | Vai para | O engine preenche |
+|---|---|---|
+| `op <set\|inc\|append\|merge\|remove\|create> <alvo> [caminho] [valor]` · `--reason` `--by` (padrão `gm`) `--match JSON` `--from arq` | `state_changes` | arquivo: `pc_`/`npc_` → ficha, `fac_`, `quest_`, `loc_` (local da campanha), ou caminho (`agent_state/npc_x`, `threads.json`); ficha nova sem PV ganha o da regra (SM §6) |
+| `event <tipo> <resumo>` · `--actors` `--witnesses` `--location` `--importance` `--public` `--offscreen` `--extra JSON` | `events` | ator = o do turno; local = o da cena do turno (fora de cena, nenhum); imprime o `@n` |
+| `npc <id> <decisão>` · `--uses K…` `--perceived` `--initiative` `--consent` `--agent-state JSON` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha |
+| `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
+| `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
+| `menu <1> <2> <3> <4> <5>` · `--free` | `menu` | `6. Outra ação (descreva)` |
+| `set <campo> <valor>` · `--from arq` `--append` | qualquer outro campo do registro (`intent.summary`, `resolution`, `scene.location`, `memory.episodic`, `time.advance_minutes`, `narrative`…) | lista por vírgula em `mentions`, `scene.present`, `intent.targets`, `consulted`, `content_flags` |
+
+Valor: JSON quando é JSON (`10`, `true`, `null`, `[...]`, `{...}`), senão texto; `"10"` entre aspas simples
+(`'"10"'`) força texto. Ids em lista: `a,b,c`. `rolls`, `casts` e `oracle` são do `check`/`roll`/`attack`/`cast`/
+`oracle --turn`. Ator, local e `perceived` saem no fim do lote, então a ordem das linhas não muda o turno.
+
+**Validação:** o lote entra no turno em memória e roda o `apply` com `dry_run` (staging descartado). Erro que não
+existia antes do lote recusa o lote inteiro (nada gravado; a mensagem diz a linha); erro que já estava no turno
+(JSON à mão) sai como pendente; sem pendente, "o turno já passa no apply". Nenhuma regra é copiada: o pedaço
+passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn_builder.md`.
 
 ## Integridade
 
@@ -118,6 +143,7 @@ from engine.apply import apply_turn
 c = Campaign.open("demo_roa")
 tid, _ = turns.new_turn(c, "Peço à Hanna detalhes do moleiro", "social.talk")
 checks.run_check(c, "pc_rudi", "CAR", "social:profissional", turn=tid)
-# … preencher o registro (docs/state_format.md) e então:
+turns.add_pieces(c, ['npc npc_hanna "conta do moleiro"', "set resolution 'Hanna fala'"])  # ValidationFailed → nada gravado
+# … o resto do registro (pedaços ou docs/state_format.md) e então:
 apply_turn(c, tid)          # ValidationFailed → nada foi gravado
 ```

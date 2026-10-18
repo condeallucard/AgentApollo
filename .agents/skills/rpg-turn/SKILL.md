@@ -38,19 +38,18 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);
      mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>`, `intent.thread` na cena;
      2 cenas mortas → a próxima entrega a revelação por outro caminho, com custo (§3-A)
-   - NPCs que perceberam: decisões com `uses_knowledge`/`perceived` (skill `rpg-npc-act`)
+   - NPCs que perceberam: pedaço `npc` com `--uses` (skill `rpg-npc-act`)
    - mundo vivo: se o `recap` ou o `apply` acusarem o contador (`Mundo vivo`), um NPC age no turno
-     seguinte (`"initiative": true`), presente ou de fora, pela `trajectory` dele; iniciativa é
+     seguinte (`--initiative`), presente ou de fora, pela `trajectory` dele; iniciativa é
      avançar o próprio plano, não necessariamente procurar o PC (`gm/time_and_world.md`)
-5. **Preencher** o registro: `intent`, `resolution`, `state_changes` (com
-   `by`), `npc_decisions`, `knowledge_changes`, `facts`, `rumors`,
-   `events` (com `witnesses`; feito público do PC, importância ≥ 6: `"feat": true` + `"feat_rank"`; eco do
-   mundo: `"echo_of"` + `"echo_kind"`, `rules/social.json#victory_echo`; recompensa que muda a ficha:
-   `"reward_of"` + `"reward"`, `rules/rewards.json`; 🎁 no `turn new` = recompensa devida),
-   `memory`, `time` (dormiu num turno composto? `"rest": "full_sleep"`
-   e a recuperação de PV/mana no mesmo turno), `scene`, `menu`,
-   `mentions`, `narrative` (escrita a partir da resolução; o texto inteiro
-   que o jogador vê, com 🎲/⚙️ e o menu 5 + 1).
+5. **Montar** o registro: `python3 -m engine turn add <c>`, um pedaço por linha (`gm/turn.md` §4): `op`,
+   `event` (com `--witnesses`), `npc`, `know`, `fact`, `menu`, `set` (`intent.*`, `resolution`, `scene.*`,
+   `memory.*`, `time.*`, `mentions`, `narrative --from <arquivo>`). Feito público do PC, importância ≥ 6:
+   `--extra '{"feat": true, "feat_rank": "B"}'`; eco do mundo: `"echo_of"` + `"echo_kind"`
+   (`rules/social.json#victory_echo`); recompensa que muda a ficha: `"reward_of"` + `"reward"`
+   (`rules/rewards.json`; 🎁 no `turn new` = devida). Dormiu num turno composto? `set time.rest full_sleep`
+   e a recuperação de PV/mana no mesmo turno. A `narrative` é o texto inteiro que o jogador vê, com 🎲/⚙️
+   e o menu 5 + 1.
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada gravado;
    corrija e aplique de novo, ou `turn discard`. Sem Python: checklist de
    `gm/state_changes.md` e `applied: manual`.

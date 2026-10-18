@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, crítica (b) (`origin/mestre-grokbot:dev/achados_grokbot.md`) · **JSON do turno escrito
+  à mão (~11 KB), caro e propenso a erro.** Medido na `klein_caelwyn`: 23% dos `apply` recusados (68 de 299), ~25
+  deles nas decisões de NPC (K de outro dono ou id ainda por dar; `perceived` com descrição ou com o `E…`
+  adivinhado); o turno só encolhe ~12–16% por pedaços, então o ganho é o erro sair no pedaço. **Resolvido** no
+  branch `claude/montador-de-turno-f1518e`, com as decisões do autor (lote com erro recusado inteiro; montador como
+  caminho principal; o engine preenche `perceived`, ator, local e PV de ficha nova): `turn add` monta o turno
+  proposto por pedaços (`op`, `event`, `npc`, `know`, `fact`, `menu`, `set`) e valida cada lote pelo próprio
+  `apply` sem gravar (`dry_run`), sem copiar regra. As mensagens de `NPC_UNKNOWN_KNOWLEDGE`, `perceived` e tipo de
+  evento passaram a dizer a correção, nos dois caminhos. Pesquisa: `docs/research/turn_builder.md`; plano:
+  `dev/plano_montador_turno.md`; replay: `dev/playtest/montador_replay.py` (5/5 turnos reais com o mesmo estado).
+  Testes: `tests/test_turn_builder.py`.
+
 - 2026-10-17 · Grok Bot, sessão zero (`origin/mestre-grokbot:dev/achados_grokbot.md`) · **`RETOMAR.md` é
   global, não por campanha.** O cursor era um só na raiz, e o `/fechar` de uma mesa (SESSÃO, Grok Bot, Dev)
   sobrescrevia o da outra; por isso o Dev nem podia gravar o seu. **Resolvido** em `eb29a0a`, com a decisão

@@ -22,7 +22,7 @@ from .errors import EngineError, Report
 from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
-from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids
+from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, who_knows
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, technique_issues, validate_campaign
@@ -53,16 +53,17 @@ def turn_rel(c: Campaign, ref: str) -> str:
     return safe_rel(ref)
 
 
-def apply_turn(c: Campaign, ref: str) -> ApplyResult:
-    """Tudo ou nada: qualquer falha descarta o que estava em staging."""
+def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
+    """Tudo ou nada: qualquer falha descarta o que estava em staging. ``dry_run`` valida tudo e descarta no fim
+    (o montador de turno valida cada lote assim, sem cópia das regras: engine/turns.py#add_pieces)."""
     try:
-        return _apply_turn(c, ref)
+        return _apply_turn(c, ref, dry_run)
     except BaseException:
         c.discard()
         raise
 
 
-def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
+def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     rel = turn_rel(c, ref)
     turn = c.load_copy(rel)
     meta = c.load_copy("campaign.json")
@@ -180,6 +181,10 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
         raise _fail(post)
+    if dry_run:
+        c.discard()
+        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[],
+                           warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
                        assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
@@ -924,7 +929,7 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
     for i, raw in enumerate(events):
         ev = dict(raw)
         if ev.get("type") not in EVENT_TYPES:
-            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')}")
+            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')} (válidos: {', '.join(EVENT_TYPES)})")
             continue
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
@@ -996,11 +1001,16 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         known = knowledge_ids(c, npc)
         for kid in d.get("uses_knowledge", []) or []:
             if kid not in known:
-                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele (knows)")
+                # medido: o K era de outro ou era o id que o próprio turno ia dar (docs/research/turn_builder.md §1)
+                owners = sorted({h["holder"] for h in who_knows(c, kid) if h["item"].get("id") == kid})
+                why = (f"é de {', '.join(owners)}" if owners else
+                       "ainda não existe: o conhecimento deste turno só ganha id no apply (o que ele percebe agora vai em perceived)")
+                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele: {why} (knows)")
         for ref in d.get("perceived", []) or []:
             ev = _resolve_event(turn, ref, event_ids, c)
             if ev is None:
-                rep.error("REF", f"{where}: evento percebido inexistente {ref}")
+                rep.error("REF", f"{where}: evento percebido inexistente {ref} (perceived é id de evento: E…, ou @n = o n-ésimo "
+                                 f"evento deste turno; descrição vai na decisão)")
             elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
         rel = f"agent_state/{npc}.json"

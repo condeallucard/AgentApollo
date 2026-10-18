@@ -79,8 +79,8 @@ Para toda **ação relevante**:
 2. **CONSULTAR** estado, regras e conhecimento (`status`, `knows`, `canon get`).
 3. **RESOLVER**: Rules (testes pelo engine), NPC (com o conhecimento de
    cada um), World (tempo, gatilhos, mundo vivo).
-4. **ATUALIZAR**: `turn new` → preencher o registro → `apply` (valida e
-   grava tudo ou nada).
+4. **ATUALIZAR**: `turn new` → `turn add` (o registro por pedaços) →
+   `apply` (valida e grava tudo ou nada).
 5. **REGISTRAR**: o `apply` grava ledger, conhecimento das testemunhas,
    memórias e a cena com o menu.
 6. **NARRAR**: só o que foi aplicado; parar antes das decisões do PC; menu
@@ -96,6 +96,7 @@ relação ou conhecimento. Detalhes: `gm/turn.md` e skill `rpg-turn`.
 python3 -m engine status   <c>            # estado atual
 python3 -m engine recap    <c>            # bloco de retomada (cena, menu em aberto)
 python3 -m engine turn new <c>            # cria turns/T*.json já com id/revisão/relógio
+python3 -m engine turn add <c> <<'FIM'    # monta o turno por pedaços, validados sem gravar (gm/turn.md §4)
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
 python3 -m engine scale    <c> --actor <id> --rank-of espada --vs-rank B   # escala sem dado: narrado, vantagem, pleno (SM §34)
 python3 -m engine check    <c> --actor <id> --skill furtividade --dc vs:<quem>   # ninguém resiste: mundo:C; disputa: --disputa <caso> --vs <id>; antecedente: --domain; Estilo: --tecnica

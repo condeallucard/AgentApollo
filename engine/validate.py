@@ -274,6 +274,18 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     return bad, missing
 
 
+def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
+    """(fórmula, piso do rank, VIT efetiva, índice do maior rank) do PV máximo (SM §6; rules/attributes.json#derived.hp_max)."""
+    u = c.universe
+    stats, ab = ch["stats"], ch.get("abilities") or {}
+    vit, _ = R.effective_attribute(u, ch, "VIT")
+    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
+    sword = (ab.get("sword") or {}).get("rank")
+    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
+    floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
+    return expected, max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0), vit, top
+
+
 def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     """Números derivados da ficha (SM §6, rules/attributes.json#derived): PV pela fórmula, CA com fonte, disciplinas,
     Touki e categoria de mana coerentes. Personagem forte é forte pela ficha, não por número solto."""
@@ -291,11 +303,7 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     natural = any(R.trait_mechanics(u, t).get("touki_nato") for t in ab.get("traits", []) or [] if isinstance(t, dict))
     if touki in levels and not natural and (sword is None or (_rank_ok(c, sword) and u.rank_index(sword) < u.rank_index("avancado"))):
         rep.error("TOUKI_RANK", "Touki desperta com espada Avançado+ e combate real (SM §20); traço de Touki nato declara mechanics.touki_nato", where)
-    vit, _ = R.effective_attribute(u, ch, "VIT")
-    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
-    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
-    floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
-    floor = max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0)
+    expected, floor, vit, top = hp_max(c, ch)
     if stats["hp"].get("max") not in (expected, max(expected, floor)):
         rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = 10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos "
                                 f"({stats.get('physical_milestones', 0)})" + (f", nem o piso do rank {floor}" if floor > expected else "")

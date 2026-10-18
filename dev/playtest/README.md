@@ -55,3 +55,7 @@ dobra, margem 10 dobra (antigo: Santo crita 35–58%), +1 dado, +½ dos dados; o
 forma velha é recusada); os números escolhidos na faixa social voltam ao meio; a passiva de Odília substitui o 18 à
 mão; e Gerhardt, mago de barreira Santo, sobe de elite 15 para a linha "Praticante Santo+" 17 — a escolha livre
 errava nos dois sentidos. Critérios do SM §34–35: 5/5).
+`montador_replay.py` (2026-10-18 — o montador de turno, `dev/plano_montador_turno.md`: duas cópias da `klein_caelwyn`
+no commit `916614d` jogam T000141–T000145, uma pelo JSON original e outra por `turn add`; o estado sai igual nos 5,
+com 12% menos bytes digitados e só os 6 pedaços de retcon em JSON. Achou que o local padrão do evento dependia da
+ordem das linhas (corrigido: os padrões saem no fim do lote). Reencena 3 recusas medidas com a linha e a correção: 8/8).
