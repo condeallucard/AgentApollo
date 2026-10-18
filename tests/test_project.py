@@ -80,6 +80,13 @@ class ContractFilesTest(unittest.TestCase):
         self.assertEqual(len(over_budget({p: n for p, n in RULE_BUDGET.items()})), 1)  # todo arquivo no teto estoura o total
 
 
+    def test_campaign_commit_survives_the_per_table_cursor(self):
+        """Cursor por mesa (achado do Grok Bot, 2026-10-17): depois que o engine tira o RETOMAR.md da raiz,
+        `git add campaigns/<c> RETOMAR.md` falha (pathspec sem arquivo). Nenhuma regra ensina essa forma."""
+        docs = [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob(".agents/skills/*/SKILL.md")]
+        bad = [p.relative_to(REPO).as_posix() for p in docs if "git add campaigns/<c> RETOMAR.md" in p.read_text(encoding="utf-8")]
+        self.assertEqual(bad, [])
+
     def test_agents_md_is_the_lean_contract(self):
         text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
         self.assertLessEqual(len(text.splitlines()), 320, "AGENTS.md deve continuar enxuto (detalhe vai para gm/ e docs/)")

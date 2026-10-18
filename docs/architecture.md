@@ -70,7 +70,7 @@ Regras de fronteira:
 AGENTS.md                      contrato (porta de entrada, magro)
 CLAUDE.md                      @AGENTS.md (adaptador fino)
 README.md                      visão humana + como jogar com qualquer agente
-RETOMAR.md                     cursor de retomada: modo, campanha, próximo passo
+dev/RETOMAR.md                 cursor do Dev (cada campanha tem o seu: campaigns/<c>/RETOMAR.md)
 .agents/skills/<skill>/SKILL.md procedimentos (padrão aberto Agent Skills) — fonte única
 .claude/skills → ../.agents/skills   link simbólico (descoberta no Claude Code)
 
@@ -165,7 +165,7 @@ Python 3.10+, **somente biblioteca padrão** (JSON é nativo). Chamada única:
 | `oracle <c> --likelihood … --question … --why …` | fato do mundo com probabilidade fixada antes e o porquê; capacidade de quem age é `check`; registrável como fato |
 | `time advance <c> --minutes/--days` | avança o relógio e roda o **tick determinístico** (relógios de facção, eventos agendados, rumores, estação) via o mesmo `apply` |
 | `knows <c> <holder>` / `who-knows <c> <id>` | consultas de conhecimento |
-| `session open/close <c>` | sessão só abre/fecha por declaração do jogador; `close` exige o resumo e escreve `RETOMAR.md` |
+| `session open/close <c>` | sessão só abre/fecha por declaração do jogador; `close` exige o resumo e escreve `campaigns/<c>/RETOMAR.md` |
 | `canon get/index/lint` | consulta, índice e lint do cânone |
 | `dicepool <c>` | regenera o pool de dados |
 
@@ -268,10 +268,10 @@ estar com o PC reencarnado.
 | **Ledger** | `events/S<n>.json` | engine, append-only, imutável |
 | **Persistente** | `memory/persistent.json` | engine, via turno (promessas, dívidas, feridas, mistérios, decisões; importância 1–10) |
 | **Histórica** | `memory/chronicle.md` | engine, eventos de importância ≥ 6, inclusive fora de cena |
-| **Sessão** | `memory/sessions/S<n>.md` | agente escreve o resumo; `session close` confere e grava `RETOMAR.md` |
+| **Sessão** | `memory/sessions/S<n>.md` | agente escreve o resumo; `session close` confere e grava `campaigns/<c>/RETOMAR.md` |
 
 Recuperação sem embeddings: por id, local, tag e importância (grep e
-comandos do engine). Retomada: `RETOMAR.md` → `recap` → fichas dos
+comandos do engine). Retomada: cursor da mesa (`engine retomar`) → `recap` → fichas dos
 presentes; o resto sob demanda. **Menu em aberto atravessa o chat**
 (narutorpg 48-11): se o último menu não foi escolhido, a retomada serve o
 **mesmo** menu, precedido de um parágrafo de "anteriormente".
@@ -375,8 +375,9 @@ interface não contém lógica: aciona skills, protocolos e o engine.
 
 **Dois modos** (lição do narutorpg): **JOGO** (o agente é GM; não edita
 regra nem cânone) e **DESENVOLVIMENTO** (o agente é engenheiro; não edita
-estado de campanha). "Vamos continuar" é ambíguo: o `RETOMAR.md` diz o modo;
-sem ele, pergunta-se.
+estado de campanha). "Vamos continuar" é ambíguo: o cursor da mesa diz o modo
+(um por mesa, para duas mesas nunca se sobrescreverem); com vários ou
+nenhum, pergunta-se.
 
 ---
 
@@ -389,7 +390,8 @@ sem ele, pergunta-se.
 - Turno `proposed` encontrado na retomada: o GM o aplica ou o descarta
   (`status: discarded`); nunca o deixa pela metade.
 - `validate` vermelho bloqueia a narração até ser corrigido.
-- `/sair`: `session close` exige o resumo da sessão e grava `RETOMAR.md`.
+- `/sair`: `session close` exige o resumo da sessão e grava o cursor da
+  campanha (`campaigns/<c>/RETOMAR.md`); o Dev grava o seu em `dev/RETOMAR.md`.
 
 ---
 

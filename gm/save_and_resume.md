@@ -7,7 +7,8 @@ em andamento. Por isso:
 
 - **`/salvar`** = `python3 -m engine validate <c>` + commit git **de
   campanha**, separado de commits de desenvolvimento:
-  `git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: …"`.
+  `git add -A campaigns/<c> $(git ls-files --deleted -- RETOMAR.md) && git commit -m "campanha <c>: …"`
+  (o `$(…)` leva a remoção do cursor antigo da raiz).
   Disco não é git: sem esse commit, o app mostra as mudanças como
   pendentes. O `/sair` faz o mesmo commit depois do `session close`.
 - O GM **não oferece** salvar por iniciativa própria (quebra a imersão;
@@ -24,11 +25,13 @@ em andamento. Por isso:
      §32, §28);
   2. escreva `memory/sessions/S<n>.md` (seções obrigatórias);
   3. `python3 -m engine session close <c> --next "<próximo passo>"` →
-     grava `RETOMAR.md` (modo JOGO, campanha, próximo passo).
+     grava `campaigns/<c>/RETOMAR.md` (modo JOGO, campanha, próximo passo):
+     um cursor por mesa, e o `/sair` de uma não mexe no de outra.
 
 ## Retomar (`/continuar`, ou conversa nova)
 
-1. Leia `RETOMAR.md` (diz o modo).
+1. `python3 -m engine retomar` lista os cursores (diz o modo). Um só → ele;
+   vários → pergunte qual mesa, se o jogador não a disse.
 2. `python3 -m engine recap <c>` e `validate <c>`.
 3. Mostre ao jogador **um bloco curto** do que foi recuperado: onde, quando,
    estado do PC, pendências e fios (SM §42).

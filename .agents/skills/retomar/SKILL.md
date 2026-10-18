@@ -1,12 +1,13 @@
 ---
 name: retomar
-description: Retoma o trabalho a partir do cursor RETOMAR.md, no modo que ele indica (JOGO ou DESENVOLVIMENTO), sem depender da conversa anterior. Use em "/retomar", "vamos continuar", "continua de onde parou" ou no início de uma conversa nova.
+description: Retoma o trabalho a partir do cursor da mesa, no modo que ele indica (JOGO ou DESENVOLVIMENTO), sem depender da conversa anterior. Use em "/retomar", "vamos continuar", "continua de onde parou" ou no início de uma conversa nova.
 ---
 
 # Retomar (qualquer modo)
 
-1. Leia `RETOMAR.md` na raiz: modo, campanha e próximo passo.
-   Sem o arquivo → pergunte o modo (AGENTS.md §2).
+1. `python3 -m engine retomar` lista os cursores, um por mesa.
+   `/retomar <id|dev>` ou um cursor só → ele; vários → pergunte qual, com
+   a lista; nenhum → pergunte o modo (AGENTS.md §2).
 2. **Modo JOGO** → skill `rpg-resume` (`python3 -m engine recap <c>`):
    sirva o menu em aberto igual, precedido de um parágrafo de "anteriormente".
 3. **Modo DESENVOLVIMENTO** → leia `docs/architecture.md`,

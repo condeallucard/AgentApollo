@@ -28,12 +28,13 @@ mesmos protocolos à mão (`gm/`). Mushoku Tensei é um módulo
 Pedido explícito de jogo é **MODO JOGO** mesmo que `RETOMAR.md` diga
 DESENVOLVIMENTO: `/novo` ou "nova campanha" (skill `rpg-start-campaign`),
 `/continuar <id>`, ação de personagem. O cursor só desempata o ambíguo.
-"Vamos continuar" é ambíguo: leia `RETOMAR.md` (o último `/sair` escreveu o
-modo e o próximo passo). Sem ele, **pergunte** qual modo.
+"Vamos continuar" é ambíguo: `python3 -m engine retomar` lista os cursores,
+um por mesa (`campaigns/<c>/RETOMAR.md`, que o `/sair` escreve, e
+`dev/RETOMAR.md`). Com um só, siga-o; com vários ou nenhum, **pergunte**.
 
 ## 3. Ordem de leitura
 
-- **Jogo:** este arquivo → `RETOMAR.md` → skill `rpg-resume` (ou
+- **Jogo:** este arquivo → cursor da mesa → skill `rpg-resume` (ou
   `rpg-start-campaign` para campanha nova) → `gm/turn.md`. Regras,
   cânone e fichas, **sob demanda**.
 - **Desenvolvimento:** este arquivo → `docs/architecture.md` →
@@ -228,8 +229,8 @@ Fonte única: `.agents/skills/` (padrão aberto `SKILL.md`); `.claude/skills`
 
 | Skill | Quando |
 |---|---|
-| `fechar` | `/fechar`: deixa o `RETOMAR.md` pronto antes de fechar ou dar `/clear` (jogo ou desenvolvimento) |
-| `retomar` | `/retomar`: continua do `RETOMAR.md`, no modo que ele indica |
+| `fechar` | `/fechar`: deixa o cursor da mesa pronto antes de fechar ou dar `/clear` (jogo ou desenvolvimento) |
+| `retomar` | `/retomar [id\|dev]`: continua do cursor da mesa, no modo que ele indica |
 | `rpg-start-campaign` | `/novo`: sessão zero, criação de personagem, primeira cena |
 | `rpg-resume` | `/continuar`, início de sessão |
 | `rpg-turn` | toda ação relevante |

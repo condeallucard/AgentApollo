@@ -4,13 +4,13 @@
 > os roteiros da rodada 2 em `dev/playtest/rodada2/`.
 
 ```
-/goal Modo desenvolvimento. Leia AGENTS.md, RETOMAR.md, dev/achados.md e dev/playtest/README.md. Continue o estresse do Mundo Pleno SEMPRE em cópias isoladas (dev/playtest/driver.py e dev/playtest/rodada2/base.py — nunca a demo nem o workspace real), com personagens high-end/overpower e nomes no padrão de `python3 -m engine canon get cult_nomes`:
+/goal Modo desenvolvimento. Leia AGENTS.md, o cursor do Dev (`python3 -m engine retomar`), dev/achados.md e dev/playtest/README.md. Continue o estresse do Mundo Pleno SEMPRE em cópias isoladas (dev/playtest/driver.py e dev/playtest/rodada2/base.py — nunca a demo nem o workspace real), com personagens high-end/overpower e nomes no padrão de `python3 -m engine canon get cult_nomes`:
 1) fechamento da estação com banco: juros dos empréstimos, lucro e prejuízo do banco, dívida pública financiando projeto, e a capacidade de absorção da onda migratória (moradia, comida, trabalho) virando crise quando não acompanha;
 2) recuperação do esgotamento severo da Herança e das condições com prazo pelo tick;
 3) campanha geracional: filhos crescendo no skip, educação, herança da casa entre filhos de mães diferentes, pais do PC envelhecendo;
 4) desafio de posto nas Sete Potências (monumento, fama global, fila de desafiantes) e duelo de elite em 4 fases;
 5) o Deus Exterior em milagre e contrapartida sob estresse (presença, custo, quase-morte).
-Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (repositório local, sem remoto; só arquivos de dev, nunca campaigns/ nem RETOMAR.md). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, NÃO mude o RETOMAR.md se a campanha estiver em jogo (ele fica em JOGO); registre o resultado neste arquivo.
+Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (só arquivos de dev, nunca campaigns/; push normal no fim, nunca forçado). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, grave o cursor do Dev (`python3 -m engine retomar --mode dev --next …`; o da campanha é da mesa de jogo) e registre o resultado neste arquivo.
 ```
 
 ## Piloto j3 do jogador cego (em andamento, pausado no T07 de 30, 2026-10-11)
