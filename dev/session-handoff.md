@@ -2,7 +2,8 @@
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir. O chat SESSÃO segue em **JOGO** (o autor vai jogar um pouco nele):
-> **não toque no `RETOMAR.md`** nem use a skill `fechar`. Fluxo de sempre: memória "Fluxo Dev ← achados
+> **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
+> `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
 
 ## 0. Ao abrir: lembre o autor
@@ -64,7 +65,7 @@
    das regras com orçamento por arquivo (as regras cresceram 39% em 10 dias; IFScale, context rot).
 14. **Leva de 2026-10-16, noite (feita, no `main`, `e774c89`):** achado T201–T202 (a marca da Mirabel virou opção de
    menu e puxou saber de reencarnado): `origins.json#…earth_teaching.player_brings`, marca nunca como opção. OOC
-   entregue. **A poda (item 13) virou sessão própria, já rodando:** "Poda das regras do DM com orçamento por
+   entregue. **A poda (item 13) virou sessão própria** (já no `main`, item 15; chat arquivado): "Poda das regras do DM com orçamento por
    arquivo" (`local_acc1e5b7-a665-45c7-a0e2-41123c01d7b4`, worktree próprio, branch própria). Ela foi avisada de que o
    `main` ganhou `e774c89` nos mesmos arquivos e junta o `main` antes de terminar; o fast-forward no `main` só com
    o OK do autor. Ao reabrir o Dev, pergunte ao autor como ela está (ou leia o chat dela) antes de mexer em
@@ -73,6 +74,14 @@
    `tests/test_project.py` tem teto por arquivo e do total (`RULE_BUDGET`, ≤ 179 000 bytes): regra nova
    substitui ou muda de lugar. "Mandato e cargo" foi para `gm/governance.md` "Cargos e mandatos". Plano e
    replay: `git show 1f9db2e:dev/plano_poda.md`. Os 9 atritos do replay estão em `dev/achados.md` (Abertos).
+16. **GitHub e a segunda mesa (2026-10-17).** O `main` está em `origin` (repositório privado
+   `condeallucard/LIKE-MUSHOKU-TENSEI-IA-RPG---AgentApollo`; o antigo foi substituído com o OK do autor).
+   **Push normal no fim de cada leva de Dev** (pedido do autor; nunca force sem perguntar). O **Grok Bot**
+   joga outra campanha e anota achados no branch `origin/mestre-grokbot`, em `dev/achados_grokbot.md` (um
+   arquivo por mesa, sem conflito): `git fetch` e leia de lá. O resolvido vai para `dev/achados_feitos.md`
+   com a fonte "Grok Bot", e o autor recebe um recado para o Grok Bot tirar o item da lista dele. Primeiro
+   achado dele resolvido: **um cursor por mesa** (`campaigns/<c>/RETOMAR.md`, `dev/RETOMAR.md`;
+   `engine retomar` sem `--mode` lista os cursores; o da raiz é o formato antigo e sai no próximo `/sair`).
 
 ## 1. Estado
 

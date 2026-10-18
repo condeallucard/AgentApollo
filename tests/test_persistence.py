@@ -200,7 +200,7 @@ class SessionTest(SandboxCase):
         memory.session_close(self.reopen(), next_step="voltar à praça")
         c = self.reopen()
         self.assertFalse(c.meta["session"]["open"])
-        retomar = (self.root / "RETOMAR.md").read_text(encoding="utf-8")
+        retomar = (self.root / "campaigns" / CID / "RETOMAR.md").read_text(encoding="utf-8")
         self.assertIn("**Modo:** JOGO", retomar)
         self.assertIn(f"**Campanha:** {CID}", retomar)
         self.assertIn("voltar à praça", retomar)
@@ -212,6 +212,28 @@ class SessionTest(SandboxCase):
         self.assertTrue(c.exists("events/S0002.json"))
         self.play(memory={"episodic": "primeiro turno da sessão 2"})
         self.assertIn("primeiro turno da sessão 2", self.reopen().load_text("memory/episodic/S0002.md"))
+
+    def test_cursor_is_per_table(self):
+        """Achado do Grok Bot (2026-10-17): o RETOMAR.md era um só, e o /fechar de uma mesa sobrescrevia o da outra.
+        Cada mesa grava o seu (campanha em campaigns/<id>/, Dev em dev/), e o cursor antigo da raiz só sai quando a
+        mesa dele grava o novo (AGENTS §2, §3)."""
+        legacy = self.root / "RETOMAR.md"
+        legacy.write_text("- **Modo:** JOGO\n- **Campanha:** outra_mesa\n- **Escrito em:** 2026-01-01 00:00 UTC\n", encoding="utf-8")
+        memory.write_retomar("jogo", campaign=CID, next_step="voltar à praça")
+        memory.write_retomar("dev", next_step="ler dev/achados.md")
+        self.assertIn("voltar à praça", (self.root / "campaigns" / CID / "RETOMAR.md").read_text(encoding="utf-8"))
+        self.assertIn("ler dev/achados.md", (self.root / "dev" / "RETOMAR.md").read_text(encoding="utf-8"))
+        self.assertTrue(legacy.exists())  # o antigo é de outra mesa: fica até ela fechar
+        cursors = memory.list_cursors()
+        self.assertEqual({(x["mode"], x["campaign"], x["legacy"]) for x in cursors},
+                         {("JOGO", CID, False), ("DESENVOLVIMENTO", None, False), ("JOGO", "outra_mesa", True)})
+        self.assertEqual(cursors[-1]["campaign"], "outra_mesa")  # mais recente primeiro
+        legacy.write_text(f"- **Modo:** JOGO\n- **Campanha:** {CID}\n", encoding="utf-8")
+        memory.write_retomar("jogo", campaign=CID, next_step="voltar à praça")
+        self.assertFalse(legacy.exists())
+        with self.assertRaises(EngineError) as ctx:
+            memory.write_retomar("jogo", next_step="sem campanha")
+        self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
     def test_turn_from_closed_session_is_refused(self):
         tid = self.propose()

@@ -1,6 +1,6 @@
 ---
 name: rpg-end-session
-description: Salva e encerra a sessão do RPG (checkpoint, reflexões de NPC, resumo da sessão, cursor RETOMAR.md). Use em "/salvar", "/sair", "vou fechar", "vou dar /clear" ou quando o jogador encerrar o jogo.
+description: Salva e encerra a sessão do RPG (checkpoint, reflexões de NPC, resumo da sessão, cursor da campanha em campaigns/<c>/RETOMAR.md). Use em "/salvar", "/sair", "vou fechar", "vou dar /clear" ou quando o jogador encerrar o jogo.
 ---
 
 # Salvar / encerrar sessão
@@ -15,8 +15,9 @@ python3 -m engine narration <c> --last <turnos da sessão>   # medir a narraçã
 O estado já está em disco a cada `apply`, mas o git só guarda o que é
 commitado. Feche com o commit **de campanha**, separado de desenvolvimento:
 ```bash
-git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: até T<n>"
+git add -A campaigns/<c> $(git ls-files --deleted -- RETOMAR.md) && git commit -m "campanha <c>: até T<n>"
 ```
+O `$(…)` leva a remoção do cursor antigo da raiz.
 
 ## `/sair`
 1. Aplique ou descarte turnos `proposed`.
@@ -36,11 +37,11 @@ git add campaigns/<c> RETOMAR.md && git commit -m "campanha <c>: até T<n>"
    ```bash
    python3 -m engine session close <c> --next "<próximo passo>"
    ```
-   Isso grava `RETOMAR.md` (modo JOGO, campanha, próximo passo).
+   Isso grava o cursor desta mesa, `campaigns/<c>/RETOMAR.md`.
    Sem Python: marque `session.open: false` em `campaign.json` e escreva
-   `RETOMAR.md` à mão no mesmo formato.
+   `campaigns/<c>/RETOMAR.md` à mão no mesmo formato.
 5. Commit de campanha (o mesmo do `/salvar`).
 6. Confirme ao jogador em uma linha onde a história parou.
 
 Se a sessão de trabalho foi de DESENVOLVIMENTO:
-`python3 -m engine retomar --mode dev --next "<próximo passo>"`.
+`python3 -m engine retomar --mode dev --next "<próximo passo>"` (grava `dev/RETOMAR.md`).

@@ -1,15 +1,15 @@
 ---
 name: rpg-resume
-description: Retoma uma campanha existente do RPG a partir dos arquivos, sem depender da conversa anterior. Use em "/continuar", "vamos jogar", "continuar a campanha", no início de uma conversa nova em modo JOGO, ou quando RETOMAR.md indicar modo JOGO.
+description: Retoma uma campanha existente do RPG a partir dos arquivos, sem depender da conversa anterior. Use em "/continuar", "vamos jogar", "continuar a campanha", no início de uma conversa nova em modo JOGO, ou quando o cursor da mesa indicar modo JOGO.
 ---
 
 # Retomar campanha
 
-1. **Modo:** leia `RETOMAR.md`. Modo DESENVOLVIMENTO → não é esta skill.
-   Sem `RETOMAR.md` e pedido ambíguo ("vamos continuar") → pergunte: cena
-   ou desenvolvimento?
-2. **Campanha:** a de `RETOMAR.md`, a indicada pelo jogador, ou liste
-   `campaigns/` (exceto `_template`).
+1. **Mesa:** `python3 -m engine retomar` lista os cursores (um por mesa):
+   a campanha que o jogador disse ou o cursor único; vários e pedido
+   ambíguo → pergunte qual. Cursor de DESENVOLVIMENTO → não é esta skill.
+   Nenhum e pedido ambíguo → pergunte: cena ou desenvolvimento?
+2. **Campanha:** a da mesa, ou liste `campaigns/` (exceto `_template`).
 3. **Estado:**
    ```bash
    python3 -m engine recap <c>

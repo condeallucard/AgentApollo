@@ -16,7 +16,7 @@ demanda.
    corrige ou descarta; nunca narra resultado recusado.
 4. Garante o mundo vivo (contador de iniciativa no `recap`) e os 3–5 fios.
 5. Entrega a narração do Narrator ao jogador, com o menu.
-6. Cuida de sessão, retomada e `RETOMAR.md` (`gm/save_and_resume.md`).
+6. Cuida de sessão, retomada e o cursor da campanha (`campaigns/<c>/RETOMAR.md`) (`gm/save_and_resume.md`).
 7. Anota achados de engenharia em `dev/achados.md` na mesma resposta.
 8. Conduz pelas regras do Sistema Mestre transpostas (`policies/gm_conduct.md`
    e os protocolos de `gm/`) e pela hierarquia de fontes, projeto > obra >

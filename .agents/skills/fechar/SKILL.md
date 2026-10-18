@@ -1,6 +1,6 @@
 ---
 name: fechar
-description: Fecha a conversa de trabalho deixando o cursor RETOMAR.md pronto para a próxima — em modo JOGO ou DESENVOLVIMENTO. Use em "/fechar", "vou fechar", "vou dar /clear", "encerra por hoje" ou antes de trocar de conversa.
+description: Fecha a conversa de trabalho deixando o cursor da mesa pronto para a próxima — em modo JOGO ou DESENVOLVIMENTO. Use em "/fechar", "vou fechar", "vou dar /clear", "encerra por hoje" ou antes de trocar de conversa.
 ---
 
 # Fechar (qualquer modo)
@@ -20,5 +20,5 @@ arquivos (AGENTS.md §3 — nunca dependa do histórico da conversa).
      ```bash
      python3 -m engine retomar --mode dev --next "<o que foi feito; próximo passo concreto; arquivos a ler>"
      ```
-   - faça commit do `RETOMAR.md`.
+   - faça commit do `dev/RETOMAR.md` (o da campanha é da mesa de jogo).
 4. Diga ao usuário, em uma linha, onde parou e que `/retomar` continua dali.

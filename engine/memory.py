@@ -1,4 +1,4 @@
-"""Retomada, sessões e cursor de retomada (RETOMAR.md).
+"""Retomada, sessões e cursores de retomada (RETOMAR.md, um por mesa).
 
 O recap é montado do ESTADO, nunca da memória do modelo. Sessão só abre ou
 fecha por declaração do jogador (narutorpg 49-3: chat novo ≠ sessão nova).
@@ -6,7 +6,9 @@ fecha por declaração do jogador (narutorpg 49-3: chat novo ≠ sessão nova).
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import calendar as cal_mod
 from . import rules as R
@@ -15,7 +17,7 @@ from .sm_rules import echoes_due, rewards_due
 from .world import anomaly_reaction_due, initiative_due
 from .errors import EngineError
 from .jsonio import write_atomic
-from .paths import repo_root
+from .paths import campaigns_dir, repo_root, resolve_campaign
 
 SUMMARY_SECTIONS = ("## Aconteceu", "## Mudou no mundo", "## Fios abertos", "## Onde parou", "## Próximos ganchos")
 
@@ -243,15 +245,59 @@ def session_close(c: Campaign, next_step: str | None = None) -> dict:
     return {"session": sid, "closed": True}
 
 
-def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -> str:
-    if mode not in ("jogo", "dev"):
+CURSOR = "RETOMAR.md"
+_CURSOR_FIELD = re.compile(r"- \*\*(Modo|Campanha|Próximo passo|Escrito em):\*\* (.*)")
+
+
+def cursor_path(mode: str, campaign: str | None = None) -> Path:
+    """Um cursor por mesa (achado do Grok Bot, 2026-10-17): a campanha guarda o dela e o Dev o dele,
+    para o /fechar de uma mesa nunca sobrescrever o de outra."""
+    if mode == "dev":
+        return repo_root() / "dev" / CURSOR
+    if mode != "jogo":
         raise EngineError("BAD_ARGS", "modo deve ser 'jogo' ou 'dev'")
+    if not campaign:
+        raise EngineError("BAD_ARGS", "o cursor de jogo é da campanha: passe --campaign")
+    return resolve_campaign(campaign) / CURSOR
+
+
+def _read_cursor(path: Path, legacy: bool = False) -> dict:
+    fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m)
+    campaign = fields.get("Campanha", "—").strip()
+    return {"file": path.relative_to(repo_root()).as_posix(), "mode": fields.get("Modo", "?").strip(),
+            "campaign": None if campaign == "—" else campaign, "next": fields.get("Próximo passo", "").strip(),
+            "written": fields.get("Escrito em", "").strip(), "legacy": legacy}
+
+
+def list_cursors() -> list[dict]:
+    """Todos os cursores, o mais recente primeiro. O da raiz é o formato antigo (um só para todas as mesas)."""
+    paths = [repo_root() / "dev" / CURSOR, *sorted(campaigns_dir().glob(f"*/{CURSOR}"))]
+    out = [_read_cursor(p) for p in paths if p.exists()]
+    if (repo_root() / CURSOR).exists():
+        out.append(_read_cursor(repo_root() / CURSOR, legacy=True))
+    return sorted(out, key=lambda x: x["written"], reverse=True)
+
+
+def cursors_text(cursors: list[dict]) -> str:
+    if not cursors:
+        return "nenhum cursor de retomada: pergunte o modo (AGENTS §2)"
+    lines = ["cursores de retomada (o mais recente primeiro):"]
+    for x in cursors:
+        old = " · antigo, da raiz (sai quando essa mesa fechar de novo)" if x["legacy"] else ""
+        lines.append(f"- {x['mode']} · {x['campaign'] or 'dev'} · {x['written'] or 'sem data'} · {x['file']}{old}")
+        lines.append(f"  próximo passo: {x['next'] or '—'}")
+    return "\n".join(lines)
+
+
+def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -> str:
+    path = cursor_path(mode, campaign)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    table = f"da campanha `{campaign}`" if mode == "jogo" else "do desenvolvimento"
     body = [
         "# RETOMAR — cursor de retomada",
         "",
-        "> Escrito pelo engine ao encerrar (`session close` / `retomar`). Diz ao próximo agente em que",
-        "> MODO voltar e qual é o próximo passo. Vence a memória da conversa.",
+        f"> Escrito pelo engine ao encerrar (`session close` / `retomar`). Um cursor por mesa: este é o {table}.",
+        "> Diz ao próximo agente em que MODO voltar e qual é o próximo passo. Vence a memória da conversa.",
         "",
         f"- **Modo:** {'JOGO' if mode == 'jogo' else 'DESENVOLVIMENTO'}",
         f"- **Campanha:** {campaign or '—'}",
@@ -263,5 +309,10 @@ def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -
         "",
     ]
     text = "\n".join(body)
-    write_atomic(repo_root() / "RETOMAR.md", text)
+    write_atomic(path, text)
+    legacy = repo_root() / CURSOR
+    if legacy.exists():  # migração: o cursor único da raiz sai quando a mesa dele grava o próprio
+        old = _read_cursor(legacy, legacy=True)
+        if (mode == "dev" and old["mode"] == "DESENVOLVIMENTO") or (mode == "jogo" and old["campaign"] == campaign):
+            legacy.unlink()
     return text
