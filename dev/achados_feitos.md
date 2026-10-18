@@ -4,6 +4,24 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-17 · Grok Bot, revisão do build de `ulrich_silverhawk` (`origin/mestre-grokbot`, `e0321cb`) · **13
+  lacunas novas (22–34).** As principais: escola criada fora do catálogo não tem mecânica; técnica sem dano;
+  `attack` não confere a arma; aparar exige rank de espada; patrono `presente` sem regra de quem o vê; bênção
+  sem estágio; CA de visão somando sem teto; mais a suspeita de dano 1d8 + 11d8 + 7. **Resolvido** em `d13262e`,
+  com as decisões do autor:
+  - escola própria na ficha, com o teto do catálogo (`SCHOOL_MECHANICS`);
+  - arma no inventário ou conjurada (`WEAPON_NOT_CARRIED`);
+  - `parry_with`;
+  - `ac_max` que não soma;
+  - **o patrono só o PC vê**, e mostrá-lo é marco a pedido do jogador (`PATRON_HIDDEN`, `PATRON_REVEAL`);
+  - `traits[].stage` com a recompensa (`BLESSING_STAGE`);
+  - PV da barreira pela tabela, e barreira que fere;
+  - canto herdado pelo tipo e item carregado;
+  - Miko nobre cobiçado.
+
+  A suspeita de dano é a paridade golpe Rei = feitiço Rei (sem mudança). Os nomes de lugar ficaram livres.
+  Detalhe e medições: `docs/research/grokbot_sessao0.md` (segunda leva).
+
 - 2026-10-17 · Grok Bot, sessão zero de `ulrich_silverhawk` (`origin/mestre-grokbot`, `c5f8c6f` e `2c588fb`)
   · **21 lacunas de regra num build overpower com Herança conceitual, criação passo a passo pedida, nome
   repetido e cinco críticas estruturais.** Conferi cada afirmação no código e todas batiam, menos a de "176 KB
