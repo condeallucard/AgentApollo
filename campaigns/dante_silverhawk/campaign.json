@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 2,
+  "revision": 4,
   "player_character": "pc_dante",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -55,11 +55,9 @@
       "presence": "presente",
       "counterpart": "graca_livre",
       "intervention": "sinais (três badaladas que somem; a sombra de Dante parada um batimento); milagre só na morte verdadeira ou no clímax, e custa ao pai meses de cegueira",
-      "visible_to": [
-        "pc_dante"
-      ],
       "manifests_to_others": "só quando o jogador pede (sombra ou silhueta)",
-      "blessings_growth": "bênçãos com estágios I–III (Olhos do Pai, Coroa de Letras, A Mão que Falta): oferta pequena sem pedir em cena importante; melhora no marco de arco e em sonho; feito de reino (A) sobe um estágio; feito de mundo (S) dá bênção nova; pedido em conversa é cena de vínculo"
+      "blessings_growth": "bênçãos com estágios I–III (Olhos do Pai, Coroa de Letras, A Mão que Falta): oferta pequena sem pedir em cena importante; melhora no marco de arco e em sonho; feito de reino (A) sobe um estágio; feito de mundo (S) dá bênção nova; pedido em conversa é cena de vínculo",
+      "revealed_to": []
     },
     "supreme_gifts": [
       "todo_poderoso",
@@ -100,16 +98,17 @@
     "open": true
   },
   "current": {
-    "turn": "T000002"
+    "turn": "T000004"
   },
   "counters": {
-    "turn": 3,
-    "event": 3,
-    "knowledge": 26,
+    "turn": 5,
+    "event": 6,
+    "knowledge": 58,
     "fact": 8,
     "rumor": 1,
     "memory": 6,
     "schedule": 1
   },
-  "last_checkpoint": null
+  "last_checkpoint": null,
+  "sealed_from": "T000003"
 }

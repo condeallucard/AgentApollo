@@ -176,7 +176,10 @@
           "CON": 4,
           "ac": 5
         },
-        "last_relevant_turn": "T000001"
+        "last_relevant_turn": "T000001",
+        "aliases": [
+          "Vislumbre"
+        ]
       },
       {
         "id": "distribuicao_da_alma",
@@ -188,7 +191,7 @@
         "mechanics": {
           "CAR": 4
         },
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000004"
       },
       {
         "id": "mestre_de_todas_as_artes",
@@ -281,7 +284,10 @@
         "name": "O Sono do Pai",
         "effect": "maldição escolhida pelo jogador (traits.curses.custom): dormindo, fica sem Blut Vene e sem Herança; a barreira sempre ligada cai até acordar",
         "mechanics": {
-          "limit": "dormindo: Blut Vene e Herança desligadas (rules/origins.json#heritage.body_and_barrier.always_on_barrier.source_limits)"
+          "limit": "dormindo: Blut Vene e Herança desligadas (rules/origins.json#heritage.body_and_barrier.always_on_barrier.source_limits)",
+          "barrier_off_when": [
+            "dormindo"
+          ]
         },
         "compensation": "sono_do_justo",
         "last_relevant_turn": null
@@ -295,7 +301,7 @@
           "always_on_barrier": "barreira"
         },
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000004"
       },
       {
         "id": "blut_arterie",

@@ -1,0 +1,106 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1140
+  },
+  "player_input": "/config: patrono revealed_to; Sono do Pai com barrier_off_when; Vislumbre como alias do Todo-Poderoso",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Ajuste de formato: config.patron.visible_to vira revealed_to (vazio: só o PC vê Aden); O Sono do Pai ganha barrier_off_when dormindo; Vislumbre vira alias do Todo-Poderoso"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ajuste de registro sem cena (meta.config), para as regras de d13262e e 46a4921",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=o_sono_do_pai].mechanics",
+      "value": {
+        "limit": "dormindo: Blut Vene e Herança desligadas (rules/origins.json#heritage.body_and_barrier.always_on_barrier.source_limits)",
+        "barrier_off_when": [
+          "dormindo"
+        ]
+      },
+      "reason": "meta.config: maldição escolhida pelo jogador, gancho do engine (46a4921)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=todo_poderoso].aliases",
+      "value": [
+        "Vislumbre"
+      ],
+      "reason": "meta.config: nome do estágio contida como nome registrado"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "patron": {
+      "id": "npc_aden",
+      "name": "Aden, o Rei Sem Mãos",
+      "domain": "o fluxo das almas entre vida e morte; a visão de mil anos (cega neste mundo)",
+      "personality": "sereno, lacônico, antigo; fala em três batidas; carinho seco de pai que nunca pôde abraçar; nunca mente",
+      "why_this_soul": "o pai viu o filho dar, a única vez que o futuro o surpreendeu; aqui, cego para o futuro, quer ver o fim sem saber qual será",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "sinais (três badaladas que somem; a sombra de Dante parada um batimento); milagre só na morte verdadeira ou no clímax, e custa ao pai meses de cegueira",
+      "manifests_to_others": "só quando o jogador pede (sombra ou silhueta)",
+      "blessings_growth": "bênçãos com estágios I–III (Olhos do Pai, Coroa de Letras, A Mão que Falta): oferta pequena sem pedir em cena importante; melhora no marco de arco e em sonho; feito de reino (A) sobe um estágio; feito de mundo (S) dá bênção nova; pedido em conversa é cena de vínculo",
+      "revealed_to": []
+    }
+  },
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1140,
+    "label": "K450 Primavera 1, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T07:24:13+00:00",
+  "seal": "8eddbc760bbaf5cb77b718c32dd455c5f14b94c94571d36c532a2385022b9510"
+}

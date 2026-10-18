@@ -42,6 +42,68 @@
         "day": 162000,
         "turn": "T000001"
       }
+    },
+    {
+      "belief": "Diante da mesa, Dante manda Mestre Ivo tirar o fio de mana de baixo da toalha ('Por cima dela'); Ivo recolhe o fio e pede perdão",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0033",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Dante responde à provocação de Hugo só com 'Obrigado, irmão'; Greta contém Hugo e Edric manda servir o cordeiro",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000004",
+      "confidence": "high",
+      "id": "K0041",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Clara pergunta a Dante, diante da mesa, quanto a casa dele ganha e a dela perde se o casamento tirar o pedágio da Vila Alva",
+      "about": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0053",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
     }
   ]
 }

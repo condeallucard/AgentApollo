@@ -133,6 +133,23 @@
         "pc_dante",
         "npc_aden"
       ]
+    },
+    {
+      "id": "thread_milis",
+      "title": "Um milagre que não é de Milis",
+      "nature": "cosmico",
+      "status": "active",
+      "hook": "Magia de luz e de almas que não vem de Milis acaba chamando a atenção da Igreja; por ora, nada chegou lá",
+      "clock": {
+        "segments": 10,
+        "filled": 0,
+        "cadence_days": 90,
+        "next_tick_day": 162090
+      },
+      "on_complete": "Um sacerdote viajante de Milis passa pela Vila Alva perguntando por luzes azuis",
+      "related": [
+        "pc_dante"
+      ]
     }
   ]
 }

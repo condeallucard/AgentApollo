@@ -18,12 +18,19 @@
   "intentions": [
     "Testar Dante com uma pergunta de contas ou de política"
   ],
-  "mood": "cautelosa",
+  "mood": "intrigada",
   "next_initiative": {
     "day": 162002
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000004",
+    "decision": "Toma a iniciativa: continua de pé e testa Dante com uma pergunta de contas sobre o pedágio da ponte",
+    "uses_knowledge": [
+      "K0022",
+      "K0023"
+    ]
+  },
   "reflections": [],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000001"
+  "last_appearance_turn": "T000004"
 }

@@ -20,33 +20,42 @@
   - críticas a–e: (a) fica para medir (caminho quente real ≈ 41 KB; 176 KB é o total), (b) montador de turno
     na branch `montador-de-turno`, (c) fechado sem código (§16 tem 1,3 KB), (d) pool fica como último recurso,
     (e) teste `test_each_rule_has_one_source`.
+- 2026-10-17 · sessão zero (revisão do build) · **13 lacunas novas (22–34)** → resolvido no main (`d13262e`): escola
+  própria com teto do catálogo (`SCHOOL_MECHANICS`), arma no inventário ou conjurada (`WEAPON_NOT_CARRIED`), `parry_with`,
+  `ac_max` que não soma, patrono visto só pelo PC (`PATRON_HIDDEN`, `PATRON_REVEAL`), `traits[].stage` (`BLESSING_STAGE`),
+  PV da barreira pela tabela; o dano da Blut Arterie fica (paridade golpe Rei = feitiço Rei). Mantidas as decisões:
+  **33** (decisão do autor, 2026-10-18): visão não soma; `ac_max` vale o maior entre traços, o `ac` comum continua somando.
+  **29** (decisão do jogador, 2026-10-18): o Aden é visível só para o PC e aparece a outra pessoa só quando o jogador pedir
+  (virou `revealed_to`). Detalhe em `dev/achados_feitos.md`.
+- 2026-10-18 · dante_silverhawk T000001 · **Turno aplicado pode ser sobrescrito** → resolvido no main (`5151395`): selo
+  sha256 no registro + `TURN_TAMPERED` no `validate` e no `apply` idempotente; sem trava por campanha (uma mesa tem um GM
+  por vez); registro reconstruído se regulariza com `turn reseal <c> <T> --reason`. Detalhe em `dev/achados_feitos.md`.
+- 2026-10-18 · dante_silverhawk T000001 · **Turno de criação com 106 KB** e lacunas **C1–C4 e 1–12** da criação → resolvido
+  no main (`46a4921`): `TURN_LARGE` (16 KB), criação em três etapas pelo montador, `via: "fora:<quem>"`, honoríficos e
+  `aliases` de traço, `truth.source: "@f<n>"`, `happened` no feito de antes, `HERITAGE_FAME`, `barrier_off_when` + condição
+  `dormindo`, `cast --power`; sem código: 2, 9, 10, C4. Detalhe em `dev/achados_feitos.md`.
 
 ## Abertos
 
-- 2026-10-17 · sessão zero (revisão do build) · **13 lacunas novas** (22–34 em `dev/grokbot_sessao0_notas.md`).
-  As principais: escola criada fora do catálogo não tem mecânica nenhuma (CA, iniciativa, dano, aparar), e
-  nenhum documento diz como criar uma; técnica não pode ter bônus de dano, só escola; `attack` não confere
-  inventário (qualquer arma declarada funciona); aparar exige rank de espada; o dial `presente` proíbe
-  "só voz na cabeça", mas o jogador quer telepatia; bênção não tem campo de estágio; bônus de CA de
-  vários traços somam sem teto. **Suspeita de número:** o golpe pela Blut Arterie sai como 1d8 + 11d8 + 7
-  (rank Rei de Terra somado ao dano da arma), um patamar que pode quebrar o combate. Conferir em
-  `engine attack` com `heritage_strike` antes do primeiro combate.
-  **Decisão do autor (2026-10-18) sobre a 33:** visão não soma. O `ac_max` (bônus de ver o golpe vindo)
-  vale o maior entre traços (Olho da Previsão, Visão Parcial do Futuro, Vislumbre); o `ac` comum (escola,
-  armadura, outros traços) continua somando, como no 5e para bônus do mesmo tipo. Falta implementar.
-  **Decisão do jogador (2026-10-18) sobre a 29 (patrono `presente`):** o Aden é visível só para o PC; aparece a
-  outra pessoa apenas quando o jogador pedir. Sugestão: campo `visible_to` no perfil do patrono (padrão: só o PC).
-- 2026-10-18 · dante_silverhawk T000001 · **Turno de criação com 106 KB.** O `creation.setup` escrito à mão
-  ficou com ~106 KB (a média da `klein_caelwyn` é 10,9 KB). É o caso mais forte para o montador de turno
-  (branch `montador-de-turno`) e para um teto de tamanho com aviso. Lacunas da criação (C1–C4 e 1–12)
-  em `dev/grokbot_sessao0_notas.md`, seção "Criação da campanha". As principais: o piso do dial overpower
-  obrigou a subir Água e Desintoxicação para Santo (diferente da proposta aprovada); não há campo de
-  visibilidade do patrono; o combate não lê "dormindo" para desligar a barreira pela maldição; estágios
-  I–III de bênçãos e dádivas não são conferidos; `intent.actor` diverge entre o `turn new` e a skill.
-- 2026-10-18 · dante_silverhawk T000001 · **Turno aplicado pode ser sobrescrito em silêncio.** Por erro de
-  orquestração do lado do Grok Bot, dois agentes montaram a criação ao mesmo tempo; o segundo sobrescreveu
-  `turns/T000001.json` já aplicado. O `apply` recusou (status aplicado), então o estado ficou certo, mas o
-  registro do turno passou a divergir dele e precisou ser reconstruído (campo `reconstructed`; perdeu-se
-  `consulted`, `intent`, `resolution` originais e algumas `npc_decisions`). Sugestões: hash do turno aplicado
-  conferido pelo `validate`, ou arquivo somente leitura após o `apply`; e uma trava (`.lock`) por campanha
-  em `engine new` e `turn new`. Suspeitos: `engine/apply.py`, `engine/validate.py`.
+- 2026-10-18 · dante_silverhawk T000003–T000004 · **Montador (`turn add`) em uso real**: T000003 (meta.config) saiu em
+  1 chamada, 2,5 KB; T000004 (cena) em 2 chamadas (27 + 2 pedaços), 12,3 KB de conteúdo do mestre (15,5 KB no arquivo
+  aplicado), abaixo do `TURN_LARGE`. A sessão toda usou ~17 comandos do engine. O dry-run a cada lote achou dois avisos
+  antes do apply. Sugestão: nenhuma no fluxo; só documentar `set events[N].public_summary` (funciona, mas não aparece
+  no `--help` de `turn add`).
+- 2026-10-18 · dante_silverhawk T000004 · **`NAME_UNREGISTERED` em "Vossa" (Vossa Senhoria)**: o honorífico de corte
+  não está na lista de honoríficos, e o aviso só some trocando por "meu senhor". Sugestão: incluir "Vossa
+  Senhoria/Excelência/Majestade/Alteza" (e "Vossa" sozinho no começo de frase) em `honorifics`.
+- 2026-10-18 · dante_silverhawk T000004 · **Fala do PC sem palavras declaradas ("responder com a calma de quem já
+  reinou")**: a política §1 manda a fala declarada ir em discurso direto, mas não diz o que fazer quando há intenção
+  de fala sem texto. Improvisei o mínimo, "— Obrigado, irmão.", sem compromisso novo e no tom pedido. Sugestão: escrever
+  na §1 que, com intenção sem palavras, o mestre põe UMA frase mínima que não acrescenta compromisso, fato ou emoção não
+  declarada (ou narra o gesto sem fala) e marca isso no `resolution`.
+- 2026-10-18 · dante_silverhawk T000004 · **Regra de cabeçalho ausente**: nenhuma política define o cabeçalho de cena
+  (Klein usa emoji). Usei uma linha em itálico sem emoji (lugar · data · hora), registrada no `narration_dna`. Sugestão:
+  pôr o formato padrão em `policies/narration.md` e aceitar a variante por campanha via `narration_dna`.
+- 2026-10-18 · dante_silverhawk T000004 · **Fio de fundo "Um milagre que não é de Milis"**: criado por `op append
+  threads.json` (relógio de 10 segmentos, 90 dias) porque não há peça `thread` no montador. Sugestão: uma peça `thread`
+  no `turn add` com `--clock N --cadence D`.
+- 2026-10-18 · dante_silverhawk · **Perguntas ao jogador em aberto (não aplicadas)**: (a) Água/Desintoxicação Santo
+  vs Avançado aprovado; (b) fama regional da Noite das Flechas Azuis (proposta: Vila Alva renome 15 / reputação 60);
+  (c) Usurpação como 4ª Suprema vs Sankt Altar inicial. Sugestão: fechar no próximo turno meta.

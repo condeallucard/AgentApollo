@@ -1,0 +1,376 @@
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 3,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1140
+  },
+  "player_input": "[Aden] em pensamento: 'Obrigado, pai de todas as almas.' (em três batidas, como Aden fala). Encara Mestre Ivo por cima da taça e diz, calmo: '— A água da sua casa é bem-vinda à nossa mesa. Por cima dela.' Responde à provocação de Hugo diante do pai, com a calma de quem já reinou.",
+  "intent": {
+    "type": "social.intimidate",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_ivo",
+      "npc_hugo",
+      "npc_aden"
+    ],
+    "summary": "Agradece a Aden em pensamento; manda Ivo tirar o fio de mana de baixo da mesa; responde com calma à provocação de Hugo diante do pai"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/policies/narration.md",
+    "agents/npc.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante manda Ivo tirar o fio de mana de baixo da mesa: 'Por cima dela.'",
+      "attribute": "CAR",
+      "dc": 17,
+      "dc_basis": "CD 17 = passiva de quem resiste: npc_ivo santo_mente_treinada 17 (natureza) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intimidacao",
+      "vs": "npc_ivo",
+      "formula": "1d20+7",
+      "mode": "adv",
+      "dice": [
+        15,
+        6
+      ],
+      "kept": 15,
+      "modifier": 7,
+      "total": 22,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000001",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: guerra e comando → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 17 = passiva de quem resiste: npc_ivo santo_mente_treinada 17 (natureza) (rules/checks.json#forms) · escala: — vs santo → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "O fio de Ivo (feitiço de sondagem Santo) para no Blut Vene sem custo (barreira Rei ≥ Santo; origins.json always_on_barrier.spells). Intimidação de Dante contra Ivo: sucesso limpo, Ivo recolhe o fio e põe as mãos sobre a mesa. Resposta a Hugo sem resistência a vencer (sem dado): CAR 24 casual; Greta segura Hugo; Edric retoma a mesa. Clara toma a iniciativa com uma pergunta de contas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Responde ao agradecimento no mesmo compasso, em três batidas: 'De nada, filho. Coma. Esfria.'",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Recolhe o fio de mana, põe as mãos sobre a mesa e pede perdão como 'velho acadêmico de mão curiosa'; guarda que a sondagem bateu numa parede",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "agent_state": {
+        "mood": "assustado",
+        "intentions": [
+          "Relatar ao castelão dos Eurus que o terceiro filho tem uma casca de mana que um Santo não atravessa",
+          "Pedir para ver o treino"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Fica vermelho e abre a boca para insistir; cala quando a mãe toca o braço dele",
+      "uses_knowledge": [
+        "K0019"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pousa a mão no braço de Hugo para calá-lo diante dos Goldhart",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Baixa a taça, bebe, olha Dante mais tempo do que olhou Hugo e manda servir o cordeiro",
+      "uses_knowledge": [
+        "K0001"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Toma a iniciativa: continua de pé e testa Dante com uma pergunta de contas sobre o pedágio da ponte",
+      "uses_knowledge": [
+        "K0022",
+        "K0023"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "intrigada"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].last_relevant_turn",
+      "value": "T000004",
+      "reason": "parou o fio de Ivo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=distribuicao_da_alma].last_relevant_turn",
+      "value": "T000004",
+      "reason": "CAR +4 no teste de Intimidação"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_milis",
+        "title": "Um milagre que não é de Milis",
+        "nature": "cosmico",
+        "status": "active",
+        "hook": "Magia de luz e de almas que não vem de Milis acaba chamando a atenção da Igreja; por ora, nada chegou lá",
+        "clock": {
+          "segments": 10,
+          "filled": 0,
+          "cadence_days": 90,
+          "next_tick_day": 162090
+        },
+        "on_complete": "Um sacerdote viajante de Milis passa pela Vila Alva perguntando por luzes azuis",
+        "related": [
+          "pc_dante"
+        ]
+      },
+      "reason": "pedido do jogador: fio de fundo lento e leve"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "A sondagem bateu numa casca de mana sob a pele do terceiro filho que meu fio não atravessou, e ele sentiu o fio antes de ele chegar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Mestre Ivo sondava Dante por baixo da mesa, e Dante percebeu e o fez parar só com uma frase",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Diante da mesa, Dante manda Mestre Ivo tirar o fio de mana de baixo da toalha ('Por cima dela'); Ivo recolhe o fio e pede perdão",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_clara",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk",
+      "public_summary": "Diante da mesa, Dante manda Mestre Ivo tirar o fio de mana de baixo da toalha ('Por cima dela'); Ivo recolhe o fio e pede perdão"
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde à provocação de Hugo só com 'Obrigado, irmão'; Greta contém Hugo e Edric manda servir o cordeiro",
+      "witnesses": [
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Clara pergunta a Dante, diante da mesa, quanto a casa dele ganha e a dela perde se o casamento tirar o pedágio da Vila Alva",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante agradece a Aden; o fio de Ivo para no Blut Vene e Dante o manda para cima da mesa; responde a Hugo só com 'Obrigado, irmão'; Clara pergunta pelo pedágio",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "O fio de Ivo parou no Blut Vene e ele recolheu as mãos para cima da mesa; Hugo foi contido por Greta depois do 'Obrigado, irmão'; Edric mandou servir o cordeiro; Clara, ainda de pé, perguntou a Dante quanto a casa dele ganha e a dela perde se o casamento tirar o pedágio",
+    "last_image": "Clara de pé com o sorriso exato que ainda não é o de verdade, e Aden recomeçando a contar as velas",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_isolde",
+      "npc_hugo",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder a Clara com a conta, de cabeça, diante da mesa inteira.",
+      "[Persuasão · CAR] Devolver a pergunta a Clara: o que a casa dela quer de verdade com a ponte, além do pedágio.",
+      "Pedir licença ao pai e convidar Clara a terminar a conversa na galeria das macieiras, longe da mesa.",
+      "Olhar para Mestre Ivo e perguntar, cortês, de quem foi a ideia de medir o terceiro filho.",
+      "Perguntar a Aden, em pensamento, o que Edric viu ao olhar para ele agora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_ivo",
+    "npc_hugo",
+    "npc_greta",
+    "npc_edric",
+    "npc_isolde",
+    "npc_leon",
+    "npc_clara",
+    "npc_otto",
+    "npc_mila",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*\n\nNo parapeito, Aden chega à vigésima vela e para de contar.\n\n*Obrigado. Pai. De todas as almas.*\n\nO pensamento sai de Dante no mesmo compasso em que o velho fala, três batidas, sem pressa, e atravessa o salão até a janela alta sem que ninguém à mesa perceba nada. As mangas vazias do manto se mexem uma vez, como se lá dentro houvesse mãos que quisessem tocar alguma coisa e lembrassem que não podem.\n\n*De nada, filho.* A voz vem do parapeito, baixa, quase um sorriso. *Coma. Esfria.*\n\nDebaixo da toalha, o fio de água chega ao pulso.\n\nE para.\n\nNão chega a ser um choque. A água encontra uma pele que não é só pele: sob ela corre a rede azulada do Blut Vene, acesa como sempre e quieta como sempre, e o fio bate nela como orvalho batendo em vidro. Por meio batimento, as veias de luz sobem dois dedos pelo pulso de Dante, finas como rachaduras num gelo de inverno, e somem. Muito longe, num lugar que só ele escuta, um coro segura uma nota e a solta.\n\nDo outro lado da mesa, Mestre Ivo perde a cor.\n\nÉ pouca coisa: o anel de safira para de girar no indicador direito, e a boca, sob a barba fina, se fecha numa linha. Ele procurava o fundo de um poço e encontrou uma parede.\n\nDante ergue a taça até a altura dos olhos e olha para o mago por cima da borda, sem pressa nenhuma.\n\n— A água da sua casa é bem-vinda à nossa mesa. Por cima dela.\n\nNão é alto. Mas a sala inteira escuta, e a sala inteira sente o peso das palavras sem entender de onde vem. Os criados param com as jarras no ar. O fogo da lareira estala no silêncio. Mila, na porta, para de contar.\n\nO fio frio recua pelo carvalho como uma cobra que muda de ideia. Ivo pousa as duas mãos em cima da toalha, à vista, abertas, e inclina a cabeça um palmo mais do que a etiqueta pede.\n\n— Meu senhor me perdoe — diz, macio, com voz de sala de aula. — Velho acadêmico tem mão curiosa. Em cima da mesa, então.\n\nClara não olha para o mago. Olha para Dante, e os lábios dela se mexem quase sem som, como quem soma uma coluna de números.\n\nHugo ainda tem o vinho girando na taça, sempre no mesmo sentido, e o sorriso de quem esperava sangue. Dante se volta para ele, diante do pai, com a calma de quem já viu tronos caírem e não se impressionou com nenhum. Não há nada no rosto dele para o irmão morder: nem ofensa, nem pressa, nem defesa.\n\n— Obrigado, irmão.\n\nÉ só isso. E é pior do que qualquer resposta. A frase cai na mesa como uma moeda de prata, e o brinde de Hugo, que um instante antes era uma lâmina, fica parecendo o que é: um rapaz de vinte e seis anos provocando o irmão mais novo no aniversário dele, diante dos convidados.\n\nO rosto do herdeiro esquenta. Ele abre a boca. A mão de Greta pousa no braço dele, leve como um grampo de cabelo, e a boca se fecha.\n\nLeon empurra os óculos com o nó do dedo e esconde metade do riso na taça.\n\nÀ cabeceira, Edric Silverhawk enfim baixa a taça e bebe. Os olhos azul-acinzentados do visconde vão de Hugo para Dante e ficam em Dante por mais tempo do que deveriam, um olhar que o filho mais velho vê, e que ele nunca recebeu.\n\n— Sirvam o cordeiro — diz Edric.\n\nOs criados voltam a se mexer. Os dois dedos de Isolde, que estavam no pulso do filho, se afastam devagar. Ela não pega a colher. Ainda não.\n\nClara não se sentou. Quando o cordeiro chega à mesa, ela continua de pé, e agora sorri, um sorriso pequeno e exato, que ainda não é o de verdade.\n\n— O Mestre Ivo obedece ao senhor mais depressa do que a mim — diz ela. — Então deixe-me fazer a minha pergunta antes que ele aprenda outro truque. A ponte da minha casa cobra passagem de cada carroça que sobe do Sul. Se este casamento tirar o pedágio da Vila Alva, o senhor sabe quanto a sua casa ganha, e quanto a minha perde?\n\nEla espera. O salão espera com ela.\n\nNo parapeito, Aden recomeça a contar as velas.\n\n🎲 CAR 1d20+7 (vantagem) = [15, 6]→15+7 = 22 vs CD 17 → SUCESSO (margem +5) · limpo\n⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: guerra e comando → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 17 = passiva de quem resiste: npc_ivo santo_mente_treinada 17 (natureza) (rules/checks.json#forms) · escala: — vs santo → normal (rules/ranks.json#scale_resolution)\n\n1. Responder a Clara com a conta, de cabeça, diante da mesa inteira.\n2. [Persuasão · CAR] Devolver a pergunta a Clara: o que a casa dela quer de verdade com a ponte, além do pedágio.\n3. Pedir licença ao pai e convidar Clara a terminar a conversa na galeria das macieiras, longe da mesa.\n4. Olhar para Mestre Ivo e perguntar, cortês, de quem foi a ideia de medir o terceiro filho.\n5. Perguntar a Aden, em pensamento, o que Edric viu ao olhar para ele agora.\n6. Outra ação (descreva)",
+  "revision_after": 4,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1145,
+    "label": "K450 Primavera 1, 19:05"
+  },
+  "assigned": {
+    "events": [
+      "E000003",
+      "E000004",
+      "E000005"
+    ],
+    "knowledge": [
+      "K0026",
+      "K0027",
+      "K0028",
+      "K0029",
+      "K0030",
+      "K0031",
+      "K0032",
+      "K0033",
+      "K0034",
+      "K0035",
+      "K0036",
+      "K0037",
+      "K0038",
+      "K0039",
+      "K0040",
+      "K0041",
+      "K0042",
+      "K0043",
+      "K0044",
+      "K0045",
+      "K0046",
+      "K0047",
+      "K0048",
+      "K0049",
+      "K0050",
+      "K0051",
+      "K0052",
+      "K0053",
+      "K0054",
+      "K0055",
+      "K0056",
+      "K0057"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T07:27:29+00:00",
+  "seal": "46fecd56e58f28c1ff457fc4178a7bc633e64227debd1ec86b6e2e2b69dee798"
+}

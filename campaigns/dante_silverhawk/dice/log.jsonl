@@ -1,0 +1,1 @@
+{"id": "D000001", "expr": "1d20+7", "mode": "adv", "dice": [15, 6], "kept": 15, "modifier": 7, "total": 22, "source": "engine", "purpose": "Dante manda Ivo tirar o fio de mana de baixo da mesa: 'Por cima dela.'", "turn": "T000004", "actor": "pc_dante", "at": "2026-10-18T07:25:55+00:00"}

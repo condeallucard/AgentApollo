@@ -18,10 +18,12 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000001",
-    "decision": "Provoca Dante em voz alta: o filho da consorte ganha noiva antes do herdeiro",
-    "uses_knowledge": []
+    "turn": "T000004",
+    "decision": "Fica vermelho e abre a boca para insistir; cala quando a mãe toca o braço dele",
+    "uses_knowledge": [
+      "K0019"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000001"
+  "last_appearance_turn": "T000004"
 }

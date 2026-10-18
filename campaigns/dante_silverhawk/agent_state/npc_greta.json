@@ -16,7 +16,11 @@
   "next_initiative": {
     "day": 162005
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000004",
+    "decision": "Pousa a mão no braço de Hugo para calá-lo diante dos Goldhart",
+    "uses_knowledge": []
+  },
   "reflections": [],
-  "last_appearance_turn": "T000001"
+  "last_appearance_turn": "T000004"
 }

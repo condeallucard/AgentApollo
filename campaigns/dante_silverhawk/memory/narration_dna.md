@@ -33,3 +33,19 @@
 - (T000001) "Quando ele ergue os olhos, a conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê."
 - (T000001) "Agora, por baixo da toalha, um fio de mana de água desliza pelo tampo de carvalho na direção do pulso dele, fino como um cabelo e frio como orvalho. É delicado e bem-feito. É uma pergunta."
 - (T000001) "A voz chega a Dante de lá, do parapeito, baixa e sem pressa, em três batidas: *Feliz aniversário, filho. O mago mede você. A pergunta não é dele.*"
+
+## Estilo pedido pelo jogador (2026-10-18)
+- Romance com nuance de anime: a prosa é de livro (frase cheia, imagem concreta, ritmo), mas a cena respira como anime, com contraste de volume. O sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha ("E para."); o grito vem quando o poder sai.
+- Poderes Quincy ditos ao pé da letra, em voz alta, no momento em que disparam: "KIRCHENLIED: Sankt Zwinger!", "SANKT BOGEN!", "Blut Vene!" (maiúsculas quando gritado, itálico quando sussurrado). Fora disso não há nome de técnica.
+- Som SÓ quando um poder dispara de verdade: coro Quincy, uma ópera distante, o SINO dobrando (como na Guerra Sangrenta dos Mil Anos). Barreira passiva (Blut Vene parando algo) = um coro curto que só Dante escuta, uma nota segurada e solta. Técnica declarada = coro cheio + sino. Cena sem poder = sem trilha.
+- Fio de fundo da Igreja de Milis: lento, leve e distante (fio 'Um milagre que não é de Milis', relógio de 90 dias). Não aparece agora; quando aparecer, que seja pelas bordas (um boato, um peregrino, um sino de igreja que não é o dele) e nunca como pressão de cena.
+
+## Cabeçalho
+- As políticas não têm regra escrita de cabeçalho; Klein usa a linha com emoji ("📍 … · 🕰️ … · 📅 …").
+- Formato desta campanha (proposto em T000004): uma linha em itálico, sem emoji nem ID, lugar → data → hora:
+  *Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*
+- Repete só quando o lugar ou o período do dia mudam.
+
+## Trechos-exemplo reais (cont.)
+- (T000004) "A água encontra uma pele que não é só pele: sob ela corre a rede azulada do Blut Vene, acesa como sempre e quieta como sempre, e o fio bate nela como orvalho batendo em vidro."
+- (T000004) "— Obrigado, irmão. / É só isso. E é pior do que qualquer resposta."

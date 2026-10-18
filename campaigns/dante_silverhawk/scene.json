@@ -4,8 +4,8 @@
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_isolde",
     "npc_greta",
+    "npc_isolde",
     "npc_hugo",
     "npc_leon",
     "npc_clara",
@@ -14,26 +14,26 @@
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Edric ergueu a taça e apresentou Clara Goldhart, que espera a resposta de Dante à saudação; Hugo acabou de provocar ('o filho da consorte ganha noiva antes do herdeiro'); um fio de mana de água de Mestre Ivo desliza por baixo da mesa e está a um palmo do pulso de Dante; Aden, no parapeito, disse que a pergunta do mago não é dele",
+  "situation": "O fio de Ivo parou no Blut Vene e ele recolheu as mãos para cima da mesa; Hugo foi contido por Greta depois do 'Obrigado, irmão'; Edric mandou servir o cordeiro; Clara, ainda de pé, perguntou a Dante quanto a casa dele ganha e a dela perde se o casamento tirar o pedágio",
   "recent": [
-    "Edric apresenta Clara Goldhart",
-    "Hugo provoca Dante diante da mesa",
     "Mestre Ivo sonda a mana de Dante por baixo da mesa",
     "Aden: 'a pergunta não é dele'",
-    "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura"
+    "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura",
+    "Ajuste de formato: config.patron.visible_to vira revealed_to (vazio: só o PC vê Aden); O Sono do Pai ganha barrier_off_when dormindo; Vislumbre vira alias do Todo-Poderoso",
+    "Dante agradece a Aden; o fio de Ivo para no Blut Vene e Dante o manda para cima da mesa; responde a Hugo só com 'Obrigado, irmão'; Clara pergunta pelo pedágio"
   ],
-  "last_image": "o fio de água a um palmo do pulso de Dante, e a taça de Edric ainda erguida",
+  "last_image": "Clara de pé com o sorriso exato que ainda não é o de verdade, e Aden recomeçando a contar as velas",
   "pending_menu": {
     "options": [
-      "Levantar-se, responder à saudação de Clara com a cortesia da corte e convidá-la a caminhar pela galeria depois do jantar, longe da mesa",
-      "[Intuição · CON] Ler Clara enquanto ela fala: o que ela quer deste casamento, e o que deixa de dizer",
-      "Encarar Mestre Ivo por cima da taça e dizer, calmo: — A água da sua casa é bem-vinda à nossa mesa. Por cima dela.",
-      "Responder à provocação de Hugo diante do pai, com a calma de quem já reinou",
-      "[Aden] Perguntar a Aden, em pensamento, de quem é a pergunta que o mago faz"
+      "Responder a Clara com a conta, de cabeça, diante da mesa inteira.",
+      "[Persuasão · CAR] Devolver a pergunta a Clara: o que a casa dela quer de verdade com a ponte, além do pedágio.",
+      "Pedir licença ao pai e convidar Clara a terminar a conversa na galeria das macieiras, longe da mesa.",
+      "Olhar para Mestre Ivo e perguntar, cortês, de quem foi a ideia de medir o terceiro filho.",
+      "Perguntar a Aden, em pensamento, o que Edric viu ao olhar para ele agora."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000001"
+    "served_turn": "T000004"
   },
   "pending_question": null,
-  "updated_turn": "T000002"
+  "updated_turn": "T000004"
 }

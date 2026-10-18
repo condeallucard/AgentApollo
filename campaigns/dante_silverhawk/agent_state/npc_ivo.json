@@ -10,18 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Tocar a mana de Dante por baixo da mesa",
-    "Pedir para vê-lo treinar"
+    "Relatar ao castelão dos Eurus que o terceiro filho tem uma casca de mana que um Santo não atravessa",
+    "Pedir para ver o treino"
   ],
-  "mood": "curioso",
+  "mood": "assustado",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000001",
-    "decision": "Estende por baixo da mesa um fio de mana de água para tocar o pulso de Dante e medi-lo",
-    "uses_knowledge": []
+    "turn": "T000004",
+    "decision": "Recolhe o fio de mana, põe as mãos sobre a mesa e pede perdão como 'velho acadêmico de mão curiosa'; guarda que a sondagem bateu numa parede",
+    "uses_knowledge": [
+      "K0024"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000001"
+  "last_appearance_turn": "T000004"
 }

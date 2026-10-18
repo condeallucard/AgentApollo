@@ -24,11 +24,13 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000001",
-    "decision": "Apresenta Clara Goldhart a Dante no jantar dos 18 anos, diante da casa",
-    "uses_knowledge": []
+    "turn": "T000004",
+    "decision": "Baixa a taça, bebe, olha Dante mais tempo do que olhou Hugo e manda servir o cordeiro",
+    "uses_knowledge": [
+      "K0001"
+    ]
   },
   "reflections": [],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000001"
+  "last_appearance_turn": "T000004"
 }
