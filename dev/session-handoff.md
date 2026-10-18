@@ -1,7 +1,7 @@
-# Handoff do Dev — 19 achados do Grok (dante T3–T9) resolvidos; social pelo CAR + ofício; j3 pausado no T07 de 30 (2026-10-18)
+# Handoff do Dev — achados do Grok (dante T3–T10) resolvidos; iniciativa com hora, rumor antigo; j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 20**, depois o 19. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 21**, depois o 20. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -123,12 +123,21 @@
    `agenda: true`); `aliases` de facção e local; "Vossa"; ⚙️ em crases; `memory.amend`; `traits[].locked_until`
    (`TRAIT_LOCKED`); vínculo "fica" = `history` com `change: 0`; fala do PC no menu (narration.md §1); tom social.
    **Orçamento das regras no limite** (178 953 de 179 000 bytes): a próxima regra substitui texto ou pede teto novo ao
-   autor. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). **Chegaram no meio da leva, ainda
-   abertos:** `origin/mestre-grokbot` `76fabf3` (`git diff 7fa93f7 origin/mestre-grokbot -- dev/achados_grokbot.md`), 6
+   autor. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). **Chegaram no meio da leva (resolvidos
+   no item 21):** `origin/mestre-grokbot` `76fabf3` (`git diff 7fa93f7 origin/mestre-grokbot -- dev/achados_grokbot.md`), 6
    itens do T000010: iniciativa marcada para um período vence na virada do dia (`next_initiative` sem hora); oferta de
    bênção sem estado (oferecida, aceita, recusada); oferta sem pedido x uso de bênção já concedida (`gm/patron.md`, sem
    folga de bytes); rumor em duas camadas (o de origem avisa que "chegou" à própria origem; o rumor vago antigo sem
    registro); 2 só de registro. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+21. **Leva de 2026-10-18, noite (feita, no `main`, `63764a6`): os 6 itens do Grok do T000010**, numa sessão lateral, com as
+   decisões do autor pelo pop-up (todas as recomendadas; registro em `dev/achados_feitos.md` e
+   `docs/research/grokbot_dante_t10.md`). `next_initiative.at` (período, como o agendado: vence no começo do período; o
+   turno de horas a lista); `rumors[].started_day` no passado (`turn add rumor --since -N|<dia>`: o que o tempo já cobriu
+   chega no mesmo apply); a linha do tick na origem diz "espalhou-se". **Bênção:** o autor corrigiu no meio ("a pequena
+   vai embora; o que fica é o upgrade por marco; o patrono dá quando quiser; criar regra não agnóstica é erro"): oferta
+   sem estado e "não repetir uso" fecham sem regra; só a frase de `gm/patron.md` e da skill `rpg-patron` (só a grande e a
+   de marco viram traço). Regras: 178 950 de 179 000 bytes. OOC do SESSÃO e recado ao Grok entregues ao autor no fim da
+   sessão lateral (perguntar se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -142,7 +151,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 493 testes OK (2026-10-18). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 498 testes OK (2026-10-18). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).

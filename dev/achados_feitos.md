@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, `dante_silverhawk` T000010 (`origin/mestre-grokbot`, `76fabf3`; 6 itens) · **Resolvidos** em
+  `63764a6`, com as decisões do autor pelo pop-up de 2026-10-18 (todas as recomendadas); medição e fontes em
+  `docs/research/grokbot_dante_t10.md`.
+  - **Iniciativa "depois do desjejum" vencida à meia-noite:** `next_initiative.at` (período de
+    `calendar.json#day_periods`, como o agendado; `SCHEMA` fora dele). No próprio dia só vence no começo do período; o
+    turno de horas a lista uma vez; o recap segue o relógio. 1 de 10 iniciativas gravadas nas duas mesas tinha hora.
+  - **Bênção oferecida sem estado; oferta x uso de bênção concedida:** fechados **sem regra nova** (o autor: a pequena
+    "vai embora", o que fica é a melhoria por marco, o patrono dá quando quiser; regra moldada num patrono não é
+    agnóstica). Só a frase: em `gm/patron.md` e na skill `rpg-patron`, só a bênção grande e a de marco viram traço; a
+    pequena fica no evento e some no uso (a Klein guardou 3 sortes de uso único como traço).
+  - **Rumor em duas camadas:** `rumors[].started_day` no passado (`turn add rumor --since -N|<dia>`): o que o tempo já
+    cobriu chega no mesmo apply; dia no futuro é `SCHEMA`. Medido: 4 rumores antigos escritos à mão como conhecimento
+    regional (K0025 da Dante; K0017, K0018, K0280 da Klein), nenhum espalhado. O R0001 "chegar" à origem um dia depois
+    é a regra (mesmo assentamento: 1 dia); a linha do tick agora diz "espalhou-se em <origem>, a origem".
+  - **Só registro:** revelação por ação (Edric, pelo `wants`) e Leon filho de Greta (conferido).
 - 2026-10-18 · Grok Bot, `dante_silverhawk` T000003–T000009 (`origin/mestre-grokbot`, `7fa93f7`; 19 abertos) ·
   **Resolvidos** em `28b2b2a`, com as decisões do autor pelo pop-up de 2026-10-18; registro e fontes em
   `docs/research/grokbot_dante_t3_t9.md`.
