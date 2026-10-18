@@ -36,7 +36,7 @@ def recap(c: Campaign) -> dict:
     threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
     quests = [q for q in c.quests().values() if q.get("status") in ("open", "accepted")]
     pending_turns = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
-    due_pairs = initiative_due(c, c.today())
+    due_pairs = initiative_due(c, c.today(), int(c.clock.get("minute", 0)))
     due = [npc for npc, _ in due_pairs]
     session = meta["session"]
     last_summary = None

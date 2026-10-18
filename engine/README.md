@@ -54,7 +54,7 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | `npc <id> <decisão>` · `--uses K…` `--perceived` `--initiative` `--consent` `--agent-state JSON` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha |
 | `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
 | `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
-| `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno |
+| `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` `--since <dia\|-N>` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno; `--since` (rumor antigo) entrega na hora o que o tempo já cobriu |
 | `schedule <dia\|+N> <descrição>` · `--at <período>` `--agenda` `--type` `--location` `--actors` `--importance` | op `append` em `agent_state/world.json#scheduled` | o id `SCH…`; `--agenda` = o PC sabe, vai ao 📅 do cabeçalho |
 | `thread <id> <título> --nature <n> --hook <…>` · `--clock N` `--cadence D` `--on-complete` `--related` | op `append` em `threads.json` | `status: active`, `filled: 0`, o próximo tique |
 | `menu <1> <2> <3> <4> <5>` · `--free` | `menu` | `6. Outra ação (descreva)` |

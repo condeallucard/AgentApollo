@@ -114,6 +114,16 @@ class TurnBuilderTest(SandboxCase):
                 self.assertIn(code, [e["code"] for e in errs])
                 self.assertIn(hint, " ".join(e["message"] for e in errs))
 
+    def test_old_rumor_piece_takes_days_ago_or_a_day(self):
+        """Achado do Grok Bot (dante_silverhawk T000010): rumor antigo pelo montador, --since -N (dias atrás) ou o dia."""
+        tid, rel = self.new("o que se conta na vila")
+        today = self.c.today()
+        turns.add_pieces(self.c, ['rumor "Uma luz azul caiu na estrada" --origin loc_vila --since -40',
+                                  f'rumor "O moinho é assombrado" --origin loc_vila --since {today - 400}',
+                                  "set narrative 'A vila conta.'"])
+        apply_turn(self.reopen(), tid)
+        self.assertEqual([r["started_day"] for r in self.reopen().load("world/rumors.json")["rumors"][-2:]], [today - 40, today - 400])
+
     def test_rumor_schedule_and_thread_pieces(self):
         """Achados do Grok Bot (dante_silverhawk T000004–T000008): rumor, agendado e fio só entravam com JSON por set/op, e o id
         do agendado o GM inventava. As peças montam o mesmo registro; o engine dá o id SCH, o dia (+N) e o próximo tique do fio,

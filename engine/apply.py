@@ -26,7 +26,7 @@ from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledg
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
+from .world import bond_with_pc, compute_tick, deliver_rumor, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -140,15 +140,16 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
-    r_ids = _apply_rumors(c, turn, rep, end_abs, event_ids)
+    r_ids, rumor_k, rumor_report = _apply_rumors(c, turn, rep, end_abs, event_ids)
+    k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
         tick = compute_tick(c, start_abs, end_abs, clock_after)
-    elif minutes:  # horas sem virar o dia: só o agendado com período (calendar.json#day_periods) pode vencer
-        tick = scheduled_tick(c, end_abs, clock_after)
-        tick = tick if tick["report"] else None
+    elif minutes:  # horas sem virar o dia: só o agendado e a iniciativa com período (calendar.json#day_periods) vencem
+        tick = scheduled_tick(c, end_abs, clock_after, int(clock_before.get("minute", 0)))
+        tick = tick if tick["report"] or tick["pending"] else None
     if tick:
         tick_events = [dict(e, auto_knowledge=e.get("auto_knowledge", False)) for e in tick["events"]]
         tick_ids = _append_events(c, turn, rep, tick_events, end_abs, clock_after)
@@ -161,8 +162,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
     pending += _update_world_counters(c, turn, relevant)
-    if pending:
-        turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += pending
+    if pending or rumor_report:
+        wt = turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})
+        wt["pending"] += pending
+        wt["report"] += rumor_report
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
     _check_turn_size(c, turn, rep)
@@ -1325,11 +1328,13 @@ def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, tu
             c.stage(rel, kdata)
 
 
-def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids: list[str]) -> list[str]:
-    ids = []
+def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids: list[str]) -> tuple[list[str], list[dict], list[str]]:
+    """Grava os rumores do turno; devolve ids, o conhecimento regional e o relatório do que o rumor antigo (started_day no
+    passado) já alcançou (achado do Grok Bot, dante_silverhawk T000010: o rumor vago de anos atrás ficava sem registro)."""
+    ids, knowledge, report = [], [], []
     rumors = turn.get("rumors", []) or []
     if not rumors:
-        return ids
+        return ids, knowledge, report
     data = c.load_copy("world/rumors.json", {"rumors": []})
     for i, r in enumerate(rumors):
         if r.get("retract"):
@@ -1348,6 +1353,10 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
         if r.get("as") and r["as"] not in pc_names(c):
             rep.error("REF", f"rumors[{i}]: 'as' '{r['as']}' não é nome do PC na ficha (profile.aliases, guild.alias)")
             continue
+        started = r.get("started_day", end_abs)
+        if type(started) is not int or started > end_abs:
+            rep.error("SCHEMA", f"rumors[{i}]: started_day {started!r} é o dia absoluto em que o rumor nasceu, hoje ({end_abs}) ou antes")
+            continue
         about_event = r.get("about_event")
         if isinstance(about_event, str) and about_event.startswith("@"):  # '@n' = events[n] deste turno (turn add rumor --event)
             about_event = (_resolve_event(turn, about_event, event_ids, c) or {}).get("id")
@@ -1356,14 +1365,17 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
                 continue
         rid = c.next_id("rumor", "R", 4)
         rec = {"id": rid, "about_event": about_event, "about": r.get("about", []), "statement": r["statement"],
-               "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": end_abs,
-               "reach": r.get("reach") or rumor_reach(c, r["origin"], end_abs), "delivered": []}
+               "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": started,
+               "reach": r.get("reach") or rumor_reach(c, r["origin"], started), "delivered": []}
         if r.get("as"):
             rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
+        k, lines = deliver_rumor(rec, end_abs)  # o rumor antigo já está aonde o tempo o levou; o novo viaja pelo tick
+        knowledge += k
+        report += lines
         data["rumors"].append(rec)
         ids.append(rid)
     c.stage("world/rumors.json", data)
-    return ids
+    return ids, knowledge, report
 
 
 # ---------------------------------------------------------------- memória, cena, contadores

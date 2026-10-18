@@ -119,6 +119,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // rumor que conhece o PC por outro nome (profile.aliases, guild.alias) leva "as": "<nome>" no campo rumors do turno: a fama
 // dele vai para world/fame.json#names.<nome> (rules/social.json#fame.names); nome que a ficha não tem é recusado (REF).
 // Rumor já gravado sem o nome: {"rumor": "R0004", "as": "Wyn"} no campo rumors (só marca o nome; não muda o texto)
+// Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|<dia>):
+// o alcance conta desde aquele dia e o que o tempo já cobriu chega no mesmo apply; dia no futuro é recusado (SCHEMA).
+// Na origem o rumor não "chega": vira conversa do lugar no dia seguinte (mesmo assentamento), e o tick diz "espalhou-se".
 
 // world/prices.json  (SM §24) — item da tabela fica na faixa (alargada pelos modificadores regionais: PRICE_RANGE);
 // o mesmo item na mesma região mantém o preço registrado (PRICE_DRIFT). Mudança legítima declara
@@ -458,6 +461,8 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "<período>"}` (`rules/calendar.json#day_periods`):
+no próprio dia ela só vence no começo do período, e o turno que anda horas a lista quando o relógio chega lá.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
 sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá

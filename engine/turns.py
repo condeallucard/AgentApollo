@@ -81,7 +81,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   npc <id> <decisão>               --uses K… --perceived --initiative --consent --agent-state JSON
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
   fact <afirmação>                 --about --tags --by --domain --secret
-  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC>
+  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N> (rumor antigo)
   schedule <dia|+N> <descrição>    --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
@@ -132,7 +132,7 @@ def piece_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("rumor", add_help=False)
     r.add_argument("statement")
     r.add_argument("--origin", required=True)
-    for flag in ("--about", "--event", "--as"):
+    for flag in ("--about", "--event", "--as", "--since"):
         r.add_argument(flag)
     r.add_argument("--accurate", action="store_true")
     sc = sub.add_parser("schedule", add_help=False)
@@ -294,6 +294,10 @@ def _fact(c: Campaign, turn: dict, a) -> tuple:
 def _rumor(c: Campaign, turn: dict, a) -> tuple:
     r = {"statement": a.statement, "origin": a.origin, "about": _ids(a.about), "accurate": a.accurate}
     r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as"))) if v})
+    if a.since:  # rumor antigo: dia absoluto ou -N dias (achado do Grok Bot, dante_silverhawk T000010)
+        if not re.fullmatch(r"-?\d+", a.since.strip()):
+            raise EngineError("BAD_PIECE", f"rumor --since: dia absoluto ou -N dias atrás (não '{a.since}')")
+        r["started_day"] = c.today() + int(a.since) if a.since.strip().startswith("-") else int(a.since)
     turn.setdefault("rumors", []).append(r)
     return "rumors", len(turn["rumors"]) - 1, None
 

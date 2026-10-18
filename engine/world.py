@@ -43,6 +43,24 @@ def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
     return reach
 
 
+def deliver_rumor(r: dict, day: int) -> tuple[list[dict], list[str]]:
+    """Entrega o rumor (muda ``r``) aos lugares cujo dia de chegada já veio: o conhecimento regional e a linha do relatório.
+    Na origem ele não chega, espalha-se (mesmo assentamento: um dia; achado do Grok Bot, dante_silverhawk T000010)."""
+    knowledge, report = [], []
+    delivered = r.setdefault("delivered", [])
+    for reach in r.get("reach", []):
+        if int(reach["day"]) <= day and reach["to"] not in delivered:
+            delivered.append(reach["to"])
+            knowledge.append({
+                "holder": f"_region_{reach['to']}",
+                "item": {"belief": r.get("statement"), "about": r.get("about", []), "source": "rumor", "via": r.get("id"),
+                         "accurate": bool(r.get("accurate", False)), "confidence": "low"},
+            })
+            report.append(f"🗣️ rumor {r.get('id')} " + (f"espalhou-se em {reach['to']}, a origem" if reach["to"] == r.get("origin")
+                                                         else f"chegou a {reach['to']}"))
+    return knowledge, report
+
+
 def anomaly_reaction_due(c: Campaign) -> list[str]:
     """Culto a pessoa viva ou renome alto: os reatores da anomalia agem até existir fio ativo com eles (L-ORG §3, §6)."""
     rule = c.universe.rules("social").get("fame", {}).get("anomaly_reaction") or {}
@@ -108,11 +126,14 @@ def has_own_reason(state: dict) -> bool:
     return bool(state.get("intentions") or goals or state.get("plan"))
 
 
-def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
-    """NPCs com iniciativa vencida até ``day``: (id, presente na cena). Morto não age. Sem agenda, vence logo (SM §38,
-    presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com
+def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]:
+    """NPCs com iniciativa vencida até ``day`` às ``minute``: (id, presente na cena). Morto não age. Sem agenda, vence logo
+    (SM §38, presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com
     'initiative' só aparecia se o PC fosse atrás. Iniciativa é o NPC avançar o próprio plano (quase sempre fora de cena),
-    não vir procurar o PC. Vínculo baixo sem motivo (serviço pago, elenco de passagem) fica fora."""
+    não vir procurar o PC. Vínculo baixo sem motivo (serviço pago, elenco de passagem) fica fora. Com ``at`` (período de
+    calendar.json#day_periods), no próprio dia só vence no começo do período (achado do Grok Bot, dante_silverhawk
+    T000010: a conversa "depois do desjejum" vencia à meia-noite)."""
+    periods = c.universe.calendar().get("day_periods", {})
     present = set(c.load("scene.json", {}).get("present", []))
     bonds = bond_npcs(c)
     due, seen = [], set()
@@ -122,12 +143,19 @@ def initiative_due(c: Campaign, day: int) -> list[tuple[str, bool]]:
         data = c.load(rel)
         npc = data.get("npc")
         seen.add(npc)
-        nxt = (data.get("next_initiative") or {}).get("day")
-        if not npc or (nxt is None and npc not in bonds and not has_own_reason(data)) or (nxt is not None and int(nxt) > day):
+        mark = data.get("next_initiative") or {}
+        nxt = mark.get("day")
+        early = nxt is not None and int(nxt) == day and mark.get("at") in periods and minute < periods[mark["at"]][0] * 60
+        if not npc or (nxt is None and npc not in bonds and not has_own_reason(data)) or (nxt is not None and int(nxt) > day) or early:
             continue
         due.append(npc)
     due += sorted(bonds - seen)
     return [(n, n in present) for n in due if c.character(n) and c.character(n).get("status") != "dead"]
+
+
+def initiative_lines(pairs: list[tuple[str, bool]]) -> list[str]:
+    return [f"Iniciativa vencida: {npc} {'age em cena (está presente)' if in_scene else 'age fora de cena'} (skill rpg-npc-act)"
+            for npc, in_scene in pairs]
 
 
 def next_initiative_day(npc: str, day: int, interval: int) -> int:
@@ -209,14 +237,18 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
     return fired
 
 
-def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict) -> dict:
-    """Só os agendados, no turno que anda horas sem virar o dia (o tick inteiro roda na virada)."""
+def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int) -> dict:
+    """No turno que anda horas sem virar o dia (o tick inteiro roda na virada): os agendados e a iniciativa com período
+    que o relógio alcançou neste turno."""
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
     events: list[dict] = []
     report: list[str] = []
-    if _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report):
+    minute = int(end_clock.get("minute", 0))
+    if _fire_scheduled(c, ws, end_abs, minute, events, report):
         c.stage("agent_state/world.json", ws)
-    return {"events": events, "knowledge": [], "report": report, "pending": []}
+    before = initiative_due(c, end_abs, start_minute)
+    return {"events": events, "knowledge": [], "report": report,
+            "pending": initiative_lines([p for p in initiative_due(c, end_abs, minute) if p not in before])}
 
 
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
@@ -286,24 +318,15 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     for r in rumors.get("rumors", []):
         if r.get("retracted"):  # anulado por /retcon: não se espalha mais
             continue
-        delivered = r.setdefault("delivered", [])
-        for reach in r.get("reach", []):
-            if int(reach["day"]) <= end_abs and reach["to"] not in delivered:
-                delivered.append(reach["to"])
-                rchanged = True
-                knowledge.append({
-                    "holder": f"_region_{reach['to']}",
-                    "item": {"belief": r.get("statement"), "about": r.get("about", []), "source": "rumor", "via": r.get("id"),
-                             "accurate": bool(r.get("accurate", False)), "confidence": "low"},
-                })
-                report.append(f"🗣️ rumor {r.get('id')} chegou a {reach['to']}")
+        k, lines = deliver_rumor(r, end_abs)
+        rchanged = rchanged or bool(k)
+        knowledge += k
+        report += lines
     if rchanged:
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
-    for npc, in_scene in initiative_due(c, end_abs):
-        where = "age em cena (está presente)" if in_scene else "age fora de cena"
-        pending.append(f"Iniciativa vencida: {npc} {where} (skill rpg-npc-act)")
+    pending += initiative_lines(initiative_due(c, end_abs, int(end_clock.get("minute", 0))))
     pending += anomaly_reaction_due(c)
     pending += monopoly_reaction_due(c)
     pending += attraction_reaction_due(c)

@@ -524,10 +524,10 @@ def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:
 
 
 def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
+    cal = c.universe.calendar()
     for rel in c.listdir("agent_state"):
         stem = PurePosixPath(rel).stem
         if stem == "world":  # evento agendado com tipo inválido só falharia no tick do dia marcado (achado klein_caelwyn T000097)
-            cal = c.universe.calendar()
             for s in c.load(rel).get("scheduled", []):
                 if s.get("status") != "pending":
                     continue
@@ -543,6 +543,9 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
         data = c.load(rel)
         if data.get("npc") != stem or stem not in chars:
             rep.error("REF", f"agent state de NPC inexistente: {stem}", rel)
+        at = (data.get("next_initiative") or {}).get("at")
+        if at is not None and at not in cal.get("day_periods", {}):
+            rep.error("SCHEMA", f"{stem}: next_initiative.at {at!r} não é período de calendar.json#day_periods", rel)
 
 
 def _validate_quests(c: Campaign, rep: Report, chars: dict) -> None:

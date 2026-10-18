@@ -90,6 +90,35 @@ class TickTest(SandboxCase):
         self.assertEqual((item["source"], item["accurate"], item["confidence"]), ("rumor", False, "low"))
         self.assertTrue(any("Troca de estação" in p for p in res["world_tick"]["pending"]))
 
+    def test_rumor_spreading_at_its_origin_says_so(self):
+        """Achado do Grok Bot (dante_silverhawk T000010): "rumor R0001 chegou a loc_vila_alva", a própria origem, um dia
+        depois. É a regra (rules/social.json#rumor_propagation, mesmo assentamento: 1 dia; decisão do autor, 2026-10-18):
+        o rumor nasce com quem viu e vira conversa do lugar no dia seguinte. A linha diz isso."""
+        self.play(rumors=[{"statement": "Ana fala com os lobos", "origin": "loc_vila"}])
+        report = [r for r in self.advance(2)["world_tick"]["report"] if r.startswith("🗣️")]
+        self.assertTrue(any("espalhou-se" in r and "loc_vila, a origem" in r for r in report), report)
+        self.assertFalse(any("chegou a loc_vila" in r for r in report), report)
+
+    def test_old_rumor_arrives_where_time_already_took_it(self):
+        """Achado do Grok Bot (dante_silverhawk T000010): o rumor vago de anos atrás ficou só no conhecimento da vila, escrito
+        à mão (K0025; na klein_caelwyn K0017, K0018 e K0280), sem registro em world/rumors.json, e nunca chegou a Wishiru,
+        que o fio diz que já falava dele. Rumor com started_day no passado (decisão do autor, 2026-10-18): o alcance conta
+        desde aquele dia, o que o tempo já cobriu chega no mesmo apply, o resto viaja pelo tick; dia no futuro é recusado."""
+        text = "Dizem que uma luz azul caiu na estrada"
+        self.play(rumors=[{"statement": text, "origin": "loc_vila", "about": [PC], "accurate": True, "started_day": START_DAY - 40}])
+        rumor = self.load("world/rumors.json")["rumors"][0]
+        self.assertEqual(rumor["started_day"], START_DAY - 40)
+        self.assertIn("loc_fittoa", rumor["delivered"])  # a região: 30 dias desde o começo
+
+        def knows(who):
+            return any(i["belief"] == text for i in knowledge_of(self.reopen(), who))
+
+        self.assertTrue(knows("npc_carla"))  # a vila já tinha ouvido
+        self.assertFalse(knows("npc_davi"))  # Ars fica a 90 dias do começo: faltam 50
+        self.advance(50)
+        self.assertTrue(knows("npc_davi"))
+        self.assert_refused("SCHEMA", rumors=[{"statement": "x", "origin": "loc_vila", "started_day": self.reopen().today() + 1}])
+
     def test_time_never_goes_backwards(self):
         self.assert_refused("TIME_BACKWARDS", time={"advance_minutes": -60})
 
@@ -377,6 +406,32 @@ class ScheduledHourTest(SandboxCase):
         warned = [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "SCHEDULED_NO_TIME"]
         self.assertEqual(len(warned), 1)
         self.assertIn("manhã", warned[0])
+
+
+class InitiativeHourTest(SandboxCase):
+    """Achado do Grok Bot (dante_silverhawk T000010): Leon marcou a conversa "depois do desjejum", a iniciativa só tinha o
+    dia e venceu à meia-noite, horas antes. Com ``at`` (período de calendar.json#day_periods, o mesmo do agendado; decisão
+    do autor, 2026-10-18) ela vence quando o relógio chega ao começo do período: a virada do dia não a lista, o turno que
+    anda horas a lista uma vez, e o recap segue o relógio."""
+
+    def due(self, res):
+        return [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Iniciativa vencida: npc_bruno")]
+
+    def test_initiative_with_period_waits_for_the_hour(self):
+        from engine import memory
+
+        mark = {"day": self.reopen().today() + 1, "at": "noite"}
+        self.play(state_changes=[op("world", "set", "agent_state/npc_bruno.json", "next_initiative", mark)])
+        self.assertEqual(self.due(self.play(time={"advance_minutes": DAY})), [])  # 8h do dia marcado
+        self.assertNotIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
+        self.assertEqual(len(self.due(self.play(time={"advance_minutes": 10 * 60}))), 1)  # 18h, mesmo dia
+        self.assertIn("npc_bruno", memory.recap(self.reopen())["npc_initiative_due"])
+        self.assertEqual(self.due(self.play(time={"advance_minutes": 60})), [])  # já listada: não repete no mesmo dia
+        self.assertEqual(len(self.due(self.play(time={"advance_minutes": DAY}))), 1)  # vencida segue na virada, como sempre
+
+    def test_initiative_period_must_be_a_calendar_period(self):
+        self.assert_refused("SCHEMA", state_changes=[op("world", "set", "agent_state/npc_bruno.json", "next_initiative",
+                                                        {"day": START_DAY + 1, "at": "depois do desjejum"})])
 
 
 if __name__ == "__main__":
