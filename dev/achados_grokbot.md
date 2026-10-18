@@ -34,3 +34,5 @@
   **Decisão do autor (2026-10-18) sobre a 33:** visão não soma. O `ac_max` (bônus de ver o golpe vindo)
   vale o maior entre traços (Olho da Previsão, Visão Parcial do Futuro, Vislumbre); o `ac` comum (escola,
   armadura, outros traços) continua somando, como no 5e para bônus do mesmo tipo. Falta implementar.
+  **Decisão do jogador (2026-10-18) sobre a 29 (patrono `presente`):** o Aden é visível só para o PC; aparece a
+  outra pessoa apenas quando o jogador pedir. Sugestão: campo `visible_to` no perfil do patrono (padrão: só o PC).
