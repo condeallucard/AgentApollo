@@ -1,0 +1,173 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1145
+  },
+  "player_input": "/config (respostas do jogador, 2026-10-18): (a) Água e Desintoxicação em Santo: aceito; (b) fama da Noite das Flechas Azuis: Vila Alva renome 15 / reputação 60, Wishiru renome 5, apelido escolhido pelo mundo; (c) Usurpação como 4ª Dádiva Suprema, pelo Sankt Altar: 'pode deixar, afinal é assim que Yhwach fica mais forte' (destrave a critério do mestre)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Respostas do jogador: Água/Desintoxicação Santo; fama da Noite das Flechas Azuis; Usurpação como 4ª Suprema travada até marco médio"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "gm/character_creation.md",
+    "docs/state_format.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Registro sem cena (meta.config) das respostas do jogador: (a) Água e Desintoxicação em Santo aceitas (já na ficha); (b) fama da Noite das Flechas Azuis pela boca: rumor nascido da fofoca de cozinha a partir das três testemunhas (Edric, Otto, Mila), Vila Alva renome 15 / reputação 60 com o apelido do mundo 'o da estrela azul', Wishiru renome 5; (c) Usurpação como 4ª Suprema pelo Sankt Altar, travada até marco médio (regra padrão: release_stages.inicial)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "usurpacao",
+        "kind": "supreme",
+        "name": "Usurpação",
+        "effect": "conceitual (tomar). Pelo Sankt Altar: de alguém dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha",
+        "limitation": "só pelo Sankt Altar (as cinco esferas em pentagrama) e só de quem está dentro delas; rank igual ou menor; TRAVADA até o marco médio",
+        "stage": null,
+        "locked": {
+          "until": "marco:medio",
+          "note": "decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>"
+        },
+        "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte')",
+        "last_relevant_turn": null
+      },
+      "reason": "meta.config: 4ª Dádiva Suprema aprovada pelo jogador, travada até marco médio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_vila_alva",
+      "value": {
+        "renome": 15,
+        "reputacao": 60,
+        "epithets": [
+          "o da estrela azul"
+        ]
+      },
+      "reason": "rumor da Noite das Flechas Azuis (fofoca de cozinha), aprovado pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_wishiru",
+      "value": {
+        "renome": 5,
+        "reputacao": 50,
+        "epithets": []
+      },
+      "reason": "rumor da Noite das Flechas Azuis chegado a Wishiru, aprovado pelo jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Jogador confirmou (2026-10-18): Água e Desintoxicação de Dante ficam em Santo, como na ficha",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "config"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Usurpação é a 4ª Dádiva Suprema de Dante, pelo Sankt Altar; travada até um marco médio (decisão do mestre, regra padrão da Herança)",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "config",
+        "heranca"
+      ],
+      "secret": true
+    },
+    {
+      "statement": "O rumor da Noite das Flechas Azuis saiu das três testemunhas (Edric, Otto, Mila) pela fofoca da cozinha do solar, apesar da ordem de calar a caravana",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "tags": [
+        "rumor",
+        "fama"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "about_event": "E000001",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Há quatro anos uma estrela azul desceu sobre a caravana do visconde na estrada do Sul, e quem matou a fera foi o terceiro filho, um menino de catorze anos, com flechas de luz: 'o da estrela azul'",
+      "accurate": true,
+      "origin": "loc_vila_alva"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "supreme_gifts": [
+      "todo_poderoso",
+      "distribuicao_da_alma",
+      "mestre_de_todas_as_artes",
+      "usurpacao"
+    ]
+  },
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1145,
+    "label": "K450 Primavera 1, 19:05"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0008",
+      "F0009",
+      "F0010"
+    ],
+    "rumors": [
+      "R0001"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T08:06:16+00:00",
+  "seal": "4389139776b07d5812148f2ce8776404711338199e39b5dcf13925d8c43264f5"
+}

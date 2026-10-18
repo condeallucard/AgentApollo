@@ -16,8 +16,12 @@
   "next_initiative": {
     "day": 162002
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Fica na porta; o canto da boca trai um milímetro de riso",
+    "uses_knowledge": []
+  },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

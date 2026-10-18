@@ -111,6 +111,84 @@
         "day": 162000,
         "by": "setup"
       }
+    },
+    {
+      "id": "F0008",
+      "statement": "Jogador confirmou (2026-10-18): Água e Desintoxicação de Dante ficam em Santo, como na ficha",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "config"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000005",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0009",
+      "statement": "Usurpação é a 4ª Dádiva Suprema de Dante, pelo Sankt Altar; travada até um marco médio (decisão do mestre, regra padrão da Herança)",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "config",
+        "heranca"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000005",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0010",
+      "statement": "O rumor da Noite das Flechas Azuis saiu das três testemunhas (Edric, Otto, Mila) pela fofoca da cozinha do solar, apesar da ordem de calar a caravana",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "tags": [
+        "rumor",
+        "fama"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000005",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0011",
+      "statement": "Diante da mesa do Solar Silverhawk, Clara Goldhart disse que a casa dela quer o sobrenome velho dos Silverhawk para subir na nobreza de Wishiru, mais do que a ponte",
+      "about": [
+        "npc_clara",
+        "fac_casa_goldhart",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "casamento"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "event"
+      }
     }
   ]
 }

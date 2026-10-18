@@ -17,20 +17,21 @@
   "plan": null,
   "intentions": [
     "Medir como Dante trata Clara",
-    "Esconder a tosse"
+    "Esconder a tosse",
+    "Pesar o preço do nome que os Goldhart querem"
   ],
-  "mood": "satisfeito por fora, cansado por dentro",
+  "mood": "atento",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Baixa a taça, bebe, olha Dante mais tempo do que olhou Hugo e manda servir o cordeiro",
+    "turn": "T000006",
+    "decision": "Não repreende nem defende: a mão para de tremer e ele espera para ver o que Clara devolve",
     "uses_knowledge": [
-      "K0001"
+      "K0046"
     ]
   },
   "reflections": [],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

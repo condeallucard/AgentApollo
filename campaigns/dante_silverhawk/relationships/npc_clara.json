@@ -4,12 +4,18 @@
     {
       "to": "pc_dante",
       "bond": 0,
-      "attitude": "neutral",
+      "attitude": "cold",
       "romance": false,
       "wants": "Saber se ele é sócio ou dono",
       "wound": "Ser parte de um acordo de pedágio",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000006",
+      "history": [
+        {
+          "turn": "T000006",
+          "change": "attitude neutral → cold",
+          "why": "ferida tocada diante da mesa: Dante a chamou de 'alguém que eu não pedi' (rules/social.json#bond_rules: regressão por ferida tocada, narrada com aviso); vínculo fica em 0 (conhecido), sem cena que o suba"
+        }
+      ]
     }
   ]
 }

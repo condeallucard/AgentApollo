@@ -18,12 +18,12 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Recolhe o fio de mana, põe as mãos sobre a mesa e pede perdão como 'velho acadêmico de mão curiosa'; guarda que a sondagem bateu numa parede",
+    "turn": "T000006",
+    "decision": "Volta a girar o anel olhando a ex-aluna, entre orgulho e pena",
     "uses_knowledge": [
-      "K0024"
+      "K0051"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

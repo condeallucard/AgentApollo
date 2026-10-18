@@ -17,11 +17,11 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Responde ao agradecimento no mesmo compasso, em três batidas: 'De nada, filho. Coma. Esfria.'",
+    "turn": "T000006",
+    "decision": "Do parapeito, em três batidas, sem ser chamado: 'Boa pergunta, filho. Mau embrulho. Coma.'",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

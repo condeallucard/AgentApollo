@@ -17,10 +17,12 @@
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Pousa a mão no braço de Hugo para calá-lo diante dos Goldhart",
-    "uses_knowledge": []
+    "turn": "T000006",
+    "decision": "Diz 'Naturalmente', satisfeita com a grosseria do filho da consorte diante dos Goldhart",
+    "uses_knowledge": [
+      "K0047"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

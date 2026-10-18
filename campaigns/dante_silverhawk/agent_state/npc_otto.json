@@ -16,8 +16,12 @@
   "next_initiative": {
     "day": 162002
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Enche uma taça que ninguém pediu, para ter onde pôr as mãos",
+    "uses_knowledge": []
+  },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; não definida além disso",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

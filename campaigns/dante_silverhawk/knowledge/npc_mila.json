@@ -104,6 +104,46 @@
         "day": 162000,
         "turn": "T000004"
       }
+    },
+    {
+      "belief": "Diante da mesa, Dante responde à pergunta do pedágio dizendo que a casa de Clara ganha de todo jeito e pergunta o que ele ganha 'além de alguém que eu não pedi para ficar falando coisas assim'; pigarreia e diz 'Com todo respeito'",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0065",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Clara responde diante da mesa que o pedágio é a moeda pequena: os Goldhart compram o sobrenome velho dos Silverhawk para subir em Wishiru; Dante ganha quem sabe quanto rendem as minas e o diz na cara dele; 'eu também não pedi'; senta-se e não olha mais para ele",
+      "about": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
     }
   ]
 }

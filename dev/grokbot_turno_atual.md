@@ -1,67 +1,74 @@
-# dante_silverhawk · turno atual: T000004
+# dante_silverhawk · turno atual: T000006
 
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*
 
-No parapeito, Aden chega à vigésima vela e para de contar.
+O cordeiro fumega nas travessas de prata, e ninguém o toca.
 
-*Obrigado. Pai. De todas as almas.*
+Dante não se levanta para responder. Fica onde está, na cadeira de espaldar alto, o casaco branco trespassado, os botões de prata pegando a luz das velas, os olhos azuis na altura dos olhos verdes de Clara. A voz sai grave e baixa, no mesmo tom em que ele pediria o sal.
 
-O pensamento sai de Dante no mesmo compasso em que o velho fala, três batidas, sem pressa, e atravessa o salão até a janela alta sem que ninguém à mesa perceba nada. As mangas vazias do manto se mexem uma vez, como se lá dentro houvesse mãos que quisessem tocar alguma coisa e lembrassem que não podem.
+— Eu sei que a sua casa ganha de todo o jeito. Sabemos que tem muito além do pedágio. E, se sua casa concordou em você estar aqui, é porque eles estão dizendo que estão abrindo mão do pedágio. Agora eu te pergunto: o que eu ganho, além de alguém que eu não pedi para ficar falando coisas assim?
 
-*De nada, filho.* A voz vem do parapeito, baixa, quase um sorriso. *Coma. Esfria.*
+Um pigarro. Quase uma tosse.
 
-Debaixo da toalha, o fio de água chega ao pulso.
+— Aham.
 
-E para.
+E então, como quem fecha uma porta com cuidado:
 
-Não chega a ser um choque. A água encontra uma pele que não é só pele: sob ela corre a rede azulada do Blut Vene, acesa como sempre e quieta como sempre, e o fio bate nela como orvalho batendo em vidro. Por meio batimento, as veias de luz sobem dois dedos pelo pulso de Dante, finas como rachaduras num gelo de inverno, e somem. Muito longe, num lugar que só ele escuta, um coro segura uma nota e a solta.
+— Com todo respeito.
 
-Do outro lado da mesa, Mestre Ivo perde a cor.
+O salão para.
 
-É pouca coisa: o anel de safira para de girar no indicador direito, e a boca, sob a barba fina, se fecha numa linha. Ele procurava o fundo de um poço e encontrou uma parede.
+Não é o silêncio de antes, o do fio de água debaixo da toalha. Aquele foi de espanto. Este tem dono: é o silêncio de uma mesa nobre que acabou de ouvir o terceiro filho chamar a noiva escolhida pelo pai de *alguém que eu não pedi*, diante dos convidados, com o linho ainda limpo.
 
-Dante ergue a taça até a altura dos olhos e olha para o mago por cima da borda, sem pressa nenhuma.
+Greta é a primeira a se mexer. Pousa a colher no prato sem som nenhum.
 
-— A água da sua casa é bem-vinda à nossa mesa. Por cima dela.
+— Naturalmente — diz, para ninguém, e é a palavra mais satisfeita que ela disse a noite inteira.
 
-Não é alto. Mas a sala inteira escuta, e a sala inteira sente o peso das palavras sem entender de onde vem. Os criados param com as jarras no ar. O fogo da lareira estala no silêncio. Mila, na porta, para de contar.
+Hugo não tem a mesma educação. A risada sai do peito dele, alta, e ele ergue a taça na direção do irmão.
 
-O fio frio recua pelo carvalho como uma cobra que muda de ideia. Ivo pousa as duas mãos em cima da toalha, à vista, abertas, e inclina a cabeça um palmo mais do que a etiqueta pede.
+— *Aham!* — imita, com o pigarro e tudo. — Com todo respeito! Ouviram? Com todo respeito!
 
-— Meu senhor me perdoe — diz, macio, com voz de sala de aula. — Velho acadêmico tem mão curiosa. Em cima da mesa, então.
+Ninguém ri com ele. Leon empurra os óculos com o nó do dedo, abre a boca e torna a fechá-la, e os olhos dele descem para o prato e ficam lá. Atrás da cadeira de Dante, Otto enche uma taça que ninguém pediu, só para ter onde pôr as mãos. Na porta, Mila não sorri; mas o canto da boca, sob a cicatriz da sobrancelha, trai um milímetro.
 
-Clara não olha para o mago. Olha para Dante, e os lábios dela se mexem quase sem som, como quem soma uma coluna de números.
+Ao lado de Dante, dois dedos frios pousam no pulso dele. Isolde não olha para o filho. Olha para a frente, para Clara, com o sorriso pequeno de sempre, e o sussurro é só para ele. Corta mais que o riso de Hugo.
 
-Hugo ainda tem o vinho girando na taça, sempre no mesmo sentido, e o sorriso de quem esperava sangue. Dante se volta para ele, diante do pai, com a calma de quem já viu tronos caírem e não se impressionou com nenhum. Não há nada no rosto dele para o irmão morder: nem ofensa, nem pressa, nem defesa.
+— *Com todo respeito, filho.*
 
-— Obrigado, irmão.
+À cabeceira, a mão de Edric para de tremer na taça. O visconde não diz nada. Espera, como quem soltou um falcão e quer ver para que lado ele volta.
 
-É só isso. E é pior do que qualquer resposta. A frase cai na mesa como uma moeda de prata, e o brinde de Hugo, que um instante antes era uma lâmina, fica parecendo o que é: um rapaz de vinte e seis anos provocando o irmão mais novo no aniversário dele, diante dos convidados.
+E Clara fica muito quieta.
 
-O rosto do herdeiro esquenta. Ele abre a boca. A mão de Greta pousa no braço dele, leve como um grampo de cabelo, e a boca se fecha.
+Por meio batimento, o rosto dela faz o que nenhuma lição de etiqueta ensinou a esconder: a cor sobe da gola verde-musgo até as sardas do nariz, e os lábios param de somar. Então o queixo sobe um dedo, e quando ela fala a voz está mais baixa do que antes. Não mais fraca. Mais baixa, que é pior.
 
-Leon empurra os óculos com o nó do dedo e esconde metade do riso na taça.
+— O senhor está certo numa coisa. — Ela pousa as pontas dos dedos na toalha, à vista, como Ivo fez. — O pedágio é o que se diz em voz alta. É a moeda pequena. Meu pai não mandou a filha atravessar meio condado por causa de uma ponte.
 
-À cabeceira, Edric Silverhawk enfim baixa a taça e bebe. Os olhos azul-acinzentados do visconde vão de Hugo para Dante e ficam em Dante por mais tempo do que deveriam, um olhar que o filho mais velho vê, e que ele nunca recebeu.
+Ninguém respira.
 
-— Sirvam o cordeiro — diz Edric.
+— A minha casa tem prata e não tem nome. Em Wishiru, nós sentamos no fundo do salão, atrás de famílias que não pagariam as próprias velas sem as nossas minas. Um sobrenome velho muda o lugar da cadeira. O seu muda. — Uma pausa curta, medida. — É isso que a minha casa compra. Não a ponte. O falcão de prata.
 
-Os criados voltam a se mexer. Os dois dedos de Isolde, que estavam no pulso do filho, se afastam devagar. Ela não pega a colher. Ainda não.
+Do outro lado da mesa, o sorriso de Hugo morre devagar, de trás para a frente, como o de quem entende tarde demais para quem a noiva foi trazida, e para quem não foi.
 
-Clara não se sentou. Quando o cordeiro chega à mesa, ela continua de pé, e agora sorri, um sorriso pequeno e exato, que ainda não é o de verdade.
+— E o que o senhor ganha... — Clara sustenta o olhar de Dante, e agora não há coluna de números nenhuma por trás dos olhos verdes. — Ganha a única pessoa nesta casa que sabe quanto rende cada veio de Monte Goldhart e quanto vale cada carroça que sobe do Sul. Ganha alguém que vai dizer isso na sua cara, diante de quem for preciso.
 
-— O Mestre Ivo obedece ao senhor mais depressa do que a mim — diz ela. — Então deixe-me fazer a minha pergunta antes que ele aprenda outro truque. A ponte da minha casa cobra passagem de cada carroça que sobe do Sul. Se este casamento tirar o pedágio da Vila Alva, o senhor sabe quanto a sua casa ganha, e quanto a minha perde?
+Ela respira uma vez.
 
-Ela espera. O salão espera com ela.
+— E, com todo respeito, Dante Silverhawk: eu também não pedi.
 
-No parapeito, Aden recomeça a contar as velas.
+Ela se senta. É a primeira vez na noite. Ajeita a saia, pega a faca e corta o cordeiro em pedaços exatos, todos do mesmo tamanho, e não olha mais para ele. Ao lado dela, Mestre Ivo volta a girar o anel de safira, devagar, e há nos olhos do velho tutor alguma coisa que parece orgulho e parece pena.
 
-🎲 CAR 1d20+7 (vantagem) = [15, 6]→15+7 = 22 vs CD 17 → SUCESSO (margem +5) · limpo
-⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: guerra e comando → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 17 = passiva de quem resiste: npc_ivo santo_mente_treinada 17 (natureza) (rules/checks.json#forms) · escala: — vs santo → normal (rules/ranks.json#scale_resolution)
+A resposta fica no ar, entre a prata e o linho. Dante teve o que pediu, inteiro e mais fundo do que pediu. E alguma coisa se fechou em Clara Goldhart esta noite, e não foi a pergunta.
 
-1. Responder a Clara com a conta, de cabeça, diante da mesa inteira.
-2. [Persuasão · CAR] Devolver a pergunta a Clara: o que a casa dela quer de verdade com a ponte, além do pedágio.
-3. Pedir licença ao pai e convidar Clara a terminar a conversa na galeria das macieiras, longe da mesa.
-4. Olhar para Mestre Ivo e perguntar, cortês, de quem foi a ideia de medir o terceiro filho.
-5. Perguntar a Aden, em pensamento, o que Edric viu ao olhar para ele agora.
+No parapeito da janela alta, Aden balança uma das mangas vazias, para a frente e para trás, como quem marca o compasso de uma música que só ele ouve. A voz chega a Dante de lá, em três batidas, seca como a de um pai que segura o riso:
+
+*Boa pergunta, filho. Mau embrulho. Coma.*
+
+`🎲 CAR 1d20+7 (vantagem) = [19, 8]→19+7 = 26 vs CD 15 → SUCESSO (margem +11) · com sobra`
+`⚙️ Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 15 = passiva de quem resiste: npc_clara elite_mortal 15 (natureza) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)`
+`🤝 Clara Goldhart: atitude neutra → fria (ferida tocada diante da mesa) · vínculo 0 (conhecido)`
+
+1. Responder a Clara, diante de todos: — Então somos dois. Já é mais do que esta mesa tinha antes.
+2. Voltar-se para o pai, à cabeceira: — O falcão de prata tem preço, meu pai. O senhor já sabe qual é?
+3. Levantar-se e estender a mão a Clara: — A galeria das macieiras tem menos ouvidos. Termine lá a sua conta.
+4. [Intuição · CON] Calar, comer o cordeiro e ler Clara enquanto ela corta a carne: o que ela ainda não disse.
+5. Inclinar-se para a mãe e responder no mesmo sussurro: — *Com todo, mãe.*
 6. Outra ação (descreva)

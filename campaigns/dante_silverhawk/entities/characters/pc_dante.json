@@ -191,7 +191,7 @@
         "mechanics": {
           "CAR": 4
         },
-        "last_relevant_turn": "T000004"
+        "last_relevant_turn": "T000006"
       },
       {
         "id": "mestre_de_todas_as_artes",
@@ -325,6 +325,20 @@
           "mana_absorb": true,
           "heritage_cost_multiplier": 0.5
         },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "usurpacao",
+        "kind": "supreme",
+        "name": "Usurpação",
+        "effect": "conceitual (tomar). Pelo Sankt Altar: de alguém dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha",
+        "limitation": "só pelo Sankt Altar (as cinco esferas em pentagrama) e só de quem está dentro delas; rank igual ou menor; TRAVADA até o marco médio",
+        "stage": null,
+        "locked": {
+          "until": "marco:medio",
+          "note": "decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>"
+        },
+        "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte')",
         "last_relevant_turn": null
       }
     ],

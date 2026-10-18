@@ -11,19 +11,19 @@
   "plan": null,
   "intentions": [
     "Provocar Dante diante do pai e da noiva",
-    "Descobrir o que houve na Noite das Flechas Azuis"
+    "Descobrir se o pai quer dar o nome da casa ao terceiro filho pelo casamento"
   ],
-  "mood": "enciumado",
+  "mood": "humilhado e alarmado",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000004",
-    "decision": "Fica vermelho e abre a boca para insistir; cala quando a mãe toca o braço dele",
+    "turn": "T000006",
+    "decision": "Ri alto e imita o pigarro ('Com todo respeito!'); o riso morre quando Clara diz que os Goldhart compram o nome por Dante",
     "uses_knowledge": [
-      "K0019"
+      "K0049"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

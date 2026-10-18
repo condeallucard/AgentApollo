@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 4,
+  "revision": 6,
   "player_character": "pc_dante",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -62,7 +62,8 @@
     "supreme_gifts": [
       "todo_poderoso",
       "distribuicao_da_alma",
-      "mestre_de_todas_as_artes"
+      "mestre_de_todas_as_artes",
+      "usurpacao"
     ],
     "blessings": [
       "corpo_de_lenda",
@@ -98,14 +99,14 @@
     "open": true
   },
   "current": {
-    "turn": "T000004"
+    "turn": "T000006"
   },
   "counters": {
-    "turn": 5,
-    "event": 6,
-    "knowledge": 58,
-    "fact": 8,
-    "rumor": 1,
+    "turn": 7,
+    "event": 8,
+    "knowledge": 81,
+    "fact": 12,
+    "rumor": 2,
     "memory": 6,
     "schedule": 1
   },

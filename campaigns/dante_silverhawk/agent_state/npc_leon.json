@@ -16,8 +16,12 @@
   "next_initiative": {
     "day": 162004
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Quase fala em defesa de alguém, não fala, e baixa os olhos para o prato",
+    "uses_knowledge": []
+  },
   "reflections": [],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

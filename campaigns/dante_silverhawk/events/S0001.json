@@ -148,6 +148,67 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Diante da mesa, Dante responde à pergunta do pedágio dizendo que a casa de Clara ganha de todo jeito e pergunta o que ele ganha 'além de alguém que eu não pedi para ficar falando coisas assim'; pigarreia e diz 'Com todo respeito'",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000006",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 1148,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Clara responde diante da mesa que o pedágio é a moeda pequena: os Goldhart compram o sobrenome velho dos Silverhawk para subir em Wishiru; Dante ganha quem sabe quanto rendem as minas e o diz na cara dele; 'eu também não pedi'; senta-se e não olha mais para ele",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "public_summary": "Clara responde diante da mesa que o pedágio é a moeda pequena: os Goldhart compram o sobrenome velho dos Silverhawk para subir em Wishiru; Dante ganha quem sabe quanto rendem as minas e o diz na cara dele; 'eu também não pedi'; senta-se e não olha mais para ele",
+      "id": "E000007",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 1148,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

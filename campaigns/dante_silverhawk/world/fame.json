@@ -1,3 +1,16 @@
 {
-  "regions": {}
+  "regions": {
+    "loc_vila_alva": {
+      "renome": 15,
+      "reputacao": 60,
+      "epithets": [
+        "o da estrela azul"
+      ]
+    },
+    "loc_wishiru": {
+      "renome": 5,
+      "reputacao": 50,
+      "epithets": []
+    }
+  }
 }

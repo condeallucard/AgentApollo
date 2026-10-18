@@ -14,26 +14,26 @@
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "O fio de Ivo parou no Blut Vene e ele recolheu as mãos para cima da mesa; Hugo foi contido por Greta depois do 'Obrigado, irmão'; Edric mandou servir o cordeiro; Clara, ainda de pé, perguntou a Dante quanto a casa dele ganha e a dela perde se o casamento tirar o pedágio",
+  "situation": "Dante devolveu a pergunta a Clara chamando-a de 'alguém que eu não pedi'; Clara respondeu diante da mesa que os Goldhart compram o sobrenome velho, não a ponte, que ela sabe quanto rendem as minas e que também não pediu; sentou-se e não olha mais para ele. Hugo perdeu o riso, Greta disse 'naturalmente', Isolde sussurrou 'Com todo respeito, filho', Edric espera",
   "recent": [
-    "Mestre Ivo sonda a mana de Dante por baixo da mesa",
-    "Aden: 'a pergunta não é dele'",
     "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura",
     "Ajuste de formato: config.patron.visible_to vira revealed_to (vazio: só o PC vê Aden); O Sono do Pai ganha barrier_off_when dormindo; Vislumbre vira alias do Todo-Poderoso",
-    "Dante agradece a Aden; o fio de Ivo para no Blut Vene e Dante o manda para cima da mesa; responde a Hugo só com 'Obrigado, irmão'; Clara pergunta pelo pedágio"
+    "Dante agradece a Aden; o fio de Ivo para no Blut Vene e Dante o manda para cima da mesa; responde a Hugo só com 'Obrigado, irmão'; Clara pergunta pelo pedágio",
+    "Respostas do jogador: Água/Desintoxicação Santo; fama da Noite das Flechas Azuis; Usurpação como 4ª Suprema travada até marco médio",
+    "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta"
   ],
-  "last_image": "Clara de pé com o sorriso exato que ainda não é o de verdade, e Aden recomeçando a contar as velas",
+  "last_image": "Clara cortando o cordeiro em pedaços exatos sem olhar para Dante, e Aden marcando com a manga vazia o compasso de uma música que só ele ouve",
   "pending_menu": {
     "options": [
-      "Responder a Clara com a conta, de cabeça, diante da mesa inteira.",
-      "[Persuasão · CAR] Devolver a pergunta a Clara: o que a casa dela quer de verdade com a ponte, além do pedágio.",
-      "Pedir licença ao pai e convidar Clara a terminar a conversa na galeria das macieiras, longe da mesa.",
-      "Olhar para Mestre Ivo e perguntar, cortês, de quem foi a ideia de medir o terceiro filho.",
-      "Perguntar a Aden, em pensamento, o que Edric viu ao olhar para ele agora."
+      "Responder a Clara, diante de todos: — Então somos dois. Já é mais do que esta mesa tinha antes.",
+      "Voltar-se para o pai, à cabeceira: — O falcão de prata tem preço, meu pai. O senhor já sabe qual é?",
+      "Levantar-se e estender a mão a Clara: — A galeria das macieiras tem menos ouvidos. Termine lá a sua conta.",
+      "[Intuição · CON] Calar, comer o cordeiro e ler Clara enquanto ela corta a carne: o que ela ainda não disse.",
+      "Inclinar-se para a mãe e responder no mesmo sussurro: — *Com todo, mãe.*"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000004"
+    "served_turn": "T000006"
   },
   "pending_question": null,
-  "updated_turn": "T000004"
+  "updated_turn": "T000006"
 }

@@ -16,8 +16,14 @@
   "next_initiative": {
     "day": 162004
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Pousa dois dedos no pulso do filho e sussurra só para ele: 'Com todo respeito, filho'",
+    "uses_knowledge": [
+      "K0048"
+    ]
+  },
   "reflections": [],
   "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000004"
+  "last_appearance_turn": "T000006"
 }

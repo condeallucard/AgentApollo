@@ -1,1 +1,2 @@
 {"id": "D000001", "expr": "1d20+7", "mode": "adv", "dice": [15, 6], "kept": 15, "modifier": 7, "total": 22, "source": "engine", "purpose": "Dante manda Ivo tirar o fio de mana de baixo da mesa: 'Por cima dela.'", "turn": "T000004", "actor": "pc_dante", "at": "2026-10-18T07:25:55+00:00"}
+{"id": "D000002", "expr": "1d20+7", "mode": "adv", "dice": [19, 8], "kept": 19, "modifier": 7, "total": 26, "source": "engine", "purpose": "Dante devolve a pergunta a Clara diante da mesa: o que ele ganha, além dela", "turn": "T000006", "actor": "pc_dante", "at": "2026-10-18T08:07:16+00:00"}

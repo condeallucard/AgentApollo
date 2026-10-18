@@ -1,0 +1,418 @@
+{
+  "turn": "T000006",
+  "session": "S0001",
+  "base_revision": 5,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1145
+  },
+  "player_input": "Responde a Clara diante de todos: '— Eu sei que a sua casa ganha de todo o jeito. Sabemos que tem muito além do pedágio. E se sua casa concordou em você estar aqui é porque eles estão dizendo que estão abrindo mão do pedágio. Agora eu te pergunto, o que eu ganho, além de alguém que eu não pedi para ficar falando coisas assim?' Pigarreia, quase uma tosse: '— Aham. Com todo respeito.'",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_clara"
+    ],
+    "summary": "Diante da mesa, Dante devolve a pergunta do pedágio a Clara: a casa dela ganha de todo jeito; o que ele ganha, além de alguém que ele não pediu; pigarro e 'Com todo respeito'"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "gm/dice_and_oracle.md",
+    "agents/npc.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante devolve a pergunta a Clara diante da mesa: o que ele ganha, além dela",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_clara elite_mortal 15 (natureza) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_clara",
+      "formula": "1d20+7",
+      "mode": "adv",
+      "dice": [
+        19,
+        8
+      ],
+      "kept": 19,
+      "modifier": 7,
+      "total": 26,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000002",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 15 = passiva de quem resiste: npc_clara elite_mortal 15 (natureza) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Ação livre, sem etiqueta, perto da opção 2: devolver a pergunta e exigir o que ele ganha = Persuasão (verbo da intenção: negociar), com alguém que resiste de fato (Clara guarda os termos da casa): CD vs:npc_clara = elite_mortal 15 pela natureza (checks.json#forms, social_dc; mesma regra que deu 17 a Ivo, Santo). Antecedente 'governo e corte' cobre Persuasão → vantagem. Sucesso com sobra (+11): Clara responde de verdade e mais fundo (o nome, não a ponte; o que ele ganha; 'eu também não pedi'). A grosseria não muda CD nem desfecho do teste; o custo dela é do papel NPC: a frase toca a ferida de Clara (ser parte de um acordo) diante da mesa → atitude neutral → cold, vínculo fica 0 (bond_rules: regressão por ferida tocada, narrada com aviso). Falas de Dante só as do jogador; nenhuma fala nova dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Responde de verdade e mais fundo (sucesso com sobra): o pedágio é a moeda pequena, a casa dela compra o nome; Dante ganha quem conhece as minas e fala na cara; 'eu também não pedi'. A ferida (ser parte do acordo) foi tocada em público: esfria, senta e não olha mais para ele",
+      "uses_knowledge": [
+        "K0022",
+        "K0054",
+        "K0057"
+      ],
+      "agent_state": {
+        "mood": "fria por fora, ferida, mais interessada do que quer",
+        "intentions": [
+          "Não dar mais nada a Dante de graça",
+          "Descobrir se ele vai cobrar o nome ou dividi-lo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Diz 'Naturalmente', satisfeita com a grosseria do filho da consorte diante dos Goldhart",
+      "uses_knowledge": [
+        "K0047"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Ri alto e imita o pigarro ('Com todo respeito!'); o riso morre quando Clara diz que os Goldhart compram o nome por Dante",
+      "uses_knowledge": [
+        "K0049"
+      ],
+      "agent_state": {
+        "mood": "humilhado e alarmado",
+        "intentions": [
+          "Provocar Dante diante do pai e da noiva",
+          "Descobrir se o pai quer dar o nome da casa ao terceiro filho pelo casamento"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Pousa dois dedos no pulso do filho e sussurra só para ele: 'Com todo respeito, filho'",
+      "uses_knowledge": [
+        "K0048"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Não repreende nem defende: a mão para de tremer e ele espera para ver o que Clara devolve",
+      "uses_knowledge": [
+        "K0046"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Medir como Dante trata Clara",
+          "Esconder a tosse",
+          "Pesar o preço do nome que os Goldhart querem"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Quase fala em defesa de alguém, não fala, e baixa os olhos para o prato",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Volta a girar o anel olhando a ex-aluna, entre orgulho e pena",
+      "uses_knowledge": [
+        "K0051"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Enche uma taça que ninguém pediu, para ter onde pôr as mãos",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica na porta; o canto da boca trai um milímetro de riso",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Do parapeito, em três batidas, sem ser chamado: 'Boa pergunta, filho. Mau embrulho. Coma.'",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "cold",
+      "reason": "ferida tocada diante da mesa (rules/social.json#bond_rules)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000006",
+      "reason": "cena do jantar"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000006",
+        "change": "attitude neutral → cold",
+        "why": "ferida tocada diante da mesa: Dante a chamou de 'alguém que eu não pedi' (rules/social.json#bond_rules: regressão por ferida tocada, narrada com aviso); vínculo fica em 0 (conhecido), sem cena que o suba"
+      },
+      "reason": "regressão narrada com aviso"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=distribuicao_da_alma].last_relevant_turn",
+      "value": "T000006",
+      "reason": "CAR +4 no teste de Persuasão"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Clara: o pedágio é a moeda pequena; os Goldhart compram o sobrenome velho dos Silverhawk para sentar mais à frente em Wishiru; ela sabe quanto rendem as minas de Monte Goldhart; ela também não pediu o casamento",
+        "about": [
+          "npc_clara",
+          "fac_casa_goldhart"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_clara"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante Silverhawk viu que a minha casa quer mais que o pedágio, e me tratou diante de todos como parte do acordo, alguém que ele não pediu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Os Goldhart querem o nome da casa pelo casamento com Dante, não comigo",
+        "about": [
+          "npc_clara",
+          "pc_dante",
+          "fac_casa_goldhart"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Diante da mesa do Solar Silverhawk, Clara Goldhart disse que a casa dela quer o sobrenome velho dos Silverhawk para subir na nobreza de Wishiru, mais do que a ponte",
+      "about": [
+        "npc_clara",
+        "fac_casa_goldhart",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "casamento"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Diante da mesa, Dante responde à pergunta do pedágio dizendo que a casa de Clara ganha de todo jeito e pergunta o que ele ganha 'além de alguém que eu não pedi para ficar falando coisas assim'; pigarreia e diz 'Com todo respeito'",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Clara responde diante da mesa que o pedágio é a moeda pequena: os Goldhart compram o sobrenome velho dos Silverhawk para subir em Wishiru; Dante ganha quem sabe quanto rendem as minas e o diz na cara dele; 'eu também não pedi'; senta-se e não olha mais para ele",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "public_summary": "Clara responde diante da mesa que o pedágio é a moeda pequena: os Goldhart compram o sobrenome velho dos Silverhawk para subir em Wishiru; Dante ganha quem sabe quanto rendem as minas e o diz na cara dele; 'eu também não pedi'; senta-se e não olha mais para ele"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "situation": "Dante devolveu a pergunta a Clara chamando-a de 'alguém que eu não pedi'; Clara respondeu diante da mesa que os Goldhart compram o sobrenome velho, não a ponte, que ela sabe quanto rendem as minas e que também não pediu; sentou-se e não olha mais para ele. Hugo perdeu o riso, Greta disse 'naturalmente', Isolde sussurrou 'Com todo respeito, filho', Edric espera",
+    "last_image": "Clara cortando o cordeiro em pedaços exatos sem olhar para Dante, e Aden marcando com a manga vazia o compasso de uma música que só ele ouve",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_isolde",
+      "npc_hugo",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder a Clara, diante de todos: — Então somos dois. Já é mais do que esta mesa tinha antes.",
+      "Voltar-se para o pai, à cabeceira: — O falcão de prata tem preço, meu pai. O senhor já sabe qual é?",
+      "Levantar-se e estender a mão a Clara: — A galeria das macieiras tem menos ouvidos. Termine lá a sua conta.",
+      "[Intuição · CON] Calar, comer o cordeiro e ler Clara enquanto ela corta a carne: o que ela ainda não disse.",
+      "Inclinar-se para a mãe e responder no mesmo sussurro: — *Com todo, mãe.*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_clara",
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_leon",
+    "npc_ivo",
+    "npc_otto",
+    "npc_mila",
+    "npc_aden",
+    "fac_casa_goldhart",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*\n\nO cordeiro fumega nas travessas de prata, e ninguém o toca.\n\nDante não se levanta para responder. Fica onde está, na cadeira de espaldar alto, o casaco branco trespassado, os botões de prata pegando a luz das velas, os olhos azuis na altura dos olhos verdes de Clara. A voz sai grave e baixa, no mesmo tom em que ele pediria o sal.\n\n— Eu sei que a sua casa ganha de todo o jeito. Sabemos que tem muito além do pedágio. E, se sua casa concordou em você estar aqui, é porque eles estão dizendo que estão abrindo mão do pedágio. Agora eu te pergunto: o que eu ganho, além de alguém que eu não pedi para ficar falando coisas assim?\n\nUm pigarro. Quase uma tosse.\n\n— Aham.\n\nE então, como quem fecha uma porta com cuidado:\n\n— Com todo respeito.\n\nO salão para.\n\nNão é o silêncio de antes, o do fio de água debaixo da toalha. Aquele foi de espanto. Este tem dono: é o silêncio de uma mesa nobre que acabou de ouvir o terceiro filho chamar a noiva escolhida pelo pai de *alguém que eu não pedi*, diante dos convidados, com o linho ainda limpo.\n\nGreta é a primeira a se mexer. Pousa a colher no prato sem som nenhum.\n\n— Naturalmente — diz, para ninguém, e é a palavra mais satisfeita que ela disse a noite inteira.\n\nHugo não tem a mesma educação. A risada sai do peito dele, alta, e ele ergue a taça na direção do irmão.\n\n— *Aham!* — imita, com o pigarro e tudo. — Com todo respeito! Ouviram? Com todo respeito!\n\nNinguém ri com ele. Leon empurra os óculos com o nó do dedo, abre a boca e torna a fechá-la, e os olhos dele descem para o prato e ficam lá. Atrás da cadeira de Dante, Otto enche uma taça que ninguém pediu, só para ter onde pôr as mãos. Na porta, Mila não sorri; mas o canto da boca, sob a cicatriz da sobrancelha, trai um milímetro.\n\nAo lado de Dante, dois dedos frios pousam no pulso dele. Isolde não olha para o filho. Olha para a frente, para Clara, com o sorriso pequeno de sempre, e o sussurro é só para ele. Corta mais que o riso de Hugo.\n\n— *Com todo respeito, filho.*\n\nÀ cabeceira, a mão de Edric para de tremer na taça. O visconde não diz nada. Espera, como quem soltou um falcão e quer ver para que lado ele volta.\n\nE Clara fica muito quieta.\n\nPor meio batimento, o rosto dela faz o que nenhuma lição de etiqueta ensinou a esconder: a cor sobe da gola verde-musgo até as sardas do nariz, e os lábios param de somar. Então o queixo sobe um dedo, e quando ela fala a voz está mais baixa do que antes. Não mais fraca. Mais baixa, que é pior.\n\n— O senhor está certo numa coisa. — Ela pousa as pontas dos dedos na toalha, à vista, como Ivo fez. — O pedágio é o que se diz em voz alta. É a moeda pequena. Meu pai não mandou a filha atravessar meio condado por causa de uma ponte.\n\nNinguém respira.\n\n— A minha casa tem prata e não tem nome. Em Wishiru, nós sentamos no fundo do salão, atrás de famílias que não pagariam as próprias velas sem as nossas minas. Um sobrenome velho muda o lugar da cadeira. O seu muda. — Uma pausa curta, medida. — É isso que a minha casa compra. Não a ponte. O falcão de prata.\n\nDo outro lado da mesa, o sorriso de Hugo morre devagar, de trás para a frente, como o de quem entende tarde demais para quem a noiva foi trazida, e para quem não foi.\n\n— E o que o senhor ganha... — Clara sustenta o olhar de Dante, e agora não há coluna de números nenhuma por trás dos olhos verdes. — Ganha a única pessoa nesta casa que sabe quanto rende cada veio de Monte Goldhart e quanto vale cada carroça que sobe do Sul. Ganha alguém que vai dizer isso na sua cara, diante de quem for preciso.\n\nEla respira uma vez.\n\n— E, com todo respeito, Dante Silverhawk: eu também não pedi.\n\nEla se senta. É a primeira vez na noite. Ajeita a saia, pega a faca e corta o cordeiro em pedaços exatos, todos do mesmo tamanho, e não olha mais para ele. Ao lado dela, Mestre Ivo volta a girar o anel de safira, devagar, e há nos olhos do velho tutor alguma coisa que parece orgulho e parece pena.\n\nA resposta fica no ar, entre a prata e o linho. Dante teve o que pediu, inteiro e mais fundo do que pediu. E alguma coisa se fechou em Clara Goldhart esta noite, e não foi a pergunta.\n\nNo parapeito da janela alta, Aden balança uma das mangas vazias, para a frente e para trás, como quem marca o compasso de uma música que só ele ouve. A voz chega a Dante de lá, em três batidas, seca como a de um pai que segura o riso:\n\n*Boa pergunta, filho. Mau embrulho. Coma.*\n\n`🎲 CAR 1d20+7 (vantagem) = [19, 8]→19+7 = 26 vs CD 15 → SUCESSO (margem +11) · com sobra`\n`⚙️ Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 15 = passiva de quem resiste: npc_clara elite_mortal 15 (natureza) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)`\n`🤝 Clara Goldhart: atitude neutra → fria (ferida tocada diante da mesa) · vínculo 0 (conhecido)`\n\n1. Responder a Clara, diante de todos: — Então somos dois. Já é mais do que esta mesa tinha antes.\n2. Voltar-se para o pai, à cabeceira: — O falcão de prata tem preço, meu pai. O senhor já sabe qual é?\n3. Levantar-se e estender a mão a Clara: — A galeria das macieiras tem menos ouvidos. Termine lá a sua conta.\n4. [Intuição · CON] Calar, comer o cordeiro e ler Clara enquanto ela corta a carne: o que ela ainda não disse.\n5. Inclinar-se para a mãe e responder no mesmo sussurro: — *Com todo, mãe.*\n6. Outra ação (descreva)",
+  "revision_after": 6,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1148,
+    "label": "K450 Primavera 1, 19:08"
+  },
+  "assigned": {
+    "events": [
+      "E000006",
+      "E000007"
+    ],
+    "knowledge": [
+      "K0058",
+      "K0059",
+      "K0060",
+      "K0061",
+      "K0062",
+      "K0063",
+      "K0064",
+      "K0065",
+      "K0066",
+      "K0067",
+      "K0068",
+      "K0069",
+      "K0070",
+      "K0071",
+      "K0072",
+      "K0073",
+      "K0074",
+      "K0075",
+      "K0076",
+      "K0077",
+      "K0078",
+      "K0079",
+      "K0080"
+    ],
+    "facts": [
+      "F0011"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T08:10:33+00:00",
+  "seal": "84d09fca809ff448d53d108df2263c7fdba588b5b55b938692db94a9eac2c71d"
+}
