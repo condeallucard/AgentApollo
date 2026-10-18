@@ -76,7 +76,7 @@ Formato: `docs/state_format.md`.
 Para toda **ação relevante**:
 
 1. **INTERPRETAR** a intenção (ator, alvo, método) e decidir se é relevante.
-2. **CONSULTAR** estado, regras e conhecimento (`status`, `knows`, `canon get`).
+2. **CONSULTAR** estado, regras e conhecimento (`status`, `knows`, `canon search|get`).
 3. **RESOLVER**: Rules (testes pelo engine), NPC (com o conhecimento de
    cada um), World (tempo, gatilhos, mundo vivo).
 4. **ATUALIZAR**: `turn new` → preencher o registro → `apply` (valida e
@@ -123,7 +123,7 @@ siga `gm/state_changes.md`, marque o turno `applied: manual` e rode
 
 Os dados **nunca** saem da sua imaginação. Ordem: `python3 -m engine
 check|roll` → `tools/roll 1d20+3` (shell) → pool `dice/pool.txt` da
-campanha. O `check` lê atributo e rank **da ficha** e a CD **da tabela**;
+campanha (sem Python nem shell). O `check` lê atributo e rank **da ficha** e a CD **da tabela**;
 mostre ao jogador as linhas `🎲` e `⚙️` (procedência). Pergunta factual
 que o estado não responde → **oráculo** com probabilidade fixada antes e o
 porquê gravado (`--why`); a resposta vira fato. O oráculo responde **fato do

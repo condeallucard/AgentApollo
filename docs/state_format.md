@@ -302,7 +302,20 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `origins.json#heritage.release_stages.*.unlock_milestones`
   (`RELEASE_UNLOCK`). Ficha de NPC nunca tem `heritage` nem a técnica pelo
   nome (`HERITAGE_NOT_PC`); epíteto igual ao nome verdadeiro avisa
-  (`HERITAGE_NAME_LEAK`).
+  (`HERITAGE_NAME_LEAK`). Poder sem disciplina natural usa
+  `discipline: "heranca"` + `anchor: "<id de um traço da ficha>"`: o rank é o
+  maior da ficha e o `cast --discipline heranca` cobra pela tabela
+  (`origins.json#origins.heritage.anchor`).
+- Absorção (`origins.json#origins.heritage.absorption`): traço com
+  `mechanics.mana_absorb: true`; a mana volta por `inc stats.mana.current`
+  com `reason: absorcao:<id do traço>`, e o dia não passa de um descanso
+  leve × mana máxima (`ABSORB_CAP`).
+- Dom emprestado (`origins.json#origins.heritage.lent_power`): traço do NPC
+  com `source: "dom:<id do PC>"` e, no PC, `stats.mana.reserved =
+  [{to, trait, amount}]`; a mana atual não passa de máximo − reservado
+  (`LENT_POWER`); NPC morto com reserva avisa `LENT_POWER_BACK`.
+- `config.starting_power` com piso (`origins.json#mundo_pleno_dials.starting_power_floor`):
+  ficha abaixo avisa `POWER_BELOW_DIAL`.
 - `stats.mana.max` só sobe com idade abaixo da maturação
   (`rules/magic.json#maturation_age`) ou com operação cuja `reason` cite um
   traço que o permita (`trait:<id>`).

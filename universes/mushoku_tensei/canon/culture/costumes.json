@@ -129,7 +129,7 @@
           "confidence": "obra"
         },
         {
-          "claim": "Exemplos para NPC novo, por região: Asura — Edric, Hilda, Thomas, Lorenz, Mirabel; Norte (Ranoa, Basherant) — Kurt, Brunhild, Varek, Sigrun; Milis — Clarice, Theodric, Aurelia; Shirone/sul — Pax, Benedikt, Isolde; anões — Gorm, Bramdur, Hilde; elfos — nomes longos e líquidos (Elinalise, Sylvaren)",
+          "claim": "Exemplos do estilo por região (mostram o padrão; NPC novo inventa no padrão, não tira nome da lista): Asura — Edric, Hilda, Thomas, Lorenz, Mirabel; Norte (Ranoa, Basherant) — Kurt, Brunhild, Varek, Sigrun; Milis — Clarice, Theodric, Aurelia; Shirone/sul — Pax, Benedikt, Isolde; anões — Gorm, Bramdur, Hilde; elfos — nomes longos e líquidos (Elinalise, Sylvaren)",
           "source": "RPG (exemplos no padrão dos nomes do projeto)",
           "confidence": "rpg_interpretation"
         }

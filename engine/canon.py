@@ -27,6 +27,20 @@ def build_index(u: Universe) -> dict:
     return data
 
 
+def search(u: Universe, term: str, limit: int = 20) -> list[dict]:
+    """Registros com a palavra no id, nome, apelidos ou fatos (sem acento nem caixa); id e nome primeiro."""
+    from .rules import fold
+
+    q = fold(term)
+    hits = []
+    for cid, rec in sorted(u.canon().items()):
+        texts = [cid, *(t for _layer, t in _texts(rec))]
+        where = next((i for i, t in enumerate(texts) if q and q in fold(t)), None)
+        if where is not None:
+            hits.append((min(where, 2), cid, {"id": cid, "type": rec.get("type"), "name": rec.get("name")}))
+    return [h for _rank, _cid, h in sorted(hits, key=lambda x: (x[0], x[1]))][:limit]
+
+
 def _sources(value) -> list[str]:
     if value is None:
         return []

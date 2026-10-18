@@ -6,7 +6,7 @@
     "VIT": {"name": "Vitalidade", "governs": "PV, resistência, recuperação, testes de morte"},
     "INT": {"name": "Inteligência", "governs": "teoria, aprendizado, análise"},
     "CON": {"name": "Controle", "governs": "manipulação fina de mana, precisão corporal refinada, percepção"},
-    "CAR": {"name": "Carisma", "governs": "presença, negociação, liderança, vontade"}
+    "CAR": {"name": "Carisma", "governs": "presença e aparência (a beleza se compra aqui, SM §5-A d), negociação, liderança, vontade"}
   },
   "modifier": {"base": 10, "divisor": 2, "rounding": "floor", "formula": "floor((valor - 10) / 2)"},
   "paths": {
@@ -27,7 +27,7 @@
     "then": "somar o bônus racial (races.json)"
   },
   "derived": {
-    "hp_max": {"formula": "10 + 2*mod(VIT) + 2*marcos_fisicos + bonus_touki_pv", "source": "SM §6",
+    "hp_max": {"formula": "10 + 2*mod(VIT efetiva) + 2*marcos_fisicos (o Touki entra pela VIT efetiva: rules/swordsmanship.json#touki)", "source": "SM §6",
                "rank_floor": {"santo": 160, "rei": 300},
                "rank_floor_note": "rpg_adaptation — PV mínimo da ameaça equivalente (checks.json#threat_dc: A ↔ santo, S ↔ rei; ranks.json#guild_rank_to_rank) pelo maior rank da ficha (disciplina ou espada); acima do último rank listado vale o último. Sem piso, Santo de PV 10 cai com 1,6 feitiços de 2 ranks abaixo (SM §34; dev/playtest/bench_escala.py P6). O PV máximo é a fórmula ou o piso, o que for maior"},
     "ac": {"formula": "10 + mod(AGI) + armadura + bonus_escola", "source": "SM §6"},

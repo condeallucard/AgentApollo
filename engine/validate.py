@@ -280,7 +280,8 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     u = c.universe
     stats, ab = ch["stats"], ch.get("abilities") or {}
     known = {d for group in u.rules("magic")["disciplines"].values() if isinstance(group, list) for d in group}
-    for disc in list((ab.get("disciplines") or {})) + [p.get("discipline") for p in ab.get("heritage") or [] if isinstance(p, dict)]:
+    for disc in list((ab.get("disciplines") or {})) + [p.get("discipline") for p in ab.get("heritage") or [] if isinstance(p, dict)
+                                                       and p.get("discipline") != R.ANCHOR_DISCIPLINE]:
         if disc and disc not in known:
             rep.error("BAD_DISCIPLINE", f"disciplina fora de rules/magic.json#disciplines: {disc} (Herança mapeia por EFEITO numa delas, SM XI-5)", where)
     touki = ab.get("touki")

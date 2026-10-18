@@ -156,6 +156,21 @@ def trait_catalog(u: Universe) -> dict[str, dict]:
     return out
 
 
+ANCHOR_DISCIPLINE = "heranca"
+
+
+def discipline_rank(u: Universe, ch: dict, discipline: str | None) -> str | None:
+    """Rank na disciplina. 'heranca' é o poder herdado ancorado num traço: vale o maior rank da ficha, disciplina ou
+    espada (rules/origins.json#heritage.anchor)."""
+    ab = ch.get("abilities") or {}
+    if discipline != ANCHOR_DISCIPLINE:
+        return (ab.get("disciplines") or {}).get(discipline)
+    if not any(isinstance(p, dict) and p.get("discipline") == ANCHOR_DISCIPLINE for p in ab.get("heritage") or []):
+        return None
+    ranks = [r for r in [*(ab.get("disciplines") or {}).values(), (ab.get("sword") or {}).get("rank")] if r in u.ranks]
+    return max(ranks, key=u.rank_index, default=None)
+
+
 def trait_mechanics(u: Universe, trait: dict) -> dict:
     """Mecânica do traço: a do catálogo, sobrescrita pela registrada na ficha."""
     base = (trait_catalog(u).get(trait.get("id")) or {}).get("mechanics") or {}

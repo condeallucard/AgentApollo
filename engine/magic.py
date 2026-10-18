@@ -134,7 +134,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
                                                     f"mista pede {floor} nos dois (rules/magic.json#mixed_magic; SM §14)")
         disc_rank = min(ranks, key=u.rank_index)
     else:
-        disc_rank = discs.get(discipline)
+        disc_rank = R.discipline_rank(u, ch, discipline)
     if disc_rank is None or u.rank_index(disc_rank) < u.rank_index(spell_rank):
         raise EngineError("RANK_TOO_LOW", f"{caster} tem {discipline}={disc_rank or '—'}; não conjura feitiço {spell_rank} (SM §15)")
 

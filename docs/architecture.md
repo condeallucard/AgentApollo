@@ -166,7 +166,7 @@ Python 3.10+, **somente biblioteca padrão** (JSON é nativo). Chamada única:
 | `time advance <c> --minutes/--days` | avança o relógio e roda o **tick determinístico** (relógios de facção, eventos agendados, rumores, estação) via o mesmo `apply` |
 | `knows <c> <holder>` / `who-knows <c> <id>` | consultas de conhecimento |
 | `session open/close <c>` | sessão só abre/fecha por declaração do jogador; `close` exige o resumo e escreve `campaigns/<c>/RETOMAR.md` |
-| `canon get/index/lint` | consulta, índice e lint do cânone |
+| `canon get/search/index/lint` | consulta (por id ou por palavra), índice e lint do cânone |
 | `dicepool <c>` | regenera o pool de dados |
 
 **Integridade de escrita** (RePoG, tabletop-dm):

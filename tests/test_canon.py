@@ -24,6 +24,13 @@ class CanonIntegrityTest(SandboxCase):
         rep = canon_mod.lint(self.u)
         self.assertTrue(rep.ok, rep.errors[:5])
 
+    def test_search_finds_the_id_before_the_get(self):
+        """Achado do Grok Bot (2026-10-17): sem busca, a sessão zero leu o índice inteiro para achar ids. `canon search`
+        acha por palavra no id, no nome, nos apelidos e nos fatos, sem acento nem caixa (AGENTS §10: cite o registro)."""
+        self.assertIn("MT-CAN-02", [h["id"] for h in canon_mod.search(self.u, "MATURACAO")])
+        self.assertEqual(canon_mod.search(self.u, "seis faces")[0]["id"], "MT-CAN-01")  # no nome vem antes
+        self.assertEqual(canon_mod.search(self.u, "xyzzy inexistente"), [])
+
     def test_every_entry_has_source_and_valid_confidence(self):
         for cid, rec in self.u.canon().items():
             conf = rec.get("confidence", rec["_defaults"].get("confidence"))

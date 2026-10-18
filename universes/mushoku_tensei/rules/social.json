@@ -24,7 +24,7 @@
     "friendly",
     "devoted"
   ],
-  "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33)",
+  "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33). Na criação, o vínculo que o jogador declarou e viu na proposta (consorte, pretendente) entra com o nível declarado, até 4 (declarado), e o NPC continua pessoa: o passado não obriga o presente (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk))",
   "fame": {
     "source": "SM §28",
     "no_mass_media": true,
@@ -200,7 +200,7 @@
       "entrada de alguém novo nunca é só decisão do PC: a casa reage (aprovação, teste, veto, ciúme)",
       "filhos herdam a casa inteira: teias de criação, favoritismo, herança"
     ],
-    "generations": "filhos crescem nos skips, herdam talentos e teimosias e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
+    "generations": "filhos crescem nos skips, herdam talentos e teimosias (nunca a Herança do Reencarnado: rules/origins.json#origins.heritage.descendants) e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
     "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo"
   },
   "consent": {

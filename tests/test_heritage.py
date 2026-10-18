@@ -22,6 +22,7 @@ from engine import checks, magic
 from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
+from engine.validate import validate_campaign
 from test_combat import scripted
 
 PCF = f"entities/characters/{PC}.json"
@@ -224,6 +225,66 @@ class BodyAndBarrierTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
         self.assertEqual(ctx.exception.code, "NO_MANA")
+
+
+ANCHOR = {"id": "todo_poderoso", "name": "Todo-Poderoso", "mechanics": {}}
+ANCHORED = {"name": "Visão do Futuro", "effect": "vê os futuros possíveis (sem disciplina natural)", "discipline": "heranca",
+            "anchor": "todo_poderoso", "stage": "contida"}
+GIFT = {"id": "letra_a", "name": "Letra A", "source": f"dom:{PC}", "mechanics": {"FOR": 2}}
+NPCF = "entities/characters/npc_varek.json"
+
+
+class AnchorAbsorbLendTest(SandboxCase):
+    """Achados do Grok Bot (2026-10-17, decisões do autor): poder herdado sem disciplina natural ancora num traço
+    (rules/origins.json#heritage.anchor); a barreira absorve com o teto de um descanso leve por dia (#heritage.absorption);
+    o Reencarnado empresta um fragmento a um NPC com a mana reservada (#heritage.lent_power)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.config"}, config={"heritage": "on"},
+                  state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
+
+    def test_power_without_natural_discipline_anchors_on_a_trait(self):
+        self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [POWER, ANCHORED])])
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", ANCHOR),
+                                 op("rules", "set", PCF, "abilities.heritage", [POWER, ANCHORED])])
+        c = self.reopen()
+        self.assertEqual(magic.plan_cast(c, PC, "heranca", "intermediario", forma="lê o próximo golpe")["cast"]["cost"], 15)
+        with self.assertRaises(EngineError) as ctx:  # o rank é o maior da ficha (agua = intermediario)
+            magic.plan_cast(c, PC, "heranca", "avancado", forma="lê a batalha inteira")
+        self.assertEqual(ctx.exception.code, "RANK_TOO_LOW")
+        self.assertEqual(checks.actor_rank(self.char(), "heranca", c.universe), "intermediario")  # scale e check --rank-of
+
+    def test_absorption_stops_at_a_light_rest_per_day(self):
+        absorb = op("rules", "inc", PCF, "stats.mana.current", 15, reason="absorcao:vazio")
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 50)])
+        self.assert_refused("ABSORB_CAP", state_changes=[absorb])  # sem traço com mana_absorb
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
+                                    {"id": "vazio", "name": "Infinito", "mechanics": {"always_on_barrier": "agua", "mana_absorb": True}})])
+        self.play(state_changes=[absorb])  # 15 ≤ 25 = 0,25 × 100
+        self.assert_refused("ABSORB_CAP", state_changes=[absorb])  # 30 no mesmo dia
+        turns_mod.advance_time(self.reopen(), 1440)
+        self.play(state_changes=[absorb])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 80)
+
+    def test_lent_power_reserves_the_pcs_mana(self):
+        npc = character("npc_varek", name="Varek", traits=[GIFT])
+        reserve = op("rules", "set", PCF, "stats.mana.reserved", [{"to": "npc_varek", "trait": "letra_a", "amount": 30}])
+        self.assert_refused("LENT_POWER", intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc)])
+        self.assert_refused("LENT_POWER", intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc), reserve])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc), reserve,
+                                                                   op("rules", "set", PCF, "stats.mana.current", 70)])
+        res = self.play(state_changes=[op("rules", "set", NPCF, "status", "dead")])
+        self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
+
+    def test_power_dial_floor_warns_below_it(self):
+        res = self.play(intent={"type": "meta.config"}, config={"starting_power": "overpower"})
+        self.assertIn("POWER_BELOW_DIAL", [w["code"] for w in res["warnings"]])
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.disciplines", {"agua": "rei", "fogo": "santo"}, reason="marco:a ficha da criação"),
+                                 op("rules", "set", PCF, "stats.attributes.INT", 18),
+                                 op("rules", "set", PCF, "stats.attributes.CON", 18),
+                                 op("rules", "set", PCF, "stats.attributes.CAR", 18)])
+        self.assertNotIn("POWER_BELOW_DIAL", [w["code"] for w in validate_campaign(self.reopen()).warnings])  # o apply só mostra aviso novo
 
 
 if __name__ == "__main__":
