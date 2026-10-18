@@ -12,13 +12,14 @@ import copy
 import json
 import re
 import shlex
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .apply import ApplyResult, ValidationFailed, apply_turn, turn_rel
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, apply_op
-from .validate import hp_max
+from .validate import hp_max, turn_seal
 
 
 def next_turn_id(c: Campaign) -> str:
@@ -379,6 +380,22 @@ def discard_turn(c: Campaign, ref: str) -> str:
     c.stage("campaign.json", meta)
     c.commit()
     return data.get("turn")
+
+
+def reseal_turn(c: Campaign, ref: str, reason: str) -> str:
+    """Sela de novo um registro aplicado que foi reconstruído (TURN_TAMPERED sem o original no git): só com /retcon
+    aprovado, e o motivo e o selo antigo ficam no registro."""
+    if not (reason or "").strip():
+        raise EngineError("BAD_ARGS", "turn reseal exige --reason (o /retcon aprovado que reconstruiu o registro)")
+    rel = turn_rel(c, ref)
+    data = c.load_copy(rel)
+    if data.get("status") != "applied":
+        raise EngineError("TURN_NOT_APPLIED", f"só se sela de novo turno aplicado ({data.get('turn')} está {data.get('status')})")
+    data.setdefault("resealed", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                            "reason": reason.strip(), "seal_was": data.get("seal")})
+    data["seal"] = turn_seal(data)
+    c.write_now(rel, data)
+    return data["turn"]
 
 
 def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str | None = None) -> ApplyResult:

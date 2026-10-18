@@ -48,7 +48,7 @@ em andamento. Por isso:
 | `STALE_REVISION` | `turn discard` + `turn new` (outro turno foi aplicado antes) |
 | `PERMISSION` | papel escrevendo fora do contrato: troque o `by` ou o canal (conhecimento vai em `knowledge_changes`) |
 | `ROLL_UNVERIFIED` | rolagem "engine" sem log: role pelo engine com `--turn` |
-| arquivo JSON corrompido | `git diff`/`git checkout` do arquivo; nunca "reescrever de memória" |
+| JSON corrompido, `TURN_TAMPERED` | `git checkout` do arquivo; sem original, `turn reseal` com /retcon; nunca "reescrever de memória" |
 | jogador quer desfazer | `/retcon`: só com aprovação explícita, como evento compensatório (`type: retcon`), nunca apagando eventos; conhecimento que não deveria existir sai por `knowledge_changes: [{"holder", "retract": "K…", "reason": "retcon:<motivo>"}]` |
 
 ## Os blocos do save (SM §42-A) — onde cada um mora

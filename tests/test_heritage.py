@@ -226,8 +226,20 @@ class BodyAndBarrierTest(SandboxCase):
             checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
         self.assertEqual(ctx.exception.code, "NO_MANA")
 
+    def test_attack_never_writes_into_an_applied_turn(self):
+        """Achado do Grok Bot (2026-10-18), caminho do próprio engine: o custo da Herança entrava no registro já
+        aplicado antes de o attach_roll recusar o turno (engine/checks.py#_stage_inc; AGENTS.md §4)."""
+        self.trait(heritage_strike=["agua"])
+        tid = self.propose(intent={"type": "combat.attack"})
+        apply_turn(self.reopen(), tid)
+        before = self.reopen().load(f"turns/{tid}.json")
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
+        self.assertEqual(ctx.exception.code, "TURN_NOT_PROPOSED")
+        self.assertEqual(before, self.reopen().load(f"turns/{tid}.json"))
 
-ANCHOR = {"id": "todo_poderoso", "name": "Todo-Poderoso", "mechanics": {}}
+
+ANCHOR ={"id": "todo_poderoso", "name": "Todo-Poderoso", "mechanics": {}}
 ANCHORED = {"name": "Visão do Futuro", "effect": "vê os futuros possíveis (sem disciplina natural)", "discipline": "heranca",
             "anchor": "todo_poderoso", "stage": "contida"}
 GIFT = {"id": "letra_a", "name": "Letra A", "source": f"dom:{PC}", "mechanics": {"FOR": 2}}

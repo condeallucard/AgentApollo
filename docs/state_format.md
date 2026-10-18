@@ -616,8 +616,11 @@ e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,
-`clock_after`, `assigned` (ids gerados) e `world_tick` (relatório do
-tick, se o dia mudou).
+`clock_after`, `assigned` (ids gerados), `world_tick` (relatório do
+tick, se o dia mudou) e `seal` (sha256 do registro sem o selo; turno
+aplicado que muda depois é `TURN_TAMPERED`, e o primeiro turno selado fica
+em `campaign.json#sealed_from`). `resealed` (lista de `at`, `reason`,
+`seal_was`) é do `turn reseal`, para o registro reconstruído com /retcon.
 
 ### Operações (`state_changes`)
 

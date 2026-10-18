@@ -128,6 +128,12 @@ def cmd_turn_discard(args) -> int:
     return _out(args, True, {"turn": tid}, f"🗑️  {tid} descartado")
 
 
+def cmd_turn_reseal(args) -> int:
+    c = Campaign.open(args.campaign)
+    tid = turns.reseal_turn(c, args.turn, args.reason or "")
+    return _out(args, True, {"turn": tid}, f"🔏 {tid} selado de novo (motivo gravado em resealed)")
+
+
 def cmd_apply(args) -> int:
     c = Campaign.open(args.campaign)
     try:
@@ -407,7 +413,7 @@ def build_parser() -> argparse.ArgumentParser:
                               ("validate", cmd_validate, "auditar a campanha")):
         add(name, func, help_).add_argument("campaign")
 
-    sp = add("turn", None, "turnos: new | add | discard")
+    sp = add("turn", None, "turnos: new | add | discard | reseal")
     tsub = sp.add_subparsers(dest="turn_cmd", required=True)
     tn = tsub.add_parser("new", help="criar o próximo registro de turno")
     tn.add_argument("campaign")
@@ -426,6 +432,12 @@ def build_parser() -> argparse.ArgumentParser:
     td.add_argument("turn")
     td.add_argument("--json", action="store_true")
     td.set_defaults(func=cmd_turn_discard)
+    trs = tsub.add_parser("reseal", help="selar de novo um turno aplicado reconstruído (TURN_TAMPERED), só com /retcon aprovado")
+    trs.add_argument("campaign")
+    trs.add_argument("turn")
+    trs.add_argument("--reason", required=True)
+    trs.add_argument("--json", action="store_true")
+    trs.set_defaults(func=cmd_turn_reseal)
 
     sp = add("apply", cmd_apply, "validar e aplicar um turno")
     sp.add_argument("campaign")

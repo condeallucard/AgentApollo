@@ -25,7 +25,7 @@ from .magic import check_casts
 from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, who_knows
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
-from .validate import EVENT_TYPES, MEMORY_KINDS, technique_issues, validate_campaign
+from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import bond_with_pc, compute_tick, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
@@ -68,6 +68,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     turn = c.load_copy(rel)
     meta = c.load_copy("campaign.json")
     if turn.get("status") == "applied":
+        issue = seal_issue(meta, turn)
+        if issue:
+            raise EngineError("TURN_TAMPERED", issue)
         return ApplyResult(ok=True, already_applied=True, turn=turn.get("turn"), written=[], warnings=[])
     if turn.get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"turno {turn.get('turn')} está '{turn.get('status')}'")
@@ -172,8 +175,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     turn["clock_after"] = {"absolute_day": end_abs, "minute": clock_after.get("minute", 0), "label": cal_mod.label(cal, clock_after)}
     turn["assigned"] = {"events": event_ids, "knowledge": k_ids, "facts": f_ids, "rumors": r_ids, "memory": m_ids}
     turn["applied_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    turn["seal"] = turn_seal(turn)  # o registro aplicado não muda mais (validate e apply conferem: TURN_TAMPERED)
     c.stage(rel, turn)
     staged_meta = c.load_copy("campaign.json")
+    staged_meta.setdefault("sealed_from", turn["turn"])
     staged_meta["revision"] = new_rev
     staged_meta["current"]["turn"] = turn["turn"]
     staged_meta["counters"]["turn"] = int(meta["counters"]["turn"]) + 1

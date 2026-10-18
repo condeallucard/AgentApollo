@@ -6,6 +6,8 @@ política). Erros bloqueiam o ``apply``; avisos não.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from pathlib import PurePosixPath
 
@@ -728,10 +730,46 @@ def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
                 rep.error("REF", f"rumor {r.get('id')}: local inexistente {reach.get('to')}", "world/rumors.json")
 
 
+def turn_seal(turn: dict) -> str:
+    """Hash do registro sem o próprio selo, pelo conteúdo (a formatação do arquivo não conta)."""
+    body = json.loads(json.dumps({k: v for k, v in turn.items() if k != "seal"}, ensure_ascii=False))
+    return hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def seal_issue(meta: dict, turn: dict) -> str | None:
+    """Turno aplicado com selo (ou do `sealed_from` em diante) cujo conteúdo mudou depois do apply (AGENTS.md §4).
+    Os turnos de antes do selo ficam como estão (decisão do autor, 2026-10-18), e o aplicado à mão (`applied: manual`,
+    sem Python) não tem selo: o validate audita o conteúdo dele."""
+    tid = str(turn.get("turn"))
+    since = meta.get("sealed_from")
+    if turn.get("seal") is None and (turn.get("applied") == "manual" or not (since and tid >= since)):
+        return None
+    if turn.get("status") != "applied":
+        return None
+    if turn.get("seal") == turn_seal(turn):
+        return None
+    return (f"turno {tid} aplicado foi alterado depois do apply (o selo não confere): restaure o arquivo do git; se o "
+            f"original se perdeu, reconstrua o registro e rode `turn reseal <c> {tid} --reason \"…\"` com o /retcon aprovado")
+
+
 def _validate_turns(c: Campaign, rep: Report) -> None:
+    by_id = {}
     for rel in c.listdir("turns"):
         t = c.load(rel)
+        by_id[PurePosixPath(rel).stem] = t
         if t.get("status") not in TURN_STATUS:
             rep.error("SCHEMA", f"status de turno inválido: {t.get('status')}", rel)
         if t.get("status") == "proposed":
             rep.warn("PENDING_TURN", f"turno {t.get('turn')} proposto e não aplicado: aplique ou descarte", rel)
+        issue = seal_issue(c.meta, t)
+        if issue:
+            rep.error("TURN_TAMPERED", issue, rel)
+    # abaixo do contador, todo turno foi aplicado ou descartado: registro sumido ou proposto é sobrescrita (achado do Grok Bot)
+    counter = int(c.meta["counters"]["turn"])
+    for n in range(1, counter):
+        tid = f"T{n:06d}"
+        t = by_id.get(tid)
+        if t is None or t.get("turn") != tid or t.get("status") not in ("applied", "discarded"):
+            what = "sumiu" if t is None else f"é {t.get('turn')} {t.get('status')}"
+            rep.error("TURN_TAMPERED", f"{tid} está abaixo do contador ({counter}), mas o registro {what}: um turno fechado foi "
+                                       f"sobrescrito ou apagado; restaure o arquivo do git", f"turns/{tid}.json")

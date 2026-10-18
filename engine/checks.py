@@ -722,6 +722,8 @@ def _stage_inc(c: Campaign, turn: str, cid: str, path: str, value: int, reason: 
 
     rel = turn_rel(c, turn)
     data = c.load_copy(rel)
+    if data.get("status") != "proposed":  # o custo ia para o registro aplicado antes do attach_roll recusar (achado do Grok Bot)
+        raise EngineError("TURN_NOT_PROPOSED", f"só se anexa custo a turno proposto ({turn})")
     data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": f"entities/characters/{cid}.json",
                                                  "path": path, "value": value, "reason": reason})
     c.write_now(rel, data)

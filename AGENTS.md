@@ -149,7 +149,8 @@ perguntar, pergunte. Protocolo: `gm/dice_and_oracle.md`.
 Sem subagentes, execute os papéis em sequência respeitando cada contrato.
 Com subagentes, delegue entregando **só** os arquivos que o contrato
 permite (preferível para NPC). Quem grava é sempre o agente principal, pelo
-engine. Cada operação declara `by`; permissões em `agents/permissions.json`.
+engine, e uma mesa tem um GM por vez. Cada operação declara `by`;
+permissões em `agents/permissions.json`.
 
 ## 10. O mundo: hierarquia de fontes
 

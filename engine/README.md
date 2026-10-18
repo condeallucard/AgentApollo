@@ -25,7 +25,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
-| `turns.py` | criar, montar por pedaços (`turn add`, abaixo) e descartar registros de turno; passagem de tempo (`time advance`) |
+| `turns.py` | criar, montar por pedaços (`turn add`, abaixo), descartar e selar de novo (`turn reseal`) registros de turno; passagem de tempo (`time advance`) |
 | `magic.py` | `cast`: custo de mana × sobrecarga (acima de ×5, cada ×10 = +1 rank: ×50 = +2, ×500 = +3), Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--metodo "<princípio físico>"` = Física Aplicada do Reencarnado (+1 rank efetivo, 1×/cena; SM 5-A); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`). Falar a magia (`rules/magic.json#speaking`): `--forma` obrigatória (`CAST_NO_FORM`), `--velocidade` só registro, `--escala <rank>` escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (`route_cast`, `SCALE_OUT_OF_REACH`), `--mana N` usa o maior degrau que cabe (`MANA_DECLARED_SHORT`); quem conjura em silêncio encanta por padrão com o canto pleno; o último rank só de conjurador desse rank (`effect_ceiling`); mista `agua+vento` (`BAD_MIXED`, `MIXED_RANK_TOO_LOW`) rola o CON pelo `cast --turn` (`cast_on_turn`) e o apply o lê do turno (`CAST_MIXED_CHECK`) |
 | `sm_rules.py` | leis por região (`law_status`: `rules/laws.json` + `world/table_rules.json`, escopo mais específico vence; `CRIME_UNRECORDED` no apply); estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
@@ -71,6 +71,13 @@ passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn
 - **Revisão + id de operação:** o turno declara `base_revision`; base velha
   é recusada (`STALE_REVISION`). O id do turno é o id da operação: aplicar
   de novo é no-op (idempotente).
+- **Selo do registro:** o `apply` grava `seal` (sha256 do conteúdo do turno, sem a formatação) e, no primeiro
+  turno selado, `campaign.json#sealed_from`. O `validate` e o `apply` idempotente acusam `TURN_TAMPERED` quando um
+  turno aplicado muda depois, e quando um id abaixo do contador some ou volta a ser proposto. Turnos de antes do selo
+  e os aplicados à mão (`applied: manual`) ficam fora. Registro perdido e reconstruído: `turn reseal <c> <T> --reason
+  "…"` (só com /retcon aprovado; grava `resealed` com o motivo e o selo antigo). Sem trava por campanha: a revisão já
+  recusa o segundo `apply`, e uma mesa tem um GM por vez (decisão do autor, 2026-10-18; achado do Grok Bot,
+  `dante_silverhawk` T000001).
 - **Tudo ou nada:** as mudanças vão para o staging, a campanha inteira é
   revalidada sobre o estado resultante e só então tudo é gravado.
 - **Dado verificável:** rolagem `source: "engine"` precisa existir em
