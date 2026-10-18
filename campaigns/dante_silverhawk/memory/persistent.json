@@ -46,7 +46,13 @@
         "E000002"
       ],
       "created_turn": "T000001",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000011",
+          "note": "Esclarecido no T000007 (F0013): a ferida fala do Auswählen sobre os seus, quem confiava nele e carregava o que ele deu; não alcança a Usurpação contra quem o enfrenta. O ciclo é dar, receber de volta com consentimento ou na morte do portador, e tomar só de inimigos"
+        }
+      ]
     },
     {
       "id": "M0004",

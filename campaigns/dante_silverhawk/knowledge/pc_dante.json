@@ -358,6 +358,122 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "Dante aceita em pensamento a oferta de Aden ('Vá, pai. Siga o fio do mago.'); Aden sai pela porta fechada atrás da mensagem de Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Aden volta ao gabinete e conta a Dante, em três batidas, que a carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0142",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Dante pergunta ao pai, antes do sim, que filho ele leva a Wishiru; diz que pode virar aventureiro ou ter casa independente, que em meses faz um exército forte, que os Goldhart o escolheram pelo prodígio, e que a questão é ser tratado como filho de concubina, 'logo eu que sempre fui realeza'; mas que honra o pai e está apto a ajudar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0144",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Edric ri de 'realeza' (rei só o de Asura), grita que Isolde é consorte com papel e selo e que 'concubina' não se diz sob o teto dele, nem por Dante; diz que os Goldhart pediram um Silverhawk e foi ele quem escolheu Dante; que filho de visconde com exército sem o suserano é rebelde enforcado em Wishiru; admite que o filho mais capaz não é o legítimo e que sabe desde a estrada",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Edric diz que leva Dante a Wishiru e abre os dois caminhos: diante do castelão, genro (Dante casa com a Goldhart, Hugo herda) ou herdeiro pelo costume (a Goldhart casa com o herdeiro, Greta e Hugo viram inimigos); decide em Wishiru pelo que ouvir agora e pergunta: 'Se eu disser herdeiro, esta casa vem antes da sua?'",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0147",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "A carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "fact": "F0004",
+      "id": "K0151",
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
     }
   ]
 }

@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar o relatório ao castelão dos Eurus antes do amanhecer",
-    "Pedir para ver o treino"
+    "Pedir para ver o treino do terceiro filho de manhã",
+    "Esperar a resposta do castelão"
   ],
-  "mood": "assustado, metódico",
+  "mood": "metódico",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000010",
-    "decision": "Na ala dos hóspedes, à meia-noite, escreve com mana o relatório ao castelão dos Eurus sobre a casca de mana do terceiro filho",
+    "turn": "T000012",
+    "decision": "Fora de cena: sela a carta ao castelão dos Eurus com mana e a dá ao mensageiro dos Goldhart para partir ao amanhecer",
     "uses_knowledge": [
       "K0024"
     ]
@@ -34,5 +34,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000010"
+  "last_appearance_turn": "T000012"
 }

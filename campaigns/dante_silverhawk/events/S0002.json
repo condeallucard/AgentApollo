@@ -160,6 +160,136 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita em pensamento a oferta de Aden ('Vá, pai. Siga o fio do mago.'); Aden sai pela porta fechada atrás da mensagem de Mestre Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000018",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ala dos hóspedes, Mestre Ivo sela com mana a carta ao castelão dos Eurus em Wishiru ('uma casca de mana que um Santo não atravessa') e a entrega ao mensageiro dos Goldhart, que parte ao amanhecer",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 5,
+      "offscreen": true,
+      "id": "E000019",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden volta ao gabinete e conta a Dante, em três batidas, que a carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk",
+      "id": "E000020",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta ao pai, antes do sim, que filho ele leva a Wishiru; diz que pode virar aventureiro ou ter casa independente, que em meses faz um exército forte, que os Goldhart o escolheram pelo prodígio, e que a questão é ser tratado como filho de concubina, 'logo eu que sempre fui realeza'; mas que honra o pai e está apto a ajudar",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk",
+      "id": "E000021",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric ri de 'realeza' (rei só o de Asura), grita que Isolde é consorte com papel e selo e que 'concubina' não se diz sob o teto dele, nem por Dante; diz que os Goldhart pediram um Silverhawk e foi ele quem escolheu Dante; que filho de visconde com exército sem o suserano é rebelde enforcado em Wishiru; admite que o filho mais capaz não é o legítimo e que sabe desde a estrada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000022",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric diz que leva Dante a Wishiru e abre os dois caminhos: diante do castelão, genro (Dante casa com a Goldhart, Hugo herda) ou herdeiro pelo costume (a Goldhart casa com o herdeiro, Greta e Hugo viram inimigos); decide em Wishiru pelo que ouvir agora e pergunta: 'Se eu disser herdeiro, esta casa vem antes da sua?'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "id": "E000023",
+      "turn": "T000012",
+      "day": 162001,
+      "minute": 35,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

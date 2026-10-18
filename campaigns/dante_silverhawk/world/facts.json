@@ -292,6 +292,85 @@
         "day": 162000,
         "by": "event"
       }
+    },
+    {
+      "id": "F0017",
+      "statement": "As dívidas da Casa Silverhawk que a prata dos Goldhart paga vêm de três invernos ruins, do telhado da capela do solar e do soldo dos homens que guardam a estrada (dito por Edric a Dante no gabinete, T000010)",
+      "about": [
+        "fac_casa_silverhawk",
+        "npc_edric"
+      ],
+      "tags": [
+        "dinheiro",
+        "casamento"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000011",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0018",
+      "statement": "Os Goldhart pediram um filho Silverhawk para Clara, sem nomear qual; foi Edric quem escolheu Dante (dito por Edric no gabinete, T000012)",
+      "about": [
+        "npc_edric",
+        "fac_casa_goldhart",
+        "pc_dante",
+        "npc_clara"
+      ],
+      "tags": [
+        "casamento",
+        "politica"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000012",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0019",
+      "statement": "Isolde é consorte da Casa Silverhawk com papel assinado e selo de Edric; Edric proíbe a palavra 'concubina' sob o teto dele (dito no gabinete, T000012)",
+      "about": [
+        "npc_isolde",
+        "npc_edric",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000012",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0020",
+      "statement": "A carta selada com mana de Mestre Ivo ao castelão dos Eurus em Wishiru parte ao amanhecer do dia 2 da primavera de K450 com o mensageiro dos Goldhart",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "politica",
+        "eurus"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000012",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

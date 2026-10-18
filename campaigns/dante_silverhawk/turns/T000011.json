@@ -1,0 +1,246 @@
+{
+  "turn": "T000011",
+  "session": "S0002",
+  "base_revision": 10,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 15
+  },
+  "player_input": "Instruções do Dev (Daniel, 2026-10-18): aplicar os campos novos do main (63764a6, 46ac3aa, 28b2b2a, facc401) na campanha; gravar os motivos da dívida narrados no T000010; rumor vago antigo da Noite das Flechas Azuis",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Meta: iniciativa de Leon com hora; Usurpação com locked_until; apelidos (os Cervos, Dan); M0003 esclarecida por memory.amend; plano de Edric como objeto e prazo do decreto agendado; agenda nos agendados que Dante conhece; ofício social de Ivo; fato da dívida; rumor vago antigo"
+  },
+  "relevant": true,
+  "consulted": [
+    "docs/state_format.md",
+    "engine/README.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "gm/patron.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta pedida pelo Dev. Rumor vago com --since -1440 (quatro anos do calendário de 360 dias; a Noite das Flechas Azuis não tem dia gravado, E000001 é o registro da criação); sem --about pc_dante, porque não o identifica. O ofício de Ivo: profissional (+2). SCH0001–SCH0003 ficam sem agenda: Dante não os conhece",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_leon.json",
+      "path": "next_initiative",
+      "value": {
+        "day": 162001,
+        "at": "manhã"
+      },
+      "reason": "a conversa é depois do desjejum"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=usurpacao]",
+      "value": {
+        "id": "usurpacao",
+        "kind": "supreme",
+        "name": "Usurpação",
+        "effect": "conceitual (tomar do inimigo). Pelo Sankt Altar (o Altar da Usurpação do cânone): de quem está dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha. É arma contra quem o enfrenta, não o Auswählen: não toca o que ele deu",
+        "limitation": "só pelo Sankt Altar e só de quem está dentro das cinco esferas; rank igual ou menor; nunca sobre quem carrega uma Letra ou fragmento dele (isso é o Auswählen); TRAVADA até o marco médio",
+        "stage": null,
+        "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte'); trava: decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>",
+        "last_relevant_turn": null,
+        "locked_until": "marco:medio"
+      },
+      "reason": "campo oficial do main (28b2b2a): locked vira locked_until marco:medio, a nota da trava vai para source"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_goldhart.json",
+      "path": "aliases",
+      "value": [
+        "os Cervos"
+      ],
+      "reason": "apelido de corte (heraldry.court_nickname) registrado como nome (28b2b2a)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.aliases",
+      "value": [
+        "Dan"
+      ],
+      "reason": "apelido de casa usado por Isolde a sós (narration_dna; 28b2b2a)"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "plan",
+      "value": {
+        "goal": "G2",
+        "steps": [
+          {
+            "text": "Decretar à mesa a leitura do contrato em Wishiru diante do castelão dos Eurus",
+            "status": "done"
+          },
+          {
+            "text": "Ouvir no gabinete se o terceiro casa com a Goldhart pela casa",
+            "status": "pending"
+          },
+          {
+            "text": "Levar o contrato e um filho a Wishiru antes do fim da primavera (SCH do decreto)",
+            "status": "pending"
+          },
+          {
+            "text": "Diante do castelão, dizer o papel do filho: genro dos Goldhart ou herdeiro pelo costume (F0002)",
+            "status": "pending"
+          }
+        ],
+        "current_step": 1
+      },
+      "reason": "plano como objeto {goal, steps, current_step} (28b2b2a)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0004",
+        "day": 162089,
+        "description": "Prazo do decreto: o contrato Silverhawk–Goldhart lido em Wishiru diante do castelão dos Eurus, até o fim da primavera",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_wishiru",
+          "actors": [
+            "npc_edric",
+            "npc_clara",
+            "fac_casa_goldhart"
+          ],
+          "importance": 7
+        },
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0005",
+        "day": 162001,
+        "description": "Conversa com Leon na biblioteca, depois do desjejum",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_leon",
+            "pc_dante"
+          ],
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "profile.social_category",
+      "value": "profissional",
+      "reason": "ofício social (checks.json#forms.social_vs_sheet, 28b2b2a): mago de casa a serviço dos Goldhart, de academia; não é inquisidor nem conselheiro veterano"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "As dívidas da Casa Silverhawk que a prata dos Goldhart paga vêm de três invernos ruins, do telhado da capela do solar e do soldo dos homens que guardam a estrada (dito por Edric a Dante no gabinete, T000010)",
+      "about": [
+        "fac_casa_silverhawk",
+        "npc_edric"
+      ],
+      "tags": [
+        "dinheiro",
+        "casamento"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Há quatro anos uma estrela azul caiu sobre a estrada do Sul, e a fera que atacava a caravana do visconde nunca mais foi vista",
+      "origin": "loc_vila_alva",
+      "about": [],
+      "accurate": true,
+      "about_event": "E000001",
+      "started_day": 160561
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null,
+    "amend": [
+      {
+        "id": "M0003",
+        "note": "Esclarecido no T000007 (F0013): a ferida fala do Auswählen sobre os seus, quem confiava nele e carregava o que ele deu; não alcança a Usurpação contra quem o enfrenta. O ciclo é dar, receber de volta com consentimento ou na morte do portador, e tomar só de inimigos"
+      }
+    ]
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [
+      "🗣️ rumor R0002 espalhou-se em loc_vila_alva, a origem",
+      "🗣️ rumor R0002 chegou a loc_wishiru",
+      "🗣️ rumor R0002 chegou a loc_asura",
+      "🗣️ rumor R0002 chegou a loc_continente_central"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 11,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 15,
+    "label": "K450 Primavera 2, 00:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0133",
+      "K0134",
+      "K0135",
+      "K0136"
+    ],
+    "facts": [
+      "F0017"
+    ],
+    "rumors": [
+      "R0002"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T21:39:13+00:00",
+  "seal": "3c83855cb01468ca49d252c75df6e81133c402725328f2f1f3999438a15f184c"
+}

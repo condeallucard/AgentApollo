@@ -31,6 +31,39 @@
       "delivered": [
         "loc_vila_alva"
       ]
+    },
+    {
+      "id": "R0002",
+      "about_event": "E000001",
+      "about": [],
+      "statement": "Há quatro anos uma estrela azul caiu sobre a estrada do Sul, e a fera que atacava a caravana do visconde nunca mais foi vista",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 160561,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 160562
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 160591
+        },
+        {
+          "to": "loc_asura",
+          "day": 160651
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 160926
+        }
+      ],
+      "delivered": [
+        "loc_vila_alva",
+        "loc_wishiru",
+        "loc_asura",
+        "loc_continente_central"
+      ]
     }
   ]
 }

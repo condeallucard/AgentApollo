@@ -14,26 +14,49 @@
       "status": "active"
     }
   ],
-  "plan": "Levar Dante a Wishiru com o contrato e decidir lá, diante do castelão dos Eurus, se apresenta um genro dos Goldhart ou um herdeiro (costume F0002); não diz isso a ninguém ainda",
+  "plan": {
+    "goal": "G2",
+    "steps": [
+      {
+        "text": "Decretar à mesa a leitura do contrato em Wishiru diante do castelão dos Eurus",
+        "status": "done"
+      },
+      {
+        "text": "Ouvir no gabinete se o terceiro casa com a Goldhart pela casa",
+        "status": "done"
+      },
+      {
+        "text": "Saber do terceiro se, herdeiro, ele põe a casa antes da dele",
+        "status": "pending"
+      },
+      {
+        "text": "Levar o contrato e um filho a Wishiru antes do fim da primavera (SCH do decreto)",
+        "status": "pending"
+      },
+      {
+        "text": "Diante do castelão, dizer o papel do filho: genro dos Goldhart ou herdeiro pelo costume (F0002)",
+        "status": "pending"
+      }
+    ],
+    "current_step": 2
+  },
   "intentions": [
-    "Ouvir a resposta do terceiro antes de escolher o papel em Wishiru",
+    "Ouvir se, herdeiro, o terceiro põe a casa antes da dele",
     "Que a tosse não saia do gabinete"
   ],
-  "mood": "cansado, decidido",
+  "mood": "exposto, decidido",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000010",
-    "decision": "Iniciativa (mundo vivo, dia 162001): no gabinete, sem testemunhas, diz ao terceiro o que viu no jantar, abre as dívidas da casa e o perigo da Noite das Flechas Azuis em Wishiru; deixa a tosse aparecer de propósito e ordena silêncio; diz que leva o contrato e um filho a Wishiru e pergunta uma vez se Dante casa com a Goldhart pela casa. Guarda qual dos dois papéis (genro ou herdeiro, F0002) vai dizer em Wishiru",
+    "turn": "T000012",
+    "decision": "Persuadido (sucesso automático pela escala, com sobra: mais fundo): ri de 'realeza', grita a defesa de Isolde (consorte, não concubina), diz que escolheu Dante para os Goldhart, avisa que exército sem o suserano é forca, confessa a ferida (o mais capaz não é o legítimo) e responde: leva Dante; abre os dois papéis (genro ou herdeiro pelo costume) e põe a condição: herdeiro põe a casa antes da dele",
     "uses_knowledge": [
       "K0018",
+      "K0001",
       "K0026",
-      "K0082",
       "K0101",
-      "K0111",
-      "K0025",
-      "K0001"
+      "K0111"
     ]
   },
   "reflections": [
@@ -48,5 +71,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000010"
+  "last_appearance_turn": "T000012"
 }

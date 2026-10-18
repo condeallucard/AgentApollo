@@ -14,7 +14,8 @@
   ],
   "mood": "aliviado, ansioso",
   "next_initiative": {
-    "day": 162001
+    "day": 162001,
+    "at": "manhã"
   },
   "last_decision": {
     "turn": "T000010",
@@ -34,5 +35,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000010"
+  "last_appearance_turn": "T000012"
 }

@@ -21,7 +21,10 @@
     "earth_background": "Vida anterior (mundo de Bleach paralelo): Yhwach, o Rei Quincy que aceitou a trégua e uniu os Quincy dando, não conquistando; reinou mil anos no Palácio de Prata, aclamado pelo povo, com corte de costumes japoneses e palácio interno de consortes adultas com posto. Quando o Equilíbrio das almas ruiu e a Guarda Real exigiu um novo Auswählen, recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio",
     "wants": "Um reino onde as pessoas se reúnam em torno dele porque ele dá: domínio, corte de Letras, palácio interno e, um dia, um mundo onde ninguém morra com medo",
     "wound": "Na Noite das Colunas usou o Auswählen sobre os mestiços para vencer uma guerra; nunca mais toma de quem confia nele sem consentimento",
-    "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está."
+    "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está.",
+    "aliases": [
+      "Dan"
+    ]
   },
   "stats": {
     "attributes": {
@@ -334,12 +337,9 @@
         "effect": "conceitual (tomar do inimigo). Pelo Sankt Altar (o Altar da Usurpação do cânone): de quem está dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha. É arma contra quem o enfrenta, não o Auswählen: não toca o que ele deu",
         "limitation": "só pelo Sankt Altar e só de quem está dentro das cinco esferas; rank igual ou menor; nunca sobre quem carrega uma Letra ou fragmento dele (isso é o Auswählen); TRAVADA até o marco médio",
         "stage": null,
-        "locked": {
-          "until": "marco:medio",
-          "note": "decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>"
-        },
-        "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte')",
-        "last_relevant_turn": null
+        "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte'); trava: decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>",
+        "last_relevant_turn": null,
+        "locked_until": "marco:medio"
       }
     ],
     "heritage": [

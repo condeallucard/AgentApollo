@@ -20,7 +20,8 @@
     "background": "Mago de água rank Santo a serviço da Casa Goldhart, ex-tutor de Clara; escolta dela na viagem a Vila Alva",
     "earth_background": null,
     "wants": "Medir a mana do terceiro filho Silverhawk e levar a resposta a quem pediu",
-    "wound": "Ter ficado em Wishiru em vez de ir para a Universidade de Ranoa"
+    "wound": "Ter ficado em Wishiru em vez de ir para a Universidade de Ranoa",
+    "social_category": "profissional"
   },
   "stats": {
     "attributes": {

@@ -6,26 +6,26 @@
     "npc_edric",
     "npc_aden"
   ],
-  "situation": "Meia-noite no gabinete de Edric. O visconde mostrou a tosse com sangue e mandou calar, abriu as dívidas que a prata dos Goldhart paga, disse que leva o contrato e um filho a Wishiru ('o papel diz genro, o resto é comigo') e perguntou uma vez se Dante casa com a Goldhart pela casa. Aden ofereceu seguir a mensagem com mana que Ivo escreve agora; a resposta está com Dante. Amanhã depois do desjejum: Leon na biblioteca",
+  "situation": "Gabinete de Edric, passada a meia-noite. Edric leva Dante a Wishiru e abriu os dois papéis diante do castelão: genro dos Goldhart (Hugo herda) ou herdeiro pelo costume (Greta e Hugo inimigos). Decide pelo que ouvir agora e perguntou: 'Se eu disser herdeiro, esta casa vem antes da sua?'. Aden voltou: a carta de Ivo ao castelão dos Eurus sai ao amanhecer com o mensageiro dos Goldhart",
   "recent": [
-    "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta",
-    "Cânone: Auswählen sobre os seus × Usurpação contra inimigos (Sankt Altar); ferida M0003 esclarecida; ponte do Sul é dos Goldhart",
     "Aden ri calado ('Pais, sempre'); Dante reconhece a resposta de Clara ('Somos dois, um bom começo') e ela quase sorri; Dante pede desculpas pelo 'comportamento de criança' de Hugo, que o desafia; Edric proíbe, decreta o contrato em Wishiru antes do fim da primavera e chama Dante ao gabinete; Leon pede conversa na biblioteca",
     "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001",
-    "Dante aceita a biblioteca com Leon amanhã; Otto leva a vela; Aden não lê o visconde, diz que o peito dele vaza e oferece seguir a carta com mana de Ivo; no gabinete, Edric conta o que viu no jantar, abre as dívidas da casa, teme Wishiru, mostra o lenço com sangue ('Desde o inverno. Isso não sai desta sala.') e pergunta se Dante casa com a Goldhart pela casa"
+    "Dante aceita a biblioteca com Leon amanhã; Otto leva a vela; Aden não lê o visconde, diz que o peito dele vaza e oferece seguir a carta com mana de Ivo; no gabinete, Edric conta o que viu no jantar, abre as dívidas da casa, teme Wishiru, mostra o lenço com sangue ('Desde o inverno. Isso não sai desta sala.') e pergunta se Dante casa com a Goldhart pela casa",
+    "Meta: iniciativa de Leon com hora; Usurpação com locked_until; apelidos (os Cervos, Dan); M0003 esclarecida por memory.amend; plano de Edric como objeto e prazo do decreto agendado; agenda nos agendados que Dante conhece; ofício social de Ivo; fato da dívida; rumor vago antigo",
+    "Aden segue a carta de Ivo: vai ao castelão dos Eurus em Wishiru ('casca que Santo não fura'), sai ao amanhecer; Dante pergunta ao pai que filho ele leva, fala de casa independente, exército e 'sempre fui realeza'; Edric ri, grita que Isolde é consorte, diz que escolheu Dante, confessa que o mais capaz não é o legítimo, leva Dante a Wishiru e pergunta se, herdeiro, a casa vem antes da dele"
   ],
-  "last_image": "O lenço aberto com a mancha de sangue sobre a fita dourada do contrato, a lamparina, o braseiro, e o pai esperando a resposta",
+  "last_image": "O lenço manchado sobre a fita dourada do contrato, a mão do pai aberta em cima dos dois, e a estrada do Sul escura lá fora",
   "pending_menu": {
     "options": [
-      "Responder ao pai, pela casa: — Caso, meu pai. Pela casa.",
-      "Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?",
-      "Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?",
-      "[Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*",
-      "Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto."
+      "Jurar pela casa: — Se o senhor disser herdeiro, esta casa vem antes da minha. Eu juro, meu pai.",
+      "Escolher o outro caminho: — Diga genro, meu pai. Hugo herda, a prata paga, e o resto eu construo longe daqui.",
+      "Cobrar a palavra dita sobre a mãe: — Então diga isso diante de Greta, meu pai. Consorte, não concubina.",
+      "Contar ao pai o que Aden viu, sem dizer de onde sabe: — O mago escreve ao castelão dos Eurus esta noite, meu pai. A carta sai ao amanhecer com o mensageiro dos Goldhart.",
+      "Pedir tempo: — Me dê até Wishiru para responder, meu pai."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000010"
+    "served_turn": "T000012"
   },
   "pending_question": null,
-  "updated_turn": "T000010"
+  "updated_turn": "T000012"
 }

@@ -3,7 +3,7 @@
     "day": 162001,
     "minute": 15
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -41,6 +41,56 @@
         "location": "loc_solar_silverhawk",
         "importance": 5
       }
+    },
+    {
+      "id": "SCH0004",
+      "day": 162089,
+      "description": "Prazo do decreto: o contrato Silverhawk–Goldhart lido em Wishiru diante do castelão dos Eurus, até o fim da primavera",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_wishiru",
+        "actors": [
+          "npc_edric",
+          "npc_clara",
+          "fac_casa_goldhart"
+        ],
+        "importance": 7
+      },
+      "agenda": true
+    },
+    {
+      "id": "SCH0005",
+      "day": 162001,
+      "description": "Conversa com Leon na biblioteca, depois do desjejum",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_leon",
+          "pc_dante"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0006",
+      "day": 162001,
+      "description": "O mensageiro dos Goldhart parte do solar com a carta de Mestre Ivo para Wishiru",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_ivo"
+        ],
+        "importance": 5
+      },
+      "at": "amanhecer",
+      "agenda": true
     }
   ]
 }

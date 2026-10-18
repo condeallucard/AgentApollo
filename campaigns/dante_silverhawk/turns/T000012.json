@@ -1,0 +1,418 @@
+{
+  "turn": "T000012",
+  "session": "S0002",
+  "base_revision": 11,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 15
+  },
+  "player_input": "(1) [Aden] em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.* (2) A Edric: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru? O senhor sabe que mesmo que eu fique aqui, não tenho problemas em virar aventureiro e ter a minha casa independente. Muitos filhos de segundo ramo de casa nobre fazem isso. Não estou falando aqui para ser afrontoso, estou falando uma realidade. Muitas casas usam o poder militar que têm para serem independentes, e vendem o seu prodígio, que acho que foi por isso que os Goldhart me escolheram, correto? Em poucos meses, eu sou capaz de criar um exército extremamente forte, ou viro um aventureiro forte. Mas a questão é como sou tratado por ser filho de concubina. Um infortúnio do destino, logo eu que sempre fui realeza. Mas estou apto a te ajudar, você é meu pai e honro isso.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_edric"
+    ],
+    "summary": "Aceita a oferta de Aden (seguir a carta de Ivo); pergunta ao pai que filho ele leva a Wishiru, pondo na mesa a casa independente, o exército e o trato de filho de consorte"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/attributes.json",
+    "gm/patron.md",
+    "gm/dice_and_oracle.md",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante pede ao pai, antes do sim, que diga que filho leva a Wishiru, pondo na mesa a casa independente e o trato de filho de consorte",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 7,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "(1) Bênção pequena aceita: Aden segue a carta e vê o que tem mana à vista (selo, destinatário, texto), sem ler mente; passageira, sem traço. (2) Dante pede o que Edric guardava: Persuasão (não Intimidação: ele diz que não afronta; o tom vai à reação). Vantagem de governo e corte. CD 16 = 10 + CAR de Edric (+2) + ofício elite_mortal (+4) (forms.social_vs_sheet); CAR 24 está 2 faixas acima da faixa da CD: casual, com sobra ('mais fundo': a ferida e os dois caminhos). Improvisos gravados como fato: Edric escolheu Dante; Isolde consorte com papel e selo; a carta sai ao amanhecer",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Aceita o sim do filho, sai pela porta fechada atrás da mensagem do mago, lê o que está à vista na mana (o selo, o destinatário, o que a carta diz) e volta para contar em três batidas: Wishiru, o castelão dos Eurus, 'casca que Santo não fura', sai ao amanhecer com o mensageiro dos Goldhart",
+      "uses_knowledge": [
+        "K0017"
+      ],
+      "agent_state": {
+        "mood": "sereno, protetor",
+        "intentions": [
+          "Contar a Dante a verdade do que vê na mana, uma vez por cena"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Fora de cena: sela a carta ao castelão dos Eurus com mana e a dá ao mensageiro dos Goldhart para partir ao amanhecer",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "agent_state": {
+        "mood": "metódico",
+        "intentions": [
+          "Pedir para ver o treino do terceiro filho de manhã",
+          "Esperar a resposta do castelão"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Persuadido (sucesso automático pela escala, com sobra: mais fundo): ri de 'realeza', grita a defesa de Isolde (consorte, não concubina), diz que escolheu Dante para os Goldhart, avisa que exército sem o suserano é forca, confessa a ferida (o mais capaz não é o legítimo) e responde: leva Dante; abre os dois papéis (genro ou herdeiro pelo costume) e põe a condição: herdeiro põe a casa antes da dele",
+      "uses_knowledge": [
+        "K0018",
+        "K0001",
+        "K0026",
+        "K0101",
+        "K0111"
+      ],
+      "agent_state": {
+        "mood": "exposto, decidido",
+        "intentions": [
+          "Ouvir se, herdeiro, o terceiro põe a casa antes da dele",
+          "Que a tosse não saia do gabinete"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@4",
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "plan",
+      "value": {
+        "goal": "G2",
+        "steps": [
+          {
+            "text": "Decretar à mesa a leitura do contrato em Wishiru diante do castelão dos Eurus",
+            "status": "done"
+          },
+          {
+            "text": "Ouvir no gabinete se o terceiro casa com a Goldhart pela casa",
+            "status": "done"
+          },
+          {
+            "text": "Saber do terceiro se, herdeiro, ele põe a casa antes da dele",
+            "status": "pending"
+          },
+          {
+            "text": "Levar o contrato e um filho a Wishiru antes do fim da primavera (SCH do decreto)",
+            "status": "pending"
+          },
+          {
+            "text": "Diante do castelão, dizer o papel do filho: genro dos Goldhart ou herdeiro pelo costume (F0002)",
+            "status": "pending"
+          }
+        ],
+        "current_step": 2
+      },
+      "reason": "ouviu o terceiro; abriu os dois papéis; falta a condição"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0006",
+        "day": 162001,
+        "description": "O mensageiro dos Goldhart parte do solar com a carta de Mestre Ivo para Wishiru",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_ivo"
+          ],
+          "importance": 5
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Costume da Casa Silverhawk: filho de consorte pode herdar se o pai o nomear diante do suserano Eurus",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "fact": "F0002"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "A carta de Mestre Ivo vai a Wishiru, ao castelão dos Eurus, diz que o terceiro filho tem uma casca de mana que um Santo não atravessa e sai ao amanhecer com o mensageiro dos Goldhart",
+        "about": [
+          "npc_ivo",
+          "fac_casa_eurus",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "fact": "F0004"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+        "about": [
+          "npc_ivo",
+          "fac_casa_eurus"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "fact": "F0004"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Os Goldhart pediram um filho Silverhawk para Clara, sem nomear qual; foi Edric quem escolheu Dante (dito por Edric no gabinete, T000012)",
+      "about": [
+        "npc_edric",
+        "fac_casa_goldhart",
+        "pc_dante",
+        "npc_clara"
+      ],
+      "tags": [
+        "casamento",
+        "politica"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Isolde é consorte da Casa Silverhawk com papel assinado e selo de Edric; Edric proíbe a palavra 'concubina' sob o teto dele (dito no gabinete, T000012)",
+      "about": [
+        "npc_isolde",
+        "npc_edric",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A carta selada com mana de Mestre Ivo ao castelão dos Eurus em Wishiru parte ao amanhecer do dia 2 da primavera de K450 com o mensageiro dos Goldhart",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "politica",
+        "eurus"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita em pensamento a oferta de Aden ('Vá, pai. Siga o fio do mago.'); Aden sai pela porta fechada atrás da mensagem de Mestre Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na ala dos hóspedes, Mestre Ivo sela com mana a carta ao castelão dos Eurus em Wishiru ('uma casca de mana que um Santo não atravessa') e a entrega ao mensageiro dos Goldhart, que parte ao amanhecer",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 5,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Aden volta ao gabinete e conta a Dante, em três batidas, que a carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta ao pai, antes do sim, que filho ele leva a Wishiru; diz que pode virar aventureiro ou ter casa independente, que em meses faz um exército forte, que os Goldhart o escolheram pelo prodígio, e que a questão é ser tratado como filho de concubina, 'logo eu que sempre fui realeza'; mas que honra o pai e está apto a ajudar",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric ri de 'realeza' (rei só o de Asura), grita que Isolde é consorte com papel e selo e que 'concubina' não se diz sob o teto dele, nem por Dante; diz que os Goldhart pediram um Silverhawk e foi ele quem escolheu Dante; que filho de visconde com exército sem o suserano é rebelde enforcado em Wishiru; admite que o filho mais capaz não é o legítimo e que sabe desde a estrada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric diz que leva Dante a Wishiru e abre os dois caminhos: diante do castelão, genro (Dante casa com a Goldhart, Hugo herda) ou herdeiro pelo costume (a Goldhart casa com o herdeiro, Greta e Hugo viram inimigos); decide em Wishiru pelo que ouvir agora e pergunta: 'Se eu disser herdeiro, esta casa vem antes da sua?'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Aden segue a carta de Ivo: vai ao castelão dos Eurus em Wishiru ('casca que Santo não fura'), sai ao amanhecer; Dante pergunta ao pai que filho ele leva, fala de casa independente, exército e 'sempre fui realeza'; Edric ri, grita que Isolde é consorte, diz que escolheu Dante, confessa que o mais capaz não é o legítimo, leva Dante a Wishiru e pergunta se, herdeiro, a casa vem antes da dele",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "meia-noite, gabinete do visconde no Solar Silverhawk",
+    "situation": "Gabinete de Edric, passada a meia-noite. Edric leva Dante a Wishiru e abriu os dois papéis diante do castelão: genro dos Goldhart (Hugo herda) ou herdeiro pelo costume (Greta e Hugo inimigos). Decide pelo que ouvir agora e perguntou: 'Se eu disser herdeiro, esta casa vem antes da sua?'. Aden voltou: a carta de Ivo ao castelão dos Eurus sai ao amanhecer com o mensageiro dos Goldhart",
+    "last_image": "O lenço manchado sobre a fita dourada do contrato, a mão do pai aberta em cima dos dois, e a estrada do Sul escura lá fora",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Jurar pela casa: — Se o senhor disser herdeiro, esta casa vem antes da minha. Eu juro, meu pai.",
+      "Escolher o outro caminho: — Diga genro, meu pai. Hugo herda, a prata paga, e o resto eu construo longe daqui.",
+      "Cobrar a palavra dita sobre a mãe: — Então diga isso diante de Greta, meu pai. Consorte, não concubina.",
+      "Contar ao pai o que Aden viu, sem dizer de onde sabe: — O mago escreve ao castelão dos Eurus esta noite, meu pai. A carta sai ao amanhecer com o mensageiro dos Goldhart.",
+      "Pedir tempo: — Me dê até Wishiru para responder, meu pai."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_edric",
+    "npc_ivo",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_greta",
+    "npc_leon",
+    "npc_clara",
+    "fac_casa_goldhart",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "O pensamento sai de Dante sem que os olhos dele deixem o pai.\n\n*Vá, pai. Siga o fio do mago.*\n\nJunto ao braseiro, Aden ergue o rosto das brasas. Não responde em palavras. Inclina a cabeça uma vez, devagar, como quem aceita um presente, e atravessa o gabinete sem pressa. A porta não se abre para ele. Ele não precisa que se abra. O manto branco passa pela madeira como a luz passa por um vidro embaçado, e some.\n\nDante fala. Grave, baixo, sem pressa nenhuma.\n\n— Antes do meu sim, meu pai: que filho o senhor leva a Wishiru? O senhor sabe que, mesmo que eu fique aqui, não tenho problemas em virar aventureiro e ter a minha casa independente. Muitos filhos de segundo ramo de casa nobre fazem isso. Não estou falando aqui para ser afrontoso, estou falando uma realidade. Muitas casas usam o poder militar que têm para serem independentes, e vendem o seu prodígio, que acho que foi por isso que os Goldhart me escolheram, correto? Em poucos meses, eu sou capaz de criar um exército extremamente forte, ou viro um aventureiro forte. Mas a questão é como sou tratado por ser filho de concubina. Um infortúnio do destino, logo eu que sempre fui realeza. Mas estou apto a te ajudar, você é meu pai e honro isso.\n\nA fala bate no visconde em quatro lugares, e o rosto dele mostra os quatro, um de cada vez.\n\nNo \"aventureiro\", a mandíbula aperta. No \"exército\", os olhos descem para o lenço, e mais longe, para uma estrada de quatro anos atrás. No \"filho de concubina\", a mão sobre o contrato se fecha.\n\nE no \"sempre fui realeza\", Edric Silverhawk ri.\n\nÉ curto, seco, quase outra tosse. Não tem nada de alegre.\n\n— Realeza. — Prova a palavra como quem morde uma moeda estrangeira. — Rei, nesta terra, só o de Asura. Nem os Eurus, que mandam em mim, se chamam assim em voz alta.\n\nEntão se inclina para a frente, e a lamparina pega o rosto inteiro de novo.\n\n— Primeiro. — Um dedo pousa sobre o linho manchado. — Sua mãe não é concubina. É consorte desta casa, com papel assinado e o meu selo embaixo. Essa palavra não se diz debaixo deste teto.\n\nE a voz que enche salões, pela primeira vez na noite, enche o gabinete.\n\n— *NEM POR VOCÊ.*\n\nO braseiro estala. A tosse cobra a conta na mesma hora, dobra o visconde por dois batimentos, e ele a espanta com a mão como se espanta um cão. Quando volta a falar, é baixo outra vez.\n\n— Segundo. Os Goldhart pediram um Silverhawk. Não pediram você. Quem escolheu qual filho fui eu.\n\nDeixa isso assentar.\n\n— Terceiro. Eu vi a estrada. Não duvido do exército. Duvido do dia seguinte. Filho de visconde que junta exército sem o suserano mandar é rebelde, e os Eurus enforcam rebelde na praça de Wishiru com o pai assistindo. Aventureiro, sim. Isso você vira na semana que quiser. — Os olhos não se desviam. — E esta casa morre com a minha tosse, porque Hugo não segura a estrada e Leon não quer segurar.\n\nEle se recosta. Por um instante, sem o gibão, sem o salão, sem ninguém para ver, o visconde de Vila Alva é só um homem cansado numa cadeira grande demais.\n\n— O filho mais capaz desta casa não é o legítimo. — Fala para o lenço, não para o filho. — Sei disso desde aquela noite na estrada. Faz quatro anos que eu sei e finjo que não.\n\nO silêncio que vem depois é o mais longo da noite.\n\n— Você perguntou que filho eu levo a Wishiru. — Uma batida. — Levo você.\n\nA mão aberta volta ao contrato.\n\n— O costume desta casa deixa um pai nomear herdeiro o filho da consorte, diante do suserano. Diante do castelão, eu posso dizer genro: você casa com a Goldhart, a prata paga as dívidas, Hugo herda, e você vira o que quiser, longe daqui. Ou posso dizer herdeiro. A Goldhart casa com o herdeiro do mesmo jeito, e o pai dela agradece de joelhos. E Greta e Hugo viram meus inimigos dentro da minha própria casa, pelo tempo que eu ainda tiver.\n\n— Eu decido em Wishiru. Mas decido pelo que ouvir agora.\n\nEle não pisca.\n\n— Herdeiro não faz casa independente. Não vira aventureiro. Não diz \"realeza\" na frente de ninguém. — E, num sussurro que pesa mais que o grito: — Se eu disser herdeiro, meu terceiro, esta casa vem antes da sua?\n\nA porta não se mexe, e Aden está de volta junto ao braseiro, como se nunca tivesse saído. As mangas vazias pendem quietas. A voz vem dali, de perto das brasas, em três batidas:\n\n*Para Wishiru. Ao castelão. Dos Eurus.*\n\nUma pausa.\n\n*Diz: casca que Santo não fura.*\n\nE por fim:\n\n*Sai ao amanhecer. Mensageiro dos Goldhart.*\n\nA lamparina. O lenço manchado sobre a fita dourada. A mão do pai, aberta agora, em cima dos dois. E lá fora a estrada do Sul, escura, por onde a carta vai sair antes do sol.\n\n`🎲 Persuasão: sem dado, sucesso automático pela escala contra CD 16 · com sobra`\n`⚙️ Carisma 24 (mod +7), vantagem de quem conhece governo e corte · CD 16 = 10 + Carisma do visconde (+2) + ofício de nobre veterano (+4) · duas faixas acima da tarefa: feito casual`\n\n1. Jurar pela casa: — Se o senhor disser herdeiro, esta casa vem antes da minha. Eu juro, meu pai.\n2. Escolher o outro caminho: — Diga genro, meu pai. Hugo herda, a prata paga, e o resto eu construo longe daqui.\n3. Cobrar a palavra dita sobre a mãe: — Então diga isso diante de Greta, meu pai. Consorte, não concubina.\n4. Contar ao pai o que Aden viu, sem dizer de onde sabe: — O mago escreve ao castelão dos Eurus esta noite, meu pai. A carta sai ao amanhecer com o mensageiro dos Goldhart.\n5. Pedir tempo: — Me dê até Wishiru para responder, meu pai.\n6. Outra ação (descreva)",
+  "revision_after": 12,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 35,
+    "label": "K450 Primavera 2, 00:35"
+  },
+  "assigned": {
+    "events": [
+      "E000018",
+      "E000019",
+      "E000020",
+      "E000021",
+      "E000022",
+      "E000023"
+    ],
+    "knowledge": [
+      "K0137",
+      "K0138",
+      "K0139",
+      "K0140",
+      "K0141",
+      "K0142",
+      "K0143",
+      "K0144",
+      "K0145",
+      "K0146",
+      "K0147",
+      "K0148",
+      "K0149",
+      "K0150",
+      "K0151"
+    ],
+    "facts": [
+      "F0018",
+      "F0019",
+      "F0020"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T21:42:06+00:00",
+  "seal": "25ca575d703c18d3300d1852f82d6bfc3c164b77a5afa97cab565f7241035e6e"
+}

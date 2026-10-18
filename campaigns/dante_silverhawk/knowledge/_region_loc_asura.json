@@ -1,0 +1,22 @@
+{
+  "holder": "_region_loc_asura",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Há quatro anos uma estrela azul caiu sobre a estrada do Sul, e a fera que atacava a caravana do visconde nunca mais foi vista",
+      "about": [],
+      "source": "rumor",
+      "via": "R0002",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0135",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000011"
+      }
+    }
+  ]
+}

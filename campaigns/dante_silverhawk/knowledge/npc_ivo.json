@@ -242,6 +242,25 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "Na ala dos hóspedes, Mestre Ivo sela com mana a carta ao castelão dos Eurus em Wishiru ('uma casca de mana que um Santo não atravessa') e a entrega ao mensageiro dos Goldhart, que parte ao amanhecer",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0140",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
     }
   ]
 }

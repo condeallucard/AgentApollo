@@ -116,6 +116,85 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "Dante aceita em pensamento a oferta de Aden ('Vá, pai. Siga o fio do mago.'); Aden sai pela porta fechada atrás da mensagem de Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0138",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Na ala dos hóspedes, Mestre Ivo sela com mana a carta ao castelão dos Eurus em Wishiru ('uma casca de mana que um Santo não atravessa') e a entrega ao mensageiro dos Goldhart, que parte ao amanhecer",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0139",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Aden volta ao gabinete e conta a Dante, em três batidas, que a carta de Ivo vai a Wishiru, ao castelão dos Eurus, diz 'casca que Santo não fura' e sai ao amanhecer com o mensageiro dos Goldhart",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0141",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "A carta de Mestre Ivo vai a Wishiru, ao castelão dos Eurus, diz que o terceiro filho tem uma casca de mana que um Santo não atravessa e sai ao amanhecer com o mensageiro dos Goldhart",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "fact": "F0004",
+      "id": "K0150",
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000012"
+      }
     }
   ]
 }
