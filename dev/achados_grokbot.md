@@ -76,6 +76,7 @@
   4. Rumor em duas camadas → `rumor --since`: R0002 (vago, sem `--about pc_dante`, `--since -1440`) chegou a Vila Alva,
      Wishiru, Asura e continente no mesmo apply; R0001 na origem agora diz "espalhou-se".
   5–6. Revelação por ação e Leon filho de Greta: registro, fechados.
+- 2026-10-18 · dante_silverhawk T000014 · **Feitiço com nome do jogador sem entrada na ficha** ("Kirchenlied: Extra Healing"). Fechado sem regra (decisão do autor, 18/10): o mundo não tem banco de feitiços, como em Mushoku Tensei; o nome é livre, feito pela imaginação, e a resolução pelo poder registrado mais próximo está correta. Só vai para a ficha o feitiço que fica, independente da cena.
 
 ## Abertos
 
@@ -119,14 +120,6 @@
   25 min = 01:00, "tarde da noite"); a cena começa à meia-noite. Usei o período do engine na linha em itálico e deixei o 📅 fora
   (o DNA não diz como ele entra no formato itálico). Sugestão: dizer no DNA/política se a linha mostra o começo ou o fim do
   turno e se leva o 📅.
-- 2026-10-18 · dante_silverhawk T000014 · **Feitiço com nome do jogador sem entrada na ficha.** "Kirchenlied: Extra Healing" (o
-  jogador escreveu "Kierchenlied"; normalizei para "Kirchenlied", a grafia do `narration_dna`) não existe como técnica nem alias:
-  a ficha tem Cura e Desintoxicação Santo, silenciosas, e o canto Quincy só como estética (`magic.json#amplification_chant.inherited`).
-  Resolvi pelo poder registrado mais próximo: doença natural (F0003; Aden viu "doença antiga no pulmão", não maldição nem veneno)
-  = Desintoxicação ("veneno/doença", `magic.json#other_healing`), órgão danificado = degrau Avançado; Desintoxicação em canto pleno
-  (×3 sem mana extra, 40) + Cura silenciosa (20). Não criei técnica. Sugestão: um `aliases` em `abilities.disciplines` (ou uma
-  lista `abilities.named_spells: [{name, discipline, escala, chant}]`) para o nome que o jogador dá ao feitiço, lido pelo `cast
-  --power` e pelo vocabulário da narração; ou dizer que o nome é só estética e não precisa de registro.
 - 2026-10-18 · dante_silverhawk T000014 · **`cast` de cura imprime dano.** As duas curas saíram com "dano 4d8 × 2.5" e o tamanho
   de devastação ("varre uma praça"), que não servem para cura; só a segunda linha 📐 trouxe a escala da `healing_table`. E o gasto
   da Coleta de Mana Pura (×0,5) entrou na cura silenciosa e não na encantada. Sugestão: `cast` de cura/desintoxicação sem a linha
