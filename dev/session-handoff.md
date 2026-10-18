@@ -100,6 +100,11 @@
    permissão) e `git push origin main`; depois suíte, `validate` nas duas campanhas, OOC do `turn add` para o
    SESSÃO e recado ao Grok; por fim arquivar o chat dele (com o OK do autor). O app recusa o fetch dele porque
    o `origin` mudou: Ajuda → Troubleshooting → Review Pinned Git Origins.
+   **Achados novos do Grok, ainda não lidos a fundo** (chegaram no fechamento, `origin/mestre-grokbot`
+   `d4847de`, `6aeeeb4`): a campanha `dante_silverhawk` foi criada (T000001–T000002); o jogador decidiu a 29
+   (o patrono Aden só o PC vê, como a regra que entrou em `d13262e`); dois achados abertos: **turno aplicado
+   pode ser sobrescrito em silêncio** (integridade do estado: o primeiro da próxima leva) e turno de criação
+   escrito à mão com 106 KB (o montador ataca isso). Seguir o fluxo de sempre com eles.
    Seguem esperando: j3 (T07) e os 3 achados dele, F6 do jogador cego.
 
 ## 1. Estado
