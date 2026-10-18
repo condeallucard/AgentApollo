@@ -331,8 +331,8 @@
         "id": "usurpacao",
         "kind": "supreme",
         "name": "Usurpação",
-        "effect": "conceitual (tomar). Pelo Sankt Altar: de alguém dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha",
-        "limitation": "só pelo Sankt Altar (as cinco esferas em pentagrama) e só de quem está dentro delas; rank igual ou menor; TRAVADA até o marco médio",
+        "effect": "conceitual (tomar do inimigo). Pelo Sankt Altar (o Altar da Usurpação do cânone): de quem está dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha. É arma contra quem o enfrenta, não o Auswählen: não toca o que ele deu",
+        "limitation": "só pelo Sankt Altar e só de quem está dentro das cinco esferas; rank igual ou menor; nunca sobre quem carrega uma Letra ou fragmento dele (isso é o Auswählen); TRAVADA até o marco médio",
         "stage": null,
         "locked": {
           "until": "marco:medio",
@@ -368,7 +368,7 @@
         "name": "Auswählen",
         "discipline": "heranca",
         "stage": "contida",
-        "effect": "retoma à força os fragmentos dados: mata os fracos e exaure os fortes",
+        "effect": "retoma à força o que ele deu (Letra ou fragmento de alma, com ou sem Schrift) de quem o carrega, aliado ou súdito: a luz em coluna mata os fracos (e os velhos) e exaure os fortes; é o tomar sobre os seus que a ferida da outra vida jura não repetir sem consentimento",
         "anchor": "distribuicao_da_alma"
       },
       {
@@ -406,7 +406,7 @@
         "name": "Sankt Altar",
         "discipline": "barreira",
         "stage": "contida",
-        "effect": "cinco orbes em pentagrama: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele"
+        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, 'Altar da Usurpação': os feixes roubam o poder do alvo e o dão a ele). Contida, enquanto a Usurpação está travada: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele; destravada, é o canal da Usurpação"
       },
       {
         "name": "Heilig Pfeil",

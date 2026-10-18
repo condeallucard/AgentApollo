@@ -14,24 +14,35 @@
       "status": "active"
     }
   ],
-  "plan": null,
+  "plan": "Levar Dante a Wishiru com o contrato e decidir lá, diante do castelão dos Eurus, se apresenta um genro dos Goldhart ou um herdeiro (costume F0002); não diz isso a ninguém ainda",
   "intentions": [
-    "Medir como Dante trata Clara",
-    "Esconder a tosse",
-    "Pesar o preço do nome que os Goldhart querem"
+    "Ouvir no gabinete se o terceiro aceita o casamento como serviço à casa",
+    "Esconder a tosse"
   ],
-  "mood": "atento",
+  "mood": "decidido",
   "next_initiative": {
-    "day": 162003
+    "day": 162001
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Não repreende nem defende: a mão para de tremer e ele espera para ver o que Clara devolve",
+    "turn": "T000009",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0046"
+      "K0082",
+      "K0101",
+      "K0111"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162000,
+      "text": "O terceiro segurou a noiva, o mago e o irmão numa só noite, sem levantar a voz; resta saber se serve à casa ou a ofusca",
+      "from_knowledge": [
+        "K0082",
+        "K0101",
+        "K0111"
+      ]
+    }
+  ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000008"
 }

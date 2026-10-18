@@ -1,0 +1,395 @@
+{
+  "turn": "T000008",
+  "session": "S0001",
+  "base_revision": 7,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1148
+  },
+  "player_input": "(1) Em pensamento a Aden: 'Então até Deuses sentem a sensação da comédia?' (2) A Clara: 'Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.' (3) Coçando a cabeça: 'Meu irmão fica tendo comportamento de criança nessa idade, peço desculpas a todos.' (4) Dá espaço para a cena: quer ver o que o visconde Edric pretende.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_clara",
+      "npc_hugo",
+      "npc_edric"
+    ],
+    "summary": "Pergunta a Aden se deuses sentem a comédia; reconhece diante da mesa a resposta verdadeira de Clara ('Somos dois'); pede desculpas a todos pelo 'comportamento de criança' de Hugo; deixa a cena andar para ver o lance de Edric"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/social.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: (1) pensamento a Aden, conversa com o patrono; (2) reconhecimento sincero a Clara não é tentativa de persuadir (ninguém resiste: sem CHECK_UNASKED, sem etiqueta), a atitude dela volta de fria a neutra por decisão de NPC; vínculo fica 0 (bond_rules: sobe por cena); (3) a desculpa pelo irmão é uma alfinetada sem objetivo a vencer, sem teste; Hugo reage pelo papel NPC (já hostile). Mundo vivo (3 turnos sem iniciativa): Edric age (initiative) pela trajectory, proíbe o duelo, decreta a leitura do contrato em Wishiru e chama Dante ao gabinete; plano (genro ou herdeiro) e a tosse ficam escondidos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Do parapeito, em três batidas, ao pensamento do filho: 'Deuses, não sei. Pais, sempre. Calados.' Depois desce da janela e fica olhando a estrada do Sul",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "A resposta sincera e o respeito dito diante da mesa desfazem o frio: repete 'um bom começo', deixa escapar o sorriso de verdade por um instante; ao sair, para e quase se vira",
+      "uses_knowledge": [
+        "K0076",
+        "K0081"
+      ],
+      "agent_state": {
+        "mood": "desarmada por um instante, atenta",
+        "intentions": [
+          "Descobrir se ele vai cobrar o nome ou dividi-lo",
+          "Ver o terceiro filho sem a mesa em volta"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Chamado de criança diante dos Goldhart, levanta-se com a mão na espada e desafia Dante para o pátio amanhã; cala e senta quando o pai proíbe; sai sem olhar para ninguém",
+      "uses_knowledge": [
+        "K0080"
+      ],
+      "agent_state": {
+        "mood": "humilhado e furioso",
+        "intentions": [
+          "Medir espada com Dante longe dos olhos do pai",
+          "Ser nomeado herdeiro diante dos Eurus"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Manda Hugo sentar e diz à mesa que o herdeiro não precisa que o irmão mais novo peça desculpas por ele",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Iniciativa (mundo vivo): proíbe o duelo, encerra o jantar com o decreto do contrato em Wishiru e do fim do pedágio para Vila Alva, esconde a tosse no lenço e chama Dante ao gabinete. Guarda para o gabinete, e talvez para depois, o resto do plano",
+      "uses_knowledge": [
+        "K0068",
+        "K0018"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Ouvir no gabinete se o terceiro aceita o casamento como serviço à casa",
+          "Esconder a tosse"
+        ],
+        "plan": "Levar Dante a Wishiru com o contrato e decidir lá, diante do castelão dos Eurus, se apresenta um genro dos Goldhart ou um herdeiro (costume F0002); não diz isso a ninguém ainda",
+        "next_initiative": {
+          "day": 162001
+        }
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Pousa os dois dedos no pulso do filho e sussurra: 'Vá ao gabinete, filho. E ouça mais do que fala.'",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Toma coragem e pede a Dante, baixo, uma conversa amanhã na biblioteca, com uma pergunta sobre o que houve",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Inclina-se ao decreto e olha uma vez para o pulso de Dante",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Recolhe a taça e brinca: 'Gabinete à meia-noite, meu senhor. Levo vela, ou o senhor acende sozinho?'",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Dá um passo da porta quando Hugo põe a mão na espada e conta um",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_clara",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "neutral",
+      "reason": "resposta sincera e respeito diante da mesa (papel NPC)"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000008",
+      "reason": "cena do jantar"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000008",
+        "change": "attitude cold → neutral",
+        "why": "Dante reconheceu diante da mesa que a resposta dela foi verdadeira e lhe deu respeito ('Somos dois'); decisão de NPC, sem teste (ninguém resistia: não houve tentativa de persuadir); vínculo fica 0 (sobe por cena, não no mesmo minuto)"
+      },
+      "reason": "atitude volta a neutra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Edric decretou no jantar: o contrato Silverhawk–Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera de K450; nesse dia a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva; até lá Clara Goldhart e Mestre Ivo são hóspedes do Solar Silverhawk",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo",
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "casamento",
+        "agenda"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Edric proibiu o duelo entre Hugo e Dante enquanto houver hóspede na casa",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara, diante da mesa: 'Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.'; Clara repete 'um bom começo' e quase sorri",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Dante coça a cabeça e pede desculpas a todos pelo 'comportamento de criança' de Hugo; Hugo se levanta com a mão na espada e o desafia para o pátio amanhã; Greta diz que o herdeiro não precisa de desculpas do irmão; Edric proíbe: ninguém cruza espada com hóspede à mesa, nem amanhã",
+      "witnesses": [
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric encerra o jantar com um decreto: o contrato Silverhawk–Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera; nesse dia a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva; até lá Clara e Mestre Ivo são hóspedes da casa. Chama Dante ao gabinete quando a casa dormir",
+      "witnesses": [
+        "pc_dante",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Aden ri calado ('Pais, sempre'); Dante reconhece a resposta de Clara ('Somos dois, um bom começo') e ela quase sorri; Dante pede desculpas pelo 'comportamento de criança' de Hugo, que o desafia; Edric proíbe, decreta o contrato em Wishiru antes do fim da primavera e chama Dante ao gabinete; Leon pede conversa na biblioteca",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "situation": "O jantar acabou. Edric proibiu o duelo de Hugo, decretou que o contrato com os Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera e chamou Dante ao gabinete quando a casa dormir. Clara voltou a neutra e quase sorriu; Hugo saiu humilhado; Leon pediu conversa amanhã na biblioteca; Isolde pediu que ele ouça mais do que fala",
+    "last_image": "O salão se esvaziando em velas apagadas de duas em duas, Clara parada um instante na porta, e Aden de pé diante do vidro escuro, olhando a estrada do Sul",
+    "present": [
+      "pc_dante",
+      "npc_isolde",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Esperar a casa dormir e ir ao gabinete do pai: — O senhor me chamou, meu pai. Estou ouvindo.",
+      "Antes do gabinete, alcançar Clara no corredor: — Você também não pediu. Então pergunte você agora, a sós.",
+      "Parar Hugo na escada, antes que ele suba: — O pai disse não, irmão. Eu obedeço. E você?",
+      "[Aden] Perguntar a Aden, em pensamento, a caminho do gabinete: *Pai, o que o visconde quer de mim?*",
+      "Responder a Leon antes que ele vá: — Pergunte amanhã, Leon. Na biblioteca. Eu vou."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_clara",
+    "npc_hugo",
+    "npc_greta",
+    "npc_edric",
+    "npc_isolde",
+    "npc_leon",
+    "npc_ivo",
+    "npc_otto",
+    "npc_mila",
+    "fac_casa_goldhart",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*\n\nO pensamento sobe até o parapeito sem que ninguém à mesa perceba nada.\n\n*Então até Deuses sentem a sensação da comédia?*\n\nA manga vazia de Aden para no meio do compasso. O velho não abre os olhos; não precisa. A voz desce de lá, da janela alta, em três batidas, e há nela uma coisa que, num homem com mãos, seria um riso contido atrás dos dedos:\n\n*Deuses, não sei. Pais, sempre. Calados.*\n\nÀ mesa, Clara corta o cordeiro em pedaços do mesmo tamanho e não ergue os olhos.\n\nDante fala para ela. Não alto. Na mesma voz grave de antes, só que sem a lâmina.\n\n— Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.\n\nA faca para.\n\nNão é muito. A ponta de prata fica suspensa um dedo acima do prato, e Clara Goldhart, que passou a noite inteira somando colunas por trás dos olhos, de repente não tem conta nenhuma para fazer. Ela ergue o rosto. Olha para ele como quem confere uma moeda contra a luz, procurando o chumbo por baixo da prata, e não acha.\n\n— Um bom começo — repete, baixo, experimentando as palavras.\n\nE ali, por um instante só, no canto da boca, aparece o sorriso que não é ensaiado. Pequeno, torto de um lado, quase de menina. Some antes que alguém mais o veja. Mas não some dele.\n\nDante leva a mão aos cabelos loiros e coça a cabeça, devagar, o gesto mais comum do mundo no homem mais alto da sala.\n\n— Meu irmão fica tendo comportamento de criança nessa idade, peço desculpas a todos.\n\nA cadeira de Hugo grita contra o piso.\n\nEle está de pé antes que alguém o segure, o rosto vermelho até as orelhas, a mão já no punho da espada que traz ao cinto. Na porta, Mila dá um passo, um só, e para; os lábios dela se mexem sem som. Conta um.\n\n— *Criança?* — A voz de Hugo enche o salão, como a do pai, mas rachada no meio. — Amanhã. No pátio. Espada de treino, irmãozinho, e a casa inteira vê quem é criança.\n\n— Hugo. — Greta não grita. Nunca grita. — Senta. — E, sem olhar para Dante, à mesa toda: — O herdeiro desta casa não precisa que o irmão mais novo peça desculpas por ele. Naturalmente.\n\n— Não.\n\nA palavra vem da cabeceira e cai como uma tranca. Edric Silverhawk não ergue a voz; não precisa. A sala inteira se volta para ele, e até o fogo da lareira parece baixar.\n\n— Nesta casa ninguém cruza espada com hóspede à mesa. Nem amanhã. — Os olhos azul-acinzentados vão de um filho ao outro, demoram no mais velho, depois no mais novo. — Basta. Os dois.\n\nHugo fica de pé mais um batimento. Depois senta. A mão sai do punho da espada como se a espada estivesse quente.\n\nO visconde se levanta. A mesa inteira se levanta com ele, o arrastar de oito cadeiras ao mesmo tempo, os criados recuando para as paredes.\n\n— Ouçam todos. — É voz de decreto, a que ele usa no pátio, nos julgamentos, nos enterros. — O contrato entre o Falcão de Prata e os Goldhart será lido em Wishiru, diante do castelão dos Eurus, antes do fim da primavera. No dia em que for lido, a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva. — Uma pausa curta. — Até lá, a senhorita Goldhart e Mestre Ivo são hóspedes desta casa, e quem os tratar de outro jeito responde a mim.\n\nClara inclina a cabeça, exata, um palmo. Ivo inclina a dele um palmo e meio, e por baixo das pálpebras os olhos do mago escorregam, uma vez, para o pulso de Dante.\n\nEdric tira o lenço do falcão bordado de dentro do gibão e o leva à boca, uma tosse seca, curta, quase nada. Dobra o lenço em quatro antes de guardá-lo, rápido, com a prática de quem faz isso há meses. Então olha para Dante, e só para ele.\n\n— Meu terceiro. No meu gabinete. Quando a casa dormir.\n\nE sai, sem esperar resposta, com Greta meio passo atrás e Hugo atrás dela, a mandíbula travada, sem olhar para ninguém.\n\nO salão se desfaz devagar, como se desfaz um jantar de corte: em cochichos, em reverências, em criados apagando velas de duas em duas. Leon passa por trás da cadeira de Dante, empurra os óculos com o nó do dedo e fala depressa, baixo, antes que a coragem acabe:\n\n— Amanhã, na biblioteca? Tenho uma pergunta. Sobre... — Os olhos dele correm para a porta por onde o pai saiu. — Depois. Quando puder.\n\nIsolde não se levanta logo. Os dois dedos dela voltam ao pulso do filho, frios, leves, e o sussurro é só dele:\n\n— *Vá ao gabinete, filho. E ouça mais do que fala.*\n\nOtto aparece do lado certo, como sempre aparece, recolhendo a taça que ninguém bebeu.\n\n— Gabinete à meia-noite, meu senhor — murmura, e o \"meu senhor\" quase ri. — Levo vela, ou o senhor acende sozinho?\n\nDo outro lado do salão, na porta, Clara para um instante antes de sair com o mago. Não se vira inteira. Só o bastante.\n\nNo parapeito, Aden desceu da janela. Está de pé agora, as mangas vazias quietas, o rosto voltado para o vidro escuro, para onde a estrada do Sul se perde na noite. Não conta mais nada.\n\n`🤝 Clara Goldhart: atitude fria → neutra (resposta sincera, diante da mesa) · vínculo 0 (conhecido)`\n\n1. Esperar a casa dormir e ir ao gabinete do pai: — O senhor me chamou, meu pai. Estou ouvindo.\n2. Antes do gabinete, alcançar Clara no corredor: — Você também não pediu. Então pergunte você agora, a sós.\n3. Parar Hugo na escada, antes que ele suba: — O pai disse não, irmão. Eu obedeço. E você?\n4. [Aden] Perguntar a Aden, em pensamento, a caminho do gabinete: *Pai, o que o visconde quer de mim?*\n5. Responder a Leon antes que ele vá: — Pergunte amanhã, Leon. Na biblioteca. Eu vou.\n6. Outra ação (descreva)",
+  "revision_after": 8,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1188,
+    "label": "K450 Primavera 1, 19:48"
+  },
+  "assigned": {
+    "events": [
+      "E000008",
+      "E000009",
+      "E000010"
+    ],
+    "knowledge": [
+      "K0082",
+      "K0083",
+      "K0084",
+      "K0085",
+      "K0086",
+      "K0087",
+      "K0088",
+      "K0089",
+      "K0090",
+      "K0091",
+      "K0092",
+      "K0093",
+      "K0094",
+      "K0095",
+      "K0096",
+      "K0097",
+      "K0098",
+      "K0099",
+      "K0100",
+      "K0101",
+      "K0102",
+      "K0103",
+      "K0104",
+      "K0105",
+      "K0106",
+      "K0107",
+      "K0108",
+      "K0109",
+      "K0110",
+      "K0111"
+    ],
+    "facts": [
+      "F0015",
+      "F0016"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T08:53:54+00:00",
+  "seal": "5d149310611e96bc68d5241f1a5a60710377a70e1df3d60272c1b2786d060430"
+}

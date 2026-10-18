@@ -17,13 +17,23 @@
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Pousa dois dedos no pulso do filho e sussurra só para ele: 'Com todo respeito, filho'",
+    "turn": "T000009",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0048"
+      "K0092",
+      "K0104"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162000,
+      "text": "Dan cresceu para fora da mesa; o pai o chamou ao gabinete, e eu não sei se é para dar ou para tirar",
+      "from_knowledge": [
+        "K0092",
+        "K0104"
+      ]
+    }
+  ],
   "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000008"
 }

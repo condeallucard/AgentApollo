@@ -3,37 +3,31 @@
   "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_edric",
-    "npc_greta",
     "npc_isolde",
-    "npc_hugo",
-    "npc_leon",
-    "npc_clara",
-    "npc_ivo",
     "npc_otto",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Dante devolveu a pergunta a Clara chamando-a de 'alguém que eu não pedi'; Clara respondeu diante da mesa que os Goldhart compram o sobrenome velho, não a ponte, que ela sabe quanto rendem as minas e que também não pediu; sentou-se e não olha mais para ele. Hugo perdeu o riso, Greta disse 'naturalmente', Isolde sussurrou 'Com todo respeito, filho', Edric espera",
+  "situation": "O jantar acabou. Edric proibiu o duelo de Hugo, decretou que o contrato com os Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera e chamou Dante ao gabinete quando a casa dormir. Clara voltou a neutra e quase sorriu; Hugo saiu humilhado; Leon pediu conversa amanhã na biblioteca; Isolde pediu que ele ouça mais do que fala",
   "recent": [
-    "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura",
-    "Ajuste de formato: config.patron.visible_to vira revealed_to (vazio: só o PC vê Aden); O Sono do Pai ganha barrier_off_when dormindo; Vislumbre vira alias do Todo-Poderoso",
-    "Dante agradece a Aden; o fio de Ivo para no Blut Vene e Dante o manda para cima da mesa; responde a Hugo só com 'Obrigado, irmão'; Clara pergunta pelo pedágio",
     "Respostas do jogador: Água/Desintoxicação Santo; fama da Noite das Flechas Azuis; Usurpação como 4ª Suprema travada até marco médio",
-    "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta"
+    "Dante devolve a pergunta do pedágio a Clara ('o que eu ganho, além de alguém que eu não pedi'; 'Aham. Com todo respeito'); Greta 'naturalmente', Hugo imita o pigarro, Isolde sussurra; Clara responde que os Goldhart compram o nome, não a ponte, e 'eu também não pedi'; esfria e se senta",
+    "Cânone: Auswählen sobre os seus × Usurpação contra inimigos (Sankt Altar); ferida M0003 esclarecida; ponte do Sul é dos Goldhart",
+    "Aden ri calado ('Pais, sempre'); Dante reconhece a resposta de Clara ('Somos dois, um bom começo') e ela quase sorri; Dante pede desculpas pelo 'comportamento de criança' de Hugo, que o desafia; Edric proíbe, decreta o contrato em Wishiru antes do fim da primavera e chama Dante ao gabinete; Leon pede conversa na biblioteca",
+    "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001"
   ],
-  "last_image": "Clara cortando o cordeiro em pedaços exatos sem olhar para Dante, e Aden marcando com a manga vazia o compasso de uma música que só ele ouve",
+  "last_image": "O salão se esvaziando em velas apagadas de duas em duas, Clara parada um instante na porta, e Aden de pé diante do vidro escuro, olhando a estrada do Sul",
   "pending_menu": {
     "options": [
-      "Responder a Clara, diante de todos: — Então somos dois. Já é mais do que esta mesa tinha antes.",
-      "Voltar-se para o pai, à cabeceira: — O falcão de prata tem preço, meu pai. O senhor já sabe qual é?",
-      "Levantar-se e estender a mão a Clara: — A galeria das macieiras tem menos ouvidos. Termine lá a sua conta.",
-      "[Intuição · CON] Calar, comer o cordeiro e ler Clara enquanto ela corta a carne: o que ela ainda não disse.",
-      "Inclinar-se para a mãe e responder no mesmo sussurro: — *Com todo, mãe.*"
+      "Esperar a casa dormir e ir ao gabinete do pai: — O senhor me chamou, meu pai. Estou ouvindo.",
+      "Antes do gabinete, alcançar Clara no corredor: — Você também não pediu. Então pergunte você agora, a sós.",
+      "Parar Hugo na escada, antes que ele suba: — O pai disse não, irmão. Eu obedeço. E você?",
+      "[Aden] Perguntar a Aden, em pensamento, a caminho do gabinete: *Pai, o que o visconde quer de mim?*",
+      "Responder a Leon antes que ele vá: — Pergunte amanhã, Leon. Na biblioteca. Eu vou."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000006"
+    "served_turn": "T000008"
   },
   "pending_question": null,
-  "updated_turn": "T000006"
+  "updated_turn": "T000009"
 }

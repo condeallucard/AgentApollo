@@ -10,20 +10,32 @@
   ],
   "plan": null,
   "intentions": [
-    "Provocar Dante diante do pai e da noiva",
-    "Descobrir se o pai quer dar o nome da casa ao terceiro filho pelo casamento"
+    "Medir espada com Dante longe dos olhos do pai",
+    "Ser nomeado herdeiro diante dos Eurus"
   ],
-  "mood": "humilhado e alarmado",
+  "mood": "humilhado e furioso",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Ri alto e imita o pigarro ('Com todo respeito!'); o riso morre quando Clara diz que os Goldhart compram o nome por Dante",
+    "turn": "T000009",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0049"
+      "K0080",
+      "K0099",
+      "K0105"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000006"
+  "reflections": [
+    {
+      "day": 162000,
+      "text": "Ele me chamou de criança diante dos Goldhart e o pai calou a mim, não a ele; o contrato vai a Wishiru com o nome dele",
+      "from_knowledge": [
+        "K0080",
+        "K0099",
+        "K0105"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000008"
 }

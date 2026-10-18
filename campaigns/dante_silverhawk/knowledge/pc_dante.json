@@ -163,6 +163,67 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "Dante diz a Clara, diante da mesa: 'Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.'; Clara repete 'um bom começo' e quase sorri",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0090",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Dante coça a cabeça e pede desculpas a todos pelo 'comportamento de criança' de Hugo; Hugo se levanta com a mão na espada e o desafia para o pátio amanhã; Greta diz que o herdeiro não precisa de desculpas do irmão; Edric proíbe: ninguém cruza espada com hóspede à mesa, nem amanhã",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Edric encerra o jantar com um decreto: o contrato Silverhawk–Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera; nesse dia a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva; até lá Clara e Mestre Ivo são hóspedes da casa. Chama Dante ao gabinete quando a casa dormir",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0102",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
     }
   ]
 }

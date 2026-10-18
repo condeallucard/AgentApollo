@@ -17,12 +17,10 @@
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Diz 'Naturalmente', satisfeita com a grosseria do filho da consorte diante dos Goldhart",
-    "uses_knowledge": [
-      "K0047"
-    ]
+    "turn": "T000008",
+    "decision": "Manda Hugo sentar e diz à mesa que o herdeiro não precisa que o irmão mais novo peça desculpas por ele",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000008"
 }

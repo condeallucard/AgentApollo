@@ -1,6 +1,9 @@
 {
-  "last_tick": null,
-  "turns_since_npc_initiative": 2,
+  "last_tick": {
+    "day": 162000,
+    "minute": 1188
+  },
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",

@@ -16,23 +16,31 @@
   ],
   "plan": null,
   "intentions": [
-    "Não dar mais nada a Dante de graça",
-    "Descobrir se ele vai cobrar o nome ou dividi-lo"
+    "Descobrir se ele vai cobrar o nome ou dividi-lo",
+    "Ver o terceiro filho sem a mesa em volta"
   ],
-  "mood": "fria por fora, ferida, mais interessada do que quer",
+  "mood": "desarmada por um instante, atenta",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Responde de verdade e mais fundo (sucesso com sobra): o pedágio é a moeda pequena, a casa dela compra o nome; Dante ganha quem conhece as minas e fala na cara; 'eu também não pedi'. A ferida (ser parte do acordo) foi tocada em público: esfria, senta e não olha mais para ele",
+    "turn": "T000009",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0022",
-      "K0054",
-      "K0057"
+      "K0091",
+      "K0094"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162000,
+      "text": "Ele me feriu e depois me respeitou diante da mesma mesa; não sei qual dos dois é o verdadeiro, e quero saber",
+      "from_knowledge": [
+        "K0091",
+        "K0094"
+      ]
+    }
+  ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000008"
 }

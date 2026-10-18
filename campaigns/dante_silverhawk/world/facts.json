@@ -189,6 +189,109 @@
         "day": 162000,
         "by": "event"
       }
+    },
+    {
+      "id": "F0012",
+      "statement": "Conferência de cânone (Bleach, 2026-10-18): Auswählen tira o poder dos Quincy que carregam o sangue/fragmento dele (impuros e depois os Sternritter) e é letal aos fracos; Sankt Altar é o 'Altar da Usurpação', que rouba o poder de um inimigo (Ichibe'e; o Medalhão que toma Bankai é aplicação dele). Na ficha: Usurpação pelo Sankt Altar é contra inimigos; Auswählen é sobre os seus",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "canon",
+        "heranca"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000007",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0013",
+      "statement": "A ferida da outra vida (M0003, 'nunca mais toma sem consentimento') fala do Auswählen sobre os seus, quem confiava nele e carregava o que ele deu; não alcança a Usurpação contra quem o enfrenta. O ciclo de Dante é dar (Letra, dom emprestado com a mana reservada) e, com consentimento ou na morte do portador, receber de volta o que cresceu; e tomar só do inimigo",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "heranca",
+        "memoria"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000007",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0014",
+      "statement": "A ponte da estrada do Sul e o pedágio dela são da Casa Goldhart; pelo acordo de casamento, as carroças da Vila Alva e dos Silverhawk passam sem pedágio e os Goldhart ainda pagam em prata as dívidas dos Silverhawk, em troca do sobrenome velho. Esclarece F0001, que dizia 'ponte de Vila Alva'",
+      "about": [
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "correcao",
+        "casamento"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000007",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0015",
+      "statement": "Edric decretou no jantar: o contrato Silverhawk–Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera de K450; nesse dia a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva; até lá Clara Goldhart e Mestre Ivo são hóspedes do Solar Silverhawk",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo",
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "casamento",
+        "agenda"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000008",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0016",
+      "statement": "Edric proibiu o duelo entre Hugo e Dante enquanto houver hóspede na casa",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000008",
+        "day": 162000,
+        "by": "event"
+      }
     }
   ]
 }

@@ -209,6 +209,96 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara, diante da mesa: 'Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.'; Clara repete 'um bom começo' e quase sorri",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk",
+      "id": "E000008",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 1188,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante coça a cabeça e pede desculpas a todos pelo 'comportamento de criança' de Hugo; Hugo se levanta com a mão na espada e o desafia para o pátio amanhã; Greta diz que o herdeiro não precisa de desculpas do irmão; Edric proíbe: ninguém cruza espada com hóspede à mesa, nem amanhã",
+      "witnesses": [
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000009",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 1188,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric encerra o jantar com um decreto: o contrato Silverhawk–Goldhart será lido em Wishiru diante do castelão dos Eurus antes do fim da primavera; nesse dia a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva; até lá Clara e Mestre Ivo são hóspedes da casa. Chama Dante ao gabinete quando a casa dormir",
+      "witnesses": [
+        "pc_dante",
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk",
+      "id": "E000010",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 1188,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

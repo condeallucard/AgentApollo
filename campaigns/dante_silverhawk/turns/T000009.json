@@ -1,0 +1,196 @@
+{
+  "turn": "T000009",
+  "session": "S0001",
+  "base_revision": 8,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1188
+  },
+  "player_input": "/sair: reflexões de NPC e revisão de vínculo e fama do fim da sessão S0001",
+  "intent": {
+    "type": "world.npc",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da sessão S0001: reflexões dos NPCs com papel na noite. Revisão de vínculos (session review): nenhum sobe nem desce, foi uma noite só e o vínculo sobe por cena vivida junto, não por um jantar (rules/social.json#bond_rules); Clara já registrou a oscilação de atitude (fria → neutra) e fica em 0; Hugo já é hostile. Fama: já revista no T000005 (R0001); nada novo",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0082",
+        "K0101",
+        "K0111"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "O terceiro segurou a noiva, o mago e o irmão numa só noite, sem levantar a voz; resta saber se serve à casa ou a ofusca",
+            "from_knowledge": [
+              "K0082",
+              "K0101",
+              "K0111"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0091",
+        "K0094"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "Ele me feriu e depois me respeitou diante da mesma mesa; não sei qual dos dois é o verdadeiro, e quero saber",
+            "from_knowledge": [
+              "K0091",
+              "K0094"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0080",
+        "K0099",
+        "K0105"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "Ele me chamou de criança diante dos Goldhart e o pai calou a mim, não a ele; o contrato vai a Wishiru com o nome dele",
+            "from_knowledge": [
+              "K0080",
+              "K0099",
+              "K0105"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0024",
+        "K0108"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "A casca de mana do terceiro filho é o que o castelão quer saber, e o contrato me leva a Wishiru de qualquer jeito",
+            "from_knowledge": [
+              "K0024",
+              "K0108"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0092",
+        "K0104"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "Dan cresceu para fora da mesa; o pai o chamou ao gabinete, e eu não sei se é para dar ou para tirar",
+            "from_knowledge": [
+              "K0092",
+              "K0104"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0020",
+        "K0106"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162000,
+            "text": "Desta vez eu falei com ele; amanhã pergunto o que houve na caravana",
+            "from_knowledge": [
+              "K0020",
+              "K0106"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 9,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1188,
+    "label": "K450 Primavera 1, 19:48"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T08:54:45+00:00",
+  "seal": "f5b0deabb5be939ccb298f71f5a21459528b2a4be3965a5a4a1478bdf45c2ea4"
+}

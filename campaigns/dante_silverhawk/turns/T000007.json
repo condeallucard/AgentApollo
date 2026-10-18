@@ -1,0 +1,163 @@
+{
+  "turn": "T000007",
+  "session": "S0001",
+  "base_revision": 6,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1148
+  },
+  "player_input": "/config (Daniel, 2026-10-18): conferir no cânone Auswählen × Usurpação/Sankt Altar e o dar-e-tomar; corrigir a ficha; a ponte da estrada do Sul e o pedágio são dos Goldhart",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Cânone: Auswählen sobre os seus × Usurpação contra inimigos (Sankt Altar); ferida M0003 esclarecida; ponte do Sul é dos Goldhart"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "https://bleach.fandom.com/wiki/Auswählen",
+    "https://bleach.fandom.com/wiki/Yhwach"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Registro sem cena (meta.config): conferência de cânone pedida pelo jogador. Auswählen (retomar o que deu, letal aos fracos, sobre os seus) e Usurpação pelo Sankt Altar (Altar da Usurpação do cânone, contra inimigos) separados na ficha; a ferida M0003 esclarecida por fato (vale para o Auswählen); ponte e pedágio da estrada do Sul são dos Goldhart (F0001 esclarecido)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Auswählen].effect",
+      "value": "retoma à força o que ele deu (Letra ou fragmento de alma, com ou sem Schrift) de quem o carrega, aliado ou súdito: a luz em coluna mata os fracos (e os velhos) e exaure os fortes; é o tomar sobre os seus que a ferida da outra vida jura não repetir sem consentimento",
+      "reason": "meta.config: conferência de cânone (Bleach: Auswählen redistribui o poder dos Quincy, que carregam o sangue dele; letal aos fracos)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Altar].effect",
+      "value": "cinco orbes em pentagrama sobre o alvo (no cânone, 'Altar da Usurpação': os feixes roubam o poder do alvo e o dão a ele). Contida, enquanto a Usurpação está travada: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele; destravada, é o canal da Usurpação",
+      "reason": "meta.config: conferência de cânone (Sankt Altar = 簒奪聖壇, Altar da Usurpação)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=usurpacao].effect",
+      "value": "conceitual (tomar do inimigo). Pelo Sankt Altar (o Altar da Usurpação do cânone): de quem está dentro das cinco esferas, toma uma técnica, um feitiço ou um traço de rank igual ou menor que o do Altar (Barreira); o que foi tomado passa a ser dele e sai de quem tinha. É arma contra quem o enfrenta, não o Auswählen: não toca o que ele deu",
+      "reason": "meta.config: Usurpação é contra inimigos; Auswählen é sobre os seus (pedido do jogador, conferido no cânone)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=usurpacao].limitation",
+      "value": "só pelo Sankt Altar e só de quem está dentro das cinco esferas; rank igual ou menor; nunca sobre quem carrega uma Letra ou fragmento dele (isso é o Auswählen); TRAVADA até o marco médio",
+      "reason": "meta.config: contorno da Suprema"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "A ponte da estrada do Sul e o pedágio são da minha casa; o casamento tira esse pedágio das carroças da Vila Alva, e nós ainda pagamos as dívidas dos Silverhawk em prata, pelo nome",
+        "about": [
+          "fac_casa_goldhart",
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Conferência de cânone (Bleach, 2026-10-18): Auswählen tira o poder dos Quincy que carregam o sangue/fragmento dele (impuros e depois os Sternritter) e é letal aos fracos; Sankt Altar é o 'Altar da Usurpação', que rouba o poder de um inimigo (Ichibe'e; o Medalhão que toma Bankai é aplicação dele). Na ficha: Usurpação pelo Sankt Altar é contra inimigos; Auswählen é sobre os seus",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "canon",
+        "heranca"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A ferida da outra vida (M0003, 'nunca mais toma sem consentimento') fala do Auswählen sobre os seus, quem confiava nele e carregava o que ele deu; não alcança a Usurpação contra quem o enfrenta. O ciclo de Dante é dar (Letra, dom emprestado com a mana reservada) e, com consentimento ou na morte do portador, receber de volta o que cresceu; e tomar só do inimigo",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "heranca",
+        "memoria"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A ponte da estrada do Sul e o pedágio dela são da Casa Goldhart; pelo acordo de casamento, as carroças da Vila Alva e dos Silverhawk passam sem pedágio e os Goldhart ainda pagam em prata as dívidas dos Silverhawk, em troca do sobrenome velho. Esclarece F0001, que dizia 'ponte de Vila Alva'",
+      "about": [
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "tags": [
+        "meta",
+        "correcao",
+        "casamento"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 7,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1148,
+    "label": "K450 Primavera 1, 19:08"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0081"
+    ],
+    "facts": [
+      "F0012",
+      "F0013",
+      "F0014"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T08:52:04+00:00",
+  "seal": "180d45d8b63c8ac49c9098399b9fde2b4bb099271cf37b30a999d2e6d3e42a15"
+}

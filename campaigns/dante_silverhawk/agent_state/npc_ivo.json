@@ -18,12 +18,22 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Volta a girar o anel olhando a ex-aluna, entre orgulho e pena",
+    "turn": "T000009",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0051"
+      "K0024",
+      "K0108"
     ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000006"
+  "reflections": [
+    {
+      "day": 162000,
+      "text": "A casca de mana do terceiro filho é o que o castelão quer saber, e o contrato me leva a Wishiru de qualquer jeito",
+      "from_knowledge": [
+        "K0024",
+        "K0108"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000008"
 }

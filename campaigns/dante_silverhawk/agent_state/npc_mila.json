@@ -17,11 +17,11 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Fica na porta; o canto da boca trai um milímetro de riso",
+    "turn": "T000008",
+    "decision": "Dá um passo da porta quando Hugo põe a mão na espada e conta um",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000008"
 }
