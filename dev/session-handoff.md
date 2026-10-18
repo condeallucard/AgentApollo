@@ -1,7 +1,7 @@
 # Handoff do Dev — achados do Grok Bot resolvidos (selo do turno, criação em etapas); j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 18**. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 19** (achados novos do Grok), depois o 18. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -113,6 +113,16 @@
    disciplina). Registro em `dev/achados_feitos.md`. `dev/plano_montador_turno.md` saiu da árvore
    (`b85dd9d:dev/plano_montador_turno.md`). OOC do SESSÃO e recado ao Grok entregues ao autor no chat (perguntar
    se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+19. **Achados novos do Grok, chegados no fechamento (ainda não lidos a fundo):** `origin/mestre-grokbot` em
+   `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
+   recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
+   resolvidos. Abertos novos (~20, `dante_silverhawk` T000003–T000009): Suprema travada sem campo no esquema;
+   rumor sem peça no montador (`FAME_UNSOURCED`); estado editado à mão por falta de peça no montador; fio criado à
+   mão; `NAME_UNREGISTERED` em apelido de facção ("Cervos"), em "Dan" e em "Vossa (Senhoria)"; `NO_IDS` do
+   `narration` na linha ⚙️ em code span; tom grosseiro sem efeito no teste social; regra de cabeçalho; memória sem
+   emenda (M0003); `agent_state.plan` livre; iniciativa do mundo vivo sem teste; revisão de vínculo só lista; fala do
+   PC no menu (regra nova do jogador). **Próximo passo:** ler a lista inteira, agrupar (montador, nomes, narração,
+   memória/agente, social), e seguir o fluxo de sempre (micro e macro, pesquisa, decisões pelo pop-up em português).
 
 ## 1. Estado
 

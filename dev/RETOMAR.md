@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 18 primeiro. Achados do Grok (selo do turno, criação de 106 KB e lacunas C1–C4/1–12) resolvidos em 5151395 e 46a4921; perguntar ao autor se colou o OOC do SESSÃO e o recado ao Grok. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda em dev/achados.md. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-18 05:55 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 19 primeiro: ~20 achados novos do Grok em origin/mestre-grokbot 7fa93f7 (git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md), ainda não lidos a fundo; agrupar e seguir o fluxo de sempre. Item 18: a leva anterior (selo 5151395, criação em etapas 46a4921, correção 090a75c) está no main; perguntar ao autor se colou o OOC do SESSÃO. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-18 15:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
