@@ -13,3 +13,8 @@
   `klein_caelwyn` (jogo local do autor). Uma segunda mesa (Grok Bot) que rode `/fechar` sobrescreve
   o cursor da outra. Sugestão: `RETOMAR.md` por campanha (`campaigns/<id>/RETOMAR.md`) ou um bloco
   por mesa, e o `fechar` escrevendo só no seu. Suspeitos: `.agents/skills/fechar/`, `RETOMAR.md`.
+- 2026-10-17 · sessão zero · **Jogador pediu criação passo a passo; a regra só proíbe.** A Criação Express
+  (`gm/character_creation.md` §2, SM XI-2) proíbe o formato pergunta-a-pergunta, mas não diz o que fazer
+  quando o jogador pede esse formato. O GM teve de decidir entre a regra e a agência do jogador
+  (AGENTS.md §14 põe agência acima de regras). Sugestão: uma linha em §2 dizendo se o pedido explícito
+  do jogador libera o passo a passo (ex.: proposta em blocos de 2–3 decisões) ou se o GM explica e mantém.
