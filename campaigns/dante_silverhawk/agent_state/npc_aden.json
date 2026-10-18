@@ -12,19 +12,29 @@
   "intentions": [
     "Contar a Dante a verdade do que vê na mana, uma vez por cena"
   ],
-  "mood": "sereno, protetor",
+  "mood": "aliviado, sereno",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000012",
-    "decision": "Aceita o sim do filho, sai pela porta fechada atrás da mensagem do mago, lê o que está à vista na mana (o selo, o destinatário, o que a carta diz) e volta para contar em três batidas: Wishiru, o castelão dos Eurus, 'casca que Santo não fura', sai ao amanhecer com o mensageiro dos Goldhart",
+    "turn": "T000016",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0017"
+      "K0164",
+      "K0150"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "Ele deu sem cobrar e falou em reino na mesma noite; o que ele dá pesa mais que o que ele quer, por ora",
+      "from_knowledge": [
+        "K0164",
+        "K0150"
+      ]
+    }
+  ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000013",
+  "last_appearance_turn": "T000014",
   "last_blessing_turn": "T000010"
 }

@@ -1,0 +1,180 @@
+{
+  "turn": "T000016",
+  "session": "S0002",
+  "base_revision": 15,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 420
+  },
+  "player_input": "/sair (fechar S0002): reflexões de NPC e revisão de vínculo",
+  "intent": {
+    "type": "world.npc",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Fim da sessão S0002: reflexões e revisão de vínculo (fica) dos que não mudaram"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da S0002. Vínculos: Edric já subiu (2 → 3, T000014); Ivo 0, Aden 4, Leon 2 e Otto 3 ficam (history com change 0, regra do Dev 28b2b2a). Fama: nada novo (só Edric viu a cura; o rumor vago já corria)",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0157",
+        "K0159",
+        "K0169"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "O terceiro me tirou da estrada duas vezes, a segunda sem cobrar; pediu um reino e eu proibi a palavra, não o homem",
+            "from_knowledge": [
+              "K0157",
+              "K0159",
+              "K0169"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0164",
+        "K0150"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "Ele deu sem cobrar e falou em reino na mesma noite; o que ele dá pesa mais que o que ele quer, por ora",
+            "from_knowledge": [
+              "K0164",
+              "K0150"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0140",
+        "K0166"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "A carta foi; o castelão vai querer ver com os próprios olhos o que eu não atravessei",
+            "from_knowledge": [
+              "K0140",
+              "K0166"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_ivo",
+      "op": "append",
+      "file": "relationships/npc_ivo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000016",
+        "change": 0,
+        "why": "fim da sessão S0002: fica"
+      },
+      "reason": "revisão de vínculo: fica em 0 (só mediu e relatou; nenhuma cena junto)"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000016",
+        "change": 0,
+        "why": "fim da sessão S0002: fica"
+      },
+      "reason": "revisão de vínculo: fica em 4 (o afeto de Aden é dado e não muda com as escolhas, trajectory)"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "append",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000016",
+        "change": 0,
+        "why": "fim da sessão S0002: fica"
+      },
+      "reason": "revisão de vínculo: fica em 2 (aceitou o convite; a cena da biblioteca ainda não aconteceu)"
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000016",
+        "change": 0,
+        "why": "fim da sessão S0002: fica"
+      },
+      "reason": "revisão de vínculo: fica em 3 (serviço de sempre, sem cena nova de vínculo)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 16,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 420,
+    "label": "K450 Primavera 2, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T23:43:01+00:00",
+  "seal": "92043863eadca412155b84195613c4abb8c565cd12d86c79bd68b3bfc7f704fd"
+}

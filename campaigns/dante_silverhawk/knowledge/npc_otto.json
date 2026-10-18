@@ -244,6 +244,43 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "De manhã, Otto acorda Dante com água morna e conta que o mensageiro saiu antes do sol, que o visconde desceu cedo ao desjejum, comeu com apetite e não tossiu, e que Leon espera na biblioteca desde antes do pão",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0168",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O visconde desceu cedo ao desjejum, comeu com apetite e não tossiu nenhuma vez",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0170",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
     }
   ]
 }

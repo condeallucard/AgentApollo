@@ -356,6 +356,117 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): luz azul de Desintoxicação em canto pleno tira a doença do pulmão de Edric (sai como fuligem) e a Cura fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "public_summary": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): uma luz azul tira a doença do pulmão de Edric (sai como fuligem) e fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno",
+      "id": "E000027",
+      "turn": "T000014",
+      "day": 162001,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric reconhece a luz da Noite das Flechas Azuis, diz que não é a de Milis e manda Dante não cantar aquilo perto dos sacerdotes de Milis em Wishiru; queima o lenço manchado no braseiro ('isto também não sai desta sala'); estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "importance": 8,
+      "public_summary": "Edric diz que a luz não é de Milis e manda Dante não cantar aquilo perto dos sacerdotes em Wishiru; queima o lenço manchado no braseiro; estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "location": "loc_solar_silverhawk",
+      "id": "E000028",
+      "turn": "T000014",
+      "day": 162001,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, junto ao braseiro, aprova a cura em três batidas: 'Deu. Sem cobrar. Isso.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000029",
+      "turn": "T000014",
+      "day": 162001,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Ao amanhecer do dia 2, o mensageiro dos Goldhart parte do solar pela estrada do Sul com a carta lacrada de Mestre Ivo ao castelão dos Eurus; ninguém da casa toca nele; Mila vê da torre",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "offscreen": true,
+      "id": "E000030",
+      "turn": "T000014",
+      "day": 162001,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "De manhã, Otto acorda Dante com água morna e conta que o mensageiro saiu antes do sol, que o visconde desceu cedo ao desjejum, comeu com apetite e não tossiu, e que Leon espera na biblioteca desde antes do pão",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_otto"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk",
+      "id": "E000031",
+      "turn": "T000014",
+      "day": 162001,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

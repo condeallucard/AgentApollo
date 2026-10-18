@@ -1,0 +1,67 @@
+{
+  "turn": "T000015",
+  "session": "S0002",
+  "base_revision": 14,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 420
+  },
+  "player_input": "Correção do GM: a mana gasta na cura (60) antes do sono do T000014 não foi recuperada pelo descanso da noite",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Correção: recuperação de mana do sono do T000014"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Mana 3940 → 4000: o sono da noite recupera tudo (full_sleep 1.0); a narração do T000014 já diz mana cheia",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 60,
+      "reason": "sono completo da noite do T000014 (magic.json#recovery.full_sleep 1.0): o gasto da cura foi no mesmo turno, antes de dormir, e o recovery_due só olha o estado de antes do turno"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 15,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 420,
+    "label": "K450 Primavera 2, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T23:42:33+00:00",
+  "seal": "52d7608fcc51312339bed9f649034053ce5abe72b000ef2022485a8a53f934af"
+}

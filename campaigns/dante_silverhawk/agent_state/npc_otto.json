@@ -12,16 +12,16 @@
   "intentions": [
     "Saber o que a criadagem dos Goldhart comenta"
   ],
-  "mood": "atento",
+  "mood": "curioso, contente",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000010",
-    "decision": "Espera Dante no corredor à meia-noite com a vela que ofereceu e o avisa do terceiro degrau que range",
+    "turn": "T000014",
+    "decision": "Acorda Dante com água morna e as notícias da manhã (o mensageiro, o desjejum do visconde, Leon na biblioteca)",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; não definida além disso",
-  "last_appearance_turn": "T000010"
+  "last_appearance_turn": "T000014"
 }

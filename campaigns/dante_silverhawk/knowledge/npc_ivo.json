@@ -261,6 +261,25 @@
         "day": 162001,
         "turn": "T000012"
       }
+    },
+    {
+      "belief": "Ao amanhecer do dia 2, o mensageiro dos Goldhart parte do solar pela estrada do Sul com a carta lacrada de Mestre Ivo ao castelão dos Eurus; ninguém da casa toca nele; Mila vê da torre",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0166",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
     }
   ]
 }

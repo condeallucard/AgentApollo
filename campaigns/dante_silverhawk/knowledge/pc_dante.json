@@ -531,6 +531,83 @@
         "day": 162001,
         "turn": "T000013"
       }
+    },
+    {
+      "belief": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): uma luz azul tira a doença do pulmão de Edric (sai como fuligem) e fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Edric diz que a luz não é de Milis e manda Dante não cantar aquilo perto dos sacerdotes em Wishiru; queima o lenço manchado no braseiro; estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0162",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Aden, junto ao braseiro, aprova a cura em três batidas: 'Deu. Sem cobrar. Isso.'",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0163",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "De manhã, Otto acorda Dante com água morna e conta que o mensageiro saiu antes do sol, que o visconde desceu cedo ao desjejum, comeu com apetite e não tossiu, e que Leon espera na biblioteca desde antes do pão",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0167",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
     }
   ]
 }

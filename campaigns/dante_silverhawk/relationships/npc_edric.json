@@ -3,13 +3,20 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 2,
-      "attitude": "neutral",
+      "bond": 3,
+      "attitude": "friendly",
       "romance": false,
       "wants": "Que ele sirva à casa sem ofuscá-la",
       "wound": "",
-      "last_scene": null,
-      "history": []
+      "last_scene": "T000014",
+      "history": [
+        {
+          "turn": "T000014",
+          "change": 1,
+          "attitude": "neutral → friendly",
+          "why": "no pior dia dele, o terceiro curou a doença do pulmão sem cobrar e apertou a mão do pacto: vulnerabilidade mostrada e promessa feita na mesma cena (social.json#bond_rules)"
+        }
+      ]
     },
     {
       "to": "npc_hugo",

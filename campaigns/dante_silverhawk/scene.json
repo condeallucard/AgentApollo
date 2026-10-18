@@ -1,31 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "tarde da noite, gabinete do visconde no Solar Silverhawk",
+  "time_label": "manhã, quarto de Dante no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_edric",
+    "npc_otto",
     "npc_aden"
   ],
-  "situation": "Gabinete de Edric, quase uma da manhã. Dante disse sim com condição; Edric aceitou e ditou os termos: herdeiro em Wishiru, casamento com Clara como herdeiro, ele conta a Greta antes do pôr do sol, reino só na sala, exército só pelo suserano, Hugo sem humilhação, ninguém toca no mensageiro dos Goldhart (que parte ao amanhecer). A mão do pai está estendida sobre a mesa, esperando",
+  "situation": "Manhã do dia 2. O pacto do gabinete está fechado e Edric está curado em segredo. O mensageiro dos Goldhart partiu antes do sol com a carta de Ivo. Otto acordou Dante; o visconde comeu e não tossiu, e a cozinha comenta. Leon espera na biblioteca desde antes do desjejum. À tarde, Edric fala com Greta",
   "recent": [
-    "Reflexões de NPC e revisão de vínculo/fama do fim da sessão S0001",
-    "Dante aceita a biblioteca com Leon amanhã; Otto leva a vela; Aden não lê o visconde, diz que o peito dele vaza e oferece seguir a carta com mana de Ivo; no gabinete, Edric conta o que viu no jantar, abre as dívidas da casa, teme Wishiru, mostra o lenço com sangue ('Desde o inverno. Isso não sai desta sala.') e pergunta se Dante casa com a Goldhart pela casa",
-    "Meta: iniciativa de Leon com hora; Usurpação com locked_until; apelidos (os Cervos, Dan); M0003 esclarecida por memory.amend; plano de Edric como objeto e prazo do decreto agendado; agenda nos agendados que Dante conhece; ofício social de Ivo; fato da dívida; rumor vago antigo",
-    "Aden segue a carta de Ivo: vai ao castelão dos Eurus em Wishiru ('casca que Santo não fura'), sai ao amanhecer; Dante pergunta ao pai que filho ele leva, fala de casa independente, exército e 'sempre fui realeza'; Edric ri, grita que Isolde é consorte, diz que escolheu Dante, confessa que o mais capaz não é o legítimo, leva Dante a Wishiru e pergunta se, herdeiro, a casa vem antes da dele",
-    "Dante diz sim com condição (a família é o pai, a mãe e ele; Greta tem de saber; quer um reino; conta da carta de Ivo; lembra a estrada); Edric proíbe 'reino', deixa a carta ir, ensina 'rei que cobra é credor', dita os termos (herdeiro em Wishiru, conta a Greta amanhã, Hugo sem humilhação) e estende a mão"
+    "Dante diz sim com condição (a família é o pai, a mãe e ele; Greta tem de saber; quer um reino; conta da carta de Ivo; lembra a estrada); Edric proíbe 'reino', deixa a carta ir, ensina 'rei que cobra é credor', dita os termos (herdeiro em Wishiru, conta a Greta amanhã, Hugo sem humilhação) e estende a mão",
+    "Dante cura a doença do pulmão de Edric com a luz azul ('Kirchenlied: Extra Healing'); Edric respira fundo, diz que a luz não é de Milis, queima o lenço e aperta a mão do pacto; Dante dorme sem barreira; de manhã, Otto conta que o mensageiro saiu antes do sol, que o visconde comeu e não tossiu, e que Leon espera na biblioteca",
+    "Correção: recuperação de mana do sono do T000014",
+    "Fim da sessão S0002: reflexões e revisão de vínculo (fica) dos que não mudaram",
+    "Correção: reflexão de Edric e gancho do fio da sucessão"
   ],
-  "last_image": "A mão grande e trêmula do pai estendida por cima da mesa, entre o contrato de selo inteiro e o filho; o braseiro; a única luz na ala dos hóspedes",
+  "last_image": "Otto à porta do quarto com a toalha no braço, o sol da manhã, e Aden olhando a estrada do Sul por onde a carta já vai longe",
   "pending_menu": {
     "options": [
-      "Apertar a mão do pai: — Aceito, meu pai. Os seus termos e os meus.",
-      "Apertar a mão e pôr mais um termo: — Aceito. E quando o senhor contar a Greta, eu quero estar na sala.",
-      "Não apertar ainda, olhando o lenço guardado no peito dele: — Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.",
-      "Apertar a mão e pedir pela mãe: — Aceito. E minha mãe vai conosco a Wishiru.",
-      "[Aden] Perguntar a Aden, em pensamento, sem soltar os olhos do pai: *Pai, o que você viu na mana dele agora?*"
+      "Ir à biblioteca, onde Leon espera desde antes do pão: — Bom dia, Leon. Estou aqui. Pode perguntar.",
+      "Antes de Leon, procurar a mãe: — Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.",
+      "Descer ao desjejum e encontrar Clara à mesa: — Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?",
+      "Ir ao pátio de treino antes de tudo, sozinho, e deixar o corpo acordar com a espada de luz na mão.",
+      "[Aden] Perguntar a Aden, em pensamento, antes de sair do quarto: *Pai, como está a mana do visconde esta manhã?*"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000013"
+    "served_turn": "T000014"
   },
   "pending_question": null,
-  "updated_turn": "T000013"
+  "updated_turn": "T000017"
 }

@@ -5,10 +5,10 @@
       "title": "Dois herdeiros e um terceiro filho",
       "nature": "politico",
       "status": "active",
-      "hook": "Edric esconde uma tosse com sangue; Hugo quer ser nomeado antes que o pai mude de ideia, e o pai olha para Dante",
+      "hook": "Edric, curado em segredo, pactuou nomear Dante herdeiro em Wishiru e contar a Greta antes do pôr do sol do dia 2; Hugo ainda não sabe",
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 20,
         "next_tick_day": 162020
       },

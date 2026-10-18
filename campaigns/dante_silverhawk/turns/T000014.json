@@ -1,0 +1,518 @@
+{
+  "turn": "T000014",
+  "session": "S0002",
+  "base_revision": 13,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 60
+  },
+  "player_input": "(1) Sem apertar a mão ainda, olhando o lenço guardado no peito do pai: — Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso. (2) Conjura em voz alta: — Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing. (3) Aceita o pacto (aperta a mão depois da cura; aceita os termos de Edric, os dele já ditos). (4) Vai dormir; pula para a manhã do dia 2.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric"
+    ],
+    "summary": "Pede para ver o peito do pai e o cura com o canto 'Kirchenlied: Extra Healing'; aperta a mão do pacto; dorme e acorda de manhã"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "gm/patron.md",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-world-tick/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém acordado à janela da ala dos hóspedes olhando para o pátio no instante em que a luz azul enche o gabinete do visconde?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a única luz acesa da ala dos hóspedes é a de Mestre Ivo, que acabou de selar a carta e a entregou ao mensageiro; a janela do gabinete dá para o pátio e para essa ala; mas é perto da uma da manhã, a luz dura um canto só, e ele não tem razão para vigiar o gabinete",
+      "roll": 89,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000003"
+    }
+  ],
+  "resolution": "Kirchenlied: Extra Healing ('Kierchenlied' normalizado pelo DNA) não existe na ficha: resolvido pelo poder mais próximo. Doença natural (F0003; Aden viu doença no pulmão, não maldição nem veneno) responde à cura comum; doença é Desintoxicação (magic.json#other_healing), órgão danificado = degrau Avançado. Desintoxicação Santo em canto pleno (×3 grátis, 40 mana) + Cura Santo silenciosa (20, Coleta ×0,5); sem dado. Oráculo improvável: ninguém viu a luz; fio de Milis parado. Pacto fechado. Sono sem barreira, nada aconteceu. Vínculo Edric 2→3, amistoso. Fatos dos improvisos gravados",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Pelo papel NPC: o orgulho resiste e o cálculo vence; abre a camisa e aceita a cura. Curado, mantém o pacto (a palavra dada e o filho mais capaz provado de novo); reconhece a luz da estrada, avisa sobre os sacerdotes de Milis, queima o lenço, aperta a mão; manda o filho dormir",
+      "uses_knowledge": [
+        "K0018",
+        "K0001"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "respirando, grato, decidido",
+        "intentions": [
+          "Contar a Greta antes do pôr do sol",
+          "Guardar o segredo da cura e da luz azul",
+          "Comer como homem de trinta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Aprova a cura em três batidas e fica a noite no parapeito do quarto contando as estrelas que somem",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "aliviado, sereno"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Acorda Dante com água morna e as notícias da manhã (o mensageiro, o desjejum do visconde, Leon na biblioteca)",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "curioso, contente"
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Fora de cena: apagou a luz antes da cura; dorme; o mensageiro parte ao amanhecer com a carta",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Iniciativa da manhã: chega à biblioteca antes do desjejum, guarda a mesa da janela e espera Dante com a pergunta sobre a Noite das Flechas Azuis",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "ansioso, decidido",
+        "next_initiative": {
+          "day": 162003
+        }
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -20,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "plan",
+      "value": {
+        "goal": "G2",
+        "steps": [
+          {
+            "text": "Decretar à mesa a leitura do contrato em Wishiru diante do castelão dos Eurus",
+            "status": "done"
+          },
+          {
+            "text": "Ouvir no gabinete se o terceiro casa com a Goldhart pela casa",
+            "status": "done"
+          },
+          {
+            "text": "Saber do terceiro se, herdeiro, ele põe a casa antes da dele",
+            "status": "done"
+          },
+          {
+            "text": "Fechar o pacto do gabinete: os termos dele e os do filho (a mão apertada)",
+            "status": "done"
+          },
+          {
+            "text": "Contar a Greta, ele mesmo, antes do pôr do sol do dia 2 (SCH0007)",
+            "status": "pending"
+          },
+          {
+            "text": "Levar o contrato e Dante a Wishiru antes do fim da primavera (SCH0004)",
+            "status": "pending"
+          },
+          {
+            "text": "Diante do castelão, nomear Dante herdeiro pelo costume (F0002); Dante casa com a Goldhart como herdeiro",
+            "status": "pending"
+          }
+        ],
+        "current_step": 4
+      },
+      "reason": "pacto fechado com a mão"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Fechar o casamento com os Goldhart",
+          "priority": 5,
+          "status": "active"
+        },
+        {
+          "id": "G2",
+          "text": "Nomear Dante herdeiro em Wishiru, como pactuado no gabinete (a doença, curada, já não apressa: a palavra dada, sim)",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "a doença foi curada: o herdeiro não é mais pressa do corpo, é palavra dada"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 3,
+      "reason": "sobe por cena: vulnerabilidade e promessa no gabinete (social.json#bond_rules)"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "friendly",
+      "reason": "a cura sem cobrar e a mão apertada"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000014",
+      "reason": "gabinete"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "append",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000014",
+        "change": 1,
+        "attitude": "neutral → friendly",
+        "why": "no pior dia dele, o terceiro curou a doença do pulmão sem cobrar e apertou a mão do pacto: vulnerabilidade mostrada e promessa feita na mesma cena (social.json#bond_rules)"
+      },
+      "reason": "vínculo 2 → 3"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].clock.filled",
+      "value": 2,
+      "reason": "o pacto do gabinete: Edric decide nomear Dante herdeiro em Wishiru (avança por ação do PC)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro filho cura com uma luz azul que não é de Milis, a mesma da Noite das Flechas Azuis; curou a doença do meu pulmão no gabinete",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "O visconde desceu cedo ao desjejum, comeu com apetite e não tossiu nenhuma vez",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há alguém acordado à janela da ala dos hóspedes olhando para o pátio no instante em que a luz azul enche o gabinete do visconde? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No inverno de K449–450, dois curandeiros de Wishiru examinaram Edric: um cobrou vinte moedas de prata e receitou vinho quente; o outro olhou o lenço e não cobrou nada (dito por Edric, T000014)",
+      "about": [
+        "npc_edric"
+      ],
+      "tags": [
+        "saude"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A doença do pulmão de Edric (natural, não mágica, desde o inverno) foi curada por Dante no gabinete na madrugada do dia 2 da primavera de K450 (Desintoxicação e Cura, luz azul); só Edric viu, e ele queimou o lenço manchado; a tosse acabou",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "saude",
+        "segredo"
+      ],
+      "secret": true
+    },
+    {
+      "statement": "O pacto do gabinete está fechado: Dante apertou a mão de Edric e aceitou os termos dele (F0021) com os seus (a família é o pai, a mãe e ele; Greta tem de saber)",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_greta"
+      ],
+      "tags": [
+        "politica",
+        "heranca"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): luz azul de Desintoxicação em canto pleno tira a doença do pulmão de Edric (sai como fuligem) e a Cura fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "public_summary": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): uma luz azul tira a doença do pulmão de Edric (sai como fuligem) e fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno"
+    },
+    {
+      "type": "social",
+      "summary": "Edric reconhece a luz da Noite das Flechas Azuis, diz que não é a de Milis e manda Dante não cantar aquilo perto dos sacerdotes de Milis em Wishiru; queima o lenço manchado no braseiro ('isto também não sai desta sala'); estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "importance": 8,
+      "public_summary": "Edric diz que a luz não é de Milis e manda Dante não cantar aquilo perto dos sacerdotes em Wishiru; queima o lenço manchado no braseiro; estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, junto ao braseiro, aprova a cura em três batidas: 'Deu. Sem cobrar. Isso.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "world",
+      "summary": "Ao amanhecer do dia 2, o mensageiro dos Goldhart parte do solar pela estrada do Sul com a carta lacrada de Mestre Ivo ao castelão dos Eurus; ninguém da casa toca nele; Mila vê da torre",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "De manhã, Otto acorda Dante com água morna e conta que o mensageiro saiu antes do sol, que o visconde desceu cedo ao desjejum, comeu com apetite e não tossiu, e que Leon espera na biblioteca desde antes do pão",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_otto"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante cura a doença do pulmão de Edric com a luz azul ('Kirchenlied: Extra Healing'); Edric respira fundo, diz que a luz não é de Milis, queima o lenço e aperta a mão do pacto; Dante dorme sem barreira; de manhã, Otto conta que o mensageiro saiu antes do sol, que o visconde comeu e não tossiu, e que Leon espera na biblioteca",
+    "persistent": [
+      {
+        "kind": "secret",
+        "text": "Dante curou a doença do pulmão de Edric com a luz azul que não é de Milis; só Edric viu e mandou calar; não cantar perto dos sacerdotes de Milis em Wishiru",
+        "importance": 8,
+        "related": [
+          "npc_edric",
+          "pc_dante"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 360,
+    "rest": true
+  },
+  "scene": {
+    "time_label": "manhã, quarto de Dante no Solar Silverhawk",
+    "situation": "Manhã do dia 2. O pacto do gabinete está fechado e Edric está curado em segredo. O mensageiro dos Goldhart partiu antes do sol com a carta de Ivo. Otto acordou Dante; o visconde comeu e não tossiu, e a cozinha comenta. Leon espera na biblioteca desde antes do desjejum. À tarde, Edric fala com Greta",
+    "last_image": "Otto à porta do quarto com a toalha no braço, o sol da manhã, e Aden olhando a estrada do Sul por onde a carta já vai longe",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir à biblioteca, onde Leon espera desde antes do pão: — Bom dia, Leon. Estou aqui. Pode perguntar.",
+      "Antes de Leon, procurar a mãe: — Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.",
+      "Descer ao desjejum e encontrar Clara à mesa: — Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?",
+      "Ir ao pátio de treino antes de tudo, sozinho, e deixar o corpo acordar com a espada de luz na mão.",
+      "[Aden] Perguntar a Aden, em pensamento, antes de sair do quarto: *Pai, como está a mana do visconde esta manhã?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_aden",
+    "npc_otto",
+    "npc_mila",
+    "npc_leon",
+    "npc_ivo",
+    "npc_greta",
+    "fac_casa_goldhart",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, gabinete do visconde · primavera de K450, dia 2 · tarde da noite*\n\nA mão do pai continua estendida. A do filho não sobe para encontrá-la.\n\nOs olhos de Dante descem do rosto de Edric para o peito da camisa, onde o lenço dobrado em quatro faz um volume pequeno, quadrado, por cima do coração.\n\n— Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.\n\nEdric não recolhe a mão logo. Ela fica no ar mais um batimento, como se não tivesse entendido a ordem, e só então desce até a mesa e se apoia ali, pesada.\n\n— Curandeiros de Wishiru vieram no inverno — diz, baixo. — Dois. Um levou vinte moedas de prata e me receitou vinho quente. O outro olhou o lenço e não cobrou nada. — O canto da boca se repuxa. — Foi o pior dos dois.\n\nEle olha para o filho por um tempo longo. O orgulho trabalha no rosto dele, visível como uma cãibra. Depois, o cálculo vence, como sempre vence.\n\nOs dedos grossos desabotoam a camisa, um botão por vez. O peito que aparece ainda é largo, de espadachim, mas há uma sombra nele, uma magreza nova entre as costelas, e a respiração entra curta, rasa, como quem respira por cima de uma pedra.\n\nDante estende a mão aberta sobre o peito do pai, sem tocá-lo.\n\nE fala. Não alto. Mas cada palavra cai no gabinete com o peso de um sino que ainda não tocou.\n\n— Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing.\n\nO coro vem de longe.\n\nSó Dante o ouve: vozes sem corpo, muitas, altas e graves ao mesmo tempo, subindo de algum lugar que não é este mundo, uma ópera inteira cantada atrás de uma parede de séculos. E por baixo delas, devagar, solene, o SINO.\n\nUma badalada.\n\nA luz azul nasce na palma de Dante. Não é a luz amarelada da lamparina, nem a vermelha do braseiro. É azul de céu antes da tempestade, fria e limpa, e enche o gabinete inteiro de uma vez, os livros de contas, o contrato, a fita dourada, o rosto do visconde. Desce para dentro do peito dele como água desce numa raiz seca.\n\nDuas badaladas.\n\nEdric arqueja. A tosse sobe, a pior da noite, funda, e ele a deixa vir. O que sai não é sangue. É uma fuligem escura, um sopro sujo que a luz azul apanha no ar e desfaz em nada, como cinza que o vento leva. Por dentro, onde a mão de Dante não toca, a mesma luz corre devagar pelo pulmão ferido desde o inverno e fecha o que estava aberto, fio por fio.\n\nTrês badaladas. E o coro se cala, e o sino se cala, e o gabinete volta a ser de carvão e tinta velha.\n\nO visconde respira.\n\nFundo. Até o fim. O peito se enche como não se enchia desde que a neve caiu, e ele fica parado, a mão no tampo da mesa, ouvindo a própria respiração como quem ouve uma voz que achava morta.\n\nJunto ao braseiro, Aden ergueu o rosto. As mangas vazias estão quietas, mas alguma coisa na postura do velho mudou, como se um peso tivesse saído dos ombros dele. A voz vem dali, em três batidas, quase um sorriso:\n\n*Deu. Sem cobrar. Isso.*\n\nLá fora, do outro lado do pátio, a única luz da ala dos hóspedes já se apagou. Não há ninguém à janela. A noite inteira viu a luz azul, e a noite não conta nada a ninguém.\n\nEdric abotoa a camisa. Um botão por vez, de novo, mas agora as mãos não tremem.\n\n— Quatro anos atrás, na estrada, foi esta luz. — Não pergunta. — E não é a de Milis.\n\nUma pausa.\n\n— Em Wishiru há sacerdotes de Milis em toda esquina. — Os olhos azul-acinzentados estão úmidos, e ele não faz nada para escondê-los. — Não cante isso perto deles.\n\nTira o lenço do peito da camisa. Olha a mancha velha, a mancha nova. Joga o linho no braseiro, e o falcão bordado escurece e some nas brasas.\n\n— Isto também não sai desta sala.\n\nE estende a mão outra vez, por cima da mesa. A mesma mão grande, a da taça.\n\nAgora, firme.\n\nDante a aperta. A do pai é calejada, quente, e aperta de volta com uma força que o filho não sentia nele havia meses.\n\n— Os meus termos e os seus — diz Edric. — Amanhã eu falo com Greta. — Solta a mão e se recosta, e pela primeira vez na noite parece que a cadeira tem o tamanho certo. — Vá dormir, meu terceiro. Herdeiro com olheira não convence castelão.\n\nO corredor está escuro. A vela de Otto ainda queima num nicho da escada, quase no fim. Dante sobe pela beira do terceiro degrau, e a tábua não range.\n\nNo quarto, o sono vem como sempre vem para ele: fundo, inteiro, sem sonho. A rede azul do Blut Vene, acesa a vida toda sob a pele, se apaga com ele, e por cinco horas o terceiro filho do visconde dorme como qualquer outro homem, sem barreira nenhuma.\n\nAden fica sentado no parapeito da janela a noite toda, contando as estrelas que somem.\n\n*Solar Silverhawk, quarto de Dante · primavera de K450, dia 2 · manhã*\n\nO que acorda Dante é o sol, não o barulho. O barulho já passou.\n\nOtto está ao pé da cama, a libré azul passada, uma bacia de água morna nas mãos e o rosto de quem guarda uma fofoca boa demais para o próprio peito.\n\n— Bom dia, meu senhor. — Põe a bacia no lavatório. — O mensageiro dos Goldhart saiu antes do sol, pela estrada do Sul. Cavalo bom, alforje lacrado, ninguém da casa tocou nele. Mila viu da torre.\n\nPausa, o tempo de dobrar uma toalha.\n\n— E o visconde desceu ao desjejum antes de todo mundo. Pediu pão, queijo e mais pão. — Os olhos castanhos brilham. — A cozinha está dizendo que ele comeu feito homem de trinta, meu senhor. E que não tossiu nem uma vez.\n\nEle deixa a toalha no braço da cadeira e vai até a porta. Para ali.\n\n— O senhor Leon já está na biblioteca. Desde antes do pão, pelo que dizem. Guardou a mesa da janela.\n\nNa janela do quarto, Aden desceu do parapeito. Olha a estrada do Sul, por onde a carta já vai longe, e depois olha para o filho.\n\n`✨ Desintoxicação, encantada em canto pleno: a doença do pulmão sai · Cura, em silêncio: o pulmão fecha por dentro`\n`⚙️ Desintoxicação e Cura de rank Santo na ficha · canto pleno = sobrecarga ×3 sem mana extra (efeito Avançado: doença e órgão danificado) · mana 4000 → 3940 (40 + 20, a cura pela metade pela Coleta de Mana Pura) · descanso da noite: mana cheia`\n`🎲 Oráculo (improvável): alguém na ala dos hóspedes viu a luz azul? Não (excepcional): a luz de lá já tinha se apagado`\n`🤝 Edric Silverhawk: atitude neutra → amistosa · vínculo 2 → 3 (o pior dia dele, a cura, a mão apertada)`\n\n1. Ir à biblioteca, onde Leon espera desde antes do pão: — Bom dia, Leon. Estou aqui. Pode perguntar.\n2. Antes de Leon, procurar a mãe: — Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.\n3. Descer ao desjejum e encontrar Clara à mesa: — Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?\n4. Ir ao pátio de treino antes de tudo, sozinho, e deixar o corpo acordar com a espada de luz na mão.\n5. [Aden] Perguntar a Aden, em pensamento, antes de sair do quarto: *Pai, como está a mana do visconde esta manhã?*\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "desintoxicacao",
+      "spell_rank": "avancado",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 4000,
+      "mana_after": 3960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "luz azul em coro sobre o peito do pai: a doença do pulmão sai como fuligem pela respiração",
+      "velocidade": null,
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 20,
+      "mana_before": 4000,
+      "mana_after": 3980,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "a mesma luz azul fecha por dentro o pulmão ferido desde o inverno",
+      "velocidade": null,
+      "id": "c2"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [
+      "📅 agora, com o PC no lugar: Conversa com Leon na biblioteca, depois do desjejum — é cena: jogue-a; o evento sai do turno que a narra",
+      "📅 agora, com o PC no lugar: O mensageiro dos Goldhart parte do solar com a carta de Mestre Ivo para Wishiru — é cena: jogue-a; o evento sai do turno que a narra"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 14,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 420,
+    "label": "K450 Primavera 2, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000027",
+      "E000028",
+      "E000029",
+      "E000030",
+      "E000031"
+    ],
+    "knowledge": [
+      "K0159",
+      "K0160",
+      "K0161",
+      "K0162",
+      "K0163",
+      "K0164",
+      "K0165",
+      "K0166",
+      "K0167",
+      "K0168",
+      "K0169",
+      "K0170"
+    ],
+    "facts": [
+      "F0023",
+      "F0024",
+      "F0025",
+      "F0026"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0007"
+    ]
+  },
+  "applied_at": "2026-10-18T23:42:16+00:00",
+  "seal": "abe6d781a952ba0ee41f3c31a17c5a48af75baf0556f819a530c6e91720f69db"
+}

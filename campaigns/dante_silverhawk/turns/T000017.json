@@ -1,0 +1,94 @@
+{
+  "turn": "T000017",
+  "session": "S0002",
+  "base_revision": 16,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 420
+  },
+  "player_input": "Correção do GM no fechar: devolver a reflexão do T000009 que o agent_state do T000016 sobrescreveu; atualizar o gancho do fio da sucessão",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Correção: reflexão de Edric e gancho do fio da sucessão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_edric",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162000,
+          "text": "O terceiro segurou a noiva, o mago e o irmão numa só noite, sem levantar a voz; resta saber se serve à casa ou a ofusca",
+          "from_knowledge": [
+            "K0082",
+            "K0101",
+            "K0111"
+          ]
+        },
+        {
+          "day": 162001,
+          "text": "O terceiro me tirou da estrada duas vezes, a segunda sem cobrar; pediu um reino e eu proibi a palavra, não o homem",
+          "from_knowledge": [
+            "K0157",
+            "K0159",
+            "K0169"
+          ]
+        }
+      ],
+      "reason": "o agent_state.reflections do npc substitui a lista: devolve a do T000009"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Edric, curado em segredo, pactuou nomear Dante herdeiro em Wishiru e contar a Greta antes do pôr do sol do dia 2; Hugo ainda não sabe",
+      "reason": "o gancho dizia que Edric esconde a tosse; a tosse acabou (T000014)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 17,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 420,
+    "label": "K450 Primavera 2, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T23:43:19+00:00",
+  "seal": "809919d6ce603865ac18221de61042c62feca48aa094d6589a16edb655359fbb"
+}

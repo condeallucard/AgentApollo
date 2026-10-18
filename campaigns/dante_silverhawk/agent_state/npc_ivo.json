@@ -18,21 +18,22 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000012",
-    "decision": "Fora de cena: sela a carta ao castelão dos Eurus com mana e a dá ao mensageiro dos Goldhart para partir ao amanhecer",
+    "turn": "T000016",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0024"
+      "K0140",
+      "K0166"
     ]
   },
   "reflections": [
     {
-      "day": 162000,
-      "text": "A casca de mana do terceiro filho é o que o castelão quer saber, e o contrato me leva a Wishiru de qualquer jeito",
+      "day": 162001,
+      "text": "A carta foi; o castelão vai querer ver com os próprios olhos o que eu não atravessei",
       "from_knowledge": [
-        "K0024",
-        "K0108"
+        "K0140",
+        "K0166"
       ]
     }
   ],
-  "last_appearance_turn": "T000013"
+  "last_appearance_turn": "T000014"
 }

@@ -12,14 +12,13 @@
   "intentions": [
     "Perguntar a Dante, na biblioteca depois do desjejum, o que houve de verdade na Noite das Flechas Azuis"
   ],
-  "mood": "aliviado, ansioso",
+  "mood": "ansioso, decidido",
   "next_initiative": {
-    "day": 162001,
-    "at": "manhã"
+    "day": 162003
   },
   "last_decision": {
-    "turn": "T000010",
-    "decision": "Aliviado com o sim, marca a conversa para depois do desjejum na mesa da janela da biblioteca e agradece",
+    "turn": "T000014",
+    "decision": "Iniciativa da manhã: chega à biblioteca antes do desjejum, guarda a mesa da janela e espera Dante com a pergunta sobre a Noite das Flechas Azuis",
     "uses_knowledge": [
       "K0020"
     ]
@@ -35,5 +34,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000012"
+  "last_appearance_turn": "T000014"
 }

@@ -9,7 +9,13 @@
       "wants": "Ser o primeiro da casa de Dante",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000016",
+          "change": 0,
+          "why": "fim da sessão S0002: fica"
+        }
+      ]
     }
   ]
 }

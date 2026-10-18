@@ -450,6 +450,63 @@
         "day": 162001,
         "turn": "T000013"
       }
+    },
+    {
+      "belief": "No gabinete, Dante pede para ver o peito do pai e o cura em voz alta ('Kirchenlied: Extra Healing'): uma luz azul tira a doença do pulmão de Edric (sai como fuligem) e fecha o pulmão por dentro; Edric respira fundo pela primeira vez desde o inverno",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0159",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Edric diz que a luz não é de Milis e manda Dante não cantar aquilo perto dos sacerdotes em Wishiru; queima o lenço manchado no braseiro; estende a mão firme e Dante aperta: o pacto do gabinete está fechado",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O terceiro filho cura com uma luz azul que não é de Milis, a mesma da Noite das Flechas Azuis; curou a doença do meu pulmão no gabinete",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0169",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
     }
   ]
 }

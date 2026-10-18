@@ -416,6 +416,75 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0023",
+      "statement": "Há alguém acordado à janela da ala dos hóspedes olhando para o pátio no instante em que a luz azul enche o gabinete do visconde? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0024",
+      "statement": "No inverno de K449–450, dois curandeiros de Wishiru examinaram Edric: um cobrou vinte moedas de prata e receitou vinho quente; o outro olhou o lenço e não cobrou nada (dito por Edric, T000014)",
+      "about": [
+        "npc_edric"
+      ],
+      "tags": [
+        "saude"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0025",
+      "statement": "A doença do pulmão de Edric (natural, não mágica, desde o inverno) foi curada por Dante no gabinete na madrugada do dia 2 da primavera de K450 (Desintoxicação e Cura, luz azul); só Edric viu, e ele queimou o lenço manchado; a tosse acabou",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "saude",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000014",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0026",
+      "statement": "O pacto do gabinete está fechado: Dante apertou a mão de Edric e aceitou os termos dele (F0021) com os seus (a família é o pai, a mãe e ele; Greta tem de saber)",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_greta"
+      ],
+      "tags": [
+        "politica",
+        "heranca"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

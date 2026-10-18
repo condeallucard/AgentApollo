@@ -108,6 +108,26 @@
       ],
       "created_turn": "T000013",
       "resolved_turn": null
+    },
+    {
+      "id": "M0007",
+      "kind": "secret",
+      "text": "Dante curou a doença do pulmão de Edric com a luz azul que não é de Milis; só Edric viu e mandou calar; não cantar perto dos sacerdotes de Milis em Wishiru",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "events": [
+        "E000027",
+        "E000028",
+        "E000029",
+        "E000030",
+        "E000031"
+      ],
+      "created_turn": "T000014",
+      "resolved_turn": null
     }
   ]
 }

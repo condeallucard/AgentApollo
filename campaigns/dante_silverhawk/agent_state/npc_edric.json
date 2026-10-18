@@ -9,8 +9,8 @@
     },
     {
       "id": "G2",
-      "text": "Escolher herdeiro antes que a doença apareça",
-      "priority": 4,
+      "text": "Nomear Dante herdeiro em Wishiru, como pactuado no gabinete (a doença, curada, já não apressa: a palavra dada, sim)",
+      "priority": 5,
       "status": "active"
     }
   ],
@@ -30,11 +30,11 @@
         "status": "done"
       },
       {
-        "text": "Fechar o pacto do gabinete: os termos dele e os do filho (a mão estendida)",
-        "status": "pending"
+        "text": "Fechar o pacto do gabinete: os termos dele e os do filho (a mão apertada)",
+        "status": "done"
       },
       {
-        "text": "Contar a Greta, ele mesmo, antes do pôr do sol do dia 2 (SCH do pacto)",
+        "text": "Contar a Greta, ele mesmo, antes do pôr do sol do dia 2 (SCH0007)",
         "status": "pending"
       },
       {
@@ -46,23 +46,24 @@
         "status": "pending"
       }
     ],
-    "current_step": 3
+    "current_step": 4
   },
   "intentions": [
-    "Fechar o pacto com a mão",
     "Contar a Greta antes do pôr do sol",
-    "Que a tosse não saia do gabinete"
+    "Guardar o segredo da cura e da luz azul",
+    "Comer como homem de trinta"
   ],
-  "mood": "decidido, ferido no orgulho, aliviado",
+  "mood": "respirando, grato, decidido",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000013",
-    "decision": "Persuadido (sucesso automático pela escala, com sobra: mais rápido, conta a Greta amanhã e não depois de Wishiru). Pesa: o sim com condição serve ao objetivo (herdeiro capaz antes da doença); 'reino' fere o cálculo dele e vira proibição; a exigência de Greta ele aceita, mas quer contar ele mesmo; a carta de Ivo ele deixa ir por cálculo (parar o mensageiro é confessar medo, e o castelão vai querer ver o filho); o lembrete da vida salva fere o orgulho e vira lição ('credor'). Dita termos e estende a mão",
+    "turn": "T000016",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0018",
-      "K0001"
+      "K0157",
+      "K0159",
+      "K0169"
     ]
   },
   "reflections": [
@@ -74,8 +75,17 @@
         "K0101",
         "K0111"
       ]
+    },
+    {
+      "day": 162001,
+      "text": "O terceiro me tirou da estrada duas vezes, a segunda sem cobrar; pediu um reino e eu proibi a palavra, não o homem",
+      "from_knowledge": [
+        "K0157",
+        "K0159",
+        "K0169"
+      ]
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000013"
+  "last_appearance_turn": "T000014"
 }
