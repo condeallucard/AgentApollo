@@ -40,6 +40,21 @@
   Vila Alva renome 15 / reputação 60, epíteto do mundo "o da estrela azul"; Wishiru renome 5; (c) Usurpação como 4ª Suprema,
   travada até marco médio (F0009; ver Abertos, "Suprema travada sem campo").
 
+- 2026-10-18 · dante_silverhawk T000004–T000006 · **De quem é o pedágio?** → resolvido pelo jogador no turno meta T000007:
+  a ponte da estrada do Sul e o pedágio são dos Goldhart (fato F0014, esclarece F0001); pelo acordo, as carroças de Vila
+  Alva passam sem pagar e os Goldhart pagam as dívidas Silverhawk em prata pelo nome velho. A fala de Clara no T000004 e
+  `fac_casa_goldhart.resources` estavam certas; a leitura de F0001 ("pedágio dos Silverhawk") era a errada.
+- 2026-10-18 · dante_silverhawk T000005/T000007 · **Checagem de cânone Auswählen × Usurpação** (pedida pelo jogador) →
+  corrigido no turno meta T000007. Fontes: https://bleach.fandom.com/wiki/Auswählen e https://bleach.fandom.com/wiki/Yhwach
+  (Soul Distribution Power, Sankt Altar "Altar da Usurpação", Medallion, Consumption). Resultado: o Sankt Altar é o nome
+  certo do roubo de poder de inimigos (Ichibē, Bankai de Yamamoto pelo medalhão); o Auswählen retoma o poder dos próprios
+  Quincy que carregam o sangue/fragmento dele, com ou sem Schrift (Masaki, Kanae, depois os Sternritter), e mata os fracos.
+  Nuance: no cânone o Auswählen também atingiu quem não recebeu nada dele (Gerard, Mimihagi), e a absorção do Rei das
+  Almas é "Consumption", não Sankt Altar. Ficha: `Auswählen.effect` = retomar dos seus; `Sankt Altar.effect` com nota de
+  cânone; traço `usurpacao` só contra inimigos e nunca sobre quem carrega Letra ou fragmento dele. A ferida M0003 vale
+  para o Auswählen; o ciclo dar/receber de volta (consentimento ou morte do portador)/tomar só de inimigos foi para o fato
+  F0013, porque o texto de uma memória não pode ser emendado (ver Abertos, "Memória sem emenda").
+
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
@@ -75,8 +90,8 @@
   `cast`. Gravei só o traço (`kind: supreme`, `stage: null`, campo livre `locked: {until: "marco:medio", note}`) e
   `config.supreme_gifts` com 4; o poder entra em `abilities.heritage` no destrave, com reason `marco:medio:<feito>`. O engine
   ignora `locked` (e acusa `UNUSED_TRAIT`). Sugestão: campo oficial `traits[].locked_until: "marco:<tier>"`, lido pelo
-  `cast`/`check --tecnica` (recusa enquanto travado) e pulado no `UNUSED_TRAIT`. Nota de ficção: Usurpação toma; a memória
-  M0003 diz "nunca mais toma sem consentimento" — tensão boa, mas vale o autor saber.
+  `cast`/`check --tecnica` (recusa enquanto travado) e pulado no `UNUSED_TRAIT`. Nota de ficção (tensão com M0003) resolvida no
+  T000007 (ver Resolvidos, "Checagem de cânone"). Continua aberto só o campo `locked`, que segue fora do esquema.
 - 2026-10-18 · dante_silverhawk T000005 · **Rumor sem peça no montador.** A fama foi recusada (`FAME_UNSOURCED`) até eu pôr o
   rumor com `set rumors --from arquivo.json` (funciona, mas não está no `--help` nem na tabela de `engine/README.md`). O apelido
   do mundo foi para `world/fame.json#regions.<loc>.epithets` (o `as` do rumor é só para nome do PC na ficha). Sugestão: peça
@@ -92,14 +107,30 @@
   segue a natureza (Clara elite_mortal 15) e o tom não mexe em CD nem em vantagem; o custo vai para o papel NPC (a frase
   tocou a ferida dela, "ser parte de um acordo": atitude neutral → cold, vínculo fica 0, `rules/social.json#bond_rules`,
   regressão narrada com aviso). Sugestão: uma linha em `gm/dice_and_oracle.md` ("Quem resiste?") dizendo isso.
-- 2026-10-18 · dante_silverhawk T000004–T000006 · **De quem é o pedágio?** F0001 e K0022: os Goldhart ganham passagem sem
-  pedágio na ponte de Vila Alva (pedágio dos Silverhawk). Mas `fac_casa_goldhart.resources` lista "o pedágio da estrada do
-  Sul", e no T000004 Clara disse "A ponte da minha casa cobra passagem…"; o jogador respondeu nessa leitura ("estão abrindo
-  mão do pedágio"). No T000006 a resposta de Clara não diz de quem é a ponte. Sugestão: Daniel decidir (duas pontes? ou a
-  fala do T000004 estava errada) e gravar o fato num turno meta.
 - 2026-10-18 · dante_silverhawk T000006 · **Cabeçalho repetido.** O `narration_dna` manda repetir o cabeçalho só quando o lugar
   ou o período mudam; o pedido desta sessão foi abrir com ele. Repeti a mesma linha. Sugestão: dizer no `narration_dna` (ou em
   `policies/narration.md`) se o cabeçalho é por mensagem ou por cena.
+
+- 2026-10-18 · dante_silverhawk T000007 · **Memória sem emenda.** M0003 ("nunca mais toma sem consentimento") ficou ambígua
+  depois da correção de cânone, e não há operação para emendar ou anotar o texto de uma memória do PC. Esclareci com um fato
+  (F0013) que aponta para ela. Sugestão: peça `memory amend M… --note` (histórico preservado), ou um campo `clarified_by: F…`.
+- 2026-10-18 · dante_silverhawk T000008 · **`NAME_UNREGISTERED` em "Dan".** O `narration_dna` dá à voz de Isolde o apelido
+  "Dan", mas o vocabulário de nomes não lê apelidos de família e o aviso disparou; troquei por "filho". Sugestão: um campo
+  `aliases` (ou `nicknames` com quem usa) na ficha do personagem, lido por `name_vocab`.
+- 2026-10-18 · dante_silverhawk T000008 · **`agent_state.plan` livre.** O plano escondido de Edric (levar Dante a Wishiru e
+  decidir lá entre genro e herdeiro, F0002) foi gravado como texto solto; nada liga o plano à data do decreto nem a avisa.
+  O prazo do decreto ("antes do fim da primavera", F0015) também não virou agendamento (SCH não usado: não achei peça no
+  montador). Sugestão: peça `schedule <dia> <o quê> --npc` no `turn add`, e `plan` com `{goal, steps, due}`.
+- 2026-10-18 · dante_silverhawk T000008 · **Iniciativa do mundo vivo e testes.** Cena sem rolagem (nem 🎲 nem ⚙️): o
+  reconhecimento sincero a Clara não é tentativa de persuadir, e o pedido de desculpas com alfinetada não tem objetivo
+  resistido; as reações foram decisões de NPC. A iniciativa de Edric (a cada 3 turnos de cena) caiu aqui e virou o decreto
+  e a convocação ao gabinete; o plano ficou escondido. Clara fria → neutra por decisão dela (resposta sincera diante da
+  mesa), com histórico. Sugestão: nenhuma; só registro de que a regra "sem pedido resistido, sem teste" fechou bem.
+- 2026-10-18 · dante_silverhawk T000009 (fechar) · **Revisão de vínculo só lista.** O `session review` pediu revisão de 10 NPCs;
+  decidi que nenhum se move (uma noite só) e registrei isso no `resolution` do turno de reflexões, mas o review continua a
+  listar os mesmos NPCs, porque só conta mudança de `bond`. Sugestão: aceitar uma decisão "fica" (ex.: `npc … --bond-review
+  stay --why`) para o review dar a sessão por revista. Também: `PATRON_STINGY` (Aden 9 turnos sem bênção) anotado no
+  RETOMAR da campanha para a próxima cena 6+. Auditoria da sessão: 98 % (falha única: NO_IDS do T000006).
 
 - 2026-10-18 · dante_silverhawk T000003–T000004 · **Montador (`turn add`) em uso real**: T000003 (meta.config) saiu em
   1 chamada, 2,5 KB; T000004 (cena) em 2 chamadas (27 + 2 pedaços), 12,3 KB de conteúdo do mestre (15,5 KB no arquivo
