@@ -15,7 +15,7 @@ import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .apply import ApplyResult, ValidationFailed, apply_turn, turn_rel
+from .apply import ENGINE_FIELDS, ApplyResult, ValidationFailed, apply_turn, turn_rel
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, apply_op
@@ -29,6 +29,8 @@ def next_turn_id(c: Campaign) -> str:
 def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor: str | None = "") -> dict:
     meta = c.meta
     clock = c.clock
+    if actor == "" and (intent_type or "").startswith("creation."):
+        actor = None  # o turno de criação não tem ator (gm/character_creation.md §5)
     return {
         "turn": next_turn_id(c), "session": meta["session"]["current"], "base_revision": meta["revision"], "status": "proposed",
         "applied": None, "clock_before": {"absolute_day": clock["absolute_day"], "minute": clock.get("minute", 0)},
@@ -62,8 +64,6 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
 FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
            ("quest_", "quests"), ("loc_", "world/locations"))
 LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
-ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
-                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle"}
 FREE = "6. Outra ação (descreva)"
 WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts)\[(\d+)\]|\bevento (\d+)\b")
 

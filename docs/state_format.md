@@ -264,7 +264,10 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `magic.json#disciplines` (`BAD_DISCIPLINE`); Touki ∈ níveis de
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço
   `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
-  e `name`. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
+  e `name`, e `aliases` opcional (ex.: o nome de um estágio), que conta como nome registrado na narração.
+  A maldição escolhida que desliga a barreira sempre ligada declara
+  `mechanics.barrier_off_when: ["dormindo", …]` (condições de `combat.json#conditions`): com o portador numa delas,
+  o `attack` não barra. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
 - **Técnica** (`abilities.techniques[]`, `swordsmanship.json#technique_mechanics`):
   `{name, rank, effect, mechanics, source}`. `mechanics` só no vocabulário
   que o engine lê (`TECHNIQUE_MECHANICS`): `advantage {when, counter}`
@@ -411,7 +414,9 @@ adultos no nascimento (`CHILD_PARENTS`).
 
 `holder` = id de entidade, `_region_<loc>` ou `_faction_<fac>`. O que um
 NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
-facções de `faction_ids`.
+facções de `faction_ids`. `source: told` exige `via`: o id de quem contou, ou
+`"fora:<quem>"` para quem não tem ficha (ex.: `fora:barão Goldhart`), que não
+ganha conhecimento próprio.
 
 Item com `retracted: {"turn", "reason"}` foi anulado por `/retcon`: fica no
 arquivo, mas sai do `knows`, do `who-knows` e das decisões de NPC
@@ -493,6 +498,8 @@ Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/dice_and_o
   "open": [{"q": "A quem o moleiro deve?", "link": "a dívida é o motivo de envenenar a própria terra"}]}
 ```
 
+`truth.source` aceita, no turno que cria o mistério, `"@f<n>"` (o fato `facts[n]` do turno) ou `"@<n>"`
+(o evento `events[n]`): o `apply` troca pelo id que ele dá.
 `truth` é só do GM: o Narrador não a lê, e nada dela entra na narração antes de ser revelado. A
 revelação achada grava `found` (fato ou turno). O oráculo registra `thread` e `serves` (R<n>/Q<n>)
 ou `fishing` (os fios que a pergunta tocou sem `--thread`). O turno que investiga o mistério grava
@@ -517,6 +524,9 @@ Mistério retirado pelo jogador fica `dormant`, com a verdade guardada. Avisos: 
 `type`: `social | combat | encounter | travel | trade | discovery | death |
 faction | world | npc_offscreen | training | rest | quest | clock`.
 Encontro com monstro acima da faixa da região exige `cause`.
+Feito de antes da campanha, só num turno `creation.*`: `"happened"` (a data
+narrada, texto, ex. `"K446, inverno"`); `day` continua o do relógio e a crônica
+mostra a narrada (`EVENT_HAPPENED` fora da criação).
 Testemunhas e atores aprendem o `summary` como `witnessed`. Se o turno dá a
 só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 (≥ 25% das palavras da crença), o `apply` avisa

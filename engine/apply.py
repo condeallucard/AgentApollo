@@ -38,6 +38,9 @@ def _words(text: str) -> set[str]:
 
 
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
+# campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
+ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
+                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
 
 
 class ApplyResult(dict):
@@ -135,7 +138,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
-    f_ids = _apply_facts(c, turn, rep, end_abs)
+    f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
+    _resolve_truth_refs(c, rep, event_ids, f_index)
     r_ids = _apply_rumors(c, turn, rep, end_abs)
 
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
@@ -161,6 +165,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["pending"] += pending
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
+    _check_turn_size(c, turn, rep)
 
     if not rep.ok:
         c.discard()
@@ -196,6 +201,22 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
                        assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
+
+
+def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
+    """Teto do que o DM escreve num turno (universe.json#turn_size_cap): turno grande demais faz o DM se perder em sessão
+    longa (achado do Grok Bot, dante_silverhawk T000001 com 106 KB; decisão do autor, 2026-10-18)."""
+    cap = c.universe.manifest.get("turn_size_cap")
+    if not cap:
+        return
+    creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
+    limit = int(cap["creation" if creation else "default"])
+    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and not k.startswith("_")},
+                          ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if size > limit:
+        rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
+            " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
+            "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative"))
 
 
 def _warning_key(w: dict) -> tuple:
@@ -863,6 +884,20 @@ def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dic
         if stage.get("witnesses_fame") and witnessed and "world/fame.json" not in originals:
             rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
                                        f"— testemunhas = fama de anomalia (SM XI-5, §28)")
+    # o feito de antes da campanha (evento com 'happened', na criação) que destravou o estágio também foi visto: semeia a
+    # fama como em jogo (decisão do autor, 2026-10-18; achado do Grok Bot, dante_silverhawk item 8)
+    pc = c.meta.get("player_character")
+    rel = c.character_path(pc or "")
+    seen = any(e.get("happened") and set(e.get("witnesses") or []) - {pc} for e in turn.get("events", []) or [])
+    if not (seen and rel in originals and "world/fame.json" not in originals):
+        return
+    before = {p.get("name"): p.get("stage") for p in ((originals[rel] or {}).get("abilities") or {}).get("heritage", []) or []
+              if isinstance(p, dict)}
+    rose = [p.get("name") for p in (c.load(rel).get("abilities") or {}).get("heritage", []) or []
+            if isinstance(p, dict) and stages.get(p.get("stage") or "", {}).get("witnesses_fame") and before.get(p.get("name")) != p.get("stage")]
+    if rose:
+        rep.error("HERITAGE_FAME", f"{', '.join(rose)}: o feito de antes que destravou o estágio teve testemunha, e world/fame.json "
+                                   f"não muda — grave a fama na região (número proposto pelo GM, aprovado pelo jogador; SM XI-5, §28)")
 
 
 def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict) -> None:
@@ -1004,6 +1039,10 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             continue
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
+                                                   and ((turn.get("intent") or {}).get("type") or "").startswith("creation.")):
+            rep.error("EVENT_HAPPENED", f"evento {i}: 'happened' (a data narrada, texto) é só do feito de antes da campanha, "
+                                        f"num turno creation.*; em jogo o evento é do relógio")
         eid = c.next_id("event", "E", 6)
         ev["id"] = eid
         ev["turn"] = turn["turn"]
@@ -1118,8 +1157,9 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         if item.get("source") not in SOURCES:
             rep.error("SCHEMA", f"{where}: source inválida {item.get('source')}")
             continue
-        if item["source"] == "told" and not (item.get("via") and c.entity_exists(item["via"])):
-            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou")
+        via = str(item.get("via") or "")
+        if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
+            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")
         if item.get("domain") == "earth":
             ch = c.character(holder)
             if ch is None or ch.get("profile", {}).get("origin") != "reincarnated":
@@ -1171,8 +1211,9 @@ def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: di
     c.stage(rel, data)
 
 
-def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
-    ids = []
+def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> tuple[list[str], dict[int, str]]:
+    """Ids dos fatos gravados e o id de cada facts[n] do turno (o '@f<n>' da verdade do mistério)."""
+    ids, by_index = [], {}
     facts = list(turn.get("facts", []) or [])
     # a resposta do oráculo vira fato pelo registro dele, não pelo 'facts' que o turno preenchido pode ter trocado
     # (achado klein_caelwyn T000112: 14 de 42 respostas tinham sumido)
@@ -1180,7 +1221,7 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str
     facts += [{"statement": s, "by": "oracle", "about": []} for o in turn.get("oracle") or []
               if (s := f"{o.get('question')} → {o.get('answer')}") not in have]
     if not facts:
-        return ids
+        return ids, by_index
     data = c.load_copy("world/facts.json", {"facts": []})
     for i, f in enumerate(facts):
         if f.get("retract"):  # fato que nunca deveria ter sido gravado: só em /retcon aprovado, como conhecimento e rumor
@@ -1219,8 +1260,31 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str
                "established": {"turn": turn["turn"], "day": end_abs, "by": f.get("by", "event")}}
         data["facts"].append(rec)
         ids.append(fid)
+        by_index[i] = fid
     c.stage("world/facts.json", data)
-    return ids
+    return ids, by_index
+
+
+def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids: dict[int, str]) -> None:
+    """truth.source '@f<n>' (facts[n] do turno) ou '@<n>' (events[n]) vira o id que o apply acabou de dar: o mistério
+    nasce no mesmo turno do fato que fixa a verdade (achado do Grok Bot, dante_silverhawk C3; checks.json#mystery)."""
+    data = c.load_copy("threads.json", None)
+    changed = False
+    for t in (data or {}).get("threads", []) or []:
+        truth = (t.get("mystery") or {}).get("truth") if isinstance(t.get("mystery"), dict) else None
+        src = truth.get("source") if isinstance(truth, dict) else None
+        if not (isinstance(src, str) and src.startswith("@")):
+            continue
+        m = re.fullmatch(r"@(f?)(\d+)", src)
+        n = int(m.group(2)) if m else -1
+        rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
+        if rid is None:
+            rep.error("REF", f"fio {t.get('id')}: truth.source {src} não é fato nem evento deste turno "
+                             f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
+            continue
+        truth["source"], changed = rid, True
+    if changed:
+        c.stage("threads.json", data)
 
 
 def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, turn: dict) -> None:
@@ -1326,7 +1390,7 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     for ev in c.load(ev_rel, {"events": []}).get("events", []):
         if ev.get("id") in event_ids and int(ev.get("importance", 0)) >= 6:
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
-            when = f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
             off = " [fora de cena]" if ev.get("offscreen") else ""
             lines.append(f"- {when}{off}: {ev['summary']} ({ev['id']})")
     if mem.get("chronicle"):

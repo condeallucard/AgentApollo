@@ -96,6 +96,24 @@ class HeritageTest(SandboxCase):
             magic.plan_cast(self.reopen(), PC, "fogo", "iniciante", release="contida")  # fogo nativo: sem poder herdado
         self.assertEqual(ctx.exception.code, "RELEASE_LOCKED")
 
+    def test_release_stage_is_per_power(self):
+        """Achado do Grok Bot (dante_silverhawk, item 6): com dois poderes herdados na mesma disciplina, o estágio era o
+        do primeiro, e --release inicial valia para o que ainda está contido. O estágio é do poder (SM XI-5): com
+        estágios diferentes, --power diz qual. O redutor de custo segue valendo para a disciplina (decisão do autor)."""
+        sealed = dict(POWER, name="Selo Fundo", stage="contida")
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, stage="inicial"), sealed],
+                                    reason="marco:medio:sobreviveu ao cerco")])
+        c = self.reopen()
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "agua", "intermediario", release="inicial")
+        self.assertEqual(ctx.exception.code, "HERITAGE_AMBIGUOUS")
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "agua", "intermediario", release="inicial", power="Selo Fundo")
+        self.assertEqual(ctx.exception.code, "RELEASE_LOCKED")
+        cast = magic.plan_cast(c, PC, "agua", "intermediario", release="inicial", power="Maré do Fim")["cast"]
+        self.assertEqual(cast["heritage_power"], "Maré do Fim")
+        self.assertTrue(self.applied(self.cast_turn("inicial", power="Maré do Fim"))["ok"])  # o apply recomputa com o mesmo poder
+
     def test_trait_reduces_inherited_cost_only(self):
         eyes = {"id": "seis_olhos", "name": "Seis Olhos", "last_relevant_turn": None, "mechanics": {"heritage_cost_multiplier": 0.2}}
         self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", eyes),
@@ -225,6 +243,25 @@ class BodyAndBarrierTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
         self.assertEqual(ctx.exception.code, "NO_MANA")
+
+    def test_chosen_curse_turns_the_barrier_off_while_sleeping(self):
+        """Achado do Grok Bot (dante_silverhawk, item 4): a maldição que o jogador escolheu desliga a barreira numa
+        situação definida (origins.json#heritage.body_and_barrier.always_on_barrier.source_limits). O traço declara
+        mechanics.barrier_off_when com condições de combat.json#conditions; com o portador nela, o golpe passa."""
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [
+            {"id": "vazio", "name": "Infinito", "mechanics": {"always_on_barrier": "agua"}},
+            {"id": "sono_do_pai", "name": "O Sono do Pai", "mechanics": {"barrier_off_when": ["dormindo"]}}])])
+        tid = self.propose(intent={"type": "combat.attack"})
+        self.assertEqual(checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))["degree"], "blocked")
+        turns_mod.discard_turn(self.reopen(), tid)
+        self.play(state_changes=[op("rules", "append", PCF, "conditions", {"id": "dormindo", "since_turn": "T"})])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        self.assertNotEqual(res["degree"], "blocked")
+        self.assertIn("O Sono do Pai", res["line"])
+        for wrong in (["dormido"], [{"id": "dormindo"}], "dormindo"):
+            bad = [{"id": "sono", "name": "Sono", "mechanics": {"barrier_off_when": wrong}}]
+            self.assert_refused("SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.traits", bad)])
 
     def test_attack_never_writes_into_an_applied_turn(self):
         """Achado do Grok Bot (2026-10-18), caminho do próprio engine: o custo da Herança entrava no registro já

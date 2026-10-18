@@ -180,7 +180,7 @@ def cmd_cast(args) -> int:
     from . import magic
 
     c = Campaign.open(args.campaign)
-    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo)
+    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo, power=args.power)
     if args.escala or args.mana is not None:  # falar a magia: o engine escolhe rank e sobrecarga (rules/magic.json#speaking)
         if args.overcharge is not None:
             raise EngineError("BAD_ARGS", "com --escala ou --mana o engine escolhe a sobrecarga: tire --overcharge")
@@ -490,6 +490,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
+    sp.add_argument("--power", help="qual poder herdado se libera, quando a disciplina tem poderes em estágios diferentes")
     sp.add_argument("--metodo", help="Física Aplicada do Reencarnado: o princípio físico declarado (+1 rank efetivo, 1×/cena; SM 5-A)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 

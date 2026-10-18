@@ -215,6 +215,11 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
                 continue
+            off_when = R.trait_mechanics(u, trait).get("barrier_off_when")
+            if off_when is not None and (not isinstance(off_when, list) or not all(isinstance(x, str) for x in off_when)
+                                         or set(off_when) - set(u.rules("combat").get("conditions", {}))):
+                rep.error("SCHEMA", f"traço '{trait['id']}': barrier_off_when é lista de condições de rules/combat.json#conditions "
+                                    f"({off_when!r})", where)
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
             if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)

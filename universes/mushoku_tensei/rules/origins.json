@@ -107,6 +107,7 @@
           "spells": "feitiço contra o portador não passa pelo attack: o GM aplica a mesma régua (rank do feitiço × rank da barreira, custo pela tabela) com cast/roll no turno",
           "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)",
           "source_limits": "limite da obra-fonte que desliga a barreira (ex.: duas técnicas que lá não funcionam juntas) não vale: o sempre ligada é do projeto. Só a maldição que o próprio jogador escolheu pode desligá-la numa situação definida (traits.curses.custom) (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk))",
+          "off_when": "abilities.traits[].mechanics.barrier_off_when = [\"<condição de combat.json#conditions>\", ...] no traço da maldição: com o portador numa delas (conditions[].id), o engine attack não barra (rpg_adaptation, decisão do autor 2026-10-18; achado do Grok Bot, dante_silverhawk)",
           "outgoing": "só para o que entra: golpe, agarrão, toque e feitiço do portador saem com ela ligada; abrir ou desligar a barreira nunca é preço, condição nem opção de menu para ele lutar (interpretação generosa, SM §39 erro 32; achado klein_caelwyn T000190–T000192)"
         },
         "heritage_strike": {

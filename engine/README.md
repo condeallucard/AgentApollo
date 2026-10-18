@@ -26,7 +26,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |
 | `apply.py` | aplicação atômica de um turno: identidade, rolagens, operações, invariantes, NPCs, eventos, conhecimento, memória, tempo, cena |
 | `turns.py` | criar, montar por pedaços (`turn add`, abaixo), descartar e selar de novo (`turn reseal`) registros de turno; passagem de tempo (`time advance`) |
-| `magic.py` | `cast`: custo de mana × sobrecarga (acima de ×5, cada ×10 = +1 rank: ×50 = +2, ×500 = +3), Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--metodo "<princípio físico>"` = Física Aplicada do Reencarnado (+1 rank efetivo, 1×/cena; SM 5-A); `--release contida|inicial|total` usa um poder herdado até o estágio destravado (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`). Falar a magia (`rules/magic.json#speaking`): `--forma` obrigatória (`CAST_NO_FORM`), `--velocidade` só registro, `--escala <rank>` escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (`route_cast`, `SCALE_OUT_OF_REACH`), `--mana N` usa o maior degrau que cabe (`MANA_DECLARED_SHORT`); quem conjura em silêncio encanta por padrão com o canto pleno; o último rank só de conjurador desse rank (`effect_ceiling`); mista `agua+vento` (`BAD_MIXED`, `MIXED_RANK_TOO_LOW`) rola o CON pelo `cast --turn` (`cast_on_turn`) e o apply o lê do turno (`CAST_MIXED_CHECK`) |
+| `magic.py` | `cast`: custo de mana × sobrecarga (acima de ×5, cada ×10 = +1 rank: ×50 = +2, ×500 = +3), Canto de Amplificação, silenciosa, rank efetivo e dano pela ficha e tabelas (SM §15–§18, §34); `--metodo "<princípio físico>"` = Física Aplicada do Reencarnado (+1 rank efetivo, 1×/cena; SM 5-A); `--release contida|inicial|total` usa um poder herdado até o estágio destravado dele (SM XI-5: `RELEASE_LOCKED`, `EXHAUSTED`, teto ×10; com poderes em estágios diferentes na disciplina, `--power "<nome>"` diz qual, `HERITAGE_AMBIGUOUS`); traço com `mechanics.heritage_cost_multiplier` barateia o custo herdado (`BAD_COST_MULTIPLIER` fora de (0, 1]); o apply confere (`CAST_MISMATCH`, `RELEASE_EXHAUSTION`, `HERITAGE_FAME`). Falar a magia (`rules/magic.json#speaking`): `--forma` obrigatória (`CAST_NO_FORM`), `--velocidade` só registro, `--escala <rank>` escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (`route_cast`, `SCALE_OUT_OF_REACH`), `--mana N` usa o maior degrau que cabe (`MANA_DECLARED_SHORT`); quem conjura em silêncio encanta por padrão com o canto pleno; o último rank só de conjurador desse rank (`effect_ceiling`); mista `agua+vento` (`BAD_MIXED`, `MIXED_RANK_TOO_LOW`) rola o CON pelo `cast --turn` (`cast_on_turn`) e o apply o lê do turno (`CAST_MIXED_CHECK`) |
 | `sm_rules.py` | leis por região (`law_status`: `rules/laws.json` + `world/table_rules.json`, escopo mais específico vence; `CRIME_UNRECORDED` no apply); estruturas do Sistema Mestre no estado: antecedente, patrono, Herança, fama, domínio, escopo de regra, soberania de facção, recompensa de quest, preços praticados (`PRICE_RANGE`, `PRICE_DRIFT`), piso de população, patrono silencioso |
 | `domain.py` | `domain` (PIB, sentimento, alertas — SM §30), fechamento da estação (`--season`: renda − despesa + juros + tributo + projetos, estação mais antiga em aberto; o apply recalcula e exige evento e relatórios das pastas — `DOMAIN_SEASON_MISMATCH`, `DOMAIN_EVENT_REQUIRED`, `DELEGATION_REPORT`) e `fame` (SM §28) |
 | `validate.py` | validação da campanha inteira (invariantes do mundo; ficha derivada — `HP_DERIVED`, `PV_BELOW_RANK_FLOOR`, `AC_UNSOURCED`, `BAD_DISCIPLINE`, `BAD_TOUKI`, `MANA_CATEGORY`, `CASUAL_FEATS_MISSING`; técnica — `TECHNIQUE_MECHANICS`, `TECHNIQUE_INCOMPLETE`; monstro com números do rank — `MONSTER_STATS`, `MONSTER_RANK`) |
@@ -66,6 +66,8 @@ existia antes do lote recusa o lote inteiro (nada gravado; a mensagem diz a linh
 (JSON à mão) sai como pendente; sem pendente, "o turno já passa no apply". Nenhuma regra é copiada: o pedaço
 passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn_builder.md`.
 
+**Teto:** o que o DM escreve num turno (JSON compacto, sem os campos do engine) passa de `universe.json#turn_size_cap` (16 KB; 32 KB por etapa da criação) → `TURN_LARGE` (aviso, no `turn add` e no `apply`): divida o turno composto ou a criação em etapas. Medição e decisão do autor no próprio `universe.json`.
+
 ## Integridade
 
 - **Revisão + id de operação:** o turno declara `base_revision`; base velha
@@ -91,7 +93,7 @@ passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn
 Um universo novo precisa fornecer, em `universes/<u>/`:
 
 - `universe.json`: `attributes`, `attribute_aliases`, `ranks`,
-  `guild_ranks`, `max_reincarnated_per_campaign`, `presets`.
+  `guild_ranks`, `max_reincarnated_per_campaign`, `presets`; opcional `turn_size_cap.{default, creation}`.
 - `rules/attributes.json`: `modifier.base`, `modifier.divisor`,
   `derived.carry_capacity_kg.kg_per_point`, `derived.hp_max.rank_floor`,
   `scale_bands`, `task_bands.{casual_if_gap_at_least, social, threat}`,

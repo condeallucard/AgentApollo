@@ -877,6 +877,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
     bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
     brank = R.discipline_rank(u, tgt, bdisc) if bid else None
+    held = {x.get("id") for x in tgt.get("conditions", []) or [] if isinstance(x, dict)}
+    off = [(t.get("name"), sorted(held & set(R.trait_mechanics(u, t).get("barrier_off_when") or [])))
+           for t in (tgt.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
+    off = [(name, conds) for name, conds in off if conds]
+    if brank and off:  # a maldição escolhida desliga a barreira numa situação definida (origins.json#…always_on_barrier.off_when)
+        prov.append(f"barreira de {target} desligada: {off[0][0]} ({', '.join(off[0][1])}; mechanics.barrier_off_when)")
+        brank = None
     if brank:
         bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
         below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
