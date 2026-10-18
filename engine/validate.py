@@ -139,6 +139,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             _validate_monster(c, ch, rep, where)
         if prof.get("race") and stem != patron_id and u.race(prof["race"]) is None:
             rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
+        if prof.get("social_category") and prof["social_category"] not in u.rules("checks")["social_dc"]:
+            rep.warn("SOCIAL_CATEGORY", f"profile.social_category '{prof['social_category']}' fora de rules/checks.json#social_dc "
+                                        f"(o teste social contra a ficha recusa)", where)
         if prof.get("origin") == "reincarnated":
             reincarnated.append(stem)
         if ch.get("canon_ref") and u.canon_get(ch["canon_ref"]) is None:
@@ -220,8 +223,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                          or set(off_when) - set(u.rules("combat").get("conditions", {}))):
                 rep.error("SCHEMA", f"traço '{trait['id']}': barrier_off_when é lista de condições de rules/combat.json#conditions "
                                     f"({off_when!r})", where)
+            lock = trait.get("locked_until")  # travado até o marco: não se usa ainda (apply.py#_check_release_unlock)
+            tiers = [k for k in u.rules("progression")["milestones"] if k != "validation"]
+            if lock is not None and lock not in [f"marco:{t}" for t in tiers]:
+                rep.error("SCHEMA", f"traço '{trait['id']}': locked_until = 'marco:<{'|'.join(tiers)}>' ({lock!r})", where)
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
-            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive:
+            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive and not lock:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
         if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(a), int) for a in ("VIT", "AGI")):
             _validate_derived(c, ch, rep, where)

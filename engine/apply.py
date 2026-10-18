@@ -140,7 +140,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
-    r_ids = _apply_rumors(c, turn, rep, end_abs)
+    r_ids = _apply_rumors(c, turn, rep, end_abs, event_ids)
 
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
@@ -803,6 +803,17 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
             if not tiers & set(need):
                 rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
+    # traço travado até um marco (traits[].locked_until, achado do Grok Bot dante_silverhawk T000005): a trava sai pelo marco
+    order = [k for k in c.universe.rules("progression")["milestones"] if k != "validation"]
+    now = {t.get("id"): t for t in (after.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+    for t in (before.get("abilities") or {}).get("traits", []) or []:
+        lock = str(t.get("locked_until") or "") if isinstance(t, dict) else ""
+        if not lock or t.get("id") not in now or now[t["id"]].get("locked_until"):
+            continue
+        tier = lock.split(":")[-1]
+        need = order[order.index(tier):] if tier in order else order
+        if not tiers & set(need):
+            rep.error("TRAIT_LOCKED", f"{rel}: {t['id']} destrava ({lock}) só com reason 'marco:<{'|'.join(need)}>:<feito>'")
 
 
 def _check_patron_hidden(c: Campaign, turn: dict, rep: Report) -> None:
@@ -1314,7 +1325,7 @@ def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, tu
             c.stage(rel, kdata)
 
 
-def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[str]:
+def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids: list[str]) -> list[str]:
     ids = []
     rumors = turn.get("rumors", []) or []
     if not rumors:
@@ -1337,8 +1348,14 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int) -> list[st
         if r.get("as") and r["as"] not in pc_names(c):
             rep.error("REF", f"rumors[{i}]: 'as' '{r['as']}' não é nome do PC na ficha (profile.aliases, guild.alias)")
             continue
+        about_event = r.get("about_event")
+        if isinstance(about_event, str) and about_event.startswith("@"):  # '@n' = events[n] deste turno (turn add rumor --event)
+            about_event = (_resolve_event(turn, about_event, event_ids, c) or {}).get("id")
+            if about_event is None:
+                rep.error("REF", f"rumors[{i}]: about_event {r['about_event']} não é evento deste turno")
+                continue
         rid = c.next_id("rumor", "R", 4)
-        rec = {"id": rid, "about_event": r.get("about_event"), "about": r.get("about", []), "statement": r["statement"],
+        rec = {"id": rid, "about_event": about_event, "about": r.get("about", []), "statement": r["statement"],
                "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": end_abs,
                "reach": r.get("reach") or rumor_reach(c, r["origin"], end_abs), "delivered": []}
         if r.get("as"):
@@ -1365,7 +1382,8 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     ids = []
     persist = mem.get("persistent", []) or []
     resolve = mem.get("resolve_persistent", []) or []
-    if persist or resolve:
+    amend = mem.get("amend", []) or []
+    if persist or resolve or amend:
         data = c.load_copy("memory/persistent.json", {"items": []})
         for i, p in enumerate(persist):
             if p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
@@ -1383,6 +1401,12 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
                 continue
             target["status"] = "resolved"
             target["resolved_turn"] = turn["turn"]
+        for i, a in enumerate(amend):  # o texto nunca muda; a nota se acrescenta, como evento compensatório (achado do Grok Bot, M0003)
+            target = next((x for x in data["items"] if isinstance(a, dict) and x.get("id") == a.get("id")), None)
+            if target is None or not a.get("note"):
+                rep.error("REF", f"memory.amend[{i}]: id de memória persistente existente e note obrigatórios")
+                continue
+            target.setdefault("notes", []).append({"turn": turn["turn"], "note": a["note"]})
         c.stage("memory/persistent.json", data)
     # crônica: eventos de importância >= 6 (e texto explícito)
     lines = []

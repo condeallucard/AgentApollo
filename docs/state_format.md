@@ -237,11 +237,17 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`). No agent state: `trajectory` (o rumo do afeto;
   "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
-- **Natureza social** (`profile.social_category`, opcional: comum, profissional,
-  elite_mortal…, a tabela do SM §35): a CD de Persuasão, Intimidação,
-  Enganação e Intuição contra esta ficha (`--dc vs:<id>`). Grava-se uma vez,
-  quando a pessoa entra em teste social, e não muda por cena; do Santo para
-  cima o rank já dá a linha (`rules/checks.json#forms`; `SOCIAL_CATEGORY`).
+- **Ofício social** (`profile.social_category`, opcional: comum, profissional,
+  elite_mortal, santo_mente_treinada…, as linhas de `rules/checks.json#social_dc`):
+  o treino que soma à resistência social desta ficha (`--dc vs:<id>`): 10 + mod
+  do CAR (contra Persuasão e Intimidação) ou do CON (contra Enganação) +
+  `training` da linha (comum +0 … mente treinada +6). Sem categoria, comum; o
+  rank de arte não conta (`forms.social_vs_sheet`, decisão do autor de
+  2026-10-18). Grava-se uma vez e não muda por cena; valor fora da tabela,
+  `SOCIAL_CATEGORY`.
+- **Apelido** (`profile.aliases`, opcional): o nome de casa ou de rua ("Dan"),
+  registrado na narração como o nome; facção e local também têm `aliases`
+  (o apelido de corte, "os Cervos").
 - **Estilo de luta** (`profile.combat_style`, opcional, sobretudo no PC): como
   o personagem luta, nas palavras do jogador (ex.: "mãos nuas, nunca arma; a
   barreira fica ligada e é o aparar dele"). Sai na régua 📏 do `turn new` e
@@ -265,6 +271,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço
   `mechanics.touki_nato` (`BAD_TOUKI`, `TOUKI_RANK`); todo traço tem `id`
   e `name`, e `aliases` opcional (ex.: o nome de um estágio), que conta como nome registrado na narração.
+  Traço travado até um marco: `"locked_until": "marco:<menor|medio|maior|supremo>"` (fica fora do
+  `UNUSED_TRAIT`); a trava sai com reason `marco:<esse nível ou acima>:<feito>` (`TRAIT_LOCKED`), e o
+  poder que ela guarda só entra em `abilities.heritage` nesse turno.
   A maldição escolhida que desliga a barreira sempre ligada declara
   `mechanics.barrier_off_when: ["dormindo", …]` (condições de `combat.json#conditions`): com o portador numa delas,
   o `attack` não barra. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
@@ -448,7 +457,9 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
  "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
 
-Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
+O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
+sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
 `SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente) é cena: o
 tick o fecha com `"reminder": true` e lembra "📅 agora, com o PC no lugar"; o evento sai do turno que a
@@ -669,6 +680,8 @@ da sessão.
 ```
 
 `kind`: `promise | debt | wound | mystery | decision | consequence | secret | goal`.
+O `text` nunca se reescreve; um esclarecimento entra por `memory.amend: [{"id": "M0003", "note": "…"}]` no
+turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra embaixo da memória.
 
 - `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios

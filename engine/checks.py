@@ -159,13 +159,17 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
 
 def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tuple[int, str, int | None]:
     """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
-    tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite;
-    grupo = a maior. Devolve (cd, procedência, faixa da tarefa) — achado klein_caelwyn T000146."""
+    tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite (no
+    social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Devolve (cd, procedência, faixa da
+    tarefa) — achado klein_caelwyn T000146."""
     u = c.universe
     if not entry or not entry.get("resists_with"):
         raise EngineError("BAD_DC", "vs:<quem> pede --skill com 'resists_with' (rules/checks.json#skills); atributo cru: passive:<id>:<ATR>")
-    _, rentry = R.skill(u, entry["resists_with"])
-    cats = {k for k in u.rules("checks")["social_dc"] if k != "source"}
+    res = entry["resists_with"]
+    attrs = u.rules("attributes")["attributes"]
+    rentry = {"name": attrs[res]["name"], "attribute": res, "arts": []} if res in attrs else R.skill(u, res)[1]
+    table = u.rules("checks")["social_dc"]
+    cats = {k for k in table if k != "source"}
     bands = u.rules("attributes").get("task_bands", {}).get("social", {})
     found = []
     for who in [w.strip() for w in spec.split(":", 1)[1].split(",") if w.strip()]:
@@ -180,24 +184,20 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
         arts = dict(ab.get("disciplines") or {})
         if (ab.get("sword") or {}).get("rank"):
             arts["espada"] = ab["sword"]["rank"]
-        if entry.get("social"):  # SM §35: a natureza, nunca o atributo (rules/checks.json#forms.social_from_nature)
-            by_rank = (u.rules("checks")["forms"].get("rank_category") or {})
-            options = [(ch.get("profile") or {}).get("social_category")] + [by_rank.get(r) for r in arts.values()]
-            options = [o for o in options if o in cats]
-            if not options:
-                raise EngineError("SOCIAL_CATEGORY", f"{who}: teste social contra ficha usa a natureza dela (SM §35): grave uma vez "
-                                                     f"profile.social_category ({', '.join(sorted(cats))}), ou use vs:<categoria>")
-            cat = max(options, key=lambda k: R.social_dc(u, k))
-            v = R.social_dc(u, cat)
-            found.append((v, f"{who} {cat} {v} (natureza)", bands.get(cat)))
-            continue
         val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
-        ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
-        rk = max(ranks, key=u.rank_index) if ranks else None
-        rb = R.attack_bonus(u, rk) if rk else 0
-        rb = 0 if rb == "narrative" else int(rb)
+        if entry.get("social"):  # o atributo dele + o treino do ofício; o rank da arte não conta (rules/checks.json#forms.social_vs_sheet)
+            cat = (ch.get("profile") or {}).get("social_category") or "comum"
+            if cat not in cats:
+                raise EngineError("SOCIAL_CATEGORY", f"{who}: profile.social_category '{cat}' não é categoria ({', '.join(sorted(cats))})")
+            rk, rb, kind = cat, int(table[cat].get("training", 0)), "treino"
+        else:
+            ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
+            rk = max(ranks, key=u.rank_index) if ranks else None
+            rb = R.attack_bonus(u, rk) if rk else 0
+            rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
         v = 10 + R.modifier(u, val) + rb
-        found.append((v, f"{who} {rentry['name']} {v}" + (f" (rank {rk} {rb:+d})" if rb else ""), R.band_index(u, val)))
+        found.append((v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d})" if rb else ")"),
+                      R.band_index(u, val)))
     if not found:
         raise EngineError("BAD_DC", "vs: sem ninguém: vs:<id> ou vs:<categoria>, grupo separado por vírgula")
     dc = max(f[0] for f in found)

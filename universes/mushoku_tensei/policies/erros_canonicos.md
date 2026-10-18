@@ -22,7 +22,7 @@
 | 14 | Bênção sem porém / maldição removível com ouro | todo dom tem custo; maldição sai com Rei+, artefato ou entidade | `rules/origins.json#traits` |
 | 15 | Mundo de um lado só | as duas faces no mesmo peso | `policies/content.md` §3 |
 | 16 | Mago de rank alto "castando" dezenas de minutos | escala de obra por rank; silencioso sem cast time; precedente é piso | `rules/ranks.json#work_scale` |
-| 17 | CD subiu porque a cena é importante | CD social pela natureza do NPC | engine (`check --dc social:…` com faixa fixa) |
+| 17 | CD subiu porque a cena é importante | CD social da ficha (CAR + ofício) ou da natureza do extra | engine (`check --dc vs:…`) |
 | 18 | Receita tímida por medo de enriquecer | anti-miséria: praça × penetração × tíquete | `engine domain` (alerta); `rules/economy.json` |
 | 19 | Casa/facção sem soberania; regra sem escopo | soberania na 1ª aparição; escopo em toda regra | engine (`FACTION_SOVEREIGNTY`, `SCOPE_REQUIRED`) |
 | 20 | Mecânica de outro mundo (Voz do Mundo, painel de status, notificações) | gramática do Mundo de Seis Faces; progresso aparece na narrativa | `policies/narration.md`; camada `rpg_interpretation` adaptada |

@@ -124,7 +124,9 @@ def recap_text(data: dict) -> str:
         lines.append(f"❓ Pergunta pendente ao jogador: {sc['pending_question']}")
     if data["open_memory"]:
         lines.append("🤝 Pendências (memória persistente):")
-        lines += [f"   [{m['importance']}] {m['kind']}: {m['text']} ({m['id']})" for m in data["open_memory"]]
+        for m in data["open_memory"]:
+            lines.append(f"   [{m['importance']}] {m['kind']}: {m['text']} ({m['id']})")
+            lines += [f"      ↳ {n.get('note')} ({n.get('turn')})" for n in m.get("notes") or []]
     if data["threads"]:
         lines.append("🧵 Fios vivos:")
         for t in data["threads"]:
@@ -198,7 +200,7 @@ def session_review(c: Campaign) -> dict:
             scenes[d.get("npc")] = scenes.get(d.get("npc"), 0) + 1
         for s in t.get("state_changes") or []:
             f = str(s.get("file", ""))
-            if f.startswith("relationships/") and "bond" in str(s.get("path", "")):
+            if f.startswith("relationships/") and re.search(r"bond|history", str(s.get("path", ""))):  # "fica" = history com change 0
                 moved.add(f.rsplit("/", 1)[-1][:-5])
             fame_moved = fame_moved or f == "world/fame.json"
         born.update((t.get("assigned") or {}).get("events", []) + (t.get("assigned") or {}).get("rumors", []))

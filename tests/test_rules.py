@@ -491,17 +491,24 @@ class WhoResistsTest(SandboxCase):
         self.assertFalse(checks.run_check(self.c, PC, "CAR", "social:elite_mortal:16", vs="npc_bruno", rng=scripted(10))["roll"]["derived"])
         self.assertFalse(checks.run_check(self.c, PC, "INT", "17", rng=scripted(10))["roll"]["derived"])
 
-    def test_social_against_a_sheet_reads_the_nature_not_the_attribute(self):
-        """Medido na klein_caelwyn: a passiva de CAR daria 11–12 a conselheiros veteranos que o SM §35 põe em 14–16 (elite
-        mortal). Perícia social contra ficha usa a natureza gravada (profile.social_category) ou o rank pela linha do SM."""
-        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno"), "SOCIAL_CATEGORY")
+    def test_social_against_a_sheet_is_his_attribute_plus_the_trade(self):
+        """rules/checks.json#forms.social_vs_sheet (decisão do autor, 2026-10-18, achado do Grok Bot dante_silverhawk T000004):
+        o CAR dele contra o do PC, + o treino do ofício (social_category); o rank da arte não blinda a mente."""
+        res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 10)  # sem categoria = comum: CAR 10 → 10 + 0 + 0
+        self.assertIn("npc_bruno Carisma 10 (CAR 10)", res["provenance"])
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
-        res = checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", rng=scripted(10))
-        self.assertEqual(res["roll"]["dc"], 15)  # Bruno CAR 10 daria 10; a natureza dá 15
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="intimidacao", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 14)  # o conselheiro veterano resiste pelo ofício: 10 + 0 + 4
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "abilities.sword.rank", "santo",
                                     reason="marco:teste")])
         res = checks.run_check(self.reopen(), PC, None, "vs:npc_carla", skill="enganacao", vs="npc_carla", rng=scripted(10))
-        self.assertEqual(res["roll"]["dc"], 17)  # Santo: a linha 'Praticante Santo+ / mente treinada'
+        self.assertEqual(res["roll"]["dc"], 10)  # Santo de espada: a Intuição dela (CON 10), o rank não conta (antes, 17)
+        from engine.validate import validate_campaign
+        self.assertNotIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.social_category", "comerciante")])
+        self.assertEqual(self.code(PC, None, "vs:npc_carla", skill="persuasao", vs="npc_carla"), "SOCIAL_CATEGORY")
+        self.assertIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})  # klein_caelwyn: npc_matthias
 
     def test_social_form_still_needs_the_player_or_someone_who_resists(self):
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "comum")])

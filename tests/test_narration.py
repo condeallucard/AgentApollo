@@ -49,6 +49,14 @@ class NarrationAuditTest(SandboxCase):
             checks = self.audit(narrative=GOOD + "\n\n" + slip, player_input="seguro a abóbada", mentions=[PC, "npc_bruno"])
             self.assertFalse(checks["NO_EARTH"], slip)
 
+    def test_mechanics_line_in_a_code_span_is_not_prose(self):
+        """Achado do Grok Bot (dante_silverhawk T000006): a mesa pôs 🎲/⚙️ entre crases e o NO_IDS acusou a procedência
+        do engine (ficha, .json), que a linha mostra de propósito (policies/narration.md §6 item 2)."""
+        mech = GOOD + "\n\n`🎲 d20 14 + 3 = 17`\n`⚙️ CD 15 = passiva de quem resiste: npc_bruno (rules/checks.json#forms)`"
+        self.assertTrue(self.audit(narrative=mech, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
+        self.assertFalse(self.audit(narrative=GOOD + "\n\nBruno mostra `npc_bruno` no mapa.", player_input="sigo o rastro",
+                                    mentions=[PC, "npc_bruno"])["NO_IDS"])
+
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])
         for code in ("MENU", "AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):
@@ -182,6 +190,17 @@ class NarrationAuditTest(SandboxCase):
             op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits",
                {"id": "previsao", "name": "Olho da Previsão", "aliases": ["Vislumbre"]})])
         text = "Na sala, a Viscondessa e o Barão esperam; Ana, a Maré Serena, vê pelo Vislumbre o Zorvath chegar."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
+
+    def test_nicknames_of_factions_people_and_court_address_are_registered(self):
+        """Achados do Grok Bot (dante_silverhawk T000004, T000006, T000008): 'Vossa Senhoria', o apelido de corte de uma casa
+        ('os Cervos') e o apelido de família ('Dan') caíam no NAME_UNREGISTERED. Facção e local têm 'aliases' como a ficha
+        (profile.aliases) e o cânone; 'Vossa' é tratamento (narration.json#honorifics)."""
+        text = "Ela sorri: sim, Vossa Senhoria. Os Cervos chegaram, Dan, com o Zorvath."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Cervos", "Dan", "Zorvath"])
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("world", "set", "entities/factions/fac_guarda.json", "aliases", ["os Cervos"]),
+            op("rules", "set", f"entities/characters/{PC}.json", "profile.aliases", ["Dan"])])
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
     def test_persist_first_ignores_loose_words(self):

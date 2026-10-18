@@ -81,7 +81,8 @@ def cmd_turn_new(args) -> int:
 
     pc = c.character(c.meta.get("player_character") or "") or {}
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") else []
-    text = f"📝 {tid} criado: {path}"
+    header = turns.header_line(c, c.load(f"turns/{tid}.json"))
+    text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
     patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
@@ -96,7 +97,8 @@ def cmd_turn_new(args) -> int:
     if due:  # a dívida chega ao turno, não só ao recap: em 93 turnos os feitos foram pagos só com eco (achado klein_caelwyn T000093)
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
-    return _out(args, True, {"turn": tid, "file": str(path), "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "rewards_due": due}, text)
+    return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul,
+                             "rewards_due": due}, text)
 
 
 def cmd_turn_add(args) -> int:
@@ -119,6 +121,7 @@ def cmd_turn_add(args) -> int:
         return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
     text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (f" · eventos {' '.join(res['events'])}" if res["events"] else "")]
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
+    text.append(f"🧭 Cabeçalho: {res['header']}")
     return _out(args, True, res, "\n".join(text), warnings=res["warnings"])
 
 
@@ -421,8 +424,9 @@ def build_parser() -> argparse.ArgumentParser:
     tn.add_argument("--type", help="intent.type (ex.: social.persuade)")
     tn.add_argument("--json", action="store_true")
     tn.set_defaults(func=cmd_turn_new)
-    tadd = tsub.add_parser("add", help="pedaços no turno proposto (op|event|npc|know|fact|menu|set), validados pelo apply sem gravar; "
-                                       "sem pedaço lê um por linha da entrada; @arquivo lê do arquivo")
+    tadd = tsub.add_parser("add", help="pedaços no turno proposto, validados pelo apply sem gravar; sem pedaço lê um por linha da "
+                                       "entrada; @arquivo lê do arquivo", epilog=turns.PIECE_HELP,
+                           formatter_class=argparse.RawDescriptionHelpFormatter)
     tadd.add_argument("campaign")
     tadd.add_argument("piece", nargs=argparse.REMAINDER)
     tadd.add_argument("--json", action="store_true")
