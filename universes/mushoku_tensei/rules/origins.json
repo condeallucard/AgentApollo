@@ -45,7 +45,7 @@
         "zero conhecimento nativo no início",
         "atenção rara do Deus Dragão se o poder crescer muito"
       ],
-      "earth_knowledge_rule": "Conhecimento de domínio 'earth' é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica por conta própria (SM §5-A)",
+      "earth_knowledge_rule": "Conhecimento de domínio 'earth' (o saber da vida anterior: a Terra ou o mundo de onde a alma veio) é exclusivo do PC reencarnado; nenhum NPC nativo o cita, conhece ou replica por conta própria (SM §5-A)",
       "earth_teaching": {
         "source": "SM §5-A ('o saber É incopiável; o RESULTADO pode ser imitado') + decisão do autor (2026-10-05, achado klein_caelwyn T000036/T000040) — rpg_adaptation",
         "may_ask": "NPC que VIU o PC aplicar algo de origem Terra (gingado, golpe, método) pode PEDIR para aprender, descrevendo o efeito com palavras do mundo ('aquilo dos pés'), nunca com o rótulo da Terra",
@@ -106,6 +106,7 @@
           "rule": "engine attack contra o portador: golpe de rank ≤ ao da disciplina para antes do dado, sem custo; acima, custa a mana do rank do golpe (com o redutor da Herança se a disciplina é herdada) e para do mesmo jeito; sem mana para pagar, a barreira cai e o golpe passa. Sem rank (gente comum) = barrado",
           "spells": "feitiço contra o portador não passa pelo attack: o GM aplica a mesma régua (rank do feitiço × rank da barreira, custo pela tabela) com cast/roll no turno",
           "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)",
+          "source_limits": "limite da obra-fonte que desliga a barreira (ex.: duas técnicas que lá não funcionam juntas) não vale: o sempre ligada é do projeto. Só a maldição que o próprio jogador escolheu pode desligá-la numa situação definida (traits.curses.custom) (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk))",
           "outgoing": "só para o que entra: golpe, agarrão, toque e feitiço do portador saem com ela ligada; abrir ou desligar a barreira nunca é preço, condição nem opção de menu para ele lutar (interpretação generosa, SM §39 erro 32; achado klein_caelwyn T000190–T000192)"
         },
         "heritage_strike": {
@@ -113,7 +114,12 @@
           "rule": "engine attack --discipline <d>: o golpe (soco ou arma) é carregado pela técnica herdada — usa o rank da disciplina no acerto, no extra de dano (combat.json#sword_rank_extra_damage, corpo como arma) e na escala; custa a mana do rank × redutor da Herança, pago mesmo se errar (HERITAGE_STRIKE, NO_MANA)"
         }
       },
-      "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado",
+      "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado (emprestar não é ensinar: lent_power)",
+      "anchor": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk)", "field": "abilities.heritage[].discipline = \"heranca\" + anchor = \"<id de um traço da ficha>\"", "rule": "poder herdado sem disciplina natural (precognição, dar e retomar alma, sombra, mana pura) ancora num traço da ficha, como os Olhos e os Miko do mundo, em vez de ser forçado numa disciplina: o rank é o maior da ficha (disciplina ou espada), o custo é o da tabela (ranks.json#mana_cost) e estágios, sobrecarga e redutor valem igual; cast --discipline heranca. Nunca vira disciplina de nativo nem se treina à parte (sobe com o maior rank)"},
+      "absorption": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk); modelo: Rod of Absorption (D&D 5e), com teto por período", "field": "abilities.traits[].mechanics.mana_absorb = true (a mana volta por state_change com reason 'absorcao:<id do traço>')", "rule": "quando a barreira do portador para um feitiço que mira só ele, o portador recupera a mana do rank desse feitiço (ranks.json#mana_cost); com uma hora de concentração, puxa mana do ambiente no ritmo de um descanso leve. O total do dia (relógio) não passa do que um descanso leve recupera (magic.json#recovery.light_rest × mana máxima) nem da mana máxima: ABSORB_CAP", "not": "não absorve área, efeito que nasce dentro do corpo nem o que a barreira não parou; não cura nem dá rank"},
+      "lent_power": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk); modelo: 'Affects Others' (Mutants & Masterminds): o poder continua de quem empresta", "field": "traço do NPC com source \"dom:<id do PC>\" + no PC stats.mana.reserved = [{\"to\": \"<npc>\", \"trait\": \"<id>\", \"amount\": N}]", "rule": "o Reencarnado pode emprestar um fragmento do próprio poder a um NPC: no NPC ele é um traço (mechanics do vocabulário), nunca abilities.heritage nem o nome de uma técnica herdada (HERITAGE_NOT_PC continua); a mana máxima do PC fica reservada pelo valor emprestado enquanto o dom está fora (LENT_POWER); quando o NPC morre, o dom volta e a reserva sai", "not": "o NPC não aprende nem ensina o dom, e quem o recebe não o passa adiante"},
+      "teleport": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk); MT-CAN-10 continua valendo para o resto do mundo", "rule": "passo de sombra, portal ou chamar alguém pela Herança é poder de rank alto (santo+), com custo pela tabela e o limite negociado na criação (ex.: só até quem carrega um fragmento do PC, na mesma cidade); cada uso visto vira fama de anomalia (release_stages.*.witnesses_fame)"},
+      "descendants": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk)", "rule": "a Herança é da alma e não passa aos filhos; um filho pode nascer com uma afinidade ou um dom menor ligado ao do pai (eco), nunca o poder nem o nome das técnicas"},
       "translation_cases": {
         "cura_ofensiva": "Cura invertida: dano do rank que ignora armadura física; Touki resiste normal",
         "fogo_absoluto": "Fogo cujo teto não se extingue por meios de rank abaixo; liberação total = colateral real",
@@ -157,6 +163,7 @@
       "definido_na_criacao",
       "canonico"
     ],
+    "starting_power_floor": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk); modelo: Power Level (Mutants & Masterminds), aqui como piso", "note": "piso da proposta, nunca teto (a proposta erra para cima, SM XI-2); a ficha da klein_caelwyn é o exemplo do overpower. top_rank = o maior rank da ficha; every_rank = o mínimo de cada disciplina e da espada; mental_base = INT, CON e CAR de base. POWER_BELOW_DIAL avisa a ficha abaixo", "overpower": {"top_rank": "rei", "every_rank": "santo", "mental_base": 18}, "forte_escala_rapido": {"top_rank": "santo", "every_rank": "avancado", "mental_base": 16}},
     "travel": [
       "canonico",
       "reduzido",
@@ -208,6 +215,7 @@
     "curses": {
       "source": "SM §7",
       "compensation": "+2 pontos de atributo OU um dom menor",
+      "custom": "maldição sob medida (do jogador ou proposta pelo GM): vale se custa de verdade em jogo (aparece numa situação comum, ao menos uma vez por sessão ou arco), não se anula sozinha e põe o número em mechanics com o vocabulário das técnicas; por ser escolha do jogador, pode tocar o que a regra protege (ex.: desligar a barreira dormindo) (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, sessão zero de ulrich_silverhawk))",
       "removal": "quase impossível: rank Rei+ específico, artefato divino ou entidade — arco inteiro",
       "examples": [
         {
@@ -324,7 +332,7 @@
         {
           "id": "corpo_de_lenda",
           "name": "Corpo de Lenda",
-          "effect": "FOR/AGI/VIT 20 de nascença + Touki Refinado nato",
+          "effect": "FOR/AGI/VIT 20 de base ao nascer (marcos físicos somam por cima) + Touki Refinado nato (abilities.touki: refinado)",
           "mechanics": {"touki_nato": true}
         },
         {

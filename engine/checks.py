@@ -22,12 +22,14 @@ DEGREE_PT = {"critical_success": "SUCESSO CRÍTICO", "success": "SUCESSO", "fail
              "critical_failure": "FALHA CRÍTICA", "auto_success": "SUCESSO AUTOMÁTICO (escala)"}
 
 
-def actor_rank(ch: dict, rank_of: str | None) -> str | None:
+def actor_rank(ch: dict, rank_of: str | None, u=None) -> str | None:
     if not rank_of or rank_of == "none":
         return None
     ab = ch.get("abilities") or {}
     if rank_of in ("espada", "sword"):
         return (ab.get("sword") or {}).get("rank")
+    if u is not None:  # 'heranca' = poder ancorado num traço (rules/origins.json#origins.heritage.anchor)
+        return R.discipline_rank(u, ch, rank_of)
     return (ab.get("disciplines") or {}).get(rank_of)
 
 
@@ -41,7 +43,7 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     monster = target.get("monster") or {}
     if monster.get("guild_rank"):
         return R.guild_rank_as_rank(u, monster["guild_rank"])
-    same = actor_rank(target, rank_of)
+    same = actor_rank(target, rank_of, u)
     if same:
         return same
     ab = target.get("abilities") or {}
@@ -83,7 +85,7 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     ch, target = _who(c, actor), _who(c, vs) if vs else {}
     if ch is None or target is None:
         raise EngineError("REF", f"personagem inexistente: {actor if ch is None else vs}")
-    rank, trank = actor_rank(ch, rank_of), target_rank(c, target, rank_of, vs_rank)
+    rank, trank = actor_rank(ch, rank_of, c.universe), target_rank(c, target, rank_of, vs_rank)
     scale = R.scale_resolution(c.universe, rank, trank)
     line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}) vs {vs or 'oponente'} ({trank or '—'}) → {SCALE_PT[scale]} "
             "(rules/ranks.json#scale_resolution; sem dado)")
@@ -251,7 +253,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     value, notes = R.effective_attribute(u, ch, attr)
     touki_bonus = value - base_value
     mod = R.modifier(u, value)
-    rank = actor_rank(ch, rank_of)
+    rank = actor_rank(ch, rank_of, u)
     rank_bonus = R.attack_bonus(u, rank) if rank else 0
     if rank_bonus == "narrative":
         rank_bonus = 0
@@ -802,7 +804,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if discipline:
             tid_, allowed = _trait_mechanic(u, att, "heritage_strike")
             power = heritage_power(att, discipline)
-            drank = ((att.get("abilities") or {}).get("disciplines") or {}).get(discipline)
+            drank = R.discipline_rank(u, att, discipline)
             if discipline not in (allowed or []) or not power or not drank:
                 raise EngineError("HERITAGE_STRIKE", f"{attacker}: golpe carregado por '{discipline}' exige traço com "
                                                      f"mechanics.heritage_strike contendo a disciplina, técnica herdada nela e rank na ficha "
@@ -860,7 +862,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     trank = target_rank(c, tgt, "espada", None)
     # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
     bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
-    brank = ((tgt.get("abilities") or {}).get("disciplines") or {}).get(bdisc) if bid else None
+    brank = R.discipline_rank(u, tgt, bdisc) if bid else None
     if brank:
         bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
         below = rank is None or u.rank_index(rank) <= u.rank_index(brank)

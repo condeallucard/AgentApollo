@@ -105,6 +105,7 @@ def _apply_turn(c: Campaign, ref: str) -> ApplyResult:
     _check_laws(c, turn, rep, original_docs)
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
+    _check_absorption(c, turn, rep)
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
@@ -769,6 +770,36 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
             if not tiers & set(need):
                 rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
+
+
+def _check_absorption(c: Campaign, turn: dict, rep: Report) -> None:
+    """Absorção (rules/origins.json#origins.heritage.absorption): inc em stats.mana.current com reason 'absorcao:<traço>',
+    só com traço mana_absorb; o dia (relógio) não passa de um descanso leve × mana máxima."""
+    def absorbed(t: dict) -> list[dict]:
+        return [o for o in t.get("state_changes") or [] if str(o.get("reason") or "").startswith("absorcao:")]
+
+    ops = absorbed(turn)
+    if not ops:
+        return
+    u = c.universe
+    frac = float(u.rules("magic")["recovery"]["light_rest"])
+    day = (turn.get("clock_before") or {}).get("absolute_day")
+    earlier = [o for rel in c.listdir("turns") for t in [c.load(rel, {})] if t.get("status") == "applied"
+               and (t.get("clock_before") or {}).get("absolute_day") == day for o in absorbed(t)]
+    for rel in sorted({o.get("file") for o in ops}):
+        ch = c.load(rel, {}) or {}
+        mine = [o for o in ops if o.get("file") == rel]
+        traits = {t.get("id"): t for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+        if any(o.get("op") != "inc" or o.get("path") != "stats.mana.current" or not isinstance(o.get("value"), int)
+               or not R.trait_mechanics(u, traits.get(o["reason"].split(":", 1)[1]) or {}).get("mana_absorb") for o in mine):
+            rep.error("ABSORB_CAP", f"{rel}: absorção é inc inteiro em stats.mana.current com reason 'absorcao:<traço com "
+                                    f"mechanics.mana_absorb>' (rules/origins.json#origins.heritage.absorption)")
+            continue
+        cap = int(frac * int(((ch.get("stats") or {}).get("mana") or {}).get("max", 0) or 0))
+        total = sum(o["value"] for o in mine) + sum(int(o.get("value") or 0) for o in earlier if o.get("file") == rel)
+        if total > cap:
+            rep.error("ABSORB_CAP", f"{rel}: {total} de mana absorvida no dia > {cap} (um descanso leve: {frac:g} × mana máxima; "
+                                    f"rules/origins.json#origins.heritage.absorption)")
 
 
 def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

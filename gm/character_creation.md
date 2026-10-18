@@ -3,9 +3,10 @@
 > Fonte: SM §5, §5-A, §6, §7, §8, XI-1, XI-2, XI-4, XI-5, XI-5-A
 > (números e listas em `universes/mushoku_tensei/rules/origins.json`).
 > Mundo Pleno usa **Criação Express**: o formato pergunta-a-pergunta é
-> **PROIBIDO** (SM XI-2, M8). O GM propõe o build completo em UMA mensagem,
-> **erra para cima** e faz no máximo **3–4 perguntas** de decisão real em
-> toda a criação (SM XI-2, M5).
+> **PROIBIDO** (SM XI-2, M8), salvo pedido do jogador: então blocos de 2–3
+> decisões, cada um com a proposta pronta e para cima. O GM propõe o build
+> completo em UMA mensagem, **erra para cima** e faz no máximo **3–4
+> perguntas** de decisão real em toda a criação (SM XI-2, M5).
 
 ## 1. Campanha
 
@@ -37,7 +38,8 @@ sempre em profundidade total. Só o **personagem** tem diais.
    - raça e região (idiomas, cultura, como o mundo o trata) e contexto
      social (família, classe, ofício dos pais — berço importa, SM §8);
    - atributos (point buy 27 ou array 15/14/13/12/10/8 + bônus racial) —
-     ou o patamar que o dial de poder pede (até "já overpower"); PV e CA
+     ou o patamar que o dial de poder pede (até "já overpower"; piso em
+     `origins.json#mundo_pleno_dials.starting_power_floor`); PV e CA
      **saem** deles (PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; CA =
      10 + mod(AGI efetiva) + escola + armadura) — overpower se escreve com
      atributos, marcos, Touki e bênçãos com `mechanics`, nunca com número
@@ -132,6 +134,9 @@ na hora.
   político se houver política, quests locais (recompensa na faixa do rank,
   SM §24), conhecimento inicial, agent states, memória persistente
   (motivação, arrependimento);
+- Herança já em `inicial`: o feito que a abriu está na proposta aceita e
+  entra como evento, com reason `marco:medio:<feito>`; vínculo de antes, só
+  o declarado (`rules/social.json#romance`);
 - `scene` + `menu`; `narrative` com a descrição concreta do PC.
 
 ```bash

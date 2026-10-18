@@ -7,14 +7,15 @@
 ## Consultar
 
 ```bash
+python3 -m engine canon search badigadi       # acha o id por palavra (sem acento nem caixa)
 python3 -m engine canon get char_badigadi      # registro + notas "obra ≠ este mundo"
 grep -rn '"id": "loc_roa"' universes/mushoku_tensei/canon
 ```
 
 Cada registro traz `source` e a **camada** (`confidence`): `project`
 (arquivos do autor), `obra` (soma, nunca contradiz), `rpg_interpretation`
-(lacuna). Ao afirmar algo do mundo, cite o registro ou o invariante
-(`MT-CAN-NN`). `in_world: lenda` = boato dentro do mundo.
+(lacuna); o que se afirma cita o registro (AGENTS §10).
+`in_world: lenda` = boato dentro do mundo.
 
 ## Ordem de autoridade numa cena
 
