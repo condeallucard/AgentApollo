@@ -1,4 +1,4 @@
-# Notas do GM: Sessão Zero `ulrich_silverhawk` (só para o GM)
+# Notas do GM: Sessão Zero `dante_silverhawk` (só para o GM)
 
 > Acompanha `dev/grokbot_sessao0_proposta.md`. Nada foi criado: nenhum `engine new`, `turn new` ou `apply`, nenhuma edição fora destes dois arquivos. `campaigns/klein_caelwyn` foi só lido, para não repetir o patrono (lá é `npc_apeiron`, "Apeiron, o Ilimitado", domínio o Vazio e o infinito, presença `presente`). `campaigns/demo_roa` não foi aberto.
 
@@ -17,8 +17,8 @@
 | CA +5 do Vislumbre | teto do `olho_previsao` (`rules/origins.json#traits.magic_eyes`, `ac_max: 5`); o engine lê `mechanics.ac` em `engine/validate.py:312–316` |
 | Modificador | `rules/attributes.json#modifier` (floor((v−10)/2)) |
 | PV 28 pela fórmula → 300 | `rules/attributes.json#derived.hp_max` + `rank_floor.rei = 300`; o engine confere em `engine/validate.py:294–305` |
-| CA 21 | `rules/attributes.json#derived.ac`; Deus-Espada `ac: -1` em `rules/swordsmanship.json#schools.deus_espada.mechanics` |
-| Iniciativa +9 | `rules/attributes.json#derived.initiative` + `deus_espada.mechanics.initiative: 2` |
+| CA 22 (rev. 2) | `rules/attributes.json#derived.ac`: escola própria = 0, porque o engine lê `schools.get(school)` e escola fora do catálogo dá `{}` (`engine/validate.py:308`) |
+| Iniciativa +11 (rev. 2) | `rules/attributes.json#derived.initiative`; o engine soma `mechanics.initiative` das técnicas em `engine/checks.py:651–655` (+2 Passo Hirenkyaku, +2 Leitura) |
 | Velocidade 3× e 50× | `rules/attributes.json#speed_by_band` (AGI 25 = faixa 3 → ×3; +2 faixas pelo `speed_band` → faixa 5 → ×50) |
 | Mana 4000, sem ocupar Suprema | `rules/origins.json#origins.reincarnated.package.fator_laplace` + `slot_rule`; `rules/magic.json#mana_categories.calamidade` |
 | Custo ×0,5 | `rules/origins.json#origins.heritage.cost_reduction` (`heritage_cost_multiplier`, 0<m≤1) |
@@ -32,7 +32,7 @@
 | Patrono: campos e diais | `gm/patron.md`; `#patron.dials`, `#patron.knows` (não conhece o futuro) |
 | Asura, concubinato, Wishiru | `engine canon get` em `cult_casamento`, `cult_intimidade`, `cult_nobreza_asura`, `loc_asura`, `loc_wishiru`, `org_casas_greyrat`; `rules/social.json#marriage_and_family.customs.asura_nobreza` |
 | Casa nova com soberania | `rules/social.json#nobility.new_house_rule` (Silverhawk: vassala dos Eurus Greyrat, que respondem à coroa) |
-| Nome | `cult_nomes`: nome + casa no padrão COR+ANIMAL (Silver+hawk); Edric e Mirabel estão nos exemplos de Asura |
+| Nome | `cult_nomes`: nome + casa no padrão COR+ANIMAL (Silver+hawk); Edric (Isolde, renomeada pelo usuário, está nos exemplos de Shirone/sul) estão nos exemplos de Asura |
 | Conteúdo (consortes adultas, consentimento) | `policies/content.md` §1.2–1.3; `rules/social.json#romance` ("interesse é conquistado") |
 | Obra × projeto | `adaptation/obra_original.json`: sem Hitogami; o padrão `orsted` é bloqueado, por isso o Deus Dragão aparece **sem nome** e o Portão do Dragão vai marcado como *obra* |
 
@@ -67,7 +67,7 @@
    - o Portão do Dragão nem está registrado.
 3. **PC dando poder a NPC (Schrift) colide com a intransferibilidade.**
    - `rules/origins.json#origins.heritage.intransferable` + `engine/sm_rules.py:106–119` (`HERITAGE_NOT_PC`).
-   - Saída proposta: a Letra entra como **traço** do NPC (`source: "schrift:pc_ulrich"`), nunca `abilities.heritage` nem nome de técnica herdada.
+   - Saída proposta: a Letra entra como **traço** do NPC (`source: "schrift:pc_dante"`), nunca `abilities.heritage` nem nome de técnica herdada.
    - Falta campo de **mana reservada** (o tanque máximo cai enquanto a Letra está fora) e um fluxo de "o fragmento volta na morte → marco menor".
 4. **O dial overpower não tem número.** `rules/origins.json#mundo_pleno_dials.starting_power` só lista valores, e `gm/character_creation.md` diz "o patamar que o dial pede" sem tabela de ranks ou atributos. Calibrei pela ficha da klein_caelwyn: Rei numa disciplina, Santo nas outras, mental 18–20 de base.
 5. **PV:** `rules/attributes.json#derived.hp_max.formula` cita `bonus_touki_pv`, mas `engine/validate.py:295` não o usa (o Touki já entra pela VIT efetiva). Ou o termo é morto, ou é duplicação. Além disso, no Rei o piso (300) engole a fórmula (28), e atributo físico fica irrelevante para PV no topo.
@@ -124,12 +124,99 @@ A pesquisa web foi à parte: Bleach Wiki ~60 KB, mais uma busca de Mushoku.
 - `rg` e `sed` em `engine/` e `universes/mushoku_tensei/source/` (só leitura).
 
 ## 6. Para o turno de criação (quando o jogador aprovar)
-- `python3 -m engine new ulrich_silverhawk --preset mundo_pleno_v7 --pc pc_ulrich --title "O Rei que Reparte a Alma"`.
+- `python3 -m engine new dante_silverhawk --preset mundo_pleno_v7 --pc pc_dante --title "O Rei que Reparte a Alma"`.
 - Mesclar no `config`:
   - `origin: reincarnated_with_patron`, `starting_power: overpower`, `travel: reduzido`, `heritage: on`;
   - `background.soul = {name: "Yhwach", work: "Bleach (mundo paralelo)", kind: "alma", voice: …}`;
-  - `patron` completo (`npc_adnyeus`).
+  - `patron` completo (`npc_aden`).
 - Registro do turno:
   - reason `marco:medio:noite_das_flechas_azuis` para os poderes em `inicial`;
   - feitos casuais;
-  - entidades `npc_adnyeus`, `npc_edric_silverhawk`, `npc_mirabel`, os meio-irmãos e o local `Halsten` (com `fauna_band`, `size`, `population`).
+  - entidades `npc_aden`, `npc_edric_silverhawk`, `npc_isolde`, os meio-irmãos e o local `Vila Alva` (com `fauna_band`, `size`, `population`).
+
+
+---
+
+# Revisão 2 (2026-10-17, depois do merge de origin/main)
+
+## R2.1 O que mudou e por quê
+- **Merge relido.** O diff `c5f8c6f..HEAD` só mexe no cursor de retomada por mesa:
+  - `AGENTS.md` §2–3;
+  - `gm/save_and_resume.md`: agora `campaigns/<c>/RETOMAR.md` e `python3 -m engine retomar`;
+  - `engine/memory.py`, `engine/cli.py` e as skills de fechar/retomar.
+
+  Nenhuma regra de criação, Herança, patrono ou combate mudou. O primeiro `/sair` de `dante_silverhawk` grava `campaigns/dante_silverhawk/RETOMAR.md`.
+- **Nomes curtos:**
+
+  | Antes | Agora |
+  |---|---|
+  | Ulrich (PC) | Dante (`pc_dante`) |
+  | `ulrich_silverhawk` | `dante_silverhawk` |
+  | Adnyeus | Aden (`npc_aden`) |
+  | Halsten | Vila Alva |
+  | meios-irmãos sem nome | Hugo e Leon |
+  | Mirabel | Isolde (renomeada pelo usuário) |
+
+  Ficaram Edric, Silverhawk e os nomes do cânone (Asura, Wishiru, Eurus Greyrat). Os nomes das técnicas continuam os do Bleach, porque são vocabulário exclusivo do PC (`rules/origins.json#origins.heritage.names_are_pc_vocabulary`).
+- **Alma confirmada.** A seção "Divergência livre" se apoia em `#existing_character_paths.soul_echo.rule`: a voz guia **como** o PC diz e faz, nunca o faz agir sozinho. Ela também se apoia em AGENTS.md §13 (agentes nunca decidem pelo PC).
+- **Estilo do Rei**, construído só com o que o engine já lê:
+  - `abilities.sword = {school: "estilo_do_rei", rank: "rei"}`;
+  - dano pela Blut Arterie, isto é, `heritage_strike: ["terra", "golpe_divino"]` com `engine attack --weapon espada|desarmado --discipline terra`;
+  - acerto: mod FOR + bônus do rank Terra Rei;
+  - extra de dano `sword_rank_extra_damage.rei = 11d8`, que o desarmado também ganha porque `body = … or bool(discipline)` (`engine/checks.py:833`), o mesmo caminho do soco do Klein;
+  - custo `_heritage_cost` = 250 × 0,5 = 125 por golpe.
+
+  As técnicas só usam o vocabulário de `rules/swordsmanship.json#technique_mechanics.vocabulary`, com `source: criada:estilo_do_rei`:
+
+  | Técnica | Mecânica |
+  |---|---|
+  | Leitura do Todo-Poderoso | `advantage{when,counter}`, `ignores_parry_below`, `initiative 2`, `limit` |
+  | Palma de Blut Vene | `advantage`, `parries_spells` |
+  | Passo Hirenkyaku | `advantage`, `initiative 2` |
+  | Mão do Rei | `advantage` |
+  | Flecha do Indicador | `advantage` |
+
+  O aparar usa o rank de espada (`engine/checks.py:541–543`), por isso o Estilo foi para **Rei**.
+- **Sankt Zwinger em *inicial*.** Exige reason `marco:medio:noite_das_flechas_azuis` no turno de criação (`engine/apply.py:756–771`). O marco foi reescrito para incluir o primeiro santuário. O Kirchenlied completo entra como `canto_pleno` (`rules/magic.json#amplification_chant`).
+- **Pesquisa nova:**
+  - Bleach Wiki `Sankt_Zwinger`: o cânone não dá texto de encantamento além do nome, mais a fala de Royd sobre "a luz de Deus". As cinco faixas com numerais romanos e as colunas são canônicas. **O canto em português é suposição.**
+  - Bleach Wiki `Heizen`: é técnica de Gintō, com encantamento canônico "Renze Forumeru Vento i Gurāru".
+  - Sankt Altar e Qual Kreis não levam o rótulo Kirchenlied.
+- **Patrono `presente` com conversa mental.** Conciliei com `#patron.dials.presence_form.presente` ("nunca só voz dentro da cabeça"): ele tem corpo e lugar em cena (visível só a Dante), e a voz mental **vem do lugar onde ele está**. A forma `presente` já prevê "invocado (também em pensamento), responde do lugar onde está".
+- **Bênçãos que crescem:**
+  - `#patron.unasked_offer` (pequena, em cena de importância 6+);
+  - `#patron.asked_blessings.large_paths` (marco de arco e sonho);
+  - `rules/rewards.json#categories.bencao_melhoria` (`min_rank: A`) e `.bencao_nova` (`min_rank: S`).
+
+  Os estágios I/II/III de Olhos do Pai, Coroa de Letras e A Mão que Falta são criação desta mesa.
+- **Catálogo:** as bênçãos não propostas foram listadas de `rules/origins.json#traits` (origin_blessings minor/major, birth_blessings, magic_eyes, luck_option).
+- **Aparência:** Haschwalth (loiro, liso, longo, olhos claros, traços finos). A justificativa de CAR vem de `rules/attributes.json#everyday_impact` (18–20 "assombro"; 21+ "lenda ambulante") e do SM §5-A d.
+
+## R2.2 Lacunas novas (achados)
+22. **Não há como criar escola própria.**
+    - `rules/swordsmanship.json#schools` tem só Deus-Espada, Deus-Água e Deus-Norte, e nenhum doc ensina a criar uma.
+    - O engine aceita qualquer `abilities.sword.school` sem erro, mas uma escola fora do catálogo tem mecânica `{}` (`engine/checks.py:619–621`, `engine/validate.py:308`). Ela não dá CA, iniciativa, dano, `parry_advantage` nem `unarmed_as_weapon`.
+    - Falta um bloco `mechanics` de escola na ficha (no molde do `mechanics` de traço) ou um processo de dev para registrar escola nova em `swordsmanship.json`.
+    - Também falta régua para o rank de uma escola sem tutor nem precedente no mundo. `rules/progression.json#tutor` cobre "Rei+ sem ninguém acima", mas não a escola que só o PC tem.
+23. **O vocabulário de técnica não tem dano.** `technique_mechanics.vocabulary` não tem `damage` nem `damage_dice_fraction`; esses só existem em escola. Um estilo próprio de dano alto depende da Herança (`heritage_strike`), e um nativo com escola própria não teria saída.
+24. **Arma conjurada.** O `engine attack --weapon` não confere inventário (`engine/checks.py:795–796`), então a espada de mana funciona, mas qualquer PC também "tem" qualquer arma. Falta regra para arma conjurada: ela pode ser desarmada? Some se a mana acaba? A `nonlethal` trata como lâmina?
+25. **Aparar exige rank de espada** (`PARRY_NO_SWORD`, `engine/checks.py:542`). A Palma de Blut Vene é aparar pela Herança (barreira), mas só funciona porque o Estilo foi registrado como espada. Não existe "aparar pela disciplina".
+26. **`always_on_barrier` × aparar:** não está claro se o Blut Vene sempre ligado (que já barra golpe até Rei antes do dado) torna a aparada redundante, nem em que ordem o engine resolve as duas.
+27. **Kirchenlied e encantamento de outra obra.** `rules/magic.json#amplification_chant` define canto por tempo e efeito, não por texto. Não diz se um canto herdado precisa de texto, se o nome declarado basta, nem como um encantamento canônico de outra obra (Heizen) se encaixa. Também não há modelo de "item pré-carregado" como o Gintō: `#circles` fala de pergaminho de uso único (min Avançado), sem custo nem tempo de preparo.
+28. **A barreira-área de dano** (Sankt Zwinger fere quem entra) não tem regra. `rules/combat.json#barrier` só dá PV da barreira (10 × índice do rank) e quebra por diferença de 2 ranks, e esse PV é minúsculo na escala Rei (50).
+29. **Semântica do dial `presente`** × "voz mental": `presence_form.presente` proíbe "só voz dentro da cabeça". A mesa quer conversa telepática. A conciliação (voz mental que vem de onde ele está) é interpretação. Faltam ainda:
+    - quem mais vê o patrono `presente` (o doc diz "visível a quem o perfil da campanha diz", sem campo para isso);
+    - um campo de manifestação rara para terceiros.
+30. **Estágios de bênção não têm campo.** `rewards.json#categories.bencao_melhoria` só diz "amplia uma bênção" (`min_rank: A`). Não há `stage` nem escada de crescimento em `abilities.traits`, nem como o engine confere que o estágio novo veio de um feito A+. A escada I/II/III foi improvisada.
+31. **Bênção do patrono na criação** × `bencao_nova` (`min_rank: S`). Não está claro se o patrono pode dar, já na criação, bênçãos próprias fora do catálogo (Olhos do Pai, Coroa de Letras) ou se isso deveria esperar um feito S. Assumi que a criação é livre (XI-4 "sem limite, o conceito manda").
+32. **Rótulo de maldição × Miko:** as birth_blessings têm `social_rule` ("Mikos plebeus são POSSE do reino"), mas não está claro se um nobre de casa vassala (Dante) entra nessa regra.
+33. **Redundâncias sem regra:** Olho da Previsão e Visão Parcial do Futuro sobrepõem o Vislumbre, e o catálogo não diz se dois efeitos de CA de visão somam (`engine/validate.py:312–316` soma `ac` de todos os traços sem teto conjunto).
+34. **Nomes simples:** `cult_nomes` não tem lista de vilas e lugares pequenos de Asura, só nomes de pessoa. Vila Alva é criação da campanha, e o nome em português destoa um pouco do padrão europeu antigo. Isso é aceitável, mas não tem regra.
+
+## R2.3 Comandos novos (só leitura)
+- `git log --oneline -8`; `git diff c5f8c6f HEAD --stat` e nos caminhos `gm`, `universes`, `AGENTS.md`.
+- `rg` em `engine/checks.py` e `engine/validate.py` (escola, aparar, `heritage_strike`, iniciativa); leitura de `engine/checks.py:540–667` e `740–864`.
+- Releitura da ficha `pc_*` da klein_caelwyn (sword, techniques, `traits.mechanics`) e de `.agents/skills/rpg-patron/SKILL.md` e `rules/rewards.json`.
+- WebFetch: `bleach.fandom.com/wiki/Sankt_Zwinger` e `bleach.fandom.com/wiki/Heizen`.
+
+Volume extra lido: ~35 KB (engine ~20, rewards ~6, skill ~1,5, ficha ~2, diff ~5), mais ~8 KB de web.

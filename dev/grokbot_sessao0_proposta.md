@@ -1,145 +1,250 @@
-# Sessão Zero — Proposta de build (Criação Express)
+# Sessão Zero — Proposta de build (Criação Express) · revisão 2
 
-**Campanha:** `ulrich_silverhawk` · **Título:** *O Rei que Reparte a Alma*
-**PC:** `pc_ulrich` · **Nome nesta vida:** Ulrich Silverhawk · **Patrono:** `npc_adnyeus`
+**Campanha:** `dante_silverhawk` · **Título:** *O Rei que Reparte a Alma*
+**PC:** `pc_dante` · **Nome:** Dante Silverhawk · **Patrono:** Aden, o Rei Sem Mãos (`npc_aden`)
 
-Proposta completa numa mensagem. O que você não comentar fica aceito. No fim, **4 perguntas**.
+O que você não comentar fica aceito. Só uma decisão continua em aberto (no fim). As bênçãos extras da seção 9 são opcionais.
 
 ---
 
 ## 1. Origem e início
 - **Reencarnado com patrono** · poder **overpower** · herança **on** · deslocamento **reduzido** · ritmo **acelerado total** · dificuldade **narrativa**.
 - **Vida adulta:** 18 anos, primavera de K450 (nascido em K432).
-- **Caminho XI-5-A: Herança de alma, `kind: "alma"`.** A alma **é** a desse Yhwach paralelo, com outro nome e outro corpo. A voz dele guia como Ulrich fala e age. Ninguém no mundo reconhece o personagem nem a obra.
+- **Alma confirmada (`kind: "alma"`):** a alma **é** a de um Yhwach de um mundo paralelo, agora com outro nome e outro corpo.
+
+### Divergência livre (regra desta mesa)
+Dante **não é obrigado a repetir nenhuma escolha do Yhwach do cânone**: nem a guerra, nem o desprezo pelos "impuros", nem a fome de tomar. O cânone serve para três coisas: o **repertório** (poderes, costumes, memórias), a **voz** (majestade, calma, frases de duplo sentido) e o **peso** das lembranças.
+
+Para o GM:
+- quem decide o que ele faz é sempre o jogador;
+- nunca narre a Herança "puxando" Dante para o caminho do original;
+- nenhuma opção de menu sugere "o que Yhwach faria";
+- nenhum NPC ou patrono cobra fidelidade ao cânone.
 
 ## 2. Antecedente
-- **Quem foi:** Yhwach, Rei Quincy de um mundo de Bleach **paralelo**. Lá ele aceitou a trégua e uniu os Quincy **dando**, não conquistando. Reinou mil anos no Palácio de Prata do Lichtreich, aclamado pelo povo. A corte tinha costumes japoneses e um **palácio interno** no molde de *Os Diários da Boticária*: consortes adultas com posto, escolhidas por beleza e busto, com criadas-guardas e intriga de alcova.
-- **Perfil: especialista.** Domínios com vantagem plena:
-  - governo e corte (persuasão, intuição, conhecimento);
-  - guerra e comando (intimidação, conhecimento);
-  - leitura de almas e lealdades (intuição, percepção);
-  - liturgia e ritual (conhecimento, vontade).
-- **Como morreu:** quando o Equilíbrio das almas ruiu, a Guarda Real exigiu um novo Auswählen sobre os "impuros". Ele recusou, repartiu a alma inteira entre os súditos para segurar a capital e morreu vazio, como nasceu: sem ver e sem ouvir.
+- **Quem foi:** num mundo de Bleach paralelo, o Rei Quincy aceitou a trégua e uniu os Quincy **dando**, não conquistando. Reinou mil anos no Palácio de Prata, aclamado pelo povo. A corte seguia costumes japoneses e tinha um **palácio interno** no molde de *Os Diários da Boticária*: consortes adultas com posto, escolhidas por beleza e busto.
+- **Perfil: especialista.** Domínios:
+  - **governo e corte:** persuasão, intuição, conhecimento;
+  - **guerra e comando:** intimidação, conhecimento;
+  - **leitura de almas:** intuição, percepção;
+  - **liturgia e ritual:** conhecimento, vontade.
+- **Como morreu:** quando o Equilíbrio das almas ruiu, a Guarda Real exigiu um novo Auswählen. Ele recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio, como nasceu.
 
 ## 3. Raça, região e berço
-- **Humano.** O "quincy" está na **alma**, como Herança intransferível e única. Para o mundo, ele é uma anomalia sem nome.
-- **Asura, Wishiru** (terras da Casa Eurus Greyrat, o portão dos mercadores do Sul). É o reino mais rico do mundo, com **concubinato oficial com posto** e sucessão disputada como esporte da elite. Fala a Língua Humana com sotaque asurano e foi educado por tutores, como todo nobre.
-- **Família (criação da campanha):** terceiro filho do **Visconde Edric Silverhawk** (vassalo dos Eurus Greyrat, senhor da vila-mercado de **Halsten**) com **Isolde**, consorte de segundo posto. Os dois meio-irmãos legítimos disputam a herança. Ele é o bastardo de berço alto que o pai não sabe se esconde ou se exibe.
-- O poder militar dele não decide a política: título, sucessão e alianças continuam sendo jogo de verdade.
+- **Humano.** O "quincy" está na **alma**: é Herança única e intransferível.
+- **Asura, Wishiru** (terras da Casa Eurus Greyrat, o portão dos mercadores do Sul). Lá o concubinato é oficial, com posto, e a sucessão é disputada como esporte de nobre.
+- **Família:** terceiro filho do **Visconde Edric Silverhawk** (vassalo dos Eurus Greyrat, senhor da **Vila Alva**, na estrada do Sul) com **Isolde**, consorte de segundo posto. Os meios-irmãos legítimos, **Hugo** e **Leon**, disputam a herança.
+- A força dele não resolve a política: título, sucessão e alianças continuam sendo jogo de verdade.
 
 ## 4. Atributos, PV e CA
 
 | | Ficha | Fonte | Efetivo | Mod |
 |---|---|---|---|---|
 | FOR | 20 | Corpo de Lenda | **24** (+4 Touki Refinado) | +7 |
-| AGI | 21 | Corpo de Lenda + 1 marco físico | **25** (+4 Touki) | +7 |
-| VIT | 21 | Corpo de Lenda + 1 marco físico | **25** (+4 Touki) | +7 |
+| AGI | 21 | Corpo de Lenda + marco físico | **25** (+4) | +7 |
+| VIT | 21 | Corpo de Lenda + marco físico | **25** (+4) | +7 |
 | INT | 18 | dial overpower | 18 | +4 |
 | CON | 20 | dial overpower | **24** (+4 Vislumbre) | +7 |
-| CAR | 20 | dial overpower; a beleza nova se compra aqui | **24** (+4 Distribuição) | +7 |
+| CAR | 20 | dial overpower; a beleza é comprada aqui (SM §5-A) | **24** (+4 Distribuição) | +7 |
 
-- **PV** = 10 + 2×mod(VIT 25 → +7) + 2×marcos físicos (2) = 28. O piso do rank Rei é 300, então **PV 300**.
-- **CA** = 10 + mod(AGI +7) + escola (Deus-Espada −1) + armadura (0) + Vislumbre (+5) = **21**.
-- **Iniciativa:** **+9** (+7 de AGI, +2 da escola).
-- **Velocidade:** corre a 3× uma pessoa comum; com o Hirenkyaku, a **50×**.
+**CAR 20 de ficha** é o teto mortal: quando ele entra, a sala reage e comenta. **Efetivo 24** é "lenda ambulante". É isso que paga o rosto da seção 13 e a presença de rei.
 
-## 5. Caminho, ranks e mana
-- **Híbrido.** Conjuração **silenciosa** em todas as disciplinas que domina.
-- **Ranks:**
-  - **Rei:** Barreira e Terra.
-  - **Santo:** Fogo, Vento, Cura, Golpe Divino e Invocação.
-  - **Avançado:** Água e Desintoxicação.
-  - **Espada:** Deus-Espada Santo, com **Touki Refinado** nato.
-  - Título público: **Rei**.
-- **Mana: Calamidade (4000)**, pelo Fator Laplace no teto (não ocupa Suprema). A pressão de mana dele faz fugir quem está 3+ ranks abaixo.
+- **PV:** 10 + 2×(+7) + 2×2 marcos = 28. O piso do rank Rei é 300, então **PV 300**.
+- **CA:** 10 + 7 (AGI) + 0 (escola) + 0 (armadura) + 5 (Vislumbre) = **22**.
+- **Iniciativa:** +7 (AGI) + 2 (Passo Hirenkyaku) + 2 (Leitura do Todo-Poderoso) = **+11**.
+- **Velocidade:** corre a 3× uma pessoa comum; com o Hirenkyaku, **50×**, e chega a qualquer ponto da luta num movimento.
+
+## 5. Ranks e mana
+- **Rei:** Barreira, Terra e o **Estilo do Rei** (a escola de luta própria, seção 7).
+- **Santo:** Fogo, Vento, Cura, Golpe Divino, Invocação.
+- **Avançado:** Água, Desintoxicação.
+- **Touki Refinado** nato. Conjuração silenciosa em tudo. Título público: **Rei**.
+- **Mana Calamidade (4000)** pelo Fator Laplace. Os feitiços da Herança custam **metade** (Coleta de Mana Pura).
 
 ## 6. Herança: Yhwach, mapeada por efeito
-**O conceito:** os magos daqui dão **elemento** à mana, e o Touki é mana presa no corpo. Ulrich é o único que **colhe mana pura** do ar, da terra e dos restos de feitiços próximos, e a **solidifica sem elemento**: flechas, lâminas e escadas de luz azul-branca que estouram numa estrela de cinco pontas. O paralelo mais próximo na obra (*obra*, fora do cânone do projeto) é o **Portão do Dragão** do Deus Dragão, um círculo que engole mana e racha quando enche. Ulrich faz isso com a alma, **e guarda o que engoliu**.
+**O conceito:** os magos daqui dão **elemento** à mana. Dante é o único que **colhe mana pura** (do ar, da terra, dos restos de feitiço à volta) e a **solidifica sem elemento**, em luz azul-branca que estoura numa estrela de cinco pontas. O paralelo na obra é o **Portão do Dragão** do Deus Dragão, que engole mana e racha quando enche (*obra*, fora do cânone do projeto). Dante faz o mesmo com a alma, **e guarda o que engoliu**.
 
-Formato: nome · efeito · disciplina e rank · estágio destravado.
+Cada linha: efeito · disciplina e rank · estágio destravado.
 
-- **Coleta de Mana Pura** · todo feitiço herdado custa **×0,5** · passivo.
-- **Blut Vene** · barreira **sempre ligada**: golpe até Rei para sem custo; acima, paga a mana do rank do golpe · Barreira Rei · *inicial*.
-- **Blut Arterie** · golpe de espada ou soco carregado pelo rank de Terra ou Golpe Divino · Rei · *inicial*.
+- **Coleta de Mana Pura** · custo ×0,5 · passivo.
+- **Blut Vene** · barreira **sempre ligada**: para golpe até Rei sem custo; acima disso, paga a mana do rank do golpe · Barreira Rei · *inicial*.
+- **Blut Arterie** · soco ou espada carregados pelo rank de Terra ou Golpe Divino · Rei · *inicial*.
 - **Blut Vene Anhaben** · a casca devora o feitiço que a toca e devolve a mana do rank dele · Barreira Rei · *contida*.
-- **Sankt Altar** · pentagrama de cinco orbes: feitiço ou técnica até Rei morre no ar e a mana vai para ele · Barreira Rei · *contida*.
-- **Sankt Zwinger** · pentagrama que protege ou aprisiona uma área · Barreira Santo · *contida*.
-- **Heilig Pfeil / Erobern** · flechas e rajadas disparadas do **dedo**, sem arco · Terra Rei · *inicial*.
-- **Sankt Bogen / Espada Larga de Reishi** · arco gigante que dispara sozinho; a flecha vira espada · Terra Rei · *inicial*.
-- **Qual Kreis** · anel de arcos cercando o alvo · Terra Santo · *contida*.
-- **Solidificação** · tronos, pontes e escadas de mana sólida, na escala de obra · Terra Rei · *contida*.
-- **Chamas Azuis** · queimam o que não queima; nada de rank abaixo as apaga · Fogo Santo · *contida*.
-- **Onda Concussiva** · pressão invisível que arremessa ou esmaga · Vento Santo · *contida*.
+- **Kirchenlied: Sankt Zwinger** · ver abaixo · Barreira Rei · ***inicial***.
+- **Sankt Altar** · cinco orbes em pentagrama: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele · Barreira Rei · *contida*.
+- **Heilig Pfeil / Erobern** · flechas e rajadas disparadas do **indicador**, sem arco · Terra Rei · *inicial*.
+- **Sankt Bogen** · arco gigante que dispara sozinho em qualquer ponto à vista · Terra Rei · *inicial*.
+- **Espada Larga de Reishi** · espada conjurada da mana, sem arma física · Terra Rei · *inicial*.
+- **Qual Kreis** · anel de arcos que fecha o alvo por todos os lados · Terra Santo · *contida*.
+- **Solidificação** · trono, ponte, escadaria de mana sólida · Terra Rei · *contida*.
+- **Heizen** · corta tudo o que está no retângulo entre quatro tubos de prata carregados com antecedência (Gintō, que no sistema funciona como círculo de uso único) · Terra Santo · *contida*.
+- **Chamas Azuis** · queimam o que não queima · Fogo Santo · *contida*.
+- **Onda Concussiva** · pressão invisível · Vento Santo · *contida*.
 - **Hirenkyaku** · passo de mana pura, +2 faixas de velocidade · Vento Santo · *contida*.
-- **Seele Schneider** · serra de mana contra espírito e morto-vivo (*suposição*: técnica Quincy que não aparece com o Yhwach) · Golpe Divino Santo · *contida*.
-- **Schatten** · traz para a própria sombra, ou envia por ela, quem **carrega fragmento dele**, dentro da mesma cidade · Invocação Santo · *contida*.
-- **"Dou a mim mesmo"** · restaura o próprio corpo ou um sentido perdido · Cura Santo · *contida*.
+- **Seele Schneider** · serra de mana contra espírito e morto-vivo (*suposição*) · Golpe Divino Santo · *contida*.
+- **Schatten** · leva ou traz pela própria sombra quem carrega uma Letra dele, dentro da mesma cidade · Invocação Santo · *contida*.
+- **"Dou a mim mesmo"** · restaura o próprio corpo e os sentidos · Cura Santo · *contida*.
 
-**Estágios:** *inicial* dobra efeito e custo. *Total* dá +1 rank, custa ×5 e termina em esgotamento severo; continua **trancado**, porque é o auge que a alma lembra e o corpo ainda reaprende.
+### Kirchenlied (os cantos sagrados)
+**Kirchenlied** é o canto Quincy. Para Dante, que conjura em silêncio, cantar é **escolher amplificar**: um Kirchenlied completo vale como **canto pleno**, ou seja, sobrecarga ×3 sem pagar a mana extra. O preço é o de sempre: o canto anuncia o feitiço e abre uma janela de interrupção.
 
-**Marco que destravou o *inicial*** (aceite ou corte): aos 14 anos, na **Noite das Flechas Azuis**, ele derrubou sozinho a fera que atacava a caravana do pai.
+- **Sankt Zwinger.** Ele estende a mão e cinco faixas de luz com numerais romanos caem dos cinco dedos. Elas desenham a estrela no chão e erguem colunas em círculo. Dentro, é **santuário**: barreira que protege quem ele escolhe, e quem entra sem permissão é **desfeito pela luz** (dano de feitiço do rank, 12d8 no Rei).
+  - No cânone, o nome é a única fórmula dita ("Kirchenlied: Sankt Zwinger", com o aviso "quem der um passo aqui dentro será dilacerado pela luz de Deus"). O texto abaixo é **suposição** desta mesa:
+  > *"Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger."*
+- **Heizen.** É canto de Gintō, com fórmula canônica: *"Renze Forumeru Vento i Gurāru!"* ("Recebei no cálice o campo de batalha do ar!").
+- **Outros Kirchenlied que cabem**, para aprender em jogo: Gritz, Sprenger e Wolke, também cantos de Gintō.
+- **Sankt Altar e Qual Kreis** não são Kirchenlied no cânone. Saem sem canto; com o nome declarado, ganham +10%.
 
-## 7. Dádivas Supremas (três; erro para cima)
-1. **A — O Todo-Poderoso** (conceitual: futuro). *Porquê:* é a letra dele.
-   - *Contida* (**Vislumbre**): segundos à frente, sempre aberto; CON +4 e CA +5.
-   - *Inicial* (duas pupilas): lê os futuros do duelo, com vantagem em toda reação.
+**Estágios:** *inicial* dobra efeito e custo. *Total* (+1 rank, custo ×5, esgotamento severo depois) segue **trancado**: é o auge que a alma lembra.
+**O marco que destrava** (aceite ou corte): aos 14 anos, na **Noite das Flechas Azuis**, ele ergueu o primeiro santuário sobre a caravana do pai e derrubou sozinho a fera que a atacava.
+
+## 7. Estilo do Rei (escola de luta própria)
+O Yhwach não luta com uma escola deste mundo, então Dante tem a **dele**. Não precisa de arma física: a espada nasce da mana.
+
+- **Rank: Rei.** Conta como rank de espada para aparar, para o Touki e para o título.
+- **Mecânica-base** (como o soco do Klein valia uma arma): todo golpe sai pela **Blut Arterie**.
+  - **Acerto:** d20 + 7 (FOR) + 8 (Rei) = **+15**.
+  - **Dano com a espada conjurada:** 1d8 + 11d8 + 7.
+  - **Dano de mão nua:** 1 + 11d8 + 7, o mesmo patamar.
+  - **Custo:** 125 de mana por golpe (250 do rank × 0,5).
+- **Técnicas do Estilo** (`source: criada:estilo_do_rei`):
+  1. **Leitura do Todo-Poderoso.**
+     - Iniciativa +2.
+     - Vantagem no ataque contra quem **já agiu diante dele nesta luta**.
+     - O golpe vai onde a defesa não estará: alvo de rank de espada abaixo do dele **não apara nem esquiva**.
+     - Contra-jogo: um ser de fora do dado ou de escala Deus, ou quem age pela primeira vez.
+  2. **Palma de Blut Vene.**
+     - Vantagem ao **aparar com a palma**.
+     - Apara também **feitiço-projétil** de rank até Rei.
+     - Contra-jogo: magia em área, ou o que não se segura com a mão.
+  3. **Passo Hirenkyaku.**
+     - Iniciativa +2.
+     - Vantagem no golpe logo depois de reaparecer **às costas** do alvo.
+     - Contra-jogo: terreno fechado, ou quem lê a mana do passo.
+  4. **Mão do Rei.**
+     - Vantagem para agarrar e prender (a cabeça no chão, a espada na palma) logo depois de uma aparada bem-sucedida.
+     - Contra-jogo: inimigo que não troca golpe e fica à distância.
+  5. **Flecha do Indicador.**
+     - Vantagem no Heilig Pfeil disparado sem gesto contra quem se mantém à distância.
+     - Contra-jogo: cobertura total, ou barreira de rank igual.
+- **CA da escola:** 0. O Estilo do Rei não ganha CA própria; quem dá a defesa é o Vislumbre (+5).
+
+**`combat_style`:**
+> "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está."
+
+## 8. Dádivas Supremas (mantidas as três)
+1. **A — O Todo-Poderoso** (conceitual: futuro).
+   - *Contida* (**Vislumbre**): segundos à frente, sempre aberto. CON +4, CA +5.
+   - *Inicial* (duas pupilas): vantagem em toda reação.
    - *Total* (três pupilas): **reescreve** um resultado da última rodada.
-   - **Limitação:** não lê o que vem de **fora do dado** (o patrono), e a pupila **racha** diante de um ser de escala Deus.
-2. **Distribuição da Alma: Schrift e Auswählen** (conceitual: dar e retomar). *Porquê:* é o que o faz rei, não só forte.
-   - Um adulto que **aceita** bebe o sangue dele em ritual e recebe uma **Letra**: um poder deste mundo, até Avançado na *contida*, Santo na *inicial*, Rei na *total*. Enquanto a Letra está fora, a mana do rank dela fica **reservada** no tanque dele.
+   - **Limite:** não lê o que vem de fora do dado, e a pupila racha diante de um ser de escala Deus.
+2. **Distribuição da Alma: Schrift e Auswählen** (conceitual: dar e retomar).
+   - Um adulto que **aceita** bebe o sangue dele e recebe uma **Letra**: até Avançado na *contida*, Santo na *inicial*, Rei na *total*.
+   - Enquanto a Letra está fora, a mana do rank dela fica **reservada**.
    - Quando o portador morre, o fragmento volta com o que ele aprendeu.
-   - O **Auswählen** retoma à força: mata os fracos e exaure os fortes.
-   - Quem o toca sente que ganhou algo que faltava: CAR +4.
-   - **Limitação:** só age sobre quem carrega fragmento dele.
-3. **Mestre de Todas as Artes.** *Porquê:* traduz a adaptação instantânea do Todo-Poderoso. Dá Avançado em tudo e autodidatismo.
+   - **Auswählen** retoma à força: mata os fracos e exaure os fortes.
+   - CAR +4.
+   - **Limite:** só age sobre quem carrega um fragmento dele.
+3. **Mestre de Todas as Artes:** Avançado em tudo e autodidata. É a "adaptação" do Todo-Poderoso.
 
-**Alternativas:**
-- **Usurpação:** o Sankt Altar como Suprema; rouba e usa uma vez o que viu.
-- **Vollständig:** asas de mana pura, voo contínuo e +1 rank dentro do campo (*suposição*: o Yhwach nunca mostra a dele).
-- **Manancial sem Fundo:** redundante para Reencarnado.
+## 9. Bênçãos
+**Já na proposta:**
+- Corpo de Lenda;
+- Olhar do Rei (Avaliação): vê o que falta a cada alma;
+- Crescimento Acelerado;
+- Proteção do Patrono;
+- Schatten Bereich (Bolso do Viajante).
 
-## 8. Bênçãos e maldição
-- **Corpo de Lenda** (maior): FOR, AGI e VIT 20, mais Touki Refinado nato.
-- **Olhar do Rei** (Avaliação, maior): vê a natureza das coisas e **o que falta a cada alma**.
-- **Crescimento Acelerado** (maior): reaprende o próprio auge na metade do tempo.
-- **Proteção do Patrono** (maior, passiva).
-- **Schatten Bereich** (Bolso do Viajante, menor): inventário dentro da própria sombra.
-- **Maldição opcional, O Sono do Pai:** dormindo, ele fica sem Blut Vene e sem Herança; é a hora em que os fragmentos voltam a ele. A compensação é **Sono do Justo** (qualquer descanso conta como pleno). Pode recusar.
+**Maldição opcional, O Sono do Pai:** dormindo, ele fica sem Blut Vene e sem Herança. A compensação é Sono do Justo.
 
-## 9. Contornos (leitura generosa)
-- Blut Vene e Arterie se alternam **no mesmo gesto**. Desligar a barreira nunca é preço nem opção.
-- Schrift só em **adulto que consente**, e o mundo dá outro nome à Letra.
-- O Vislumbre lê tudo que tem mana; o inerte se lê pelo ambiente ao redor.
-- Schatten nunca é viagem entre cidades.
-- Na zona cinzenta, o resultado sai a seu favor.
+### O resto do catálogo (escolha quantas quiser, sem limite de vagas, XI-4)
 
-## 10. Como ele luta (`combat_style`)
-> "A Espada Larga de Reishi numa mão. A outra livre, para prender a cabeça do inimigo no chão ou disparar Heilig Pfeil do indicador. Apara com a lâmina ou com a palma em Blut Vene, sempre ligado; o Vislumbre sempre aberto. Anda sem pressa e espera o inimigo chegar ao futuro onde o golpe já está."
+**Menores:**
+- **Línguas Desatadas:** fala e lê todos os idiomas, inclusive as línguas dos deuses-raça.
+- **Favor dos Pequenos Espíritos:** animais e criaturas menores simpatizam com ele.
+- **Mãos Abençoadas:** ofícios um degrau acima do treino (ferraria de prata para os Gintō).
+- **Sorte Discreta:** uma vez por sessão, uma falha vira sucesso raspado.
 
-## 11. Patrono: Adnyeus, o Rei Sem Mãos
+**Maiores:**
+- **Corpo Abençoado:** VIT +4, imune a doença comum, envelhece devagar.
+- **Grimório da Alma:** memoriza todo feitiço e técnica que **vê**. Combina muito com o Todo-Poderoso.
+- **Herança da Vida Anterior:** a maestria suprema de **uma** disciplina da vida passada, aplicada ao corpo desde a infância.
+- **Voz dos Contratos:** espíritos e entidades menores atendem com afinidade dobrada.
+
+**De nascença** (o povo trata como Miko e o reino cobiça):
+- **Força Abençoada:** força enorme, mas não se desliga.
+- **Memória Absoluta:** lembra tudo, mas nunca esquece nada.
+- **Visão Parcial do Futuro:** *redundante* com o Vislumbre.
+- **Voz da Verdade:** sabe demais sobre todos.
+- **Afinidade Elemental Total:** um elemento custa metade; os outros custam mais.
+
+**Olhos mágicos** (drenam mana enquanto abertos):
+- **Identificação.**
+- **Visão de Mana:** vê o fluxo de mana.
+- **Distância.**
+- **Atração Magnética.**
+- O Olho da Previsão é redundante com o Vislumbre, e o da Petrificação é lendário (item de campanha).
+
+**Opção de sorte:** rolar 1d6 da alma para ganhar bênçãos extras ao acaso. É um bônus, nunca teto.
+
+## 10. Contornos (leitura generosa)
+- Blut Vene e Arterie funcionam juntos, no mesmo gesto.
+- Schrift só em adulto que consente.
+- O Vislumbre lê tudo o que tem mana.
+- Schatten não é viagem entre cidades.
+- Na zona cinzenta, ganha o jogador.
+
+## 11. Patrono: Aden, o Rei Sem Mãos
 - **Domínio:** o fluxo das almas entre vida e morte; a visão de mil anos.
-- **Personalidade:** sereno, lacônico e antigo; fala em três batidas. Tem o carinho seco de um pai que nunca pôde abraçar e nunca mente. Teme ver o filho virar o Yhwach das outras linhas, aquele que toma.
-- **Por que esta alma:** o pai que via mil anos à frente viu o filho **dar**, a única vez que o futuro o surpreendeu. Aqui, fora do próprio cosmos, ele é cego para o futuro pela primeira vez, e quer assistir ao filho terminar o que ele abandonou.
-- **Diais:**
-  - **Presença ativa:** voz e sonho. Quando Ulrich dorme, senta-se diante do trono do pai, no Palácio do Sono.
-  - **Contrapartida:** graça livre.
-  - **Intervenção:** sinais pequenos, como a sombra de Ulrich parada um batimento ou três badaladas que só ele ouve. O milagre fica para a morte verdadeira, e custa ao pai meses de cegueira.
+- **Personalidade:** sereno, lacônico, antigo; fala em três batidas; carinho seco de pai que nunca pôde abraçar; nunca mente. Teme ver o filho virar o Yhwach que toma.
+- **Por que esta alma:** o pai viu o filho **dar**, a única vez que o futuro o surpreendeu. Aqui, fora do próprio cosmos, ele é cego para o futuro pela primeira vez, e quer ver o fim sem saber qual será.
+- **Presença: `presente`.**
+  - Aden tem **corpo e lugar** em cena, que só Dante vê: uma figura alta de manto branco, mangas vazias, sentada num canto ou encostada à parede, sempre fazendo algo (contando velas, olhando a chuva).
+  - **Fala com Dante pela mente**, numa voz que **vem de onde ele está**. Dante responde em pensamento, e a conversa é livre, dentro da paciência dele.
+  - Em momentos raros, **se manifesta** para os outros, como sombra ou silhueta.
+- **Contrapartida:** graça livre.
+- **Intervenção:** sinais (três badaladas que somem; a sombra de Dante parada um batimento). O milagre fica para a morte verdadeira ou o clímax, e custa ao pai meses de cegueira.
 
-## 12. Descrição física
-18 anos, **1,98 m**, 105 kg de músculo longo e denso, ombros largos, cintura estreita, mãos grandes. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço.
+### Bênçãos do Pai (crescem com o tempo)
+**Como se ganham:**
+1. **Sem pedir:** em cena importante em que ele aparece, Aden oferece algo pequeno (uma informação, um empurrão de sorte, uma apresentação).
+2. **No marco de arco e em sonho:** ele oferece melhora de poder no tamanho do feito.
+3. **Feito de reino** (rank A): uma bênção **sobe um estágio**.
+4. **Feito de mundo** (rank S): ele dá uma **bênção nova**.
+5. **Pedido em conversa:** é sempre cena de vínculo. Ele concede, ou diz "ainda não" com a razão verdadeira.
 
-O rosto é o de Yhwach, **mais jovem e mais bonito**: maçãs altas, queixo firme, nariz reto, traços finos. Pele clara. Cabelo preto liso até o meio das costas, preso com fita vermelha. Olhos castanho-avermelhados, cuja íris se parte em duas quando o Vislumbre se firma. Barba feita, voz grave.
+**Começam no estágio I:**
+- **Olhos do Pai.**
+  - I: uma vez por cena, Aden conta a verdade sobre o que viu na mana ao redor.
+  - II: Dante lê o fluxo de mana de uma cidade num fôlego.
+  - III: vê através de um portador de Letra, à distância.
+- **Coroa de Letras.**
+  - I: a primeira Letra não reserva mana.
+  - II: até nove Letras sem reserva.
+  - III: as Letras dele sobem um rank.
+- **A Mão que Falta** (é a Proteção do Patrono).
+  - I: uma vez por arco, anula um golpe que mataria Dante.
+  - II: estende a proteção a um portador de Letra à vista.
+  - III: duas vezes por arco.
 
-Usa casaco branco trespassado com botões de prata, capa longa preto-bordô e um broche de prata de cinco pontas no peito.
+## 12. Motivação e arrependimento
+- **Quer:** um reino onde as pessoas se reúnam em torno dele porque ele dá: domínio, corte de Letras, palácio interno e, um dia, um mundo onde ninguém morra com medo.
+- **Arrependimento:** na **Noite das Colunas**, usou o Auswählen sobre os mestiços para vencer uma guerra. **Nunca mais toma de quem confia nele sem consentimento.**
 
-## 13. Motivação e arrependimento
-- **Quer:** um reino onde as pessoas se reúnam em torno dele **porque ele dá**: domínio, corte de Letras, palácio interno e, um dia, um mundo onde ninguém morra com medo.
-- **Arrependimento:** na **Noite das Colunas**, usou o Auswählen sobre os mestiços para vencer uma guerra, e milhares morreram. **Nunca mais toma de quem confia nele sem consentimento.**
+## 13. Descrição física
+18 anos, **1,95 m**, longilíneo, de músculo seco e denso (Corpo de Lenda sem volume de touro). Ombros largos, cintura fina, mãos de dedos longos.
+
+**Muito bonito, no molde de Jugram Haschwalth:**
+- cabelo **loiro-claro liso e longo**, até a cintura, solto ou preso baixo com fita vermelha;
+- olhos **azul-claros**, cuja íris se parte em duas, com um anel avermelhado, quando o Vislumbre se firma;
+- traços refinados e simétricos, maçãs altas, nariz fino, boca séria;
+- pele clara, sem barba.
+
+**Do Yhwach ficou a presença:** a voz grave e baixa, a imobilidade de quem já viu o fim, o silêncio que cai na sala quando ele levanta os olhos.
+
+Usa casaco branco trespassado com botões de prata, capa longa preto-bordô com fita vermelha e um broche de prata de cinco pontas no peito. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço.
 
 ---
 
-## As 4 perguntas
-1. A alma **é** esse Yhwach paralelo (`alma`), ou é alma própria com a personalidade dele (`inspirada`)?
-2. Ficam as **três Supremas**, ou troca alguma por **Usurpação** ou **Vollständig**?
-3. O patrono fica **`ativo`** (sonho e voz) ou **`presente`** (corpo em cena, conversável)?
-4. **Palácio interno:** começa com pretendentes adultas já apresentadas pela casa (vínculo 0–1, interesse a conquistar) ou começa vazio?
+## Decisão em aberto
+**Palácio interno:** a família **já apresenta pretendentes adultas** desde o início (o interesse ainda é conquistado em jogo), ou o palácio **começa vazio** e você o monta?

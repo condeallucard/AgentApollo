@@ -45,3 +45,11 @@
   contrato ou documentar quando entra.
   (e) **Orientação espalhada** entre AGENTS.md, `gm/`, `policies/` e skills, com a mesma regra repetida
   em vários lugares. Sugestão: uma fonte única por regra e os outros arquivos só apontando para ela.
+- 2026-10-17 · sessão zero (revisão do build) · **13 lacunas novas** (22–34 em `dev/grokbot_sessao0_notas.md`).
+  As principais: escola criada fora do catálogo não tem mecânica nenhuma (CA, iniciativa, dano, aparar), e
+  nenhum documento diz como criar uma; técnica não pode ter bônus de dano, só escola; `attack` não confere
+  inventário (qualquer arma declarada funciona); aparar exige rank de espada; o dial `presente` proíbe
+  "só voz na cabeça", mas o jogador quer telepatia; bênção não tem campo de estágio; bônus de CA de
+  vários traços somam sem teto. **Suspeita de número:** o golpe pela Blut Arterie sai como 1d8 + 11d8 + 7
+  (rank Rei de Terra somado ao dano da arma), um patamar que pode quebrar o combate. Conferir em
+  `engine attack` com `heritage_strike` antes do primeiro combate.
