@@ -55,130 +55,61 @@
   para o Auswählen; o ciclo dar/receber de volta (consentimento ou morte do portador)/tomar só de inimigos foi para o fato
   F0013, porque o texto de uma memória não pode ser emendado (ver Abertos, "Memória sem emenda").
 
+- 2026-10-18 · dante_silverhawk T000003–T000009 · **19 abertos** → resolvidos no main (Dev: `28b2b2a`, `facc401`; decisões em
+  `docs/research/grokbot_dante_t3_t9.md`, registro em `dev/achados_feitos.md`). Aplicado na campanha no turno meta T000011:
+  - CD social contra ficha = 10 + mod CAR (CON contra Enganação) + treino do ofício (`social_category`); rank de arte não
+    conta. Ivo ganhou `social_category: profissional` (CD social 13); Edric elite_mortal (16).
+  - Tom grosseiro: fica (tom vai à reação do NPC; linha em `gm/dice_and_oracle.md`).
+  - Fala do PC no menu: regra em `policies/narration.md` (fala escrita, ao pé da letra; só intenção = frase mínima).
+  - Suprema travada: `traits[].locked_until` → Usurpação com `locked_until: marco:medio` (a nota da trava foi para `source`).
+  - Montador: peças `rumor`, `schedule` (`--agenda`), `thread`; "estado editado à mão" não aconteceu (foi `op append`).
+  - Nomes: `aliases` de facção (`fac_casa_goldhart: ["os Cervos"]`), `profile.aliases` (`pc_dante: ["Dan"]`), "Vossa".
+  - `NO_IDS` na ⚙️ entre crases: passa. Cabeçalho: o engine monta a linha 🧭.
+  - Memória sem emenda: `memory.amend` → M0003 esclarecida (nota do T000011).
+  - `agent_state.plan` objeto `{goal, steps, current_step}`; prazo do decreto = SCH0004 (`agenda`).
+  - Revisão de vínculo "fica": linha em `history` com `change: 0`. Iniciativa do T000008: só registro.
+- 2026-10-18 · dante_silverhawk T000010 · **6 abertos** → resolvidos no main (Dev: `63764a6`, `46ac3aa`;
+  `docs/research/grokbot_dante_t10.md`):
+  1. Iniciativa com hora (`next_initiative.at`) → Leon `{"day": 162001, "at": "manhã"}` no T000011; e SCH0005 com `agenda`.
+  2–3. Bênção oferecida sem estado e oferta × Olhos do Pai: fechados sem regra (decisão do autor): a pequena é passageira, se o
+     jogador ignora, cai; só a grande e a de marco viram traço. E000014 fica.
+  4. Rumor em duas camadas → `rumor --since`: R0002 (vago, sem `--about pc_dante`, `--since -1440`) chegou a Vila Alva,
+     Wishiru, Asura e continente no mesmo apply; R0001 na origem agora diz "espalhou-se".
+  5–6. Revelação por ação e Leon filho de Greta: registro, fechados.
+
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
 
-- 2026-10-18 · dante_silverhawk T000004 (auditoria pedida pelo jogador) · **CD 17 de Intimidação contra Ivo: correta pela
-  regra atual, não inflada.** Ivo é mago de Água Santo (ficha `npc_ivo`, `abilities.disciplines.agua: santo`, sem
-  `social_category`). Perícia social contra ficha usa a NATUREZA, nunca o atributo (`rules/checks.json:72`
-  `forms.social_from_nature`; SM §35, `source/MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md:2599-2600`); rank de arte Santo →
-  `santo_mente_treinada` (`checks.json:73` `forms.rank_category`); a linha é "Praticante Santo+ / mente treinada contra
-  manipulação" 16–18 (`checks.json:90`; SM `:2609`) e a categoria vale o meio da faixa (`checks.json:70` `forms.rule`;
-  tabela pronta em `gm/dice_and_oracle.md:36`: santo_mente_treinada 17). Decisão do autor que fixa o caso:
-  `88334ff:dev/plano_cd_quem_resiste.md` §6 item 5 ("Gerhardt e Lorenz (Santo) no social: 17, sem compensação"). Pela
-  passiva de atributo (Vontade = 10 + mod CAR 12 = 11) daria 11, mas essa leitura é justamente a recusada pelo
-  `social_from_nature` (`engine/checks.py:183-192`). Escala por atributo: CAR 24 (faixa 3) vs tarefa santo (faixa 3) = gap
-  0 → rola (`rules/attributes.json:55,57`). O que dá para discutir: (1) a linha do SM fala em "mente treinada contra
-  manipulação"; o engine põe ali QUALQUER Santo de qualquer arte, então um mago de Água Santo resiste a uma frase como um
-  inquisidor; (2) a fala foi um pedido firme sem etiqueta ("pedido respeitoso não é Intimidação", `gm/dice_and_oracle.md:111`):
-  o teste coube porque havia resistência real (`--vs`), mas a perícia poderia ter sido Persuasão (mesma CD). Resultado não
-  muda (22 vs 17 e vs 11: sucesso nos dois). Sugestão: se o autor quiser, `rank_category` só para artes de mente/alma ou com
-  `social_category` explícita no NPC mago (ex.: Ivo = profissional/elite), e uma linha em `gm/dice_and_oracle.md` explicando
-  que Santo de qualquer arte resiste a 17 no social. Daqui em diante uso `--dc vs:<id>` (T000006: Clara, elite_mortal 15).
-- 2026-10-18 · dante_silverhawk T000004/T000006 · **Regra nova do jogador: opção de menu que implica fala do PC traz a fala
-  escrita** (ex.: "3. Responder a Hugo: — Obrigado, irmão."), para nada ficar vago e o mestre nunca pôr palavras na boca do PC.
-  Incidente: no T000004 a opção era "responder com a calma de quem já reinou", sem texto; o mestre escreveu "— Obrigado,
-  irmão." (ver o achado "Fala do PC sem palavras declaradas" abaixo). Aplicado no menu do T000006. Sugestão: escrever em
-  `universes/mushoku_tensei/policies/narration.md` §6 item 4 (menu, ~l.175) e repetir em §1 (agência): "opção com fala do
-  PC traz a fala exata em travessão; escolhida, ela vai ao pé da letra"; espelhar no `narration_dna` e, se quiser checagem,
-  um aviso no `engine narration` para opção com verbo de fala (responder, dizer, perguntar) sem "—".
-- 2026-10-18 · dante_silverhawk T000005 · **Suprema travada sem campo no esquema.** Usurpação (4ª Suprema, pelo Sankt Altar)
-  foi aprovada com destrave a critério do mestre; escolhi a regra padrão da Herança (marco médio,
-  `origins.json#origins.heritage.release_stages.inicial.unlock_milestones`). Não há estágio "travado" (`RELEASE_STAGES` =
-  contida/inicial/total, `engine/sm_rules.py:19`) e pôr o poder em `abilities.heritage` como `contida` o deixaria usável no
-  `cast`. Gravei só o traço (`kind: supreme`, `stage: null`, campo livre `locked: {until: "marco:medio", note}`) e
-  `config.supreme_gifts` com 4; o poder entra em `abilities.heritage` no destrave, com reason `marco:medio:<feito>`. O engine
-  ignora `locked` (e acusa `UNUSED_TRAIT`). Sugestão: campo oficial `traits[].locked_until: "marco:<tier>"`, lido pelo
-  `cast`/`check --tecnica` (recusa enquanto travado) e pulado no `UNUSED_TRAIT`. Nota de ficção (tensão com M0003) resolvida no
-  T000007 (ver Resolvidos, "Checagem de cânone"). Continua aberto só o campo `locked`, que segue fora do esquema.
-- 2026-10-18 · dante_silverhawk T000005 · **Rumor sem peça no montador.** A fama foi recusada (`FAME_UNSOURCED`) até eu pôr o
-  rumor com `set rumors --from arquivo.json` (funciona, mas não está no `--help` nem na tabela de `engine/README.md`). O apelido
-  do mundo foi para `world/fame.json#regions.<loc>.epithets` (o `as` do rumor é só para nome do PC na ficha). Sugestão: peça
-  `rumor <statement> --origin <loc> --about … --event E… [--accurate]` no `turn add`.
-- 2026-10-18 · dante_silverhawk T000006 · **`NAME_UNREGISTERED` em "Cervos"**: o apelido de corte está na facção
-  (`fac_casa_goldhart.heraldry.court_nickname: "os Cervos"`), mas `engine/narration.py:name_vocab` só lê `name` da facção.
-  Troquei por "nós". Sugestão: ler `heraldry.court_nickname` e um `aliases` de facção no vocabulário.
-- 2026-10-18 · dante_silverhawk T000006 · **`engine narration` acusa `NO_IDS` na linha ⚙️ em code span.** O formato pedido pelo
-  jogador põe 🎲/⚙️ entre crases; o T000004 (sem crases) deu 100%, o T000006 (com crases) 90% pela procedência do engine
-  (`npc_clara`, `.json`). Sugestão: o auditor reconhecer a linha ⚙️ também dentro de `` ` ``.
-- 2026-10-18 · dante_silverhawk T000006 · **Tom grosseiro e o teste social.** Nenhuma regra diz o que a grosseria faz num
-  teste social. Decidi: a perícia segue o verbo da intenção (devolver a pergunta, exigir o que ele ganha = Persuasão), a CD
-  segue a natureza (Clara elite_mortal 15) e o tom não mexe em CD nem em vantagem; o custo vai para o papel NPC (a frase
-  tocou a ferida dela, "ser parte de um acordo": atitude neutral → cold, vínculo fica 0, `rules/social.json#bond_rules`,
-  regressão narrada com aviso). Sugestão: uma linha em `gm/dice_and_oracle.md` ("Quem resiste?") dizendo isso.
-- 2026-10-18 · dante_silverhawk T000006 · **Cabeçalho repetido.** O `narration_dna` manda repetir o cabeçalho só quando o lugar
-  ou o período mudam; o pedido desta sessão foi abrir com ele. Repeti a mesma linha. Sugestão: dizer no `narration_dna` (ou em
-  `policies/narration.md`) se o cabeçalho é por mensagem ou por cena.
+- 2026-10-18 · dante_silverhawk T000011 · **Sintaxe do `memory.amend` no README falha.** `set memory.amend --append '{"id": …}'`
+  (engine/README.md) deu `BAD_OP: memory.amend: append exige lista`; passou com `set memory.amend '[{"id": "M0003", "note": …}]'`.
+  Sugestão: o `--append` aceitar objeto (como em `memory.persistent`) ou o README trazer a forma de lista.
+- 2026-10-18 · dante_silverhawk T000011 · **`op remove` não tira chave de objeto.** Para trocar `locked` por `locked_until`,
+  `op remove pc_dante "abilities.traits[id=usurpacao].locked"` deu `remove exige lista e 'match'`. Troquei o traço inteiro com
+  `op set … "abilities.traits[id=usurpacao]" --from arq` (nota da trava foi para `source`). Sugestão: `op unset <alvo> <caminho>`.
+- 2026-10-18 · dante_silverhawk T000011 · **Rumor antigo: -1440 e não -1460.** O calendário tem 360 dias por ano
+  (`calendar.json#days_per_season` 90): quatro anos = 1440. A Noite das Flechas Azuis não tem dia gravado (E000001 é o
+  registro da criação, dia 162000). Sugestão: o feito de antes (`happened`) levar o dia, para `--since` usar.
+- 2026-10-18 · dante_silverhawk T000012 · **A CD social nova cai uma faixa e a escala dispensa o dado contra a elite.** Persuasão
+  contra Edric: CD 16 = 10 + CAR 14 (+2) + elite_mortal (+4). O `check` mede a faixa da tarefa pelo NÚMERO da CD: 16 cai em
+  "profissional treinado" (14–17), e o CAR 24 do Dante fica 2 faixas acima → sucesso automático, com sobra. No T000006, Clara
+  (elite_mortal pela natureza, CD 15) contava como faixa 2 e rolou. Com a regra nova, nenhum mortal de elite com CAR até 15
+  (CD ≤ 17) resiste ao Dante no social; só ofício "mente treinada" (+6) ou CAR alto fazem rolar. Segui o engine. Sugestão: a
+  faixa da tarefa social vir do ofício (`social_category` → `task_bands.social`), não do número, ou o autor confirmar que o
+  CAR 24 deve mesmo atropelar a elite mortal (é "herói de era").
+- 2026-10-18 · dante_silverhawk T000012 · **`TURN_LARGE` por fala longa do jogador.** A fala do Dante (≈ 900 caracteres) entra
+  três vezes: `input`, `events[].summary` e `narrative`; o turno ficou em ~16 KB mesmo enxugando `resolution`. Apliquei com o
+  aviso. Sugestão: `TURN_LARGE` não contar o `input`, ou o resumo do evento citar a fala por referência.
+- 2026-10-18 · dante_silverhawk T000012 · **Cabeçalho: política × DNA × pedido do jogador.** `policies/narration.md` §6 item 1
+  (novo) manda abrir com o 🧭 cabeçalho "no formato do `narration_dna`"; o DNA diz repetir só quando lugar ou período mudam, e o
+  pedido desta rodada foi "só se mudar". Mesmo lugar e período (meia-noite, gabinete): sem cabeçalho. O DNA também não diz se
+  o 📅 da agenda entra na linha em itálico. Sugestão: dizer se o 🧭 abre todo turno e como o 📅 aparece no formato itálico.
+- 2026-10-18 · dante_silverhawk T000012 · **Improvisos gravados como fato.** Narrados e então gravados no mesmo turno: F0017
+  (motivos da dívida, do T000010, no meta T000011), F0018 (os Goldhart pediram um Silverhawk; Edric escolheu Dante), F0019
+  (Isolde consorte com papel e selo; "concubina" proibida sob o teto), F0020 (a carta de Ivo sai ao amanhecer com o
+  mensageiro dos Goldhart; SCH0006 com `agenda`). Sugestão: nenhuma; registro.
+- 2026-10-18 · dante_silverhawk T000012 · **Persuasão, não Intimidação.** A fala tinha alavanca (exército em meses, casa
+  independente), mas o jogador disse "não estou falando aqui para ser afrontoso": segui o verbo (pedir a resposta guardada =
+  Persuasão), e o resto (orgulho ferido, riso em "realeza", grito pela consorte) foi reação de NPC, como o autor fechou para o
+  tom. Sugestão: nenhuma.
 
-- 2026-10-18 · dante_silverhawk T000007 · **Memória sem emenda.** M0003 ("nunca mais toma sem consentimento") ficou ambígua
-  depois da correção de cânone, e não há operação para emendar ou anotar o texto de uma memória do PC. Esclareci com um fato
-  (F0013) que aponta para ela. Sugestão: peça `memory amend M… --note` (histórico preservado), ou um campo `clarified_by: F…`.
-- 2026-10-18 · dante_silverhawk T000008 · **`NAME_UNREGISTERED` em "Dan".** O `narration_dna` dá à voz de Isolde o apelido
-  "Dan", mas o vocabulário de nomes não lê apelidos de família e o aviso disparou; troquei por "filho". Sugestão: um campo
-  `aliases` (ou `nicknames` com quem usa) na ficha do personagem, lido por `name_vocab`.
-- 2026-10-18 · dante_silverhawk T000008 · **`agent_state.plan` livre.** O plano escondido de Edric (levar Dante a Wishiru e
-  decidir lá entre genro e herdeiro, F0002) foi gravado como texto solto; nada liga o plano à data do decreto nem a avisa.
-  O prazo do decreto ("antes do fim da primavera", F0015) também não virou agendamento (SCH não usado: não achei peça no
-  montador). Sugestão: peça `schedule <dia> <o quê> --npc` no `turn add`, e `plan` com `{goal, steps, due}`.
-- 2026-10-18 · dante_silverhawk T000008 · **Iniciativa do mundo vivo e testes.** Cena sem rolagem (nem 🎲 nem ⚙️): o
-  reconhecimento sincero a Clara não é tentativa de persuadir, e o pedido de desculpas com alfinetada não tem objetivo
-  resistido; as reações foram decisões de NPC. A iniciativa de Edric (a cada 3 turnos de cena) caiu aqui e virou o decreto
-  e a convocação ao gabinete; o plano ficou escondido. Clara fria → neutra por decisão dela (resposta sincera diante da
-  mesa), com histórico. Sugestão: nenhuma; só registro de que a regra "sem pedido resistido, sem teste" fechou bem.
-- 2026-10-18 · dante_silverhawk T000009 (fechar) · **Revisão de vínculo só lista.** O `session review` pediu revisão de 10 NPCs;
-  decidi que nenhum se move (uma noite só) e registrei isso no `resolution` do turno de reflexões, mas o review continua a
-  listar os mesmos NPCs, porque só conta mudança de `bond`. Sugestão: aceitar uma decisão "fica" (ex.: `npc … --bond-review
-  stay --why`) para o review dar a sessão por revista. Também: `PATRON_STINGY` (Aden 9 turnos sem bênção) anotado no
-  RETOMAR da campanha para a próxima cena 6+. Auditoria da sessão: 98 % (falha única: NO_IDS do T000006).
-
-- 2026-10-18 · dante_silverhawk S0002 abertura · **`main` sem mudança de regra/engine.** O merge de `origin/main` (`e4cfac9`)
-  trouxe só `dev/RETOMAR.md` e `dev/session-handoff.md` (item 19, leitura destes achados). Nada a adaptar; nenhuma quebra.
-- 2026-10-18 · dante_silverhawk T000010 · **Iniciativa por dia inteiro.** Leon marcou a conversa "depois do desjejum"; gravei
-  `next_initiative.day` 162001, e o salto até a meia-noite (00:15 do dia 162001) já a fez vencer (`▶ pendente: Iniciativa
-  vencida: npc_leon`), horas antes do encontro. Deixei pendente para a cena da biblioteca. Sugestão: `next_initiative` aceitar
-  `minute` (ou `at: "manha"`), ou o tick só acusar vencida a partir do período do dia marcado.
-- 2026-10-18 · dante_silverhawk T000010 · **Bênção oferecida sem estado de "oferta pendente".** O `PATRON_STINGY` pedia oferta
-  sem pedido; gravei o evento com `blessing: {size: pequena, what: …}` e Aden em `actors` (zera o aviso, `last_blessing_turn`).
-  Mas não há campo para "oferecida, aguardando resposta" nem para recusa: se o jogador ignorar a opção do menu, nada registra
-  que a oferta caiu. Sugestão: `blessing.status: oferecida|aceita|recusada` e o `recap` mostrar a oferta em aberto.
-- 2026-10-18 · dante_silverhawk T000010 · **Olhos do Pai I × bênção pequena de informação.** A bênção I já dá "uma verdade da
-  mana por cena"; a oferta sem pedido também tinha de ser pequena e quase sempre é informação. Separei: a verdade da cena (o
-  peito de Edric vaza) saiu pelo Olhos do Pai; a oferta foi outra informação, que pede ação dele (seguir a mensagem com mana de
-  Ivo). Sugestão: dizer em `gm/patron.md` que a oferta sem pedido não pode ser o mesmo uso de uma bênção já concedida.
-- 2026-10-18 · dante_silverhawk T000010 · **Rumor em duas camadas.** O fio "A estrela azul na estrada" e K0025 dizem que em
-  Wishiru já se fala de uma luz azul (rumor vago, antigo); R0001 (com o nome de Dante) só chega a Wishiru no dia 162030, e o
-  apply avisou `rumor R0001 chegou a loc_vila_alva` (origem = destino, um dia depois). Edric falou na versão vaga. Sugestão: o
-  rumor de origem nascer já entregue na região de origem, e o vago antigo ganhar registro próprio em `world/rumors.json`.
-- 2026-10-18 · dante_silverhawk T000010 · **Revelação por ação em vez de teste.** Edric "esconde a tosse de todos" (F0003). No
-  gabinete, decidi pelo papel NPC (`wants`: escolher herdeiro antes que o corpo escolha) que ele não esconde do filho que chamou;
-  sem teste de percepção (se houvesse, AGI 25 com Vislumbre contra tarefa de gente comum = 2+ faixas, casual,
-  `attributes.json#task_bands`). Guardou o plano (genro ou herdeiro, F0002), só disse "o papel diz genro, o resto é comigo".
-  Improviso menor sem fato: os motivos da dívida (três invernos ruins, telhado da capela, homens da estrada). Sugestão:
-  nenhuma; registro.
-- 2026-10-18 · dante_silverhawk T000010 · **Leon filho de Greta: conferido.** `npc_greta.background`: "mãe de Hugo e Leon";
-  `npc_leon.background`: "segundo filho legítimo". Consistente com o que Daniel disse.
-
-- 2026-10-18 · dante_silverhawk T000003–T000004 · **Montador (`turn add`) em uso real**: T000003 (meta.config) saiu em
-  1 chamada, 2,5 KB; T000004 (cena) em 2 chamadas (27 + 2 pedaços), 12,3 KB de conteúdo do mestre (15,5 KB no arquivo
-  aplicado), abaixo do `TURN_LARGE`. A sessão toda usou ~17 comandos do engine. O dry-run a cada lote achou dois avisos
-  antes do apply. Sugestão: nenhuma no fluxo; só documentar `set events[N].public_summary` (funciona, mas não aparece
-  no `--help` de `turn add`).
-- 2026-10-18 · dante_silverhawk T000004 · **`NAME_UNREGISTERED` em "Vossa" (Vossa Senhoria)**: o honorífico de corte
-  não está na lista de honoríficos, e o aviso só some trocando por "meu senhor". Sugestão: incluir "Vossa
-  Senhoria/Excelência/Majestade/Alteza" (e "Vossa" sozinho no começo de frase) em `honorifics`.
-- 2026-10-18 · dante_silverhawk T000004 · **Fala do PC sem palavras declaradas ("responder com a calma de quem já
-  reinou")**: a política §1 manda a fala declarada ir em discurso direto, mas não diz o que fazer quando há intenção
-  de fala sem texto. Improvisei o mínimo, "— Obrigado, irmão.", sem compromisso novo e no tom pedido. Sugestão: escrever
-  na §1 que, com intenção sem palavras, o mestre põe UMA frase mínima que não acrescenta compromisso, fato ou emoção não
-  declarada (ou narra o gesto sem fala) e marca isso no `resolution`.
-- 2026-10-18 · dante_silverhawk T000004 · **Regra de cabeçalho ausente**: nenhuma política define o cabeçalho de cena
-  (Klein usa emoji). Usei uma linha em itálico sem emoji (lugar · data · hora), registrada no `narration_dna`. Sugestão:
-  pôr o formato padrão em `policies/narration.md` e aceitar a variante por campanha via `narration_dna`.
-- 2026-10-18 · dante_silverhawk T000004 · **Fio de fundo "Um milagre que não é de Milis"**: criado por `op append
-  threads.json` (relógio de 10 segmentos, 90 dias) porque não há peça `thread` no montador. Sugestão: uma peça `thread`
-  no `turn add` com `--clock N --cadence D`.
-- 2026-10-18 · dante_silverhawk T000004 · **Estado editado à mão por falta de peça no montador.** Sem peça
-  `thread` no `turn add`, o fio lento da Igreja de Millis foi acrescentado direto em `threads.json`, contra o
-  AGENTS §7 ("nunca edite JSON de estado à mão"). O `validate` passou, mas o fio não tem evento no ledger.
-  Sugestão: peça `thread` (criar/avançar) no `turn add`, e o `validate` acusar fio sem evento de origem.

@@ -1,116 +1,79 @@
-# dante_silverhawk · turno atual: T000010
+# dante_silverhawk · turno atual: T000012
 
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*
+O pensamento sai de Dante sem que os olhos dele deixem o pai.
 
-Leon já está na porta do salão, meio corpo no corredor, quando a voz do irmão mais novo o alcança. Dante não ergue a voz. Nunca ergue. Mesmo assim, ela chega.
+*Vá, pai. Siga o fio do mago.*
 
-— Pergunte amanhã, Leon. Na biblioteca. Eu vou.
+Junto ao braseiro, Aden ergue o rosto das brasas. Não responde em palavras. Inclina a cabeça uma vez, devagar, como quem aceita um presente, e atravessa o gabinete sem pressa. A porta não se abre para ele. Ele não precisa que se abra. O manto branco passa pela madeira como a luz passa por um vidro embaçado, e some.
 
-Leon para. Vira-se devagar, como quem não acredita na própria sorte, e os óculos de aro de prata pegam a luz das últimas velas. Os dedos manchados de tinta apertam a manga da túnica.
+Dante fala. Grave, baixo, sem pressa nenhuma.
 
-— Depois do desjejum — diz, depressa, as palavras tropeçando umas nas outras. — Eu guardo a mesa da janela, a do lado dos tratados de Wishiru. Ninguém vai lá cedo. Ninguém vai lá nunca, na verdade, só eu. — Quase sorri, e baixa os olhos antes de terminar. — Obrigado, Dante.
+— Antes do meu sim, meu pai: que filho o senhor leva a Wishiru? O senhor sabe que, mesmo que eu fique aqui, não tenho problemas em virar aventureiro e ter a minha casa independente. Muitos filhos de segundo ramo de casa nobre fazem isso. Não estou falando aqui para ser afrontoso, estou falando uma realidade. Muitas casas usam o poder militar que têm para serem independentes, e vendem o seu prodígio, que acho que foi por isso que os Goldhart me escolheram, correto? Em poucos meses, eu sou capaz de criar um exército extremamente forte, ou viro um aventureiro forte. Mas a questão é como sou tratado por ser filho de concubina. Um infortúnio do destino, logo eu que sempre fui realeza. Mas estou apto a te ajudar, você é meu pai e honro isso.
 
-E vai, mais leve do que veio, os passos sumindo na direção da ala da viscondessa.
+A fala bate no visconde em quatro lugares, e o rosto dele mostra os quatro, um de cada vez.
 
-Isolde acompanha o filho de Greta com os olhos até a porta. Não diz nada. Os dois dedos dela batem uma vez no tampo de carvalho, leves, e ela se levanta.
+No "aventureiro", a mandíbula aperta. No "exército", os olhos descem para o lenço, e mais longe, para uma estrada de quatro anos atrás. No "filho de concubina", a mão sobre o contrato se fecha.
 
-A casa demora a dormir. Criados arrastam bancos, a cozinha lava a prata do jantar entre risos abafados, Hugo bate uma porta no andar de cima e depois outra. Pouco a pouco o Solar Silverhawk vai se apagando, janela por janela, até sobrar só o vento da estrada do Sul batendo nas venezianas.
+E no "sempre fui realeza", Edric Silverhawk ri.
 
-*Solar Silverhawk, ala do visconde · primavera de K450, dia 2 · meia-noite*
+É curto, seco, quase outra tosse. Não tem nada de alegre.
 
-No corredor escuro há uma vela acesa que ninguém pediu.
+— Realeza. — Prova a palavra como quem morde uma moeda estrangeira. — Rei, nesta terra, só o de Asura. Nem os Eurus, que mandam em mim, se chamam assim em voz alta.
 
-Otto está ao lado dela, sem ter feito som nenhum para chegar, a libré azul ainda passada como se o dia não tivesse acabado.
+Então se inclina para a frente, e a lamparina pega o rosto inteiro de novo.
 
-— Trouxe mesmo assim, meu senhor — sussurra, e estende o castiçal. — O terceiro degrau da escada do visconde range. Pise na beira.
+— Primeiro. — Um dedo pousa sobre o linho manchado. — Sua mãe não é concubina. É consorte desta casa, com papel assinado e o meu selo embaixo. Essa palavra não se diz debaixo deste teto.
 
-Depois some do jeito que veio, e o corredor volta a ser só pedra, retratos e a chama curta da vela.
+E a voz que enche salões, pela primeira vez na noite, enche o gabinete.
 
-Aden caminha ao lado. Não faz barulho, porque não tem peso que faça, e o manto branco não se mexe com o vento das frestas. Os olhos fechados passam pelos retratos dos Silverhawk mortos um por um, e a cabeça dele se inclina de leve a cada moldura, contando.
+— *NEM POR VOCÊ.*
 
-O pensamento de Dante vai até ele no meio do corredor.
+O braseiro estala. A tosse cobra a conta na mesma hora, dobra o visconde por dois batimentos, e ele a espanta com a mão como se espanta um cão. Quando volta a falar, é baixo outra vez.
 
-*Pai, o que o visconde quer de mim?*
+— Segundo. Os Goldhart pediram um Silverhawk. Não pediram você. Quem escolheu qual filho fui eu.
 
-Aden para diante da porta do gabinete. As mangas vazias pendem quietas. A voz vem dali, de meio passo à frente, em três batidas:
+Deixa isso assentar.
 
-*Não li. Não leio. Escolha minha.*
+— Terceiro. Eu vi a estrada. Não duvido do exército. Duvido do dia seguinte. Filho de visconde que junta exército sem o suserano mandar é rebelde, e os Eurus enforcam rebelde na praça de Wishiru com o pai assistindo. Aventureiro, sim. Isso você vira na semana que quiser. — Os olhos não se desviam. — E esta casa morre com a minha tosse, porque Hugo não segura a estrada e Leon não quer segurar.
 
-Uma pausa. A cabeça se volta para a fresta da porta, para a luz de lamparina que escorre por baixo dela.
+Ele se recosta. Por um instante, sem o gibão, sem o salão, sem ninguém para ver, o visconde de Vila Alva é só um homem cansado numa cadeira grande demais.
 
-*Mas vi o peito dele. Vaza. Faz tempo.*
+— O filho mais capaz desta casa não é o legítimo. — Fala para o lenço, não para o filho. — Sei disso desde aquela noite na estrada. Faz quatro anos que eu sei e finjo que não.
 
-E, mais baixo ainda, quase carinho:
+O silêncio que vem depois é o mais longo da noite.
 
-*O que ele quer, ele diz. Ouça.*
+— Você perguntou que filho eu levo a Wishiru. — Uma batida. — Levo você.
 
-Ele não se move logo. O rosto se vira para o outro lado do solar, para a ala dos hóspedes, como quem escuta uma pena arranhando papel a três paredes de distância.
+A mão aberta volta ao contrato.
 
-*O mago escreve. Agora. Com mana.*
+— O costume desta casa deixa um pai nomear herdeiro o filho da consorte, diante do suserano. Diante do castelão, eu posso dizer genro: você casa com a Goldhart, a prata paga as dívidas, Hugo herda, e você vira o que quiser, longe daqui. Ou posso dizer herdeiro. A Goldhart casa com o herdeiro do mesmo jeito, e o pai dela agradece de joelhos. E Greta e Hugo viram meus inimigos dentro da minha própria casa, pelo tempo que eu ainda tiver.
 
-E então, sem ser pedido, porque é assim que ele dá:
+— Eu decido em Wishiru. Mas decido pelo que ouvir agora.
 
-*Quer saber a quem? Eu vou. E conto.*
+Ele não pisca.
 
-Não insiste. Fica onde está, esperando, as mangas vazias imóveis, como um rei que estende a mão que não tem.
+— Herdeiro não faz casa independente. Não vira aventureiro. Não diz "realeza" na frente de ninguém. — E, num sussurro que pesa mais que o grito: — Se eu disser herdeiro, meu terceiro, esta casa vem antes da sua?
 
-O gabinete cheira a carvão e a tinta velha. Uma lamparina a óleo só, um braseiro baixo, livros de contas empilhados até a borda da mesa de carvalho escuro. No centro dela, o contrato, a fita dourada dos Goldhart e o selo de cera ainda inteiro.
+A porta não se mexe, e Aden está de volta junto ao braseiro, como se nunca tivesse saído. As mangas vazias pendem quietas. A voz vem dali, de perto das brasas, em três batidas:
 
-Edric está sentado atrás de tudo isso, sem o gibão, em camisa. Sem o falcão de prata no ombro, parece mais velho, mais estreito, um homem de cinquenta e quatro anos numa cadeira grande demais.
+*Para Wishiru. Ao castelão. Dos Eurus.*
 
-— O senhor me chamou, meu pai. Estou ouvindo.
+Uma pausa.
 
-— Feche a porta.
+*Diz: casca que Santo não fura.*
 
-É o mesmo decreto curto do salão. Mas aqui, entre as quatro paredes, a voz que enche salões cabe numa xícara.
+E por fim:
 
-Ele não pede que o filho se sente. Fica olhando para ele um tempo longo, como olhava para a mesa inteira no jantar, pesando.
+*Sai ao amanhecer. Mensageiro dos Goldhart.*
 
-— Hoje, à minha mesa, você calou um mago com duas palavras. — Não sorri. — Desarmou a Goldhart com uma frase, depois de quase perdê-la com outra. E calou seu irmão pedindo desculpas por ele. — Uma pausa. — Essa última, Hugo vai levar anos para perdoar.
+A lamparina. O lenço manchado sobre a fita dourada. A mão do pai, aberta agora, em cima dos dois. E lá fora a estrada do Sul, escura, por onde a carta vai sair antes do sol.
 
-Abre o livro de contas de cima, sem olhar para as páginas. Sabe de cor.
+`🎲 Persuasão: sem dado, sucesso automático pela escala contra CD 16 · com sobra`
+`⚙️ Carisma 24 (mod +7), vantagem de quem conhece governo e corte · CD 16 = 10 + Carisma do visconde (+2) + ofício de nobre veterano (+4) · duas faixas acima da tarefa: feito casual`
 
-— A casa deve. Três invernos ruins, o telhado da capela, os homens da estrada. A prata dos Goldhart paga tudo, até o último cobre. Eles querem o nosso nome. — Fecha o livro. — É a única coisa que esta casa ainda tem inteira.
-
-O carvão estala no braseiro. Aden, junto dele, inclina a cabeça para as brasas, contando.
-
-— Quatro anos atrás eu mandei uma caravana inteira calar a boca. A caravana calou. A minha cozinha, não. — Os olhos azul-acinzentados não se desviam. — Agora em Wishiru se fala de uma estrela azul na estrada do Sul. E hoje um mago dos Goldhart passou o jantar inteiro medindo o pulso do meu terceiro filho.
-
-Silêncio.
-
-— O mago não veio pela noiva.
-
-A tosse vem então.
-
-Não a tosse seca do salão. Vem funda, de baixo das costelas, e dobra o visconde para a frente na cadeira. Ele leva o lenço à boca. Desta vez não se vira. Desta vez não esconde.
-
-Quando abaixa o lenço, há no linho branco uma mancha vermelha do tamanho de uma moeda, aberta como uma rosa por cima do falcão bordado.
-
-Edric olha para ela. Depois olha para o filho.
-
-Não dobra o lenço. Estende-o aberto sobre a mesa, por cima do contrato, a mancha voltada para cima, entre os dois.
-
-— Desde o inverno.
-
-E, num sussurro que é ordem:
-
-— Isso não sai desta sala.
-
-Ele apoia a mão grande, a da taça, a que treme um pouco, sobre o papel e sobre o linho ao mesmo tempo.
-
-— Em Wishiru, diante do castelão, eu levo este papel. E levo um filho. — Uma batida. — O papel diz genro. O resto é comigo.
-
-Então se recosta, e o rosto sai da luz da lamparina pela metade.
-
-— Eu pergunto uma vez, meu terceiro, e quero a resposta de um homem, não de um filho. Você casa com a Goldhart pela casa?
-
-A lamparina. O lenço aberto sobre a fita dourada. A brasa que estala. Na ala dos hóspedes, uma pena que não para.
-
-O pai, esperando.
-
-1. Responder ao pai, pela casa: — Caso, meu pai. Pela casa.
-2. Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?
-3. Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?
-4. [Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*
-5. Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto.
+1. Jurar pela casa: — Se o senhor disser herdeiro, esta casa vem antes da minha. Eu juro, meu pai.
+2. Escolher o outro caminho: — Diga genro, meu pai. Hugo herda, a prata paga, e o resto eu construo longe daqui.
+3. Cobrar a palavra dita sobre a mãe: — Então diga isso diante de Greta, meu pai. Consorte, não concubina.
+4. Contar ao pai o que Aden viu, sem dizer de onde sabe: — O mago escreve ao castelão dos Eurus esta noite, meu pai. A carta sai ao amanhecer com o mensageiro dos Goldhart.
+5. Pedir tempo: — Me dê até Wishiru para responder, meu pai.
 6. Outra ação (descreva)
