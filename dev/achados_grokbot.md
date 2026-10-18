@@ -104,6 +104,21 @@
   (novo) manda abrir com o 🧭 cabeçalho "no formato do `narration_dna`"; o DNA diz repetir só quando lugar ou período mudam, e o
   pedido desta rodada foi "só se mudar". Mesmo lugar e período (meia-noite, gabinete): sem cabeçalho. O DNA também não diz se
   o 📅 da agenda entra na linha em itálico. Sugestão: dizer se o 🧭 abre todo turno e como o 📅 aparece no formato itálico.
+- 2026-10-18 · dante_silverhawk T000013 · **Fala longa do jogador em batidas (preferência nova do jogador).** O jogador pediu que a
+  fala longa do PC não saia de uma vez: as quatro partes foram intercaladas com as reações de Edric (silêncio, porta, janela,
+  tosse engolida), sem fala nova do Dante (a pergunta "como você sabe?" ficou sem resposta e Edric leu o silêncio). Gravado em
+  `memory/narration_dna.md` ("Fala longa do jogador"). Guardei a fala uma vez só (no `input`) e o evento a resume: o turno ficou
+  sem `TURN_LARGE`. Sugestão: levar à `policies/narration.md` (§1 agência ou §6) como regra geral, "fala longa do PC em batidas
+  intercaladas, na ordem e nas palavras do jogador", e documentar no `gm/turn.md` que a fala inteira mora no `input` e o
+  `events[].summary` a resume (resolve o achado de `TURN_LARGE` do T000012).
+- 2026-10-18 · dante_silverhawk T000013 · **A CD social × faixa de novo: segundo automático seguido contra Edric.** Persuasão para
+  Edric se comprometer (herdeiro em Wishiru e contar a Greta): CD 16, faixa "profissional treinado", CAR 24 → sem dado, com sobra
+  ("mais rápido": conta a Greta amanhã, não depois de Wishiru). Edric aceitou o núcleo e pôs os termos dele pelo papel NPC
+  (reino só na sala, exército pelo suserano, Hugo sem humilhação, mensageiro intocado). Segue aberto o achado do T000012.
+- 2026-10-18 · dante_silverhawk T000013 · **Cabeçalho: hora do fim do turno.** O 🧭 do engine dá o período no FIM do turno (00:35 +
+  25 min = 01:00, "tarde da noite"); a cena começa à meia-noite. Usei o período do engine na linha em itálico e deixei o 📅 fora
+  (o DNA não diz como ele entra no formato itálico). Sugestão: dizer no DNA/política se a linha mostra o começo ou o fim do
+  turno e se leva o 📅.
 - 2026-10-18 · dante_silverhawk T000012 · **Improvisos gravados como fato.** Narrados e então gravados no mesmo turno: F0017
   (motivos da dívida, do T000010, no meta T000011), F0018 (os Goldhart pediram um Silverhawk; Edric escolheu Dante), F0019
   (Isolde consorte com papel e selo; "concubina" proibida sob o teto), F0020 (a carta de Ivo sai ao amanhecer com o
