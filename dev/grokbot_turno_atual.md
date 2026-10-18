@@ -1,82 +1,116 @@
-# dante_silverhawk · turno atual: T000008
+# dante_silverhawk · turno atual: T000010
 
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*
 
-O pensamento sobe até o parapeito sem que ninguém à mesa perceba nada.
+Leon já está na porta do salão, meio corpo no corredor, quando a voz do irmão mais novo o alcança. Dante não ergue a voz. Nunca ergue. Mesmo assim, ela chega.
 
-*Então até Deuses sentem a sensação da comédia?*
+— Pergunte amanhã, Leon. Na biblioteca. Eu vou.
 
-A manga vazia de Aden para no meio do compasso. O velho não abre os olhos; não precisa. A voz desce de lá, da janela alta, em três batidas, e há nela uma coisa que, num homem com mãos, seria um riso contido atrás dos dedos:
+Leon para. Vira-se devagar, como quem não acredita na própria sorte, e os óculos de aro de prata pegam a luz das últimas velas. Os dedos manchados de tinta apertam a manga da túnica.
 
-*Deuses, não sei. Pais, sempre. Calados.*
+— Depois do desjejum — diz, depressa, as palavras tropeçando umas nas outras. — Eu guardo a mesa da janela, a do lado dos tratados de Wishiru. Ninguém vai lá cedo. Ninguém vai lá nunca, na verdade, só eu. — Quase sorri, e baixa os olhos antes de terminar. — Obrigado, Dante.
 
-À mesa, Clara corta o cordeiro em pedaços do mesmo tamanho e não ergue os olhos.
+E vai, mais leve do que veio, os passos sumindo na direção da ala da viscondessa.
 
-Dante fala para ela. Não alto. Na mesma voz grave de antes, só que sem a lâmina.
+Isolde acompanha o filho de Greta com os olhos até a porta. Não diz nada. Os dois dedos dela batem uma vez no tampo de carvalho, leves, e ela se levanta.
 
-— Isso foi uma resposta verdadeira. Tem meu respeito. Somos dois, é de verdade, um bom começo.
+A casa demora a dormir. Criados arrastam bancos, a cozinha lava a prata do jantar entre risos abafados, Hugo bate uma porta no andar de cima e depois outra. Pouco a pouco o Solar Silverhawk vai se apagando, janela por janela, até sobrar só o vento da estrada do Sul batendo nas venezianas.
 
-A faca para.
+*Solar Silverhawk, ala do visconde · primavera de K450, dia 2 · meia-noite*
 
-Não é muito. A ponta de prata fica suspensa um dedo acima do prato, e Clara Goldhart, que passou a noite inteira somando colunas por trás dos olhos, de repente não tem conta nenhuma para fazer. Ela ergue o rosto. Olha para ele como quem confere uma moeda contra a luz, procurando o chumbo por baixo da prata, e não acha.
+No corredor escuro há uma vela acesa que ninguém pediu.
 
-— Um bom começo — repete, baixo, experimentando as palavras.
+Otto está ao lado dela, sem ter feito som nenhum para chegar, a libré azul ainda passada como se o dia não tivesse acabado.
 
-E ali, por um instante só, no canto da boca, aparece o sorriso que não é ensaiado. Pequeno, torto de um lado, quase de menina. Some antes que alguém mais o veja. Mas não some dele.
+— Trouxe mesmo assim, meu senhor — sussurra, e estende o castiçal. — O terceiro degrau da escada do visconde range. Pise na beira.
 
-Dante leva a mão aos cabelos loiros e coça a cabeça, devagar, o gesto mais comum do mundo no homem mais alto da sala.
+Depois some do jeito que veio, e o corredor volta a ser só pedra, retratos e a chama curta da vela.
 
-— Meu irmão fica tendo comportamento de criança nessa idade, peço desculpas a todos.
+Aden caminha ao lado. Não faz barulho, porque não tem peso que faça, e o manto branco não se mexe com o vento das frestas. Os olhos fechados passam pelos retratos dos Silverhawk mortos um por um, e a cabeça dele se inclina de leve a cada moldura, contando.
 
-A cadeira de Hugo grita contra o piso.
+O pensamento de Dante vai até ele no meio do corredor.
 
-Ele está de pé antes que alguém o segure, o rosto vermelho até as orelhas, a mão já no punho da espada que traz ao cinto. Na porta, Mila dá um passo, um só, e para; os lábios dela se mexem sem som. Conta um.
+*Pai, o que o visconde quer de mim?*
 
-— *Criança?* — A voz de Hugo enche o salão, como a do pai, mas rachada no meio. — Amanhã. No pátio. Espada de treino, irmãozinho, e a casa inteira vê quem é criança.
+Aden para diante da porta do gabinete. As mangas vazias pendem quietas. A voz vem dali, de meio passo à frente, em três batidas:
 
-— Hugo. — Greta não grita. Nunca grita. — Senta. — E, sem olhar para Dante, à mesa toda: — O herdeiro desta casa não precisa que o irmão mais novo peça desculpas por ele. Naturalmente.
+*Não li. Não leio. Escolha minha.*
 
-— Não.
+Uma pausa. A cabeça se volta para a fresta da porta, para a luz de lamparina que escorre por baixo dela.
 
-A palavra vem da cabeceira e cai como uma tranca. Edric Silverhawk não ergue a voz; não precisa. A sala inteira se volta para ele, e até o fogo da lareira parece baixar.
+*Mas vi o peito dele. Vaza. Faz tempo.*
 
-— Nesta casa ninguém cruza espada com hóspede à mesa. Nem amanhã. — Os olhos azul-acinzentados vão de um filho ao outro, demoram no mais velho, depois no mais novo. — Basta. Os dois.
+E, mais baixo ainda, quase carinho:
 
-Hugo fica de pé mais um batimento. Depois senta. A mão sai do punho da espada como se a espada estivesse quente.
+*O que ele quer, ele diz. Ouça.*
 
-O visconde se levanta. A mesa inteira se levanta com ele, o arrastar de oito cadeiras ao mesmo tempo, os criados recuando para as paredes.
+Ele não se move logo. O rosto se vira para o outro lado do solar, para a ala dos hóspedes, como quem escuta uma pena arranhando papel a três paredes de distância.
 
-— Ouçam todos. — É voz de decreto, a que ele usa no pátio, nos julgamentos, nos enterros. — O contrato entre o Falcão de Prata e os Goldhart será lido em Wishiru, diante do castelão dos Eurus, antes do fim da primavera. No dia em que for lido, a ponte da estrada do Sul deixa de cobrar das carroças de Vila Alva. — Uma pausa curta. — Até lá, a senhorita Goldhart e Mestre Ivo são hóspedes desta casa, e quem os tratar de outro jeito responde a mim.
+*O mago escreve. Agora. Com mana.*
 
-Clara inclina a cabeça, exata, um palmo. Ivo inclina a dele um palmo e meio, e por baixo das pálpebras os olhos do mago escorregam, uma vez, para o pulso de Dante.
+E então, sem ser pedido, porque é assim que ele dá:
 
-Edric tira o lenço do falcão bordado de dentro do gibão e o leva à boca, uma tosse seca, curta, quase nada. Dobra o lenço em quatro antes de guardá-lo, rápido, com a prática de quem faz isso há meses. Então olha para Dante, e só para ele.
+*Quer saber a quem? Eu vou. E conto.*
 
-— Meu terceiro. No meu gabinete. Quando a casa dormir.
+Não insiste. Fica onde está, esperando, as mangas vazias imóveis, como um rei que estende a mão que não tem.
 
-E sai, sem esperar resposta, com Greta meio passo atrás e Hugo atrás dela, a mandíbula travada, sem olhar para ninguém.
+O gabinete cheira a carvão e a tinta velha. Uma lamparina a óleo só, um braseiro baixo, livros de contas empilhados até a borda da mesa de carvalho escuro. No centro dela, o contrato, a fita dourada dos Goldhart e o selo de cera ainda inteiro.
 
-O salão se desfaz devagar, como se desfaz um jantar de corte: em cochichos, em reverências, em criados apagando velas de duas em duas. Leon passa por trás da cadeira de Dante, empurra os óculos com o nó do dedo e fala depressa, baixo, antes que a coragem acabe:
+Edric está sentado atrás de tudo isso, sem o gibão, em camisa. Sem o falcão de prata no ombro, parece mais velho, mais estreito, um homem de cinquenta e quatro anos numa cadeira grande demais.
 
-— Amanhã, na biblioteca? Tenho uma pergunta. Sobre... — Os olhos dele correm para a porta por onde o pai saiu. — Depois. Quando puder.
+— O senhor me chamou, meu pai. Estou ouvindo.
 
-Isolde não se levanta logo. Os dois dedos dela voltam ao pulso do filho, frios, leves, e o sussurro é só dele:
+— Feche a porta.
 
-— *Vá ao gabinete, filho. E ouça mais do que fala.*
+É o mesmo decreto curto do salão. Mas aqui, entre as quatro paredes, a voz que enche salões cabe numa xícara.
 
-Otto aparece do lado certo, como sempre aparece, recolhendo a taça que ninguém bebeu.
+Ele não pede que o filho se sente. Fica olhando para ele um tempo longo, como olhava para a mesa inteira no jantar, pesando.
 
-— Gabinete à meia-noite, meu senhor — murmura, e o "meu senhor" quase ri. — Levo vela, ou o senhor acende sozinho?
+— Hoje, à minha mesa, você calou um mago com duas palavras. — Não sorri. — Desarmou a Goldhart com uma frase, depois de quase perdê-la com outra. E calou seu irmão pedindo desculpas por ele. — Uma pausa. — Essa última, Hugo vai levar anos para perdoar.
 
-Do outro lado do salão, na porta, Clara para um instante antes de sair com o mago. Não se vira inteira. Só o bastante.
+Abre o livro de contas de cima, sem olhar para as páginas. Sabe de cor.
 
-No parapeito, Aden desceu da janela. Está de pé agora, as mangas vazias quietas, o rosto voltado para o vidro escuro, para onde a estrada do Sul se perde na noite. Não conta mais nada.
+— A casa deve. Três invernos ruins, o telhado da capela, os homens da estrada. A prata dos Goldhart paga tudo, até o último cobre. Eles querem o nosso nome. — Fecha o livro. — É a única coisa que esta casa ainda tem inteira.
 
-`🤝 Clara Goldhart: atitude fria → neutra (resposta sincera, diante da mesa) · vínculo 0 (conhecido)`
+O carvão estala no braseiro. Aden, junto dele, inclina a cabeça para as brasas, contando.
 
-1. Esperar a casa dormir e ir ao gabinete do pai: — O senhor me chamou, meu pai. Estou ouvindo.
-2. Antes do gabinete, alcançar Clara no corredor: — Você também não pediu. Então pergunte você agora, a sós.
-3. Parar Hugo na escada, antes que ele suba: — O pai disse não, irmão. Eu obedeço. E você?
-4. [Aden] Perguntar a Aden, em pensamento, a caminho do gabinete: *Pai, o que o visconde quer de mim?*
-5. Responder a Leon antes que ele vá: — Pergunte amanhã, Leon. Na biblioteca. Eu vou.
+— Quatro anos atrás eu mandei uma caravana inteira calar a boca. A caravana calou. A minha cozinha, não. — Os olhos azul-acinzentados não se desviam. — Agora em Wishiru se fala de uma estrela azul na estrada do Sul. E hoje um mago dos Goldhart passou o jantar inteiro medindo o pulso do meu terceiro filho.
+
+Silêncio.
+
+— O mago não veio pela noiva.
+
+A tosse vem então.
+
+Não a tosse seca do salão. Vem funda, de baixo das costelas, e dobra o visconde para a frente na cadeira. Ele leva o lenço à boca. Desta vez não se vira. Desta vez não esconde.
+
+Quando abaixa o lenço, há no linho branco uma mancha vermelha do tamanho de uma moeda, aberta como uma rosa por cima do falcão bordado.
+
+Edric olha para ela. Depois olha para o filho.
+
+Não dobra o lenço. Estende-o aberto sobre a mesa, por cima do contrato, a mancha voltada para cima, entre os dois.
+
+— Desde o inverno.
+
+E, num sussurro que é ordem:
+
+— Isso não sai desta sala.
+
+Ele apoia a mão grande, a da taça, a que treme um pouco, sobre o papel e sobre o linho ao mesmo tempo.
+
+— Em Wishiru, diante do castelão, eu levo este papel. E levo um filho. — Uma batida. — O papel diz genro. O resto é comigo.
+
+Então se recosta, e o rosto sai da luz da lamparina pela metade.
+
+— Eu pergunto uma vez, meu terceiro, e quero a resposta de um homem, não de um filho. Você casa com a Goldhart pela casa?
+
+A lamparina. O lenço aberto sobre a fita dourada. A brasa que estala. Na ala dos hóspedes, uma pena que não para.
+
+O pai, esperando.
+
+1. Responder ao pai, pela casa: — Caso, meu pai. Pela casa.
+2. Ouvir mais do que falar, devolvendo uma pergunta só: — Antes do meu sim, meu pai: que filho o senhor leva a Wishiru?
+3. Pousar a mão ao lado do lenço aberto: — Quem mais sabe, meu pai?
+4. [Aden] Aceitar a oferta, em pensamento, sem tirar os olhos do pai: *Vá, pai. Siga o fio do mago.*
+5. Não responder ainda: ficar de pé, calado, olhando o pai até ele dizer o resto.
 6. Outra ação (descreva)

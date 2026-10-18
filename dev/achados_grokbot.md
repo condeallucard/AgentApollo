@@ -132,6 +132,33 @@
   stay --why`) para o review dar a sessão por revista. Também: `PATRON_STINGY` (Aden 9 turnos sem bênção) anotado no
   RETOMAR da campanha para a próxima cena 6+. Auditoria da sessão: 98 % (falha única: NO_IDS do T000006).
 
+- 2026-10-18 · dante_silverhawk S0002 abertura · **`main` sem mudança de regra/engine.** O merge de `origin/main` (`e4cfac9`)
+  trouxe só `dev/RETOMAR.md` e `dev/session-handoff.md` (item 19, leitura destes achados). Nada a adaptar; nenhuma quebra.
+- 2026-10-18 · dante_silverhawk T000010 · **Iniciativa por dia inteiro.** Leon marcou a conversa "depois do desjejum"; gravei
+  `next_initiative.day` 162001, e o salto até a meia-noite (00:15 do dia 162001) já a fez vencer (`▶ pendente: Iniciativa
+  vencida: npc_leon`), horas antes do encontro. Deixei pendente para a cena da biblioteca. Sugestão: `next_initiative` aceitar
+  `minute` (ou `at: "manha"`), ou o tick só acusar vencida a partir do período do dia marcado.
+- 2026-10-18 · dante_silverhawk T000010 · **Bênção oferecida sem estado de "oferta pendente".** O `PATRON_STINGY` pedia oferta
+  sem pedido; gravei o evento com `blessing: {size: pequena, what: …}` e Aden em `actors` (zera o aviso, `last_blessing_turn`).
+  Mas não há campo para "oferecida, aguardando resposta" nem para recusa: se o jogador ignorar a opção do menu, nada registra
+  que a oferta caiu. Sugestão: `blessing.status: oferecida|aceita|recusada` e o `recap` mostrar a oferta em aberto.
+- 2026-10-18 · dante_silverhawk T000010 · **Olhos do Pai I × bênção pequena de informação.** A bênção I já dá "uma verdade da
+  mana por cena"; a oferta sem pedido também tinha de ser pequena e quase sempre é informação. Separei: a verdade da cena (o
+  peito de Edric vaza) saiu pelo Olhos do Pai; a oferta foi outra informação, que pede ação dele (seguir a mensagem com mana de
+  Ivo). Sugestão: dizer em `gm/patron.md` que a oferta sem pedido não pode ser o mesmo uso de uma bênção já concedida.
+- 2026-10-18 · dante_silverhawk T000010 · **Rumor em duas camadas.** O fio "A estrela azul na estrada" e K0025 dizem que em
+  Wishiru já se fala de uma luz azul (rumor vago, antigo); R0001 (com o nome de Dante) só chega a Wishiru no dia 162030, e o
+  apply avisou `rumor R0001 chegou a loc_vila_alva` (origem = destino, um dia depois). Edric falou na versão vaga. Sugestão: o
+  rumor de origem nascer já entregue na região de origem, e o vago antigo ganhar registro próprio em `world/rumors.json`.
+- 2026-10-18 · dante_silverhawk T000010 · **Revelação por ação em vez de teste.** Edric "esconde a tosse de todos" (F0003). No
+  gabinete, decidi pelo papel NPC (`wants`: escolher herdeiro antes que o corpo escolha) que ele não esconde do filho que chamou;
+  sem teste de percepção (se houvesse, AGI 25 com Vislumbre contra tarefa de gente comum = 2+ faixas, casual,
+  `attributes.json#task_bands`). Guardou o plano (genro ou herdeiro, F0002), só disse "o papel diz genro, o resto é comigo".
+  Improviso menor sem fato: os motivos da dívida (três invernos ruins, telhado da capela, homens da estrada). Sugestão:
+  nenhuma; registro.
+- 2026-10-18 · dante_silverhawk T000010 · **Leon filho de Greta: conferido.** `npc_greta.background`: "mãe de Hugo e Leon";
+  `npc_leon.background`: "segundo filho legítimo". Consistente com o que Daniel disse.
+
 - 2026-10-18 · dante_silverhawk T000003–T000004 · **Montador (`turn add`) em uso real**: T000003 (meta.config) saiu em
   1 chamada, 2,5 KB; T000004 (cena) em 2 chamadas (27 + 2 pedaços), 12,3 KB de conteúdo do mestre (15,5 KB no arquivo
   aplicado), abaixo do `TURN_LARGE`. A sessão toda usou ~17 comandos do engine. O dry-run a cada lote achou dois avisos
