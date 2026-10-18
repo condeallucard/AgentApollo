@@ -123,8 +123,12 @@
    `agenda: true`); `aliases` de facção e local; "Vossa"; ⚙️ em crases; `memory.amend`; `traits[].locked_until`
    (`TRAIT_LOCKED`); vínculo "fica" = `history` com `change: 0`; fala do PC no menu (narration.md §1); tom social.
    **Orçamento das regras no limite** (178 953 de 179 000 bytes): a próxima regra substitui texto ou pede teto novo ao
-   autor. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). Seguem esperando: j3 (T07) e os 3
-   achados dele, F6, os 9 atritos do replay da poda.
+   autor. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). **Chegaram no meio da leva, ainda
+   abertos:** `origin/mestre-grokbot` `76fabf3` (`git diff 7fa93f7 origin/mestre-grokbot -- dev/achados_grokbot.md`), 6
+   itens do T000010: iniciativa marcada para um período vence na virada do dia (`next_initiative` sem hora); oferta de
+   bênção sem estado (oferecida, aceita, recusada); oferta sem pedido x uso de bênção já concedida (`gm/patron.md`, sem
+   folga de bytes); rumor em duas camadas (o de origem avisa que "chegou" à própria origem; o rumor vago antigo sem
+   registro); 2 só de registro. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
