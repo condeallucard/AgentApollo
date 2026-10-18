@@ -1,0 +1,84 @@
+{
+  "id": "npc_aden",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Aden, o Rei Sem Mãos",
+    "race": null,
+    "sex": "m",
+    "birth": null,
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Visto só por Dante: figura alta de manto branco, as mangas vazias caídas (não tem mãos), cabelo e barba brancos e longos, olhos sempre fechados que ainda assim seguem a cena; senta num canto, num parapeito, encostado à parede, sempre fazendo algo (contando velas, olhando a chuva)",
+    "personality": "Sereno, lacônico, antigo; carinho seco de pai que nunca pôde abraçar; nunca mente; teme ver o filho virar o Yhwach que toma",
+    "voice": "Fala em três batidas, baixo e sem pressa; a voz chega à mente de Dante vinda do lugar onde ele está",
+    "background": "Deus Exterior do fluxo das almas entre vida e morte, que via mil anos à frente no próprio cosmos; aqui, fora dele, é cego para o futuro pela primeira vez. Presença 'presente': corpo e lugar em cena, visível SÓ a Dante; fala com ele pela mente e responde ao pensamento dele; manifesta-se aos outros (sombra, silhueta) só quando o jogador pede",
+    "earth_background": null,
+    "wants": "Ver o fim desta vida do filho sem saber qual será",
+    "wound": "Ter visto o filho tomar, na outra vida, e não ter tido mãos para impedir",
+    "unique": "Conta as coisas do lugar (velas, gotas, passos) com um leve movimento de cabeça, e erra de propósito quando quer que Dante repare em algo",
+    "topics": [
+      "o fluxo das almas e o que cada pessoa carrega",
+      "a outra vida, contada em pedaços e só quando perguntado",
+      "o que é não saber o futuro"
+    ],
+    "visible_to": [
+      "pc_dante"
+    ],
+    "notes": "Patrono 'presente': visível SÓ a Dante; manifesta-se aos outros apenas quando o jogador pede (decisão do jogador, sessão zero)"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 20,
+      "AGI": 20,
+      "VIT": 20,
+      "INT": 20,
+      "CON": 20,
+      "CAR": 20
+    },
+    "hp": {
+      "current": 20,
+      "max": 20
+    },
+    "mana": {
+      "current": 4000,
+      "max": 4000,
+      "category": "calamidade"
+    },
+    "ac": 15,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

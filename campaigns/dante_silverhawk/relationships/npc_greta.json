@@ -1,0 +1,25 @@
+{
+  "from": "npc_greta",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "Que ele saiba o lugar dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_hugo",
+      "bond": 5,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

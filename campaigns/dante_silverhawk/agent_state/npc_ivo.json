@@ -1,0 +1,27 @@
+{
+  "npc": "npc_ivo",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Medir a mana de Dante e levar a resposta a quem pediu",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Tocar a mana de Dante por baixo da mesa",
+    "Pedir para vê-lo treinar"
+  ],
+  "mood": "curioso",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000001",
+    "decision": "Estende por baixo da mesa um fio de mana de água para tocar o pulso de Dante e medi-lo",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000001"
+}

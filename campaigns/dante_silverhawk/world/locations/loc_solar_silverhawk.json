@@ -1,0 +1,10 @@
+{
+  "id": "loc_solar_silverhawk",
+  "canon_ref": null,
+  "name": "Solar Silverhawk",
+  "kind": "edificio",
+  "parent": "loc_vila_alva",
+  "fauna_band": null,
+  "state": "Solar de pedra cinza sobre a colina da vila; salão de jantar de carvalho escuro, galeria de retratos, pátio de treino, capela e jardim de ervas; libré azul com o falcão de prata",
+  "changes": []
+}

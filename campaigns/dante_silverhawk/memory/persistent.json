@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "decision",
+      "text": "Divergência livre: Dante não é obrigado a repetir nenhuma escolha do Yhwach do cânone; a Herança nunca o puxa para o caminho do original",
+      "importance": 9,
+      "status": "open",
+      "related": [
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "goal",
+      "text": "Dante quer um reino onde as pessoas se reúnam em torno dele porque ele dá: domínio, corte de Letras, palácio interno",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "wound",
+      "text": "Na Noite das Colunas, na outra vida, Dante usou o Auswählen sobre quem confiava nele; nunca mais toma sem consentimento",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "secret",
+      "text": "O poder de Dante e a Noite das Flechas Azuis: só Edric, Otto e Mila viram; Edric mandou calar a caravana",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_edric",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "events": [
+        "E000001",
+        "E000002"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0005",
+      "kind": "mystery",
+      "text": "Quem, nos Eurus, mandou Mestre Ivo medir Dante, e para quê?",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "npc_ivo",
+        "fac_casa_eurus"
+      ],
+      "events": [
+        "E000001",
+        "E000002"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    }
+  ]
+}

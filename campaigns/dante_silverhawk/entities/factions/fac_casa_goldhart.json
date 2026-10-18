@@ -1,0 +1,42 @@
+{
+  "id": "fac_casa_goldhart",
+  "canon_ref": null,
+  "name": "Casa Goldhart",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "fac_casa_eurus",
+    "note": "baronato novo de Monte Goldhart, enobrecido pela prata, vassalo dos Eurus Greyrat"
+  },
+  "heraldry": {
+    "animal": "cervo",
+    "color": "dourado",
+    "secondary": "verde",
+    "blazon": "campo verde; cervo dourado saltante",
+    "motto": "O que é nosso, pesa.",
+    "livery": "verde-musgo com o cervo dourado",
+    "court_nickname": "os Cervos"
+  },
+  "agenda": "Comprar lugar na nobreza velha de Wishiru com prata e casamento, sem entregar as minas",
+  "resources": [
+    "minas de prata de Monte Goldhart",
+    "o pedágio da estrada do Sul",
+    "Mestre Ivo, mago Santo"
+  ],
+  "members": [
+    "npc_clara",
+    "npc_ivo"
+  ],
+  "base": "loc_monte_goldhart",
+  "clocks": [
+    {
+      "id": "clk_contrato",
+      "name": "Termos do casamento Silverhawk–Goldhart",
+      "segments": 4,
+      "filled": 1,
+      "cadence_days": 15,
+      "next_tick_day": 162015,
+      "on_complete": "Os dois conselhos assinam o contrato e marcam a data"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "threads": [
+    {
+      "id": "thread_sucessao",
+      "title": "Dois herdeiros e um terceiro filho",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Edric esconde uma tosse com sangue; Hugo quer ser nomeado antes que o pai mude de ideia, e o pai olha para Dante",
+      "clock": {
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 20,
+        "next_tick_day": 162020
+      },
+      "on_complete": "Edric leva um filho a Wishiru e o nomeia herdeiro diante dos Eurus",
+      "related": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta",
+        "fac_casa_silverhawk"
+      ]
+    },
+    {
+      "id": "thread_pretendente",
+      "title": "A noiva da prata",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "Edric apresentou Clara Goldhart a Dante no jantar dos 18 anos; o interesse dela ainda tem de ser conquistado",
+      "clock": {
+        "segments": 4,
+        "filled": 1,
+        "cadence_days": 15,
+        "next_tick_day": 162015
+      },
+      "on_complete": "Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos",
+      "related": [
+        "npc_clara",
+        "npc_edric",
+        "fac_casa_goldhart"
+      ]
+    },
+    {
+      "id": "thread_segredo",
+      "title": "A estrela azul na estrada",
+      "nature": "aventura",
+      "status": "active",
+      "hook": "Mestre Ivo veio medir a mana de Dante; em Wishiru se fala de uma luz azul que matou uma fera há quatro anos",
+      "clock": {
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 10,
+        "next_tick_day": 162010
+      },
+      "on_complete": "A resposta de Ivo chega aos Eurus, e a corte de Wishiru chama o terceiro filho Silverhawk para ser visto",
+      "related": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "pc_dante"
+      ]
+    },
+    {
+      "id": "thread_bosque",
+      "title": "As carroças do Bosque Cinzento",
+      "nature": "aventura",
+      "status": "active",
+      "hook": "A carroça dos Goldhart sumiu com cocheiro e tudo na estrada do Bosque Cinzento, a terceira na estação",
+      "clock": {
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 7,
+        "next_tick_day": 162005
+      },
+      "on_complete": "Os mercadores do Sul desviam da estrada de Vila Alva, e o pedágio da ponte seca",
+      "related": [
+        "loc_bosque_cinzento",
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk"
+      ],
+      "mystery": {
+        "question": "O que leva as carroças no Bosque Cinzento?",
+        "truth": {
+          "statement": "Um bando de salteadores com um mago de terra renegado (Avançado) abre a estrada em lama funda e arrasta as carroças para uma pedreira velha, deixando marcas de garra falsas para parecer fera",
+          "source": "F0007"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "As marcas de garra na estrada são rasas e iguais demais: feitas à mão",
+            "paths": [
+              "exame da estrada",
+              "cocheiro sobrevivente",
+              "caçador da vila"
+            ]
+          },
+          {
+            "id": "R2",
+            "text": "A lama da estrada é de feitiço de terra, seca em ondas",
+            "paths": [
+              "leitura de mana",
+              "Leon e os livros",
+              "ferrador da vila"
+            ]
+          },
+          {
+            "id": "R3",
+            "text": "A carga dos Goldhart reaparece à venda no mercado de Wishiru",
+            "anywhere": true
+          }
+        ],
+        "open": [
+          {
+            "q": "Quem compra a carga roubada?",
+            "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thread_olho_antigo",
+      "title": "Uma alma grande demais",
+      "nature": "cosmico",
+      "status": "active",
+      "hook": "Aden é cego para o futuro neste mundo; uma alma de rei não passa despercebida para o que é antigo",
+      "clock": {
+        "segments": 8,
+        "filled": 0,
+        "cadence_days": 60,
+        "next_tick_day": 162060
+      },
+      "on_complete": "Algo antigo volta os olhos para Wishiru",
+      "related": [
+        "pc_dante",
+        "npc_aden"
+      ]
+    }
+  ]
+}

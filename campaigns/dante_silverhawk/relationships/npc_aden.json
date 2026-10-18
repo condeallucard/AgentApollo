@@ -1,0 +1,15 @@
+{
+  "from": "npc_aden",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 4,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "Que o filho dê, e não tome",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

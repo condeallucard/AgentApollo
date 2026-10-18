@@ -1,0 +1,46 @@
+{
+  "holder": "npc_isolde",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente, e Hugo provoca o irmão diante da mesa",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Dante às vezes responde a alguém que não está na sala",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "secret": true,
+      "id": "K0021",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "from": "npc_ivo",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Medir a mana dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

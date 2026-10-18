@@ -1,0 +1,23 @@
+{
+  "npc": "npc_otto",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir Dante e ser o primeiro da casa dele",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Saber o que a criadagem dos Goldhart comenta"
+  ],
+  "mood": "atento",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "lealdade de irmão de criação; não definida além disso",
+  "last_appearance_turn": "T000001"
+}

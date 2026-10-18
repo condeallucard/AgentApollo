@@ -1,0 +1,47 @@
+{
+  "holder": "pc_dante",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na Noite das Flechas Azuis, quatro anos atrás, uma luz azul caiu sobre a caravana do visconde e a fera que a atacava morreu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente, e Hugo provoca o irmão diante da mesa",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0015",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

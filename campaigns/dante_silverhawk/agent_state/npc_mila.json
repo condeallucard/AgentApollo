@@ -1,0 +1,23 @@
+{
+  "npc": "npc_mila",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Guardar Dante",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Vigiar o mago dos Goldhart"
+  ],
+  "mood": "desconfiada",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
+  "last_appearance_turn": "T000001"
+}

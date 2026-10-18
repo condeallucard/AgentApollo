@@ -1,0 +1,116 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "Edric Silverhawk e o Barão Goldhart propõem o casamento de Dante com Clara Goldhart: passagem sem pedágio na ponte de Vila Alva em troca de prata; nada assinado",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "pc_dante",
+        "fac_casa_goldhart"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0002",
+      "statement": "Costume da Casa Silverhawk: filho de consorte pode herdar se o pai o nomear diante do suserano Eurus",
+      "about": [
+        "fac_casa_silverhawk"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0003",
+      "statement": "Edric Silverhawk tosse sangue desde o inverno e esconde de todos",
+      "about": [
+        "npc_edric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0004",
+      "statement": "O castelão dos Eurus em Wishiru pediu a Mestre Ivo que medisse a mana de Dante",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "pc_dante"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0005",
+      "statement": "A carroça de bagagem dos Goldhart sumiu com o cocheiro no Bosque Cinzento na véspera do jantar; é a terceira da estação",
+      "about": [
+        "loc_bosque_cinzento",
+        "fac_casa_goldhart"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0006",
+      "statement": "Aden, o patrono, é visível só a Dante e só se manifesta aos outros quando o jogador pede",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0007",
+      "statement": "Um bando de salteadores com um mago de terra renegado (Avançado) abre a estrada do Bosque Cinzento em lama funda e arrasta as carroças para uma pedreira velha, deixando marcas de garra falsas",
+      "about": [
+        "loc_bosque_cinzento"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000002",
+        "day": 162000,
+        "by": "setup"
+      }
+    }
+  ]
+}

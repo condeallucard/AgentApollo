@@ -1,0 +1,25 @@
+{
+  "from": "npc_isolde",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 5,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "Que ele confie nela o segredo que ela já adivinha",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_greta",
+      "bond": 0,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

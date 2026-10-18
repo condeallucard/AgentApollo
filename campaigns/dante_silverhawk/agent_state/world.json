@@ -1,0 +1,43 @@
+{
+  "last_tick": null,
+  "turns_since_npc_initiative": 2,
+  "scheduled": [
+    {
+      "id": "SCH0001",
+      "day": 162002,
+      "at": "manhã",
+      "description": "Mestre Ivo pede a Edric para ver Dante no pátio de treino de manhã",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "summary": "Mestre Ivo pede ao visconde para assistir ao treino do terceiro filho no pátio",
+        "location": "loc_solar_silverhawk",
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0002",
+      "day": 162005,
+      "description": "Outra carroça some no Bosque Cinzento",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "summary": "Uma carroça de mercadores do Sul some no Bosque Cinzento; o cavalo volta sozinho a Vila Alva",
+        "location": "loc_bosque_cinzento",
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0003",
+      "day": 162010,
+      "description": "O conselho da Casa Silverhawk discute os termos do casamento com os Goldhart",
+      "status": "pending",
+      "event": {
+        "type": "faction",
+        "summary": "O conselho Silverhawk se reúne no solar para os termos do casamento com os Goldhart",
+        "location": "loc_solar_silverhawk",
+        "importance": 5
+      }
+    }
+  ]
+}

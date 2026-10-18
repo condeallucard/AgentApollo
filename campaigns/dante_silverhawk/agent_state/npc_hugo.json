@@ -1,0 +1,27 @@
+{
+  "npc": "npc_hugo",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser nomeado herdeiro diante dos Eurus",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Provocar Dante diante do pai e da noiva",
+    "Descobrir o que houve na Noite das Flechas Azuis"
+  ],
+  "mood": "enciumado",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000001",
+    "decision": "Provoca Dante em voz alta: o filho da consorte ganha noiva antes do herdeiro",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000001"
+}

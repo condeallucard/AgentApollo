@@ -1,0 +1,35 @@
+{
+  "from": "npc_edric",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele sirva à casa sem ofuscá-la",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_hugo",
+      "bond": 3,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_leon",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

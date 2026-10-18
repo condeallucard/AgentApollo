@@ -1,0 +1,87 @@
+{
+  "id": "npc_clara",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Clara Goldhart",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 430,
+      "season": "outono",
+      "day": 15
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "20 anos, 1,70 m, porte ereto, cabelo castanho-dourado trançado em coroa, olhos verdes atentos, sardas leves no nariz, busto farto e cintura marcada; vestido verde-musgo de gola alta e corpete justo, corte de cidade, caro sem gritar",
+    "personality": "Inteligente, ambiciosa, orgulhosa; quer um casamento que seja sociedade e não compra; desconfiada do 'terceiro filho bonito'",
+    "voice": "Firme e educada, de quem ensaiou e decidiu não parecer ensaiada; seca quando a subestimam",
+    "background": "Filha mais velha do Barão Goldhart (minas de prata e pedágio da estrada do Sul em Wishiru); estudou contas e etiqueta com Mestre Ivo",
+    "earth_background": null,
+    "wants": "Que a Casa Goldhart entre na nobreza velha de Wishiru sem perder as minas para um marido",
+    "wound": "Ter sido oferecida como parte de um acordo de pedágio",
+    "unique": "Faz contas de cabeça em voz baixa quando está nervosa, e acerta todas",
+    "topics": [
+      "a prata de Goldhart e o pedágio da estrada do Sul",
+      "livros de viagem do Sul e de Milis",
+      "o que uma esposa ganha e perde num contrato de casamento"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 6000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_goldhart"
+  ]
+}

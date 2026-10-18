@@ -1,0 +1,15 @@
+{
+  "from": "npc_clara",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Saber se ele é sócio ou dono",
+      "wound": "Ser parte de um acordo de pedágio",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

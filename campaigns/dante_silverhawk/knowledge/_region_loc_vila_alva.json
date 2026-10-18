@@ -1,0 +1,24 @@
+{
+  "holder": "_region_loc_vila_alva",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Há quatro anos uma estrela azul caiu sobre a estrada do Sul, e a fera que atacava a caravana do visconde nunca mais foi vista",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "confidence": "low",
+      "id": "K0025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

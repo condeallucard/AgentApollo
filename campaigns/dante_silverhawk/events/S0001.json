@@ -1,0 +1,62 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Registro da criação: aos 14 anos, na Noite das Flechas Azuis, Dante ergueu um santuário de luz sobre a caravana do pai na estrada do Sul e abateu sozinho a fera que a atacava; Edric mandou calar a caravana",
+      "public_summary": "Na Noite das Flechas Azuis, quatro anos atrás, uma luz azul caiu sobre a caravana do visconde e a fera que a atacava morreu",
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_alva",
+      "witnesses": [
+        "npc_edric",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "importance": 6,
+      "offscreen": true,
+      "id": "E000001",
+      "turn": "T000001",
+      "day": 162000,
+      "minute": 1140,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente; Hugo provoca; Mestre Ivo estende um fio de mana de água na direção de Dante",
+      "public_summary": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente, e Hugo provoca o irmão diante da mesa",
+      "actors": [
+        "npc_edric",
+        "npc_clara",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "witnesses": [
+        "npc_isolde",
+        "npc_greta",
+        "npc_leon",
+        "npc_otto",
+        "npc_mila",
+        "npc_ivo",
+        "npc_aden"
+      ],
+      "importance": 5,
+      "id": "E000002",
+      "turn": "T000001",
+      "day": 162000,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "npc_otto",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Otto",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 430,
+      "season": "inverno",
+      "day": 8
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "20 anos, baixo e magro, cabelo ruivo cortado curto, sardas, olhos castanhos vivos; libré azul do solar sempre bem passada",
+    "personality": "Leal, esperto, discreto; humor seco; faz o que Dante precisa antes de ele pedir",
+    "voice": "Fala baixo e rápido, com um 'meu senhor' que às vezes soa a piada entre os dois",
+    "background": "Órfão de Vila Alva, entrou no solar aos 6 anos como menino de recados e cresceu como criado pessoal de Dante; estava na caravana da Noite das Flechas Azuis e nunca contou a ninguém",
+    "earth_background": null,
+    "wants": "Ser o primeiro da casa de Dante, quando ele tiver uma",
+    "wound": "Ter ficado escondido debaixo da carroça na Noite das Flechas Azuis",
+    "unique": "Conhece o rangido de cada tábua do solar e chega sem fazer som; aparece já com o que Dante ia pedir",
+    "topics": [
+      "as fofocas da criadagem e da vila",
+      "quem entrou e saiu do solar hoje",
+      "o cavalo novo que ele quer domar"
+    ],
+    "social_category": "comum"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 14,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 14,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

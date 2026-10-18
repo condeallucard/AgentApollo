@@ -1,0 +1,65 @@
+{
+  "holder": "npc_clara",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente, e Hugo provoca o irmão diante da mesa",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "O casamento dá aos Goldhart passagem sem pedágio na ponte de Vila Alva e aos Silverhawk prata para as dívidas",
+      "about": [
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk"
+      ],
+      "source": "told",
+      "via": "npc_edric",
+      "confidence": "high",
+      "id": "K0022",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Mestre Ivo veio na escolta por ordem do meu pai, e com outra tarefa que não me contou",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0023",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000001"
+      }
+    }
+  ]
+}

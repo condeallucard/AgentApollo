@@ -1,0 +1,87 @@
+{
+  "id": "npc_edric",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Edric Silverhawk",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 396,
+      "season": "outono",
+      "day": 12
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "54 anos, alto e ainda largo, barba grisalha aparada rente, cabelo cinza curto, olhos azul-acinzentados; gibão azul-escuro com o falcão de prata bordado no ombro; a mão da taça treme um pouco",
+    "personality": "Pragmático, orgulhoso da casa, frio por hábito e justo por cálculo; ama os filhos do jeito que um senhor ama peças boas",
+    "voice": "Voz que enche o salão; fala em decretos curtos; chama Dante de 'meu terceiro'",
+    "background": "Visconde de Vila Alva, vassalo dos Eurus Greyrat; espadachim na juventude. Viu a Noite das Flechas Azuis e mandou calar a caravana",
+    "earth_background": null,
+    "wants": "Deixar a casa mais forte do que recebeu e escolher o herdeiro antes que o corpo escolha por ele",
+    "wound": "Saber que o filho mais capaz não é o legítimo",
+    "unique": "Esconde a tosse no lenço bordado com o falcão e o dobra antes que alguém veja a mancha",
+    "topics": [
+      "a estrada do Sul e o pedágio dos Goldhart",
+      "o humor do suserano Eurus",
+      "quem dos filhos aguenta o título"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 14,
+      "CAR": 14
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 20000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "quest_bosque_cinzento",
+  "title": "As carroças do Bosque Cinzento",
+  "type": "local",
+  "rank": "C",
+  "giver": "npc_edric",
+  "status": "open",
+  "accepted_by": null,
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Descobrir o que leva as carroças",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Reabrir a estrada do Sul",
+      "done": false
+    }
+  ],
+  "progress": {
+    "segments": 4,
+    "filled": 0
+  },
+  "deadline_day": 162020,
+  "reward": {
+    "copper": 400,
+    "other": [
+      "gratidão dos mercadores do Sul"
+    ]
+  },
+  "on_fail": "Os mercadores desviam da estrada de Vila Alva",
+  "on_ignore": "Edric manda Hugo com a guarda em 5 dias"
+}

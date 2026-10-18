@@ -1,0 +1,87 @@
+{
+  "id": "npc_isolde",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Isolde",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 412,
+      "season": "verao",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "38 anos, esbelta, cabelo loiro-mel preso em rede de pérolas, olhos azuis como os de Dante, sorriso pequeno; vestido azul-claro de consorte de segundo posto",
+    "personality": "Gentil, observadora, afiada por baixo da doçura; sobreviveu à corte da casa sem levantar a voz",
+    "voice": "Fala baixo e com ironia leve; chama o filho de 'Dan' quando estão a sós",
+    "background": "Filha de mercadores de Wishiru, consorte de segundo posto do visconde; criou Dante sabendo que ele era 'antigo demais' para a idade",
+    "earth_background": null,
+    "wants": "Ver o filho seguro, com nome próprio e uma casa onde ninguém o chame de 'filho da consorte'",
+    "wound": "Ter ouvido o filho falar com o vazio e ter fingido não ouvir",
+    "unique": "Toca o pulso do filho com dois dedos quando quer dizer 'calma', o mesmo gesto de quando ele era pequeno",
+    "topics": [
+      "os preços e as famílias de mercadores de Wishiru",
+      "o que cada mulher da corte da casa quer de verdade",
+      "o jardim de ervas que ela mantém atrás da capela"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 15,
+      "CON": 15,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 3000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

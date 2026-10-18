@@ -1,0 +1,23 @@
+{
+  "npc": "npc_isolde",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Proteger Dante da corte da casa",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Descobrir o que Clara quer de verdade"
+  ],
+  "mood": "orgulhosa e alerta",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
+  "last_appearance_turn": "T000001"
+}

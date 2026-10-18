@@ -1,0 +1,23 @@
+{
+  "npc": "npc_leon",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Paz na casa",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Conversar com Dante a sós sobre a luz azul"
+  ],
+  "mood": "constrangido",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
+  "last_appearance_turn": "T000001"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "npc_mila",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mila",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 426,
+      "season": "primavera",
+      "day": 40
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "24 anos, 1,72 m, corpo atlético de espadachim, cabelo ruivo-escuro curto trançado na nuca, olhos cinza; cicatriz atravessando a sobrancelha esquerda; couraça de couro escuro sobre a libré azul e espada curta de Deus-Espada",
+    "personality": "Leal até o osso, direta, de pouco riso; trata Dante como o senhor que lhe salvou a vida e não como homem (por ora)",
+    "voice": "Fala curto, como relatório; xinga em dialeto do Norte quando se esquece",
+    "background": "Filha de mercenários do Norte, guarda da caravana na Noite das Flechas Azuis: Dante a tirou de baixo da fera; desde então é a guarda pessoal dele",
+    "earth_background": null,
+    "wants": "Ser a espada que fica à direita de Dante quando ele for alguém",
+    "wound": "A cicatriz que a fera deixou e o medo que sentiu naquela noite",
+    "unique": "Conta em voz baixa as pessoas armadas de cada sala, tocando o punho da espada a cada número",
+    "topics": [
+      "esgrima e as escolas de espada",
+      "o Norte e a família mercenária dela",
+      "quem anda armado no solar e por quê"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 16,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 14,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 14,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_espada_mila",
+        "name": "Espada curta de Deus-Espada",
+        "qty": 1,
+        "weight_kg": 1.2,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ]
+      },
+      {
+        "id": "item_couraca_mila",
+        "name": "Couraça de couro escuro",
+        "qty": 1,
+        "weight_kg": 5.0,
+        "value_copper": 800,
+        "tags": [
+          "armadura"
+        ],
+        "ac_bonus": 2
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_mila",
+      "armor": "item_couraca_mila"
+    }
+  },
+  "money": {
+    "copper": 600
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

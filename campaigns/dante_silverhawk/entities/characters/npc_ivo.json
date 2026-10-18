@@ -1,0 +1,83 @@
+{
+  "id": "npc_ivo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mestre Ivo",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 404,
+      "season": "primavera",
+      "day": 22
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "46 anos, estatura média, cabelo preto ralo penteado para trás, barba fina; túnica cinza-azulada de mago e anel de safira no indicador direito",
+    "personality": "Cortês, curioso, ambicioso; trata magia como ofício e gente como experimento",
+    "voice": "Fala macio e preciso, com termos de academia; nunca diz 'não sei'",
+    "background": "Mago de água rank Santo a serviço da Casa Goldhart, ex-tutor de Clara; escolta dela na viagem a Vila Alva",
+    "earth_background": null,
+    "wants": "Medir a mana do terceiro filho Silverhawk e levar a resposta a quem pediu",
+    "wound": "Ter ficado em Wishiru em vez de ir para a Universidade de Ranoa"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 17,
+      "CON": 16,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 160,
+      "max": 160
+    },
+    "mana": {
+      "current": 1500,
+      "max": 1500,
+      "category": "descomunal"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "agua": "santo",
+      "vento": "avancado"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 4000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_goldhart"
+  ]
+}

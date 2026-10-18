@@ -1,0 +1,19 @@
+{
+  "id": "fac_casa_eurus",
+  "canon_ref": "org_casas_greyrat",
+  "name": "Casa Eurus Greyrat",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "loc_asura",
+    "note": "uma das quatro Greyrat regionais; senhores de Wishiru, vassalos da coroa de Asura"
+  },
+  "agenda": "Manter os mercadores do Sul pagando e as casas menores de Wishiru umas contra as outras",
+  "resources": [
+    "a região de Wishiru",
+    "o portão dos mercadores do Sul"
+  ],
+  "members": [],
+  "base": "loc_wishiru",
+  "clocks": []
+}

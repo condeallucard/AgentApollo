@@ -1,0 +1,22 @@
+{
+  "npc": "npc_greta",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que Hugo herde sem disputa",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Lembrar a todos quem é o filho legítimo"
+  ],
+  "mood": "contida",
+  "next_initiative": {
+    "day": 162005
+  },
+  "last_decision": null,
+  "reflections": [],
+  "last_appearance_turn": "T000001"
+}

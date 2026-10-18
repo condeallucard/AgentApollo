@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "dante_silverhawk",
+  "title": "O Rei que Reparte a Alma",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "status": "active",
+  "revision": 2,
+  "player_character": "pc_dante",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Yhwach de um mundo de Bleach paralelo: o Rei Quincy que aceitou a trégua e uniu os Quincy dando, não conquistando; reinou mil anos no Palácio de Prata, aclamado pelo povo, com corte de costumes japoneses e palácio interno de consortes adultas com posto (molde de Os Diários da Boticária); quando o Equilíbrio das almas ruiu e a Guarda Real exigiu um novo Auswählen, recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio",
+      "profile": "especialista",
+      "domains": [
+        "governo e corte",
+        "guerra e comando",
+        "leitura de almas",
+        "liturgia e ritual"
+      ],
+      "domain_skills": {
+        "governo e corte": [
+          "persuasao",
+          "intuicao",
+          "conhecimento"
+        ],
+        "guerra e comando": [
+          "intimidacao",
+          "conhecimento"
+        ],
+        "leitura de almas": [
+          "intuicao",
+          "percepcao"
+        ],
+        "liturgia e ritual": [
+          "conhecimento",
+          "vontade"
+        ]
+      },
+      "soul": {
+        "name": "Yhwach",
+        "work": "Bleach",
+        "kind": "alma",
+        "voice": "majestade calma; voz grave e baixa; frases curtas, solenes e de duplo sentido; nunca se apressa nem levanta a voz; fala do futuro como de algo já visto; generoso como rei que dá. Livre para divergir do Yhwach do cânone: a voz é dele, as escolhas são do jogador"
+      }
+    },
+    "starting_power": "overpower",
+    "travel": "reduzido",
+    "patron": {
+      "id": "npc_aden",
+      "name": "Aden, o Rei Sem Mãos",
+      "domain": "o fluxo das almas entre vida e morte; a visão de mil anos (cega neste mundo)",
+      "personality": "sereno, lacônico, antigo; fala em três batidas; carinho seco de pai que nunca pôde abraçar; nunca mente",
+      "why_this_soul": "o pai viu o filho dar, a única vez que o futuro o surpreendeu; aqui, cego para o futuro, quer ver o fim sem saber qual será",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "sinais (três badaladas que somem; a sombra de Dante parada um batimento); milagre só na morte verdadeira ou no clímax, e custa ao pai meses de cegueira",
+      "visible_to": [
+        "pc_dante"
+      ],
+      "manifests_to_others": "só quando o jogador pede (sombra ou silhueta)",
+      "blessings_growth": "bênçãos com estágios I–III (Olhos do Pai, Coroa de Letras, A Mão que Falta): oferta pequena sem pedir em cena importante; melhora no marco de arco e em sonho; feito de reino (A) sobe um estágio; feito de mundo (S) dá bênção nova; pedido em conversa é cena de vínculo"
+    },
+    "supreme_gifts": [
+      "todo_poderoso",
+      "distribuicao_da_alma",
+      "mestre_de_todas_as_artes"
+    ],
+    "blessings": [
+      "corpo_de_lenda",
+      "avaliacao",
+      "crescimento_acelerado",
+      "protecao_do_patrono",
+      "bolso_do_viajante",
+      "maos_abencoadas",
+      "grimorio_da_alma",
+      "sono_do_justo",
+      "olhos_do_pai",
+      "coroa_de_letras"
+    ],
+    "heritage": "on",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "curses": [
+      "o_sono_do_pai"
+    ]
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000002"
+  },
+  "counters": {
+    "turn": 3,
+    "event": 3,
+    "knowledge": 26,
+    "fact": 8,
+    "rumor": 1,
+    "memory": 6,
+    "schedule": 1
+  },
+  "last_checkpoint": null
+}

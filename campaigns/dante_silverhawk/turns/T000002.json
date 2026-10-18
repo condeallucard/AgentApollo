@@ -1,0 +1,93 @@
+{
+  "turn": "T000002",
+  "session": "S0001",
+  "base_revision": 1,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1140
+  },
+  "player_input": "Ajuste da criação: fonte da verdade do mistério e traços usados na abertura",
+  "intent": {
+    "type": "meta.ajuste",
+    "actor": null,
+    "targets": [],
+    "summary": "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ajuste de registro sem cena: o fato F0007 fixa a verdade do mistério; o Vislumbre (sondagem de Ivo) e os Olhos do Pai (a fala de Aden) importaram no T000001",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.truth.source",
+      "value": "F0007",
+      "reason": "criação: verdade fixada como fato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=todo_poderoso].last_relevant_turn",
+      "value": "T000001",
+      "reason": "o Vislumbre viu a sondagem de Ivo antes de ela chegar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=olhos_do_pai].last_relevant_turn",
+      "value": "T000001",
+      "reason": "Aden contou a verdade do que viu na mana de Ivo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Um bando de salteadores com um mago de terra renegado (Avançado) abre a estrada do Bosque Cinzento em lama funda e arrasta as carroças para uma pedreira velha, deixando marcas de garra falsas",
+      "about": [
+        "loc_bosque_cinzento"
+      ],
+      "secret": true,
+      "by": "setup"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 2,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1140,
+    "label": "K450 Primavera 1, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0007"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T03:49:11+00:00"
+}

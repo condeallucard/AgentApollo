@@ -1,0 +1,29 @@
+{
+  "npc": "npc_clara",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Um casamento que seja sociedade e não compra",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Saber quem é o terceiro filho por trás do rosto bonito",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Testar Dante com uma pergunta de contas ou de política"
+  ],
+  "mood": "cautelosa",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": null,
+  "reflections": [],
+  "trajectory": "não definida: o interesse se conquista em jogo",
+  "last_appearance_turn": "T000001"
+}

@@ -1,0 +1,39 @@
+{
+  "location": "loc_solar_silverhawk",
+  "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
+  "present": [
+    "pc_dante",
+    "npc_edric",
+    "npc_isolde",
+    "npc_greta",
+    "npc_hugo",
+    "npc_leon",
+    "npc_clara",
+    "npc_ivo",
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "situation": "Edric ergueu a taça e apresentou Clara Goldhart, que espera a resposta de Dante à saudação; Hugo acabou de provocar ('o filho da consorte ganha noiva antes do herdeiro'); um fio de mana de água de Mestre Ivo desliza por baixo da mesa e está a um palmo do pulso de Dante; Aden, no parapeito, disse que a pergunta do mago não é dele",
+  "recent": [
+    "Edric apresenta Clara Goldhart",
+    "Hugo provoca Dante diante da mesa",
+    "Mestre Ivo sonda a mana de Dante por baixo da mesa",
+    "Aden: 'a pergunta não é dele'",
+    "Grava como fato a verdade do mistério do Bosque Cinzento (fonte do truth) e marca o Todo-Poderoso e os Olhos do Pai como usados na abertura"
+  ],
+  "last_image": "o fio de água a um palmo do pulso de Dante, e a taça de Edric ainda erguida",
+  "pending_menu": {
+    "options": [
+      "Levantar-se, responder à saudação de Clara com a cortesia da corte e convidá-la a caminhar pela galeria depois do jantar, longe da mesa",
+      "[Intuição · CON] Ler Clara enquanto ela fala: o que ela quer deste casamento, e o que deixa de dizer",
+      "Encarar Mestre Ivo por cima da taça e dizer, calmo: — A água da sua casa é bem-vinda à nossa mesa. Por cima dela.",
+      "Responder à provocação de Hugo diante do pai, com a calma de quem já reinou",
+      "[Aden] Perguntar a Aden, em pensamento, de quem é a pergunta que o mago faz"
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000001"
+  },
+  "pending_question": null,
+  "updated_turn": "T000002"
+}

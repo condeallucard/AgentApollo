@@ -1,0 +1,15 @@
+{
+  "from": "npc_otto",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 3,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "Ser o primeiro da casa de Dante",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

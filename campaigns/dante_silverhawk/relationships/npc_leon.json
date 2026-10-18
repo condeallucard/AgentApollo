@@ -1,0 +1,15 @@
+{
+  "from": "npc_leon",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Entender o irmão mais novo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

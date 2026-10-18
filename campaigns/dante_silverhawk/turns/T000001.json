@@ -1,0 +1,3103 @@
+{
+  "turn": "T000001",
+  "session": "S0001",
+  "base_revision": 0,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Criação de Dante Silverhawk (proposta aprovada)",
+  "intent": {
+    "type": "creation.setup",
+    "actor": null,
+    "targets": [],
+    "summary": "Criação de Dante Silverhawk (Reencarnado com patrono, alma de Yhwach, Herança, overpower) e abertura no jantar dos 18 anos, com a apresentação de Clara Goldhart"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Criação Express aprovada (dev/grokbot_sessao0_proposta.md + docs/research/grokbot_sessao0.md); Herança em inicial pelo marco médio da Noite das Flechas Azuis",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Senta no parapeito, conta as velas e diz a Dante pela mente que a pergunta do mago não é dele (Olhos do Pai I)",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Apresenta Clara Goldhart a Dante no jantar dos 18 anos, diante da casa",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Provoca Dante em voz alta: o filho da consorte ganha noiva antes do herdeiro",
+      "uses_knowledge": [],
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Estende por baixo da mesa um fio de mana de água para tocar o pulso de Dante e medi-lo",
+      "uses_knowledge": [],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/pc_dante.json",
+      "value": {
+        "id": "pc_dante",
+        "kind": "pc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Dante Silverhawk",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 432,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": null,
+          "origin": "reincarnated",
+          "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso (sem volume de touro); ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso e longo até a cintura, solto ou preso baixo com fita vermelha; olhos azul-claros (a íris se parte em duas, com um anel avermelhado, quando o Vislumbre se firma); traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Casaco branco trespassado com botões de prata, capa longa preto-bordô com fita vermelha, broche de prata de cinco pontas no peito. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+          "personality": "Calmo, majestoso, paciente; generoso por princípio (governa dando, não tomando); frases de duplo sentido; não se apressa; protege o que é dele; livre para divergir do Yhwach do cânone em qualquer escolha",
+          "voice": "Grave e baixa; frases curtas e solenes, de duplo sentido; nunca levanta a voz; trata a todos com cortesia de rei que não precisa provar nada",
+          "background": "Terceiro filho do Visconde Edric Silverhawk (vassalo dos Eurus Greyrat, senhor de Vila Alva, na estrada do Sul de Wishiru) com Isolde, consorte de segundo posto. Aos 14, na Noite das Flechas Azuis, ergueu um santuário de luz sobre a caravana do pai e abateu sozinho a fera que a atacava; o pai mandou calar a caravana",
+          "earth_background": "Vida anterior (mundo de Bleach paralelo): Yhwach, o Rei Quincy que aceitou a trégua e uniu os Quincy dando, não conquistando; reinou mil anos no Palácio de Prata, aclamado pelo povo, com corte de costumes japoneses e palácio interno de consortes adultas com posto. Quando o Equilíbrio das almas ruiu e a Guarda Real exigiu um novo Auswählen, recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio",
+          "wants": "Um reino onde as pessoas se reúnam em torno dele porque ele dá: domínio, corte de Letras, palácio interno e, um dia, um mundo onde ninguém morra com medo",
+          "wound": "Na Noite das Colunas usou o Auswählen sobre os mestiços para vencer uma guerra; nunca mais toma de quem confia nele sem consentimento",
+          "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está."
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 20,
+            "AGI": 21,
+            "VIT": 21,
+            "INT": 18,
+            "CON": 20,
+            "CAR": 20
+          },
+          "hp": {
+            "current": 300,
+            "max": 300
+          },
+          "mana": {
+            "current": 4000,
+            "max": 4000,
+            "category": "calamidade",
+            "reserved": []
+          },
+          "ac": 22,
+          "physical_milestones": 2,
+          "casual_feats": {
+            "FOR": [
+              "Ergue com uma mão a ponta de uma carroça carregada para tirar a roda do atoleiro",
+              "Parte uma tábua de carvalho com dois dedos, sem gesto de esforço"
+            ],
+            "AGI": [
+              "Pega no ar as três taças que a criada derrubou, sem derramar o vinho",
+              "Atravessa o pátio antes que o cão de guarda termine o primeiro latido"
+            ],
+            "VIT": [
+              "Cavalga dois dias e duas noites e desce do cavalo como quem desce da cama",
+              "Pega fogo da lareira com a mão nua para acender a vela, e a palma fica só morna"
+            ],
+            "CON": [
+              "Sabe quem vai derrubar o copo antes de o cotovelo se mexer",
+              "Sente pelo fluxo de mana quantas pessoas há atrás de uma porta fechada e em que ponto do cômodo"
+            ],
+            "CAR": [
+              "Quando entra no salão, a conversa abaixa meio tom e ninguém sabe dizer por quê",
+              "As criadas erram o passo ao servi-lo, e os cavaleiros endireitam as costas sem perceber",
+              "Uma palavra baixa dele acalma um cavalo em pânico ou uma multidão assustada"
+            ]
+          }
+        },
+        "abilities": {
+          "disciplines": {
+            "barreira": "rei",
+            "terra": "rei",
+            "fogo": "santo",
+            "vento": "santo",
+            "cura": "santo",
+            "golpe_divino": "santo",
+            "invocacao": "santo",
+            "agua": "santo",
+            "desintoxicacao": "santo"
+          },
+          "silent_casting": [
+            "barreira",
+            "terra",
+            "fogo",
+            "vento",
+            "cura",
+            "golpe_divino",
+            "invocacao",
+            "agua",
+            "desintoxicacao",
+            "heranca"
+          ],
+          "sword": {
+            "school": "estilo_do_rei",
+            "rank": "rei"
+          },
+          "touki": "refinado",
+          "techniques": [
+            {
+              "name": "Leitura do Todo-Poderoso",
+              "rank": "rei",
+              "effect": "lê o próximo movimento: o golpe vai onde a defesa não estará",
+              "source": "criada:estilo_do_rei",
+              "mechanics": {
+                "initiative": 2,
+                "advantage": {
+                  "when": "alvo que já agiu diante dele nesta luta",
+                  "counter": "ser de fora do dado, de escala Deus, ou quem age pela primeira vez"
+                },
+                "ignores_parry_below": true
+              }
+            },
+            {
+              "name": "Palma de Blut Vene",
+              "rank": "rei",
+              "effect": "apara com a palma nua em Blut Vene, inclusive feitiço-projétil",
+              "source": "criada:estilo_do_rei",
+              "mechanics": {
+                "advantage": {
+                  "when": "aparar com a palma",
+                  "counter": "magia em área, ou o que não se segura com a mão"
+                },
+                "parries_spells": true
+              }
+            },
+            {
+              "name": "Passo Hirenkyaku",
+              "rank": "rei",
+              "effect": "passo de mana pura: some e reaparece às costas do alvo",
+              "source": "criada:estilo_do_rei",
+              "mechanics": {
+                "initiative": 2,
+                "speed_band": 2,
+                "advantage": {
+                  "when": "golpe logo depois de reaparecer às costas do alvo",
+                  "counter": "terreno fechado, ou quem lê a mana do passo"
+                }
+              }
+            },
+            {
+              "name": "Mão do Rei",
+              "rank": "rei",
+              "effect": "agarra e prende logo depois de uma aparada (a cabeça no chão, a espada na palma)",
+              "source": "criada:estilo_do_rei",
+              "mechanics": {
+                "advantage": {
+                  "when": "agarrar ou prender logo depois de uma aparada bem-sucedida",
+                  "counter": "inimigo que não troca golpe e fica à distância"
+                }
+              }
+            },
+            {
+              "name": "Flecha do Indicador",
+              "rank": "rei",
+              "effect": "Heilig Pfeil do indicador, sem arco nem gesto",
+              "source": "criada:estilo_do_rei",
+              "mechanics": {
+                "advantage": {
+                  "when": "disparo contra quem se mantém à distância",
+                  "counter": "cobertura total, ou barreira de rank igual"
+                }
+              }
+            }
+          ],
+          "traits": [
+            {
+              "id": "todo_poderoso",
+              "kind": "supreme",
+              "name": "O Todo-Poderoso",
+              "effect": "conceitual (futuro). Contida (Vislumbre): segundos à frente, sempre aberto (CON +4, CA +5). Inicial (duas pupilas): vantagem em toda reação. Total (três pupilas): reescreve um resultado da última rodada",
+              "limitation": "não lê o que vem de fora do dado; a pupila racha diante de um ser de escala Deus",
+              "stage": "contida",
+              "mechanics": {
+                "CON": 4,
+                "ac": 5
+              },
+              "last_relevant_turn": null
+            },
+            {
+              "id": "distribuicao_da_alma",
+              "kind": "supreme",
+              "name": "Distribuição da Alma (Schrift e Auswählen)",
+              "effect": "conceitual (dar e retomar). Um adulto que aceita bebe o sangue dele e recebe uma Letra: até Avançado na contida, Santo na inicial, Rei na total; enquanto a Letra está fora, a mana do rank dela fica reservada (stats.mana.reserved, dom emprestado); quando o portador morre, o fragmento volta com o que ele aprendeu. Auswählen retoma à força: mata os fracos e exaure os fortes. CAR +4",
+              "limitation": "só age sobre quem carrega um fragmento dele; Schrift só em adulto que consente",
+              "stage": "contida",
+              "mechanics": {
+                "CAR": 4
+              },
+              "last_relevant_turn": null
+            },
+            {
+              "id": "mestre_de_todas_as_artes",
+              "kind": "supreme",
+              "name": "Mestre de Todas as Artes",
+              "effect": "Avançado em tudo e autodidata: a 'adaptação' do Todo-Poderoso",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "corpo_de_lenda",
+              "kind": "major",
+              "name": "Corpo de Lenda",
+              "effect": "corpo de base 20, Touki nato",
+              "passive": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "avaliacao",
+              "kind": "major",
+              "name": "Olhar do Rei",
+              "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta)",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "crescimento_acelerado",
+              "kind": "major",
+              "name": "Crescimento Acelerado",
+              "passive": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "grimorio_da_alma",
+              "kind": "major",
+              "name": "Grimório da Alma",
+              "effect": "memoriza todo feitiço e técnica que vê; combina com o Todo-Poderoso",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "protecao_do_patrono",
+              "kind": "major",
+              "name": "A Mão que Falta",
+              "source": "patrono:npc_aden",
+              "stage": "I",
+              "effect": "Proteção do Patrono, bênção que cresce. I: uma vez por arco, anula um golpe que mataria Dante. II: estende a proteção a um portador de Letra à vista. III: duas vezes por arco",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "olhos_do_pai",
+              "kind": "blessing",
+              "name": "Olhos do Pai",
+              "source": "patrono:npc_aden",
+              "stage": "I",
+              "effect": "bênção que cresce. I: uma vez por cena, Aden conta a verdade sobre o que viu na mana ao redor. II: Dante lê o fluxo de mana de uma cidade num fôlego. III: vê através de um portador de Letra, à distância",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "coroa_de_letras",
+              "kind": "blessing",
+              "name": "Coroa de Letras",
+              "source": "patrono:npc_aden",
+              "stage": "I",
+              "effect": "bênção que cresce. I: a primeira Letra não reserva mana. II: até nove Letras sem reserva. III: as Letras dele sobem um rank",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "bolso_do_viajante",
+              "kind": "minor",
+              "name": "Schatten Bereich",
+              "effect": "Bolso do Viajante: guarda coisas na própria sombra",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "maos_abencoadas",
+              "kind": "minor",
+              "name": "Mãos Abençoadas",
+              "effect": "ofícios um degrau acima do treino (ferraria de prata para os Gintō)",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "sono_do_justo",
+              "kind": "minor",
+              "name": "Sono do Justo",
+              "effect": "compensação da maldição O Sono do Pai: dorme fundo e acorda inteiro",
+              "passive": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "o_sono_do_pai",
+              "kind": "curse",
+              "name": "O Sono do Pai",
+              "effect": "maldição escolhida pelo jogador (traits.curses.custom): dormindo, fica sem Blut Vene e sem Herança; a barreira sempre ligada cai até acordar",
+              "mechanics": {
+                "limit": "dormindo: Blut Vene e Herança desligadas (rules/origins.json#heritage.body_and_barrier.always_on_barrier.source_limits)"
+              },
+              "compensation": "sono_do_justo",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "blut_vene",
+              "kind": "heritage",
+              "name": "Blut Vene",
+              "effect": "barreira sempre ligada na pele: para golpe até Rei sem custo; acima disso, paga a mana do rank do golpe. Só O Sono do Pai a desliga",
+              "mechanics": {
+                "always_on_barrier": "barreira"
+              },
+              "passive": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "blut_arterie",
+              "kind": "heritage",
+              "name": "Blut Arterie",
+              "effect": "soco ou espada carregados pelo rank de Terra (ou de Golpe Divino contra incorpóreo e morto-vivo); funciona junto com o Blut Vene, no mesmo gesto",
+              "mechanics": {
+                "heritage_strike": [
+                  "terra",
+                  "golpe_divino"
+                ]
+              },
+              "last_relevant_turn": null
+            },
+            {
+              "id": "coleta_mana_pura",
+              "kind": "heritage",
+              "name": "Coleta de Mana Pura",
+              "effect": "colhe mana pura do ar, da terra e dos restos de feitiço, e a solidifica sem elemento: os feitiços da Herança custam metade; quando a barreira para um feitiço que mira só ele, recupera a mana do rank do feitiço; com uma hora de concentração puxa mana do ambiente; teto do dia = um descanso leve",
+              "mechanics": {
+                "mana_absorb": true,
+                "heritage_cost_multiplier": 0.5
+              },
+              "last_relevant_turn": null
+            }
+          ],
+          "heritage": [
+            {
+              "name": "Coleta de Mana Pura",
+              "discipline": "heranca",
+              "stage": "contida",
+              "effect": "colhe e solidifica mana pura, sem elemento (custo ×0,5; absorção com teto de um descanso leve por dia)",
+              "anchor": "coleta_mana_pura"
+            },
+            {
+              "name": "O Todo-Poderoso",
+              "discipline": "heranca",
+              "stage": "contida",
+              "effect": "precognição: o Vislumbre, segundos à frente, sempre aberto",
+              "anchor": "todo_poderoso"
+            },
+            {
+              "name": "Schrift",
+              "discipline": "heranca",
+              "stage": "contida",
+              "effect": "dá uma Letra (fragmento de alma) a um adulto que consente; até Avançado na contida",
+              "anchor": "distribuicao_da_alma"
+            },
+            {
+              "name": "Auswählen",
+              "discipline": "heranca",
+              "stage": "contida",
+              "effect": "retoma à força os fragmentos dados: mata os fracos e exaure os fortes",
+              "anchor": "distribuicao_da_alma"
+            },
+            {
+              "name": "Schatten",
+              "discipline": "heranca",
+              "stage": "contida",
+              "effect": "leva ou traz pela própria sombra quem carrega uma Letra dele, dentro da mesma cidade (teleporte: uso visto vira fama de anomalia)",
+              "anchor": "bolso_do_viajante"
+            },
+            {
+              "name": "Blut Vene",
+              "discipline": "barreira",
+              "stage": "inicial",
+              "effect": "barreira sempre ligada; para golpe até Rei sem custo, acima paga a mana do rank do golpe"
+            },
+            {
+              "name": "Blut Arterie",
+              "discipline": "terra",
+              "stage": "inicial",
+              "effect": "soco ou espada carregados pelo rank de Terra ou Golpe Divino"
+            },
+            {
+              "name": "Blut Vene Anhaben",
+              "discipline": "barreira",
+              "stage": "contida",
+              "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele"
+            },
+            {
+              "name": "Kirchenlied: Sankt Zwinger",
+              "discipline": "barreira",
+              "stage": "inicial",
+              "effect": "cinco faixas de luz caem dos cinco dedos, desenham a estrela no chão e erguem colunas em círculo: santuário que protege quem ele escolhe; quem entra sem permissão é desfeito pela luz (dano de feitiço do rank). Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto. Canto (suposição da mesa): 'Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger.'"
+            },
+            {
+              "name": "Sankt Altar",
+              "discipline": "barreira",
+              "stage": "contida",
+              "effect": "cinco orbes em pentagrama: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele"
+            },
+            {
+              "name": "Heilig Pfeil",
+              "discipline": "terra",
+              "stage": "inicial",
+              "effect": "flechas e rajadas (Erobern) disparadas do indicador, sem arco"
+            },
+            {
+              "name": "Sankt Bogen",
+              "discipline": "terra",
+              "stage": "inicial",
+              "effect": "arco gigante que dispara sozinho em qualquer ponto à vista"
+            },
+            {
+              "name": "Espada Larga de Reishi",
+              "discipline": "terra",
+              "stage": "inicial",
+              "effect": "espada conjurada da mana, sem arma física"
+            },
+            {
+              "name": "Qual Kreis",
+              "discipline": "terra",
+              "stage": "contida",
+              "effect": "anel de arcos que fecha o alvo por todos os lados"
+            },
+            {
+              "name": "Solidificação",
+              "discipline": "terra",
+              "stage": "contida",
+              "effect": "trono, ponte, escadaria de mana sólida"
+            },
+            {
+              "name": "Heizen",
+              "discipline": "terra",
+              "stage": "contida",
+              "effect": "corta tudo no retângulo entre quatro tubos Gintō carregados com antecedência (círculo de uso único). Canto canônico: 'Renze Forumeru Vento i Gurāru!'"
+            },
+            {
+              "name": "Chamas Azuis",
+              "discipline": "fogo",
+              "stage": "contida",
+              "effect": "queimam o que não queima"
+            },
+            {
+              "name": "Onda Concussiva",
+              "discipline": "vento",
+              "stage": "contida",
+              "effect": "pressão invisível"
+            },
+            {
+              "name": "Hirenkyaku",
+              "discipline": "vento",
+              "stage": "contida",
+              "effect": "passo de mana pura",
+              "mechanics": {
+                "speed_band": 2
+              }
+            },
+            {
+              "name": "Seele Schneider",
+              "discipline": "golpe_divino",
+              "stage": "contida",
+              "effect": "serra de mana contra espírito e morto-vivo (suposição)"
+            },
+            {
+              "name": "Dou a mim mesmo",
+              "discipline": "cura",
+              "stage": "contida",
+              "effect": "restaura o próprio corpo e os sentidos"
+            }
+          ],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_tubos_ginto",
+              "name": "Tubos Gintō de prata (carregados para Heizen)",
+              "qty": 4,
+              "weight_kg": 0.4,
+              "value_copper": 1600,
+              "tags": [
+                "ginto",
+                "circulo_uso_unico"
+              ],
+              "container": "bolso_do_viajante"
+            },
+            {
+              "id": "item_broche_estrela",
+              "name": "Broche de prata de cinco pontas",
+              "qty": 1,
+              "weight_kg": 0.05,
+              "value_copper": 800,
+              "tags": [
+                "joia"
+              ]
+            },
+            {
+              "id": "item_capa_bordo",
+              "name": "Capa longa preto-bordô com fita vermelha",
+              "qty": 1,
+              "weight_kg": 1.5,
+              "value_copper": 600,
+              "tags": [
+                "roupa"
+              ]
+            },
+            {
+              "id": "item_casaco_branco",
+              "name": "Casaco branco trespassado com botões de prata",
+              "qty": 1,
+              "weight_kg": 1.5,
+              "value_copper": 900,
+              "tags": [
+                "roupa"
+              ]
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 4000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      },
+      "reason": "marco:medio:noite_das_flechas_azuis"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_aden.json",
+      "value": {
+        "id": "npc_aden",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Aden, o Rei Sem Mãos",
+          "race": null,
+          "sex": "m",
+          "birth": null,
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Visto só por Dante: figura alta de manto branco, as mangas vazias caídas (não tem mãos), cabelo e barba brancos e longos, olhos sempre fechados que ainda assim seguem a cena; senta num canto, num parapeito, encostado à parede, sempre fazendo algo (contando velas, olhando a chuva)",
+          "personality": "Sereno, lacônico, antigo; carinho seco de pai que nunca pôde abraçar; nunca mente; teme ver o filho virar o Yhwach que toma",
+          "voice": "Fala em três batidas, baixo e sem pressa; a voz chega à mente de Dante vinda do lugar onde ele está",
+          "background": "Deus Exterior do fluxo das almas entre vida e morte, que via mil anos à frente no próprio cosmos; aqui, fora dele, é cego para o futuro pela primeira vez. Presença 'presente': corpo e lugar em cena, visível SÓ a Dante; fala com ele pela mente e responde ao pensamento dele; manifesta-se aos outros (sombra, silhueta) só quando o jogador pede",
+          "earth_background": null,
+          "wants": "Ver o fim desta vida do filho sem saber qual será",
+          "wound": "Ter visto o filho tomar, na outra vida, e não ter tido mãos para impedir",
+          "unique": "Conta as coisas do lugar (velas, gotas, passos) com um leve movimento de cabeça, e erra de propósito quando quer que Dante repare em algo",
+          "topics": [
+            "o fluxo das almas e o que cada pessoa carrega",
+            "a outra vida, contada em pedaços e só quando perguntado",
+            "o que é não saber o futuro"
+          ],
+          "visible_to": [
+            "pc_dante"
+          ],
+          "notes": "Patrono 'presente': visível SÓ a Dante; manifesta-se aos outros apenas quando o jogador pede (decisão do jogador, sessão zero)"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 20,
+            "AGI": 20,
+            "VIT": 20,
+            "INT": 20,
+            "CON": 20,
+            "CAR": 20
+          },
+          "hp": {
+            "current": 20,
+            "max": 20
+          },
+          "mana": {
+            "current": 4000,
+            "max": 4000,
+            "category": "calamidade"
+          },
+          "ac": 15,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_clara.json",
+      "value": {
+        "id": "npc_clara",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Clara Goldhart",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 430,
+            "season": "outono",
+            "day": 15
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "20 anos, 1,70 m, porte ereto, cabelo castanho-dourado trançado em coroa, olhos verdes atentos, sardas leves no nariz, busto farto e cintura marcada; vestido verde-musgo de gola alta e corpete justo, corte de cidade, caro sem gritar",
+          "personality": "Inteligente, ambiciosa, orgulhosa; quer um casamento que seja sociedade e não compra; desconfiada do 'terceiro filho bonito'",
+          "voice": "Firme e educada, de quem ensaiou e decidiu não parecer ensaiada; seca quando a subestimam",
+          "background": "Filha mais velha do Barão Goldhart (minas de prata e pedágio da estrada do Sul em Wishiru); estudou contas e etiqueta com Mestre Ivo",
+          "earth_background": null,
+          "wants": "Que a Casa Goldhart entre na nobreza velha de Wishiru sem perder as minas para um marido",
+          "wound": "Ter sido oferecida como parte de um acordo de pedágio",
+          "unique": "Faz contas de cabeça em voz baixa quando está nervosa, e acerta todas",
+          "topics": [
+            "a prata de Goldhart e o pedágio da estrada do Sul",
+            "livros de viagem do Sul e de Milis",
+            "o que uma esposa ganha e perde num contrato de casamento"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 16,
+            "CON": 14,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 6000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_goldhart"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_edric.json",
+      "value": {
+        "id": "npc_edric",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Edric Silverhawk",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 396,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "54 anos, alto e ainda largo, barba grisalha aparada rente, cabelo cinza curto, olhos azul-acinzentados; gibão azul-escuro com o falcão de prata bordado no ombro; a mão da taça treme um pouco",
+          "personality": "Pragmático, orgulhoso da casa, frio por hábito e justo por cálculo; ama os filhos do jeito que um senhor ama peças boas",
+          "voice": "Voz que enche o salão; fala em decretos curtos; chama Dante de 'meu terceiro'",
+          "background": "Visconde de Vila Alva, vassalo dos Eurus Greyrat; espadachim na juventude. Viu a Noite das Flechas Azuis e mandou calar a caravana",
+          "earth_background": null,
+          "wants": "Deixar a casa mais forte do que recebeu e escolher o herdeiro antes que o corpo escolha por ele",
+          "wound": "Saber que o filho mais capaz não é o legítimo",
+          "unique": "Esconde a tosse no lenço bordado com o falcão e o dobra antes que alguém veja a mancha",
+          "topics": [
+            "a estrada do Sul e o pedágio dos Goldhart",
+            "o humor do suserano Eurus",
+            "quem dos filhos aguenta o título"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 14,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "avancado"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 20000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_greta.json",
+      "value": {
+        "id": "npc_greta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Greta Silverhawk",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 402,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "48 anos, alta, magra, cabelo castanho-escuro com fios brancos preso alto, lábios finos; veludo azul-escuro e o colar de safiras da viscondessa",
+          "personality": "Fria, rígida, leal ao sangue legítimo; despreza a consorte e o filho dela sem nunca ser grosseira",
+          "voice": "Fala pouco e corta as frases dos outros com um 'naturalmente'",
+          "background": "Viscondessa, primeira esposa de Edric, mãe de Hugo e Leon; filha de uma casa menor da Região do Rei",
+          "earth_background": null,
+          "wants": "Que Hugo herde sem disputa",
+          "wound": "Ter dado ao marido herdeiros que ele não admira",
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 14,
+            "CON": 14,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 8000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hugo.json",
+      "value": {
+        "id": "npc_hugo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hugo Silverhawk",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 424,
+            "season": "verao",
+            "day": 18
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "26 anos, o queixo largo do pai, cabelo castanho curto, barba curta, corpo de espadachim; gibão azul com o falcão de prata no peito e espada ao cinto",
+          "personality": "Orgulhoso, impaciente, inseguro sob a arrogância; bom espadachim e mau perdedor",
+          "voice": "Provoca em voz alta, para a mesa ouvir; ri da própria piada",
+          "background": "Herdeiro legítimo da Casa Silverhawk; ouviu dos criados a história da luz azul e nunca acreditou de todo",
+          "earth_background": null,
+          "wants": "Ser nomeado herdeiro diante do suserano antes que o pai mude de ideia",
+          "wound": "Saber que o pai olha para o terceiro filho como nunca olhou para ele",
+          "unique": "Gira o vinho na taça antes de toda provocação, sempre no mesmo sentido",
+          "topics": [
+            "caça e cavalos",
+            "o torneio de espada de Wishiru no verão",
+            "o que um herdeiro 'deve' à casa"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 14,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 11,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_hugo",
+              "name": "Espada longa com o falcão no pomo",
+              "qty": 1,
+              "weight_kg": 1.5,
+              "value_copper": 1200,
+              "tags": [
+                "arma"
+              ]
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_espada_hugo"
+          }
+        },
+        "money": {
+          "copper": 5000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_isolde.json",
+      "value": {
+        "id": "npc_isolde",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Isolde",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 412,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "38 anos, esbelta, cabelo loiro-mel preso em rede de pérolas, olhos azuis como os de Dante, sorriso pequeno; vestido azul-claro de consorte de segundo posto",
+          "personality": "Gentil, observadora, afiada por baixo da doçura; sobreviveu à corte da casa sem levantar a voz",
+          "voice": "Fala baixo e com ironia leve; chama o filho de 'Dan' quando estão a sós",
+          "background": "Filha de mercadores de Wishiru, consorte de segundo posto do visconde; criou Dante sabendo que ele era 'antigo demais' para a idade",
+          "earth_background": null,
+          "wants": "Ver o filho seguro, com nome próprio e uma casa onde ninguém o chame de 'filho da consorte'",
+          "wound": "Ter ouvido o filho falar com o vazio e ter fingido não ouvir",
+          "unique": "Toca o pulso do filho com dois dedos quando quer dizer 'calma', o mesmo gesto de quando ele era pequeno",
+          "topics": [
+            "os preços e as famílias de mercadores de Wishiru",
+            "o que cada mulher da corte da casa quer de verdade",
+            "o jardim de ervas que ela mantém atrás da capela"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 15,
+            "CON": 15,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 3000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ivo.json",
+      "value": {
+        "id": "npc_ivo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Mestre Ivo",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 404,
+            "season": "primavera",
+            "day": 22
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "46 anos, estatura média, cabelo preto ralo penteado para trás, barba fina; túnica cinza-azulada de mago e anel de safira no indicador direito",
+          "personality": "Cortês, curioso, ambicioso; trata magia como ofício e gente como experimento",
+          "voice": "Fala macio e preciso, com termos de academia; nunca diz 'não sei'",
+          "background": "Mago de água rank Santo a serviço da Casa Goldhart, ex-tutor de Clara; escolta dela na viagem a Vila Alva",
+          "earth_background": null,
+          "wants": "Medir a mana do terceiro filho Silverhawk e levar a resposta a quem pediu",
+          "wound": "Ter ficado em Wishiru em vez de ir para a Universidade de Ranoa"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 17,
+            "CON": 16,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 160,
+            "max": 160
+          },
+          "mana": {
+            "current": 1500,
+            "max": 1500,
+            "category": "descomunal"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "agua": "santo",
+            "vento": "avancado"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 4000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_goldhart"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_leon.json",
+      "value": {
+        "id": "npc_leon",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Leon Silverhawk",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 427,
+            "season": "outono",
+            "day": 2
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "23 anos, magro, cabelo castanho comprido preso atrás, óculos de aro de prata, dedos manchados de tinta; túnica azul simples",
+          "personality": "Gentil, estudioso, conciliador; tem medo do irmão mais velho e curiosidade honesta pelo mais novo",
+          "voice": "Fala depressa quando gosta do assunto e baixa os olhos quando há briga",
+          "background": "Segundo filho legítimo; estudou magia de água em Wishiru (Intermediário); cuida das contas da vila",
+          "earth_background": null,
+          "wants": "Paz na casa e um cargo de magistrado longe da sucessão",
+          "wound": "Nunca ter defendido Dante em voz alta",
+          "unique": "Empurra os óculos para cima com o nó do dedo antes de discordar de alguém",
+          "topics": [
+            "livros de magia de água de Wishiru",
+            "as contas da vila e o preço do trigo",
+            "o que aconteceu de verdade na Noite das Flechas Azuis"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 15,
+            "CON": 13,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 80,
+            "max": 80,
+            "category": "media"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "agua": "intermediario"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 2000
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_mila.json",
+      "value": {
+        "id": "npc_mila",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Mila",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 426,
+            "season": "primavera",
+            "day": 40
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "24 anos, 1,72 m, corpo atlético de espadachim, cabelo ruivo-escuro curto trançado na nuca, olhos cinza; cicatriz atravessando a sobrancelha esquerda; couraça de couro escuro sobre a libré azul e espada curta de Deus-Espada",
+          "personality": "Leal até o osso, direta, de pouco riso; trata Dante como o senhor que lhe salvou a vida e não como homem (por ora)",
+          "voice": "Fala curto, como relatório; xinga em dialeto do Norte quando se esquece",
+          "background": "Filha de mercenários do Norte, guarda da caravana na Noite das Flechas Azuis: Dante a tirou de baixo da fera; desde então é a guarda pessoal dele",
+          "earth_background": null,
+          "wants": "Ser a espada que fica à direita de Dante quando ele for alguém",
+          "wound": "A cicatriz que a fera deixou e o medo que sentiu naquela noite",
+          "unique": "Conta em voz baixa as pessoas armadas de cada sala, tocando o punho da espada a cada número",
+          "topics": [
+            "esgrima e as escolas de espada",
+            "o Norte e a família mercenária dela",
+            "quem anda armado no solar e por quê"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 16,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 14,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 14,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "avancado"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_mila",
+              "name": "Espada curta de Deus-Espada",
+              "qty": 1,
+              "weight_kg": 1.2,
+              "value_copper": 1200,
+              "tags": [
+                "arma"
+              ]
+            },
+            {
+              "id": "item_couraca_mila",
+              "name": "Couraça de couro escuro",
+              "qty": 1,
+              "weight_kg": 5.0,
+              "value_copper": 800,
+              "tags": [
+                "armadura"
+              ],
+              "ac_bonus": 2
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_espada_mila",
+            "armor": "item_couraca_mila"
+          }
+        },
+        "money": {
+          "copper": 600
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_otto.json",
+      "value": {
+        "id": "npc_otto",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Otto",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 430,
+            "season": "inverno",
+            "day": 8
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "20 anos, baixo e magro, cabelo ruivo cortado curto, sardas, olhos castanhos vivos; libré azul do solar sempre bem passada",
+          "personality": "Leal, esperto, discreto; humor seco; faz o que Dante precisa antes de ele pedir",
+          "voice": "Fala baixo e rápido, com um 'meu senhor' que às vezes soa a piada entre os dois",
+          "background": "Órfão de Vila Alva, entrou no solar aos 6 anos como menino de recados e cresceu como criado pessoal de Dante; estava na caravana da Noite das Flechas Azuis e nunca contou a ninguém",
+          "earth_background": null,
+          "wants": "Ser o primeiro da casa de Dante, quando ele tiver uma",
+          "wound": "Ter ficado escondido debaixo da carroça na Noite das Flechas Azuis",
+          "unique": "Conhece o rangido de cada tábua do solar e chega sem fazer som; aparece já com o que Dante ia pedir",
+          "topics": [
+            "as fofocas da criadagem e da vila",
+            "quem entrou e saiu do solar hoje",
+            "o cavalo novo que ele quer domar"
+          ],
+          "social_category": "comum"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 14,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 14,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_bosque_cinzento.json",
+      "value": {
+        "id": "loc_bosque_cinzento",
+        "canon_ref": null,
+        "name": "Bosque Cinzento",
+        "kind": "floresta",
+        "parent": "loc_wishiru",
+        "fauna_band": null,
+        "state": "Mata de faias de casca cinza que a estrada do Sul atravessa a meio dia ao sul de Vila Alva; carroças vêm sumindo no trecho mais fechado",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_monte_goldhart.json",
+      "value": {
+        "id": "loc_monte_goldhart",
+        "canon_ref": null,
+        "name": "Monte Goldhart",
+        "kind": "vila",
+        "parent": "loc_wishiru",
+        "fauna_band": null,
+        "size": "vila_grande",
+        "population": 2600,
+        "state": "Vila mineira ao pé do monte de prata, com a casa-forte dos Goldhart e o posto de pedágio da estrada do Sul",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_solar_silverhawk.json",
+      "value": {
+        "id": "loc_solar_silverhawk",
+        "canon_ref": null,
+        "name": "Solar Silverhawk",
+        "kind": "edificio",
+        "parent": "loc_vila_alva",
+        "fauna_band": null,
+        "state": "Solar de pedra cinza sobre a colina da vila; salão de jantar de carvalho escuro, galeria de retratos, pátio de treino, capela e jardim de ervas; libré azul com o falcão de prata",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_vila_alva.json",
+      "value": {
+        "id": "loc_vila_alva",
+        "canon_ref": null,
+        "name": "Vila Alva",
+        "kind": "vila",
+        "parent": "loc_wishiru",
+        "fauna_band": null,
+        "size": "vila_grande",
+        "population": 1800,
+        "state": "Vila de muros baixos na estrada do Sul, entre campos de trigo e macieiras; mercado às quintas, capela de pedra branca, ponte sobre o rio Alva",
+        "changes": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_casa_eurus.json",
+      "value": {
+        "id": "fac_casa_eurus",
+        "canon_ref": "org_casas_greyrat",
+        "name": "Casa Eurus Greyrat",
+        "kind": "nobre",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "loc_asura",
+          "note": "uma das quatro Greyrat regionais; senhores de Wishiru, vassalos da coroa de Asura"
+        },
+        "agenda": "Manter os mercadores do Sul pagando e as casas menores de Wishiru umas contra as outras",
+        "resources": [
+          "a região de Wishiru",
+          "o portão dos mercadores do Sul"
+        ],
+        "members": [],
+        "base": "loc_wishiru",
+        "clocks": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_casa_goldhart.json",
+      "value": {
+        "id": "fac_casa_goldhart",
+        "canon_ref": null,
+        "name": "Casa Goldhart",
+        "kind": "nobre",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "fac_casa_eurus",
+          "note": "baronato novo de Monte Goldhart, enobrecido pela prata, vassalo dos Eurus Greyrat"
+        },
+        "heraldry": {
+          "animal": "cervo",
+          "color": "dourado",
+          "secondary": "verde",
+          "blazon": "campo verde; cervo dourado saltante",
+          "motto": "O que é nosso, pesa.",
+          "livery": "verde-musgo com o cervo dourado",
+          "court_nickname": "os Cervos"
+        },
+        "agenda": "Comprar lugar na nobreza velha de Wishiru com prata e casamento, sem entregar as minas",
+        "resources": [
+          "minas de prata de Monte Goldhart",
+          "o pedágio da estrada do Sul",
+          "Mestre Ivo, mago Santo"
+        ],
+        "members": [
+          "npc_clara",
+          "npc_ivo"
+        ],
+        "base": "loc_monte_goldhart",
+        "clocks": [
+          {
+            "id": "clk_contrato",
+            "name": "Termos do casamento Silverhawk–Goldhart",
+            "segments": 4,
+            "filled": 1,
+            "cadence_days": 15,
+            "next_tick_day": 162015,
+            "on_complete": "Os dois conselhos assinam o contrato e marcam a data"
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_casa_silverhawk.json",
+      "value": {
+        "id": "fac_casa_silverhawk",
+        "canon_ref": null,
+        "name": "Casa Silverhawk",
+        "kind": "nobre",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "fac_casa_eurus",
+          "note": "viscondado de Vila Alva, vassalo dos Eurus Greyrat"
+        },
+        "heraldry": {
+          "animal": "falcão",
+          "color": "azul-escuro",
+          "secondary": "prata",
+          "blazon": "campo azul-escuro; falcão de prata em voo, garras abertas",
+          "motto": "Do alto, vemos.",
+          "livery": "azul com o falcão de prata no ombro",
+          "court_nickname": "os Falcões"
+        },
+        "agenda": "Ganhar peso em Wishiru: casar o terceiro filho com a prata dos Goldhart e escolher herdeiro antes que o visconde adoeça de vez",
+        "resources": [
+          "Vila Alva e quatro aldeias",
+          "a ponte da estrada do Sul",
+          "uma guarda de 40 homens"
+        ],
+        "members": [
+          "npc_edric",
+          "npc_greta",
+          "npc_isolde",
+          "npc_hugo",
+          "npc_leon",
+          "npc_otto",
+          "npc_mila",
+          "pc_dante"
+        ],
+        "base": "loc_solar_silverhawk",
+        "clocks": [
+          {
+            "id": "clk_sucessao",
+            "name": "Edric nomeia herdeiro diante do suserano",
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 20,
+            "next_tick_day": 162020,
+            "on_complete": "Edric leva um filho a Wishiru e o nomeia herdeiro diante dos Eurus"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_aden.json",
+      "value": {
+        "from": "npc_aden",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 4,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "Que o filho dê, e não tome",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_clara.json",
+      "value": {
+        "from": "npc_clara",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Saber se ele é sócio ou dono",
+            "wound": "Ser parte de um acordo de pedágio",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_edric.json",
+      "value": {
+        "from": "npc_edric",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 2,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que ele sirva à casa sem ofuscá-la",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_hugo",
+            "bond": 3,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_leon",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_greta.json",
+      "value": {
+        "from": "npc_greta",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "Que ele saiba o lugar dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_hugo",
+            "bond": 5,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_hugo.json",
+      "value": {
+        "from": "npc_hugo",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "Que ele fique fora da sucessão",
+            "wound": "O pai olha para ele",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_isolde.json",
+      "value": {
+        "from": "npc_isolde",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 5,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "Que ele confie nela o segredo que ela já adivinha",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_greta",
+            "bond": 0,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ivo.json",
+      "value": {
+        "from": "npc_ivo",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Medir a mana dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_leon.json",
+      "value": {
+        "from": "npc_leon",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Entender o irmão mais novo",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_mila.json",
+      "value": {
+        "from": "npc_mila",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 3,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "Ficar à direita dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_otto.json",
+      "value": {
+        "from": "npc_otto",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 3,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "Ser o primeiro da casa de Dante",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/pc_dante.json",
+      "value": {
+        "from": "pc_dante",
+        "edges": [
+          {
+            "to": "npc_aden",
+            "bond": 4,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_isolde",
+            "bond": 5,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_edric",
+            "bond": 2,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_leon",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_hugo",
+            "bond": 1,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_greta",
+            "bond": 1,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_otto",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_mila",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_clara",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_aden.json",
+      "value": {
+        "npc": "npc_aden",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ver o fim desta vida do filho sem saber qual será",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Contar a Dante a verdade do que vê na mana, uma vez por cena"
+        ],
+        "mood": "sereno, atento",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_clara.json",
+      "value": {
+        "npc": "npc_clara",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Um casamento que seja sociedade e não compra",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Saber quem é o terceiro filho por trás do rosto bonito",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Testar Dante com uma pergunta de contas ou de política"
+        ],
+        "mood": "cautelosa",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "não definida: o interesse se conquista em jogo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_edric.json",
+      "value": {
+        "npc": "npc_edric",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Fechar o casamento com os Goldhart",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Escolher herdeiro antes que a doença apareça",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Medir como Dante trata Clara",
+          "Esconder a tosse"
+        ],
+        "mood": "satisfeito por fora, cansado por dentro",
+        "next_initiative": {
+          "day": 162003
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_greta.json",
+      "value": {
+        "npc": "npc_greta",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que Hugo herde sem disputa",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Lembrar a todos quem é o filho legítimo"
+        ],
+        "mood": "contida",
+        "next_initiative": {
+          "day": 162005
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_hugo.json",
+      "value": {
+        "npc": "npc_hugo",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser nomeado herdeiro diante dos Eurus",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Provocar Dante diante do pai e da noiva",
+          "Descobrir o que houve na Noite das Flechas Azuis"
+        ],
+        "mood": "enciumado",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_isolde.json",
+      "value": {
+        "npc": "npc_isolde",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Proteger Dante da corte da casa",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Descobrir o que Clara quer de verdade"
+        ],
+        "mood": "orgulhosa e alerta",
+        "next_initiative": {
+          "day": 162004
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_ivo.json",
+      "value": {
+        "npc": "npc_ivo",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Medir a mana de Dante e levar a resposta a quem pediu",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Tocar a mana de Dante por baixo da mesa",
+          "Pedir para vê-lo treinar"
+        ],
+        "mood": "curioso",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_leon.json",
+      "value": {
+        "npc": "npc_leon",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Paz na casa",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Conversar com Dante a sós sobre a luz azul"
+        ],
+        "mood": "constrangido",
+        "next_initiative": {
+          "day": 162004
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "irmão curioso que pode virar aliado se Dante o procurar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_mila.json",
+      "value": {
+        "npc": "npc_mila",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Guardar Dante",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Vigiar o mago dos Goldhart"
+        ],
+        "mood": "desconfiada",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_otto.json",
+      "value": {
+        "npc": "npc_otto",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Servir Dante e ser o primeiro da casa dele",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Saber o que a criadagem dos Goldhart comenta"
+        ],
+        "mood": "atento",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "lealdade de irmão de criação; não definida além disso"
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "quests/quest_bosque_cinzento.json",
+      "value": {
+        "id": "quest_bosque_cinzento",
+        "title": "As carroças do Bosque Cinzento",
+        "type": "local",
+        "rank": "C",
+        "giver": "npc_edric",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Descobrir o que leva as carroças",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Reabrir a estrada do Sul",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 4,
+          "filled": 0
+        },
+        "deadline_day": 162020,
+        "reward": {
+          "copper": 400,
+          "other": [
+            "gratidão dos mercadores do Sul"
+          ]
+        },
+        "on_fail": "Os mercadores desviam da estrada de Vila Alva",
+        "on_ignore": "Edric manda Hugo com a guarda em 5 dias"
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads",
+      "value": [
+        {
+          "id": "thread_sucessao",
+          "title": "Dois herdeiros e um terceiro filho",
+          "nature": "politico",
+          "status": "active",
+          "hook": "Edric esconde uma tosse com sangue; Hugo quer ser nomeado antes que o pai mude de ideia, e o pai olha para Dante",
+          "clock": {
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 20,
+            "next_tick_day": 162020
+          },
+          "on_complete": "Edric leva um filho a Wishiru e o nomeia herdeiro diante dos Eurus",
+          "related": [
+            "npc_edric",
+            "npc_hugo",
+            "npc_leon",
+            "npc_greta",
+            "fac_casa_silverhawk"
+          ]
+        },
+        {
+          "id": "thread_pretendente",
+          "title": "A noiva da prata",
+          "nature": "pessoal",
+          "status": "active",
+          "hook": "Edric apresentou Clara Goldhart a Dante no jantar dos 18 anos; o interesse dela ainda tem de ser conquistado",
+          "clock": {
+            "segments": 4,
+            "filled": 1,
+            "cadence_days": 15,
+            "next_tick_day": 162015
+          },
+          "on_complete": "Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos",
+          "related": [
+            "npc_clara",
+            "npc_edric",
+            "fac_casa_goldhart"
+          ]
+        },
+        {
+          "id": "thread_segredo",
+          "title": "A estrela azul na estrada",
+          "nature": "aventura",
+          "status": "active",
+          "hook": "Mestre Ivo veio medir a mana de Dante; em Wishiru se fala de uma luz azul que matou uma fera há quatro anos",
+          "clock": {
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 10,
+            "next_tick_day": 162010
+          },
+          "on_complete": "A resposta de Ivo chega aos Eurus, e a corte de Wishiru chama o terceiro filho Silverhawk para ser visto",
+          "related": [
+            "npc_ivo",
+            "fac_casa_eurus",
+            "pc_dante"
+          ]
+        },
+        {
+          "id": "thread_bosque",
+          "title": "As carroças do Bosque Cinzento",
+          "nature": "aventura",
+          "status": "active",
+          "hook": "A carroça dos Goldhart sumiu com cocheiro e tudo na estrada do Bosque Cinzento, a terceira na estação",
+          "clock": {
+            "segments": 6,
+            "filled": 2,
+            "cadence_days": 7,
+            "next_tick_day": 162005
+          },
+          "on_complete": "Os mercadores do Sul desviam da estrada de Vila Alva, e o pedágio da ponte seca",
+          "related": [
+            "loc_bosque_cinzento",
+            "fac_casa_goldhart",
+            "fac_casa_silverhawk"
+          ],
+          "mystery": {
+            "question": "O que leva as carroças no Bosque Cinzento?",
+            "truth": {
+              "statement": "Um bando de salteadores com um mago de terra renegado (Avançado) abre a estrada em lama funda e arrasta as carroças para uma pedreira velha, deixando marcas de garra falsas para parecer fera",
+              "source": "criação (texto original perdido; o T000002 trocou por F0007)"
+            },
+            "revelations": [
+              {
+                "id": "R1",
+                "text": "As marcas de garra na estrada são rasas e iguais demais: feitas à mão",
+                "paths": [
+                  "exame da estrada",
+                  "cocheiro sobrevivente",
+                  "caçador da vila"
+                ]
+              },
+              {
+                "id": "R2",
+                "text": "A lama da estrada é de feitiço de terra, seca em ondas",
+                "paths": [
+                  "leitura de mana",
+                  "Leon e os livros",
+                  "ferrador da vila"
+                ]
+              },
+              {
+                "id": "R3",
+                "text": "A carga dos Goldhart reaparece à venda no mercado de Wishiru",
+                "anywhere": true
+              }
+            ],
+            "open": [
+              {
+                "q": "Quem compra a carga roubada?",
+                "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
+              }
+            ]
+          }
+        },
+        {
+          "id": "thread_olho_antigo",
+          "title": "Uma alma grande demais",
+          "nature": "cosmico",
+          "status": "active",
+          "hook": "Aden é cego para o futuro neste mundo; uma alma de rei não passa despercebida para o que é antigo",
+          "clock": {
+            "segments": 8,
+            "filled": 0,
+            "cadence_days": 60,
+            "next_tick_day": 162060
+          },
+          "on_complete": "Algo antigo volta os olhos para Wishiru",
+          "related": [
+            "pc_dante",
+            "npc_aden"
+          ]
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": [
+        {
+          "id": "fac_casa_eurus",
+          "name": "Casa Eurus Greyrat",
+          "scale": "regiao",
+          "capital": "loc_wishiru",
+          "population": 900000,
+          "prosperity": "prospero",
+          "relation_to_pc": "neutral",
+          "agenda": "Manter Wishiru rica e as casas menores divididas"
+        },
+        {
+          "id": "fac_casa_silverhawk",
+          "name": "Casa Silverhawk (o Falcão de Prata)",
+          "scale": "feudo",
+          "capital": "loc_vila_alva",
+          "population": 4500,
+          "prosperity": "estavel",
+          "relation_to_pc": "family",
+          "agenda": "Peso em Wishiru pelo casamento com os Goldhart; sucessão antes que o visconde adoeça"
+        },
+        {
+          "id": "fac_casa_goldhart",
+          "name": "Casa Goldhart (o Cervo Dourado)",
+          "scale": "feudo",
+          "capital": "loc_monte_goldhart",
+          "population": 6000,
+          "prosperity": "prospero",
+          "relation_to_pc": "watching",
+          "agenda": "Entrar na nobreza velha pela prata, sem perder as minas"
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": [
+        {
+          "id": "SCH0001",
+          "day": 162002,
+          "at": "manhã",
+          "description": "Mestre Ivo pede a Edric para ver Dante no pátio de treino de manhã",
+          "status": "pending",
+          "event": {
+            "type": "social",
+            "summary": "Mestre Ivo pede ao visconde para assistir ao treino do terceiro filho no pátio",
+            "location": "loc_solar_silverhawk",
+            "importance": 4
+          }
+        },
+        {
+          "id": "SCH0002",
+          "day": 162005,
+          "description": "Outra carroça some no Bosque Cinzento",
+          "status": "pending",
+          "event": {
+            "type": "world",
+            "summary": "Uma carroça de mercadores do Sul some no Bosque Cinzento; o cavalo volta sozinho a Vila Alva",
+            "location": "loc_bosque_cinzento",
+            "importance": 4
+          }
+        },
+        {
+          "id": "SCH0003",
+          "day": 162010,
+          "description": "O conselho da Casa Silverhawk discute os termos do casamento com os Goldhart",
+          "status": "pending",
+          "event": {
+            "type": "faction",
+            "summary": "O conselho Silverhawk se reúne no solar para os termos do casamento com os Goldhart",
+            "location": "loc_solar_silverhawk",
+            "importance": 5
+          }
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Dante é a alma do Rei Quincy de outro mundo, que reinou dando e morreu repartindo a alma; agora livre para escolher outro caminho",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "O mago dos Goldhart não mede Dante por curiosidade própria: alguém de fora pediu",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Tusso sangue desde o inverno e escondo de todos",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Os criados juram que Dante matou uma fera com luz azul aos 14 anos e que o pai abafou",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "medium",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Algo aconteceu na caravana do pai há quatro anos, e Dante voltou diferente",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "low",
+        "accurate": true,
+        "secret": false,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dante às vezes responde a alguém que não está na sala",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "medium",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "O casamento dá aos Goldhart passagem sem pedágio na ponte de Vila Alva e aos Silverhawk prata para as dívidas",
+        "about": [
+          "fac_casa_goldhart",
+          "fac_casa_silverhawk"
+        ],
+        "source": "told",
+        "via": "npc_edric",
+        "confidence": "high",
+        "accurate": true,
+        "secret": false,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Mestre Ivo veio na escolta por ordem do meu pai, e com outra tarefa que não me contou",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "deduced",
+        "confidence": "medium",
+        "accurate": true,
+        "secret": false,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O castelão dos Eurus em Wishiru pediu que eu medisse a mana do terceiro filho Silverhawk, por causa do rumor da luz azul",
+        "about": [
+          "pc_dante",
+          "fac_casa_eurus"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true,
+        "accurate": true,
+        "domain": "world"
+      }
+    },
+    {
+      "holder": "_region_loc_vila_alva",
+      "item": {
+        "belief": "Há quatro anos uma estrela azul caiu sobre a estrada do Sul, e a fera que atacava a caravana do visconde nunca mais foi vista",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "low",
+        "accurate": true,
+        "secret": false,
+        "domain": "world"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Edric Silverhawk e o Barão Goldhart propõem o casamento de Dante com Clara Goldhart: passagem sem pedágio na ponte de Vila Alva em troca de prata; nada assinado",
+      "about": [
+        "npc_edric",
+        "npc_clara",
+        "pc_dante",
+        "fac_casa_goldhart"
+      ],
+      "secret": false,
+      "by": "setup"
+    },
+    {
+      "statement": "Costume da Casa Silverhawk: filho de consorte pode herdar se o pai o nomear diante do suserano Eurus",
+      "about": [
+        "fac_casa_silverhawk"
+      ],
+      "secret": false,
+      "by": "setup"
+    },
+    {
+      "statement": "Edric Silverhawk tosse sangue desde o inverno e esconde de todos",
+      "about": [
+        "npc_edric"
+      ],
+      "secret": true,
+      "by": "setup"
+    },
+    {
+      "statement": "O castelão dos Eurus em Wishiru pediu a Mestre Ivo que medisse a mana de Dante",
+      "about": [
+        "npc_ivo",
+        "fac_casa_eurus",
+        "pc_dante"
+      ],
+      "secret": true,
+      "by": "setup"
+    },
+    {
+      "statement": "A carroça de bagagem dos Goldhart sumiu com o cocheiro no Bosque Cinzento na véspera do jantar; é a terceira da estação",
+      "about": [
+        "loc_bosque_cinzento",
+        "fac_casa_goldhart"
+      ],
+      "secret": false,
+      "by": "setup"
+    },
+    {
+      "statement": "Aden, o patrono, é visível só a Dante e só se manifesta aos outros quando o jogador pede",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "secret": true,
+      "by": "setup"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Registro da criação: aos 14 anos, na Noite das Flechas Azuis, Dante ergueu um santuário de luz sobre a caravana do pai na estrada do Sul e abateu sozinho a fera que a atacava; Edric mandou calar a caravana",
+      "public_summary": "Na Noite das Flechas Azuis, quatro anos atrás, uma luz azul caiu sobre a caravana do visconde e a fera que a atacava morreu",
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_alva",
+      "witnesses": [
+        "npc_edric",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "importance": 6,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente; Hugo provoca; Mestre Ivo estende um fio de mana de água na direção de Dante",
+      "public_summary": "No jantar dos 18 anos de Dante, Edric apresenta Clara Goldhart como pretendente, e Hugo provoca o irmão diante da mesa",
+      "actors": [
+        "npc_edric",
+        "npc_clara",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "witnesses": [
+        "npc_isolde",
+        "npc_greta",
+        "npc_leon",
+        "npc_otto",
+        "npc_mila",
+        "npc_ivo",
+        "npc_aden"
+      ],
+      "importance": 5,
+      "offscreen": false
+    }
+  ],
+  "memory": {
+    "episodic": "Jantar dos 18 anos de Dante no Solar Silverhawk: Edric apresenta Clara Goldhart; Hugo provoca; Mestre Ivo sonda a mana de Dante; Aden avisa que a pergunta não é do mago",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Divergência livre: Dante não é obrigado a repetir nenhuma escolha do Yhwach do cânone; a Herança nunca o puxa para o caminho do original",
+        "importance": 9,
+        "related": [
+          "pc_dante"
+        ]
+      },
+      {
+        "kind": "goal",
+        "text": "Dante quer um reino onde as pessoas se reúnam em torno dele porque ele dá: domínio, corte de Letras, palácio interno",
+        "importance": 8,
+        "related": [
+          "pc_dante"
+        ]
+      },
+      {
+        "kind": "wound",
+        "text": "Na Noite das Colunas, na outra vida, Dante usou o Auswählen sobre quem confiava nele; nunca mais toma sem consentimento",
+        "importance": 8,
+        "related": [
+          "pc_dante"
+        ]
+      },
+      {
+        "kind": "secret",
+        "text": "O poder de Dante e a Noite das Flechas Azuis: só Edric, Otto e Mila viram; Edric mandou calar a caravana",
+        "importance": 7,
+        "related": [
+          "pc_dante",
+          "npc_edric",
+          "npc_otto",
+          "npc_mila"
+        ]
+      },
+      {
+        "kind": "mystery",
+        "text": "Quem, nos Eurus, mandou Mestre Ivo medir Dante, e para quê?",
+        "importance": 6,
+        "related": [
+          "npc_ivo",
+          "fac_casa_eurus"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": "Começo da campanha: no jantar dos 18 anos de Dante Silverhawk, o visconde lhe apresenta Clara Goldhart como pretendente"
+  },
+  "time": {
+    "advance_minutes": 660
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_isolde",
+      "npc_greta",
+      "npc_hugo",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Edric ergueu a taça e apresentou Clara Goldhart, que espera a resposta de Dante à saudação; Hugo acabou de provocar ('o filho da consorte ganha noiva antes do herdeiro'); um fio de mana de água de Mestre Ivo desliza por baixo da mesa e está a um palmo do pulso de Dante; Aden, no parapeito, disse que a pergunta do mago não é dele",
+    "last_image": "o fio de água a um palmo do pulso de Dante, e a taça de Edric ainda erguida",
+    "recent": [
+      "Edric apresenta Clara Goldhart",
+      "Hugo provoca Dante diante da mesa",
+      "Mestre Ivo sonda a mana de Dante por baixo da mesa",
+      "Aden: 'a pergunta não é dele'"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Levantar-se, responder à saudação de Clara com a cortesia da corte e convidá-la a caminhar pela galeria depois do jantar, longe da mesa",
+      "[Intuição · CON] Ler Clara enquanto ela fala: o que ela quer deste casamento, e o que deixa de dizer",
+      "Encarar Mestre Ivo por cima da taça e dizer, calmo: — A água da sua casa é bem-vinda à nossa mesa. Por cima dela.",
+      "Responder à provocação de Hugo diante do pai, com a calma de quem já reinou",
+      "[Aden] Perguntar a Aden, em pensamento, de quem é a pergunta que o mago faz"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "fac_casa_goldhart",
+    "fac_casa_silverhawk",
+    "loc_solar_silverhawk",
+    "loc_vila_alva",
+    "npc_aden",
+    "npc_clara",
+    "npc_edric",
+    "npc_greta",
+    "npc_hugo",
+    "npc_isolde",
+    "npc_ivo",
+    "npc_leon",
+    "npc_mila",
+    "npc_otto",
+    "pc_dante"
+  ],
+  "content_flags": [],
+  "narrative": "> K450, Primavera, dia 1 · 19:00 (anoitecer) · Solar Silverhawk, Vila Alva (Wishiru, Asura)\n\nO sino da capela de Vila Alva bate sete vezes, e o solar dos Silverhawk acende as janelas uma a uma, como quem se arruma para ser visto.\n\nÉ o primeiro dia da primavera do ano 450, e Dante Silverhawk faz dezoito anos.\n\nNo salão de jantar, a mesa longa de carvalho escuro foi posta com a prata boa, a das cerimônias, que só sai do baú quando o visconde quer que alguém se lembre de onde vem o nome da casa. Há ramos de macieira em flor entre os castiçais, vinho de Wishiru nas jarras e um cheiro de cordeiro com alecrim subindo da cozinha. Pela janela alta, o céu ainda guarda um resto de laranja sobre a estrada do Sul.\n\nDante está sentado à direita da mãe, no lado da mesa que cabe ao filho da consorte. Mesmo sentado, é o mais alto da sala: um metro e noventa e cinco de corpo longo e seco, ombros largos sob o casaco branco trespassado de botões de prata, a capa preto-bordô caída do encosto da cadeira. O cabelo loiro-claro, liso, desce até a cintura, preso baixo por uma fita vermelha. O rosto é de traços finos e simétricos, maçãs altas, boca séria, bonito de um jeito que faz as criadas errarem o passo ao servir. Os olhos azul-claros pousam nas coisas devagar, como se já soubessem o que elas vão fazer. O broche de prata de cinco pontas brilha no peito. Quando ele ergue os olhos, a conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê.\n\nÀ cabeceira, o Visconde Edric Silverhawk se levanta com a taça. Cinquenta e quatro anos, barba grisalha aparada rente, gibão azul-escuro com o falcão de prata bordado no ombro. A voz ainda enche o salão; a mão que segura a taça, nem tanto.\n\n— Hoje meu terceiro filho é homem diante da lei de Asura — diz. — E uma casa que tem homens tem alianças a fazer.\n\nEle se volta para a convidada.\n\nClara Goldhart se ergue com uma reverência perfeita. Vinte anos, alta para uma moça, o cabelo castanho-dourado trançado em coroa, olhos verdes que já mediram o salão inteiro: as tapeçarias, a prata, quem senta onde. O vestido verde-musgo de gola alta e corpete justo é de corte de cidade, caro sem gritar. Ela chegou ontem à tarde, um dia atrasada e com uma carroça a menos do que saiu de casa. A estrada do Bosque Cinzento engoliu essa carroça com cocheiro e tudo, e ninguém ainda sabe dizer o quê.\n\n— Senhor Dante — diz ela, com a voz firme de quem ensaiou e decidiu não parecer ensaiada. — Meu pai manda saudações e a esperança de que as nossas casas tenham muito a conversar.\n\nEla não sorri além do necessário. Espera.\n\nDo outro lado da mesa, Hugo gira o vinho na taça, sempre no mesmo sentido. É o herdeiro, vinte e seis anos, com o queixo do pai e nada da paciência dele.\n\n— Curioso — comenta, alto o bastante. — O filho da consorte ganha noiva antes do herdeiro. A Casa Goldhart deve ter achado o preço melhor.\n\nGreta, a mãe dele e esposa do visconde, não o corrige. Leon, o irmão do meio, empurra os óculos com o nó do dedo e baixa os olhos para o prato, como quem pede desculpas por todos. Isolde, ao lado de Dante, apoia dois dedos no pulso do filho. É um gesto antigo, de quando ele era pequeno, e quer dizer *calma*.\n\nNa porta do salão, Mila, a guarda pessoal de Dante, está de pé com a mão no punho da espada, a cicatriz atravessando a sobrancelha esquerda. Os lábios dela se mexem sem som, contando. Otto, de libré azul, enche a taça de Dante sem que ninguém o tenha ouvido chegar.\n\nE é aí que Dante sente.\n\nÀ esquerda de Clara está o mago da Casa Goldhart, Mestre Ivo: quarenta e poucos anos, túnica cinza-azulada, anel de safira no indicador. Ele não tirou os olhos de Dante desde o primeiro brinde. Agora, por baixo da toalha, um fio de mana de água desliza pelo tampo de carvalho na direção do pulso dele, fino como um cabelo e frio como orvalho. É delicado e bem-feito. É uma pergunta.\n\nO Todo-Poderoso, que nele nunca se fecha, mostra a Dante o instante seguinte antes de ele chegar: o fio tocando a pele, encontrando ali a casca que nunca se apaga, e o rosto de Ivo mudando de cor.\n\nNo parapeito da janela alta, para onde ninguém mais olha, há alguém sentado.\n\nÉ uma figura alta de manto branco, com as mangas vazias caídas sobre os joelhos, cabelo e barba brancos e longos. Os olhos estão fechados e, ainda assim, voltados para a mesa. Ele conta as velas dos castiçais com um leve movimento de cabeça, como faz desde que Dante se entende por gente. Ninguém no salão o vê. Ninguém nunca vê.\n\nA voz chega a Dante de lá, do parapeito, baixa e sem pressa, em três batidas:\n\n*Feliz aniversário, filho. O mago mede você. A pergunta não é dele.*\n\nO fio de água está a um palmo do pulso de Dante. Clara espera a resposta. Hugo sorri para o vinho. Edric ainda tem a taça erguida.\n\n1. Levantar-se, responder à saudação de Clara com a cortesia da corte e convidá-la a caminhar pela galeria depois do jantar, longe da mesa\n2. [Intuição · CON] Ler Clara enquanto ela fala: o que ela quer deste casamento, e o que deixa de dizer\n3. Encarar Mestre Ivo por cima da taça e dizer, calmo: — A água da sua casa é bem-vinda à nossa mesa. Por cima dela.\n4. Responder à provocação de Hugo diante do pai, com a calma de quem já reinou\n5. [Aden] Perguntar a Aden, em pensamento, de quem é a pergunta que o mago faz\n6. Outra ação (descreva)",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Yhwach de um mundo de Bleach paralelo: o Rei Quincy que aceitou a trégua e uniu os Quincy dando, não conquistando; reinou mil anos no Palácio de Prata, aclamado pelo povo, com corte de costumes japoneses e palácio interno de consortes adultas com posto (molde de Os Diários da Boticária); quando o Equilíbrio das almas ruiu e a Guarda Real exigiu um novo Auswählen, recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio",
+      "profile": "especialista",
+      "domains": [
+        "governo e corte",
+        "guerra e comando",
+        "leitura de almas",
+        "liturgia e ritual"
+      ],
+      "domain_skills": {
+        "governo e corte": [
+          "persuasao",
+          "intuicao",
+          "conhecimento"
+        ],
+        "guerra e comando": [
+          "intimidacao",
+          "conhecimento"
+        ],
+        "leitura de almas": [
+          "intuicao",
+          "percepcao"
+        ],
+        "liturgia e ritual": [
+          "conhecimento",
+          "vontade"
+        ]
+      },
+      "soul": {
+        "name": "Yhwach",
+        "work": "Bleach",
+        "kind": "alma",
+        "voice": "majestade calma; voz grave e baixa; frases curtas, solenes e de duplo sentido; nunca se apressa nem levanta a voz; fala do futuro como de algo já visto; generoso como rei que dá. Livre para divergir do Yhwach do cânone: a voz é dele, as escolhas são do jogador"
+      }
+    },
+    "starting_power": "overpower",
+    "travel": "reduzido",
+    "patron": {
+      "id": "npc_aden",
+      "name": "Aden, o Rei Sem Mãos",
+      "domain": "o fluxo das almas entre vida e morte; a visão de mil anos (cega neste mundo)",
+      "personality": "sereno, lacônico, antigo; fala em três batidas; carinho seco de pai que nunca pôde abraçar; nunca mente",
+      "why_this_soul": "o pai viu o filho dar, a única vez que o futuro o surpreendeu; aqui, cego para o futuro, quer ver o fim sem saber qual será",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "sinais (três badaladas que somem; a sombra de Dante parada um batimento); milagre só na morte verdadeira ou no clímax, e custa ao pai meses de cegueira",
+      "visible_to": [
+        "pc_dante"
+      ],
+      "manifests_to_others": "só quando o jogador pede (sombra ou silhueta)",
+      "blessings_growth": "bênçãos com estágios I–III (Olhos do Pai, Coroa de Letras, A Mão que Falta): oferta pequena sem pedir em cena importante; melhora no marco de arco e em sonho; feito de reino (A) sobe um estágio; feito de mundo (S) dá bênção nova; pedido em conversa é cena de vínculo"
+    },
+    "supreme_gifts": [
+      "todo_poderoso",
+      "distribuicao_da_alma",
+      "mestre_de_todas_as_artes"
+    ],
+    "blessings": [
+      "corpo_de_lenda",
+      "avaliacao",
+      "crescimento_acelerado",
+      "protecao_do_patrono",
+      "bolso_do_viajante",
+      "maos_abencoadas",
+      "grimorio_da_alma",
+      "sono_do_justo",
+      "olhos_do_pai",
+      "coroa_de_letras"
+    ],
+    "heritage": "on",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "curses": [
+      "o_sono_do_pai"
+    ]
+  },
+  "revision_after": 1,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1140,
+    "label": "K450 Primavera 1, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000001",
+      "E000002"
+    ],
+    "knowledge": [
+      "K0001",
+      "K0002",
+      "K0003",
+      "K0004",
+      "K0005",
+      "K0006",
+      "K0007",
+      "K0008",
+      "K0009",
+      "K0010",
+      "K0011",
+      "K0012",
+      "K0013",
+      "K0014",
+      "K0015",
+      "K0016",
+      "K0017",
+      "K0018",
+      "K0019",
+      "K0020",
+      "K0021",
+      "K0022",
+      "K0023",
+      "K0024",
+      "K0025"
+    ],
+    "facts": [
+      "F0001",
+      "F0002",
+      "F0003",
+      "F0004",
+      "F0005",
+      "F0006"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0001",
+      "M0002",
+      "M0003",
+      "M0004",
+      "M0005"
+    ]
+  },
+  "applied_at": "2026-10-18T03:48:48+00:00",
+  "reconstructed": "2026-10-18 00:59 (UTC-3): o registro aplicado foi sobrescrito por engano por um segundo executor que rodava a mesma criação em paralelo; reconstruído a partir do estado gravado (fichas, eventos, conhecimento, fatos, memória, cena, config e a narrativa idêntica de dev/grokbot_abertura.md). Desfeitas as três mudanças do T000002. Perdidos: consulted, resolution e intent originais (reescritos), npc_decisions de quem não tem last_decision, e o texto original de truth.source"
+}

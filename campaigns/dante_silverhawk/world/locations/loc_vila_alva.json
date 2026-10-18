@@ -1,0 +1,12 @@
+{
+  "id": "loc_vila_alva",
+  "canon_ref": null,
+  "name": "Vila Alva",
+  "kind": "vila",
+  "parent": "loc_wishiru",
+  "fauna_band": null,
+  "size": "vila_grande",
+  "population": 1800,
+  "state": "Vila de muros baixos na estrada do Sul, entre campos de trigo e macieiras; mercado às quintas, capela de pedra branca, ponte sobre o rio Alva",
+  "changes": []
+}

@@ -1,0 +1,100 @@
+{
+  "id": "npc_hugo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Hugo Silverhawk",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 424,
+      "season": "verao",
+      "day": 18
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "26 anos, o queixo largo do pai, cabelo castanho curto, barba curta, corpo de espadachim; gibão azul com o falcão de prata no peito e espada ao cinto",
+    "personality": "Orgulhoso, impaciente, inseguro sob a arrogância; bom espadachim e mau perdedor",
+    "voice": "Provoca em voz alta, para a mesa ouvir; ri da própria piada",
+    "background": "Herdeiro legítimo da Casa Silverhawk; ouviu dos criados a história da luz azul e nunca acreditou de todo",
+    "earth_background": null,
+    "wants": "Ser nomeado herdeiro diante do suserano antes que o pai mude de ideia",
+    "wound": "Saber que o pai olha para o terceiro filho como nunca olhou para ele",
+    "unique": "Gira o vinho na taça antes de toda provocação, sempre no mesmo sentido",
+    "topics": [
+      "caça e cavalos",
+      "o torneio de espada de Wishiru no verão",
+      "o que um herdeiro 'deve' à casa"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 14,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 11,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_espada_hugo",
+        "name": "Espada longa com o falcão no pomo",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ]
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_hugo"
+    }
+  },
+  "money": {
+    "copper": 5000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

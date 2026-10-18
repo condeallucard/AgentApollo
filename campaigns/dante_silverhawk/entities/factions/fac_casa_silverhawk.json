@@ -1,0 +1,48 @@
+{
+  "id": "fac_casa_silverhawk",
+  "canon_ref": null,
+  "name": "Casa Silverhawk",
+  "kind": "nobre",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "fac_casa_eurus",
+    "note": "viscondado de Vila Alva, vassalo dos Eurus Greyrat"
+  },
+  "heraldry": {
+    "animal": "falcão",
+    "color": "azul-escuro",
+    "secondary": "prata",
+    "blazon": "campo azul-escuro; falcão de prata em voo, garras abertas",
+    "motto": "Do alto, vemos.",
+    "livery": "azul com o falcão de prata no ombro",
+    "court_nickname": "os Falcões"
+  },
+  "agenda": "Ganhar peso em Wishiru: casar o terceiro filho com a prata dos Goldhart e escolher herdeiro antes que o visconde adoeça de vez",
+  "resources": [
+    "Vila Alva e quatro aldeias",
+    "a ponte da estrada do Sul",
+    "uma guarda de 40 homens"
+  ],
+  "members": [
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_leon",
+    "npc_otto",
+    "npc_mila",
+    "pc_dante"
+  ],
+  "base": "loc_solar_silverhawk",
+  "clocks": [
+    {
+      "id": "clk_sucessao",
+      "name": "Edric nomeia herdeiro diante do suserano",
+      "segments": 6,
+      "filled": 1,
+      "cadence_days": 20,
+      "next_tick_day": 162020,
+      "on_complete": "Edric leva um filho a Wishiru e o nomeia herdeiro diante dos Eurus"
+    }
+  ]
+}

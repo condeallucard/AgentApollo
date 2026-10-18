@@ -1,0 +1,89 @@
+{
+  "id": "npc_leon",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Leon Silverhawk",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 427,
+      "season": "outono",
+      "day": 2
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "23 anos, magro, cabelo castanho comprido preso atrás, óculos de aro de prata, dedos manchados de tinta; túnica azul simples",
+    "personality": "Gentil, estudioso, conciliador; tem medo do irmão mais velho e curiosidade honesta pelo mais novo",
+    "voice": "Fala depressa quando gosta do assunto e baixa os olhos quando há briga",
+    "background": "Segundo filho legítimo; estudou magia de água em Wishiru (Intermediário); cuida das contas da vila",
+    "earth_background": null,
+    "wants": "Paz na casa e um cargo de magistrado longe da sucessão",
+    "wound": "Nunca ter defendido Dante em voz alta",
+    "unique": "Empurra os óculos para cima com o nó do dedo antes de discordar de alguém",
+    "topics": [
+      "livros de magia de água de Wishiru",
+      "as contas da vila e o preço do trigo",
+      "o que aconteceu de verdade na Noite das Flechas Azuis"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 15,
+      "CON": 13,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "agua": "intermediario"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 2000
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

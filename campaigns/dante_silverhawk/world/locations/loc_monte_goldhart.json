@@ -1,0 +1,12 @@
+{
+  "id": "loc_monte_goldhart",
+  "canon_ref": null,
+  "name": "Monte Goldhart",
+  "kind": "vila",
+  "parent": "loc_wishiru",
+  "fauna_band": null,
+  "size": "vila_grande",
+  "population": 2600,
+  "state": "Vila mineira ao pé do monte de prata, com a casa-forte dos Goldhart e o posto de pedágio da estrada do Sul",
+  "changes": []
+}

@@ -1,0 +1,34 @@
+{
+  "npc": "npc_edric",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Fechar o casamento com os Goldhart",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Escolher herdeiro antes que a doença apareça",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Medir como Dante trata Clara",
+    "Esconder a tosse"
+  ],
+  "mood": "satisfeito por fora, cansado por dentro",
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000001",
+    "decision": "Apresenta Clara Goldhart a Dante no jantar dos 18 anos, diante da casa",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
+  "last_appearance_turn": "T000001"
+}

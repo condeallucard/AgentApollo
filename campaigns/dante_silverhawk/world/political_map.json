@@ -1,0 +1,34 @@
+{
+  "powers": [
+    {
+      "id": "fac_casa_eurus",
+      "name": "Casa Eurus Greyrat",
+      "scale": "regiao",
+      "capital": "loc_wishiru",
+      "population": 900000,
+      "prosperity": "prospero",
+      "relation_to_pc": "neutral",
+      "agenda": "Manter Wishiru rica e as casas menores divididas"
+    },
+    {
+      "id": "fac_casa_silverhawk",
+      "name": "Casa Silverhawk (o Falcão de Prata)",
+      "scale": "feudo",
+      "capital": "loc_vila_alva",
+      "population": 4500,
+      "prosperity": "estavel",
+      "relation_to_pc": "family",
+      "agenda": "Peso em Wishiru pelo casamento com os Goldhart; sucessão antes que o visconde adoeça"
+    },
+    {
+      "id": "fac_casa_goldhart",
+      "name": "Casa Goldhart (o Cervo Dourado)",
+      "scale": "feudo",
+      "capital": "loc_monte_goldhart",
+      "population": 6000,
+      "prosperity": "prospero",
+      "relation_to_pc": "watching",
+      "agenda": "Entrar na nobreza velha pela prata, sem perder as minas"
+    }
+  ]
+}

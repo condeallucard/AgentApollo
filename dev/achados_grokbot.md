@@ -36,3 +36,17 @@
   armadura, outros traços) continua somando, como no 5e para bônus do mesmo tipo. Falta implementar.
   **Decisão do jogador (2026-10-18) sobre a 29 (patrono `presente`):** o Aden é visível só para o PC; aparece a
   outra pessoa apenas quando o jogador pedir. Sugestão: campo `visible_to` no perfil do patrono (padrão: só o PC).
+- 2026-10-18 · dante_silverhawk T000001 · **Turno de criação com 106 KB.** O `creation.setup` escrito à mão
+  ficou com ~106 KB (a média da `klein_caelwyn` é 10,9 KB). É o caso mais forte para o montador de turno
+  (branch `montador-de-turno`) e para um teto de tamanho com aviso. Lacunas da criação (C1–C4 e 1–12)
+  em `dev/grokbot_sessao0_notas.md`, seção "Criação da campanha". As principais: o piso do dial overpower
+  obrigou a subir Água e Desintoxicação para Santo (diferente da proposta aprovada); não há campo de
+  visibilidade do patrono; o combate não lê "dormindo" para desligar a barreira pela maldição; estágios
+  I–III de bênçãos e dádivas não são conferidos; `intent.actor` diverge entre o `turn new` e a skill.
+- 2026-10-18 · dante_silverhawk T000001 · **Turno aplicado pode ser sobrescrito em silêncio.** Por erro de
+  orquestração do lado do Grok Bot, dois agentes montaram a criação ao mesmo tempo; o segundo sobrescreveu
+  `turns/T000001.json` já aplicado. O `apply` recusou (status aplicado), então o estado ficou certo, mas o
+  registro do turno passou a divergir dele e precisou ser reconstruído (campo `reconstructed`; perdeu-se
+  `consulted`, `intent`, `resolution` originais e algumas `npc_decisions`). Sugestões: hash do turno aplicado
+  conferido pelo `validate`, ou arquivo somente leitura após o `apply`; e uma trava (`.lock`) por campanha
+  em `engine new` e `turn new`. Suspeitos: `engine/apply.py`, `engine/validate.py`.
