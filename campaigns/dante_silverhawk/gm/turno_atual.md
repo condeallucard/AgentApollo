@@ -1,50 +1,44 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
+*Solar Silverhawk, Vila Alva · primavera de K450, dias 3 a 5 · do meio-dia ao amanhecer*
 
-Dante olha o tratado fechado entre os dois, depois o irmão.
+O sino ainda não terminou as doze quando o mensageiro dos Goldhart dá a volta no pátio dos cavalos e para diante de Leon. Leon não se esconde. Pergunta, no tom de quem paga o correio da casa há três anos, se vai alguma carta com o lacre dos Silverhawk.
 
-— Olhe, mas não abra nada. Só me diga de quem é o lacre.
+🔮 Há no alforje carta com lacre da Casa Silverhawk? (provável) → d100 = 90 → **não**
 
-Leon assente devagar, como quem anota de cabeça.
+O mensageiro abre a aba do alforje sem desconfiança. Dentro, a correspondência dos Goldhart, amarrada em barbante, e por cima uma carta só, fechada por uma película de mana que brilha fraco à luz do meio-dia: a de Mestre Ivo. Nenhum falcão de prata em cera. Leon olha, agradece, não toca em nada. Da escada do pátio, Edric vê o cavalo sair pelo portão; ao lado dele, Ivo acompanha a carta até a curva da estrada do Sul.
 
-Dante continua, mais baixo:
+Leon vem ao campo atrás do pomar pela trilha das macieiras, as mãos vazias.
 
-— Se for abrir, seja cauteloso, e só se for necessário.
+— Nenhum lacre nosso — diz, ainda a três passos. — Só o do mago. Não abri nada.
 
-— Cauteloso. E só se precisar. — Leon repete as palavras como repetiria uma conta, para não errar depois. Pega o livro, levanta-se e, pela primeira vez na manhã, quase sorri. — Ao meio-dia, no pátio dos cavalos.
+Dante agradece ao irmão e lhe diz que fez bem. Leon fica um instante, como se fosse dizer mais alguma coisa, e não diz. Volta para os livros com o passo um pouco mais leve.
 
-Vai pela trilha de cascalho, o tratado debaixo do braço, sem pressa nenhuma, do jeito de quem ninguém repara.
+A tarde é de treino. Duas horas de espada de madeira, a forma do rei repetida até a camisa colar outra vez; depois a terra, sem canto e sem luz, as torres de pedra subindo e descendo com o encaixe mudo que Aden lhe ensinou de manhã. No jantar, Dante chama Greta de Viscondessa sem que ninguém precise lembrá-lo, pergunta a Hugo pelo pulso do treino e ouve um "está bom" sem farpa. Agradece à cozinha pelo pão. Manda Otto comer antes de servi-lo, e Otto fica tão vermelho que quase derruba a jarra. A mesa janta sem uma alfinetada. Greta acena para o título e não volta ao nome. Isolde, do outro lado, solta os ombros pela primeira vez em dois dias.
 
-Dante fica ainda um instante no banco. Depois se levanta.
+O dia quatro nasce limpo e passa do mesmo jeito. Ao amanhecer, três horas de espada. Mila aparece na cerca do campo sem que ninguém a mande, a mão no punho da espada curta, e fica ali vigiando, calada, a manhã inteira. Ao meio-dia, no jardim, Dante cruza com Clara e Mestre Ivo e os cumprimenta com cortesia, sem perguntar nada, sem cobrar nada, e segue seu caminho. Clara fica olhando para as costas dele um pouco mais do que a etiqueta pede. À tarde, a terra de novo, três horas, pedra sobre pedra. No caminho de volta, ele para no estábulo e pergunta ao cavalariço pelo cavalo que mancava; o rapaz responde gaguejando e passa o resto da tarde contando a todo mundo que o terceiro sabia do cavalo. À noite, outro jantar sem farpas, e boa-noite a cada um, pelo nome certo.
 
-O campo atrás do pomar é um pedaço de terra batida que já foi horta e hoje é só capim baixo e pedras soltas, longe das janelas da casa e da ala dos hóspedes. Ninguém vai até lá antes do meio-dia, a não ser as galinhas que fogem do galinheiro. Dante leva uma espada de treino de madeira tirada do cabide do pátio, pesada, sem fio, e mais nada.
+No dia cinco, antes do sol, Otto bate à porta com a água morna e um recado: a senhora Isolde pede que o filho caminhe com ela no jardim das ervas, depois do desjejum. Lá embaixo, pela janela, o visconde já está no pátio dos cavalos com o cavalariço, apontando as ferraduras dos cavalos de tiro, e Leon anota alguma coisa num caderno ao lado dele.
 
-Começa pela espada.
+O campo atrás do pomar ainda está cinza de orvalho quando Dante começa a forma da espada. Aden está na pedra grande da borda, o manto branco sobre o capim molhado, a cabeça voltada para o portão do pomar, os olhos fechados.
 
-Não há adversário; há o ar. Ele corta de cima, devagar, e para a lâmina de madeira a um dedo do chão. Corta de lado e para no mesmo ponto. Repete. A forma do rei não é bonita de se olhar; é econômica, sem floreio, cada passo terminando onde o próximo começa. Na terceira hora da manhã a camisa já está colada nas costas, e a madeira assobia baixo a cada corte, sempre a mesma nota.
+Meia hora depois, o portão range.
 
-Quando o sol passa da copa das macieiras, ele troca a espada pela terra.
+Hugo vem pela trilha das macieiras com duas espadas de treino de madeira debaixo do braço. Não traz criado, nem a mãe, nem plateia. Para na beira da terra batida e fica um tempo olhando o irmão cortar o ar, sem dizer nada, o maxilar duro.
 
-Sem canto, sem luz. A terra do campo sobe da palma em pequenos cubos de pedra, do tamanho de um punho, e ele os empilha no ar, um sobre o outro, sem tocá-los. Cinco. Dez. Vinte. Desfaz a torre de uma vez e a refaz do outro lado, cada pedra no mesmo lugar em que estava. O som é só o raspar miúdo de pedra em pedra, como cascalho num balde. Nenhum azul. Nenhum coro. Só terra obedecendo, como terra de qualquer mago faria, se qualquer mago fosse tão preciso.
+Depois joga uma das espadas no chão, aos pés de Dante.
 
-Na borda do campo, Aden está sentado numa pedra grande, o manto branco aberto sobre o capim, os olhos fechados voltados para a torre de cubos. A cabeça acompanha as pedras subindo, uma a uma. Na décima primeira, ela para.
+— Você segurou. No pátio, diante do mago. Eu sei que segurou.
 
-A voz chega de lá, baixa, em três batidas:
+Ele respira fundo, olha para o lado, para as macieiras, para qualquer coisa que não seja o irmão.
 
-*A terra já te obedece antes do fim da palavra que não dizes. Tu esperas por hábito. Solta um instante antes.*
+— Em Wishiru vão me ver ao lado de você e da Goldhart. Não vou ser o irmão que cai.
 
-Dante solta um instante antes. A décima primeira pedra sobe e encaixa sem o raspar.
+Hugo volta os olhos para Dante, e o orgulho custa a sair da boca:
 
-O resto da manhã passa assim: pedra, espada, pedra. Ninguém vem. Uma galinha atravessa o campo, olha para a torre no ar e vai embora sem opinião.
+— Me ensina. Não o azul. A espada.
 
-Então, da casa, o sino da capela começa a bater o meio-dia.
-
-Na primeira badalada, ouve-se do lado dos estábulos um cavalo relinchando e o barulho de cascos no pátio dos cavalos: o mensageiro dos Goldhart está selando. Na terceira, uma figura magra de túnica azul atravessa o pátio, sem pressa, na direção do alforje.
-
-Dante baixa a mão. A torre de pedra desce inteira para o chão, sem um ruído.
-
-1. Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.
-2. Esperar no campo o recado de Leon: — Que ele venha até mim.
-3. Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.
-4. Voltar ao treino até Leon voltar: — Mais uma torre.
-5. Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?
+1. Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.
+2. Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.
+3. Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.
+4. Perguntar o que ele viu: — O que você acha que eu segurei?
+5. Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?
 6. Outra ação (descreva)

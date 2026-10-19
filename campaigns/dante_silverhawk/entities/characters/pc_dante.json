@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3992,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade",
       "reserved": []
@@ -494,12 +494,12 @@
   },
   "training": {
     "espada": {
-      "hours": 1.5,
+      "hours": 7.0,
       "target_rank": "imperial",
       "tutor": null
     },
     "terra": {
-      "hours": 1.25,
+      "hours": 5.75,
       "target_rank": "imperial",
       "tutor": null
     }

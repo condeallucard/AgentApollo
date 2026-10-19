@@ -1,0 +1,184 @@
+{
+  "turn": "T000066",
+  "session": "S0005",
+  "base_revision": 63,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 360
+  },
+  "player_input": "(montagem do turno composto: dia 4)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Montagem: dia 4 inteiro; Dante treina e trata todos bem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem do dia 4 (time skip pedido em cena): mana restaurada pelo sono do T000065; treino em cena +3 h espada, +3 h terra (acumulado espada 6,5 h, terra 5,75 h: nenhuma semana do relógio devida, < 20 h); só terra à vista, longe das janelas; falas de Dante relatadas; trajetórias de Mila e Clara andam, vínculo não sobe. Nenhuma iniciativa vencida no dia 4 (próximas: Hugo, Edric, Isolde no dia 5). Sono pleno",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "sono completo da noite do dia 3 para o 4 (T000065, magic.json#recovery.full_sleep 1.0); estava 3992; aplicado no turno seguinte, o pendente do apply do T000065"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino em cena: amanhecer do dia 4, forma do rei (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino em cena: tarde do dia 4, terra sem canto (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "trajectory",
+      "value": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
+      "reason": "trajetória anda na montagem (vínculo não sobe em skip)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "trajectory",
+      "value": "interesse a contragosto; a cortesia sem cobrança no jardim pesa a favor dele na conta dela",
+      "reason": "trajetória anda na montagem (vínculo não sobe em skip)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "No dia 4, Dante treina no campo atrás do pomar: ao amanhecer, espada de madeira na forma do rei (~3 h); à tarde, terra sem canto (~3 h), torres de pedra no ar sem luz nem coro. Mila vigia da cerca, por ordem própria, e não diz nada",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No dia 4, Dante trata a casa como um senhor: ao meio-dia cumprimenta Clara e Mestre Ivo no jardim com cortesia e segue caminho; pergunta ao cavalariço pelo cavalo que mancava; à noite janta com a família sem farpas e dá boa-noite a cada um",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Dia 4 em paz no solar: Dante cortês com hóspedes, criados e família"
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 4: treino espada e terra; Mila vigia; Dante cortês com Clara, Ivo, criados e família",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "amanhecer do dia 5, Solar Silverhawk",
+    "situation": "Montagem: amanhece o dia 5",
+    "last_image": "Boa-noite a cada um à mesa",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_mila",
+    "npc_clara",
+    "npc_ivo",
+    "npc_greta",
+    "npc_hugo",
+    "npc_edric",
+    "npc_isolde",
+    "npc_leon",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162003,
+    "to_day": 162004,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_edric age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena (skill rpg-npc-act)",
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_greta (T000065): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 64,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 360,
+    "label": "K450 Primavera 5, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000097",
+      "E000098"
+    ],
+    "knowledge": [
+      "K0532",
+      "K0533",
+      "K0534",
+      "K0535",
+      "K0536",
+      "K0537",
+      "K0538",
+      "K0539",
+      "K0540",
+      "K0541",
+      "K0542"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:37:57+00:00",
+  "seal": "c0e896abe5e8042ce9645b5a547e06a97a24f985a7ac952b1c465e8e1ba28fbe"
+}

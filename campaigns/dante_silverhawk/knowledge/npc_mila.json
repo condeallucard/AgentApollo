@@ -625,6 +625,26 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "No dia 4, Dante treina no campo atrás do pomar: ao amanhecer, espada de madeira na forma do rei (~3 h); à tarde, terra sem canto (~3 h), torres de pedra no ar sem luz nem coro. Mila vigia da cerca, por ordem própria, e não diz nada",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0533",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
     }
   ]
 }

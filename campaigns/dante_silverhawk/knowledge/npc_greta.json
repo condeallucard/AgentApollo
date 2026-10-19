@@ -633,6 +633,60 @@
         "day": 162002,
         "turn": "T000053"
       }
+    },
+    {
+      "belief": "Jantar do dia 3 em paz: Dante cortês com todos, Viscondessa para Greta, atenção a Hugo, à cozinha e a Otto",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000096",
+      "confidence": "high",
+      "id": "K0524",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000065"
+      }
+    },
+    {
+      "belief": "Dia 4 em paz no solar: Dante cortês com hóspedes, criados e família",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
     }
   ]
 }

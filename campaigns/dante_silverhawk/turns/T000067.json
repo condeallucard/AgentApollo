@@ -1,0 +1,272 @@
+{
+  "turn": "T000067",
+  "session": "S0005",
+  "base_revision": 64,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 360
+  },
+  "player_input": "(fim do turno composto: próximo fato relevante, amanhecer do dia 5)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "Fim da montagem: amanhecer do dia 5; iniciativas vencidas de Edric, Isolde e Hugo; Hugo pede ao irmão que lhe ensine a espada (decisão do jogador)"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/time_and_world.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/gm_conduct.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da montagem no próximo fato relevante (gm/time_and_world.md, skip item 4: decisão que é do jogador): iniciativas vencidas do dia 5 resolvidas por rpg-npc-act: Edric fora de cena (preparativos, sem decidir a partida), Isolde por recado (agendado depois do desjejum), Hugo em cena pede para aprender a espada. Treino +0,5 h espada (acumulado espada 7 h, terra 5,75 h; < 20 h, nenhum train). Aden presente, não age (última bênção no T000062; nada devido). Mana cheia, nada a recuperar",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Iniciativa vencida: começa a preparar a viagem a Wishiru (cavalos, contas), sem marcar a partida antes do conselho",
+      "uses_knowledge": [
+        "K0500"
+      ],
+      "agent_state": {
+        "mood": "aliviado por dentro, frio por fora",
+        "intentions": [
+          "Preparar a viagem a Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Fazer o conselho do dia 11 aceitar os termos"
+        ],
+        "next_initiative": {
+          "day": 162007
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Iniciativa vencida: manda pedir, por Otto, que o filho caminhe com ela no jardim das ervas depois do desjejum",
+      "uses_knowledge": [
+        "K0540"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "mais calma, ainda com medo",
+        "intentions": [
+          "Saber do filho o que é a cor da pele",
+          "Ficar entre Greta e o filho"
+        ],
+        "next_initiative": {
+          "day": 162007
+        }
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Iniciativa vencida, pela trajetória (respeito novo, medo de parecer fraco diante da Goldhart): vai sozinho ao campo, joga uma espada de treino aos pés do irmão, diz que sabe que ele segurou e pede que lhe ensine a espada, não o azul",
+      "uses_knowledge": [
+        "K0538"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "orgulho engolido, à espera",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart em Wishiru",
+          "Aprender a espada com o irmão",
+          "Entender quanto o terceiro esconde"
+        ],
+        "next_initiative": {
+          "day": 162007
+        }
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 0.5,
+      "reason": "treino em cena: amanhecer do dia 5 (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0010",
+        "day": 162004,
+        "description": "Isolde caminha com Dante no jardim das ervas, depois do desjejum",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_isolde",
+            "pc_dante"
+          ],
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Hugo pediu, sozinho, ao amanhecer do dia 5, que eu lhe ensine a espada (não o azul) antes de Wishiru",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Ao amanhecer do dia 5, Dante começa a forma da espada no campo atrás do pomar (~30 min) antes de Hugo chegar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "world",
+      "summary": "Edric, no pátio dos cavalos, manda o cavalariço ver as ferraduras dos cavalos de tiro e Leon fazer a conta da viagem a Wishiru, depois do conselho do dia 11",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Otto leva a Dante, com a água morna, o recado de Isolde: caminhar com ela no jardim das ervas depois do desjejum",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No campo atrás do pomar, ao amanhecer do dia 5, Hugo chega sozinho com duas espadas de treino, joga uma aos pés de Dante, diz que sabe que ele segurou no pátio diante do mago, que em Wishiru não quer ser o irmão que cai, e pede: me ensina, não o azul, a espada",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "time_label": "amanhecer do dia 5, campo atrás do pomar no Solar Silverhawk",
+    "situation": "Hugo, sozinho, jogou uma espada de treino aos pés de Dante e pediu que ele lhe ensine a espada, não o azul. Isolde espera o filho no jardim das ervas depois do desjejum. Aden na pedra da borda do campo",
+    "last_image": "A espada de madeira de Hugo no orvalho, aos pés de Dante",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.",
+      "Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.",
+      "Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.",
+      "Perguntar o que ele viu: — O que você acha que eu segurei?",
+      "Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_aden",
+    "npc_isolde",
+    "npc_edric",
+    "npc_leon",
+    "npc_otto",
+    "npc_mila",
+    "npc_clara",
+    "npc_ivo",
+    "npc_greta",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dias 3 a 5 · do meio-dia ao amanhecer*\n\nO sino ainda não terminou as doze quando o mensageiro dos Goldhart dá a volta no pátio dos cavalos e para diante de Leon. Leon não se esconde. Pergunta, no tom de quem paga o correio da casa há três anos, se vai alguma carta com o lacre dos Silverhawk.\n\n🔮 Há no alforje carta com lacre da Casa Silverhawk? (provável) → d100 = 90 → **não**\n\nO mensageiro abre a aba do alforje sem desconfiança. Dentro, a correspondência dos Goldhart, amarrada em barbante, e por cima uma carta só, fechada por uma película de mana que brilha fraco à luz do meio-dia: a de Mestre Ivo. Nenhum falcão de prata em cera. Leon olha, agradece, não toca em nada. Da escada do pátio, Edric vê o cavalo sair pelo portão; ao lado dele, Ivo acompanha a carta até a curva da estrada do Sul.\n\nLeon vem ao campo atrás do pomar pela trilha das macieiras, as mãos vazias.\n\n— Nenhum lacre nosso — diz, ainda a três passos. — Só o do mago. Não abri nada.\n\nDante agradece ao irmão e lhe diz que fez bem. Leon fica um instante, como se fosse dizer mais alguma coisa, e não diz. Volta para os livros com o passo um pouco mais leve.\n\nA tarde é de treino. Duas horas de espada de madeira, a forma do rei repetida até a camisa colar outra vez; depois a terra, sem canto e sem luz, as torres de pedra subindo e descendo com o encaixe mudo que Aden lhe ensinou de manhã. No jantar, Dante chama Greta de Viscondessa sem que ninguém precise lembrá-lo, pergunta a Hugo pelo pulso do treino e ouve um \"está bom\" sem farpa. Agradece à cozinha pelo pão. Manda Otto comer antes de servi-lo, e Otto fica tão vermelho que quase derruba a jarra. A mesa janta sem uma alfinetada. Greta acena para o título e não volta ao nome. Isolde, do outro lado, solta os ombros pela primeira vez em dois dias.\n\nO dia quatro nasce limpo e passa do mesmo jeito. Ao amanhecer, três horas de espada. Mila aparece na cerca do campo sem que ninguém a mande, a mão no punho da espada curta, e fica ali vigiando, calada, a manhã inteira. Ao meio-dia, no jardim, Dante cruza com Clara e Mestre Ivo e os cumprimenta com cortesia, sem perguntar nada, sem cobrar nada, e segue seu caminho. Clara fica olhando para as costas dele um pouco mais do que a etiqueta pede. À tarde, a terra de novo, três horas, pedra sobre pedra. No caminho de volta, ele para no estábulo e pergunta ao cavalariço pelo cavalo que mancava; o rapaz responde gaguejando e passa o resto da tarde contando a todo mundo que o terceiro sabia do cavalo. À noite, outro jantar sem farpas, e boa-noite a cada um, pelo nome certo.\n\nNo dia cinco, antes do sol, Otto bate à porta com a água morna e um recado: a senhora Isolde pede que o filho caminhe com ela no jardim das ervas, depois do desjejum. Lá embaixo, pela janela, o visconde já está no pátio dos cavalos com o cavalariço, apontando as ferraduras dos cavalos de tiro, e Leon anota alguma coisa num caderno ao lado dele.\n\nO campo atrás do pomar ainda está cinza de orvalho quando Dante começa a forma da espada. Aden está na pedra grande da borda, o manto branco sobre o capim molhado, a cabeça voltada para o portão do pomar, os olhos fechados.\n\nMeia hora depois, o portão range.\n\nHugo vem pela trilha das macieiras com duas espadas de treino de madeira debaixo do braço. Não traz criado, nem a mãe, nem plateia. Para na beira da terra batida e fica um tempo olhando o irmão cortar o ar, sem dizer nada, o maxilar duro.\n\nDepois joga uma das espadas no chão, aos pés de Dante.\n\n— Você segurou. No pátio, diante do mago. Eu sei que segurou.\n\nEle respira fundo, olha para o lado, para as macieiras, para qualquer coisa que não seja o irmão.\n\n— Em Wishiru vão me ver ao lado de você e da Goldhart. Não vou ser o irmão que cai.\n\nHugo volta os olhos para Dante, e o orgulho custa a sair da boca:\n\n— Me ensina. Não o azul. A espada.\n\n1. Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.\n2. Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.\n3. Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.\n4. Perguntar o que ele viu: — O que você acha que eu segurei?\n5. Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162004,
+    "to_day": 162004,
+    "report": [
+      "📅 venceu, com o PC no lugar: Isolde caminha com Dante no jardim das ervas, depois do desjejum — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0010 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 65,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 420,
+    "label": "K450 Primavera 5, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000099",
+      "E000100",
+      "E000101",
+      "E000102"
+    ],
+    "knowledge": [
+      "K0543",
+      "K0544",
+      "K0545",
+      "K0546",
+      "K0547",
+      "K0548",
+      "K0549",
+      "K0550"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:39:01+00:00",
+  "seal": "4290cf20a5354ce927dbccc58827dec6a7ba291b18a8031ea7b8a5b389bb6143"
+}

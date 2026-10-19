@@ -1,0 +1,199 @@
+{
+  "turn": "T000065",
+  "session": "S0005",
+  "base_revision": 62,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 750
+  },
+  "player_input": "(montagem do turno composto: tarde e noite do dia 3)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Montagem: tarde do dia 3 e noite; Dante treina e trata todos bem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem (time skip pedido em cena, gm/time_and_world.md item 6): treino em cena +2 h espada, +1,5 h terra; jantar sem decisão do jogador (falas de Dante só relatadas); trajetórias andam (Hugo e Greta ganham uma, Isolde e Otto andam), vínculo não sobe em skip. Sono pleno",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "No jantar, responde ao irmão que o pulso está bom, sem farpa; come calado",
+      "uses_knowledge": [
+        "K0479"
+      ],
+      "agent_state": {
+        "mood": "cansado; respeito novo pelo irmão, sem nome",
+        "trajectory": "rival humilhado que começa a respeitar; pode virar irmão de armas se Dante o tratar como igual, ou ferida se o humilhar"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Aceita o Viscondessa com um aceno e não volta ao nome; mede o terceiro tratando bem o filho dela",
+      "uses_knowledge": [
+        "K0478"
+      ],
+      "agent_state": {
+        "mood": "fria, um grau menos",
+        "trajectory": "madrasta que mede o terceiro; pode virar aliada se ele proteger Hugo, inimiga se o rebaixar"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "treino em cena: tarde do dia 3, forma do rei com espada de madeira (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 1.5,
+      "reason": "treino em cena: tarde do dia 3, terra sem canto (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_isolde.json",
+      "path": "trajectory",
+      "value": "mãe que confia; quer que o filho a deixe entrar no segredo; o filho cortês à mesa a acalma um pouco",
+      "reason": "trajetória anda na montagem (gm_conduct trajetória; vínculo não sobe em skip)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_otto.json",
+      "path": "trajectory",
+      "value": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
+      "reason": "trajetória anda na montagem (vínculo não sobe em skip)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Na tarde do dia 3, Dante treina no campo atrás do pomar: espada de madeira na forma do rei (~2 h) e terra sem canto (~1h30), só pedra, sem luz nem coro",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No jantar do dia 3, Dante cumprimenta Greta como Viscondessa, pergunta a Hugo pelo pulso do treino, agradece à cozinha pelo pão e manda Otto comer antes de servi-lo; a mesa janta sem farpas",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Jantar do dia 3 em paz: Dante cortês com todos, Viscondessa para Greta, atenção a Hugo, à cozinha e a Otto"
+    }
+  ],
+  "memory": {
+    "episodic": "Tarde do dia 3: treino espada e terra; jantar em paz, Dante cortês com todos",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1050,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "amanhecer do dia 4, quarto de Dante no Solar Silverhawk",
+    "situation": "Montagem: amanhece o dia 4",
+    "last_image": "A mesa do jantar sem farpas",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_greta",
+    "npc_hugo",
+    "npc_edric",
+    "npc_isolde",
+    "npc_leon",
+    "npc_otto",
+    "npc_clara",
+    "npc_ivo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162003,
+    "report": [],
+    "pending": [
+      "Recuperação em 17h de descanso: pc_dante mana 3992/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": []
+  },
+  "revision_after": 63,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 360,
+    "label": "K450 Primavera 4, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000095",
+      "E000096"
+    ],
+    "knowledge": [
+      "K0522",
+      "K0523",
+      "K0524",
+      "K0525",
+      "K0526",
+      "K0527",
+      "K0528",
+      "K0529",
+      "K0530",
+      "K0531"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:37:24+00:00",
+  "seal": "3066bfa53595916bb1f731b25cc3dbf5eb640ca95ae55d5678bd878eb3e5f67a"
+}

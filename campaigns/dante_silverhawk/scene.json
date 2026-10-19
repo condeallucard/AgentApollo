@@ -1,30 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "meio-dia, campo atrás do pomar no Solar Silverhawk",
+  "time_label": "amanhecer do dia 5, campo atrás do pomar no Solar Silverhawk",
   "present": [
     "pc_dante",
+    "npc_hugo",
     "npc_aden"
   ],
-  "situation": "Sino do meio-dia. Dante no campo atrás do pomar depois do treino (espada e terra). O mensageiro dos Goldhart sela no pátio dos cavalos; Leon atravessa o pátio na direção do alforje. Aden na borda do campo",
+  "situation": "Hugo, sozinho, jogou uma espada de treino aos pés de Dante e pediu que ele lhe ensine a espada, não o azul. Isolde espera o filho no jardim das ervas depois do desjejum. Aden na pedra da borda do campo",
   "recent": [
-    "Gabinete: Dante recusa dizer o elemento ('A minha moeda é o silêncio') e diz a Ivo que saberá quando virar família; Ivo espera o casamento com gosto e sai com a carta (mensageiro ao meio-dia); Edric aprova e pergunta o que Dante mostrará ao castelão em Wishiru",
-    "Gabinete: Dante propõe mostrar só terra em Wishiru; Edric concorda (a pele fica como o mago escreveu; nada de luz, coro nem da cura), elogia ('pensa como um senhor') e libera a manhã até o mensageiro do meio-dia",
-    "Jardim: Dante espera no banco das roseiras; Leon vem da biblioteca com um tratado e diz que Touki não acende nem tem cor, em livro nenhum",
-    "Jardim: Dante diz a Leon que é magia dele, a que o mago anotou, e que não contar é proteção; Leon deixa a pergunta e oferece ver os lacres do alforje dos Goldhart ao meio-dia",
-    "Leon vai olhar o lacre do alforje ao meio-dia (só abrir se preciso); Dante treina espada e terra no campo atrás do pomar até o sino; Aden ensina a soltar a forma um instante antes"
+    "Leon vai olhar o lacre do alforje ao meio-dia (só abrir se preciso); Dante treina espada e terra no campo atrás do pomar até o sino; Aden ensina a soltar a forma um instante antes",
+    "Alforje do meio-dia: nenhum lacre da casa, só o de Ivo; Leon não abriu nada e contou a Dante no campo; o mensageiro partiu ao Sul",
+    "Tarde do dia 3: treino espada e terra; jantar em paz, Dante cortês com todos",
+    "Dia 4: treino espada e terra; Mila vigia; Dante cortês com Clara, Ivo, criados e família",
+    "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru"
   ],
-  "last_image": "A torre de cubos de pedra descendo ao chão sem ruído; o sino do meio-dia; Leon de túnica azul atravessando o pátio dos cavalos",
+  "last_image": "A espada de madeira de Hugo no orvalho, aos pés de Dante",
   "pending_menu": {
     "options": [
-      "Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.",
-      "Esperar no campo o recado de Leon: — Que ele venha até mim.",
-      "Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.",
-      "Voltar ao treino até Leon voltar: — Mais uma torre.",
-      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?"
+      "Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.",
+      "Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.",
+      "Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.",
+      "Perguntar o que ele viu: — O que você acha que eu segurei?",
+      "Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000062"
+    "served_turn": "T000067"
   },
   "pending_question": null,
-  "updated_turn": "T000063"
+  "updated_turn": "T000068"
 }

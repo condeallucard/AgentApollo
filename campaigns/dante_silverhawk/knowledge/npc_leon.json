@@ -1046,6 +1046,139 @@
         "day": 162002,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Ao meio-dia o mensageiro dos Goldhart parte pela estrada do Sul com a carta lacrada de Mestre Ivo; Leon conferiu o alforje: nenhuma carta com lacre Silverhawk",
+      "about": [
+        "npc_leon",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000093",
+      "confidence": "high",
+      "id": "K0515",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "Leon vai ao campo atrás do pomar e conta a Dante: nenhum lacre da casa no alforje, só o do mago, e não abriu nada. Dante agradece ao irmão e diz que fez bem",
+      "about": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0518",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "No alforje do meio-dia do dia 3 não havia carta com lacre Silverhawk; só a carta de Ivo, lacrada com mana, e a correspondência dos Goldhart",
+      "about": [
+        "thread_sucessao"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0521",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "Jantar do dia 3 em paz: Dante cortês com todos, Viscondessa para Greta, atenção a Hugo, à cozinha e a Otto",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000096",
+      "confidence": "high",
+      "id": "K0528",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000065"
+      }
+    },
+    {
+      "belief": "Dia 4 em paz no solar: Dante cortês com hóspedes, criados e família",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0541",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
+    },
+    {
+      "belief": "Edric, no pátio dos cavalos, manda o cavalariço ver as ferraduras dos cavalos de tiro e Leon fazer a conta da viagem a Wishiru, depois do conselho do dia 11",
+      "about": [
+        "npc_edric",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0545",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
     }
   ]
 }

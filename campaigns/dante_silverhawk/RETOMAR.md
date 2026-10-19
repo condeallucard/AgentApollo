@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Meio-dia do dia 3: sino; mensageiro dos Goldhart selando; Leon vai olhar os lacres do alforje. Dante no campo atrás do pomar, depois do treino
-- **Escrito em:** 2026-10-19 23:26 UTC
+- **Próximo passo:** Amanhecer do dia 5, campo atrás do pomar: Hugo pediu que Dante lhe ensine a espada (decisão do jogador). Depois do desjejum: Isolde no jardim das ervas (SCH0010)
+- **Escrito em:** 2026-10-19 23:39 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Não parecer fraco diante da Goldhart",
+    "Não parecer fraco diante da Goldhart em Wishiru",
+    "Aprender a espada com o irmão",
     "Entender quanto o terceiro esconde"
   ],
-  "mood": "cansado; algo novo pelo irmão, sem nome",
+  "mood": "orgulho engolido, à espera",
   "next_initiative": {
-    "day": 162004
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000053",
-    "decision": "Responde sem veneno, cansado ('Para quem cai, é') e continua comendo",
+    "turn": "T000067",
+    "decision": "Iniciativa vencida, pela trajetória (respeito novo, medo de parecer fraco diante da Goldhart): vai sozinho ao campo, joga uma espada de treino aos pés do irmão, diz que sabe que ele segurou e pede que lhe ensine a espada, não o azul",
     "uses_knowledge": [
-      "K0470"
+      "K0538"
     ]
   },
   "reflections": [
@@ -43,5 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000057"
+  "last_appearance_turn": "T000067",
+  "trajectory": "rival humilhado que começa a respeitar; pode virar irmão de armas se Dante o tratar como igual, ou ferida se o humilhar"
 }

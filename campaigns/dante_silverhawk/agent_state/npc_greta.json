@@ -19,10 +19,10 @@
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000053",
-    "decision": "Fria, nunca grosseira: aceita o perdão com o mínimo de cortesia",
+    "turn": "T000065",
+    "decision": "Aceita o Viscondessa com um aceno e não volta ao nome; mede o terceiro tratando bem o filho dela",
     "uses_knowledge": [
-      "K0469"
+      "K0478"
     ]
   },
   "reflections": [
@@ -35,5 +35,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000053"
+  "last_appearance_turn": "T000067",
+  "trajectory": "madrasta que mede o terceiro; pode virar aliada se ele proteger Hugo, inimiga se o rebaixar"
 }

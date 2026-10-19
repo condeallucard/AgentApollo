@@ -927,6 +927,19 @@
         "day": 162002,
         "by": "event"
       }
+    },
+    {
+      "id": "F0052",
+      "statement": "Há no alforje do mensageiro dos Goldhart, ao meio-dia, alguma carta com lacre da Casa Silverhawk? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000064",
+        "day": 162002,
+        "by": "oracle"
+      }
     }
   ]
 }

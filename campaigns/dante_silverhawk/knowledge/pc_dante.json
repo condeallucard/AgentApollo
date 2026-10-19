@@ -2093,6 +2093,214 @@
         "day": 162002,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Leon vai ao campo atrás do pomar e conta a Dante: nenhum lacre da casa no alforje, só o do mago, e não abriu nada. Dante agradece ao irmão e diz que fez bem",
+      "about": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0519",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "No alforje do meio-dia do dia 3 não havia carta com lacre Silverhawk; só a carta de Ivo (lacre de mana) e a correspondência dos Goldhart; Leon não abriu nada",
+      "about": [
+        "thread_sucessao"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_leon",
+      "id": "K0520",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "Na tarde do dia 3, Dante treina no campo atrás do pomar: espada de madeira na forma do rei (~2 h) e terra sem canto (~1h30), só pedra, sem luz nem coro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000095",
+      "confidence": "high",
+      "id": "K0522",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000065"
+      }
+    },
+    {
+      "belief": "Jantar do dia 3 em paz: Dante cortês com todos, Viscondessa para Greta, atenção a Hugo, à cozinha e a Otto",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000096",
+      "confidence": "high",
+      "id": "K0523",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000065"
+      }
+    },
+    {
+      "belief": "No dia 4, Dante treina no campo atrás do pomar: ao amanhecer, espada de madeira na forma do rei (~3 h); à tarde, terra sem canto (~3 h), torres de pedra no ar sem luz nem coro. Mila vigia da cerca, por ordem própria, e não diz nada",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0532",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
+    },
+    {
+      "belief": "Dia 4 em paz no solar: Dante cortês com hóspedes, criados e família",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0534",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 5, Dante começa a forma da espada no campo atrás do pomar (~30 min) antes de Hugo chegar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000099",
+      "confidence": "high",
+      "id": "K0543",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Otto leva a Dante, com a água morna, o recado de Isolde: caminhar com ela no jardim das ervas depois do desjejum",
+      "about": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0547",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "No campo atrás do pomar, ao amanhecer do dia 5, Hugo chega sozinho com duas espadas de treino, joga uma aos pés de Dante, diz que sabe que ele segurou no pátio diante do mago, que em Wishiru não quer ser o irmão que cai, e pede: me ensina, não o azul, a espada",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0549",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Hugo pediu, sozinho, ao amanhecer do dia 5, que eu lhe ensine a espada (não o azul) antes de Wishiru",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K0550",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
     }
   ]
 }

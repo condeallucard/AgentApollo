@@ -1,0 +1,186 @@
+{
+  "turn": "T000064",
+  "session": "S0005",
+  "base_revision": 61,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 720
+  },
+  "player_input": "Turno composto, até o próximo fato relevante, o Dante treina e trata todos bem, como um Rei em ascensão.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "Turno composto até o próximo fato relevante: Dante treina e trata todos bem. Primeiro passo: Leon olha os lacres do alforje do meio-dia",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/time_and_world.md",
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/progression.json"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há no alforje do mensageiro dos Goldhart, ao meio-dia, alguma carta com lacre da Casa Silverhawk?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Edric prepara a viagem a Wishiru e quer ver o mensageiro partir; o mensageiro dos Goldhart é o correio entre as duas casas desde o noivado",
+      "roll": 90,
+      "answer": "NÃO",
+      "log_id": "D000011",
+      "thread": "thread_sucessao"
+    }
+  ],
+  "resolution": "Oráculo (provável, Edric prepara a viagem): carta Silverhawk no alforje? NÃO (d100 90). Leon olha às claras como quem paga o correio da casa (contas da vila, K0506/K0510): sem oposição nem risco, nenhum teste. Nada pede decisão do jogador → a montagem segue (gm/time_and_world.md, time skip item 4)",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Confere o alforje às claras, como quem paga o correio da casa, não abre nada e leva a resposta ao irmão no campo",
+      "uses_knowledge": [
+        "K0510"
+      ],
+      "agent_state": {
+        "mood": "leal, aliviado, útil",
+        "intentions": [
+          "Guardar o segredo do irmão",
+          "Ser útil ao irmão sem perguntar"
+        ],
+        "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No alforje do meio-dia do dia 3 não havia carta com lacre Silverhawk; só a carta de Ivo (lacre de mana) e a correspondência dos Goldhart; Leon não abriu nada",
+        "about": [
+          "thread_sucessao"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "No alforje do meio-dia do dia 3 não havia carta com lacre Silverhawk; só a carta de Ivo, lacrada com mana, e a correspondência dos Goldhart",
+        "about": [
+          "thread_sucessao"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há no alforje do mensageiro dos Goldhart, ao meio-dia, alguma carta com lacre da Casa Silverhawk? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio dos cavalos, ao meio-dia, Leon pergunta ao mensageiro dos Goldhart, como quem paga o correio da casa, se leva carta com lacre Silverhawk; o mensageiro mostra o alforje: nenhuma carta da casa, só a carta lacrada com mana de Mestre Ivo e a correspondência dos Goldhart; Leon não abre nada. Edric e Ivo veem o mensageiro partir pela estrada do Sul",
+      "witnesses": [],
+      "actors": [
+        "npc_leon",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "public_summary": "Ao meio-dia o mensageiro dos Goldhart parte pela estrada do Sul com a carta lacrada de Mestre Ivo; Leon conferiu o alforje: nenhuma carta com lacre Silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Leon vai ao campo atrás do pomar e conta a Dante: nenhum lacre da casa no alforje, só o do mago, e não abriu nada. Dante agradece ao irmão e diz que fez bem",
+      "witnesses": [],
+      "actors": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Alforje do meio-dia: nenhum lacre da casa, só o de Ivo; Leon não abriu nada e contou a Dante no campo; o mensageiro partiu ao Sul",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "time_label": "começo da tarde, campo atrás do pomar no Solar Silverhawk",
+    "situation": "Mensageiro partiu ao Sul; Leon contou: nenhum lacre da casa. Dante segue treinando (montagem)",
+    "last_image": "Leon voltando pela trilha do pomar, as mãos vazias",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_edric",
+    "npc_ivo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 62,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 750,
+    "label": "K450 Primavera 3, 12:30"
+  },
+  "assigned": {
+    "events": [
+      "E000093",
+      "E000094"
+    ],
+    "knowledge": [
+      "K0515",
+      "K0516",
+      "K0517",
+      "K0518",
+      "K0519",
+      "K0520",
+      "K0521"
+    ],
+    "facts": [
+      "F0052"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:36:56+00:00",
+  "seal": "984610e3853e6fada7f1658eb1774eb06039ca918a00c292f1c234136c851170"
+}

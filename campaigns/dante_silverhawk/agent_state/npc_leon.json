@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o lacre de qualquer carta da casa no alforje do meio-dia; abrir só se necessário, com cautela",
-    "Guardar o segredo do irmão"
+    "Guardar o segredo do irmão",
+    "Ser útil ao irmão sem perguntar"
   ],
-  "mood": "leal, com uma tarefa",
+  "mood": "leal, aliviado, útil",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Aceita a condição do irmão, repete para não errar e marca o pátio dos cavalos ao meio-dia",
+    "turn": "T000064",
+    "decision": "Confere o alforje às claras, como quem paga o correio da casa, não abre nada e leva a resposta ao irmão no campo",
     "uses_knowledge": [
-      "K0506"
+      "K0510"
     ]
   },
   "reflections": [
@@ -42,6 +42,6 @@
       ]
     }
   ],
-  "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000062"
+  "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
+  "last_appearance_turn": "T000067"
 }

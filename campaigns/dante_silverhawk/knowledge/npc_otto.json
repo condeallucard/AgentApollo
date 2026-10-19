@@ -685,6 +685,80 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "Jantar do dia 3 em paz: Dante cortês com todos, Viscondessa para Greta, atenção a Hugo, à cozinha e a Otto",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000096",
+      "confidence": "high",
+      "id": "K0529",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000065"
+      }
+    },
+    {
+      "belief": "Dia 4 em paz no solar: Dante cortês com hóspedes, criados e família",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0542",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000066"
+      }
+    },
+    {
+      "belief": "Otto leva a Dante, com a água morna, o recado de Isolde: caminhar com ela no jardim das ervas depois do desjejum",
+      "about": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0546",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000067"
+      }
     }
   ]
 }

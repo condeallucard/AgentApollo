@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar entre Greta e o filho",
-    "Saber do filho o que é a cor da pele"
+    "Saber do filho o que é a cor da pele",
+    "Ficar entre Greta e o filho"
   ],
-  "mood": "orgulhosa, com medo; tensa com o nome de Greta",
+  "mood": "mais calma, ainda com medo",
   "next_initiative": {
-    "day": 162004
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Recebe o 'está tudo bem' e cobra com doçura o segredo ('um dia você me conta'), pela trajetória",
+    "turn": "T000067",
+    "decision": "Iniciativa vencida: manda pedir, por Otto, que o filho caminhe com ela no jardim das ervas depois do desjejum",
     "uses_knowledge": [
-      "K0448"
+      "K0540"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000059"
+  "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo; o filho cortês à mesa a acalma um pouco",
+  "last_appearance_turn": "T000067"
 }
