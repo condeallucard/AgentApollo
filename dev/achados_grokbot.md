@@ -20,6 +20,9 @@
 - 2026-10-19 · dante_silverhawk T000033 · **Lembrete de agendado dispara no meio da cena que vem antes dele.** As duas agendas marcadas para "depois do jantar" (`--at noite`) viraram "📅 agora, com o PC no lugar … jogue-a" no apply que abriu o jantar (18:35), com o jantar ainda em curso e o PC numa decisão. · Sugestão: aceitar no `schedule` uma âncora relativa (`--after E…` ou `--after "jantar"`), ou um período "depois do jantar"; ou o lembrete dizer "vence nesta noite" até a cena âncora terminar.
 - 2026-10-19 · dante_silverhawk T000033 · **`npc --uses` não acha a fonte quando o conhecimento do NPC veio de um evento que ele só testemunhou.** Citei K0245 (que era de pc_dante) para Clara; o erro foi meu, e a mensagem disse de quem era, o que ajudou. · Sugestão: o `turn add` podia sugerir o K equivalente do próprio NPC (mesmo evento) em vez de só recusar.
 
+- 2026-10-19 · dante_silverhawk T000034 · **SCH marcado `done`+`reminder` antes da cena jogada.** SCH0008/SCH0009 já estavam `done` desde o apply do T000033 (o jantar entrou em `noite` às 18:35); joguei as cenas neste turno sem pedaço que “cumpra” o lembrete. · Sugestão: o lembrete não deveria marcar `done` até o turno que narra gravar o evento (ou um `schedule --fulfill SCH…`).
+- 2026-10-19 · dante_silverhawk T000034 · **SCH0001 (Ivo pede treino) ficou órfão.** Ivo pediu no jantar (T000033); marquei `done` à mão com `op set`. · Sugestão: ao cumprir uma intenção de NPC que replica um `schedule`, o `npc --initiative` (ou um `--fulfills SCH…`) fecharia o agendado.
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
