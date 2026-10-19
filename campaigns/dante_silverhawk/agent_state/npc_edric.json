@@ -52,17 +52,14 @@
     "Guardar o segredo da cura e da luz azul",
     "Preparar a viagem a Wishiru"
   ],
-  "mood": "respirando, firme",
+  "mood": "atento, medindo Ivo",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000026",
-    "decision": "Reflexão de fim de sessão",
-    "uses_knowledge": [
-      "K0171",
-      "K0217"
-    ]
+    "turn": "T000033",
+    "decision": "Pelo papel NPC (pragmático, justo por cálculo, guarda o segredo da cura): não recusa um hóspede diante da mesa nem expõe o filho sem consulta; o herdeiro decide sobre o próprio treino, e a pergunta mostra à mesa quem decide",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -93,5 +90,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000033"
 }

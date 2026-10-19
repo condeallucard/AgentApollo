@@ -1,0 +1,385 @@
+{
+  "turn": "T000033",
+  "session": "S0004",
+  "base_revision": 32,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 990
+  },
+  "player_input": "'— Uma hora eu irei lá, eles irão me ver de qualquer jeito. E se eu não puder confiar em quem virá a ser minha família, não tem muito sentido o que estamos fazendo' (rubrica: decidir a favor de deixar a carta ir). Dar um sorriso: '— Vamos jantar, então?'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_clara",
+      "npc_ivo",
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Responde a Clara que deixou a carta ir (vai a Wishiru de qualquer jeito; sem confiar na futura família, nada faz sentido) e a chama para jantar; no jantar, Ivo pede a Edric para ver o treino e Edric devolve a Dante"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/social.json",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md",
+    "gm/dice_and_oracle.md",
+    ".agents/skills/rpg-world-tick/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "No jantar, Hugo provoca Dante em voz alta pelo jardim (a cozinha já contou que Clara esperou até o meio-dia)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Hugo humilhado e ácido provoca para a mesa ouvir; a cozinha fala; ele ainda não sabe da nomeação",
+      "roll": 100,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000008"
+    },
+    {
+      "question": "Ivo faz à mesa, diante de todos, o pedido a Edric para ver o treino do terceiro filho?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "intenção ativa de Ivo; a iniciativa dele vence hoje; acabou de ser exposto diante de Clara e prefere pedir em público, onde a recusa custa",
+      "roll": 40,
+      "answer": "SIM",
+      "log_id": "D000009"
+    }
+  ],
+  "resolution": "Sem dado de PC: Dante responde e convida, ninguém resiste. Rubrica 'decidir a favor de deixar a carta ir' = o motivo dele, não fala. Clara 0→1 por cena (sócia, não compra). Salto de duas horas até o jantar (Dante vai ao jantar, como disse). Jantar: oráculo Hugo provoca? provável d100 100 = não, e pior: calado, já ouviu da cozinha a ida da mãe ao gabinete e aos aposentos de Dante. Oráculo Ivo pede à mesa? provável d100 40 = sim. Edric devolve a decisão a Dante. Para na escolha de Dante. Aden à porta de Hugo fica para depois do jantar",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC (quer sociedade, não compra): a resposta de Dante é a de um sócio; aceita começar por 'família', ri do convite e marca a hora do sino",
+      "uses_knowledge": [
+        "K0254",
+        "K0256"
+      ],
+      "agent_state": {
+        "mood": "desarmada, curiosa, mais leve",
+        "intentions": [
+          "Descobrir se ele vai cobrar o nome ou dividi-lo",
+          "Ver o que o castelão vai querer em Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC: posto do lado de dentro da confiança, não brinca; à mesa, pela iniciativa marcada (oráculo sim), pede em público para ver o treino, onde a recusa custaria à casa",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "interessado, com um peso novo",
+        "intentions": [
+          "Ver o treino do terceiro filho",
+          "Esperar a resposta do castelão",
+          "Pesar o que escrever na próxima carta"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC, com o oráculo (não, e pior): não provoca; ouviu da cozinha que a mãe esteve no gabinete e nos aposentos de Dante, e fica calado olhando a mãe, segurando o que sente",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "calado, desconfiado, a ponto de estourar",
+        "intentions": [
+          "Saber o que a mãe tratou sem ele",
+          "Medir espada com Dante longe dos olhos do pai",
+          "Ser nomeado herdeiro diante dos Eurus"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pelo papel NPC: espera o fim do jantar para falar com Hugo; não olha o filho; diante do pedido de Ivo, só 'naturalmente'",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "fria, contida, adiando",
+        "intentions": [
+          "Contar a Hugo, esta noite depois do jantar, que Dante será o herdeiro",
+          "Fazer o conselho curto, pela casa",
+          "Proteger Hugo de si mesmo"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pelo papel NPC (pragmático, justo por cálculo, guarda o segredo da cura): não recusa um hóspede diante da mesa nem expõe o filho sem consulta; o herdeiro decide sobre o próprio treino, e a pergunta mostra à mesa quem decide",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "atento, medindo Ivo",
+        "intentions": [
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Pelo papel NPC: cumpre a promessa; vê a tensão de Hugo e não sai",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "tenso, firme",
+        "intentions": [
+          "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
+          "Não sair da sala quando Hugo gritar com Dante"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Pelo papel NPC: conversa com Clara sobre Wishiru e lê os olhares entre ela e o filho",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "orgulhosa, atenta",
+        "intentions": [
+          "Descobrir o que Clara quer de verdade",
+          "Ficar entre Greta e o filho"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_clara",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "fim da cena da sala dos hóspedes: sobe por cena (tempo real junto, pedido de perdão, confiança declarada a ela como sócia; social.json#bond_rules)"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000033",
+        "change": 1,
+        "why": "sala dos hóspedes: ele pediu perdão pelo jardim, respondeu a ela sem ornamento e disse que confia em quem vai ser a família dele; ela viu um sócio, não uma compra"
+      },
+      "reason": "vínculo 0 → 1"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000033",
+      "reason": "sala dos hóspedes e jantar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante deixou a carta de Ivo ir porque vai a Wishiru de qualquer jeito e porque, sem confiar na futura família, o casamento não tem sentido",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro filho deixou a carta ir dizendo que confia em quem vai ser a família dele, e me pôs do lado de dentro dessa confiança",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "A cozinha conta que a mãe passou uma hora no gabinete do pai, de portas fechadas, e subiu sozinha aos aposentos do filho da consorte nesta tarde; ninguém me disse o quê",
+        "about": [
+          "npc_greta",
+          "pc_dante",
+          "npc_edric"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No jantar, Hugo provoca Dante em voz alta pelo jardim (a cozinha já contou que Clara esperou até o meio-dia)? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Ivo faz à mesa, diante de todos, o pedido a Edric para ver o treino do terceiro filho? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala dos hóspedes, Dante responde a Clara por que deixou a carta ir: vai a Wishiru de qualquer jeito, e sem confiar na futura família o que fazem não tem sentido; Ivo diz que confiança é a medida mais cara que já lhe deram; Clara aceita começar pela palavra família; Dante sorri e a chama para jantar, ela ri",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No jantar do dia 2, Hugo passa a refeição calado, olhando a mãe, que não o olha; Leon fica; Isolde conversa com Clara sobre Wishiru; Mestre Ivo pede a Edric, diante da mesa, para assistir ao treino do terceiro filho amanhã de manhã; Greta diz 'naturalmente'; Edric responde que o pátio é da casa e o treino é do terceiro, e passa a pergunta a Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo",
+        "npc_edric",
+        "npc_hugo",
+        "npc_greta",
+        "npc_leon",
+        "npc_isolde",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 125
+  },
+  "scene": {
+    "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
+    "situation": "Jantar do dia 2, seis e meia. Ivo pediu a Edric, diante da mesa, para ver o treino do terceiro filho amanhã de manhã; Edric devolveu: 'Meu terceiro?'. Hugo calado, sabendo pela cozinha que a mãe tratou algo sem ele; Greta fala com ele depois do jantar; Aden vai à porta de Hugo",
+    "last_image": "Edric com a cabeça virada para Dante; a mão de Hugo a um segundo de fechar no cabo da faca de mesa; Aden tirando as mãos das costas no vão da janela",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_hugo",
+      "npc_leon",
+      "npc_isolde",
+      "npc_clara",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aceitar à vista: — Venha, Mestre Ivo. Ao amanhecer, no pátio. Meça o que conseguir.",
+      "Chamar Hugo para dentro: — Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.",
+      "Recusar com cortesia: — O treino é meu, Mestre. O resto, Wishiru vai ver.",
+      "Pôr condição: — Venha, se a senhorita Clara vier junto e ler a sua próxima carta antes do lacre.",
+      "Devolver ao pai: — A casa é do senhor, pai. O senhor decide."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_clara",
+    "npc_ivo",
+    "npc_edric",
+    "npc_greta",
+    "npc_hugo",
+    "npc_leon",
+    "npc_isolde",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "Dante não desvia os olhos dela.\n\n— Uma hora eu irei lá, eles irão me ver de qualquer jeito.\n\n*Lá.* Clara não precisa perguntar onde. Wishiru, o castelão, a leitura do contrato antes do fim da primavera. Os dedos dela, ainda cruzados sobre os papéis, param de apertar.\n\nNa poltrona, Mestre Ivo inclina a cabeça meio grau, como quem ouve um colega da academia dar a resposta certa pelo motivo errado, e não tem certeza de qual dos dois é o errado.\n\n— E se eu não puder confiar em quem virá a ser minha família, não tem muito sentido o que estamos fazendo.\n\nA sala fica quieta de outro jeito.\n\nNão é para o tutor que a frase vai, e mesmo assim ela pousa nele também. Mestre Ivo, que trata gente como experimento, descobre que acaba de ser posto do lado de dentro do experimento. Ele desfaz devagar o triângulo dos dedos sobre o livro. Não sorri.\n\n— Confiança — diz, macio — é a medida mais cara que já me deram para guardar, senhor Dante. — E não acrescenta mais nada, o que nele é muito.\n\nClara olha Dante um tempo comprido. A conta que ela faz agora não se vê nos lábios; fica toda atrás dos olhos verdes. Um casamento que é compra não confia em ninguém: paga, cobra e confere. Isto não é compra.\n\n— *Família* é uma palavra grande para dois dias, senhor Dante — diz, por fim, e a voz ainda é firme, mas já não é a ensaiada. — Mas eu aceito que a gente comece por ela.\n\nDante sorri.\n\n— Vamos jantar, então?\n\nPor um instante Clara não sabe o que fazer com o sorriso. Depois ri. Um riso curto, pelo nariz, de quem se pegou desprevenida e decidiu não se envergonhar disso.\n\n— O sino é às seis e meia — diz, e olha a luz da janela, que ainda é de tarde. — O senhor tem pressa de comer ou de sair da sala?\n\nNão espera resposta. Fecha o tinteiro, junta os papéis, e se levanta para fazer a reverência exata. Desta vez a reverência demora meio segundo a mais do que a etiqueta pede.\n\n`🤝 Clara: sobe para conhecida de boa vontade (vínculo 0 → 1) · ele respondeu a ela como sócia, não como compra`\n\n*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · anoitecer*\n*Hoje: depois do jantar, Greta fala com Hugo · Aden à porta dele*\n\nO salão de jantar tem as velas acesas antes do céu escurecer. Não é noite de prata boa: é a louça de todo dia, o pão escuro, o cozido de carneiro com cevada, o vinho de Wishiru mais aguado do que ontem. A mesa longa de carvalho tem Edric à cabeceira, Greta à direita dele, Hugo ao lado da mãe; Isolde à esquerda do visconde, Dante à direita dela, Leon na ponta de baixo. Os hóspedes do outro lado, Clara de frente para Dante, Mestre Ivo ao lado dela.\n\nDante é o mais alto da mesa mesmo sentado. O casaco branco de botões de prata, o cabelo loiro-claro preso baixo pela fita vermelha, o broche de cinco pontas no peito. Os olhos azul-claros andam pela mesa sem pressa. As criadas que servem pelo lado dele erram o passo uma vez cada, e ninguém comenta.\n\nNo vão da janela alta, onde o resto da casa não vê ninguém, Aden está de pé com as mãos atrás das costas, olhando a mesa como quem olha um tabuleiro que outro armou.\n\n`🔮 Oráculo (provável, 70%): Hugo provoca Dante em voz alta pelo jardim? d100 100 → não, e pior do que se temia`\n\nHugo não diz nada.\n\nÉ isso que a mesa sente primeiro, sem saber dizer por quê. O primogênito, que ri da própria piada para o salão ouvir, corta o carneiro em silêncio. Bebe. Corta de novo. Não olha Dante. Olha a mãe.\n\nE Greta, à direita do visconde, de veludo azul-escuro e safiras, não olha o filho nem uma vez.\n\nA cozinha falou. Falou do jardim, mas falou também de outra coisa: da viscondessa uma hora no gabinete do visconde, de portas fechadas; da viscondessa subindo a escada até os aposentos do filho da consorte, e descendo sozinha. Hugo não sabe o que foi dito. Sabe que foi dito sem ele. E guarda, como um homem que segura a respiração debaixo d'água para ver quanto aguenta.\n\nNa ponta da mesa, Leon percebe primeiro. Olha o irmão mais velho, depois a mãe, depois Dante, e não baixa os olhos. Tira os óculos, limpa num canto da túnica e põe de volta: as mãos dele precisam fazer alguma coisa. Fica.\n\nIsolde não perde nada disto. Corta o pão em pedaços pequenos e conversa com Clara do outro lado da mesa sobre as lojas de tecido de Wishiru, com a ironia leve de sempre, e enquanto fala vê a moça olhar duas vezes para Dante, e vê que o filho não olha de volta, mas sabe. Isolde sorri pequeno para o pão.\n\n`🔮 Oráculo (provável, 70%): Ivo faz o pedido a Edric à mesa, diante de todos? d100 40 → sim`\n\nÉ Mestre Ivo quem quebra a mesa.\n\nEle pousa o garfo com cuidado de acadêmico, como quem fecha um parágrafo, e se vira para a cabeceira.\n\n— Visconde. Se me permite um pedido de ofício. — A voz macia enche o espaço que Hugo deixou vazio. — Ouvi dizer, e a senhorita Clara viu, que o seu terceiro treina no pátio de manhã cedo. Eu gostaria de assistir amanhã. Só assistir. Um mago de água passa a vida medindo o que corre; seria uma falta de curiosidade imperdoável não medir o que corre aqui.\n\nO garfo de Hugo para no meio do caminho.\n\nGreta diz, sem levantar os olhos do prato:\n\n— Naturalmente.\n\nE não diz de quê.\n\nEdric pousa a taça. Olha Ivo um tempo, com os olhos azul-acinzentados de quem pesa uma moeda que já sabe falsa e quer saber de quanto. O mensageiro já foi; o castelão vai ler o que este homem mandou; amanhã o homem quer mais. E o visconde, que fala em decretos curtos, desta vez não decreta.\n\n— O pátio é da casa — diz. — O treino é do meu terceiro.\n\nE vira a cabeça para Dante, devagar, diante da mesa inteira.\n\n— Meu terceiro?\n\nO Todo-Poderoso, contido, não faz barulho nenhum. Mostra só o instante que vem: a mão de Hugo se fechando no cabo da faca de mesa um segundo antes de fechar de verdade. Clara com os olhos em Dante, sem pedir nada. Leon que não sai. No vão da janela, Aden que tira as mãos das costas.\n\n1. Aceitar à vista: — Venha, Mestre Ivo. Ao amanhecer, no pátio. Meça o que conseguir.\n2. Chamar Hugo para dentro: — Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.\n3. Recusar com cortesia: — O treino é meu, Mestre. O resto, Wishiru vai ver.\n4. Pôr condição: — Venha, se a senhorita Clara vier junto e ler a sua próxima carta antes do lacre.\n5. Devolver ao pai: — A casa é do senhor, pai. O senhor decide.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [
+      "📅 agora, com o PC no lugar: Greta conta a Hugo, depois do jantar, que Dante será o herdeiro — é cena: jogue-a; o evento sai do turno que a narra",
+      "📅 agora, com o PC no lugar: Aden escuta à porta de Hugo, depois do jantar, quando Greta conta a ele (sem ler a mente) — é cena: jogue-a; o evento sai do turno que a narra"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 33,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1115,
+    "label": "K450 Primavera 2, 18:35"
+  },
+  "assigned": {
+    "events": [
+      "E000054",
+      "E000055"
+    ],
+    "knowledge": [
+      "K0259",
+      "K0260",
+      "K0261",
+      "K0262",
+      "K0263",
+      "K0264",
+      "K0265",
+      "K0266",
+      "K0267",
+      "K0268",
+      "K0269",
+      "K0270",
+      "K0271",
+      "K0272",
+      "K0273"
+    ],
+    "facts": [
+      "F0045",
+      "F0046"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T05:30:26+00:00",
+  "seal": "3e15ca8fd0ca04c4409c22862b4cfad7ff73cef5cb0e1cf9186290025ae8d447"
+}

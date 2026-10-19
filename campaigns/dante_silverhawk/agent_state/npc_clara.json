@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber por que ele deixou a carta ir",
-    "Descobrir se ele vai cobrar o nome ou dividi-lo"
+    "Descobrir se ele vai cobrar o nome ou dividi-lo",
+    "Ver o que o castelão vai querer em Wishiru"
   ],
-  "mood": "desarmada e alerta, reconhecendo um igual",
+  "mood": "desarmada, curiosa, mais leve",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000031",
-    "decision": "Iniciativa, pelo papel NPC: o tom casual a desarma e ela anota o 'mínimo'; a revelação de Ivo vira reconhecimento, não raiva; usa o direito de perguntar e cobra de Dante por que deixou a carta ir",
+    "turn": "T000033",
+    "decision": "Pelo papel NPC (quer sociedade, não compra): a resposta de Dante é a de um sócio; aceita começar por 'família', ri do convite e marca a hora do sino",
     "uses_knowledge": [
-      "K0223",
-      "K0241"
+      "K0254",
+      "K0256"
     ]
   },
   "reflections": [
@@ -50,5 +50,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000031"
+  "last_appearance_turn": "T000033"
 }

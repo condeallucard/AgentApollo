@@ -457,6 +457,27 @@
         "day": 162001,
         "turn": "T000031"
       }
+    },
+    {
+      "belief": "Na sala dos hóspedes, Dante responde a Clara por que deixou a carta ir: vai a Wishiru de qualquer jeito, e sem confiar na futura família o que fazem não tem sentido; Ivo diz que confiança é a medida mais cara que já lhe deram; Clara aceita começar pela palavra família; Dante sorri e a chama para jantar, ela ri",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000054",
+      "confidence": "high",
+      "id": "K0259",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
     }
   ]
 }

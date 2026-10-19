@@ -140,6 +140,57 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala dos hóspedes, Dante responde a Clara por que deixou a carta ir: vai a Wishiru de qualquer jeito, e sem confiar na futura família o que fazem não tem sentido; Ivo diz que confiança é a medida mais cara que já lhe deram; Clara aceita começar pela palavra família; Dante sorri e a chama para jantar, ela ri",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000054",
+      "turn": "T000033",
+      "day": 162001,
+      "minute": 1115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar do dia 2, Hugo passa a refeição calado, olhando a mãe, que não o olha; Leon fica; Isolde conversa com Clara sobre Wishiru; Mestre Ivo pede a Edric, diante da mesa, para assistir ao treino do terceiro filho amanhã de manhã; Greta diz 'naturalmente'; Edric responde que o pátio é da casa e o treino é do terceiro, e passa a pergunta a Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo",
+        "npc_edric",
+        "npc_hugo",
+        "npc_greta",
+        "npc_leon",
+        "npc_isolde",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000055",
+      "turn": "T000033",
+      "day": 162001,
+      "minute": 1115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

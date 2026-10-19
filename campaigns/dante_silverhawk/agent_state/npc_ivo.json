@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Pedir a Edric para ver o treino do terceiro filho",
+    "Ver o treino do terceiro filho",
     "Esperar a resposta do castelão",
-    "Medir a reação de Clara e do terceiro filho"
+    "Pesar o que escrever na próxima carta"
   ],
-  "mood": "exposto, interessado",
+  "mood": "interessado, com um peso novo",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000031",
-    "decision": "Pelo papel NPC (cortês, ambicioso, gente como experimento, nunca diz 'não sei'): pego no cálculo, senta-se; à pergunta direta diante de Clara, escolhe a verdade exata e curta (a carta já foi, negar custaria crédito ao homem que já sabe) e observa o efeito",
+    "turn": "T000033",
+    "decision": "Pelo papel NPC: posto do lado de dentro da confiança, não brinca; à mesa, pela iniciativa marcada (oráculo sim), pede em público para ver o treino, onde a recusa custaria à casa",
     "uses_knowledge": [
-      "K0024",
-      "K0140"
+      "K0024"
     ]
   },
   "reflections": [
@@ -36,5 +35,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000031"
+  "last_appearance_turn": "T000033"
 }

@@ -13,17 +13,14 @@
     "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
     "Não sair da sala quando Hugo gritar com Dante"
   ],
-  "mood": "abalado, leve, decidido",
+  "mood": "tenso, firme",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000026",
-    "decision": "Reflexão de fim de sessão",
-    "uses_knowledge": [
-      "K0212",
-      "K0213"
-    ]
+    "turn": "T000033",
+    "decision": "Pelo papel NPC: cumpre a promessa; vê a tensão de Hugo e não sai",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -44,5 +41,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000033"
 }

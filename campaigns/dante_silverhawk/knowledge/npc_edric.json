@@ -587,6 +587,32 @@
         "day": 162001,
         "turn": "T000024"
       }
+    },
+    {
+      "belief": "No jantar do dia 2, Hugo passa a refeição calado, olhando a mãe, que não o olha; Leon fica; Isolde conversa com Clara sobre Wishiru; Mestre Ivo pede a Edric, diante da mesa, para assistir ao treino do terceiro filho amanhã de manhã; Greta diz 'naturalmente'; Edric responde que o pátio é da casa e o treino é do terceiro, e passa a pergunta a Dante",
+      "about": [
+        "npc_ivo",
+        "npc_edric",
+        "npc_hugo",
+        "npc_greta",
+        "npc_leon",
+        "npc_isolde",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000055",
+      "confidence": "high",
+      "id": "K0264",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
     }
   ]
 }

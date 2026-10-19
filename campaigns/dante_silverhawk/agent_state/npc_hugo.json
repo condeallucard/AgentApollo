@@ -10,16 +10,17 @@
   ],
   "plan": null,
   "intentions": [
+    "Saber o que a mãe tratou sem ele",
     "Medir espada com Dante longe dos olhos do pai",
     "Ser nomeado herdeiro diante dos Eurus"
   ],
-  "mood": "humilhado, ácido",
+  "mood": "calado, desconfiado, a ponto de estourar",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000019",
-    "decision": "Zomba para a mesa ouvir: o teto é do pai, 'por enquanto'",
+    "turn": "T000033",
+    "decision": "Pelo papel NPC, com o oráculo (não, e pior): não provoca; ouviu da cozinha que a mãe esteve no gabinete e nos aposentos de Dante, e fica calado olhando a mãe, segurando o que sente",
     "uses_knowledge": []
   },
   "reflections": [
@@ -33,5 +34,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000031"
+  "last_appearance_turn": "T000033"
 }

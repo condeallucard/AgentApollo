@@ -14,17 +14,14 @@
     "Fazer o conselho curto, pela casa",
     "Proteger Hugo de si mesmo"
   ],
-  "mood": "fria, humilhada por dentro, digna",
+  "mood": "fria, contida, adiando",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000026",
-    "decision": "Reflexão de fim de sessão",
-    "uses_knowledge": [
-      "K0230",
-      "K0232"
-    ]
+    "turn": "T000033",
+    "decision": "Pelo papel NPC: espera o fim do jantar para falar com Hugo; não olha o filho; diante do pedido de Ivo, só 'naturalmente'",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -36,5 +33,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000033"
 }

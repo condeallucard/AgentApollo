@@ -1,33 +1,37 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "tarde, sala dos hóspedes no Solar Silverhawk",
+  "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
   "present": [
     "pc_dante",
+    "npc_edric",
+    "npc_greta",
+    "npc_hugo",
+    "npc_leon",
+    "npc_isolde",
     "npc_clara",
     "npc_ivo",
-    "npc_otto",
     "npc_aden"
   ],
-  "situation": "Tarde do dia 2, quatro e meia, sala dos hóspedes. Ivo admitiu que escreve ao castelão dos Eurus; Clara não sabia e pergunta a Dante por que deixou a carta ir. Aden vai escutar à porta de Hugo depois do jantar. Jantar em duas horas; Greta conta a Hugo depois dele",
+  "situation": "Jantar do dia 2, seis e meia. Ivo pediu a Edric, diante da mesa, para ver o treino do terceiro filho amanhã de manhã; Edric devolveu: 'Meu terceiro?'. Hugo calado, sabendo pela cozinha que a mãe tratou algo sem ele; Greta fala com ele depois do jantar; Aden vai à porta de Hugo",
   "recent": [
-    "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão",
     "Dante responde a Greta: os filhos dela são irmãos dele, Leon é amigo, Hugo fica com o que é dele; o conselho não importa; pergunta se ela viria assim se Hugo seguisse herdeiro; Greta admite que não, recua (conselho curto, pela casa), diz que conta a Hugo esta noite e sai: 'Você fala como Edric falava quando eu me casei com ele'",
     "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões",
     "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha",
-    "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir"
+    "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir",
+    "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante"
   ],
-  "last_image": "Clara de costas retas, os dedos apertados sobre os papéis, e Ivo com as pontas dos dedos juntas sobre o livro fechado",
+  "last_image": "Edric com a cabeça virada para Dante; a mão de Hugo a um segundo de fechar no cabo da faca de mesa; Aden tirando as mãos das costas no vão da janela",
   "pending_menu": {
     "options": [
-      "Responder com a verdade do pai: — O meu pai decidiu deixar ir. Parar a carta seria confessar medo.",
-      "Responder por si mesmo: — Porque o castelão vai me ver em Wishiru de qualquer jeito. Melhor que me espere.",
-      "Virar a pergunta para Ivo: — Mestre Ivo, e o que o senhor vai escrever na próxima?",
-      "Dar a ela o que pediu e nada mais: — Porque não tenho nada a esconder do castelão, senhorita. Só da cozinha.",
-      "Encerrar com a hora: — O jantar é em duas horas. Pergunte de novo à mesa, e eu respondo diante de todos."
+      "Aceitar à vista: — Venha, Mestre Ivo. Ao amanhecer, no pátio. Meça o que conseguir.",
+      "Chamar Hugo para dentro: — Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.",
+      "Recusar com cortesia: — O treino é meu, Mestre. O resto, Wishiru vai ver.",
+      "Pôr condição: — Venha, se a senhorita Clara vier junto e ler a sua próxima carta antes do lacre.",
+      "Devolver ao pai: — A casa é do senhor, pai. O senhor decide."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000031"
+    "served_turn": "T000033"
   },
   "pending_question": null,
-  "updated_turn": "T000032"
+  "updated_turn": "T000033"
 }

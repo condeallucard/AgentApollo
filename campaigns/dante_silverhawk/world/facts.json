@@ -801,6 +801,32 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0045",
+      "statement": "No jantar, Hugo provoca Dante em voz alta pelo jardim (a cozinha já contou que Clara esperou até o meio-dia)? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000033",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0046",
+      "statement": "Ivo faz à mesa, diante de todos, o pedido a Edric para ver o treino do terceiro filho? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000033",
+        "day": 162001,
+        "by": "oracle"
+      }
     }
   ]
 }

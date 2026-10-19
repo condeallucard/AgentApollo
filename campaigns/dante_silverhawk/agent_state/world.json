@@ -116,7 +116,7 @@
       "id": "SCH0008",
       "day": 162001,
       "description": "Greta conta a Hugo, depois do jantar, que Dante será o herdeiro",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -127,13 +127,14 @@
         "importance": 7
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     },
     {
       "id": "SCH0009",
       "day": 162001,
       "description": "Aden escuta à porta de Hugo, depois do jantar, quando Greta conta a ele (sem ler a mente)",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -145,7 +146,8 @@
         "importance": 5
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     }
   ]
 }

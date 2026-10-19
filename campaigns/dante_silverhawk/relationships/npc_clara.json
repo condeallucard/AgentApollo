@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "Saber se ele é sócio ou dono",
       "wound": "Ser parte de um acordo de pedágio",
-      "last_scene": "T000008",
+      "last_scene": "T000033",
       "history": [
         {
           "turn": "T000006",
@@ -26,7 +26,12 @@
             "change": 0,
             "why": "fim da sessão S0003: fica"
           }
-        ]
+        ],
+        {
+          "turn": "T000033",
+          "change": 1,
+          "why": "sala dos hóspedes: ele pediu perdão pelo jardim, respondeu a ela sem ornamento e disse que confia em quem vai ser a família dele; ela viu um sócio, não uma compra"
+        }
       ]
     }
   ]
