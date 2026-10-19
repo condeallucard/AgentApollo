@@ -349,6 +349,45 @@
         "day": 162001,
         "turn": "T000034"
       }
+    },
+    {
+      "belief": "Em pensamento, Dante manda Aden de volta à porta de Hugo ('Pai, volte. Se ele sair, me avise'); Aden aceita a vigília estendida e volta ao batente",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000059",
+      "confidence": "high",
+      "id": "K0293",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Aden vigia a porta dos aposentos de Hugo a noite toda, mangas vazias, olhos fechados; a porta não abre; ele não chama Dante",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0295",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
     }
   ]
 }

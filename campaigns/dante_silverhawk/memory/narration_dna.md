@@ -24,7 +24,8 @@
 - Nomes novos: curtos e fáceis de lembrar (pedido do jogador), no padrão de cult_nomes.
 
 ## Patrono em cena
-- Aden é 'presente': sempre tem corpo e lugar na cena (parapeito, canto, encostado à parede), sempre fazendo algo (contando velas, olhando a chuva). Manto branco, mangas vazias, cabelo e barba brancos, olhos fechados que seguem a cena.
+- Aden é 'presente': sempre tem corpo e lugar na cena (parapeito, canto, encostado à parede), sempre fazendo algo (contando velas, "olhando" a chuva com os olhos fechados). Manto branco, mangas vazias, cabelo e barba brancos.
+- **Restrições físicas (pedido do jogador após erro do GM em T000029/T000033; sem retcon):** Aden é o Rei Sem Mãos. Não tem mãos — nunca narre mão, dedo, palma, punho nem "mãos atrás das costas". Gestos só com mangas vazias, cabeça, ombros, postura e o manto. Os olhos estão **sempre fechados**; ele "olha" e "segue" a cena de olhos fechados (nunca abra, nunca descreva a cor da íris em uso). Proibido: "vira o rosto com os olhos", "olhos antigos se abrem", etc.
 - Só Dante o vê. Os outros nunca reagem a ele, a menos que o jogador peça a manifestação (sombra ou silhueta).
 - A voz chega à mente de Dante VINDA do lugar onde ele está, em três batidas, em itálico. Nunca só voz na cabeça sem corpo (isso é o dial 'ativo').
 - Olhos do Pai I: uma vez por cena, uma verdade curta sobre o que viu na mana. Ele não vê o futuro neste mundo e nunca mente.

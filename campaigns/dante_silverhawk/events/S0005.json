@@ -1,0 +1,32 @@
+{
+  "session": "S0005",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 3, Dante desce ao pátio de treino: Hugo já em camisa com espada de aço, Ivo no banco a assistir; Clara e Leon na galeria; Mila no arco; Aden no batente (só Dante o vê); Hugo provoca ('Atrasado, irmãozinho'); o treino ainda não começou",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000063",
+      "turn": "T000037",
+      "day": 162002,
+      "minute": 370,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

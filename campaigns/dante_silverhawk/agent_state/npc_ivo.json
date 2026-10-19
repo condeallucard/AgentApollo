@@ -10,17 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o treino do terceiro e do primogênito ao amanhecer",
-    "Esperar a resposta do castelão",
-    "Pesar o que escrever na próxima carta"
+    "Medir a mana e o combate dos dois",
+    "Pesar o que escrever ao castelão"
   ],
-  "mood": "satisfeito, medindo",
+  "mood": "atento, medindo",
   "next_initiative": {
-    "day": 162002
+    "day": 162006
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC: aceito no treino com dois oponentes, agradece 'ao senhor e ao herdeiro' (mede o efeito da palavra) e marca o amanhecer",
+    "turn": "T000037",
+    "decision": "Iniciativa: no banco do pátio ao amanhecer, só assiste, anel à vista; não finge ler",
     "uses_knowledge": []
   },
   "reflections": [
@@ -31,7 +30,14 @@
         "K0140",
         "K0166"
       ]
+    },
+    {
+      "day": 162002,
+      "text": "O terceiro me pôs do lado de dentro da confiança e me deu os dois Silverhawk para medir. O castelão vai querer números",
+      "from_knowledge": [
+        "K0274"
+      ]
     }
   ],
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000037"
 }

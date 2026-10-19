@@ -53,6 +53,24 @@
         "day": 162001,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "O terceiro filho do visconde treina no pátio com uma espada de luz azul que nasce da mão, e quando ela aparece canta um coro de templo e dobra um sino; o cavalariço jura que é santo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0003",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0299",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
     }
   ]
 }

@@ -268,6 +268,87 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante manda Aden de volta à porta de Hugo ('Pai, volte. Se ele sair, me avise'); Aden aceita a vigília estendida e volta ao batente",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk",
+      "id": "E000059",
+      "turn": "T000035",
+      "day": 162002,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante tenta dormir pouco mantendo o Blut Vene; O Sono do Justo o puxa a sono fundo e O Sono do Pai desliga Blut Vene e Herança até acordar; mana volta ao máximo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000060",
+      "turn": "T000035",
+      "day": 162002,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden vigia a porta dos aposentos de Hugo a noite toda, mangas vazias, olhos fechados; a porta não abre; ele não chama Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000061",
+      "turn": "T000035",
+      "day": 162002,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hugo passa a noite nos aposentos: anda, afia a espada, não abre a porta; espera o treino do amanhecer",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000062",
+      "turn": "T000035",
+      "day": 162002,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

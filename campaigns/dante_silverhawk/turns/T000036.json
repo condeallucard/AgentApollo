@@ -1,0 +1,263 @@
+{
+  "turn": "T000036",
+  "session": "S0004",
+  "base_revision": 35,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 360
+  },
+  "player_input": "Fim da sessão S0004: revisão de vínculos, ganchos e reflexões",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da S0004. Vínculos: Clara já subiu 0→1 (T000033); os demais ficam (history change 0). Fama: nada novo. Ganchos sucessão/pretendente/segredo atualizados. Reflexões: Hugo, Clara, Aden, Ivo",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Reflexão de fim de sessão: a mãe jantou ao meu lado sabendo; o terceiro me chamou para o pátio; amanhã eu mostro a espada",
+      "uses_knowledge": [],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162002,
+            "text": "A mãe jantou ao meu lado sabendo que eu perdia a casa; o terceiro me chamou para treinar. No pátio eu mostro o que um Silverhawk é",
+            "from_knowledge": [
+              "K0287",
+              "K0275"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Reflexão de fim de sessão: ele falou em família e chamou o irmão para dentro do treino diante de quem escreve ao castelão",
+      "uses_knowledge": [],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162002,
+            "text": "Falou em família de verdade e pôs o primogênito no treino sob o olhar do meu tutor. Sócio ou rei — ainda não sei",
+            "from_knowledge": [
+              "K0255",
+              "K0274"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Reflexão de fim de sessão: vigiei a porta; o filho dormiu desarmado pela maldição e acordou inteiro",
+      "uses_knowledge": [],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162002,
+            "text": "Ele mandou vigiar o irmão e dormiu sem a barreira. O Sono do Pai cumpriu; eu cumpri. Ainda não sei qual vida esta vai ser",
+            "from_knowledge": [
+              "K0289"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Reflexão de fim de sessão: exposto diante de Clara, aceito no pátio com os dois irmãos",
+      "uses_knowledge": [],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162002,
+            "text": "O terceiro me pôs do lado de dentro da confiança e me deu os dois Silverhawk para medir. O castelão vai querer números",
+            "from_knowledge": [
+              "K0274"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica em 1 (já subiu na sala dos hóspedes; o jantar confirmou a sócia, sem nova cena íntima)"
+      },
+      "reason": "fica"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 4: vigília à porta e relatório; o afeto de patrono não sobe por serviço"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "append",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 3: o peso no ombro no jantar, sem cena a sós"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "append",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 3: cumpriu a promessa à mesa, sem cena nova"
+    },
+    {
+      "by": "npc:npc_isolde",
+      "op": "append",
+      "file": "relationships/npc_isolde.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 5 (máximo)"
+    },
+    {
+      "by": "npc:npc_ivo",
+      "op": "append",
+      "file": "relationships/npc_ivo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 0: admitiu a carta e pediu o treino; conhecido, não vínculo"
+    },
+    {
+      "by": "npc:npc_hugo",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 0 hostile: aceitou o treino como desafio; a nomeação o enfureceu, não aproximou"
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 0 cold"
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000036",
+        "change": 0,
+        "why": "fim da sessão S0004: fica"
+      },
+      "reason": "fica em 3"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Hugo soube na noite do dia 2 (Greta); aceitou treinar com Dante ao amanhecer do dia 3 diante de Ivo; conselho curto no dia 11; Wishiru até o fim da primavera",
+      "reason": "gancho S0004"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_pretendente].hook",
+      "value": "Clara aceitou começar por 'família' (vínculo 1); viu Dante chamar Hugo ao treino diante do mago; ainda calcula se é generosidade ou cobrança do nome",
+      "reason": "gancho S0004"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Ivo admitiu a Clara a carta ao castelão; amanhã (dia 3) assiste ao treino no pátio; Leon vigia lacres; Clara desconfia da estrela azul",
+      "reason": "gancho S0004"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 36,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 360,
+    "label": "K450 Primavera 3, 06:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T16:47:13+00:00",
+  "seal": "210e7f41599ae3a5dbc2823f5822b0eef1525aa34b9e6ce0d57db9875739edd7"
+}

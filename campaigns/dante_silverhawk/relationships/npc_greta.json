@@ -16,7 +16,12 @@
             "change": 0,
             "why": "fim da cena dos aposentos: fica fria; recuou da alavanca do conselho pela intimidação e saiu com uma ferida (não teve resposta)"
           }
-        ]
+        ],
+        {
+          "turn": "T000036",
+          "change": 0,
+          "why": "fim da sessão S0004: fica"
+        }
       ]
     },
     {

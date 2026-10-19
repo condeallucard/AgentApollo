@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar o mago dos Goldhart"
+    "Vigiar o mago dos Goldhart",
+    "Intervir se o treino virar sangue de verdade"
   ],
-  "mood": "desconfiada",
+  "mood": "desconfiada, atenta",
   "next_initiative": {
-    "day": 162002
+    "day": 162006
   },
   "last_decision": {
-    "turn": "T000008",
-    "decision": "Dá um passo da porta quando Hugo põe a mão na espada e conta um",
+    "turn": "T000037",
+    "decision": "Iniciativa: no arco do pátio, vigia o mago dos Goldhart",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000020"
+  "last_appearance_turn": "T000037"
 }

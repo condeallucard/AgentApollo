@@ -396,6 +396,67 @@
         "day": 162001,
         "turn": "T000034"
       }
+    },
+    {
+      "belief": "Hugo passa a noite nos aposentos: anda, afia a espada, não abre a porta; espera o treino do amanhecer",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000062",
+      "confidence": "high",
+      "id": "K0296",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Passei a noite nos aposentos: afiei a espada, não abri a porta; amanhã no pátio",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0298",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 3, Dante desce ao pátio de treino: Hugo já em camisa com espada de aço, Ivo no banco a assistir; Clara e Leon na galeria; Mila no arco; Aden no batente (só Dante o vê); Hugo provoca ('Atrasado, irmãozinho'); o treino ainda não começou",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000063",
+      "confidence": "high",
+      "id": "K0302",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
     }
   ]
 }

@@ -22,7 +22,12 @@
             "change": 0,
             "why": "fim da sessão S0003: fica"
           }
-        ]
+        ],
+        {
+          "turn": "T000036",
+          "change": 0,
+          "why": "fim da sessão S0004: fica"
+        }
       ]
     },
     {

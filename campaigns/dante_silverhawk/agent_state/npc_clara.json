@@ -16,16 +16,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Descobrir se ele vai cobrar o nome ou dividi-lo",
-    "Ver o treino de amanhã, se a casa permitir"
+    "Ver se ele cobra o nome ou divide",
+    "Ver o que o meu tutor mede"
   ],
   "mood": "alerta, calculando",
   "next_initiative": {
-    "day": 162002
+    "day": 162006
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC: anota o convite ao primogênito diante do mago; ainda não decide se foi generosidade ou cálculo",
+    "turn": "T000037",
+    "decision": "Iniciativa fora de cena → veio à galeria para ver o treino (intenção da sessão)",
     "uses_knowledge": []
   },
   "reflections": [
@@ -44,8 +44,16 @@
         "K0198",
         "K0223"
       ]
+    },
+    {
+      "day": 162002,
+      "text": "Falou em família de verdade e pôs o primogênito no treino sob o olhar do meu tutor. Sócio ou rei — ainda não sei",
+      "from_knowledge": [
+        "K0255",
+        "K0274"
+      ]
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000037"
 }

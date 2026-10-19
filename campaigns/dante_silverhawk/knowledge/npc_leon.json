@@ -443,6 +443,49 @@
         "day": 162001,
         "turn": "T000034"
       }
+    },
+    {
+      "belief": "Ao amanhecer do dia 3, Dante desce ao pátio de treino: Hugo já em camisa com espada de aço, Ivo no banco a assistir; Clara e Leon na galeria; Mila no arco; Aden no batente (só Dante o vê); Hugo provoca ('Atrasado, irmãozinho'); o treino ainda não começou",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000063",
+      "confidence": "high",
+      "id": "K0305",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Fui à galeria com Clara; Hugo está no pátio com espada; Dante chegou; fico",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0309",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000037"
+      }
     }
   ]
 }

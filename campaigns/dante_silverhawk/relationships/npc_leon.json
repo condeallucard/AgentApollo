@@ -21,7 +21,12 @@
             "change": 1,
             "why": "a confissão de Leon (nunca o defendeu) e a prova sem palavras na biblioteca: vulnerabilidade e confiança na mesma cena"
           }
-        ]
+        ],
+        {
+          "turn": "T000036",
+          "change": 0,
+          "why": "fim da sessão S0004: fica"
+        }
       ]
     }
   ]

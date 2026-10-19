@@ -1,0 +1,255 @@
+{
+  "turn": "T000035",
+  "session": "S0004",
+  "base_revision": 34,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1205
+  },
+  "player_input": "[Aden] — Pai, volte. Se ele sair, me avise. / Vou dormir, mas vou dormir pouco até me sentir seguro. Porque me recupero rápido. E vou tentar manter o Blut Vene levemente ativo. Porque Hugo pode tentar algum golpe baixo depois dessa noticia.",
+  "intent": {
+    "type": "time.rest",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_hugo"
+    ],
+    "summary": "Manda Aden de volta à porta de Hugo; tenta dormir pouco com Blut Vene ativo; O Sono do Pai desliga a barreira ao dormir; Hugo não sai; a noite passa até o amanhecer do dia 3"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-patron/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/combat.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Aden aceita a vigília (patrono, graça livre). Oráculo recusado (ORACLE_IS_CHOICE): 'Hugo sai?' é decisão de NPC — decidido pelo papel: não sai (Greta, treino de amanhã). Blut Vene dormindo: a ficha proíbe (o_sono_do_pai / barrier_off_when dormindo); Sono do Justo puxa sono fundo; barreira cai até acordar, volta sozinha. Improviso nenhum além de aplicar a maldição contra a intenção do jogador (honesta). Mana 3992→4000. Amanhecer do dia 3: Otto avisa que Ivo e Hugo já estão no pátio. Menu null: fechar S0004 e abrir o treino em S0005",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono: aceita a vigília estendida (bênção pequena que continua); volta ao batente de Hugo, mangas vazias, olhos fechados; a porta não abre, não chama",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, de vigília",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC (furioso, contido; Greta ordenou silêncio; intenção = treino de amanhã): não sai; anda no quarto, afia a espada, espera o amanhecer",
+      "uses_knowledge": [
+        "K0287",
+        "K0288",
+        "K0275"
+      ],
+      "agent_state": {
+        "mood": "furioso, exausto, fixado no pátio",
+        "intentions": [
+          "Humilhar Dante no pátio amanhã diante do mago",
+          "Saber o que mais a mãe e o pai decidiram sem ele"
+        ],
+        "next_initiative": {
+          "day": 162002,
+          "at": "manhã"
+        }
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "sono completo da noite (magic.json#recovery.full_sleep 1.0); estava 3992"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=o_sono_do_pai].last_relevant_turn",
+      "value": "T000035",
+      "reason": "primeira noite em que a maldição desliga a barreira em cena"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=sono_do_justo].last_relevant_turn",
+      "value": "T000035",
+      "reason": "compensação: dormiu fundo e acordou inteiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].last_relevant_turn",
+      "value": "T000035",
+      "reason": "caiu ao dormir (maldição); voltou ao acordar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Tentei manter o Blut Vene ao dormir; O Sono do Pai o desligou enquanto dormia; acordei com a barreira de volta e Aden não me chamou (Hugo não saiu)",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Passei a noite nos aposentos: afiei a espada, não abri a porta; amanhã no pátio",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante manda Aden de volta à porta de Hugo ('Pai, volte. Se ele sair, me avise'); Aden aceita a vigília estendida e volta ao batente",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante tenta dormir pouco mantendo o Blut Vene; O Sono do Justo o puxa a sono fundo e O Sono do Pai desliga Blut Vene e Herança até acordar; mana volta ao máximo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Aden vigia a porta dos aposentos de Hugo a noite toda, mangas vazias, olhos fechados; a porta não abre; ele não chama Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Hugo passa a noite nos aposentos: anda, afia a espada, não abre a porta; espera o treino do amanhecer",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Dante manda Aden vigiar a porta de Hugo e tenta dormir com Blut Vene; a maldição desliga a barreira; Hugo não sai; amanhece o dia 3 com Ivo e Hugo no pátio",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 595,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "amanhecer, aposentos de Dante no Solar Silverhawk",
+    "situation": "Amanhecer do dia 3. Dante acordou: Blut Vene de volta, mana cheia. Aden vigiou e não chamou (Hugo ficou nos aposentos). Otto anuncia: Ivo e Hugo já estão no pátio de treino",
+    "last_image": "Otto no vão da porta; a primeira luz nas seteiras; a rede azulada do Blut Vene de volta sob a pele de Dante",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_aden"
+    ]
+  },
+  "menu": null,
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_hugo",
+    "npc_otto",
+    "npc_ivo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Pai, volte. Se ele sair, me avise.*\n\nAden inclina a cabeça uma vez. As mangas vazias se acomodam junto ao corpo. A cabeça inclina um grau. Os olhos continuam fechados. A voz chega do parapeito, em três batidas:\n\n*Volto.*\n\n*Se a porta abrir, eu chamo.*\n\n*Dorme.*\n\nEle não atravessa a porta: o corredor é que se doba sob o manto branco. Otto, no vão, sente só um arrepio curto, como corrente de ar, e aperta a libré.\n\nDante deita sem tirar de todo o casaco. A rede azulada do Blut Vene corre sob a pele, quieta, sempre ligada — o silêncio da paleta, o grau zero. Ele tenta ficar na beira do sono, o bastante para ouvir uma porta, o bastante para a barreira não cair.\n\n*Levemente ativo. Porque Hugo pode tentar algum golpe baixo.*\n\nO Sono do Justo não negocia.\n\nO corpo que recupera rápido puxa para baixo, fundo, inteiro. A compensação da maldição faz o que promete: ele dorme de verdade. E O Sono do Pai faz o resto.\n\n`⚙️ O Sono do Pai: dormindo, Blut Vene e Herança desligadas · a barreira sempre ligada cai até acordar`\n\nA rede azul some. A pele fica só pele. Sem veias, sem zumbido, sem frio. O terceiro filho do visconde dorme desarmado no próprio quarto, com o patrono no corredor da ala de cima e o irmão atrás de uma porta que não abre.\n\nHugo não sai.\n\nNos aposentos dele, a lareira ainda cheira a vinho queimado. Ele anda de uma parede à outra até as pernas doerem, afia a espada com a pedra que guarda na gaveta, e não toca a maçaneta. A ordem da mãe — *cala a boca até Wishiru* — e a intenção dele — *humilhar o terceiro no pátio* — puxam para o mesmo lugar: ficar. Sair agora seria a cozinha amanhã; o pátio ao amanhecer é o golpe que ele quer.\n\nAden permanece no batente, mangas vazias caídas, cabeça inclinada um grau contra a madeira, os olhos fechados contando o silêncio do outro lado. A porta não se move. Ele não chama.\n\nA noite passa.\n\n*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · amanhecer*\n\nO sino da capela bate uma vez, cedo demais para missa. A primeira luz entra pelas seteiras do corredor. Dante abre os olhos.\n\nA rede azulada volta sozinha, no instante em que o sono solta — quieta, grau zero, sem som. O corpo está inteiro. A mana, cheia.\n\n`✨ Blut Vene · sempre ligada de novo ao acordar · 💧 4000/4000`\n\nOtto bate à porta com o dedo, baixo.\n\n— Meu senhor. O pátio. O mago dos Goldhart já desceu. E o senhor Hugo também.",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162002,
+    "report": [
+      "🗣️ rumor R0003 espalhou-se em loc_vila_alva, a origem"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 35,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 360,
+    "label": "K450 Primavera 3, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000059",
+      "E000060",
+      "E000061",
+      "E000062"
+    ],
+    "knowledge": [
+      "K0292",
+      "K0293",
+      "K0294",
+      "K0295",
+      "K0296",
+      "K0297",
+      "K0298",
+      "K0299"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T16:46:36+00:00",
+  "seal": "cf4c8b0128d484eefbd4583f86f0154a1939618ba32a80ed92483c8970f45399"
+}

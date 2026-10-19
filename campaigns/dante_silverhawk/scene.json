@@ -1,31 +1,36 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "noite, aposentos de Dante no Solar Silverhawk",
+  "time_label": "amanhecer, pátio de treino do Solar Silverhawk",
   "present": [
     "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Noite do dia 2, perto das oito. O jantar acabou: amanhã ao amanhecer, treino no pátio com Ivo assistindo e Hugo aceito como desafio. Greta já contou a Hugo da nomeação; Aden reportou a Dante o que ouviu (taça quebrada, ordem de calar até Wishiru, suspeita de que Dante já sabia). Dante decide o que fazer esta noite",
+  "situation": "Amanhecer do dia 3. Pátio: Hugo de espada de aço, Ivo no banco, Clara e Leon na galeria, Mila no arco, Aden no batente (só Dante). Hugo provocou. Dante ainda não tirou arma nem deu o primeiro passo",
   "recent": [
-    "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões",
-    "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha",
-    "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir",
     "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante",
-    "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante"
+    "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante",
+    "Dante manda Aden vigiar a porta de Hugo e tenta dormir com Blut Vene; a maldição desliga a barreira; Hugo não sai; amanhece o dia 3 com Ivo e Hugo no pátio",
+    "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
+    "Amanhecer do dia 3: Dante desce ao pátio; Hugo e Ivo esperam; Clara e Leon na galeria; Mila no arco; Hugo provoca; o treino ainda não começou"
   ],
-  "last_image": "Aden no parapeito da janela dos aposentos de Dante, mangas vazias, acabando a terceira batida; Otto no corredor fingindo surdez",
+  "last_image": "Hugo em guarda no centro do pátio; Ivo no banco com o anel de safira; Clara e Leon no parapeito da galeria; a rede azulada quieta sob a pele de Dante",
   "pending_menu": {
     "options": [
-      "Ir aos aposentos de Hugo agora: — Preciso falar com meu irmão esta noite.",
-      "Mandar Aden de volta à porta: — Pai, volte. Se ele sair, me avise.",
-      "Preparar o treino e dormir: — Amanhã no pátio. Hoje chega.",
-      "Ir ao pai antes que durma: — Pai, Hugo já sabe. O que o senhor quer de mim amanhã?",
-      "Chamar Leon: — Leon, amanhã Hugo treina comigo. Quero você no pátio."
+      "Nascendo a espada de luz, sem esconder: — Venha, Hugo.",
+      "Sem arma, só a mão: — Espada contra mão. Quero ver o seu fio, não o meu.",
+      "Convidar Ivo a marcar: — Mestre Ivo, diga quando começa. E diga quando termina.",
+      "Falar baixo só com Hugo: — Isto não é Wishiru. É o pátio. Não quebre a casa.",
+      "Olhar a galeria primeiro: — Senhorita. Leon. Bom dia."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000034"
+    "served_turn": "T000037"
   },
   "pending_question": null,
-  "updated_turn": "T000034"
+  "updated_turn": "T000037"
 }

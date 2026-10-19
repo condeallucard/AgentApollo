@@ -93,7 +93,9 @@
           "day": 162366
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_vila_alva"
+      ]
     }
   ]
 }

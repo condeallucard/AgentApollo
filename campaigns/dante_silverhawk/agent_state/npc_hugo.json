@@ -10,21 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Humilhar Dante no pátio amanhã diante do mago",
-    "Saber o que mais a mãe e o pai decidiram sem ele",
-    "Ser nomeado herdeiro diante dos Eurus"
+    "Humilhar Dante no pátio diante do mago",
+    "Provar que é o Silverhawk de verdade"
   ],
-  "mood": "furioso, contido à força, fixado no treino de amanhã",
+  "mood": "afiado, sem dormir bem, pronto",
   "next_initiative": {
-    "day": 162002,
-    "at": "manhã"
+    "day": 162004
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC (orgulhoso, mau perdedor; intenção 'medir espada com Dante'): no jantar aceita o convite em voz alta como desafio — recusar seria medo diante do mago; depois, ao saber da nomeação pela mãe, quebra a taça, acusa e por fim se contém quando ela exige silêncio até Wishiru",
+    "turn": "T000037",
+    "decision": "Iniciativa (amanhã/manhã): no pátio antes de Dante, espada de treino, provoca alto para a galeria; quer humilhar o terceiro diante do mago",
     "uses_knowledge": [
-      "K0273",
-      "K0265"
+      "K0287",
+      "K0275"
     ]
   },
   "reflections": [
@@ -36,7 +34,15 @@
         "K0099",
         "K0105"
       ]
+    },
+    {
+      "day": 162002,
+      "text": "A mãe jantou ao meu lado sabendo que eu perdia a casa; o terceiro me chamou para treinar. No pátio eu mostro o que um Silverhawk é",
+      "from_knowledge": [
+        "K0287",
+        "K0275"
+      ]
     }
   ],
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000037"
 }

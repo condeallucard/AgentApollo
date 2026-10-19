@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3992,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade",
       "reserved": []
@@ -281,7 +281,7 @@
         "name": "Sono do Justo",
         "effect": "compensação da maldição O Sono do Pai: dorme fundo e acorda inteiro",
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000035"
       },
       {
         "id": "o_sono_do_pai",
@@ -295,7 +295,7 @@
           ]
         },
         "compensation": "sono_do_justo",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000035"
       },
       {
         "id": "blut_vene",
@@ -306,7 +306,7 @@
           "always_on_barrier": "barreira"
         },
         "passive": true,
-        "last_relevant_turn": "T000004"
+        "last_relevant_turn": "T000035"
       },
       {
         "id": "blut_arterie",

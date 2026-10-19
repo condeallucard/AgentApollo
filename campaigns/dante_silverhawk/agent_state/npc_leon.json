@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
-    "Não sair da sala quando Hugo gritar com Dante"
+    "Não sair se Hugo gritar com Dante",
+    "Ver o lacre das cartas"
   ],
   "mood": "tenso, firme",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC: cumpre a promessa — não sai enquanto Hugo está à mesa; não está à porta dos aposentos",
+    "turn": "T000037",
+    "decision": "Veio à galeria; cumpre a promessa de não sair quando Hugo encostar em Dante",
     "uses_knowledge": []
   },
   "reflections": [
@@ -41,5 +41,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000037"
 }

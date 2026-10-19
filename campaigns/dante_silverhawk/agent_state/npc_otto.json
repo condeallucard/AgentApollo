@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que a criadagem dos Goldhart comenta"
+    "Estar onde o senhor precisar"
   ],
-  "mood": "abalado, orgulhoso do seu senhor",
+  "mood": "orgulhoso, nervoso",
   "next_initiative": {
-    "day": 162002
+    "day": 162005
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Fica no vão da porta sem saber terminar a frase",
+    "turn": "T000037",
+    "decision": "Anunciou o pátio; segue a distância",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; não definida além disso",
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000037"
 }

@@ -12,13 +12,13 @@
   "intentions": [
     "Ver o fim desta vida do filho sem saber qual será"
   ],
-  "mood": "sereno, atento",
+  "mood": "sereno, de vigília",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel de patrono (graça livre, bênção aceita): escuta à porta sem ler mentes; reporta a Dante em três batidas só o que a madeira deixou passar",
+    "turn": "T000037",
+    "decision": "Presente no batente, mangas vazias, olhos fechados; não fala; conta o ar",
     "uses_knowledge": []
   },
   "reflections": [
@@ -29,9 +29,16 @@
         "K0164",
         "K0150"
       ]
+    },
+    {
+      "day": 162002,
+      "text": "Ele mandou vigiar o irmão e dormiu sem a barreira. O Sono do Pai cumpriu; eu cumpri. Ainda não sei qual vida esta vai ser",
+      "from_knowledge": [
+        "K0289"
+      ]
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000034",
+  "last_appearance_turn": "T000037",
   "last_blessing_turn": "T000034"
 }

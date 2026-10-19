@@ -31,6 +31,11 @@
           "turn": "T000033",
           "change": 1,
           "why": "sala dos hóspedes: ele pediu perdão pelo jardim, respondeu a ela sem ornamento e disse que confia em quem vai ser a família dele; ela viu um sócio, não uma compra"
+        },
+        {
+          "turn": "T000036",
+          "change": 0,
+          "why": "fim da sessão S0004: fica em 1 (já subiu na sala dos hóspedes; o jantar confirmou a sócia, sem nova cena íntima)"
         }
       ]
     }
