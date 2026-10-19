@@ -118,3 +118,18 @@
   cena sem iniciativa, mas Leon agiu por conta própria no T000020 (cumpriu a agenda e perguntou) e no T000021 (pediu "um
   pedaço só"); eu não pus `--initiative` no `npc`. Erro meu; o próximo turno marca. Sugestão: o aviso lembrar que um NPC
   que puxa o assunto ou pede algo é iniciativa e mostrar o último `npc` sem a marca.
+- 2026-10-19 · dante_silverhawk T000023 · **Linha 🔮 sem o d100 reprova a auditoria.** Escrevi
+  `🔮 Oráculo (improvável): há alguém no corredor da biblioteca? Não` no turno; o `narration` (ROLLS) procura o total (85)
+  numa linha 🎲/🔮 e marcou D000006. No `dev/grokbot_turno_atual.md` a linha já leva `d100 85 → não`; no turno fica só o
+  registro. Gravei o formato no `narration_dna`. Sugestão: dizer em `policies/narration.md` §6 que a linha 🔮 leva o d100
+  (hoje só a auditoria sabe).
+- 2026-10-19 · dante_silverhawk T000023–T000024 · **Turno encadeado sem menu.** O jogador pediu "ir para a próxima coisa":
+  o T000023 (biblioteca) emenda no T000024 (tarde) na mesma narração, e o menu do T000023 nunca vai ao jogador. O engine
+  exige menu no turno de cena e a auditoria marca MENU (80%). Gravei um menu plausível que não foi mostrado. Sugestão:
+  `menu --chained T…` (ou `set menu.chained true`) para o turno que emenda no seguinte, e a auditoria aceitar.
+- 2026-10-19 · dante_silverhawk T000023 · **`SUMMARY_MAY_LEAK` ainda dispara no visível.** O evento 0 só diz o que Dante fez
+  e o que se ouviu na sala; o aviso dispara porque Leon deduziu no mesmo turno. Fica como aviso.
+- 2026-10-19 · dante_silverhawk T000024 · **Onde fica o PC no salto pedido.** "Ir para a próxima coisa" não diz onde Dante
+  passa as horas; pus nos aposentos (lugar neutro, sem ação nova) para a cena seguinte (Greta vem a ele). Sugestão: uma linha
+  em `gm/turn.md` sobre salto pedido pelo jogador: o PC fica no último lugar ou nos aposentos, sem ação inventada, e o mundo
+  vem a ele (agendados e iniciativas).
