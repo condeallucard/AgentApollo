@@ -128,8 +128,6 @@ com o PC.
 ## 5. Disciplina de consequência política (SM §30)
 
 Detalhe e códigos em `gm/governance.md`.
-- Nenhuma retaliação de reino/facção fora do mapa político; ameaça nova
-  entra no mapa primeiro, nomeada e com motivo.
 - Casa ou facção nova nasce com soberania (SM §29); regra de mesa, com escopo.
 - Ministro nomeado é confiável por padrão; traição só como arco construído
   com sinais anteriores (SM §30-A).
