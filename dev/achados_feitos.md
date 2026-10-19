@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000025 (`origin/mestre-grokbot`, `7ad7212`; 2 abertos) · **Resolvidos**.
+  - **`check --vs <id>` sozinho recusava:** em `d568f02`, sem `--dc` nem `--disputa` o `--vs` vale `--dc vs:<id>` (e
+    segue alvo da escala); sem ninguém, o `BAD_ARGS` continua e cita o atalho.
+  - **Intimidação de corte fora de "governo e corte":** só registro. O SM 5-A item 7a diz que o domínio define *onde*
+    vale a vantagem; a lista de perícias de cada domínio é `config.background.domain_skills` da mesa. Se o jogador do
+    Dante quiser, o Grok soma `intimidacao` a "governo e corte" num turno `meta.config`.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000023–T000024 (`origin/mestre-grokbot`, `1155561`; 4 abertos, chegados no
   fechamento da leva anterior) · **Resolvidos** em `aac59d9`, com as decisões do autor (fazer já; pagar o texto
   cortando regra repetida); registro em `docs/research/grokbot_dante_t21_t22.md`.
