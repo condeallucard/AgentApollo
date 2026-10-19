@@ -6,8 +6,22 @@ Os parâmetros vêm de ``rules/calendar.json`` do universo.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from .errors import EngineError
+
+
+def span_days(cal: dict, text: str) -> tuple[str, int] | None:
+    """'-4 anos', '+2 estações', '3 semanas', '-10' → (sinal, dias) pelo calendário (semana = 7 dias, como o engine train); um
+    número sem sinal nem unidade é dia absoluto → None. Achado do Grok Bot (dante_silverhawk T000011): 4 anos contados 1460."""
+    t = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().strip().lower()
+    m = re.fullmatch(r"([+-]?)(\d+)\s*(dias?|semanas?|estac(?:ao|oes)|anos?)?", t)
+    if not m:
+        raise EngineError("BAD_SPAN", f"'{text}': N dias|semanas|estações|anos, com sinal (-4 anos, +2 estações) ou dia absoluto")
+    if not m.group(1) and not m.group(3):
+        return None
+    per = {"dia": 1, "sem": 7, "est": int(cal["days_per_season"]), "ano": int(cal["days_per_year"])}[(m.group(3) or "dia")[:3]]
+    return m.group(1), int(m.group(2)) * per
 
 
 def absolute_day(cal: dict, year: int, season: str, day: int) -> int:

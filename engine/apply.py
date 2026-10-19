@@ -214,12 +214,14 @@ def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
         return
     creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
     limit = int(cap["creation" if creation else "default"])
-    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and not k.startswith("_")},
+    # a fala do jogador não é texto do GM: não conta (achado do Grok Bot, dante_silverhawk T000012)
+    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and k != "player_input" and not k.startswith("_")},
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > limit:
         rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
             " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
-            "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative"))
+            "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative; "
+            "fala longa do jogador mora em player_input, e o evento a resume"))
 
 
 def _warning_key(w: dict) -> tuple:

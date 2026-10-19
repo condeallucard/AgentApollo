@@ -14,7 +14,9 @@
   escrita e, escolhida, vai ao pé da letra. Com só a intenção, o PC a diz
   com travessão, na voz dele, numa frase mínima, sem compromisso, fato ou
   emoção que o jogador não declarou; nunca em resumo ou discurso indireto
-  ("você agradece e propõe…"). NPCs também conversam entre si.
+  ("você agradece e propõe…"). Fala longa vai em batidas: nas partes e
+  palavras do jogador, com a reação de quem ouve entre elas e nenhuma fala
+  nova do PC. NPCs também conversam entre si.
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,
@@ -76,8 +78,7 @@ pode reagir ao que não viu acontecer.
   paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
   consequência), não pela ação do PC (88334ff:dev/medicao_narracao.md).
 - **Fala declarada pode abrir a cena:** é o PC agindo em discurso direto
-  (§1), com o mundo reagindo no mesmo parágrafo ou no seguinte; o que não se
-  faz é narrar de novo, em resumo, a ação ou a fala.
+  (§1), com o mundo reagindo no mesmo parágrafo ou no seguinte.
 - Toda resposta é **cena** (sensorial, com voz de NPC e consequência), não
   relatório em tom de ata.
 
@@ -90,8 +91,7 @@ pode reagir ao que não viu acontecer.
 | **Épico** (obrigatório nos marcos) | liberação de poder, duelo de elite, feitiço-lenda, coroação | 5–8 parágrafos; o mundo reage; testemunhas; o nome em destaque; uma batida de silêncio no fim |
 
 As faixas de parágrafos são piso e ritmo típico, não teto: cena de
-diálogo abre um parágrafo por fala e passa da faixa sem erro. O que mede o
-excesso é a densidade (§2), não a contagem.
+diálogo abre um parágrafo por fala e passa da faixa sem erro (§2).
 
 ### Decupagem do registro épico ("episódio de anime")
 1. o instante antes; 2. o canto/nome (ou, no silencioso, o mundo mudando
@@ -168,9 +168,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 
 ## 6. Forma da resposta
 
-1. Abre com o 🧭 cabeçalho do `turn add` (📍 lugar · 🕰️ dia e período ·
-   📅 o que o PC tem marcado), no formato do `narration_dna` da mesa.
-   Narração proporcional à cena.
+1. Todo turno abre com o 🧭 cabeçalho do `turn add`: onde e quando o PC
+   decide (fim do turno) e o 📅 que ele tem marcado; o `narration_dna`
+   muda formato e repetição. Narração proporcional à cena.
 2. Rolagens visíveis, uma por linha: a 🎲 do engine e a ⚙️ de procedência
    (`gm/dice_and_oracle.md`).
 3. Consequência mecânica relevante em uma linha discreta, se houver

@@ -119,7 +119,7 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // rumor que conhece o PC por outro nome (profile.aliases, guild.alias) leva "as": "<nome>" no campo rumors do turno: a fama
 // dele vai para world/fame.json#names.<nome> (rules/social.json#fame.names); nome que a ficha não tem é recusado (REF).
 // Rumor já gravado sem o nome: {"rumor": "R0004", "as": "Wyn"} no campo rumors (só marca o nome; não muda o texto)
-// Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|<dia>):
+// Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|"-4 anos"|<dia>):
 // o alcance conta desde aquele dia e o que o tempo já cobriu chega no mesmo apply; dia no futuro é recusado (SCHEMA).
 // Na origem o rumor não "chega": vira conversa do lugar no dia seguinte (mesmo assentamento), e o tick diz "espalhou-se".
 
@@ -656,7 +656,7 @@ em `campaign.json#sealed_from`). `resealed` (lista de `at`, `reason`,
 | `inc` | `path`, `value` (número) | soma (negativo subtrai) |
 | `merge` | `path`, `value` (objeto) | mescla rasa |
 | `append` | `path` (lista), `value` | acrescenta |
-| `remove` | `path` (lista), `match` (objeto); ou `path` com seletor (`inventory.carried[id=x]`) | remove os itens que casam |
+| `remove` | `path` (lista), `match` (objeto); ou `path` com seletor (`inventory.carried[id=x]`); ou `path` de um campo que não é lista, sem `match` | remove os itens que casam; no campo, tira a chave |
 | `create` | `value` (documento) | cria arquivo novo (falha se existir) |
 
 Caminho: `stats.hp.current`, `inventory.carried[id=item_cajado].qty`,
