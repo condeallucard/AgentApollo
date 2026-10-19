@@ -1,0 +1,215 @@
+{
+  "turn": "T000062",
+  "session": "S0005",
+  "base_revision": 59,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 535
+  },
+  "player_input": "“— Olhe, mas não abra nada. Só me diga de quem é o lacre. Se for abrir, seja cauteloso, e só se for necessário.” Depois: ir pro próximo momento, se tiver livre: treina sem assustar ninguém, magias elementais e espada",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "A Leon: 'Olhe, mas não abra nada. Só me diga de quem é o lacre. Se for abrir, seja cauteloso, e só se for necessário.' Depois treina, discreto, até perto do meio-dia (espada e terra)"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/progression.json",
+    "docs/state_format.md",
+    "gm/patron.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala sem correção (duas batidas). Treino: progression.json#training_clock.hours_rule — 20 h em cena = 1 semana do relógio (1 teste d20 com engine train); horas também contam para promoção de rank (#training_days: imperial = campanha inteira). Gravado: espada 1,5 h e terra 1,25 h (primeiro registro em training); nenhuma semana devida (< 20 h), logo nenhum dado. Elementais: só terra (o plano com Edric: só terra à vista; campo longe das janelas), por isso não água/fogo/vento. Formas de treino sem cast (sem custo de mana gravado). Aden age → bênção pequena sem pedido (conhecimento, não consumível), zera PATRON_STINGY. Para no sino do meio-dia (mensageiro selando; Leon indo ao alforje)",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Aceita a condição do irmão, repete para não errar e marca o pátio dos cavalos ao meio-dia",
+      "uses_knowledge": [
+        "K0506"
+      ],
+      "agent_state": {
+        "mood": "leal, com uma tarefa",
+        "intentions": [
+          "Ver o lacre de qualquer carta da casa no alforje do meio-dia; abrir só se necessário, com cautela",
+          "Guardar o segredo do irmão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Bênção devida (PATRON_STINGY 10): vendo a terra subir no treino, oferece sem pedido o que viu no fluxo de mana do filho",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "sereno, de pai que ensina",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ],
+        "next_initiative": {
+          "day": 162006
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada",
+      "value": {
+        "hours": 1.5,
+        "target_rank": "imperial",
+        "tutor": null
+      },
+      "reason": "treino em cena: forma do rei com espada de madeira, ~1h30 (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra",
+      "value": {
+        "hours": 1.25,
+        "target_rank": "imperial",
+        "tutor": null
+      },
+      "reason": "treino em cena: terra sem canto, ~1h15 (progression.json#training_clock.hours_rule)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden: na terra muda eu seguro a forma por hábito depois de a terra já obedecer; soltar um instante antes",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jardim, Dante aceita que Leon olhe o alforje do mensageiro dos Goldhart ao meio-dia: só olhar e dizer de quem é o lacre; abrir só se necessário e com cautela. Leon repete a condição e marca o pátio dos cavalos ao meio-dia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    },
+    {
+      "type": "training",
+      "summary": "Dante treina sozinho no campo atrás do pomar, longe das janelas: espada de madeira na forma do rei (~1h30) e terra sem canto, cubos de pedra empilhados no ar sem luz nem coro (~1h15)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sentado na borda do campo, diz a Dante que a terra já lhe obedece antes do fim da palavra que ele não diz; ele espera por hábito; que solte um instante antes",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "conhecimento (Olhos do Pai): no lançamento mudo de terra, Dante segura a forma por hábito um instante depois de a terra já obedecer; soltar antes deixa o encaixe sem ruído (não consumível, sem bônus mecânico)"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Leon vai olhar o lacre do alforje ao meio-dia (só abrir se preciso); Dante treina espada e terra no campo atrás do pomar até o sino; Aden ensina a soltar a forma um instante antes",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 185
+  },
+  "scene": {
+    "time_label": "meio-dia, campo atrás do pomar no Solar Silverhawk",
+    "situation": "Sino do meio-dia. Dante no campo atrás do pomar depois do treino (espada e terra). O mensageiro dos Goldhart sela no pátio dos cavalos; Leon atravessa o pátio na direção do alforje. Aden na borda do campo",
+    "last_image": "A torre de cubos de pedra descendo ao chão sem ruído; o sino do meio-dia; Leon de túnica azul atravessando o pátio dos cavalos",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.",
+      "Esperar no campo o recado de Leon: — Que ele venha até mim.",
+      "Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.",
+      "Voltar ao treino até Leon voltar: — Mais uma torre.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_aden",
+    "npc_mila",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nDante olha o tratado fechado entre os dois, depois o irmão.\n\n— Olhe, mas não abra nada. Só me diga de quem é o lacre.\n\nLeon assente devagar, como quem anota de cabeça.\n\nDante continua, mais baixo:\n\n— Se for abrir, seja cauteloso, e só se for necessário.\n\n— Cauteloso. E só se precisar. — Leon repete as palavras como repetiria uma conta, para não errar depois. Pega o livro, levanta-se e, pela primeira vez na manhã, quase sorri. — Ao meio-dia, no pátio dos cavalos.\n\nVai pela trilha de cascalho, o tratado debaixo do braço, sem pressa nenhuma, do jeito de quem ninguém repara.\n\nDante fica ainda um instante no banco. Depois se levanta.\n\nO campo atrás do pomar é um pedaço de terra batida que já foi horta e hoje é só capim baixo e pedras soltas, longe das janelas da casa e da ala dos hóspedes. Ninguém vai até lá antes do meio-dia, a não ser as galinhas que fogem do galinheiro. Dante leva uma espada de treino de madeira tirada do cabide do pátio, pesada, sem fio, e mais nada.\n\nComeça pela espada.\n\nNão há adversário; há o ar. Ele corta de cima, devagar, e para a lâmina de madeira a um dedo do chão. Corta de lado e para no mesmo ponto. Repete. A forma do rei não é bonita de se olhar; é econômica, sem floreio, cada passo terminando onde o próximo começa. Na terceira hora da manhã a camisa já está colada nas costas, e a madeira assobia baixo a cada corte, sempre a mesma nota.\n\nQuando o sol passa da copa das macieiras, ele troca a espada pela terra.\n\nSem canto, sem luz. A terra do campo sobe da palma em pequenos cubos de pedra, do tamanho de um punho, e ele os empilha no ar, um sobre o outro, sem tocá-los. Cinco. Dez. Vinte. Desfaz a torre de uma vez e a refaz do outro lado, cada pedra no mesmo lugar em que estava. O som é só o raspar miúdo de pedra em pedra, como cascalho num balde. Nenhum azul. Nenhum coro. Só terra obedecendo, como terra de qualquer mago faria, se qualquer mago fosse tão preciso.\n\nNa borda do campo, Aden está sentado numa pedra grande, o manto branco aberto sobre o capim, os olhos fechados voltados para a torre de cubos. A cabeça acompanha as pedras subindo, uma a uma. Na décima primeira, ela para.\n\nA voz chega de lá, baixa, em três batidas:\n\n*A terra já te obedece antes do fim da palavra que não dizes. Tu esperas por hábito. Solta um instante antes.*\n\nDante solta um instante antes. A décima primeira pedra sobe e encaixa sem o raspar.\n\nO resto da manhã passa assim: pedra, espada, pedra. Ninguém vem. Uma galinha atravessa o campo, olha para a torre no ar e vai embora sem opinião.\n\nEntão, da casa, o sino da capela começa a bater o meio-dia.\n\nNa primeira badalada, ouve-se do lado dos estábulos um cavalo relinchando e o barulho de cascos no pátio dos cavalos: o mensageiro dos Goldhart está selando. Na terceira, uma figura magra de túnica azul atravessa o pátio, sem pressa, na direção do alforje.\n\nDante baixa a mão. A torre de pedra desce inteira para o chão, sem um ruído.\n\n1. Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.\n2. Esperar no campo o recado de Leon: — Que ele venha até mim.\n3. Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.\n4. Voltar ao treino até Leon voltar: — Mais uma torre.\n5. Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?\n6. Outra ação (descreva)",
+  "revision_after": 60,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 720,
+    "label": "K450 Primavera 3, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000090",
+      "E000091",
+      "E000092"
+    ],
+    "knowledge": [
+      "K0509",
+      "K0510",
+      "K0511",
+      "K0512",
+      "K0513",
+      "K0514"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:25:59+00:00",
+  "seal": "896a52856e7040b8b6985d275ab272ed8705c12be662cfb7c5fd40f905a2a184"
+}

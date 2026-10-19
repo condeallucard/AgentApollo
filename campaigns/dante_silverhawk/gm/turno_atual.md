@@ -1,54 +1,50 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-Dante não se levanta do banco. Olha o livro debaixo do dedo de Leon, depois o irmão.
+Dante olha o tratado fechado entre os dois, depois o irmão.
 
-— Eu sei, por isso falei que era mania própria.
+— Olhe, mas não abra nada. Só me diga de quem é o lacre.
 
-Leon pisca, como quem esperava uma negação e recebeu uma porta aberta.
+Leon assente devagar, como quem anota de cabeça.
 
-Dante continua, no mesmo tom baixo:
+Dante continua, mais baixo:
 
-— Isso quer dizer que é uma magia minha.
+— Se for abrir, seja cauteloso, e só se for necessário.
 
-O irmão baixa os olhos para o tratado. O dedo, dentro das páginas, aperta a tira de papel. Por um instante parece que ele vai abrir o livro de novo e mostrar alguma coisa. Não abre.
+— Cauteloso. E só se precisar. — Leon repete as palavras como repetiria uma conta, para não errar depois. Pega o livro, levanta-se e, pela primeira vez na manhã, quase sorri. — Ao meio-dia, no pátio dos cavalos.
 
-Dante acrescenta:
+Vai pela trilha de cascalho, o tratado debaixo do braço, sem pressa nenhuma, do jeito de quem ninguém repara.
 
-— Foi o que o mago anotou.
+Dante fica ainda um instante no banco. Depois se levanta.
 
-Leon solta um riso curto pelo nariz, sem alegria nenhuma, o riso de quem faz contas e entende o resultado antes de terminar. O que o mago escreveu é o que Wishiru vai ler. E o que Wishiru ler vira verdade, para quem não estava no pátio.
+O campo atrás do pomar é um pedaço de terra batida que já foi horta e hoje é só capim baixo e pedras soltas, longe das janelas da casa e da ala dos hóspedes. Ninguém vai até lá antes do meio-dia, a não ser as galinhas que fogem do galinheiro. Dante leva uma espada de treino de madeira tirada do cabide do pátio, pesada, sem fio, e mais nada.
 
-— Mas te repito a mesma pergunta: para que quer saber uma verdade que vai te trazer peso?
+Começa pela espada.
 
-As palavras caem no jardim e Leon as reconhece. Foram quase as mesmas na biblioteca, com as portadas fechadas e uma faísca azul que não ardia. Ele olha para o peito, onde naquela manhã um sino tocou por dentro, e enfim se senta na ponta do banco, o livro sobre os joelhos.
+Não há adversário; há o ar. Ele corta de cima, devagar, e para a lâmina de madeira a um dedo do chão. Corta de lado e para no mesmo ponto. Repete. A forma do rei não é bonita de se olhar; é econômica, sem floreio, cada passo terminando onde o próximo começa. Na terceira hora da manhã a camisa já está colada nas costas, e a madeira assobia baixo a cada corte, sempre a mesma nota.
 
-Dante termina, sem pressa:
+Quando o sol passa da copa das macieiras, ele troca a espada pela terra.
 
-— Eu não te dizer é um ato de proteção.
+Sem canto, sem luz. A terra do campo sobe da palma em pequenos cubos de pedra, do tamanho de um punho, e ele os empilha no ar, um sobre o outro, sem tocá-los. Cinco. Dez. Vinte. Desfaz a torre de uma vez e a refaz do outro lado, cada pedra no mesmo lugar em que estava. O som é só o raspar miúdo de pedra em pedra, como cascalho num balde. Nenhum azul. Nenhum coro. Só terra obedecendo, como terra de qualquer mago faria, se qualquer mago fosse tão preciso.
 
-`🎲 Dante pede que Leon deixe a pergunta: sem dado, a palavra dele basta · o irmão dá mais do que lhe pediram`
+Na borda do campo, Aden está sentado numa pedra grande, o manto branco aberto sobre o capim, os olhos fechados voltados para a torre de cubos. A cabeça acompanha as pedras subindo, uma a uma. Na décima primeira, ela para.
 
-Leon fica calado um tempo. Uma abelha pousa na capa de couro do tratado, anda até a borda e vai embora. Na beira do canteiro, Aden, sentado no murinho, inclina a cabeça para o lado, os olhos fechados voltados para os dois irmãos no banco. As mangas vazias pendem quietas. Não diz nada.
+A voz chega de lá, baixa, em três batidas:
 
-Leon fecha o livro de vez e o deixa no banco, entre ele e Dante.
+*A terra já te obedece antes do fim da palavra que não dizes. Tu esperas por hábito. Solta um instante antes.*
 
-— Na biblioteca você me perguntou o que eu faria com a resposta — diz, devagar. — Eu respondi com as contas da vila. Com o mensageiro do padre.
+Dante solta um instante antes. A décima primeira pedra sobe e encaixa sem o raspar.
 
-Empurra os óculos para cima, mas não para discordar. Só para ver melhor o irmão.
+O resto da manhã passa assim: pedra, espada, pedra. Ninguém vem. Uma galinha atravessa o campo, olha para a torre no ar e vai embora sem opinião.
 
-— Então não pergunto mais. Fico com a parte que dá para carregar.
+Então, da casa, o sino da capela começa a bater o meio-dia.
 
-Olha para a casa, para a ala dos hóspedes, onde Ivo guarda a carta lacrada.
+Na primeira badalada, ouve-se do lado dos estábulos um cavalo relinchando e o barulho de cascos no pátio dos cavalos: o mensageiro dos Goldhart está selando. Na terceira, uma figura magra de túnica azul atravessa o pátio, sem pressa, na direção do alforje.
 
-— O mensageiro dos Goldhart sai ao meio-dia. A carta do padre Anselm só vai no fim da estação, e essa eu já sei por quem passa. — Uma pausa, e a voz dele baixa. — Mas se sair hoje mais alguma carta desta casa nesse alforje, eu vejo o lacre antes. Ninguém repara em mim no pátio dos cavalos. Nunca repararam.
+Dante baixa a mão. A torre de pedra desce inteira para o chão, sem um ruído.
 
-Ele vira o rosto para Dante, os dedos manchados de tinta entrelaçados sobre o joelho.
-
-— Quer que eu olhe?
-
-1. Aceitar a ajuda de Leon: — Olhe. E me diga o que vir.
-2. Recusar com cuidado: — Não. Isso eu carrego sozinho.
-3. Aceitar com uma condição: — Olhe, mas não abra nada. Só me diga de quem é o lacre.
-4. Ir com ele: — Vamos juntos ao pátio dos cavalos ao meio-dia.
-5. Perguntar a Aden, em pensamento: — Pai, o que o senhor vê nele?
+1. Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.
+2. Esperar no campo o recado de Leon: — Que ele venha até mim.
+3. Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.
+4. Voltar ao treino até Leon voltar: — Mais uma torre.
+5. Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?
 6. Outra ação (descreva)

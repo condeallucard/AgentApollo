@@ -3,7 +3,7 @@
     "day": 162002,
     "minute": 360
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",

@@ -1,0 +1,84 @@
+{
+  "turn": "T000063",
+  "session": "S0005",
+  "base_revision": 60,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 720
+  },
+  "player_input": "checkpoint /fechar sem encerrar S0005: ganchos dos fios",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Checkpoint /fechar sem encerrar a sessão (cena continua ao meio-dia): ganchos atualizados pela revisão (session review)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "No gabinete (dia 3), a carta de Ivo saiu dizendo que a casa irá a Wishiru; Edric aceitou o plano de Dante de mostrar ali só magia de terra; conselho curto no dia 11; Wishiru até o fim da primavera",
+      "reason": "checkpoint S0005: gabinete"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Ivo não atravessou a pele de Dante e o perguntou do elemento; Dante respondeu que sua moeda é o silêncio e que Ivo saberá quando virar família; Leon sabe que a magia é do irmão e não pergunta mais; Dante treina só terra à vista",
+      "reason": "checkpoint S0005: gabinete e jardim"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_milis].hook",
+      "value": "O padre Anselm escreve a Wishiru no fim de cada estação; um cavalariço chamou Dante de santo; ao meio-dia do dia 3 Leon olha os lacres do alforje dos Goldhart (abrir só se preciso); por ora, nada chegou à Igreja",
+      "reason": "checkpoint S0005: o alforje do meio-dia"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 61,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 720,
+    "label": "K450 Primavera 3, 12:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:26:29+00:00",
+  "seal": "07166d6ff69aff1d643c36c6fc7a5fcc9e637125810d6619f990f02a3e9c7b27"
+}

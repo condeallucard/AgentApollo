@@ -577,6 +577,26 @@
         "day": 162002,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "Aden, sentado na borda do campo, diz a Dante que a terra já lhe obedece antes do fim da palavra que ele não diz; ele espera por hábito; que solte um instante antes",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0512",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
     }
   ]
 }

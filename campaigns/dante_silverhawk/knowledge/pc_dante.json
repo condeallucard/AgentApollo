@@ -2016,6 +2016,83 @@
         "day": 162002,
         "turn": "T000060"
       }
+    },
+    {
+      "belief": "No jardim, Dante aceita que Leon olhe o alforje do mensageiro dos Goldhart ao meio-dia: só olhar e dizer de quem é o lacre; abrir só se necessário e com cautela. Leon repete a condição e marca o pátio dos cavalos ao meio-dia",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0509",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Dante treina sozinho no campo atrás do pomar, longe das janelas: espada de madeira na forma do rei (~1h30) e terra sem canto, cubos de pedra empilhados no ar sem luz nem coro (~1h15)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000091",
+      "confidence": "high",
+      "id": "K0511",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Aden, sentado na borda do campo, diz a Dante que a terra já lhe obedece antes do fim da palavra que ele não diz; ele espera por hábito; que solte um instante antes",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0513",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Aden: na terra muda eu seguro a forma por hábito depois de a terra já obedecer; soltar um instante antes",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0514",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
     }
   ]
 }

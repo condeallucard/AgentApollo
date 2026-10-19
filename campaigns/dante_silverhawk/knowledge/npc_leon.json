@@ -1026,6 +1026,26 @@
         "day": 162002,
         "turn": "T000060"
       }
+    },
+    {
+      "belief": "No jardim, Dante aceita que Leon olhe o alforje do mensageiro dos Goldhart ao meio-dia: só olhar e dizer de quem é o lacre; abrir só se necessário e com cautela. Leon repete a condição e marca o pátio dos cavalos ao meio-dia",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0510",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000062"
+      }
     }
   ]
 }

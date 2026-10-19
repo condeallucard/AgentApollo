@@ -682,6 +682,72 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jardim, Dante aceita que Leon olhe o alforje do mensageiro dos Goldhart ao meio-dia: só olhar e dizer de quem é o lacre; abrir só se necessário e com cautela. Leon repete a condição e marca o pátio dos cavalos ao meio-dia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000090",
+      "turn": "T000062",
+      "day": 162002,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dante treina sozinho no campo atrás do pomar, longe das janelas: espada de madeira na forma do rei (~1h30) e terra sem canto, cubos de pedra empilhados no ar sem luz nem coro (~1h15)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000091",
+      "turn": "T000062",
+      "day": 162002,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sentado na borda do campo, diz a Dante que a terra já lhe obedece antes do fim da palavra que ele não diz; ele espera por hábito; que solte um instante antes",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "conhecimento (Olhos do Pai): no lançamento mudo de terra, Dante segura a forma por hábito um instante depois de a terra já obedecer; soltar antes deixa o encaixe sem ruído (não consumível, sem bônus mecânico)"
+      },
+      "id": "E000092",
+      "turn": "T000062",
+      "day": 162002,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

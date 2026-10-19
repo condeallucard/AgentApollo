@@ -1,31 +1,30 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "manhã, jardim das roseiras no Solar Silverhawk",
+  "time_label": "meio-dia, campo atrás do pomar no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_leon",
     "npc_aden"
   ],
-  "situation": "Jardim das roseiras. Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa que saia no alforje do mensageiro dos Goldhart ao meio-dia; espera a resposta de Dante. Aden no murinho",
+  "situation": "Sino do meio-dia. Dante no campo atrás do pomar depois do treino (espada e terra). O mensageiro dos Goldhart sela no pátio dos cavalos; Leon atravessa o pátio na direção do alforje. Aden na borda do campo",
   "recent": [
-    "Gabinete: Edric decide que a carta diga que o castelão verá Dante em Wishiru com o pai; Ivo acrescenta e lacra; Dante pergunta o nível de Ivo: Santo de Água (Wishiru, não Ranoa), vento um degrau abaixo; Ivo devolve: em qual elemento e até onde?",
     "Gabinete: Dante recusa dizer o elemento ('A minha moeda é o silêncio') e diz a Ivo que saberá quando virar família; Ivo espera o casamento com gosto e sai com a carta (mensageiro ao meio-dia); Edric aprova e pergunta o que Dante mostrará ao castelão em Wishiru",
     "Gabinete: Dante propõe mostrar só terra em Wishiru; Edric concorda (a pele fica como o mago escreveu; nada de luz, coro nem da cura), elogia ('pensa como um senhor') e libera a manhã até o mensageiro do meio-dia",
     "Jardim: Dante espera no banco das roseiras; Leon vem da biblioteca com um tratado e diz que Touki não acende nem tem cor, em livro nenhum",
-    "Jardim: Dante diz a Leon que é magia dele, a que o mago anotou, e que não contar é proteção; Leon deixa a pergunta e oferece ver os lacres do alforje dos Goldhart ao meio-dia"
+    "Jardim: Dante diz a Leon que é magia dele, a que o mago anotou, e que não contar é proteção; Leon deixa a pergunta e oferece ver os lacres do alforje dos Goldhart ao meio-dia",
+    "Leon vai olhar o lacre do alforje ao meio-dia (só abrir se preciso); Dante treina espada e terra no campo atrás do pomar até o sino; Aden ensina a soltar a forma um instante antes"
   ],
-  "last_image": "O tratado fechado no banco entre os dois irmãos; os dedos manchados de tinta de Leon sobre o joelho",
+  "last_image": "A torre de cubos de pedra descendo ao chão sem ruído; o sino do meio-dia; Leon de túnica azul atravessando o pátio dos cavalos",
   "pending_menu": {
     "options": [
-      "Aceitar a ajuda de Leon: — Olhe. E me diga o que vir.",
-      "Recusar com cuidado: — Não. Isso eu carrego sozinho.",
-      "Aceitar com uma condição: — Olhe, mas não abra nada. Só me diga de quem é o lacre.",
-      "Ir com ele: — Vamos juntos ao pátio dos cavalos ao meio-dia.",
-      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê nele?"
+      "Ir ao pátio dos cavalos e ficar à vista: — Leon. Eu fico aqui, olhando.",
+      "Esperar no campo o recado de Leon: — Que ele venha até mim.",
+      "Ir ver o mensageiro partir de longe, da torre: — Mila. Comigo, à torre.",
+      "Voltar ao treino até Leon voltar: — Mais uma torre.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê no alforje?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000060"
+    "served_turn": "T000062"
   },
   "pending_question": null,
-  "updated_turn": "T000060"
+  "updated_turn": "T000063"
 }

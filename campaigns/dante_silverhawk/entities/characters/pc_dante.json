@@ -492,7 +492,18 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 1.5,
+      "target_rank": "imperial",
+      "tutor": null
+    },
+    "terra": {
+      "hours": 1.25,
+      "target_rank": "imperial",
+      "tutor": null
+    }
+  },
   "inventory": {
     "carried": [
       {

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 3, ~08:55, jardim das roseiras (S0005 aberta). Último turno T000060: Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa no alforje do mensageiro dos Goldhart ao meio-dia; espera a resposta. Aden deve bênção pequena na próxima cena em que agir (PATRON_STINGY, 10 turnos). Aguardar a escolha do jogador no menu de gm/turno_atual.md.
-- **Escrito em:** 2026-10-19 23:06 UTC
+- **Próximo passo:** Meio-dia do dia 3: sino; mensageiro dos Goldhart selando; Leon vai olhar os lacres do alforje. Dante no campo atrás do pomar, depois do treino
+- **Escrito em:** 2026-10-19 23:26 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
