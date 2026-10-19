@@ -48,6 +48,15 @@ class SpeakMagicTest(SandboxCase):
         r = magic.plan_cast(c, MAGA, "fogo", "avancado")["cast"]
         self.assertEqual((r["chant"], r["amplifies"]), (None, False))  # fogo não é silencioso: encanta por necessidade
 
+    def test_chosen_chant_is_the_players(self):
+        """Achado do Grok Bot (dante_silverhawk T000020): `--chant nome` sem o jogador dizer o nome. Sem pedido vale o pleno
+        (decisão 5); outro canto é pedido do jogador, e o texto do canto é fala do PC."""
+        c = self.reopen()
+        said = lambda **kw: any("canto nome escolhido" in w for w in magic.plan_cast(c, MAGA, "agua", "avancado", **kw)["warnings"])
+        self.assertFalse(said())
+        self.assertFalse(said(chant="pleno"))
+        self.assertTrue(said(chant="nome"))
+
     def test_route_by_effect_picks_rank_and_overcharge(self):
         """Decisão 1: o DM lê o efeito na escada (ranks.json#impact_scale…) e o engine escolhe o feitiço no maior rank
         ≤ min(ficha, escala) e a menor sobrecarga que chega lá; acima do tanque, não alcança."""
@@ -126,6 +135,21 @@ class SpeakMagicTest(SandboxCase):
         with self.assertRaises(ValidationFailed) as ctx:  # sem o teste de CON no turno
             apply_turn(self.reopen(), tid)
         self.assertIn("CAST_MIXED_CHECK", ctx.exception.report.codes())
+
+    def test_healing_cast_shows_the_healing_scale_not_damage(self):
+        """Achado do Grok Bot (dante_silverhawk T000014): a cura saía com "dano 4d8 × 2.5". Cura e desintoxicação
+        (rules/magic.json#healing_table.applies_to) medem pela escada da cura (SM §15); o fogo segue com dano."""
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_cura.json",
+                   maga({"cura": "santo", "desintoxicacao": "santo", "fogo": "avancado"}, ["cura"], cid="npc_cura"))])
+        c, table = self.reopen(), self.u.rules("magic")["healing_table"]
+        for disc in ("cura", "desintoxicacao"):
+            res = magic.plan_cast(c, "npc_cura", disc, "avancado", forma="luz azul")
+            self.assertEqual((res["cast"]["damage"], res["cast"]["healing"]), (None, table[res["cast"]["effective_rank"]]))
+            self.assertNotRegex(res["line"] + res["provenance"], r"dano \d")
+            self.assertIn("cura: ", res["line"])
+        fire = magic.plan_cast(c, "npc_cura", "fogo", "avancado", forma="chama")["cast"]
+        self.assertEqual((fire["damage"], "healing" in fire), ("4d8", False))
 
 
 if __name__ == "__main__":

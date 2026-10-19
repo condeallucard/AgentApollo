@@ -83,6 +83,10 @@ def cmd_turn_new(args) -> int:
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
     text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
+    n = turns.actions_in(args.input or "")
+    if n > 1:
+        text += (f"\n✂️ {n} ações na fala do jogador: a rolagem fica presa ao turno, então dividir (um turno por decisão) é "
+                 f"agora, antes de rolar; junto, é um turno composto enxuto")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
     patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
@@ -163,6 +167,18 @@ def cmd_scale(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+def _loose(c: Campaign, args) -> list[dict]:
+    """Rolagem sem --turn fica só no dice/log, fora de turno (achado do Grok Bot, dante_silverhawk T000020)."""
+    if args.turn:
+        return []
+    tid = turns.next_turn_id(c)
+    rel = f"turns/{tid}.json"
+    hint = f"o {tid} está proposto: --turn {tid}" if c.exists(rel) and c.load(rel).get("status") == "proposed" else "`turn new` antes"
+    return [{"code": "ROLL_UNATTACHED", "message": f"sem --turn o dado fica só no dice/log; se é da cena, {hint} na próxima "
+                                                   f"rolagem, e esta vale como saiu (rolar de novo é escolher dado): cite o "
+                                                   f"id do dice/log na resolution"}]
+
+
 def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
@@ -171,12 +187,13 @@ def cmd_check(args) -> int:
             raise EngineError("BAD_ARGS", "diga quem resiste: --dc <forma> (mundo:C, vs:<quem>…) ou --disputa <caso> --vs <id>")
         res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
                                  vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
-        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x))
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x),
+                    warnings=_loose(c, args))
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo)
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("band"), res.get("casual"),
-                                                       res["scale"], res.get("failure")) if x))
+                                                       res["scale"], res.get("failure")) if x), warnings=_loose(c, args))
 
 
 def cmd_cast(args) -> int:
@@ -201,10 +218,11 @@ def cmd_cast(args) -> int:
     lines += [res["line"], res["provenance"]]
     if args.escala:
         u = c.universe
-        what = [f"{t}: {d}" for t, d in (("dano/área", (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
-                                         ("obra", ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
-                                         ("cura", (u.rules("magic").get("healing_table") or {}).get(args.escala)
-                                          if args.discipline == "cura" else None)) if d]
+        heal = u.rules("magic").get("healing_table") or {}
+        heals = args.discipline in heal.get("applies_to", [])  # cura não é devastação (achado do Grok Bot, dante T000014)
+        what = [f"{t}: {d}" for t, d in (("dano/área", None if heals else (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
+                                         ("obra", None if heals else ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
+                                         ("cura", heal.get(args.escala) if heals else None)) if d]
         lines.append(f"📐 efeito pedido {args.escala}: " + " · ".join(what) + " (narrar nesse tamanho)")
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
     return _out(args, True, res, "\n".join(lines), warnings=warns)
@@ -213,7 +231,7 @@ def cmd_cast(args) -> int:
 def cmd_initiative(args) -> int:
     c = Campaign.open(args.campaign)
     res = checks.run_initiative(c, [a.strip() for a in args.actors.split(",") if a.strip()], turn=args.turn)
-    return _out(args, True, res, res["line"])
+    return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
 def cmd_attack(args) -> int:
@@ -223,7 +241,7 @@ def cmd_attack(args) -> int:
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade)
-    return _out(args, True, res, res["line"])
+    return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
 def cmd_train(args) -> int:
@@ -271,7 +289,7 @@ def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
     res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
                             thread=args.thread, serves=args.serves)
-    return _out(args, True, res, res["line"], warnings=res["warnings"])
+    return _out(args, True, res, res["line"], warnings=res["warnings"] + _loose(c, args))
 
 
 def cmd_time_advance(args) -> int:

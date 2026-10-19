@@ -44,6 +44,12 @@ def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor
     }
 
 
+def actions_in(player_input: str) -> int:
+    """Ações numeradas na fala do jogador ("(1) … (2) …", "1. … 2) …"): a rolagem fica presa ao turno, então dividir é
+    antes de rolar (achado do Grok Bot, dante_silverhawk T000014: quatro ações, TURN_LARGE depois do oráculo e dos casts)."""
+    return len(set(re.findall(r"(?:^|\s)\(?(\d{1,2})[).](?=\s)", player_input or "")))
+
+
 def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tuple[str, bool]:
     """Cria ``turns/T*.json`` (proposto). Devolve (id, já_existia)."""
     tid = next_turn_id(c)

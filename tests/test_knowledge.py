@@ -13,6 +13,7 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
+from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.knowledge import knowledge_ids, knowledge_of, who_knows
 
@@ -71,6 +72,28 @@ class KnowledgeTest(SandboxCase):
         self.assertEqual(mine, [seen])
         res = self.play(events=[ev], knowledge_changes=[dict(d, holder=h) for d in ded for h in ("npc_carla", "npc_bruno", PC)])
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])  # todos deduziram: nada vaza
+
+    def test_names_alone_do_not_make_a_leak(self):
+        """Achado do Grok Bot (dante_silverhawk T000019): a dedução de Greta e o summary do desjejum só dividiam o nome
+        e 'tarde', no limiar. Nome de personagem diz quem, não o que se deduziu, e sai da conta (no histórico: dante 7 → 3
+        avisos; klein 7 → 7, um falso a menos e um vazamento real a mais, T000023)."""
+        ev = {"type": "social", "summary": "Bruno chama Carla para a tarde; Carla olha para Bruno", "location": "loc_vila",
+              "actors": ["npc_bruno", "npc_carla"], "witnesses": [PC], "importance": 3}
+        ded = [{"holder": "npc_carla", "item": {"belief": "Bruno sabe de alguma coisa sobre a conversa da tarde",
+                                                "about": ["npc_bruno"], "source": "deduced"}}]
+        res = self.play(events=[ev], knowledge_changes=ded)
+        self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
+
+    def test_invalid_source_and_confidence_list_the_valid_values(self):
+        """Achado do Grok Bot (dante_silverhawk T000019–T000020): '--source read' e '--confidence 0.8' eram recusados sem
+        dizer o que vale (engine/knowledge.py SOURCES, CONFIDENCE)."""
+        for item, valid in (({"source": "read"}, "witnessed, told, rumor"), ({"source": "told", "via": "npc_bruno",
+                                                                             "confidence": "0.8"}, "high, medium, low")):
+            tid = self.propose(knowledge_changes=[{"holder": "npc_carla", "item": dict(item, belief="a ponte caiu")}])
+            with self.assertRaises(ValidationFailed) as ctx:
+                apply_turn(self.reopen(), tid)
+            self.assertIn(valid, " ".join(e["message"] for e in ctx.exception.report.errors))
+            turns_mod.discard_turn(self.reopen(), tid)
 
     def test_npc_cannot_use_unknown_knowledge(self):
         secret = self.kid("_faction_fac_guarda", "patrulha")
@@ -198,6 +221,15 @@ class NpcDecisionStateTest(SandboxCase):
         self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 0)
         self.play()
         self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 1)
+
+    def test_reflections_are_appended_not_replaced(self):
+        """Achado do Grok Bot (dante_silverhawk T000016): a reflexão nova pelo agent_state da decisão apagava a antiga (o merge
+        trocava a lista). Reflexão é histórico (gm/memory.md): acrescenta, e a que já está não se repete."""
+        old, new = {"day": 162000, "text": "a filha guarda segredo"}, {"day": 162001, "text": "a filha é leal"}
+        for refl in ([old], [new], [old, new]):
+            self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "pensa na filha", "uses_knowledge": [], "perceived": [],
+                                      "agent_state": {"reflections": refl, "mood": "quieto"}}])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["reflections"], [old, new])
 
     def test_decision_by_unknown_or_player_character_is_refused(self):
         tid = self.propose(npc_decisions=[{"npc": PC, "decision": "o jogador decide pelo PC, não o GM"}])

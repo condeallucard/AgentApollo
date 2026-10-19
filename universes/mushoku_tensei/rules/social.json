@@ -45,6 +45,15 @@
     "travel": "feito notável → rumor local em DIAS, regional em MESES, sempre distorcido; dentro dos muros de uma cidade grande, em HORAS (SM §24-A)",
     "racial": "raças temidas carregam fama negativa DE NASCENÇA que feito nenhum apaga rápido",
     "sourcing": "renome que sobe ou reputação que muda numa região exige, no mesmo turno, evento ali (o local do evento está na cadeia da região ou ela na dele) ou rumor nascido ou entregue na cadeia da região (FAME_UNSOURCED); exceção global: reason 'sete_potencias:<assento>' (monumentos)",
+    "gain": {"source": "SM §28 (renome = 'quantos ouviram'); faixas e trava = rpg_adaptation: PF2e GM Core, Reputation (favor 1/2/5; o tier alto ignora o favor pequeno) e Blades in the Dark (rep 2 por golpe, −1 por tier abaixo), medidas nas 11 mudanças das mesas klein_caelwyn e dante_silverhawk (+3 a +10); decisão do autor de 2026-10-19 (achado do Grok Bot, dante_silverhawk T000020); docs/research/grokbot_dante_t18_t20.md",
+      "rule": "quando o feito ou a notícia chega à região (evento ali ou rumor entregue), o renome sobe pelo público que a ouviu ali, e o GM escolhe dentro da faixa",
+      "by_audience": {
+        "poucos": {"who": "uma casa, até ~10 pessoas (criados, uma mesa)", "renome": [1, 3], "ignored_from": 30},
+        "dezenas": {"who": "uma rua, um salão, uma taverna", "renome": [4, 6], "ignored_from": 60},
+        "centenas": {"who": "uma praça, a corte, uma batalha vista, a cidade", "renome": [8, 12]},
+        "regiao": {"who": "a região inteira (canção de bardo, decreto, guerra)", "renome": [15, 20]}
+      },
+      "lock": "público que já ouviu não sobe o renome de novo: com o renome da região em 'ignored_from' ou acima, esse público não move o número (o feito pequeno de quem já é famoso vira só rumor)"},
     "names": {"source": "rpg_adaptation: SM §28 (limpar o nome, próprio ou de outro) e SM §29 (party com nome próprio: 'o nome vira marca e fama')",
       "rule": "a fama é do nome que a região conhece: o que o PC faz sob outro nome (profile.aliases, guild.alias) vai para world/fame.json#names.<nome>.regions, e o rumor que o conhece por esse nome leva 'as': '<nome>'. O nome verdadeiro não ganha a fama do outro enquanto a região não souber quem ele é; quando souber, um rumor que ligue os dois carrega a fama de um para o outro. O limiar da reação à anomalia vale para cada nome (achado klein_caelwyn T000104: o Wyn)"},
     "anomaly_reaction": {"source": "L-ORG §3, §6; canon org_igreja_milis#reaction_to_anomaly", "renome_threshold": 60, "threshold_source": "rpg_adaptation",

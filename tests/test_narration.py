@@ -85,6 +85,20 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(res["ROLLS"])
         self.assertFalse(res["CONSEQUENCE"])
 
+    def test_oracle_roll_must_show(self):
+        """Achado do Grok Bot (dante_silverhawk T000020): oráculo anexado, narração sem a linha 🔮, e a auditoria deu 100 %:
+        ela só olhava `rolls`. O d100 é rolagem visível como as outras (policies/narration.md §6 item 2; no klein, 86 de 89
+        oráculos aparecem)."""
+        def rolls_ok(text: str, question: str) -> bool:
+            tid = self.propose(menu=MENU, narrative=text)
+            checks.run_oracle(self.reopen(), "provavel", question, why="a vila vive do rio e a cena não diz", turn=tid,
+                              rng=lambda sides: 39)
+            apply_turn(self.reopen(), tid)
+            return {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [tid])["turns"][0]["checks"]}["ROLLS"]
+
+        self.assertFalse(rolls_ok(GOOD, "Chove na vila?"))
+        self.assertTrue(rolls_ok("🔮 Oráculo (provavel, 70%): Venta na vila? → d100 = 39 → SIM\n\n" + GOOD, "Venta na vila?"))
+
     def test_first_appearance_needs_a_body(self):
         npc = character("npc_elsa", name="Elsa", location="loc_vila")
         npc["profile"]["appearance"] = "ruiva sardenta de tranças longas, avental de ferreira"

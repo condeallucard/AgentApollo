@@ -15,7 +15,7 @@ python3 -m engine narration <c> --turn T…
 | Critério | O que confere |
 |---|---|
 | `MENU` | 5 opções numeradas + "6. Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
-| `ROLLS` | cada rolagem com 🎲, e ⚙️ quando há CD |
+| `ROLLS` | cada rolagem com 🎲 ou 🔮, e ⚙️ quando há CD |
 | `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa |
 | `AGENCY` | nada de sentir, pensar ou decidir pelo PC |
 | `REGISTER` | piso de parágrafos (vida 2, tensão 3, épico 5), sem teto |

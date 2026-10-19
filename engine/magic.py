@@ -214,6 +214,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     damage = u.rules("ranks")["spell_damage"].get(effective_rank)
     if narrative:
         damage = "narrative"
+    healing = mr.get("healing_table") or {}
+    heals = discipline in healing.get("applies_to", [])
+    if heals:  # cura e desintoxicação não ferem: a escala é a da cura (achado do Grok Bot, dante_silverhawk T000014)
+        damage = "narrative" if narrative else None
     if failed:
         effective_rank, damage, narrative = None, None, False
 
@@ -236,11 +240,16 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
     if chant and not can_silent:
         warnings.append("quem não domina a disciplina em silêncio encanta por necessidade: o canto não amplifica (SM §17)")
+    default_chant = mr["amplification_chant"]["default_for_silent_casters"]
+    if amplifies and chant != default_chant:  # achado do Grok Bot, dante_silverhawk T000020: --chant nome sem o jogador dizer
+        warnings.append(f"canto {chant} escolhido: o tipo é pedido do jogador (sem pedido, vale o {default_chant}); o texto "
+                        f"do canto é fala do PC, só o que ele escreveu (policies/narration.md §1)")
     if stage.get("exhaustion_condition"):
         warnings.append(f"liberação total: grave a condição '{stage['exhaustion_condition']}' no caster neste turno "
                         f"(horas de vulnerabilidade real, SM XI-5)")
     if stage.get("witnesses_fame"):
-        warnings.append("liberação visível: testemunhas = fama de anomalia (world/fame.json no mesmo turno, SM XI-5)")
+        warnings.append("liberação visível: testemunhas = fama de anomalia (world/fame.json no mesmo turno, SM XI-5; quanto: "
+                        "rules/social.json#fame.gain)")
 
     rec = {"caster": caster, "discipline": discipline, "spell_rank": spell_rank, "caster_rank": disc_rank,
            "overcharge": overcharge, "chant": chant, "silent": silent, "amplifies": amplifies,
@@ -276,11 +285,16 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
     if damage and damage != "narrative":
         prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
+    cure = healing.get(effective_rank) if heals and effective_rank else None
+    if cure:
+        rec["healing"] = cure
+        prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}])")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +
             (f" · liberação {release}" if release else "") + (f" · {mode}") + (" · FALHOU: não sai" if failed else "") +
             f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
-            (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else ""))
+            (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else "") +
+            (f" · cura: {cure}" if cure else ""))
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
 
 

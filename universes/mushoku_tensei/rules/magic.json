@@ -71,6 +71,8 @@
   "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro", "charged_item": "item carregado (pergaminho, tubo de mana): preparar paga a mana do feitiço e leva o tempo do canto pleno; soltar é uma ação, sem canto, uma vez; rank mínimo avançado (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))"},
   "healing_table": {
     "source": "SM §15 (tabela canônica corrigida e definitiva do projeto)",
+    "applies_to": ["cura", "desintoxicacao"],
+    "applies_to_note": "disciplinas que medem o efeito por esta escada, sem dano (other_healing.desintoxicacao: 'mesma escada de gravidade'); o cast mostra a escala de cura no lugar do dano (achado do Grok Bot, dante_silverhawk T000014)",
     "iniciante": "cortes, contusões, ferimentos superficiais",
     "intermediario": "fraturas, ferimentos profundos, hemorragias",
     "avancado": "lesões graves, órgãos danificados, recuperação acelerada plena",
