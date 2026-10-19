@@ -34,6 +34,8 @@
 
 - 2026-10-19 · dante_silverhawk T000039 · **Jargão de regra vazou na prosa e no menu** («forma Iniciante», «Água Santo», nomes de rank). O jogador pediu prosa limpa; mecânica só nas linhas ⚙️/⚖️/✨. · Corrigido no `gm/turno_atual.md` e no narrative do T000039 (reseal).
 - 2026-10-19 · dante_silverhawk T000040 · **Blut Vene barra antes da esquiva.** O jogador preparou aparar/esquivar para esconder a barreira; o engine (`attack`) barra pelo always-on e as veias aparecem no impacto — Ivo e a galeria viram. · Sugestão: opção de «esquiva prioritária» / `--prefer-dodge` quando o PC quer evitar o contato da barreira (ou aviso no recap: always-on mostra veias se o golpe chega).
+- 2026-10-19 · dante_silverhawk T000040/T000041 · **BUG DE ENGINE (alta): `attack` resolve `always_on_barrier` antes de escala, rolagem e reação** (`engine/checks.py` ~L897–917). Consequência: a barreira se revela em todo golpe ≤ ao rank dela mesmo quando o PC esquivaria ou o atacante falharia por escala (2+ ranks). Erro de GM: chamei `attack` apesar da escala 2+ (devia ser narrativo). Retcon T000041 (Daniel: crítico poderia acertar — justo). · Sugestão (Daniel no main): ordem = escala → rolagem de acerto → reação (aparar/esquiva) → barreira só no que pousa; flag opcional de preferir esquiva; aviso no recap. **Não alterei o engine.**
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
