@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000020–T000022 (`origin/mestre-grokbot`, `b690de9`; 4 abertos) ·
+  **Resolvidos** em `ce3afd1`; registro em `docs/research/grokbot_dante_t21_t22.md`.
+  - **Linhas de dado no meio da prosa (T000021):** regra geral (decisão do autor): `policies/narration.md` §6 itens 2
+    e 3, a linha entra no ponto da história em que acontece, o 🔮 antes do trecho que decide; o `narration_dna` muda.
+    O klein já fazia assim em 64 de 77 turnos. A posição não é auditada (frágil); o **menu em bloco de código** é
+    (`MENU`), e o exemplo do §6 item 5 saiu do bloco.
+  - **Ficha nova copiada de molde (T000021):** `AC_DERIVED` recusa ficha criada no turno com CA acima do teto
+    derivado, com a conta; ficha antiga segue no aviso `AC_UNSOURCED`.
+  - **`turn add` com o pedaço entre aspas (T000021):** um argumento só é o pedaço inteiro.
+  - **Iniciativa de NPC não marcada (T000020–T000022):** turno `meta.*`/`creation.*` não conta como cena nem dispara
+    o aviso (no klein, 15 de 171 turnos relevantes contavam; no dante, 10 de 22); o aviso nomeia o último NPC que
+    decidiu sem a marca.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000018–T000020 (`origin/mestre-grokbot`, `5abc838`; 9 abertos) ·
   **Resolvidos** em `70a4833`, com as decisões do autor pelo pop-up de 2026-10-19; registro em
   `docs/research/grokbot_dante_t18_t20.md`.
