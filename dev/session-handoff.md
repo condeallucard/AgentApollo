@@ -174,8 +174,12 @@
    regra geral** (`narration.md` §6 itens 2–3; o DNA muda). Engine: `MENU` reprova menu em bloco de código;
    `AC_DERIVED` na ficha nova; `turn add` aceita o pedaço entre aspas; turno `meta.*`/`creation.*` fora do contador
    do mundo vivo, e o aviso nomeia o último NPC sem a marca. Pedido do autor: **regra agnóstica para qualquer
-   campanha**. Regras: 178 998 de 179 000 (cortes no §6). OOC do SESSÃO e recado ao Grok entregues no chat. Seguem
-   esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+   campanha**. OOC do SESSÃO e recado ao Grok entregues no chat. Seguem esperando: j3 (T07) e os 3 achados dele,
+   F6, os 9 atritos do replay da poda.
+   **Mais 4 do T000023–T000024** (`1155561`, chegados no fechamento; feitos na mesma leva, `aac59d9`): o 🔮 leva o
+   d100 (§6 item 2); turno que emenda no seguinte vai com `menu: null` (§6 item 4); salto pedido em cena deixa o PC
+   onde estava (`gm/time_and_world.md`, skip item 6); `SUMMARY_MAY_LEAK` do T23 só registro. Pago cortando regra
+   repetida (decisão do autor). Regras: 178 991 de 179 000.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os

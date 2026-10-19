@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000023–T000024 (`origin/mestre-grokbot`, `1155561`; 4 abertos, chegados no
+  fechamento da leva anterior) · **Resolvidos** em `aac59d9`, com as decisões do autor (fazer já; pagar o texto
+  cortando regra repetida); registro em `docs/research/grokbot_dante_t21_t22.md`.
+  - **Linha 🔮 sem o d100 (T000023):** `narration.md` §6 item 2 (o 🔮 leva o d100) e a mensagem do `ROLLS`.
+  - **Turno encadeado sem menu (T000023–T000024):** §6 item 4, turno que emenda no seguinte vai com `menu: null` (o
+    engine já aceitava); o `MENU` reprovado lembra isso.
+  - **Onde fica o PC no salto pedido (T000024):** `gm/time_and_world.md`, skip item 6: fica onde estava, sem ação
+    nova, até o mundo vir a ele.
+  - **`SUMMARY_MAY_LEAK` no visível (T000023):** registro; a dedução que repete o que se viu dispara o aviso; ela
+    leva só a conclusão.
+  - Cortes que pagam o texto: "leitura generosa" (`narration.md` §6 → ponteiro ao `gm_conduct.md`) e "ameaça nova
+    entra no mapa primeiro" (`gm_conduct.md` §5; fica no `governance.md`, no AGENTS §13 e no `agents/world.md`).
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000020–T000022 (`origin/mestre-grokbot`, `b690de9`; 4 abertos) ·
   **Resolvidos** em `ce3afd1`; registro em `docs/research/grokbot_dante_t21_t22.md`.
   - **Linhas de dado no meio da prosa (T000021):** regra geral (decisão do autor): `policies/narration.md` §6 itens 2
