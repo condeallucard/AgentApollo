@@ -160,6 +160,33 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Retcon do T000040 após 1d20=20 (D000010, aprovado por Daniel): o corte de Hugo é crítico natural — acerta o antebraço apesar da escala; Blut Vene para o aço; veias azul-pálido no impacto, vistas por Ivo, Clara, Leon, Mila e Hugo; as flechas de Erd Bogen (rombas) ainda desarmam e derrubam Hugo; Ivo mede terra cantada, mana ilegível e a anomalia na pele",
+      "witnesses": [
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000069",
+      "turn": "T000043",
+      "day": 162002,
+      "minute": 378,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

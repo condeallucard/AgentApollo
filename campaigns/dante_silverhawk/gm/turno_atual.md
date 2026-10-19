@@ -22,11 +22,15 @@ Hugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho nã
 
 Ele desce o mesmo corte de cima — mais raiva, menos linha.
 
-O Todo-Poderoso, contido, mostra o arco um instante antes. Dante pisa fora da linha no último momento. O aço morde a terra batida onde o peito estava. Poeira. Sem toque. Sem veia. Sem som de barreira.
+`🎲 Hugo (espada) → Dante: 1d20 = 20 · crítico natural · acerta apesar da escala`
 
-`⚖️ Hugo (espada Intermediário) → Dante (Rei): falha automática pela escala · esquiva preparada · sem contato`
+O aço encontra o antebraço esquerdo de Dante.
 
-Hugo puxa a lâmina do chão. Os olhos dele arregalam — de raiva, não de azul. Na galeria, Clara viu o desvio. Leon viu. Mila viu. Ivo, no banco, aperta o anel de safira: terra ele já mediu; a mana do homem continua uma casca.
+Não corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.
+
+`⚖️ Blut Vene (barreira): para o golpe · veias só no impacto`
+
+Hugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: terra ele já mediu; isto, na pele, não era terra; a mana do homem continua uma casca.
 
 Dante já move o arco.
 
@@ -36,7 +40,7 @@ A flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. 
 
 Hugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.
 
-Ivo não escreveu. A boca dele se move uma vez, sem voz: terra — e a mana que um Santo não lê.
+Ivo não escreveu. A boca dele se move uma vez, sem voz: terra — a mana que um Santo não lê — e a pele que acendeu azul.
 
 Aden, no batente, mangas vazias, conta o silêncio.
 

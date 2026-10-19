@@ -12,13 +12,13 @@
   "intentions": [
     "Ver o fim desta vida do filho sem saber qual será"
   ],
-  "mood": "sereno",
+  "mood": "sereno, atento ao mago",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000041",
-    "decision": "Pelo papel de patrono após retcon: a barreira não foi mostrada",
+    "turn": "T000043",
+    "decision": "Pelo papel de patrono: a barreira foi vista",
     "uses_knowledge": []
   },
   "reflections": [

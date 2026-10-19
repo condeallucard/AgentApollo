@@ -869,6 +869,24 @@
         "turn": "T000041",
         "reason": "retcon:T000040 (Daniel: crítico poderia acertar; attack barrado sem dado / escala 2+ = falha; reação preparada = esquiva; ninguém viu veias)"
       }
+    },
+    {
+      "id": "F0049",
+      "statement": "No pátio do Solar ao amanhecer do dia 3, testemunhas (Ivo, Clara, Leon, Mila, Hugo) viram veias azul-pálido na pele de Dante no ponto em que a espada de Hugo bateu (crítico natural), e as viram sumir",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "magia",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000043",
+        "day": 162002,
+        "by": "event"
+      }
     }
   ]
 }

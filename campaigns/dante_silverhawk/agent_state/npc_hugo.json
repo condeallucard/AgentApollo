@@ -10,15 +10,16 @@
   ],
   "plan": null,
   "intentions": [
+    "Entender o que parou a espada",
     "Não parecer fraco diante da Goldhart"
   ],
-  "mood": "derrotado, furioso",
+  "mood": "derrotado, assustado por baixo da raiva",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000041",
-    "decision": "Pelo papel NPC após retcon: humilhado pelo erro e pelas flechas; sem o susto do azul",
+    "turn": "T000043",
+    "decision": "Pelo papel NPC após nat20: acertou e mesmo assim caiu; viu o azul",
     "uses_knowledge": []
   },
   "reflections": [

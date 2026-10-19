@@ -1,0 +1,329 @@
+{
+  "turn": "T000043",
+  "session": "S0005",
+  "base_revision": 42,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 378
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Rolagem 1d20=20 (nat) para o ataque de Hugo no T000040; retcon: o golpe acerta, Blut Vene para, veias visíveis; retira o retcon da esquiva (T000041)"
+  },
+  "relevant": false,
+  "consulted": [
+    "turns/T000040.json",
+    "turns/T000041.json",
+    "gm/save_and_resume.md",
+    "engine/checks.py"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 0,
+      "total": 20,
+      "source": "engine",
+      "purpose": "Hugo ataque T000040 (nat20 acerta apesar da escala)",
+      "log_id": "D000010",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "1d20 engine D000010 = 20 natural. Regra do Daniel: mesmo 2+ abaixo, o atacante rola; nat 20 acerta; barreira para e mostra veias. Retraídos os saberes da esquiva (T000041). Restaurados saberes/fato das veias. Narrative T000040 reescrita com 🎲 do 20 antes do impacto. Ordem aprovada para o main: escala → acerto → reação → barreira no que pousa; + nat20 fura a falha automática de escala. Pergunta em aberto: reação preparada ainda tenta contra o 20 natural?",
+  "npc_decisions": [
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC após nat20: mede terra + mana ilegível + veias azuis no impacto",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "alerta, calculando a carta",
+        "intentions": [
+          "Escrever ao castelão com cuidado",
+          "Pesar multi-elemento e a anomalia na pele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC após nat20: acertou e mesmo assim caiu; viu o azul",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "derrotado, assustado por baixo da raiva",
+        "intentions": [
+          "Entender o que parou a espada",
+          "Não parecer fraco diante da Goldhart"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono: a barreira foi vista",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, atento ao mago",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "retract": "K0348",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_ivo",
+      "retract": "K0355",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0349",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0356",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_leon",
+      "retract": "K0350",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_leon",
+      "retract": "K0357",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0351",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0359",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0354",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0358",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0352",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0360",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0353",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0361",
+      "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro cantou terra limpa; o corte de Hugo acertou o antebraço e a pele acendeu veias azuis um instante antes de apagar; ele usa mais de um elemento e tem algo na pele que não é feitiço de terra; a mana continua ilegível",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante fez um arco de terra; a espada de Hugo parou no braço dele e vi azul sob a pele um instante; depois Hugo caiu desarmado",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Vi o azul na pele do Dan quando a espada bateu; Hugo caiu; não saí",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Acertei o braço dele — a espada parou como em pedra; vi azul sob a pele; as flechas de terra me desarmaram e me derrubaram sem me abrir",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O senhor usou terra e a pele dele brilhou azul no golpe; o primogênito caiu",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Ele cantou Bogen; o crítico do irmão mostrou a barreira no antebraço; o mago viu",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Hugo tirou 20 natural; o aço bateu no antebraço e o Blut Vene parou — veias à vista; as flechas de terra o desarmaram",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No pátio do Solar ao amanhecer do dia 3, testemunhas (Ivo, Clara, Leon, Mila, Hugo) viram veias azul-pálido na pele de Dante no ponto em que a espada de Hugo bateu (crítico natural), e as viram sumir",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "magia",
+        "segredo"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon do T000040 após 1d20=20 (D000010, aprovado por Daniel): o corte de Hugo é crítico natural — acerta o antebraço apesar da escala; Blut Vene para o aço; veias azul-pálido no impacto, vistas por Ivo, Clara, Leon, Mila e Hugo; as flechas de Erd Bogen (rombas) ainda desarmam e derrubam Hugo; Ivo mede terra cantada, mana ilegível e a anomalia na pele",
+      "witnesses": [
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Retcon T000040 após 1d20=20: Hugo acerta o antebraço; Blut Vene para e mostra veias; flechas de terra derrubam; Ivo viu terra, mana ilegível e o azul",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; um fio azul que já sumiu do antebraço",
+    "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado. Ivo, Clara, Leon e Mila viram veias azuis no antebraço de Dante no impacto (crítico natural de Hugo). Dante decide o próximo passo"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 43,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 378,
+    "label": "K450 Primavera 3, 06:18"
+  },
+  "assigned": {
+    "events": [
+      "E000069"
+    ],
+    "knowledge": [
+      "K0362",
+      "K0363",
+      "K0364",
+      "K0365",
+      "K0366",
+      "K0367",
+      "K0368",
+      "K0369",
+      "K0370",
+      "K0371",
+      "K0372",
+      "K0373",
+      "K0374",
+      "K0375"
+    ],
+    "facts": [
+      "F0049"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T17:26:36+00:00",
+  "seal": "dc8ecaccbafee01c24d559b04268f72978200a7fe0414b439913d3a8a71d4cbc"
+}

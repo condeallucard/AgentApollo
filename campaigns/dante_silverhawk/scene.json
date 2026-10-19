@@ -11,7 +11,7 @@
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado, após as flechas de terra. Ivo reconheceu terra cantada e mana ilegível; ninguém viu veias azuis (retcon T000041). Dante decide o próximo passo",
+  "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado. Ivo, Clara, Leon e Mila viram veias azuis no antebraço de Dante no impacto (crítico natural de Hugo). Dante decide o próximo passo",
   "recent": [
     "Dante manda Aden vigiar a porta de Hugo e tenta dormir com Blut Vene; a maldição desliga a barreira; Hugo não sai; amanhece o dia 3 com Ivo e Hugo no pátio",
     "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
@@ -19,7 +19,7 @@
     "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul",
     "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul"
   ],
-  "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; a lâmina de Hugo cravada na terra batida",
+  "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; um fio azul que já sumiu do antebraço",
   "pending_menu": {
     "options": [
       "Baixar o arco: — Chega, Hugo.",
@@ -32,5 +32,5 @@
     "served_turn": "T000040"
   },
   "pending_question": null,
-  "updated_turn": "T000042"
+  "updated_turn": "T000043"
 }

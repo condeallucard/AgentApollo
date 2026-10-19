@@ -415,6 +415,10 @@
       "learned": {
         "day": 162002,
         "turn": "T000041"
+      },
+      "retracted": {
+        "turn": "T000043",
+        "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
       }
     },
     {
@@ -434,6 +438,49 @@
       "learned": {
         "day": 162002,
         "turn": "T000041"
+      },
+      "retracted": {
+        "turn": "T000043",
+        "reason": "retcon:T000040 nat20 (Daniel: mesmo 2+ abaixo, d20 rola; 20 natural acerta e a barreira mostra veias; rolagem D000010=20)"
+      }
+    },
+    {
+      "belief": "Retcon do T000040 após 1d20=20 (D000010, aprovado por Daniel): o corte de Hugo é crítico natural — acerta o antebraço apesar da escala; Blut Vene para o aço; veias azul-pálido no impacto, vistas por Ivo, Clara, Leon, Mila e Hugo; as flechas de Erd Bogen (rombas) ainda desarmam e derrubam Hugo; Ivo mede terra cantada, mana ilegível e a anomalia na pele",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000069",
+      "confidence": "high",
+      "id": "K0365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "O senhor usou terra e a pele dele brilhou azul no golpe; o primogênito caiu",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000043"
       }
     }
   ]

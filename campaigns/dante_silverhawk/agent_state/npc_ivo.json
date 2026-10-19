@@ -11,15 +11,15 @@
   "plan": null,
   "intentions": [
     "Escrever ao castelão com cuidado",
-    "Pesar o multi-elemento"
+    "Pesar multi-elemento e a anomalia na pele"
   ],
   "mood": "alerta, calculando a carta",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000041",
-    "decision": "Pelo papel NPC após retcon: mede terra cantada + mana ilegível; não viu veias",
+    "turn": "T000043",
+    "decision": "Pelo papel NPC após nat20: mede terra + mana ilegível + veias azuis no impacto",
     "uses_knowledge": []
   },
   "reflections": [
