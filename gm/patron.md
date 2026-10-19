@@ -34,11 +34,10 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
 - **Ele é NPC do mundo vivo** (SM §38): tem opinião sobre o casamento,
   reação à primeira liberação total, orgulho e medo. A presença dele conta
   na rotação de elenco. Patrono `ativo`/`presente` mudo por arcos é
-  violação (M4; o engine avisa `PATRON_SILENT`). Inclua o id dele em
-  `mentions` quando ele aparece (registra a aparição).
+  violação (M4; o engine avisa `PATRON_SILENT`).
 - **De graça, ele oferece** (`rules/origins.json#patron.unasked_offer`):
-  com contrapartida `graca_livre`, toda cena de importância 6+ em que ele
-  aparece traz uma **bênção pequena oferecida sem pedido**, na
+  com contrapartida `graca_livre`, toda cena em que ele age (nos `actors`,
+  não só testemunha) traz uma **bênção pequena oferecida sem pedido**, na
   personalidade dele. Grave como evento com `"blessing": {"size": "pequena", "what": "…"}` e o patrono em
   `actors` (sem oferta, o engine avisa `PATRON_STINGY`). No **marco de arco** e em **sonho** ele também oferece
   melhora de poder (técnica, atributo raro e coerente, artefato) no rank do

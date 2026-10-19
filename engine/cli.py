@@ -158,12 +158,21 @@ def cmd_apply(args) -> int:
     if a["events"]:
         lines.append(f"   eventos: {', '.join(a['events'])}")
     if a["knowledge"]:
-        lines.append(f"   conhecimento: {', '.join(a['knowledge'])}")
+        lines.append(f"   conhecimento: {knowledge_by_holder(c, a['knowledge'])}")
     tick = res.get("world_tick")
     if tick:
         lines += [f"   {r}" for r in tick["report"]]
         lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
     return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
+
+
+def knowledge_by_holder(c: Campaign, ids: list[str]) -> str:
+    """Os K… do turno com o dono: o DM punha na decisão da NPC um K do PC (achado do replay da poda, T000206)."""
+    owner = {i.get("id"): c.load(rel).get("holder") for rel in c.listdir("knowledge") for i in c.load(rel).get("items", [])}
+    groups: dict[str, list[str]] = {}
+    for kid in ids:
+        groups.setdefault(owner.get(kid) or "?", []).append(kid)
+    return " · ".join(f"{h} {', '.join(ks)}" for h, ks in groups.items())
 
 
 def cmd_scale(args) -> int:
@@ -583,8 +592,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--question", required=True, help="fato do mundo ('há…?', 'existe…?'); capacidade de quem age é check")
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")
-    sp.add_argument("--seen", action="store_true", help="li os fatos gravados que o oráculo mostrou, e nenhum responde a pergunta")
-    sp.add_argument("--thread", help="fio de mistério que a pergunta serve (threads.json#mystery)")
+    sp.add_argument("--seen", action="store_true", help="li o que o oráculo mostrou (fatos gravados, quadro de mistério), e não responde nem é dele")
+    sp.add_argument("--thread", help="fio ativo que a pergunta serve (mistério: com --serves; threads.json)")
     sp.add_argument("--serves", help="R<n> (revelação) ou Q<n> (pergunta aberta) do quadro do fio")
 
     sp = add("time", None, "tempo: advance")

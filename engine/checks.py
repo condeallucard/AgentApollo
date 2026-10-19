@@ -1199,22 +1199,28 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     mysteries = mystery_threads(c)
     fio = served = None
     if thread:
-        fio = next((t for t in mysteries if t["id"] == thread), None)
+        fio = next((t for t in c.load("threads.json", {"threads": []}).get("threads", [])
+                    if t["id"] == thread and t.get("status") == "active"), None)
         if fio is None:
-            raise EngineError("ORACLE_THREAD", f"{thread} não é fio de mistério ativo (threads.json#mystery)")
-        served = mystery_served(fio, serves)
-    fishing = []
-    if fio is None:
+            raise EngineError("ORACLE_THREAD", f"{thread} não é fio ativo (threads.json)")
+        if fio.get("mystery"):
+            served = mystery_served(fio, serves)
+        elif serves:
+            raise EngineError("ORACLE_SERVES", f"{thread} não é mistério, não tem quadro: tire o --serves")
+    elif not seen:
+        # recusa antes do d100 (achado do replay da poda, T000209): pergunta de outro fio diz qual; de nenhum, --seen
         rf = R.oracle_rules(u).get("recorded_facts") or {}
         q = _oracle_words(rf, question)
         need = int(R.mystery_rules(u).get("fishing_min_shared", 3))
         fishing = [t["id"] for t in mysteries
                    if len(q & set().union(*(_oracle_words(rf, s) for s in mystery_texts(t["mystery"])))) >= need]
-    warnings = [{"code": "ORACLE_FISHING", "where": "threads.json", "message":
-                 f"a pergunta toca o fio de mistério {tid} sem --thread: diga a que ela serve (--thread {tid} --serves "
-                 "R<n>|Q<n>); pista lateral entra primeiro como pergunta do quadro (checks.json#mystery)"} for tid in fishing]
+        if fishing:
+            raise EngineError("ORACLE_FISHING", f"a pergunta toca o quadro de {', '.join(fishing)} sem --thread: se é dele, "
+                                                f"--thread {fishing[0]} --serves R<n>|Q<n> (pista lateral entra antes como "
+                                                "pergunta do quadro); se é de outro fio, --thread <esse fio>; se não é de fio "
+                                                "nenhum, --seen (checks.json#mystery)")
     extra = []
-    if fio is not None:
+    if fio is not None and fio.get("mystery"):
         m = fio["mystery"]
         extra = [(f"verdade de {fio['id']}", (m.get("truth") or {}).get("statement", ""))] + \
                 [(f"{fio['id']}:{r.get('id')}", r.get("text", "")) for r in m.get("revelations") or []]
@@ -1239,9 +1245,7 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     record = {"question": question, "likelihood": likelihood, "chance": chance, "why": why.strip(), "roll": value,
               "answer": answer, "log_id": log["id"]}
     if fio is not None:
-        record.update(thread=fio["id"], serves=served.split(" ", 1)[0])
-    elif fishing:
-        record["fishing"] = fishing
+        record.update(thread=fio["id"], **({"serves": served.split(" ", 1)[0]} if served else {}))
     if data is not None:
         data.setdefault("oracle", []).append(record)
         data.setdefault("facts", []).append({"statement": f"{question} → {answer}", "by": "oracle", "about": []})
@@ -1251,5 +1255,5 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     if meaning:
         line += f"\n   ({answer}: {meaning})"
     if fio is not None:
-        line += f"\n🧵 {fio['title']} · serve a {served}"
-    return {"line": line, "oracle": record, "warnings": warnings}
+        line += f"\n🧵 {fio['title']}" + (f" · serve a {served}" if served else "")
+    return {"line": line, "oracle": record, "warnings": []}

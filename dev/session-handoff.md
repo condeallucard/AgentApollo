@@ -195,6 +195,14 @@
    não chega sem dado (`auto_failure`; decisão do autor, que reconfirmou depois de o Grok gravar outra versão; o
    T000043 dele fica como exceção da regra provisória); o 20 natural segue sem reação; `engine scale` com monstro.
    Regras: 178 992 de 179 000. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou).
+26. **Leva de 2026-10-19, noite (feita, no `main`, `00d222e`): os 9 atritos do replay da poda** (T000205–T000209 da cópia de
+   2026-10-16), com as decisões do autor pelo pop-up; registro em `docs/research/replay_poda_atritos.md` e no topo
+   de `dev/achados_feitos.md`. **Recusa nova:** `ORACLE_FISHING` antes do d100 (`--thread` de qualquer fio ativo; de
+   nenhum, `--seen`). Bênção do patrono de graça na cena em que ele age (nos `actors`); salto pedido sobre cena
+   pendente vira montagem e para na decisão do jogador; figurante que decide com consequência ganha ficha. Engine:
+   dono do K na saída do `apply`, `TIME_LABEL_CLOCK` com o rótulo que cabe, nome só no menu não é aparição. Regras:
+   178 970 de 179 000 (pago cortando o que o engine ou outro arquivo já dizia). OOC do SESSÃO e recado ao Grok
+   entregues no chat (perguntar se colou). Grok lido até `5a693ed` (T000045; nenhum aberto). Seguem esperando: j3 (T07) e os 3 achados dele, F6.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -208,7 +216,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 514 testes OK (2026-10-19). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 527 testes OK (2026-10-19, noite). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).

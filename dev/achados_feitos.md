@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · replay da poda (T000205–T000209, os 9 atritos de 2026-10-16) · **Resolvidos** em `00d222e`, com as
+  decisões do autor pelo pop-up; registro em `docs/research/replay_poda_atritos.md`.
+  - **Oráculo de outro fio (decisão do autor):** `ORACLE_FISHING` recusa antes do d100; `--thread` aceita qualquer fio
+    ativo (sem quadro, sem `--serves`); de fio nenhum, `--seen`.
+  - **Bênção do patrono (decisão do autor):** a oferta vem na cena em que ele age (nos `actors`), não pela
+    importância que o GM dá.
+  - **Salto sobre cena pendente (decisão do autor):** vira montagem com `--fulfills` e para na decisão do jogador.
+  - **Figurante (decisão do autor):** quem decide com consequência ganha ficha no mesmo turno.
+  - Engine: dono de cada K na saída do `apply`; `TIME_LABEL_CLOCK` diz o rótulo que cabe; nome só no menu não conta
+    como aparição. Texto: etiqueta digitada vale como a do menu; o passo 4 do `gm/turn.md` aponta o aviso do mundo vivo.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000038–T000043 (`origin/mestre-grokbot`, `2003eb7`, `5a8dca8`) ·
   **Resolvidos** em `855a8ad`; registro em `docs/research/grokbot_dante_t27_t38.md` (seção "Depois").
   - **Barreira antes do dado (T000040–T000041, bug):** ordem do autor, escala → acerto → reação → barreira só no que

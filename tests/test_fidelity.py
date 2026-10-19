@@ -315,6 +315,9 @@ class CreationStateTest(SandboxCase):
         self.assertIn("PATRON_STINGY", codes)
         stingy = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PATRON_STINGY")
         self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador (achado do Grok Bot, dante T000020)
+        # gatilho observável, não a importância que o próprio GM dá (decisão do autor de 2026-10-19, replay da poda T000207)
+        self.assertIn("na próxima cena em que ele age", stingy)
+        self.assertNotIn("scene_importance_min", self.u.rules("origins")["patron"]["unasked_offer"])
         self.assertNotIn("PATRON_SILENT", codes)
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
@@ -590,6 +593,18 @@ class BondPersonTest(SandboxCase):
         codes = [w["code"] for w in res["warnings"]]
         self.assertNotIn("TRAJECTORY_MISSING", codes)
         self.assertNotIn("PERSON_INCOMPLETE", codes)  # sem profile.flaw: opcional
+
+    def test_menu_mention_is_not_an_appearance(self):
+        """Rotação de elenco (SM §38): o nome só numa opção do menu não registra aparição (achado do replay da poda,
+        T000208: citar a Kira numa opção a tirou da conta de ausentes); na prosa ou num evento do turno, registra."""
+        last = lambda: self.load("agent_state/npc_bruno.json").get("last_appearance_turn")  # noqa: E731
+        before = last()
+        self.play(mentions=["npc_bruno"], narrative="A praça está vazia.",
+                  menu={"options": ["Procurar Bruno na forja", "b", "c", "d", "e"]})
+        self.assertEqual(last(), before)
+        res = self.play(mentions=["npc_bruno"], narrative="Bruno acena da forja.",
+                        menu={"options": ["Ir até Bruno", "b", "c", "d", "e"]})
+        self.assertEqual(last(), res["turn"])
 
 
 class NpcTopicsTest(SandboxCase):

@@ -197,7 +197,8 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    do quadro, recusada (`ORACLE_SERVES`): a pista lateral entra **antes** como
    pergunta aberta, com a ligação. Pergunta que a verdade ou uma revelação
    responde é recusada mostrando-as (`ORACLE_HAS_FACTS`); sem `--thread` e
-   com palavras do quadro, aviso `ORACLE_FISHING`.
+   com palavras do quadro, recusa `ORACLE_FISHING` antes do dado: a de
+   outro fio vai com `--thread` dele, sem `--serves`; a de nenhum, `--seen`.
 5. **Cena morta paga.** Cena do fio = turno com `intent.thread` ou oráculo
    com `--thread`; sem mudança no quadro, é cena morta. Depois de 2 seguidas
    (`#mystery.dead_scenes`, `THREAD_STALE`), a **próxima** cena do fio entrega
@@ -217,9 +218,7 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    · `quase_impossivel` 10 (exigiria exceção).
 2. `python3 -m engine oracle <c> --likelihood improvavel --question "…" --why "…" --turn T…`
    O `--why` (obrigatório): o que no estado, no cânone ou na cena puxa a faixa. Pergunta que toca fato gravado é recusada
-   mostrando o fato (`ORACLE_HAS_FACTS`): se ele responde, vence; se
-   contradiz o que a cena quer, `/retcon` com o jogador; se não responde,
-   repita com `--seen`.
+   mostrando o fato e a saída (`ORACLE_HAS_FACTS`).
 3. Resposta (d100 ≤ chance = SIM):
 
 | d100 | Resposta | Leitura |

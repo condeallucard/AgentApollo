@@ -55,6 +55,12 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("Ana encontra um mapa no poço", self.beliefs("npc_davi"))
         item = next(i for i in knowledge_of(self.c, "npc_carla") if i.get("event") == ev)
         self.assertEqual(item["source"], "witnessed")
+        # a saída do apply diz de quem é cada K (achado do replay da poda T000206: o DM pôs na NPC um K do PC)
+        from engine.cli import knowledge_by_holder
+
+        line = knowledge_by_holder(self.reopen(), res["assigned"]["knowledge"])
+        self.assertRegex(line, rf"{PC} K\d+")
+        self.assertRegex(line, r"npc_carla K\d+")
 
     def test_private_deduction_does_not_ride_the_event_summary(self):
         """Achado klein_caelwyn T000065: o summary 'Cordélia, Nayra e Bettina o ligam ao herdeiro' virou 'witnessed' de

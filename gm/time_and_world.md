@@ -85,7 +85,8 @@ e testemunhas reais (quem estava lá).
 4. **Interrompa** se surgir: carta que muda tudo, morte próxima, catástrofe,
    oportunidade única, decisão que é do jogador.
 5. Volte com uma cena que **mostre** o tempo passado.
-6. Salto pedido em cena: o PC fica onde estava, sem ação nova, até o mundo
-   vir a ele.
+6. Salto pedido em cena ("depois do jantar"): a cena pendente vira
+   montagem (`--fulfills`) e para no item 4; o PC fica onde estava, sem
+   ação nova, até o mundo vir a ele.
 
 O skip acelera o relógio; nunca decide pelo jogador nem pula recompensas.

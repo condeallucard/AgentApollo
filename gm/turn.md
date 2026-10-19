@@ -50,10 +50,10 @@ Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
    sucesso entrega, e o feito casual (sem dado) vem com as imagens ✨ da ficha.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
    aconteceu, decida a reação com o conhecimento dele (`knows`) e registre
-   com o pedaço `npc` (`--uses`).
-4. **World** (`agents/world.md`): quanto tempo passou? Algum gatilho? Já
-   passaram `config.npc_initiative_every_turns` turnos sem iniciativa de
-   NPC (o `recap` avisa)? Se sim, um NPC estabelecido age agora.
+   com o pedaço `npc` (`--uses`). Figurante sem ficha que decide com
+   consequência (aceita, recusa, mente, cobra) ganha ficha no mesmo turno.
+4. **World** (`agents/world.md`): quanto tempo passou? Algum gatilho? O
+   `apply` ou o `recap` avisou o mundo vivo? Um NPC estabelecido age agora.
 5. **Lacuna factual** que o estado não responde → oráculo
    (`gm/dice_and_oracle.md`), nunca o mais dramático. Antes, **quem age?**:
    se alguém tenta algo, é `check` com a ficha dele; o oráculo só diz se a
