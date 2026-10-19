@@ -183,9 +183,12 @@ def _loose(c: Campaign, args) -> list[dict]:
 def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    if args.vs and not args.dc and not args.disputa:
+        args.dc = f"vs:{args.vs}"  # --vs sozinho já diz quem resiste (achado do Grok Bot, dante_silverhawk T000025)
     if args.disputa or not args.dc:
         if not (args.disputa and args.vs) or args.dc:
-            raise EngineError("BAD_ARGS", "diga quem resiste: --dc <forma> (mundo:C, vs:<quem>…) ou --disputa <caso> --vs <id>")
+            raise EngineError("BAD_ARGS", "diga quem resiste: --vs <id> (= --dc vs:<id>), --dc <forma> (mundo:C, vs:<quem>…) "
+                                          "ou --disputa <caso> --vs <id>")
         res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
                                  vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
         return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x),
@@ -490,7 +493,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
-    sp.add_argument("--vs", help="alvo (resolução por escala)")
+    sp.add_argument("--vs", help="alvo (resolução por escala); sem --dc nem --disputa, vale --dc vs:<id>")
     sp.add_argument("--vs-rank", dest="vs_rank", help="rank do alvo (rank ou rank de guilda)")
     sp.add_argument("--adv", action="store_true")
     sp.add_argument("--dis", action="store_true")

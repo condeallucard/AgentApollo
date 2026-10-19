@@ -12,6 +12,7 @@ import contextlib
 import inspect
 import io
 import itertools
+import json
 import unittest
 
 from support import PC, SandboxCase, op
@@ -531,6 +532,20 @@ class WhoResistsTest(SandboxCase):
         free = self.propose(player_input="Pedir ao guarda que me deixe passar")
         self.assertEqual(self.code(PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")
         checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
+
+    def test_vs_alone_is_who_resists(self):
+        """Achado do Grok Bot (dante_silverhawk T000025): `check --skill … --vs <id>` sem --dc nem --disputa dava BAD_ARGS;
+        o caso social mais comum é --dc vs:<id>, e --vs sozinho já diz quem resiste (rules/checks.json#forms)."""
+        def out(*extra: str) -> dict:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli.main(["check", str(self.c.root), "--actor", PC, "--json", *extra])
+            return json.loads(buf.getvalue())
+
+        res = out("--skill", "persuasao", "--vs", "npc_bruno")
+        self.assertTrue(res["ok"], res["errors"])
+        self.assertEqual((res["data"]["roll"]["dc"], res["data"]["roll"]["form"]), (10, "pessoa"))  # = --dc vs:npc_bruno
+        self.assertEqual(out("--skill", "persuasao")["errors"][0]["code"], "BAD_ARGS")  # sem ninguém, segue perguntando
 
     def test_table_contests_with_a_source_scale_by_attribute_band(self):
         """rules/checks.json#contests (decisão do autor, 2026-10-18: a lista fechada no SM recusava queda de braço e corrida):
