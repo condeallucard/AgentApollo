@@ -187,6 +187,9 @@
    nobre veterana"): o ofício de quem resiste fica e passa a somar **dos dois lados** (quem age, PC ou NPC, soma o
    seu; vantagem do antecedente junto), `2e92666`, `docs/research/grokbot_dante_t25.md`. PCs sem `social_category`
    valem comum: o DM propõe a do PC e o jogador aprova (OOC e recado entregues). Regras: 178 996 de 179 000.
+   **Os 15 do T000027–T000038** (`a6aa8c4`; feitos, `c9459ae`, `docs/research/grokbot_dante_t27_t38.md`): agendado
+   vencido até a cena com `--fulfills` e traço fixo `profile.fixed` (decisões do autor), `TURN_EMPTY`, config pelo
+   JSON Merge Patch, `--uses @k<n>`, som com variedade, `campaigns/<id>/gm/`. Regras: 178 989 de 179 000.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
