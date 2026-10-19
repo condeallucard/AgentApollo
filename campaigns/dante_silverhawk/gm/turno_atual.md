@@ -20,7 +20,7 @@ Greta ainda olha Dante por cima da xícara. Ele a encara de volta, sem pressa.
 
 O nome cai na mesa como uma colher no chão de pedra. Leon para com o pão a meio caminho da boca. Os dedos de Isolde se fecham sobre a asa da xícara. Clara não se mexe; os olhos dela vão de Greta para Dante e voltam, contando.
 
-Greta não pisca.
+Greta não pisca. Dante continua:
 
 — Mas falar dessa forma faz parecer que ele teve sorte ou que foi uma conquista me tocar.
 
