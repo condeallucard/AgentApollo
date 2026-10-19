@@ -1,0 +1,306 @@
+{
+  "turn": "T000048",
+  "session": "S0005",
+  "base_revision": 46,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 382
+  },
+  "player_input": "Responde às três perguntas de Ivo: 1) 'Primeiro, aquela cor é minha. É a mesma mana. Tem pessoas que tem manias originais. Quem tem Touki ativado tem uma coisa semelhante, o meu apenas é literalmente na pele.' 2) 'Segundo, o canto ficou padronizado no mundo através da Universidade de Magias e outros governos, mas cantar é parte do processo de visualizar a magia. Isso não é segredo para ninguém. Até existem pessoas que não precisam do canto.' 3) 'Terceiro, pode colocar sim.'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_ivo"
+    ],
+    "summary": "Responde às três perguntas de Ivo (cor = a mesma mana, como Touki na pele; canto é visualização e há quem não precise; deixa pôr a safira no braço)"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md",
+    "campaigns/dante_silverhawk/entities/characters/pc_dante.json"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "meia-verdade: a cor da pele é a mesma mana, semelhante ao Touki",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_ivo Intuição 15 (CON 16, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_ivo Intuição 15 (CON 16, treino profissional +2) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Resposta 1 = meia-verdade (Blut Vene é reishi Quincy, não Touki): mentira ouvida → Pessoa, check Enganação vs:npc_ivo (CD 15 passiva de Intuição); engine deu sucesso automático pela faixa (CAR 24 vs profissional), com sobra = Ivo completa a explicação. Saberes da explicação gravados como told --false. Safira sem dados de item: lida como a sonda de mana do próprio Ivo (água Santo, sem canto, como no jantar T000001/K0056); Blut Vene para o que entra até Rei sem custo (ficha) → não atravessa, sem dado; em repouso não acende (paleta: invisível, só o ar esfria). Aden presente, não age (sem bênção obrigatória). Fala: 'tem manias' → 'têm manias' (gramática)",
+  "npc_decisions": [
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC (cortês, curioso, ambicioso; nunca 'não sei'): a meia-verdade passa (Enganação sucesso automático pela faixa, com sobra: ele mesmo arquiva como idiossincrasia de mana); deixa no chão a dúvida do canto por cortesia; mede com a safira (fio de água sem canto) e não atravessa; escolhe dizer em voz alta o que escreverá, honesto, para manter a confiança que o terceiro lhe deu",
+      "uses_knowledge": [
+        "K0406",
+        "K0407",
+        "K0056",
+        "K0272",
+        "K0423",
+        "K0427"
+      ],
+      "agent_state": {
+        "mood": "satisfeito e intrigado",
+        "intentions": [
+          "Escrever ao castelão: mana de cor própria presa à pele como Touki; impenetrável",
+          "Ver o terceiro lançar sem canto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Ouve 'Touki' e olha a própria mão de espada; calado",
+      "uses_knowledge": [
+        "K0385",
+        "K0424"
+      ],
+      "agent_state": {
+        "mood": "humilhado e lúcido; mede a distância até o irmão",
+        "intentions": [
+          "Entender quanto o terceiro esconde",
+          "Não parecer fraco diante da Goldhart"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Meio passo e mão a um dedo do punho enquanto o mago toca o braço do senhor",
+      "uses_knowledge": [
+        "K0412"
+      ],
+      "agent_state": {
+        "mood": "leal, alerta ao mago",
+        "intentions": [
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "A cor azul da pele do terceiro é a mana dele mesmo, uma idiossincrasia presa à pele como Touki",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "accurate": false
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O azul que parou minha espada é a mana dele presa na pele, como Touki",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "accurate": false
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante diz que o azul é a mana dele na pele, como Touki",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "accurate": false
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dan disse que o azul é a mana dele na pele, tipo Touki",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "accurate": false
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "A pele do terceiro é uma camada fechada que a safira e eu não atravessamos; o que há por baixo não se mede",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro talvez lance sem canto; cantou terra por cortesia",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "low"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Ivo vai escrever ao castelão que tenho mana de cor própria presa à pele como Touki e que nem a safira nem ele passam dela",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Ivo diante do pátio: 'aquela cor é minha, é a mesma mana; tem pessoas que têm manias originais; quem tem Touki ativado tem uma coisa semelhante, o meu apenas é literalmente na pele'; o canto é parte de visualizar a magia, padronizado pela Universidade e governos, não é segredo, há quem não precise; e deixa Ivo pôr a safira no braço. Ivo aceita a explicação (idiossincrasia de mana), nota que poucos cantam terra por cortesia podendo não cantar, encosta a safira no antebraço: o fio não entra, nada acende; diz 'Fechada, como pele de tambor' e que escreverá ao castelão que o terceiro tem mana de cor própria presa à pele como Touki e que nem a pedra nem ele passam dela",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "public_summary": "Dante responde a Ivo diante do pátio: o azul é a mana dele, presa à pele como Touki; o canto é visualização e há quem não precise; deixa Ivo pôr a safira no braço. Ivo fala em idiossincrasia de mana e em cantar terra por cortesia; a safira encosta no antebraço, nada acende; Ivo diz Fechada, como pele de tambor, e que escreverá ao castelão que o terceiro tem mana de cor própria presa à pele e que nem a pedra nem ele passam dela"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante responde a Ivo: o azul é a mana dele na pele, como Touki (meia-verdade aceita); canto é visualização; deixa a safira no braço: não atravessa, nada acende; Ivo escreverá ao castelão que a mana tem cor própria e é impenetrável, e suspeita que ele lança sem canto",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4
+  },
+  "scene": {
+    "time_label": "alvorada, pátio de treino do Solar Silverhawk",
+    "situation": "Ivo mediu o antebraço com a safira e não atravessou; aceitou o azul como mana própria presa à pele; disse que escreverá isso ao castelão e deixou no ar a dúvida do canto por cortesia. Hugo calado; Clara e Leon na galeria; Mila alerta; Otto no poço; Aden no batente",
+    "last_image": "A safira embaçada sumindo no punho da túnica de Ivo; o antebraço de Dante liso, sem marca",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_clara",
+      "npc_leon",
+      "npc_mila",
+      "npc_aden",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aprovar a carta: — Escreva assim.",
+      "Responder à pergunta do canto: — Cortesia custa pouco, Mestre.",
+      "Voltar-se a Hugo: — Hugo. Você acertou. Lembre-se disso.",
+      "Chamar a galeria: — Senhorita. Leon. Desçam, o café esfria.",
+      "Pedir algo em troca a Ivo: — Três respostas, Mestre. Agora uma minha: o que o castelão quer de mim?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*\n\nA luz já subiu meio palmo no muro. Os seixos do arco ainda estão espalhados na terra batida, e a safira de Ivo continua na palma estendida, azul-escura, à espera.\n\nDante não se apressa. Olha a pedra, depois o homem.\n\n— Primeiro, aquela cor é minha. É a mesma mana.\n\nIvo inclina a cabeça, educado, sem baixar a mão.\n\n— Tem pessoas que têm manias originais.\n\nNa galeria, Leon se debruça um pouco no parapeito, como quem não quer perder a frase.\n\n— Quem tem Touki ativado tem uma coisa semelhante, o meu apenas é literalmente na pele.\n\n`🎲 meia-verdade de Dante → Ivo: sem dado, a palavra dele basta · com sobra: Ivo completa a explicação sozinho`\n\nIvo fica um instante calado. Depois repete, devagar, como quem prova um vinho que não esperava bom:\n\n— Touki na pele.\n\nE sorri, o sorriso de quem achou a gaveta certa para uma coisa estranha.\n\n— Na Universidade chamam isso de idiossincrasia de mana. Os velhos do Norte chamam de sangue. Já vi espadachim de pele dura como couro de bota. Azul, nunca. Mas o mundo é largo.\n\nHugo, a um passo, solta o ar pelo nariz. Murmura «Touki» entre os dentes, sem ironia, e olha a própria mão de espada como se ela lhe devesse alguma coisa.\n\nDante continua no mesmo tom baixo.\n\n— Segundo, o canto ficou padronizado no mundo através da Universidade de Magias e outros governos, mas cantar é parte do processo de visualizar a magia.\n\nIvo assente, e desta vez é o aceno de colega, não de hóspede.\n\n— Isso não é segredo para ninguém.\n\n— Não é — concorda o mago, macio.\n\n— Até existem pessoas que não precisam do canto.\n\nO mago não responde logo. Os olhos dele vão dos seixos no chão para a boca de Dante, e voltam.\n\n— Existem. Poucas. — Uma pausa curta, de academia. — E menos ainda as que cantam terra por cortesia, quando poderiam não cantar.\n\nNão é acusação. É uma pergunta deixada no chão, como a espada de Hugo esteve há pouco.\n\nDante estende o antebraço esquerdo, o mesmo onde o aço bateu.\n\n— Terceiro, pode colocar sim.\n\nO pátio inteiro muda de peso. Mila se adianta meio passo, a mão a um dedo do punho, sem tocá-lo. Junto ao poço, Otto larga a corrente, que bate na borda de pedra com um estalo. Clara se ergue do banco da galeria sem perceber que se ergueu.\n\nIvo encosta a safira na pele de Dante, logo abaixo do pulso.\n\nNão canta. Um fio de mana de água desce do dedo dele para a pedra e da pedra para o braço, fino, frio, bem-feito: a mesma pergunta da primeira noite, sob a toalha do jantar, agora feita às claras.\n\nE para.\n\nO fio chega à pele e não entra. Escorre por cima como água sobre vidro, procura uma fresta, não acha. A safira embaça de leve, como janela em manhã fria. Nada acende. Nenhuma veia, nenhum azul, nenhum som. Só o ar em volta do braço, um grau mais frio.\n\n`⚖️ barreira em repouso: o fio da safira não atravessa · nada aparece`\n\nIvo segura a pedra ali um batimento a mais do que precisa. O rosto dele não muda; o anel muda, gira meio dedo, sozinho.\n\nEle retira a mão. Sopra a safira, limpa o embaçado com a manga da túnica e a olha contra a luz como quem lê uma carta escrita por dentro.\n\n— Fechada — diz, baixinho. — Como pele de tambor.\n\nDepois ergue os olhos para Dante, e a cortesia volta inteira ao lugar.\n\n— O que vou escrever ao castelão, jovem senhor, é a verdade: que o terceiro filho Silverhawk tem uma mana de cor própria, presa à pele como Touki, e que nem esta pedra nem eu passamos dela.\n\nNa galeria, Clara volta a sentar, devagar. Leon empurra os óculos e abre a boca, e fecha. Hugo não olha para o mago; olha o antebraço do irmão, liso, sem marca, como se esperasse ver o azul de novo e não soubesse se queria.\n\nNo batente, Aden inclina a cabeça na direção da safira. As mangas vazias pendem quietas. Os olhos fechados seguem o anel até ele sumir no punho da túnica de Ivo. Não diz nada.\n\n1. Aprovar a carta: — Escreva assim.\n2. Responder à pergunta do canto: — Cortesia custa pouco, Mestre.\n3. Voltar-se a Hugo: — Hugo. Você acertou. Lembre-se disso.\n4. Chamar a galeria: — Senhorita. Leon. Desçam, o café esfria.\n5. Pedir algo em troca a Ivo: — Três respostas, Mestre. Agora uma minha: o que o castelão quer de mim?\n6. Outra ação (descreva)",
+  "revision_after": 47,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 386,
+    "label": "K450 Primavera 3, 06:26"
+  },
+  "assigned": {
+    "events": [
+      "E000075"
+    ],
+    "knowledge": [
+      "K0415",
+      "K0416",
+      "K0417",
+      "K0418",
+      "K0419",
+      "K0420",
+      "K0421",
+      "K0422",
+      "K0423",
+      "K0424",
+      "K0425",
+      "K0426",
+      "K0427",
+      "K0428",
+      "K0429"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T19:37:25+00:00",
+  "seal": "7fb67c574d34dc717e4a13a96fff08cf11c2ffc587638b93236cc7bf8c920a1a"
+}

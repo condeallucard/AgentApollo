@@ -1,0 +1,84 @@
+{
+  "turn": "T000049",
+  "session": "S0005",
+  "base_revision": 47,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 386
+  },
+  "player_input": "checkpoint /fechar sem encerrar S0005: ganchos dos fios",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Checkpoint /fechar sem encerrar a sessão (a cena do pátio continua): ganchos atualizados pela revisão (session review)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "No treino do amanhecer do dia 3, Hugo acertou um corte crítico e mesmo assim caiu; Dante o ergueu pela mão e Hugo admitiu 'Você estava segurando'; conselho curto no dia 11; Wishiru até o fim da primavera",
+      "reason": "checkpoint S0005: o treino aconteceu"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_pretendente].hook",
+      "value": "Clara viu no treino o azul na pele de Dante, o irmão erguido sem esforço e a safira de Ivo falhar; refez a conta de cabeça e ainda não sabe se gosta do resultado",
+      "reason": "checkpoint S0005"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Ivo mediu o antebraço de Dante com a safira e não atravessou; aceitou o azul como mana própria presa à pele, como Touki (meia-verdade); vai escrever isso ao castelão; suspeita que Dante lance sem canto",
+      "reason": "checkpoint S0005: o treino aconteceu"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 48,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 386,
+    "label": "K450 Primavera 3, 06:26"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T19:38:09+00:00",
+  "seal": "323f90ece1ac277f356f19cbbf3c14adfe6d7326ea052595d79d37fb0f2da2a5"
+}

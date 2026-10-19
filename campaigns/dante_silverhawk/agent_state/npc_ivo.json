@@ -10,20 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Medir o antebraço com a safira",
-    "Escrever ao castelão com cuidado"
+    "Escrever ao castelão: mana de cor própria presa à pele como Touki; impenetrável",
+    "Ver o terceiro lançar sem canto"
   ],
-  "mood": "encantado, alerta",
+  "mood": "satisfeito e intrigado",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Pelo papel NPC (cortês, curioso, ambicioso; trata gente como experimento; nunca 'não sei'): flagrado, não nega; ri e transforma o convite em três pedidos: a cor da pele, quem ensinou a terra, e pôr a safira no braço diante de testemunhas (para a carta ao castelão não parecer invenção)",
+    "turn": "T000048",
+    "decision": "Pelo papel NPC (cortês, curioso, ambicioso; nunca 'não sei'): a meia-verdade passa (Enganação sucesso automático pela faixa, com sobra: ele mesmo arquiva como idiossincrasia de mana); deixa no chão a dúvida do canto por cortesia; mede com a safira (fio de água sem canto) e não atravessa; escolhe dizer em voz alta o que escreverá, honesto, para manter a confiança que o terceiro lhe deu",
     "uses_knowledge": [
-      "K0386",
-      "K0369",
-      "K0407"
+      "K0406",
+      "K0407",
+      "K0056",
+      "K0272",
+      "K0423",
+      "K0427"
     ]
   },
   "reflections": [
@@ -43,5 +46,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000046"
+  "last_appearance_turn": "T000048"
 }

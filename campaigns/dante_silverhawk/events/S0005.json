@@ -318,6 +318,35 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde a Ivo diante do pátio: 'aquela cor é minha, é a mesma mana; tem pessoas que têm manias originais; quem tem Touki ativado tem uma coisa semelhante, o meu apenas é literalmente na pele'; o canto é parte de visualizar a magia, padronizado pela Universidade e governos, não é segredo, há quem não precise; e deixa Ivo pôr a safira no braço. Ivo aceita a explicação (idiossincrasia de mana), nota que poucos cantam terra por cortesia podendo não cantar, encosta a safira no antebraço: o fio não entra, nada acende; diz 'Fechada, como pele de tambor' e que escreverá ao castelão que o terceiro tem mana de cor própria presa à pele como Touki e que nem a pedra nem ele passam dela",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "public_summary": "Dante responde a Ivo diante do pátio: o azul é a mana dele, presa à pele como Touki; o canto é visualização e há quem não precise; deixa Ivo pôr a safira no braço. Ivo fala em idiossincrasia de mana e em cantar terra por cortesia; a safira encosta no antebraço, nada acende; Ivo diz Fechada, como pele de tambor, e que escreverá ao castelão que o terceiro tem mana de cor própria presa à pele e que nem a pedra nem ele passam dela",
+      "id": "E000075",
+      "turn": "T000048",
+      "day": 162002,
+      "minute": 386,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

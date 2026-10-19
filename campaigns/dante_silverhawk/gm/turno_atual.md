@@ -1,62 +1,82 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*
 
-O galo atrás dos estábulos canta outra vez, mais perto. Dante não olha para o batente. Não precisa. Responde por dentro, na mesma calma com que estendeu a mão:
+A luz já subiu meio palmo no muro. Os seixos do arco ainda estão espalhados na terra batida, e a safira de Ivo continua na palma estendida, azul-escura, à espera.
 
-*Que meça. Não posso fazer nada, ele acertou e foi mérito dele.*
+Dante não se apressa. Olha a pedra, depois o homem.
 
-Hugo, a um passo, ainda olha o chão onde caiu. Não sabe que está sendo defendido.
+— Primeiro, aquela cor é minha. É a mesma mana.
 
-Do batente, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o primogênito. A manga vazia do lado direito oscila com a brisa, e só com ela.
+Ivo inclina a cabeça, educado, sem baixar a mão.
 
-A voz chega de lá, baixa, em três batidas:
+— Tem pessoas que têm manias originais.
 
-*Mérito dele. E teu, não ter fechado a mão. Quem honra o golpe que recebeu não precisa tomar nada.*
+Na galeria, Leon se debruça um pouco no parapeito, como quem não quer perder a frase.
 
-Dante abre os dedos do arco.
+— Quem tem Touki ativado tem uma coisa semelhante, o meu apenas é literalmente na pele.
 
-A terra não se despede com luz. O arco perde a forma de cima para baixo, como um torrão seco que alguém esfarela entre os dedos: primeiro a curva, depois a empunhadura, por fim a corda, que vira um risco de pó suspenso um instante no ar frio. Os seixos caem na terra batida com um tamborilar miúdo, de chuva rala no telhado. Nenhum coro. Nenhum zumbido. Só o barulho honesto de pedra voltando a ser chão.
+`🎲 meia-verdade de Dante → Ivo: sem dado, a palavra dele basta · com sobra: Ivo completa a explicação sozinho`
 
-No banco, o anel de Ivo gira meio dedo.
+Ivo fica um instante calado. Depois repete, devagar, como quem prova um vinho que não esperava bom:
 
-Do batente, sem que ninguém mais ouça:
+— Touki na pele.
 
-*Ele abriu a safira de novo. Mede a terra indo embora.*
+E sorri, o sorriso de quem achou a gaveta certa para uma coisa estranha.
 
-Dante sacode o pó da palma e se volta para o banco.
+— Na Universidade chamam isso de idiossincrasia de mana. Os velhos do Norte chamam de sangue. Já vi espadachim de pele dura como couro de bota. Azul, nunca. Mas o mundo é largo.
 
-— Gostei da Safira, você quer saber de algo a mais?
+Hugo, a um passo, solta o ar pelo nariz. Murmura «Touki» entre os dentes, sem ironia, e olha a própria mão de espada como se ela lhe devesse alguma coisa.
 
-O pátio inteiro escuta. Leon prende a respiração outra vez. Na galeria, Clara deixa de fazer contas.
+Dante continua no mesmo tom baixo.
 
-Ivo não finge surpresa. É o primeiro gesto honesto dele desde que chegou: fecha os dedos sobre o anel, como quem cobre uma xícara que alguém viu fumegar, e ri baixo, um riso curto, de academia flagrada.
+— Segundo, o canto ficou padronizado no mundo através da Universidade de Magias e outros governos, mas cantar é parte do processo de visualizar a magia.
 
-— A safira é antiga e mal-educada, jovem senhor. Gosta de quem não se deixa ler.
+Ivo assente, e desta vez é o aceno de colega, não de hóspede.
 
-Ele se levanta. Ajeita o caderno debaixo do braço, a pena guardada, e dá dois passos para dentro da terra batida, até onde a sombra das macieiras termina.
+— Isso não é segredo para ninguém.
 
-— Quero, sim. Três coisas, e o senhor escolhe quantas responde.
+— Não é — concorda o mago, macio.
 
-Hugo ergue os olhos do chão pela primeira vez.
+— Até existem pessoas que não precisam do canto.
 
-— Primeiro: que cor é aquela. A da pele, quando o aço bateu. Não é água, não é terra, não é nada que eu tenha nos livros de Ranoa.
+O mago não responde logo. Os olhos dele vão dos seixos no chão para a boca de Dante, e voltam.
 
-Mila dá meio passo para o lado, sem tocar a espada, o bastante para ficar entre o mago e o senhor dela.
+— Existem. Poucas. — Uma pausa curta, de academia. — E menos ainda as que cantam terra por cortesia, quando poderiam não cantar.
 
-— Segundo: quem ensinou o senhor a cantar terra tão limpa. Aquilo não é coisa de preceptor de província.
+Não é acusação. É uma pergunta deixada no chão, como a espada de Hugo esteve há pouco.
 
-Junto ao poço, Otto finge examinar a corrente.
+Dante estende o antebraço esquerdo, o mesmo onde o aço bateu.
 
-— E terceiro — Ivo estende a mão do anel, a palma para cima, a safira azul-escura brilhando contra a luz rasa — se me permite pôr isto no seu braço. Aqui. Agora. Diante de todos, para que ninguém diga depois que eu inventei o que escrevo.
+— Terceiro, pode colocar sim.
 
-Ele espera. O sorriso continua no lugar, macio. A mão estendida não treme.
+O pátio inteiro muda de peso. Mila se adianta meio passo, a mão a um dedo do punho, sem tocá-lo. Junto ao poço, Otto larga a corrente, que bate na borda de pedra com um estalo. Clara se ergue do banco da galeria sem perceber que se ergueu.
 
-Hugo olha da safira para o antebraço do irmão. Clara inclina o corpo para a frente, só um pouco, o queixo apoiado nos dedos. Leon empurra os óculos e fica calado.
+Ivo encosta a safira na pele de Dante, logo abaixo do pulso.
 
-No batente, Aden não se move. O manto branco pende quieto. Os olhos fechados estão no anel.
+Não canta. Um fio de mana de água desce do dedo dele para a pedra e da pedra para o braço, fino, frio, bem-feito: a mesma pergunta da primeira noite, sob a toalha do jantar, agora feita às claras.
 
-1. Deixar Ivo pôr a safira no braço: — Ponha.
-2. Responder só a primeira: — Azul é a cor da minha casa, Mestre Ivo.
-3. Responder sobre a terra: — Terra se aprende de joelhos.
-4. Recusar com cortesia: — Hoje não. A safira já comeu o bastante.
-5. Chamar Hugo para o café: — Hugo. Venha comer.
+E para.
+
+O fio chega à pele e não entra. Escorre por cima como água sobre vidro, procura uma fresta, não acha. A safira embaça de leve, como janela em manhã fria. Nada acende. Nenhuma veia, nenhum azul, nenhum som. Só o ar em volta do braço, um grau mais frio.
+
+`⚖️ barreira em repouso: o fio da safira não atravessa · nada aparece`
+
+Ivo segura a pedra ali um batimento a mais do que precisa. O rosto dele não muda; o anel muda, gira meio dedo, sozinho.
+
+Ele retira a mão. Sopra a safira, limpa o embaçado com a manga da túnica e a olha contra a luz como quem lê uma carta escrita por dentro.
+
+— Fechada — diz, baixinho. — Como pele de tambor.
+
+Depois ergue os olhos para Dante, e a cortesia volta inteira ao lugar.
+
+— O que vou escrever ao castelão, jovem senhor, é a verdade: que o terceiro filho Silverhawk tem uma mana de cor própria, presa à pele como Touki, e que nem esta pedra nem eu passamos dela.
+
+Na galeria, Clara volta a sentar, devagar. Leon empurra os óculos e abre a boca, e fecha. Hugo não olha para o mago; olha o antebraço do irmão, liso, sem marca, como se esperasse ver o azul de novo e não soubesse se queria.
+
+No batente, Aden inclina a cabeça na direção da safira. As mangas vazias pendem quietas. Os olhos fechados seguem o anel até ele sumir no punho da túnica de Ivo. Não diz nada.
+
+1. Aprovar a carta: — Escreva assim.
+2. Responder à pergunta do canto: — Cortesia custa pouco, Mestre.
+3. Voltar-se a Hugo: — Hugo. Você acertou. Lembre-se disso.
+4. Chamar a galeria: — Senhorita. Leon. Desçam, o café esfria.
+5. Pedir algo em troca a Ivo: — Três respostas, Mestre. Agora uma minha: o que o castelão quer de mim?
 6. Outra ação (descreva)

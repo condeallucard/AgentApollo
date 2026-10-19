@@ -921,6 +921,80 @@
         "day": 162002,
         "turn": "T000046"
       }
+    },
+    {
+      "belief": "Dante responde a Ivo diante do pátio: o azul é a mana dele, presa à pele como Touki; o canto é visualização e há quem não precise; deixa Ivo pôr a safira no braço. Ivo fala em idiossincrasia de mana e em cantar terra por cortesia; a safira encosta no antebraço, nada acende; Ivo diz Fechada, como pele de tambor, e que escreverá ao castelão que o terceiro tem mana de cor própria presa à pele e que nem a pedra nem ele passam dela",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0422",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000048"
+      }
+    },
+    {
+      "belief": "A cor azul da pele do terceiro é a mana dele mesmo, uma idiossincrasia presa à pele como Touki",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "accurate": false,
+      "id": "K0423",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000048"
+      }
+    },
+    {
+      "belief": "A pele do terceiro é uma camada fechada que a safira e eu não atravessamos; o que há por baixo não se mede",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0427",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000048"
+      }
+    },
+    {
+      "belief": "O terceiro talvez lance sem canto; cantou terra por cortesia",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "low",
+      "id": "K0428",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000048"
+      }
     }
   ]
 }

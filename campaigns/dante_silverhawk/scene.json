@@ -11,26 +11,26 @@
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Arco desfeito. Ivo de pé na terra batida, mão do anel estendida, pediu três coisas: a cor da pele no impacto, quem ensinou a terra, pôr a safira no braço. Hugo calado de olhos erguidos; Mila entre o mago e Dante; Clara inclinada; Aden no batente",
+  "situation": "Ivo mediu o antebraço com a safira e não atravessou; aceitou o azul como mana própria presa à pele; disse que escreverá isso ao castelão e deixou no ar a dúvida do canto por cortesia. Hugo calado; Clara e Leon na galeria; Mila alerta; Otto no poço; Aden no batente",
   "recent": [
-    "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul",
     "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul",
     "Aden ganha profile.fixed: sem mãos, olhos sempre fechados",
     "Dante ergue Hugo pela mão ('Levanta. O mago já viu o suficiente.'); Hugo percebe que o irmão segurou tudo: 'Você estava segurando'; Ivo escreve e diz 'Para hoje'; Aden: o mago mediu pela safira e não leu",
-    "Dante diz a Aden que o acerto foi mérito de Hugo; Aden aprova e avisa que Ivo mede a terra indo embora; Dante desfaz o arco e convida Ivo a perguntar; Ivo pede três coisas: a cor da pele, quem ensinou a terra, pôr a safira no braço"
+    "Dante diz a Aden que o acerto foi mérito de Hugo; Aden aprova e avisa que Ivo mede a terra indo embora; Dante desfaz o arco e convida Ivo a perguntar; Ivo pede três coisas: a cor da pele, quem ensinou a terra, pôr a safira no braço",
+    "Dante responde a Ivo: o azul é a mana dele na pele, como Touki (meia-verdade aceita); canto é visualização; deixa a safira no braço: não atravessa, nada acende; Ivo escreverá ao castelão que a mana tem cor própria e é impenetrável, e suspeita que ele lança sem canto"
   ],
-  "last_image": "A safira azul-escura na palma estendida de Ivo; seixos do arco no chão; Hugo olhando o antebraço do irmão",
+  "last_image": "A safira embaçada sumindo no punho da túnica de Ivo; o antebraço de Dante liso, sem marca",
   "pending_menu": {
     "options": [
-      "Deixar Ivo pôr a safira no braço: — Ponha.",
-      "Responder só a primeira: — Azul é a cor da minha casa, Mestre Ivo.",
-      "Responder sobre a terra: — Terra se aprende de joelhos.",
-      "Recusar com cortesia: — Hoje não. A safira já comeu o bastante.",
-      "Chamar Hugo para o café: — Hugo. Venha comer."
+      "Aprovar a carta: — Escreva assim.",
+      "Responder à pergunta do canto: — Cortesia custa pouco, Mestre.",
+      "Voltar-se a Hugo: — Hugo. Você acertou. Lembre-se disso.",
+      "Chamar a galeria: — Senhorita. Leon. Desçam, o café esfria.",
+      "Pedir algo em troca a Ivo: — Três respostas, Mestre. Agora uma minha: o que o castelão quer de mim?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000046"
+    "served_turn": "T000048"
   },
   "pending_question": null,
-  "updated_turn": "T000046"
+  "updated_turn": "T000049"
 }

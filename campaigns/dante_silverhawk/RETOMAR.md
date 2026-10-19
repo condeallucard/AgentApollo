@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Amanhecer do dia 3, 06:00: Otto anunciou Ivo e Hugo no pátio. Jogar o treino (Ivo mede, Hugo desafia). Pendências de iniciativa do tick: Aden, Clara, Hugo, Ivo, Mila, Otto.
-- **Escrito em:** 2026-10-19 16:47 UTC
+- **Próximo passo:** Dia 3, ~06:26, pátio de treino (S0005 aberta, checkpoint em memory/sessions/S0005.md). Último turno T000048: Ivo mediu o antebraço com a safira, não atravessou, aceitou o azul como mana própria como Touki e vai escrever isso ao castelão. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
+- **Escrito em:** 2026-10-19 19:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

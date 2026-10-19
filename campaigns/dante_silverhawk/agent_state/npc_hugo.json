@@ -13,16 +13,16 @@
     "Entender quanto o terceiro esconde",
     "Não parecer fraco diante da Goldhart"
   ],
-  "mood": "humilhado e lúcido; curioso a contragosto",
+  "mood": "humilhado e lúcido; mede a distância até o irmão",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Ergue os olhos ao ouvir o mago falar do azul; fica calado",
+    "turn": "T000048",
+    "decision": "Ouve 'Touki' e olha a própria mão de espada; calado",
     "uses_knowledge": [
       "K0385",
-      "K0409"
+      "K0424"
     ]
   },
   "reflections": [
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000046"
+  "last_appearance_turn": "T000048"
 }
