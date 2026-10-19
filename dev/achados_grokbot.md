@@ -10,32 +10,10 @@
 > Mestre em `campaigns/<id>/gm/`: `turno_atual.md`, `research/`, `criacao/`). Em `dev/` fica só o que é do
 > sistema e não depende de campanha; aqui, achado de campanha é só referência (turno, fato, caminho), sem lore.
 
-- 2026-10-19 · T000030–T000031 · O som dos poderes vinha sempre como coro com sino (a regra de `origins.json#heritage.sound` só fala do coro e da escala), e o jogador pediu variedade. · Sugestão: pôr em `heritage.sound` uma cláusula de 'variedade': o som muda com o tipo do poder e com a escala, e o sino fica para o sagrado e o grande. A paleta concreta fica na DNA da mesa (`campaigns/dante_silverhawk/memory/narration_dna.md`; fontes em `campaigns/dante_silverhawk/gm/research/quincy_visual.md`). Não mexi no universo.
-- 2026-10-19 · T000031 · SUMMARY_MAY_LEAK no evento @2: o resumo só tinha o que foi dito em voz alta na sala (a dedução foi falada em cena), mas o aviso dispara mesmo assim. · Sugestão: o aviso podia aceitar `--public-summary` igual ao summary, ou um sinal de "visível", para não virar ruído.
-- 2026-10-19 · T000031 · Uma bênção oferecida num turno (T000029) e aceita em outro não tem um pedaço próprio: gravei o aceite como evento mais `schedule`. · Sugestão: um campo `blessing.accepted` (ou `event --extra '{"blessing":{"accepted_from":"E…"}}'`) para fechar a oferta.
-- 2026-10-19 · T000030 · `op set pc_dante profile.social_category` passou e o validate ficou limpo, mas o motor não diz se o ofício do PC, sem antecedente, é decisão do jogador ou do GM. · Sugestão: anotar em `docs/state_format.md` que, sem o sim do jogador, ele vale comum, e que a escolha se registra em meta.config.
 
-- 2026-10-19 · (sistema) · **Sem lugar documentado para material de campanha que não é estado:** pesquisa de referência, rascunho e a narração do turno para o jogador. Eu punha tudo em `dev/grokbot_*`, o que prende `dev/` a uma campanha. Movi para `campaigns/dante_silverhawk/gm/` (`turno_atual.md`, `research/`, `criacao/`; `git mv`, com histórico). O registro aplicado do T000001 ainda cita `dev/grokbot_sessao0_proposta.md` (turno selado; o arquivo está em `gm/criacao/`), e `docs/research/grokbot_sessao0.md` e `dev/achados_feitos.md` citam os caminhos velhos (são do Daniel, não mexi). · Sugestão: em `docs/state_format.md` (e na skill de turno), declarar `campaigns/<id>/gm/` como pasta livre do Mestre, ignorada pelo engine, com `turno_atual.md` (narração) e `research/`; e uma linha em AGENTS.md §16: "material preso a uma campanha não vai para `dev/`".
+## Abertos
 
-- 2026-10-19 · dante_silverhawk T000033 · **Lembrete de agendado dispara no meio da cena que vem antes dele.** As duas agendas marcadas para "depois do jantar" (`--at noite`) viraram "📅 agora, com o PC no lugar … jogue-a" no apply que abriu o jantar (18:35), com o jantar ainda em curso e o PC numa decisão. · Sugestão: aceitar no `schedule` uma âncora relativa (`--after E…` ou `--after "jantar"`), ou um período "depois do jantar"; ou o lembrete dizer "vence nesta noite" até a cena âncora terminar.
-- 2026-10-19 · dante_silverhawk T000033 · **`npc --uses` não acha a fonte quando o conhecimento do NPC veio de um evento que ele só testemunhou.** Citei K0245 (que era de pc_dante) para Clara; o erro foi meu, e a mensagem disse de quem era, o que ajudou. · Sugestão: o `turn add` podia sugerir o K equivalente do próprio NPC (mesmo evento) em vez de só recusar.
-
-- 2026-10-19 · dante_silverhawk T000034 · **SCH marcado `done`+`reminder` antes da cena jogada.** SCH0008/SCH0009 já estavam `done` desde o apply do T000033 (o jantar entrou em `noite` às 18:35); joguei as cenas neste turno sem pedaço que “cumpra” o lembrete. · Sugestão: o lembrete não deveria marcar `done` até o turno que narra gravar o evento (ou um `schedule --fulfill SCH…`).
-- 2026-10-19 · dante_silverhawk T000034 · **SCH0001 (Ivo pede treino) ficou órfão.** Ivo pediu no jantar (T000033); marquei `done` à mão com `op set`. · Sugestão: ao cumprir uma intenção de NPC que replica um `schedule`, o `npc --initiative` (ou um `--fulfills SCH…`) fecharia o agendado.
-
-- 2026-10-19 · dante_silverhawk T000029/T000033 · **Erro meu (GM): Aden com gestos de mão e olhos abertos.** Aden é «o Rei Sem Mãos» (mangas vazias, olhos sempre fechados); eu narrei «mãos atrás das costas», «tira as mãos das costas» e olhos que viram o rosto. Sem retcon (o jogador não pediu). · Correção local: restrição explícita em `memory/narration_dna.md` §Patrono. · Sugestão de sistema: cada NPC (e o patrono) ter `profile.physical_constraints` / «descrição fixa» (ex.: sem mãos, olhos fechados) e o `rpg-npc-act` / `rpg-patron` / o recap superficiá-la no contexto, para o GM não derivar.
-
-- 2026-10-19 · dante_silverhawk T000035 · **Blut Vene «levemente ativo» dormindo × O Sono do Pai.** O jogador pediu manter a barreira ao dormir pouco; a maldição da ficha (`barrier_off_when: dormindo`) e o Sono do Justo (sono fundo) vencem: barreira cai até acordar. Apliquei a ficha, sem improviso de custo/mana. · Sugestão: na criação/recap, avisar com uma linha quando o PC tentar contornar a própria maldição («a ficha já decide»).
-- 2026-10-19 · dante_silverhawk T000035 · **ORACLE_IS_CHOICE em «Hugo sai esta noite?»** — certo: é decisão de NPC. · (só registro: o aviso ajudou.)
-
-- 2026-10-19 · dante_silverhawk T000035/T000037 · **Erro meu (GM): Blut Vene narrado visível em repouso.** A paleta (confirmada pelo jogador) diz: invisível salvo onde o golpe bate. Eu escrevi «rede azulada sob a pele» quieta/sempre ligada à vista. Sem retcon. · Correção: daqui em diante só aparece no ponto de impacto.
-
-- 2026-10-19 · dante_silverhawk T000038 · **Erro meu: turno aplicado vazio.** (segundo caso depois do T000027.) `turn add` recusou o lote (K0300 errado no `--uses` do Ivo) e mesmo assim rodei `apply` no T000038 sem pedaços. Sem retcon; a cena do treino vai no T000039. · Sugestão: o `apply` recusar turno sem `resolution`/`narrative` em tipo scene (ou o encadeamento `add && apply` não mascarar recusa com exit 0).
-
-- 2026-10-19 · dante_silverhawk T000039 · **Jargão de regra vazou na prosa e no menu** («forma Iniciante», «Água Santo», nomes de rank). O jogador pediu prosa limpa; mecânica só nas linhas ⚙️/⚖️/✨. · Corrigido no `gm/turno_atual.md` e no narrative do T000039 (reseal).
-- 2026-10-19 · dante_silverhawk T000040 · **Blut Vene barra antes da esquiva.** O jogador preparou aparar/esquivar para esconder a barreira; o engine (`attack`) barra pelo always-on e as veias aparecem no impacto — Ivo e a galeria viram. · Sugestão: opção de «esquiva prioritária» / `--prefer-dodge` quando o PC quer evitar o contato da barreira (ou aviso no recap: always-on mostra veias se o golpe chega).
-- 2026-10-19 · dante_silverhawk T000040–T000043 · **BUG DE ENGINE (alta) + DECISÃO do jogador (t40u/t41u).** `attack` resolve `always_on_barrier` antes de escala, rolagem e reação (`engine/checks.py` ~L897–917). · **Ordem aprovada:** escala → rolagem de acerto → reação (aparar/esquiva) → barreira só no que pousa. · **Limiar de escala (Daniel):** atacante **exatamente 2 ranks abaixo** → ainda rola d20 **com desvantagem**; **20 natural acerta**; a barreira do alvo para o golpe e **as veias aparecem** onde bateu. Atacante **3+ ranks abaixo** → narrado, **sem dado**. Daniel vai varrer os consumidores de `scale_resolution` (`rules/ranks.json`, `engine/checks.py` scale/check/attack) para encaixar o limiar sem quebrar outros usos. · **Notas do GM:** (a) a escala também governa testes contra CD fixa (ex.: desarme/derrubar), não só ataques — esclarecer se a desvantagem de 2 ranks vale aí também; (b) simetria: deve valer nos dois sentidos (PC abaixo do NPC também); (c) **ainda em aberto:** a reação preparada (esquiva/aparar) ainda rola contra esse 20 natural? Recomendação do GM: **sim** — o crítico garante que o golpe *chega*, não que *pousa* (a reação ainda tenta; se falhar, a barreira para e mostra veias). · **T000040:** o `1d20 = 20` (D000010) caiu num vão de **3 ranks** (Intermediário vs Rei), sob a regra provisória; Daniel **manteve** o resultado (sem retcon). · **Não alterei o engine.**
-
+(nenhum)
 
 ## Resolvidos
 
@@ -123,18 +101,16 @@
   - `check --vs <id>` sem `--dc` nem `--disputa` vale `--dc vs:<id>`.
   - Intimidação de corte: configuração de mesa; decidi como GM somar `intimidacao` a "governo e corte" (meta.config T000027).
 
-## Abertos
-
-> **Daniel fará as atualizações em 19/10; continuar anotando.**
-
-- 2026-10-19 · dante_silverhawk T000027–T000028 · **Erro meu: turno meta aplicado vazio.** Rodei `turn add … && apply` com
-  `| grep -v` no meio; o `turn add` recusou o lote (`campaign.json` é do engine; o certo é o campo `config`), o `grep` deu
-  sucesso e o `apply` gravou o T000027 sem nenhuma mudança. Refiz no T000028 (`set config`). Sugestão: o `apply` recusar
-  (ou pedir `--empty`) turno sem pedaço nenhum, que é quase sempre lote recusado.
-- 2026-10-19 · dante_silverhawk T000028 · **`set config` mescla raso.** Para somar uma perícia a
-  `config.background.domain_skills`, `set config '{"background": {"domain_skills": …}}'` caiu em BACKGROUND_REQUIRED: o
-  merge troca o objeto `background` inteiro. Mandei o `background` completo. Sugestão: merge profundo nos dicts do
-  `config` (ou dizer na mensagem que é raso e pedir o objeto inteiro).
-- 2026-10-19 · dante_silverhawk T000029 · **`--uses` não aceita o conhecimento que o próprio turno grava.** Quis citar no
-  `npc npc_aden` o `know` que o mesmo lote cria (o que ele viu de Greta); o id ainda não existe e um id chutado caiu em
-  outro dono. Tirei o `--uses`. Sugestão: `--uses @k0` (o n-ésimo `know` do lote), como `@0` nos eventos.
+- 2026-10-19 · dante_silverhawk T000027–T000043 · **Todos os abertos resolvidos no main** (Dev: `d568f02`, `2e92666`, `c9459ae`, `855a8ad`, `6d74b0f`; registro em `dev/achados_feitos.md`). Decisões do autor:
+  - turno vazio aplicado (T000027, T000038) → `TURN_EMPTY` (relevante sem pedaço, resolução, narração, memória nem tempo; quase sempre lote recusado e código 1 perdido num pipe).
+  - `set config` raso → mescla fundo (JSON Merge Patch; `null` apaga).
+  - `--uses` com o `know` do próprio lote → `--uses @k<n>` (o n-ésimo `know` do lote); vale também para a fonte de quem só testemunhou.
+  - som dos poderes sempre coro e sino → `origins.json#heritage.sound.variety` (o tipo e a escala mudam o som; a paleta concreta fica na DNA da mesa).
+  - ofício social: quem age soma o próprio treino (`profile.social_category`), dos dois lados (`2e92666`); PC sem categoria = comum até o sim do jogador (Dante: `elite_mortal` desde T000030).
+  - agendado lembrado antes da cena / marcado `done` cedo / SCH órfão → o agendado vencido chega à cena e fica aberto até o evento ou a decisão de NPC que o joga levar `--fulfills SCH…` (`done`, `fulfilled_by`).
+  - Aden narrado com mãos e olhos abertos → `profile.fixed` (lista curta do que a narração nunca contradiz; o `turn new` e o recap mostram numa linha 📌 para quem está em cena e para o patrono).
+  - barreira antes da esquiva / `attack` com a barreira antes de escala, dado e reação → ordem: escala → acerto → reação → barreira só no golpe que pousa (`855a8ad`).
+  - limiar de escala → atacante exatamente 2 ranks abaixo rola com desvantagem; 3+ abaixo não chega, sem dado — **só no ataque**; testes e disputas seguem a desvantagem da escala (`6d74b0f`). Minha nota (a) respondida assim.
+  - 20 natural → **sem reação** (regra atual mantida; minha nota (c) recusada). O T000043 fica como exceção da regra provisória (vão de 3 ranks; o autor manteve o resultado).
+  - SUMMARY_MAY_LEAK com resumo só visível, lugar para material de campanha (`campaigns/<id>/gm/`), jargão de regra na prosa, Blut Vene visível em repouso, ORACLE_IS_CHOICE: registro/convenção, sem código novo além do já citado.
+  - **Só registro (sem regra nova):** «bênção aceita» em turno posterior (evento + `schedule`/`--fulfills` bastam) e «Blut Vene dormindo × O Sono do Pai» (a ficha decide: a maldição desliga a barreira dormindo).
