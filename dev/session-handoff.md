@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T10) resolvidos; iniciativa com hora, rumor antigo; j3 pausado no T07 de 30 (2026-10-18)
+# Handoff do Dev — achados do Grok (dante T3–T13) resolvidos; fala longa em batidas, cabeçalho, tempo pelo calendário; j3 pausado no T07 de 30 (2026-10-18)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 21**, depois o 20. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 22**, depois o 21. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -138,6 +138,17 @@
    sem estado e "não repetir uso" fecham sem regra; só a frase de `gm/patron.md` e da skill `rpg-patron` (só a grande e a
    de marco viram traço). Regras: 178 950 de 179 000 bytes. OOC do SESSÃO e recado ao Grok entregues ao autor no fim da
    sessão lateral (perguntar se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+22. **Leva de 2026-10-18, noite 2 (feita, no `main`, `85d2bc9`): os 10 itens do Grok do T000011–T000013**
+   (`origin/mestre-grokbot` `19c3f99`; `git diff 76fabf3 19c3f99 -- dev/achados_grokbot.md`), com as decisões do autor
+   pelo pop-up (registro em `dev/achados_feitos.md` e `docs/research/grokbot_dante_t11_t13.md`). **CD social × faixa:
+   fica** (o CAR 24 do Dante passa sem dado pela elite mortal; o autor: "efeito colateral, ele é overpower por um
+   motivo"). **Fala longa do jogador em batidas** virou regra geral (`policies/narration.md` §1), paga com cortes de
+   texto repetido; **cabeçalho**: todo turno, fim do turno, o DNA muda formato e repetição (§6 item 1). Engine:
+   `TURN_LARGE` sem o `player_input`; `calendar.span_days` (`--since "-4 anos"`, `schedule "+2 estações"`);
+   `memory.amend: []` no turno novo; `op remove` sem `match` tira a chave. Regras: 178 976 de 179 000 bytes. OOC do
+   SESSÃO e recado ao Grok entregues ao autor no chat (perguntar se colou). O chat lateral "Achados novos do Grok
+   (76fabf3, T000010)" foi apagado a pedido do autor. Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos
+   do replay da poda.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -151,7 +162,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 498 testes OK (2026-10-18). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 501 testes OK (2026-10-18). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).

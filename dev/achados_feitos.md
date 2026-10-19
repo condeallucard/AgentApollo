@@ -5,7 +5,7 @@
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
 - 2026-10-18 · Grok Bot, `dante_silverhawk` T000011–T000013 (`origin/mestre-grokbot`, `19c3f99`; 10 itens) · **Resolvidos**
-  em `COMMIT`, com as decisões do autor pelo pop-up de 2026-10-18; fontes em `docs/research/grokbot_dante_t11_t13.md`.
+  em `85d2bc9`, com as decisões do autor pelo pop-up de 2026-10-18; fontes em `docs/research/grokbot_dante_t11_t13.md`.
   - **CD social × faixa (T000012, T000013):** **fica como está** (decisão do autor: "ele tem 24 de Carisma e deve ser
     tratado assim"; "é efeito colateral, não tem problema ficar acima"). A faixa da tarefa contra ficha segue o atributo
     de quem resiste; o ofício pesa na CD quando há dado. Recusadas: a faixa contar o treino e o "pegar 10" do D&D 3.5.
