@@ -4,6 +4,29 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000018–T000020 (`origin/mestre-grokbot`, `5abc838`; 9 abertos) ·
+  **Resolvidos** em `70a4833`, com as decisões do autor pelo pop-up de 2026-10-19; registro em
+  `docs/research/grokbot_dante_t18_t20.md`.
+  - **Renome de um feito visto (T000020):** `social.json#fame.gain`, renome = "quantos ouviram" (SM §28), faixa por
+    público (poucos +1–3, dezenas +4–6, centenas +8–12, região +15–20) e trava (público que já ouviu não move: poucos
+    a partir de 30, dezenas a partir de 60), do PF2e (Reputation) e do Blades (rep por tier); o `[MANA]` da liberação
+    vista e o `agents/world.md` apontam para ela. O +3 do Grok cabe na faixa.
+  - **Som dos poderes (T000018):** regra geral, `origins.json#heritage.sound` (quem está na área do efeito ouve, volume
+    pela escala, quem ouviu é testemunha).
+  - **`ORACLE_IS_CHECK` em "há … que veem" (T000020):** **fica** (decisão do autor): a exceção "há/existe" quebraria o
+    T000031 do klein ("há algum vestígio que os Seis Olhos percebam…"). A mensagem mandava "pergunte 'há…?'"; agora
+    mostra o verbo a tirar ("há criados no pátio?").
+  - **Auditoria sem 🎲/⚙️ (T000020):** o `ROLLS` lê o d100 do oráculo (`turn.oracle`) na linha 🔮, e a 🔮 não conta
+    como prosa; no klein, 86 de 89 oráculos já aparecem.
+  - **Oráculo sem `--turn` (T000020):** `ROLL_UNATTACHED` em `check`, `attack`, `oracle` e `initiative` sem `--turn`
+    (com o turno proposto, se houver); o resultado vale como saiu e se cita na resolution.
+  - **`--chant nome` sem fala (T000020):** o `cast` avisa canto fora do padrão (pleno): é pedido do jogador, e o texto
+    é fala do PC.
+  - **Sintaxe da bênção (T000020):** o `PATRON_STINGY` mostra `event … --extra '{"blessing": …}'`.
+  - **Erros do `know` (T000019–T000020):** `source` e `confidence` inválidas listam os valores aceitos.
+  - **`SUMMARY_MAY_LEAK` no visível (T000019):** nomes de personagem saem da conta (dante 7 → 3 avisos; klein 7 → 7,
+    um falso a menos e um vazamento real a mais, T000023). O evento da Isolde segue avisando: o summary diz a dedução.
+
 - 2026-10-18 · Grok Bot, `dante_silverhawk` T000014–T000017 (`origin/mestre-grokbot`, `72a6a2d`; 5 abertos e 1 fechado
   pelo autor) · **Resolvidos** em `f516fa6`; registro em `docs/research/grokbot_dante_t14_t17.md`.
   - **`cast` de cura imprimia dano (T000014):** `magic.json#healing_table.applies_to` (cura, desintoxicação): sem dano, o
