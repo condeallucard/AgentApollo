@@ -10,7 +10,8 @@
     pousa; o `--esquiva` já vem antes (o `--prefer-dodge` pedido não precisa existir).
   - **Atacante muito abaixo (decisão do autor):** 2 ranks abaixo rola com desvantagem; 3+ não chega, sem dado
     (`auto_failure`, `ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least`). O 20 natural segue sem
-    reação (fica). O T000043 do Grok fica como exceção da regra provisória, sem retcon.
+    reação (fica; o Grok recomendava o contrário em `783507e`). Só no ataque: check e disputas seguem a desvantagem
+    (confirmado pelo autor). O T000043 do Grok fica como exceção da regra provisória, sem retcon.
   - De passagem: o `engine scale` age pelo rank de guilda do monstro.
   - Só registro: jargão de regra na prosa (T000039) e o segundo turno vazio (T000038, já é `TURN_EMPTY`).
 

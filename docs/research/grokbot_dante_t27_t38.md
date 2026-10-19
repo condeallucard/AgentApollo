@@ -69,7 +69,9 @@ o `--esquiva` já vem antes da barreira.
 deixa a surpresa (o 20 natural, como no D&D), mas a escala existe para acabar com o "qualquer um acerta o Santo com
 5%", e dez soldados fracos revelariam o segredo do PC quase sempre. Decidido: 2 ranks abaixo rola com desvantagem (a
 surpresa existe); 3+ não chega, narrado e sem dado (`ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least`,
-`auto_failure` no `attack` e no `scale`). O check e as disputas seguem a desvantagem. O 20 natural continua sem
+`auto_failure` no `attack` e no `scale`). O check e as disputas seguem a desvantagem (confirmado pelo autor depois das
+notas do Grok em `783507e`: é no teste que mora o "plano, terreno, sacrifício ou milagre" do SM §34). Vale nos dois
+sentidos (PC ou NPC que ataca). O 20 natural continua sem
 reação (`combat.json#defense.no_defense`, fica). **Regra provisória:** o T000043 do Grok (Hugo, Intermediário, 3
 abaixo do Dante, Rei, com 1d20 = 20) fica como exceção, sem retcon.
 
