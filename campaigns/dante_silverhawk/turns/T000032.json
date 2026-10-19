@@ -1,0 +1,68 @@
+{
+  "turn": "T000032",
+  "session": "S0004",
+  "base_revision": 31,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 990
+  },
+  "player_input": "Daniel: 'Vislumbre eu não sei o que é.' Esclarecer na ficha que Vislumbre é o apelido do estágio contido do Todo-Poderoso (The Almighty, no cânone)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ficha: o traço todo_poderoso ganha o alias 'The Almighty' ao lado de 'Vislumbre'. Vislumbre = o estágio contido do Todo-Poderoso (vê segundos à frente, sempre aberto). Na narração, falar 'o Todo-Poderoso' ou 'a visão do Todo-Poderoso', e 'Vislumbre' só como apelido de mesa. Sem mudança de mecânica",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=todo_poderoso].aliases",
+      "value": "The Almighty",
+      "reason": "nome canônico ao lado do apelido: 'Vislumbre' é o nome da ficha para o estágio contido (segundos à frente, sempre aberto) do Todo-Poderoso, The Almighty de Yhwach (bleach.fandom.com/wiki/The_Almighty); o jogador não reconheceu o apelido"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 32,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 990,
+    "label": "K450 Primavera 2, 16:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T05:26:33+00:00",
+  "seal": "e6e8c3ed930734ff75e174707ad2b4f6db6d1e8a66dc27b2477a24290d676ec6"
+}

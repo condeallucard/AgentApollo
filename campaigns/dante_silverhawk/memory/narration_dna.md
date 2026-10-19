@@ -42,11 +42,11 @@
 - Quem ouve (decisão do autor, 2026-10-18, retcon do T000014): o som NÃO é só de Dante. Todos dentro da área do poder ouvem o coro e o sino, com o volume pelo tamanho do poder: feitiço concentrado (a cura no gabinete) só quem está no cômodo; poder grande (Sankt Zwinger) se espalha longe. É gancho de enredo (podem vê-lo como santo ou divindade; a Igreja de Milis), sem exagero: ninguém fora da área ouve, e o som some com o poder.
 - Fio de fundo da Igreja de Milis: lento, leve e distante (fio 'Um milagre que não é de Milis', relógio de 90 dias). Não aparece agora; quando aparecer, que seja pelas bordas (um boato, um peregrino, um sino de igreja que não é o dele) e nunca como pressão de cena.
 
-## Paleta sensorial Quincy (pedido do jogador, 2026-10-19; pesquisa em `dev/grokbot_quincy_visual.md`)
+## Paleta sensorial Quincy (pedido do jogador, 2026-10-19; correção do jogador no mesmo dia; pesquisa em `gm/research/quincy_visual.md`)
 A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está na área ouve, volume pela escala). Esta paleta diz O QUE se ouve e se vê, para não ser toda hora coro e sino. No anime, coro e sino são trilha de momento sagrado e grande; o uso comum é efeito.
-- **Cor-base:** reishi azul-branco, frio, como luz de lua em gelo; o fio mais claro que o corpo. Símbolo: o Quincy Zeichen (cruz de cinco pontas/pentáculo). Preto-tinta e vermelho só no que é de Yhwach (sombra, olhos, Auswählen).
+- **Cor-base:** reishi azul-branco, frio, como luz de lua em gelo; o fio mais claro que o corpo. Símbolo: o Quincy Zeichen (cruz de cinco pontas/pentáculo). **Tudo é azul**, inclusive o Sankt Altar e o Auswählen. Preto-tinta só no Schatten e na escuridão que for do próprio Yhwach (no cânone, o reiatsu negro só vem depois que ele absorve o Rei das Almas). Vermelho só nos olhos do Todo-Poderoso.
 - **Escada de som (pelo tipo e pela escala):**
-  0. **Silêncio** — o que está sempre ligado ou contido: Vislumbre, Blut Vene sem golpe, Coleta de Mana Pura, faísca mínima. No máximo o ar esfria um grau.
+  0. **Silêncio** — o que está sempre ligado ou contido: o Vislumbre (o Todo-Poderoso contido), Blut Vene sem golpe, Coleta de Mana Pura, faísca mínima. No máximo o ar esfria um grau.
   1. **Sussurro** — o reishi se juntando: um zumbido cristalino, como dedo molhado na borda de uma taça; um estalo de geada. Hirenkyaku: um sopro, poeira que se deita, nenhum passo. Blut: um baque surdo, como coração batendo uma vez dentro do golpe parado.
   2. **Golpe** — Heilig Pfeil: assobio agudo e o estalo seco do impacto, chuva de riscos (Licht Regen, Erobern: o dedo erguido). Espada Larga de Reishi: nasce com um zumbido de diapasão; o corte é mudo e o som vem depois. Blut Arterie: as veias acendem e o soco chega com trovão curto.
   3. **Fragmento de hino** — poder grande e declarado: uma nota de coro segurada e solta (Sankt Bogen, Qual Kreis, Licht Regen em escala de campo, Blut Vene Anhaben fechando a esfera). Sem sino.
@@ -57,10 +57,10 @@ A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está
   - **Espada Larga de Reishi:** lâmina larga azul-pálida, de luz firmada, que se desfaz em pó de luz.
   - **Hirenkyaku:** um brilho tênue sob os pés, a figura que some e reaparece; quem olha vê o rastro, não o passo.
   - **Sankt Zwinger:** cinco faixas de luz dos dedos, a estrela no chão, cruzes de luz subindo em círculo.
-  - **Sankt Altar:** cinco orbes sobre os dedos, feixes desenhando o Zeichen em volta do alvo (contido hoje).
-  - **Auswählen:** colunas de luz que descem; os velhos e fracos caem primeiro; silêncio de igreja vazia antes do sino.
+  - **Sankt Altar:** cinco orbes de reishi azul sobre os dedos, que vão para o ar em volta do alvo; cada uma dispara um feixe azul, e os feixes desenham um Zeichen grande com o alvo no centro (Yhwach contra Ichibē, ep. 392, logo depois do Sankt Bogen). Som: fragmento de hino; vira coro só se for o grande roubo de uma batalha. Contido hoje.
+  - **Auswählen:** as mãos acendem; colunas de luz azul-branca descem do alto (contra Ichibē: uma esfera na palma que se abre num anel azul, e dele descem colunas como veias); os velhos e fracos caem primeiro; silêncio de igreja vazia antes do sino. No anime, as colunas tocam como sinos de igreja. O anel só fica preto depois do Rei das Almas, o que não é o caso de Dante.
   - **Schatten:** a sombra fica preta demais, como tinta, e engole quem carrega a Letra.
-  - **O Todo-Poderoso (Vislumbre):** sempre aberto e invisível; só quando ele olha longe ou muda o que vem, as íris ganham um anel a mais, vermelho, por um instante.
+  - **O Todo-Poderoso** (no cânone, The Almighty; na ficha, "Vislumbre" é o apelido do estágio contido, a visão de segundos à frente, sempre aberta): invisível enquanto está contido. Quando ele olha longe ou muda o que vem, os olhos ganham íris e pupilas a mais (duas no estágio inicial, três no total), e o azul-claro vira vermelho por um instante, como os de Haschwalth no anime (ep. 405).
   - **Chamas Azuis:** azul que não estala; queima sem fumaça o que não queima.
 - **Volume:** o mesmo poder em escala menor desce um degrau (a espada no treino é golpe, não hino); em escala de campo de batalha, sobe um.
 

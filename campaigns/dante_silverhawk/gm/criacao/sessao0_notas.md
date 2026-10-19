@@ -1,6 +1,6 @@
 # Notas do GM: Sessão Zero `dante_silverhawk` (só para o GM)
 
-> Acompanha `dev/grokbot_sessao0_proposta.md`. Nada foi criado: nenhum `engine new`, `turn new` ou `apply`, nenhuma edição fora destes dois arquivos. `campaigns/klein_caelwyn` foi só lido, para não repetir o patrono (lá é `npc_apeiron`, "Apeiron, o Ilimitado", domínio o Vazio e o infinito, presença `presente`). `campaigns/demo_roa` não foi aberto.
+> Acompanha `campaigns/dante_silverhawk/gm/criacao/sessao0_proposta.md`. Nada foi criado: nenhum `engine new`, `turn new` ou `apply`, nenhuma edição fora destes dois arquivos. `campaigns/klein_caelwyn` foi só lido, para não repetir o patrono (lá é `npc_apeiron`, "Apeiron, o Ilimitado", domínio o Vazio e o infinito, presença `presente`). `campaigns/demo_roa` não foi aberto.
 
 ## 1. De onde sai cada número
 
