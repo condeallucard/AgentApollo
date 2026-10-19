@@ -54,8 +54,8 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | `npc <id> <decisão>` · `--uses K…` `--perceived` `--initiative` `--consent` `--agent-state JSON` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha |
 | `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
 | `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
-| `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` `--since <dia\|-N>` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno; `--since` (rumor antigo) entrega na hora o que o tempo já cobriu |
-| `schedule <dia\|+N> <descrição>` · `--at <período>` `--agenda` `--type` `--location` `--actors` `--importance` | op `append` em `agent_state/world.json#scheduled` | o id `SCH…`; `--agenda` = o PC sabe, vai ao 📅 do cabeçalho |
+| `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` `--since <dia\|-N\|"-4 anos">` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno; `--since` (rumor antigo) entrega na hora o que o tempo já cobriu |
+| `schedule <dia\|+N\|"+2 estações"> <descrição>` · `--at <período>` `--agenda` `--type` `--location` `--actors` `--importance` | op `append` em `agent_state/world.json#scheduled` | o id `SCH…`; `--agenda` = o PC sabe, vai ao 📅 do cabeçalho |
 | `thread <id> <título> --nature <n> --hook <…>` · `--clock N` `--cadence D` `--on-complete` `--related` | op `append` em `threads.json` | `status: active`, `filled: 0`, o próximo tique |
 | `menu <1> <2> <3> <4> <5>` · `--free` | `menu` | `6. Outra ação (descreva)` |
 | `set <campo> <valor>` · `--from arq` `--append` | qualquer outro campo do registro (`intent.summary`, `resolution`, `scene.location`, `memory.episodic`, `time.advance_minutes`, `narrative`…) | lista por vírgula em `mentions`, `scene.present`, `intent.targets`, `consulted`, `content_flags` |
@@ -67,6 +67,8 @@ Valor: JSON quando é JSON (`10`, `true`, `null`, `[...]`, `{...}`), senão text
 `turn add --help` imprime esta tabela. Cada `turn new` e `turn add` imprime o **🧭 cabeçalho** do turno (📍 lugar ·
 🕰️ dia e período no fim do turno · 📅 até 4 agendados com `agenda`), que abre a narração (`policies/narration.md` §6).
 `memory.amend` (`set memory.amend --append '{"id": "M…", "note": "…"}'`) esclarece uma memória sem reescrevê-la.
+Tempo no `--since` e no `schedule`: dias (`-40`, `+3`) ou `semanas`/`estações`/`anos` pelo calendário do universo
+(`"-4 anos"`, `"+2 estações"`; semana = 7 dias); número sem sinal é o dia absoluto.
 
 **Validação:** o lote entra no turno em memória e roda o `apply` com `dry_run` (staging descartado). Erro que não
 existia antes do lote recusa o lote inteiro (nada gravado; a mensagem diz a linha); erro que já estava no turno

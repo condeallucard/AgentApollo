@@ -84,6 +84,8 @@ class CreationGapsTest(SandboxCase):
         warned = lambda res: "TURN_LARGE" in [w["code"] for w in res["warnings"]]
         self.assertTrue(warned(self.play(narrative=big)))
         self.assertFalse(warned(self.play(narrative="A chuva cai.")))
+        # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012: fala de 900 caracteres três vezes)
+        self.assertFalse(warned(self.play(player_input=big, narrative="A chuva cai.")))
         self.assertFalse(warned(self.creation(narrative=big)))
         self.assertTrue(warned(self.creation(narrative=big * 2)))
 

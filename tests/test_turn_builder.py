@@ -20,6 +20,7 @@ from engine import turns
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of
+from engine.ops import apply_op
 
 
 class TurnBuilderTest(SandboxCase):
@@ -124,6 +125,46 @@ class TurnBuilderTest(SandboxCase):
         apply_turn(self.reopen(), tid)
         self.assertEqual([r["started_day"] for r in self.reopen().load("world/rumors.json")["rumors"][-2:]], [today - 40, today - 400])
 
+    def test_time_spans_follow_the_calendar(self):
+        """Achado do Grok Bot (dante_silverhawk T000011): 4 anos contados como 1460 dias num ano de 360. O --since e o schedule
+        aceitam semanas, estações e anos, e o engine converte pelo rules/calendar.json do universo."""
+        cal = self.u.calendar()
+        tid, rel = self.new("o que se conta na vila")
+        today = self.c.today()
+        turns.add_pieces(self.c, ['rumor "A Noite das Flechas Azuis" --origin loc_vila --since "-4 anos"',
+                                  'schedule "+2 estações" "A feira grande"', 'schedule "+3 semanas" "O casamento"'])
+        turn = self.c.load(rel)
+        self.assertEqual(turn["rumors"][0]["started_day"], today - 4 * int(cal["days_per_year"]))
+        self.assertEqual([o["value"]["day"] for o in turn["state_changes"]], [today + 2 * int(cal["days_per_season"]), today + 21])
+        for line in ('rumor "x" --origin loc_vila --since "+2 anos"', 'schedule -3 "x"', 'schedule "dois anos" "x"'):
+            with self.subTest(line=line), self.assertRaises(EngineError):
+                turns.add_pieces(self.c, [line])
+
+    def test_memory_amend_appends_on_a_new_turn(self):
+        """Achado do Grok Bot (dante_silverhawk T000011): `set memory.amend --append '{…}'`, a forma do engine/README.md, dava
+        BAD_OP (o turno novo não tinha a lista)."""
+        self.play(memory={"episodic": "jura", "persistent": [{"kind": "promise", "text": "Ana jura guardar a vila", "importance": 5}],
+                          "resolve_persistent": [], "chronicle": None})
+        self.c = self.reopen()
+        mid = self.c.load("memory/persistent.json")["items"][-1]["id"]
+        tid, rel = self.new("lembro do juramento")
+        turns.add_pieces(self.c, [["set", "memory.amend", json.dumps({"id": mid, "note": "a vila é Vila de Teste"}), "--append"]])
+        self.assertEqual(self.c.load(rel)["memory"]["amend"], [{"id": mid, "note": "a vila é Vila de Teste"}])
+
+    def test_remove_takes_an_object_key_out(self):
+        """Achado do Grok Bot (dante_silverhawk T000011): `op remove` num campo de objeto pedia lista e 'match'; sem match, tira
+        a chave (docs/state_format.md); campo que não existe é PATH_NOT_FOUND."""
+        doc = {"traits": [{"id": "usurpacao", "locked": {"until": "marco:medio"}, "kind": "supreme"}]}
+        new, before, after = apply_op(doc, {"op": "remove", "path": "traits[id=usurpacao].locked"})
+        self.assertEqual((new["traits"][0], before, after), ({"id": "usurpacao", "kind": "supreme"}, {"until": "marco:medio"}, None))
+        self.assertIn("locked", doc["traits"][0])  # a operação trabalha numa cópia
+        with self.assertRaises(EngineError) as ctx:
+            apply_op(new, {"op": "remove", "path": "traits[id=usurpacao].locked"})
+        self.assertEqual(ctx.exception.code, "PATH_NOT_FOUND")
+        with self.assertRaises(EngineError) as ctx:  # a lista inteira nunca sai por engano: lista sem match é recusada
+            apply_op(doc, {"op": "remove", "path": "traits"})
+        self.assertEqual(ctx.exception.code, "BAD_OP")
+
     def test_rumor_schedule_and_thread_pieces(self):
         """Achados do Grok Bot (dante_silverhawk T000004–T000008): rumor, agendado e fio só entravam com JSON por set/op, e o id
         do agendado o GM inventava. As peças montam o mesmo registro; o engine dá o id SCH, o dia (+N) e o próximo tique do fio,
@@ -159,7 +200,7 @@ class TurnBuilderTest(SandboxCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
             cli.main(["turn", "add", "--help"])
-        self.assertIn("schedule <dia|+N>", out.getvalue())
+        self.assertIn("schedule <dia|+N|", out.getvalue())
 
     def test_new_sheet_gets_the_derived_hp(self):
         """PV de ficha nova é conta da regra (SM §6; rules/attributes.json#derived.hp_max), não número do GM:

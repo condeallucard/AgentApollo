@@ -39,7 +39,7 @@ def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor
         "intent": {"type": intent_type or "", "actor": meta["player_character"] if actor == "" else actor, "targets": [], "summary": ""},
         "relevant": True, "consulted": [], "rolls": [], "oracle": [], "resolution": "", "npc_decisions": [],
         "state_changes": [], "knowledge_changes": [], "facts": [], "rumors": [], "events": [],
-        "memory": {"episodic": "", "persistent": [], "resolve_persistent": [], "chronicle": None},
+        "memory": {"episodic": "", "persistent": [], "resolve_persistent": [], "amend": [], "chronicle": None},
         "time": {"advance_minutes": 0}, "scene": {}, "menu": None, "mentions": [], "content_flags": [], "narrative": "",
     }
 
@@ -81,8 +81,8 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   npc <id> <decisão>               --uses K… --perceived --initiative --consent --agent-state JSON
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
   fact <afirmação>                 --about --tags --by --domain --secret
-  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N> (rumor antigo)
-  schedule <dia|+N> <descrição>    --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
+  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
+  schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
@@ -294,10 +294,11 @@ def _fact(c: Campaign, turn: dict, a) -> tuple:
 def _rumor(c: Campaign, turn: dict, a) -> tuple:
     r = {"statement": a.statement, "origin": a.origin, "about": _ids(a.about), "accurate": a.accurate}
     r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as"))) if v})
-    if a.since:  # rumor antigo: dia absoluto ou -N dias (achado do Grok Bot, dante_silverhawk T000010)
-        if not re.fullmatch(r"-?\d+", a.since.strip()):
-            raise EngineError("BAD_PIECE", f"rumor --since: dia absoluto ou -N dias atrás (não '{a.since}')")
-        r["started_day"] = c.today() + int(a.since) if a.since.strip().startswith("-") else int(a.since)
+    if a.since:  # rumor antigo: dia absoluto ou tempo atrás, -40 / -4 anos (achado do Grok Bot, dante_silverhawk T000010)
+        span = cal_mod.span_days(c.universe.calendar(), a.since)
+        if span and span[0] == "+":
+            raise EngineError("BAD_PIECE", f"rumor --since: o rumor já corria, então é tempo atrás (-4 anos), não '{a.since}'")
+        r["started_day"] = c.today() - span[1] if span else int(a.since)
     turn.setdefault("rumors", []).append(r)
     return "rumors", len(turn["rumors"]) - 1, None
 
@@ -308,17 +309,18 @@ def _world_op(turn: dict, rel: str, path: str, value: dict) -> tuple:
 
 
 def _schedule(c: Campaign, turn: dict, a) -> tuple:
-    """Agendado com id do engine (o GM inventava o SCH; achado do Grok Bot, dante_silverhawk T000008): dia absoluto ou +N."""
-    day = a.day.strip()
-    if not re.fullmatch(r"\+?\d+", day):
-        raise EngineError("BAD_PIECE", f"schedule: dia absoluto ou +N dias (não '{day}')")
+    """Agendado com id do engine (o GM inventava o SCH; achado do Grok Bot, dante_silverhawk T000008): dia absoluto ou tempo
+    adiante (+3, +2 estações)."""
+    span = cal_mod.span_days(c.universe.calendar(), a.day)
+    if span and span[0] == "-":
+        raise EngineError("BAD_PIECE", f"schedule: dia absoluto ou tempo adiante, +3 / +2 estações (não '{a.day}')")
     periods = c.universe.calendar().get("day_periods", {})
     if a.at and a.at not in periods:
         raise EngineError("BAD_PIECE", f"schedule --at: um período de rules/calendar.json#day_periods ({', '.join(periods)})")
     taken = re.findall(r"SCH(\d+)", json.dumps(c.load("agent_state/world.json", {}).get("scheduled", [])) + json.dumps(turn.get("state_changes", [])))
     ev = {"type": a.type or "world"}
     ev.update({k: v for k, v in (("location", a.location), ("actors", _ids(a.actors)), ("importance", a.importance)) if v})
-    s = {"id": f"SCH{max(map(int, taken), default=0) + 1:04d}", "day": c.today() + int(day[1:]) if day.startswith("+") else int(day),
+    s = {"id": f"SCH{max(map(int, taken), default=0) + 1:04d}", "day": c.today() + span[1] if span else int(a.day),
          "description": a.description, "status": "pending", "event": ev}
     if a.at:
         s["at"] = a.at

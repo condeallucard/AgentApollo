@@ -146,6 +146,12 @@ def apply_op(doc: Any, op: dict) -> Any:
     elif kind == "remove":
         cur = current()
         match = op.get("match")
+        # campo de objeto sem match: tira a chave (achado do Grok Bot, dante T000011); lista sem match segue recusada
+        if match is None and not container_is_list and not isinstance(cur, list):
+            if key not in parent:
+                raise EngineError("PATH_NOT_FOUND", f"{path}: campo inexistente")
+            del parent[key]
+            return new, before, None
         if not isinstance(cur, list) or not isinstance(match, dict):
             raise EngineError("BAD_OP", f"{path}: remove exige lista e 'match'")
         kept = [i for i in cur if not (isinstance(i, dict) and all(i.get(k) == v for k, v in match.items()))]

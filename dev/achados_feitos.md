@@ -4,6 +4,27 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, `dante_silverhawk` T000011–T000013 (`origin/mestre-grokbot`, `19c3f99`; 10 itens) · **Resolvidos**
+  em `85d2bc9`, com as decisões do autor pelo pop-up de 2026-10-18; fontes em `docs/research/grokbot_dante_t11_t13.md`.
+  - **CD social × faixa (T000012, T000013):** **fica como está** (decisão do autor: "ele tem 24 de Carisma e deve ser
+    tratado assim"; "é efeito colateral, não tem problema ficar acima"). A faixa da tarefa contra ficha segue o atributo
+    de quem resiste; o ofício pesa na CD quando há dado. Recusadas: a faixa contar o treino e o "pegar 10" do D&D 3.5.
+  - **Fala longa do jogador em batidas (T000013):** regra geral em `policies/narration.md` §1 (nas partes e palavras do
+    jogador, a reação de quem ouve entre elas, nenhuma fala nova do PC), paga com dois cortes de texto repetido no §2 e
+    no §3; regras em 178 976 de 179 000 bytes.
+  - **`TURN_LARGE` pela fala longa (T000012):** o `player_input` não conta no teto (não é texto do GM), e o aviso diz que
+    a fala mora no `player_input` e o evento a resume.
+  - **Cabeçalho (T000012, T000013):** `policies/narration.md` §6 item 1: todo turno abre com o 🧭, que mostra onde e
+    quando o PC decide (o fim do turno, pedido do autor na mesa do Klein, T000062) e o 📅 que ele tem marcado; o
+    `narration_dna` da mesa muda o formato e a repetição.
+  - **Rumor antigo, 4 anos = 1440 (T000011):** `calendar.span_days`: `--since` do rumor e o dia do `schedule` aceitam
+    `"-4 anos"`, `"+2 estações"`, `"3 semanas"` (pelo `calendar.json`; semana = 7 dias, como o `train`); número sem sinal
+    segue o dia absoluto; rumor com `+` e agendado com `-` são recusados.
+  - **`memory.amend --append` (T000011):** o turno novo traz `memory.amend: []`, e a forma do `engine/README.md` passa.
+  - **`op remove` num campo de objeto (T000011):** sem `match`, tira a chave (`docs/state_format.md`); campo ausente é
+    `PATH_NOT_FOUND`.
+  - **Só registro:** improvisos gravados como fato no mesmo turno (F0017–F0020) e Persuasão, não Intimidação (T000012).
+
 - 2026-10-18 · Grok Bot, `dante_silverhawk` T000010 (`origin/mestre-grokbot`, `76fabf3`; 6 itens) · **Resolvidos** em
   `63764a6`, com as decisões do autor pelo pop-up de 2026-10-18 (todas as recomendadas); medição e fontes em
   `docs/research/grokbot_dante_t10.md`.
