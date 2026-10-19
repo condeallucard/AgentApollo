@@ -4,6 +4,24 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-18 · Grok Bot, `dante_silverhawk` T000014–T000017 (`origin/mestre-grokbot`, `72a6a2d`; 5 abertos e 1 fechado
+  pelo autor) · **Resolvidos** em `f516fa6`; registro em `docs/research/grokbot_dante_t14_t17.md`.
+  - **`cast` de cura imprimia dano (T000014):** `magic.json#healing_table.applies_to` (cura, desintoxicação): sem dano, o
+    registro leva `healing` (a escada do SM §15), a linha diz "cura: …", e o 📐 do `--escala` tira "dano/área" e "obra".
+    O ×0,5 da Coleta de Mana Pura não depende do canto: a regra corta pela disciplina do poder herdado
+    (`origins.json#heritage.cost_reduction`, decidido em `46a4921`), e a cura tem "Dou a mim mesmo"; a desintoxicação, não.
+  - **Sono no mesmo turno do gasto (T000014):** `recovery_due` lista quem gastou no próprio turno do descanso, marcado
+    "gasto neste turno: recupera se foi antes do descanso" (o engine não sabe a ordem; o GM decide).
+  - **`TURN_LARGE` com rolagem já no turno (T000014):** decisão do autor, avisar antes: o `turn new` conta as ações
+    numeradas da fala (`turns.actions_in`) e, com 2+, lembra que dividir é antes de rolar; depois das rolagens o aviso
+    só pede para enxugar. Recusado: `turn split` (mexe em rolagem, mana e selo).
+  - **`npc --agent-state` trocava `reflections` (T000016):** reflexão é histórico; o apply acrescenta, sem repetir a que já
+    está (`gm/memory.md`).
+  - **Gancho de fio desatualizado (T000017):** o `session review` lista o gancho dos fios ativos tocados na sessão (id ou
+    `related` num turno dela) para o DM reler.
+  - **Feitiço com nome livre (T000014):** fechado sem regra pelo autor no Grok (o nome é estética com consequência; a
+    resolução pelo poder registrado mais próximo está certa; só o feitiço que fica vai para a ficha).
+
 - 2026-10-18 · Grok Bot, `dante_silverhawk` T000011–T000013 (`origin/mestre-grokbot`, `19c3f99`; 10 itens) · **Resolvidos**
   em `85d2bc9`, com as decisões do autor pelo pop-up de 2026-10-18; fontes em `docs/research/grokbot_dante_t11_t13.md`.
   - **CD social × faixa (T000012, T000013):** **fica como está** (decisão do autor: "ele tem 24 de Carisma e deve ser
