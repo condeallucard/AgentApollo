@@ -549,6 +549,68 @@
         "day": 162002,
         "turn": "T000051"
       }
+    },
+    {
+      "belief": "No desjejum, Dante diz baixo à mãe 'Está tudo bem, mãe' (Isolde: 'Eu sei. Mas um dia você me conta'); a Edric: 'À sua disposição, meu pai'; a Greta, chamando-a pelo nome à mesa: foi mérito de Hugo, falar assim faz parecer sorte ou conquista tocá-lo, e Hugo lutou bem e se esforçou. Greta corrige 'Viscondessa, Dante. À mesa do seu pai' e admite 'Lutou. Eu vi'; Hugo volta a comer",
+      "about": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000080",
+      "confidence": "high",
+      "id": "K0460",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Dante pressiona Ivo diante da mesa ('Pode falar mais, Mestre Ivo, sei que tem mais'); Ivo, com a licença calada de Edric, diz que o castelão vai querer ver com os próprios olhos o que ele não atravessou e vai querer números; que a safira ainda está acesa e guarda o que tocou; que acha que Dante não precisa cantar e cantou terra por cortesia; e propõe ler a carta a Edric e Dante antes de lacrar. Edric: 'No gabinete.'",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000081",
+      "confidence": "high",
+      "id": "K0461",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "O filho da consorte me chamou pelo nome à mesa do pai e defendeu Hugo melhor do que eu",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0469",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
     }
   ]
 }

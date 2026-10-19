@@ -10,19 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Escrever ao castelão",
+    "Ler a carta a Edric e Dante no gabinete antes de lacrar",
     "Ver o terceiro lançar sem canto"
   ],
-  "mood": "satisfeito",
+  "mood": "aberto, calculando",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Pelo papel NPC: perguntado pelo visconde, responde o mesmo que disse no pátio que escreveria (coerente com a confiança que lhe deram)",
+    "turn": "T000052",
+    "decision": "Persuasão: sucesso automático pela faixa (muda a categoria): revela além do pedido — o castelão vai querer ver e quer números; a safira guarda; a suspeita do canto; e oferece ler a carta antes de lacrar, para manter a confiança e ganhar a próxima medida",
     "uses_knowledge": [
-      "K0428",
-      "K0431"
+      "K0446",
+      "K0427",
+      "K0428"
     ]
   },
   "reflections": [
@@ -42,5 +43,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000051"
+  "last_appearance_turn": "T000052"
 }

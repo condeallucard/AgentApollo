@@ -1,0 +1,335 @@
+{
+  "turn": "T000052",
+  "session": "S0005",
+  "base_revision": 50,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 420
+  },
+  "player_input": "1) 'Responder para Isolde.' (rótulo digitado = opção 4: '— Está tudo bem, mãe.') 2) a Edric: 'Á sua disposição, meu pai.' 3) a Greta: 'E sim, Greta, foi mérito dele, eu pensei na hora. Mas falar dessa forma faz parece que ele teve sorte ou que foi uma conquista me tocar. Acredito que meu irmão lutou bem e se esforçou.' 4) a Ivo: 'Pode falar mais, Mestre Ivo, sei que tem mais.'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_isolde",
+      "npc_edric",
+      "npc_greta",
+      "npc_ivo"
+    ],
+    "summary": "À mãe (rótulo digitado = opção 4): 'Está tudo bem, mãe.'; a Edric: 'À sua disposição, meu pai.'; a Greta (pelo nome): foi mérito de Hugo, que lutou bem e se esforçou; pressiona Ivo: 'Pode falar mais, Mestre Ivo, sei que tem mais.'"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "pressiona Ivo diante do visconde a dizer o que mais sabe ou pretende",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_ivo Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_ivo Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão de Dante contra Ivo (CD 13, passiva de Carisma + ofício profissional): sucesso automático pela faixa (CAR 24, 3 faixas acima) → muda a categoria: Ivo revela tudo o que tinha (reflexões: o castelão quer ver e quer números; K0427/K0428) e oferece ler a carta. 'Greta' à mesa: Greta é a viscondessa (colar), Dante é filho da consorte; o nome sem título é deslize de etiqueta → Greta corrige com frieza, sem grosseria (perfil). Fala: 'Á' → 'À'; 'faz parece' → 'faz parecer'. Rótulo digitado 'Responder para Isolde' = opção 4. Aden aparece sem agir (sem bênção). Gabinete continua pendente",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Recebe o 'está tudo bem' e cobra com doçura o segredo ('um dia você me conta'), pela trajetória",
+      "uses_knowledge": [
+        "K0448"
+      ],
+      "agent_state": {
+        "mood": "orgulhosa, com medo; tensa com o nome de Greta",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Saber do filho o que é a cor da pele"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Fria, nunca grosseira, leal ao sangue: corrige o tratamento ('Viscondessa') e, desarmada pela defesa do filho, admite que ele lutou",
+      "uses_knowledge": [
+        "K0440",
+        "K0447"
+      ],
+      "agent_state": {
+        "mood": "fria, desarmada por um instante",
+        "intentions": [
+          "Proteger Hugo de si mesmo",
+          "Fazer o conselho curto, pela casa",
+          "Medir o que o terceiro quer com Hugo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Entre defendido e diminuído; quando a mãe diz que viu, volta a comer",
+      "uses_knowledge": [
+        "K0451",
+        "K0470"
+      ],
+      "agent_state": {
+        "mood": "exposto, menos humilhado",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart",
+          "Entender quanto o terceiro esconde"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Persuasão: sucesso automático pela faixa (muda a categoria): revela além do pedido — o castelão vai querer ver e quer números; a safira guarda; a suspeita do canto; e oferece ler a carta antes de lacrar, para manter a confiança e ganhar a próxima medida",
+      "uses_knowledge": [
+        "K0446",
+        "K0427",
+        "K0428"
+      ],
+      "agent_state": {
+        "mood": "aberto, calculando",
+        "intentions": [
+          "Ler a carta a Edric e Dante no gabinete antes de lacrar",
+          "Ver o terceiro lançar sem canto"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Dá licença calada ao mago; ao ouvir que o castelão vai querer ver, marca o gabinete",
+      "uses_knowledge": [
+        "K0450",
+        "K0471"
+      ],
+      "agent_state": {
+        "mood": "frio, calculando a carta do mago",
+        "intentions": [
+          "Ouvir a carta no gabinete com o terceiro",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "O filho da consorte me chamou pelo nome à mesa do pai e defendeu Hugo melhor do que eu",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O terceiro disse à mesa que eu lutei bem e me esforcei; minha mãe disse que viu",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O castelão vai querer ver o terceiro com os próprios olhos antes de Wishiru",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O castelão vai querer ver com os próprios olhos e quer números; a safira de Ivo ainda guarda o que tocou; Ivo acha que não preciso cantar; ele vai ler a carta a mim e ao pai antes de lacrar",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante diz baixo à mãe 'Está tudo bem, mãe' (Isolde: 'Eu sei. Mas um dia você me conta'); a Edric: 'À sua disposição, meu pai'; a Greta, chamando-a pelo nome à mesa: foi mérito de Hugo, falar assim faz parecer sorte ou conquista tocá-lo, e Hugo lutou bem e se esforçou. Greta corrige 'Viscondessa, Dante. À mesa do seu pai' e admite 'Lutou. Eu vi'; Hugo volta a comer",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante pressiona Ivo diante da mesa ('Pode falar mais, Mestre Ivo, sei que tem mais'); Ivo, com a licença calada de Edric, diz que o castelão vai querer ver com os próprios olhos o que ele não atravessou e vai querer números; que a safira ainda está acesa e guarda o que tocou; que acha que Dante não precisa cantar e cantou terra por cortesia; e propõe ler a carta a Edric e Dante antes de lacrar. Edric: 'No gabinete.'",
+      "witnesses": [
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Desjejum: 'Está tudo bem, mãe'; 'À sua disposição, meu pai'; Dante defende Hugo diante de Greta (chamando-a pelo nome); Greta corrige 'Viscondessa' e admite que Hugo lutou; Ivo, pressionado, revela que o castelão vai querer ver e quer números, a safira guarda, suspeita do canto, e oferece ler a carta no gabinete",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "manhã, salão do desjejum no Solar Silverhawk",
+    "situation": "Fim do desjejum. Ivo ofereceu ler a carta ao castelão a Edric e Dante antes de lacrar; Edric: 'No gabinete'. Greta corrigiu o tratamento e admitiu que Hugo lutou; Hugo voltou a comer; Isolde pediu um dia o segredo. Gabinete pendente depois do desjejum",
+    "last_image": "A safira com um brilho no fundo que não é reflexo; o guardanapo dobrado de Edric ao lado do prato; Hugo comendo o pão",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_isolde",
+      "npc_hugo",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aceitar a leitura da carta: — Leia-a no gabinete, Mestre. Para mim e para meu pai.",
+      "Responder à suspeita do canto: — Talvez.",
+      "Corrigir-se diante de Greta: — Viscondessa. Perdão.",
+      "Falar com Hugo: — Coma, irmão. O dia é longo.",
+      "Levantar-se para o gabinete: — Meu pai. Quando quiser."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_leon",
+    "npc_clara",
+    "npc_ivo",
+    "npc_aden",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nOs dois dedos ainda estão no pulso dele. Dante não olha para baixo. Inclina a cabeça um pouco para a esquerda, para a mãe, e diz baixo, só para ela:\n\n— Está tudo bem, mãe.\n\nIsolde não tira a mão de imediato. Aperta uma vez, leve, e só então a recolhe para a xícara.\n\n— Eu sei — diz, no mesmo fio de voz, sem mexer quase os lábios. — Mas um dia você me conta.\n\nDante ergue os olhos para a cabeceira.\n\n— À sua disposição, meu pai.\n\nEdric acena uma vez, curto, e volta ao pão. É tudo o que o visconde dá à mesa antes do meio-dia.\n\nGreta ainda olha Dante por cima da xícara. Ele a encara de volta, sem pressa.\n\n— E sim, Greta, foi mérito dele, eu pensei na hora.\n\nO nome cai na mesa como uma colher no chão de pedra. Leon para com o pão a meio caminho da boca. Os dedos de Isolde se fecham sobre a asa da xícara. Clara não se mexe; os olhos dela vão de Greta para Dante e voltam, contando.\n\nGreta não pisca.\n\n— Mas falar dessa forma faz parecer que ele teve sorte ou que foi uma conquista me tocar.\n\nDo outro lado da mesa, os nós dos dedos de Hugo ficam brancos em volta da faca de manteiga. Ele não sabe ainda se está sendo defendido ou diminuído, e o rosto dele mostra as duas coisas ao mesmo tempo.\n\n— Acredito que meu irmão lutou bem e se esforçou.\n\nSilêncio. No pomar, o melro volta a cantar, mais longe.\n\nEdric não levanta os olhos do prato, mas a faca dele parou. Ouve.\n\nGreta pousa a xícara no pires sem um ruído. Quando fala, a voz é a mesma água de poço, fria e limpa, e não sobe nem um grau.\n\n— Viscondessa, Dante. À mesa do seu pai.\n\nUm instante. Depois, mais baixo, quase contra a vontade:\n\n— Lutou. Eu vi.\n\nNão diz mais nada. Não precisa. Hugo solta a faca, pega o pão partido no prato e, pela primeira vez desde que sentou, come.\n\nJunto à janela do pomar, Aden inclina a cabeça um pouco para o lado, os olhos fechados voltados para Hugo. As mangas vazias pendem quietas. Não diz nada.\n\nDante se volta para o mago.\n\n— Pode falar mais, Mestre Ivo, sei que tem mais.\n\n`🎲 Dante pede o resto a Ivo, diante do visconde: sem dado, a presença dele basta · o mago dá mais do que lhe pediram`\n\nIvo não sorri desta vez. Pousa o caderno ao lado do prato, alinha a pena com a borda da mesa, e olha para a cabeceira, pedindo licença sem pedir. Edric não diz nada. É licença.\n\n— Tenho, jovem senhor.\n\nClara endireita as costas.\n\n— O castelão não vai se contentar com a carta. Vai querer ver com os próprios olhos o que eu não atravessei. E vai querer números, e números eu não tenho.\n\nGreta olha para o marido. Edric continua olhando para o mago.\n\n— A safira ainda está acesa. — Ivo ergue a mão do anel, e a pedra, contra a luz do pomar, tem no fundo um brilho que não é reflexo. — Guarda o que tocou.\n\nLeon empurra os óculos e abre a boca. Fecha.\n\n— E acho que o senhor não precisa cantar. — Ivo olha Dante nos olhos, sem desafio, com a curiosidade limpa de quem estuda. — Cantou terra para mim por cortesia.\n\nHugo para de mastigar.\n\n— Por isso, senhor visconde — e Ivo se volta para a cabeceira —, proponho uma coisa. Leio a carta ao senhor e ao seu terceiro antes de lacrar. Nada sai desta casa que os dois não tenham ouvido.\n\nEdric dobra o guardanapo, uma vez, e o deixa ao lado do prato.\n\n— No gabinete.\n\nIsolde olha para o filho. Greta olha para a toalha. Clara, quieta, passa o polegar pela borda da xícara, como quem fecha uma conta.\n\n1. Aceitar a leitura da carta: — Leia-a no gabinete, Mestre. Para mim e para meu pai.\n2. Responder à suspeita do canto: — Talvez.\n3. Corrigir-se diante de Greta: — Viscondessa. Perdão.\n4. Falar com Hugo: — Coma, irmão. O dia é longo.\n5. Levantar-se para o gabinete: — Meu pai. Quando quiser.\n6. Outra ação (descreva)",
+  "revision_after": 51,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 435,
+    "label": "K450 Primavera 3, 07:15"
+  },
+  "assigned": {
+    "events": [
+      "E000080",
+      "E000081"
+    ],
+    "knowledge": [
+      "K0453",
+      "K0454",
+      "K0455",
+      "K0456",
+      "K0457",
+      "K0458",
+      "K0459",
+      "K0460",
+      "K0461",
+      "K0462",
+      "K0463",
+      "K0464",
+      "K0465",
+      "K0466",
+      "K0467",
+      "K0468",
+      "K0469",
+      "K0470",
+      "K0471",
+      "K0472"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T20:39:20+00:00",
+  "seal": "d3376899c75df14c0697e7455b6276708f40165e5574c1f76d2b14d3cf4c5b1a"
+}

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 3, ~07:00, salão do desjejum (S0005 aberta). Último turno T000051: Edric ouviu de Ivo o que vai na carta e chamou Dante ao gabinete depois do desjejum; Greta disse que Hugo acertou. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
-- **Escrito em:** 2026-10-19 20:02 UTC
+- **Próximo passo:** Dia 3, ~07:15, fim do desjejum (S0005 aberta). Último turno T000052: Ivo ofereceu ler a carta ao castelão a Edric e Dante no gabinete antes de lacrar; Greta corrigiu o tratamento ('Viscondessa'); gabinete pendente. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
+- **Escrito em:** 2026-10-19 20:39 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

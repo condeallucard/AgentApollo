@@ -11,17 +11,19 @@
   "plan": null,
   "intentions": [
     "Proteger Hugo de si mesmo",
-    "Fazer o conselho curto, pela casa"
+    "Fazer o conselho curto, pela casa",
+    "Medir o que o terceiro quer com Hugo"
   ],
-  "mood": "fria, de pé por Hugo",
+  "mood": "fria, desarmada por um instante",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Pelo que viu da janela, defende o filho em público: Hugo acertou",
+    "turn": "T000052",
+    "decision": "Fria, nunca grosseira, leal ao sangue: corrige o tratamento ('Viscondessa') e, desarmada pela defesa do filho, admite que ele lutou",
     "uses_knowledge": [
-      "K0437"
+      "K0440",
+      "K0447"
     ]
   },
   "reflections": [
@@ -34,5 +36,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000051"
+  "last_appearance_turn": "T000052"
 }

@@ -13,15 +13,15 @@
     "Ficar entre Greta e o filho",
     "Saber do filho o que é a cor da pele"
   ],
-  "mood": "orgulhosa, com medo",
+  "mood": "orgulhosa, com medo; tensa com o nome de Greta",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Toca o pulso do filho por baixo da mesa: calma",
+    "turn": "T000052",
+    "decision": "Recebe o 'está tudo bem' e cobra com doçura o segredo ('um dia você me conta'), pela trajetória",
     "uses_knowledge": [
-      "K0452"
+      "K0448"
     ]
   },
   "reflections": [
@@ -35,5 +35,5 @@
     }
   ],
   "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000051"
+  "last_appearance_turn": "T000052"
 }

@@ -13,16 +13,16 @@
     "Não parecer fraco diante da Goldhart",
     "Entender quanto o terceiro esconde"
   ],
-  "mood": "humilhado; exposto pela mãe",
+  "mood": "exposto, menos humilhado",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Desce ao desjejum para não parecer fraco; ergue a cabeça ao saber que a mãe viu",
+    "turn": "T000052",
+    "decision": "Entre defendido e diminuído; quando a mãe diz que viu, volta a comer",
     "uses_knowledge": [
-      "K0432",
-      "K0451"
+      "K0451",
+      "K0470"
     ]
   },
   "reflections": [
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000051"
+  "last_appearance_turn": "T000052"
 }

@@ -12,26 +12,26 @@
     "npc_ivo",
     "npc_aden"
   ],
-  "situation": "Desjejum da casa. Edric ouviu de Ivo o que vai na carta ao castelão e convocou Dante ao gabinete depois do desjejum. Greta disse à mesa que Hugo acertou (viu da janela); Hugo exposto; Isolde tocou o pulso de Dante; Clara e Leon observam; Aden junto à janela do pomar",
+  "situation": "Fim do desjejum. Ivo ofereceu ler a carta ao castelão a Edric e Dante antes de lacrar; Edric: 'No gabinete'. Greta corrigiu o tratamento e admitiu que Hugo lutou; Hugo voltou a comer; Isolde pediu um dia o segredo. Gabinete pendente depois do desjejum",
   "recent": [
-    "Dante ergue Hugo pela mão ('Levanta. O mago já viu o suficiente.'); Hugo percebe que o irmão segurou tudo: 'Você estava segurando'; Ivo escreve e diz 'Para hoje'; Aden: o mago mediu pela safira e não leu",
     "Dante diz a Aden que o acerto foi mérito de Hugo; Aden aprova e avisa que Ivo mede a terra indo embora; Dante desfaz o arco e convida Ivo a perguntar; Ivo pede três coisas: a cor da pele, quem ensinou a terra, pôr a safira no braço",
     "Dante responde a Ivo: o azul é a mana dele na pele, como Touki (meia-verdade aceita); canto é visualização; deixa a safira no braço: não atravessa, nada acende; Ivo escreverá ao castelão que a mana tem cor própria e é impenetrável, e suspeita que ele lança sem canto",
     "Dante aprova a carta de Ivo; o pátio esvazia (Hugo calado, Clara acena, Leon 'depois me conta', Mila, Otto); Aden: Greta viu tudo da janela",
-    "Desjejum: Edric pergunta a Ivo pelo treino; Ivo diz à mesa o que vai escrever (mana de cor própria, impenetrável); Greta: Hugo acertou, viu da janela; Isolde toca o pulso de Dante; Edric chama Dante ao gabinete depois do desjejum"
+    "Desjejum: Edric pergunta a Ivo pelo treino; Ivo diz à mesa o que vai escrever (mana de cor própria, impenetrável); Greta: Hugo acertou, viu da janela; Isolde toca o pulso de Dante; Edric chama Dante ao gabinete depois do desjejum",
+    "Desjejum: 'Está tudo bem, mãe'; 'À sua disposição, meu pai'; Dante defende Hugo diante de Greta (chamando-a pelo nome); Greta corrige 'Viscondessa' e admite que Hugo lutou; Ivo, pressionado, revela que o castelão vai querer ver e quer números, a safira guarda, suspeita do canto, e oferece ler a carta no gabinete"
   ],
-  "last_image": "Edric cortando o pão depois de alisar o guardanapo; Greta olhando Dante por cima da xícara; dois dedos de Isolde no pulso do filho",
+  "last_image": "A safira com um brilho no fundo que não é reflexo; o guardanapo dobrado de Edric ao lado do prato; Hugo comendo o pão",
   "pending_menu": {
     "options": [
-      "Responder ao pai: — Depois do desjejum, meu pai.",
-      "Responder a Greta: — Acertou. Foi mérito dele.",
-      "Falar com Hugo: — Irmão. Passe o pão.",
-      "Responder à mãe, baixo: — Está tudo bem, mãe.",
-      "Falar a Ivo, diante da mesa: — Conte ao meu pai o resto, Mestre Ivo."
+      "Aceitar a leitura da carta: — Leia-a no gabinete, Mestre. Para mim e para meu pai.",
+      "Responder à suspeita do canto: — Talvez.",
+      "Corrigir-se diante de Greta: — Viscondessa. Perdão.",
+      "Falar com Hugo: — Coma, irmão. O dia é longo.",
+      "Levantar-se para o gabinete: — Meu pai. Quando quiser."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000051"
+    "served_turn": "T000052"
   },
   "pending_question": null,
-  "updated_turn": "T000051"
+  "updated_turn": "T000052"
 }

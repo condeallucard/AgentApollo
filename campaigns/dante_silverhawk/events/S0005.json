@@ -446,6 +446,62 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante diz baixo à mãe 'Está tudo bem, mãe' (Isolde: 'Eu sei. Mas um dia você me conta'); a Edric: 'À sua disposição, meu pai'; a Greta, chamando-a pelo nome à mesa: foi mérito de Hugo, falar assim faz parecer sorte ou conquista tocá-lo, e Hugo lutou bem e se esforçou. Greta corrige 'Viscondessa, Dante. À mesa do seu pai' e admite 'Lutou. Eu vi'; Hugo volta a comer",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000080",
+      "turn": "T000052",
+      "day": 162002,
+      "minute": 435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pressiona Ivo diante da mesa ('Pode falar mais, Mestre Ivo, sei que tem mais'); Ivo, com a licença calada de Edric, diz que o castelão vai querer ver com os próprios olhos o que ele não atravessou e vai querer números; que a safira ainda está acesa e guarda o que tocou; que acha que Dante não precisa cantar e cantou terra por cortesia; e propõe ler a carta a Edric e Dante antes de lacrar. Edric: 'No gabinete.'",
+      "witnesses": [
+        "npc_greta",
+        "npc_isolde",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000081",
+      "turn": "T000052",
+      "day": 162002,
+      "minute": 435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
