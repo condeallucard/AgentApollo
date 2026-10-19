@@ -180,6 +180,11 @@
    d100 (§6 item 2); turno que emenda no seguinte vai com `menu: null` (§6 item 4); salto pedido em cena deixa o PC
    onde estava (`gm/time_and_world.md`, skip item 6); `SUMMARY_MAY_LEAK` do T23 só registro. Pago cortando regra
    repetida (decisão do autor). Regras: 178 991 de 179 000.
+   **Chegou no fechamento (não lido a fundo, é o próximo passo):** `origin/mestre-grokbot` `7ad7212`, 2 itens do
+   T000025 (`git diff 1155561 7ad7212 -- dev/achados_grokbot.md`): Intimidação de corte fora do antecedente "governo e
+   corte" (o Grok diz "só registro"; é `config.background.domain_skills` da mesa dele) e `check --vs <id>` sem
+   `--disputa` recusa com BAD_ARGS (sugestão: aceitar como `--dc vs:<id>`). O Grok já moveu os 4 do T20–T22 para
+   Resolvidos; os 4 do T23–T24 (`aac59d9`) ainda não.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
