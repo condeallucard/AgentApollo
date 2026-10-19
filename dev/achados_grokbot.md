@@ -17,6 +17,9 @@
 
 - 2026-10-19 · (sistema) · **Sem lugar documentado para material de campanha que não é estado:** pesquisa de referência, rascunho e a narração do turno para o jogador. Eu punha tudo em `dev/grokbot_*`, o que prende `dev/` a uma campanha. Movi para `campaigns/dante_silverhawk/gm/` (`turno_atual.md`, `research/`, `criacao/`; `git mv`, com histórico). O registro aplicado do T000001 ainda cita `dev/grokbot_sessao0_proposta.md` (turno selado; o arquivo está em `gm/criacao/`), e `docs/research/grokbot_sessao0.md` e `dev/achados_feitos.md` citam os caminhos velhos (são do Daniel, não mexi). · Sugestão: em `docs/state_format.md` (e na skill de turno), declarar `campaigns/<id>/gm/` como pasta livre do Mestre, ignorada pelo engine, com `turno_atual.md` (narração) e `research/`; e uma linha em AGENTS.md §16: "material preso a uma campanha não vai para `dev/`".
 
+- 2026-10-19 · dante_silverhawk T000033 · **Lembrete de agendado dispara no meio da cena que vem antes dele.** As duas agendas marcadas para "depois do jantar" (`--at noite`) viraram "📅 agora, com o PC no lugar … jogue-a" no apply que abriu o jantar (18:35), com o jantar ainda em curso e o PC numa decisão. · Sugestão: aceitar no `schedule` uma âncora relativa (`--after E…` ou `--after "jantar"`), ou um período "depois do jantar"; ou o lembrete dizer "vence nesta noite" até a cena âncora terminar.
+- 2026-10-19 · dante_silverhawk T000033 · **`npc --uses` não acha a fonte quando o conhecimento do NPC veio de um evento que ele só testemunhou.** Citei K0245 (que era de pc_dante) para Clara; o erro foi meu, e a mensagem disse de quem era, o que ajudou. · Sugestão: o `turn add` podia sugerir o K equivalente do próprio NPC (mesmo evento) em vez de só recusar.
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
