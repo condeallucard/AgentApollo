@@ -313,6 +313,8 @@ class CreationStateTest(SandboxCase):
             self.play(mentions=["npc_patrono"])  # aparece e só comenta
         codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
         self.assertIn("PATRON_STINGY", codes)
+        stingy = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PATRON_STINGY")
+        self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador (achado do Grok Bot, dante T000020)
         self.assertNotIn("PATRON_SILENT", codes)
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}

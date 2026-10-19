@@ -240,11 +240,16 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
     if chant and not can_silent:
         warnings.append("quem não domina a disciplina em silêncio encanta por necessidade: o canto não amplifica (SM §17)")
+    default_chant = mr["amplification_chant"]["default_for_silent_casters"]
+    if amplifies and chant != default_chant:  # achado do Grok Bot, dante_silverhawk T000020: --chant nome sem o jogador dizer
+        warnings.append(f"canto {chant} escolhido: o tipo é pedido do jogador (sem pedido, vale o {default_chant}); o texto "
+                        f"do canto é fala do PC, só o que ele escreveu (policies/narration.md §1)")
     if stage.get("exhaustion_condition"):
         warnings.append(f"liberação total: grave a condição '{stage['exhaustion_condition']}' no caster neste turno "
                         f"(horas de vulnerabilidade real, SM XI-5)")
     if stage.get("witnesses_fame"):
-        warnings.append("liberação visível: testemunhas = fama de anomalia (world/fame.json no mesmo turno, SM XI-5)")
+        warnings.append("liberação visível: testemunhas = fama de anomalia (world/fame.json no mesmo turno, SM XI-5; quanto: "
+                        "rules/social.json#fame.gain)")
 
     rec = {"caster": caster, "discipline": discipline, "spell_rank": spell_rank, "caster_rank": disc_rank,
            "overcharge": overcharge, "chant": chant, "silent": silent, "amplifies": amplifies,

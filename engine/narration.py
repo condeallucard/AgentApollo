@@ -1,6 +1,6 @@
 """Auditoria da narração (não bloqueia o jogo): o que dá para medir na `narrative` de cada turno.
 
-Critérios de policies/narration.md: menu 5 + 1 igual ao registrado; rolagens visíveis (🎲 com o total, ⚙️ quando há CD);
+Critérios de policies/narration.md: menu 5 + 1 igual ao registrado; rolagens visíveis (🎲 ou 🔮 com o total, ⚙️ quando há CD);
 nada de ids, arquivos ou ferramentas na prosa; nada de sentir/decidir pelo PC; tamanho conforme o registro (vida,
 tensão, épico); sem recapitular o jogador; nativo sem conceito da Terra na fala; consequência mecânica do PC visível;
 descrição física na primeira aparição. O resto (densidade, voz, escala sentida, as duas faces) é a rubrica humana de
@@ -23,7 +23,7 @@ def _prose(narrative: str) -> list[str]:
     paras = []
     for block in re.split(r"\n\s*\n", narrative or ""):
         lines = [ln for ln in block.strip().splitlines()
-                 if ln.strip() and not re.match(r"^\s*`?(🎲|⚙️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
+                 if ln.strip() and not re.match(r"^\s*`?(🎲|🔮|⚙️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
         if lines:
             paras.append(" ".join(lines))
     return paras
@@ -62,11 +62,13 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         add("MENU", not missing and free and len(menu["options"]) == 5,
             "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'}")
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
+    # o d100 do oráculo também é rolagem visível, na linha 🔮 (achado do Grok Bot, dante_silverhawk T000020)
+    rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
     if rolls:
-        roll_lines = [ln for ln in text.splitlines() if "🎲" in ln]
+        roll_lines = [ln for ln in text.splitlines() if "🎲" in ln or "🔮" in ln]
         unseen = [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in roll_lines)]
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
-        add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem linha 🎲: {unseen}" + ("" if prov else "; falta a linha ⚙️"))
+        add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem linha 🎲/🔮: {unseen}" + ("" if prov else "; falta a linha ⚙️"))
     sourced = [r for r in turn.get("rolls", []) or [] if "derived" in r]  # registro anterior às formas não tem o campo
     if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]

@@ -19,8 +19,8 @@ do tick (`▶ pendente`).
 5. Gera rumores de feitos públicos (`rumors`), com distorção.
 6. Encontros: dentro da faixa de fauna da região; acima dela, só como
    evento com `cause` (SM §45).
-7. Fama por região (`world/fame.json`, renome e reputação 0–100, epítetos
-   que o MUNDO escolhe — SM §28) quando os rumores chegam.
+7. Fama por região quando os rumores chegam (`world/fame.json`; quanto
+   sobe: `rules/social.json#fame.gain`; epíteto, o MUNDO escolhe, SM §28).
 8. Política e governo (`gm/governance.md`): mapa político, casas novas com
    soberania, regras de mesa com escopo, ciclo da estação do domínio
    (`engine domain`), sentimento popular.

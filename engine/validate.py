@@ -514,9 +514,9 @@ def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:
             if not item.get("belief"):
                 rep.error("SCHEMA", f"{iid}: belief obrigatório", rel)
             if item.get("source") not in SOURCES:
-                rep.error("SCHEMA", f"{iid}: source inválida {item.get('source')}", rel)
+                rep.error("SCHEMA", f"{iid}: source inválida {item.get('source')} (vale: {', '.join(SOURCES)})", rel)
             if item.get("confidence", "high") not in CONFIDENCE:
-                rep.error("SCHEMA", f"{iid}: confidence inválida", rel)
+                rep.error("SCHEMA", f"{iid}: confidence inválida {item.get('confidence')} (vale: {', '.join(CONFIDENCE)})", rel)
             if item.get("domain") == "earth":
                 ch = chars.get(holder)
                 if holder_kind(holder) != "entity" or ch is None or ch.get("profile", {}).get("origin") != "reincarnated":

@@ -66,6 +66,8 @@
       ],
       "starts_sealed": "a alma lembra o teto; o corpo começa perto do chão — reaprender o próprio auge",
       "names_are_pc_vocabulary": "técnicas mantêm nome e estética da obra, vocabulário EXCLUSIVO do PC; o mundo apelida com palavras próprias",
+      "sound": {"source": "rpg_adaptation, decisão do autor de 2026-10-18 na mesa dante_silverhawk (T000018, retcon do T000014), feita regra geral em 2026-10-19",
+        "rule": "o som do poder herdado (coro, sino, trilha da obra) é ouvido por quem está na área do efeito, com o volume pela escala; quem está fora da área não ouve. Quem ouviu é testemunha (evento, conhecimento)"},
       "release_stages": {
         "contida": {
           "effect": "uso cotidiano, custo normal, discreto",

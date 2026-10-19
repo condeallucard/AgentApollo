@@ -48,6 +48,15 @@ class SpeakMagicTest(SandboxCase):
         r = magic.plan_cast(c, MAGA, "fogo", "avancado")["cast"]
         self.assertEqual((r["chant"], r["amplifies"]), (None, False))  # fogo não é silencioso: encanta por necessidade
 
+    def test_chosen_chant_is_the_players(self):
+        """Achado do Grok Bot (dante_silverhawk T000020): `--chant nome` sem o jogador dizer o nome. Sem pedido vale o pleno
+        (decisão 5); outro canto é pedido do jogador, e o texto do canto é fala do PC."""
+        c = self.reopen()
+        said = lambda **kw: any("canto nome escolhido" in w for w in magic.plan_cast(c, MAGA, "agua", "avancado", **kw)["warnings"])
+        self.assertFalse(said())
+        self.assertFalse(said(chant="pleno"))
+        self.assertTrue(said(chant="nome"))
+
     def test_route_by_effect_picks_rank_and_overcharge(self):
         """Decisão 1: o DM lê o efeito na escada (ranks.json#impact_scale…) e o engine escolhe o feitiço no maior rank
         ≤ min(ficha, escala) e a menor sobrecarga que chega lá; acima do tanque, não alcança."""

@@ -8,13 +8,15 @@ maturação da mana (SM §18), preço sem o PC (SM §24, Justiça Absoluta).
 
 from __future__ import annotations
 
+import contextlib
 import inspect
+import io
 import itertools
 import unittest
 
 from support import PC, SandboxCase, op
 
-from engine import checks
+from engine import checks, cli
 from engine.apply import apply_turn
 from engine import dice as dice_mod
 from engine import rules as R
@@ -401,6 +403,20 @@ class OracleTest(SandboxCase):
                 self.assertEqual(got, answer, f"{likelihood} d100={value}")
         with self.assertRaises(EngineError):
             checks.run_oracle(self.c, "talvez", "Chove?", why=WHY)
+
+    def test_roll_without_turn_warns(self):
+        """Achado do Grok Bot (dante_silverhawk T000020): oráculo rolado antes do `turn new`, sem --turn; o dado ficou só no
+        dice/log, sem aviso. Rolagem de cena vai ao turno; sem --turn o engine avisa (no klein, 2 de 158 rolagens soltas)."""
+        def out(*extra: str) -> str:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli.main(["oracle", str(self.c.root), "--likelihood", "provavel", "--why", WHY, *extra])
+            return buf.getvalue()
+
+        self.assertIn("ROLL_UNATTACHED", out("--question", "Chove?"))
+        tid = self.propose()
+        self.assertIn(f"--turn {tid}", out("--question", "Venta?"))
+        self.assertNotIn("ROLL_UNATTACHED", out("--question", "Neva?", "--turn", tid))
 
     def test_why_is_required_and_refusal_rolls_nothing(self):
         before = len(dice_mod.read_log(self.c.root))

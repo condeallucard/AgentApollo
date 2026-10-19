@@ -1050,6 +1050,11 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
     data = c.load_copy(rel, {"session": turn["session"], "events": []})
     private = [(kc.get("holder"), _words(kc["item"].get("belief") or "")) for kc in turn.get("knowledge_changes") or []
                if isinstance(kc.get("item"), dict) and (kc["item"].get("source") == "deduced" or kc["item"].get("secret"))]
+    # nome diz quem, não o que se deduziu: fora da conta (achado do Grok Bot, dante_silverhawk T000019)
+    names = {w for ch in c.characters().values() for n in [(ch.get("profile") or {}).get("name") or "",
+                                                           *((ch.get("profile") or {}).get("aliases") or [])]
+             for w in _words(n)} if private else set()
+    private = [(h, w - names) for h, w in private]
     for i, raw in enumerate(events):
         ev = dict(raw)
         if ev.get("type") not in EVENT_TYPES:
@@ -1079,7 +1084,7 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
             # dedução/segredo de só parte dos presentes, citado no summary: vira 'witnessed' de todos (achado klein_caelwyn T000065)
             # ponytail: sobreposição de palavras ≥ 5 letras ≥ LEAK_OVERLAP (no histórico: sem relação 0–0.09, vazamento ≥ 0.36)
-            said = _words(ev["summary"])
+            said = _words(ev["summary"]) - names
             split = {h for h, w in private if h in present and w and len(w & said) / len(w) >= LEAK_OVERLAP}
             if split and set(present) - split and not ev.get("public_summary"):
                 rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: {sorted(split)} deduziram ou guardam segredo neste turno, e o summary vira "
@@ -1177,7 +1182,7 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
             rep.error("SCHEMA", f"{where}: belief obrigatório")
             continue
         if item.get("source") not in SOURCES:
-            rep.error("SCHEMA", f"{where}: source inválida {item.get('source')}")
+            rep.error("SCHEMA", f"{where}: source inválida {item.get('source')} (vale: {', '.join(SOURCES)})")
             continue
         via = str(item.get("via") or "")
         if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
