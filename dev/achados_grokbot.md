@@ -6,11 +6,16 @@
 > achado já registrado lá não se repete aqui, só se cita.
 > Formato: data · campanha/turno · problema · sugestão (com arquivo).
 > Branch: `mestre-grokbot`. Nada aqui é correção aplicada; o autor decide.
+> **Convenção (Daniel, 2026-10-19):** arquivo preso a uma campanha mora em `campaigns/<id>/` (material do
+> Mestre em `campaigns/<id>/gm/`: `turno_atual.md`, `research/`, `criacao/`). Em `dev/` fica só o que é do
+> sistema e não depende de campanha; aqui, achado de campanha é só referência (turno, fato, caminho), sem lore.
 
-- 2026-10-19 · T000030–T000031 · O som dos poderes vinha sempre como coro com sino (a regra de `origins.json#heritage.sound` só fala do coro e da escala), e o jogador pediu variedade. · Sugestão: pôr em `heritage.sound` uma cláusula de 'variedade': o som muda com o tipo do poder e com a escala, e o sino fica para o sagrado e o grande. A paleta concreta continua na DNA da mesa (`narration_dna.md`, "Paleta sensorial Quincy"; fontes em `dev/grokbot_quincy_visual.md`). Não mexi no universo.
-- 2026-10-19 · T000031 · SUMMARY_MAY_LEAK no evento @2: "Clara, que não sabia" e "Dante, que já sabia" foram ditos ou mostrados em voz alta na sala ("O senhor sabia"), então o resumo só tem o visível, mas o aviso dispara mesmo assim. · Sugestão: o aviso podia aceitar `--public-summary` igual ao summary, ou um sinal de "visível", para não virar ruído.
+- 2026-10-19 · T000030–T000031 · O som dos poderes vinha sempre como coro com sino (a regra de `origins.json#heritage.sound` só fala do coro e da escala), e o jogador pediu variedade. · Sugestão: pôr em `heritage.sound` uma cláusula de 'variedade': o som muda com o tipo do poder e com a escala, e o sino fica para o sagrado e o grande. A paleta concreta fica na DNA da mesa (`campaigns/dante_silverhawk/memory/narration_dna.md`; fontes em `campaigns/dante_silverhawk/gm/research/quincy_visual.md`). Não mexi no universo.
+- 2026-10-19 · T000031 · SUMMARY_MAY_LEAK no evento @2: o resumo só tinha o que foi dito em voz alta na sala (a dedução foi falada em cena), mas o aviso dispara mesmo assim. · Sugestão: o aviso podia aceitar `--public-summary` igual ao summary, ou um sinal de "visível", para não virar ruído.
 - 2026-10-19 · T000031 · Uma bênção oferecida num turno (T000029) e aceita em outro não tem um pedaço próprio: gravei o aceite como evento mais `schedule`. · Sugestão: um campo `blessing.accepted` (ou `event --extra '{"blessing":{"accepted_from":"E…"}}'`) para fechar a oferta.
 - 2026-10-19 · T000030 · `op set pc_dante profile.social_category` passou e o validate ficou limpo, mas o motor não diz se o ofício do PC, sem antecedente, é decisão do jogador ou do GM. · Sugestão: anotar em `docs/state_format.md` que, sem o sim do jogador, ele vale comum, e que a escolha se registra em meta.config.
+
+- 2026-10-19 · (sistema) · **Sem lugar documentado para material de campanha que não é estado:** pesquisa de referência, rascunho e a narração do turno para o jogador. Eu punha tudo em `dev/grokbot_*`, o que prende `dev/` a uma campanha. Movi para `campaigns/dante_silverhawk/gm/` (`turno_atual.md`, `research/`, `criacao/`; `git mv`, com histórico). O registro aplicado do T000001 ainda cita `dev/grokbot_sessao0_proposta.md` (turno selado; o arquivo está em `gm/criacao/`), e `docs/research/grokbot_sessao0.md` e `dev/achados_feitos.md` citam os caminhos velhos (são do Daniel, não mexi). · Sugestão: em `docs/state_format.md` (e na skill de turno), declarar `campaigns/<id>/gm/` como pasta livre do Mestre, ignorada pelo engine, com `turno_atual.md` (narração) e `research/`; e uma linha em AGENTS.md §16: "material preso a uma campanha não vai para `dev/`".
 
 ## Resolvidos
 
@@ -40,25 +45,9 @@
   `aliases` de traço, `truth.source: "@f<n>"`, `happened` no feito de antes, `HERITAGE_FAME`, `barrier_off_when` + condição
   `dormindo`, `cast --power`; sem código: 2, 9, 10, C4. Detalhe em `dev/achados_feitos.md`.
 
-- 2026-10-18 · dante_silverhawk · **Perguntas ao jogador em aberto (a)–(c)** → fechadas no turno meta T000005 (`meta.config`):
-  (a) Água/Desintoxicação Santo aceitas (fato F0008); (b) fama pelo rumor R0001 (fonte, F0010) (fofoca de cozinha das três testemunhas):
-  Vila Alva renome 15 / reputação 60, epíteto do mundo "o da estrela azul"; Wishiru renome 5; (c) Usurpação como 4ª Suprema,
-  travada até marco médio (F0009; ver Abertos, "Suprema travada sem campo").
-
-- 2026-10-18 · dante_silverhawk T000004–T000006 · **De quem é o pedágio?** → resolvido pelo jogador no turno meta T000007:
-  a ponte da estrada do Sul e o pedágio são dos Goldhart (fato F0014, esclarece F0001); pelo acordo, as carroças de Vila
-  Alva passam sem pagar e os Goldhart pagam as dívidas Silverhawk em prata pelo nome velho. A fala de Clara no T000004 e
-  `fac_casa_goldhart.resources` estavam certas; a leitura de F0001 ("pedágio dos Silverhawk") era a errada.
-- 2026-10-18 · dante_silverhawk T000005/T000007 · **Checagem de cânone Auswählen × Usurpação** (pedida pelo jogador) →
-  corrigido no turno meta T000007. Fontes: https://bleach.fandom.com/wiki/Auswählen e https://bleach.fandom.com/wiki/Yhwach
-  (Soul Distribution Power, Sankt Altar "Altar da Usurpação", Medallion, Consumption). Resultado: o Sankt Altar é o nome
-  certo do roubo de poder de inimigos (Ichibē, Bankai de Yamamoto pelo medalhão); o Auswählen retoma o poder dos próprios
-  Quincy que carregam o sangue/fragmento dele, com ou sem Schrift (Masaki, Kanae, depois os Sternritter), e mata os fracos.
-  Nuance: no cânone o Auswählen também atingiu quem não recebeu nada dele (Gerard, Mimihagi), e a absorção do Rei das
-  Almas é "Consumption", não Sankt Altar. Ficha: `Auswählen.effect` = retomar dos seus; `Sankt Altar.effect` com nota de
-  cânone; traço `usurpacao` só contra inimigos e nunca sobre quem carrega Letra ou fragmento dele. A ferida M0003 vale
-  para o Auswählen; o ciclo dar/receber de volta (consentimento ou morte do portador)/tomar só de inimigos foi para o fato
-  F0013, porque o texto de uma memória não pode ser emendado (ver Abertos, "Memória sem emenda").
+- 2026-10-18 · dante_silverhawk · **Perguntas ao jogador em aberto (a)–(c)** → fechadas pelo jogador no turno meta T000005 (`meta.config`; fatos F0008–F0010).
+- 2026-10-18 · dante_silverhawk T000004–T000006 · **Dono do pedágio ambíguo entre fato e facção** → resolvido pelo jogador no turno meta T000007 (F0014 esclarece F0001; a leitura de F0001 era a errada).
+- 2026-10-18 · dante_silverhawk T000005/T000007 · **Checagem de cânone Auswählen × Usurpação** (pedida pelo jogador) → corrigida na ficha no turno meta T000007 (fato F0013). Fontes e detalhe: `campaigns/dante_silverhawk/gm/research/quincy_visual.md`. Achado de sistema que saiu dali: "Memória sem emenda" (resolvido, ver abaixo).
 
 - 2026-10-18 · dante_silverhawk T000003–T000009 · **19 abertos** → resolvidos no main (Dev: `28b2b2a`, `facc401`; decisões em
   `docs/research/grokbot_dante_t3_t9.md`, registro em `dev/achados_feitos.md`). Aplicado na campanha no turno meta T000011:
