@@ -10,7 +10,7 @@ A terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo
 
 Na galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.
 
-No banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra Intermediária, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.
+No banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra firme, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.
 
 No batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.
 
@@ -22,13 +22,11 @@ Hugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho nã
 
 Ele desce o mesmo corte de cima — mais raiva, menos linha.
 
-O aço encontra o antebraço esquerdo de Dante.
+O Todo-Poderoso, contido, mostra o arco um instante antes. Dante pisa fora da linha no último momento. O aço morde a terra batida onde o peito estava. Poeira. Sem toque. Sem veia. Sem som de barreira.
 
-Não corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.
+`⚖️ Hugo (espada Intermediário) → Dante (Rei): falha automática pela escala · esquiva preparada · sem contato`
 
-`⚖️ Hugo (espada) → Dante: barrado pelo Blut Vene · veias só no impacto`
-
-Hugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: isto não era terra.
+Hugo puxa a lâmina do chão. Os olhos dele arregalam — de raiva, não de azul. Na galeria, Clara viu o desvio. Leon viu. Mila viu. Ivo, no banco, aperta o anel de safira: terra ele já mediu; a mana do homem continua uma casca.
 
 Dante já move o arco.
 
@@ -38,13 +36,13 @@ A flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. 
 
 Hugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.
 
-Ivo não escreveu. A boca dele se move uma vez, sem voz: dois elementos, no mínimo — e a pele que acendeu azul.
+Ivo não escreveu. A boca dele se move uma vez, sem voz: terra — e a mana que um Santo não lê.
 
 Aden, no batente, mangas vazias, conta o silêncio.
 
 1. Baixar o arco: — Chega, Hugo.
 2. Oferecer a mão: — Levanta. O mago já viu o suficiente.
 3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.
-4. Dispensar o arco e sair: — O pátio está pago.
+4. Dispensar o arco e sair: — O treino acabou.
 5. Olhar a galeria: — Senhorita. Leon. A manhã continua.
 6. Outra ação (descreva)

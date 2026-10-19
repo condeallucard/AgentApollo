@@ -10,20 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender o que parou a espada",
     "Não parecer fraco diante da Goldhart"
   ],
-  "mood": "derrotado, assustado por baixo da raiva",
+  "mood": "derrotado, furioso",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000040",
-    "decision": "Pelo papel NPC: ataca primeiro como lhe foi dado; no chão após o desarme, não pede logo outra — o azul e a terra calaram a boca por um instante",
-    "uses_knowledge": [
-      "K0326",
-      "K0298"
-    ]
+    "turn": "T000041",
+    "decision": "Pelo papel NPC após retcon: humilhado pelo erro e pelas flechas; sem o susto do azul",
+    "uses_knowledge": []
   },
   "reflections": [
     {

@@ -12,13 +12,13 @@
   "intentions": [
     "Ver o fim desta vida do filho sem saber qual será"
   ],
-  "mood": "sereno, atento ao mago",
+  "mood": "sereno",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000040",
-    "decision": "Reconhece a palavra Bogen sem comentar; vê o mago ver a barreira",
+    "turn": "T000041",
+    "decision": "Pelo papel de patrono após retcon: a barreira não foi mostrada",
     "uses_knowledge": []
   },
   "reflections": [

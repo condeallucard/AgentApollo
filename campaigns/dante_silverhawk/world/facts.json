@@ -864,6 +864,10 @@
         "turn": "T000040",
         "day": 162002,
         "by": "event"
+      },
+      "retracted": {
+        "turn": "T000041",
+        "reason": "retcon:T000040 (Daniel: crítico poderia acertar; attack barrado sem dado / escala 2+ = falha; reação preparada = esquiva; ninguém viu veias)"
       }
     }
   ]

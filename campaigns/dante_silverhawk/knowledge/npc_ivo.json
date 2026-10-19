@@ -694,6 +694,10 @@
       "learned": {
         "day": 162002,
         "turn": "T000040"
+      },
+      "retracted": {
+        "turn": "T000041",
+        "reason": "retcon:T000040 (Daniel: crítico poderia acertar; attack barrado sem dado / escala 2+ = falha; reação preparada = esquiva; ninguém viu veias)"
       }
     },
     {
@@ -712,6 +716,49 @@
       "learned": {
         "day": 162002,
         "turn": "T000040"
+      },
+      "retracted": {
+        "turn": "T000041",
+        "reason": "retcon:T000040 (Daniel: crítico poderia acertar; attack barrado sem dado / escala 2+ = falha; reação preparada = esquiva; ninguém viu veias)"
+      }
+    },
+    {
+      "belief": "Retcon do T000040 (aprovado por Daniel): o corte de Hugo não acerta — Dante esquiva no último instante (reação preparada); a lâmina morde a terra; ninguém vê veias azuis nem Blut Vene; as flechas de Erd Bogen (rombas) ainda desarmam e derrubam Hugo; Ivo continua a reconhecer terra cantada limpa de quem cuja mana não lê",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000068",
+      "confidence": "high",
+      "id": "K0348",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000041"
+      }
+    },
+    {
+      "belief": "O terceiro cantou e formou um arco de terra limpo; esquivou do corte de Hugo e o derrubou com flechas de terra rombas; a mana dele continua uma casca que não atravesso — usa mais de um elemento",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0355",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000041"
       }
     }
   ]

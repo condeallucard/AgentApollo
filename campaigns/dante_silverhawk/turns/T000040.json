@@ -285,7 +285,7 @@
     }
   ],
   "memory": {
-    "episodic": "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul",
+    "episodic": "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (esquiva sem contato); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul",
     "persistent": [],
     "resolve_persistent": [],
     "amend": [],
@@ -314,7 +314,7 @@
       "Baixar o arco: — Chega, Hugo.",
       "Oferecer a mão: — Levanta. O mago já viu o suficiente.",
       "Falar com Ivo: — Mestre Ivo. Anote o que quiser.",
-      "Dispensar o arco e sair: — O pátio está pago.",
+      "Dispensar o arco e sair: — O treino acabou.",
       "Olhar a galeria: — Senhorita. Leon. A manhã continua."
     ],
     "free": "6. Outra ação (descreva)"
@@ -331,7 +331,7 @@
     "loc_solar_silverhawk"
   ],
   "content_flags": [],
-  "narrative": "Dante não aceita a segunda troca de mãos vazias.\n\nOs dedos da mão direita tocam a terra batida. A voz dele, baixa, enche o pátio — não é o silêncio de quem domina sem palavra; é canto, curto, para quem quiser ouvir:\n\n— Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.\n\n`✨ arco de terra · canto curto · 💧 8 (4000→3992)`\n\nA terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo e pesado, a corda de areia compacta. Na direita, uma flecha de pedra se forma sozinha, ponta romba de propósito. Estalo de seixo. Sem coro. Sem luz azul. Cheiro de chão molhado.\n\nNa galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.\n\nNo banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra Intermediária, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.\n\nNo batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.\n\nDante ergue o arco sem apontar ainda.\n\n— Se levante, então, meu irmão. O primeiro ataque é seu.\n\nHugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho não pede trégua.\n\nEle desce o mesmo corte de cima — mais raiva, menos linha.\n\nO aço encontra o antebraço esquerdo de Dante.\n\nNão corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.\n\n`⚖️ Hugo (espada) → Dante: barrado pelo Blut Vene · veias só no impacto`\n\nHugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: isto não era terra.\n\nDante já move o arco.\n\nA flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. O aço voa da mão de Hugo. A segunda flecha — já na corda sem ele ter pedido alto — bate no peito com a ponta romba e derruba o primogênito de costas na terra batida, o ar outra vez fora do corpo. Sem sangue. Sem osso quebrado.\n\n`🎲 flechas do arco de terra (não letal): sucesso automático pela escala · desarme e queda`\n\nHugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.\n\nIvo não escreveu. A boca dele se move uma vez, sem voz: dois elementos, no mínimo — e a pele que acendeu azul.\n\nAden, no batente, mangas vazias, conta o silêncio.\n\n1. Baixar o arco: — Chega, Hugo.\n2. Oferecer a mão: — Levanta. O mago já viu o suficiente.\n3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.\n4. Dispensar o arco e sair: — O pátio está pago.\n5. Olhar a galeria: — Senhorita. Leon. A manhã continua.\n6. Outra ação (descreva)",
+  "narrative": "Dante não aceita a segunda troca de mãos vazias.\n\nOs dedos da mão direita tocam a terra batida. A voz dele, baixa, enche o pátio — não é o silêncio de quem domina sem palavra; é canto, curto, para quem quiser ouvir:\n\n— Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.\n\n`✨ arco de terra · canto curto · 💧 8 (4000→3992)`\n\nA terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo e pesado, a corda de areia compacta. Na direita, uma flecha de pedra se forma sozinha, ponta romba de propósito. Estalo de seixo. Sem coro. Sem luz azul. Cheiro de chão molhado.\n\nNa galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.\n\nNo banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra firme, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.\n\nNo batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.\n\nDante ergue o arco sem apontar ainda.\n\n— Se levante, então, meu irmão. O primeiro ataque é seu.\n\nHugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho não pede trégua.\n\nEle desce o mesmo corte de cima — mais raiva, menos linha.\n\nO Todo-Poderoso, contido, mostra o arco um instante antes. Dante pisa fora da linha no último momento. O aço morde a terra batida onde o peito estava. Poeira. Sem toque. Sem veia. Sem som de barreira.\n\n`⚖️ Hugo (espada Intermediário) → Dante (Rei): falha automática pela escala · esquiva preparada · sem contato`\n\nHugo puxa a lâmina do chão. Os olhos dele arregalam — de raiva, não de azul. Na galeria, Clara viu o desvio. Leon viu. Mila viu. Ivo, no banco, aperta o anel de safira: terra ele já mediu; a mana do homem continua uma casca.\n\nDante já move o arco.\n\nA flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. O aço voa da mão de Hugo. A segunda flecha — já na corda sem ele ter pedido alto — bate no peito com a ponta romba e derruba o primogênito de costas na terra batida, o ar outra vez fora do corpo. Sem sangue. Sem osso quebrado.\n\n`🎲 flechas do arco de terra (não letal): sucesso automático pela escala · desarme e queda`\n\nHugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.\n\nIvo não escreveu. A boca dele se move uma vez, sem voz: terra — e a mana que um Santo não lê.\n\nAden, no batente, mangas vazias, conta o silêncio.\n\n1. Baixar o arco: — Chega, Hugo.\n2. Oferecer a mão: — Levanta. O mago já viu o suficiente.\n3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.\n4. Dispensar o arco e sair: — O treino acabou.\n5. Olhar a galeria: — Senhorita. Leon. A manhã continua.\n6. Outra ação (descreva)",
   "casts": [
     {
       "caster": "pc_dante",
@@ -395,5 +395,12 @@
     "memory": []
   },
   "applied_at": "2026-10-19T17:17:56+00:00",
-  "seal": "fc4594a25051a8ed4a46ef16b2adf76fa4d3ebec29a7a1e733b1a7015e6bad80"
+  "seal": "91385b46b1500b1afb4f9711feef1e96c7b00fd99eabcb537e505fcbc843f797",
+  "resealed": [
+    {
+      "at": "2026-10-19T17:23:28+00:00",
+      "reason": "retcon:T000041 aprovado por Daniel — golpe de Hugo falha (escala+esquiva); narrativa e menu alinhados; sem veias",
+      "seal_was": "fc4594a25051a8ed4a46ef16b2adf76fa4d3ebec29a7a1e733b1a7015e6bad80"
+    }
+  ]
 }

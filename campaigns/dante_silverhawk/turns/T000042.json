@@ -1,0 +1,62 @@
+{
+  "turn": "T000042",
+  "session": "S0005",
+  "base_revision": 41,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 378
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Alinha scene.json ao retcon T000041 (última imagem e situação sem veias)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "scene.json alinhado ao retcon T000041",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; a lâmina de Hugo cravada na terra batida",
+    "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado, após as flechas de terra. Ivo reconheceu terra cantada e mana ilegível; ninguém viu veias azuis (retcon T000041). Dante decide o próximo passo"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 42,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 378,
+    "label": "K450 Primavera 3, 06:18"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T17:23:44+00:00",
+  "seal": "8f27377ca78d9089276f6b704c8b7d28acaf2eee3b07ff74c3a89f17980168c0"
+}
