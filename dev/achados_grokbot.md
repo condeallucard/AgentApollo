@@ -7,6 +7,11 @@
 > Formato: data · campanha/turno · problema · sugestão (com arquivo).
 > Branch: `mestre-grokbot`. Nada aqui é correção aplicada; o autor decide.
 
+- 2026-10-19 · T000030–T000031 · O som dos poderes vinha sempre como coro com sino (a regra de `origins.json#heritage.sound` só fala do coro e da escala), e o jogador pediu variedade. · Sugestão: pôr em `heritage.sound` uma cláusula de 'variedade': o som muda com o tipo do poder e com a escala, e o sino fica para o sagrado e o grande. A paleta concreta continua na DNA da mesa (`narration_dna.md`, "Paleta sensorial Quincy"; fontes em `dev/grokbot_quincy_visual.md`). Não mexi no universo.
+- 2026-10-19 · T000031 · SUMMARY_MAY_LEAK no evento @2: "Clara, que não sabia" e "Dante, que já sabia" foram ditos ou mostrados em voz alta na sala ("O senhor sabia"), então o resumo só tem o visível, mas o aviso dispara mesmo assim. · Sugestão: o aviso podia aceitar `--public-summary` igual ao summary, ou um sinal de "visível", para não virar ruído.
+- 2026-10-19 · T000031 · Uma bênção oferecida num turno (T000029) e aceita em outro não tem um pedaço próprio: gravei o aceite como evento mais `schedule`. · Sugestão: um campo `blessing.accepted` (ou `event --extra '{"blessing":{"accepted_from":"E…"}}'`) para fechar a oferta.
+- 2026-10-19 · T000030 · `op set pc_dante profile.social_category` passou e o validate ficou limpo, mas o motor não diz se o ofício do PC, sem antecedente, é decisão do jogador ou do GM. · Sugestão: anotar em `docs/state_format.md` que, sem o sim do jogador, ele vale comum, e que a escolha se registra em meta.config.
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
