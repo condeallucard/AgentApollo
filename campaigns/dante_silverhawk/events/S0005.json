@@ -239,6 +239,85 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde a Aden em pensamento: 'Que meça. Não posso fazer nada, ele acertou e foi mérito dele.' Aden, do batente: mérito de Hugo, e de Dante não ter fechado a mão; quem honra o golpe recebido não precisa tomar nada. Quando o arco se desfaz, Aden avisa que Ivo abriu a safira de novo para medir a terra indo embora",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Ivo abriu a safira de novo quando o arco se desfez, medindo a terra indo embora"
+      },
+      "id": "E000072",
+      "turn": "T000046",
+      "day": 162002,
+      "minute": 382,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dante desfaz o arco de terra: a forma esfarela em pó e seixos, sem luz nem coro (terra comum)",
+      "witnesses": [
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000073",
+      "turn": "T000046",
+      "day": 162002,
+      "minute": 382,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Ivo: 'Gostei da Safira, você quer saber de algo a mais?' Ivo admite rindo que a safira mede ('gosta de quem não se deixa ler') e pede três coisas, Dante escolhe quantas responde: que cor foi a da pele no impacto; quem o ensinou a cantar terra tão limpa; e permissão para pôr a safira no braço dele ali, diante de todos",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000074",
+      "turn": "T000046",
+      "day": 162002,
+      "minute": 382,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

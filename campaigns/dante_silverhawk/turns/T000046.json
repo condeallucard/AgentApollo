@@ -1,0 +1,351 @@
+{
+  "turn": "T000046",
+  "session": "S0005",
+  "base_revision": 45,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 380
+  },
+  "player_input": "Em pensamento a Aden: “Que meça. Não posso fazer nada, ele acertou e foi mérito dele.” Depois desfaz o Erd Bogen e pergunta a Ivo: “Gostei da Safira, você quer saber de algo a mais?”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_ivo"
+    ],
+    "summary": "Em pensamento responde a Aden ('Que meça. Não posso fazer nada, ele acertou e foi mérito dele.'); desfaz o Erd Bogen; pergunta a Ivo 'Gostei da Safira, você quer saber de algo a mais?'"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "gm/patron.md",
+    "gm/turn.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md",
+    "universes/mushoku_tensei/rules/origins.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a pergunta de Dante é convite, não pressão social; o que Ivo pede é decisão dele (rpg-npc-act), e o sim/não fica para o jogador. Desfazer a forma não custa mana; terra comum (sem som Quincy, heritage.sound.variety não se aplica). Bênção pequena de Aden obrigatória na cena em que ele age (regra 00d222e): informação do Olhos do Pai, evento só com o PC. Fala do jogador sem correção ('Safira' com maiúscula mantido)",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono (graça livre, nunca mente, teme o filho que toma): aprova sem pressa — mérito de Hugo e de Dante não fechar a mão; oferece sem pedido a leitura do anel aberto de novo",
+      "uses_knowledge": [
+        "K0383"
+      ],
+      "agent_state": {
+        "mood": "sereno, satisfeito em silêncio",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC (cortês, curioso, ambicioso; trata gente como experimento; nunca 'não sei'): flagrado, não nega; ri e transforma o convite em três pedidos: a cor da pele, quem ensinou a terra, e pôr a safira no braço diante de testemunhas (para a carta ao castelão não parecer invenção)",
+      "uses_knowledge": [
+        "K0386",
+        "K0369",
+        "K0407"
+      ],
+      "agent_state": {
+        "mood": "encantado, alerta",
+        "intentions": [
+          "Medir o antebraço com a safira",
+          "Escrever ao castelão com cuidado"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Ergue os olhos ao ouvir o mago falar do azul; fica calado",
+      "uses_knowledge": [
+        "K0385",
+        "K0409"
+      ],
+      "agent_state": {
+        "mood": "humilhado e lúcido; curioso a contragosto",
+        "intentions": [
+          "Entender quanto o terceiro esconde",
+          "Não parecer fraco diante da Goldhart"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Meio passo para ficar entre o mago e o senhor, sem tocar a espada",
+      "uses_knowledge": [
+        "K0373",
+        "K0412"
+      ],
+      "agent_state": {
+        "mood": "leal, alerta ao mago",
+        "intentions": [
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro percebeu que a safira mede; não se ofendeu e me convidou a perguntar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O arco de terra se desfez em pó e seixos, sem luz; a safira leu a terra saindo limpa, como entrou",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O terceiro desfez o arco e convidou o mago a perguntar; o mago quer saber do azul, do mestre de terra e pôr a safira no braço dele",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "O mago mede Dante com a safira; Dante sabia e o convidou a perguntar; Ivo pediu três coisas",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dan sabia que a safira do mago mede; o mago pediu pra pôr no braço dele",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O mago mede o senhor com o anel e pediu pra tocar o braço dele",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "O mago do anel quer pôr a pedra no braço do meu senhor",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Ivo abriu a safira de novo quando o arco se desfez, medindo a terra indo embora",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Aden em pensamento: 'Que meça. Não posso fazer nada, ele acertou e foi mérito dele.' Aden, do batente: mérito de Hugo, e de Dante não ter fechado a mão; quem honra o golpe recebido não precisa tomar nada. Quando o arco se desfaz, Aden avisa que Ivo abriu a safira de novo para medir a terra indo embora",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Ivo abriu a safira de novo quando o arco se desfez, medindo a terra indo embora"
+      }
+    },
+    {
+      "type": "training",
+      "summary": "Dante desfaz o arco de terra: a forma esfarela em pó e seixos, sem luz nem coro (terra comum)",
+      "witnesses": [
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Ivo: 'Gostei da Safira, você quer saber de algo a mais?' Ivo admite rindo que a safira mede ('gosta de quem não se deixa ler') e pede três coisas, Dante escolhe quantas responde: que cor foi a da pele no impacto; quem o ensinou a cantar terra tão limpa; e permissão para pôr a safira no braço dele ali, diante de todos",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dante diz a Aden que o acerto foi mérito de Hugo; Aden aprova e avisa que Ivo mede a terra indo embora; Dante desfaz o arco e convida Ivo a perguntar; Ivo pede três coisas: a cor da pele, quem ensinou a terra, pôr a safira no braço",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "time_label": "alvorada, pátio de treino do Solar Silverhawk",
+    "situation": "Arco desfeito. Ivo de pé na terra batida, mão do anel estendida, pediu três coisas: a cor da pele no impacto, quem ensinou a terra, pôr a safira no braço. Hugo calado de olhos erguidos; Mila entre o mago e Dante; Clara inclinada; Aden no batente",
+    "last_image": "A safira azul-escura na palma estendida de Ivo; seixos do arco no chão; Hugo olhando o antebraço do irmão",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_clara",
+      "npc_leon",
+      "npc_mila",
+      "npc_aden",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar Ivo pôr a safira no braço: — Ponha.",
+      "Responder só a primeira: — Azul é a cor da minha casa, Mestre Ivo.",
+      "Responder sobre a terra: — Terra se aprende de joelhos.",
+      "Recusar com cortesia: — Hoje não. A safira já comeu o bastante.",
+      "Chamar Hugo para o café: — Hugo. Venha comer."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*\n\nO galo atrás dos estábulos canta outra vez, mais perto. Dante não olha para o batente. Não precisa. Responde por dentro, na mesma calma com que estendeu a mão:\n\n*Que meça. Não posso fazer nada, ele acertou e foi mérito dele.*\n\nHugo, a um passo, ainda olha o chão onde caiu. Não sabe que está sendo defendido.\n\nDo batente, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o primogênito. A manga vazia do lado direito oscila com a brisa, e só com ela.\n\nA voz chega de lá, baixa, em três batidas:\n\n*Mérito dele. E teu, não ter fechado a mão. Quem honra o golpe que recebeu não precisa tomar nada.*\n\nDante abre os dedos do arco.\n\nA terra não se despede com luz. O arco perde a forma de cima para baixo, como um torrão seco que alguém esfarela entre os dedos: primeiro a curva, depois a empunhadura, por fim a corda, que vira um risco de pó suspenso um instante no ar frio. Os seixos caem na terra batida com um tamborilar miúdo, de chuva rala no telhado. Nenhum coro. Nenhum zumbido. Só o barulho honesto de pedra voltando a ser chão.\n\nNo banco, o anel de Ivo gira meio dedo.\n\nDo batente, sem que ninguém mais ouça:\n\n*Ele abriu a safira de novo. Mede a terra indo embora.*\n\nDante sacode o pó da palma e se volta para o banco.\n\n— Gostei da Safira, você quer saber de algo a mais?\n\nO pátio inteiro escuta. Leon prende a respiração outra vez. Na galeria, Clara deixa de fazer contas.\n\nIvo não finge surpresa. É o primeiro gesto honesto dele desde que chegou: fecha os dedos sobre o anel, como quem cobre uma xícara que alguém viu fumegar, e ri baixo, um riso curto, de academia flagrada.\n\n— A safira é antiga e mal-educada, jovem senhor. Gosta de quem não se deixa ler.\n\nEle se levanta. Ajeita o caderno debaixo do braço, a pena guardada, e dá dois passos para dentro da terra batida, até onde a sombra das macieiras termina.\n\n— Quero, sim. Três coisas, e o senhor escolhe quantas responde.\n\nHugo ergue os olhos do chão pela primeira vez.\n\n— Primeiro: que cor é aquela. A da pele, quando o aço bateu. Não é água, não é terra, não é nada que eu tenha nos livros de Ranoa.\n\nMila dá meio passo para o lado, sem tocar a espada, o bastante para ficar entre o mago e o senhor dela.\n\n— Segundo: quem ensinou o senhor a cantar terra tão limpa. Aquilo não é coisa de preceptor de província.\n\nJunto ao poço, Otto finge examinar a corrente.\n\n— E terceiro — Ivo estende a mão do anel, a palma para cima, a safira azul-escura brilhando contra a luz rasa — se me permite pôr isto no seu braço. Aqui. Agora. Diante de todos, para que ninguém diga depois que eu inventei o que escrevo.\n\nEle espera. O sorriso continua no lugar, macio. A mão estendida não treme.\n\nHugo olha da safira para o antebraço do irmão. Clara inclina o corpo para a frente, só um pouco, o queixo apoiado nos dedos. Leon empurra os óculos e fica calado.\n\nNo batente, Aden não se move. O manto branco pende quieto. Os olhos fechados estão no anel.\n\n1. Deixar Ivo pôr a safira no braço: — Ponha.\n2. Responder só a primeira: — Azul é a cor da minha casa, Mestre Ivo.\n3. Responder sobre a terra: — Terra se aprende de joelhos.\n4. Recusar com cortesia: — Hoje não. A safira já comeu o bastante.\n5. Chamar Hugo para o café: — Hugo. Venha comer.\n6. Outra ação (descreva)",
+  "revision_after": 46,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 382,
+    "label": "K450 Primavera 3, 06:22"
+  },
+  "assigned": {
+    "events": [
+      "E000072",
+      "E000073",
+      "E000074"
+    ],
+    "knowledge": [
+      "K0391",
+      "K0392",
+      "K0393",
+      "K0394",
+      "K0395",
+      "K0396",
+      "K0397",
+      "K0398",
+      "K0399",
+      "K0400",
+      "K0401",
+      "K0402",
+      "K0403",
+      "K0404",
+      "K0405",
+      "K0406",
+      "K0407",
+      "K0408",
+      "K0409",
+      "K0410",
+      "K0411",
+      "K0412",
+      "K0413",
+      "K0414"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T18:50:36+00:00",
+  "seal": "bc0c4a7e76e6c313e42c30f5347efc5c402ed7ccd83ba3a1c6075a55c2ce6578"
+}

@@ -1,62 +1,62 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*
 
-O sol ainda não passou do muro do pátio. A luz vem rasa, cor de palha, e deita a sombra das macieiras sobre a terra batida, onde a espada de Hugo ficou a três passos do dono, o fio virado para o céu.
+O galo atrás dos estábulos canta outra vez, mais perto. Dante não olha para o batente. Não precisa. Responde por dentro, na mesma calma com que estendeu a mão:
 
-Dante baixa o arco de terra para junto da perna. A outra mão desce, aberta, até a altura do peito do irmão.
+*Que meça. Não posso fazer nada, ele acertou e foi mérito dele.*
 
-— Levanta. O mago já viu o suficiente.
+Hugo, a um passo, ainda olha o chão onde caiu. Não sabe que está sendo defendido.
 
-Mais nada. A mão fica ali, parada, sem pressa, como se pudesse esperar a manhã inteira.
+Do batente, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o primogênito. A manga vazia do lado direito oscila com a brisa, e só com ela.
 
-Hugo olha a mão. Depois o antebraço esquerdo, onde o aço bateu há pouco. A pele está lisa. Nenhum corte, nenhum vergão, nenhum fio de azul.
+A voz chega de lá, baixa, em três batidas:
 
-Ele olha para o banco, onde está o mago. Para a galeria, onde está a Goldhart. O orgulho faz a conta mais depressa que a cabeça: recusar a mão diante deles é perder duas vezes.
+*Mérito dele. E teu, não ter fechado a mão. Quem honra o golpe que recebeu não precisa tomar nada.*
 
-Hugo pega a mão.
+Dante abre os dedos do arco.
 
-Dante puxa. Não há esforço. O corpo do primogênito, anos de esgrima, ombros de quem caça a cavalo, sobe do chão como um manto erguido de um cabide, e os pés de Hugo encontram a terra antes de ele decidir pô-los nela.
+A terra não se despede com luz. O arco perde a forma de cima para baixo, como um torrão seco que alguém esfarela entre os dedos: primeiro a curva, depois a empunhadura, por fim a corda, que vira um risco de pó suspenso um instante no ar frio. Os seixos caem na terra batida com um tamborilar miúdo, de chuva rala no telhado. Nenhum coro. Nenhum zumbido. Só o barulho honesto de pedra voltando a ser chão.
 
-Por um instante os dois ficam perto demais, a mão ainda presa. Hugo sente o aperto. Não é forte. É contido. É a mão de quem segurou o peso o tempo todo e escolheu não fechar.
+No banco, o anel de Ivo gira meio dedo.
 
-E é aí que ele entende.
+Do batente, sem que ninguém mais ouça:
 
-Não foi sorte. Não foi truque de terra. O corte que acertou não serviu de nada, e as flechas que o derrubaram vieram rombas porque o irmão quis. Tudo o que aconteceu neste pátio aconteceu na medida que o terceiro escolheu.
+*Ele abriu a safira de novo. Mede a terra indo embora.*
 
-Hugo solta primeiro. A cor some do rosto dele e volta de uma vez, vermelha, até as orelhas.
+Dante sacode o pó da palma e se volta para o banco.
 
-— Você estava segurando.
+— Gostei da Safira, você quer saber de algo a mais?
 
-Não é pergunta. A voz sai baixa, sem a provocação de sempre, e isso, nele, é mais estranho que o azul.
+O pátio inteiro escuta. Leon prende a respiração outra vez. Na galeria, Clara deixa de fazer contas.
 
-Ele se abaixa, pega a espada pela empunhadura e a embainha sem olhar a lâmina. Não pede outra. Não sai. Fica de pé, um passo ao lado, olhando o chão onde caiu.
+Ivo não finge surpresa. É o primeiro gesto honesto dele desde que chegou: fecha os dedos sobre o anel, como quem cobre uma xícara que alguém viu fumegar, e ri baixo, um riso curto, de academia flagrada.
 
-No banco, Ivo abre o caderno sobre o joelho. Desta vez escreve: uma linha só, curta, e a pena ainda está molhada quando ele a guarda. O anel de safira gira meio dedo, devagar.
+— A safira é antiga e mal-educada, jovem senhor. Gosta de quem não se deixa ler.
 
-— Suficiente para hoje, jovem senhor — diz, macio, inclinando a cabeça. — Para hoje.
+Ele se levanta. Ajeita o caderno debaixo do braço, a pena guardada, e dá dois passos para dentro da terra batida, até onde a sombra das macieiras termina.
 
-O sorriso de academia está no lugar. Os olhos, não: estão no antebraço esquerdo de Dante, e ficam lá um batimento além do que a cortesia permite.
+— Quero, sim. Três coisas, e o senhor escolhe quantas responde.
 
-Na galeria, Clara não aplaude. Os lábios dela se movem quase sem som: números, uma soma longa, o tipo de conta que se faz antes de assinar alguma coisa. A boca para. Ela olha Dante como quem chegou a um resultado que não esperava e ainda não sabe se gosta dele.
+Hugo ergue os olhos do chão pela primeira vez.
 
-Leon solta o ar que segurava desde o primeiro golpe e olha de Hugo para Dante e de volta, depressa, como quem relê uma página.
+— Primeiro: que cor é aquela. A da pele, quando o aço bateu. Não é água, não é terra, não é nada que eu tenha nos livros de Ranoa.
 
-Mila tira a mão do punho da espada. Junto ao poço, Otto não se mexe.
+Mila dá meio passo para o lado, sem tocar a espada, o bastante para ficar entre o mago e o senhor dela.
 
-Aden está no batente da porta do pátio, onde estava. O manto branco não se moveu; as mangas vazias pendem retas. De olhos fechados, ele inclina a cabeça na direção do banco do mago, como quem escuta uma panela começar a ferver.
+— Segundo: quem ensinou o senhor a cantar terra tão limpa. Aquilo não é coisa de preceptor de província.
 
-A voz chega de lá, do batente, baixa, em três batidas:
+Junto ao poço, Otto finge examinar a corrente.
 
-*O mago pôs mana na safira quando a pele acendeu. Mediu. Não leu.*
+— E terceiro — Ivo estende a mão do anel, a palma para cima, a safira azul-escura brilhando contra a luz rasa — se me permite pôr isto no seu braço. Aqui. Agora. Diante de todos, para que ninguém diga depois que eu inventei o que escrevo.
 
-E, depois de um silêncio, sem sair do lugar:
+Ele espera. O sorriso continua no lugar, macio. A mão estendida não treme.
 
-*O anel ainda está aceso.*
+Hugo olha da safira para o antebraço do irmão. Clara inclina o corpo para a frente, só um pouco, o queixo apoiado nos dedos. Leon empurra os óculos e fica calado.
 
-O pátio volta a ter som. Um galo atrás dos estábulos. A corrente do poço. O arco de terra pesando na mão de Dante, ainda inteiro.
+No batente, Aden não se move. O manto branco pende quieto. Os olhos fechados estão no anel.
 
-1. Responder a Hugo: — Sempre.
-2. Perguntar a Ivo: — O que a safira lhe disse, Mestre Ivo?
-3. Ir até a galeria: — Senhorita. A conta fechou?
-4. Desfazer o arco e chamar Otto: — Otto. Água para o meu irmão.
-5. Responder ao pai em pensamento: — Que meça.
+1. Deixar Ivo pôr a safira no braço: — Ponha.
+2. Responder só a primeira: — Azul é a cor da minha casa, Mestre Ivo.
+3. Responder sobre a terra: — Terra se aprende de joelhos.
+4. Recusar com cortesia: — Hoje não. A safira já comeu o bastante.
+5. Chamar Hugo para o café: — Hugo. Venha comer.
 6. Outra ação (descreva)

@@ -707,6 +707,64 @@
         "day": 162002,
         "turn": "T000045"
       }
+    },
+    {
+      "belief": "Dante desfaz o arco de terra: a forma esfarela em pó e seixos, sem luz nem coro (terra comum)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000073",
+      "confidence": "high",
+      "id": "K0393",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000046"
+      }
+    },
+    {
+      "belief": "Dante pergunta a Ivo: 'Gostei da Safira, você quer saber de algo a mais?' Ivo admite rindo que a safira mede ('gosta de quem não se deixa ler') e pede três coisas, Dante escolhe quantas responde: que cor foi a da pele no impacto; quem o ensinou a cantar terra tão limpa; e permissão para pôr a safira no braço dele ali, diante de todos",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000074",
+      "confidence": "high",
+      "id": "K0400",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000046"
+      }
+    },
+    {
+      "belief": "O terceiro desfez o arco e convidou o mago a perguntar; o mago quer saber do azul, do mestre de terra e pôr a safira no braço dele",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0409",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000046"
+      }
     }
   ]
 }

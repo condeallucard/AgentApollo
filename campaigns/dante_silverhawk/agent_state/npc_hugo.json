@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Não parecer fraco diante da Goldhart",
-    "Entender quanto o terceiro esconde"
+    "Entender quanto o terceiro esconde",
+    "Não parecer fraco diante da Goldhart"
   ],
-  "mood": "humilhado e lúcido; medo frio no lugar da raiva",
+  "mood": "humilhado e lúcido; curioso a contragosto",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Pelo papel NPC (orgulhoso, mau perdedor, assustado por baixo da raiva; meta herdeiro): recusar a mão diante do mago e da Goldhart seria perder duas vezes — aceita. No aperto contido, deduz que Dante é muito mais forte e segurou tudo; diz 'Você estava segurando', embainha, não pede outra, fica",
+    "turn": "T000046",
+    "decision": "Ergue os olhos ao ouvir o mago falar do azul; fica calado",
     "uses_knowledge": [
-      "K0372",
-      "K0326",
-      "K0385"
+      "K0385",
+      "K0409"
     ]
   },
   "reflections": [
@@ -45,5 +44,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000045"
+  "last_appearance_turn": "T000046"
 }

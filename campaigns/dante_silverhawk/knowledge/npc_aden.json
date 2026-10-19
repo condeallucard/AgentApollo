@@ -517,6 +517,26 @@
         "day": 162002,
         "turn": "T000045"
       }
+    },
+    {
+      "belief": "Dante responde a Aden em pensamento: 'Que meça. Não posso fazer nada, ele acertou e foi mérito dele.' Aden, do batente: mérito de Hugo, e de Dante não ter fechado a mão; quem honra o golpe recebido não precisa tomar nada. Quando o arco se desfaz, Aden avisa que Ivo abriu a safira de novo para medir a terra indo embora",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000072",
+      "confidence": "high",
+      "id": "K0391",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000046"
+      }
     }
   ]
 }

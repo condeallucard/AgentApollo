@@ -10,19 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Escrever ao castelão com cuidado",
-    "Medir o antebraço de novo quando houver ocasião"
+    "Medir o antebraço com a safira",
+    "Escrever ao castelão com cuidado"
   ],
-  "mood": "curioso, contido",
+  "mood": "encantado, alerta",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Pelo papel NPC (cortês, curioso, ambicioso): lê o encerramento como recado para ele; escreve uma linha; aceita com cortesia que deixa a porta aberta ('Para hoje')",
+    "turn": "T000046",
+    "decision": "Pelo papel NPC (cortês, curioso, ambicioso; trata gente como experimento; nunca 'não sei'): flagrado, não nega; ri e transforma o convite em três pedidos: a cor da pele, quem ensinou a terra, e pôr a safira no braço diante de testemunhas (para a carta ao castelão não parecer invenção)",
     "uses_knowledge": [
+      "K0386",
       "K0369",
-      "K0386"
+      "K0407"
     ]
   },
   "reflections": [
@@ -42,5 +43,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000045"
+  "last_appearance_turn": "T000046"
 }

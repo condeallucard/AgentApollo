@@ -17,14 +17,14 @@
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Tira a mão da espada: o pátio não vira sangue",
+    "turn": "T000046",
+    "decision": "Meio passo para ficar entre o mago e o senhor, sem tocar a espada",
     "uses_knowledge": [
       "K0373",
-      "K0389"
+      "K0412"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000045"
+  "last_appearance_turn": "T000046"
 }
