@@ -28,6 +28,10 @@
 - 2026-10-19 · dante_silverhawk T000035 · **Blut Vene «levemente ativo» dormindo × O Sono do Pai.** O jogador pediu manter a barreira ao dormir pouco; a maldição da ficha (`barrier_off_when: dormindo`) e o Sono do Justo (sono fundo) vencem: barreira cai até acordar. Apliquei a ficha, sem improviso de custo/mana. · Sugestão: na criação/recap, avisar com uma linha quando o PC tentar contornar a própria maldição («a ficha já decide»).
 - 2026-10-19 · dante_silverhawk T000035 · **ORACLE_IS_CHOICE em «Hugo sai esta noite?»** — certo: é decisão de NPC. · (só registro: o aviso ajudou.)
 
+- 2026-10-19 · dante_silverhawk T000035/T000037 · **Erro meu (GM): Blut Vene narrado visível em repouso.** A paleta (confirmada pelo jogador) diz: invisível salvo onde o golpe bate. Eu escrevi «rede azulada sob a pele» quieta/sempre ligada à vista. Sem retcon. · Correção: daqui em diante só aparece no ponto de impacto.
+
+- 2026-10-19 · dante_silverhawk T000038 · **Erro meu: turno aplicado vazio.** `turn add` recusou o lote (K0300 errado no `--uses` do Ivo) e mesmo assim rodei `apply` no T000038 sem pedaços. Sem retcon; a cena do treino vai no T000039. · Sugestão: o `apply` recusar turno sem `resolution`/`narrative` em tipo scene (ou o encadeamento `add && apply` não mascarar recusa com exit 0).
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
