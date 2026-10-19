@@ -255,6 +255,21 @@ class TickTest(SandboxCase):
                                         "initiative": True}])
         self.assertFalse(alarm(res))
 
+    def test_living_world_alarm_skips_meta_turns_and_names_the_unmarked_npc(self):
+        """Achado do Grok Bot (dante_silverhawk T000020–T000022): o aviso veio num turno meta.config (ajuste de ficha, sem
+        cena), e Leon tinha puxado o assunto e pedido nos dois turnos antes, sem 'initiative'. Turno meta.* e creation.*
+        não é cena e não conta; o aviso nomeia o último NPC que decidiu sem a marca."""
+        every = int(self.reopen().meta["config"].get("npc_initiative_every_turns", 3))
+        alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Mundo vivo")]
+        asks = {"npc": "npc_bruno", "decision": "pede um pedaço só", "uses_knowledge": [], "perceived": []}
+        self.play(npc_decisions=[asks])
+        for _ in range(every - 1):
+            self.play()
+        self.assertFalse(alarm(self.play(intent={"type": "meta.config"})))
+        msg = alarm(self.play())
+        self.assertTrue(msg)
+        self.assertIn("npc_bruno", msg[0])
+
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
         vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""

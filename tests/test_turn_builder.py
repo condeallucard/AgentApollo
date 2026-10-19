@@ -271,3 +271,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual((turn["npc_decisions"][0]["perceived"], turn["narrative"]), (["@0"], "oi"))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(cli.main(["turn", "add", root, "event", "magic", "x"]), 1)
+        # o pedaço inteiro entre aspas, um argumento só (achado do Grok Bot, dante_silverhawk T000021: "invalid choice")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["turn", "add", root, 'npc npc_bruno "sorri"']), 0)
+        self.assertEqual(self.reopen().load(f"turns/{turns.next_turn_id(self.c)}.json")["npc_decisions"][-1]["decision"], "sorri")

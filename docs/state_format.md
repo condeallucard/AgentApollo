@@ -261,7 +261,8 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`HP_DERIVED`), ou o piso do maior rank da ficha
   (`derived.hp_max.rank_floor`: Santo 160, Rei 300; abaixo dele, aviso
   `PV_BELOW_RANK_FLOOR`); `stats.ac` ≤ 10 + mod(AGI efetiva) + escola + `ac_bonus`
-  dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso);
+  dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso; na
+  ficha criada no turno, recusa `AC_DERIVED`);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`
   que cabe no máximo (`MANA_CATEGORY`, aviso). **Atributo efetivo** = ficha
   + Touki (FOR/AGI/VIT) + `mechanics` do traço (do catálogo

@@ -118,7 +118,8 @@ def cmd_turn_add(args) -> int:
         except OSError as exc:
             raise EngineError("BAD_PIECE", f"{pieces[0]}: {exc}") from None
     else:
-        lines = [pieces] if pieces else sys.stdin.read().splitlines()
+        # um argumento só é o pedaço inteiro entre aspas (achado do Grok Bot, dante_silverhawk T000021)
+        lines = [pieces[0] if len(pieces) == 1 else pieces] if pieces else sys.stdin.read().splitlines()
     try:
         res = turns.add_pieces(c, lines)
     except ValidationFailed as exc:

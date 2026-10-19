@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T20) resolvidos; renome por público, som do poder, oráculo na auditoria; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T22) resolvidos; dado no ponto da história, ficha nova com CA derivada, meta fora do mundo vivo; j3 pausado no T07 de 30 (2026-10-19)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 24**, depois o 23. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 25**, depois o 24. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -168,6 +168,14 @@
    `know` e do `PATRON_STINGY` com o formato certo; nomes de personagem fora da conta do `SUMMARY_MAY_LEAK`.
    Regras: 178 991 de 179 000. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou). Seguem
    esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+25. **Leva de 2026-10-19, tarde (feita, no `main`, `ce3afd1`): os 4 itens do Grok do T000020–T000022** (`origin/mestre-grokbot`
+   `b690de9`; `git diff 5abc838 b690de9 -- dev/achados_grokbot.md`), registro em `dev/achados_feitos.md` e
+   `docs/research/grokbot_dante_t21_t22.md`. Decisão do autor: **linha de dado no ponto da história em que acontece é
+   regra geral** (`narration.md` §6 itens 2–3; o DNA muda). Engine: `MENU` reprova menu em bloco de código;
+   `AC_DERIVED` na ficha nova; `turn add` aceita o pedaço entre aspas; turno `meta.*`/`creation.*` fora do contador
+   do mundo vivo, e o aviso nomeia o último NPC sem a marca. Pedido do autor: **regra agnóstica para qualquer
+   campanha**. Regras: 178 998 de 179 000 (cortes no §6). OOC do SESSÃO e recado ao Grok entregues no chat. Seguem
+   esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -181,7 +189,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 511 testes OK (2026-10-19). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 514 testes OK (2026-10-19). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
