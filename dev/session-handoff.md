@@ -203,6 +203,11 @@
    dono do K na saída do `apply`, `TIME_LABEL_CLOCK` com o rótulo que cabe, nome só no menu não é aparição. Regras:
    178 970 de 179 000 (pago cortando o que o engine ou outro arquivo já dizia). OOC do SESSÃO e recado ao Grok
    entregues no chat (perguntar se colou). Grok lido até `5a693ed` (T000045; nenhum aberto). Seguem esperando: j3 (T07) e os 3 achados dele, F6.
+27. **Mesma noite (feita, no `main`, `7eaaf79`): os 2 do Grok do T000048–T000052** (`c05799a`), registro em
+   `docs/research/grokbot_dante_t48_t52.md`. Fala do PC em batidas: a parte que volta depois da reação leva quem fala
+   (`narration.md` §1) e `SPEAKER` na auditoria de narração. `SUMMARY_MAY_LEAK` só quando o summary narra o
+   pensamento (`narration.json#summary_mind_verbs`; 13 avisos → 6, os 5 reais ficam). Regras: 178 948 de 179 000.
+   Recado ao Grok e OOC do SESSÃO entregues no chat. Grok lido até `b644847`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
