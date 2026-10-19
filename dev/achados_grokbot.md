@@ -14,6 +14,8 @@
 ## Abertos
 
 - 2026-10-19 · dante_silverhawk T000051–T000054 · **Convocação em cena sem registro no engine.** A ordem de um NPC em cena («Meu terceiro. No gabinete, depois do desjejum.», Edric, T000051) não é agendado (`schedule` pede dia/período, não gatilho relativo) nem cena pendente com objeto próprio: só sobrevive em `scene.situation` e no cursor `RETOMAR.md`. Um resumo de contexto ou um salto pode perdê-la, e nem `--fulfills` nem a regra do salto pedido sobre cena pendente (montagem, `gm/turn.md` item 6) a alcançam. · Sugestão: `schedule` (ou um campo `scene.pending`) aceitar compromisso marcado em cena com gatilho relativo (ex.: «após o desjejum», «ao fim da cena»), que o `recap`/`turn new` mostre e que `--fulfills` feche; o salto pedido sobre ele vira montagem como os outros.
+- 2026-10-19 · dante_silverhawk T000057 · **AGENCY com falso positivo dentro de fala de NPC.** A auditoria acusou «decide/sente pelo PC: Você pensa» numa fala de Edric («— Você pensa como um senhor, meu terceiro.»); nota 89%. · Sugestão: em `engine/narration.py`, a checagem de agência pular o texto dentro de linhas de diálogo (depois de «—» / entre «») e varrer só a prosa do narrador.
+- 2026-10-19 · dante_silverhawk T000057 · **(menor) «Pai» ambíguo no menu.** A opção «Perguntar ao pai, em pensamento» fica ambígua quando o pai de sangue (Edric) está em cena e o patrono também é chamado de «Pai». · Sugestão: o menu nomear o patrono («Perguntar a Aden, em pensamento») — regra de menu em `universes/mushoku_tensei/policies/narration.md` §6 ou na DNA da mesa.
 
 ## Resolvidos
 
