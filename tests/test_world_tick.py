@@ -15,6 +15,7 @@ import unittest
 from support import PC, START_DAY, SandboxCase, character, create, op
 
 from engine import turns as turns_mod
+from engine.apply import apply_turn
 from engine.knowledge import knowledge_of
 from engine.validate import validate_campaign
 from engine.world import next_initiative_day
@@ -420,8 +421,42 @@ class ScheduledHourTest(SandboxCase):
         self.schedule(location="loc_vila")
         res = self.play(time={"advance_minutes": DAY})
         self.assertTrue(self.sched()["reminder"])
-        self.assertTrue(any("com o PC no lugar" in r for r in res["world_tick"]["report"]))
+        self.assertTrue(any("com o PC no lugar" in r and "--fulfills SCH0009" in r for r in res["world_tick"]["report"]))
         self.assertEqual(self.council_events(), [])  # o evento sai do turno que joga a cena
+
+    def test_due_waits_for_the_piece_that_plays_it(self):
+        """Achado do Grok Bot (dante_silverhawk T000033–T000034): o lembrete marcava 'done' na hora (o "depois do jantar"
+        venceu às 18:35, no meio do jantar) e nada ligava a cena jogada a ele. Decisão do autor (2026-10-19): fica
+        'vencido' e no recap até um pedaço com --fulfills fechar; se o dia vira sem a cena, acontece sem o PC."""
+        from engine import memory
+
+        self.schedule(location="loc_vila")
+        self.play(time={"advance_minutes": DAY})
+        self.assertEqual(self.sched()["status"], "due")
+        self.assertIn("SCH0009", memory.recap_text(memory.recap(self.reopen())))
+        self.assert_refused("REF", events=[{"type": "social", "summary": "x", "actors": [PC], "fulfills": "SCH0404"}],
+                            resolution="x")
+        tid, _ = turns_mod.new_turn(self.reopen(), "vou ao conselho", "social.talk")
+        turns_mod.add_pieces(self.c, ['event social "O conselho da vila se reúne com Ana" --fulfills SCH0009',
+                                      "set resolution 'o conselho'"])
+        res = apply_turn(self.reopen(), tid)
+        self.assertEqual((self.sched()["status"], self.sched()["fulfilled_by"]), ("done", res["assigned"]["events"][0]))
+        self.play(time={"advance_minutes": DAY})
+        self.assertEqual(len(self.council_events()), 1)  # o da cena; o agendado não repete
+
+    def test_npc_initiative_fulfills_the_request(self):
+        self.schedule()  # amanhã, longe do PC: o NPC pode cumprir antes
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "pede o treino agora", "uses_knowledge": [], "perceived": [],
+                                  "initiative": True, "fulfills": "SCH0009"}])
+        self.assertEqual((self.sched()["status"], self.sched()["fulfilled_by"]), ("done", "npc_bruno"))
+
+    def test_due_without_the_scene_happens_without_the_pc(self):
+        self.schedule(location="loc_vila")
+        self.play(time={"advance_minutes": DAY})
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.sched().get("missed")), ("done", True))
+        self.assertTrue(any("passou sem cena" in r for r in res["world_tick"]["report"]))
+        self.assertEqual(len(self.council_events()), 1)
 
     def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
         self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",

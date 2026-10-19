@@ -216,28 +216,41 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
     fired = False
     for s in ws.get("scheduled", []):
         day = int(s.get("day", 10**9))
+        if s.get("status") == "due" and day < end_abs:  # o dia virou sem a cena: acontece sem o PC (mundo vivo)
+            s["status"], s["missed"], fired = "done", True, True
+            report.append(f"📅 passou sem cena (aconteceu sem o PC): {s.get('description')} ({s.get('id')})")
+            _offscreen(s, day, events)
+            continue
         if s.get("status") != "pending" or day > end_abs:
             continue
         if day == end_abs and s.get("at") in periods and minute < periods[s["at"]][0] * 60:
             continue
-        s["status"] = "done"
         fired = True
         if s.get("reward_of") and all(f in paid for f in _ids(s["reward_of"])):
+            s["status"] = "done"
             report.append(f"📅 agendado já entregue em cena: {s.get('description')}")  # não repete a entrega (achado klein_caelwyn T000097)
             continue
         ev = dict(s.get("event") or {})
         if day == end_abs and ev.get("location") and ev["location"] in here:  # vence hoje onde o PC está; num salto de dias, já passou
-            s["reminder"] = True
-            report.append(f"📅 agora, com o PC no lugar: {s.get('description')} — é cena: jogue-a; o evento sai do turno que a narra")
+            # vencido até a cena: o pedaço que a joga fecha (achado do Grok Bot, dante T000033–T000034; decisão do autor, 2026-10-19)
+            s["status"], s["reminder"] = "due", True
+            report.append(f"📅 venceu, com o PC no lugar: {s.get('description')} — é cena: jogue quando couber; o evento ou a "
+                          f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)")
             continue
+        s["status"] = "done"
         report.append(f"📅 agendado: {s.get('description')}")
-        if ev:
-            ev.setdefault("type", "world")
-            ev.setdefault("summary", s.get("description"))
-            ev.setdefault("offscreen", True)
-            ev["day"] = day
-            events.append(ev)
+        _offscreen(s, day, events)
     return fired
+
+
+def _offscreen(s: dict, day: int, events: list) -> None:
+    ev = dict(s.get("event") or {})
+    if ev:
+        ev.setdefault("type", "world")
+        ev.setdefault("summary", s.get("description"))
+        ev.setdefault("offscreen", True)
+        ev["day"] = day
+        events.append(ev)
 
 
 def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int) -> dict:

@@ -275,3 +275,67 @@ class TurnBuilderTest(SandboxCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cli.main(["turn", "add", root, 'npc npc_bruno "sorri"']), 0)
         self.assertEqual(self.reopen().load(f"turns/{turns.next_turn_id(self.c)}.json")["npc_decisions"][-1]["decision"], "sorri")
+
+
+class GrokT27T38Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000027–T000038, 2026-10-19): turno aplicado sem nenhum pedaço (o lote
+    recusado e o `| grep` engolindo o código de saída), `set config` que trocava o objeto inteiro, `--uses` sem jeito de
+    citar o `know` do próprio lote, e o K de outro dono sem a pista do certo."""
+
+    def test_turn_without_any_piece_is_refused(self):
+        """Medido: no histórico, só os 2 vazios do Grok (T000027, T000038) e nenhum dos 203 do klein não têm pedaço,
+        resolução nem narração."""
+        self.assert_refused("TURN_EMPTY", resolution="")
+        self.play(resolution="Ana espera; nada muda")  # resolução sozinha vale (meta sem mudança de estado)
+
+    def test_config_merges_deep(self):
+        """JSON Merge Patch (RFC 7396): objeto mescla, null apaga, lista troca. Antes o `set config '{"background":
+        {"domain_skills": …}}'` trocava o background inteiro (BACKGROUND_REQUIRED)."""
+        bg = {"previous_life": "escriba", "profile": "especialista", "domains": ["escrita"], "domain_skills": {"escrita": ["persuasao"]}}
+        self.play(intent={"type": "meta.config"}, config={"background": bg}, resolution="antecedente")
+        self.play(intent={"type": "meta.config"}, resolution="mais uma perícia",
+                  config={"background": {"domain_skills": {"escrita": ["persuasao", "intimidacao"]}, "profile": None}})
+        got = self.reopen().meta["config"]["background"]
+        self.assertEqual((got["previous_life"], got["domain_skills"]["escrita"], "profile" in got),
+                         ("escriba", ["persuasao", "intimidacao"], False))
+
+    def test_uses_can_cite_the_know_of_the_same_batch(self):
+        tid, _ = turns.new_turn(self.c, "Bruno repara em Ana", "social.talk")
+        turns.add_pieces(self.c, ['event social "Ana sorri para Bruno" --witnesses npc_bruno',
+                                  'know npc_bruno "Ana está nervosa" --about pc_ana --source deduced --confidence medium',
+                                  'npc npc_bruno "pergunta se ela está bem" --uses @k0',
+                                  "set resolution 'Bruno repara'"])
+        res = apply_turn(self.reopen(), tid)
+        mine = next(i["id"] for i in knowledge_of(self.reopen(), "npc_bruno") if i.get("belief") == "Ana está nervosa")
+        self.assertIn(mine, res["assigned"]["knowledge"])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_decision"]["uses_knowledge"], [mine])
+        turns.new_turn(self.reopen(), "de novo", "social.talk")
+        with self.assertRaises(ValidationFailed) as ctx:
+            turns.add_pieces(self.c, ['npc npc_bruno "olha" --uses @k3'])
+        self.assertIn("@k3", ctx.exception.report.errors[0]["message"])
+
+    def test_someone_elses_k_points_to_his_own_for_the_same_event(self):
+        res = self.play(events=[{"type": "social", "summary": "Ana acena na praça", "actors": [PC], "witnesses": ["npc_bruno"],
+                                 "location": "loc_vila", "importance": 3}], resolution="aceno")
+        ev = res["assigned"]["events"][0]
+        pcs = next(i["id"] for i in knowledge_of(self.reopen(), PC) if i.get("event") == ev)
+        his = next(i["id"] for i in knowledge_of(self.c, "npc_bruno") if i.get("event") == ev)
+        turns.new_turn(self.c, "Bruno lembra", "social.talk")
+        with self.assertRaises(ValidationFailed) as ctx:
+            turns.add_pieces(self.c, [f'npc npc_bruno "acena de volta" --uses {pcs}'])
+        self.assertIn(f"o dele do mesmo evento é {his}", ctx.exception.report.errors[0]["message"])
+
+    def test_fixed_traits_reach_every_turn(self):
+        """Achado do Grok Bot (dante_silverhawk T000029/T000033): o GM narrou o Rei Sem Mãos com gesto de mão e olhos
+        abertos, com a aparência na ficha. Decisão do autor (2026-10-19): profile.fixed, o que a narração nunca contradiz,
+        numa linha 📌 do turn new e do recap para quem está em cena e para o patrono."""
+        from engine import memory
+        from support import op
+
+        fixed = ["sem a mão esquerda", "manca da perna direita"]
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.fixed", fixed)])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["turn", "new", str(self.c.root), "--input", "olho Bruno", "--type", "social.talk"])
+        self.assertIn("(npc_bruno), a narração nunca contradiz: sem a mão esquerda · manca da perna direita", out.getvalue())
+        self.assertIn("📌", memory.recap_text(memory.recap(self.reopen())))

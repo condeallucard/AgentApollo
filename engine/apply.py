@@ -22,7 +22,7 @@ from .errors import EngineError, Report
 from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
-from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, who_knows
+from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
@@ -66,6 +66,11 @@ def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         raise
 
 
+# achado do Grok Bot (dante T000027, T000038): o apply gravava turno vazio; no histórico, só esses 2 de 242 não têm nada disto
+CONTENT = ("rolls", "casts", "oracle", "npc_decisions", "state_changes", "knowledge_changes", "facts", "rumors", "events",
+           "config", "scene", "menu", "resolution", "narrative")
+
+
 def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     rel = turn_rel(c, ref)
     turn = c.load_copy(rel)
@@ -100,6 +105,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         rep.error("SCHEMA", "turno relevante sem intent.type")
     if intent.get("actor") and not c.entity_exists(intent["actor"]):
         rep.error("REF", f"ator inexistente: {intent['actor']}")
+    if relevant and not any(turn.get(k) for k in CONTENT) and not (turn.get("time") or {}).get("advance_minutes") \
+            and not any((turn.get("memory") or {}).values()) and not (intent.get("type") or "").startswith("world."):
+        rep.error("TURN_EMPTY", "turno sem nenhum pedaço, resolução nem narração: quase sempre o lote do `turn add` foi recusado "
+                                "(confira a saída dele); monte de novo ou descarte (`turn discard`)")
 
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
@@ -136,13 +145,15 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     end_abs = int(clock_after["absolute_day"])
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
-    _check_npc_decisions(c, turn, rep, event_ids, end_abs)
-    k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids)
+    k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n> (achado do Grok Bot, dante T000029)
+    k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
+    _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
     r_ids, rumor_k, rumor_report = _apply_rumors(c, turn, rep, end_abs, event_ids)
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
+    _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
@@ -634,8 +645,22 @@ def _apply_config(c: Campaign, turn: dict, rep: Report) -> None:
         if key in cfg and dials.get(enum) and cfg[key] not in dials[enum]:
             rep.error("BAD_DIAL", f"config.{key}={cfg[key]!r} fora de {dials[enum]}")
     meta = c.load_copy("campaign.json")
-    meta["config"] = {**meta.get("config", {}), **cfg}
+    meta["config"] = _merge_patch(meta.get("config", {}), cfg)
     c.stage("campaign.json", meta)
+
+
+def _merge_patch(base, patch):
+    """JSON Merge Patch (RFC 7396): objeto mescla, null apaga, o resto troca. Antes era raso, e o `set config` de um
+    campo do background trocava o background inteiro (achado do Grok Bot, dante_silverhawk T000028)."""
+    if not isinstance(patch, dict):
+        return copy.deepcopy(patch)
+    out = dict(base) if isinstance(base, dict) else {}
+    for key, value in patch.items():
+        if value is None:
+            out.pop(key, None)
+        else:
+            out[key] = _merge_patch(out.get(key), value)
+    return out
 
 
 # ---------------------------------------------------------------- operações
@@ -1093,7 +1118,8 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             if split and set(present) - split and not ev.get("public_summary"):
                 rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: {sorted(split)} deduziram ou guardam segredo neste turno, e o summary vira "
                                              f"conhecimento de {sorted(set(present) - split)}; se ele cita a dedução, grave "
-                                             f"'public_summary' só com o visível (ou repita o summary, se já for só o visível)")
+                                             f"'public_summary' só com o visível, ou repita o summary se já for só o visível "
+                                             f"(no montador: event … --public \"o que se viu e ouviu\")")
             for who in present:
                 turn.setdefault("_auto_knowledge", []).append({
                     "holder": who,
@@ -1109,6 +1135,25 @@ def _apply_events(c: Campaign, turn: dict, rep: Report, end_abs: int, clock: dic
     auto = turn.pop("_auto_knowledge", [])
     k_ids = _apply_knowledge(c, auto, rep, turn, end_abs, ids) if auto else []
     return ids, k_ids
+
+
+def _fulfill_scheduled(c: Campaign, turn: dict, rep: Report, event_ids: list[str]) -> None:
+    """``fulfills: SCH…`` no evento ou na decisão de NPC fecha o agendado pendente ou vencido que a cena jogou (achado do
+    Grok Bot, dante_silverhawk T000033–T000034; decisão do autor, 2026-10-19)."""
+    marks = [(f"evento {i}", e.get("fulfills"), event_ids[i] if i < len(event_ids) else None)
+             for i, e in enumerate(turn.get("events") or [])]
+    marks += [(f"npc_decisions[{i}]", d.get("fulfills"), d.get("npc")) for i, d in enumerate(turn.get("npc_decisions") or [])]
+    marks = [m for m in marks if m[1]]
+    if not marks:
+        return
+    ws = c.load_copy("agent_state/world.json", {"scheduled": []})
+    for where, sid, by in marks:
+        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid), None)
+        if s is None or s.get("status") not in ("pending", "due"):
+            rep.error("REF", f"{where}: fulfills {sid} não é agendado pendente nem vencido (agent_state/world.json#scheduled)")
+            continue
+        s["status"], s["fulfilled_by"] = "done", by
+    c.stage("agent_state/world.json", ws)
 
 
 def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> dict | None:
@@ -1127,7 +1172,8 @@ def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> d
     return None
 
 
-def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int) -> None:
+def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
+                         k_index: dict[int, str]) -> None:
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1135,13 +1181,24 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         if ch is None or ch.get("kind") != "npc":
             rep.error("REF", f"{where}: NPC inexistente {npc}")
             continue
+        uses = []
+        for kid in d.get("uses_knowledge", []) or []:  # '@k<n>' = knowledge_changes[n] deste turno
+            m = re.fullmatch(r"@k(\d+)", str(kid))
+            if m and int(m.group(1)) not in k_index:
+                rep.error("REF", f"{where}: {kid} não é um know deste turno ('@k<n>' = o n-ésimo know do lote, a partir de 0)")
+                continue
+            uses.append(k_index[int(m.group(1))] if m else kid)
+        d["uses_knowledge"] = uses
         known = knowledge_ids(c, npc)
-        for kid in d.get("uses_knowledge", []) or []:
+        for kid in uses:
             if kid not in known:
                 # medido: o K era de outro ou era o id que o próprio turno ia dar (docs/research/turn_builder.md §1)
-                owners = sorted({h["holder"] for h in who_knows(c, kid) if h["item"].get("id") == kid})
-                why = (f"é de {', '.join(owners)}" if owners else
-                       "ainda não existe: o conhecimento deste turno só ganha id no apply (o que ele percebe agora vai em perceived)")
+                held = [h for h in who_knows(c, kid) if h["item"].get("id") == kid]
+                ev = next((h["item"].get("event") for h in held if h["item"].get("event")), None)
+                own = next((k["id"] for k in knowledge_of(c, npc) if ev and k.get("event") == ev), None)
+                why = (f"é de {', '.join(sorted({h['holder'] for h in held}))}" + (f"; o dele do mesmo evento é {own}" if own else "")
+                       if held else "ainda não existe: o que ele soube neste turno vai como @k<n> (o n-ésimo know do lote) "
+                                    "e o que ele percebe agora, em perceived")
                 rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele: {why} (knows)")
         for ref in d.get("perceived", []) or []:
             ev = _resolve_event(turn, ref, event_ids, c)
@@ -1170,7 +1227,9 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
 
 
 # ---------------------------------------------------------------- conhecimento, fatos, rumores
-def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, end_abs: int, event_ids: list[str]) -> list[str]:
+def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, end_abs: int, event_ids: list[str],
+                     by_index: dict[int, str] | None = None) -> list[str]:
+    """``by_index``: recebe o id de cada knowledge_changes[n] (o '@k<n>' do --uses do NPC)."""
     ids = []
     for i, kc in enumerate(changes or []):
         where = f"knowledge_changes[{i}]"
@@ -1218,6 +1277,8 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         data["items"].append(item)
         c.stage(rel, data)
         ids.append(kid)
+        if by_index is not None:
+            by_index[i] = kid
     return ids
 
 

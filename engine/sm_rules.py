@@ -592,7 +592,7 @@ def rewards_due(c: Campaign) -> list[dict]:
     events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     paid = rewards_paid(c)
     today, now, out = c.today(), int(c.meta["counters"].get("turn", 1)) - 1, []
-    promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") == "pending"]
+    promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") in ("pending", "due")]
     for e in events:
         if not _is_feat(c, e):
             continue

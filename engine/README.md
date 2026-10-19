@@ -50,8 +50,8 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | Pedaço | Vai para | O engine preenche |
 |---|---|---|
 | `op <set\|inc\|append\|merge\|remove\|create> <alvo> [caminho] [valor]` · `--reason` `--by` (padrão `gm`) `--match JSON` `--from arq` | `state_changes` | arquivo: `pc_`/`npc_` → ficha, `fac_`, `quest_`, `loc_` (local da campanha), ou caminho (`agent_state/npc_x`, `threads.json`); ficha nova sem PV ganha o da regra (SM §6) |
-| `event <tipo> <resumo>` · `--actors` `--witnesses` `--location` `--importance` `--public` `--offscreen` `--extra JSON` | `events` | ator = o do turno; local = o da cena do turno (fora de cena, nenhum); imprime o `@n` |
-| `npc <id> <decisão>` · `--uses K…` `--perceived` `--initiative` `--consent` `--agent-state JSON` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha |
+| `event <tipo> <resumo>` · `--actors` `--witnesses` `--location` `--importance` `--public` `--offscreen` `--extra JSON` `--fulfills SCH…` | `events` | ator = o do turno; local = o da cena do turno (fora de cena, nenhum); imprime o `@n` |
+| `npc <id> <decisão>` · `--uses K…\|@k<n>` `--perceived` `--initiative` `--consent` `--agent-state JSON` `--fulfills SCH…` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha; `@k<n>` vira o id do n-ésimo `know` do lote |
 | `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
 | `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
 | `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` `--since <dia\|-N\|"-4 anos">` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno; `--since` (rumor antigo) entrega na hora o que o tempo já cobriu |
@@ -76,6 +76,8 @@ Tempo no `--since` e no `schedule`: dias (`-40`, `+3`) ou `semanas`/`estações`
 existia antes do lote recusa o lote inteiro (nada gravado; a mensagem diz a linha); erro que já estava no turno
 (JSON à mão) sai como pendente; sem pendente, "o turno já passa no apply". Nenhuma regra é copiada: o pedaço
 passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn_builder.md`.
+
+**Vazio:** turno relevante sem nenhum pedaço, resolução, narração, memória nem tempo (fora de `world.*`) → `TURN_EMPTY`: quase sempre o lote foi recusado e a saída do `turn add` (código 1) se perdeu num pipe. `--fulfills SCH…` fecha o agendado que a cena jogou (`done`, `fulfilled_by`). `set config` mescla fundo (JSON Merge Patch: `null` apaga).
 
 **Teto:** o que o DM escreve num turno (JSON compacto, sem os campos do engine) passa de `universe.json#turn_size_cap` (16 KB; 32 KB por etapa da criação) → `TURN_LARGE` (aviso, no `turn add` e no `apply`): divida o turno composto ou a criação em etapas. Medição e decisão do autor no próprio `universe.json`.
 

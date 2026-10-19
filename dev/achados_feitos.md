@@ -4,6 +4,22 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000027–T000038 (`origin/mestre-grokbot`, `a6aa8c4`; 15 itens) ·
+  **Resolvidos** em `c9459ae`, com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t27_t38.md`.
+  - **Agendado vencido até a cena (T000033–T000034, decisão do autor):** o lembrete fica `due` e no recap até um
+    `event|npc … --fulfills SCH…` (fecha pendente cumprido antes do dia também); o dia virando sem a cena, acontece
+    sem o PC (`missed`).
+  - **Traço fixo (T000029/T000033, decisão do autor):** `profile.fixed`, linha 📌 no `turn new` e no recap para quem
+    está em cena e para o patrono.
+  - **Turno vazio (T000027, T000038):** `TURN_EMPTY` (só esses 2 de 242 turnos aplicados).
+  - **`set config` raso (T000028):** JSON Merge Patch. **`--uses @k<n>` (T000029)** e a pista do K do próprio NPC
+    (T000033). **`SUMMARY_MAY_LEAK` (T000031):** a mensagem ensina o `event … --public`. **Som do poder
+    (T000030–T000031):** `heritage.sound.variety`. **`campaigns/<id>/gm/`** documentado (convenção do autor). **Ofício
+    do PC (T000030):** `meta.config` com o sim do jogador.
+  - Só registro: bênção aceita em outro turno (a pequena não tem estado), Blut Vene dormindo (a ficha decidiu),
+    `ORACLE_IS_CHOICE`, Blut Vene visível em repouso (erro de narração).
+  - Regras 178 989 de 179 000: pago tirando o comando inteiro repetido das skills `rpg-world-tick` e `rpg-turn`.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000025 (`origin/mestre-grokbot`, `7ad7212`; 2 abertos) · **Resolvidos**.
   - **`check --vs <id>` sozinho recusava:** em `d568f02`, sem `--dc` nem `--disputa` o `--vs` vale `--dc vs:<id>` (e
     segue alvo da escala); sem ninguém, o `BAD_ARGS` continua e cita o atalho.
@@ -148,7 +164,7 @@
   `test_turn_builder.py` (os 7 novos reprovam no código anterior).
 
 - 2026-10-18 · Grok Bot, criação de `dante_silverhawk` (`origin/mestre-grokbot`, `6aeeeb4`;
-  `dev/grokbot_sessao0_notas.md`, "Criação da campanha") · **Turno de criação com 106 KB e as lacunas C1–C4 e
+  `campaigns/dante_silverhawk/gm/criacao/sessao0_notas.md`, "Criação da campanha") · **Turno de criação com 106 KB e as lacunas C1–C4 e
   1–12.** **Resolvido** em `46a4921`, com as decisões do autor (pop-up de 2026-10-18; "o DM se perde em sessão
   longa"): aviso `TURN_LARGE` acima de 16 KB do que o DM escreve num turno (`universe.json#turn_size_cap`; 2× a
   mediana da `klein_caelwyn`, 7,9 KB; pega 5 de 201 turnos comuns, todos compostos) e **criação em três etapas** de

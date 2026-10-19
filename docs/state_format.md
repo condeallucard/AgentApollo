@@ -238,7 +238,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
-  exigido por `nudez`). No agent state: `trajectory` (o rumo do afeto;
+  exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
+  contradiz: "sem mãos", "olhos sempre fechados"; o `turn new` e o recap a
+  mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (o rumo do afeto;
   "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
 - **Ofício social** (`profile.social_category`, opcional: comum, profissional,
   elite_mortal, santo_mente_treinada…, as linhas de `rules/checks.json#social_dc`):
@@ -248,8 +250,8 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   rank de arte não conta (`forms.social_vs_sheet`, decisão do autor de
   2026-10-18). Dos dois lados (2026-10-19): quem age numa perícia social, PC
   ou NPC, soma o mesmo `training` à rolagem, e a vantagem do antecedente soma
-  junto. No PC, o DM propõe pela criação e pelo antecedente, e o jogador
-  aprova. Grava-se uma vez e não muda por cena (sobe por marco); valor fora
+  junto. No PC, o DM propõe pela criação e pelo antecedente, e grava num
+  turno `meta.config` só com o sim do jogador; sem ele, vale comum. Grava-se uma vez e não muda por cena (sobe por marco); valor fora
   da tabela, `SOCIAL_CATEGORY`.
 - **Apelido** (`profile.aliases`, opcional): o nome de casa ou de rua ("Dan"),
   registrado na narração como o nome; facção e local também têm `aliases`
@@ -471,8 +473,11 @@ Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do
 sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
 `SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente) é cena: o
-tick o fecha com `"reminder": true` e lembra "📅 agora, com o PC no lugar"; o evento sai do turno que a
-narra. Num salto de dias, o agendado que passou vira evento, como sempre.
+tick o marca `"status": "due"` com `"reminder": true` e lembra "📅 venceu, com o PC no lugar"; ele fica no
+recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH…"` (`turn add event|npc … --fulfills
+SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
+vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19,
+achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o agendado que passou vira evento, como sempre.
 
 ## `quests/<id>.json` e `threads.json`
 
@@ -623,8 +628,10 @@ e editá-lo à mão continua valendo.
 Campos opcionais do turno: `time.rest` (repouso num turno composto cujo
 `intent.type` não é `rest.*`, ex. `"full_sleep"`, a chave da regra de
 recuperação do universo; com ele o apply lista a recuperação pendente mesmo
-sem virar o dia), `config` (diais a mesclar em
-`campaign.json#config`; aceito só em `creation.*` ou `meta.config`),
+sem virar o dia), `config` (mescla em `campaign.json#config` pelo JSON Merge
+Patch, RFC 7396: objeto mescla fundo, `null` apaga, lista e valor trocam; aceito só em `creation.*` ou `meta.config`),
+`npc_decisions[].uses_knowledge` (ids K…, ou `@k<n>` = o n-ésimo `knowledge_changes` do turno),
+`events[].fulfills` / `npc_decisions[].fulfills` (fecha o agendado `SCH…` que a cena jogou),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e

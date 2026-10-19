@@ -269,4 +269,5 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
   **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
   os carrega. Não se editam; saem do projeto quando o mapa
   `docs/source_coverage.md` estiver completo e o autor aprovar. Commits de
-  campanha e de desenvolvimento são separados.
+  campanha e de desenvolvimento são separados; material de campanha (não
+  estado) vai em `campaigns/<id>/gm/`.
