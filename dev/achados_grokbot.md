@@ -135,3 +135,7 @@
 - 2026-10-18 · dante_silverhawk T000019 · **`SUMMARY_MAY_LEAK` no que é visível.** Os eventos 0 e 2 só citam o que se viu
   e ouviu (Isolde diz "então ele escolheu" em voz alta; Greta olha para Dante), mas o aviso dispara porque a mesma turma
   deduziu algo no turno. Ficou como aviso. Sugestão: só avisar quando o `summary` repete o texto do conhecimento deduzido.
+- 2026-10-18 · dante_silverhawk T000020 · **Erro meu: `--chant nome` sem fala do PC.** Rodei o `cast` da espada com
+  `--chant nome`, mas o jogador não disse o nome e a narração não põe fala nova na boca de Dante. Efeito e custo não
+  mudam (rank Iniciante, ×1, 5 mana), então ficou só o registro errado. Sugestão: o `cast` com `--chant` cobrar o texto
+  do canto no `input` do turno (para o PC) ou avisar quando não houver.
