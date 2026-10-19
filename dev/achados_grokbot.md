@@ -77,49 +77,21 @@
      Wishiru, Asura e continente no mesmo apply; R0001 na origem agora diz "espalhou-se".
   5–6. Revelação por ação e Leon filho de Greta: registro, fechados.
 - 2026-10-18 · dante_silverhawk T000014 · **Feitiço com nome do jogador sem entrada na ficha** ("Kirchenlied: Extra Healing"). Fechado sem regra (decisão do autor, 18/10): o mundo não tem banco de feitiços, como em Mushoku Tensei; o nome é livre, feito pela imaginação, e a resolução pelo poder registrado mais próximo está correta. Só vai para a ficha o feitiço que fica, independente da cena. Esclarecimento do autor: técnicas Quincy (forma fixa) ficam na ficha; magia comum é limitada pelo rank (Cura Santo = teto do que ele manipula), e o nome/canto dito em cena é estética com consequência: um Kirchenlied cantado em Millis pode fazer a Igreja vê-lo como santo (fio lento de Millis).
+- 2026-10-18 · dante_silverhawk T000011–T000013 · **Itens resolvidos** (Dev: `85d2bc9`, `0cbf43f`; `docs/research/grokbot_dante_t11_t13.md`):
+  - `memory.amend --append '{…}'` passa; `op remove <alvo> <caminho>` sem `--match` tira a chave de campo que não é lista.
+  - Rumor antigo: `--since "-4 anos"` e `schedule "+2 estações"` (o calendário converte; ano de 360 dias).
+  - CD social × faixa (T000012 e T000013): FICA (decisão do autor). O CAR 24 do Dante passar sem dado pela elite mortal é
+    efeito colateral aceito; seguir o engine.
+  - `TURN_LARGE` não conta o `player_input`.
+  - Fala longa em batidas: regra geral em `policies/narration.md` §1.
+  - Cabeçalho (T000012, T000013): abre todo turno e mostra o fim do turno (onde e quando o PC decide); o `narration_dna` muda
+    formato e repetição; "repete só quando muda" vale; o 📅 entra no formato do DNA (decidido no DNA da mesa em S0003).
+  - Improvisos gravados como fato e Persuasão × Intimidação: só registro.
 
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
 
-- 2026-10-18 · dante_silverhawk T000011 · **Sintaxe do `memory.amend` no README falha.** `set memory.amend --append '{"id": …}'`
-  (engine/README.md) deu `BAD_OP: memory.amend: append exige lista`; passou com `set memory.amend '[{"id": "M0003", "note": …}]'`.
-  Sugestão: o `--append` aceitar objeto (como em `memory.persistent`) ou o README trazer a forma de lista.
-- 2026-10-18 · dante_silverhawk T000011 · **`op remove` não tira chave de objeto.** Para trocar `locked` por `locked_until`,
-  `op remove pc_dante "abilities.traits[id=usurpacao].locked"` deu `remove exige lista e 'match'`. Troquei o traço inteiro com
-  `op set … "abilities.traits[id=usurpacao]" --from arq` (nota da trava foi para `source`). Sugestão: `op unset <alvo> <caminho>`.
-- 2026-10-18 · dante_silverhawk T000011 · **Rumor antigo: -1440 e não -1460.** O calendário tem 360 dias por ano
-  (`calendar.json#days_per_season` 90): quatro anos = 1440. A Noite das Flechas Azuis não tem dia gravado (E000001 é o
-  registro da criação, dia 162000). Sugestão: o feito de antes (`happened`) levar o dia, para `--since` usar.
-- 2026-10-18 · dante_silverhawk T000012 · **A CD social nova cai uma faixa e a escala dispensa o dado contra a elite.** Persuasão
-  contra Edric: CD 16 = 10 + CAR 14 (+2) + elite_mortal (+4). O `check` mede a faixa da tarefa pelo NÚMERO da CD: 16 cai em
-  "profissional treinado" (14–17), e o CAR 24 do Dante fica 2 faixas acima → sucesso automático, com sobra. No T000006, Clara
-  (elite_mortal pela natureza, CD 15) contava como faixa 2 e rolou. Com a regra nova, nenhum mortal de elite com CAR até 15
-  (CD ≤ 17) resiste ao Dante no social; só ofício "mente treinada" (+6) ou CAR alto fazem rolar. Segui o engine. Sugestão: a
-  faixa da tarefa social vir do ofício (`social_category` → `task_bands.social`), não do número, ou o autor confirmar que o
-  CAR 24 deve mesmo atropelar a elite mortal (é "herói de era").
-- 2026-10-18 · dante_silverhawk T000012 · **`TURN_LARGE` por fala longa do jogador.** A fala do Dante (≈ 900 caracteres) entra
-  três vezes: `input`, `events[].summary` e `narrative`; o turno ficou em ~16 KB mesmo enxugando `resolution`. Apliquei com o
-  aviso. Sugestão: `TURN_LARGE` não contar o `input`, ou o resumo do evento citar a fala por referência.
-- 2026-10-18 · dante_silverhawk T000012 · **Cabeçalho: política × DNA × pedido do jogador.** `policies/narration.md` §6 item 1
-  (novo) manda abrir com o 🧭 cabeçalho "no formato do `narration_dna`"; o DNA diz repetir só quando lugar ou período mudam, e o
-  pedido desta rodada foi "só se mudar". Mesmo lugar e período (meia-noite, gabinete): sem cabeçalho. O DNA também não diz se
-  o 📅 da agenda entra na linha em itálico. Sugestão: dizer se o 🧭 abre todo turno e como o 📅 aparece no formato itálico.
-- 2026-10-18 · dante_silverhawk T000013 · **Fala longa do jogador em batidas (preferência nova do jogador).** O jogador pediu que a
-  fala longa do PC não saia de uma vez: as quatro partes foram intercaladas com as reações de Edric (silêncio, porta, janela,
-  tosse engolida), sem fala nova do Dante (a pergunta "como você sabe?" ficou sem resposta e Edric leu o silêncio). Gravado em
-  `memory/narration_dna.md` ("Fala longa do jogador"). Guardei a fala uma vez só (no `input`) e o evento a resume: o turno ficou
-  sem `TURN_LARGE`. Sugestão: levar à `policies/narration.md` (§1 agência ou §6) como regra geral, "fala longa do PC em batidas
-  intercaladas, na ordem e nas palavras do jogador", e documentar no `gm/turn.md` que a fala inteira mora no `input` e o
-  `events[].summary` a resume (resolve o achado de `TURN_LARGE` do T000012).
-- 2026-10-18 · dante_silverhawk T000013 · **A CD social × faixa de novo: segundo automático seguido contra Edric.** Persuasão para
-  Edric se comprometer (herdeiro em Wishiru e contar a Greta): CD 16, faixa "profissional treinado", CAR 24 → sem dado, com sobra
-  ("mais rápido": conta a Greta amanhã, não depois de Wishiru). Edric aceitou o núcleo e pôs os termos dele pelo papel NPC
-  (reino só na sala, exército pelo suserano, Hugo sem humilhação, mensageiro intocado). Segue aberto o achado do T000012.
-- 2026-10-18 · dante_silverhawk T000013 · **Cabeçalho: hora do fim do turno.** O 🧭 do engine dá o período no FIM do turno (00:35 +
-  25 min = 01:00, "tarde da noite"); a cena começa à meia-noite. Usei o período do engine na linha em itálico e deixei o 📅 fora
-  (o DNA não diz como ele entra no formato itálico). Sugestão: dizer no DNA/política se a linha mostra o começo ou o fim do
-  turno e se leva o 📅.
 - 2026-10-18 · dante_silverhawk T000014 · **`cast` de cura imprime dano.** As duas curas saíram com "dano 4d8 × 2.5" e o tamanho
   de devastação ("varre uma praça"), que não servem para cura; só a segunda linha 📐 trouxe a escala da `healing_table`. E o gasto
   da Coleta de Mana Pura (×0,5) entrou na cura silenciosa e não na encantada. Sugestão: `cast` de cura/desintoxicação sem a linha
@@ -138,12 +110,28 @@
 - 2026-10-18 · dante_silverhawk T000017 · **Gancho de fio desatualizado.** O `hook` do fio da sucessão dizia "Edric esconde uma tosse
   com sangue" depois da cura; atualizei por `op set`. Sugestão: o `validate` (ou o fechar) lembrar de rever `hook` de fio cujo fato
   citado mudou (difícil de automatizar; talvez só listar os ganchos no `session review`).
-- 2026-10-18 · dante_silverhawk T000012 · **Improvisos gravados como fato.** Narrados e então gravados no mesmo turno: F0017
-  (motivos da dívida, do T000010, no meta T000011), F0018 (os Goldhart pediram um Silverhawk; Edric escolheu Dante), F0019
-  (Isolde consorte com papel e selo; "concubina" proibida sob o teto), F0020 (a carta de Ivo sai ao amanhecer com o
-  mensageiro dos Goldhart; SCH0006 com `agenda`). Sugestão: nenhuma; registro.
-- 2026-10-18 · dante_silverhawk T000012 · **Persuasão, não Intimidação.** A fala tinha alavanca (exército em meses, casa
-  independente), mas o jogador disse "não estou falando aqui para ser afrontoso": segui o verbo (pedir a resposta guardada =
-  Persuasão), e o resto (orgulho ferido, riso em "realeza", grito pela consorte) foi reação de NPC, como o autor fechou para o
-  tom. Sugestão: nenhuma.
-
+- 2026-10-18 · dante_silverhawk T000018 · **Raio do som dos poderes sem regra.** Decisão do autor: coro e sino são ouvidos
+  por todos na área do poder (retcon do T000014 no T000018; Edric ouviu). Gravei no `narration_dna` (área = área do poder,
+  volume pelo tamanho). Sugestão: uma linha em `policies/narration.md` ou nas regras de herança/patrono (som de poder herdado =
+  área do efeito; volume pela escala; ninguém fora da área ouve), para outras mesas com trilha sonora de poder.
+- 2026-10-18 · dante_silverhawk T000020 · **Oráculo rolado sem `--turn`.** Rolei o oráculo da Clara antes de criar o
+  T000020; o engine aceitou sem anexar e sem aviso (d100 39, sim; usei o resultado e o citei na `resolution`). Sugestão:
+  com turno proposto aberto, `oracle`/`check`/`cast` sem `--turn` avisam (ou anexam ao proposto).
+- 2026-10-18 · dante_silverhawk T000020 · **`ORACLE_IS_CHECK` em pergunta de fato.** "Há criados ou guardas no pátio que
+  veem e ouvem o treino" caiu pelo verbo "veem"; reescrevi como "Há criados ou guardas no pátio durante o treino". Falso
+  positivo leve: "há … que veem" é fato do mundo. Sugestão: não disparar quando a pergunta começa com "há/existe".
+- 2026-10-18 · dante_silverhawk T000020 · **Bênção do patrono: sintaxe.** O `PATRON_STINGY` pede "evento com 'blessing'",
+  mas `event … --blessing` não existe; o certo é `--extra '{"blessing": {…}}'`. Sugestão: o aviso mostrar a sintaxe, ou
+  aceitar `--blessing pequena:"…"` no montador.
+- 2026-10-18 · dante_silverhawk T000019–T000020 · **Erros do `know` sem os valores válidos.** `--confidence 0.8` →
+  "confidence inválida" (vale high/medium/low); `--source read` → "source inválida" (vale witnessed, told, rumor, canon,
+  deduced, document, magic). Sugestão: a mensagem listar os valores aceitos.
+- 2026-10-18 · dante_silverhawk T000020 · **Auditoria da narração não cobra 🎲/⚙️.** Turno com dois oráculos e um `cast`
+  anexados, `narrative` sem as linhas 🎲/⚙️ (erro meu: entraram só no `dev/grokbot_turno_atual.md`), e `narration` deu
+  100%. Sugestão: com rolagem anexada, a auditoria exigir ao menos uma linha 🎲/⚙️.
+- 2026-10-18 · dante_silverhawk T000020 · **Quanto renome vale uma liberação vista?** O `[MANA]` exige fama no mesmo
+  turno, mas não há tabela de quanto: pus +3 em Vila Alva (15 → 18; três criados e uma hóspede, liberação pequena,
+  rumor de cozinha). Sugestão: faixa por testemunhas × tamanho da liberação em `social.json#fame`.
+- 2026-10-18 · dante_silverhawk T000019 · **`SUMMARY_MAY_LEAK` no que é visível.** Os eventos 0 e 2 só citam o que se viu
+  e ouviu (Isolde diz "então ele escolheu" em voz alta; Greta olha para Dante), mas o aviso dispara porque a mesma turma
+  deduziu algo no turno. Ficou como aviso. Sugestão: só avisar quando o `summary` repete o texto do conhecimento deduzido.

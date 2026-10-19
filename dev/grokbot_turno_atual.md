@@ -1,103 +1,127 @@
-# dante_silverhawk · turno atual: T000014
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · manhã*
+*Hoje: à tarde, o pai fala com Greta*
 
-*Solar Silverhawk, gabinete do visconde · primavera de K450, dia 2 · tarde da noite*
+A ala da consorte acorda antes do resto da casa. Isolde já está vestida junto à janela, uma xícara esfriando na mão, olhando o pátio onde os cavalos dos Goldhart batem o casco no frio.
 
-A mão do pai continua estendida. A do filho não sobe para encontrá-la.
+— Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.
 
-Os olhos de Dante descem do rosto de Edric para o peito da camisa, onde o lenço dobrado em quatro faz um volume pequeno, quadrado, por cima do coração.
+Ela não se vira logo. Pousa a xícara no parapeito, devagar, como quem pousa uma coisa que pode quebrar.
 
-— Antes da mão, meu pai: deixe-me ver o seu peito. Eu tenho cura para isso.
+— Fala com Greta — repete, baixo. — Seu pai não *fala* com Greta desde que Leon tinha seis anos. Ele informa.
 
-Edric não recolhe a mão logo. Ela fica no ar mais um batimento, como se não tivesse entendido a ordem, e só então desce até a mesa e se apoia ali, pesada.
+Agora se vira. O olhar dela desce do rosto do filho para as mãos, depois sobe de novo, e a ironia de sempre chega um instante atrasada, como se tivesse precisado ser buscada lá dentro.
 
-— Curandeiros de Wishiru vieram no inverno — diz, baixo. — Dois. Um levou vinte moedas de prata e me receitou vinho quente. O outro olhou o lenço e não cobrou nada. — O canto da boca se repuxa. — Foi o pior dos dois.
+— Então ele escolheu.
 
-Ele olha para o filho por um tempo longo. O orgulho trabalha no rosto dele, visível como uma cãibra. Depois, o cálculo vence, como sempre vence.
+Dante não responde. Ela lê o silêncio como lia os boletins do tutor quando ele tinha oito anos: pelo que faltava.
 
-Os dedos grossos desabotoam a camisa, um botão por vez. O peito que aparece ainda é largo, de espadachim, mas há uma sombra nele, uma magreza nova entre as costelas, e a respiração entra curta, rasa, como quem respira por cima de uma pedra.
+— Não me diga o quê, Dan. Uma mulher que espera vinte anos aprende a ouvir o que não se diz. — Os dois dedos dela encontram o pulso dele, o gesto antigo, *calma*. — No desjejum, coma devagar. Não olhe para Greta. E se Hugo rir, deixe ele rir. Quem ganhou não precisa responder.
 
-Dante estende a mão aberta sobre o peito do pai, sem tocá-lo.
+Solta o pulso. Volta à janela. A mão que pega a xícara treme uma vez, só uma, e para.
 
-E fala. Não alto. Mas cada palavra cai no gabinete com o peso de um sino que ainda não tocou.
+---
 
-— Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing.
+O salão do desjejum cheira a pão quente e a fumaça de lenha nova. A mesa já está cheia: Greta à direita da cabeceira, contida, o guardanapo dobrado em quatro; Hugo ao lado dela, a taça de cidra girando, sempre no mesmo sentido; Mestre Ivo na ponta dos hóspedes, cortando a maçã em fatias exatas; e Clara Goldhart à frente dele, as costas retas, a xícara intocada.
 
-O coro vem de longe.
+Na cabeceira, Edric come.
 
-Só Dante o ouve: vozes sem corpo, muitas, altas e graves ao mesmo tempo, subindo de algum lugar que não é este mundo, uma ópera inteira cantada atrás de uma parede de séculos. E por baixo delas, devagar, solene, o SINO.
+Come como não se via comer desde o outono: pão, ovos, uma segunda fatia de presunto. Respira entre as garfadas sem esconder a boca. Nenhum lenço à vista. Greta olha o prato do marido uma vez, depois outra, e na segunda o guardanapo dela se desdobra sozinho entre os dedos.
 
-Uma badalada.
+Dante para junto à cadeira de Clara.
 
-A luz azul nasce na palma de Dante. Não é a luz amarelada da lamparina, nem a vermelha do braseiro. É azul de céu antes da tempestade, fria e limpa, e enche o gabinete inteiro de uma vez, os livros de contas, o contrato, a fita dourada, o rosto do visconde. Desce para dentro do peito dele como água desce numa raiz seca.
+— Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?
 
-Duas badaladas.
+Clara ergue os olhos. Por meio segundo, a moça ensaiada some, e aparece outra, mais nova, surpresa de ser perguntada primeiro.
 
-Edric arqueja. A tosse sobe, a pior da noite, funda, e ele a deixa vir. O que sai não é sangue. É uma fuligem escura, um sopro sujo que a luz azul apanha no ar e desfaz em nada, como cinza que o vento leva. Por dentro, onde a mão de Dante não toca, a mesma luz corre devagar pelo pulmão ferido desde o inverno e fecha o que estava aberto, fio por fio.
+— Pouco, senhor Dante — diz, firme e educada. — Quem dorme bem sob o teto dos outros não está prestando atenção. — Pausa curta. Os lábios mexem sem som, uma conta qualquer, e param. — Dizem que o jardim do solar é bonito de manhã. Vou vê-lo depois do desjejum.
 
-Três badaladas. E o coro se cala, e o sino se cala, e o gabinete volta a ser de carvão e tinta velha.
+Ela não olha para ele ao dizer a última frase. Olha para a xícara. É um convite feito para poder ser negado.
 
-O visconde respira.
+Hugo ri, alto, para a mesa ouvir.
 
-Fundo. Até o fim. O peito se enche como não se enchia desde que a neve caiu, e ele fica parado, a mão no tampo da mesa, ouvindo a própria respiração como quem ouve uma voz que achava morta.
+— *Sob o teto dos Silverhawk.* — A taça para de girar. — O teto é do pai, irmãozinho. Por enquanto.
 
-Junto ao braseiro, Aden ergueu o rosto. As mangas vazias estão quietas, mas alguma coisa na postura do velho mudou, como se um peso tivesse saído dos ombros dele. A voz vem dali, em três batidas, quase um sorriso:
+— Naturalmente — corta Greta, sem levantar a voz. — Coma, Hugo.
 
-*Deu. Sem cobrar. Isso.*
+Edric limpa a boca. Não tosse. Levanta-se, e a mesa inteira se levanta junto, menos Ivo, que se levanta meio segundo depois, com cortesia de hóspede.
 
-Lá fora, do outro lado do pátio, a única luz da ala dos hóspedes já se apagou. Não há ninguém à janela. A noite inteira viu a luz azul, e a noite não conta nada a ninguém.
+— Greta. À tarde, no meu gabinete.
 
-Edric abotoa a camisa. Um botão por vez, de novo, mas agora as mãos não tremem.
+Ela inclina a cabeça. Naturalmente. Mas os nós dos dedos dela embranquecem no guardanapo, e o olhar que manda pela mesa não vai para o marido.
 
-— Quatro anos atrás, na estrada, foi esta luz. — Não pergunta. — E não é a de Milis.
+Vai para Dante.
 
-Uma pausa.
+Mestre Ivo corta a última fatia da maçã e não come.
 
-— Em Wishiru há sacerdotes de Milis em toda esquina. — Os olhos azul-acinzentados estão úmidos, e ele não faz nada para escondê-los. — Não cante isso perto deles.
+---
 
-Tira o lenço do peito da camisa. Olha a mancha velha, a mancha nova. Joga o linho no braseiro, e o falcão bordado escurece e some nas brasas.
+O pátio de treino fica entre os estábulos e a ala velha, de pedra gasta, com os postes de madeira cheios de cortes de três gerações de Silverhawk. O sol ainda não passou do muro. A geada derrete nas juntas das lajes.
 
-— Isto também não sai desta sala.
+Dante fica sozinho no meio dele e estende a mão vazia.
 
-E estende a mão outra vez, por cima da mesa. A mesma mão grande, a da taça.
+A espada nasce.
 
-Agora, firme.
+Não sai de bainha nenhuma: a mana pura se junta na palma como água que esqueceu de cair, alonga-se, endurece em lâmina larga, azul-pálida, com o fio mais claro que o resto. E, no mesmo instante, de lugar nenhum, *um acorde*: poucas vozes, longe, como um coro ensaiando atrás de uma porta fechada. Uma nota segurada. Um único dobre de sino, baixo, que se ouve mais no peito do que no ouvido.
 
-Dante a aperta. A do pai é calejada, quente, e aperta de volta com uma força que o filho não sentia nele havia meses.
+Depois, silêncio. Só o vapor da respiração dele.
 
-— Os meus termos e os seus — diz Edric. — Amanhã eu falo com Greta. — Solta a mão e se recosta, e pela primeira vez na noite parece que a cadeira tem o tamanho certo. — Vá dormir, meu terceiro. Herdeiro com olheira não convence castelão.
+Ele começa devagar. Os passos do estilo do rei, o peso que não se apressa, a ponta que espera o inimigo chegar ao futuro onde o golpe já está. Um poste. Outro. A madeira não range; abre-se em fatias limpas, e as fatias caem depois, como se precisassem de um instante para entender.
 
-O corredor está escuro. A vela de Otto ainda queima num nicho da escada, quase no fim. Dante sobe pela beira do terceiro degrau, e a tábua não range.
+O pátio não está vazio.
 
-No quarto, o sono vem como sempre vem para ele: fundo, inteiro, sem sonho. A rede azul do Blut Vene, acesa a vida toda sob a pele, se apaga com ele, e por cinco horas o terceiro filho do visconde dorme como qualquer outro homem, sem barreira nenhuma.
+Um cavalariço parou na porta do estábulo com o balde na mão, e a água balança e não cai. A moça da cozinha, com o cesto de ovos, está encolhida junto ao poço. No muro, o guarda do turno da manhã esqueceu de olhar a estrada. O cavalariço faz o sinal de Milis no peito, depressa, duas vezes.
 
-Aden fica sentado no parapeito da janela a noite toda, contando as estrelas que somem.
+— Santo — sussurra, para ninguém.
 
-*Solar Silverhawk, quarto de Dante · primavera de K450, dia 2 · manhã*
+E na galeria coberta, a meio caminho do jardim, Clara Goldhart parou.
 
-O que acorda Dante é o sol, não o barulho. O barulho já passou.
+Não se esconde. Está de pé entre duas colunas, o manto de viagem fechado no pescoço, os lábios mexendo sem som: uma conta, outra, outra. Ouviu o coro. Dá para ver no rosto dela, no jeito como olhou para cima, para o céu limpo, procurando de onde vinha.
 
-Otto está ao pé da cama, a libré azul passada, uma bacia de água morna nas mãos e o rosto de quem guarda uma fofoca boa demais para o próprio peito.
+Quando Dante baixa a espada, ela inclina a cabeça, uma vez, exata como uma reverência de corte.
 
-— Bom dia, meu senhor. — Põe a bacia no lavatório. — O mensageiro dos Goldhart saiu antes do sol, pela estrada do Sul. Cavalo bom, alforje lacrado, ninguém da casa tocou nele. Mila viu da torre.
+E segue para o jardim sem pressa nenhuma.
 
-Pausa, o tempo de dobrar uma toalha.
+A lâmina se desfaz em pó de luz antes de tocar o chão. Do parapeito da ala velha, onde ninguém mais o vê, Aden cruza os braços.
 
-— E o visconde desceu ao desjejum antes de todo mundo. Pediu pão, queijo e mais pão. — Os olhos castanhos brilham. — A cozinha está dizendo que ele comeu feito homem de trinta, meu senhor. E que não tossiu nem uma vez.
+*Teu irmão*, diz, em três batidas. *Livro de Milis aberto. Página dos santos.*
 
-Ele deixa a toalha no braço da cadeira e vai até a porta. Para ali.
+---
 
-— O senhor Leon já está na biblioteca. Desde antes do pão, pelo que dizem. Guardou a mesa da janela.
+A biblioteca do solar cheira a couro e a vela de sebo apagada há pouco. Leon está na mesa da janela, onde guardou lugar desde antes do pão: óculos de aro de prata, os dedos manchados de tinta, três livros empilhados e um quarto aberto diante dele. Um livro grosso, de capa branca, com o selo de Milis em ouro gasto.
 
-Na janela do quarto, Aden desceu do parapeito. Olha a estrada do Sul, por onde a carta já vai longe, e depois olha para o filho.
+Ele fecha o livro quando ouve a porta. Rápido demais.
 
-`✨ Desintoxicação, encantada em canto pleno: a doença do pulmão sai · Cura, em silêncio: o pulmão fecha por dentro`
-`⚙️ Desintoxicação e Cura de rank Santo na ficha · canto pleno = sobrecarga ×3 sem mana extra (efeito Avançado: doença e órgão danificado) · mana 4000 → 3940 (40 + 20, a cura pela metade pela Coleta de Mana Pura) · descanso da noite: mana cheia`
-`🎲 Oráculo (improvável): alguém na ala dos hóspedes viu a luz azul? Não (excepcional): a luz de lá já tinha se apagado`
-`🤝 Edric Silverhawk: atitude neutra → amistosa · vínculo 2 → 3 (o pior dia dele, a cura, a mão apertada)`
+— Bom dia, Leon. Estou aqui. Pode perguntar.
 
-1. Ir à biblioteca, onde Leon espera desde antes do pão: — Bom dia, Leon. Estou aqui. Pode perguntar.
-2. Antes de Leon, procurar a mãe: — Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.
-3. Descer ao desjejum e encontrar Clara à mesa: — Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?
-4. Ir ao pátio de treino antes de tudo, sozinho, e deixar o corpo acordar com a espada de luz na mão.
-5. [Aden] Perguntar a Aden, em pensamento, antes de sair do quarto: *Pai, como está a mana do visconde esta manhã?*
+Leon abre a boca. Fecha. Empurra os óculos para cima com o nó do dedo.
+
+— Eu ensaiei isto a noite inteira — diz, depressa, os olhos na capa branca. — E agora que você diz "pode", eu… — Ri, curto, sem graça. — Está bem. Está bem.
+
+Abre o livro de novo, numa página marcada com uma fita azul. Uma gravura: um homem de braços abertos, e do céu, sobre ele, cai uma chuva de riscos de luz.
+
+— Há quatro anos a caravana do pai voltou da estrada do Sul, e o pai mandou todo mundo calar. Otto diz uma coisa quando bebe. Mila não diz nada, nunca, e isso já diz muito. A cozinha chama você de *o da estrela azul*. — Ele bate o dedo na gravura. — E os livros de Milis dizem que luz azul caindo do céu é coisa de santo. Só de santo.
+
+Baixa os olhos. A voz também.
+
+— Eu não acredito em livro de Milis, Dante. Nunca acreditei. — Ergue o rosto, e não há medo nele, só uma coisa velha e cansada de esperar. — Eu nunca defendi você em voz alta. Nem uma vez, nesta casa, em vinte anos. Então não tenho direito de perguntar. Pergunto assim mesmo.
+
+A fita azul treme entre os dedos manchados.
+
+— O que aconteceu de verdade na Noite das Flechas Azuis?
+
+Lá fora, no pátio, alguém varre as fatias de poste. O som da vassoura vem e vai.
+
+Leon espera.
+
+`🎲 Oráculo (provável): há criados ou guardas no pátio durante o treino? Sim: um cavalariço, a moça da cozinha e o guarda do muro`
+`🎲 Oráculo (incerto): Clara passa pela galeria do pátio enquanto Dante treina, e para? Sim`
+`⚙️ Espada Larga de Reishi, liberação inicial, pequena (rank Iniciante), dita pelo nome · mana 4000 → 3995 (a Coleta de Mana Pura corta o custo pela metade) · liberação vista: a cozinha ganha um rumor, renome em Vila Alva 15 → 18`
+
+```
+1. Contar a verdade inteira: — Fui eu. A luz era minha. O pai viu, e mandou calar.
+2. Devolver a pergunta, com calma: — E o que você faria com a verdade, Leon?
+3. Mostrar em vez de dizer: abrir a mão sobre a gravura e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).
+4. Adiar com carinho: — Hoje não. Depois que o pai falar com Greta, eu te conto tudo.
+5. [Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, posso confiar nele?*
 6. Outra ação (descreva)
+```
