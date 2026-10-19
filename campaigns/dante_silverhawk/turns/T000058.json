@@ -1,0 +1,75 @@
+{
+  "turn": "T000058",
+  "session": "S0005",
+  "base_revision": 56,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 480
+  },
+  "player_input": "Configuração da mesa (Daniel, esquecida na criação): bênção herdada da alma — no auge da idade a APARÊNCIA para de envelhecer, só a aparência, fixa por volta de 25–28 anos; aos 18 ainda não começou",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Configuração da mesa: bênção herdada 'Rosto sem Idade' (aparência para no auge, 25–28 anos; ainda não começou)"
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Traço passivo kind heritage (herança da alma, como Coleta de Mana Pura), sem mecânica; passive true (vale sem o GM inventar hora; fora do UNUSED_TRAIT). Nenhum NPC sabe; sem knowledge_changes",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "rosto_sem_idade",
+        "kind": "heritage",
+        "name": "Rosto sem Idade",
+        "effect": "herança da alma: no auge da idade a aparência para de envelhecer, fixa por volta dos 25–28 anos; só a aparência (o corpo segue a idade dele por dentro); aos 18 anos ainda não começou",
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      "reason": "configuração da mesa pedida pelo jogador (Daniel), esquecida na criação: bênção passiva herdada da alma (origins.json#…mandatory_use.passive: 'o corpo para no auge'); ninguém no mundo sabe"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 57,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 480,
+    "label": "K450 Primavera 3, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T22:59:51+00:00",
+  "seal": "c3646201738c1c28f30aafbe20b0dee922486ad60287e0598bb120d7d01e20c4"
+}

@@ -1,40 +1,34 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-Dante não desvia os olhos do pai.
+O jardim do solar fica atrás da ala dos hóspedes, onde o muro velho segura o vento do Sul. As roseiras ainda não abriram; são botões fechados, verdes com a ponta vermelha, e o orvalho escorre deles devagar à medida que o sol sobe. Há um banco de pedra entre elas, com o assento gasto no meio. Foi ali que Clara esperou, ontem, até o sino do meio-dia.
 
-— Posso mostrar o que o senhor desejar.
+Dante se senta nele.
 
-Edric não responde. Os dedos dele tamborilam uma vez sobre o mapa, perto de Wishiru, e param. É o silêncio de um homem que ouviu a oferta inteira e sabe que ela ainda não acabou.
+Não lê, não treina, não chama ninguém. Apoia os antebraços nos joelhos, as mãos soltas, o cabelo claro preso baixo com a fita vermelha caindo sobre o ombro, e deixa a manhã vir até ele. As abelhas começam a trabalhar nos canteiros de ervas atrás da capela. Um jardineiro passa com o regador, vê quem está no banco, faz uma reverência funda e muda de caminho sem precisar que lhe digam.
 
-Dante continua, sem pressa:
+Na beira do canteiro, Aden está sentado no murinho baixo de pedra, o manto branco aberto sobre a grama. Os olhos fechados estão voltados para os botões de rosa. A cabeça se move de leve, de um para o outro, contando-os.
 
-— Mas acho que seja prudente mostrar apenas Magia de Terra.
+O sino da capela não bate. Ainda é cedo para o meio-dia.
 
-O visconde solta o ar pelo nariz, devagar, e algo no rosto dele se desfaz, um nó que estava ali desde o desjejum.
+Passa meia hora. Depois, mais um pouco.
 
-— Terra. — Ele repete como quem assina. — O mago já escreveu a pele. Que fique sendo pele, a mana dele, presa como Touki. É o que ele acredita, e ele escreve bem.
+Os passos chegam pela trilha de cascalho do lado da biblioteca: apressados, depois mais lentos, como quem viu o banco ocupado e teve um instante de dúvida. Leon. A túnica azul simples, os dedos manchados de tinta, um livro grosso de capa de couro debaixo do braço, com uma tira de papel marcando uma página no meio.
 
-Ergue o falcão de chumbo de cima de Wishiru e o pousa de volta, um palmo ao lado, como quem abre espaço.
+Ele para a dois passos do banco. Respira. Não se senta.
 
-— Nada de luz. Nada de coro. Nada do que aconteceu nesta sala. O castelão vê um terceiro filho que canta terra como mestre, que casa com a prata dos Goldhart e que vai herdar uma casa velha com uma ponte que vai deixar de cobrar. — A voz baixa um tom. — Isso ele entende. O resto, ele teria de temer.
+— Você disse que ia me contar.
 
-Edric se recosta. A cadeira range.
+Não há queixa na voz. Há a pressa de quem passou a manhã inteira com uma pergunta na boca.
 
-— Você pensa como um senhor, meu terceiro. Às vezes me esqueço de que fez dezoito anos anteontem.
+Leon olha para o livro, depois para o irmão. Empurra os óculos para cima com o nó do dedo.
 
-Por um instante parece que ele vai dizer mais. Não diz. Dobra as mãos sobre o mapa.
+— E eu fui procurar. Três tratados de Touki da biblioteca do pai, Dan, e o de Wishiru que a mãe trouxe. — Abre o livro na página marcada, mas não lê; já sabe de cor. — Touki não acende. Não tem cor. Em livro nenhum.
 
-— Vá. O mensageiro sai ao meio-dia, e até lá a casa é sua.
+Fecha o livro devagar, com o dedo ainda dentro, e espera.
 
-No canto, ao lado da estante, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o visconde. As mangas vazias oscilam e voltam a pender. Não diz nada.
-
-O corredor do lado de fora do gabinete está claro e vazio. Pelas janelas altas entra o barulho da manhã do solar: o martelo do ferreiro nos estábulos, uma criada que ri na cozinha, o sino da capela marcando a oitava hora. Em algum lugar desta casa, Leon espera que lhe contem. Clara refaz contas. Isolde quer um segredo. Hugo come o pão de quem caiu.
-
-E a manhã é de Dante até o meio-dia.
-
-1. Procurar Leon: — Leon. Vim contar o que dá para contar.
-2. Procurar Clara: — Senhorita. Caminha comigo até o meio-dia?
-3. Procurar a mãe: — Mãe. Tem um minuto para mim?
-4. Procurar Hugo: — Irmão. Uma palavra, sem espada.
-5. Perguntar ao pai, em pensamento: — Pai, o que viu no visconde?
+1. Contar só o que convém: — Livro nenhum fala de mim, Leon.
+2. Contar parte da verdade: — Não é Touki. É mais velho que isso.
+3. Pedir segredo antes de tudo: — Sente-se. O que eu disser fica entre nós.
+4. Devolver a pergunta: — O que você quer saber de verdade, irmão?
+5. Perguntar a Aden, em pensamento: — Aden, posso confiar nele?
 6. Outra ação (descreva)

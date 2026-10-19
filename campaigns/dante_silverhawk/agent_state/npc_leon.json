@@ -10,18 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar o que viu"
+    "Saber de Dan o que é o azul",
+    "Paz na casa"
   ],
-  "mood": "aliviado, curioso",
+  "mood": "curioso, ansioso, leal",
   "next_initiative": {
-    "day": 162003
+    "day": 162005
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Alívio; observa os dois irmãos",
+    "turn": "T000059",
+    "decision": "Iniciativa vencida hoje; trajetória 'irmão curioso que pode virar aliado se Dante o procurar' e o 'depois você me conta' do pátio: passou a manhã na biblioteca checando o Touki; acha Dante no jardim e cobra a conversa, discordando (óculos) da explicação",
     "uses_knowledge": [
-      "K0371",
-      "K0388"
+      "K0426",
+      "K0434",
+      "K0504"
     ]
   },
   "reflections": [
@@ -43,5 +45,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000057"
+  "last_appearance_turn": "T000059"
 }

@@ -1,0 +1,144 @@
+{
+  "turn": "T000059",
+  "session": "S0005",
+  "base_revision": 57,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 480
+  },
+  "player_input": "Vai ao jardim e fica lá; se alguém vier falar com ele, ele estará lá (qualquer pessoa)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante vai ao jardim e fica no banco das roseiras, à espera de quem vier (sem fala)"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/time_and_world.md",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Quem vem ao jardim: sem oráculo — a única iniciativa vencida hoje é a de Leon (dia 162003), com gancho próprio ('Dan. Depois você me conta', T000050) e assunto do perfil (Noite das Flechas Azuis); ele age. A pesquisa nos livros não é teste: Touki sem cor é o cânone (nenhum livro poderia dizer o contrário); a dedução dele só registra a conclusão. Dante sem fala (só presença). Aden aparece sem agir (sem bênção). Para quando Leon cobra a resposta",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Iniciativa vencida hoje; trajetória 'irmão curioso que pode virar aliado se Dante o procurar' e o 'depois você me conta' do pátio: passou a manhã na biblioteca checando o Touki; acha Dante no jardim e cobra a conversa, discordando (óculos) da explicação",
+      "uses_knowledge": [
+        "K0426",
+        "K0434",
+        "K0504"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "curioso, ansioso, leal",
+        "intentions": [
+          "Saber de Dan o que é o azul",
+          "Paz na casa"
+        ],
+        "next_initiative": {
+          "day": 162005
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "O azul na pele do Dan não é Touki",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jardim das roseiras, Dante espera sentado no banco de pedra; Leon chega da biblioteca com um tratado de Touki e diz que ele prometeu contar; procurou em três tratados de Touki da biblioteca do pai e no de Wishiru da mãe: Touki não acende nem tem cor, em livro nenhum",
+      "witnesses": [],
+      "actors": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Jardim: Dante espera no banco das roseiras; Leon vem da biblioteca com um tratado e diz que Touki não acende nem tem cor, em livro nenhum",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "time_label": "manhã, jardim das roseiras no Solar Silverhawk",
+    "situation": "Jardim das roseiras, banco de pedra. Leon, com um tratado de Touki, disse que procurou nos livros e que Touki não acende nem tem cor; espera a resposta de Dante. Aden no murinho do canteiro. Mensageiro dos Goldhart ao meio-dia",
+    "last_image": "Leon de pé diante do banco, o livro fechado com o dedo dentro; botões de rosa fechados; Aden contando-os de olhos fechados",
+    "present": [
+      "pc_dante",
+      "npc_leon",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Contar só o que convém: — Livro nenhum fala de mim, Leon.",
+      "Contar parte da verdade: — Não é Touki. É mais velho que isso.",
+      "Pedir segredo antes de tudo: — Sente-se. O que eu disser fica entre nós.",
+      "Devolver a pergunta: — O que você quer saber de verdade, irmão?",
+      "Perguntar a Aden, em pensamento: — Aden, posso confiar nele?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_aden",
+    "npc_clara",
+    "npc_isolde",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nO jardim do solar fica atrás da ala dos hóspedes, onde o muro velho segura o vento do Sul. As roseiras ainda não abriram; são botões fechados, verdes com a ponta vermelha, e o orvalho escorre deles devagar à medida que o sol sobe. Há um banco de pedra entre elas, com o assento gasto no meio. Foi ali que Clara esperou, ontem, até o sino do meio-dia.\n\nDante se senta nele.\n\nNão lê, não treina, não chama ninguém. Apoia os antebraços nos joelhos, as mãos soltas, o cabelo claro preso baixo com a fita vermelha caindo sobre o ombro, e deixa a manhã vir até ele. As abelhas começam a trabalhar nos canteiros de ervas atrás da capela. Um jardineiro passa com o regador, vê quem está no banco, faz uma reverência funda e muda de caminho sem precisar que lhe digam.\n\nNa beira do canteiro, Aden está sentado no murinho baixo de pedra, o manto branco aberto sobre a grama. Os olhos fechados estão voltados para os botões de rosa. A cabeça se move de leve, de um para o outro, contando-os.\n\nO sino da capela não bate. Ainda é cedo para o meio-dia.\n\nPassa meia hora. Depois, mais um pouco.\n\nOs passos chegam pela trilha de cascalho do lado da biblioteca: apressados, depois mais lentos, como quem viu o banco ocupado e teve um instante de dúvida. Leon. A túnica azul simples, os dedos manchados de tinta, um livro grosso de capa de couro debaixo do braço, com uma tira de papel marcando uma página no meio.\n\nEle para a dois passos do banco. Respira. Não se senta.\n\n— Você disse que ia me contar.\n\nNão há queixa na voz. Há a pressa de quem passou a manhã inteira com uma pergunta na boca.\n\nLeon olha para o livro, depois para o irmão. Empurra os óculos para cima com o nó do dedo.\n\n— E eu fui procurar. Três tratados de Touki da biblioteca do pai, Dan, e o de Wishiru que a mãe trouxe. — Abre o livro na página marcada, mas não lê; já sabe de cor. — Touki não acende. Não tem cor. Em livro nenhum.\n\nFecha o livro devagar, com o dedo ainda dentro, e espera.\n\n1. Contar só o que convém: — Livro nenhum fala de mim, Leon.\n2. Contar parte da verdade: — Não é Touki. É mais velho que isso.\n3. Pedir segredo antes de tudo: — Sente-se. O que eu disser fica entre nós.\n4. Devolver a pergunta: — O que você quer saber de verdade, irmão?\n5. Perguntar a Aden, em pensamento: — Aden, posso confiar nele?\n6. Outra ação (descreva)",
+  "revision_after": 58,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 525,
+    "label": "K450 Primavera 3, 08:45"
+  },
+  "assigned": {
+    "events": [
+      "E000088"
+    ],
+    "knowledge": [
+      "K0502",
+      "K0503",
+      "K0504"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:00:43+00:00",
+  "seal": "720c5e2acc55db84c672cbe65daefc0345b0b4a8b50b564a2f3ca8c3274b35ce"
+}

@@ -342,6 +342,14 @@
         "source": "meta.config T000005: pedido e aprovação do jogador ('pode deixar, afinal é assim que Yhwach fica mais forte'); trava: decisão do mestre (o jogador deixou o destrave a critério do GM, 2026-10-18): regra padrão da Herança, release_stages.inicial.unlock_milestones = marco MÉDIO, sem feito de passado extra; no destrave, o poder entra em abilities.heritage (discipline barreira, stage contida) com reason marco:medio:<feito>",
         "last_relevant_turn": null,
         "locked_until": "marco:medio"
+      },
+      {
+        "id": "rosto_sem_idade",
+        "kind": "heritage",
+        "name": "Rosto sem Idade",
+        "effect": "herança da alma: no auge da idade a aparência para de envelhecer, fixa por volta dos 25–28 anos; só a aparência (o corpo segue a idade dele por dentro); aos 18 anos ainda não começou",
+        "passive": true,
+        "last_relevant_turn": null
       }
     ],
     "heritage": [

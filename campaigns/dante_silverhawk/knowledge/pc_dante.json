@@ -1958,6 +1958,26 @@
         "day": 162002,
         "turn": "T000057"
       }
+    },
+    {
+      "belief": "No jardim das roseiras, Dante espera sentado no banco de pedra; Leon chega da biblioteca com um tratado de Touki e diz que ele prometeu contar; procurou em três tratados de Touki da biblioteca do pai e no de Wishiru da mãe: Touki não acende nem tem cor, em livro nenhum",
+      "about": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000088",
+      "confidence": "high",
+      "id": "K0503",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000059"
+      }
     }
   ]
 }
