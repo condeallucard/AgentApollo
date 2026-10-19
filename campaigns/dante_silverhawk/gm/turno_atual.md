@@ -41,6 +41,6 @@ No batente, Aden inclina a cabeça um grau, mangas vazias, olhos fechados. Não 
 1. Aceitar a segunda: — De pé, então.
 2. Encerrar sem humilhar: — Chega. O mago já mediu.
 3. Oferecer a mão: — Levanta. O pátio não é Wishiru.
-4. Água, só agora: flechas de água (Santo, silenciosas) nos pés dele — sem Quincy.
+4. Água, só agora: flechas de água (Santo disponível; forma Iniciante) nos pés dele — sem Quincy.
 5. Falar com Ivo: — Mestre Ivo. Viu o que precisava?
 6. Outra ação (descreva)
