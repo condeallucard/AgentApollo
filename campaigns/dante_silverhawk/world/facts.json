@@ -907,6 +907,26 @@
         "day": 162002,
         "by": "event"
       }
+    },
+    {
+      "id": "F0051",
+      "statement": "Plano acertado entre Edric e Dante no gabinete (dia 3): em Wishiru, diante do castelão dos Eurus, Dante mostra apenas magia de terra; a pele azul fica sendo a versão de Ivo (mana própria presa à pele como Touki); nada de luz azul, coro nem da cura",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "tags": [
+        "wishiru",
+        "segredo",
+        "plano"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000057",
+        "day": 162002,
+        "by": "event"
+      }
     }
   ]
 }

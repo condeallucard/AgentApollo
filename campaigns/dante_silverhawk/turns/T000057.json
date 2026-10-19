@@ -1,0 +1,169 @@
+{
+  "turn": "T000057",
+  "session": "S0005",
+  "base_revision": 55,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 473
+  },
+  "player_input": "A Edric: “Posso mostrar o que o senhor desejar. Mas acho que seja prudente mostrar apenas Magia de Terra.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric"
+    ],
+    "summary": "A Edric: 'Posso mostrar o que o senhor desejar. Mas acho que seja prudente mostrar apenas Magia de Terra.'"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala sem correção (duas batidas, marca na segunda). Edric concorda pelos objetivos dele → fato do plano registrado. Audiência encerrada; para no corredor, decisão de Dante sobre a manhã (sem salto de tempo). Pendências do dia: mensageiro dos Goldhart ao meio-dia (ordem de Edric, sem SCH); SCH0002 dia 5; SCH0003 dia 11. Aden aparece sem agir (sem bênção). Sem dado",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Pelos objetivos (casamento Goldhart, nomear Dante em Wishiru, guardar a cura e a luz azul): a proposta do filho protege tudo; concorda e a fixa como plano; elogia; encerra a audiência e devolve a manhã ao filho",
+      "uses_knowledge": [
+        "K0495",
+        "K0497"
+      ],
+      "agent_state": {
+        "mood": "aliviado por dentro, frio por fora",
+        "intentions": [
+          "Preparar a viagem a Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Ver o mensageiro partir ao meio-dia"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro mostrará só terra ao castelão; a pele fica como o mago escreveu; o resto fica nesta casa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Acertei com meu pai: em Wishiru só mostro terra; a pele fica sendo Touki, como Ivo escreveu",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Plano acertado entre Edric e Dante no gabinete (dia 3): em Wishiru, diante do castelão dos Eurus, Dante mostra apenas magia de terra; a pele azul fica sendo a versão de Ivo (mana própria presa à pele como Touki); nada de luz azul, coro nem da cura",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "tags": [
+        "wishiru",
+        "segredo",
+        "plano"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A sós no gabinete, Dante diz a Edric que pode mostrar ao castelão o que o pai desejar, mas que é prudente mostrar apenas magia de terra. Edric concorda: em Wishiru, só terra; a pele fica sendo o que o mago escreveu (mana própria presa como Touki); nada de luz, coro nem do que aconteceu no gabinete. Elogia: pensa como um senhor. Encerra a audiência: o mensageiro sai ao meio-dia, até lá a casa é de Dante",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Gabinete: Dante propõe mostrar só terra em Wishiru; Edric concorda (a pele fica como o mago escreveu; nada de luz, coro nem da cura), elogia ('pensa como um senhor') e libera a manhã até o mensageiro do meio-dia",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 7
+  },
+  "scene": {
+    "time_label": "manhã, corredor do gabinete no Solar Silverhawk",
+    "situation": "Audiência encerrada. Plano acertado com Edric: em Wishiru só terra. Dante no corredor diante do gabinete; a manhã é dele até o mensageiro dos Goldhart partir ao meio-dia. Leon espera que lhe contem; Clara, Isolde e Hugo pela casa",
+    "last_image": "O corredor claro diante do gabinete; o sino da capela na oitava hora",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Procurar Leon: — Leon. Vim contar o que dá para contar.",
+      "Procurar Clara: — Senhorita. Caminha comigo até o meio-dia?",
+      "Procurar a mãe: — Mãe. Tem um minuto para mim?",
+      "Procurar Hugo: — Irmão. Uma palavra, sem espada.",
+      "Perguntar ao pai, em pensamento: — Pai, o que viu no visconde?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_aden",
+    "npc_leon",
+    "npc_clara",
+    "npc_isolde",
+    "npc_hugo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nDante não desvia os olhos do pai.\n\n— Posso mostrar o que o senhor desejar.\n\nEdric não responde. Os dedos dele tamborilam uma vez sobre o mapa, perto de Wishiru, e param. É o silêncio de um homem que ouviu a oferta inteira e sabe que ela ainda não acabou.\n\nDante continua, sem pressa:\n\n— Mas acho que seja prudente mostrar apenas Magia de Terra.\n\nO visconde solta o ar pelo nariz, devagar, e algo no rosto dele se desfaz, um nó que estava ali desde o desjejum.\n\n— Terra. — Ele repete como quem assina. — O mago já escreveu a pele. Que fique sendo pele, a mana dele, presa como Touki. É o que ele acredita, e ele escreve bem.\n\nErgue o falcão de chumbo de cima de Wishiru e o pousa de volta, um palmo ao lado, como quem abre espaço.\n\n— Nada de luz. Nada de coro. Nada do que aconteceu nesta sala. O castelão vê um terceiro filho que canta terra como mestre, que casa com a prata dos Goldhart e que vai herdar uma casa velha com uma ponte que vai deixar de cobrar. — A voz baixa um tom. — Isso ele entende. O resto, ele teria de temer.\n\nEdric se recosta. A cadeira range.\n\n— Você pensa como um senhor, meu terceiro. Às vezes me esqueço de que fez dezoito anos anteontem.\n\nPor um instante parece que ele vai dizer mais. Não diz. Dobra as mãos sobre o mapa.\n\n— Vá. O mensageiro sai ao meio-dia, e até lá a casa é sua.\n\nNo canto, ao lado da estante, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o visconde. As mangas vazias oscilam e voltam a pender. Não diz nada.\n\nO corredor do lado de fora do gabinete está claro e vazio. Pelas janelas altas entra o barulho da manhã do solar: o martelo do ferreiro nos estábulos, uma criada que ri na cozinha, o sino da capela marcando a oitava hora. Em algum lugar desta casa, Leon espera que lhe contem. Clara refaz contas. Isolde quer um segredo. Hugo come o pão de quem caiu.\n\nE a manhã é de Dante até o meio-dia.\n\n1. Procurar Leon: — Leon. Vim contar o que dá para contar.\n2. Procurar Clara: — Senhorita. Caminha comigo até o meio-dia?\n3. Procurar a mãe: — Mãe. Tem um minuto para mim?\n4. Procurar Hugo: — Irmão. Uma palavra, sem espada.\n5. Perguntar ao pai, em pensamento: — Pai, o que viu no visconde?\n6. Outra ação (descreva)",
+  "revision_after": 56,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 480,
+    "label": "K450 Primavera 3, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000087"
+    ],
+    "knowledge": [
+      "K0498",
+      "K0499",
+      "K0500",
+      "K0501"
+    ],
+    "facts": [
+      "F0051"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T22:47:05+00:00",
+  "seal": "8bd1bac907ec426788bbff49edd42a76fad8893458e599c01a42837600742e92"
+}

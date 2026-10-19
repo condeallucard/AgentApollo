@@ -619,6 +619,27 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A sós no gabinete, Dante diz a Edric que pode mostrar ao castelão o que o pai desejar, mas que é prudente mostrar apenas magia de terra. Edric concorda: em Wishiru, só terra; a pele fica sendo o que o mago escreveu (mana própria presa como Touki); nada de luz, coro nem do que aconteceu no gabinete. Elogia: pensa como um senhor. Encerra a audiência: o mensageiro sai ao meio-dia, até lá a casa é de Dante",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000087",
+      "turn": "T000057",
+      "day": 162002,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

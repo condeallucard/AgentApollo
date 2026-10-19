@@ -1,50 +1,40 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-A pergunta fica no ar do gabinete, entre o cheiro de cera e a luz da estrada do Sul. Dante não a apanha de pronto. Deixa-a pousar.
+Dante não desvia os olhos do pai.
 
-— A minha moeda é o silêncio, Mestre.
+— Posso mostrar o que o senhor desejar.
 
-Ivo inclina a cabeça, sem perder o sorriso, como quem esperava a porta fechada e veio só ouvir o som da tranca.
+Edric não responde. Os dedos dele tamborilam uma vez sobre o mapa, perto de Wishiru, e param. É o silêncio de um homem que ouviu a oferta inteira e sabe que ela ainda não acabou.
 
-Dante continua, mais baixo:
+Dante continua, sem pressa:
 
-— Mas você irá saber, você vai virar família, no momento oportuno.
+— Mas acho que seja prudente mostrar apenas Magia de Terra.
 
-O mago para. A carta lacrada, contra o peito dele, sobe e desce uma vez com a respiração. Por um instante os olhos curiosos se esquecem de ser educados e ficam só surpresos.
+O visconde solta o ar pelo nariz, devagar, e algo no rosto dele se desfaz, um nó que estava ali desde o desjejum.
 
-Atrás da mesa, Edric não se move. Mas a mão dele, que estava sobre Wishiru no mapa, desliza devagar até o falcão de chumbo e o endireita, como quem arruma uma peça que acabou de ganhar valor.
+— Terra. — Ele repete como quem assina. — O mago já escreveu a pele. Que fique sendo pele, a mana dele, presa como Touki. É o que ele acredita, e ele escreve bem.
 
-Ivo encontra a voz primeiro.
+Ergue o falcão de chumbo de cima de Wishiru e o pousa de volta, um palmo ao lado, como quem abre espaço.
 
-— Família. — Ele prova a palavra como provou «Touki» no pátio. — A senhorita Clara foi minha aluna, jovem senhor. Se o senhor me põe do lado de dentro, eu espero o casamento com mais gosto do que esperava ontem.
+— Nada de luz. Nada de coro. Nada do que aconteceu nesta sala. O castelão vê um terceiro filho que canta terra como mestre, que casa com a prata dos Goldhart e que vai herdar uma casa velha com uma ponte que vai deixar de cobrar. — A voz baixa um tom. — Isso ele entende. O resto, ele teria de temer.
 
-Curva-se, e desta vez a reverência desce um dedo além da cortesia.
+Edric se recosta. A cadeira range.
 
-— E espero o momento oportuno. Paciência é o que a Universidade não me ensinou e Wishiru me ensinou à força.
+— Você pensa como um senhor, meu terceiro. Às vezes me esqueço de que fez dezoito anos anteontem.
 
-Edric ergue a mão, dois dedos, e o gesto basta.
+Por um instante parece que ele vai dizer mais. Não diz. Dobra as mãos sobre o mapa.
 
-— O mensageiro dos Goldhart parte ao meio-dia, Mestre Ivo. Que leve isso.
+— Vá. O mensageiro sai ao meio-dia, e até lá a casa é sua.
 
-— Ao meio-dia, senhor visconde.
+No canto, ao lado da estante, Aden inclina a cabeça uma vez, devagar, os olhos fechados voltados para o visconde. As mangas vazias oscilam e voltam a pender. Não diz nada.
 
-Ivo se curva para a cabeceira e depois para Dante, e sai, a carta contra o peito, a safira com aquele brilho no fundo. A porta do gabinete se fecha atrás dele com um estalo macio de madeira boa.
+O corredor do lado de fora do gabinete está claro e vazio. Pelas janelas altas entra o barulho da manhã do solar: o martelo do ferreiro nos estábulos, uma criada que ri na cozinha, o sino da capela marcando a oitava hora. Em algum lugar desta casa, Leon espera que lhe contem. Clara refaz contas. Isolde quer um segredo. Hugo come o pão de quem caiu.
 
-Ficam o pai, o filho e o mapa.
+E a manhã é de Dante até o meio-dia.
 
-No canto, ao lado da estante, Aden não se moveu. Os olhos fechados estão agora em Edric. As mangas vazias pendem retas.
-
-Edric deixa passar um tempo. Lá fora, a carroça da ponte já foi; a estrada do Sul está vazia até a curva das macieiras.
-
-— Família — repete o visconde, seco. — Você disse isso diante do homem dos Goldhart. Agora ele vai escrever com cuidado. Bom.
-
-Ele olha o terceiro filho por cima do mapa, e os olhos dele, pela primeira vez na manhã, não estão frios. Estão calculando, que nele é quase a mesma coisa que cuidar.
-
-— Em Wishiru, o castelão vai querer ver. O mago disse: números ele não tem. — Uma pausa curta. — O que você vai mostrar a ele, meu terceiro?
-
-1. Prometer só o necessário: — O que for preciso, meu pai. Nada além.
-2. Oferecer a terra e guardar o resto: — A terra. O resto fica nesta casa.
-3. Adiar a decisão: — Isso eu decido quando vir o castelão.
-4. Proteger o segredo do pai: — O que o senhor viu nesta sala, ele não verá.
-5. Devolver a pergunta: — E o senhor, meu pai? O que quer que ele veja?
+1. Procurar Leon: — Leon. Vim contar o que dá para contar.
+2. Procurar Clara: — Senhorita. Caminha comigo até o meio-dia?
+3. Procurar a mãe: — Mãe. Tem um minuto para mim?
+4. Procurar Hugo: — Irmão. Uma palavra, sem espada.
+5. Perguntar ao pai, em pensamento: — Pai, o que viu no visconde?
 6. Outra ação (descreva)

@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Saber o que o terceiro mostrará ao castelão",
+    "Preparar a viagem a Wishiru",
     "Guardar o segredo da cura e da luz azul",
-    "Preparar a viagem a Wishiru"
+    "Ver o mensageiro partir ao meio-dia"
   ],
-  "mood": "calculando, quase cuidado",
+  "mood": "aliviado por dentro, frio por fora",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "G1 casamento Goldhart: o 'família' diante do mago serve à casa; dispensa o mago; a sós, pela G2/Wishiru e por guardar o segredo, pergunta ao terceiro o que mostrará ao castelão",
+    "turn": "T000057",
+    "decision": "Pelos objetivos (casamento Goldhart, nomear Dante em Wishiru, guardar a cura e a luz azul): a proposta do filho protege tudo; concorda e a fixa como plano; elogia; encerra a audiência e devolve a manhã ao filho",
     "uses_knowledge": [
-      "K0488",
+      "K0495",
       "K0497"
     ]
   },
@@ -94,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000056"
+  "last_appearance_turn": "T000057"
 }

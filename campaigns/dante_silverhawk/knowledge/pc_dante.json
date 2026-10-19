@@ -1920,6 +1920,44 @@
         "day": 162002,
         "turn": "T000056"
       }
+    },
+    {
+      "belief": "A sós no gabinete, Dante diz a Edric que pode mostrar ao castelão o que o pai desejar, mas que é prudente mostrar apenas magia de terra. Edric concorda: em Wishiru, só terra; a pele fica sendo o que o mago escreveu (mana própria presa como Touki); nada de luz, coro nem do que aconteceu no gabinete. Elogia: pensa como um senhor. Encerra a audiência: o mensageiro sai ao meio-dia, até lá a casa é de Dante",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0498",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000057"
+      }
+    },
+    {
+      "belief": "Acertei com meu pai: em Wishiru só mostro terra; a pele fica sendo Touki, como Ivo escreveu",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0501",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000057"
+      }
     }
   ]
 }
