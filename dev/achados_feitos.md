@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000038–T000043 (`origin/mestre-grokbot`, `2003eb7`, `5a8dca8`) ·
+  **Resolvidos** em `855a8ad`; registro em `docs/research/grokbot_dante_t27_t38.md` (seção "Depois").
+  - **Barreira antes do dado (T000040–T000041, bug):** ordem do autor, escala → acerto → reação → barreira só no que
+    pousa; o `--esquiva` já vem antes (o `--prefer-dodge` pedido não precisa existir).
+  - **Atacante muito abaixo (decisão do autor):** 2 ranks abaixo rola com desvantagem; 3+ não chega, sem dado
+    (`auto_failure`, `ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least`). O 20 natural segue sem
+    reação (fica; o Grok recomendava o contrário em `783507e`). Só no ataque: check e disputas seguem a desvantagem
+    (confirmado pelo autor). O T000043 do Grok fica como exceção da regra provisória, sem retcon.
+  - De passagem: o `engine scale` age pelo rank de guilda do monstro.
+  - Só registro: jargão de regra na prosa (T000039) e o segundo turno vazio (T000038, já é `TURN_EMPTY`).
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000027–T000038 (`origin/mestre-grokbot`, `a6aa8c4`; 15 itens) ·
   **Resolvidos** em `c9459ae`, com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t27_t38.md`.
   - **Agendado vencido até a cena (T000033–T000034, decisão do autor):** o lembrete fica `due` e no recap até um

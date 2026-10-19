@@ -56,3 +56,30 @@ em cena e para o patrono (o mesmo caminho da régua do PC, que chega a cada turn
 
 Regras em 178 989 de 179 000: o texto novo (AGENTS §16, `gm/time_and_world.md`) se pagou tirando o comando inteiro
 repetido de duas skills (`rpg-world-tick`, `rpg-turn`; ele está no AGENTS §7 e no `gm/turn.md`).
+
+## Depois: T000038–T000043 (`2003eb7`, `5a8dca8`)
+
+**Barreira sempre ligada na ordem certa (T000040–T000041, bug).** O `attack` barrava antes da escala, do dado e da
+reação: a barreira se mostrava num golpe que erraria ou que o PC esquivaria. Ordem do autor: escala → acerto → reação
+→ barreira só no que pousa. O golpe que pousa até o rank dela para sem custo, como antes (o Infinito do Klein não
+perde nada); errou ou foi esquivado, nada encosta nela e nada se gasta. O `--prefer-dodge` pedido não precisa existir:
+o `--esquiva` já vem antes da barreira.
+
+**Quem ataca muito abaixo (decisão do autor, pop-up de 2026-10-19).** O Grok mostrou os dois lados: o d20 sempre
+deixa a surpresa (o 20 natural, como no D&D), mas a escala existe para acabar com o "qualquer um acerta o Santo com
+5%", e dez soldados fracos revelariam o segredo do PC quase sempre. Decidido: 2 ranks abaixo rola com desvantagem (a
+surpresa existe); 3+ não chega, narrado e sem dado (`ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least`,
+`auto_failure` no `attack` e no `scale`). O check e as disputas seguem a desvantagem (confirmado pelo autor depois das
+notas do Grok em `783507e`: é no teste que mora o "plano, terreno, sacrifício ou milagre" do SM §34). Vale nos dois
+sentidos (PC ou NPC que ataca). O 20 natural continua sem
+reação (`combat.json#defense.no_defense`, fica). **Regra provisória:** o T000043 do Grok (Hugo, Intermediário, 3
+abaixo do Dante, Rei, com 1d20 = 20) fica como exceção, sem retcon.
+
+- 5e: com desvantagem, vale o menor de dois d20, então o 20 natural precisa sair nos dois
+  ([D&D Beyond, Basic Rules 2014, Advantage and Disadvantage](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-scores#AdvantageandDisadvantage)).
+
+De passagem: o `engine scale` ignorava o rank de guilda do monstro que age (dava "mesmo rank" para um F contra um
+Santo); agora age pelo rank de guilda, como o `attack`.
+
+Só registro: jargão de regra na prosa (T000039, erro de narração; `policies/narration.md` já manda a mecânica para as
+linhas ⚙️), o segundo turno vazio (T000038, já coberto pelo `TURN_EMPTY`).

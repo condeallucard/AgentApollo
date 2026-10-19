@@ -74,7 +74,8 @@ def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: 
 SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado nem dado",
             "advantage": "1 rank acima: combate estruturado, com vantagem",
             "normal": "mesmo rank: combate pleno",
-            "disadvantage": "abaixo: desvantagem; vencer exige plano, terreno, sacrifício ou milagre"}
+            "disadvantage": "abaixo: desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
+            "auto_failure": "3+ ranks abaixo: o golpe não chega, narrado e sem dado; vencer só por plano, terreno, sacrifício ou milagre"}
 
 
 def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None) -> dict:
@@ -85,8 +86,10 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     ch, target = _who(c, actor), _who(c, vs) if vs else {}
     if ch is None or target is None:
         raise EngineError("REF", f"personagem inexistente: {actor if ch is None else vs}")
-    rank, trank = actor_rank(ch, rank_of, c.universe), target_rank(c, target, rank_of, vs_rank)
-    scale = R.scale_resolution(c.universe, rank, trank)
+    guild = (ch.get("monster") or {}).get("guild_rank")  # monstro age pelo rank de guilda, como no attack
+    rank = R.guild_rank_as_rank(c.universe, guild) if guild else actor_rank(ch, rank_of, c.universe)
+    trank = target_rank(c, target, rank_of, vs_rank)
+    scale = R.attack_scale(c.universe, rank, trank)
     line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}) vs {vs or 'oponente'} ({trank or '—'}) → {SCALE_PT[scale]} "
             "(rules/ranks.json#scale_resolution; sem dado)")
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank}
@@ -771,7 +774,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
     ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem.
     ``discipline``: golpe carregado por técnica herdada (traço com ``heritage_strike``): rank e custo da disciplina.
-    Alvo com traço ``always_on_barrier`` barra o golpe antes do dado (rules/origins.json#heritage.body_and_barrier)."""
+    Alvo com traço ``always_on_barrier`` barra o golpe que pousa, depois do acerto e da reação (rules/origins.json#heritage.body_and_barrier)."""
     u = c.universe
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
@@ -904,22 +907,11 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if brank and off:  # a maldição escolhida desliga a barreira numa situação definida (origins.json#…always_on_barrier.off_when)
         prov.append(f"barreira de {target} desligada: {off[0][0]} ({', '.join(off[0][1])}; mechanics.barrier_off_when)")
         brank = None
-    if brank:
-        bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
-        below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
-        cost, cost_note = (0, "0 mana") if below else _heritage_cost(c, tgt, bdisc, rank)
-        mana_now = _pool_now(c, turn, target, tgt, "stats.mana.current")
-        if cost <= mana_now:
-            if cost and turn:
-                _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
-            prov.append(f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
-                        f"(rules/origins.json#heritage.body_and_barrier)")
-            return {"line": f"🛡️ {attacker} → {target}: barrado por {bname}, sem dado ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
-                            + " · ".join(prov),
-                    "degree": "blocked", "damage": 0, "blocked": True, "rolls": []}
-        prov.append(f"{bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
-    scale = R.scale_resolution(u, rank, trank)
+    scale = R.attack_scale(u, rank, trank)
     prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
+    if scale == "auto_failure":  # 3+ ranks abaixo: sem dado (ranks.json#scale_resolution; decisão do autor, 2026-10-19)
+        return {"line": f"🗡️ {attacker} → {target}: o golpe não chega, sem dado ({SCALE_PT[scale]})\n⚙️ " + " · ".join(prov),
+                "degree": "auto_failure", "damage": 0, "rolls": []}
     records = []
     if scale == "auto_success":
         hit = {"actor": attacker, "purpose": f"ataque em {target}", "dc": ac, "dc_basis": f"CA de {target} (ficha)", "formula": None,
@@ -961,6 +953,24 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             for rec in records:
                 attach_roll(c, turn, rec)
         return out
+    if brank and degree in ("success", "critical_success", "auto_success"):
+        # a barreira só age no que pousa: escala → acerto → reação → barreira (achado do Grok Bot, dante T000040–T000041;
+        # ordem do autor). Errou ou foi esquivado, nada encosta nela, e nada se gasta.
+        bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
+        below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
+        cost, cost_note = (0, "0 mana") if below else _heritage_cost(c, tgt, bdisc, rank)
+        mana_now = _pool_now(c, turn, target, tgt, "stats.mana.current")
+        if cost <= mana_now:
+            if cost and turn:
+                _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
+            lines.append(f"🛡️ o golpe pousa e para em {bname} ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
+                         f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
+                         f"(rules/origins.json#heritage.body_and_barrier)")
+            if turn:
+                for rec in records:
+                    attach_roll(c, turn, rec)
+            return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
+        lines.append(f"🛡️ {bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
     damage = 0
     santo = u.rank_index("santo")
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo

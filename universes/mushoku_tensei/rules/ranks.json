@@ -28,6 +28,8 @@
     "source": "SM §34 — Resolução por Escala",
     "narrative_if_rank_diff_at_least": 2,
     "advantage_if_rank_diff": 1,
+    "narrative_miss_if_rank_below_at_least": 3,
+    "narrative_miss_note": "decisão do autor, 2026-10-19 (achado do Grok Bot dante_silverhawk T000040–T000041, Hugo Intermediário contra Dante Rei): no golpe (engine attack e scale), quem está 3+ ranks abaixo não chega, narrado e sem dado (vencer só por plano, terreno, sacrifício ou milagre, fora do attack); 2 abaixo rola com desvantagem, e a surpresa existe. O check e as disputas seguem a desvantagem",
     "same_rank": "combate pleno",
     "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
     "guild_rank_to_rank": {"F": "iniciante", "E": "iniciante", "D": "intermediario", "C": "avancado", "B": "avancado", "A": "santo", "S": "rei"},
