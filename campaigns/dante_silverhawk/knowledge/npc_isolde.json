@@ -224,6 +224,46 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "Na ala da consorte, Dante diz à mãe que à tarde o pai fala com Greta e que quer que ela saiba por ele; Isolde entende sozinha que Edric escolheu, não pergunta o quê, e aconselha calma no desjejum",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0173",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Edric escolheu Dante como herdeiro, e vai dizer a Greta hoje à tarde (deduzido: Dante veio contar que o pai 'fala' com Greta)",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0186",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
     }
   ]
 }

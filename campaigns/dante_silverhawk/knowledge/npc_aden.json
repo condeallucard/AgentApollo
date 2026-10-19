@@ -214,6 +214,25 @@
         "day": 162001,
         "turn": "T000014"
       }
+    },
+    {
+      "belief": "Aden, do parapeito da ala velha, dá a Dante um aviso sem ser pedido: 'Teu irmão. Livro de Milis aberto. Página dos santos.'",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
     }
   ]
 }

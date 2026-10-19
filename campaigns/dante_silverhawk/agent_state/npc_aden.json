@@ -12,17 +12,14 @@
   "intentions": [
     "Contar a Dante a verdade do que vê na mana, uma vez por cena"
   ],
-  "mood": "aliviado, sereno",
+  "mood": "atento, divertido",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000016",
-    "decision": "Reflexão de fim de sessão",
-    "uses_knowledge": [
-      "K0164",
-      "K0150"
-    ]
+    "turn": "T000020",
+    "decision": "Aprova o treino em silêncio e oferece, sem ser pedido, um aviso sobre Leon e o livro de Milis",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -35,6 +32,6 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000014",
-  "last_blessing_turn": "T000010"
+  "last_appearance_turn": "T000020",
+  "last_blessing_turn": "T000020"
 }

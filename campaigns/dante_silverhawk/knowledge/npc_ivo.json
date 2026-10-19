@@ -280,6 +280,67 @@
         "day": 162001,
         "turn": "T000014"
       }
+    },
+    {
+      "belief": "No desjejum, Dante cumprimenta Clara ('Dormiu bem sob o teto dos Silverhawk?'); Clara diz que dormiu pouco e que vai ver o jardim depois do desjejum, um convite que se pode negar; Hugo zomba que o teto é do pai 'por enquanto'; Greta o corta",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0174",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Edric come com apetite e não tosse; Greta repara; ao sair, Edric marca diante da mesa: 'Greta. À tarde, no meu gabinete.' Greta olha para Dante, não para o marido",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0183",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "O visconde não tossiu no desjejum e marcou uma conversa com a viscondessa à tarde",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0189",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
     }
   ]
 }

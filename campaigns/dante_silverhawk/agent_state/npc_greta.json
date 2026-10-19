@@ -12,15 +12,15 @@
   "intentions": [
     "Lembrar a todos quem é o filho legítimo"
   ],
-  "mood": "contida",
+  "mood": "contida, alerta, fria",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000008",
-    "decision": "Manda Hugo sentar e diz à mesa que o herdeiro não precisa que o irmão mais novo peça desculpas por ele",
+    "turn": "T000019",
+    "decision": "Corta Hugo ('Naturalmente. Coma, Hugo'); repara que Edric não tosse; recebe a convocação para a tarde e olha para Dante",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000014"
+  "last_appearance_turn": "T000020"
 }

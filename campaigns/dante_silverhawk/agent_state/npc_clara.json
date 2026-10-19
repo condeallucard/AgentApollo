@@ -17,19 +17,16 @@
   "plan": null,
   "intentions": [
     "Descobrir se ele vai cobrar o nome ou dividi-lo",
-    "Ver o terceiro filho sem a mesa em volta"
+    "Contar a Ivo o que viu no pátio, ou não contar"
   ],
-  "mood": "desarmada por um instante, atenta",
+  "mood": "abalada, calculando",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000009",
-    "decision": "Reflexão de fim de sessão",
-    "uses_knowledge": [
-      "K0091",
-      "K0094"
-    ]
+    "turn": "T000020",
+    "decision": "Pelo papel NPC: a caminho do jardim, para na galeria e não se esconde; ouve o coro, faz contas, reverencia Dante com a cabeça e segue ao jardim, deixando o convite em pé",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -42,5 +39,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000013"
+  "last_appearance_turn": "T000020"
 }

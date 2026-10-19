@@ -1,0 +1,291 @@
+{
+  "turn": "T000019",
+  "session": "S0003",
+  "base_revision": 18,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 420
+  },
+  "player_input": "Manhã do dia 2, quatro ações: (1) bom dia à mãe Isolde: '— Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.' (2) desjejum com Clara: '— Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?' (3) treino no pátio, sozinho, com a espada de luz. (4) biblioteca com Leon: '— Bom dia, Leon. Estou aqui. Pode perguntar.'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_isolde",
+      "npc_clara"
+    ],
+    "summary": "Conta à mãe que o pai fala com Greta à tarde; cumprimenta Clara no desjejum"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/social.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: duas falas de cortesia sem pedido nem oposição (nenhum teste social cabe). Isolde e Clara respondem pelo papel NPC. O pacto vale: Dante não diz à mãe o que o pai vai dizer; Isolde deduz sozinha (conhecimento deduzido, confiança alta). Cura e reino continuam segredos (Greta só vê o visconde comer)",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Pelo papel NPC: lê o silêncio do filho, entende que Edric escolheu, não pergunta o quê (respeita a palavra que o filho deu), e o protege com conselho: comer devagar, não olhar Greta, deixar Hugo rir",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "orgulhosa, com medo, contida",
+        "intentions": [
+          "Descobrir o que Clara quer de verdade",
+          "Ficar entre Greta e o filho depois da conversa da tarde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: o cumprimento primeiro a desarma; responde seco e honesto e solta um convite negável (o jardim depois do desjejum), para ver o terceiro filho sem a mesa em volta",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "desarmada, curiosa"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Zomba para a mesa ouvir: o teto é do pai, 'por enquanto'",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "humilhado, ácido"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Corta Hugo ('Naturalmente. Coma, Hugo'); repara que Edric não tosse; recebe a convocação para a tarde e olha para Dante",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "contida, alerta, fria"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Come como homem de trinta e não esconde a respiração; marca Greta para a tarde no gabinete, diante da mesa, como prometeu no pacto",
+      "uses_knowledge": [
+        "K0171"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Corta a maçã, observa o visconde comer sem tossir e não come a última fatia",
+      "uses_knowledge": [
+        "K0024"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Edric escolheu Dante como herdeiro, e vai dizer a Greta hoje à tarde (deduzido: Dante veio contar que o pai 'fala' com Greta)",
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_greta"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric comeu no desjejum como não comia desde o outono e não tossiu nenhuma vez; marcou com ela à tarde no gabinete",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante sabe de alguma coisa sobre a conversa da tarde (pelo olhar dele e pelo pai)",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O visconde não tossiu no desjejum e marcou uma conversa com a viscondessa à tarde",
+        "about": [
+          "npc_edric",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No desjejum do dia 2, Edric comeu pão, ovos e duas fatias de presunto sem tossir, e disse diante da mesa: 'Greta. À tarde, no meu gabinete'",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "tags": [
+        "heranca"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na ala da consorte, Dante diz à mãe que à tarde o pai fala com Greta e que quer que ela saiba por ele; Isolde entende sozinha que Edric escolheu, não pergunta o quê, e aconselha calma no desjejum",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante cumprimenta Clara ('Dormiu bem sob o teto dos Silverhawk?'); Clara diz que dormiu pouco e que vai ver o jardim depois do desjejum, um convite que se pode negar; Hugo zomba que o teto é do pai 'por enquanto'; Greta o corta",
+      "witnesses": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Edric come com apetite e não tosse; Greta repara; ao sair, Edric marca diante da mesa: 'Greta. À tarde, no meu gabinete.' Greta olha para Dante, não para o marido",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante conta à mãe que o pai fala com Greta à tarde; Isolde entende que Edric escolheu e não pergunta; no desjejum, Clara diz que dormiu pouco e que vai ao jardim; Hugo zomba; Edric come sem tossir e marca Greta para a tarde; Greta olha para Dante",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "time_label": "manhã, salão do desjejum no Solar Silverhawk",
+    "situation": "Fim do desjejum do dia 2. Edric marcou Greta para a tarde no gabinete. Clara disse que vai ao jardim. Leon espera na biblioteca",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_hugo",
+      "npc_clara",
+      "npc_ivo"
+    ]
+  },
+  "menu": null,
+  "mentions": [
+    "pc_dante",
+    "npc_isolde",
+    "npc_clara",
+    "npc_hugo",
+    "npc_greta",
+    "npc_edric",
+    "npc_ivo",
+    "npc_leon",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · manhã*\n*Hoje: à tarde, o pai fala com Greta*\n\nA ala da consorte acorda antes do resto da casa. Isolde já está vestida junto à janela, uma xícara esfriando na mão, olhando o pátio onde os cavalos dos Goldhart batem o casco no frio.\n\n— Mãe, hoje à tarde o pai fala com Greta. Quero que a senhora saiba por mim.\n\nEla não se vira logo. Pousa a xícara no parapeito, devagar, como quem pousa uma coisa que pode quebrar.\n\n— Fala com Greta — repete, baixo. — Seu pai não *fala* com Greta desde que Leon tinha seis anos. Ele informa.\n\nAgora se vira. O olhar dela desce do rosto do filho para as mãos, depois sobe de novo, e a ironia de sempre chega um instante atrasada, como se tivesse precisado ser buscada lá dentro.\n\n— Então ele escolheu.\n\nDante não responde. Ela lê o silêncio como lia os boletins do tutor quando ele tinha oito anos: pelo que faltava.\n\n— Não me diga o quê, Dan. Uma mulher que espera vinte anos aprende a ouvir o que não se diz. — Os dois dedos dela encontram o pulso dele, o gesto antigo, *calma*. — No desjejum, coma devagar. Não olhe para Greta. E se Hugo rir, deixe ele rir. Quem ganhou não precisa responder.\n\nSolta o pulso. Volta à janela. A mão que pega a xícara treme uma vez, só uma, e para.\n\n---\n\nO salão do desjejum cheira a pão quente e a fumaça de lenha nova. A mesa já está cheia: Greta à direita da cabeceira, contida, o guardanapo dobrado em quatro; Hugo ao lado dela, a taça de cidra girando, sempre no mesmo sentido; Mestre Ivo na ponta dos hóspedes, cortando a maçã em fatias exatas; e Clara Goldhart à frente dele, as costas retas, a xícara intocada.\n\nNa cabeceira, Edric come.\n\nCome como não se via comer desde o outono: pão, ovos, uma segunda fatia de presunto. Respira entre as garfadas sem esconder a boca. Nenhum lenço à vista. Greta olha o prato do marido uma vez, depois outra, e na segunda o guardanapo dela se desdobra sozinho entre os dedos.\n\nDante para junto à cadeira de Clara.\n\n— Bom dia, senhorita Goldhart. Dormiu bem sob o teto dos Silverhawk?\n\nClara ergue os olhos. Por meio segundo, a moça ensaiada some, e aparece outra, mais nova, surpresa de ser perguntada primeiro.\n\n— Pouco, senhor Dante — diz, firme e educada. — Quem dorme bem sob o teto dos outros não está prestando atenção. — Pausa curta. Os lábios mexem sem som, uma conta qualquer, e param. — Dizem que o jardim do solar é bonito de manhã. Vou vê-lo depois do desjejum.\n\nEla não olha para ele ao dizer a última frase. Olha para a xícara. É um convite feito para poder ser negado.\n\nHugo ri, alto, para a mesa ouvir.\n\n— *Sob o teto dos Silverhawk.* — A taça para de girar. — O teto é do pai, irmãozinho. Por enquanto.\n\n— Naturalmente — corta Greta, sem levantar a voz. — Coma, Hugo.\n\nEdric limpa a boca. Não tosse. Levanta-se, e a mesa inteira se levanta junto, menos Ivo, que se levanta meio segundo depois, com cortesia de hóspede.\n\n— Greta. À tarde, no meu gabinete.\n\nEla inclina a cabeça. Naturalmente. Mas os nós dos dedos dela embranquecem no guardanapo, e o olhar que manda pela mesa não vai para o marido.\n\nVai para Dante.\n\nMestre Ivo corta a última fatia da maçã e não come.",
+  "revision_after": 19,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 480,
+    "label": "K450 Primavera 2, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000032",
+      "E000033",
+      "E000034"
+    ],
+    "knowledge": [
+      "K0172",
+      "K0173",
+      "K0174",
+      "K0175",
+      "K0176",
+      "K0177",
+      "K0178",
+      "K0179",
+      "K0180",
+      "K0181",
+      "K0182",
+      "K0183",
+      "K0184",
+      "K0185",
+      "K0186",
+      "K0187",
+      "K0188",
+      "K0189"
+    ],
+    "facts": [
+      "F0028"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T00:11:55+00:00",
+  "seal": "249ced1cf49e81eeea0c893cf2e7a8a52634e549bb4b2e94105468bb7ed2bbc8"
+}

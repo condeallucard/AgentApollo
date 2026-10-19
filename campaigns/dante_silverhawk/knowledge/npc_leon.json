@@ -224,6 +224,43 @@
         "day": 162001,
         "turn": "T000010"
       }
+    },
+    {
+      "belief": "Na biblioteca, Leon, com um livro de Milis aberto numa gravura de santo sob chuva de luz, confessa que nunca defendeu Dante em voz alta e pergunta o que aconteceu de verdade na Noite das Flechas Azuis",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0197",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "O livro de Milis diz que luz azul caindo do céu é sinal de santo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0200",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
     }
   ]
 }

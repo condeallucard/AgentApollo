@@ -1,0 +1,353 @@
+{
+  "turn": "T000020",
+  "session": "S0003",
+  "base_revision": 19,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 480
+  },
+  "player_input": "Continuação da manhã do dia 2 (ações 3 e 4 do mesmo pedido): treino no pátio, sozinho, com a espada de luz; depois a biblioteca com Leon: '— Bom dia, Leon. Estou aqui. Pode perguntar.'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "Treina sozinho no pátio com a Espada Larga de Reishi; vai à biblioteca e diz a Leon que pode perguntar"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há criados ou guardas no pátio de treino durante o treino de Dante de manhã",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "manhã de casa cheia de hóspedes: criados cruzam o pátio para os estábulos e a cozinha; Mila põe guarda no muro",
+      "roll": 39,
+      "answer": "SIM",
+      "log_id": "D000005"
+    }
+  ],
+  "resolution": "Oráculos: criados/guarda no pátio (provável, d100 39, sim); Clara passa pela galeria (incerto, d100 39, sim; rolado antes de existir o turno, ver achados). Espada Larga de Reishi em liberação inicial, rank Iniciante, canto pelo nome: 5 mana (Coleta ×0,5), 4000→3995; sem alvo, sem teste. Som pela regra nova do DNA: acorde curto + um sino, só no pátio. Liberação visível: rumor local nasce (R), renome Vila Alva 15→18; reputação igual. Fio de Milis não anda: a testemunha de fora é Clara (Goldhart, não Milis) e o renome está longe do limiar 60. Aden oferece bênção pequena (informação), o que encerra PATRON_STINGY. Leon cumpre a iniciativa e pergunta",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: a caminho do jardim, para na galeria e não se esconde; ouve o coro, faz contas, reverencia Dante com a cabeça e segue ao jardim, deixando o convite em pé",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "abalada, calculando",
+        "intentions": [
+          "Descobrir se ele vai cobrar o nome ou dividi-lo",
+          "Contar a Ivo o que viu no pátio, ou não contar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Aprova o treino em silêncio e oferece, sem ser pedido, um aviso sobre Leon e o livro de Milis",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "atento, divertido"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Iniciativa (cumpre a de SCH0005): pelo papel NPC, confessa a ferida (nunca defendeu Dante em voz alta) e pergunta o que houve de verdade na Noite das Flechas Azuis, com o livro de Milis aberto",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "agent_state": {
+        "mood": "exposto, esperando",
+        "intentions": [
+          "Ouvir a verdade da Noite das Flechas Azuis da boca de Dante"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -5,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_vila_alva.renome",
+      "value": 18,
+      "reason": "o treino visto no pátio (cavalariço, moça da cozinha, guarda): fofoca de cozinha local, R nascido neste turno em Vila Alva (SM §28; MANA: liberação visível)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "O terceiro filho conjura da mão vazia uma espada de luz azul que corta postes como pão; quando ela nasce, um coro e um sino soam no pátio, sem cantor nem torre",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "A luz azul de Dante pode ser a mesma da Noite das Flechas Azuis (o rumor da 'estrela azul')",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "O livro de Milis diz que luz azul caindo do céu é sinal de santo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há criados ou guardas no pátio de treino durante o treino de Dante de manhã → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O pátio de treino do solar fica entre os estábulos e a ala velha, com postes de treino de madeira e uma galeria coberta que leva ao jardim; Dante cortou postes em fatias no treino da manhã do dia 2",
+      "about": [
+        "loc_solar_silverhawk",
+        "pc_dante"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A biblioteca do solar tem um livro de Milis de capa branca com uma gravura de santo sob chuva de luz; Leon marcou a página com uma fita azul",
+      "about": [
+        "npc_leon",
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar",
+        "milis"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Som dos poderes de Dante no treino da manhã do dia 2: liberação pequena, então só quem estava no pátio ouviu (cavalariço, moça da cozinha, guarda do muro, Clara na galeria); a biblioteca não ouviu",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "heranca"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O terceiro filho do visconde treina no pátio com uma espada de luz azul que nasce da mão, e quando ela aparece canta um coro de templo e dobra um sino; o cavalariço jura que é santo",
+      "origin": "loc_vila_alva",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio de treino, Dante conjura a Espada Larga de Reishi (liberação inicial, pequena) e treina sozinho; um acorde curto de coro e um dobre de sino soam no pátio; a lâmina corta postes de treino em fatias limpas",
+      "witnesses": [
+        "npc_clara"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Testemunhas no pátio: um cavalariço, uma moça da cozinha e o guarda do muro param e ouvem o coro; o cavalariço faz o sinal de Milis e sussurra 'santo'; Clara Goldhart, na galeria a caminho do jardim, vê e ouve tudo, faz contas em voz baixa, inclina a cabeça para Dante e segue ao jardim",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do parapeito da ala velha, dá a Dante um aviso sem ser pedido: 'Teu irmão. Livro de Milis aberto. Página dos santos.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: Leon espera com um livro de Milis aberto na página dos santos (oferecida, sem pedido)"
+      },
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na biblioteca, Leon, com um livro de Milis aberto numa gravura de santo sob chuva de luz, confessa que nunca defendeu Dante em voz alta e pergunta o que aconteceu de verdade na Noite das Flechas Azuis",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante treina no pátio com a espada de luz; um coro curto e um sino soam; um cavalariço o chama de santo; Clara vê da galeria e segue ao jardim; Aden avisa do livro de Milis; na biblioteca, Leon confessa que nunca o defendeu e pergunta o que houve de verdade na Noite das Flechas Azuis",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "time_label": "manhã, biblioteca do Solar Silverhawk",
+    "situation": "Manhã do dia 2, biblioteca. Leon perguntou o que houve de verdade na Noite das Flechas Azuis, com um livro de Milis aberto na página dos santos. Clara viu o treino e está no jardim. A cozinha já tem um rumor novo. À tarde, Edric fala com Greta",
+    "last_image": "A fita azul tremendo entre os dedos manchados de tinta de Leon, e o som da vassoura no pátio",
+    "present": [
+      "pc_dante",
+      "npc_leon",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Contar a verdade inteira: — Fui eu. A luz era minha. O pai viu, e mandou calar.",
+      "Devolver a pergunta, com calma: — E o que você faria com a verdade, Leon?",
+      "Mostrar em vez de dizer: abrir a mão sobre a gravura e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).",
+      "Adiar com carinho: — Hoje não. Depois que o pai falar com Greta, eu te conto tudo.",
+      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, posso confiar nele?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_clara",
+    "npc_aden",
+    "npc_leon",
+    "npc_greta",
+    "npc_edric",
+    "npc_otto",
+    "npc_mila",
+    "org_igreja_milis",
+    "loc_solar_silverhawk",
+    "loc_vila_alva"
+  ],
+  "content_flags": [],
+  "narrative": "O pátio de treino fica entre os estábulos e a ala velha, de pedra gasta, com os postes de madeira cheios de cortes de três gerações de Silverhawk. O sol ainda não passou do muro. A geada derrete nas juntas das lajes.\n\nDante fica sozinho no meio dele e estende a mão vazia.\n\nA espada nasce.\n\nNão sai de bainha nenhuma: a mana pura se junta na palma como água que esqueceu de cair, alonga-se, endurece em lâmina larga, azul-pálida, com o fio mais claro que o resto. E, no mesmo instante, de lugar nenhum, *um acorde*: poucas vozes, longe, como um coro ensaiando atrás de uma porta fechada. Uma nota segurada. Um único dobre de sino, baixo, que se ouve mais no peito do que no ouvido.\n\nDepois, silêncio. Só o vapor da respiração dele.\n\nEle começa devagar. Os passos do estilo do rei, o peso que não se apressa, a ponta que espera o inimigo chegar ao futuro onde o golpe já está. Um poste. Outro. A madeira não range; abre-se em fatias limpas, e as fatias caem depois, como se precisassem de um instante para entender.\n\nO pátio não está vazio.\n\nUm cavalariço parou na porta do estábulo com o balde na mão, e a água balança e não cai. A moça da cozinha, com o cesto de ovos, está encolhida junto ao poço. No muro, o guarda do turno da manhã esqueceu de olhar a estrada. O cavalariço faz o sinal de Milis no peito, depressa, duas vezes.\n\n— Santo — sussurra, para ninguém.\n\nE na galeria coberta, a meio caminho do jardim, Clara Goldhart parou.\n\nNão se esconde. Está de pé entre duas colunas, o manto de viagem fechado no pescoço, os lábios mexendo sem som: uma conta, outra, outra. Ouviu o coro. Dá para ver no rosto dela, no jeito como olhou para cima, para o céu limpo, procurando de onde vinha.\n\nQuando Dante baixa a espada, ela inclina a cabeça, uma vez, exata como uma reverência de corte.\n\nE segue para o jardim sem pressa nenhuma.\n\nA lâmina se desfaz em pó de luz antes de tocar o chão. Do parapeito da ala velha, onde ninguém mais o vê, Aden cruza os braços.\n\n*Teu irmão*, diz, em três batidas. *Livro de Milis aberto. Página dos santos.*\n\n---\n\nA biblioteca do solar cheira a couro e a vela de sebo apagada há pouco. Leon está na mesa da janela, onde guardou lugar desde antes do pão: óculos de aro de prata, os dedos manchados de tinta, três livros empilhados e um quarto aberto diante dele. Um livro grosso, de capa branca, com o selo de Milis em ouro gasto.\n\nEle fecha o livro quando ouve a porta. Rápido demais.\n\n— Bom dia, Leon. Estou aqui. Pode perguntar.\n\nLeon abre a boca. Fecha. Empurra os óculos para cima com o nó do dedo.\n\n— Eu ensaiei isto a noite inteira — diz, depressa, os olhos na capa branca. — E agora que você diz \"pode\", eu… — Ri, curto, sem graça. — Está bem. Está bem.\n\nAbre o livro de novo, numa página marcada com uma fita azul. Uma gravura: um homem de braços abertos, e do céu, sobre ele, cai uma chuva de riscos de luz.\n\n— Há quatro anos a caravana do pai voltou da estrada do Sul, e o pai mandou todo mundo calar. Otto diz uma coisa quando bebe. Mila não diz nada, nunca, e isso já diz muito. A cozinha chama você de *o da estrela azul*. — Ele bate o dedo na gravura. — E os livros de Milis dizem que luz azul caindo do céu é coisa de santo. Só de santo.\n\nBaixa os olhos. A voz também.\n\n— Eu não acredito em livro de Milis, Dante. Nunca acreditei. — Ergue o rosto, e não há medo nele, só uma coisa velha e cansada de esperar. — Eu nunca defendi você em voz alta. Nem uma vez, nesta casa, em vinte anos. Então não tenho direito de perguntar. Pergunto assim mesmo.\n\nA fita azul treme entre os dedos manchados.\n\n— O que aconteceu de verdade na Noite das Flechas Azuis?\n\nLá fora, no pátio, alguém varre as fatias de poste. O som da vassoura vem e vai.\n\nLeon espera.\n\n```\n1. Contar a verdade inteira: — Fui eu. A luz era minha. O pai viu, e mandou calar.\n2. Devolver a pergunta, com calma: — E o que você faria com a verdade, Leon?\n3. Mostrar em vez de dizer: abrir a mão sobre a gravura e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).\n4. Adiar com carinho: — Hoje não. Depois que o pai falar com Greta, eu te conto tudo.\n5. [Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, posso confiar nele?*\n6. Outra ação (descreva)\n```",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 5,
+      "mana_before": 4000,
+      "mana_after": 3995,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 2.2,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "espada larga de luz azul na mão, para o treino",
+      "velocidade": null,
+      "release": "inicial",
+      "heritage_power": "Espada Larga de Reishi",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 20,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 540,
+    "label": "K450 Primavera 2, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000035",
+      "E000036",
+      "E000037",
+      "E000038"
+    ],
+    "knowledge": [
+      "K0190",
+      "K0191",
+      "K0192",
+      "K0193",
+      "K0194",
+      "K0195",
+      "K0196",
+      "K0197",
+      "K0198",
+      "K0199",
+      "K0200"
+    ],
+    "facts": [
+      "F0029",
+      "F0030",
+      "F0031",
+      "F0032"
+    ],
+    "rumors": [
+      "R0003"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T00:14:10+00:00",
+  "seal": "dc093f9680372207f7fd34c8d8d58e9cb3487f7ad8901d64a45a0d4725dbdfff"
+}

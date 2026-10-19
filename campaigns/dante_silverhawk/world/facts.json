@@ -485,6 +485,111 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0027",
+      "statement": "Retcon do T000014 (decisão do autor): na cura do gabinete, Edric também ouviu o coro Quincy e as três badaladas do sino, não só Dante; o som de um poder se ouve dentro da área dele, com o volume pelo tamanho; a cura foi concentrada no cômodo, então ninguém fora do gabinete ouviu (e o oráculo já tinha dito que ninguém estava à janela da ala dos hóspedes)",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "retcon",
+        "heranca",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000018",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0028",
+      "statement": "No desjejum do dia 2, Edric comeu pão, ovos e duas fatias de presunto sem tossir, e disse diante da mesa: 'Greta. À tarde, no meu gabinete'",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "tags": [
+        "heranca"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000019",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0029",
+      "statement": "Há criados ou guardas no pátio de treino durante o treino de Dante de manhã → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0030",
+      "statement": "O pátio de treino do solar fica entre os estábulos e a ala velha, com postes de treino de madeira e uma galeria coberta que leva ao jardim; Dante cortou postes em fatias no treino da manhã do dia 2",
+      "about": [
+        "loc_solar_silverhawk",
+        "pc_dante"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0031",
+      "statement": "A biblioteca do solar tem um livro de Milis de capa branca com uma gravura de santo sob chuva de luz; Leon marcou a página com uma fita azul",
+      "about": [
+        "npc_leon",
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar",
+        "milis"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0032",
+      "statement": "Som dos poderes de Dante no treino da manhã do dia 2: liberação pequena, então só quem estava no pátio ouviu (cavalariço, moça da cozinha, guarda do muro, Clara na galeria); a biblioteca não ouviu",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "heranca"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000020",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

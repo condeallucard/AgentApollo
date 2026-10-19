@@ -10,15 +10,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Perguntar a Dante, na biblioteca depois do desjejum, o que houve de verdade na Noite das Flechas Azuis"
+    "Ouvir a verdade da Noite das Flechas Azuis da boca de Dante"
   ],
-  "mood": "ansioso, decidido",
+  "mood": "exposto, esperando",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000014",
-    "decision": "Iniciativa da manhã: chega à biblioteca antes do desjejum, guarda a mesa da janela e espera Dante com a pergunta sobre a Noite das Flechas Azuis",
+    "turn": "T000020",
+    "decision": "Iniciativa (cumpre a de SCH0005): pelo papel NPC, confessa a ferida (nunca defendeu Dante em voz alta) e pergunta o que houve de verdade na Noite das Flechas Azuis, com o livro de Milis aberto",
     "uses_knowledge": [
       "K0020"
     ]
@@ -34,5 +34,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000014"
+  "last_appearance_turn": "T000020"
 }

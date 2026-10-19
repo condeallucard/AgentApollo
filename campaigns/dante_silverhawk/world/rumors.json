@@ -64,6 +64,36 @@
         "loc_asura",
         "loc_continente_central"
       ]
+    },
+    {
+      "id": "R0003",
+      "about_event": "E000035",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "O terceiro filho do visconde treina no pátio com uma espada de luz azul que nasce da mão, e quando ela aparece canta um coro de templo e dobra um sino; o cavalariço jura que é santo",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 162001,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 162002
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162031
+        },
+        {
+          "to": "loc_asura",
+          "day": 162091
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162366
+        }
+      ],
+      "delivered": []
     }
   ]
 }

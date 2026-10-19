@@ -279,6 +279,122 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "No desjejum, Dante cumprimenta Clara ('Dormiu bem sob o teto dos Silverhawk?'); Clara diz que dormiu pouco e que vai ver o jardim depois do desjejum, um convite que se pode negar; Hugo zomba que o teto é do pai 'por enquanto'; Greta o corta",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0177",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Edric come com apetite e não tosse; Greta repara; ao sair, Edric marca diante da mesa: 'Greta. À tarde, no meu gabinete.' Greta olha para Dante, não para o marido",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0181",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "No pátio de treino, Dante conjura a Espada Larga de Reishi (liberação inicial, pequena) e treina sozinho; um acorde curto de coro e um dobre de sino soam no pátio; a lâmina corta postes de treino em fatias limpas",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000035",
+      "confidence": "high",
+      "id": "K0190",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Testemunhas no pátio: um cavalariço, uma moça da cozinha e o guarda do muro param e ouvem o coro; o cavalariço faz o sinal de Milis e sussurra 'santo'; Clara Goldhart, na galeria a caminho do jardim, vê e ouve tudo, faz contas em voz baixa, inclina a cabeça para Dante e segue ao jardim",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0193",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "O terceiro filho conjura da mão vazia uma espada de luz azul que corta postes como pão; quando ela nasce, um coro e um sino soam no pátio, sem cantor nem torre",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0198",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "A luz azul de Dante pode ser a mesma da Noite das Flechas Azuis (o rumor da 'estrela azul')",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0199",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000020"
+      }
     }
   ]
 }

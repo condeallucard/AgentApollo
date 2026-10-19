@@ -40,7 +40,7 @@
       "max": 300
     },
     "mana": {
-      "current": 4000,
+      "current": 3995,
       "max": 4000,
       "category": "calamidade",
       "reserved": []

@@ -186,6 +186,84 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "No desjejum, Dante cumprimenta Clara ('Dormiu bem sob o teto dos Silverhawk?'); Clara diz que dormiu pouco e que vai ver o jardim depois do desjejum, um convite que se pode negar; Hugo zomba que o teto é do pai 'por enquanto'; Greta o corta",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Edric come com apetite e não tosse; Greta repara; ao sair, Edric marca diante da mesa: 'Greta. À tarde, no meu gabinete.' Greta olha para Dante, não para o marido",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0185",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Edric comeu no desjejum como não comia desde o outono e não tossiu nenhuma vez; marcou com ela à tarde no gabinete",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Dante sabe de alguma coisa sobre a conversa da tarde (pelo olhar dele e pelo pai)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0188",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000019"
+      }
     }
   ]
 }

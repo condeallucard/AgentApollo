@@ -1,0 +1,170 @@
+{
+  "session": "S0003",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na ala da consorte, Dante diz à mãe que à tarde o pai fala com Greta e que quer que ela saiba por ele; Isolde entende sozinha que Edric escolheu, não pergunta o quê, e aconselha calma no desjejum",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000032",
+      "turn": "T000019",
+      "day": 162001,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante cumprimenta Clara ('Dormiu bem sob o teto dos Silverhawk?'); Clara diz que dormiu pouco e que vai ver o jardim depois do desjejum, um convite que se pode negar; Hugo zomba que o teto é do pai 'por enquanto'; Greta o corta",
+      "witnesses": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000033",
+      "turn": "T000019",
+      "day": 162001,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Edric come com apetite e não tosse; Greta repara; ao sair, Edric marca diante da mesa: 'Greta. À tarde, no meu gabinete.' Greta olha para Dante, não para o marido",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "importance": 6,
+      "location": "loc_solar_silverhawk",
+      "id": "E000034",
+      "turn": "T000019",
+      "day": 162001,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio de treino, Dante conjura a Espada Larga de Reishi (liberação inicial, pequena) e treina sozinho; um acorde curto de coro e um dobre de sino soam no pátio; a lâmina corta postes de treino em fatias limpas",
+      "witnesses": [
+        "npc_clara"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000035",
+      "turn": "T000020",
+      "day": 162001,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Testemunhas no pátio: um cavalariço, uma moça da cozinha e o guarda do muro param e ouvem o coro; o cavalariço faz o sinal de Milis e sussurra 'santo'; Clara Goldhart, na galeria a caminho do jardim, vê e ouve tudo, faz contas em voz baixa, inclina a cabeça para Dante e segue ao jardim",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000036",
+      "turn": "T000020",
+      "day": 162001,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do parapeito da ala velha, dá a Dante um aviso sem ser pedido: 'Teu irmão. Livro de Milis aberto. Página dos santos.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: Leon espera com um livro de Milis aberto na página dos santos (oferecida, sem pedido)"
+      },
+      "location": "loc_solar_silverhawk",
+      "id": "E000037",
+      "turn": "T000020",
+      "day": 162001,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na biblioteca, Leon, com um livro de Milis aberto numa gravura de santo sob chuva de luz, confessa que nunca defendeu Dante em voz alta e pergunta o que aconteceu de verdade na Noite das Flechas Azuis",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000038",
+      "turn": "T000020",
+      "day": 162001,
+      "minute": 540,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

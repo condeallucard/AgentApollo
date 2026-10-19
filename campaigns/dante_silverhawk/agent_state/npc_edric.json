@@ -58,12 +58,10 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000016",
-    "decision": "Reflexão de fim de sessão",
+    "turn": "T000019",
+    "decision": "Come como homem de trinta e não esconde a respiração; marca Greta para a tarde no gabinete, diante da mesa, como prometeu no pacto",
     "uses_knowledge": [
-      "K0157",
-      "K0159",
-      "K0169"
+      "K0171"
     ]
   },
   "reflections": [
@@ -87,5 +85,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000014"
+  "last_appearance_turn": "T000020"
 }

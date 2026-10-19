@@ -1,0 +1,90 @@
+{
+  "turn": "T000018",
+  "session": "S0003",
+  "base_revision": 17,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 420
+  },
+  "player_input": "Correção de regra do autor (2026-10-18): o coro e o sino dos poderes de Dante são ouvidos por todos dentro da área do poder, com volume pelo tamanho; Edric ouviu no gabinete (retcon do 'Só Dante o ouve' do T000014)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon de regra: Edric ouviu o coro e o sino da cura no gabinete; ninguém fora do cômodo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon de regra pedido pelo autor (narration_dna, 'Quem ouve'): som dos poderes = área do poder. Cura concentrada (Avançado, um alvo, no gabinete): só quem está no cômodo ouve, Edric e Dante; Aden não conta (patrono). Fora do gabinete, não: área do feitiço e o oráculo do T000014 (ninguém à janela). O fio de Milis não anda (testemunha só da família)",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Quando o terceiro curou meu pulmão, um coro de muitas vozes cantou de lugar nenhum e um sino dobrou três vezes dentro do gabinete",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Retcon do T000014 (decisão do autor): na cura do gabinete, Edric também ouviu o coro Quincy e as três badaladas do sino, não só Dante; o som de um poder se ouve dentro da área dele, com o volume pelo tamanho; a cura foi concentrada no cômodo, então ninguém fora do gabinete ouviu (e o oráculo já tinha dito que ninguém estava à janela da ala dos hóspedes)",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "retcon",
+        "heranca",
+        "segredo"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 18,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 420,
+    "label": "K450 Primavera 2, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0171"
+    ],
+    "facts": [
+      "F0027"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T00:09:03+00:00",
+  "seal": "0c3cf41934e77a6d09f666bbb16c1fd816fcbe45e411467f5a089e7d39209f4b"
+}

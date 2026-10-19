@@ -37,14 +37,16 @@
 ## Estilo pedido pelo jogador (2026-10-18)
 - Romance com nuance de anime: a prosa é de livro (frase cheia, imagem concreta, ritmo), mas a cena respira como anime, com contraste de volume. O sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha ("E para."); o grito vem quando o poder sai.
 - Poderes Quincy ditos ao pé da letra, em voz alta, no momento em que disparam: "KIRCHENLIED: Sankt Zwinger!", "SANKT BOGEN!", "Blut Vene!" (maiúsculas quando gritado, itálico quando sussurrado). Fora disso não há nome de técnica.
-- Som SÓ quando um poder dispara de verdade: coro Quincy, uma ópera distante, o SINO dobrando (como na Guerra Sangrenta dos Mil Anos). Barreira passiva (Blut Vene parando algo) = um coro curto que só Dante escuta, uma nota segurada e solta. Técnica declarada = coro cheio + sino. Cena sem poder = sem trilha.
+- Som SÓ quando um poder dispara de verdade: coro Quincy, uma ópera distante, o SINO dobrando (como na Guerra Sangrenta dos Mil Anos). Técnica declarada = coro cheio + sino; barreira passiva (Blut Vene parando algo) = um coro curto, uma nota segurada e solta. Cena sem poder = sem trilha.
+- Quem ouve (decisão do autor, 2026-10-18, retcon do T000014): o som NÃO é só de Dante. Todos dentro da área do poder ouvem o coro e o sino, com o volume pelo tamanho do poder: feitiço concentrado (a cura no gabinete) só quem está no cômodo; poder grande (Sankt Zwinger) se espalha longe. É gancho de enredo (podem vê-lo como santo ou divindade; a Igreja de Milis), sem exagero: ninguém fora da área ouve, e o som some com o poder.
 - Fio de fundo da Igreja de Milis: lento, leve e distante (fio 'Um milagre que não é de Milis', relógio de 90 dias). Não aparece agora; quando aparecer, que seja pelas bordas (um boato, um peregrino, um sino de igreja que não é o dele) e nunca como pressão de cena.
 
 ## Cabeçalho
-- As políticas não têm regra escrita de cabeçalho; Klein usa a linha com emoji ("📍 … · 🕰️ … · 📅 …").
-- Formato desta campanha (proposto em T000004): uma linha em itálico, sem emoji nem ID, lugar → data → hora:
+- Política (Dev `85d2bc9`): todo turno abre com o 🧭 do `turn add`, que mostra onde e quando o PC decide (o FIM do turno) e o 📅 que ele tem marcado; o DNA muda o formato e a repetição.
+- Formato desta mesa: uma linha em itálico, sem emoji nem ID, lugar → data → período, no fim do turno:
   *Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*
-- Repete só quando o lugar ou o período do dia mudam.
+- Repete só quando o lugar ou o período do dia mudam (no meio do turno também: o salto de hora ganha linha nova).
+- 📅 leve: quando houver agendado que o PC conhece, uma segunda linha em itálico logo abaixo, curta, com no máximo dois, sem datas absolutas nem IDs ("*Hoje: Leon na biblioteca · à tarde, o pai fala com Greta*"). Só na primeira linha de cabeçalho do turno, e só quando o 📅 mudou desde o último turno narrado ou quando é o dia em que vence.
 
 ## Trechos-exemplo reais (cont.)
 - (T000004) "A água encontra uma pele que não é só pele: sob ela corre a rede azulada do Blut Vene, acesa como sempre e quieta como sempre, e o fio bate nela como orvalho batendo em vidro."
