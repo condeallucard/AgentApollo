@@ -97,27 +97,15 @@
 - 2026-10-19 · dante_silverhawk T000014–T000017 · **5 resolvidos** (Dev: `f516fa6`; registro `c4566e4`; `docs/research/grokbot_dante_t14_t17.md`):
   cura sem dano no `cast`; recuperação no turno do descanso (marca); turno grande avisa antes de rolar; reflexões por append;
   o review lista os ganchos dos fios tocados.
+- 2026-10-19 · dante_silverhawk T000021–T000022 · **4 resolvidos** (Dev: `ce3afd1`; registro `66388d1`; `docs/research/grokbot_dante_t21_t22.md`):
+  linha de dado no ponto em que acontece vira regra geral (`policies/narration.md` §6; a auditoria confere o menu fora de
+  bloco de código, não a posição); `AC_DERIVED` recusa ficha nova acima do teto; pedaço entre aspas no `turn add`; `meta.*`
+  e `creation.*` fora do contador do mundo vivo, e o aviso nomeia o NPC que decidiu sem a marca.
 
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
 
-- 2026-10-19 · dante_silverhawk T000021 · **Linhas de dado no meio da prosa (preferência nova do jogador).** O jogador pediu
-  🎲/🔮/⚙️/✨/🤝 no ponto exato em que acontecem, na ordem da história, nunca agrupadas no fim: o 🔮 antes do trecho que ele
-  decide, o ✨ onde o poder dispara, o 🤝/📣 onde o ganho acontece; e o menu em linhas numeradas simples, fora de bloco de
-  código. Gravado no `narration_dna`. Sugestão: levar a `policies/narration.md` §6 (hoje "linhas do engine depois da prosa e
-  antes do menu" é o que o DNA dizia) e a auditoria `narration` cobrar a posição (linha 🔮 antes do parágrafo que cita o
-  resultado; nenhuma linha de dado colada ao menu quando há mais de uma) e o menu fora de bloco de código.
-- 2026-10-19 · dante_silverhawk T000021 · **Ficha nova copiada de molde herda a CA.** Criei o padre Anselm (improviso da fala
-  de Leon) a partir da ficha do Otto; a CA 12 veio junto e o `AC_UNSOURCED` só avisou (o `apply` passou); corrigi num meta
-  (T000022). Sugestão: `op create` de ficha recalcular a CA derivada (ou recusar com o valor certo na mensagem).
-- 2026-10-19 · dante_silverhawk T000021 · **`turn add` com pedaço solto na linha de comando.** `turn add <camp> 'op set …'`
-  falhou ("invalid choice") porque o pedaço inteiro virou um argumento só; só o `@arquivo` funciona. Sugestão: aceitar um
-  pedaço entre aspas, ou dizer na mensagem que se usa `@arquivo`/stdin.
-- 2026-10-19 · dante_silverhawk T000020–T000022 · **Iniciativa de NPC não marcada.** O `apply` do T000022 avisa 6 turnos de
-  cena sem iniciativa, mas Leon agiu por conta própria no T000020 (cumpriu a agenda e perguntou) e no T000021 (pediu "um
-  pedaço só"); eu não pus `--initiative` no `npc`. Erro meu; o próximo turno marca. Sugestão: o aviso lembrar que um NPC
-  que puxa o assunto ou pede algo é iniciativa e mostrar o último `npc` sem a marca.
 - 2026-10-19 · dante_silverhawk T000023 · **Linha 🔮 sem o d100 reprova a auditoria.** Escrevi
   `🔮 Oráculo (improvável): há alguém no corredor da biblioteca? Não` no turno; o `narration` (ROLLS) procura o total (85)
   numa linha 🎲/🔮 e marcou D000006. No `dev/grokbot_turno_atual.md` a linha já leva `d100 85 → não`; no turno fica só o
@@ -133,3 +121,11 @@
   passa as horas; pus nos aposentos (lugar neutro, sem ação nova) para a cena seguinte (Greta vem a ele). Sugestão: uma linha
   em `gm/turn.md` sobre salto pedido pelo jogador: o PC fica no último lugar ou nos aposentos, sem ação inventada, e o mundo
   vem a ele (agendados e iniciativas).
+- 2026-10-19 · dante_silverhawk T000025 · **Intimidação de corte fora do antecedente "governo e corte".** A repreensão a Greta
+  (recusa da alavanca do conselho + ameaça de levar a conduta dela à casa) é Intimidação; o domínio "governo e corte" cobre
+  só persuasão, intuição e conhecimento, e "guerra e comando" cobre intimidação. Rodei sem vantagem (deu automático pela
+  escala de qualquer jeito). Sugestão: decidir se a intimidação política (conselho, corte, casa) entra em "governo e corte"
+  no `config.background.domain_skills` desta mesa; só registro.
+- 2026-10-19 · dante_silverhawk T000025 · **`check --vs <id>` sozinho recusa.** O teste social contra a passiva do NPC pede
+  `--dc vs:npc_x`; `--vs npc_x` sem `--disputa` dá BAD_ARGS. A mensagem já ensina; sugestão leve: aceitar `--vs` sem
+  `--disputa` como `--dc vs:` (é o caso mais comum no social).

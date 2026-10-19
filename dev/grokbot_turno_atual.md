@@ -1,92 +1,71 @@
-Dante não responde. Vai até a porta da biblioteca.
+— Seus filhos são meus irmãos. O que está insinuando?
 
-`🔮 Oráculo (improvável): há alguém no corredor da biblioteca? d100 85 → não`
+Greta não pisca.
 
-O corredor está vazio de ponta a ponta: tapete gasto, a luz da manhã caindo em retângulos pelas seteiras, nenhum passo. Ele fecha a porta. A tranca de ferro desce com um estalo seco. Depois, a janela: as portadas de madeira se fecham sobre o pátio, sobre o som da vassoura, e a biblioteca fica na penumbra dourada das frestas.
+— Insinuando? — A palavra sai dela devagar, como uma luva tirada dedo por dedo. — Nada. Eu pergunto. Insinuar é coisa de consorte.
 
-Leon acompanha tudo sem se mexer. Engole quando a segunda portada bate.
+Diz isso sem veneno na voz, e é por isso que dói. Os olhos cinzentos ficam onde estavam, no rosto dele, esperando que ele se ofenda.
 
-Dante volta à mesa. Ergue o indicador.
+— Leon é meu amigo e escolheu o caminho dele, pergunte a ele. Hugo pode ter as coisas dele, só será um problema se ele mesmo fizer mal à casa, como já é naturalmente.
 
-`✨ Uma faísca de mana pura na ponta do dedo, contida, sem palavra · 💧 mana 3995 → 3992`
+*Naturalmente.*
 
-Ela acende como uma brasa que esqueceu de queimar: azul, pequena, do tamanho de uma lágrima, sem fumaça e sem calor. A luz dela pinta de azul as lentes de Leon, a gravura do santo, as mãos manchadas de tinta.
+A palavra dela, devolvida. Greta a ouve voltar e, por um instante, a boca se afina numa linha que não é sorriso nem raiva: é a cara de quem reconhece o próprio selo num lacre que não fechou. Os nós dos dedos, cruzados diante do vestido cinza, ficam mais brancos.
 
-Leon estende a mão sem pensar, e para a um palmo, com medo.
+*Amigo.* Ela não repete essa. Mas os olhos descem, uma vez, para o chão, como se fizesse uma conta que não fechou: Leon, que baixa os olhos em toda briga, *amigo* do filho da consorte, e ela sem saber desde quando.
 
-Dante encosta o dedo no peito dele.
+— Essa é minha resposta, não me importo de o conselho ser longo ou curto, senhora. Não tenho nenhum problema com meus irmãos, até com o Hugo, que gosta de ficar falando besteira.
 
-E o sino toca.
+O aposento parece menor. Não é nada que se veja. Lá fora, na antecâmara, Otto prende a respiração; dá para ouvir o pano parar no meio do móvel. A luz da tarde entra pela janela do mesmo jeito, e mesmo assim a sala abaixou meio tom, como os salões abaixam quando ele entra, e ninguém sabe dizer por quê.
 
-Uma badalada só, funda, *dentro* da biblioteca: não vem da capela, não vem de torre nenhuma, vem do ar entre os dois e do peito de Leon ao mesmo tempo, como se o osso fosse o bronze. Os vidros das estantes vibram. Por meio segundo, muito longe, quase abaixo do que se ouve, uma nota de coro fica suspensa, e se apaga junto com a faísca.
+Greta sente. Endireita as costas, que já estavam retas.
 
-Silêncio.
+— Hugo — diz, seca — é o filho legítimo desta casa.
 
-Leon está com as duas mãos no próprio peito. A boca aberta. Respira uma vez, curta, como quem sai da água.
+Não é resposta. Ela sabe que não é.
 
-— Não arde — é a primeira coisa que diz, num fio de voz. — Eu achei que ia arder.
+— Se Hugo continuasse herdeiro, você viria aqui para me dizer que nada iria mudar comigo? Ou minha mãe poderia ir falar com você disso de forma imperativa, como você veio fazer isso comigo?
 
-Ri. Um riso pequeno, quebrado no meio, que vira outra coisa antes de acabar. Tira os óculos, esfrega os olhos com o pulso, põe os óculos de volta. Os dedos tremem e ele não tenta esconder.
+O silêncio que vem depois é o mais longo da tarde.
 
-Olha para o livro de capa branca. Olha para Dante. Não pergunta mais nada sobre a estrada. Não precisa.
+Greta abre a boca. Fecha. Dá para ver a resposta educada subir até a garganta dela, a de vinte e sete anos de viscondessa, *naturalmente, sua mãe seria sempre recebida*, e dá para ver a resposta morrer ali, porque diante dele a mentira educada pesa mais do que ela consegue carregar.
 
-— Está bem — diz, e a voz volta inteira. — Peso aceito.
+— Não — diz, enfim. Baixo. Uma palavra só, honesta como uma faca. — Eu não viria. E Isolde não passaria da minha porta.
 
-Fecha o livro de Milis e o empurra para longe, para a beira da mesa, como quem tira um prato.
+— Isso é algo que eu posso falar e perguntar para o resto da casa. Deveria pensar mais sobre suas ações.
 
-— Escuta. O mensageiro do padre só sai com os meus doze cobres na mão, e ele passa pela minha mesa para buscar. Daqui até o fim da primavera, nenhuma carta sai desta casa para Wishiru sem eu ler o lacre e saber o peso dela. — Empurra os óculos para cima com o nó do dedo. — Eu não vou abrir carta de padre. Mas vou saber quando ela tiver mais páginas do que deve.
+`🎲 Intimidação: sem dado, sucesso automático pela escala contra CD 15 · com sobra`
+`⚙️ Carisma 24 (mod +7) · CD 15 = 10 + Carisma da viscondessa (+1) + ofício de nobre veterana (+4) · três faixas acima da tarefa: feito casual`
 
-Pausa. Ele olha as próprias mãos, a tinta seca nos nós.
+O resto da casa. Os anciãos do conselho, que ouvem Leon. Isolde, que nunca ouviu dela uma voz levantada e poderia, agora, ouvir de outro jeito. Edric, que acabou de decidir tudo numa hora de porta fechada. Greta vê a mesa de nove dias inteira de uma vez, e vê de que lado da mesa a pergunta dele cairia.
 
-— E da próxima vez que Hugo gritar com você numa mesa, eu não saio da sala.
+As mãos dela se descruzam. Voltam a se cruzar, mais baixo.
 
-Dante não diz nada. Destranca a porta. Abre uma portada da janela, e o sol e o som da vassoura entram de novo, como se nada tivesse acontecido.
+— O conselho será curto — diz. A voz não treme; ela não deixaria. — Não por você. Pela casa.
 
-Leon fica sentado com a mão no peito, onde o sino tocou.
+Vira-se para a porta. Para com a mão no ferro da maçaneta, sem olhar para trás.
 
-`🤝 Leon: vínculo 2 → 3, amistoso (a confissão dele e a prova sem palavras: intimidade de cena)`
+— Hugo vai saber por mim. Esta noite, depois do jantar. Não pelo pai, não pela cozinha, e não por você. — Uma pausa. — É o mínimo que uma mãe deve a um filho que perde a casa.
 
----
+Abre a porta. Otto se afasta contra a parede como se a parede pudesse engoli-lo.
 
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · tarde*
+No vão, Greta ainda diz, sem virar o rosto, numa voz tão baixa que só a sala ouve:
 
-O sino da capela bate o meio-dia, depois as duas, depois as três. A casa passa a tarde com as portas fechadas.
+— Você fala como Edric falava quando eu me casei com ele.
 
-Otto conta tudo aos pedaços, na antecâmara dos aposentos de Dante, entre um pano de lustrar e outro. Que a senhorita Goldhart ficou no jardim até o sino do meio-dia, sentada no banco das roseiras de inverno, e depois voltou para dentro sem dizer nada a ninguém, com Mestre Ivo um passo atrás. Que a viscondessa entrou no gabinete do visconde logo depois do almoço e a porta não abriu por quase uma hora. Que não se ouviu grito. Que isso, na opinião da cozinha, é pior.
+E sai. Os passos dela no corredor não apressam, não arrastam, e vão sumindo até não serem nada.
 
-— Ela saiu sem a criada, meu senhor — diz Otto, baixo. — E não foi para os aposentos dela.
+`🤝 Greta: continua fria (vínculo 0) · nova ferida: o filho da consorte a mandou pensar nas próprias ações, e ela não teve resposta`
 
-Batem à porta.
+Otto fica no vão da porta, o pano esquecido na mão, olhando para o corredor vazio. Depois, para Dante.
 
-Duas batidas, secas, espaçadas. Nenhum criado bate assim.
+— Meu senhor — diz, num fio de voz, e não sabe como terminar a frase.
 
-Otto abre. Fica um instante parado no vão, e depois se afasta encostado à parede, a cabeça baixa, o pano esquecido na mão.
+O sino da capela bate as quatro.
 
-Greta Silverhawk entra sozinha.
-
-Vestido cinza-escuro de casa, o cabelo preso sem um fio fora do lugar, as mãos cruzadas diante do corpo. Não olha os aposentos. Não olha Otto. Faz um gesto mínimo com dois dedos, e Otto sai e fecha a porta atrás de si sem fazer som.
-
-Ela fica de pé. Não aceitaria a cadeira, se oferecessem.
-
-— Seu pai me disse — começa, sem levantar a voz. — Em Wishiru, diante do castelão dos Eurus. Você, herdeiro. Você, com a moça Goldhart.
-
-Os nós dos dedos dela estão brancos. A voz, não.
-
-— Naturalmente, eu não vim discutir. Edric decidiu, e quem decide nesta casa é Edric. — Uma pausa, medida. — Vinte e sete anos eu fui a viscondessa desta casa, e em nenhum deles eu levantei a voz para a sua mãe. Também não vou começar com você.
-
-Ela dá um passo. Só um.
-
-— Eu vim perguntar uma coisa que seu pai não soube responder, porque nunca pensou nela. — Os olhos dela, cinzentos e secos, não piscam. — O que você vai fazer com os meus filhos?
-
-Espera. E, antes que o silêncio seja dele, completa:
-
-— O conselho da casa se reúne daqui a nove dias para os termos do casamento. Os homens de Hugo guardam a estrada; os anciãos ouvem Leon nas contas. Eu posso fazer esse conselho ser curto. — Inclina a cabeça um dedo. — Ou longo.
-
-Lá fora, na antecâmara, Otto não se mexe. Dá para ouvir que ele não se mexe.
-
-1. Responder pelos dois, com calma de rei: — Hugo fica com a estrada, senhora. Leon fica com o que ele quiser. Ninguém nesta casa vai ser humilhado por mim.
-2. Devolver a pergunta, como ao pai: — E o que a senhora quer para eles?
-3. Recusar o preço sem fechar a porta: — O conselho pode ser longo, senhora. Eu tenho tempo.
-4. Falar de Leon, só de Leon: — Leon já escolheu o próprio caminho. Pergunte a ele.
-5. [Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, ela mente?*
+1. Ir atrás de Clara, que esperou no jardim até o meio-dia, antes que o jantar a sente à frente dele.
+2. Procurar a mãe: — Mãe, Greta veio aqui. Quero que a senhora saiba por mim.
+3. Ir ao gabinete do pai contar a visita de Greta, antes que ela conte do jeito dela.
+4. Ficar nos aposentos até o jantar e deixar a casa vir até ele.
+5. [Aden] Perguntar ao pai, em pensamento: *Pai, o que ela vai dizer a Hugo esta noite?*
 6. Outra ação (descreva)
