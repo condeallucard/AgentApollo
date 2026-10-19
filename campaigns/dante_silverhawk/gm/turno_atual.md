@@ -1,52 +1,62 @@
-Dante não aceita a segunda troca de mãos vazias.
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*
 
-Os dedos da mão direita tocam a terra batida. A voz dele, baixa, enche o pátio — não é o silêncio de quem domina sem palavra; é canto, curto, para quem quiser ouvir:
+O sol ainda não passou do muro do pátio. A luz vem rasa, cor de palha, e deita a sombra das macieiras sobre a terra batida, onde a espada de Hugo ficou a três passos do dono, o fio virado para o céu.
 
-— Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.
+Dante baixa o arco de terra para junto da perna. A outra mão desce, aberta, até a altura do peito do irmão.
 
-`✨ arco de terra · canto curto · 💧 8 (4000→3992)`
+— Levanta. O mago já viu o suficiente.
 
-A terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo e pesado, a corda de areia compacta. Na direita, uma flecha de pedra se forma sozinha, ponta romba de propósito. Estalo de seixo. Sem coro. Sem luz azul. Cheiro de chão molhado.
+Mais nada. A mão fica ali, parada, sem pressa, como se pudesse esperar a manhã inteira.
 
-Na galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.
+Hugo olha a mão. Depois o antebraço esquerdo, onde o aço bateu há pouco. A pele está lisa. Nenhum corte, nenhum vergão, nenhum fio de azul.
 
-No banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra firme, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.
+Ele olha para o banco, onde está o mago. Para a galeria, onde está a Goldhart. O orgulho faz a conta mais depressa que a cabeça: recusar a mão diante deles é perder duas vezes.
 
-No batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.
+Hugo pega a mão.
 
-Dante ergue o arco sem apontar ainda.
+Dante puxa. Não há esforço. O corpo do primogênito, anos de esgrima, ombros de quem caça a cavalo, sobe do chão como um manto erguido de um cabide, e os pés de Hugo encontram a terra antes de ele decidir pô-los nela.
 
-— Se levante, então, meu irmão. O primeiro ataque é seu.
+Por um instante os dois ficam perto demais, a mão ainda presa. Hugo sente o aperto. Não é forte. É contido. É a mão de quem segurou o peso o tempo todo e escolheu não fechar.
 
-Hugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho não pede trégua.
+E é aí que ele entende.
 
-Ele desce o mesmo corte de cima — mais raiva, menos linha.
+Não foi sorte. Não foi truque de terra. O corte que acertou não serviu de nada, e as flechas que o derrubaram vieram rombas porque o irmão quis. Tudo o que aconteceu neste pátio aconteceu na medida que o terceiro escolheu.
 
-`🎲 Hugo (espada) → Dante: 1d20 = 20 · crítico natural · acerta apesar da escala`
+Hugo solta primeiro. A cor some do rosto dele e volta de uma vez, vermelha, até as orelhas.
 
-O aço encontra o antebraço esquerdo de Dante.
+— Você estava segurando.
 
-Não corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.
+Não é pergunta. A voz sai baixa, sem a provocação de sempre, e isso, nele, é mais estranho que o azul.
 
-`⚖️ Blut Vene (barreira): para o golpe · veias só no impacto`
+Ele se abaixa, pega a espada pela empunhadura e a embainha sem olhar a lâmina. Não pede outra. Não sai. Fica de pé, um passo ao lado, olhando o chão onde caiu.
 
-Hugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: terra ele já mediu; isto, na pele, não era terra; a mana do homem continua uma casca.
+No banco, Ivo abre o caderno sobre o joelho. Desta vez escreve: uma linha só, curta, e a pena ainda está molhada quando ele a guarda. O anel de safira gira meio dedo, devagar.
 
-Dante já move o arco.
+— Suficiente para hoje, jovem senhor — diz, macio, inclinando a cabeça. — Para hoje.
 
-A flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. O aço voa da mão de Hugo. A segunda flecha — já na corda sem ele ter pedido alto — bate no peito com a ponta romba e derruba o primogênito de costas na terra batida, o ar outra vez fora do corpo. Sem sangue. Sem osso quebrado.
+O sorriso de academia está no lugar. Os olhos, não: estão no antebraço esquerdo de Dante, e ficam lá um batimento além do que a cortesia permite.
 
-`🎲 flechas do arco de terra (não letal): sucesso automático pela escala · desarme e queda`
+Na galeria, Clara não aplaude. Os lábios dela se movem quase sem som: números, uma soma longa, o tipo de conta que se faz antes de assinar alguma coisa. A boca para. Ela olha Dante como quem chegou a um resultado que não esperava e ainda não sabe se gosta dele.
 
-Hugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.
+Leon solta o ar que segurava desde o primeiro golpe e olha de Hugo para Dante e de volta, depressa, como quem relê uma página.
 
-Ivo não escreveu. A boca dele se move uma vez, sem voz: terra — a mana que um Santo não lê — e a pele que acendeu azul.
+Mila tira a mão do punho da espada. Junto ao poço, Otto não se mexe.
 
-Aden, no batente, mangas vazias, conta o silêncio.
+Aden está no batente da porta do pátio, onde estava. O manto branco não se moveu; as mangas vazias pendem retas. De olhos fechados, ele inclina a cabeça na direção do banco do mago, como quem escuta uma panela começar a ferver.
 
-1. Baixar o arco: — Chega, Hugo.
-2. Oferecer a mão: — Levanta. O mago já viu o suficiente.
-3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.
-4. Dispensar o arco e sair: — O treino acabou.
-5. Olhar a galeria: — Senhorita. Leon. A manhã continua.
+A voz chega de lá, do batente, baixa, em três batidas:
+
+*O mago pôs mana na safira quando a pele acendeu. Mediu. Não leu.*
+
+E, depois de um silêncio, sem sair do lugar:
+
+*O anel ainda está aceso.*
+
+O pátio volta a ter som. Um galo atrás dos estábulos. A corrente do poço. O arco de terra pesando na mão de Dante, ainda inteiro.
+
+1. Responder a Hugo: — Sempre.
+2. Perguntar a Ivo: — O que a safira lhe disse, Mestre Ivo?
+3. Ir até a galeria: — Senhorita. A conta fechou?
+4. Desfazer o arco e chamar Otto: — Otto. Água para o meu irmão.
+5. Responder ao pai em pensamento: — Que meça.
 6. Outra ação (descreva)

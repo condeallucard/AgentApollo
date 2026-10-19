@@ -11,16 +11,19 @@
   "plan": null,
   "intentions": [
     "Escrever ao castelão com cuidado",
-    "Pesar multi-elemento e a anomalia na pele"
+    "Medir o antebraço de novo quando houver ocasião"
   ],
-  "mood": "alerta, calculando a carta",
+  "mood": "curioso, contido",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000043",
-    "decision": "Pelo papel NPC após nat20: mede terra + mana ilegível + veias azuis no impacto",
-    "uses_knowledge": []
+    "turn": "T000045",
+    "decision": "Pelo papel NPC (cortês, curioso, ambicioso): lê o encerramento como recado para ele; escreve uma linha; aceita com cortesia que deixa a porta aberta ('Para hoje')",
+    "uses_knowledge": [
+      "K0369",
+      "K0386"
+    ]
   },
   "reflections": [
     {
@@ -39,5 +42,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000040"
+  "last_appearance_turn": "T000045"
 }

@@ -187,6 +187,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante oferece a mão a Hugo no chão e diz: 'Levanta. O mago já viu o suficiente.' Hugo aceita a mão diante do mago e da Goldhart; Dante o ergue sem esforço; Hugo diz 'Você estava segurando', embainha a espada e não pede outra. Ivo escreve uma linha e diz 'Suficiente para hoje, jovem senhor. Para hoje.'",
+      "witnesses": [
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000070",
+      "turn": "T000045",
+      "day": 162002,
+      "minute": 380,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do batente, diz a Dante que o mago pôs mana na safira quando a pele acendeu: mediu e não leu; o anel ainda está aceso",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Ivo passou mana pela safira no impacto, mediu a pele e não leu; o anel ainda guarda a mana acesa"
+      },
+      "id": "E000071",
+      "turn": "T000045",
+      "day": 162002,
+      "minute": 380,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -19,14 +19,17 @@
     "Saber o que foi o azul",
     "Ver se ele cobra o nome ou divide"
   ],
-  "mood": "aberta em silêncio, recalculando",
+  "mood": "recalculando, interessada a contragosto",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000040",
-    "decision": "Pelo papel NPC: viu terra e o azul; a conta fica mais longa",
-    "uses_knowledge": []
+    "turn": "T000045",
+    "decision": "Pelo papel NPC: faz a conta de cabeça (nervosa); o resultado muda o que ela pensa do terceiro filho",
+    "uses_knowledge": [
+      "K0370",
+      "K0387"
+    ]
   },
   "reflections": [
     {
@@ -55,5 +58,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000040"
+  "last_appearance_turn": "T000045"
 }

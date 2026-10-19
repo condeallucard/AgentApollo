@@ -10,17 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Não sair se Hugo gritar",
     "Guardar o que viu"
   ],
-  "mood": "preocupado",
+  "mood": "aliviado, curioso",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000040",
-    "decision": "Não sai; viu o azul",
-    "uses_knowledge": []
+    "turn": "T000045",
+    "decision": "Alívio; observa os dois irmãos",
+    "uses_knowledge": [
+      "K0371",
+      "K0388"
+    ]
   },
   "reflections": [
     {
@@ -41,5 +43,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000040"
+  "last_appearance_turn": "T000045"
 }

@@ -1,0 +1,328 @@
+{
+  "turn": "T000045",
+  "session": "S0005",
+  "base_revision": 44,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 378
+  },
+  "player_input": "— Levanta. O mago já viu o suficiente. (oferece a mão; quer que Hugo perceba que Dante é muito mais forte)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "Dante oferece a mão a Hugo ('— Levanta. O mago já viu o suficiente.'); quer que Hugo perceba que Dante é muito mais forte"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md",
+    "universes/mushoku_tensei/rules/origins.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a mão oferecida não tem resistência; a percepção de Hugo é dedução do NPC pelo que ele viveu (K0372, K0326) e pelo aperto contido (FOR 24 sobre-humano), não teste social; nenhuma regra pede check. Hugo decide aceitar pela personalidade/meta (rpg-npc-act). Aden cumpre o PATRON_STINGY com bênção pequena (informação, Olhos do Pai I), sem testemunha não-PC no evento. Fala do jogador sem correção",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC (orgulhoso, mau perdedor, assustado por baixo da raiva; meta herdeiro): recusar a mão diante do mago e da Goldhart seria perder duas vezes — aceita. No aperto contido, deduz que Dante é muito mais forte e segurou tudo; diz 'Você estava segurando', embainha, não pede outra, fica",
+      "uses_knowledge": [
+        "K0372",
+        "K0326",
+        "K0385"
+      ],
+      "agent_state": {
+        "mood": "humilhado e lúcido; medo frio no lugar da raiva",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart",
+          "Entender quanto o terceiro esconde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC (cortês, curioso, ambicioso): lê o encerramento como recado para ele; escreve uma linha; aceita com cortesia que deixa a porta aberta ('Para hoje')",
+      "uses_knowledge": [
+        "K0369",
+        "K0386"
+      ],
+      "agent_state": {
+        "mood": "curioso, contido",
+        "intentions": [
+          "Escrever ao castelão com cuidado",
+          "Medir o antebraço de novo quando houver ocasião"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: faz a conta de cabeça (nervosa); o resultado muda o que ela pensa do terceiro filho",
+      "uses_knowledge": [
+        "K0370",
+        "K0387"
+      ],
+      "agent_state": {
+        "mood": "recalculando, interessada a contragosto",
+        "intentions": [
+          "Saber o que foi o azul",
+          "Ver se ele cobra o nome ou divide"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Alívio; observa os dois irmãos",
+      "uses_knowledge": [
+        "K0371",
+        "K0388"
+      ],
+      "agent_state": {
+        "mood": "aliviado, curioso",
+        "intentions": [
+          "Guardar o que viu"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Tira a mão da espada: o pátio não vira sangue",
+      "uses_knowledge": [
+        "K0373",
+        "K0389"
+      ],
+      "agent_state": {
+        "mood": "leal, alerta ao mago",
+        "intentions": [
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono (graça livre, Olhos do Pai): oferece sem pedido uma verdade curta sobre a mana do mago",
+      "uses_knowledge": [
+        "K0374"
+      ],
+      "agent_state": {
+        "mood": "sereno, atento ao mago",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O terceiro é muito mais forte do que eu; segurou a força o tempo todo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro encerrou o treino por minha causa: não quer que eu meça mais",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante ergueu Hugo do chão sem esforço e encerrou o treino por causa do mago; Hugo disse que ele estava segurando",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dan ergueu o Hugo com uma mão; o Hugo disse que ele estava segurando e não pediu outra",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O senhor ergueu o primogênito e encerrou; o primogênito embainhou",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O mago passou mana pela safira no impacto, mediu a pele e não leu; o anel ainda está aceso",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante oferece a mão a Hugo no chão e diz: 'Levanta. O mago já viu o suficiente.' Hugo aceita a mão diante do mago e da Goldhart; Dante o ergue sem esforço; Hugo diz 'Você estava segurando', embainha a espada e não pede outra. Ivo escreve uma linha e diz 'Suficiente para hoje, jovem senhor. Para hoje.'",
+      "witnesses": [
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do batente, diz a Dante que o mago pôs mana na safira quando a pele acendeu: mediu e não leu; o anel ainda está aceso",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Ivo passou mana pela safira no impacto, mediu a pele e não leu; o anel ainda guarda a mana acesa"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dante ergue Hugo pela mão ('Levanta. O mago já viu o suficiente.'); Hugo percebe que o irmão segurou tudo: 'Você estava segurando'; Ivo escreve e diz 'Para hoje'; Aden: o mago mediu pela safira e não leu",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "time_label": "amanhecer, pátio de treino do Solar Silverhawk",
+    "situation": "Hugo de pé, espada embainhada, calado ao lado de Dante após perceber que o irmão segurou a força. Ivo escreveu uma linha e encerrou 'para hoje', de olho no antebraço. Clara terminou uma conta de cabeça. Aden avisou que Ivo mediu pela safira e não leu. Erd Bogen ainda na mão de Dante",
+    "last_image": "Hugo olhando o chão onde caiu; a pena de Ivo molhada; o anel de safira aceso; o arco de terra ainda inteiro na mão de Dante",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_clara",
+      "npc_leon",
+      "npc_mila",
+      "npc_aden",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder a Hugo: — Sempre.",
+      "Perguntar a Ivo: — O que a safira lhe disse, Mestre Ivo?",
+      "Ir até a galeria: — Senhorita. A conta fechou?",
+      "Desfazer o arco e chamar Otto: — Otto. Água para o meu irmão.",
+      "Responder ao pai em pensamento: — Que meça."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*\n\nO sol ainda não passou do muro do pátio. A luz vem rasa, cor de palha, e deita a sombra das macieiras sobre a terra batida, onde a espada de Hugo ficou a três passos do dono, o fio virado para o céu.\n\nDante baixa o arco de terra para junto da perna. A outra mão desce, aberta, até a altura do peito do irmão.\n\n— Levanta. O mago já viu o suficiente.\n\nMais nada. A mão fica ali, parada, sem pressa, como se pudesse esperar a manhã inteira.\n\nHugo olha a mão. Depois o antebraço esquerdo, onde o aço bateu há pouco. A pele está lisa. Nenhum corte, nenhum vergão, nenhum fio de azul.\n\nEle olha para o banco, onde está o mago. Para a galeria, onde está a Goldhart. O orgulho faz a conta mais depressa que a cabeça: recusar a mão diante deles é perder duas vezes.\n\nHugo pega a mão.\n\nDante puxa. Não há esforço. O corpo do primogênito, anos de esgrima, ombros de quem caça a cavalo, sobe do chão como um manto erguido de um cabide, e os pés de Hugo encontram a terra antes de ele decidir pô-los nela.\n\nPor um instante os dois ficam perto demais, a mão ainda presa. Hugo sente o aperto. Não é forte. É contido. É a mão de quem segurou o peso o tempo todo e escolheu não fechar.\n\nE é aí que ele entende.\n\nNão foi sorte. Não foi truque de terra. O corte que acertou não serviu de nada, e as flechas que o derrubaram vieram rombas porque o irmão quis. Tudo o que aconteceu neste pátio aconteceu na medida que o terceiro escolheu.\n\nHugo solta primeiro. A cor some do rosto dele e volta de uma vez, vermelha, até as orelhas.\n\n— Você estava segurando.\n\nNão é pergunta. A voz sai baixa, sem a provocação de sempre, e isso, nele, é mais estranho que o azul.\n\nEle se abaixa, pega a espada pela empunhadura e a embainha sem olhar a lâmina. Não pede outra. Não sai. Fica de pé, um passo ao lado, olhando o chão onde caiu.\n\nNo banco, Ivo abre o caderno sobre o joelho. Desta vez escreve: uma linha só, curta, e a pena ainda está molhada quando ele a guarda. O anel de safira gira meio dedo, devagar.\n\n— Suficiente para hoje, jovem senhor — diz, macio, inclinando a cabeça. — Para hoje.\n\nO sorriso de academia está no lugar. Os olhos, não: estão no antebraço esquerdo de Dante, e ficam lá um batimento além do que a cortesia permite.\n\nNa galeria, Clara não aplaude. Os lábios dela se movem quase sem som: números, uma soma longa, o tipo de conta que se faz antes de assinar alguma coisa. A boca para. Ela olha Dante como quem chegou a um resultado que não esperava e ainda não sabe se gosta dele.\n\nLeon solta o ar que segurava desde o primeiro golpe e olha de Hugo para Dante e de volta, depressa, como quem relê uma página.\n\nMila tira a mão do punho da espada. Junto ao poço, Otto não se mexe.\n\nAden está no batente da porta do pátio, onde estava. O manto branco não se moveu; as mangas vazias pendem retas. De olhos fechados, ele inclina a cabeça na direção do banco do mago, como quem escuta uma panela começar a ferver.\n\nA voz chega de lá, do batente, baixa, em três batidas:\n\n*O mago pôs mana na safira quando a pele acendeu. Mediu. Não leu.*\n\nE, depois de um silêncio, sem sair do lugar:\n\n*O anel ainda está aceso.*\n\nO pátio volta a ter som. Um galo atrás dos estábulos. A corrente do poço. O arco de terra pesando na mão de Dante, ainda inteiro.\n\n1. Responder a Hugo: — Sempre.\n2. Perguntar a Ivo: — O que a safira lhe disse, Mestre Ivo?\n3. Ir até a galeria: — Senhorita. A conta fechou?\n4. Desfazer o arco e chamar Otto: — Otto. Água para o meu irmão.\n5. Responder ao pai em pensamento: — Que meça.\n6. Outra ação (descreva)",
+  "revision_after": 45,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 380,
+    "label": "K450 Primavera 3, 06:20"
+  },
+  "assigned": {
+    "events": [
+      "E000070",
+      "E000071"
+    ],
+    "knowledge": [
+      "K0376",
+      "K0377",
+      "K0378",
+      "K0379",
+      "K0380",
+      "K0381",
+      "K0382",
+      "K0383",
+      "K0384",
+      "K0385",
+      "K0386",
+      "K0387",
+      "K0388",
+      "K0389",
+      "K0390"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T18:18:22+00:00",
+  "seal": "522920c6ac6a55e25466eff1a320d115d1e9c62dcbe605822f2fe434a554eae6"
+}

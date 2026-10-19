@@ -10,17 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender o que parou a espada",
-    "Não parecer fraco diante da Goldhart"
+    "Não parecer fraco diante da Goldhart",
+    "Entender quanto o terceiro esconde"
   ],
-  "mood": "derrotado, assustado por baixo da raiva",
+  "mood": "humilhado e lúcido; medo frio no lugar da raiva",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000043",
-    "decision": "Pelo papel NPC após nat20: acertou e mesmo assim caiu; viu o azul",
-    "uses_knowledge": []
+    "turn": "T000045",
+    "decision": "Pelo papel NPC (orgulhoso, mau perdedor, assustado por baixo da raiva; meta herdeiro): recusar a mão diante do mago e da Goldhart seria perder duas vezes — aceita. No aperto contido, deduz que Dante é muito mais forte e segurou tudo; diz 'Você estava segurando', embainha, não pede outra, fica",
+    "uses_knowledge": [
+      "K0372",
+      "K0326",
+      "K0385"
+    ]
   },
   "reflections": [
     {
@@ -41,5 +45,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000040"
+  "last_appearance_turn": "T000045"
 }

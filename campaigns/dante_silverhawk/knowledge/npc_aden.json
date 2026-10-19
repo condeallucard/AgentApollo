@@ -497,6 +497,26 @@
         "day": 162002,
         "turn": "T000043"
       }
+    },
+    {
+      "belief": "Aden, do batente, diz a Dante que o mago pôs mana na safira quando a pele acendeu: mediu e não leu; o anel ainda está aceso",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0383",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
     }
   ]
 }

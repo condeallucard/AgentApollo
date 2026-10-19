@@ -1458,6 +1458,65 @@
         "day": 162002,
         "turn": "T000043"
       }
+    },
+    {
+      "belief": "Dante oferece a mão a Hugo no chão e diz: 'Levanta. O mago já viu o suficiente.' Hugo aceita a mão diante do mago e da Goldhart; Dante o ergue sem esforço; Hugo diz 'Você estava segurando', embainha a espada e não pede outra. Ivo escreve uma linha e diz 'Suficiente para hoje, jovem senhor. Para hoje.'",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000070",
+      "confidence": "high",
+      "id": "K0380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
+    },
+    {
+      "belief": "Aden, do batente, diz a Dante que o mago pôs mana na safira quando a pele acendeu: mediu e não leu; o anel ainda está aceso",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0384",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
+    },
+    {
+      "belief": "O mago passou mana pela safira no impacto, mediu a pele e não leu; o anel ainda está aceso",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0390",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
     }
   ]
 }

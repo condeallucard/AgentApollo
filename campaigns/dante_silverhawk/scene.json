@@ -11,26 +11,26 @@
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado. Ivo, Clara, Leon e Mila viram veias azuis no antebraço de Dante no impacto (crítico natural de Hugo). Dante decide o próximo passo",
+  "situation": "Hugo de pé, espada embainhada, calado ao lado de Dante após perceber que o irmão segurou a força. Ivo escreveu uma linha e encerrou 'para hoje', de olho no antebraço. Clara terminou uma conta de cabeça. Aden avisou que Ivo mediu pela safira e não leu. Erd Bogen ainda na mão de Dante",
   "recent": [
-    "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
     "Amanhecer do dia 3: Dante desce ao pátio; Hugo e Ivo esperam; Clara e Leon na galeria; Mila no arco; Hugo provoca; o treino ainda não começou",
     "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul",
     "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul",
-    "Aden ganha profile.fixed: sem mãos, olhos sempre fechados"
+    "Aden ganha profile.fixed: sem mãos, olhos sempre fechados",
+    "Dante ergue Hugo pela mão ('Levanta. O mago já viu o suficiente.'); Hugo percebe que o irmão segurou tudo: 'Você estava segurando'; Ivo escreve e diz 'Para hoje'; Aden: o mago mediu pela safira e não leu"
   ],
-  "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; um fio azul que já sumiu do antebraço",
+  "last_image": "Hugo olhando o chão onde caiu; a pena de Ivo molhada; o anel de safira aceso; o arco de terra ainda inteiro na mão de Dante",
   "pending_menu": {
     "options": [
-      "Baixar o arco: — Chega, Hugo.",
-      "Oferecer a mão: — Levanta. O mago já viu o suficiente.",
-      "Falar com Ivo: — Mestre Ivo. Anote o que quiser.",
-      "Dispensar o arco e sair: — O pátio está pago.",
-      "Olhar a galeria: — Senhorita. Leon. A manhã continua."
+      "Responder a Hugo: — Sempre.",
+      "Perguntar a Ivo: — O que a safira lhe disse, Mestre Ivo?",
+      "Ir até a galeria: — Senhorita. A conta fechou?",
+      "Desfazer o arco e chamar Otto: — Otto. Água para o meu irmão.",
+      "Responder ao pai em pensamento: — Que meça."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000040"
+    "served_turn": "T000045"
   },
   "pending_question": null,
-  "updated_turn": "T000044"
+  "updated_turn": "T000045"
 }

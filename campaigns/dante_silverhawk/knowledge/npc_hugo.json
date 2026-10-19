@@ -668,6 +668,45 @@
         "day": 162002,
         "turn": "T000043"
       }
+    },
+    {
+      "belief": "Dante oferece a mão a Hugo no chão e diz: 'Levanta. O mago já viu o suficiente.' Hugo aceita a mão diante do mago e da Goldhart; Dante o ergue sem esforço; Hugo diz 'Você estava segurando', embainha a espada e não pede outra. Ivo escreve uma linha e diz 'Suficiente para hoje, jovem senhor. Para hoje.'",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000070",
+      "confidence": "high",
+      "id": "K0381",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
+    },
+    {
+      "belief": "O terceiro é muito mais forte do que eu; segurou a força o tempo todo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0385",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000045"
+      }
     }
   ]
 }

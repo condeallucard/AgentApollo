@@ -10,19 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar o mago",
-    "Proteger o senhor se o pátio virar sangue"
+    "Vigiar o mago"
   ],
-  "mood": "leal, tensa",
+  "mood": "leal, alerta ao mago",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000040",
-    "decision": "Viu o azul; mão na espada, sem intervir",
-    "uses_knowledge": []
+    "turn": "T000045",
+    "decision": "Tira a mão da espada: o pátio não vira sangue",
+    "uses_knowledge": [
+      "K0373",
+      "K0389"
+    ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000040"
+  "last_appearance_turn": "T000045"
 }
