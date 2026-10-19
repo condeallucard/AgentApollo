@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, itens 26 e 27 primeiro. Feito e no main: os 9 atritos do replay da poda (00d222e; docs/research/replay_poda_atritos.md) e os 2 do Grok do T000048–T000052 (7eaaf79; docs/research/grokbot_dante_t48_t52.md: SPEAKER na auditoria de narração, SUMMARY_MAY_LEAK só com pensamento narrado). Ver se chegou leva nova do Grok: git fetch e git diff b644847 origin/mestre-grokbot -- dev/achados_grokbot.md. Regras agnósticas (pedido do autor); orçamento 178 948 de 179 000 (texto novo se paga cortando regra repetida). Perguntar ao autor se colou o OOC no SESSÃO e o recado no Grok das duas levas de 2026-10-19, noite (estão na resposta final da conversa). Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-19 21:07 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 28 primeiro. Chegou leva nova do Grok (aa3faf0, dante T000051–T000062), 5 abertos ainda não trabalhados: git diff b644847 aa3faf0 -- dev/achados_grokbot.md. São: convocação em cena sem registro (ordem relativa 'depois do desjejum'); AGENCY falso dentro de fala de NPC; 'Pai' ambíguo no menu (pai x patrono); errata de menu de turno selado; e a bênção devida do graca_livre, que o Grok reescreveu com a intenção atribuída ao autor (livre quando quiser, com mínimo garantido depois do PATRON_STINGY e máximo contra o excesso) e que contradiz a decisão do pop-up de 2026-10-19 (oferta na cena em que ele age, 00d222e): mostrar os dois lados e perguntar ao autor de novo. Feito e no main: replay da poda (00d222e) e Grok T48–T52 (7eaaf79). Regras agnósticas; orçamento 178 948 de 179 000. Perguntar se colou o OOC e o recado das levas da noite de 2026-10-19. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-19 23:39 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -208,6 +208,15 @@
    (`narration.md` §1) e `SPEAKER` na auditoria de narração. `SUMMARY_MAY_LEAK` só quando o summary narra o
    pensamento (`narration.json#summary_mind_verbs`; 13 avisos → 6, os 5 reais ficam). Regras: 178 948 de 179 000.
    Recado ao Grok e OOC do SESSÃO entregues no chat. Grok lido até `b644847`.
+28. **Achados novos do Grok, chegados no fechamento (abertos, não trabalhados):** `origin/mestre-grokbot` em `aa3faf0`
+   (`git diff b644847 aa3faf0 -- dev/achados_grokbot.md`; dante T000051–T000062). O Grok já moveu os do T48–T52
+   para Resolvidos. Abertos: (1) convocação em cena sem registro ("No gabinete, depois do desjejum": o `schedule`
+   pede dia ou período, não gatilho relativo); (2) `AGENCY` falso dentro de fala de NPC ("— Você pensa como um
+   senhor"); (3) "Pai" ambíguo no menu (pai de sangue × patrono); (4) errata de menu de turno selado; (5) bênção
+   devida do `graca_livre`, que o Grok reescreveu com a intenção atribuída ao autor: livre quando quiser, mínimo
+   garantido depois do `PATRON_STINGY` (erro, não aviso) e máximo contra o excesso da Klein. **Isso contradiz a
+   decisão do pop-up de 2026-10-19 (oferta na cena em que ele age, `00d222e`):** mostrar os dois lados ao autor e
+   perguntar de novo (lição de 2026-10-19 no fluxo do Dev).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
