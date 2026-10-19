@@ -63,7 +63,8 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         fenced = bool(first) and text[:first.start()].count("```") % 2 == 1  # achado do Grok Bot, dante_silverhawk T000020
         add("MENU", not missing and free and len(menu["options"]) == 5 and not fenced,
             "menu em bloco de código: linhas numeradas simples" if fenced else
-            "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'}")
+            "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'} (turno que emendou no "
+                                            f"seguinte vai com menu null)")
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
     # o d100 do oráculo também é rolagem visível, na linha 🔮 (achado do Grok Bot, dante_silverhawk T000020)
     rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
@@ -71,7 +72,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         roll_lines = [ln for ln in text.splitlines() if "🎲" in ln or "🔮" in ln]
         unseen = [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in roll_lines)]
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
-        add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem linha 🎲/🔮: {unseen}" + ("" if prov else "; falta a linha ⚙️"))
+        add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem a linha 🎲/🔮 com o total (o 🔮 leva o d100): {unseen}" + ("" if prov else "; falta a linha ⚙️"))
     sourced = [r for r in turn.get("rolls", []) or [] if "derived" in r]  # registro anterior às formas não tem o campo
     if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]

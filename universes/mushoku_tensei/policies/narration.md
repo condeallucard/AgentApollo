@@ -172,9 +172,10 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    decide (fim do turno) e o 📅 que ele tem marcado; o `narration_dna`
    muda formato e repetição.
 2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
-   (o 🔮 antes do trecho que decide): 🎲 e ⚙️ (`gm/dice_and_oracle.md`).
+   (o 🔮, com o d100, antes do trecho que decide): 🎲 e ⚙️ (`gm/dice_and_oracle.md`).
 3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
-4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38). As
+4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
+   turno que emenda no seguinte vai sem (`menu: null`). As
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
    ou de corte, incluir leitura de facções.
@@ -190,8 +191,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    abrir ou desligar poder sempre ligado como preço ou condição para agir,
    nem de opção que contrarie o estilo de luta da régua 📏
    (`profile.combat_style`), como pôr arma na mão de quem luta sem ela. Na
-   dúvida sobre o que o poder permite, a leitura generosa; limite novo se
-   negocia fora da cena.
+   dúvida, a interpretação generosa (`gm_conduct.md`).
    **Opção não traz o que é do jogador:** nem a marca de um NPC (quem a
    comenta é o jogador), nem o saber da Terra do PC (o que um gesto é, de
    onde vem); a prosa mostra o que um nativo veria
