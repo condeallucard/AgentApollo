@@ -1,4 +1,4 @@
-# Handoff do Dev — achados do Grok (dante T3–T22) resolvidos; dado no ponto da história, ficha nova com CA derivada, meta fora do mundo vivo; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T43) resolvidos; ofício social dos dois lados, agendado até a cena, traço fixo, barreira no golpe que pousa, 3+ ranks abaixo não chega; j3 pausado no T07 de 30 (2026-10-19)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
 > Leia inteiro antes de agir; **comece pelo item 25**, depois o 24. O chat SESSÃO segue em **JOGO** (o autor joga nele):
@@ -190,6 +190,11 @@
    **Os 15 do T000027–T000038** (`a6aa8c4`; feitos, `c9459ae`, `docs/research/grokbot_dante_t27_t38.md`): agendado
    vencido até a cena com `--fulfills` e traço fixo `profile.fixed` (decisões do autor), `TURN_EMPTY`, config pelo
    JSON Merge Patch, `--uses @k<n>`, som com variedade, `campaigns/<id>/gm/`. Regras: 178 989 de 179 000.
+   **Os do T000038–T000043** (`2003eb7`, `5a8dca8`; feitos em `855a8ad`, `docs/research/grokbot_dante_t27_t38.md` §"Depois"): barreira
+   só no golpe que pousa (escala → acerto → reação → barreira; bug); atacante 2 ranks abaixo rola com desvantagem, 3+
+   não chega sem dado (`auto_failure`; decisão do autor, que reconfirmou depois de o Grok gravar outra versão; o
+   T000043 dele fica como exceção da regra provisória); o 20 natural segue sem reação; `engine scale` com monstro.
+   Regras: 178 992 de 179 000. OOC do SESSÃO e recado ao Grok entregues no chat (perguntar se colou).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
