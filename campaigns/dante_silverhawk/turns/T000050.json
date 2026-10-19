@@ -1,0 +1,244 @@
+{
+  "turn": "T000050",
+  "session": "S0005",
+  "base_revision": 48,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 386
+  },
+  "player_input": "“Como quiser, Mestre Ivo.” (aprova a carta) e pede para ir ao próximo momento",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_ivo"
+    ],
+    "summary": "Aprova a carta de Ivo ('Como quiser, Mestre Ivo.'); fim da cena do pátio"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    "gm/time_and_world.md",
+    "gm/patron.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da cena do pátio. Greta na janela: intenção já registrada no agent state dela ('Acompanhar de longe o treino de amanhã'), sem oráculo. Aden: iniciativa vencida, age → bênção pequena obrigatória (informação). Sem dado",
+  "npc_decisions": [
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC: aprovado, despede-se cortês até o desjejum; vai escrever",
+      "uses_knowledge": [
+        "K0428"
+      ],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Escrever ao castelão: mana de cor própria presa à pele como Touki; impenetrável",
+          "Ver o terceiro lançar sem canto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Sai calado para a casa, sem bater porta: não dá ao mago nem à Goldhart mais nada para ver",
+      "uses_knowledge": [
+        "K0424"
+      ],
+      "agent_state": {
+        "mood": "humilhado e lúcido",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart",
+          "Entender quanto o terceiro esconde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pela intenção registrada ('acompanhar de longe o treino'): assistiu da janela; fecha a cortina",
+      "uses_knowledge": [
+        "K0291"
+      ],
+      "agent_state": {
+        "mood": "fria, ferida pelo filho",
+        "intentions": [
+          "Proteger Hugo de si mesmo",
+          "Fazer o conselho curto, pela casa"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Iniciativa vencida, em cena (graça livre): oferece sem pedido o que viu na janela",
+      "uses_knowledge": [
+        "K0420"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "sereno",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ],
+        "next_initiative": {
+          "day": 162005
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Vi da janela: Hugo acertou o terceiro e mesmo assim caiu; o terceiro o ergueu pela mão diante do mago e da Goldhart",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Greta assistiu ao treino da janela da ala leste desde o primeiro golpe; viu Hugo cair, não a safira",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aprova a carta: 'Como quiser, Mestre Ivo.' Ivo diz que escreverá bem e se despede até o desjejum, saudando também Hugo; Hugo sai calado para a casa; Clara acena e desce com Leon ('Dan. Depois você me conta'); Mila: dois armados no pátio, agora só ela; Otto: a água quente está pronta. Fim do treino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Greta assistiu ao treino da janela da ala leste desde o primeiro golpe: viu Hugo acertar e mesmo assim cair, e o terceiro erguê-lo; de longe não viu a safira nem o azul",
+      "witnesses": [],
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do batente, diz a Dante que a primeira esposa viu o treino da janela desde o primeiro golpe: não viu a safira, viu o filho cair",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Greta assistiu ao treino da janela da ala leste desde o primeiro golpe"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dante aprova a carta de Ivo; o pátio esvazia (Hugo calado, Clara acena, Leon 'depois me conta', Mila, Otto); Aden: Greta viu tudo da janela",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4
+  },
+  "scene": {
+    "time_label": "alvorada, pátio de treino do Solar Silverhawk (esvaziando)",
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_otto",
+      "npc_aden"
+    ]
+  },
+  "menu": null,
+  "mentions": [
+    "pc_dante",
+    "npc_ivo",
+    "npc_hugo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
+    "npc_otto",
+    "npc_aden",
+    "npc_greta",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · alvorada*\n\nDante abaixa o braço. A manga cai sobre o pulso e cobre a pele lisa.\n\n— Como quiser, Mestre Ivo.\n\nIvo se curva, a mão do anel sobre o peito, uma reverência de academia, nem um dedo mais funda do que a cortesia pede.\n\n— Então escreverei bem, jovem senhor. — Ajeita o caderno debaixo do braço. — Até o desjejum.\n\nVira-se para o primogênito e inclina a cabeça do mesmo jeito, exato:\n\n— Senhor Hugo.\n\nHugo não responde. Recolhe a camisa do banco, joga-a no ombro e atravessa o pátio na direção da casa sem olhar para trás. Não bate a porta. Isso, nele, diz mais que a porta batida.\n\nNa galeria, Clara se levanta, alisa a saia uma vez e encontra o olhar de Dante por cima do parapeito. Não sorri. Acena com o queixo, curto, como quem assina embaixo de alguma coisa, e desce a escada com Leon atrás.\n\nLeon para no último degrau.\n\n— Dan. Depois você me conta.\n\nNão espera resposta. Sobe os óculos com o nó do dedo e some atrás de Clara.\n\nMila vem do arco até o meio do pátio e para a dois passos do senhor, a mão no punho da espada.\n\n— Dois armados no pátio, meu senhor. — Toca o punho uma vez. — Agora só eu.\n\nJunto ao poço, Otto ergue o balde que encheu sem ninguém pedir.\n\n— A água quente está pronta, meu senhor. Para quando o senhor se lembrar que é gente.\n\nO pátio esvazia. Ficam os seixos do arco, a marca das costas de Hugo na terra batida e o sol, que enfim passa do muro e acende as macieiras de ouro.\n\nNo batente, Aden não se moveu. De olhos fechados, ele vira o rosto para o alto da casa, para a ala leste, onde as janelas ainda guardam a sombra da noite. A manga vazia oscila uma vez, apontando sem apontar.\n\nA voz chega de lá, baixa, em três batidas:\n\n*A primeira esposa viu da janela. Desde o primeiro golpe. Não viu a safira; viu o filho cair.*\n\nLá em cima, uma cortina se fecha.",
+  "revision_after": 49,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 390,
+    "label": "K450 Primavera 3, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000076",
+      "E000077",
+      "E000078"
+    ],
+    "knowledge": [
+      "K0430",
+      "K0431",
+      "K0432",
+      "K0433",
+      "K0434",
+      "K0435",
+      "K0436",
+      "K0437",
+      "K0438",
+      "K0439",
+      "K0440",
+      "K0441"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T20:01:47+00:00",
+  "seal": "7994e0e749927efc719e6cba3891672494e02c226bebbad979904eb8d9d3c8ef"
+}

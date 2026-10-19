@@ -557,6 +557,26 @@
         "day": 162002,
         "turn": "T000048"
       }
+    },
+    {
+      "belief": "Aden, do batente, diz a Dante que a primeira esposa viu o treino da janela desde o primeiro golpe: não viu a safira, viu o filho cair",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000078",
+      "confidence": "high",
+      "id": "K0438",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
     }
   ]
 }

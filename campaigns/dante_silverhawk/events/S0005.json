@@ -347,6 +347,105 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aprova a carta: 'Como quiser, Mestre Ivo.' Ivo diz que escreverá bem e se despede até o desjejum, saudando também Hugo; Hugo sai calado para a casa; Clara acena e desce com Leon ('Dan. Depois você me conta'); Mila: dois armados no pátio, agora só ela; Otto: a água quente está pronta. Fim do treino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000076",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Greta assistiu ao treino da janela da ala leste desde o primeiro golpe: viu Hugo acertar e mesmo assim cair, e o terceiro erguê-lo; de longe não viu a safira nem o azul",
+      "witnesses": [],
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000077",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 390,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, do batente, diz a Dante que a primeira esposa viu o treino da janela desde o primeiro golpe: não viu a safira, viu o filho cair",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação (Olhos do Pai): Greta assistiu ao treino da janela da ala leste desde o primeiro golpe"
+      },
+      "id": "E000078",
+      "turn": "T000050",
+      "day": 162002,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Desjejum da casa no salão: Edric pergunta a Ivo se o treino lhe serviu; Ivo responde diante da mesa que o terceiro tem mana de cor própria presa à pele como Touki, que nem a pedra dele passa, e que é o que escreverá ao castelão; Greta diz que Hugo acertou, pelo que viu da janela; Isolde toca o pulso de Dante; Edric: 'Meu terceiro. No gabinete, depois do desjejum.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000079",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

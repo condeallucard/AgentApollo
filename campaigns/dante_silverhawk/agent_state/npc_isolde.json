@@ -11,16 +11,18 @@
   "plan": null,
   "intentions": [
     "Ficar entre Greta e o filho",
-    "Descobrir o que Clara quer de verdade"
+    "Saber do filho o que é a cor da pele"
   ],
   "mood": "orgulhosa, com medo",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC: oferece pão ao filho em silêncio; lê o peso no ombro que Edric deixou",
-    "uses_knowledge": []
+    "turn": "T000051",
+    "decision": "Toca o pulso do filho por baixo da mesa: calma",
+    "uses_knowledge": [
+      "K0452"
+    ]
   },
   "reflections": [
     {
@@ -33,5 +35,5 @@
     }
   ],
   "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000051"
 }

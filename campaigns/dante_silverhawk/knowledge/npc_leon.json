@@ -837,6 +837,54 @@
         "day": 162002,
         "turn": "T000048"
       }
+    },
+    {
+      "belief": "Dante aprova a carta: 'Como quiser, Mestre Ivo.' Ivo diz que escreverá bem e se despede até o desjejum, saudando também Hugo; Hugo sai calado para a casa; Clara acena e desce com Leon ('Dan. Depois você me conta'); Mila: dois armados no pátio, agora só ela; Otto: a água quente está pronta. Fim do treino",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000076",
+      "confidence": "high",
+      "id": "K0434",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Desjejum da casa no salão: Edric pergunta a Ivo se o treino lhe serviu; Ivo responde diante da mesa que o terceiro tem mana de cor própria presa à pele como Touki, que nem a pedra dele passa, e que é o que escreverá ao castelão; Greta diz que Hugo acertou, pelo que viu da janela; Isolde toca o pulso de Dante; Edric: 'Meu terceiro. No gabinete, depois do desjejum.'",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000079",
+      "confidence": "high",
+      "id": "K0444",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
     }
   ]
 }

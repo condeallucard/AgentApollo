@@ -12,15 +12,15 @@
   "intentions": [
     "Ver o fim desta vida do filho sem saber qual será"
   ],
-  "mood": "sereno, satisfeito em silêncio",
+  "mood": "sereno",
   "next_initiative": {
-    "day": 162002
+    "day": 162005
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Pelo papel de patrono (graça livre, nunca mente, teme o filho que toma): aprova sem pressa — mérito de Hugo e de Dante não fechar a mão; oferece sem pedido a leitura do anel aberto de novo",
+    "turn": "T000050",
+    "decision": "Iniciativa vencida, em cena (graça livre): oferece sem pedido o que viu na janela",
     "uses_knowledge": [
-      "K0383"
+      "K0420"
     ]
   },
   "reflections": [
@@ -41,6 +41,6 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000048",
-  "last_blessing_turn": "T000046"
+  "last_appearance_turn": "T000051",
+  "last_blessing_turn": "T000050"
 }

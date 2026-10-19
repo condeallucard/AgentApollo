@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender quanto o terceiro esconde",
-    "Não parecer fraco diante da Goldhart"
+    "Não parecer fraco diante da Goldhart",
+    "Entender quanto o terceiro esconde"
   ],
-  "mood": "humilhado e lúcido; mede a distância até o irmão",
+  "mood": "humilhado; exposto pela mãe",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000048",
-    "decision": "Ouve 'Touki' e olha a própria mão de espada; calado",
+    "turn": "T000051",
+    "decision": "Desce ao desjejum para não parecer fraco; ergue a cabeça ao saber que a mãe viu",
     "uses_knowledge": [
-      "K0385",
-      "K0424"
+      "K0432",
+      "K0451"
     ]
   },
   "reflections": [
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000048"
+  "last_appearance_turn": "T000051"
 }

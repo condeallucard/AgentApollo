@@ -1,0 +1,264 @@
+{
+  "turn": "T000051",
+  "session": "S0005",
+  "base_revision": 49,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 390
+  },
+  "player_input": "(salto pedido: próximo momento do dia)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Próximo momento do dia: desjejum da casa no salão (rotina do solar; o PC desce por hábito, como no dia 2)"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/time_and_world.md",
+    "gm/turn.md",
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Salto pedido ('próximo momento'): sem agendado hoje (SCH0002 dia 5, SCH0003 dia 11) e sem cena pendente → próxima cena com sentido é o desjejum da casa às 7h (rotina já jogada no dia 2, T000019); o PC se move por hábito da casa, sem ação nova. Mundo vivo (6 turnos sem iniciativa): Edric, iniciativa vencida hoje, age. Rotação de elenco: Edric e Isolde voltam. Aden aparece sem agir (sem evento, sem bênção). Sem dado nem oráculo",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Iniciativa vencida (G2 nomear Dante; intenção: guardar o segredo da luz azul): pergunta ao mago à mesa para ouvir com os próprios ouvidos; ao ouvir o que vai na carta, convoca o terceiro ao gabinete depois do desjejum",
+      "uses_knowledge": [
+        "K0277",
+        "K0450"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "frio, calculando a carta do mago",
+        "intentions": [
+          "Falar com o terceiro antes da carta sair",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC: perguntado pelo visconde, responde o mesmo que disse no pátio que escreveria (coerente com a confiança que lhe deram)",
+      "uses_knowledge": [
+        "K0428",
+        "K0431"
+      ],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Escrever ao castelão",
+          "Ver o terceiro lançar sem canto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pelo que viu da janela, defende o filho em público: Hugo acertou",
+      "uses_knowledge": [
+        "K0437"
+      ],
+      "agent_state": {
+        "mood": "fria, de pé por Hugo",
+        "intentions": [
+          "Proteger Hugo de si mesmo",
+          "Fazer o conselho curto, pela casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Toca o pulso do filho por baixo da mesa: calma",
+      "uses_knowledge": [
+        "K0452"
+      ],
+      "agent_state": {
+        "mood": "orgulhosa, com medo",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Saber do filho o que é a cor da pele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Desce ao desjejum para não parecer fraco; ergue a cabeça ao saber que a mãe viu",
+      "uses_knowledge": [
+        "K0432",
+        "K0451"
+      ],
+      "agent_state": {
+        "mood": "humilhado; exposto pela mãe",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart",
+          "Entender quanto o terceiro esconde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Preciso falar com o terceiro antes que a carta do mago saia",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Minha mãe assistiu ao treino da janela e viu eu cair",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "O mago vai escrever ao castelão que a mana do meu filho tem cor própria e não se atravessa",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Desjejum da casa no salão: Edric pergunta a Ivo se o treino lhe serviu; Ivo responde diante da mesa que o terceiro tem mana de cor própria presa à pele como Touki, que nem a pedra dele passa, e que é o que escreverá ao castelão; Greta diz que Hugo acertou, pelo que viu da janela; Isolde toca o pulso de Dante; Edric: 'Meu terceiro. No gabinete, depois do desjejum.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Desjejum: Edric pergunta a Ivo pelo treino; Ivo diz à mesa o que vai escrever (mana de cor própria, impenetrável); Greta: Hugo acertou, viu da janela; Isolde toca o pulso de Dante; Edric chama Dante ao gabinete depois do desjejum",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "time_label": "manhã, salão do desjejum no Solar Silverhawk",
+    "situation": "Desjejum da casa. Edric ouviu de Ivo o que vai na carta ao castelão e convocou Dante ao gabinete depois do desjejum. Greta disse à mesa que Hugo acertou (viu da janela); Hugo exposto; Isolde tocou o pulso de Dante; Clara e Leon observam; Aden junto à janela do pomar",
+    "last_image": "Edric cortando o pão depois de alisar o guardanapo; Greta olhando Dante por cima da xícara; dois dedos de Isolde no pulso do filho",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_isolde",
+      "npc_hugo",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder ao pai: — Depois do desjejum, meu pai.",
+      "Responder a Greta: — Acertou. Foi mérito dele.",
+      "Falar com Hugo: — Irmão. Passe o pão.",
+      "Responder à mãe, baixo: — Está tudo bem, mãe.",
+      "Falar a Ivo, diante da mesa: — Conte ao meu pai o resto, Mestre Ivo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_leon",
+    "npc_clara",
+    "npc_ivo",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nA água de Otto está quente de verdade. Dante lava o pó da terra das mãos e do pescoço, troca a camisa do treino por linho limpo e o gibão azul com o falcão de prata, e desce quando o sino da capela bate a sétima hora. Ninguém o chama. Na casa dos Silverhawk, o desjejum é uma ordem que não precisa ser dada.\n\nO salão do desjejum tem as janelas abertas para o pomar. A luz entra oblíqua sobre a mesa de carvalho, o pão ainda soltando fumaça, o mel de Wishiru em pote de barro, a manteiga suando no prato frio. Edric na cabeceira. Greta à direita dele, as costas retas como uma lança encostada. Isolde à esquerda, com uma xícara que não bebe.\n\nHugo já está sentado. Cabelo molhado, camisa trocada, o pão partido no prato e não comido. Não levanta os olhos quando o irmão entra.\n\nLeon fala depressa com Clara sobre alguma coisa de livros e para no meio da frase. Clara não para; termina o gole de chá, pousa a xícara sem barulho e olha Dante atravessar o salão como olharia uma conta que ainda não fechou.\n\nIvo chega por último, o caderno debaixo do braço, e se curva para a cabeceira antes de sentar.\n\nDante se senta. A conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê.\n\nEdric deixa a faca no prato. Não olha o terceiro filho. Olha o mago.\n\n— Mestre Ivo. O treino lhe serviu?\n\nGreta para de mexer o chá.\n\nIvo sorri, macio, com a cabeça inclinada.\n\n— Serviu muito, senhor visconde. O seu terceiro tem uma mana de cor própria, presa à pele como Touki. Nem a minha pedra passa dela. — Uma pausa de academia, educada. — É o que escreverei ao castelão.\n\nO salão fica quieto. Lá fora, um melro canta no pomar e para.\n\nEdric não muda de cor. Pega o guardanapo, dobra-o uma vez sobre o joelho, alisa a dobra com o polegar, devagar, como fazia com o lenço bordado nos meses em que tossia. O hábito sobreviveu à doença.\n\nQuem fala é Greta.\n\n— E Hugo acertou. — A voz dela é fria e limpa como água de poço. — Pelo que vi da janela.\n\nHugo ergue a cabeça de uma vez. Olha a mãe. Ela não olha para ele; olha para Dante, por cima da xícara, sem nenhuma pressa.\n\nPor baixo da mesa, dois dedos tocam o pulso de Dante. Isolde. Leve, rápido, o gesto de quando ele era pequeno e o mundo era grande demais: calma.\n\nJunto à janela do pomar, onde ninguém mais vê, Aden está de pé contra a luz, o manto branco quieto, os olhos fechados voltados para as xícaras. Conta-as com a cabeça, uma a uma.\n\nEdric termina de alisar o guardanapo. Só então olha para o terceiro filho.\n\n— Meu terceiro. No gabinete, depois do desjejum.\n\nNão é pergunta. Ele volta a cortar o pão.\n\nClara, do outro lado da mesa, passa o mel a Leon sem que ele peça.\n\n1. Responder ao pai: — Depois do desjejum, meu pai.\n2. Responder a Greta: — Acertou. Foi mérito dele.\n3. Falar com Hugo: — Irmão. Passe o pão.\n4. Responder à mãe, baixo: — Está tudo bem, mãe.\n5. Falar a Ivo, diante da mesa: — Conte ao meu pai o resto, Mestre Ivo.\n6. Outra ação (descreva)",
+  "revision_after": 50,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 420,
+    "label": "K450 Primavera 3, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000079"
+    ],
+    "knowledge": [
+      "K0442",
+      "K0443",
+      "K0444",
+      "K0445",
+      "K0446",
+      "K0447",
+      "K0448",
+      "K0449",
+      "K0450",
+      "K0451",
+      "K0452"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T20:02:30+00:00",
+  "seal": "406065a73a6e716e5e9a7bbc4d2061dbbedb22d90f05364bcc3c12bfdd5c6918"
+}

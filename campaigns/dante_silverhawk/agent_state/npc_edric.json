@@ -49,17 +49,21 @@
     "current_step": 4
   },
   "intentions": [
+    "Falar com o terceiro antes da carta sair",
     "Guardar o segredo da cura e da luz azul",
     "Preparar a viagem a Wishiru"
   ],
-  "mood": "atento, sem alívio",
+  "mood": "frio, calculando a carta do mago",
   "next_initiative": {
-    "day": 162003
+    "day": 162004
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Pelo papel NPC: no jantar não corrige 'herdeiro' de Ivo nem decreta; ao sair, um peso curto no ombro de Dante",
-    "uses_knowledge": []
+    "turn": "T000051",
+    "decision": "Iniciativa vencida (G2 nomear Dante; intenção: guardar o segredo da luz azul): pergunta ao mago à mesa para ouvir com os próprios ouvidos; ao ouvir o que vai na carta, convoca o terceiro ao gabinete depois do desjejum",
+    "uses_knowledge": [
+      "K0277",
+      "K0450"
+    ]
   },
   "reflections": [
     {
@@ -90,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000051"
 }

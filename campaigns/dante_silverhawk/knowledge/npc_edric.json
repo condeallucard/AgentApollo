@@ -639,6 +639,48 @@
         "day": 162001,
         "turn": "T000034"
       }
+    },
+    {
+      "belief": "Desjejum da casa no salão: Edric pergunta a Ivo se o treino lhe serviu; Ivo responde diante da mesa que o terceiro tem mana de cor própria presa à pele como Touki, que nem a pedra dele passa, e que é o que escreverá ao castelão; Greta diz que Hugo acertou, pelo que viu da janela; Isolde toca o pulso de Dante; Edric: 'Meu terceiro. No gabinete, depois do desjejum.'",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000079",
+      "confidence": "high",
+      "id": "K0445",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Preciso falar com o terceiro antes que a carta do mago saia",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0450",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
     }
   ]
 }

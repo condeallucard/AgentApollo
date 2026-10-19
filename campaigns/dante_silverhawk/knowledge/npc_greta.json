@@ -488,6 +488,67 @@
         "day": 162001,
         "turn": "T000034"
       }
+    },
+    {
+      "belief": "Greta assistiu ao treino da janela da ala leste desde o primeiro golpe: viu Hugo acertar e mesmo assim cair, e o terceiro erguê-lo; de longe não viu a safira nem o azul",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000077",
+      "confidence": "high",
+      "id": "K0437",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Vi da janela: Hugo acertou o terceiro e mesmo assim caiu; o terceiro o ergueu pela mão diante do mago e da Goldhart",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0440",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Desjejum da casa no salão: Edric pergunta a Ivo se o treino lhe serviu; Ivo responde diante da mesa que o terceiro tem mana de cor própria presa à pele como Touki, que nem a pedra dele passa, e que é o que escreverá ao castelão; Greta diz que Hugo acertou, pelo que viu da janela; Isolde toca o pulso de Dante; Edric: 'Meu terceiro. No gabinete, depois do desjejum.'",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000079",
+      "confidence": "high",
+      "id": "K0447",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
     }
   ]
 }

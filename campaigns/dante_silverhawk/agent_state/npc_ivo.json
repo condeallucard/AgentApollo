@@ -10,23 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Escrever ao castelão: mana de cor própria presa à pele como Touki; impenetrável",
+    "Escrever ao castelão",
     "Ver o terceiro lançar sem canto"
   ],
-  "mood": "satisfeito e intrigado",
+  "mood": "satisfeito",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000048",
-    "decision": "Pelo papel NPC (cortês, curioso, ambicioso; nunca 'não sei'): a meia-verdade passa (Enganação sucesso automático pela faixa, com sobra: ele mesmo arquiva como idiossincrasia de mana); deixa no chão a dúvida do canto por cortesia; mede com a safira (fio de água sem canto) e não atravessa; escolhe dizer em voz alta o que escreverá, honesto, para manter a confiança que o terceiro lhe deu",
+    "turn": "T000051",
+    "decision": "Pelo papel NPC: perguntado pelo visconde, responde o mesmo que disse no pátio que escreveria (coerente com a confiança que lhe deram)",
     "uses_knowledge": [
-      "K0406",
-      "K0407",
-      "K0056",
-      "K0272",
-      "K0423",
-      "K0427"
+      "K0428",
+      "K0431"
     ]
   },
   "reflections": [
@@ -46,5 +42,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000048"
+  "last_appearance_turn": "T000051"
 }

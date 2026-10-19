@@ -600,6 +600,31 @@
         "day": 162002,
         "turn": "T000048"
       }
+    },
+    {
+      "belief": "Dante aprova a carta: 'Como quiser, Mestre Ivo.' Ivo diz que escreverá bem e se despede até o desjejum, saudando também Hugo; Hugo sai calado para a casa; Clara acena e desce com Leon ('Dan. Depois você me conta'); Mila: dois armados no pátio, agora só ela; Otto: a água quente está pronta. Fim do treino",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_hugo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000076",
+      "confidence": "high",
+      "id": "K0435",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000050"
+      }
     }
   ]
 }

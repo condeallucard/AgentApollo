@@ -10,20 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Fazer o conselho curto, pela casa",
     "Proteger Hugo de si mesmo",
-    "Acompanhar de longe o treino de amanhã"
+    "Fazer o conselho curto, pela casa"
   ],
-  "mood": "fria, esgotada, ainda de pé",
+  "mood": "fria, de pé por Hugo",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000034",
-    "decision": "Iniciativa de agenda (SCH0008): conta a Hugo com a voz fria, sem se sentar; corta o grito dele; pede silêncio até Wishiru e que lute amanhã; não chora nem pede desculpa",
+    "turn": "T000051",
+    "decision": "Pelo que viu da janela, defende o filho em público: Hugo acertou",
     "uses_knowledge": [
-      "K0222",
-      "K0218"
+      "K0437"
     ]
   },
   "reflections": [
@@ -36,5 +34,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000034"
+  "last_appearance_turn": "T000051"
 }

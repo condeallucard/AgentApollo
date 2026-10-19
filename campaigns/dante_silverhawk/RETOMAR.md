@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 3, ~06:26, pátio de treino (S0005 aberta, checkpoint em memory/sessions/S0005.md). Último turno T000048: Ivo mediu o antebraço com a safira, não atravessou, aceitou o azul como mana própria como Touki e vai escrever isso ao castelão. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
-- **Escrito em:** 2026-10-19 19:38 UTC
+- **Próximo passo:** Dia 3, ~07:00, salão do desjejum (S0005 aberta). Último turno T000051: Edric ouviu de Ivo o que vai na carta e chamou Dante ao gabinete depois do desjejum; Greta disse que Hugo acertou. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
+- **Escrito em:** 2026-10-19 20:02 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
