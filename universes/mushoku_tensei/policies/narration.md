@@ -170,11 +170,10 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 
 1. Todo turno abre com o 🧭 cabeçalho do `turn add`: onde e quando o PC
    decide (fim do turno) e o 📅 que ele tem marcado; o `narration_dna`
-   muda formato e repetição. Narração proporcional à cena.
-2. Rolagens visíveis, uma por linha: a 🎲 do engine e a ⚙️ de procedência
-   (`gm/dice_and_oracle.md`).
-3. Consequência mecânica relevante em uma linha discreta, se houver
-   (ex.: `💧 mana 200 → 160`).
+   muda formato e repetição.
+2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
+   (o 🔮 antes do trecho que decide): 🎲 e ⚙️ (`gm/dice_and_oracle.md`).
+3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
 4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38). As
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
@@ -201,16 +200,14 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    maioria das opções é ação simples, sem etiqueta: menu sem etiqueta é
    normal, menu todo etiquetado é erro. No máximo
    `rules/narration.json#menu_tags.max_tagged` por menu (`MENU_TAGS_MAX`; a
-   criação fica fora). Exemplo:
+   criação fica fora). Exemplo (sem bloco de código):
 
-   ```
    1. Perguntar ao taberneiro quem pagou a rodada dos mercenários.
    2. [Intuição · CON] Ler se a moça do balcão mente sobre o irmão.
    3. — Eu pago a próxima. (sentar à mesa deles)
    4. [Antecedente: medicina] Olhar o ferimento do mercenário como quem já operou.
    5. Subir para o quarto e dormir até o sino.
    6. Outra ação (descreva)
-   ```
 
    - `[Perícia · ATR]` marca o ponto disputado e **rola**: perícia de
      `rules/checks.json#skills` com o atributo dela, o mesmo do

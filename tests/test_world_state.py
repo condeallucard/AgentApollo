@@ -209,6 +209,14 @@ class DerivedSheetTest(SandboxCase):
                                        op("rules", "set", PCF, "inventory.equipped.body", "item_cota")])
         self.assertNotIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
 
+    def test_new_sheet_is_born_with_the_derived_ac(self):
+        """Achado do Grok Bot (dante_silverhawk T000021): o padre Anselm, copiado da ficha do Otto, nasceu com a CA 12 do
+        molde e o AC_UNSOURCED só avisou. Ficha nova nasce no teto derivado (SM §6; rules/attributes.json#derived.ac):
+        acima dele, recusa com a conta; ficha que já existia segue no aviso (test_ac_needs_a_source)."""
+        anselm = dict(character("npc_anselm"), stats=dict(character("npc_anselm")["stats"], ac=12))
+        self.assert_refused("AC_DERIVED", state_changes=[create("rules", "entities/characters/npc_anselm.json", anselm)])
+        self.play(state_changes=[create("rules", "entities/characters/npc_anselm.json", character("npc_anselm"))])
+
     def test_disciplines_touki_and_traits_must_exist(self):
         self.assert_refused("BAD_DISCIPLINE", state_changes=[op("rules", "set", PCF, "abilities.disciplines.gravidade", "iniciante")])
         self.assert_refused("BAD_TOUKI", state_changes=[op("rules", "set", PCF, "abilities.touki", "absoluto")])

@@ -193,6 +193,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     c.stage("campaign.json", staged_meta)
 
     post = validate_campaign(c)  # o aviso que já existia antes do turno não se repete aqui: fica no validate do início e do fim da sessão
+    born = {rel for rel, before in original_docs.items() if before is None and rel.startswith("entities/characters/")}
+    for w in [w for w in post.warnings if w["code"] == "AC_UNSOURCED" and w.get("where") in born]:
+        # ficha nova nasce no teto derivado: a copiada de molde trazia a CA dele (achado do Grok Bot, dante_silverhawk T000021)
+        post.error("AC_DERIVED", f"ficha nova: {w['message']}", w["where"])
     if not post.ok:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
@@ -1473,22 +1477,45 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]
     (config.npc_initiative_every_turns; SM §38). O aviso vem no turno, não só no recap da abertura da sessão, e só no
     turno quieto: nenhum NPC além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo)."""
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
+    itype = (turn.get("intent") or {}).get("type", "") or ""
+    offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena (achado do Grok Bot, dante T000022)
     initiative = any(d.get("initiative") for d in turn.get("npc_decisions", []) or [])
-    if initiative or (turn.get("intent") or {}).get("type", "").startswith("world."):
+    if initiative or itype.startswith("world."):
         ws["turns_since_npc_initiative"] = 0
-    elif relevant:
+    elif relevant and not offstage:
         ws["turns_since_npc_initiative"] = int(ws.get("turns_since_npc_initiative", 0)) + 1
     c.stage("agent_state/world.json", ws)
     cfg = c.meta.get("config") or {}
     n, every = ws["turns_since_npc_initiative"], int(cfg.get("npc_initiative_every_turns", 3))
     patron = (cfg.get("patron") or {}).get("id") if isinstance(cfg.get("patron"), dict) else None
     busy = any(d.get("npc") != patron for d in turn.get("npc_decisions", []) or [])
-    if n < every or not relevant or busy or (turn.get("intent") or {}).get("type", "").startswith("combat."):
+    if n < every or not relevant or offstage or busy or itype.startswith("combat."):
         return []
+    unmarked = _last_unmarked_npc(c, turn, n, patron)
     return [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no próximo "
             f"turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, "
             f"declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; "
-            f"policies/gm_conduct.md, 'NPC de vínculo')"]
+            f"policies/gm_conduct.md, 'NPC de vínculo')"
+            + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu algo, "
+               f"era iniciativa" if unmarked else "")]
+
+
+def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:
+    """O NPC que decidiu sem 'initiative' nos últimos ``scenes`` turnos de cena (achado do Grok Bot, dante T000020–T000022:
+    Leon puxou o assunto e pediu, sem a marca)."""
+    num = int(turn["turn"][1:])
+    for k in range(num - 1, 0, -1):
+        rel = f"turns/T{k:06d}.json"
+        if scenes <= 0 or not c.exists(rel):
+            return None
+        past = c.load(rel)
+        if ((past.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+            continue
+        scenes -= 1
+        npc = next((d.get("npc") for d in reversed(past.get("npc_decisions") or []) if d.get("npc") != patron), None)
+        if npc:
+            return npc, past["turn"]
+    return None
 
 
 def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) -> None:

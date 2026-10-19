@@ -85,6 +85,13 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(res["ROLLS"])
         self.assertFalse(res["CONSEQUENCE"])
 
+    def test_menu_is_plain_lines_not_a_code_block(self):
+        """Achado do Grok Bot (dante_silverhawk T000020–T000021): o menu saiu num bloco de código (o exemplo do
+        policies/narration.md §6 estava em bloco); menu é linha numerada simples."""
+        self.assertTrue(self.audit(narrative=GOOD)["MENU"])
+        fenced = GOOD.replace(MENU_TXT, "```\n" + MENU_TXT + "\n```")
+        self.assertFalse(self.audit(narrative=fenced)["MENU"])
+
     def test_oracle_roll_must_show(self):
         """Achado do Grok Bot (dante_silverhawk T000020): oráculo anexado, narração sem a linha 🔮, e a auditoria deu 100 %:
         ela só olhava `rolls`. O d100 é rolagem visível como as outras (policies/narration.md §6 item 2; no klein, 86 de 89

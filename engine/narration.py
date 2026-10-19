@@ -59,7 +59,10 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if menu.get("options"):
         missing = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1) if not re.search(rf"^\s*{i}\.\s*{re.escape(o)}", text, re.M)]
         free = bool(re.search(r"^\s*6\.\s", text, re.M))
-        add("MENU", not missing and free and len(menu["options"]) == 5,
+        first = re.search(r"^\s*1\.\s", text, re.M)
+        fenced = bool(first) and text[:first.start()].count("```") % 2 == 1  # achado do Grok Bot, dante_silverhawk T000020
+        add("MENU", not missing and free and len(menu["options"]) == 5 and not fenced,
+            "menu em bloco de código: linhas numeradas simples" if fenced else
             "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'}")
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
     # o d100 do oráculo também é rolagem visível, na linha 🔮 (achado do Grok Bot, dante_silverhawk T000020)
