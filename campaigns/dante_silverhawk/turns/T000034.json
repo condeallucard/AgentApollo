@@ -1,0 +1,396 @@
+{
+  "turn": "T000034",
+  "session": "S0004",
+  "base_revision": 33,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1115
+  },
+  "player_input": "— Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_ivo",
+      "npc_greta",
+      "npc_aden"
+    ],
+    "summary": "Convida Ivo e chama Hugo para treinar juntos amanhã; Hugo aceita como desafio; depois do jantar Greta conta a Hugo da nomeação e Aden escuta e reporta a Dante"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "universes/mushoku_tensei/rules/social.json",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o convite de Dante não é teste (Hugo decide pelo papel e pela intenção de medir espada; aceitar é desafio, recusar seria medo diante do mago). Greta cumpre SCH0008 (já lembrado no apply do T000033). Aden cumpre a bênção aceita (SCH0009) sem ler mentes e reporta em três batidas. Hugo sabe da nomeação (fato novo). SCH0001 marcado done (pedido de Ivo já aconteceu). Para na decisão de Dante após o relatório. Sem fechar sessão: a noite ainda tem escolha",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC (orgulhoso, mau perdedor; intenção 'medir espada com Dante'): no jantar aceita o convite em voz alta como desafio — recusar seria medo diante do mago; depois, ao saber da nomeação pela mãe, quebra a taça, acusa e por fim se contém quando ela exige silêncio até Wishiru",
+      "uses_knowledge": [
+        "K0273",
+        "K0265"
+      ],
+      "agent_state": {
+        "mood": "furioso, contido à força, fixado no treino de amanhã",
+        "intentions": [
+          "Humilhar Dante no pátio amanhã diante do mago",
+          "Saber o que mais a mãe e o pai decidiram sem ele",
+          "Ser nomeado herdeiro diante dos Eurus"
+        ],
+        "next_initiative": {
+          "day": 162002,
+          "at": "manhã"
+        }
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC: aceito no treino com dois oponentes, agradece 'ao senhor e ao herdeiro' (mede o efeito da palavra) e marca o amanhecer",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "satisfeito, medindo",
+        "intentions": [
+          "Ver o treino do terceiro e do primogênito ao amanhecer",
+          "Esperar a resposta do castelão",
+          "Pesar o que escrever na próxima carta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Iniciativa de agenda (SCH0008): conta a Hugo com a voz fria, sem se sentar; corta o grito dele; pede silêncio até Wishiru e que lute amanhã; não chora nem pede desculpa",
+      "uses_knowledge": [
+        "K0222",
+        "K0218"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "fria, esgotada, ainda de pé",
+        "intentions": [
+          "Fazer o conselho curto, pela casa",
+          "Proteger Hugo de si mesmo",
+          "Acompanhar de longe o treino de amanhã"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono (graça livre, bênção aceita): escuta à porta sem ler mentes; reporta a Dante em três batidas só o que a madeira deixou passar",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, atento",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pelo papel NPC: no jantar não corrige 'herdeiro' de Ivo nem decreta; ao sair, um peso curto no ombro de Dante",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "atento, sem alívio",
+        "intentions": [
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: anota o convite ao primogênito diante do mago; ainda não decide se foi generosidade ou cálculo",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "alerta, calculando",
+        "intentions": [
+          "Descobrir se ele vai cobrar o nome ou dividi-lo",
+          "Ver o treino de amanhã, se a casa permitir"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Pelo papel NPC: cumpre a promessa — não sai enquanto Hugo está à mesa; não está à porta dos aposentos",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "tenso, firme",
+        "intentions": [
+          "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
+          "Não sair da sala quando Hugo gritar com Dante"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Pelo papel NPC: oferece pão ao filho em silêncio; lê o peso no ombro que Edric deixou",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "orgulhosa, com medo",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Descobrir o que Clara quer de verdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0001].status",
+      "value": "done",
+      "reason": "já jogado no jantar do T000033: Ivo pediu à mesa e Edric passou a Dante; amanhã é o treino, não o pedido"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Meu pai vai nomear Dante herdeiro em Wishiru diante do castelão dos Eurus, e Dante casa com Clara Goldhart; minha mãe soube esta tarde, foi aos aposentos dele, negociou um conselho curto e só me contou depois do jantar",
+        "about": [
+          "npc_edric",
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_greta"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me chamou para treinar amanhã sabendo (ou eu acho que sabia) que eu perdia a herança",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Greta contou a Hugo, depois do jantar, que sou o herdeiro em Wishiru e que caso com Clara; Hugo quebrou a taça; ela pediu que ele calasse até Wishiru e lutasse amanhã; ele acha que eu já sabia quando o chamei no jantar",
+        "about": [
+          "npc_hugo",
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Greta disse a Hugo: herdeiro em Wishiru, casamento com a Goldhart; Hugo quebrou a taça e depois baixou a voz; ela pediu silêncio até Wishiru e o treino de amanhã",
+        "about": [
+          "npc_hugo",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Contei a Hugo. Ele quebrou a taça e quase gritou no corredor; pedi que calasse até Wishiru e lutasse amanhã no pátio",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Hugo Silverhawk soube, na noite do dia 2 da primavera de K450, que Edric o pretere: em Wishiru, Dante será nomeado herdeiro e casará com Clara Goldhart (contado por Greta)",
+      "about": [
+        "npc_hugo",
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "familia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar, Dante aceita Ivo no treino e chama Hugo para treinar com ele ('Treino de um homem só não mostra nada'); Hugo aceita em voz alta, como desafio, diante da mesa; Ivo agradece 'ao senhor e ao herdeiro'; Greta diz 'naturalmente'; o jantar se encerra",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta",
+        "npc_clara",
+        "npc_leon",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Depois do jantar, nos aposentos de Hugo, Greta conta ao filho que Edric nomeia Dante herdeiro em Wishiru e que Dante casa com Clara; Hugo quebra a taça, grita, depois baixa a voz; Greta pede que cale até Wishiru e lute amanhã; Aden escuta à porta sem ler mentes",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Aden reporta a Dante, em três batidas, o que ouviu à porta: a nomeação, o casamento, a taça quebrada, o pedido de Greta para calar e lutar amanhã, e que Hugo acha que Dante já sabia quando o chamou no jantar",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "escutar à porta de Hugo sem ler mentes",
+        "accepted": true,
+        "from": "T000029"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "time_label": "noite, aposentos de Dante no Solar Silverhawk",
+    "situation": "Noite do dia 2, perto das oito. O jantar acabou: amanhã ao amanhecer, treino no pátio com Ivo assistindo e Hugo aceito como desafio. Greta já contou a Hugo da nomeação; Aden reportou a Dante o que ouviu (taça quebrada, ordem de calar até Wishiru, suspeita de que Dante já sabia). Dante decide o que fazer esta noite",
+    "last_image": "Aden no parapeito da janela dos aposentos de Dante, mangas vazias, acabando a terceira batida; Otto no corredor fingindo surdez",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir aos aposentos de Hugo agora: — Preciso falar com meu irmão esta noite.",
+      "Mandar Aden de volta à porta: — Pai, volte. Se ele sair, me avise.",
+      "Preparar o treino e dormir: — Amanhã no pátio. Hoje chega.",
+      "Ir ao pai antes que durma: — Pai, Hugo já sabe. O que o senhor quer de mim amanhã?",
+      "Chamar Leon: — Leon, amanhã Hugo treina comigo. Quero você no pátio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_greta",
+    "npc_edric",
+    "npc_clara",
+    "npc_leon",
+    "npc_isolde",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "Dante não demora.\n\n— Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.\n\nA primeira frase é para Ivo. A segunda, para a mesa inteira.\n\nO garfo de Hugo completa o caminho até o prato. O cabo da faca, que o Todo-Poderoso mostrou um instante antes, fecha de verdade na mão dele — e abre. Uma vez. Como quem conta até um.\n\nHugo ri.\n\nÉ o riso que a mesa conhece: alto, para todos ouvirem, o de quem conta a própria piada. Desta vez, porém, não há piada. Só o som.\n\n— O mago quer medir — diz, erguendo a taça e girando o vinho no mesmo sentido de sempre. — Que meça. Amanhã ao amanhecer, no pátio. Eu mostro ao senhor o que um Silverhawk de verdade faz com a espada. — Bebe. Olha Dante pela primeira vez desde que se sentou. — E o meu irmãozinho… aprende.\n\nNão é recusa. É o sim dele, vestido de desafio. Recusar, à mesa, com o mago dos Goldhart ouvindo, seria confessar medo. Aceitar é a chance que ele quer há dias: medir a espada com o terceiro, longe do gabinete — e agora com testemunha.\n\nMestre Ivo inclina a cabeça, o meio sorriso de acadêmico de volta ao lugar.\n\n— Dois é melhor que um, para quem mede — diz, macio. — Agradeço ao senhor e ao herdeiro.\n\nA palavra *herdeiro* cai no pão. Greta não corrige. Edric também não.\n\nGreta corta um pedaço de carneiro que não vai comer.\n\n— Naturalmente — repete, sem olhar ninguém.\n\nEdric bebe. Os olhos azul-acinzentados passam de Hugo para Dante e param um segundo a mais no terceiro do que no primeiro. Não decreta. Não sorri. Só vê o que a mesa acabou de aceitar: amanhã, no pátio, com o mago medindo.\n\nClara pousa o garfo. Olha Dante, depois Hugo, depois de novo Dante. A conta dela desta vez é curta: o terceiro chama o primogênito para dentro do treino, diante do homem que escreve ao castelão. Ou é generosidade, ou é cálculo. Ela ainda não decide qual.\n\n— Vai ser uma manhã interessante — diz, educada, para ninguém em especial.\n\nNa ponta de baixo, Leon não sai. Tira os óculos outra vez, limpa, põe. As mãos precisam fazer alguma coisa, e ficar é o que ele prometeu. Isolde parte o último pedaço de pão em dois e oferece metade a Dante, sem dizer nada. O sorriso pequeno dela é só para o filho.\n\nO jantar acaba sem outro discurso. As criadas recolhem. Hugo se levanta primeiro, cumprimenta o pai com a cabeça e sai pelo corredor da ala dos primogênitos, sem olhar para trás. Greta fica mais um minuto, cumprimenta Clara com a exatidão da viscondessa, e segue o filho.\n\nEdric demora. Pousa a mão no ombro de Dante ao passar — um peso curto, de senhor que não fala em mesa o que fala em gabinete — e vai.\n\n*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · noite*\n\nNo corredor da ala de cima, a porta dos aposentos de Hugo se fecha com o filho dentro e a mãe atrás. Do lado de fora, onde a casa não vê ninguém, Aden está encostado ao batente com as mangas vazias caídas, os olhos fechados, a cabeça inclinada um grau — como quem conta as palavras que atravessam a madeira, e nada mais.\n\nGreta não se senta.\n\n— Seu pai vai a Wishiru antes do fim da primavera — diz, a voz baixa e cortada, a de sempre. — Diante do castelão dos Eurus, ele nomeia o terceiro herdeiro. E o terceiro casa com a Goldhart.\n\nO silêncio que segue não é o do jantar. É outro.\n\nHugo não ri. A taça que ele trouxe do salão atravessa o quarto e estilhaça na lareira. O vinho escorre pela pedra.\n\n— Ele. — A voz dele sobe, a que a mesa conhece, agora sem plateia. — O filho da consorte. O da luz azul. E a senhora soube esta tarde e jantou do meu lado como se —\n\n— Como se fosse a casa — corta Greta. — Eu fui aos aposentos dele. Negociei o conselho. Consegui que seja curto. Não consegui o resto. — Uma pausa. O colar de safiras sobe e desce uma vez. — Se você gritar no corredor, a cozinha conta amanhã. Se você for ao pátio agora, seu pai o chama de criança de novo. Amanhã você treina com ele. Mostre o que sabe. E cala a boca até Wishiru.\n\nHugo anda de uma parede à outra. Para. A mão fecha no batente da janela até os nós ficarem brancos.\n\n— Ele sabia — diz, baixo demais para a casa, alto demais para a mãe. — No jantar. Chamou-me para treinar sabendo.\n\n— Talvez — diz Greta. — Ou talvez só queira testemunha. Não perguntei. — Vira-se para a porta. — Eu contei. O resto é seu. Não faça a casa pagar por ele.\n\nA porta abre. Fecha. Os passos dela se afastam pelo corredor, medidos, de viscondessa.\n\nDo lado de dentro, Hugo não grita mais. O que atravessa a madeira é o arrastar de uma cadeira, depois nada.\n\nAden tira a cabeça do batente. As mangas vazias se movem como se ele tivesse posto as mãos que não tem atrás das costas. Caminha — ou o corredor é que se move sob ele — até os aposentos de Dante, onde o terceiro filho acabou de chegar e Otto ainda não apagou a segunda vela.\n\nAden para junto à janela, no mesmo parapeito de sempre, e fala em três batidas, a voz chegando de onde ele está, sem pressa.\n\n*Ela contou.*\n\n*Herdeiro em Wishiru. Casamento com a Goldhart. Ele quebrou a taça. Ela pediu que calasse até lá e lutasse amanhã.*\n\n*Ele acha que você já sabia, no jantar, quando o chamou.*\n\nNo corredor, longe, uma porta bate. Otto, do lado de fora dos aposentos, finje não ter ouvido nada.\n\n1. Ir aos aposentos de Hugo agora: — Preciso falar com meu irmão esta noite.\n2. Mandar Aden de volta à porta: — Pai, volte. Se ele sair, me avise.\n3. Preparar o treino e dormir: — Amanhã no pátio. Hoje chega.\n4. Ir ao pai antes que durma: — Pai, Hugo já sabe. O que o senhor quer de mim amanhã?\n5. Chamar Leon: — Leon, amanhã Hugo treina comigo. Quero você no pátio.\n6. Outra ação (descreva)",
+  "revision_after": 34,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1205,
+    "label": "K450 Primavera 2, 20:05"
+  },
+  "assigned": {
+    "events": [
+      "E000056",
+      "E000057",
+      "E000058"
+    ],
+    "knowledge": [
+      "K0274",
+      "K0275",
+      "K0276",
+      "K0277",
+      "K0278",
+      "K0279",
+      "K0280",
+      "K0281",
+      "K0282",
+      "K0283",
+      "K0284",
+      "K0285",
+      "K0286",
+      "K0287",
+      "K0288",
+      "K0289",
+      "K0290",
+      "K0291"
+    ],
+    "facts": [
+      "F0047"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T13:35:03+00:00",
+  "seal": "7dea8a090b367f0952f6037fcdc9df8866171d27ec12eed25c6052f93dcfe03d"
+}

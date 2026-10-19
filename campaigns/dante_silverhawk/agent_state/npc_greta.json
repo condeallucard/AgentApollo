@@ -10,18 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar a Hugo, esta noite depois do jantar, que Dante será o herdeiro",
     "Fazer o conselho curto, pela casa",
-    "Proteger Hugo de si mesmo"
+    "Proteger Hugo de si mesmo",
+    "Acompanhar de longe o treino de amanhã"
   ],
-  "mood": "fria, contida, adiando",
+  "mood": "fria, esgotada, ainda de pé",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "Pelo papel NPC: espera o fim do jantar para falar com Hugo; não olha o filho; diante do pedido de Ivo, só 'naturalmente'",
-    "uses_knowledge": []
+    "turn": "T000034",
+    "decision": "Iniciativa de agenda (SCH0008): conta a Hugo com a voz fria, sem se sentar; corta o grito dele; pede silêncio até Wishiru e que lute amanhã; não chora nem pede desculpa",
+    "uses_knowledge": [
+      "K0222",
+      "K0218"
+    ]
   },
   "reflections": [
     {
@@ -33,5 +36,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000033"
+  "last_appearance_turn": "T000034"
 }

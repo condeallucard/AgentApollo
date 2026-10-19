@@ -1141,6 +1141,71 @@
         "day": 162001,
         "turn": "T000033"
       }
+    },
+    {
+      "belief": "No jantar, Dante aceita Ivo no treino e chama Hugo para treinar com ele ('Treino de um homem só não mostra nada'); Hugo aceita em voz alta, como desafio, diante da mesa; Ivo agradece 'ao senhor e ao herdeiro'; Greta diz 'naturalmente'; o jantar se encerra",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta",
+        "npc_clara",
+        "npc_leon",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0274",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Aden reporta a Dante, em três batidas, o que ouviu à porta: a nomeação, o casamento, a taça quebrada, o pedido de Greta para calar e lutar amanhã, e que Hugo acha que Dante já sabia quando o chamou no jantar",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0286",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Greta contou a Hugo, depois do jantar, que sou o herdeiro em Wishiru e que caso com Clara; Hugo quebrou a taça; ela pediu que ele calasse até Wishiru e lutasse amanhã; ele acha que eu já sabia quando o chamei no jantar",
+      "about": [
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0289",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
     }
   ]
 }

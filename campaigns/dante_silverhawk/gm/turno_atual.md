@@ -1,87 +1,82 @@
-Dante não desvia os olhos dela.
+Dante não demora.
 
-— Uma hora eu irei lá, eles irão me ver de qualquer jeito.
+— Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.
 
-*Lá.* Clara não precisa perguntar onde. Wishiru, o castelão, a leitura do contrato antes do fim da primavera. Os dedos dela, ainda cruzados sobre os papéis, param de apertar.
+A primeira frase é para Ivo. A segunda, para a mesa inteira.
 
-Na poltrona, Mestre Ivo inclina a cabeça meio grau, como quem ouve um colega da academia dar a resposta certa pelo motivo errado, e não tem certeza de qual dos dois é o errado.
+O garfo de Hugo completa o caminho até o prato. O cabo da faca, que o Todo-Poderoso mostrou um instante antes, fecha de verdade na mão dele — e abre. Uma vez. Como quem conta até um.
 
-— E se eu não puder confiar em quem virá a ser minha família, não tem muito sentido o que estamos fazendo.
+Hugo ri.
 
-A sala fica quieta de outro jeito.
+É o riso que a mesa conhece: alto, para todos ouvirem, o de quem conta a própria piada. Desta vez, porém, não há piada. Só o som.
 
-Não é para o tutor que a frase vai, e mesmo assim ela pousa nele também. Mestre Ivo, que trata gente como experimento, descobre que acaba de ser posto do lado de dentro do experimento. Ele desfaz devagar o triângulo dos dedos sobre o livro. Não sorri.
+— O mago quer medir — diz, erguendo a taça e girando o vinho no mesmo sentido de sempre. — Que meça. Amanhã ao amanhecer, no pátio. Eu mostro ao senhor o que um Silverhawk de verdade faz com a espada. — Bebe. Olha Dante pela primeira vez desde que se sentou. — E o meu irmãozinho… aprende.
 
-— Confiança — diz, macio — é a medida mais cara que já me deram para guardar, senhor Dante. — E não acrescenta mais nada, o que nele é muito.
+Não é recusa. É o sim dele, vestido de desafio. Recusar, à mesa, com o mago dos Goldhart ouvindo, seria confessar medo. Aceitar é a chance que ele quer há dias: medir a espada com o terceiro, longe do gabinete — e agora com testemunha.
 
-Clara olha Dante um tempo comprido. A conta que ela faz agora não se vê nos lábios; fica toda atrás dos olhos verdes. Um casamento que é compra não confia em ninguém: paga, cobra e confere. Isto não é compra.
+Mestre Ivo inclina a cabeça, o meio sorriso de acadêmico de volta ao lugar.
 
-— *Família* é uma palavra grande para dois dias, senhor Dante — diz, por fim, e a voz ainda é firme, mas já não é a ensaiada. — Mas eu aceito que a gente comece por ela.
+— Dois é melhor que um, para quem mede — diz, macio. — Agradeço ao senhor e ao herdeiro.
 
-Dante sorri.
+A palavra *herdeiro* cai no pão. Greta não corrige. Edric também não.
 
-— Vamos jantar, então?
+Greta corta um pedaço de carneiro que não vai comer.
 
-Por um instante Clara não sabe o que fazer com o sorriso. Depois ri. Um riso curto, pelo nariz, de quem se pegou desprevenida e decidiu não se envergonhar disso.
+— Naturalmente — repete, sem olhar ninguém.
 
-— O sino é às seis e meia — diz, e olha a luz da janela, que ainda é de tarde. — O senhor tem pressa de comer ou de sair da sala?
+Edric bebe. Os olhos azul-acinzentados passam de Hugo para Dante e param um segundo a mais no terceiro do que no primeiro. Não decreta. Não sorri. Só vê o que a mesa acabou de aceitar: amanhã, no pátio, com o mago medindo.
 
-Não espera resposta. Fecha o tinteiro, junta os papéis, e se levanta para fazer a reverência exata. Desta vez a reverência demora meio segundo a mais do que a etiqueta pede.
+Clara pousa o garfo. Olha Dante, depois Hugo, depois de novo Dante. A conta dela desta vez é curta: o terceiro chama o primogênito para dentro do treino, diante do homem que escreve ao castelão. Ou é generosidade, ou é cálculo. Ela ainda não decide qual.
 
-`🤝 Clara: sobe para conhecida de boa vontade (vínculo 0 → 1) · ele respondeu a ela como sócia, não como compra`
+— Vai ser uma manhã interessante — diz, educada, para ninguém em especial.
 
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · anoitecer*
-*Hoje: depois do jantar, Greta fala com Hugo · Aden à porta dele*
+Na ponta de baixo, Leon não sai. Tira os óculos outra vez, limpa, põe. As mãos precisam fazer alguma coisa, e ficar é o que ele prometeu. Isolde parte o último pedaço de pão em dois e oferece metade a Dante, sem dizer nada. O sorriso pequeno dela é só para o filho.
 
-O salão de jantar tem as velas acesas antes do céu escurecer. Não é noite de prata boa: é a louça de todo dia, o pão escuro, o cozido de carneiro com cevada, o vinho de Wishiru mais aguado do que ontem. A mesa longa de carvalho tem Edric à cabeceira, Greta à direita dele, Hugo ao lado da mãe; Isolde à esquerda do visconde, Dante à direita dela, Leon na ponta de baixo. Os hóspedes do outro lado, Clara de frente para Dante, Mestre Ivo ao lado dela.
+O jantar acaba sem outro discurso. As criadas recolhem. Hugo se levanta primeiro, cumprimenta o pai com a cabeça e sai pelo corredor da ala dos primogênitos, sem olhar para trás. Greta fica mais um minuto, cumprimenta Clara com a exatidão da viscondessa, e segue o filho.
 
-Dante é o mais alto da mesa mesmo sentado. O casaco branco de botões de prata, o cabelo loiro-claro preso baixo pela fita vermelha, o broche de cinco pontas no peito. Os olhos azul-claros andam pela mesa sem pressa. As criadas que servem pelo lado dele erram o passo uma vez cada, e ninguém comenta.
+Edric demora. Pousa a mão no ombro de Dante ao passar — um peso curto, de senhor que não fala em mesa o que fala em gabinete — e vai.
 
-No vão da janela alta, onde o resto da casa não vê ninguém, Aden está de pé com as mãos atrás das costas, olhando a mesa como quem olha um tabuleiro que outro armou.
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · noite*
 
-`🔮 Oráculo (provável, 70%): Hugo provoca Dante em voz alta pelo jardim? d100 100 → não, e pior do que se temia`
+No corredor da ala de cima, a porta dos aposentos de Hugo se fecha com o filho dentro e a mãe atrás. Do lado de fora, onde a casa não vê ninguém, Aden está encostado ao batente com as mangas vazias caídas, os olhos fechados, a cabeça inclinada um grau — como quem conta as palavras que atravessam a madeira, e nada mais.
 
-Hugo não diz nada.
+Greta não se senta.
 
-É isso que a mesa sente primeiro, sem saber dizer por quê. O primogênito, que ri da própria piada para o salão ouvir, corta o carneiro em silêncio. Bebe. Corta de novo. Não olha Dante. Olha a mãe.
+— Seu pai vai a Wishiru antes do fim da primavera — diz, a voz baixa e cortada, a de sempre. — Diante do castelão dos Eurus, ele nomeia o terceiro herdeiro. E o terceiro casa com a Goldhart.
 
-E Greta, à direita do visconde, de veludo azul-escuro e safiras, não olha o filho nem uma vez.
+O silêncio que segue não é o do jantar. É outro.
 
-A cozinha falou. Falou do jardim, mas falou também de outra coisa: da viscondessa uma hora no gabinete do visconde, de portas fechadas; da viscondessa subindo a escada até os aposentos do filho da consorte, e descendo sozinha. Hugo não sabe o que foi dito. Sabe que foi dito sem ele. E guarda, como um homem que segura a respiração debaixo d'água para ver quanto aguenta.
+Hugo não ri. A taça que ele trouxe do salão atravessa o quarto e estilhaça na lareira. O vinho escorre pela pedra.
 
-Na ponta da mesa, Leon percebe primeiro. Olha o irmão mais velho, depois a mãe, depois Dante, e não baixa os olhos. Tira os óculos, limpa num canto da túnica e põe de volta: as mãos dele precisam fazer alguma coisa. Fica.
+— Ele. — A voz dele sobe, a que a mesa conhece, agora sem plateia. — O filho da consorte. O da luz azul. E a senhora soube esta tarde e jantou do meu lado como se —
 
-Isolde não perde nada disto. Corta o pão em pedaços pequenos e conversa com Clara do outro lado da mesa sobre as lojas de tecido de Wishiru, com a ironia leve de sempre, e enquanto fala vê a moça olhar duas vezes para Dante, e vê que o filho não olha de volta, mas sabe. Isolde sorri pequeno para o pão.
+— Como se fosse a casa — corta Greta. — Eu fui aos aposentos dele. Negociei o conselho. Consegui que seja curto. Não consegui o resto. — Uma pausa. O colar de safiras sobe e desce uma vez. — Se você gritar no corredor, a cozinha conta amanhã. Se você for ao pátio agora, seu pai o chama de criança de novo. Amanhã você treina com ele. Mostre o que sabe. E cala a boca até Wishiru.
 
-`🔮 Oráculo (provável, 70%): Ivo faz o pedido a Edric à mesa, diante de todos? d100 40 → sim`
+Hugo anda de uma parede à outra. Para. A mão fecha no batente da janela até os nós ficarem brancos.
 
-É Mestre Ivo quem quebra a mesa.
+— Ele sabia — diz, baixo demais para a casa, alto demais para a mãe. — No jantar. Chamou-me para treinar sabendo.
 
-Ele pousa o garfo com cuidado de acadêmico, como quem fecha um parágrafo, e se vira para a cabeceira.
+— Talvez — diz Greta. — Ou talvez só queira testemunha. Não perguntei. — Vira-se para a porta. — Eu contei. O resto é seu. Não faça a casa pagar por ele.
 
-— Visconde. Se me permite um pedido de ofício. — A voz macia enche o espaço que Hugo deixou vazio. — Ouvi dizer, e a senhorita Clara viu, que o seu terceiro treina no pátio de manhã cedo. Eu gostaria de assistir amanhã. Só assistir. Um mago de água passa a vida medindo o que corre; seria uma falta de curiosidade imperdoável não medir o que corre aqui.
+A porta abre. Fecha. Os passos dela se afastam pelo corredor, medidos, de viscondessa.
 
-O garfo de Hugo para no meio do caminho.
+Do lado de dentro, Hugo não grita mais. O que atravessa a madeira é o arrastar de uma cadeira, depois nada.
 
-Greta diz, sem levantar os olhos do prato:
+Aden tira a cabeça do batente. As mangas vazias se movem como se ele tivesse posto as mãos que não tem atrás das costas. Caminha — ou o corredor é que se move sob ele — até os aposentos de Dante, onde o terceiro filho acabou de chegar e Otto ainda não apagou a segunda vela.
 
-— Naturalmente.
+Aden para junto à janela, no mesmo parapeito de sempre, e fala em três batidas, a voz chegando de onde ele está, sem pressa.
 
-E não diz de quê.
+*Ela contou.*
 
-Edric pousa a taça. Olha Ivo um tempo, com os olhos azul-acinzentados de quem pesa uma moeda que já sabe falsa e quer saber de quanto. O mensageiro já foi; o castelão vai ler o que este homem mandou; amanhã o homem quer mais. E o visconde, que fala em decretos curtos, desta vez não decreta.
+*Herdeiro em Wishiru. Casamento com a Goldhart. Ele quebrou a taça. Ela pediu que calasse até lá e lutasse amanhã.*
 
-— O pátio é da casa — diz. — O treino é do meu terceiro.
+*Ele acha que você já sabia, no jantar, quando o chamou.*
 
-E vira a cabeça para Dante, devagar, diante da mesa inteira.
+No corredor, longe, uma porta bate. Otto, do lado de fora dos aposentos, finje não ter ouvido nada.
 
-— Meu terceiro?
-
-O Todo-Poderoso, contido, não faz barulho nenhum. Mostra só o instante que vem: a mão de Hugo se fechando no cabo da faca de mesa um segundo antes de fechar de verdade. Clara com os olhos em Dante, sem pedir nada. Leon que não sai. No vão da janela, Aden que tira as mãos das costas.
-
-1. Aceitar à vista: — Venha, Mestre Ivo. Ao amanhecer, no pátio. Meça o que conseguir.
-2. Chamar Hugo para dentro: — Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.
-3. Recusar com cortesia: — O treino é meu, Mestre. O resto, Wishiru vai ver.
-4. Pôr condição: — Venha, se a senhorita Clara vier junto e ler a sua próxima carta antes do lacre.
-5. Devolver ao pai: — A casa é do senhor, pai. O senhor decide.
+1. Ir aos aposentos de Hugo agora: — Preciso falar com meu irmão esta noite.
+2. Mandar Aden de volta à porta: — Pai, volte. Se ele sair, me avise.
+3. Preparar o treino e dormir: — Amanhã no pátio. Hoje chega.
+4. Ir ao pai antes que durma: — Pai, Hugo já sabe. O que o senhor quer de mim amanhã?
+5. Chamar Leon: — Leon, amanhã Hugo treina comigo. Quero você no pátio.
 6. Outra ação (descreva)

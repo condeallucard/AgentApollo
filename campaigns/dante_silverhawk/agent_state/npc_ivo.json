@@ -10,20 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o treino do terceiro filho",
+    "Ver o treino do terceiro e do primogênito ao amanhecer",
     "Esperar a resposta do castelão",
     "Pesar o que escrever na próxima carta"
   ],
-  "mood": "interessado, com um peso novo",
+  "mood": "satisfeito, medindo",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "Pelo papel NPC: posto do lado de dentro da confiança, não brinca; à mesa, pela iniciativa marcada (oráculo sim), pede em público para ver o treino, onde a recusa custaria à casa",
-    "uses_knowledge": [
-      "K0024"
-    ]
+    "turn": "T000034",
+    "decision": "Pelo papel NPC: aceito no treino com dois oponentes, agradece 'ao senhor e ao herdeiro' (mede o efeito da palavra) e marca o amanhecer",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -35,5 +33,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000033"
+  "last_appearance_turn": "T000034"
 }

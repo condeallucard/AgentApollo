@@ -10,18 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que a mãe tratou sem ele",
-    "Medir espada com Dante longe dos olhos do pai",
+    "Humilhar Dante no pátio amanhã diante do mago",
+    "Saber o que mais a mãe e o pai decidiram sem ele",
     "Ser nomeado herdeiro diante dos Eurus"
   ],
-  "mood": "calado, desconfiado, a ponto de estourar",
+  "mood": "furioso, contido à força, fixado no treino de amanhã",
   "next_initiative": {
-    "day": 162002
+    "day": 162002,
+    "at": "manhã"
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "Pelo papel NPC, com o oráculo (não, e pior): não provoca; ouviu da cozinha que a mãe esteve no gabinete e nos aposentos de Dante, e fica calado olhando a mãe, segurando o que sente",
-    "uses_knowledge": []
+    "turn": "T000034",
+    "decision": "Pelo papel NPC (orgulhoso, mau perdedor; intenção 'medir espada com Dante'): no jantar aceita o convite em voz alta como desafio — recusar seria medo diante do mago; depois, ao saber da nomeação pela mãe, quebra a taça, acusa e por fim se contém quando ela exige silêncio até Wishiru",
+    "uses_knowledge": [
+      "K0273",
+      "K0265"
+    ]
   },
   "reflections": [
     {
@@ -34,5 +38,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000033"
+  "last_appearance_turn": "T000034"
 }

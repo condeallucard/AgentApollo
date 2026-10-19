@@ -290,6 +290,65 @@
         "day": 162001,
         "turn": "T000031"
       }
+    },
+    {
+      "belief": "Depois do jantar, nos aposentos de Hugo, Greta conta ao filho que Edric nomeia Dante herdeiro em Wishiru e que Dante casa com Clara; Hugo quebra a taça, grita, depois baixa a voz; Greta pede que cale até Wishiru e lute amanhã; Aden escuta à porta sem ler mentes",
+      "about": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000057",
+      "confidence": "high",
+      "id": "K0282",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Aden reporta a Dante, em três batidas, o que ouviu à porta: a nomeação, o casamento, a taça quebrada, o pedido de Greta para calar e lutar amanhã, e que Hugo acha que Dante já sabia quando o chamou no jantar",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0285",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Greta disse a Hugo: herdeiro em Wishiru, casamento com a Goldhart; Hugo quebrou a taça e depois baixou a voz; ela pediu silêncio até Wishiru e o treino de amanhã",
+      "about": [
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0290",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
     }
   ]
 }

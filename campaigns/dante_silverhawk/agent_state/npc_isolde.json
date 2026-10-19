@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Descobrir o que Clara quer de verdade",
-    "Ficar entre Greta e o filho"
+    "Ficar entre Greta e o filho",
+    "Descobrir o que Clara quer de verdade"
   ],
-  "mood": "orgulhosa, atenta",
+  "mood": "orgulhosa, com medo",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "Pelo papel NPC: conversa com Clara sobre Wishiru e lê os olhares entre ela e o filho",
+    "turn": "T000034",
+    "decision": "Pelo papel NPC: oferece pão ao filho em silêncio; lê o peso no ombro que Edric deixou",
     "uses_knowledge": []
   },
   "reflections": [
@@ -33,5 +33,5 @@
     }
   ],
   "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo",
-  "last_appearance_turn": "T000033"
+  "last_appearance_turn": "T000034"
 }

@@ -424,6 +424,70 @@
         "day": 162001,
         "turn": "T000033"
       }
+    },
+    {
+      "belief": "No jantar, Dante aceita Ivo no treino e chama Hugo para treinar com ele ('Treino de um homem só não mostra nada'); Hugo aceita em voz alta, como desafio, diante da mesa; Ivo agradece 'ao senhor e ao herdeiro'; Greta diz 'naturalmente'; o jantar se encerra",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta",
+        "npc_clara",
+        "npc_leon",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0278",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Depois do jantar, nos aposentos de Hugo, Greta conta ao filho que Edric nomeia Dante herdeiro em Wishiru e que Dante casa com Clara; Hugo quebra a taça, grita, depois baixa a voz; Greta pede que cale até Wishiru e lute amanhã; Aden escuta à porta sem ler mentes",
+      "about": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000057",
+      "confidence": "high",
+      "id": "K0283",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Contei a Hugo. Ele quebrou a taça e quase gritou no corredor; pedi que calasse até Wishiru e lutasse amanhã no pátio",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0291",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
     }
   ]
 }

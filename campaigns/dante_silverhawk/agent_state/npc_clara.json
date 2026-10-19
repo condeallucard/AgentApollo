@@ -17,19 +17,16 @@
   "plan": null,
   "intentions": [
     "Descobrir se ele vai cobrar o nome ou dividi-lo",
-    "Ver o que o castelão vai querer em Wishiru"
+    "Ver o treino de amanhã, se a casa permitir"
   ],
-  "mood": "desarmada, curiosa, mais leve",
+  "mood": "alerta, calculando",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "Pelo papel NPC (quer sociedade, não compra): a resposta de Dante é a de um sócio; aceita começar por 'família', ri do convite e marca a hora do sino",
-    "uses_knowledge": [
-      "K0254",
-      "K0256"
-    ]
+    "turn": "T000034",
+    "decision": "Pelo papel NPC: anota o convite ao primogênito diante do mago; ainda não decide se foi generosidade ou cálculo",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -50,5 +47,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000033"
+  "last_appearance_turn": "T000034"
 }

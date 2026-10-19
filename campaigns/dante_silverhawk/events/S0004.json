@@ -191,6 +191,83 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar, Dante aceita Ivo no treino e chama Hugo para treinar com ele ('Treino de um homem só não mostra nada'); Hugo aceita em voz alta, como desafio, diante da mesa; Ivo agradece 'ao senhor e ao herdeiro'; Greta diz 'naturalmente'; o jantar se encerra",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta",
+        "npc_clara",
+        "npc_leon",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000056",
+      "turn": "T000034",
+      "day": 162001,
+      "minute": 1205,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois do jantar, nos aposentos de Hugo, Greta conta ao filho que Edric nomeia Dante herdeiro em Wishiru e que Dante casa com Clara; Hugo quebra a taça, grita, depois baixa a voz; Greta pede que cale até Wishiru e lute amanhã; Aden escuta à porta sem ler mentes",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000057",
+      "turn": "T000034",
+      "day": 162001,
+      "minute": 1205,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden reporta a Dante, em três batidas, o que ouviu à porta: a nomeação, o casamento, a taça quebrada, o pedido de Greta para calar e lutar amanhã, e que Hugo acha que Dante já sabia quando o chamou no jantar",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "escutar à porta de Hugo sem ler mentes",
+        "accepted": true,
+        "from": "T000029"
+      },
+      "id": "E000058",
+      "turn": "T000034",
+      "day": 162001,
+      "minute": 1205,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

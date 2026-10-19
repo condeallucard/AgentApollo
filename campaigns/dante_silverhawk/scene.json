@@ -1,37 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "anoitecer, salão de jantar do Solar Silverhawk",
+  "time_label": "noite, aposentos de Dante no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_edric",
-    "npc_greta",
-    "npc_hugo",
-    "npc_leon",
-    "npc_isolde",
-    "npc_clara",
-    "npc_ivo",
-    "npc_aden"
+    "npc_aden",
+    "npc_otto"
   ],
-  "situation": "Jantar do dia 2, seis e meia. Ivo pediu a Edric, diante da mesa, para ver o treino do terceiro filho amanhã de manhã; Edric devolveu: 'Meu terceiro?'. Hugo calado, sabendo pela cozinha que a mãe tratou algo sem ele; Greta fala com ele depois do jantar; Aden vai à porta de Hugo",
+  "situation": "Noite do dia 2, perto das oito. O jantar acabou: amanhã ao amanhecer, treino no pátio com Ivo assistindo e Hugo aceito como desafio. Greta já contou a Hugo da nomeação; Aden reportou a Dante o que ouviu (taça quebrada, ordem de calar até Wishiru, suspeita de que Dante já sabia). Dante decide o que fazer esta noite",
   "recent": [
-    "Dante responde a Greta: os filhos dela são irmãos dele, Leon é amigo, Hugo fica com o que é dele; o conselho não importa; pergunta se ela viria assim se Hugo seguisse herdeiro; Greta admite que não, recua (conselho curto, pela casa), diz que conta a Hugo esta noite e sai: 'Você fala como Edric falava quando eu me casei com ele'",
     "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões",
     "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha",
     "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir",
-    "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante"
+    "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante",
+    "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante"
   ],
-  "last_image": "Edric com a cabeça virada para Dante; a mão de Hugo a um segundo de fechar no cabo da faca de mesa; Aden tirando as mãos das costas no vão da janela",
+  "last_image": "Aden no parapeito da janela dos aposentos de Dante, mangas vazias, acabando a terceira batida; Otto no corredor fingindo surdez",
   "pending_menu": {
     "options": [
-      "Aceitar à vista: — Venha, Mestre Ivo. Ao amanhecer, no pátio. Meça o que conseguir.",
-      "Chamar Hugo para dentro: — Venha. E que meu irmão Hugo treine comigo. Treino de um homem só não mostra nada.",
-      "Recusar com cortesia: — O treino é meu, Mestre. O resto, Wishiru vai ver.",
-      "Pôr condição: — Venha, se a senhorita Clara vier junto e ler a sua próxima carta antes do lacre.",
-      "Devolver ao pai: — A casa é do senhor, pai. O senhor decide."
+      "Ir aos aposentos de Hugo agora: — Preciso falar com meu irmão esta noite.",
+      "Mandar Aden de volta à porta: — Pai, volte. Se ele sair, me avise.",
+      "Preparar o treino e dormir: — Amanhã no pátio. Hoje chega.",
+      "Ir ao pai antes que durma: — Pai, Hugo já sabe. O que o senhor quer de mim amanhã?",
+      "Chamar Leon: — Leon, amanhã Hugo treina comigo. Quero você no pátio."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000033"
+    "served_turn": "T000034"
   },
   "pending_question": null,
-  "updated_turn": "T000033"
+  "updated_turn": "T000034"
 }

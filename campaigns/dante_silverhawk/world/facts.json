@@ -827,6 +827,26 @@
         "day": 162001,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0047",
+      "statement": "Hugo Silverhawk soube, na noite do dia 2 da primavera de K450, que Edric o pretere: em Wishiru, Dante será nomeado herdeiro e casará com Clara Goldhart (contado por Greta)",
+      "about": [
+        "npc_hugo",
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "familia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000034",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }
