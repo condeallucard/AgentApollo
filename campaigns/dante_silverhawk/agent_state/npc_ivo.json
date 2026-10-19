@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Lacrar a carta como a casa decidir",
-    "Ver o terceiro lançar sem canto"
+    "Mandar a carta lacrada pelo mensageiro dos Goldhart",
+    "Saber o elemento e o alcance do terceiro"
   ],
-  "mood": "atento, à espera do lacre",
+  "mood": "curioso, à espera",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000054",
-    "decision": "Cumpre o que ofereceu: lê a carta inteira, sem omitir a suspeita do canto, e espera o lacre",
+    "turn": "T000055",
+    "decision": "Pergunta casual, sem resistência (sem teste): responde a verdade da ficha (água Santo, vento avançado) por orgulho de ofício, deixa escapar a ferida de Ranoa, e devolve a pergunta pela meta de medir o terceiro",
     "uses_knowledge": [
-      "K0467"
+      "K0482"
     ]
   },
   "reflections": [
@@ -41,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000054"
+  "last_appearance_turn": "T000055"
 }

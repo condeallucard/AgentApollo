@@ -1,0 +1,209 @@
+{
+  "turn": "T000055",
+  "session": "S0005",
+  "base_revision": 53,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 455
+  },
+  "player_input": "A Edric: “O que o senhor quer que saia, meu pai? Para mim seria bom comunicar que iremos.” A Ivo: “Escreveu um bom documento, Mestre Ivo. Qual seu maior nível de magia? E em qual elemento? Só curiosidade mesmo.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric",
+      "npc_ivo"
+    ],
+    "summary": "A Edric: 'O que o senhor quer que saia, meu pai? Para mim seria bom comunicar que iremos.'; a Ivo: 'Escreveu um bom documento, Mestre Ivo. Qual seu maior nível de magia? E em qual elemento? Só curiosidade mesmo.'"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/entities/characters/npc_ivo.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas sem correção. Carta: linha nova registrada (fato + evento) e lacrada (casca de água, como K0140). Ivo: ranks reais da ficha (agua santo, vento avancado); pergunta casual sem resistência → sem teste; Ivo escolhe a verdade (orgulho de ofício) e devolve a pergunta. Aden aparece sem agir (sem bênção). Para na resposta de Dante",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Pelo pacto (os termos são do terceiro) e G2/Wishiru: aceita o pedido do filho e o torna decreto — sai a verdade e que o castelão o verá em Wishiru com o pai; manda acrescentar e aprova o lacre",
+      "uses_knowledge": [
+        "K0481"
+      ],
+      "agent_state": {
+        "mood": "frio, satisfeito com a carta",
+        "intentions": [
+          "Preparar a viagem a Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Ouvir o que o terceiro responde ao mago"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pergunta casual, sem resistência (sem teste): responde a verdade da ficha (água Santo, vento avançado) por orgulho de ofício, deixa escapar a ferida de Ranoa, e devolve a pergunta pela meta de medir o terceiro",
+      "uses_knowledge": [
+        "K0482"
+      ],
+      "agent_state": {
+        "mood": "curioso, à espera",
+        "intentions": [
+          "Mandar a carta lacrada pelo mensageiro dos Goldhart",
+          "Saber o elemento e o alcance do terceiro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Ivo é Santo de Água (aprendeu em Wishiru, não em Ranoa) e no vento está um degrau abaixo",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Ivo é Santo de Água e um degrau abaixo no vento",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A carta de Ivo ao castelão dos Eurus, lacrada no gabinete no dia 3, termina com a linha: o visconde e o terceiro filho irão a Wishiru antes do fim da primavera; quem quiser vê-lo, o verá lá",
+      "about": [
+        "npc_ivo",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "tags": [
+        "carta",
+        "wishiru"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante pergunta a Edric o que ele quer que saia na carta e diz que seria bom comunicar que irão; Edric decide: sai o que é verdade, e que o castelão o verá em Wishiru, com o pai, antes do fim da primavera. Ivo acrescenta em voz alta a linha 'O visconde e o terceiro filho irão a Wishiru antes do fim da primavera. Quem quiser vê-lo, o verá lá.' e lacra a carta com uma casca de mana de água",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante elogia a carta e pergunta a Ivo, por curiosidade, seu maior nível de magia e em qual elemento; Ivo responde: Santo de Água, aprendido em Wishiru e não em Ranoa; no vento, um degrau abaixo; e devolve a pergunta: em qual elemento e até onde vai o terceiro",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Gabinete: Edric decide que a carta diga que o castelão verá Dante em Wishiru com o pai; Ivo acrescenta e lacra; Dante pergunta o nível de Ivo: Santo de Água (Wishiru, não Ranoa), vento um degrau abaixo; Ivo devolve: em qual elemento e até onde?",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "manhã, gabinete do visconde no Solar Silverhawk",
+    "situation": "Gabinete. Carta lacrada com a linha de que o visconde e o terceiro irão a Wishiru. Ivo disse ser Santo de Água (vento um degrau abaixo) e perguntou a Dante em qual elemento e até onde; Edric espera a resposta também. Aden no canto",
+    "last_image": "As mãos de Edric sobre o mapa, uma de cada lado de Wishiru; a carta lacrada contra o peito de Ivo; a safira na luz da estrada do Sul",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder com meia-verdade: — Terra, Mestre. O resto o senhor viu.",
+      "Responder com a verdade inteira, só a eles: — Mais de um, e mais alto do que o senhor.",
+      "Devolver com cortesia: — Curiosidade é a sua moeda, Mestre. A minha é o silêncio.",
+      "Deixar o pai decidir: — Meu pai responde por mim.",
+      "Encerrar a audiência: — Basta por hoje. A carta já diz o bastante."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_ivo",
+    "npc_aden",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nDante não responde de pronto. Olha o mapa debaixo dos falcões de chumbo, a estrada do Sul desenhada a tinta até Wishiru, e só então ergue os olhos para o pai.\n\n— O que o senhor quer que saia, meu pai?\n\nEdric não se mexe. Espera, como quem conhece o filho o bastante para saber que a pergunta não terminou.\n\nDante continua, no mesmo tom baixo:\n\n— Para mim seria bom comunicar que iremos.\n\nO visconde fica um instante calado. Depois apoia as costas na cadeira, e a cadeira range, velha como a casa.\n\n— O que é verdade sai. — A voz dele é seca, de decreto. — E sai que o castelão o verá em Wishiru, com o pai, antes do fim da primavera. Não precisa mandar buscar o que já vai.\n\nVolta-se para o mago, sem pressa.\n\n— Escreva isso, Mestre Ivo. Embaixo.\n\nIvo abre o caderno de novo sobre o parapeito da janela, molha a pena e escreve, a letra pequena e reta. Lê em voz alta enquanto escreve, para que ninguém diga depois que ele acrescentou o que não ouviram:\n\n— «O visconde e o terceiro filho irão a Wishiru antes do fim da primavera. Quem quiser vê-lo, o verá lá.»\n\nSopra a tinta. Depois pousa dois dedos sobre a dobra da folha, e um fio de mana de água corre pela borda do papel, fino e frio, e se fecha sobre ela numa casca lisa, quase invisível, como gelo novo sobre um tanque. A carta está lacrada.\n\nEdric acena uma vez. É aprovação, do jeito dele.\n\nNo canto, ao lado da estante, Aden inclina a cabeça na direção da carta lacrada. As mangas vazias não se movem. Não diz nada.\n\nDante se volta para a janela.\n\n— Escreveu um bom documento, Mestre Ivo.\n\nIvo se curva, a carta contra o peito, o sorriso de academia de volta ao lugar.\n\n— O senhor é generoso, jovem senhor.\n\nDante emenda, sem mudar de tom:\n\n— Qual seu maior nível de magia? E em qual elemento?\n\nO mago ergue as sobrancelhas, de leve, como quem não esperava a pergunta tão de frente. Edric olha para o filho, depois para o mago, e não interrompe.\n\nDante acrescenta, quase um sorriso:\n\n— Só curiosidade mesmo.\n\nIvo ri baixo, o riso curto de quem foi apanhado num jogo que ele mesmo começou.\n\n— Curiosidade é a única moeda que eu aceito de bom grado. — Ergue a mão do anel, e a safira apanha a luz da estrada do Sul. — Santo de Água, jovem senhor. Aprendido em Wishiru, não em Ranoa.\n\nO nome da Universidade sai um pouco mais baixo que as outras palavras, como uma pedra que ele ainda carrega no bolso.\n\n— No vento, parei um degrau abaixo. Nunca tive paciência com o que não se vê.\n\nEle inclina a cabeça para o lado, educado, e os olhos dele não estão educados nada: estão curiosos, limpos, de quem estuda.\n\n— E o senhor, jovem senhor? Em qual elemento, e até onde?\n\nEdric pousa as duas mãos sobre o mapa, uma de cada lado de Wishiru, e espera também.\n\n1. Responder com meia-verdade: — Terra, Mestre. O resto o senhor viu.\n2. Responder com a verdade inteira, só a eles: — Mais de um, e mais alto do que o senhor.\n3. Devolver com cortesia: — Curiosidade é a sua moeda, Mestre. A minha é o silêncio.\n4. Deixar o pai decidir: — Meu pai responde por mim.\n5. Encerrar a audiência: — Basta por hoje. A carta já diz o bastante.\n6. Outra ação (descreva)",
+  "revision_after": 54,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 465,
+    "label": "K450 Primavera 3, 07:45"
+  },
+  "assigned": {
+    "events": [
+      "E000084",
+      "E000085"
+    ],
+    "knowledge": [
+      "K0485",
+      "K0486",
+      "K0487",
+      "K0488",
+      "K0489",
+      "K0490",
+      "K0491",
+      "K0492"
+    ],
+    "facts": [
+      "F0050"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T21:08:40+00:00",
+  "seal": "0e97731e545aba6825278d488629b5cb4fc520587c8204d011a986fe939af321"
+}

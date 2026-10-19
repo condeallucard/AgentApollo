@@ -49,20 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Decidir com o terceiro o que sai na carta",
+    "Preparar a viagem a Wishiru",
     "Guardar o segredo da cura e da luz azul",
-    "Preparar a viagem a Wishiru"
+    "Ouvir o que o terceiro responde ao mago"
   ],
-  "mood": "frio, pesando a linha do canto",
+  "mood": "frio, satisfeito com a carta",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000054",
-    "decision": "Iniciativa (G2 nomear Dante; guardar o segredo; o pacto: os termos são do terceiro): admite o mago para ouvir a carta com os próprios ouvidos; não decide sozinho o que sai — devolve ao terceiro: 'Sai assim?'",
+    "turn": "T000055",
+    "decision": "Pelo pacto (os termos são do terceiro) e G2/Wishiru: aceita o pedido do filho e o torna decreto — sai a verdade e que o castelão o verá em Wishiru com o pai; manda acrescentar e aprova o lacre",
     "uses_knowledge": [
-      "K0468",
-      "K0471"
+      "K0481"
     ]
   },
   "reflections": [
@@ -94,5 +93,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000054"
+  "last_appearance_turn": "T000055"
 }

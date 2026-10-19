@@ -887,6 +887,26 @@
         "day": 162002,
         "by": "event"
       }
+    },
+    {
+      "id": "F0050",
+      "statement": "A carta de Ivo ao castelão dos Eurus, lacrada no gabinete no dia 3, termina com a linha: o visconde e o terceiro filho irão a Wishiru antes do fim da primavera; quem quiser vê-lo, o verá lá",
+      "about": [
+        "npc_ivo",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "tags": [
+        "carta",
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000055",
+        "day": 162002,
+        "by": "event"
+      }
     }
   ]
 }

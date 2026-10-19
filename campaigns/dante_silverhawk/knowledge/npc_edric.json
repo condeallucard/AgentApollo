@@ -785,6 +785,65 @@
         "day": 162002,
         "turn": "T000054"
       }
+    },
+    {
+      "belief": "No gabinete, Dante pergunta a Edric o que ele quer que saia na carta e diz que seria bom comunicar que irão; Edric decide: sai o que é verdade, e que o castelão o verá em Wishiru, com o pai, antes do fim da primavera. Ivo acrescenta em voz alta a linha 'O visconde e o terceiro filho irão a Wishiru antes do fim da primavera. Quem quiser vê-lo, o verá lá.' e lacra a carta com uma casca de mana de água",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0486",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "Dante elogia a carta e pergunta a Ivo, por curiosidade, seu maior nível de magia e em qual elemento; Ivo responde: Santo de Água, aprendido em Wishiru e não em Ranoa; no vento, um degrau abaixo; e devolve a pergunta: em qual elemento e até onde vai o terceiro",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000085",
+      "confidence": "high",
+      "id": "K0488",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "Ivo é Santo de Água e um degrau abaixo no vento",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ivo",
+      "id": "K0492",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
     }
   ]
 }
