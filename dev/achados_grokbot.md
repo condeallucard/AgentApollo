@@ -101,31 +101,26 @@
   linha de dado no ponto em que acontece vira regra geral (`policies/narration.md` §6; a auditoria confere o menu fora de
   bloco de código, não a posição); `AC_DERIVED` recusa ficha nova acima do teto; pedaço entre aspas no `turn add`; `meta.*`
   e `creation.*` fora do contador do mundo vivo, e o aviso nomeia o NPC que decidiu sem a marca.
+- 2026-10-19 · dante_silverhawk T000023–T000025 · **6 resolvidos** (Dev: `aac59d9`, `d568f02`; registro `48df97f`, `9b2269e`):
+  - 🔮 leva o d100 (`policies/narration.md` §6 item 2; o DNA aponta para lá).
+  - Turno que emenda no seguinte vai com `menu: null` (não gravar menu que o jogador não viu).
+  - Salto pedido: o PC fica onde estava.
+  - `SUMMARY_MAY_LEAK` do T000023: a dedução repetia o que Leon viu; o visto vem pelo evento, a dedução grava só a conclusão.
+  - `check --vs <id>` sem `--dc` nem `--disputa` vale `--dc vs:<id>`.
+  - Intimidação de corte: configuração de mesa; decidi como GM somar `intimidacao` a "governo e corte" (meta.config T000027).
 
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
 
-- 2026-10-19 · dante_silverhawk T000023 · **Linha 🔮 sem o d100 reprova a auditoria.** Escrevi
-  `🔮 Oráculo (improvável): há alguém no corredor da biblioteca? Não` no turno; o `narration` (ROLLS) procura o total (85)
-  numa linha 🎲/🔮 e marcou D000006. No `dev/grokbot_turno_atual.md` a linha já leva `d100 85 → não`; no turno fica só o
-  registro. Gravei o formato no `narration_dna`. Sugestão: dizer em `policies/narration.md` §6 que a linha 🔮 leva o d100
-  (hoje só a auditoria sabe).
-- 2026-10-19 · dante_silverhawk T000023–T000024 · **Turno encadeado sem menu.** O jogador pediu "ir para a próxima coisa":
-  o T000023 (biblioteca) emenda no T000024 (tarde) na mesma narração, e o menu do T000023 nunca vai ao jogador. O engine
-  exige menu no turno de cena e a auditoria marca MENU (80%). Gravei um menu plausível que não foi mostrado. Sugestão:
-  `menu --chained T…` (ou `set menu.chained true`) para o turno que emenda no seguinte, e a auditoria aceitar.
-- 2026-10-19 · dante_silverhawk T000023 · **`SUMMARY_MAY_LEAK` ainda dispara no visível.** O evento 0 só diz o que Dante fez
-  e o que se ouviu na sala; o aviso dispara porque Leon deduziu no mesmo turno. Fica como aviso.
-- 2026-10-19 · dante_silverhawk T000024 · **Onde fica o PC no salto pedido.** "Ir para a próxima coisa" não diz onde Dante
-  passa as horas; pus nos aposentos (lugar neutro, sem ação nova) para a cena seguinte (Greta vem a ele). Sugestão: uma linha
-  em `gm/turn.md` sobre salto pedido pelo jogador: o PC fica no último lugar ou nos aposentos, sem ação inventada, e o mundo
-  vem a ele (agendados e iniciativas).
-- 2026-10-19 · dante_silverhawk T000025 · **Intimidação de corte fora do antecedente "governo e corte".** A repreensão a Greta
-  (recusa da alavanca do conselho + ameaça de levar a conduta dela à casa) é Intimidação; o domínio "governo e corte" cobre
-  só persuasão, intuição e conhecimento, e "guerra e comando" cobre intimidação. Rodei sem vantagem (deu automático pela
-  escala de qualquer jeito). Sugestão: decidir se a intimidação política (conselho, corte, casa) entra em "governo e corte"
-  no `config.background.domain_skills` desta mesa; só registro.
-- 2026-10-19 · dante_silverhawk T000025 · **`check --vs <id>` sozinho recusa.** O teste social contra a passiva do NPC pede
-  `--dc vs:npc_x`; `--vs npc_x` sem `--disputa` dá BAD_ARGS. A mensagem já ensina; sugestão leve: aceitar `--vs` sem
-  `--disputa` como `--dc vs:` (é o caso mais comum no social).
+- 2026-10-19 · dante_silverhawk T000027–T000028 · **Erro meu: turno meta aplicado vazio.** Rodei `turn add … && apply` com
+  `| grep -v` no meio; o `turn add` recusou o lote (`campaign.json` é do engine; o certo é o campo `config`), o `grep` deu
+  sucesso e o `apply` gravou o T000027 sem nenhuma mudança. Refiz no T000028 (`set config`). Sugestão: o `apply` recusar
+  (ou pedir `--empty`) turno sem pedaço nenhum, que é quase sempre lote recusado.
+- 2026-10-19 · dante_silverhawk T000028 · **`set config` mescla raso.** Para somar uma perícia a
+  `config.background.domain_skills`, `set config '{"background": {"domain_skills": …}}'` caiu em BACKGROUND_REQUIRED: o
+  merge troca o objeto `background` inteiro. Mandei o `background` completo. Sugestão: merge profundo nos dicts do
+  `config` (ou dizer na mensagem que é raso e pedir o objeto inteiro).
+- 2026-10-19 · dante_silverhawk T000029 · **`--uses` não aceita o conhecimento que o próprio turno grava.** Quis citar no
+  `npc npc_aden` o `know` que o mesmo lote cria (o que ele viu de Greta); o id ainda não existe e um id chutado caiu em
+  outro dono. Tirei o `--uses`. Sugestão: `--uses @k0` (o n-ésimo `know` do lote), como `@0` nos eventos.

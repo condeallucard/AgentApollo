@@ -1,71 +1,66 @@
-— Seus filhos são meus irmãos. O que está insinuando?
+Otto ainda está no vão da porta quando Dante olha para a janela. No parapeito, onde ninguém mais o vê, Aden está sentado com as costas na pedra e um joelho dobrado, olhando o pátio lá embaixo.
 
-Greta não pisca.
+*Pai, o que ela vai dizer a Hugo esta noite?*
 
-— Insinuando? — A palavra sai dela devagar, como uma luva tirada dedo por dedo. — Nada. Eu pergunto. Insinuar é coisa de consorte.
+Aden não responde logo. Conta alguma coisa lá embaixo com um leve movimento de cabeça: um, dois, três. As andorinhas do beiral.
 
-Diz isso sem veneno na voz, e é por isso que dói. Os olhos cinzentos ficam onde estavam, no rosto dele, esperando que ele se ofenda.
+*Não vejo esta noite*, diz, enfim, a voz chegando de onde ele está, baixa e sem pressa. *Nem amanhã. Aqui, sou cego.*
 
-— Leon é meu amigo e escolheu o caminho dele, pergunte a ele. Hugo pode ter as coisas dele, só será um problema se ele mesmo fizer mal à casa, como já é naturalmente.
+Uma pausa. A quarta andorinha sai do beiral, e ele não a conta.
 
-*Naturalmente.*
+*Mas vi a alma dela no corredor. Parou na escada. Chorou sem água.*
 
-A palavra dela, devolvida. Greta a ouve voltar e, por um instante, a boca se afina numa linha que não é sorriso nem raiva: é a cara de quem reconhece o próprio selo num lacre que não fechou. Os nós dos dedos, cruzados diante do vestido cinza, ficam mais brancos.
+Vira o rosto para o filho. Os olhos antigos não têm pena de Greta nem raiva dela; só olham.
 
-*Amigo.* Ela não repete essa. Mas os olhos descem, uma vez, para o chão, como se fizesse uma conta que não fechou: Leon, que baixa os olhos em toda briga, *amigo* do filho da consorte, e ela sem saber desde quando.
+*Mãe que perde a casa protege o filho. De você. E dele mesmo.*
 
-— Essa é minha resposta, não me importo de o conselho ser longo ou curto, senhora. Não tenho nenhum problema com meus irmãos, até com o Hugo, que gosta de ficar falando besteira.
+E, como quem oferece pão sem que tenham pedido:
 
-O aposento parece menor. Não é nada que se veja. Lá fora, na antecâmara, Otto prende a respiração; dá para ouvir o pano parar no meio do móvel. A luz da tarde entra pela janela do mesmo jeito, e mesmo assim a sala abaixou meio tom, como os salões abaixam quando ele entra, e ninguém sabe dizer por quê.
+*Esta noite, se quiser, fico à porta de Hugo. Não leio. Só escuto. Te conto o que ele fizer.*
 
-Greta sente. Endireita as costas, que já estavam retas.
+Depois volta a contar as andorinhas, e erra a conta de propósito.
 
-— Hugo — diz, seca — é o filho legítimo desta casa.
+---
 
-Não é resposta. Ela sabe que não é.
+O jardim está vazio quando Dante passa pela galeria.
 
-— Se Hugo continuasse herdeiro, você viria aqui para me dizer que nada iria mudar comigo? Ou minha mãe poderia ir falar com você disso de forma imperativa, como você veio fazer isso comigo?
+`🔮 Oráculo (improvável): Clara está de novo no jardim? d100 40 → não`
 
-O silêncio que vem depois é o mais longo da tarde.
+O banco das roseiras de inverno tem só a sombra da tarde. Ela não deixou nada ali, nem uma luva. Otto, dois passos atrás, responde antes da pergunta, como sempre:
 
-Greta abre a boca. Fecha. Dá para ver a resposta educada subir até a garganta dela, a de vinte e sete anos de viscondessa, *naturalmente, sua mãe seria sempre recebida*, e dá para ver a resposta morrer ali, porque diante dele a mentira educada pesa mais do que ela consegue carregar.
+— Na sala dos hóspedes, meu senhor. Desde o meio-dia. O mestre está com ela.
 
-— Não — diz, enfim. Baixo. Uma palavra só, honesta como uma faca. — Eu não viria. E Isolde não passaria da minha porta.
+A sala dos hóspedes fica na ala nova, a que o avô de Dante mandou erguer quando os Silverhawk ainda recebiam gente de Wishiru todo verão: janelas largas, uma lareira acesa que ninguém precisa a esta hora, e o cheiro de cera de móvel posta ontem às pressas para os Goldhart. Mestre Ivo está numa poltrona junto à janela, um livro aberto no colo que ele não lê. Clara está à mesa, de costas retas, com papéis diante dela, uma pena na mão, os lábios mexendo sem som.
 
-— Isso é algo que eu posso falar e perguntar para o resto da casa. Deveria pensar mais sobre suas ações.
+Otto bate. Anuncia.
 
-`🎲 Intimidação: sem dado, sucesso automático pela escala contra CD 15 · com sobra`
-`⚙️ Carisma 24 (mod +7) · CD 15 = 10 + Carisma da viscondessa (+1) + ofício de nobre veterana (+4) · três faixas acima da tarefa: feito casual`
+A pena para.
 
-O resto da casa. Os anciãos do conselho, que ouvem Leon. Isolde, que nunca ouviu dela uma voz levantada e poderia, agora, ouvir de outro jeito. Edric, que acabou de decidir tudo numa hora de porta fechada. Greta vê a mesa de nove dias inteira de uma vez, e vê de que lado da mesa a pergunta dele cairia.
+Clara não se levanta de imediato. Termina a linha que estava escrevendo, seca a tinta com o mata-borrão, devagar, e só então ergue os olhos. Levanta-se. Faz a reverência exata, nem um grau a mais, nem um a menos.
 
-As mãos dela se descruzam. Voltam a se cruzar, mais baixo.
+— Senhor Dante.
 
-— O conselho será curto — diz. A voz não treme; ela não deixaria. — Não por você. Pela casa.
+Mestre Ivo se levanta também, inclina a cabeça e, com a cortesia de quem sabe exatamente quanto vale um passo, recua até a janela mais distante, de costas para a sala, o livro fechado nas mãos. Fica. Mas fica longe.
 
-Vira-se para a porta. Para com a mão no ferro da maçaneta, sem olhar para trás.
+Clara olha o terceiro filho de cima a baixo, uma vez, como olhou no pátio.
 
-— Hugo vai saber por mim. Esta noite, depois do jantar. Não pelo pai, não pela cozinha, e não por você. — Uma pausa. — É o mínimo que uma mãe deve a um filho que perde a casa.
+— O jardim é bonito ao meio-dia — diz, firme e educada. — O senhor devia vê-lo um dia.
 
-Abre a porta. Otto se afasta contra a parede como se a parede pudesse engoli-lo.
+Não há queixa na voz. Há uma conta fechada.
 
-No vão, Greta ainda diz, sem virar o rosto, numa voz tão baixa que só a sala ouve:
+Ela pousa a pena na mesa, alinhada com a borda do papel, e cruza as mãos.
 
-— Você fala como Edric falava quando eu me casei com ele.
+— Antes que o senhor diga qualquer coisa, eu vou dizer uma, para não perdermos tempo, que o jantar é em duas horas e eu não gosto de chegar a uma mesa sem saber onde estou sentada. — Os olhos dela não fogem. — Esta manhã eu vi um homem tirar uma espada do ar, e ouvi um coro onde não havia cantor, e um sino que não era o da capela. Meu pai me mandou a esta casa para conhecer um noivo. Não me disse que eu ia conhecer *isso*.
 
-E sai. Os passos dela no corredor não apressam, não arrastam, e vão sumindo até não serem nada.
+Uma pausa curta. Os lábios mexem sem som, uma vez, e param.
 
-`🤝 Greta: continua fria (vínculo 0) · nova ferida: o filho da consorte a mandou pensar nas próprias ações, e ela não teve resposta`
+— Então eu pergunto o que o senhor perguntou à mesa, esta manhã, só que ao contrário: eu vou dormir bem sob o teto dos Silverhawk, senhor Dante? Ou devo começar a fazer as contas sozinha?
 
-Otto fica no vão da porta, o pano esquecido na mão, olhando para o corredor vazio. Depois, para Dante.
+Junto à janela, de costas, Mestre Ivo não vira a página do livro fechado.
 
-— Meu senhor — diz, num fio de voz, e não sabe como terminar a frase.
-
-O sino da capela bate as quatro.
-
-1. Ir atrás de Clara, que esperou no jardim até o meio-dia, antes que o jantar a sente à frente dele.
-2. Procurar a mãe: — Mãe, Greta veio aqui. Quero que a senhora saiba por mim.
-3. Ir ao gabinete do pai contar a visita de Greta, antes que ela conte do jeito dela.
-4. Ficar nos aposentos até o jantar e deixar a casa vir até ele.
-5. [Aden] Perguntar ao pai, em pensamento: *Pai, o que ela vai dizer a Hugo esta noite?*
+1. Responder à pergunta dela com a dele: — A senhorita dorme bem onde estiver sob a minha palavra.
+2. Pedir desculpas pelo jardim, primeiro: — Perdoe o jardim, senhorita. Eu estava onde precisava estar.
+3. Convidá-la a ver de perto, longe do mestre: — Amanhã cedo, no pátio. A senhorita e eu. Pergunte lá.
+4. Mostrar a Ivo que sabe que ele ouve: — Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.
+5. [Aden] Aceitar a oferta do pai, em pensamento, antes de responder: *Fique à porta de Hugo esta noite, pai.*
 6. Outra ação (descreva)
