@@ -33,7 +33,7 @@ outro lado?** (`rules/checks.json#forms`).
 | Forma | Quando | CD |
 |---|---|---|
 | **Mundo** | ninguém resiste: decifrar, escalar, segurar a abóbada, fechadura, rio, pista sem autor | `--dc mundo:<rank>` (a tabela de ameaça pelo rank do **obstáculo**; `threat:` é o mesmo número) |
-| **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`, a **passiva de quem resiste**: ficha `vs:<id>` (o engine calcula; perícia **social**: o CAR dele, ou o CON contra Enganação, + o treino do ofício, `profile.social_category`; rank de arte não conta); extra sem ficha `vs:<categoria>` (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19); grupo `vs:a,b,comum`, a maior |
+| **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`, a **passiva de quem resiste**: ficha `vs:<id>` (o engine calcula; perícia **social**: o CAR dele, ou o CON contra Enganação, + o ofício; rank de arte não conta); extra sem ficha `vs:<categoria>` (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19); grupo `vs:a,b,comum`, a maior |
 | **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista de `#contests` (do SM: leitura_duelo, clash, contramagia, finta, desarme; de mesa: queda_de_braco, corrida, debate, jogo_de_estrategia; aparar é `attack --apara`) |
 
 - **A tabela de ameaça mede monstro, não quem olha:** perícia de pessoa
@@ -48,8 +48,8 @@ outro lado?** (`rules/checks.json#forms`).
   Touki e traços somam sozinhos.
 - **`--skill`:** `rules/checks.json#skills` dá o atributo pelo verbo da ação
   (arrombar → Atletismo · FOR; ler a pessoa → Intuição · CON) e a arte que
-  soma rank (`SKILL_ART`). Sem bônus de proficiência: a competência é o rank
-  e o antecedente. O nome da perícia é regra de mesa, nunca prosa.
+  soma rank (`SKILL_ART`). A competência é o rank, o antecedente e, no
+  social, o ofício dos dois lados. O nome da perícia é regra de mesa, nunca prosa.
 - **`--domain`:** vantagem do antecedente, só do PC, num domínio de
   `config.background.domains` que cubra a perícia (`ANTECEDENT_DOMAIN`). O
   mapa se declara uma vez, com o jogador, num turno `meta.config`.

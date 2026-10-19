@@ -36,7 +36,8 @@ sempre em profundidade total. Só o **personagem** tem diais.
      profissão/treino, perfil **especialista** ou **generalista**, domínios
      de vantagem em 1 linha, como viveu e como morreu;
    - raça e região (idiomas, cultura, como o mundo o trata) e contexto
-     social (família, classe, ofício dos pais — berço importa, SM §8);
+     social (família, classe, ofício dos pais, SM §8) e o ofício
+     social (`profile.social_category`);
    - atributos (point buy 27 ou array 15/14/13/12/10/8 + bônus racial) —
      ou o patamar que o dial de poder pede (até "já overpower"; piso em
      `origins.json#mundo_pleno_dials.starting_power_floor`); PV e CA
