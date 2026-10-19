@@ -1084,6 +1084,10 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
                                                            *((ch.get("profile") or {}).get("aliases") or [])]
              for w in _words(n)} if private else set()
     private = [(h, w - names) for h, w in private]
+    # vaza quem narra o pensamento ("Thomas deduz que…"), não quem repete o que se viu ou se disse (achado do Grok Bot,
+    # dante_silverhawk T000051–T000052); universo sem a lista fica só na sobreposição de palavras
+    verbs = c.universe.rules("narration").get("summary_mind_verbs", {}).get("verbs") if private else None
+    mind = re.compile(r"\b(?:" + "|".join(map(re.escape, verbs)) + r")\b", re.I) if verbs else None
     for i, raw in enumerate(events):
         ev = dict(raw)
         if ev.get("type") not in EVENT_TYPES:
@@ -1115,11 +1119,12 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             # ponytail: sobreposição de palavras ≥ 5 letras ≥ LEAK_OVERLAP (no histórico: sem relação 0–0.09, vazamento ≥ 0.36)
             said = _words(ev["summary"]) - names
             split = {h for h, w in private if h in present and w and len(w & said) / len(w) >= LEAK_OVERLAP}
-            if split and set(present) - split and not ev.get("public_summary"):
-                rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: {sorted(split)} deduziram ou guardam segredo neste turno, e o summary vira "
-                                             f"conhecimento de {sorted(set(present) - split)}; se ele cita a dedução, grave "
-                                             f"'public_summary' só com o visível, ou repita o summary se já for só o visível "
-                                             f"(no montador: event … --public \"o que se viu e ouviu\")")
+            thought = mind.search(ev["summary"]) if mind else None
+            if split and set(present) - split and not ev.get("public_summary") and (thought or not mind):
+                rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: o summary narra o que {sorted(split)} pensaram"
+                                             + (f" ('{thought.group(0)}')" if thought else "") + f", e vira conhecimento de "
+                                             f"{sorted(set(present) - split)}; grave 'public_summary' só com o que se viu e "
+                                             f"ouviu (no montador: event … --public \"o que se viu e ouviu\")")
             for who in present:
                 turn.setdefault("_auto_knowledge", []).append({
                     "holder": who,

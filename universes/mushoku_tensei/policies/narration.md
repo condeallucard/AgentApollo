@@ -16,7 +16,8 @@
   emoção que o jogador não declarou; nunca em resumo ou discurso indireto
   ("você agradece e propõe…"). Fala longa vai em batidas: nas partes e
   palavras do jogador, com a reação de quem ouve entre elas e nenhuma fala
-  nova do PC. NPCs também conversam entre si.
+  nova do PC; a parte que volta depois da reação leva quem fala (nome ou
+  gesto do PC). NPCs também conversam entre si.
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,

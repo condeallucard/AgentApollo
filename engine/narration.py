@@ -3,7 +3,7 @@
 Critérios de policies/narration.md: menu 5 + 1 igual ao registrado; rolagens visíveis (🎲 ou 🔮 com o total, ⚙️ quando há CD);
 nada de ids, arquivos ou ferramentas na prosa; nada de sentir/decidir pelo PC; tamanho conforme o registro (vida,
 tensão, épico); sem recapitular o jogador; nativo sem conceito da Terra na fala; consequência mecânica do PC visível;
-descrição física na primeira aparição. O resto (densidade, voz, escala sentida, as duas faces) é a rubrica humana de
+descrição física na primeira aparição; fala do PC em batidas com quem fala. O resto (densidade, voz, escala sentida, as duas faces) é a rubrica humana de
 gm/narration_review.md.
 """
 
@@ -142,9 +142,46 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < need:
                 thin.append(who)
         add("BODY_SHOWN", not thin, f"corpo de {', '.join(thin)} narrado sem o que a ficha descreve (profile.body)" if thin else "")
+    pc_id = c.meta.get("player_character")
+    names = {cid: _sheet_names(ch) for cid, ch in c.characters().items()}
+    owned, unowned = pc_speech(text, turn.get("player_input") or "", names.get(pc_id, set()),
+                               set().union(*(v for k, v in names.items() if k != pc_id)) - names.get(pc_id, set()))
+    if owned or unowned:
+        add("SPEAKER", not unowned, f"fala do PC logo depois do gesto de outro, sem marca de quem fala: {'; '.join(unowned[:2])}"
+            if unowned else "")
     passed = sum(1 for _, ok, _ in checks if ok)
     return {"turn": turn.get("turn"), "score": round(100 * passed / len(checks)) if checks else None,
             "checks": [{"code": k, "ok": ok, "note": n} for k, ok, n in checks]}
+
+
+def _sheet_names(ch: dict) -> set[str]:
+    p = ch.get("profile") or {}
+    return {w for n in [p.get("name") or "", *(p.get("aliases") or [])] for w in n.split() if w[:1].isupper() and len(w) >= 3}
+
+
+def pc_speech(text: str, player_input: str, pc_names: set[str], others: set[str]) -> tuple[int, list[str]]:
+    """Falas do PC (o parágrafo de travessão com as palavras do jogador) e as que vêm logo depois de um parágrafo cuja
+    última frase abre com outro personagem, sem o nome do PC: o leitor as dá a quem agiu antes (achado do Grok Bot,
+    dante_silverhawk T000048, T000052). Medido em 2026-10-19: 10 em 109 falas do PC nas duas campanhas, todas assim.
+    ponytail: sujeito com pronome ("Ele não sabe…") passa; o nome na abertura da frase é a régua barata."""
+    said = {w.lower() for w in WORD.findall(player_input)}
+    near = lambda txt, names: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
+    owned, unowned, prev = 0, [], ""
+    for block in (b.strip() for b in re.split(r"\n\s*\n", text)):
+        if not block:
+            continue
+        if block.startswith("—"):
+            speech, after = (block.split("—", 2) + [""])[1:3]
+            words = {w.lower() for w in WORD.findall(speech)}
+            if len(words) >= 3 and len(words & said) / len(words) >= 0.7:
+                opening = " ".join(re.split(r"(?<=[.!?])\s+", prev)[-1].split()[:5])
+                if prev and not prev.startswith("—") and not near(after + prev, pc_names) and near(opening, others):
+                    unowned.append(f"«{prev[-40:]}» → «—{speech[:40]}»")
+                else:
+                    owned += 1
+        if not re.match(r"[`*]|\d\.\s", block) and unicodedata.category(block[0]) != "So":
+            prev = block
+    return owned, unowned
 
 
 NAME = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}")

@@ -92,6 +92,22 @@ class KnowledgeTest(SandboxCase):
         res = self.play(events=[ev], knowledge_changes=ded)
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
 
+    def test_what_was_said_aloud_is_not_a_leak(self):
+        """Achado do Grok Bot (dante_silverhawk T000051–T000052): a dedução de Edric repetia o que Ivo disse diante da mesa,
+        e o aviso disparou. Vaza quem narra o pensamento (rules/narration.json#summary_mind_verbs); no histórico das duas
+        campanhas, 13 avisos viram 6 e os 5 vazamentos reais ficam."""
+        said = "Bruno diz diante da mesa que o castelão vai querer ver a herdeira com os próprios olhos"
+        ev = {"type": "social", "summary": said, "location": "loc_vila", "actors": ["npc_bruno"],
+              "witnesses": [PC, "npc_carla"], "importance": 3}
+        ded = [{"holder": "npc_carla", "item": {"belief": "O castelão vai querer ver a herdeira com os próprios olhos",
+                                                "about": [PC], "source": "deduced"}}]
+        res = self.play(events=[ev], knowledge_changes=ded)
+        self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
+        res = self.play(events=[dict(ev, summary=said + "; Carla deduz que o castelão vai querer ver a herdeira")],
+                        knowledge_changes=ded)
+        msg = next(w["message"] for w in res["warnings"] if w["code"] == "SUMMARY_MAY_LEAK")
+        self.assertIn("('deduz')", msg)
+
     def test_invalid_source_and_confidence_list_the_valid_values(self):
         """Achado do Grok Bot (dante_silverhawk T000019–T000020): '--source read' e '--confidence 0.8' eram recusados sem
         dizer o que vale (engine/knowledge.py SOURCES, CONFIDENCE)."""

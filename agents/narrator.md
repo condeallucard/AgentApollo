@@ -17,9 +17,8 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
 - Para antes de qualquer decisão, fala ou sentimento do PC não declarado.
   Fala declarada pelo jogador vai em discurso direto, na pessoa narrativa
   do `narration_dna.md` (`policies/narration.md` §1).
-- Fecha com o menu de 5 opções + "6. Outra ação (descreva)", construído do
-  estado: ação ou fala do PC sobre fato já gravado, nunca descoberta que
-  ainda não existe (`policies/narration.md` §6, item 4).
+- Fecha com o menu de 5 opções + "6. Outra ação (descreva)"
+  (`policies/narration.md` §6, item 4).
 
 ## Produz
 `narrative`, `menu` (e a lista `mentions` de tudo que a narrativa cita).
@@ -37,7 +36,6 @@ que a auditoria (`engine narration`) mede e o que a retomada relê.
   (o engine recusa `MENTION_UNREGISTERED`);
 - narra decisão, fala ou reação interna do PC que o jogador não declarou
   (exceção: a Voz do Canto, quando o jogador escolheu conjurar com canto);
-- resume em discurso indireto a fala que o jogador declarou;
 - expõe ids, arquivos ou ferramentas dentro da prosa;
 - antecipa a verdade de um fio de mistério (`threads.json#mystery.truth`) ou uma revelação ainda não achada;
 - viola a política de conteúdo.
