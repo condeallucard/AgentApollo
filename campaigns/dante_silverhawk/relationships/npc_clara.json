@@ -19,7 +19,14 @@
           "turn": "T000008",
           "change": "attitude cold → neutral",
           "why": "Dante reconheceu diante da mesa que a resposta dela foi verdadeira e lhe deu respeito ('Somos dois'); decisão de NPC, sem teste (ninguém resistia: não houve tentativa de persuadir); vínculo fica 0 (sobe por cena, não no mesmo minuto)"
-        }
+        },
+        [
+          {
+            "turn": "T000026",
+            "change": 0,
+            "why": "fim da sessão S0003: fica"
+          }
+        ]
       ]
     }
   ]

@@ -3,29 +3,28 @@
   "time_label": "tarde, aposentos de Dante no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_greta",
     "npc_otto"
   ],
-  "situation": "Tarde do dia 2, aposentos de Dante. Edric contou a Greta. Greta veio sozinha e pergunta o que Dante vai fazer com Hugo e Leon; oferece um conselho curto ou longo daqui a nove dias. Clara esperou no jardim e não foi atendida. Hugo ainda não sabe",
+  "situation": "Tarde do dia 2, quatro horas. Greta recuou: conselho curto; conta a Hugo esta noite, depois do jantar. Clara esperou no jardim e não foi atendida. Leon vigia as cartas. Edric está curado e decidido",
   "recent": [
-    "Dante conta à mãe que o pai fala com Greta à tarde; Isolde entende que Edric escolheu e não pergunta; no desjejum, Clara diz que dormiu pouco e que vai ao jardim; Hugo zomba; Edric come sem tossir e marca Greta para a tarde; Greta olha para Dante",
-    "Dante treina no pátio com a espada de luz; um coro curto e um sino soam; um cavalariço o chama de santo; Clara vê da galeria e segue ao jardim; Aden avisa do livro de Milis; na biblioteca, Leon confessa que nunca o defendeu e pergunta o que houve de verdade na Noite das Flechas Azuis",
     "Dante devolve a pergunta a Leon; Leon mostra nas contas da vila a carta que o padre Anselm manda a Wishiru toda estação, diz que leu o capítulo dos milagres que não vêm do Deus, promete não contar a Greta e pede um pedaço só do peso",
     "Dante tranca a biblioteca, acende uma faísca azul que não arde e toca o peito de Leon: um sino toca na sala e no peito dele; Leon aceita o peso, promete vigiar o lacre das cartas da casa para Wishiru e não sair mais da sala quando Hugo gritar; Dante sai sem uma palavra",
-    "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão"
+    "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão",
+    "Dante responde a Greta: os filhos dela são irmãos dele, Leon é amigo, Hugo fica com o que é dele; o conselho não importa; pergunta se ela viria assim se Hugo seguisse herdeiro; Greta admite que não, recua (conselho curto, pela casa), diz que conta a Hugo esta noite e sai: 'Você fala como Edric falava quando eu me casei com ele'",
+    "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões"
   ],
-  "last_image": "Greta de pé no meio dos aposentos, as mãos cruzadas e os nós dos dedos brancos, e Otto imóvel do outro lado da porta",
+  "last_image": "Otto no vão da porta, o pano esquecido na mão, olhando o corredor vazio por onde Greta saiu",
   "pending_menu": {
     "options": [
-      "Responder pelos dois, com calma de rei: — Hugo fica com a estrada, senhora. Leon fica com o que ele quiser. Ninguém nesta casa vai ser humilhado por mim.",
-      "Devolver a pergunta, como ao pai: — E o que a senhora quer para eles?",
-      "Recusar o preço sem fechar a porta: — O conselho pode ser longo, senhora. Eu tenho tempo.",
-      "Falar de Leon, só de Leon: — Leon já escolheu o próprio caminho. Pergunte a ele.",
-      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, ela mente?*"
+      "Ir atrás de Clara, que esperou no jardim até o meio-dia, antes que o jantar a sente à frente dele.",
+      "Procurar a mãe: — Mãe, Greta veio aqui. Quero que a senhora saiba por mim.",
+      "Ir ao gabinete do pai contar a visita de Greta, antes que ela conte do jeito dela.",
+      "Ficar nos aposentos até o jantar e deixar a casa vir até ele.",
+      "[Aden] Perguntar ao pai, em pensamento: *Pai, o que ela vai dizer a Hugo esta noite?*"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000024"
+    "served_turn": "T000025"
   },
   "pending_question": null,
-  "updated_turn": "T000024"
+  "updated_turn": "T000026"
 }

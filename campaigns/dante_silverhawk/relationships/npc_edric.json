@@ -15,7 +15,14 @@
           "change": 1,
           "attitude": "neutral → friendly",
           "why": "no pior dia dele, o terceiro curou a doença do pulmão sem cobrar e apertou a mão do pacto: vulnerabilidade mostrada e promessa feita na mesma cena (social.json#bond_rules)"
-        }
+        },
+        [
+          {
+            "turn": "T000026",
+            "change": 0,
+            "why": "fim da sessão S0003: fica"
+          }
+        ]
       ]
     },
     {

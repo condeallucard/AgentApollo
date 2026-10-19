@@ -1,0 +1,275 @@
+{
+  "turn": "T000026",
+  "session": "S0003",
+  "base_revision": 25,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 960
+  },
+  "player_input": "Fim da sessão S0003: revisão de vínculos, ganchos e reflexões (fechar)",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fim da S0003. Vínculos: Leon já subiu (2 → 3, T000023) e Greta ficou fria com ferida (T000025); Clara 0, Edric 3, Otto 3, Isolde 5, Hugo 0, Ivo 0 e Aden 4 ficam (history com change 0). Fama: o renome de Vila Alva já subiu no T000020 (15 → 18, 'poucos'); nada novo. Ganchos de quatro fios atualizados",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0212",
+        "K0213"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "Ele não me contou a história; me deu o sino. Agora eu sei de que lado da carta eu fico",
+            "from_knowledge": [
+              "K0212",
+              "K0213"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0230",
+        "K0232"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "Fui perguntar o que ele faria com meus filhos e saí respondendo o que eu faria com a mãe dele. Edric escolheu o filho que fala como ele",
+            "from_knowledge": [
+              "K0230",
+              "K0232"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0198",
+        "K0223"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "Uma espada que canta e um homem que não vem ao jardim. Ou ele não me quer, ou não precisa querer",
+            "from_knowledge": [
+              "K0198",
+              "K0223"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Reflexão de fim de sessão",
+      "uses_knowledge": [
+        "K0171",
+        "K0217"
+      ],
+      "agent_state": {
+        "reflections": [
+          {
+            "day": 162001,
+            "text": "Comi, respirei e contei a Greta. Uma hora de porta fechada e nenhum grito: ela entendeu antes de eu terminar",
+            "from_knowledge": [
+              "K0171",
+              "K0217"
+            ]
+          }
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 0: um cumprimento, a espada vista de longe e o jardim sem ele; nenhuma cena junto"
+    },
+    {
+      "by": "npc:npc_edric",
+      "op": "append",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 3: cumpriu o pacto (contou a Greta), sem cena nova com Dante"
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 3: serviço e notícias de sempre"
+    },
+    {
+      "by": "npc:npc_isolde",
+      "op": "append",
+      "file": "relationships/npc_isolde.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 5 (o máximo)"
+    },
+    {
+      "by": "npc:npc_hugo",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 0: zombou no desjejum; ainda não sabe"
+    },
+    {
+      "by": "npc:npc_ivo",
+      "op": "append",
+      "file": "relationships/npc_ivo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 0: só observou o desjejum"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000026",
+          "change": 0,
+          "why": "fim da sessão S0003: fica"
+        }
+      ],
+      "reason": "fica em 4 (trajectory: o afeto de Aden é dado)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Edric contou a Greta a nomeação em Wishiru; Greta foi a Dante negociar pelos filhos, recuou (conselho curto no dia 11) e conta a Hugo esta noite, depois do jantar",
+      "reason": "gancho do review S0003"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_pretendente].hook",
+      "value": "Clara viu a espada de luz no pátio e esperou Dante no jardim até o meio-dia; ele não foi, e ela voltou calada",
+      "reason": "gancho do review S0003"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Mestre Ivo mandou a carta a Wishiru; Leon viu a faísca e o sino e guarda o segredo; Clara viu a espada no pátio e desconfia da estrela azul",
+      "reason": "gancho do review S0003"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_milis].hook",
+      "value": "O padre Anselm, da capela do solar, confessa a cozinha e escreve a Wishiru no fim de cada estação; um cavalariço chamou Dante de santo; Leon vigia o lacre das cartas; por ora, nada chegou à Igreja",
+      "reason": "gancho do review S0003"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 26,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 960,
+    "label": "K450 Primavera 2, 16:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T04:17:47+00:00",
+  "seal": "37239a2ec8770f5e80083b186f159ce43f3cfe020c067d16303b8deba25ff46b"
+}

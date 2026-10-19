@@ -9,7 +9,15 @@
       "wants": "Que ele fique fora da sucessão",
       "wound": "O pai olha para ele",
       "last_scene": null,
-      "history": []
+      "history": [
+        [
+          {
+            "turn": "T000026",
+            "change": 0,
+            "why": "fim da sessão S0003: fica"
+          }
+        ]
+      ]
     }
   ]
 }

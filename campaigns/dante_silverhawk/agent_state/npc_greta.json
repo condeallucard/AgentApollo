@@ -10,18 +10,31 @@
   ],
   "plan": null,
   "intentions": [
-    "Arrancar de Dante o lugar de Hugo e de Leon antes do conselho",
-    "Decidir se o conselho será curto ou longo"
+    "Contar a Hugo, esta noite depois do jantar, que Dante será o herdeiro",
+    "Fazer o conselho curto, pela casa",
+    "Proteger Hugo de si mesmo"
   ],
-  "mood": "fria, ferida, negociando",
+  "mood": "fria, humilhada por dentro, digna",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Iniciativa, pelo papel NPC: fria e leal ao sangue legítimo, não briga com a decisão do marido; vai sozinha ao filho da consorte, sem grosseria, e negocia pelos filhos: pergunta o que ele fará com Hugo e Leon e põe na mesa o conselho de daqui a nove dias, curto ou longo",
-    "uses_knowledge": []
+    "turn": "T000026",
+    "decision": "Reflexão de fim de sessão",
+    "uses_knowledge": [
+      "K0230",
+      "K0232"
+    ]
   },
-  "reflections": [],
-  "last_appearance_turn": "T000024"
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "Fui perguntar o que ele faria com meus filhos e saí respondendo o que eu faria com a mãe dele. Edric escolheu o filho que fala como ele",
+      "from_knowledge": [
+        "K0230",
+        "K0232"
+      ]
+    }
+  ],
+  "last_appearance_turn": "T000025"
 }

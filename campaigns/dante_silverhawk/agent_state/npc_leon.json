@@ -18,10 +18,11 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000023",
-    "decision": "Iniciativa, pelo papel NPC: a prova sem palavras cura a ferida de nunca ter defendido o irmão; aceita o peso e oferece o que é dele: vigiar o lacre e o peso das cartas da casa para Wishiru até o fim da primavera, e não sair mais da sala quando Hugo gritar",
+    "turn": "T000026",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0020"
+      "K0212",
+      "K0213"
     ]
   },
   "reflections": [
@@ -32,8 +33,16 @@
         "K0020",
         "K0106"
       ]
+    },
+    {
+      "day": 162001,
+      "text": "Ele não me contou a história; me deu o sino. Agora eu sei de que lado da carta eu fico",
+      "from_knowledge": [
+        "K0212",
+        "K0213"
+      ]
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000024"
+  "last_appearance_turn": "T000025"
 }

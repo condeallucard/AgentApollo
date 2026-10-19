@@ -14,7 +14,14 @@
           "turn": "T000016",
           "change": 0,
           "why": "fim da sessão S0002: fica"
-        }
+        },
+        [
+          {
+            "turn": "T000026",
+            "change": 0,
+            "why": "fim da sessão S0003: fica"
+          }
+        ]
       ]
     }
   ]

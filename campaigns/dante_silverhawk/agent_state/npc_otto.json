@@ -12,16 +12,16 @@
   "intentions": [
     "Saber o que a criadagem dos Goldhart comenta"
   ],
-  "mood": "tenso, atento",
+  "mood": "abalado, orgulhoso do seu senhor",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Conta a Dante, aos pedaços, a espera de Clara e a hora de Greta no gabinete; sai quando Greta manda e fica na antecâmara sem se mexer",
+    "turn": "T000025",
+    "decision": "Fica no vão da porta sem saber terminar a frase",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; não definida além disso",
-  "last_appearance_turn": "T000024"
+  "last_appearance_turn": "T000025"
 }

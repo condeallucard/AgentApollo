@@ -6,10 +6,18 @@
       "bond": 0,
       "attitude": "cold",
       "romance": false,
-      "wants": "Que ele saiba o lugar dele",
-      "wound": "",
-      "last_scene": null,
-      "history": []
+      "wants": "Que ele não toque em Hugo",
+      "wound": "O filho da consorte a mandou pensar nas próprias ações, e ela não teve resposta",
+      "last_scene": "T000025",
+      "history": [
+        [
+          {
+            "turn": "T000025",
+            "change": 0,
+            "why": "fim da cena dos aposentos: fica fria; recuou da alavanca do conselho pela intimidação e saiu com uma ferida (não teve resposta)"
+          }
+        ]
+      ]
     },
     {
       "to": "npc_hugo",

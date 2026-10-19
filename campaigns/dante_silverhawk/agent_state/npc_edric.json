@@ -57,10 +57,11 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Cumpre o pacto: conta a Greta, ele mesmo, antes do pôr do sol, a nomeação em Wishiru e o casamento; sem grito, uma hora de porta fechada",
+    "turn": "T000026",
+    "decision": "Reflexão de fim de sessão",
     "uses_knowledge": [
-      "K0171"
+      "K0171",
+      "K0217"
     ]
   },
   "reflections": [
@@ -81,8 +82,16 @@
         "K0159",
         "K0169"
       ]
+    },
+    {
+      "day": 162001,
+      "text": "Comi, respirei e contei a Greta. Uma hora de porta fechada e nenhum grito: ela entendeu antes de eu terminar",
+      "from_knowledge": [
+        "K0171",
+        "K0217"
+      ]
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000024"
+  "last_appearance_turn": "T000025"
 }

@@ -24,9 +24,12 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Pelo papel NPC: espera o tempo que a cortesia pede (até o meio-dia) e volta sem queixa; o orgulho anota; vai querer saber por quê, sem perguntar",
-    "uses_knowledge": []
+    "turn": "T000026",
+    "decision": "Reflexão de fim de sessão",
+    "uses_knowledge": [
+      "K0198",
+      "K0223"
+    ]
   },
   "reflections": [
     {
@@ -36,8 +39,16 @@
         "K0091",
         "K0094"
       ]
+    },
+    {
+      "day": 162001,
+      "text": "Uma espada que canta e um homem que não vem ao jardim. Ou ele não me quer, ou não precisa querer",
+      "from_knowledge": [
+        "K0198",
+        "K0223"
+      ]
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000024"
+  "last_appearance_turn": "T000025"
 }

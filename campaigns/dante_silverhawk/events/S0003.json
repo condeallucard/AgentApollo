@@ -320,6 +320,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos, Dante responde a Greta que os filhos dela são irmãos dele, que Leon é amigo e escolheu o próprio caminho, que Hugo fica com o que é dele salvo se fizer mal à casa, que não se importa com o conselho longo ou curto, e pergunta se ela viria assim se Hugo seguisse herdeiro, ou se Isolde poderia falar com ela desse modo; diz que pode levar isso ao resto da casa e que ela devia pensar nas próprias ações",
+      "witnesses": [
+        "npc_greta",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "id": "E000046",
+      "turn": "T000025",
+      "day": 162001,
+      "minute": 960,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Greta admite que não viria e que Isolde não passaria da porta dela; recua: o conselho será curto, 'não por você, pela casa'; diz que Hugo vai saber por ela esta noite, depois do jantar; sai dizendo que Dante fala como Edric quando ela se casou com ele",
+      "witnesses": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_greta"
+      ],
+      "importance": 8,
+      "location": "loc_solar_silverhawk",
+      "id": "E000047",
+      "turn": "T000025",
+      "day": 162001,
+      "minute": 960,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

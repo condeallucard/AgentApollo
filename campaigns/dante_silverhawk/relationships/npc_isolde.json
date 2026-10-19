@@ -9,7 +9,15 @@
       "wants": "Que ele confie nela o segredo que ela já adivinha",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        [
+          {
+            "turn": "T000026",
+            "change": 0,
+            "why": "fim da sessão S0003: fica"
+          }
+        ]
+      ]
     },
     {
       "to": "npc_greta",

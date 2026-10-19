@@ -3,7 +3,7 @@
     "day": 162001,
     "minute": 420
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -111,6 +111,23 @@
       "at": "tarde",
       "agenda": true,
       "reminder": true
+    },
+    {
+      "id": "SCH0008",
+      "day": 162001,
+      "description": "Greta conta a Hugo, depois do jantar, que Dante será o herdeiro",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_greta",
+          "npc_hugo"
+        ],
+        "importance": 7
+      },
+      "at": "noite",
+      "agenda": true
     }
   ]
 }

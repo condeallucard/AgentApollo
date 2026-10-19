@@ -5,7 +5,7 @@
       "title": "Dois herdeiros e um terceiro filho",
       "nature": "politico",
       "status": "active",
-      "hook": "Edric, curado em segredo, pactuou nomear Dante herdeiro em Wishiru e contar a Greta antes do pôr do sol do dia 2; Hugo ainda não sabe",
+      "hook": "Edric contou a Greta a nomeação em Wishiru; Greta foi a Dante negociar pelos filhos, recuou (conselho curto no dia 11) e conta a Hugo esta noite, depois do jantar",
       "clock": {
         "segments": 6,
         "filled": 2,
@@ -26,7 +26,7 @@
       "title": "A noiva da prata",
       "nature": "pessoal",
       "status": "active",
-      "hook": "Edric apresentou Clara Goldhart a Dante no jantar dos 18 anos; o interesse dela ainda tem de ser conquistado",
+      "hook": "Clara viu a espada de luz no pátio e esperou Dante no jardim até o meio-dia; ele não foi, e ela voltou calada",
       "clock": {
         "segments": 4,
         "filled": 1,
@@ -45,7 +45,7 @@
       "title": "A estrela azul na estrada",
       "nature": "aventura",
       "status": "active",
-      "hook": "Mestre Ivo veio medir a mana de Dante; em Wishiru se fala de uma luz azul que matou uma fera há quatro anos",
+      "hook": "Mestre Ivo mandou a carta a Wishiru; Leon viu a faísca e o sino e guarda o segredo; Clara viu a espada no pátio e desconfia da estrela azul",
       "clock": {
         "segments": 6,
         "filled": 1,
@@ -139,7 +139,7 @@
       "title": "Um milagre que não é de Milis",
       "nature": "cosmico",
       "status": "active",
-      "hook": "Magia de luz e de almas que não vem de Milis acaba chamando a atenção da Igreja; por ora, nada chegou lá",
+      "hook": "O padre Anselm, da capela do solar, confessa a cozinha e escreve a Wishiru no fim de cada estação; um cavalariço chamou Dante de santo; Leon vigia o lacre das cartas; por ora, nada chegou à Igreja",
       "clock": {
         "segments": 10,
         "filled": 0,

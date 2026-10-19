@@ -323,6 +323,81 @@
         "day": 162001,
         "turn": "T000024"
       }
+    },
+    {
+      "belief": "Nos aposentos, Dante responde a Greta que os filhos dela são irmãos dele, que Leon é amigo e escolheu o próprio caminho, que Hugo fica com o que é dele salvo se fizer mal à casa, que não se importa com o conselho longo ou curto, e pergunta se ela viria assim se Hugo seguisse herdeiro, ou se Isolde poderia falar com ela desse modo; diz que pode levar isso ao resto da casa e que ela devia pensar nas próprias ações",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000046",
+      "confidence": "high",
+      "id": "K0225",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Greta admite que não viria e que Isolde não passaria da porta dela; recua: o conselho será curto, 'não por você, pela casa'; diz que Hugo vai saber por ela esta noite, depois do jantar; sai dizendo que Dante fala como Edric quando ela se casou com ele",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000047",
+      "confidence": "high",
+      "id": "K0230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Dante chama Leon de amigo e diz que Leon escolheu o próprio caminho",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Dante pode levar ao conselho e à casa o modo como eu o pressionei; diante dele, a ameaça do conselho longo não vale",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000025"
+      }
     }
   ]
 }

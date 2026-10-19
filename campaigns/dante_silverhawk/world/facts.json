@@ -715,6 +715,25 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0040",
+      "statement": "Greta casou com Edric há vinte e sete anos e diz que Dante fala como Edric falava naquela época (dito por ela, T000025)",
+      "about": [
+        "npc_greta",
+        "npc_edric",
+        "pc_dante"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000025",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }
