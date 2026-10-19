@@ -10,6 +10,10 @@
   - **Intimidação de corte fora de "governo e corte":** só registro. O SM 5-A item 7a diz que o domínio define *onde*
     vale a vantagem; a lista de perícias de cada domínio é `config.background.domain_skills` da mesa. Se o jogador do
     Dante quiser, o Grok soma `intimidacao` a "governo e corte" num turno `meta.config`.
+  - **"Ofício de nobre veterana" na ⚙️ (pergunta do autor):** o ofício de quem resiste **fica**; em `2e92666`, **dos
+    dois lados**: quem age numa perícia social (PC ou NPC) soma o próprio `profile.social_category`, e a vantagem do
+    antecedente soma junto (decisões do autor pelo pop-up). Nos 14 testes sociais das duas campanhas, nenhum resultado
+    mudaria. Registro em `docs/research/grokbot_dante_t25.md`.
 
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000023–T000024 (`origin/mestre-grokbot`, `1155561`; 4 abertos, chegados no
   fechamento da leva anterior) · **Resolvidos** em `aac59d9`, com as decisões do autor (fazer já; pagar o texto
