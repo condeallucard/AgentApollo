@@ -1,0 +1,178 @@
+{
+  "turn": "T000060",
+  "session": "S0005",
+  "base_revision": 58,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 525
+  },
+  "player_input": "Opção 6: “— Eu sei, por isso falei que era mania própria. Isso quer dizer que é uma magia minha.” / “— Foi o que o mago anotou.” / “— Mas te repito a mesma pergunta: para que quer saber uma verdade que vai te trazer peso? Eu não te dizer é um ato de proteção.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "A Leon: 'Eu sei, por isso falei que era mania própria. Isso quer dizer que é uma magia minha.' 'Foi o que o mago anotou.' 'Mas te repito a mesma pergunta: para que quer saber uma verdade que vai te trazer peso? Eu não te dizer é um ato de proteção.'"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "convencer Leon a deixar a pergunta: não contar é proteção",
+      "attribute": "CAR",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_leon Carisma 12 (CAR 11, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 12 = passiva de quem resiste: npc_leon Carisma 12 (CAR 11, treino profissional +2) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Dante convence Leon a deixar a pergunta (alguém resiste → Pessoa, Persuasão vs:npc_leon CD 12): sucesso automático pela faixa (CAR 24, 3 faixas acima), muda a categoria → Leon oferece ajuda. Sem mentira nova ('magia minha' é verdade; o resto é recusa). Falas sem correção. Aden aparece sem agir (PATRON_STINGY continua: bênção na próxima cena em que ele agir). Menu do T000059 no disco diz 'Aden, posso confiar nele?' e o jogador viu 'Pai, …': selado, sem comando do engine para corrigir menu (reseal exige retcon e edição do JSON) — fica",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Persuasão de Dante: sucesso automático pela faixa (muda a categoria): não só deixa a pergunta como reconhece a pergunta da biblioteca (K0201) e se oferece, pelo 'wants' (ficar do lado do irmão, desta vez em voz alta) e pelo fio de vigiar lacres (K0204), para ver os lacres do alforje do meio-dia",
+      "uses_knowledge": [
+        "K0201",
+        "K0204",
+        "K0212",
+        "K0502"
+      ],
+      "agent_state": {
+        "mood": "aliviado, leal, com uma tarefa",
+        "intentions": [
+          "Ver o lacre de qualquer carta da casa no alforje do meio-dia, se Dan quiser",
+          "Guardar o segredo do irmão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dan não me conta para me proteger; a magia é dele; eu guardo isso e vigio as cartas que saem da casa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa que saia hoje no alforje do mensageiro dos Goldhart",
+        "about": [
+          "npc_leon"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jardim, Dante diz a Leon que sabe (Touki não tem cor), que por isso falou em mania própria, que é uma magia dele, que foi o que o mago anotou, e repete a pergunta da biblioteca: para que quer uma verdade que vai trazer peso; não contar é proteção. Leon deixa a pergunta, diz que fica com a parte que dá para carregar e oferece ver o lacre de qualquer carta da casa que saia hoje no alforje do mensageiro dos Goldhart ao meio-dia; pergunta se Dante quer que ele olhe",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Jardim: Dante diz a Leon que é magia dele, a que o mago anotou, e que não contar é proteção; Leon deixa a pergunta e oferece ver os lacres do alforje dos Goldhart ao meio-dia",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "manhã, jardim das roseiras no Solar Silverhawk",
+    "situation": "Jardim das roseiras. Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa que saia no alforje do mensageiro dos Goldhart ao meio-dia; espera a resposta de Dante. Aden no murinho",
+    "last_image": "O tratado fechado no banco entre os dois irmãos; os dedos manchados de tinta de Leon sobre o joelho",
+    "present": [
+      "pc_dante",
+      "npc_leon",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aceitar a ajuda de Leon: — Olhe. E me diga o que vir.",
+      "Recusar com cuidado: — Não. Isso eu carrego sozinho.",
+      "Aceitar com uma condição: — Olhe, mas não abra nada. Só me diga de quem é o lacre.",
+      "Ir com ele: — Vamos juntos ao pátio dos cavalos ao meio-dia.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê nele?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_aden",
+    "npc_ivo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nDante não se levanta do banco. Olha o livro debaixo do dedo de Leon, depois o irmão.\n\n— Eu sei, por isso falei que era mania própria.\n\nLeon pisca, como quem esperava uma negação e recebeu uma porta aberta.\n\nDante continua, no mesmo tom baixo:\n\n— Isso quer dizer que é uma magia minha.\n\nO irmão baixa os olhos para o tratado. O dedo, dentro das páginas, aperta a tira de papel. Por um instante parece que ele vai abrir o livro de novo e mostrar alguma coisa. Não abre.\n\nDante acrescenta:\n\n— Foi o que o mago anotou.\n\nLeon solta um riso curto pelo nariz, sem alegria nenhuma, o riso de quem faz contas e entende o resultado antes de terminar. O que o mago escreveu é o que Wishiru vai ler. E o que Wishiru ler vira verdade, para quem não estava no pátio.\n\n— Mas te repito a mesma pergunta: para que quer saber uma verdade que vai te trazer peso?\n\nAs palavras caem no jardim e Leon as reconhece. Foram quase as mesmas na biblioteca, com as portadas fechadas e uma faísca azul que não ardia. Ele olha para o peito, onde naquela manhã um sino tocou por dentro, e enfim se senta na ponta do banco, o livro sobre os joelhos.\n\nDante termina, sem pressa:\n\n— Eu não te dizer é um ato de proteção.\n\n`🎲 Dante pede que Leon deixe a pergunta: sem dado, a palavra dele basta · o irmão dá mais do que lhe pediram`\n\nLeon fica calado um tempo. Uma abelha pousa na capa de couro do tratado, anda até a borda e vai embora. Na beira do canteiro, Aden, sentado no murinho, inclina a cabeça para o lado, os olhos fechados voltados para os dois irmãos no banco. As mangas vazias pendem quietas. Não diz nada.\n\nLeon fecha o livro de vez e o deixa no banco, entre ele e Dante.\n\n— Na biblioteca você me perguntou o que eu faria com a resposta — diz, devagar. — Eu respondi com as contas da vila. Com o mensageiro do padre.\n\nEmpurra os óculos para cima, mas não para discordar. Só para ver melhor o irmão.\n\n— Então não pergunto mais. Fico com a parte que dá para carregar.\n\nOlha para a casa, para a ala dos hóspedes, onde Ivo guarda a carta lacrada.\n\n— O mensageiro dos Goldhart sai ao meio-dia. A carta do padre Anselm só vai no fim da estação, e essa eu já sei por quem passa. — Uma pausa, e a voz dele baixa. — Mas se sair hoje mais alguma carta desta casa nesse alforje, eu vejo o lacre antes. Ninguém repara em mim no pátio dos cavalos. Nunca repararam.\n\nEle vira o rosto para Dante, os dedos manchados de tinta entrelaçados sobre o joelho.\n\n— Quer que eu olhe?\n\n1. Aceitar a ajuda de Leon: — Olhe. E me diga o que vir.\n2. Recusar com cuidado: — Não. Isso eu carrego sozinho.\n3. Aceitar com uma condição: — Olhe, mas não abra nada. Só me diga de quem é o lacre.\n4. Ir com ele: — Vamos juntos ao pátio dos cavalos ao meio-dia.\n5. Perguntar a Aden, em pensamento: — Pai, o que o senhor vê nele?\n6. Outra ação (descreva)",
+  "revision_after": 59,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 535,
+    "label": "K450 Primavera 3, 08:55"
+  },
+  "assigned": {
+    "events": [
+      "E000089"
+    ],
+    "knowledge": [
+      "K0505",
+      "K0506",
+      "K0507",
+      "K0508"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T23:06:20+00:00",
+  "seal": "8d7175e633f313745e56d07b1b088ad83940e4af872520cecab2d9a06ae579cf"
+}

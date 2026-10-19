@@ -10,20 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber de Dan o que é o azul",
-    "Paz na casa"
+    "Ver o lacre de qualquer carta da casa no alforje do meio-dia, se Dan quiser",
+    "Guardar o segredo do irmão"
   ],
-  "mood": "curioso, ansioso, leal",
+  "mood": "aliviado, leal, com uma tarefa",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000059",
-    "decision": "Iniciativa vencida hoje; trajetória 'irmão curioso que pode virar aliado se Dante o procurar' e o 'depois você me conta' do pátio: passou a manhã na biblioteca checando o Touki; acha Dante no jardim e cobra a conversa, discordando (óculos) da explicação",
+    "turn": "T000060",
+    "decision": "Persuasão de Dante: sucesso automático pela faixa (muda a categoria): não só deixa a pergunta como reconhece a pergunta da biblioteca (K0201) e se oferece, pelo 'wants' (ficar do lado do irmão, desta vez em voz alta) e pelo fio de vigiar lacres (K0204), para ver os lacres do alforje do meio-dia",
     "uses_knowledge": [
-      "K0426",
-      "K0434",
-      "K0504"
+      "K0201",
+      "K0204",
+      "K0212",
+      "K0502"
     ]
   },
   "reflections": [
@@ -45,5 +46,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000059"
+  "last_appearance_turn": "T000060"
 }

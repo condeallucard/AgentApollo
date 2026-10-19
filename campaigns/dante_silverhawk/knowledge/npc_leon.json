@@ -988,6 +988,44 @@
         "day": 162002,
         "turn": "T000059"
       }
+    },
+    {
+      "belief": "No jardim, Dante diz a Leon que sabe (Touki não tem cor), que por isso falou em mania própria, que é uma magia dele, que foi o que o mago anotou, e repete a pergunta da biblioteca: para que quer uma verdade que vai trazer peso; não contar é proteção. Leon deixa a pergunta, diz que fica com a parte que dá para carregar e oferece ver o lacre de qualquer carta da casa que saia hoje no alforje do mensageiro dos Goldhart ao meio-dia; pergunta se Dante quer que ele olhe",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000089",
+      "confidence": "high",
+      "id": "K0506",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Dan não me conta para me proteger; a magia é dele; eu guardo isso e vigio as cartas que saem da casa",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0507",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000060"
+      }
     }
   ]
 }

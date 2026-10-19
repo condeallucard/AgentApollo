@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 3, ~08:45, jardim das roseiras (S0005 aberta). Último turno T000059: Leon trouxe um tratado e disse que Touki não acende nem tem cor; espera a resposta de Dante. Aden deve uma bênção pequena na próxima cena em que agir (PATRON_STINGY). Mensageiro dos Goldhart ao meio-dia. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
-- **Escrito em:** 2026-10-19 23:00 UTC
+- **Próximo passo:** Dia 3, ~08:55, jardim das roseiras (S0005 aberta). Último turno T000060: Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa no alforje do mensageiro dos Goldhart ao meio-dia; espera a resposta. Aden deve bênção pequena na próxima cena em que agir (PATRON_STINGY, 10 turnos). Aguardar a escolha do jogador no menu de gm/turno_atual.md.
+- **Escrito em:** 2026-10-19 23:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -6,26 +6,26 @@
     "npc_leon",
     "npc_aden"
   ],
-  "situation": "Jardim das roseiras, banco de pedra. Leon, com um tratado de Touki, disse que procurou nos livros e que Touki não acende nem tem cor; espera a resposta de Dante. Aden no murinho do canteiro. Mensageiro dos Goldhart ao meio-dia",
+  "situation": "Jardim das roseiras. Leon deixou a pergunta e se ofereceu para ver o lacre de qualquer carta da casa que saia no alforje do mensageiro dos Goldhart ao meio-dia; espera a resposta de Dante. Aden no murinho",
   "recent": [
-    "Gabinete: Ivo lê a carta ao castelão a Edric e Dante (cor própria presa à pele como Touki; aço parou; safira não atravessa; canta terra como mestre; suspeita do canto; sem números, verá com os próprios olhos); Edric: 'Meu terceiro. Sai assim?'",
     "Gabinete: Edric decide que a carta diga que o castelão verá Dante em Wishiru com o pai; Ivo acrescenta e lacra; Dante pergunta o nível de Ivo: Santo de Água (Wishiru, não Ranoa), vento um degrau abaixo; Ivo devolve: em qual elemento e até onde?",
     "Gabinete: Dante recusa dizer o elemento ('A minha moeda é o silêncio') e diz a Ivo que saberá quando virar família; Ivo espera o casamento com gosto e sai com a carta (mensageiro ao meio-dia); Edric aprova e pergunta o que Dante mostrará ao castelão em Wishiru",
     "Gabinete: Dante propõe mostrar só terra em Wishiru; Edric concorda (a pele fica como o mago escreveu; nada de luz, coro nem da cura), elogia ('pensa como um senhor') e libera a manhã até o mensageiro do meio-dia",
-    "Jardim: Dante espera no banco das roseiras; Leon vem da biblioteca com um tratado e diz que Touki não acende nem tem cor, em livro nenhum"
+    "Jardim: Dante espera no banco das roseiras; Leon vem da biblioteca com um tratado e diz que Touki não acende nem tem cor, em livro nenhum",
+    "Jardim: Dante diz a Leon que é magia dele, a que o mago anotou, e que não contar é proteção; Leon deixa a pergunta e oferece ver os lacres do alforje dos Goldhart ao meio-dia"
   ],
-  "last_image": "Leon de pé diante do banco, o livro fechado com o dedo dentro; botões de rosa fechados; Aden contando-os de olhos fechados",
+  "last_image": "O tratado fechado no banco entre os dois irmãos; os dedos manchados de tinta de Leon sobre o joelho",
   "pending_menu": {
     "options": [
-      "Contar só o que convém: — Livro nenhum fala de mim, Leon.",
-      "Contar parte da verdade: — Não é Touki. É mais velho que isso.",
-      "Pedir segredo antes de tudo: — Sente-se. O que eu disser fica entre nós.",
-      "Devolver a pergunta: — O que você quer saber de verdade, irmão?",
-      "Perguntar a Aden, em pensamento: — Aden, posso confiar nele?"
+      "Aceitar a ajuda de Leon: — Olhe. E me diga o que vir.",
+      "Recusar com cuidado: — Não. Isso eu carrego sozinho.",
+      "Aceitar com uma condição: — Olhe, mas não abra nada. Só me diga de quem é o lacre.",
+      "Ir com ele: — Vamos juntos ao pátio dos cavalos ao meio-dia.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor vê nele?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000059"
+    "served_turn": "T000060"
   },
   "pending_question": null,
-  "updated_turn": "T000059"
+  "updated_turn": "T000060"
 }
