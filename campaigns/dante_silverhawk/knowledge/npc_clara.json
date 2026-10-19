@@ -432,6 +432,25 @@
         "day": 162001,
         "turn": "T000024"
       }
+    },
+    {
+      "belief": "Na sala dos hóspedes, Clara termina a linha, faz a reverência exata e, com Ivo recuado à janela, fala primeiro: 'O jardim é bonito ao meio-dia'; diz que viu a espada do ar, o coro e o sino, que o pai a mandou conhecer um noivo e não 'isso', e pergunta se vai dormir bem sob o teto dos Silverhawk ou se deve começar a fazer as contas sozinha",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
     }
   ]
 }

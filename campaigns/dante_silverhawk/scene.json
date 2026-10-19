@@ -1,30 +1,33 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "tarde, aposentos de Dante no Solar Silverhawk",
+  "time_label": "tarde, sala dos hóspedes no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_otto"
+    "npc_clara",
+    "npc_ivo",
+    "npc_otto",
+    "npc_aden"
   ],
-  "situation": "Tarde do dia 2, quatro horas. Greta recuou: conselho curto; conta a Hugo esta noite, depois do jantar. Clara esperou no jardim e não foi atendida. Leon vigia as cartas. Edric está curado e decidido",
+  "situation": "Tarde do dia 2, quatro e quinze, sala dos hóspedes. Clara perguntou se dorme bem sob o teto dos Silverhawk ou se faz as contas sozinha, depois de ver a espada, o coro e o sino. Ivo à janela, de costas. Aden ofereceu escutar à porta de Hugo esta noite. Jantar em duas horas; Greta conta a Hugo depois dele",
   "recent": [
-    "Dante devolve a pergunta a Leon; Leon mostra nas contas da vila a carta que o padre Anselm manda a Wishiru toda estação, diz que leu o capítulo dos milagres que não vêm do Deus, promete não contar a Greta e pede um pedaço só do peso",
     "Dante tranca a biblioteca, acende uma faísca azul que não arde e toca o peito de Leon: um sino toca na sala e no peito dele; Leon aceita o peso, promete vigiar o lacre das cartas da casa para Wishiru e não sair mais da sala quando Hugo gritar; Dante sai sem uma palavra",
     "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão",
     "Dante responde a Greta: os filhos dela são irmãos dele, Leon é amigo, Hugo fica com o que é dele; o conselho não importa; pergunta se ela viria assim se Hugo seguisse herdeiro; Greta admite que não, recua (conselho curto, pela casa), diz que conta a Hugo esta noite e sai: 'Você fala como Edric falava quando eu me casei com ele'",
-    "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões"
+    "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões",
+    "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha"
   ],
-  "last_image": "Otto no vão da porta, o pano esquecido na mão, olhando o corredor vazio por onde Greta saiu",
+  "last_image": "Clara de mãos cruzadas sobre os papéis, a pena alinhada com a borda, e Ivo de costas à janela sem virar a página do livro fechado",
   "pending_menu": {
     "options": [
-      "Ir atrás de Clara, que esperou no jardim até o meio-dia, antes que o jantar a sente à frente dele.",
-      "Procurar a mãe: — Mãe, Greta veio aqui. Quero que a senhora saiba por mim.",
-      "Ir ao gabinete do pai contar a visita de Greta, antes que ela conte do jeito dela.",
-      "Ficar nos aposentos até o jantar e deixar a casa vir até ele.",
-      "[Aden] Perguntar ao pai, em pensamento: *Pai, o que ela vai dizer a Hugo esta noite?*"
+      "Responder à pergunta dela com a dele: — A senhorita dorme bem onde estiver sob a minha palavra.",
+      "Pedir desculpas pelo jardim, primeiro: — Perdoe o jardim, senhorita. Eu estava onde precisava estar.",
+      "Convidá-la a ver de perto, longe do mestre: — Amanhã cedo, no pátio. A senhorita e eu. Pergunte lá.",
+      "Mostrar a Ivo que sabe que ele ouve: — Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.",
+      "[Aden] Aceitar a oferta do pai, em pensamento, antes de responder: *Fique à porta de Hugo esta noite, pai.*"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000025"
+    "served_turn": "T000029"
   },
   "pending_question": null,
-  "updated_turn": "T000026"
+  "updated_turn": "T000029"
 }

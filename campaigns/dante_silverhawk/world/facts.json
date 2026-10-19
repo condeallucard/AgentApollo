@@ -734,6 +734,54 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0041",
+      "statement": "Clara está de novo no jardim às quatro da tarde → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000029",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0042",
+      "statement": "A sala dos hóspedes do solar fica na ala nova, erguida pelo avô de Dante quando os Silverhawk recebiam gente de Wishiru todo verão: janelas largas e lareira",
+      "about": [
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000029",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0043",
+      "statement": "Clara passou a tarde do dia 2 na sala dos hóspedes, escrevendo, com Mestre Ivo; o jantar é cerca de duas horas depois das quatro",
+      "about": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "tags": [
+        "hospedes"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000029",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

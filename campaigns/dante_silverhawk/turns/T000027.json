@@ -1,0 +1,59 @@
+{
+  "turn": "T000027",
+  "session": "S0004",
+  "base_revision": 26,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 960
+  },
+  "player_input": "Decisão do GM (autorizada pelo autor: 'o antecedente é configuração de mesa, você escolhe'): somar 'intimidacao' a 'governo e corte' no antecedente de Dante",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 27,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 960,
+    "label": "K450 Primavera 2, 16:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T04:37:27+00:00",
+  "seal": "25cca4a7bfe6fc306971c43c4ac3e948d819b6b340dee984685aed7553774a53"
+}

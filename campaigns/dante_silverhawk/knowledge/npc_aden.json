@@ -233,6 +233,43 @@
         "day": 162001,
         "turn": "T000020"
       }
+    },
+    {
+      "belief": "Em pensamento, Dante pergunta a Aden o que Greta dirá a Hugo; Aden diz que não vê esta noite (aqui é cego para o futuro), que viu a alma de Greta parar na escada e chorar sem água, e que mãe que perde a casa protege o filho, de Dante e dele mesmo; sem ser pedido, oferece ficar à porta de Hugo esta noite, sem ler a mente, só escutando, e contar",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000048",
+      "confidence": "high",
+      "id": "K0235",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Greta parou na escada ao sair dos aposentos de Dante e chorou sem lágrima",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0243",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
     }
   ]
 }

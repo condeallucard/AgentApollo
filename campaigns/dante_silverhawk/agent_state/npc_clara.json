@@ -16,16 +16,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Descobrir se ele vai cobrar o nome ou dividi-lo",
-    "Saber por que ele não veio ao jardim, sem perguntar"
+    "Saber onde está sentada antes do jantar",
+    "Descobrir se ele vai cobrar o nome ou dividi-lo"
   ],
-  "mood": "orgulho ferido, calculando",
+  "mood": "orgulho ferido, ofensiva educada",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000026",
-    "decision": "Reflexão de fim de sessão",
+    "turn": "T000029",
+    "decision": "Iniciativa, pelo papel NPC: o orgulho ferido vira ofensiva educada; recebe Dante sem pressa, cobra o jardim numa frase e põe a pergunta dela na mesa antes dele: o que viu no pátio e se dorme bem sob o teto dos Silverhawk, ou faz as contas sozinha",
     "uses_knowledge": [
       "K0198",
       "K0223"
@@ -50,5 +50,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000029"
 }

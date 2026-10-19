@@ -11,8 +11,8 @@
 
 ## Maneirismos de formatação
 - Falas com travessão (—), uma por parágrafo. Pensamento e voz de Aden em *itálico*.
-- Sem rolagem, sem linha ⚙️. Com rolagem, as linhas ficam NO MEIO da prosa, no ponto exato em que acontecem, na ordem da história (pedido do jogador, 2026-10-19), nunca agrupadas no fim: cada uma num parágrafo próprio, em `code span`. O 🔮 oráculo vem ANTES do trecho que ele decide (o oráculo decide o que acontece), com a faixa, a pergunta, o d100 e o resultado (`🔮 Oráculo (improvável): há alguém no corredor? d100 85 → não`; a auditoria procura o número); o 🎲/⚙️ do teste, onde o teste se resolve; ✨ o poder (a espada no treino) onde ele dispara, com 💧 mana na mesma linha; 🤝 vínculo/atitude e 📣 renome/fama onde o ganho acontece. Linhas legíveis, sem IDs.
-- Menu: 5 opções numeradas + "6. Outra ação (descreva)", em linhas simples numeradas, fora de bloco de código. Opção de fala leva a fala exata.
+- Sem rolagem, sem linha ⚙️. Com rolagem: regra geral de `policies/narration.md` §6 itens 2–3 (cada linha no ponto da história; o 🔮 com o d100 antes do trecho que decide). Formato desta mesa: cada linha num parágrafo próprio, em `code span`, legível e sem IDs; ✨ o poder onde dispara, com 💧 mana na mesma linha; 🤝 vínculo/atitude e 📣 renome onde o ganho acontece.
+- Menu: `policies/narration.md` §6 item 4 (5 + "6. Outra ação (descreva)", fora de bloco de código; turno que emenda no seguinte vai com `menu: null`). Nesta mesa, opção de fala leva a fala exata do PC.
 - No máximo 2 etiquetas no menu: [Perícia · ATR] só com resistência real; [Aden] quando perguntar ao patrono tem uso real na cena; [Antecedente: Yhwach] só para a fala que só ele diria.
 - Opções na voz do PC (calma de rei, duplo sentido), nunca o que "Yhwach faria". Nada de armar o PC: ele não carrega arma; a espada de mana nasce na mão. Blut Vene nunca é desligado como preço ou opção.
 - Nada de IDs, arquivos ou nomes de regra na prosa.

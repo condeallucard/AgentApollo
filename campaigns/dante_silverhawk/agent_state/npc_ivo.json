@@ -13,16 +13,14 @@
     "Pedir para ver o treino do terceiro filho de manhã",
     "Esperar a resposta do castelão"
   ],
-  "mood": "metódico",
+  "mood": "atento, discreto",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000019",
-    "decision": "Corta a maçã, observa o visconde comer sem tossir e não come a última fatia",
-    "uses_knowledge": [
-      "K0024"
-    ]
+    "turn": "T000029",
+    "decision": "Levanta-se, inclina a cabeça e recua à janela mais distante, de costas, o livro fechado: fica, mas longe",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -34,5 +32,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000024"
+  "last_appearance_turn": "T000029"
 }

@@ -1,0 +1,276 @@
+{
+  "turn": "T000029",
+  "session": "S0004",
+  "base_revision": 28,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 960
+  },
+  "player_input": "Opção 5 e depois a 1: '[Aden] Perguntar ao pai, em pensamento: Pai, o que ela vai dizer a Hugo esta noite?' e 'Ir atrás de Clara, que esperou no jardim até o meio-dia, antes que o jantar a sente à frente dele.'",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_clara"
+    ],
+    "summary": "Pergunta a Aden o que Greta dirá a Hugo; vai atrás de Clara antes do jantar"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-patron/SKILL.md",
+    "gm/patron.md",
+    "universes/mushoku_tensei/rules/origins.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Clara está de novo no jardim às quatro da tarde",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "voltou para dentro ao meio-dia com o orgulho ferido; não se deixaria ver esperando de novo, mas o jardim é o único lugar do solar sem a família",
+      "roll": 40,
+      "answer": "NÃO",
+      "log_id": "D000007"
+    }
+  ],
+  "resolution": "Aden (presente, graça livre): não vê o futuro neste mundo, então não sabe o que Greta dirá; não lê mentes sem pedido (como com Edric); diz o que viu (a alma dela na escada) e oferece uma bênção pequena (escutar à porta de Hugo). Oráculo: Clara de novo no jardim? improvável, d100 40, não; Otto sabe onde ela está. Clara age por iniciativa (marcada) e pergunta primeiro. Sem teste: Dante ainda não falou",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono (graça livre, presente): não mente nem finge; não vê o futuro e diz; conta o que viu na alma de Greta e o lê como pai; oferece sem pedido escutar à porta de Hugo esta noite, sem ler",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, atento"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Iniciativa, pelo papel NPC: o orgulho ferido vira ofensiva educada; recebe Dante sem pressa, cobra o jardim numa frase e põe a pergunta dela na mesa antes dele: o que viu no pátio e se dorme bem sob o teto dos Silverhawk, ou faz as contas sozinha",
+      "uses_knowledge": [
+        "K0198",
+        "K0223"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "orgulho ferido, ofensiva educada",
+        "intentions": [
+          "Saber onde está sentada antes do jantar",
+          "Descobrir se ele vai cobrar o nome ou dividi-lo"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Levanta-se, inclina a cabeça e recua à janela mais distante, de costas, o livro fechado: fica, mas longe",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "atento, discreto"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden viu a alma de Greta parar na escada depois de sair dos meus aposentos e chorar sem água; ele não vê o futuro aqui",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Greta parou na escada ao sair dos aposentos de Dante e chorou sem lágrima",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Clara contou ao terceiro filho que viu no pátio uma espada tirada do ar, um coro sem cantor e um sino que não era o da capela",
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Clara está de novo no jardim às quatro da tarde → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A sala dos hóspedes do solar fica na ala nova, erguida pelo avô de Dante quando os Silverhawk recebiam gente de Wishiru todo verão: janelas largas e lareira",
+      "about": [
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Clara passou a tarde do dia 2 na sala dos hóspedes, escrevendo, com Mestre Ivo; o jantar é cerca de duas horas depois das quatro",
+      "about": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "tags": [
+        "hospedes"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante pergunta a Aden o que Greta dirá a Hugo; Aden diz que não vê esta noite (aqui é cego para o futuro), que viu a alma de Greta parar na escada e chorar sem água, e que mãe que perde a casa protege o filho, de Dante e dele mesmo; sem ser pedido, oferece ficar à porta de Hugo esta noite, sem ler a mente, só escutando, e contar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 6,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: ficar à porta de Hugo esta noite, sem ler, só escutando, e contar a Dante o que ele fizer (oferecida, sem pedido; o jogador decide)"
+      },
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Dante procura Clara: o jardim está vazio; Otto diz que ela está na sala dos hóspedes desde o meio-dia, com Mestre Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na sala dos hóspedes, Clara termina a linha, faz a reverência exata e, com Ivo recuado à janela, fala primeiro: 'O jardim é bonito ao meio-dia'; diz que viu a espada do ar, o coro e o sino, que o pai a mandou conhecer um noivo e não 'isso', e pergunta se vai dormir bem sob o teto dos Silverhawk ou se deve começar a fazer as contas sozinha",
+      "witnesses": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "tarde, sala dos hóspedes no Solar Silverhawk",
+    "situation": "Tarde do dia 2, quatro e quinze, sala dos hóspedes. Clara perguntou se dorme bem sob o teto dos Silverhawk ou se faz as contas sozinha, depois de ver a espada, o coro e o sino. Ivo à janela, de costas. Aden ofereceu escutar à porta de Hugo esta noite. Jantar em duas horas; Greta conta a Hugo depois dele",
+    "last_image": "Clara de mãos cruzadas sobre os papéis, a pena alinhada com a borda, e Ivo de costas à janela sem virar a página do livro fechado",
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder à pergunta dela com a dele: — A senhorita dorme bem onde estiver sob a minha palavra.",
+      "Pedir desculpas pelo jardim, primeiro: — Perdoe o jardim, senhorita. Eu estava onde precisava estar.",
+      "Convidá-la a ver de perto, longe do mestre: — Amanhã cedo, no pátio. A senhorita e eu. Pergunte lá.",
+      "Mostrar a Ivo que sabe que ele ouve: — Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.",
+      "[Aden] Aceitar a oferta do pai, em pensamento, antes de responder: *Fique à porta de Hugo esta noite, pai.*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_greta",
+    "npc_hugo",
+    "npc_otto",
+    "npc_clara",
+    "npc_ivo",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "Otto ainda está no vão da porta quando Dante olha para a janela. No parapeito, onde ninguém mais o vê, Aden está sentado com as costas na pedra e um joelho dobrado, olhando o pátio lá embaixo.\n\n*Pai, o que ela vai dizer a Hugo esta noite?*\n\nAden não responde logo. Conta alguma coisa lá embaixo com um leve movimento de cabeça: um, dois, três. As andorinhas do beiral.\n\n*Não vejo esta noite*, diz, enfim, a voz chegando de onde ele está, baixa e sem pressa. *Nem amanhã. Aqui, sou cego.*\n\nUma pausa. A quarta andorinha sai do beiral, e ele não a conta.\n\n*Mas vi a alma dela no corredor. Parou na escada. Chorou sem água.*\n\nVira o rosto para o filho. Os olhos antigos não têm pena de Greta nem raiva dela; só olham.\n\n*Mãe que perde a casa protege o filho. De você. E dele mesmo.*\n\nE, como quem oferece pão sem que tenham pedido:\n\n*Esta noite, se quiser, fico à porta de Hugo. Não leio. Só escuto. Te conto o que ele fizer.*\n\nDepois volta a contar as andorinhas, e erra a conta de propósito.\n\n---\n\nO jardim está vazio quando Dante passa pela galeria.\n\n`🔮 Oráculo (improvável): Clara está de novo no jardim? d100 40 → não`\n\nO banco das roseiras de inverno tem só a sombra da tarde. Ela não deixou nada ali, nem uma luva. Otto, dois passos atrás, responde antes da pergunta, como sempre:\n\n— Na sala dos hóspedes, meu senhor. Desde o meio-dia. O mestre está com ela.\n\nA sala dos hóspedes fica na ala nova, a que o avô de Dante mandou erguer quando os Silverhawk ainda recebiam gente de Wishiru todo verão: janelas largas, uma lareira acesa que ninguém precisa a esta hora, e o cheiro de cera de móvel posta ontem às pressas para os Goldhart. Mestre Ivo está numa poltrona junto à janela, um livro aberto no colo que ele não lê. Clara está à mesa, de costas retas, com papéis diante dela, uma pena na mão, os lábios mexendo sem som.\n\nOtto bate. Anuncia.\n\nA pena para.\n\nClara não se levanta de imediato. Termina a linha que estava escrevendo, seca a tinta com o mata-borrão, devagar, e só então ergue os olhos. Levanta-se. Faz a reverência exata, nem um grau a mais, nem um a menos.\n\n— Senhor Dante.\n\nMestre Ivo se levanta também, inclina a cabeça e, com a cortesia de quem sabe exatamente quanto vale um passo, recua até a janela mais distante, de costas para a sala, o livro fechado nas mãos. Fica. Mas fica longe.\n\nClara olha o terceiro filho de cima a baixo, uma vez, como olhou no pátio.\n\n— O jardim é bonito ao meio-dia — diz, firme e educada. — O senhor devia vê-lo um dia.\n\nNão há queixa na voz. Há uma conta fechada.\n\nEla pousa a pena na mesa, alinhada com a borda do papel, e cruza as mãos.\n\n— Antes que o senhor diga qualquer coisa, eu vou dizer uma, para não perdermos tempo, que o jantar é em duas horas e eu não gosto de chegar a uma mesa sem saber onde estou sentada. — Os olhos dela não fogem. — Esta manhã eu vi um homem tirar uma espada do ar, e ouvi um coro onde não havia cantor, e um sino que não era o da capela. Meu pai me mandou a esta casa para conhecer um noivo. Não me disse que eu ia conhecer *isso*.\n\nUma pausa curta. Os lábios mexem sem som, uma vez, e param.\n\n— Então eu pergunto o que o senhor perguntou à mesa, esta manhã, só que ao contrário: eu vou dormir bem sob o teto dos Silverhawk, senhor Dante? Ou devo começar a fazer as contas sozinha?\n\nJunto à janela, de costas, Mestre Ivo não vira a página do livro fechado.\n\n1. Responder à pergunta dela com a dele: — A senhorita dorme bem onde estiver sob a minha palavra.\n2. Pedir desculpas pelo jardim, primeiro: — Perdoe o jardim, senhorita. Eu estava onde precisava estar.\n3. Convidá-la a ver de perto, longe do mestre: — Amanhã cedo, no pátio. A senhorita e eu. Pergunte lá.\n4. Mostrar a Ivo que sabe que ele ouve: — Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.\n5. [Aden] Aceitar a oferta do pai, em pensamento, antes de responder: *Fique à porta de Hugo esta noite, pai.*\n6. Outra ação (descreva)",
+  "revision_after": 29,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 975,
+    "label": "K450 Primavera 2, 16:15"
+  },
+  "assigned": {
+    "events": [
+      "E000048",
+      "E000049",
+      "E000050"
+    ],
+    "knowledge": [
+      "K0234",
+      "K0235",
+      "K0236",
+      "K0237",
+      "K0238",
+      "K0239",
+      "K0240",
+      "K0241",
+      "K0242",
+      "K0243",
+      "K0244"
+    ],
+    "facts": [
+      "F0041",
+      "F0042",
+      "F0043"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T04:39:13+00:00",
+  "seal": "5af5e97b115a64c86ff4b568cbaa0d35ceb3c5793dde06956ca7efcabc428f3e"
+}

@@ -1,0 +1,97 @@
+{
+  "turn": "T000028",
+  "session": "S0004",
+  "base_revision": 27,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 960
+  },
+  "player_input": "Refaz o T000027 (aplicado vazio por erro meu: o op em campaign.json foi recusado e o apply rodou no lote vazio): somar 'intimidacao' a 'governo e corte' no antecedente de Dante, pelo campo config",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Antecedente de Dante: governo e corte passa a cobrir intimidação (decisão do GM: a intimidação de corte, no conselho e na casa, é treino de herdeiro que governa; achado do T000025, Dev d568f02 deixou como configuração de mesa). O T000027 saiu vazio por erro meu. Não muda o T000025 (já automático pela escala)",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "background": {
+      "previous_life": "Yhwach de um mundo de Bleach paralelo: o Rei Quincy que aceitou a trégua e uniu os Quincy dando, não conquistando; reinou mil anos no Palácio de Prata, aclamado pelo povo, com corte de costumes japoneses e palácio interno de consortes adultas com posto (molde de Os Diários da Boticária); quando o Equilíbrio das almas ruiu e a Guarda Real exigiu um novo Auswählen, recusou, repartiu a alma inteira entre os súditos para salvar a capital e morreu vazio",
+      "profile": "especialista",
+      "domains": [
+        "governo e corte",
+        "guerra e comando",
+        "leitura de almas",
+        "liturgia e ritual"
+      ],
+      "domain_skills": {
+        "governo e corte": [
+          "persuasao",
+          "intuicao",
+          "conhecimento",
+          "intimidacao"
+        ],
+        "guerra e comando": [
+          "intimidacao",
+          "conhecimento"
+        ],
+        "leitura de almas": [
+          "intuicao",
+          "percepcao"
+        ],
+        "liturgia e ritual": [
+          "conhecimento",
+          "vontade"
+        ]
+      },
+      "soul": {
+        "name": "Yhwach",
+        "work": "Bleach",
+        "kind": "alma",
+        "voice": "majestade calma; voz grave e baixa; frases curtas, solenes e de duplo sentido; nunca se apressa nem levanta a voz; fala do futuro como de algo já visto; generoso como rei que dá. Livre para divergir do Yhwach do cânone: a voz é dele, as escolhas são do jogador"
+      }
+    }
+  },
+  "revision_after": 28,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 960,
+    "label": "K450 Primavera 2, 16:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T04:37:47+00:00",
+  "seal": "3128878711f007f5184566e6beeb3b1ca3441f158389b11a5255bca97925f1ab"
+}

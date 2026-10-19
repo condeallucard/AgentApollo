@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 26,
+  "revision": 29,
   "player_character": "pc_dante",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -22,7 +22,8 @@
         "governo e corte": [
           "persuasao",
           "intuicao",
-          "conhecimento"
+          "conhecimento",
+          "intimidacao"
         ],
         "guerra e comando": [
           "intimidacao",
@@ -95,17 +96,17 @@
     ]
   },
   "session": {
-    "current": "S0003",
-    "open": false
+    "current": "S0004",
+    "open": true
   },
   "current": {
-    "turn": "T000026"
+    "turn": "T000029"
   },
   "counters": {
-    "turn": 27,
-    "event": 48,
-    "knowledge": 234,
-    "fact": 41,
+    "turn": 30,
+    "event": 51,
+    "knowledge": 245,
+    "fact": 44,
     "rumor": 4,
     "memory": 8,
     "schedule": 1

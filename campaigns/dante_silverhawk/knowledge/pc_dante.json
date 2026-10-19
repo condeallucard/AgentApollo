@@ -936,6 +936,82 @@
         "day": 162001,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Em pensamento, Dante pergunta a Aden o que Greta dirá a Hugo; Aden diz que não vê esta noite (aqui é cego para o futuro), que viu a alma de Greta parar na escada e chorar sem água, e que mãe que perde a casa protege o filho, de Dante e dele mesmo; sem ser pedido, oferece ficar à porta de Hugo esta noite, sem ler a mente, só escutando, e contar",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000048",
+      "confidence": "high",
+      "id": "K0234",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Dante procura Clara: o jardim está vazio; Otto diz que ela está na sala dos hóspedes desde o meio-dia, com Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0236",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Na sala dos hóspedes, Clara termina a linha, faz a reverência exata e, com Ivo recuado à janela, fala primeiro: 'O jardim é bonito ao meio-dia'; diz que viu a espada do ar, o coro e o sino, que o pai a mandou conhecer um noivo e não 'isso', e pergunta se vai dormir bem sob o teto dos Silverhawk ou se deve começar a fazer as contas sozinha",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0238",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Aden viu a alma de Greta parar na escada depois de sair dos meus aposentos e chorar sem água; ele não vê o futuro aqui",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0242",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
     }
   ]
 }
