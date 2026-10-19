@@ -590,6 +590,45 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0033",
+      "statement": "A capela do solar Silverhawk tem um padre de Milis, Anselm, que confessa os criados toda semana e escreve uma vez por estação ao templo de Milis em Wishiru (nascimentos, mortes, casamentos, o que se diz); a carta vai no fim de cada estação por um mensageiro que Leon paga das contas da vila, 12 cobres, há três anos",
+      "about": [
+        "npc_anselm",
+        "npc_leon",
+        "loc_solar_silverhawk",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "milis",
+        "lugar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000021",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0034",
+      "statement": "O livro de Milis de capa branca da biblioteca do solar tem um capítulo 'dos milagres que não vêm do Deus', de borda gasta; Leon o leu a noite inteira antes do dia 2",
+      "about": [
+        "npc_leon",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "milis"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000021",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

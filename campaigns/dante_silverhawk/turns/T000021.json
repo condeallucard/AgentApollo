@@ -1,0 +1,311 @@
+{
+  "turn": "T000021",
+  "session": "S0003",
+  "base_revision": 20,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 540
+  },
+  "player_input": "Dante responde a Leon na biblioteca: '— A verdade só pode ser carregada por quem tem como carregar o peso dela, Leon. Não queira ter um peso que você não pode carregar. O que isso mudaria para você? O que você faria com essa resposta?' (palavra 'ser' faltando, corrigida; 'para quem' → 'por quem', intenção clara da voz passiva)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "Devolve a pergunta a Leon: a verdade é peso; o que ele faria com a resposta?"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/social.json",
+    "universes/mushoku_tensei/rules/checks.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Dante não pede nem pressiona, devolve a pergunta; a reação é decisão de Leon pelo papel NPC (gentil, conciliador, ferido por nunca ter defendido o irmão, descrente dos livros de Milis, cuida das contas da vila). Falta 'ser' corrigida; 'para quem' virou 'por quem' (agente da passiva, intenção clara). O padre Anselm e a carta da estação são improvisos gravados como fato; o fio de Milis não anda (ninguém escreveu nada ainda): é gancho. Vínculo de Leon fica para o fim da cena",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Pelo papel NPC: a resposta de Dante não o espanta, o acorda (a ferida de nunca ter defendido o irmão); responde com o que é dele (as contas: a carta do padre a Wishiru; o livro de Milis lido a noite inteira), promete não contar à mãe e pede um pedaço do peso, para provar que aguenta",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "agent_state": {
+        "mood": "firme, exposto",
+        "intentions": [
+          "Ouvir de Dante um pedaço da verdade",
+          "Saber de que lado da carta do padre ele fica"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_anselm.json",
+      "value": {
+        "id": "npc_anselm",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Anselm",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 398,
+            "season": "outono",
+            "day": 14
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "52 anos, careca no alto, barba grisalha aparada, mãos grossas de quem cuida da horta da capela; batina branca de Milis remendada nos cotovelos",
+          "personality": "Piedoso, metódico, bondoso com os criados; escreve tudo; acredita nos livros",
+          "voice": "Fala devagar, cita a Escritura de Milis no meio da conversa",
+          "background": "Padre de Milis da capela do Solar Silverhawk há quinze anos; confessa a criadagem toda semana e escreve uma vez por estação ao templo de Milis em Wishiru (nascimentos, mortes, casamentos, o que se diz)",
+          "earth_background": null,
+          "wants": "Que a capela do solar seja lembrada em Wishiru",
+          "wound": "Ter sido mandado para uma capela de solar de província em vez de um templo",
+          "unique": "Lambe a ponta da pena antes de cada linha, e a boca dele vive manchada de tinta",
+          "topics": [
+            "a Escritura de Milis",
+            "a horta da capela",
+            "o telhado da capela que a casa ainda deve"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 9,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 60,
+            "max": 60,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "cura": "iniciante"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 120
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      },
+      "reason": "padre da capela do solar, citado por Leon (improviso gravado)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O padre Anselm, da capela do solar, confessa a cozinha toda semana e escreve uma vez por estação ao templo de Milis em Wishiru; a próxima carta sai no fim da primavera; Leon paga o mensageiro (12 cobres)",
+        "about": [
+          "npc_anselm",
+          "org_igreja_milis"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Leon diz que nunca contou a Greta nada que pudesse virar arma contra Dante, e que não vai contar",
+        "about": [
+          "npc_leon",
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante não respondeu sobre a Noite das Flechas Azuis: disse que a verdade é um peso e perguntou o que ele faria com ela",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A capela do solar Silverhawk tem um padre de Milis, Anselm, que confessa os criados toda semana e escreve uma vez por estação ao templo de Milis em Wishiru (nascimentos, mortes, casamentos, o que se diz); a carta vai no fim de cada estação por um mensageiro que Leon paga das contas da vila, 12 cobres, há três anos",
+      "about": [
+        "npc_anselm",
+        "npc_leon",
+        "loc_solar_silverhawk",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "milis",
+        "lugar"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "O livro de Milis de capa branca da biblioteca do solar tem um capítulo 'dos milagres que não vêm do Deus', de borda gasta; Leon o leu a noite inteira antes do dia 2",
+      "about": [
+        "npc_leon",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "milis"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na biblioteca, Dante não responde e devolve a pergunta a Leon ('a verdade só pode ser carregada por quem tem como carregar o peso dela… o que você faria com essa resposta?')",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Leon responde com as contas da vila: paga há três anos 12 cobres por estação ao mensageiro que leva a carta do padre Anselm, da capela do solar, ao templo de Milis em Wishiru; o padre confessa a cozinha toda semana; Leon leu no livro de Milis o capítulo 'dos milagres que não vêm do Deus'; diz que nunca contou a Greta nada que virasse arma contra Dante e não vai contar; pede 'um pedaço só' do peso",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante devolve a pergunta a Leon; Leon mostra nas contas da vila a carta que o padre Anselm manda a Wishiru toda estação, diz que leu o capítulo dos milagres que não vêm do Deus, promete não contar a Greta e pede um pedaço só do peso",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "time_label": "manhã, biblioteca do Solar Silverhawk",
+    "situation": "Manhã do dia 2, biblioteca. Dante devolveu a pergunta; Leon mostrou a carta do padre Anselm a Wishiru (próxima no fim da primavera), prometeu não contar a Greta e pediu um pedaço só da verdade. Clara está no jardim. À tarde, Edric fala com Greta",
+    "last_image": "As mãos de Leon cruzadas sobre a mesa, os nós dos dedos brancos de tinta seca, o caderno de contas aberto em '12 c.'",
+    "present": [
+      "pc_dante",
+      "npc_leon",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dar a ele um pedaço só, o da estrada: — Naquela noite, a fera não fugiu. Ela morreu. E fui eu.",
+      "Dar-lhe uma tarefa em vez da verdade: — Então carregue isto primeiro: me traga, antes do fim da primavera, o que o padre Anselm vai escrever.",
+      "Mostrar, não dizer: abrir a mão sobre o livro de Milis e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).",
+      "Fechar a porta com cuidado: — Hoje não, Leon. Depois que o pai falar com Greta, eu volto aqui.",
+      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, o padre Anselm. O que ele já sabe?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_greta",
+    "npc_edric",
+    "org_igreja_milis",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "— A verdade só pode ser carregada por quem tem como carregar o peso dela, Leon. Não queira ter um peso que você não pode carregar.\n\nLeon não se mexe. A fita azul para de tremer, presa entre dois dedos manchados, como se ele tivesse decidido segurá-la com mais força em vez de soltar.\n\nLá fora, a vassoura também para.\n\nPor um momento, ele parece o menino de doze anos que saía da sala quando Hugo começava a gritar. Os olhos descem para a gravura, para o homem de braços abertos sob a chuva de luz. Os ombros encolhem um dedo.\n\nDepois, não encolhem mais.\n\n— O que isso mudaria para você? O que você faria com essa resposta?\n\nLeon tira os óculos. Limpa as lentes na barra da túnica, devagar, uma, depois a outra, e é a primeira vez que Dante o vê fazer isso sem estar fugindo de alguma coisa. Está ganhando tempo para dizer certo.\n\n— Você fala igual a ele — diz, quase sorrindo. — Ao pai. Quando não quer responder, pergunta.\n\nPõe os óculos de volta. Empurra-os para cima com o nó do dedo. É o gesto de quando vai discordar.\n\n— O que eu faria. Está bem. — Puxa um dos livros da pilha, não o de Milis: um caderno de capa de couro gasto, cheio de colunas. As contas da vila. Abre numa página do fim da última estação e vira para Dante. — Doze cobres. Todo fim de estação. Sabe o que é?\n\nUma linha, na letra apertada dele: *mensageiro do padre Anselm a Wishiru — 12 c.*\n\n— O padre da capela do solar escreve ao templo de Milis em Wishiru uma vez por estação. Quem nasceu, quem morreu, quem se casou, quem anda dizendo o quê. Eu pago o mensageiro. Pago há três anos. — A voz dele baixa, fica mais depressa, como sempre que gosta do assunto, só que agora não parece gostar. — E o padre Anselm confessa a cozinha inteira toda semana. A mesma cozinha que chama você de *o da estrela azul*.\n\nBate o dedo, uma vez, na capa branca do livro de Milis.\n\n— Eu li isto a noite inteira porque eu queria saber o que *eles* vão achar que você é, quando a carta certa chegar à mesa certa. Santo, aqui, é o capítulo bom. — Vira algumas páginas, sem olhar, e para numa que tem a borda gasta de tanto ser aberta. — O capítulo ruim se chama *dos milagres que não vêm do Deus*.\n\nFecha o livro.\n\n— É isso que eu faria com a resposta, Dante. Eu ia saber de que lado da carta eu fico. — Engole. — Eu não conto para a minha mãe. Sei que é isso que você está pesando. Eu nunca contei nada para ela que pudesse virar arma contra você, nem quando eu devia ter contado coisa melhor. Esse é o único bem que eu já te fiz, e você nem sabia.\n\nO silêncio volta. No pátio, a vassoura recomeça, mais longe.\n\nLeon empurra o caderno de contas para o lado e cruza as mãos sobre a mesa, os nós dos dedos brancos de tinta seca.\n\n— A próxima carta do padre sai no fim da primavera. Junto com o pai para Wishiru. — Respira. — Não precisa me dar o peso inteiro. Me dá um pedaço. Um só. E vê se eu aguento.\n\n1. Dar a ele um pedaço só, o da estrada: — Naquela noite, a fera não fugiu. Ela morreu. E fui eu.\n2. Dar-lhe uma tarefa em vez da verdade: — Então carregue isto primeiro: me traga, antes do fim da primavera, o que o padre Anselm vai escrever.\n3. Mostrar, não dizer: abrir a mão sobre o livro de Milis e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).\n4. Fechar a porta com cuidado: — Hoje não, Leon. Depois que o pai falar com Greta, eu volto aqui.\n5. [Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, o padre Anselm. O que ele já sabe?*\n6. Outra ação (descreva)",
+  "revision_after": 21,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 570,
+    "label": "K450 Primavera 2, 09:30"
+  },
+  "assigned": {
+    "events": [
+      "E000039",
+      "E000040"
+    ],
+    "knowledge": [
+      "K0201",
+      "K0202",
+      "K0203",
+      "K0204",
+      "K0205",
+      "K0206",
+      "K0207"
+    ],
+    "facts": [
+      "F0033",
+      "F0034"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T03:10:12+00:00",
+  "seal": "34876090e231e26e26a1dc791f0e4644792d0a814f55c4d336cf75d876b00c69"
+}

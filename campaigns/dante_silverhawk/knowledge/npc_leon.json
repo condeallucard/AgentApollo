@@ -261,6 +261,62 @@
         "day": 162001,
         "turn": "T000020"
       }
+    },
+    {
+      "belief": "Na biblioteca, Dante não responde e devolve a pergunta a Leon ('a verdade só pode ser carregada por quem tem como carregar o peso dela… o que você faria com essa resposta?')",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Leon responde com as contas da vila: paga há três anos 12 cobres por estação ao mensageiro que leva a carta do padre Anselm, da capela do solar, ao templo de Milis em Wishiru; o padre confessa a cozinha toda semana; Leon leu no livro de Milis o capítulo 'dos milagres que não vêm do Deus'; diz que nunca contou a Greta nada que virasse arma contra Dante e não vai contar; pede 'um pedaço só' do peso",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Dante não respondeu sobre a Noite das Flechas Azuis: disse que a verdade é um peso e perguntou o que ele faria com ela",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0207",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
     }
   ]
 }

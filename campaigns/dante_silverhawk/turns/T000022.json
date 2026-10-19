@@ -1,0 +1,77 @@
+{
+  "turn": "T000022",
+  "session": "S0003",
+  "base_revision": 21,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 570
+  },
+  "player_input": "Correção do GM: CA do padre Anselm (ficha nova do T000021) = 10 + mod AGI 9 (−1) = 9",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A ficha do padre Anselm saiu do molde do Otto com CA 12; a CA pela regra é 9",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anselm.json",
+      "path": "stats.ac",
+      "value": 9,
+      "reason": "CA = 10 + mod AGI 9 (−1): AC_UNSOURCED da ficha nova"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 6 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 22,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 570,
+    "label": "K450 Primavera 2, 09:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T03:10:18+00:00",
+  "seal": "b08a67185ca4cfc2520817854a3564db556d74d3934c6865417b6432935085b9"
+}

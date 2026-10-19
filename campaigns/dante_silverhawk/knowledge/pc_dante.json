@@ -746,6 +746,82 @@
         "day": 162001,
         "turn": "T000020"
       }
+    },
+    {
+      "belief": "Na biblioteca, Dante não responde e devolve a pergunta a Leon ('a verdade só pode ser carregada por quem tem como carregar o peso dela… o que você faria com essa resposta?')",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0202",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Leon responde com as contas da vila: paga há três anos 12 cobres por estação ao mensageiro que leva a carta do padre Anselm, da capela do solar, ao templo de Milis em Wishiru; o padre confessa a cozinha toda semana; Leon leu no livro de Milis o capítulo 'dos milagres que não vêm do Deus'; diz que nunca contou a Greta nada que virasse arma contra Dante e não vai contar; pede 'um pedaço só' do peso",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0203",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "O padre Anselm, da capela do solar, confessa a cozinha toda semana e escreve uma vez por estação ao templo de Milis em Wishiru; a próxima carta sai no fim da primavera; Leon paga o mensageiro (12 cobres)",
+      "about": [
+        "npc_anselm",
+        "org_igreja_milis"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_leon",
+      "id": "K0205",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Leon diz que nunca contou a Greta nada que pudesse virar arma contra Dante, e que não vai contar",
+      "about": [
+        "npc_leon",
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_leon",
+      "id": "K0206",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000021"
+      }
     }
   ]
 }

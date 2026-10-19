@@ -1,0 +1,89 @@
+{
+  "id": "npc_anselm",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Anselm",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 398,
+      "season": "outono",
+      "day": 14
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "52 anos, careca no alto, barba grisalha aparada, mãos grossas de quem cuida da horta da capela; batina branca de Milis remendada nos cotovelos",
+    "personality": "Piedoso, metódico, bondoso com os criados; escreve tudo; acredita nos livros",
+    "voice": "Fala devagar, cita a Escritura de Milis no meio da conversa",
+    "background": "Padre de Milis da capela do Solar Silverhawk há quinze anos; confessa a criadagem toda semana e escreve uma vez por estação ao templo de Milis em Wishiru (nascimentos, mortes, casamentos, o que se diz)",
+    "earth_background": null,
+    "wants": "Que a capela do solar seja lembrada em Wishiru",
+    "wound": "Ter sido mandado para uma capela de solar de província em vez de um templo",
+    "unique": "Lambe a ponta da pena antes de cada linha, e a boca dele vive manchada de tinta",
+    "topics": [
+      "a Escritura de Milis",
+      "a horta da capela",
+      "o telhado da capela que a casa ainda deve"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 9,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 60,
+      "max": 60,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "cura": "iniciante"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 120
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

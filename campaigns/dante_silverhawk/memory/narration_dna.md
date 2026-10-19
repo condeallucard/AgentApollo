@@ -11,8 +11,9 @@
 
 ## Maneirismos de formatação
 - Falas com travessão (—), uma por parágrafo. Pensamento e voz de Aden em *itálico*.
-- Sem rolagem, sem linha ⚙️. Com rolagem, as linhas 🎲/⚙️ do engine depois da prosa e antes do menu; mudança mecânica numa linha discreta (💧 mana 4000 → 3875).
-- Menu: 5 opções numeradas + "6. Outra ação (descreva)". No máximo 2 etiquetas: [Perícia · ATR] só com resistência real; [Aden] quando perguntar ao patrono tem uso real na cena; [Antecedente: Yhwach] só para a fala que só ele diria.
+- Sem rolagem, sem linha ⚙️. Com rolagem, as linhas ficam NO MEIO da prosa, no ponto exato em que acontecem, na ordem da história (pedido do jogador, 2026-10-19), nunca agrupadas no fim: cada uma num parágrafo próprio, em `code span`. O 🔮 oráculo vem ANTES do trecho que ele decide (o oráculo decide o que acontece); o 🎲/⚙️ do teste, onde o teste se resolve; ✨ o poder (a espada no treino) onde ele dispara, com 💧 mana na mesma linha; 🤝 vínculo/atitude e 📣 renome/fama onde o ganho acontece. Linhas legíveis, sem IDs.
+- Menu: 5 opções numeradas + "6. Outra ação (descreva)", em linhas simples numeradas, fora de bloco de código. Opção de fala leva a fala exata.
+- No máximo 2 etiquetas no menu: [Perícia · ATR] só com resistência real; [Aden] quando perguntar ao patrono tem uso real na cena; [Antecedente: Yhwach] só para a fala que só ele diria.
 - Opções na voz do PC (calma de rei, duplo sentido), nunca o que "Yhwach faria". Nada de armar o PC: ele não carrega arma; a espada de mana nasce na mão. Blut Vene nunca é desligado como preço ou opção.
 - Nada de IDs, arquivos ou nomes de regra na prosa.
 

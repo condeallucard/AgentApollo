@@ -6,26 +6,26 @@
     "npc_leon",
     "npc_aden"
   ],
-  "situation": "Manhã do dia 2, biblioteca. Leon perguntou o que houve de verdade na Noite das Flechas Azuis, com um livro de Milis aberto na página dos santos. Clara viu o treino e está no jardim. A cozinha já tem um rumor novo. À tarde, Edric fala com Greta",
+  "situation": "Manhã do dia 2, biblioteca. Dante devolveu a pergunta; Leon mostrou a carta do padre Anselm a Wishiru (próxima no fim da primavera), prometeu não contar a Greta e pediu um pedaço só da verdade. Clara está no jardim. À tarde, Edric fala com Greta",
   "recent": [
-    "Fim da sessão S0002: reflexões e revisão de vínculo (fica) dos que não mudaram",
     "Correção: reflexão de Edric e gancho do fio da sucessão",
     "Retcon de regra: Edric ouviu o coro e o sino da cura no gabinete; ninguém fora do cômodo",
     "Dante conta à mãe que o pai fala com Greta à tarde; Isolde entende que Edric escolheu e não pergunta; no desjejum, Clara diz que dormiu pouco e que vai ao jardim; Hugo zomba; Edric come sem tossir e marca Greta para a tarde; Greta olha para Dante",
-    "Dante treina no pátio com a espada de luz; um coro curto e um sino soam; um cavalariço o chama de santo; Clara vê da galeria e segue ao jardim; Aden avisa do livro de Milis; na biblioteca, Leon confessa que nunca o defendeu e pergunta o que houve de verdade na Noite das Flechas Azuis"
+    "Dante treina no pátio com a espada de luz; um coro curto e um sino soam; um cavalariço o chama de santo; Clara vê da galeria e segue ao jardim; Aden avisa do livro de Milis; na biblioteca, Leon confessa que nunca o defendeu e pergunta o que houve de verdade na Noite das Flechas Azuis",
+    "Dante devolve a pergunta a Leon; Leon mostra nas contas da vila a carta que o padre Anselm manda a Wishiru toda estação, diz que leu o capítulo dos milagres que não vêm do Deus, promete não contar a Greta e pede um pedaço só do peso"
   ],
-  "last_image": "A fita azul tremendo entre os dedos manchados de tinta de Leon, e o som da vassoura no pátio",
+  "last_image": "As mãos de Leon cruzadas sobre a mesa, os nós dos dedos brancos de tinta seca, o caderno de contas aberto em '12 c.'",
   "pending_menu": {
     "options": [
-      "Contar a verdade inteira: — Fui eu. A luz era minha. O pai viu, e mandou calar.",
-      "Devolver a pergunta, com calma: — E o que você faria com a verdade, Leon?",
-      "Mostrar em vez de dizer: abrir a mão sobre a gravura e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).",
-      "Adiar com carinho: — Hoje não. Depois que o pai falar com Greta, eu te conto tudo.",
-      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, posso confiar nele?*"
+      "Dar a ele um pedaço só, o da estrada: — Naquela noite, a fera não fugiu. Ela morreu. E fui eu.",
+      "Dar-lhe uma tarefa em vez da verdade: — Então carregue isto primeiro: me traga, antes do fim da primavera, o que o padre Anselm vai escrever.",
+      "Mostrar, não dizer: abrir a mão sobre o livro de Milis e deixar acender uma faísca azul, pequena, só para ele ver (e ouvir).",
+      "Fechar a porta com cuidado: — Hoje não, Leon. Depois que o pai falar com Greta, eu volto aqui.",
+      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, o padre Anselm. O que ele já sabe?*"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000020"
+    "served_turn": "T000021"
   },
   "pending_question": null,
-  "updated_turn": "T000020"
+  "updated_turn": "T000022"
 }

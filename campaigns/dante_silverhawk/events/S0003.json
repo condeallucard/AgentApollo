@@ -165,6 +165,50 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na biblioteca, Dante não responde e devolve a pergunta a Leon ('a verdade só pode ser carregada por quem tem como carregar o peso dela… o que você faria com essa resposta?')",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk",
+      "id": "E000039",
+      "turn": "T000021",
+      "day": 162001,
+      "minute": 570,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Leon responde com as contas da vila: paga há três anos 12 cobres por estação ao mensageiro que leva a carta do padre Anselm, da capela do solar, ao templo de Milis em Wishiru; o padre confessa a cozinha toda semana; Leon leu no livro de Milis o capítulo 'dos milagres que não vêm do Deus'; diz que nunca contou a Greta nada que virasse arma contra Dante e não vai contar; pede 'um pedaço só' do peso",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000040",
+      "turn": "T000021",
+      "day": 162001,
+      "minute": 570,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

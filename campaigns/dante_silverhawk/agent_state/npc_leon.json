@@ -10,15 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ouvir a verdade da Noite das Flechas Azuis da boca de Dante"
+    "Ouvir de Dante um pedaço da verdade",
+    "Saber de que lado da carta do padre ele fica"
   ],
-  "mood": "exposto, esperando",
+  "mood": "firme, exposto",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000020",
-    "decision": "Iniciativa (cumpre a de SCH0005): pelo papel NPC, confessa a ferida (nunca defendeu Dante em voz alta) e pergunta o que houve de verdade na Noite das Flechas Azuis, com o livro de Milis aberto",
+    "turn": "T000021",
+    "decision": "Pelo papel NPC: a resposta de Dante não o espanta, o acorda (a ferida de nunca ter defendido o irmão); responde com o que é dele (as contas: a carta do padre a Wishiru; o livro de Milis lido a noite inteira), promete não contar à mãe e pede um pedaço do peso, para provar que aguenta",
     "uses_knowledge": [
       "K0020"
     ]
@@ -34,5 +35,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000020"
+  "last_appearance_turn": "T000021"
 }
