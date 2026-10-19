@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar a carta lacrada pelo mensageiro dos Goldhart",
-    "Saber o elemento e o alcance do terceiro"
+    "Mandar a carta lacrada pelo mensageiro dos Goldhart ao meio-dia",
+    "Esperar o momento oportuno; ser de dentro da família"
   ],
-  "mood": "curioso, à espera",
+  "mood": "surpreso, ganho",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000055",
-    "decision": "Pergunta casual, sem resistência (sem teste): responde a verdade da ficha (água Santo, vento avançado) por orgulho de ofício, deixa escapar a ferida de Ranoa, e devolve a pergunta pela meta de medir o terceiro",
+    "turn": "T000056",
+    "decision": "Recusa não é resistência (sem teste): aceita o silêncio com elegância; ouve 'família' como promessa de acesso e confirma o casamento pelo lado dele (ex-tutor de Clara); sai para mandar a carta ao meio-dia",
     "uses_knowledge": [
-      "K0482"
+      "K0490",
+      "K0496"
     ]
   },
   "reflections": [
@@ -41,5 +42,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000055"
+  "last_appearance_turn": "T000056"
 }

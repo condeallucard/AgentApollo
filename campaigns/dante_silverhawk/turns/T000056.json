@@ -1,0 +1,180 @@
+{
+  "turn": "T000056",
+  "session": "S0005",
+  "base_revision": 54,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 465
+  },
+  "player_input": "A Ivo: “A minha moeda é o silêncio, Mestre.” “Mas você irá saber, você vai virar família, no momento oportuno.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_ivo",
+      "npc_edric"
+    ],
+    "summary": "A Ivo: 'A minha moeda é o silêncio, Mestre.' 'Mas você irá saber, você vai virar família, no momento oportuno.' (recusa cortês, diante de Edric)"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/policies/narration.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Recusa cortês de responder: não é mentira nem pressão (gm/dice_and_oracle.md: Pessoa só quando alguém resiste a mentira/ameaça) → sem teste. 'Família' = casamento com Clara; Ivo serve aos Goldhart, foi tutor de Clara (perfil). Edric: G1 casamento → aprova. Ivo sai (mensageiro ao meio-dia, K0166: os mensageiros Goldhart partem do solar). Aden aparece sem agir (sem bênção). Para na pergunta de Edric. Falas sem correção",
+  "npc_decisions": [
+    {
+      "npc": "npc_ivo",
+      "decision": "Recusa não é resistência (sem teste): aceita o silêncio com elegância; ouve 'família' como promessa de acesso e confirma o casamento pelo lado dele (ex-tutor de Clara); sai para mandar a carta ao meio-dia",
+      "uses_knowledge": [
+        "K0490",
+        "K0496"
+      ],
+      "agent_state": {
+        "mood": "surpreso, ganho",
+        "intentions": [
+          "Mandar a carta lacrada pelo mensageiro dos Goldhart ao meio-dia",
+          "Esperar o momento oportuno; ser de dentro da família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "G1 casamento Goldhart: o 'família' diante do mago serve à casa; dispensa o mago; a sós, pela G2/Wishiru e por guardar o segredo, pergunta ao terceiro o que mostrará ao castelão",
+      "uses_knowledge": [
+        "K0488",
+        "K0497"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calculando, quase cuidado",
+        "intentions": [
+          "Saber o que o terceiro mostrará ao castelão",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro conta com o casamento e me põe no círculo da família; vai me dizer o que é quando eu for de dentro",
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro afirmou o casamento diante do mago dos Goldhart",
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante recusa com cortesia dizer seu elemento a Ivo ('A minha moeda é o silêncio, Mestre') e diz que ele saberá no momento oportuno, porque vai virar família. Ivo, ex-tutor de Clara, diz que espera o casamento com mais gosto e espera o momento oportuno. Edric manda a carta pelo mensageiro dos Goldhart ao meio-dia; Ivo sai. A sós, Edric aprova o 'família' dito diante do homem dos Goldhart e pergunta a Dante o que ele vai mostrar ao castelão em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Gabinete: Dante recusa dizer o elemento ('A minha moeda é o silêncio') e diz a Ivo que saberá quando virar família; Ivo espera o casamento com gosto e sai com a carta (mensageiro ao meio-dia); Edric aprova e pergunta o que Dante mostrará ao castelão em Wishiru",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "time_label": "manhã, gabinete do visconde no Solar Silverhawk",
+    "situation": "Gabinete, a sós com Edric (Aden no canto). Ivo saiu com a carta lacrada (mensageiro dos Goldhart ao meio-dia), depois de ouvir que vai virar família. Edric pergunta o que Dante mostrará ao castelão em Wishiru",
+    "last_image": "Edric olhando o filho por cima do mapa, o falcão de chumbo endireitado sobre Wishiru; a porta fechada",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Prometer só o necessário: — O que for preciso, meu pai. Nada além.",
+      "Oferecer a terra e guardar o resto: — A terra. O resto fica nesta casa.",
+      "Adiar a decisão: — Isso eu decido quando vir o castelão.",
+      "Proteger o segredo do pai: — O que o senhor viu nesta sala, ele não verá.",
+      "Devolver a pergunta: — E o senhor, meu pai? O que quer que ele veja?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_ivo",
+    "npc_edric",
+    "npc_aden",
+    "npc_clara",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nA pergunta fica no ar do gabinete, entre o cheiro de cera e a luz da estrada do Sul. Dante não a apanha de pronto. Deixa-a pousar.\n\n— A minha moeda é o silêncio, Mestre.\n\nIvo inclina a cabeça, sem perder o sorriso, como quem esperava a porta fechada e veio só ouvir o som da tranca.\n\nDante continua, mais baixo:\n\n— Mas você irá saber, você vai virar família, no momento oportuno.\n\nO mago para. A carta lacrada, contra o peito dele, sobe e desce uma vez com a respiração. Por um instante os olhos curiosos se esquecem de ser educados e ficam só surpresos.\n\nAtrás da mesa, Edric não se move. Mas a mão dele, que estava sobre Wishiru no mapa, desliza devagar até o falcão de chumbo e o endireita, como quem arruma uma peça que acabou de ganhar valor.\n\nIvo encontra a voz primeiro.\n\n— Família. — Ele prova a palavra como provou «Touki» no pátio. — A senhorita Clara foi minha aluna, jovem senhor. Se o senhor me põe do lado de dentro, eu espero o casamento com mais gosto do que esperava ontem.\n\nCurva-se, e desta vez a reverência desce um dedo além da cortesia.\n\n— E espero o momento oportuno. Paciência é o que a Universidade não me ensinou e Wishiru me ensinou à força.\n\nEdric ergue a mão, dois dedos, e o gesto basta.\n\n— O mensageiro dos Goldhart parte ao meio-dia, Mestre Ivo. Que leve isso.\n\n— Ao meio-dia, senhor visconde.\n\nIvo se curva para a cabeceira e depois para Dante, e sai, a carta contra o peito, a safira com aquele brilho no fundo. A porta do gabinete se fecha atrás dele com um estalo macio de madeira boa.\n\nFicam o pai, o filho e o mapa.\n\nNo canto, ao lado da estante, Aden não se moveu. Os olhos fechados estão agora em Edric. As mangas vazias pendem retas.\n\nEdric deixa passar um tempo. Lá fora, a carroça da ponte já foi; a estrada do Sul está vazia até a curva das macieiras.\n\n— Família — repete o visconde, seco. — Você disse isso diante do homem dos Goldhart. Agora ele vai escrever com cuidado. Bom.\n\nEle olha o terceiro filho por cima do mapa, e os olhos dele, pela primeira vez na manhã, não estão frios. Estão calculando, que nele é quase a mesma coisa que cuidar.\n\n— Em Wishiru, o castelão vai querer ver. O mago disse: números ele não tem. — Uma pausa curta. — O que você vai mostrar a ele, meu terceiro?\n\n1. Prometer só o necessário: — O que for preciso, meu pai. Nada além.\n2. Oferecer a terra e guardar o resto: — A terra. O resto fica nesta casa.\n3. Adiar a decisão: — Isso eu decido quando vir o castelão.\n4. Proteger o segredo do pai: — O que o senhor viu nesta sala, ele não verá.\n5. Devolver a pergunta: — E o senhor, meu pai? O que quer que ele veja?\n6. Outra ação (descreva)",
+  "revision_after": 55,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 473,
+    "label": "K450 Primavera 3, 07:53"
+  },
+  "assigned": {
+    "events": [
+      "E000086"
+    ],
+    "knowledge": [
+      "K0493",
+      "K0494",
+      "K0495",
+      "K0496",
+      "K0497"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T21:57:37+00:00",
+  "seal": "a9a583fe0dedb17d19d4580cc88679ba9cd736b113b4432af196b77372f44bd3"
+}

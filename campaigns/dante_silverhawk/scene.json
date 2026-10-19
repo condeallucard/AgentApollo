@@ -4,29 +4,28 @@
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_ivo",
     "npc_aden"
   ],
-  "situation": "Gabinete. Carta lacrada com a linha de que o visconde e o terceiro irão a Wishiru. Ivo disse ser Santo de Água (vento um degrau abaixo) e perguntou a Dante em qual elemento e até onde; Edric espera a resposta também. Aden no canto",
+  "situation": "Gabinete, a sós com Edric (Aden no canto). Ivo saiu com a carta lacrada (mensageiro dos Goldhart ao meio-dia), depois de ouvir que vai virar família. Edric pergunta o que Dante mostrará ao castelão em Wishiru",
   "recent": [
-    "Desjejum: Edric pergunta a Ivo pelo treino; Ivo diz à mesa o que vai escrever (mana de cor própria, impenetrável); Greta: Hugo acertou, viu da janela; Isolde toca o pulso de Dante; Edric chama Dante ao gabinete depois do desjejum",
     "Desjejum: 'Está tudo bem, mãe'; 'À sua disposição, meu pai'; Dante defende Hugo diante de Greta (chamando-a pelo nome); Greta corrige 'Viscondessa' e admite que Hugo lutou; Ivo, pressionado, revela que o castelão vai querer ver e quer números, a safira guarda, suspeita do canto, e oferece ler a carta no gabinete",
     "Fim do desjejum: Dante pede perdão a Greta ('Aceito'); a Hugo 'Coma, irmão' ('Para quem cai, é'); Edric leva Ivo e Dante ao gabinete",
     "Gabinete: Ivo lê a carta ao castelão a Edric e Dante (cor própria presa à pele como Touki; aço parou; safira não atravessa; canta terra como mestre; suspeita do canto; sem números, verá com os próprios olhos); Edric: 'Meu terceiro. Sai assim?'",
-    "Gabinete: Edric decide que a carta diga que o castelão verá Dante em Wishiru com o pai; Ivo acrescenta e lacra; Dante pergunta o nível de Ivo: Santo de Água (Wishiru, não Ranoa), vento um degrau abaixo; Ivo devolve: em qual elemento e até onde?"
+    "Gabinete: Edric decide que a carta diga que o castelão verá Dante em Wishiru com o pai; Ivo acrescenta e lacra; Dante pergunta o nível de Ivo: Santo de Água (Wishiru, não Ranoa), vento um degrau abaixo; Ivo devolve: em qual elemento e até onde?",
+    "Gabinete: Dante recusa dizer o elemento ('A minha moeda é o silêncio') e diz a Ivo que saberá quando virar família; Ivo espera o casamento com gosto e sai com a carta (mensageiro ao meio-dia); Edric aprova e pergunta o que Dante mostrará ao castelão em Wishiru"
   ],
-  "last_image": "As mãos de Edric sobre o mapa, uma de cada lado de Wishiru; a carta lacrada contra o peito de Ivo; a safira na luz da estrada do Sul",
+  "last_image": "Edric olhando o filho por cima do mapa, o falcão de chumbo endireitado sobre Wishiru; a porta fechada",
   "pending_menu": {
     "options": [
-      "Responder com meia-verdade: — Terra, Mestre. O resto o senhor viu.",
-      "Responder com a verdade inteira, só a eles: — Mais de um, e mais alto do que o senhor.",
-      "Devolver com cortesia: — Curiosidade é a sua moeda, Mestre. A minha é o silêncio.",
-      "Deixar o pai decidir: — Meu pai responde por mim.",
-      "Encerrar a audiência: — Basta por hoje. A carta já diz o bastante."
+      "Prometer só o necessário: — O que for preciso, meu pai. Nada além.",
+      "Oferecer a terra e guardar o resto: — A terra. O resto fica nesta casa.",
+      "Adiar a decisão: — Isso eu decido quando vir o castelão.",
+      "Proteger o segredo do pai: — O que o senhor viu nesta sala, ele não verá.",
+      "Devolver a pergunta: — E o senhor, meu pai? O que quer que ele veja?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000055"
+    "served_turn": "T000056"
   },
   "pending_question": null,
-  "updated_turn": "T000055"
+  "updated_turn": "T000056"
 }

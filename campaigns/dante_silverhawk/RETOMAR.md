@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 3, ~07:45, gabinete do visconde (S0005 aberta). Último turno T000055: carta lacrada com a linha de que o visconde e o terceiro irão a Wishiru; Ivo disse ser Santo de Água e perguntou a Dante em qual elemento e até onde. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
-- **Escrito em:** 2026-10-19 21:08 UTC
+- **Próximo passo:** Dia 3, ~07:53, gabinete do visconde, a sós com Edric (S0005 aberta). Último turno T000056: Dante recusou dizer o elemento a Ivo e disse que ele vai virar família; Ivo saiu com a carta (mensageiro dos Goldhart ao meio-dia); Edric pergunta o que Dante mostrará ao castelão em Wishiru. Aguardar a escolha do jogador no menu de gm/turno_atual.md.
+- **Escrito em:** 2026-10-19 21:57 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

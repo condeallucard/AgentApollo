@@ -49,19 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Preparar a viagem a Wishiru",
+    "Saber o que o terceiro mostrará ao castelão",
     "Guardar o segredo da cura e da luz azul",
-    "Ouvir o que o terceiro responde ao mago"
+    "Preparar a viagem a Wishiru"
   ],
-  "mood": "frio, satisfeito com a carta",
+  "mood": "calculando, quase cuidado",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000055",
-    "decision": "Pelo pacto (os termos são do terceiro) e G2/Wishiru: aceita o pedido do filho e o torna decreto — sai a verdade e que o castelão o verá em Wishiru com o pai; manda acrescentar e aprova o lacre",
+    "turn": "T000056",
+    "decision": "G1 casamento Goldhart: o 'família' diante do mago serve à casa; dispensa o mago; a sós, pela G2/Wishiru e por guardar o segredo, pergunta ao terceiro o que mostrará ao castelão",
     "uses_knowledge": [
-      "K0481"
+      "K0488",
+      "K0497"
     ]
   },
   "reflections": [
@@ -93,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000055"
+  "last_appearance_turn": "T000056"
 }

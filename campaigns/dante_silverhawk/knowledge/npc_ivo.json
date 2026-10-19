@@ -1170,6 +1170,46 @@
         "day": 162002,
         "turn": "T000055"
       }
+    },
+    {
+      "belief": "No gabinete, Dante recusa com cortesia dizer seu elemento a Ivo ('A minha moeda é o silêncio, Mestre') e diz que ele saberá no momento oportuno, porque vai virar família. Ivo, ex-tutor de Clara, diz que espera o casamento com mais gosto e espera o momento oportuno. Edric manda a carta pelo mensageiro dos Goldhart ao meio-dia; Ivo sai. A sós, Edric aprova o 'família' dito diante do homem dos Goldhart e pergunta a Dante o que ele vai mostrar ao castelão em Wishiru",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000086",
+      "confidence": "high",
+      "id": "K0494",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "O terceiro conta com o casamento e me põe no círculo da família; vai me dizer o que é quando eu for de dentro",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0496",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
     }
   ]
 }

@@ -1,68 +1,50 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-Dante não responde de pronto. Olha o mapa debaixo dos falcões de chumbo, a estrada do Sul desenhada a tinta até Wishiru, e só então ergue os olhos para o pai.
+A pergunta fica no ar do gabinete, entre o cheiro de cera e a luz da estrada do Sul. Dante não a apanha de pronto. Deixa-a pousar.
 
-— O que o senhor quer que saia, meu pai?
+— A minha moeda é o silêncio, Mestre.
 
-Edric não se mexe. Espera, como quem conhece o filho o bastante para saber que a pergunta não terminou.
+Ivo inclina a cabeça, sem perder o sorriso, como quem esperava a porta fechada e veio só ouvir o som da tranca.
 
-Dante continua, no mesmo tom baixo:
+Dante continua, mais baixo:
 
-— Para mim seria bom comunicar que iremos.
+— Mas você irá saber, você vai virar família, no momento oportuno.
 
-O visconde fica um instante calado. Depois apoia as costas na cadeira, e a cadeira range, velha como a casa.
+O mago para. A carta lacrada, contra o peito dele, sobe e desce uma vez com a respiração. Por um instante os olhos curiosos se esquecem de ser educados e ficam só surpresos.
 
-— O que é verdade sai. — A voz dele é seca, de decreto. — E sai que o castelão o verá em Wishiru, com o pai, antes do fim da primavera. Não precisa mandar buscar o que já vai.
+Atrás da mesa, Edric não se move. Mas a mão dele, que estava sobre Wishiru no mapa, desliza devagar até o falcão de chumbo e o endireita, como quem arruma uma peça que acabou de ganhar valor.
 
-Volta-se para o mago, sem pressa.
+Ivo encontra a voz primeiro.
 
-— Escreva isso, Mestre Ivo. Embaixo.
+— Família. — Ele prova a palavra como provou «Touki» no pátio. — A senhorita Clara foi minha aluna, jovem senhor. Se o senhor me põe do lado de dentro, eu espero o casamento com mais gosto do que esperava ontem.
 
-Ivo abre o caderno de novo sobre o parapeito da janela, molha a pena e escreve, a letra pequena e reta. Lê em voz alta enquanto escreve, para que ninguém diga depois que ele acrescentou o que não ouviram:
+Curva-se, e desta vez a reverência desce um dedo além da cortesia.
 
-— «O visconde e o terceiro filho irão a Wishiru antes do fim da primavera. Quem quiser vê-lo, o verá lá.»
+— E espero o momento oportuno. Paciência é o que a Universidade não me ensinou e Wishiru me ensinou à força.
 
-Sopra a tinta. Depois pousa dois dedos sobre a dobra da folha, e um fio de mana de água corre pela borda do papel, fino e frio, e se fecha sobre ela numa casca lisa, quase invisível, como gelo novo sobre um tanque. A carta está lacrada.
+Edric ergue a mão, dois dedos, e o gesto basta.
 
-Edric acena uma vez. É aprovação, do jeito dele.
+— O mensageiro dos Goldhart parte ao meio-dia, Mestre Ivo. Que leve isso.
 
-No canto, ao lado da estante, Aden inclina a cabeça na direção da carta lacrada. As mangas vazias não se movem. Não diz nada.
+— Ao meio-dia, senhor visconde.
 
-Dante se volta para a janela.
+Ivo se curva para a cabeceira e depois para Dante, e sai, a carta contra o peito, a safira com aquele brilho no fundo. A porta do gabinete se fecha atrás dele com um estalo macio de madeira boa.
 
-— Escreveu um bom documento, Mestre Ivo.
+Ficam o pai, o filho e o mapa.
 
-Ivo se curva, a carta contra o peito, o sorriso de academia de volta ao lugar.
+No canto, ao lado da estante, Aden não se moveu. Os olhos fechados estão agora em Edric. As mangas vazias pendem retas.
 
-— O senhor é generoso, jovem senhor.
+Edric deixa passar um tempo. Lá fora, a carroça da ponte já foi; a estrada do Sul está vazia até a curva das macieiras.
 
-Dante emenda, sem mudar de tom:
+— Família — repete o visconde, seco. — Você disse isso diante do homem dos Goldhart. Agora ele vai escrever com cuidado. Bom.
 
-— Qual seu maior nível de magia? E em qual elemento?
+Ele olha o terceiro filho por cima do mapa, e os olhos dele, pela primeira vez na manhã, não estão frios. Estão calculando, que nele é quase a mesma coisa que cuidar.
 
-O mago ergue as sobrancelhas, de leve, como quem não esperava a pergunta tão de frente. Edric olha para o filho, depois para o mago, e não interrompe.
+— Em Wishiru, o castelão vai querer ver. O mago disse: números ele não tem. — Uma pausa curta. — O que você vai mostrar a ele, meu terceiro?
 
-Dante acrescenta, quase um sorriso:
-
-— Só curiosidade mesmo.
-
-Ivo ri baixo, o riso curto de quem foi apanhado num jogo que ele mesmo começou.
-
-— Curiosidade é a única moeda que eu aceito de bom grado. — Ergue a mão do anel, e a safira apanha a luz da estrada do Sul. — Santo de Água, jovem senhor. Aprendido em Wishiru, não em Ranoa.
-
-O nome da Universidade sai um pouco mais baixo que as outras palavras, como uma pedra que ele ainda carrega no bolso.
-
-— No vento, parei um degrau abaixo. Nunca tive paciência com o que não se vê.
-
-Ele inclina a cabeça para o lado, educado, e os olhos dele não estão educados nada: estão curiosos, limpos, de quem estuda.
-
-— E o senhor, jovem senhor? Em qual elemento, e até onde?
-
-Edric pousa as duas mãos sobre o mapa, uma de cada lado de Wishiru, e espera também.
-
-1. Responder com meia-verdade: — Terra, Mestre. O resto o senhor viu.
-2. Responder com a verdade inteira, só a eles: — Mais de um, e mais alto do que o senhor.
-3. Devolver com cortesia: — Curiosidade é a sua moeda, Mestre. A minha é o silêncio.
-4. Deixar o pai decidir: — Meu pai responde por mim.
-5. Encerrar a audiência: — Basta por hoje. A carta já diz o bastante.
+1. Prometer só o necessário: — O que for preciso, meu pai. Nada além.
+2. Oferecer a terra e guardar o resto: — A terra. O resto fica nesta casa.
+3. Adiar a decisão: — Isso eu decido quando vir o castelão.
+4. Proteger o segredo do pai: — O que o senhor viu nesta sala, ele não verá.
+5. Devolver a pergunta: — E o senhor, meu pai? O que quer que ele veja?
 6. Outra ação (descreva)
