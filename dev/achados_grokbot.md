@@ -30,8 +30,10 @@
 
 - 2026-10-19 · dante_silverhawk T000035/T000037 · **Erro meu (GM): Blut Vene narrado visível em repouso.** A paleta (confirmada pelo jogador) diz: invisível salvo onde o golpe bate. Eu escrevi «rede azulada sob a pele» quieta/sempre ligada à vista. Sem retcon. · Correção: daqui em diante só aparece no ponto de impacto.
 
-- 2026-10-19 · dante_silverhawk T000038 · **Erro meu: turno aplicado vazio.** `turn add` recusou o lote (K0300 errado no `--uses` do Ivo) e mesmo assim rodei `apply` no T000038 sem pedaços. Sem retcon; a cena do treino vai no T000039. · Sugestão: o `apply` recusar turno sem `resolution`/`narrative` em tipo scene (ou o encadeamento `add && apply` não mascarar recusa com exit 0).
+- 2026-10-19 · dante_silverhawk T000038 · **Erro meu: turno aplicado vazio.** (segundo caso depois do T000027.) `turn add` recusou o lote (K0300 errado no `--uses` do Ivo) e mesmo assim rodei `apply` no T000038 sem pedaços. Sem retcon; a cena do treino vai no T000039. · Sugestão: o `apply` recusar turno sem `resolution`/`narrative` em tipo scene (ou o encadeamento `add && apply` não mascarar recusa com exit 0).
 
+- 2026-10-19 · dante_silverhawk T000039 · **Jargão de regra vazou na prosa e no menu** («forma Iniciante», «Água Santo», nomes de rank). O jogador pediu prosa limpa; mecânica só nas linhas ⚙️/⚖️/✨. · Corrigido no `gm/turno_atual.md` e no narrative do T000039 (reseal).
+- 2026-10-19 · dante_silverhawk T000040 · **Blut Vene barra antes da esquiva.** O jogador preparou aparar/esquivar para esconder a barreira; o engine (`attack`) barra pelo always-on e as veias aparecem no impacto — Ivo e a galeria viram. · Sugestão: opção de «esquiva prioritária» / `--prefer-dodge` quando o PC quer evitar o contato da barreira (ou aviso no recap: always-on mostra veias se o golpe chega).
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
