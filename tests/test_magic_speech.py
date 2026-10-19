@@ -127,6 +127,21 @@ class SpeakMagicTest(SandboxCase):
             apply_turn(self.reopen(), tid)
         self.assertIn("CAST_MIXED_CHECK", ctx.exception.report.codes())
 
+    def test_healing_cast_shows_the_healing_scale_not_damage(self):
+        """Achado do Grok Bot (dante_silverhawk T000014): a cura saía com "dano 4d8 × 2.5". Cura e desintoxicação
+        (rules/magic.json#healing_table.applies_to) medem pela escada da cura (SM §15); o fogo segue com dano."""
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_cura.json",
+                   maga({"cura": "santo", "desintoxicacao": "santo", "fogo": "avancado"}, ["cura"], cid="npc_cura"))])
+        c, table = self.reopen(), self.u.rules("magic")["healing_table"]
+        for disc in ("cura", "desintoxicacao"):
+            res = magic.plan_cast(c, "npc_cura", disc, "avancado", forma="luz azul")
+            self.assertEqual((res["cast"]["damage"], res["cast"]["healing"]), (None, table[res["cast"]["effective_rank"]]))
+            self.assertNotRegex(res["line"] + res["provenance"], r"dano \d")
+            self.assertIn("cura: ", res["line"])
+        fire = magic.plan_cast(c, "npc_cura", "fogo", "avancado", forma="chama")["cast"]
+        self.assertEqual((fire["damage"], "healing" in fire), ("4d8", False))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -249,6 +249,18 @@ class SessionTest(SandboxCase):
         rev = memory.session_review(self.reopen())
         self.assertEqual((rev["bonds"], rev["fame"]), ([], []))
 
+    def test_session_review_lists_hooks_of_threads_played(self):
+        """Achado do Grok Bot (dante_silverhawk T000017): o gancho do fio da sucessão ainda dizia "esconde a tosse" depois da
+        cura. O engine não sabe se o fato do gancho mudou; o review lista o gancho dos fios tocados na sessão, o DM relê."""
+        self.c.path("memory/sessions/S0001.md").write_text(self.SUMMARY, encoding="utf-8")
+        memory.session_close(self.reopen())
+        memory.session_open(self.reopen())
+        self.assertEqual(memory.session_review(self.reopen())["hooks"], [])
+        self.play(intent={"thread": "th_lobos"})
+        rev = memory.session_review(self.reopen())
+        self.assertEqual(rev["hooks"], [{"id": "th_lobos", "hook": "uivos à noite"}])
+        self.assertIn("th_lobos: uivos à noite", memory.session_review_text(rev))
+
     def test_close_requires_summary_with_all_sections(self):
         with self.assertRaises(EngineError) as ctx:
             memory.session_close(self.c)

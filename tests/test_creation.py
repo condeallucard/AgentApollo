@@ -13,7 +13,8 @@ import unittest
 from support import PC, SandboxCase, op
 
 from engine import turns as turns_mod
-from engine.apply import apply_turn
+from engine.apply import _check_turn_size, apply_turn
+from engine.errors import Report
 from engine.validate import validate_campaign
 
 PCF = f"entities/characters/{PC}.json"
@@ -86,6 +87,13 @@ class CreationGapsTest(SandboxCase):
         self.assertFalse(warned(self.play(narrative="A chuva cai.")))
         # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012: fala de 900 caracteres três vezes)
         self.assertFalse(warned(self.play(player_input=big, narrative="A chuva cai.")))
+        # com a rolagem já no turno, dividir seria rolar de novo: o aviso só pede para enxugar (Grok Bot, dante T000014)
+        def advice(**turn):
+            rep = Report()
+            _check_turn_size(self.c, {"intent": {"type": "explore.search"}, "narrative": big, **turn}, rep)
+            return rep.warnings[0]["message"]
+        self.assertIn("divida o turno composto", advice())
+        self.assertIn("as rolagens já estão neste turno", advice(oracle=[{"question": "chove?"}]))
         self.assertFalse(warned(self.creation(narrative=big)))
         self.assertTrue(warned(self.creation(narrative=big * 2)))
 

@@ -179,6 +179,16 @@ class TickTest(SandboxCase):
         res = self.play(time={"advance_minutes": 300, "rest": "full_sleep"})
         self.assertEqual(len(self._recovery(res)), 1)
 
+    def test_spent_and_slept_in_the_same_turn_is_listed_marked(self):
+        """Achado do Grok Bot (dante_silverhawk T000014): cura (−mana) e sono no mesmo turno composto não listavam a
+        recuperação (a ficha de antes estava cheia). O engine não sabe a ordem: lista marcado, e o GM decide."""
+        spend = {"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current", "value": -5}
+        rec = self._recovery(self.play(time={"advance_minutes": 360, "rest": True}, state_changes=[spend]))
+        self.assertEqual(len(rec), 1)
+        self.assertIn(f"{PC} PV 7/12 (gasto neste turno", rec[0])
+        self.assertFalse(self._recovery(self.play(time={"advance_minutes": 360, "rest": True},
+                                                  state_changes=[dict(spend, value=5, reason="recovery:full_sleep")])))
+
     def test_scene_crossing_midnight_is_not_rest(self):
         """Achado klein_caelwyn T000067: uma conversa das 17:50 à 01:40 listou 'Recuperação' só por virar a data."""
         self._hurt()

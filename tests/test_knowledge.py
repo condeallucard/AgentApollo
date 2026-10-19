@@ -199,6 +199,15 @@ class NpcDecisionStateTest(SandboxCase):
         self.play()
         self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 1)
 
+    def test_reflections_are_appended_not_replaced(self):
+        """Achado do Grok Bot (dante_silverhawk T000016): a reflexão nova pelo agent_state da decisão apagava a antiga (o merge
+        trocava a lista). Reflexão é histórico (gm/memory.md): acrescenta, e a que já está não se repete."""
+        old, new = {"day": 162000, "text": "a filha guarda segredo"}, {"day": 162001, "text": "a filha é leal"}
+        for refl in ([old], [new], [old, new]):
+            self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "pensa na filha", "uses_knowledge": [], "perceived": [],
+                                      "agent_state": {"reflections": refl, "mood": "quieto"}}])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["reflections"], [old, new])
+
     def test_decision_by_unknown_or_player_character_is_refused(self):
         tid = self.propose(npc_decisions=[{"npc": PC, "decision": "o jogador decide pelo PC, não o GM"}])
         with self.assertRaises(ValidationFailed) as ctx:

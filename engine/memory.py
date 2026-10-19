@@ -6,6 +6,7 @@ fecha por declaração do jogador (narutorpg 49-3: chat novo ≠ sessão nova).
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -217,7 +218,11 @@ def session_review(c: Campaign) -> dict:
         fame += [{"id": r["id"], "summary": (f"(como {r['as']}) " if r.get("as") else "") + str(r.get("statement"))}
                  for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
                  if r.get("id") in born and pc in (r.get("about") or []) and not r.get("retracted")]
-    return {"session": sid, "bonds": bonds, "fame": fame}
+    # o gancho é texto: o engine não sabe se o fato que ele cita mudou; lista o dos fios tocados (achado do Grok Bot, dante T000017)
+    played = json.dumps(turns, ensure_ascii=False)
+    hooks = [{"id": t["id"], "hook": t.get("hook")} for t in c.load("threads.json", {"threads": []}).get("threads", [])
+             if t.get("status") == "active" and t.get("hook") and any(f'"{x}"' in played for x in [t.get("id")] + list(t.get("related") or []))]
+    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks}
 
 
 def session_review_text(rev: dict) -> str:
@@ -225,6 +230,9 @@ def session_review_text(rev: dict) -> str:
     lines += [f"   {b['npc']}: {b['scenes']} cena(s) · vínculo {'sem aresta' if b['bond'] is None else b['bond']}" for b in rev["bonds"]] or ["   (nenhum)"]
     lines.append("📢 Fama sem revisão na sessão (SM §28, por região, com feito ali ou rumor que chegou): renome e reputação mudam?")
     lines += [f"   {f['id']}: {f['summary']}" for f in rev["fame"]] or ["   (nada)"]
+    if rev.get("hooks"):
+        lines.append("🧵 Ganchos dos fios tocados na sessão: ainda são verdade? (o que mudou vai por op set no hook)")
+        lines += [f"   {h['id']}: {h['hook']}" for h in rev["hooks"]]
     return "\n".join(lines)
 
 

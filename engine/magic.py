@@ -214,6 +214,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     damage = u.rules("ranks")["spell_damage"].get(effective_rank)
     if narrative:
         damage = "narrative"
+    healing = mr.get("healing_table") or {}
+    heals = discipline in healing.get("applies_to", [])
+    if heals:  # cura e desintoxicação não ferem: a escala é a da cura (achado do Grok Bot, dante_silverhawk T000014)
+        damage = "narrative" if narrative else None
     if failed:
         effective_rank, damage, narrative = None, None, False
 
@@ -276,11 +280,16 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
     if damage and damage != "narrative":
         prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
+    cure = healing.get(effective_rank) if heals and effective_rank else None
+    if cure:
+        rec["healing"] = cure
+        prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}])")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +
             (f" · liberação {release}" if release else "") + (f" · {mode}") + (" · FALHOU: não sai" if failed else "") +
             f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
-            (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else ""))
+            (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else "") +
+            (f" · cura: {cure}" if cure else ""))
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
 
 

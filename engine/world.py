@@ -178,8 +178,9 @@ def rested(turn: dict, minutes_per_day: int) -> bool:
 
 def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict | None = None) -> list[str]:
     """Quem descansou abaixo do máximo: PC e presentes na cena (combat.json#hp_recovery, magic.json#recovery).
-    Abaixo do máximo ANTES do turno (ferimento do fim do turno não se recupera no descanso que o turno atravessou) e ainda
-    abaixo DEPOIS (quem já se recuperou no próprio turno não volta à lista)."""
+    Abaixo do máximo DEPOIS do turno (quem já se recuperou no próprio turno não volta à lista). Cheio ANTES e gasto no
+    turno, o engine não sabe a ordem: entra marcado, e o GM recupera se o gasto veio antes do descanso (achado do Grok Bot,
+    dante_silverhawk T000014: cura e sono no mesmo turno; o ferimento do fim do turno não se recupera nele)."""
     span = f"{minutes // minutes_per_day} dia(s)" if minutes >= minutes_per_day else f"{minutes // 60}h de descanso"
     who = [c.meta.get("player_character")] + list(c.load("scene.json", {}).get("present", []))
     out = []
@@ -191,10 +192,12 @@ def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict |
             continue
         low = []
         for label, key in (("PV", "hp"), ("mana", "mana")):
-            pools = [(x.get("stats") or {}).get(key) or {} for x in (ch, after)]
-            if all(isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) and p["current"] < p["max"]
-                   for p in pools):
-                low.append(f"{label} {pools[0]['current']}/{pools[0]['max']}")
+            b, a = [(x.get("stats") or {}).get(key) or {} for x in (ch, after)]
+            nums = [isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) for p in (b, a)]
+            if not all(nums) or a["current"] >= a["max"]:
+                continue
+            low.append(f"{label} {b['current']}/{b['max']}" if b["current"] < b["max"] else
+                       f"{label} {a['current']}/{a['max']} (gasto neste turno: recupera se foi antes do descanso)")
         if low:
             out.append(f"Recuperação em {span}: {cid} {', '.join(low)} — aplicar pelo repouso do período "
                        f"(rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)")

@@ -83,6 +83,10 @@ def cmd_turn_new(args) -> int:
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
     text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
+    n = turns.actions_in(args.input or "")
+    if n > 1:
+        text += (f"\n✂️ {n} ações na fala do jogador: a rolagem fica presa ao turno, então dividir (um turno por decisão) é "
+                 f"agora, antes de rolar; junto, é um turno composto enxuto")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
     patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
@@ -201,10 +205,11 @@ def cmd_cast(args) -> int:
     lines += [res["line"], res["provenance"]]
     if args.escala:
         u = c.universe
-        what = [f"{t}: {d}" for t, d in (("dano/área", (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
-                                         ("obra", ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
-                                         ("cura", (u.rules("magic").get("healing_table") or {}).get(args.escala)
-                                          if args.discipline == "cura" else None)) if d]
+        heal = u.rules("magic").get("healing_table") or {}
+        heals = args.discipline in heal.get("applies_to", [])  # cura não é devastação (achado do Grok Bot, dante T000014)
+        what = [f"{t}: {d}" for t, d in (("dano/área", None if heals else (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
+                                         ("obra", None if heals else ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
+                                         ("cura", heal.get(args.escala) if heals else None)) if d]
         lines.append(f"📐 efeito pedido {args.escala}: " + " · ".join(what) + " (narrar nesse tamanho)")
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
     return _out(args, True, res, "\n".join(lines), warnings=warns)

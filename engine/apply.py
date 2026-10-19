@@ -218,10 +218,12 @@ def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
     size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and k != "player_input" and not k.startswith("_")},
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > limit:
+        rolled = any(turn.get(k) for k in ("rolls", "casts", "oracle"))  # dividir agora seria rolar de novo (Grok Bot, dante T000014)
         rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
             " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
-            "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative; "
-            "fala longa do jogador mora em player_input, e o evento a resume"))
+            ("): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
+             "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative")
+            + "; fala longa do jogador mora em player_input, e o evento a resume"))
 
 
 def _warning_key(w: dict) -> tuple:
@@ -1143,7 +1145,11 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
                                    "next_initiative": None, "last_decision": None, "reflections": []})
         if isinstance(d.get("agent_state"), dict):
-            state.update(d["agent_state"])
+            upd = dict(d["agent_state"])
+            if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta (achado do Grok Bot, dante T000016)
+                old = list(state.get("reflections") or [])
+                upd["reflections"] = old + [r for r in upd["reflections"] if r not in old]
+            state.update(upd)
         nxt = (state.get("next_initiative") or {}).get("day")
         interval = (c.universe.rules("social").get("npc_initiative") or {}).get("default_interval_days")
         if d.get("initiative") and interval and "next_initiative" not in (d.get("agent_state") or {}) \

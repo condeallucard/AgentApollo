@@ -140,6 +140,18 @@ class TurnBuilderTest(SandboxCase):
             with self.subTest(line=line), self.assertRaises(EngineError):
                 turns.add_pieces(self.c, [line])
 
+    def test_turn_new_warns_of_several_actions_before_rolling(self):
+        """Achado do Grok Bot (dante_silverhawk T000014): quatro ações numa fala, e o TURN_LARGE só veio com o oráculo e os
+        casts já no turno. O turn new avisa antes de rolar (decisão do autor: avisar antes, não depois)."""
+        self.assertEqual(turns.actions_in("(1) Peço para ver o peito. (2) Conjuro: — Kirchenlied. (3) Aceito. (4) Durmo."), 4)
+        self.assertEqual(turns.actions_in("ataco o lobo com 2d8 e 3 flechas às 3. Depois volto"), 1)
+        for text, hint in (("(1) vejo o peito (2) curo (3) durmo", True), ("vejo o peito", False)):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                cli.main(["turn", "new", str(self.c.root), "--input", text, "--type", "social.talk"])
+            self.assertEqual("✂️ 3 ações" in out.getvalue(), hint)
+            turns.discard_turn(self.reopen(), turns.next_turn_id(self.reopen()))
+
     def test_memory_amend_appends_on_a_new_turn(self):
         """Achado do Grok Bot (dante_silverhawk T000011): `set memory.amend --append '{…}'`, a forma do engine/README.md, dava
         BAD_OP (o turno novo não tinha a lista)."""
