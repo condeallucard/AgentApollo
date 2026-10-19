@@ -1,46 +1,50 @@
-Dante para no limiar do pátio e cumprimenta um a um, pelo nome, com a cortesia exata: Mestre Ivo no banco; a senhorita Goldhart e Leon na galeria; Mila no arco. A cabeça se inclina o bastante. Nada de discurso.
+Dante não aceita a segunda troca de mãos vazias.
 
-Hugo cospe no chão.
+Os dedos da mão direita tocam a terra batida. A voz dele, baixa, enche o pátio — não é o silêncio de quem domina sem palavra; é canto, curto, para quem quiser ouvir:
 
-— Acabou a etiqueta — diz. — Guarda.
+— Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.
 
-Dante sobe ao centro desarmado. Os pés acham a terra batida. A guarda é de luta de corpo: mãos baixas, peso na ponta dos pés, o corpo de quem espera o outro errar primeiro. Sem espada de luz. Sem gesto de magia. A pele quieta — o Blut Vene não se vê em repouso.
+`✨ arco de terra · canto curto · 💧 8 (4000→3992)`
 
-`⚖️ escala: Dante (espada Rei) vs Hugo (Intermediário) → 2+ ranks acima: narrativo, sem combate estruturado nem dado`
+A terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo e pesado, a corda de areia compacta. Na direita, uma flecha de pedra se forma sozinha, ponta romba de propósito. Estalo de seixo. Sem coro. Sem luz azul. Cheiro de chão molhado.
 
-Hugo não espera sinal.
+Na galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.
 
-O corte de cima para baixo, o que ele treina desde os quinze, desce com o peso inteiro do ombro. Aço de treino. Grito curto. O Todo-Poderoso, contido, já tinha mostrado o arco: Dante só pisa meio passo à esquerda, o corpo inteiro fora da linha, e o fio passa no ar onde o peito estava. Sem toque. Sem veia azul. Sem som de barreira.
+No banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra Intermediária, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.
 
-Hugo gira no mesmo impulso, segundo golpe de lado, mais feio, mais rápido — o de quem perdeu a herança ontem à noite. Dante abaixa a cabeça, o aço passa no cabelo loiro, e a mão esquerda dele fecha no pulso do irmão no instante em que o golpe termina. Não é Blut Vene na palma: é só o pulso, preso. Hugo puxa. Não sai.
+No batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.
 
-— Solta —
+Dante ergue o arco sem apontar ainda.
 
-Dante não solta. O outro joelho sobe, não letal, no baixo-ventre; o aço cai; Hugo dobra. O terceiro passo é o pé atrás do calcanhar do primogênito. Hugo sente o chão subir. As costas batem na terra batida. O ar sai todo de uma vez.
+— Se levante, então, meu irmão. O primeiro ataque é seu.
 
-Poeira. Silêncio de um batimento.
+Hugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho não pede trégua.
 
-Hugo revira, a mão busca a espada. Dante já está de pé, ainda desarmado, a guarda de novo montada, um passo além do alcance. Não avançou para rematar. Não tirou flecha de água — forma Iniciante que a Água Santo dele faz sem esforço, água de verdade, sem coro e sem luz azul; Ivo leria o rank se saísse. Não precisou.
+Ele desce o mesmo corte de cima — mais raiva, menos linha.
 
-Na galeria, Leon não saiu. Os dedos dele estão brancos no parapeito. Clara não pisca: a conta atrás dos olhos verdes acabou de mudar de coluna. Mila, no arco, solta a empunhadura da própria espada um dedo — não precisou.
+O aço encontra o antebraço esquerdo de Dante.
 
-No banco, Mestre Ivo não escreveu nada. O anel de safira está frio. Ele viu velocidade e corpo. Não viu veia azul. Não viu feitiço. A mana do terceiro, do lugar onde ele senta, continua uma casca que um Santo não atravessa — e o que acabou de acontecer caberia num homem que treina desde menino, se o homem fosse uma mentira muito boa.
+Não corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.
 
-Hugo cuspe terra, ergue-se até um joelho. O orgulho ainda não deixou ele pedir rendimento. A mão treme no cabo da espada de novo.
+`⚖️ Hugo (espada) → Dante: barrado pelo Blut Vene · veias só no impacto`
 
-— Outra — raspa. — De pé.
+Hugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: isto não era terra.
 
-Ivo abre a boca, macio:
+Dante já move o arco.
 
-— Senhor Hugo —
+A flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. O aço voa da mão de Hugo. A segunda flecha — já na corda sem ele ter pedido alto — bate no peito com a ponta romba e derruba o primogênito de costas na terra batida, o ar outra vez fora do corpo. Sem sangue. Sem osso quebrado.
 
-E olha Dante, esperando o terceiro decidir se há segunda troca.
+`🎲 flechas do arco de terra (não letal): sucesso automático pela escala · desarme e queda`
 
-No batente, Aden inclina a cabeça um grau, mangas vazias, olhos fechados. Não fala.
+Hugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.
 
-1. Aceitar a segunda: — De pé, então.
-2. Encerrar sem humilhar: — Chega. O mago já mediu.
-3. Oferecer a mão: — Levanta. O pátio não é Wishiru.
-4. Água, só agora: flechas de água (Santo disponível; forma Iniciante) nos pés dele — sem Quincy.
-5. Falar com Ivo: — Mestre Ivo. Viu o que precisava?
+Ivo não escreveu. A boca dele se move uma vez, sem voz: dois elementos, no mínimo — e a pele que acendeu azul.
+
+Aden, no batente, mangas vazias, conta o silêncio.
+
+1. Baixar o arco: — Chega, Hugo.
+2. Oferecer a mão: — Levanta. O mago já viu o suficiente.
+3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.
+4. Dispensar o arco e sair: — O pátio está pago.
+5. Olhar a galeria: — Senhorita. Leon. A manhã continua.
 6. Outra ação (descreva)

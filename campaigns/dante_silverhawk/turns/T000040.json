@@ -1,0 +1,399 @@
+{
+  "turn": "T000040",
+  "session": "S0005",
+  "base_revision": 39,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 375
+  },
+  "player_input": "Fazer um arco de terra que dispara flechas de terra. «Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.» Nível Intermediário, não quero matar nem machucar ninguém. — Se levante, então, meu irmão. O primeiro ataque é seu.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_ivo"
+    ],
+    "summary": "Canta Erd Bogen (terra intermediário, não letal); manda Hugo atacar primeiro; Hugo é barrado pelo Blut Vene (veias no impacto); flechas de terra desarmam e derrubam Hugo"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-combat/SKILL.md",
+    "universes/mushoku_tensei/rules/combat.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/origins.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "flechas de Erd Bogen (não letal, mirando desarme/queda)",
+      "attribute": "CON",
+      "dc": 11,
+      "dc_basis": "CD 11 = CA de npc_hugo (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_hugo",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 15,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · rank terra=rei → +8 (ficha; rules/ranks.json#attack_bonus) · CD 11 = CA de npc_hugo (ficha) · escala: rei vs intermediario → auto_success (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Tipos na fala: sobe→sobre; pontuação em 'Se levante, então, meu irmão'; rubrica 'quero matar nem machucar' = não quero matar nem machucar. Escala: ficha terra/espada Rei vs Hugo Intermediário = 2+ → combate estruturado dispensado (rpg-combat); o cast intermediário é potência escolhida (mana 8 após redutor), não a escala do duelo. Ataque de Hugo: engine barrado pelo Blut Vene (veias no impacto — Ivo e a galeria viram). Flechas: check CON vs CA auto_success pela escala, não letal (desarme+queda). Erd Bogen: canto curto pedido; magia comum de terra (estalo de seixo, sem coro/reishi). T000039 prosa alinhada ao pedido do jogador (reseal)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo papel NPC: ataca primeiro como lhe foi dado; no chão após o desarme, não pede logo outra — o azul e a terra calaram a boca por um instante",
+      "uses_knowledge": [
+        "K0326",
+        "K0298"
+      ],
+      "agent_state": {
+        "mood": "derrotado, assustado por baixo da raiva",
+        "intentions": [
+          "Entender o que parou a espada",
+          "Não parecer fraco diante da Goldhart"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC (mago de água): reconhece terra intermediária cantada; vê as veias azuis no impacto; anota mentalmente multi-elemento + anomalia na pele",
+      "uses_knowledge": [
+        "K0307"
+      ],
+      "agent_state": {
+        "mood": "alerta, calculando a carta",
+        "intentions": [
+          "Escrever ao castelão com cuidado",
+          "Pedir ou observar mais do treino"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: viu terra e o azul; a conta fica mais longa",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "aberta em silêncio, recalculando",
+        "intentions": [
+          "Saber o que foi o azul",
+          "Ver se ele cobra o nome ou divide"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Não sai; viu o azul",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "preocupado",
+        "intentions": [
+          "Não sair se Hugo gritar",
+          "Guardar o que viu"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Viu o azul; mão na espada, sem intervir",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "leal, tensa",
+        "intentions": [
+          "Vigiar o mago",
+          "Proteger o senhor se o pátio virar sangue"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Reconhece a palavra Bogen sem comentar; vê o mago ver a barreira",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno, atento ao mago",
+        "intentions": [
+          "Ver o fim desta vida do filho sem saber qual será"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -8,
+      "reason": "cast:c1"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro cantou e formou um arco de terra intermediário limpo; depois a pele dele acendeu veias azuis onde a espada de Hugo bateu e apagou; ele usa mais de um elemento e tem algo na pele que não é feitiço de terra",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante fez um arco de terra com um canto; a espada de Hugo parou no braço dele e vi azul sob a pele um instante; depois Hugo caiu desarmado",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Vi o azul na pele do Dan quando a espada bateu; Hugo caiu; não saí",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "A espada parou no braço dele como em pedra; vi azul sob a pele; as flechas de terra me desarmaram e me derrubaram sem me abrir",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O senhor usou terra e a pele dele brilhou azul no golpe; o primogênito caiu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Ele cantou Bogen e mostrou a barreira no antebraço; o mago viu",
+        "about": [
+          "pc_dante",
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No pátio do Solar ao amanhecer do dia 3, testemunhas (Ivo, Clara, Leon, Mila, Hugo) viram veias azul-pálido na pele de Dante no ponto em que a espada de Hugo bateu, e as viram sumir",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "magia",
+        "segredo"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Dante canta em voz alta e forma Erd Bogen (arco de terra que dispara flechas), terra no grau intermediário, pontas rombas de propósito; custo pago; sem luz azul nem coro",
+      "witnesses": [
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "combat",
+      "summary": "Hugo ataca primeiro com o corte alto; o aço para no antebraço de Dante (Blut Vene, veias azul-pálido só no impacto); Dante responde com flechas de Erd Bogen não letais: desarma e derruba Hugo",
+      "witnesses": [
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "time_label": "amanhecer, pátio de treino do Solar Silverhawk",
+    "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado, após as flechas de terra. Ivo, Clara, Leon e Mila viram veias azuis no antebraço de Dante no impacto da espada. Dante decide o próximo passo",
+    "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; um fio azul que já sumiu do antebraço",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_clara",
+      "npc_leon",
+      "npc_mila",
+      "npc_aden",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Baixar o arco: — Chega, Hugo.",
+      "Oferecer a mão: — Levanta. O mago já viu o suficiente.",
+      "Falar com Ivo: — Mestre Ivo. Anote o que quiser.",
+      "Dispensar o arco e sair: — O pátio está pago.",
+      "Olhar a galeria: — Senhorita. Leon. A manhã continua."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_clara",
+    "npc_leon",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "Dante não aceita a segunda troca de mãos vazias.\n\nOs dedos da mão direita tocam a terra batida. A voz dele, baixa, enche o pátio — não é o silêncio de quem domina sem palavra; é canto, curto, para quem quiser ouvir:\n\n— Que os espíritos que andam sobre a mãe terra sejam honrosos — Erd Bogen.\n\n`✨ arco de terra · canto curto · 💧 8 (4000→3992)`\n\nA terra sobe. Grãos, cascalho, pó — um arco se firma na mão esquerda, pardo e pesado, a corda de areia compacta. Na direita, uma flecha de pedra se forma sozinha, ponta romba de propósito. Estalo de seixo. Sem coro. Sem luz azul. Cheiro de chão molhado.\n\nNa galeria, Clara aperta o parapeito. Leon empurra os óculos. Mila conta de novo: mago de água no banco, e o terceiro filho com um arco de terra.\n\nNo banco, Mestre Ivo endireita as costas. Água é a arte dele. Terra Intermediária, limpa, com canto — isto ele reconhece. O homem cuja mana ele não lê acaba de encantar terra na frente dele. Não é só espada. Não é só corpo.\n\nNo batente, Aden inclina a cabeça um grau. *Bogen.* A palavra estrangeira passa; os olhos fechados não se abrem. Ele não comenta.\n\nDante ergue o arco sem apontar ainda.\n\n— Se levante, então, meu irmão. O primeiro ataque é seu.\n\nHugo cospe de novo, sobe. A espada de treino volta à guarda alta. O orgulho não pede trégua.\n\nEle desce o mesmo corte de cima — mais raiva, menos linha.\n\nO aço encontra o antebraço esquerdo de Dante.\n\nNão corta. Para. Como ferro em pedra molhada. Por um instante, só onde o fio tocou, veias azul-pálido acendem sob a pele e apagam. Sem som. Sem coro.\n\n`⚖️ Hugo (espada) → Dante: barrado pelo Blut Vene · veias só no impacto`\n\nHugo puxa a lâmina. Os olhos dele arregalam. Na galeria, Clara viu o azul. Leon viu. Mila viu. Ivo, no banco, viu — e o anel de safira aperta o dedo: isto não era terra.\n\nDante já move o arco.\n\nA flecha de pedra parte. Não busca o peito: busca a espada e o joelho. Estalo. O aço voa da mão de Hugo. A segunda flecha — já na corda sem ele ter pedido alto — bate no peito com a ponta romba e derruba o primogênito de costas na terra batida, o ar outra vez fora do corpo. Sem sangue. Sem osso quebrado.\n\n`🎲 flechas do arco de terra (não letal): sucesso automático pela escala · desarme e queda`\n\nHugo fica no chão, olhando o céu da primavera. A mão busca uma espada que não está lá. O peito sobe e desce. Não pede outra. Ainda.\n\nIvo não escreveu. A boca dele se move uma vez, sem voz: dois elementos, no mínimo — e a pele que acendeu azul.\n\nAden, no batente, mangas vazias, conta o silêncio.\n\n1. Baixar o arco: — Chega, Hugo.\n2. Oferecer a mão: — Levanta. O mago já viu o suficiente.\n3. Falar com Ivo: — Mestre Ivo. Anote o que quiser.\n4. Dispensar o arco e sair: — O pátio está pago.\n5. Olhar a galeria: — Senhorita. Leon. A manhã continua.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "intermediario",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "curto",
+      "silent": false,
+      "amplifies": true,
+      "cost": 8,
+      "mana_before": 4000,
+      "mana_after": 3992,
+      "effective_rank": "intermediario",
+      "potency_multiplier": 1.5,
+      "damage": "2d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (curto)",
+      "forma": "Erd Bogen: arco de terra que dispara flechas de terra",
+      "velocidade": null,
+      "id": "c1"
+    }
+  ],
+  "revision_after": 40,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 378,
+    "label": "K450 Primavera 3, 06:18"
+  },
+  "assigned": {
+    "events": [
+      "E000066",
+      "E000067"
+    ],
+    "knowledge": [
+      "K0328",
+      "K0329",
+      "K0330",
+      "K0331",
+      "K0332",
+      "K0333",
+      "K0334",
+      "K0335",
+      "K0336",
+      "K0337",
+      "K0338",
+      "K0339",
+      "K0340",
+      "K0341",
+      "K0342",
+      "K0343",
+      "K0344",
+      "K0345",
+      "K0346",
+      "K0347"
+    ],
+    "facts": [
+      "F0048"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T17:17:56+00:00",
+  "seal": "fc4594a25051a8ed4a46ef16b2adf76fa4d3ebec29a7a1e733b1a7015e6bad80"
+}

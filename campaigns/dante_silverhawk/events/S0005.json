@@ -79,6 +79,60 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dante canta em voz alta e forma Erd Bogen (arco de terra que dispara flechas), terra no grau intermediário, pontas rombas de propósito; custo pago; sem luz azul nem coro",
+      "witnesses": [
+        "npc_hugo",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000066",
+      "turn": "T000040",
+      "day": 162002,
+      "minute": 378,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Hugo ataca primeiro com o corte alto; o aço para no antebraço de Dante (Blut Vene, veias azul-pálido só no impacto); Dante responde com flechas de Erd Bogen não letais: desarma e derruba Hugo",
+      "witnesses": [
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000067",
+      "turn": "T000040",
+      "day": 162002,
+      "minute": 378,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

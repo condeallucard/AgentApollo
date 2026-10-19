@@ -11,26 +11,26 @@
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Treino do dia 3: Dante desarmado derrubou Hugo (escala Rei vs Intermediário, sem dado). Hugo de joelho pede outra. Ivo não viu Blut Vene nem feitiço. Clara, Leon, Mila assistem. Dante decide se há segunda troca",
+  "situation": "Erd Bogen ainda na mão de Dante. Hugo no chão, desarmado, após as flechas de terra. Ivo, Clara, Leon e Mila viram veias azuis no antebraço de Dante no impacto da espada. Dante decide o próximo passo",
   "recent": [
-    "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante",
     "Dante manda Aden vigiar a porta de Hugo e tenta dormir com Blut Vene; a maldição desliga a barreira; Hugo não sai; amanhece o dia 3 com Ivo e Hugo no pátio",
     "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
     "Amanhecer do dia 3: Dante desce ao pátio; Hugo e Ivo esperam; Clara e Leon na galeria; Mila no arco; Hugo provoca; o treino ainda não começou",
-    "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul"
+    "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul",
+    "Dante canta Erd Bogen (arco de terra); Hugo ataca e é parado no antebraço (veias azuis no impacto); flechas de terra desarmam e derrubam Hugo; Ivo reconhece terra e vê o azul"
   ],
-  "last_image": "Hugo de joelho na terra, mão no cabo; Dante desarmado em guarda um passo além; Ivo no banco sem ter escrito",
+  "last_image": "Arco de terra na mão de Dante; Hugo de costas no chão; Ivo no banco com o anel apertado; um fio azul que já sumiu do antebraço",
   "pending_menu": {
     "options": [
-      "Aceitar a segunda: — De pé, então.",
-      "Encerrar sem humilhar: — Chega. O mago já mediu.",
-      "Oferecer a mão: — Levanta. O pátio não é Wishiru.",
-      "Água, só agora: flechas de água (Santo disponível; forma Iniciante) nos pés dele — sem Quincy.",
-      "Falar com Ivo: — Mestre Ivo. Viu o que precisava?"
+      "Baixar o arco: — Chega, Hugo.",
+      "Oferecer a mão: — Levanta. O mago já viu o suficiente.",
+      "Falar com Ivo: — Mestre Ivo. Anote o que quiser.",
+      "Dispensar o arco e sair: — O pátio está pago.",
+      "Olhar a galeria: — Senhorita. Leon. A manhã continua."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000039"
+    "served_turn": "T000040"
   },
   "pending_question": null,
-  "updated_turn": "T000039"
+  "updated_turn": "T000040"
 }

@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Levantar e tentar de novo",
-    "Não pedir desculpa diante do mago"
+    "Entender o que parou a espada",
+    "Não parecer fraco diante da Goldhart"
   ],
-  "mood": "humilhado, furioso, ainda de joelho",
+  "mood": "derrotado, assustado por baixo da raiva",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000039",
-    "decision": "Pelo papel NPC (mau perdedor, quer humilhar): ataca de imediato com o corte alto de sempre, depois o de lado; no chão, pede outra em vez de render",
+    "turn": "T000040",
+    "decision": "Pelo papel NPC: ataca primeiro como lhe foi dado; no chão após o desarme, não pede logo outra — o azul e a terra calaram a boca por um instante",
     "uses_knowledge": [
-      "K0275",
-      "K0288"
+      "K0326",
+      "K0298"
     ]
   },
   "reflections": [
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000039"
+  "last_appearance_turn": "T000040"
 }

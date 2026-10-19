@@ -11,15 +11,15 @@
   "plan": null,
   "intentions": [
     "Não sair se Hugo gritar",
-    "Ver o lacre das cartas"
+    "Guardar o que viu"
   ],
-  "mood": "aliviado e tenso",
+  "mood": "preocupado",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000039",
-    "decision": "Cumpre a promessa: não sai",
+    "turn": "T000040",
+    "decision": "Não sai; viu o azul",
     "uses_knowledge": []
   },
   "reflections": [
@@ -41,5 +41,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000039"
+  "last_appearance_turn": "T000040"
 }

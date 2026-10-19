@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Medir o que não viu",
-    "Pesar o que escrever ao castelão"
+    "Escrever ao castelão com cuidado",
+    "Pedir ou observar mais do treino"
   ],
-  "mood": "inquieto por baixo do macio",
+  "mood": "alerta, calculando a carta",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000039",
-    "decision": "Pelo papel NPC (mago de água Santo, medir): assiste; não viu veia azul nem feitiço; se saísse água, eu leria o rank; a mana do terceiro continua opaca; espera a decisão de Dante sobre a segunda troca",
+    "turn": "T000040",
+    "decision": "Pelo papel NPC (mago de água): reconhece terra intermediária cantada; vê as veias azuis no impacto; anota mentalmente multi-elemento + anomalia na pele",
     "uses_knowledge": [
       "K0307"
     ]
@@ -41,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000039"
+  "last_appearance_turn": "T000040"
 }

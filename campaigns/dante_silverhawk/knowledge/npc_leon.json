@@ -549,6 +549,64 @@
         "day": 162002,
         "turn": "T000039"
       }
+    },
+    {
+      "belief": "Dante canta em voz alta e forma Erd Bogen (arco de terra que dispara flechas), terra no grau intermediário, pontas rombas de propósito; custo pago; sem luz azul nem coro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000066",
+      "confidence": "high",
+      "id": "K0331",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000040"
+      }
+    },
+    {
+      "belief": "Hugo ataca primeiro com o corte alto; o aço para no antebraço de Dante (Blut Vene, veias azul-pálido só no impacto); Dante responde com flechas de Erd Bogen não letais: desarma e derruba Hugo",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000067",
+      "confidence": "high",
+      "id": "K0337",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000040"
+      }
+    },
+    {
+      "belief": "Vi o azul na pele do Dan quando a espada bateu; Hugo caiu; não saí",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0344",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000040"
+      }
     }
   ]
 }

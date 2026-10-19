@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar o mago dos Goldhart"
+    "Vigiar o mago",
+    "Proteger o senhor se o pátio virar sangue"
   ],
-  "mood": "orgulhosa, atenta",
+  "mood": "leal, tensa",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000039",
-    "decision": "Mão na espada, solta; não interveio",
+    "turn": "T000040",
+    "decision": "Viu o azul; mão na espada, sem intervir",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; não romântica por ora, não definida além disso",
-  "last_appearance_turn": "T000039"
+  "last_appearance_turn": "T000040"
 }

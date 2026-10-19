@@ -847,6 +847,24 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0048",
+      "statement": "No pátio do Solar ao amanhecer do dia 3, testemunhas (Ivo, Clara, Leon, Mila, Hugo) viram veias azul-pálido na pele de Dante no ponto em que a espada de Hugo bateu, e as viram sumir",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "magia",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000040",
+        "day": 162002,
+        "by": "event"
+      }
     }
   ]
 }
