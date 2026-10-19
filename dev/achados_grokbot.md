@@ -23,6 +23,11 @@
 - 2026-10-19 · dante_silverhawk T000034 · **SCH marcado `done`+`reminder` antes da cena jogada.** SCH0008/SCH0009 já estavam `done` desde o apply do T000033 (o jantar entrou em `noite` às 18:35); joguei as cenas neste turno sem pedaço que “cumpra” o lembrete. · Sugestão: o lembrete não deveria marcar `done` até o turno que narra gravar o evento (ou um `schedule --fulfill SCH…`).
 - 2026-10-19 · dante_silverhawk T000034 · **SCH0001 (Ivo pede treino) ficou órfão.** Ivo pediu no jantar (T000033); marquei `done` à mão com `op set`. · Sugestão: ao cumprir uma intenção de NPC que replica um `schedule`, o `npc --initiative` (ou um `--fulfills SCH…`) fecharia o agendado.
 
+- 2026-10-19 · dante_silverhawk T000029/T000033 · **Erro meu (GM): Aden com gestos de mão e olhos abertos.** Aden é «o Rei Sem Mãos» (mangas vazias, olhos sempre fechados); eu narrei «mãos atrás das costas», «tira as mãos das costas» e olhos que viram o rosto. Sem retcon (o jogador não pediu). · Correção local: restrição explícita em `memory/narration_dna.md` §Patrono. · Sugestão de sistema: cada NPC (e o patrono) ter `profile.physical_constraints` / «descrição fixa» (ex.: sem mãos, olhos fechados) e o `rpg-npc-act` / `rpg-patron` / o recap superficiá-la no contexto, para o GM não derivar.
+
+- 2026-10-19 · dante_silverhawk T000035 · **Blut Vene «levemente ativo» dormindo × O Sono do Pai.** O jogador pediu manter a barreira ao dormir pouco; a maldição da ficha (`barrier_off_when: dormindo`) e o Sono do Justo (sono fundo) vencem: barreira cai até acordar. Apliquei a ficha, sem improviso de custo/mana. · Sugestão: na criação/recap, avisar com uma linha quando o PC tentar contornar a própria maldição («a ficha já decide»).
+- 2026-10-19 · dante_silverhawk T000035 · **ORACLE_IS_CHOICE em «Hugo sai esta noite?»** — certo: é decisão de NPC. · (só registro: o aviso ajudou.)
+
 ## Resolvidos
 
 - 2026-10-17 · `RETOMAR.md` global → resolvido no main (eb29a0a): um cursor por mesa em `campaigns/<id>/RETOMAR.md`.
