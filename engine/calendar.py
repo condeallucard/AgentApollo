@@ -97,7 +97,9 @@ def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     if lo - 1 <= h <= hi + 1:
         return None
     minute = int(clock.get("minute", 0))
-    return f"'{name}' pede {lo:g}h–{hi:g}h, relógio às {minute // 60:02d}:{minute % 60:02d}"
+    # o rótulo que serve, sem folga (achado do replay da poda, T000205–T000206: 19:00 passava e 19:05 não, sem saída)
+    fits = [p for p, (a, b) in periods.items() if a <= minute / 60 < b or a <= minute / 60 + 24 < b]
+    return f"'{name}' pede {lo:g}h–{hi:g}h, relógio às {minute // 60:02d}:{minute % 60:02d}; cabe: {', '.join(fits)}"
 
 
 def age_years(cal: dict, birth: dict, today_abs: int) -> int:

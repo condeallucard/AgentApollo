@@ -484,10 +484,9 @@
       "large_paths": "além do pedido em cena: no marco de arco e em sonho, ele oferece melhora de poder (técnica, atributo raro e coerente, artefato) no rank do que o PC fez (rules/rewards.json); 'ainda não' só com razão verdadeira dita a ele"
     },
     "unasked_offer": {
-      "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129–T000130): o SM XI-3 diz o que o patrono pode dar, não com que frequência oferece sem ser pedido; o patrono de graça jogado no mínimo virou só comentário",
+      "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129–T000130): o SM XI-3 diz o que o patrono pode dar, não com que frequência oferece sem ser pedido; o patrono de graça jogado no mínimo virou só comentário. Gatilho = cena em que ele age (decisão do autor de 2026-10-19, replay da poda T000207: a importância 6+ era um número do próprio GM; desde o T000129, 8 das 9 cenas em que o patrono agiu tiveram oferta)",
       "counterparts": ["graca_livre"],
-      "scene_importance_min": 6,
-      "rule": "toda cena de importância scene_importance_min+ em que ele aparece traz uma bênção pequena oferecida sem pedido (asked_blessings.small), na personalidade dele; grave como evento com 'blessing': {'size': 'pequena'|'grande', 'what': …} e o patrono em 'actors'. Sem oferta por silence_warning_turns[presence] turnos: PATRON_STINGY (validate ao abrir a sessão e apply)"
+      "rule": "toda cena em que ele age (nos actors de um evento, não só testemunha) traz uma bênção pequena oferecida sem pedido (asked_blessings.small), na personalidade dele; grave como evento com 'blessing': {'size': 'pequena'|'grande', 'what': …} e o patrono em 'actors'. Sem oferta por silence_warning_turns[presence] turnos: PATRON_STINGY (validate ao abrir a sessão e apply)"
     },
     "knows": {
       "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129): régua do que um deus de fora sabe",

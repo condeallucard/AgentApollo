@@ -357,6 +357,10 @@ class SceneClockTest(SandboxCase):
         self.assertIsNone(label_mismatch(cal, "tarde da noite", at(1, day=4)))
         self.assertIsNotNone(label_mismatch(cal, "tarde da noite", at(15)))
         self.assertIsNone(label_mismatch(cal, "fim da tarde", at(17)))
+        # replay da poda T000205–T000206: 19:00 passa pela folga, 19:05 não; o aviso diz o rótulo que cabe
+        self.assertIsNone(label_mismatch(cal, "fim da tarde", at(19)))
+        self.assertTrue(label_mismatch(cal, "fim da tarde", at(19 + 5 / 60)).endswith("cabe: anoitecer, noite"))
+        self.assertIn("cabe: madrugada", label_mismatch(cal, "tarde", at(1)))
 
     def test_scene_ahead_of_the_clock_warns(self):
         def codes(res):

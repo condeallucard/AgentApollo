@@ -209,9 +209,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    5. Subir para o quarto e dormir até o sino.
    6. Outra ação (descreva)
 
-   - `[Perícia · ATR]` marca o ponto disputado e **rola**: perícia de
-     `rules/checks.json#skills` com o atributo dela, o mesmo do
-     `check --skill` (`MENU_TAG_ATTRIBUTE`), e só com resistência ou risco real.
+   - `[Perícia · ATR]`, no menu ou digitada pelo jogador, marca o ponto
+     disputado e **rola**: perícia de `rules/checks.json#skills` com o
+     atributo dela, o mesmo do `check --skill` (`MENU_TAG_ATTRIBUTE`), e só com resistência ou risco real.
    - `[<capacidade>]` (`[Herança: <técnica>]`, `[<patrono>]`): só o que está
      na ficha e tem uso real na cena, nunca para lembrar que o poder existe.
    - `[Antecedente: <domínio>]`, `[<raça>]`, `[<casa/título>]` marcam a porta

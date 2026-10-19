@@ -1684,6 +1684,20 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
                                    f"marca o ponto disputado (narration.md §6.5)")
 
 
+def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
+    """O nome só está nas opções do menu, não na prosa: citar não é aparecer (achado do replay da poda, T000208;
+    na klein_caelwyn, 30 de 886 menções de NPC). Quem está num evento do turno apareceu."""
+    if any(who in (e.get("actors") or []) + (e.get("witnesses") or []) for e in turn.get("events") or []):
+        return False
+    p = (c.character(who) or {}).get("profile") or {}
+    names = [n for n in [(p.get("name") or "").split(" ")[0], *(p.get("aliases") or [])] if n]
+    lines = (turn.get("narrative") or "").splitlines()
+    prose = "\n".join(s for s in lines if not re.match(r"\s*\d\.\s", s))
+    menu = "\n".join([s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
+    said = lambda txt: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
+    return said(menu) and not said(prose)
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     for m in turn.get("mentions", []) or []:
@@ -1692,7 +1706,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             continue
         # rotação de elenco (SM §38): quem aparece em cena fica registrado
         rel = f"agent_state/{m}.json"
-        if c.exists(rel):
+        if c.exists(rel) and not _menu_only(c, turn, m):
             state = c.load_copy(rel)
             state["last_appearance_turn"] = turn["turn"]
             if any(e.get("blessing") and m in (e.get("actors") or []) for e in turn.get("events") or []):

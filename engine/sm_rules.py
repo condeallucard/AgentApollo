@@ -809,7 +809,7 @@ def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
             if limit and patron.get("counterpart") in (offer.get("counterparts") or []):
                 gap = now - int(str(c.load(rel).get("last_blessing_turn") or "T0")[1:] or 0)
                 if gap > int(limit):  # achado klein_caelwyn T000129: o patrono 'presente' e de graça só comentava
-                    rep.warn("PATRON_STINGY", f"patrono '{patron.get('counterpart')}' sem oferecer bênção há {gap} turnos: na próxima cena de "
-                                              f"importância {offer.get('scene_importance_min')}+ em que aparece, ele oferece uma pequena sem ser "
+                    rep.warn("PATRON_STINGY", f"patrono '{patron.get('counterpart')}' sem oferecer bênção há {gap} turnos: na próxima cena "
+                                              "em que ele age (nos actors, não só testemunha), oferece uma pequena sem ser "
                                               f"pedido (no montador: event … --extra '{{\"blessing\": {{\"size\": \"pequena\", "
                                               f"\"what\": \"…\"}}}}'; rules/origins.json#patron.unasked_offer)", rel)
