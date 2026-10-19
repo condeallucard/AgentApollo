@@ -11,26 +11,26 @@
     "npc_aden",
     "npc_otto"
   ],
-  "situation": "Amanhecer do dia 3. Pátio: Hugo de espada de aço, Ivo no banco, Clara e Leon na galeria, Mila no arco, Aden no batente (só Dante). Hugo provocou. Dante ainda não tirou arma nem deu o primeiro passo",
+  "situation": "Treino do dia 3: Dante desarmado derrubou Hugo (escala Rei vs Intermediário, sem dado). Hugo de joelho pede outra. Ivo não viu Blut Vene nem feitiço. Clara, Leon, Mila assistem. Dante decide se há segunda troca",
   "recent": [
-    "Dante diz a Clara que deixou a carta ir porque vai a Wishiru de qualquer jeito e porque confia na futura família; Clara aceita começar por 'família' (vínculo 1). No jantar Hugo fica calado olhando a mãe; Ivo pede para ver o treino; Edric passa a pergunta a Dante",
     "No jantar Dante chama Hugo ao treino com Ivo; Hugo aceita como desafio. Depois Greta conta a Hugo da nomeação; ele quebra a taça; Aden escuta e reporta a Dante",
     "Dante manda Aden vigiar a porta de Hugo e tenta dormir com Blut Vene; a maldição desliga a barreira; Hugo não sai; amanhece o dia 3 com Ivo e Hugo no pátio",
     "Fim da S0004: revisão de vínculos (ficam), ganchos e reflexões",
-    "Amanhecer do dia 3: Dante desce ao pátio; Hugo e Ivo esperam; Clara e Leon na galeria; Mila no arco; Hugo provoca; o treino ainda não começou"
+    "Amanhecer do dia 3: Dante desce ao pátio; Hugo e Ivo esperam; Clara e Leon na galeria; Mila no arco; Hugo provoca; o treino ainda não começou",
+    "Treino: Dante cumprimenta os que assistem, guarda desarmada; por escala, esquiva Hugo e o derruba sem magia visível; Hugo pede outra; Ivo não viu veia azul"
   ],
-  "last_image": "Hugo em guarda no centro do pátio; Ivo no banco com o anel de safira; Clara e Leon no parapeito da galeria; a rede azulada quieta sob a pele de Dante",
+  "last_image": "Hugo de joelho na terra, mão no cabo; Dante desarmado em guarda um passo além; Ivo no banco sem ter escrito",
   "pending_menu": {
     "options": [
-      "Nascendo a espada de luz, sem esconder: — Venha, Hugo.",
-      "Sem arma, só a mão: — Espada contra mão. Quero ver o seu fio, não o meu.",
-      "Convidar Ivo a marcar: — Mestre Ivo, diga quando começa. E diga quando termina.",
-      "Falar baixo só com Hugo: — Isto não é Wishiru. É o pátio. Não quebre a casa.",
-      "Olhar a galeria primeiro: — Senhorita. Leon. Bom dia."
+      "Aceitar a segunda: — De pé, então.",
+      "Encerrar sem humilhar: — Chega. O mago já mediu.",
+      "Oferecer a mão: — Levanta. O pátio não é Wishiru.",
+      "Água, só agora: flechas de água (Santo disponível; forma Iniciante) nos pés dele — sem Quincy.",
+      "Falar com Ivo: — Mestre Ivo. Viu o que precisava?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000037"
+    "served_turn": "T000039"
   },
   "pending_question": null,
-  "updated_turn": "T000037"
+  "updated_turn": "T000039"
 }

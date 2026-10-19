@@ -53,7 +53,7 @@ A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está
   3. **Fragmento de hino** — poder grande e declarado: uma nota de coro segurada e solta (Sankt Bogen, Qual Kreis, Licht Regen em escala de campo, Blut Vene Anhaben fechando a esfera). Sem sino.
   4. **Coro e sino** — reservados ao sagrado: Kirchenlied cantado (cura em canto pleno, Sankt Zwinger), Auswählen, e o que um dia for Vollständig. O sino dobra (como o pilar do Vollständig e as colunas do Auswählen no anime).
 - **Visual por família:**
-  - **Blut Vene:** padrão de veias azul-pálido sob a pele, só onde o golpe bate, e some; Anhaben: a esfera que sai da palma. **Blut Arterie:** as veias acendem no braço que bate.
+  - **Blut Vene:** **invisível em repouso** (confirmado pelo jogador, 2026-10-19). Nunca narrar «rede azulada» sob a pele quieta. Só no impacto: veias azul-pálido onde o golpe bate, e some. Anhaben: a esfera que sai da palma. **Blut Arterie:** as veias acendem no braço que bate.
   - **Heilig Pfeil / Sankt Bogen / Qual Kreis:** do indicador, sem arco; o arco gigante no ar; o anel de arcos em volta do alvo.
   - **Espada Larga de Reishi:** lâmina larga azul-pálida, de luz firmada, que se desfaz em pó de luz.
   - **Hirenkyaku:** um brilho tênue sob os pés, a figura que some e reaparece; quem olha vê o rastro, não o passo.

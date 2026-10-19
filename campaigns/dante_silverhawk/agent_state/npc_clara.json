@@ -16,16 +16,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver se ele cobra o nome ou divide",
-    "Ver o que o meu tutor mede"
+    "Descobrir se ele cobra o nome ou divide",
+    "Ver o que o tutor anota"
   ],
-  "mood": "alerta, calculando",
+  "mood": "alerta, recalculando",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000037",
-    "decision": "Iniciativa fora de cena → veio à galeria para ver o treino (intenção da sessão)",
+    "turn": "T000039",
+    "decision": "Pelo papel NPC: a conta muda; não fala",
     "uses_knowledge": []
   },
   "reflections": [
@@ -55,5 +55,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000037"
+  "last_appearance_turn": "T000039"
 }

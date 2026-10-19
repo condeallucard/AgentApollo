@@ -10,17 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Medir a mana e o combate dos dois",
+    "Medir o que não viu",
     "Pesar o que escrever ao castelão"
   ],
-  "mood": "atento, medindo",
+  "mood": "inquieto por baixo do macio",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000037",
-    "decision": "Iniciativa: no banco do pátio ao amanhecer, só assiste, anel à vista; não finge ler",
-    "uses_knowledge": []
+    "turn": "T000039",
+    "decision": "Pelo papel NPC (mago de água Santo, medir): assiste; não viu veia azul nem feitiço; se saísse água, eu leria o rank; a mana do terceiro continua opaca; espera a decisão de Dante sobre a segunda troca",
+    "uses_knowledge": [
+      "K0307"
+    ]
   },
   "reflections": [
     {
@@ -39,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000037"
+  "last_appearance_turn": "T000039"
 }

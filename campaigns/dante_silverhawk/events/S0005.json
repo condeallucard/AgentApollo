@@ -27,6 +27,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio ao amanhecer, Dante cumprimenta Ivo, Clara, Leon e Mila com educação (sem fala citada); monta guarda de luta física desarmada",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000064",
+      "turn": "T000039",
+      "day": 162002,
+      "minute": 375,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Treino: Hugo ataca duas vezes (corte de cima e de lado); Dante, por escala Rei vs Intermediário (narrativo, sem dado), esquiva sem ser tocado e derruba Hugo sem letalidade; Blut Vene não aparece (sem impacto); flechas de água (forma livre, água Santo, canto livre; magia comum MT, sem coro/reishi) ficaram de reserva e não saíram",
+      "witnesses": [
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000065",
+      "turn": "T000039",
+      "day": 162002,
+      "minute": 375,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

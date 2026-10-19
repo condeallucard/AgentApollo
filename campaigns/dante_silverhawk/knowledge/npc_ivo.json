@@ -593,6 +593,69 @@
         "day": 162002,
         "turn": "T000037"
       }
+    },
+    {
+      "belief": "No pátio ao amanhecer, Dante cumprimenta Ivo, Clara, Leon e Mila com educação (sem fala citada); monta guarda de luta física desarmada",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_clara",
+        "npc_leon",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000064",
+      "confidence": "high",
+      "id": "K0311",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000039"
+      }
+    },
+    {
+      "belief": "Treino: Hugo ataca duas vezes (corte de cima e de lado); Dante, por escala Rei vs Intermediário (narrativo, sem dado), esquiva sem ser tocado e derruba Hugo sem letalidade; Blut Vene não aparece (sem impacto); flechas de água (forma livre, água Santo, canto livre; magia comum MT, sem coro/reishi) ficaram de reserva e não saíram",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000065",
+      "confidence": "high",
+      "id": "K0316",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000039"
+      }
+    },
+    {
+      "belief": "O terceiro desarmado esquivou e derrubou o primogênito em segundos; não vi veia azul nem feitiço de água; a mana dele continua uma casca que não atravesso",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0323",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000039"
+      }
     }
   ]
 }

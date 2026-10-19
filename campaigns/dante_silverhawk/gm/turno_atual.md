@@ -1,29 +1,46 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · amanhecer*
-*Hoje: treino no pátio com Ivo e Hugo*
+Dante para no limiar do pátio e cumprimenta um a um, pelo nome, com a cortesia exata: Mestre Ivo no banco; a senhorita Goldhart e Leon na galeria; Mila no arco. A cabeça se inclina o bastante. Nada de discurso.
 
-Dante desce.
+Hugo cospe no chão.
 
-O pátio de treino ainda tem sombra nos cantos. O chão de terra batida guarda as marcas do dia anterior. No banco de pedra junto ao muro, Mestre Ivo já está sentado, o livro fechado nos joelhos, o anel de safira no indicador — e desta vez não finge ler. Em pé, no centro, Hugo prendeu o cabelo, tirou o gibão, ficou de camisa clara e a espada de treino na mão (aço, não o fio de cerimônia). O queixo largo do pai. O olhar que não dormiu.
+— Acabou a etiqueta — diz. — Guarda.
 
-Na galeria do primeiro andar, duas figuras: Clara, de verde-musgo, as mãos no parapeito, e Leon ao lado dela, óculos ajeitados, sem sair. Mila, no vão do arco que dá ao pátio, conta os presentes como quem conta armados — o mago, o primogênito, o terceiro — e não se afasta.
+Dante sobe ao centro desarmado. Os pés acham a terra batida. A guarda é de luta de corpo: mãos baixas, peso na ponta dos pés, o corpo de quem espera o outro errar primeiro. Sem espada de luz. Sem gesto de magia. A pele quieta — o Blut Vene não se vê em repouso.
 
-No batente da porta por onde Dante entra, onde só ele vê, Aden está encostado, mangas vazias caídas, olhos fechados, a cabeça virada para o centro do pátio. Não fala. Conta o ar.
+`⚖️ escala: Dante (espada Rei) vs Hugo (Intermediário) → 2+ ranks acima: narrativo, sem combate estruturado nem dado`
 
-Hugo gira a espada uma vez, o mesmo sentido do vinho.
+Hugo não espera sinal.
 
-— Atrasado, irmãozinho — diz, alto o bastante para a galeria. — O mago já mediu a sombra. Agora mede a gente.
+O corte de cima para baixo, o que ele treina desde os quinze, desce com o peso inteiro do ombro. Aço de treino. Grito curto. O Todo-Poderoso, contido, já tinha mostrado o arco: Dante só pisa meio passo à esquerda, o corpo inteiro fora da linha, e o fio passa no ar onde o peito estava. Sem toque. Sem veia azul. Sem som de barreira.
 
-Ivo ergue a mão, macio.
+Hugo gira no mesmo impulso, segundo golpe de lado, mais feio, mais rápido — o de quem perdeu a herança ontem à noite. Dante abaixa a cabeça, o aço passa no cabelo loiro, e a mão esquerda dele fecha no pulso do irmão no instante em que o golpe termina. Não é Blut Vene na palma: é só o pulso, preso. Hugo puxa. Não sai.
 
-— Eu só assisto, senhor Hugo. O pátio é de vocês.
+— Solta —
 
-O Todo-Poderoso, contido, mostra o instante seguinte sem som: Hugo entra em guarda alta, o corte de cima para baixo que ele treina desde os quinze. A rede azulada do Blut Vene corre sob a pele de Dante, quieta, grau zero — veias só se alguém bater.
+Dante não solta. O outro joelho sobe, não letal, no baixo-ventre; o aço cai; Hugo dobra. O terceiro passo é o pé atrás do calcanhar do primogênito. Hugo sente o chão subir. As costas batem na terra batida. O ar sai todo de uma vez.
 
-O pátio espera o terceiro filho escolher como começa.
+Poeira. Silêncio de um batimento.
 
-1. Nascendo a espada de luz, sem esconder: — Venha, Hugo.
-2. Sem arma, só a mão: — Espada contra mão. Quero ver o seu fio, não o meu.
-3. Convidar Ivo a marcar: — Mestre Ivo, diga quando começa. E diga quando termina.
-4. Falar baixo só com Hugo: — Isto não é Wishiru. É o pátio. Não quebre a casa.
-5. Olhar a galeria primeiro: — Senhorita. Leon. Bom dia.
+Hugo revira, a mão busca a espada. Dante já está de pé, ainda desarmado, a guarda de novo montada, um passo além do alcance. Não avançou para rematar. Não tirou flecha de água — forma Iniciante que a Água Santo dele faz sem esforço, água de verdade, sem coro e sem luz azul; Ivo leria o rank se saísse. Não precisou.
+
+Na galeria, Leon não saiu. Os dedos dele estão brancos no parapeito. Clara não pisca: a conta atrás dos olhos verdes acabou de mudar de coluna. Mila, no arco, solta a empunhadura da própria espada um dedo — não precisou.
+
+No banco, Mestre Ivo não escreveu nada. O anel de safira está frio. Ele viu velocidade e corpo. Não viu veia azul. Não viu feitiço. A mana do terceiro, do lugar onde ele senta, continua uma casca que um Santo não atravessa — e o que acabou de acontecer caberia num homem que treina desde menino, se o homem fosse uma mentira muito boa.
+
+Hugo cuspe terra, ergue-se até um joelho. O orgulho ainda não deixou ele pedir rendimento. A mão treme no cabo da espada de novo.
+
+— Outra — raspa. — De pé.
+
+Ivo abre a boca, macio:
+
+— Senhor Hugo —
+
+E olha Dante, esperando o terceiro decidir se há segunda troca.
+
+No batente, Aden inclina a cabeça um grau, mangas vazias, olhos fechados. Não fala.
+
+1. Aceitar a segunda: — De pé, então.
+2. Encerrar sem humilhar: — Chega. O mago já mediu.
+3. Oferecer a mão: — Levanta. O pátio não é Wishiru.
+4. Água, só agora: flechas de água (Santo, silenciosas) nos pés dele — sem Quincy.
+5. Falar com Ivo: — Mestre Ivo. Viu o que precisava?
 6. Outra ação (descreva)

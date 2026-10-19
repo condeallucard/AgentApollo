@@ -502,6 +502,26 @@
         "day": 162002,
         "turn": "T000037"
       }
+    },
+    {
+      "belief": "Treino: Hugo ataca duas vezes (corte de cima e de lado); Dante, por escala Rei vs Intermediário (narrativo, sem dado), esquiva sem ser tocado e derruba Hugo sem letalidade; Blut Vene não aparece (sem impacto); flechas de água (forma livre, água Santo, canto livre; magia comum MT, sem coro/reishi) ficaram de reserva e não saíram",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000065",
+      "confidence": "high",
+      "id": "K0320",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000039"
+      }
     }
   ]
 }

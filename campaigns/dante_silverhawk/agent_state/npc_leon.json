@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Não sair se Hugo gritar com Dante",
+    "Não sair se Hugo gritar",
     "Ver o lacre das cartas"
   ],
-  "mood": "tenso, firme",
+  "mood": "aliviado e tenso",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000037",
-    "decision": "Veio à galeria; cumpre a promessa de não sair quando Hugo encostar em Dante",
+    "turn": "T000039",
+    "decision": "Cumpre a promessa: não sai",
     "uses_knowledge": []
   },
   "reflections": [
@@ -41,5 +41,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000037"
+  "last_appearance_turn": "T000039"
 }
