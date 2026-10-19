@@ -1,0 +1,306 @@
+{
+  "turn": "T000031",
+  "session": "S0004",
+  "base_revision": 30,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 975
+  },
+  "player_input": "[Aden] Aceitar a oferta do pai, em pensamento, antes de responder: Fique à porta de Hugo esta noite, pai. / '— Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual. Perdoe o jardim, senhorita. Eu estava onde precisava estar, resolvendo coisas da casa. Você vai ser minha esposa, não é? O mínimo é te tratar bem. Então sim. E o que mais você quer saber, inclusive, o que tanto Mestre Ivo escreve sobre mim?' (falar de maneira casual; o pessoal se dói por tudo)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_aden",
+      "npc_clara",
+      "npc_ivo"
+    ],
+    "summary": "Aceita a oferta de Aden (a porta de Hugo esta noite); manda Ivo sentar, pede perdão pelo jardim, diz a Clara que sim e pergunta o que Ivo escreve sobre ele"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-patron/SKILL.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: as falas de Dante são cortesia, desculpa, resposta e uma pergunta direta; ninguém resiste a um pedido (Ivo decide responder pelo papel NPC, sem pressão social que peça teste). Aden aceita (bênção pequena oferecida no T000029, agora aceita: agendado esta noite, o PC sabe). Ivo revela a carta ao castelão (Clara não sabia); Clara deduz só a conclusão (Dante já sabia) e pergunta por quê. Ofício social novo (elite_mortal) sem uso neste turno. Correções mínimas: vírgula em 'esposa, não é?'; a última parte foi rubrica de tom (casual), não fala",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Pelo papel de patrono: recebe o aceite e marca: depois do jantar, à porta de Hugo, sem ler",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "sereno",
+        "intentions": [
+          "Escutar à porta de Hugo esta noite, sem ler, e contar a Dante"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo papel NPC (cortês, ambicioso, gente como experimento, nunca diz 'não sei'): pego no cálculo, senta-se; à pergunta direta diante de Clara, escolhe a verdade exata e curta (a carta já foi, negar custaria crédito ao homem que já sabe) e observa o efeito",
+      "uses_knowledge": [
+        "K0024",
+        "K0140"
+      ],
+      "agent_state": {
+        "mood": "exposto, interessado",
+        "intentions": [
+          "Pedir a Edric para ver o treino do terceiro filho",
+          "Esperar a resposta do castelão",
+          "Medir a reação de Clara e do terceiro filho"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Iniciativa, pelo papel NPC: o tom casual a desarma e ela anota o 'mínimo'; a revelação de Ivo vira reconhecimento, não raiva; usa o direito de perguntar e cobra de Dante por que deixou a carta ir",
+      "uses_knowledge": [
+        "K0223",
+        "K0241"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "desarmada e alerta, reconhecendo um igual",
+        "intentions": [
+          "Saber por que ele deixou a carta ir",
+          "Descobrir se ele vai cobrar o nome ou dividi-lo"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162001,
+        "description": "Aden escuta à porta de Hugo, depois do jantar, quando Greta conta a ele (sem ler a mente)",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_aden",
+            "npc_hugo",
+            "npc_greta"
+          ],
+          "importance": 5
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Mestre Ivo escreve ao castelão dos Eurus em Wishiru, que lhe pediu para medir a mana de Dante por causa da luz azul; meu pai sabe que houve um favor, não qual",
+        "about": [
+          "npc_ivo",
+          "pc_dante",
+          "fac_casa_eurus"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante já sabia da carta de Ivo ao castelão antes de perguntar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro filho sabe que escrevo sobre ele; perguntou diante de Clara, como quem já sabia",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Ivo admite diante de Clara que escreve ao castelão dos Eurus a pedido dele, e que o pai de Clara só sabe que houve um favor",
+        "about": [
+          "npc_ivo",
+          "npc_clara",
+          "fac_casa_eurus"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O pai de Clara (a Casa Goldhart) sabe que o castelão dos Eurus pediu um favor a Mestre Ivo, mas não qual (dito por Ivo, T000031)",
+      "about": [
+        "npc_ivo",
+        "fac_casa_goldhart",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante aceita a oferta de Aden; Aden fica à porta de Hugo esta noite, depois do jantar, sem ler, só escutando",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na sala dos hóspedes, em tom casual, Dante manda Ivo sentar ('daqui ele ouve igual'), pede perdão pelo jardim (resolvia coisas da casa) e responde a Clara: 'Você vai ser minha esposa, não é? O mínimo é te tratar bem. Então sim'; Ivo senta e deixa de fingir que lê; Clara deduz as coisas da casa, concede e anota que dorme bem",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta o que tanto Mestre Ivo escreve sobre ele; Ivo responde que escreve ao castelão dos Eurus em Wishiru, que ouviu da luz azul e quer saber que mana tem o homem que casa com a casa que paga a ponte dele, e que o pai de Clara sabe do favor, não de qual; Clara, que não sabia, faz contas e pergunta a Dante, que já sabia, por que deixou a carta ir",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "tarde, sala dos hóspedes no Solar Silverhawk",
+    "situation": "Tarde do dia 2, quatro e meia, sala dos hóspedes. Ivo admitiu que escreve ao castelão dos Eurus; Clara não sabia e pergunta a Dante por que deixou a carta ir. Aden vai escutar à porta de Hugo depois do jantar. Jantar em duas horas; Greta conta a Hugo depois dele",
+    "last_image": "Clara de costas retas, os dedos apertados sobre os papéis, e Ivo com as pontas dos dedos juntas sobre o livro fechado",
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder com a verdade do pai: — O meu pai decidiu deixar ir. Parar a carta seria confessar medo.",
+      "Responder por si mesmo: — Porque o castelão vai me ver em Wishiru de qualquer jeito. Melhor que me espere.",
+      "Virar a pergunta para Ivo: — Mestre Ivo, e o que o senhor vai escrever na próxima?",
+      "Dar a ela o que pediu e nada mais: — Porque não tenho nada a esconder do castelão, senhorita. Só da cozinha.",
+      "Encerrar com a hora: — O jantar é em duas horas. Pergunte de novo à mesa, e eu respondo diante de todos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_aden",
+    "npc_hugo",
+    "npc_clara",
+    "npc_ivo",
+    "npc_otto",
+    "fac_casa_eurus",
+    "fac_casa_goldhart",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Fique à porta de Hugo esta noite, pai.*\n\nNo parapeito da ala nova, do lado de fora da janela larga, Aden para de contar alguma coisa nas telhas. Inclina a cabeça uma vez, devagar, como quem recebe um recado já esperado.\n\n*Depois do jantar*, diz, a voz chegando de onde ele está. *À porta. Sem ler.*\n\nE volta a olhar a tarde, como se nada tivesse sido pedido.\n\nDante não se senta. Fala como quem comenta o tempo, sem pressa e sem cerimônia, com a mão solta junto ao corpo.\n\n— Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.\n\nJunto à janela, de costas, Mestre Ivo fica imóvel por um instante. Depois se vira. Há no rosto dele um meio sorriso de acadêmico pego no erro de um cálculo que ele mesmo armou.\n\n— O senhor é generoso com a minha audição — diz, macio e preciso. Volta à poltrona, senta-se, e pousa o livro fechado nos joelhos. Agora não finge ler.\n\nClara não olha para o tutor. Continua olhando Dante.\n\n— Perdoe o jardim, senhorita. Eu estava onde precisava estar, resolvendo coisas da casa.\n\n*Coisas da casa.* Ela repete sem som, os lábios mexendo uma vez. Uma conta curta. Greta, que passou uma hora no gabinete do visconde; a cozinha, que fala; a casa inteira de portas fechadas a tarde toda. A conta fecha, e a linha dura da boca dela afrouxa um fio.\n\n— As coisas da casa costumam ser mais urgentes que um banco de jardim — concede, seca. — Eu sei. Eu também fui criada numa.\n\n— Você vai ser minha esposa, não é? O mínimo é te tratar bem. Então sim.\n\nO *você* cai na sala como uma moeda num prato de prata.\n\nClara pisca. Não esperava a pergunta dela devolvida assim, sem ornamento, e muito menos o *te*. Por meio segundo o rosto dela não sabe o que fazer: é de novo a moça mais nova, a que foi perguntada primeiro no desjejum. Depois a postura volta, mas não inteira.\n\n— *O mínimo* — diz. Saboreia a palavra, desconfiada. — O senhor fala de casamento como de um telhado: o mínimo é não chover dentro. — Uma pausa. Algo no canto da boca dela que não chega a ser sorriso. — Anotado. Eu durmo bem, então.\n\nNa poltrona, Mestre Ivo vira a cabeça um grau, muito pouco, como quem mede a temperatura de uma sala.\n\n— E o que mais você quer saber, inclusive, o que tanto Mestre Ivo escreve sobre mim?\n\nA sala fica parada.\n\nClara se vira para o tutor. Devagar. Pela primeira vez desde que Dante entrou, ela tira os olhos dele, e o que sobra no rosto dela é pura pergunta.\n\nMestre Ivo não se apressa. Junta as pontas dos dedos sobre o livro fechado. Pesa a sala: a moça que ele ensinou a contar, o terceiro filho que fala com ele como quem fala do tempo, a carta que já está meio caminho de Wishiru e que ninguém pode mais desescrever.\n\n— Escrevo a quem me pediu, senhor Dante — diz, macio e exato, como quem dá uma resposta de prova. — Ao castelão dos Eurus, em Wishiru. Ele ouviu falar de uma luz azul numa estrada do Sul e quis saber que mana tem o homem que vai se casar com a casa que paga a ponte dele. — Inclina a cabeça para Clara, com a cortesia de sempre. — Seu pai sabe que o castelão me pediu um favor, senhorita. Não sabe qual.\n\nClara não diz nada por um tempo que se sente.\n\nOs lábios dela mexem sem som: uma conta, outra, outra. Os dedos, cruzados sobre os papéis, se apertam. Ela olha o tutor que a ensinou a fazer exatamente isso, e depois volta a olhar Dante, e o que muda no rosto dela não é raiva. É reconhecimento.\n\n— O senhor sabia — diz, baixo. Não é pergunta. — Perguntou como quem já sabia a resposta.\n\nEndireita as costas. A moça mais nova vai embora; volta a que decidiu não parecer ensaiada.\n\n— Então eu quero saber isto, já que posso perguntar o que quiser. — Os olhos dela não fogem. — Se o senhor sabia que o meu tutor escrevia ao castelão sobre o senhor, por que deixou a carta ir?\n\nDo lado de fora, no parapeito, Aden conta mais uma telha, e erra de propósito.\n\n1. Responder com a verdade do pai: — O meu pai decidiu deixar ir. Parar a carta seria confessar medo.\n2. Responder por si mesmo: — Porque o castelão vai me ver em Wishiru de qualquer jeito. Melhor que me espere.\n3. Virar a pergunta para Ivo: — Mestre Ivo, e o que o senhor vai escrever na próxima?\n4. Dar a ela o que pediu e nada mais: — Porque não tenho nada a esconder do castelão, senhorita. Só da cozinha.\n5. Encerrar com a hora: — O jantar é em duas horas. Pergunte de novo à mesa, e eu respondo diante de todos.\n6. Outra ação (descreva)",
+  "revision_after": 31,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 990,
+    "label": "K450 Primavera 2, 16:30"
+  },
+  "assigned": {
+    "events": [
+      "E000051",
+      "E000052",
+      "E000053"
+    ],
+    "knowledge": [
+      "K0245",
+      "K0246",
+      "K0247",
+      "K0248",
+      "K0249",
+      "K0250",
+      "K0251",
+      "K0252",
+      "K0253",
+      "K0254",
+      "K0255",
+      "K0256",
+      "K0257",
+      "K0258"
+    ],
+    "facts": [
+      "F0044"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T04:57:20+00:00",
+  "seal": "af7e6a9e0902d030b1a75b81394081115602375fb77e58428c6c076c68a9a768"
+}

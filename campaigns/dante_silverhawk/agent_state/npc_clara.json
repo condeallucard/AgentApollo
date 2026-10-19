@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber onde está sentada antes do jantar",
+    "Saber por que ele deixou a carta ir",
     "Descobrir se ele vai cobrar o nome ou dividi-lo"
   ],
-  "mood": "orgulho ferido, ofensiva educada",
+  "mood": "desarmada e alerta, reconhecendo um igual",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000029",
-    "decision": "Iniciativa, pelo papel NPC: o orgulho ferido vira ofensiva educada; recebe Dante sem pressa, cobra o jardim numa frase e põe a pergunta dela na mesa antes dele: o que viu no pátio e se dorme bem sob o teto dos Silverhawk, ou faz as contas sozinha",
+    "turn": "T000031",
+    "decision": "Iniciativa, pelo papel NPC: o tom casual a desarma e ela anota o 'mínimo'; a revelação de Ivo vira reconhecimento, não raiva; usa o direito de perguntar e cobra de Dante por que deixou a carta ir",
     "uses_knowledge": [
-      "K0198",
-      "K0223"
+      "K0223",
+      "K0241"
     ]
   },
   "reflections": [
@@ -50,5 +50,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000031"
 }

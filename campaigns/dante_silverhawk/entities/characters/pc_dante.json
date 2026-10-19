@@ -24,7 +24,8 @@
     "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está.",
     "aliases": [
       "Dan"
-    ]
+    ],
+    "social_category": "elite_mortal"
   },
   "stats": {
     "attributes": {

@@ -38,9 +38,31 @@
 ## Estilo pedido pelo jogador (2026-10-18)
 - Romance com nuance de anime: a prosa é de livro (frase cheia, imagem concreta, ritmo), mas a cena respira como anime, com contraste de volume. O sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha ("E para."); o grito vem quando o poder sai.
 - Poderes Quincy ditos ao pé da letra, em voz alta, no momento em que disparam: "KIRCHENLIED: Sankt Zwinger!", "SANKT BOGEN!", "Blut Vene!" (maiúsculas quando gritado, itálico quando sussurrado). Fora disso não há nome de técnica.
-- Som SÓ quando um poder dispara de verdade: coro Quincy, uma ópera distante, o SINO dobrando (como na Guerra Sangrenta dos Mil Anos). Técnica declarada = coro cheio + sino; barreira passiva (Blut Vene parando algo) = um coro curto, uma nota segurada e solta. Cena sem poder = sem trilha.
+- Som SÓ quando um poder dispara de verdade, pela escada da "Paleta sensorial Quincy" abaixo (silêncio, sussurro, golpe, fragmento de hino, coro e sino); o coro com o SINO dobrando (como na Guerra Sangrenta dos Mil Anos) fica para o sagrado e o grande. Cena sem poder = sem trilha.
 - Quem ouve (decisão do autor, 2026-10-18, retcon do T000014): o som NÃO é só de Dante. Todos dentro da área do poder ouvem o coro e o sino, com o volume pelo tamanho do poder: feitiço concentrado (a cura no gabinete) só quem está no cômodo; poder grande (Sankt Zwinger) se espalha longe. É gancho de enredo (podem vê-lo como santo ou divindade; a Igreja de Milis), sem exagero: ninguém fora da área ouve, e o som some com o poder.
 - Fio de fundo da Igreja de Milis: lento, leve e distante (fio 'Um milagre que não é de Milis', relógio de 90 dias). Não aparece agora; quando aparecer, que seja pelas bordas (um boato, um peregrino, um sino de igreja que não é o dele) e nunca como pressão de cena.
+
+## Paleta sensorial Quincy (pedido do jogador, 2026-10-19; pesquisa em `dev/grokbot_quincy_visual.md`)
+A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está na área ouve, volume pela escala). Esta paleta diz O QUE se ouve e se vê, para não ser toda hora coro e sino. No anime, coro e sino são trilha de momento sagrado e grande; o uso comum é efeito.
+- **Cor-base:** reishi azul-branco, frio, como luz de lua em gelo; o fio mais claro que o corpo. Símbolo: o Quincy Zeichen (cruz de cinco pontas/pentáculo). Preto-tinta e vermelho só no que é de Yhwach (sombra, olhos, Auswählen).
+- **Escada de som (pelo tipo e pela escala):**
+  0. **Silêncio** — o que está sempre ligado ou contido: Vislumbre, Blut Vene sem golpe, Coleta de Mana Pura, faísca mínima. No máximo o ar esfria um grau.
+  1. **Sussurro** — o reishi se juntando: um zumbido cristalino, como dedo molhado na borda de uma taça; um estalo de geada. Hirenkyaku: um sopro, poeira que se deita, nenhum passo. Blut: um baque surdo, como coração batendo uma vez dentro do golpe parado.
+  2. **Golpe** — Heilig Pfeil: assobio agudo e o estalo seco do impacto, chuva de riscos (Licht Regen, Erobern: o dedo erguido). Espada Larga de Reishi: nasce com um zumbido de diapasão; o corte é mudo e o som vem depois. Blut Arterie: as veias acendem e o soco chega com trovão curto.
+  3. **Fragmento de hino** — poder grande e declarado: uma nota de coro segurada e solta (Sankt Bogen, Qual Kreis, Licht Regen em escala de campo, Blut Vene Anhaben fechando a esfera). Sem sino.
+  4. **Coro e sino** — reservados ao sagrado: Kirchenlied cantado (cura em canto pleno, Sankt Zwinger), Auswählen, e o que um dia for Vollständig. O sino dobra (como o pilar do Vollständig e as colunas do Auswählen no anime).
+- **Visual por família:**
+  - **Blut Vene:** padrão de veias azul-pálido sob a pele, só onde o golpe bate, e some; Anhaben: a esfera que sai da palma. **Blut Arterie:** as veias acendem no braço que bate.
+  - **Heilig Pfeil / Sankt Bogen / Qual Kreis:** do indicador, sem arco; o arco gigante no ar; o anel de arcos em volta do alvo.
+  - **Espada Larga de Reishi:** lâmina larga azul-pálida, de luz firmada, que se desfaz em pó de luz.
+  - **Hirenkyaku:** um brilho tênue sob os pés, a figura que some e reaparece; quem olha vê o rastro, não o passo.
+  - **Sankt Zwinger:** cinco faixas de luz dos dedos, a estrela no chão, cruzes de luz subindo em círculo.
+  - **Sankt Altar:** cinco orbes sobre os dedos, feixes desenhando o Zeichen em volta do alvo (contido hoje).
+  - **Auswählen:** colunas de luz que descem; os velhos e fracos caem primeiro; silêncio de igreja vazia antes do sino.
+  - **Schatten:** a sombra fica preta demais, como tinta, e engole quem carrega a Letra.
+  - **O Todo-Poderoso (Vislumbre):** sempre aberto e invisível; só quando ele olha longe ou muda o que vem, as íris ganham um anel a mais, vermelho, por um instante.
+  - **Chamas Azuis:** azul que não estala; queima sem fumaça o que não queima.
+- **Volume:** o mesmo poder em escala menor desce um degrau (a espada no treino é golpe, não hino); em escala de campo de batalha, sobe um.
 
 ## Cabeçalho
 - Política (Dev `85d2bc9`): todo turno abre com o 🧭 do `turn add`, que mostra onde e quando o PC decide (o FIM do turno) e o 📅 que ele tem marcado; o DNA muda o formato e a repetição.

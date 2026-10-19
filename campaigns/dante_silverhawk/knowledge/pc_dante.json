@@ -1012,6 +1012,88 @@
         "day": 162001,
         "turn": "T000029"
       }
+    },
+    {
+      "belief": "Em pensamento, Dante aceita a oferta de Aden; Aden fica à porta de Hugo esta noite, depois do jantar, sem ler, só escutando",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0245",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Na sala dos hóspedes, em tom casual, Dante manda Ivo sentar ('daqui ele ouve igual'), pede perdão pelo jardim (resolvia coisas da casa) e responde a Clara: 'Você vai ser minha esposa, não é? O mínimo é te tratar bem. Então sim'; Ivo senta e deixa de fingir que lê; Clara deduz as coisas da casa, concede e anota que dorme bem",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0248",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Dante pergunta o que tanto Mestre Ivo escreve sobre ele; Ivo responde que escreve ao castelão dos Eurus em Wishiru, que ouviu da luz azul e quer saber que mana tem o homem que casa com a casa que paga a ponte dele, e que o pai de Clara sabe do favor, não de qual; Clara, que não sabia, faz contas e pergunta a Dante, que já sabia, por que deixou a carta ir",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000053",
+      "confidence": "high",
+      "id": "K0252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Ivo admite diante de Clara que escreve ao castelão dos Eurus a pedido dele, e que o pai de Clara só sabe que houve um favor",
+      "about": [
+        "npc_ivo",
+        "npc_clara",
+        "fac_casa_eurus"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ivo",
+      "id": "K0258",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
     }
   ]
 }

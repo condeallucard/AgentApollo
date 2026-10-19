@@ -128,6 +128,24 @@
       },
       "at": "noite",
       "agenda": true
+    },
+    {
+      "id": "SCH0009",
+      "day": 162001,
+      "description": "Aden escuta à porta de Hugo, depois do jantar, quando Greta conta a ele (sem ler a mente)",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_aden",
+          "npc_hugo",
+          "npc_greta"
+        ],
+        "importance": 5
+      },
+      "at": "noite",
+      "agenda": true
     }
   ]
 }

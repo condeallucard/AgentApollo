@@ -782,6 +782,25 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0044",
+      "statement": "O pai de Clara (a Casa Goldhart) sabe que o castelão dos Eurus pediu um favor a Mestre Ivo, mas não qual (dito por Ivo, T000031)",
+      "about": [
+        "npc_ivo",
+        "fac_casa_goldhart",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

@@ -8,26 +8,26 @@
     "npc_otto",
     "npc_aden"
   ],
-  "situation": "Tarde do dia 2, quatro e quinze, sala dos hóspedes. Clara perguntou se dorme bem sob o teto dos Silverhawk ou se faz as contas sozinha, depois de ver a espada, o coro e o sino. Ivo à janela, de costas. Aden ofereceu escutar à porta de Hugo esta noite. Jantar em duas horas; Greta conta a Hugo depois dele",
+  "situation": "Tarde do dia 2, quatro e meia, sala dos hóspedes. Ivo admitiu que escreve ao castelão dos Eurus; Clara não sabia e pergunta a Dante por que deixou a carta ir. Aden vai escutar à porta de Hugo depois do jantar. Jantar em duas horas; Greta conta a Hugo depois dele",
   "recent": [
-    "Dante tranca a biblioteca, acende uma faísca azul que não arde e toca o peito de Leon: um sino toca na sala e no peito dele; Leon aceita o peso, promete vigiar o lacre das cartas da casa para Wishiru e não sair mais da sala quando Hugo gritar; Dante sai sem uma palavra",
     "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão",
     "Dante responde a Greta: os filhos dela são irmãos dele, Leon é amigo, Hugo fica com o que é dele; o conselho não importa; pergunta se ela viria assim se Hugo seguisse herdeiro; Greta admite que não, recua (conselho curto, pela casa), diz que conta a Hugo esta noite e sai: 'Você fala como Edric falava quando eu me casei com ele'",
     "Fim da sessão S0003: revisão de vínculos (ficam), ganchos dos fios e reflexões",
-    "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha"
+    "Aden diz que não vê esta noite, que Greta chorou sem água na escada e oferece escutar à porta de Hugo; Dante procura Clara: o jardim vazio, ela na sala dos hóspedes com Ivo; Clara cobra o jardim e pergunta, antes dele, se vai dormir bem sob o teto dos Silverhawk ou fazer as contas sozinha",
+    "Dante aceita a oferta de Aden; manda Ivo sentar, pede perdão pelo jardim e diz a Clara que sim, 'o mínimo é te tratar bem'; pergunta o que Ivo escreve; Ivo admite a carta ao castelão dos Eurus; Clara, que não sabia, pergunta a Dante por que deixou a carta ir"
   ],
-  "last_image": "Clara de mãos cruzadas sobre os papéis, a pena alinhada com a borda, e Ivo de costas à janela sem virar a página do livro fechado",
+  "last_image": "Clara de costas retas, os dedos apertados sobre os papéis, e Ivo com as pontas dos dedos juntas sobre o livro fechado",
   "pending_menu": {
     "options": [
-      "Responder à pergunta dela com a dele: — A senhorita dorme bem onde estiver sob a minha palavra.",
-      "Pedir desculpas pelo jardim, primeiro: — Perdoe o jardim, senhorita. Eu estava onde precisava estar.",
-      "Convidá-la a ver de perto, longe do mestre: — Amanhã cedo, no pátio. A senhorita e eu. Pergunte lá.",
-      "Mostrar a Ivo que sabe que ele ouve: — Mestre Ivo pode se sentar, senhorita. Daqui ele ouve igual.",
-      "[Aden] Aceitar a oferta do pai, em pensamento, antes de responder: *Fique à porta de Hugo esta noite, pai.*"
+      "Responder com a verdade do pai: — O meu pai decidiu deixar ir. Parar a carta seria confessar medo.",
+      "Responder por si mesmo: — Porque o castelão vai me ver em Wishiru de qualquer jeito. Melhor que me espere.",
+      "Virar a pergunta para Ivo: — Mestre Ivo, e o que o senhor vai escrever na próxima?",
+      "Dar a ela o que pediu e nada mais: — Porque não tenho nada a esconder do castelão, senhorita. Só da cozinha.",
+      "Encerrar com a hora: — O jantar é em duas horas. Pergunte de novo à mesa, e eu respondo diante de todos."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000029"
+    "served_turn": "T000031"
   },
   "pending_question": null,
-  "updated_turn": "T000029"
+  "updated_turn": "T000031"
 }

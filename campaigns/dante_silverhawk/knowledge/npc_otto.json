@@ -415,6 +415,48 @@
         "day": 162001,
         "turn": "T000029"
       }
+    },
+    {
+      "belief": "Na sala dos hóspedes, em tom casual, Dante manda Ivo sentar ('daqui ele ouve igual'), pede perdão pelo jardim (resolvia coisas da casa) e responde a Clara: 'Você vai ser minha esposa, não é? O mínimo é te tratar bem. Então sim'; Ivo senta e deixa de fingir que lê; Clara deduz as coisas da casa, concede e anota que dorme bem",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0247",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Dante pergunta o que tanto Mestre Ivo escreve sobre ele; Ivo responde que escreve ao castelão dos Eurus em Wishiru, que ouviu da luz azul e quer saber que mana tem o homem que casa com a casa que paga a ponte dele, e que o pai de Clara sabe do favor, não de qual; Clara, que não sabia, faz contas e pergunta a Dante, que já sabia, por que deixou a carta ir",
+      "about": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000053",
+      "confidence": "high",
+      "id": "K0251",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
     }
   ]
 }
