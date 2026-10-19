@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000048–T000052 (`origin/mestre-grokbot`, `c05799a`) · **Resolvidos** em
+  `7eaaf79`; registro em `docs/research/grokbot_dante_t48_t52.md`.
+  - **Fala do PC em batidas sem dono (T000048, T000052):** a parte que volta depois da reação leva quem fala
+    (`narration.md` §1); `SPEAKER` na auditoria de narração (10 de 88 falas do PC nas duas campanhas, todas no padrão).
+  - **`SUMMARY_MAY_LEAK` falso (T000051, T000052):** só quando o summary narra o pensamento
+    (`narration.json#summary_mind_verbs`); 13 avisos viram 6 e os 5 vazamentos reais ficam.
+
 - 2026-10-19 · replay da poda (T000205–T000209, os 9 atritos de 2026-10-16) · **Resolvidos** em `00d222e`, com as
   decisões do autor pelo pop-up; registro em `docs/research/replay_poda_atritos.md`.
   - **Oráculo de outro fio (decisão do autor):** `ORACLE_FISHING` recusa antes do d100; `--thread` aceita qualquer fio

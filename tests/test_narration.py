@@ -72,6 +72,19 @@ class NarrationAuditTest(SandboxCase):
         recap = f"Ana diz ao tio que ele pode cortar o dinheiro, que ela se vira sozinho.\n\n" + GOOD
         self.assertFalse(self.audit(narrative=recap, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])["NO_RECAP"])
 
+    def test_pc_speech_after_another_beat_names_the_speaker(self):
+        """Achado do Grok Bot (dante_silverhawk T000048, T000052): a fala longa do PC em batidas (policies/narration.md §1)
+        voltava logo depois do gesto de outro, sem marca, e o leitor a dava ao NPC ("Ivo inclina a cabeça." / "— Tem
+        pessoas…"). A parte que volta leva quem fala. Turno sem fala do PC não ganha a checagem."""
+        said = "Primeiro, o rastro ainda está fresco na lama. Segundo, quero saber quem mancava ontem na feira."
+        beat = ("Ana olha a lama.\n\n— Primeiro, o rastro ainda está fresco na lama.\n\nBruno coça a barba, sem pressa.\n\n"
+                "— Segundo, quero saber quem mancava ontem na feira.{tag}\n\n" + GOOD)
+        checks = self.audit(narrative=beat.format(tag=""), player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
+        self.assertFalse(checks["SPEAKER"])
+        checks = self.audit(narrative=beat.format(tag=" — continua Ana."), player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
+        self.assertTrue(checks["SPEAKER"])
+        self.assertNotIn("SPEAKER", self.audit(narrative=GOOD, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"]))
+
     def test_rolls_and_consequence_must_show(self):
         from engine import checks as ck
 

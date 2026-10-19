@@ -26,6 +26,7 @@ python3 -m engine narration <c> --turn T…
 | `FIRST_LOOK` | NPC criado no turno ganha descrição física da ficha |
 | `PC_ITEM` | item que o PC usa por escolha não sai sem o jogador dizer |
 | `BODY_SHOWN` | em turno `nudez`, a prosa usa o `profile.body` de quem se despe |
+| `SPEAKER` | fala do PC logo depois do gesto de outro leva quem fala |
 | `PERSIST_FIRST` | nada é narrado antes de existir no estado (aparência de NPC, epíteto) |
 | `NAMES` | nome próprio na prosa tem registro; no `apply`, aviso `NAME_UNREGISTERED` |
 
