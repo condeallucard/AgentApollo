@@ -26,7 +26,11 @@
     "visible_to": [
       "pc_dante"
     ],
-    "notes": "Patrono 'presente': visível SÓ a Dante; manifesta-se aos outros apenas quando o jogador pede (decisão do jogador, sessão zero)"
+    "notes": "Patrono 'presente': visível SÓ a Dante; manifesta-se aos outros apenas quando o jogador pede (decisão do jogador, sessão zero)",
+    "fixed": [
+      "sem mãos: mangas vazias; gesto só com mangas, cabeça, ombros e postura",
+      "olhos sempre fechados: segue a cena de olhos fechados"
+    ]
   },
   "stats": {
     "attributes": {
