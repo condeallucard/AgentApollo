@@ -257,6 +257,14 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     rank_bonus = R.attack_bonus(u, rank) if rank else 0
     if rank_bonus == "narrative":
         rank_bonus = 0
+    trade, trade_bonus = None, 0
+    if entry and entry.get("social"):  # quem age também soma o ofício (forms.social_vs_sheet; decisão do autor, 2026-10-19)
+        table = u.rules("checks")["social_dc"]
+        trade = (ch.get("profile") or {}).get("social_category") or "comum"
+        if trade not in table or trade == "source":
+            raise EngineError("SOCIAL_CATEGORY", f"{actor}: profile.social_category '{trade}' não é categoria "
+                                                 f"({', '.join(sorted(k for k in table if k != 'source'))})")
+        trade_bonus = int(table[trade].get("training", 0))
     spec = str(dc_spec).split(":")
     if entry and entry.get("against") == "pessoa" and (spec[0] in ("threat", "mundo", "fixed") or spec[0].isdigit()):
         cats = ", ".join(k for k in u.rules("checks")["social_dc"] if k != "source")
@@ -284,6 +292,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         prov.append(style_note)
     if rank:
         prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
+    if trade_bonus:
+        prov.append(f"ofício {trade} {trade_bonus:+d} (ficha {actor}; rules/checks.json#forms.social_vs_sheet)")
     if bonus:
         prov.append(f"bônus {bonus:+d} ⚠️ À MÃO")
     prov.append(dc_note)
@@ -314,7 +324,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             prov.append(f"faixa: {attr} {value} ({names[R.band_index(u, value)]}) vs tarefa '{names[tb]}' → {gap} faixas acima: "
                         f"feito casual, sem dado (SM §6; rules/attributes.json#task_bands)")
 
-    total_mod = mod + int(rank_bonus) + int(bonus)
+    total_mod = mod + int(rank_bonus) + trade_bonus + int(bonus)
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus),
               # derivada = saiu de ficha ou tabela sem escolha; :N na faixa social é escolha (métrica do piloto, plano_cd §3)
               "form": FORMS.get(spec[0], "mao"), "derived": not manual_dc and not (spec[0] == "social" and len(spec) > 2)}

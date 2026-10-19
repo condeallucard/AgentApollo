@@ -527,6 +527,20 @@ class WhoResistsTest(SandboxCase):
         self.assertEqual(self.code(PC, None, "vs:npc_carla", skill="persuasao", vs="npc_carla"), "SOCIAL_CATEGORY")
         self.assertIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})  # klein_caelwyn: npc_matthias
 
+    def test_who_acts_adds_the_trade_too(self):
+        """Decisão do autor (2026-10-19, a partir do T000025 do Grok Bot, dante_silverhawk): o ofício soma dos dois lados,
+        como a proficiência do D&D 5e/PF2e e como já somava no debate; elite contra elite volta a ser Carisma contra
+        Carisma, e a vantagem do antecedente soma junto (rules/checks.json#forms.social_vs_sheet)."""
+        raw = checks.run_check(self.c, PC, "CAR", "mundo:C", rng=scripted(10))["roll"]["modifier"]
+        for who in (PC, "npc_bruno"):
+            self.play(state_changes=[op("rules", "set", f"entities/characters/{who}.json", "profile.social_category", "elite_mortal")])
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno", rng=scripted(10))
+        self.assertEqual((res["roll"]["modifier"], res["roll"]["dc"]), (raw + 4, 14))  # +4 contra 10 + 0 + 4
+        self.assertIn(f"ofício elite_mortal +4 (ficha {PC}", res["provenance"])
+        res = checks.run_check(self.reopen(), "npc_bruno", None, f"vs:{PC}", skill="intimidacao", rng=scripted(10))
+        self.assertEqual(res["roll"]["modifier"], 4)  # o NPC que age também: CAR 10 → +0, elite +4
+        self.assertEqual(checks.run_check(self.reopen(), PC, "CAR", "mundo:C", rng=scripted(10))["roll"]["modifier"], raw)  # sem perícia social, sem ofício
+
     def test_social_form_still_needs_the_player_or_someone_who_resists(self):
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "comum")])
         free = self.propose(player_input="Pedir ao guarda que me deixe passar")

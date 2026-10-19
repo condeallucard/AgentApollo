@@ -183,7 +183,10 @@
    **Os 2 do T000025** (`7ad7212`, chegados no fechamento; feitos em 2026-10-19, noite): `check --vs <id>` sem `--dc`
    nem `--disputa` vale `--dc vs:<id>` (`d568f02`); Intimidação de corte é só registro (`domain_skills` da mesa do
    Grok; SM 5-A 7a). Registro no topo de `dev/achados_feitos.md`. Recado ao Grok: mover T23–T25 para Resolvidos e
-   juntar o `main`. Nenhum item do Grok aberto no Dev.
+   juntar o `main`. Nenhum item do Grok aberto no Dev. Depois, pergunta do autor sobre a ⚙️ do T000025 ("ofício de
+   nobre veterana"): o ofício de quem resiste fica e passa a somar **dos dois lados** (quem age, PC ou NPC, soma o
+   seu; vantagem do antecedente junto), `2e92666`, `docs/research/grokbot_dante_t25.md`. PCs sem `social_category`
+   valem comum: o DM propõe a do PC e o jogador aprova (OOC e recado entregues). Regras: 178 996 de 179 000.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os

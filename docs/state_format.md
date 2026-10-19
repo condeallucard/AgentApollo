@@ -246,8 +246,11 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   do CAR (contra Persuasão e Intimidação) ou do CON (contra Enganação) +
   `training` da linha (comum +0 … mente treinada +6). Sem categoria, comum; o
   rank de arte não conta (`forms.social_vs_sheet`, decisão do autor de
-  2026-10-18). Grava-se uma vez e não muda por cena; valor fora da tabela,
-  `SOCIAL_CATEGORY`.
+  2026-10-18). Dos dois lados (2026-10-19): quem age numa perícia social, PC
+  ou NPC, soma o mesmo `training` à rolagem, e a vantagem do antecedente soma
+  junto. No PC, o DM propõe pela criação e pelo antecedente, e o jogador
+  aprova. Grava-se uma vez e não muda por cena (sobe por marco); valor fora
+  da tabela, `SOCIAL_CATEGORY`.
 - **Apelido** (`profile.aliases`, opcional): o nome de casa ou de rua ("Dan"),
   registrado na narração como o nome; facção e local também têm `aliases`
   (o apelido de corte, "os Cervos").
