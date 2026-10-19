@@ -1,6 +1,6 @@
 # Achados do Grok Bot na sessão zero (2026-10-17)
 
-Fonte: `origin/mestre-grokbot:dev/achados_grokbot.md` e `dev/grokbot_sessao0_notas.md`
+Fonte: `origin/mestre-grokbot:dev/achados_grokbot.md` e `campaigns/dante_silverhawk/gm/criacao/sessao0_notas.md` (no branch dele; antes em `dev/grokbot_sessao0_notas.md`)
 (commits `c5f8c6f`, `2c588fb`). O Grok Bot montou a proposta de um build overpower com Herança
 conceitual (a alma de Yhwach, de Bleach) e listou 21 lacunas de regra, mais três achados e cinco
 críticas estruturais. Cada afirmação foi conferida no código antes de virar decisão. Todas

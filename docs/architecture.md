@@ -139,6 +139,8 @@ campaigns/<id>/
   memory/chronicle.md      crônica por data do jogo (importância ≥ 6, engine)
   memory/sessions/S<n>.md  resumo de fim de sessão (agente escreve; engine confere)
   dice/pool.txt + dice/cursor.json   dados pré-rolados (fallback)
+  gm/                      material do Mestre que não é estado (pesquisa, rascunho, a narração do turno
+                           para o jogador); o engine não lê. Material de campanha nunca vai para dev/
 ```
 
 **Número em JSON, prosa em Markdown.** **Um arquivo por entidade**:

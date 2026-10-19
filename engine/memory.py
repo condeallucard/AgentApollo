@@ -23,6 +23,20 @@ from .paths import campaigns_dir, repo_root, resolve_campaign
 SUMMARY_SECTIONS = ("## Aconteceu", "## Mudou no mundo", "## Fios abertos", "## Onde parou", "## Próximos ganchos")
 
 
+def fixed_lines(c: Campaign) -> list[str]:
+    """profile.fixed (o que a narração nunca contradiz) de quem está em cena e do patrono: o Grok narrou o Rei Sem Mãos
+    com gesto de mão, com a aparência na ficha (dante_silverhawk T000029/T000033; decisão do autor, 2026-10-19)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    ids = list(c.load("scene.json", {}).get("present", [])) + ([patron["id"]] if isinstance(patron, dict) and patron.get("id") else [])
+    out = []
+    for cid in dict.fromkeys(ids):
+        prof = (c.character(cid) or {}).get("profile") or {}
+        fixed = [prof["fixed"]] if isinstance(prof.get("fixed"), str) else prof.get("fixed") or []
+        if fixed:
+            out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
+    return out
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe
@@ -69,6 +83,8 @@ def recap(c: Campaign) -> dict:
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
         "soul_ruler": R.soul_ruler(u, cfg.get("background")),
+        "fixed": fixed_lines(c),
+        "scheduled_due": [s for s in ws.get("scheduled", []) if s.get("status") == "due"],
         "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
                "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
                "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", []),
@@ -113,6 +129,7 @@ def recap_text(data: dict) -> str:
         lines.append(f"🌌 Régua do {data['patron_ruler']}")
     if data.get("soul_ruler"):
         lines.append(f"🎭 {data['soul_ruler']}")
+    lines += data.get("fixed") or []
     if sc.get("last_image"):
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")
@@ -143,6 +160,8 @@ def recap_text(data: dict) -> str:
                 if pend:
                     lines.append(f"      ⋯ por achar: {', '.join(map(str, pend))} (só o GM vê o texto e os caminhos)")
                 lines.append(f"      🔒 verdade (só o GM, nunca na narração): {(m.get('truth') or {}).get('statement', '—')}")
+    for s in data.get("scheduled_due") or []:  # vencido onde o PC está, à espera da cena (decisão do autor, 2026-10-19)
+        lines.append(f"📅 Vencido, à espera da cena: {s.get('description')} ({s.get('id')}) — quem a joga leva --fulfills {s.get('id')}")
     if data["quests"]:
         lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
     if data["npc_initiative_due"]:

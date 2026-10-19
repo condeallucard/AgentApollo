@@ -66,6 +66,8 @@ class KnowledgeTest(SandboxCase):
         ded = [{"holder": "npc_carla", "item": {"belief": "Ana é a herdeira", "about": [PC], "source": "deduced", "secret": True}}]
         res = self.play(events=[ev], knowledge_changes=ded)
         self.assertIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
+        # achado do Grok Bot (dante_silverhawk T000031): o visível já se grava; a mensagem diz como, no montador
+        self.assertIn('event … --public "', next(w["message"] for w in res["warnings"] if w["code"] == "SUMMARY_MAY_LEAK"))
         res = self.play(events=[dict(ev, public_summary=seen)], knowledge_changes=ded)
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
         mine = [i["belief"] for i in knowledge_of(self.reopen(), "npc_bruno") if i.get("event") == res["assigned"]["events"][0]]

@@ -31,7 +31,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      (`--rank` se o jogador nomeia o feitiço do rank). O padrão é encantado e anunciado, mesmo para quem domina
      o silêncio (canto pleno, 1 rodada); `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
      grava a mana e diz na 📐 o tamanho a narrar
-   - dano/outros dados: `python3 -m engine roll <expr> --campaign <c> --turn T…`
+   - dano/outros dados: `engine roll <expr> … --turn T…`
    - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); PC muito acima das
      tarefas: **turno composto** (3–5 ações, para em decisão real)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;

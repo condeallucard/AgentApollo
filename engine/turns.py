@@ -83,8 +83,8 @@ class _PieceParser(argparse.ArgumentParser):
 PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
-  event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON
-  npc <id> <decisão>               --uses K… --perceived --initiative --consent --agent-state JSON
+  event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
+  npc <id> <decisão>               --uses K…|@k<n> --perceived --initiative --consent --agent-state JSON --fulfills SCH…
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
@@ -110,14 +110,14 @@ def piece_parser() -> argparse.ArgumentParser:
     e = sub.add_parser("event", add_help=False)
     e.add_argument("type")
     e.add_argument("summary")
-    for flag in ("--actors", "--witnesses", "--location", "--public", "--extra"):
+    for flag in ("--actors", "--witnesses", "--location", "--public", "--extra", "--fulfills"):
         e.add_argument(flag)
     e.add_argument("--importance", type=int)
     e.add_argument("--offscreen", action="store_true")
     n = sub.add_parser("npc", add_help=False)
     n.add_argument("npc")
     n.add_argument("decision")
-    for flag in ("--uses", "--perceived", "--agent-state"):
+    for flag in ("--uses", "--perceived", "--agent-state", "--fulfills"):
         n.add_argument(flag)
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
@@ -258,6 +258,8 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
         ev["public_summary"] = a.public
     if a.offscreen:
         ev["offscreen"] = True
+    if a.fulfills:
+        ev["fulfills"] = a.fulfills
     if a.extra:
         extra = _obj(a.extra, "--extra")
         if not isinstance(extra, dict):
@@ -275,6 +277,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["initiative"] = True
     if a.consent:
         d["consent"] = True
+    if a.fulfills:
+        d["fulfills"] = a.fulfills
     if a.agent_state:
         d["agent_state"] = _obj(a.agent_state, "--agent-state")
     turn.setdefault("npc_decisions", []).append(d)
@@ -391,7 +395,7 @@ def header_line(c: Campaign, turn: dict) -> str:
         day = "hoje" if d == 0 else "amanhã" if d == 1 else f"dia {dd} da {labels.get(sea, sea).lower()}"
         return day + (f", {s['at']}" if s.get("at") else "")
     agenda = sorted((s for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []
-                     if s.get("agenda") and s.get("status") == "pending" and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
+                     if s.get("agenda") and s.get("status") in ("pending", "due") and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
     line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de K{clock['year']}, {period}"
     return line + (" · 📅 " + " · ".join(f"{s.get('description')} ({when(s)})" for s in agenda) if agenda else "")
 
