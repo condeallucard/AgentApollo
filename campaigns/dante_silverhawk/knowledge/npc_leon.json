@@ -317,6 +317,80 @@
         "day": 162001,
         "turn": "T000021"
       }
+    },
+    {
+      "belief": "Dante tranca a porta da biblioteca e fecha as portadas; acende no indicador uma faísca azul de mana pura que não arde e toca o peito de Leon: uma badalada de sino soa dentro da biblioteca e no peito de Leon, com uma nota de coro distante; nada se ouve fora da sala",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0208",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Leon, com as mãos no peito, diz que achou que ia arder, ri e chora um pouco, e aceita o peso; promete que daqui até o fim da primavera nenhuma carta da casa sai para Wishiru sem ele ver o lacre e o peso (sem abrir carta de padre), e que da próxima vez que Hugo gritar com Dante numa mesa ele não sai da sala; Dante destranca e sai sem dizer nada",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0211",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Dante acende com o dedo uma faísca azul que não arde e, ao tocá-la no meu peito, um sino tocou dentro da biblioteca e dentro de mim: a luz azul da estrada é dele (vi a prova, não a história inteira)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0212",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Dante é o da estrela azul da Noite das Flechas Azuis",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0213",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
     }
   ]
 }

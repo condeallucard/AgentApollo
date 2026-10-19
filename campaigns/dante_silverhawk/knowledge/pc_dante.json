@@ -822,6 +822,82 @@
         "day": 162001,
         "turn": "T000021"
       }
+    },
+    {
+      "belief": "Dante tranca a porta da biblioteca e fecha as portadas; acende no indicador uma faísca azul de mana pura que não arde e toca o peito de Leon: uma badalada de sino soa dentro da biblioteca e no peito de Leon, com uma nota de coro distante; nada se ouve fora da sala",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0209",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Leon, com as mãos no peito, diz que achou que ia arder, ri e chora um pouco, e aceita o peso; promete que daqui até o fim da primavera nenhuma carta da casa sai para Wishiru sem ele ver o lacre e o peso (sem abrir carta de padre), e que da próxima vez que Hugo gritar com Dante numa mesa ele não sai da sala; Dante destranca e sai sem dizer nada",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0210",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Greta sai do gabinete sem a criada e vai direto aos aposentos de Dante; manda Otto sair; diz que não veio discutir a decisão de Edric e pergunta o que Dante vai fazer com os filhos dela; lembra que o conselho da casa se reúne em nove dias para os termos do casamento e que pode fazê-lo curto ou longo",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0219",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Clara esperou no jardim até o meio-dia e voltou sem dizer nada; Greta ficou quase uma hora no gabinete do pai, sem grito, e saiu sem a criada",
+      "about": [
+        "npc_clara",
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_otto",
+      "id": "K0224",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
     }
   ]
 }

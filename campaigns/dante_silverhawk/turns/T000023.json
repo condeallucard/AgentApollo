@@ -1,0 +1,276 @@
+{
+  "turn": "T000023",
+  "session": "S0003",
+  "base_revision": 22,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 570
+  },
+  "player_input": "Fechar para saber que não tem ninguém olhando. Acender no dedo uma faísca azul que não arde e tocar nele para ele ouvir e sentir uma badalada de sino. Deixar ele com isso, ver a reação dele ou ouvir o que ele tem a dizer e sair. Ir para próxima coisa.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_leon"
+    ],
+    "summary": "Fecha a biblioteca, acende uma faísca azul no dedo e toca o peito de Leon (um sino); ouve Leon e sai"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/social.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém no corredor da biblioteca no meio da manhã",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a casa está no pátio, na cozinha e no jardim com os hóspedes; a biblioteca fica num corredor de pouca passagem, mas é casa cheia",
+      "roll": 85,
+      "answer": "NÃO",
+      "log_id": "D000006"
+    }
+  ],
+  "resolution": "Oráculo: corredor vazio (improvável, d100 85, não). Faísca: Solidificação contida, rank Iniciante, silenciosa (terra na lista de conjuração silenciosa): 5 × 0,5 (Coleta) = 3 mana, 3995→3992; sem alvo hostil, sem teste. Som (origins.json#heritage.sound): poder mínimo, área = a sala trancada; Leon é testemunha. Leon age por iniciativa (marcada). Revisão de fim de cena: vínculo de Leon 2→3 (vulnerabilidade e confiança na cena), atitude amistosa; prova vista, não a história inteira. Fio de Milis não anda: Leon vigia as cartas",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Iniciativa, pelo papel NPC: a prova sem palavras cura a ferida de nunca ter defendido o irmão; aceita o peso e oferece o que é dele: vigiar o lacre e o peso das cartas da casa para Wishiru até o fim da primavera, e não sair mais da sala quando Hugo gritar",
+      "uses_knowledge": [
+        "K0020"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "abalado, leve, decidido",
+        "intentions": [
+          "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
+          "Não sair da sala quando Hugo gritar com Dante"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -3,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "set",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 3,
+      "reason": "fim da cena da biblioteca: sobe por cena (vulnerabilidade dele, confiança de Dante; social.json#bond_rules)"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "set",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000023",
+      "reason": "biblioteca"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "set",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Ficar do lado do irmão mais novo, desta vez em voz alta",
+      "reason": "aceitou o peso"
+    },
+    {
+      "by": "npc:npc_leon",
+      "op": "append",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].history",
+      "value": [
+        {
+          "turn": "T000023",
+          "change": 1,
+          "why": "a confissão de Leon (nunca o defendeu) e a prova sem palavras na biblioteca: vulnerabilidade e confiança na mesma cena"
+        }
+      ],
+      "reason": "vínculo 2 → 3"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante acende com o dedo uma faísca azul que não arde e, ao tocá-la no meu peito, um sino tocou dentro da biblioteca e dentro de mim: a luz azul da estrada é dele (vi a prova, não a história inteira)",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante é o da estrela azul da Noite das Flechas Azuis",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há alguém no corredor da biblioteca no meio da manhã → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Som do poder na biblioteca (dia 2, manhã): a faísca foi contida e mínima; a badalada e a nota de coro só se ouviram dentro da biblioteca trancada, e Leon também a sentiu no peito pelo toque; ninguém no corredor (oráculo) e as portadas estavam fechadas",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "tags": [
+        "heranca",
+        "segredo"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante tranca a porta da biblioteca e fecha as portadas; acende no indicador uma faísca azul de mana pura que não arde e toca o peito de Leon: uma badalada de sino soa dentro da biblioteca e no peito de Leon, com uma nota de coro distante; nada se ouve fora da sala",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Leon, com as mãos no peito, diz que achou que ia arder, ri e chora um pouco, e aceita o peso; promete que daqui até o fim da primavera nenhuma carta da casa sai para Wishiru sem ele ver o lacre e o peso (sem abrir carta de padre), e que da próxima vez que Hugo gritar com Dante numa mesa ele não sai da sala; Dante destranca e sai sem dizer nada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante tranca a biblioteca, acende uma faísca azul que não arde e toca o peito de Leon: um sino toca na sala e no peito dele; Leon aceita o peso, promete vigiar o lacre das cartas da casa para Wishiru e não sair mais da sala quando Hugo gritar; Dante sai sem uma palavra",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "manhã, biblioteca do Solar Silverhawk",
+    "situation": "Fim da cena da biblioteca, manhã do dia 2. Leon viu a prova, aceitou o peso e vai vigiar as cartas para Wishiru. Dante saiu. Clara está no jardim. À tarde, Edric fala com Greta",
+    "last_image": "Leon sentado com a mão no peito, onde o sino tocou, e a portada aberta para o pátio",
+    "present": [
+      "pc_dante",
+      "npc_leon",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir ao jardim, onde Clara disse que estaria.",
+      "Procurar a mãe para o almoço.",
+      "Voltar ao pátio e treinar até o meio-dia.",
+      "Esperar nos próprios aposentos pela conversa da tarde.",
+      "[Aden] Perguntar ao pai, em pensamento: *Pai, o que você viu no padre?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_leon",
+    "npc_hugo",
+    "npc_anselm",
+    "org_igreja_milis",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "Dante não responde. Vai até a porta da biblioteca.\n\n`🔮 Oráculo (improvável): há alguém no corredor da biblioteca? Não`\n\nO corredor está vazio de ponta a ponta: tapete gasto, a luz da manhã caindo em retângulos pelas seteiras, nenhum passo. Ele fecha a porta. A tranca de ferro desce com um estalo seco. Depois, a janela: as portadas de madeira se fecham sobre o pátio, sobre o som da vassoura, e a biblioteca fica na penumbra dourada das frestas.\n\nLeon acompanha tudo sem se mexer. Engole quando a segunda portada bate.\n\nDante volta à mesa. Ergue o indicador.\n\n`✨ Uma faísca de mana pura na ponta do dedo, contida, sem palavra · 💧 mana 3995 → 3992`\n\nEla acende como uma brasa que esqueceu de queimar: azul, pequena, do tamanho de uma lágrima, sem fumaça e sem calor. A luz dela pinta de azul as lentes de Leon, a gravura do santo, as mãos manchadas de tinta.\n\nLeon estende a mão sem pensar, e para a um palmo, com medo.\n\nDante encosta o dedo no peito dele.\n\nE o sino toca.\n\nUma badalada só, funda, *dentro* da biblioteca: não vem da capela, não vem de torre nenhuma, vem do ar entre os dois e do peito de Leon ao mesmo tempo, como se o osso fosse o bronze. Os vidros das estantes vibram. Por meio segundo, muito longe, quase abaixo do que se ouve, uma nota de coro fica suspensa, e se apaga junto com a faísca.\n\nSilêncio.\n\nLeon está com as duas mãos no próprio peito. A boca aberta. Respira uma vez, curta, como quem sai da água.\n\n— Não arde — é a primeira coisa que diz, num fio de voz. — Eu achei que ia arder.\n\nRi. Um riso pequeno, quebrado no meio, que vira outra coisa antes de acabar. Tira os óculos, esfrega os olhos com o pulso, põe os óculos de volta. Os dedos tremem e ele não tenta esconder.\n\nOlha para o livro de capa branca. Olha para Dante. Não pergunta mais nada sobre a estrada. Não precisa.\n\n— Está bem — diz, e a voz volta inteira. — Peso aceito.\n\nFecha o livro de Milis e o empurra para longe, para a beira da mesa, como quem tira um prato.\n\n— Escuta. O mensageiro do padre só sai com os meus doze cobres na mão, e ele passa pela minha mesa para buscar. Daqui até o fim da primavera, nenhuma carta sai desta casa para Wishiru sem eu ler o lacre e saber o peso dela. — Empurra os óculos para cima com o nó do dedo. — Eu não vou abrir carta de padre. Mas vou saber quando ela tiver mais páginas do que deve.\n\nPausa. Ele olha as próprias mãos, a tinta seca nos nós.\n\n— E da próxima vez que Hugo gritar com você numa mesa, eu não saio da sala.\n\nDante não diz nada. Destranca a porta. Abre uma portada da janela, e o sol e o som da vassoura entram de novo, como se nada tivesse acontecido.\n\nLeon fica sentado com a mão no peito, onde o sino tocou.\n\n`🤝 Leon: vínculo 2 → 3, amistoso (a confissão dele e a prova sem palavras: intimidade de cena)`",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "iniciante",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 3,
+      "mana_before": 3995,
+      "mana_after": 3992,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "faísca azul de mana pura na ponta do dedo, que não arde; tocada no peito de Leon, faz um dobre de sino",
+      "velocidade": null,
+      "release": "contida",
+      "heritage_power": "Solidificação",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 23,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 585,
+    "label": "K450 Primavera 2, 09:45"
+  },
+  "assigned": {
+    "events": [
+      "E000041",
+      "E000042"
+    ],
+    "knowledge": [
+      "K0208",
+      "K0209",
+      "K0210",
+      "K0211",
+      "K0212",
+      "K0213"
+    ],
+    "facts": [
+      "F0035",
+      "F0036"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T03:45:16+00:00",
+  "seal": "85417f2b8c843665d8396b474176a2e8eb954683a8b84bb47e5822729b07c8de"
+}

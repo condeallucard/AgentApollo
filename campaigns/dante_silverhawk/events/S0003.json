@@ -209,6 +209,117 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante tranca a porta da biblioteca e fecha as portadas; acende no indicador uma faísca azul de mana pura que não arde e toca o peito de Leon: uma badalada de sino soa dentro da biblioteca e no peito de Leon, com uma nota de coro distante; nada se ouve fora da sala",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000041",
+      "turn": "T000023",
+      "day": 162001,
+      "minute": 585,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Leon, com as mãos no peito, diz que achou que ia arder, ri e chora um pouco, e aceita o peso; promete que daqui até o fim da primavera nenhuma carta da casa sai para Wishiru sem ele ver o lacre e o peso (sem abrir carta de padre), e que da próxima vez que Hugo gritar com Dante numa mesa ele não sai da sala; Dante destranca e sai sem dizer nada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 7,
+      "location": "loc_solar_silverhawk",
+      "id": "E000042",
+      "turn": "T000023",
+      "day": 162001,
+      "minute": 585,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Clara espera no banco das roseiras do jardim até o sino do meio-dia; Dante não vem; ela volta para dentro sem dizer nada, com Mestre Ivo atrás",
+      "witnesses": [
+        "npc_ivo",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000043",
+      "turn": "T000024",
+      "day": 162001,
+      "minute": 915,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois do almoço, no gabinete, Edric conta a Greta que em Wishiru, diante do castelão dos Eurus, nomeia Dante herdeiro e que Dante casa com Clara Goldhart; a porta fica fechada quase uma hora; não se ouve grito",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "offscreen": true,
+      "id": "E000044",
+      "turn": "T000024",
+      "day": 162001,
+      "minute": 915,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Greta sai do gabinete sem a criada e vai direto aos aposentos de Dante; manda Otto sair; diz que não veio discutir a decisão de Edric e pergunta o que Dante vai fazer com os filhos dela; lembra que o conselho da casa se reúne em nove dias para os termos do casamento e que pode fazê-lo curto ou longo",
+      "witnesses": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 8,
+      "id": "E000045",
+      "turn": "T000024",
+      "day": 162001,
+      "minute": 915,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

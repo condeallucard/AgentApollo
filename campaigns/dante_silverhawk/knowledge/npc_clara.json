@@ -395,6 +395,43 @@
         "day": 162001,
         "turn": "T000020"
       }
+    },
+    {
+      "belief": "Clara espera no banco das roseiras do jardim até o sino do meio-dia; Dante não vem; ela volta para dentro sem dizer nada, com Mestre Ivo atrás",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0216",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "O terceiro filho não veio ao jardim; esperei até o sino do meio-dia",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0223",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
     }
   ]
 }

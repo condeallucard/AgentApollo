@@ -567,6 +567,26 @@
         "day": 162001,
         "turn": "T000019"
       }
+    },
+    {
+      "belief": "Depois do almoço, no gabinete, Edric conta a Greta que em Wishiru, diante do castelão dos Eurus, nomeia Dante herdeiro e que Dante casa com Clara Goldhart; a porta fica fechada quase uma hora; não se ouve grito",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0217",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
     }
   ]
 }

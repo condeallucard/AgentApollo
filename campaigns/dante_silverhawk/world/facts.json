@@ -629,6 +629,92 @@
         "day": 162001,
         "by": "event"
       }
+    },
+    {
+      "id": "F0035",
+      "statement": "Há alguém no corredor da biblioteca no meio da manhã → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000023",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0036",
+      "statement": "Som do poder na biblioteca (dia 2, manhã): a faísca foi contida e mínima; a badalada e a nota de coro só se ouviram dentro da biblioteca trancada, e Leon também a sentiu no peito pelo toque; ninguém no corredor (oráculo) e as portadas estavam fechadas",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "tags": [
+        "heranca",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000023",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0037",
+      "statement": "Hugo comanda os homens que guardam a estrada da Casa Silverhawk (cujo soldo a prata dos Goldhart ajuda a pagar), e os anciãos do conselho da casa ouvem Leon nas contas (dito por Greta, T000024)",
+      "about": [
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000024",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0038",
+      "statement": "Greta é viscondessa da Casa Silverhawk há vinte e sete anos e nunca levantou a voz para Isolde (dito por ela, T000024)",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000024",
+        "day": 162001,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0039",
+      "statement": "O banco das roseiras de inverno fica no jardim do solar, atrás da galeria do pátio",
+      "about": [
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000024",
+        "day": 162001,
+        "by": "event"
+      }
     }
   ]
 }

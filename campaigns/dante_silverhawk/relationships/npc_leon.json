@@ -3,18 +3,25 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
-      "wants": "Entender o irmão mais novo",
+      "wants": "Ficar do lado do irmão mais novo, desta vez em voz alta",
       "wound": "",
-      "last_scene": null,
+      "last_scene": "T000023",
       "history": [
         {
           "turn": "T000016",
           "change": 0,
           "why": "fim da sessão S0002: fica"
-        }
+        },
+        [
+          {
+            "turn": "T000023",
+            "change": 1,
+            "why": "a confissão de Leon (nunca o defendeu) e a prova sem palavras na biblioteca: vulnerabilidade e confiança na mesma cena"
+          }
+        ]
       ]
     }
   ]

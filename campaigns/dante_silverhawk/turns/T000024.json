@@ -1,0 +1,300 @@
+{
+  "turn": "T000024",
+  "session": "S0003",
+  "base_revision": 23,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 585
+  },
+  "player_input": "(continua o T000023) 'Ir para próxima coisa': salto até a tarde do dia 2, a conversa de Edric com Greta e o que vem dela",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Salto até a tarde: Edric conta a Greta; Greta vem aos aposentos de Dante"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/social.json",
+    "agents/npc.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Salto pedido pelo jogador ('ir para a próxima coisa'): Dante sem ação nova (fica nos aposentos, o lugar neutro); sem dado. O agendado da tarde (Edric conta a Greta) dispara com o PC no solar e é jogado aqui fora de cena. Clara: o convite negável não foi atendido; ela anota (humor), sem regressão de vínculo (social.json#bond_rules: não houve promessa). Greta age por iniciativa (marcada): vem negociar pelos filhos antes do conselho (agendado em nove dias). O pacto vale: Edric contou ele mesmo; cura e 'reino' fora da conversa",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Cumpre o pacto: conta a Greta, ele mesmo, antes do pôr do sol, a nomeação em Wishiru e o casamento; sem grito, uma hora de porta fechada",
+      "uses_knowledge": [
+        "K0171"
+      ],
+      "agent_state": {
+        "mood": "respirando, firme",
+        "intentions": [
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo papel NPC: espera o tempo que a cortesia pede (até o meio-dia) e volta sem queixa; o orgulho anota; vai querer saber por quê, sem perguntar",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "orgulho ferido, calculando",
+        "intentions": [
+          "Descobrir se ele vai cobrar o nome ou dividi-lo",
+          "Saber por que ele não veio ao jardim, sem perguntar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Iniciativa, pelo papel NPC: fria e leal ao sangue legítimo, não briga com a decisão do marido; vai sozinha ao filho da consorte, sem grosseria, e negocia pelos filhos: pergunta o que ele fará com Hugo e Leon e põe na mesa o conselho de daqui a nove dias, curto ou longo",
+      "uses_knowledge": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "fria, ferida, negociando",
+        "intentions": [
+          "Arrancar de Dante o lugar de Hugo e de Leon antes do conselho",
+          "Decidir se o conselho será curto ou longo"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Conta a Dante, aos pedaços, a espera de Clara e a hora de Greta no gabinete; sai quando Greta manda e fica na antecâmara sem se mexer",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "tenso, atento"
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric vai nomear Dante herdeiro em Wishiru diante do castelão dos Eurus, e Dante casa com Clara Goldhart",
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_clara"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "O terceiro filho não veio ao jardim; esperei até o sino do meio-dia",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Clara esperou no jardim até o meio-dia e voltou sem dizer nada; Greta ficou quase uma hora no gabinete do pai, sem grito, e saiu sem a criada",
+        "about": [
+          "npc_clara",
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Hugo comanda os homens que guardam a estrada da Casa Silverhawk (cujo soldo a prata dos Goldhart ajuda a pagar), e os anciãos do conselho da casa ouvem Leon nas contas (dito por Greta, T000024)",
+      "about": [
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "tags": [
+        "politica"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Greta é viscondessa da Casa Silverhawk há vinte e sete anos e nunca levantou a voz para Isolde (dito por ela, T000024)",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "tags": [
+        "familia"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "O banco das roseiras de inverno fica no jardim do solar, atrás da galeria do pátio",
+      "about": [
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "lugar"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Clara espera no banco das roseiras do jardim até o sino do meio-dia; Dante não vem; ela volta para dentro sem dizer nada, com Mestre Ivo atrás",
+      "witnesses": [
+        "npc_ivo",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Depois do almoço, no gabinete, Edric conta a Greta que em Wishiru, diante do castelão dos Eurus, nomeia Dante herdeiro e que Dante casa com Clara Goldhart; a porta fica fechada quase uma hora; não se ouve grito",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Greta sai do gabinete sem a criada e vai direto aos aposentos de Dante; manda Otto sair; diz que não veio discutir a decisão de Edric e pergunta o que Dante vai fazer com os filhos dela; lembra que o conselho da casa se reúne em nove dias para os termos do casamento e que pode fazê-lo curto ou longo",
+      "witnesses": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "Tarde do dia 2: Clara esperou no jardim até o meio-dia e voltou calada; Edric contou a Greta, uma hora de porta fechada, sem grito; Greta vem sozinha aos aposentos de Dante, diz que não veio discutir e pergunta o que ele vai fazer com os filhos dela, com o conselho de daqui a nove dias na mão",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 330
+  },
+  "scene": {
+    "time_label": "tarde, aposentos de Dante no Solar Silverhawk",
+    "situation": "Tarde do dia 2, aposentos de Dante. Edric contou a Greta. Greta veio sozinha e pergunta o que Dante vai fazer com Hugo e Leon; oferece um conselho curto ou longo daqui a nove dias. Clara esperou no jardim e não foi atendida. Hugo ainda não sabe",
+    "last_image": "Greta de pé no meio dos aposentos, as mãos cruzadas e os nós dos dedos brancos, e Otto imóvel do outro lado da porta",
+    "present": [
+      "pc_dante",
+      "npc_greta",
+      "npc_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder pelos dois, com calma de rei: — Hugo fica com a estrada, senhora. Leon fica com o que ele quiser. Ninguém nesta casa vai ser humilhado por mim.",
+      "Devolver a pergunta, como ao pai: — E o que a senhora quer para eles?",
+      "Recusar o preço sem fechar a porta: — O conselho pode ser longo, senhora. Eu tenho tempo.",
+      "Falar de Leon, só de Leon: — Leon já escolheu o próprio caminho. Pergunte a ele.",
+      "[Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, ela mente?*"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_clara",
+    "npc_ivo",
+    "npc_edric",
+    "npc_greta",
+    "npc_otto",
+    "npc_hugo",
+    "npc_leon",
+    "npc_isolde",
+    "fac_casa_eurus",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 2 · tarde*\n\nO sino da capela bate o meio-dia, depois as duas, depois as três. A casa passa a tarde com as portas fechadas.\n\nOtto conta tudo aos pedaços, na antecâmara dos aposentos de Dante, entre um pano de lustrar e outro. Que a senhorita Goldhart ficou no jardim até o sino do meio-dia, sentada no banco das roseiras de inverno, e depois voltou para dentro sem dizer nada a ninguém, com Mestre Ivo um passo atrás. Que a viscondessa entrou no gabinete do visconde logo depois do almoço e a porta não abriu por quase uma hora. Que não se ouviu grito. Que isso, na opinião da cozinha, é pior.\n\n— Ela saiu sem a criada, meu senhor — diz Otto, baixo. — E não foi para os aposentos dela.\n\nBatem à porta.\n\nDuas batidas, secas, espaçadas. Nenhum criado bate assim.\n\nOtto abre. Fica um instante parado no vão, e depois se afasta encostado à parede, a cabeça baixa, o pano esquecido na mão.\n\nGreta Silverhawk entra sozinha.\n\nVestido cinza-escuro de casa, o cabelo preso sem um fio fora do lugar, as mãos cruzadas diante do corpo. Não olha os aposentos. Não olha Otto. Faz um gesto mínimo com dois dedos, e Otto sai e fecha a porta atrás de si sem fazer som.\n\nEla fica de pé. Não aceitaria a cadeira, se oferecessem.\n\n— Seu pai me disse — começa, sem levantar a voz. — Em Wishiru, diante do castelão dos Eurus. Você, herdeiro. Você, com a moça Goldhart.\n\nOs nós dos dedos dela estão brancos. A voz, não.\n\n— Naturalmente, eu não vim discutir. Edric decidiu, e quem decide nesta casa é Edric. — Uma pausa, medida. — Vinte e sete anos eu fui a viscondessa desta casa, e em nenhum deles eu levantei a voz para a sua mãe. Também não vou começar com você.\n\nEla dá um passo. Só um.\n\n— Eu vim perguntar uma coisa que seu pai não soube responder, porque nunca pensou nela. — Os olhos dela, cinzentos e secos, não piscam. — O que você vai fazer com os meus filhos?\n\nEspera. E, antes que o silêncio seja dele, completa:\n\n— O conselho da casa se reúne daqui a nove dias para os termos do casamento. Os homens de Hugo guardam a estrada; os anciãos ouvem Leon nas contas. Eu posso fazer esse conselho ser curto. — Inclina a cabeça um dedo. — Ou longo.\n\nLá fora, na antecâmara, Otto não se mexe. Dá para ouvir que ele não se mexe.\n\n1. Responder pelos dois, com calma de rei: — Hugo fica com a estrada, senhora. Leon fica com o que ele quiser. Ninguém nesta casa vai ser humilhado por mim.\n2. Devolver a pergunta, como ao pai: — E o que a senhora quer para eles?\n3. Recusar o preço sem fechar a porta: — O conselho pode ser longo, senhora. Eu tenho tempo.\n4. Falar de Leon, só de Leon: — Leon já escolheu o próprio caminho. Pergunte a ele.\n5. [Aden] Perguntar ao pai, em pensamento, antes de responder: *Pai, ela mente?*\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [
+      "📅 agora, com o PC no lugar: Edric conta a Greta que Dante será o herdeiro, antes do pôr do sol — é cena: jogue-a; o evento sai do turno que a narra"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 24,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 915,
+    "label": "K450 Primavera 2, 15:15"
+  },
+  "assigned": {
+    "events": [
+      "E000043",
+      "E000044",
+      "E000045"
+    ],
+    "knowledge": [
+      "K0214",
+      "K0215",
+      "K0216",
+      "K0217",
+      "K0218",
+      "K0219",
+      "K0220",
+      "K0221",
+      "K0222",
+      "K0223",
+      "K0224"
+    ],
+    "facts": [
+      "F0037",
+      "F0038",
+      "F0039"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T03:45:52+00:00",
+  "seal": "9c3c039ee97e09b2475f8d3391988c68c0160a6428d901b641623eb991248341"
+}

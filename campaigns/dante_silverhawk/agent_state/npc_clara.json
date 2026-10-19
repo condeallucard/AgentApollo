@@ -17,15 +17,15 @@
   "plan": null,
   "intentions": [
     "Descobrir se ele vai cobrar o nome ou dividi-lo",
-    "Contar a Ivo o que viu no pátio, ou não contar"
+    "Saber por que ele não veio ao jardim, sem perguntar"
   ],
-  "mood": "abalada, calculando",
+  "mood": "orgulho ferido, calculando",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000020",
-    "decision": "Pelo papel NPC: a caminho do jardim, para na galeria e não se esconde; ouve o coro, faz contas, reverencia Dante com a cabeça e segue ao jardim, deixando o convite em pé",
+    "turn": "T000024",
+    "decision": "Pelo papel NPC: espera o tempo que a cortesia pede (até o meio-dia) e volta sem queixa; o orgulho anota; vai querer saber por quê, sem perguntar",
     "uses_knowledge": []
   },
   "reflections": [
@@ -39,5 +39,5 @@
     }
   ],
   "trajectory": "não definida: o interesse se conquista em jogo",
-  "last_appearance_turn": "T000020"
+  "last_appearance_turn": "T000024"
 }

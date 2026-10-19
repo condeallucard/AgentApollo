@@ -10,16 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ouvir de Dante um pedaço da verdade",
-    "Saber de que lado da carta do padre ele fica"
+    "Ver o lacre e o peso de toda carta da casa para Wishiru até o fim da primavera",
+    "Não sair da sala quando Hugo gritar com Dante"
   ],
-  "mood": "firme, exposto",
+  "mood": "abalado, leve, decidido",
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000021",
-    "decision": "Pelo papel NPC: a resposta de Dante não o espanta, o acorda (a ferida de nunca ter defendido o irmão); responde com o que é dele (as contas: a carta do padre a Wishiru; o livro de Milis lido a noite inteira), promete não contar à mãe e pede um pedaço do peso, para provar que aguenta",
+    "turn": "T000023",
+    "decision": "Iniciativa, pelo papel NPC: a prova sem palavras cura a ferida de nunca ter defendido o irmão; aceita o peso e oferece o que é dele: vigiar o lacre e o peso das cartas da casa para Wishiru até o fim da primavera, e não sair mais da sala quando Hugo gritar",
     "uses_knowledge": [
       "K0020"
     ]
@@ -35,5 +35,5 @@
     }
   ],
   "trajectory": "irmão curioso que pode virar aliado se Dante o procurar",
-  "last_appearance_turn": "T000021"
+  "last_appearance_turn": "T000024"
 }

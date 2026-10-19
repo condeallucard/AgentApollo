@@ -281,6 +281,44 @@
         "day": 162001,
         "turn": "T000014"
       }
+    },
+    {
+      "belief": "Clara espera no banco das roseiras do jardim até o sino do meio-dia; Dante não vem; ela volta para dentro sem dizer nada, com Mestre Ivo atrás",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0215",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Greta sai do gabinete sem a criada e vai direto aos aposentos de Dante; manda Otto sair; diz que não veio discutir a decisão de Edric e pergunta o que Dante vai fazer com os filhos dela; lembra que o conselho da casa se reúne em nove dias para os termos do casamento e que pode fazê-lo curto ou longo",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0220",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000024"
+      }
     }
   ]
 }
