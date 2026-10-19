@@ -13,7 +13,8 @@
 
 ## Abertos
 
-(nenhum)
+- 2026-10-19 · dante_silverhawk T000048, T000052 · **Fala do PC em batidas sem marca de quem fala lê como fala do NPC.** Quando a fala longa do PC é repartida em batidas, a linha do PC que vem logo depois de uma frase de reação de outro personagem fica sem marcador e parece fala do NPC. Exemplos: T000048 «Ivo inclina a cabeça, educado, sem baixar a mão.» seguido de «— Tem pessoas que têm manias originais.» (fala de Dante); T000052 «Greta não pisca.» seguido de «— Mas falar dessa forma faz parecer…» (fala de Dante). Causa: narração do GM, mas nenhuma regra cobre (a regra de fala longa em batidas, `memory/narration_dna.md` da mesa e `policies/narration.md`, manda intercalar reações, não diz como devolver a fala). · Sugestão: em `universes/mushoku_tensei/policies/narration.md` (seção de batidas / perto do §6), regra: quando uma linha de diálogo segue uma batida que descreve outro personagem, marcar quem fala («Dante continua:» ou uma ação curta de quem fala). Opcional: checagem em `engine/narration.py` que acuse linha de diálogo cujo parágrafo anterior nomeia outro personagem sem verbo de fala.
+- 2026-10-19 · dante_silverhawk T000051, T000052 · **SUMMARY_MAY_LEAK com falso positivo.** O aviso disparou por uma dedução privada do turno (`know … --source deduced` de Hugo no T000051, de Edric no T000052), mas o summary do evento só tinha o que se viu e ouviu; deixei o aviso para não descartar o turno e abrir buraco na numeração. · Sugestão: a checagem ignorar deduções (`know --source deduced`) que o summary não cita, ou o aviso explicar melhor o falso positivo (ex.: mostrar a dedução e dizer «se o summary não a cita, ignore»), em `engine/validate.py`/montador.
 
 ## Resolvidos
 
