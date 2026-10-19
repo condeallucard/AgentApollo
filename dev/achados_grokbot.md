@@ -87,55 +87,34 @@
   - Cabeçalho (T000012, T000013): abre todo turno e mostra o fim do turno (onde e quando o PC decide); o `narration_dna` muda
     formato e repetição; "repete só quando muda" vale; o 📅 entra no formato do DNA (decidido no DNA da mesa em S0003).
   - Improvisos gravados como fato e Persuasão × Intimidação: só registro.
+- 2026-10-19 · dante_silverhawk T000018–T000020 · **9 resolvidos** (Dev: `70a4833`; registro `5b89b44`; `docs/research/grokbot_dante_t18_t20.md`):
+  - Raio do som: regra geral em `origins.json#heritage.sound` (quem está na área ouve, volume pela escala, quem ouviu é testemunha).
+  - Renome por público + trava: `social.json#fame.gain` (o +3 em Vila Alva cabe em "poucos").
+  - `ORACLE_IS_CHECK` fica: perguntar sem o verbo ("há criados no pátio?").
+  - Linha 🔮 na auditoria (T000014 e T000020 aparecem; só registro, sem retcon); `ROLL_UNATTACHED` sem `--turn`; aviso de
+    canto fora do pleno; sintaxe do `--extra` blessing no `PATRON_STINGY`; valores válidos no `know`; nomes fora do
+    `SUMMARY_MAY_LEAK`.
+- 2026-10-19 · dante_silverhawk T000014–T000017 · **5 resolvidos** (Dev: `f516fa6`; registro `c4566e4`; `docs/research/grokbot_dante_t14_t17.md`):
+  cura sem dano no `cast`; recuperação no turno do descanso (marca); turno grande avisa antes de rolar; reflexões por append;
+  o review lista os ganchos dos fios tocados.
 
 ## Abertos
 
 > **Daniel fará as atualizações em 19/10; continuar anotando.**
 
-- 2026-10-18 · dante_silverhawk T000014 · **`cast` de cura imprime dano.** As duas curas saíram com "dano 4d8 × 2.5" e o tamanho
-  de devastação ("varre uma praça"), que não servem para cura; só a segunda linha 📐 trouxe a escala da `healing_table`. E o gasto
-  da Coleta de Mana Pura (×0,5) entrou na cura silenciosa e não na encantada. Sugestão: `cast` de cura/desintoxicação sem a linha
-  de dano e com a escala de cura; conferir se o ×0,5 da Herança vale com canto.
-- 2026-10-18 · dante_silverhawk T000014 · **Sono no mesmo turno do gasto não recupera mana.** Cura (−60) e sono (`time.rest`, 6 h)
-  no mesmo turno: o `recovery_due` olha o estado de ANTES do turno (cheio), então não listou a recuperação, e a narração dizia mana
-  cheia. Corrigi num turno meta (T000015, +60, `magic.json#recovery.full_sleep`). Sugestão: o descanso declarado no fim do turno
-  (`time.rest`) recuperar o gasto feito antes dele no mesmo turno, ou avisar "gasto antes do descanso, recupere".
-- 2026-10-18 · dante_silverhawk T000014 · **`TURN_LARGE` com rolagem já anexada.** O jogador mandou quatro ações (pedido, feitiço,
-  mão, sono). O aviso manda dividir, mas o oráculo (d100) e os dois `cast` já estavam no T000014: descartar para dividir seria
-  rolar de novo. Apliquei com 19 KB. Sugestão: `turn split <T> --from-piece N` (move pedaços para um turno novo sem perder as
-  rolagens), ou o aviso sair no `turn new` quando o `input` tem várias ações.
-- 2026-10-18 · dante_silverhawk T000016 · **`npc --agent-state` substitui a lista `reflections`.** A reflexão de Edric do T000009 sumiu
-  quando o T000016 gravou a nova (o merge troca a lista). Devolvi as duas no T000017 (`op set … reflections`). Sugestão: `reflections`
-  (e talvez `intentions`) por append no `--agent-state`, ou uma flag `--append`.
-- 2026-10-18 · dante_silverhawk T000017 · **Gancho de fio desatualizado.** O `hook` do fio da sucessão dizia "Edric esconde uma tosse
-  com sangue" depois da cura; atualizei por `op set`. Sugestão: o `validate` (ou o fechar) lembrar de rever `hook` de fio cujo fato
-  citado mudou (difícil de automatizar; talvez só listar os ganchos no `session review`).
-- 2026-10-18 · dante_silverhawk T000018 · **Raio do som dos poderes sem regra.** Decisão do autor: coro e sino são ouvidos
-  por todos na área do poder (retcon do T000014 no T000018; Edric ouviu). Gravei no `narration_dna` (área = área do poder,
-  volume pelo tamanho). Sugestão: uma linha em `policies/narration.md` ou nas regras de herança/patrono (som de poder herdado =
-  área do efeito; volume pela escala; ninguém fora da área ouve), para outras mesas com trilha sonora de poder.
-- 2026-10-18 · dante_silverhawk T000020 · **Oráculo rolado sem `--turn`.** Rolei o oráculo da Clara antes de criar o
-  T000020; o engine aceitou sem anexar e sem aviso (d100 39, sim; usei o resultado e o citei na `resolution`). Sugestão:
-  com turno proposto aberto, `oracle`/`check`/`cast` sem `--turn` avisam (ou anexam ao proposto).
-- 2026-10-18 · dante_silverhawk T000020 · **`ORACLE_IS_CHECK` em pergunta de fato.** "Há criados ou guardas no pátio que
-  veem e ouvem o treino" caiu pelo verbo "veem"; reescrevi como "Há criados ou guardas no pátio durante o treino". Falso
-  positivo leve: "há … que veem" é fato do mundo. Sugestão: não disparar quando a pergunta começa com "há/existe".
-- 2026-10-18 · dante_silverhawk T000020 · **Bênção do patrono: sintaxe.** O `PATRON_STINGY` pede "evento com 'blessing'",
-  mas `event … --blessing` não existe; o certo é `--extra '{"blessing": {…}}'`. Sugestão: o aviso mostrar a sintaxe, ou
-  aceitar `--blessing pequena:"…"` no montador.
-- 2026-10-18 · dante_silverhawk T000019–T000020 · **Erros do `know` sem os valores válidos.** `--confidence 0.8` →
-  "confidence inválida" (vale high/medium/low); `--source read` → "source inválida" (vale witnessed, told, rumor, canon,
-  deduced, document, magic). Sugestão: a mensagem listar os valores aceitos.
-- 2026-10-18 · dante_silverhawk T000020 · **Auditoria da narração não cobra 🎲/⚙️.** Turno com dois oráculos e um `cast`
-  anexados, `narrative` sem as linhas 🎲/⚙️ (erro meu: entraram só no `dev/grokbot_turno_atual.md`), e `narration` deu
-  100%. Sugestão: com rolagem anexada, a auditoria exigir ao menos uma linha 🎲/⚙️.
-- 2026-10-18 · dante_silverhawk T000020 · **Quanto renome vale uma liberação vista?** O `[MANA]` exige fama no mesmo
-  turno, mas não há tabela de quanto: pus +3 em Vila Alva (15 → 18; três criados e uma hóspede, liberação pequena,
-  rumor de cozinha). Sugestão: faixa por testemunhas × tamanho da liberação em `social.json#fame`.
-- 2026-10-18 · dante_silverhawk T000019 · **`SUMMARY_MAY_LEAK` no que é visível.** Os eventos 0 e 2 só citam o que se viu
-  e ouviu (Isolde diz "então ele escolheu" em voz alta; Greta olha para Dante), mas o aviso dispara porque a mesma turma
-  deduziu algo no turno. Ficou como aviso. Sugestão: só avisar quando o `summary` repete o texto do conhecimento deduzido.
-- 2026-10-18 · dante_silverhawk T000020 · **Erro meu: `--chant nome` sem fala do PC.** Rodei o `cast` da espada com
-  `--chant nome`, mas o jogador não disse o nome e a narração não põe fala nova na boca de Dante. Efeito e custo não
-  mudam (rank Iniciante, ×1, 5 mana), então ficou só o registro errado. Sugestão: o `cast` com `--chant` cobrar o texto
-  do canto no `input` do turno (para o PC) ou avisar quando não houver.
+- 2026-10-19 · dante_silverhawk T000021 · **Linhas de dado no meio da prosa (preferência nova do jogador).** O jogador pediu
+  🎲/🔮/⚙️/✨/🤝 no ponto exato em que acontecem, na ordem da história, nunca agrupadas no fim: o 🔮 antes do trecho que ele
+  decide, o ✨ onde o poder dispara, o 🤝/📣 onde o ganho acontece; e o menu em linhas numeradas simples, fora de bloco de
+  código. Gravado no `narration_dna`. Sugestão: levar a `policies/narration.md` §6 (hoje "linhas do engine depois da prosa e
+  antes do menu" é o que o DNA dizia) e a auditoria `narration` cobrar a posição (linha 🔮 antes do parágrafo que cita o
+  resultado; nenhuma linha de dado colada ao menu quando há mais de uma) e o menu fora de bloco de código.
+- 2026-10-19 · dante_silverhawk T000021 · **Ficha nova copiada de molde herda a CA.** Criei o padre Anselm (improviso da fala
+  de Leon) a partir da ficha do Otto; a CA 12 veio junto e o `AC_UNSOURCED` só avisou (o `apply` passou); corrigi num meta
+  (T000022). Sugestão: `op create` de ficha recalcular a CA derivada (ou recusar com o valor certo na mensagem).
+- 2026-10-19 · dante_silverhawk T000021 · **`turn add` com pedaço solto na linha de comando.** `turn add <camp> 'op set …'`
+  falhou ("invalid choice") porque o pedaço inteiro virou um argumento só; só o `@arquivo` funciona. Sugestão: aceitar um
+  pedaço entre aspas, ou dizer na mensagem que se usa `@arquivo`/stdin.
+- 2026-10-19 · dante_silverhawk T000020–T000022 · **Iniciativa de NPC não marcada.** O `apply` do T000022 avisa 6 turnos de
+  cena sem iniciativa, mas Leon agiu por conta própria no T000020 (cumpriu a agenda e perguntou) e no T000021 (pediu "um
+  pedaço só"); eu não pus `--initiative` no `npc`. Erro meu; o próximo turno marca. Sugestão: o aviso lembrar que um NPC
+  que puxa o assunto ou pede algo é iniciativa e mostrar o último `npc` sem a marca.
