@@ -79,6 +79,15 @@ def degree(u: Universe, total: int, dc: int, natural: int | None = None) -> str:
     return names[idx]
 
 
+def attack_scale(u: Universe, actor_rank: str | None, target_rank: str | None) -> str:
+    """A escala do golpe: a de sempre, e ``auto_failure`` (não chega, sem dado) com quem ataca 3+ ranks abaixo
+    (ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least; decisão do autor, 2026-10-19)."""
+    floor = u.rules("ranks")["scale_resolution"].get("narrative_miss_if_rank_below_at_least")
+    if floor and actor_rank and target_rank and u.rank_index(target_rank) - u.rank_index(actor_rank) >= int(floor):
+        return "auto_failure"
+    return scale_resolution(u, actor_rank, target_rank)
+
+
 def scale_resolution(u: Universe, actor_rank: str | None, target_rank: str | None) -> str:
     """auto_success | advantage | normal | disadvantage."""
     if actor_rank is None or target_rank is None:

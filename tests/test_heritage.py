@@ -214,8 +214,27 @@ class BodyAndBarrierTest(SandboxCase):
         self.trait(always_on_barrier="agua")  # Ana: água intermediário; fera D = intermediário
         tid = self.propose(intent={"type": "combat.attack"})
         res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
-        self.assertEqual((res["degree"], res["rolls"]), ("blocked", []))
+        self.assertEqual((res["degree"], len(res["rolls"])), ("blocked", 1))  # o golpe rola; o que pousa, ela barra
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
+
+    def test_barrier_acts_only_on_what_lands(self):
+        """Achado do Grok Bot (dante_silverhawk T000040–T000041): o attack barrava antes do dado e da reação, e a barreira
+        se mostrava num golpe que erraria ou que o PC esquivaria. Ordem do autor: escala → acerto → reação → barreira só
+        no que pousa (rules/origins.json#heritage.body_and_barrier)."""
+        self.trait(always_on_barrier="agua")
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(1))
+        self.assertNotEqual(res["degree"], "blocked")
+        self.assertNotIn("Infinito", res["line"])  # errou: nada encostou na barreira
+        turns_mod.discard_turn(self.reopen(), tid)
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(15, 20), esquiva=True)
+        self.assertTrue(res.get("defended"))
+        self.assertNotIn("Infinito", res["line"])  # esquivou: a barreira fica escondida
+        turns_mod.discard_turn(self.reopen(), tid)
+        tid = self.propose(intent={"type": "combat.attack"})
+        checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(1))  # acima do rank dela, mas errou
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])  # sem mana gasta
 
     def test_barrier_only_stops_what_comes_in(self):
         """Achado klein_caelwyn T000190–T000192: com o 'barrado' na tela, o GM ofereceu 'abrir a barreira para aparar
@@ -232,6 +251,20 @@ class BodyAndBarrierTest(SandboxCase):
         tid = self.propose(intent={"type": "combat.attack"})
         res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
         self.assertIn(f"{PC} segue agindo: a barreira só para o que entra", res["line"])
+
+    def test_three_ranks_below_does_not_reach(self):
+        """Decisão do autor (2026-10-19, achado do Grok Bot dante_silverhawk T000040–T000041: Hugo, Intermediário, contra
+        Dante, Rei): golpe 3+ ranks abaixo não chega, narrado e sem dado; 2 abaixo rola com desvantagem, e a surpresa existe
+        (rules/ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least)."""
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "santo", reason="marco:teste"),
+                                 create("world", "entities/characters/npc_fera_f.json", beast("npc_fera_f", "F"))])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = checks.run_attack(self.reopen(), "npc_fera_f", PC, turn=tid, rng=scripted(20))  # iniciante × santo: 3 abaixo
+        self.assertEqual((res["degree"], res["rolls"]), ("auto_failure", []))
+        self.assertIn("não chega", res["line"])
+        self.assertIn("não chega", checks.run_scale(self.reopen(), "npc_fera_f", "espada", vs=PC)["line"])
+        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20, 20))  # intermediário: 2 abaixo
+        self.assertEqual(res["rolls"][0]["mode"], "dis")
 
     def test_barrier_above_its_rank_costs_mana_and_falls_without_it(self):
         self.trait(always_on_barrier="agua")
