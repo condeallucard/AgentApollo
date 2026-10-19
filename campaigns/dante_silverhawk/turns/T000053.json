@@ -1,0 +1,170 @@
+{
+  "turn": "T000053",
+  "session": "S0005",
+  "base_revision": 51,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 435
+  },
+  "player_input": "Opções 3 e 4: a Greta '— Viscondessa. Perdão.'; a Hugo '— Coma, irmão. O dia é longo.' Depois espera o próximo momento (gabinete)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_greta",
+      "npc_hugo"
+    ],
+    "summary": "A Greta: 'Viscondessa. Perdão.'; a Hugo: 'Coma, irmão. O dia é longo.'; espera o gabinete"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/turn.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas sem correção. Sem dado. Encerra o desjejum; o gabinete é convocação em cena (T000051/T000052), não agendado (nenhum SCH para o dia 3): sem --fulfills",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Fria, nunca grosseira: aceita o perdão com o mínimo de cortesia",
+      "uses_knowledge": [
+        "K0469"
+      ],
+      "agent_state": {
+        "mood": "fria, um grau menos",
+        "intentions": [
+          "Proteger Hugo de si mesmo",
+          "Fazer o conselho curto, pela casa",
+          "Medir o que o terceiro quer com Hugo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Responde sem veneno, cansado ('Para quem cai, é') e continua comendo",
+      "uses_knowledge": [
+        "K0470"
+      ],
+      "agent_state": {
+        "mood": "cansado; algo novo pelo irmão, sem nome",
+        "intentions": [
+          "Não parecer fraco diante da Goldhart",
+          "Entender quanto o terceiro esconde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Encerra o desjejum e leva o mago e o terceiro ao gabinete, como marcou",
+      "uses_knowledge": [
+        "K0468"
+      ],
+      "agent_state": {
+        "mood": "frio, calculando a carta do mago",
+        "intentions": [
+          "Ouvir a carta no gabinete com o terceiro",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Fim do desjejum: Dante pede perdão a Greta ('Viscondessa. Perdão.'); Greta: 'Aceito.' A Hugo: 'Coma, irmão. O dia é longo.'; Hugo: 'Para quem cai, é', e come. Edric se levanta: 'Mestre Ivo. Meu terceiro.' e sai para o gabinete; Ivo vai atrás",
+      "witnesses": [
+        "npc_isolde",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Fim do desjejum: Dante pede perdão a Greta ('Aceito'); a Hugo 'Coma, irmão' ('Para quem cai, é'); Edric leva Ivo e Dante ao gabinete",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "manhã, salão do desjejum no Solar Silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": null,
+  "mentions": [
+    "pc_dante",
+    "npc_greta",
+    "npc_hugo",
+    "npc_edric",
+    "npc_isolde",
+    "npc_clara",
+    "npc_leon",
+    "npc_ivo",
+    "npc_aden",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nDante pousa a xícara e se volta para a direita da cabeceira, para a mulher de costas retas.\n\n— Viscondessa. Perdão.\n\nGreta o olha um instante longo, sem nada no rosto. Depois inclina a cabeça, um grau, o mínimo que a cortesia de uma casa velha permite.\n\n— Aceito.\n\nÉ só isso. Mas a colher dela volta a mexer o chá, e a mesa respira.\n\nDante desvia os olhos para o outro lado, para o irmão, que ainda segura o pão como se fosse uma prova.\n\n— Coma, irmão. O dia é longo.\n\nHugo mastiga, engole, e não ergue os olhos.\n\n— Para quem cai, é.\n\nNão há veneno na voz. Há cansaço, e uma coisa nova, que ainda não tem nome. Ele parte outro pedaço de pão e come esse também.\n\nLeon solta o ar devagar. Clara olha para Hugo pela primeira vez na manhã, como quem acrescenta uma linha à conta.\n\nEdric empurra a cadeira para trás. A mesa inteira se levanta com ele, por hábito.\n\n— Mestre Ivo. Meu terceiro.\n\nE sai sem esperar. Ivo recolhe o caderno e vai atrás. Isolde segura o olhar do filho por um instante, os dois dedos pousados agora na própria xícara, e o deixa ir.\n\nJunto à janela do pomar, Aden já não está. O batente da porta do corredor tem agora um manto branco encostado nele.",
+  "revision_after": 52,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 445,
+    "label": "K450 Primavera 3, 07:25"
+  },
+  "assigned": {
+    "events": [
+      "E000082"
+    ],
+    "knowledge": [
+      "K0473",
+      "K0474",
+      "K0475",
+      "K0476",
+      "K0477",
+      "K0478",
+      "K0479",
+      "K0480"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T20:58:05+00:00",
+  "seal": "a3eb67a33bbddcdea85300a409bedae199c3a5c4e33c63923716c10e073cb861"
+}

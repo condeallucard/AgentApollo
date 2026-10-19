@@ -1,37 +1,32 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "manhã, salão do desjejum no Solar Silverhawk",
+  "time_label": "manhã, gabinete do visconde no Solar Silverhawk",
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_greta",
-    "npc_isolde",
-    "npc_hugo",
-    "npc_leon",
-    "npc_clara",
     "npc_ivo",
     "npc_aden"
   ],
-  "situation": "Fim do desjejum. Ivo ofereceu ler a carta ao castelão a Edric e Dante antes de lacrar; Edric: 'No gabinete'. Greta corrigiu o tratamento e admitiu que Hugo lutou; Hugo voltou a comer; Isolde pediu um dia o segredo. Gabinete pendente depois do desjejum",
+  "situation": "Gabinete do visconde. Ivo leu a carta ao castelão, ainda sem lacre; Edric devolveu a Dante a decisão: 'Sai assim?'. Aden no canto",
   "recent": [
-    "Dante diz a Aden que o acerto foi mérito de Hugo; Aden aprova e avisa que Ivo mede a terra indo embora; Dante desfaz o arco e convida Ivo a perguntar; Ivo pede três coisas: a cor da pele, quem ensinou a terra, pôr a safira no braço",
-    "Dante responde a Ivo: o azul é a mana dele na pele, como Touki (meia-verdade aceita); canto é visualização; deixa a safira no braço: não atravessa, nada acende; Ivo escreverá ao castelão que a mana tem cor própria e é impenetrável, e suspeita que ele lança sem canto",
     "Dante aprova a carta de Ivo; o pátio esvazia (Hugo calado, Clara acena, Leon 'depois me conta', Mila, Otto); Aden: Greta viu tudo da janela",
     "Desjejum: Edric pergunta a Ivo pelo treino; Ivo diz à mesa o que vai escrever (mana de cor própria, impenetrável); Greta: Hugo acertou, viu da janela; Isolde toca o pulso de Dante; Edric chama Dante ao gabinete depois do desjejum",
-    "Desjejum: 'Está tudo bem, mãe'; 'À sua disposição, meu pai'; Dante defende Hugo diante de Greta (chamando-a pelo nome); Greta corrige 'Viscondessa' e admite que Hugo lutou; Ivo, pressionado, revela que o castelão vai querer ver e quer números, a safira guarda, suspeita do canto, e oferece ler a carta no gabinete"
+    "Desjejum: 'Está tudo bem, mãe'; 'À sua disposição, meu pai'; Dante defende Hugo diante de Greta (chamando-a pelo nome); Greta corrige 'Viscondessa' e admite que Hugo lutou; Ivo, pressionado, revela que o castelão vai querer ver e quer números, a safira guarda, suspeita do canto, e oferece ler a carta no gabinete",
+    "Fim do desjejum: Dante pede perdão a Greta ('Aceito'); a Hugo 'Coma, irmão' ('Para quem cai, é'); Edric leva Ivo e Dante ao gabinete",
+    "Gabinete: Ivo lê a carta ao castelão a Edric e Dante (cor própria presa à pele como Touki; aço parou; safira não atravessa; canta terra como mestre; suspeita do canto; sem números, verá com os próprios olhos); Edric: 'Meu terceiro. Sai assim?'"
   ],
-  "last_image": "A safira com um brilho no fundo que não é reflexo; o guardanapo dobrado de Edric ao lado do prato; Hugo comendo o pão",
+  "last_image": "O caderno fechado contra o peito de Ivo; a safira com brilho no fundo; a mão de Edric largando o falcão de chumbo sobre o mapa",
   "pending_menu": {
     "options": [
-      "Aceitar a leitura da carta: — Leia-a no gabinete, Mestre. Para mim e para meu pai.",
-      "Responder à suspeita do canto: — Talvez.",
-      "Corrigir-se diante de Greta: — Viscondessa. Perdão.",
-      "Falar com Hugo: — Coma, irmão. O dia é longo.",
-      "Levantar-se para o gabinete: — Meu pai. Quando quiser."
+      "Deixar sair como está: — Que saia como está.",
+      "Pedir que tire a suspeita do canto: — Tire a linha do canto, Mestre. O castelão que venha ver sem ela.",
+      "Acrescentar uma linha: — Escreva também que irei a Wishiru com meu pai.",
+      "Devolver a pergunta ao pai: — O que o senhor quer que saia, meu pai?",
+      "Pedir para ficar a sós com o pai: — Mestre Ivo. Um momento com meu pai."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000052"
+    "served_turn": "T000054"
   },
   "pending_question": null,
-  "updated_turn": "T000052"
+  "updated_turn": "T000054"
 }

@@ -502,6 +502,56 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Fim do desjejum: Dante pede perdão a Greta ('Viscondessa. Perdão.'); Greta: 'Aceito.' A Hugo: 'Coma, irmão. O dia é longo.'; Hugo: 'Para quem cai, é', e come. Edric se levanta: 'Mestre Ivo. Meu terceiro.' e sai para o gabinete; Ivo vai atrás",
+      "witnesses": [
+        "npc_isolde",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000082",
+      "turn": "T000053",
+      "day": 162002,
+      "minute": 445,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Edric admite Ivo e o faz ler a carta ao castelão dos Eurus diante dele e de Dante: medi o terceiro filho no pátio ao amanhecer do dia 3, diante da casa e da senhorita Goldhart; tem mana de cor própria, azul, presa à pele como Touki; uma espada de aço o acertou e parou como em pedra; a safira não a atravessa, nem eu; canta terra com limpeza de mestre; suspeito que não precise do canto e que tenha cantado por cortesia; não tenho números, quem quiser números terá de vê-lo com os próprios olhos; escrevo com a confiança que a casa me deu. Edric pergunta a Dante: 'Meu terceiro. Sai assim?'",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000083",
+      "turn": "T000054",
+      "day": 162002,
+      "minute": 455,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

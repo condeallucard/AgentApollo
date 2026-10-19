@@ -1107,6 +1107,28 @@
         "day": 162002,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Fim do desjejum: Dante pede perdão a Greta ('Viscondessa. Perdão.'); Greta: 'Aceito.' A Hugo: 'Coma, irmão. O dia é longo.'; Hugo: 'Para quem cai, é', e come. Edric se levanta: 'Mestre Ivo. Meu terceiro.' e sai para o gabinete; Ivo vai atrás",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0474",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000053"
+      }
     }
   ]
 }

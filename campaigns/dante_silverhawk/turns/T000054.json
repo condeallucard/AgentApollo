@@ -1,0 +1,158 @@
+{
+  "turn": "T000054",
+  "session": "S0005",
+  "base_revision": 52,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 445
+  },
+  "player_input": "(espera o próximo momento: o gabinete)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "O gabinete: Edric ouve com Dante a carta de Ivo ao castelão antes do lacre"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/turn.md",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Gabinete: convocação em cena cumprida (sem SCH, sem --fulfills). Edric admite Ivo pela própria proposta aceita ('No gabinete'); a carta lida é o que Ivo já sabia e disse (K0427/K0428 + reflexões), sem fato novo. Para no ponto em que Dante decide se a carta sai como está. Aden aparece sem agir (sem bênção). Sem dado",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Iniciativa (G2 nomear Dante; guardar o segredo; o pacto: os termos são do terceiro): admite o mago para ouvir a carta com os próprios ouvidos; não decide sozinho o que sai — devolve ao terceiro: 'Sai assim?'",
+      "uses_knowledge": [
+        "K0468",
+        "K0471"
+      ],
+      "agent_state": {
+        "mood": "frio, pesando a linha do canto",
+        "intentions": [
+          "Decidir com o terceiro o que sai na carta",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Cumpre o que ofereceu: lê a carta inteira, sem omitir a suspeita do canto, e espera o lacre",
+      "uses_knowledge": [
+        "K0467"
+      ],
+      "agent_state": {
+        "mood": "atento, à espera do lacre",
+        "intentions": [
+          "Lacrar a carta como a casa decidir",
+          "Ver o terceiro lançar sem canto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A carta de Ivo ao castelão diz: mana de cor própria, azul, presa à pele como Touki; aço parou nela; a safira não atravessa; canta terra como mestre; suspeita de que não precisa cantar; sem números, o castelão terá de ver com os próprios olhos",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Edric admite Ivo e o faz ler a carta ao castelão dos Eurus diante dele e de Dante: medi o terceiro filho no pátio ao amanhecer do dia 3, diante da casa e da senhorita Goldhart; tem mana de cor própria, azul, presa à pele como Touki; uma espada de aço o acertou e parou como em pedra; a safira não a atravessa, nem eu; canta terra com limpeza de mestre; suspeito que não precise do canto e que tenha cantado por cortesia; não tenho números, quem quiser números terá de vê-lo com os próprios olhos; escrevo com a confiança que a casa me deu. Edric pergunta a Dante: 'Meu terceiro. Sai assim?'",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Gabinete: Ivo lê a carta ao castelão a Edric e Dante (cor própria presa à pele como Touki; aço parou; safira não atravessa; canta terra como mestre; suspeita do canto; sem números, verá com os próprios olhos); Edric: 'Meu terceiro. Sai assim?'",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "manhã, gabinete do visconde no Solar Silverhawk",
+    "situation": "Gabinete do visconde. Ivo leu a carta ao castelão, ainda sem lacre; Edric devolveu a Dante a decisão: 'Sai assim?'. Aden no canto",
+    "last_image": "O caderno fechado contra o peito de Ivo; a safira com brilho no fundo; a mão de Edric largando o falcão de chumbo sobre o mapa",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_ivo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar sair como está: — Que saia como está.",
+      "Pedir que tire a suspeita do canto: — Tire a linha do canto, Mestre. O castelão que venha ver sem ela.",
+      "Acrescentar uma linha: — Escreva também que irei a Wishiru com meu pai.",
+      "Devolver a pergunta ao pai: — O que o senhor quer que saia, meu pai?",
+      "Pedir para ficar a sós com o pai: — Mestre Ivo. Um momento com meu pai."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_ivo",
+    "npc_aden",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*\n\nO gabinete do visconde cheira a cera, couro e tinta velha. A janela dá para a estrada do Sul, e a luz da manhã deita um retângulo claro sobre o mapa da província, preso à mesa por quatro pesos de chumbo em forma de falcão. Foi aqui que, há duas noites, uma luz azul tirou a doença do peito de Edric. Nada na sala lembra isso. Edric cuidou para que nada lembrasse.\n\nEle se senta atrás da mesa. Não oferece cadeira ao mago. Oferece ao filho, com um movimento de dois dedos.\n\nIvo fica de pé, junto à janela, o caderno aberto nas mãos.\n\nNo canto, ao lado da estante, Aden está de pé contra a parede, o manto branco imóvel, as mangas vazias retas. Os olhos fechados estão no caderno.\n\n— Leia — diz Edric.\n\nIvo pigarreia uma vez, educado, e lê com a voz macia de quem já leu muita coisa em salão de academia.\n\n— «Ao senhor castelão dos Eurus, em Wishiru. Medi, como me foi pedido, o terceiro filho do visconde Silverhawk, no pátio do solar, ao amanhecer do terceiro dia da primavera, diante da casa e da senhorita Goldhart.»\n\nEdric apoia os cotovelos na mesa. Escuta com os olhos no mapa.\n\n— «Tem uma mana de cor própria, azul, presa à pele como o Touki dos espadachins. Uma espada de aço o acertou e parou nela como em pedra. Minha safira não a atravessa, nem eu.»\n\nA mão do visconde se fecha devagar sobre o peso de chumbo mais próximo.\n\n— «Canta terra com limpeza de mestre. Suspeito que não precise do canto e que tenha cantado por cortesia.»\n\nIvo ergue os olhos do caderno, só um instante, para Dante, e volta à página.\n\n— «Não tenho números. Quem quiser números terá de vê-lo com os próprios olhos. A casa me recebeu com confiança e me deu os dois filhos para medir; escrevo com a mesma confiança. Ivo, mago de água, a serviço da Casa Goldhart.»\n\nEle fecha o caderno. A safira, no dedo dele, tem ainda aquele brilho no fundo que não é reflexo.\n\nO gabinete fica quieto. Lá fora, na estrada do Sul, uma carroça para na ponte e paga, como todas ainda pagam, e o ranger das rodas sobe até a janela.\n\nEdric larga o peso de chumbo. Não olha para o mago. Olha para o terceiro filho, do mesmo jeito que olhou na noite em que estendeu a mão por cima desta mesa.\n\n— Meu terceiro. Sai assim?\n\nIvo espera, o caderno fechado contra o peito. No canto, Aden não se move.\n\n1. Deixar sair como está: — Que saia como está.\n2. Pedir que tire a suspeita do canto: — Tire a linha do canto, Mestre. O castelão que venha ver sem ela.\n3. Acrescentar uma linha: — Escreva também que irei a Wishiru com meu pai.\n4. Devolver a pergunta ao pai: — O que o senhor quer que saia, meu pai?\n5. Pedir para ficar a sós com o pai: — Mestre Ivo. Um momento com meu pai.\n6. Outra ação (descreva)",
+  "revision_after": 53,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 455,
+    "label": "K450 Primavera 3, 07:35"
+  },
+  "assigned": {
+    "events": [
+      "E000083"
+    ],
+    "knowledge": [
+      "K0481",
+      "K0482",
+      "K0483",
+      "K0484"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T20:58:23+00:00",
+  "seal": "78d3c7ffba5fafe5e53d16b35549d200ea0eef822942824a5d20b6863b509cfa"
+}

@@ -1779,6 +1779,67 @@
         "day": 162002,
         "turn": "T000052"
       }
+    },
+    {
+      "belief": "Fim do desjejum: Dante pede perdão a Greta ('Viscondessa. Perdão.'); Greta: 'Aceito.' A Hugo: 'Coma, irmão. O dia é longo.'; Hugo: 'Para quem cai, é', e come. Edric se levanta: 'Mestre Ivo. Meu terceiro.' e sai para o gabinete; Ivo vai atrás",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0477",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "No gabinete, Edric admite Ivo e o faz ler a carta ao castelão dos Eurus diante dele e de Dante: medi o terceiro filho no pátio ao amanhecer do dia 3, diante da casa e da senhorita Goldhart; tem mana de cor própria, azul, presa à pele como Touki; uma espada de aço o acertou e parou como em pedra; a safira não a atravessa, nem eu; canta terra com limpeza de mestre; suspeito que não precise do canto e que tenha cantado por cortesia; não tenho números, quem quiser números terá de vê-lo com os próprios olhos; escrevo com a confiança que a casa me deu. Edric pergunta a Dante: 'Meu terceiro. Sai assim?'",
+      "about": [
+        "npc_edric",
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000083",
+      "confidence": "high",
+      "id": "K0483",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000054"
+      }
+    },
+    {
+      "belief": "A carta de Ivo ao castelão diz: mana de cor própria, azul, presa à pele como Touki; aço parou nela; a safira não atravessa; canta terra como mestre; suspeita de que não precisa cantar; sem números, o castelão terá de ver com os próprios olhos",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ivo",
+      "id": "K0484",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000054"
+      }
     }
   ]
 }

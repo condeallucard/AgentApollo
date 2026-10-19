@@ -14,16 +14,15 @@
     "Fazer o conselho curto, pela casa",
     "Medir o que o terceiro quer com Hugo"
   ],
-  "mood": "fria, desarmada por um instante",
+  "mood": "fria, um grau menos",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Fria, nunca grosseira, leal ao sangue: corrige o tratamento ('Viscondessa') e, desarmada pela defesa do filho, admite que ele lutou",
+    "turn": "T000053",
+    "decision": "Fria, nunca grosseira: aceita o perdão com o mínimo de cortesia",
     "uses_knowledge": [
-      "K0440",
-      "K0447"
+      "K0469"
     ]
   },
   "reflections": [
@@ -36,5 +35,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000052"
+  "last_appearance_turn": "T000053"
 }

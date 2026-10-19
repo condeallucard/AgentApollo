@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Ouvir a carta no gabinete com o terceiro",
+    "Decidir com o terceiro o que sai na carta",
     "Guardar o segredo da cura e da luz azul",
     "Preparar a viagem a Wishiru"
   ],
-  "mood": "frio, calculando a carta do mago",
+  "mood": "frio, pesando a linha do canto",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Dá licença calada ao mago; ao ouvir que o castelão vai querer ver, marca o gabinete",
+    "turn": "T000054",
+    "decision": "Iniciativa (G2 nomear Dante; guardar o segredo; o pacto: os termos são do terceiro): admite o mago para ouvir a carta com os próprios ouvidos; não decide sozinho o que sai — devolve ao terceiro: 'Sai assim?'",
     "uses_knowledge": [
-      "K0450",
+      "K0468",
       "K0471"
     ]
   },
@@ -94,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000052"
+  "last_appearance_turn": "T000054"
 }

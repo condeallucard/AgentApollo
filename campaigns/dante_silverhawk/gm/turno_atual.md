@@ -1,84 +1,78 @@
 *Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-Os dois dedos ainda estão no pulso dele. Dante não olha para baixo. Inclina a cabeça um pouco para a esquerda, para a mãe, e diz baixo, só para ela:
+Dante pousa a xícara e se volta para a direita da cabeceira, para a mulher de costas retas.
 
-— Está tudo bem, mãe.
+— Viscondessa. Perdão.
 
-Isolde não tira a mão de imediato. Aperta uma vez, leve, e só então a recolhe para a xícara.
+Greta o olha um instante longo, sem nada no rosto. Depois inclina a cabeça, um grau, o mínimo que a cortesia de uma casa velha permite.
 
-— Eu sei — diz, no mesmo fio de voz, sem mexer quase os lábios. — Mas um dia você me conta.
+— Aceito.
 
-Dante ergue os olhos para a cabeceira.
+É só isso. Mas a colher dela volta a mexer o chá, e a mesa respira.
 
-— À sua disposição, meu pai.
+Dante desvia os olhos para o outro lado, para o irmão, que ainda segura o pão como se fosse uma prova.
 
-Edric acena uma vez, curto, e volta ao pão. É tudo o que o visconde dá à mesa antes do meio-dia.
+— Coma, irmão. O dia é longo.
 
-Greta ainda olha Dante por cima da xícara. Ele a encara de volta, sem pressa.
+Hugo mastiga, engole, e não ergue os olhos.
 
-— E sim, Greta, foi mérito dele, eu pensei na hora.
+— Para quem cai, é.
 
-O nome cai na mesa como uma colher no chão de pedra. Leon para com o pão a meio caminho da boca. Os dedos de Isolde se fecham sobre a asa da xícara. Clara não se mexe; os olhos dela vão de Greta para Dante e voltam, contando.
+Não há veneno na voz. Há cansaço, e uma coisa nova, que ainda não tem nome. Ele parte outro pedaço de pão e come esse também.
 
-Greta não pisca. Dante continua:
+Leon solta o ar devagar. Clara olha para Hugo pela primeira vez na manhã, como quem acrescenta uma linha à conta.
 
-— Mas falar dessa forma faz parecer que ele teve sorte ou que foi uma conquista me tocar.
+Edric empurra a cadeira para trás. A mesa inteira se levanta com ele, por hábito.
 
-Do outro lado da mesa, os nós dos dedos de Hugo ficam brancos em volta da faca de manteiga. Ele não sabe ainda se está sendo defendido ou diminuído, e o rosto dele mostra as duas coisas ao mesmo tempo.
+— Mestre Ivo. Meu terceiro.
 
-— Acredito que meu irmão lutou bem e se esforçou.
+E sai sem esperar. Ivo recolhe o caderno e vai atrás. Isolde segura o olhar do filho por um instante, os dois dedos pousados agora na própria xícara, e o deixa ir.
 
-Silêncio. No pomar, o melro volta a cantar, mais longe.
+Junto à janela do pomar, Aden já não está. O batente da porta do corredor tem agora um manto branco encostado nele.
 
-Edric não levanta os olhos do prato, mas a faca dele parou. Ouve.
+---
 
-Greta pousa a xícara no pires sem um ruído. Quando fala, a voz é a mesma água de poço, fria e limpa, e não sobe nem um grau.
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 3 · manhã*
 
-— Viscondessa, Dante. À mesa do seu pai.
+O gabinete do visconde cheira a cera, couro e tinta velha. A janela dá para a estrada do Sul, e a luz da manhã deita um retângulo claro sobre o mapa da província, preso à mesa por quatro pesos de chumbo em forma de falcão. Foi aqui que, há duas noites, uma luz azul tirou a doença do peito de Edric. Nada na sala lembra isso. Edric cuidou para que nada lembrasse.
 
-Um instante. Depois, mais baixo, quase contra a vontade:
+Ele se senta atrás da mesa. Não oferece cadeira ao mago. Oferece ao filho, com um movimento de dois dedos.
 
-— Lutou. Eu vi.
+Ivo fica de pé, junto à janela, o caderno aberto nas mãos.
 
-Não diz mais nada. Não precisa. Hugo solta a faca, pega o pão partido no prato e, pela primeira vez desde que sentou, come.
+No canto, ao lado da estante, Aden está de pé contra a parede, o manto branco imóvel, as mangas vazias retas. Os olhos fechados estão no caderno.
 
-Junto à janela do pomar, Aden inclina a cabeça um pouco para o lado, os olhos fechados voltados para Hugo. As mangas vazias pendem quietas. Não diz nada.
+— Leia — diz Edric.
 
-Dante se volta para o mago.
+Ivo pigarreia uma vez, educado, e lê com a voz macia de quem já leu muita coisa em salão de academia.
 
-— Pode falar mais, Mestre Ivo, sei que tem mais.
+— «Ao senhor castelão dos Eurus, em Wishiru. Medi, como me foi pedido, o terceiro filho do visconde Silverhawk, no pátio do solar, ao amanhecer do terceiro dia da primavera, diante da casa e da senhorita Goldhart.»
 
-`🎲 Dante pede o resto a Ivo, diante do visconde: sem dado, a presença dele basta · o mago dá mais do que lhe pediram`
+Edric apoia os cotovelos na mesa. Escuta com os olhos no mapa.
 
-Ivo não sorri desta vez. Pousa o caderno ao lado do prato, alinha a pena com a borda da mesa, e olha para a cabeceira, pedindo licença sem pedir. Edric não diz nada. É licença.
+— «Tem uma mana de cor própria, azul, presa à pele como o Touki dos espadachins. Uma espada de aço o acertou e parou nela como em pedra. Minha safira não a atravessa, nem eu.»
 
-— Tenho, jovem senhor.
+A mão do visconde se fecha devagar sobre o peso de chumbo mais próximo.
 
-Clara endireita as costas.
+— «Canta terra com limpeza de mestre. Suspeito que não precise do canto e que tenha cantado por cortesia.»
 
-— O castelão não vai se contentar com a carta. Vai querer ver com os próprios olhos o que eu não atravessei. E vai querer números, e números eu não tenho.
+Ivo ergue os olhos do caderno, só um instante, para Dante, e volta à página.
 
-Greta olha para o marido. Edric continua olhando para o mago.
+— «Não tenho números. Quem quiser números terá de vê-lo com os próprios olhos. A casa me recebeu com confiança e me deu os dois filhos para medir; escrevo com a mesma confiança. Ivo, mago de água, a serviço da Casa Goldhart.»
 
-— A safira ainda está acesa. — Ivo ergue a mão do anel, e a pedra, contra a luz do pomar, tem no fundo um brilho que não é reflexo. — Guarda o que tocou.
+Ele fecha o caderno. A safira, no dedo dele, tem ainda aquele brilho no fundo que não é reflexo.
 
-Leon empurra os óculos e abre a boca. Fecha.
+O gabinete fica quieto. Lá fora, na estrada do Sul, uma carroça para na ponte e paga, como todas ainda pagam, e o ranger das rodas sobe até a janela.
 
-— E acho que o senhor não precisa cantar. — Ivo olha Dante nos olhos, sem desafio, com a curiosidade limpa de quem estuda. — Cantou terra para mim por cortesia.
+Edric larga o peso de chumbo. Não olha para o mago. Olha para o terceiro filho, do mesmo jeito que olhou na noite em que estendeu a mão por cima desta mesa.
 
-Hugo para de mastigar.
+— Meu terceiro. Sai assim?
 
-— Por isso, senhor visconde — e Ivo se volta para a cabeceira —, proponho uma coisa. Leio a carta ao senhor e ao seu terceiro antes de lacrar. Nada sai desta casa que os dois não tenham ouvido.
+Ivo espera, o caderno fechado contra o peito. No canto, Aden não se move.
 
-Edric dobra o guardanapo, uma vez, e o deixa ao lado do prato.
-
-— No gabinete.
-
-Isolde olha para o filho. Greta olha para a toalha. Clara, quieta, passa o polegar pela borda da xícara, como quem fecha uma conta.
-
-1. Aceitar a leitura da carta: — Leia-a no gabinete, Mestre. Para mim e para meu pai.
-2. Responder à suspeita do canto: — Talvez.
-3. Corrigir-se diante de Greta: — Viscondessa. Perdão.
-4. Falar com Hugo: — Coma, irmão. O dia é longo.
-5. Levantar-se para o gabinete: — Meu pai. Quando quiser.
+1. Deixar sair como está: — Que saia como está.
+2. Pedir que tire a suspeita do canto: — Tire a linha do canto, Mestre. O castelão que venha ver sem ela.
+3. Acrescentar uma linha: — Escreva também que irei a Wishiru com meu pai.
+4. Devolver a pergunta ao pai: — O que o senhor quer que saia, meu pai?
+5. Pedir para ficar a sós com o pai: — Mestre Ivo. Um momento com meu pai.
 6. Outra ação (descreva)

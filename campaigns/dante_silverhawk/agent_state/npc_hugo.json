@@ -13,15 +13,14 @@
     "Não parecer fraco diante da Goldhart",
     "Entender quanto o terceiro esconde"
   ],
-  "mood": "exposto, menos humilhado",
+  "mood": "cansado; algo novo pelo irmão, sem nome",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Entre defendido e diminuído; quando a mãe diz que viu, volta a comer",
+    "turn": "T000053",
+    "decision": "Responde sem veneno, cansado ('Para quem cai, é') e continua comendo",
     "uses_knowledge": [
-      "K0451",
       "K0470"
     ]
   },
@@ -44,5 +43,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000052"
+  "last_appearance_turn": "T000053"
 }
