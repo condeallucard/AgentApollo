@@ -1189,6 +1189,45 @@
         "day": 162005,
         "turn": "T000079"
       }
+    },
+    {
+      "belief": "Jantar na sala pequena ao lado do gabinete: Edric, Hugo e Dante; Greta não vem. Hugo conclui em voz alta: garra de ferro e lama mandada, não é bicho, é gente com mago. Edric diz que é gente que quer a estrada vazia antes de ele ler o contrato em Wishiru, confirma Hugo no bosque depois de amanhã e pergunta a Dante se vai de novo com o irmão como professor ou fica onde a noiva e o mago o podem ver",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0656",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Quem leva as carroças do Bosque Cinzento quer a estrada de Vila Alva vazia antes de eu ler o contrato em Wishiru",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0663",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
     }
   ]
 }

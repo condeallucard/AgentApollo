@@ -1462,6 +1462,44 @@
         "day": 162005,
         "turn": "T000079"
       }
+    },
+    {
+      "belief": "No pátio, Dante diz a Clara que não sabe quem foi, só que não foi chuva, e que, se quiser ajudar, pergunte ao pai quem quer a estrada de Vila Alva vazia. Clara recita uma linha da carta do pai que chegou com o mensageiro do dia 3: o fardo de lã com o cervo dourado da carroça perdida apareceu à venda num mercado de Wishiru, por metade do preço; o pai achou que era ladrão qualquer. Dante elogia: ela desceu sozinha para perguntar pelos seus, e isso honra a casa dela. Clara aceita a honra e cobra o preço da linha: o que Hugo achar no bosque depois de amanhã, ela sabe no mesmo dia, por Dante. Ivo vê da galeria",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0649",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "Clara deu ao terceiro uma linha da carta do pai e cobrou dele, não do visconde, o que Hugo achar no bosque",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0655",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000080"
+      }
     }
   ]
 }

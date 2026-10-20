@@ -1,0 +1,221 @@
+{
+  "turn": "T000080",
+  "session": "S0005",
+  "base_revision": 77,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1070
+  },
+  "player_input": "“— Senhorita Clara, não sei quem foi, só sei que não foi chuva. Mas, se quiser ajudar, pergunte ao seu pai quem quer a estrada de Vila Alva vazia.” (+ o jogador autoriza o GM a escrever um elogio curto de Dante a Clara)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_clara"
+    ],
+    "summary": "A Clara: 'Senhorita Clara, não sei quem foi, só sei que não foi chuva. Mas, se quiser ajudar, pergunte ao seu pai quem quer a estrada de Vila Alva vazia.' + elogio (fala escrita pelo GM com autorização do jogador): 'A senhorita desceu sozinha para perguntar pelos seus. Isso honra a sua casa.'",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala de Dante exata, em duas batidas ('Dante continua'), mais uma fala escrita pelo GM com autorização explícita do jogador (t81u): o elogio, assentado no que está no disco (ela desceu sozinha, sem esperar Ivo, T000079; pergunta pela carroça da casa dela). Fio em THREAD_STALE: esta cena toca o fio e entrega R3 (anywhere) por outro caminho (a carta do pai de Clara), com custo (checks.json#mystery.dead_scenes: 'quem traz a pista cobra'): Clara cobra saber por Dante, no mesmo dia, o que Hugo achar. Sem teste",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Pelo objetivo (saber o que leva as carroças dos Goldhart) e pela trajetória (cortesia sem cobrança pesa a favor dele): dá a linha da carta que tinha lido como fofoca e, orgulhosa, põe preço: quer saber pelo próprio Dante, não pelo pai; o elogio a desarma um instante",
+      "uses_knowledge": [
+        "K0641"
+      ],
+      "agent_state": {
+        "mood": "desarmada um instante, de pé de igual",
+        "intentions": [
+          "Saber pelo próprio Dante o que Hugo achar no bosque",
+          "Saber o que leva as carroças dos Goldhart",
+          "Saber o que foi o azul"
+        ],
+        "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Guardião da noiva: vê a troca da galeria e diz a ela uma frase curta; ela não responde",
+      "uses_knowledge": [
+        "K0655"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Guardar Clara no solar",
+          "Esperar o momento oportuno; ser de dentro da família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.revelations[id=R3].found",
+      "value": "F0057",
+      "reason": "R3 por outro caminho (carta do pai de Clara), com custo: Clara cobra saber no mesmo dia o que Hugo achar no bosque (THREAD_STALE, checks.json#mystery.dead_scenes)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A lã dos Goldhart da carroça perdida apareceu à venda num mercado de Wishiru por metade do preço (carta do pai de Clara); Clara cobra saber no mesmo dia o que Hugo achar no bosque, por mim",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_clara"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "O terceiro diz que a lama do bosque não foi chuva e manda perguntar ao meu pai quem quer a estrada de Vila Alva vazia; diz que eu honro a minha casa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Clara deu ao terceiro uma linha da carta do pai e cobrou dele, não do visconde, o que Hugo achar no bosque",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A carga dos Goldhart da carroça perdida no Bosque Cinzento (fardo de lã com o cervo dourado) reapareceu à venda num mercado de Wishiru, por metade do preço (carta do pai de Clara, chegada no dia 3; contado por Clara no dia 6)",
+      "about": [
+        "thread_bosque",
+        "fac_casa_goldhart",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio, Dante diz a Clara que não sabe quem foi, só que não foi chuva, e que, se quiser ajudar, pergunte ao pai quem quer a estrada de Vila Alva vazia. Clara recita uma linha da carta do pai que chegou com o mensageiro do dia 3: o fardo de lã com o cervo dourado da carroça perdida apareceu à venda num mercado de Wishiru, por metade do preço; o pai achou que era ladrão qualquer. Dante elogia: ela desceu sozinha para perguntar pelos seus, e isso honra a casa dela. Clara aceita a honra e cobra o preço da linha: o que Hugo achar no bosque depois de amanhã, ela sabe no mesmo dia, por Dante. Ivo vê da galeria",
+      "witnesses": [
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Clara: a lã do cervo à venda em Wishiru por metade do preço (R3); 'Isso honra a sua casa'; o preço dela: saber por Dante, no mesmo dia, o que Hugo achar",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "entardecer do dia 6, pátio do Solar Silverhawk",
+    "situation": "Clara voltou à galeria depois de dar R3 e cobrar o preço. A seguir: jantar de Edric com os dois filhos (SCH0013)",
+    "last_image": "Clara subindo a escada da galeria sem responder a Ivo",
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_clara",
+    "npc_ivo",
+    "npc_mila",
+    "npc_aden",
+    "npc_hugo",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162005,
+    "to_day": 162005,
+    "report": [
+      "📅 venceu, com o PC no lugar: Jantar de Edric com Hugo e Dante — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0013 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 78,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1085,
+    "label": "K450 Primavera 6, 18:05"
+  },
+  "assigned": {
+    "events": [
+      "E000125"
+    ],
+    "knowledge": [
+      "K0649",
+      "K0650",
+      "K0651",
+      "K0652",
+      "K0653",
+      "K0654",
+      "K0655"
+    ],
+    "facts": [
+      "F0057"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T02:41:18+00:00",
+  "seal": "f234b327f4f672d1aeeac21ccf9613121605377665e2c489ec77c4461761e2e6"
+}

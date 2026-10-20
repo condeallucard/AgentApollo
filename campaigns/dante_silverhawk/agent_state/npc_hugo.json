@@ -11,18 +11,18 @@
   "plan": null,
   "intentions": [
     "Voltar ao Bosque Cinzento depois de amanhã com os homens",
-    "Cumprir o acordo com o irmão",
-    "Saber pelo que e por quem luta"
+    "Ter o irmão na coluna, sem pedir",
+    "Cumprir o acordo"
   ],
-  "mood": "reconhecido, firme",
+  "mood": "firme, querendo o irmão junto",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000079",
-    "decision": "Perguntado em público: a piada antiga não sai; pelo acordo e pela lição ('pelo que luta'), responde ao pai o que aprendeu, assumindo a falha, e pede a volta de dia com mais homens",
+    "turn": "T000081",
+    "decision": "Comandante da estrada: tira a conclusão em voz alta diante do pai; quer o irmão no bosque, sem pedir (a mão fecha, o olhar da trilha)",
     "uses_knowledge": [
-      "K0636"
+      "K0646"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000079",
+  "last_appearance_turn": "T000081",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

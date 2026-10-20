@@ -107,7 +107,8 @@
           {
             "id": "R3",
             "text": "A carga dos Goldhart reaparece à venda no mercado de Wishiru",
-            "anywhere": true
+            "anywhere": true,
+            "found": "F0057"
           }
         ],
         "open": [

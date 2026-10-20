@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
+    "Saber pelo próprio Dante o que Hugo achar no bosque",
     "Saber o que leva as carroças dos Goldhart",
-    "Saber o que foi o azul",
-    "Ver se ele cobra o nome ou divide"
+    "Saber o que foi o azul"
   ],
-  "mood": "decidida, desconfiada",
+  "mood": "desarmada um instante, de pé de igual",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000079",
-    "decision": "A carroça da casa dela sumiu naquela lama: desce da galeria sem esperar Ivo e pergunta a Dante, perto, por quem a lama foi mandada",
+    "turn": "T000080",
+    "decision": "Pelo objetivo (saber o que leva as carroças dos Goldhart) e pela trajetória (cortesia sem cobrança pesa a favor dele): dá a linha da carta que tinha lido como fofoca e, orgulhosa, põe preço: quer saber pelo próprio Dante, não pelo pai; o elogio a desarma um instante",
     "uses_knowledge": [
-      "K0633"
+      "K0641"
     ]
   },
   "reflections": [
@@ -57,6 +57,6 @@
       ]
     }
   ],
-  "trajectory": "interesse a contragosto; a cortesia sem cobrança no jardim pesa a favor dele na conta dela",
-  "last_appearance_turn": "T000079"
+  "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
+  "last_appearance_turn": "T000081"
 }

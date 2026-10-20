@@ -2810,6 +2810,103 @@
         "day": 162005,
         "turn": "T000079"
       }
+    },
+    {
+      "belief": "No pátio, Dante diz a Clara que não sabe quem foi, só que não foi chuva, e que, se quiser ajudar, pergunte ao pai quem quer a estrada de Vila Alva vazia. Clara recita uma linha da carta do pai que chegou com o mensageiro do dia 3: o fardo de lã com o cervo dourado da carroça perdida apareceu à venda num mercado de Wishiru, por metade do preço; o pai achou que era ladrão qualquer. Dante elogia: ela desceu sozinha para perguntar pelos seus, e isso honra a casa dela. Clara aceita a honra e cobra o preço da linha: o que Hugo achar no bosque depois de amanhã, ela sabe no mesmo dia, por Dante. Ivo vê da galeria",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0651",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "A lã dos Goldhart da carroça perdida apareceu à venda num mercado de Wishiru por metade do preço (carta do pai de Clara); Clara cobra saber no mesmo dia o que Hugo achar no bosque, por mim",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_clara",
+      "id": "K0653",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000080"
+      }
+    },
+    {
+      "belief": "Jantar na sala pequena ao lado do gabinete: Edric, Hugo e Dante; Greta não vem. Hugo conclui em voz alta: garra de ferro e lama mandada, não é bicho, é gente com mago. Edric diz que é gente que quer a estrada vazia antes de ele ler o contrato em Wishiru, confirma Hugo no bosque depois de amanhã e pergunta a Dante se vai de novo com o irmão como professor ou fica onde a noiva e o mago o podem ver",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0658",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Aden, de pé junto à lareira apagada do jantar, diz a Dante sem pedido: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0660",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Aden: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0661",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
     }
   ]
 }

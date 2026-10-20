@@ -1013,6 +1013,26 @@
         "day": 162005,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0057",
+      "statement": "A carga dos Goldhart da carroça perdida no Bosque Cinzento (fardo de lã com o cervo dourado) reapareceu à venda num mercado de Wishiru, por metade do preço (carta do pai de Clara, chegada no dia 3; contado por Clara no dia 6)",
+      "about": [
+        "thread_bosque",
+        "fac_casa_goldhart",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000080",
+        "day": 162005,
+        "by": "gm"
+      }
     }
   ]
 }

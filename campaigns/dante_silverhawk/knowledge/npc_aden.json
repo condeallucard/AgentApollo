@@ -617,6 +617,26 @@
         "day": 162004,
         "turn": "T000071"
       }
+    },
+    {
+      "belief": "Aden, de pé junto à lareira apagada do jantar, diz a Dante sem pedido: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0659",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000081"
+      }
     }
   ]
 }

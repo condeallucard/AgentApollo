@@ -1,34 +1,32 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "entardecer do dia 6, pátio do Solar Silverhawk",
+  "time_label": "noite do dia 6, sala pequena ao lado do gabinete no Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_clara",
-    "npc_ivo",
-    "npc_mila",
+    "npc_edric",
     "npc_hugo",
     "npc_aden"
   ],
-  "situation": "No pátio, ao entardecer: Edric e Greta entraram; Hugo volta ao bosque depois de amanhã; jantar com o pai hoje. Clara desceu da galeria e pergunta a Dante por quem a lama foi mandada. Ivo na galeria; Mila ao lado do cavalo; Aden na borda do bebedouro",
+  "situation": "Jantar a três com Edric e Hugo. Edric perguntou a Dante se vai de novo ao bosque com o irmão, como professor, ou fica onde a noiva e o mago podem vê-lo. Hugo olha o irmão sem pedir. Aden junto à lareira apagada. Dante deve a Clara saber no mesmo dia o que Hugo achar",
   "recent": [
-    "Pátio: segunda lição à vista da casa, Dante treinando ao lado; notícia da quarta carroça (cavalo com lama até o peito); Hugo: 'O treino acaba quando você disser.'",
-    "A Vila sempre primeiro: lição encerrada, Hugo comanda a coluna ao Bosque Cinzento; Edric: voltem antes do escuro; Clara fica por ordem de Ivo",
     "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde",
     "Hugo segue os sulcos uma hora, perde o rastro nas folhas e volta; Dante sente a terra alisada a oeste; no pátio, Hugo relata ao pai; Edric pergunta ao professor",
-    "Pátio: 'a Vila vem primeiro'; desculpas a Hugo; 'a lama foi mandada'; 'Pergunte a Hugo o que ele aprendeu hoje'; Hugo responde ao pai; Edric marca a volta ao bosque e o jantar; Greta acena; Clara pergunta 'Por quem?'"
+    "Pátio: 'a Vila vem primeiro'; desculpas a Hugo; 'a lama foi mandada'; 'Pergunte a Hugo o que ele aprendeu hoje'; Hugo responde ao pai; Edric marca a volta ao bosque e o jantar; Greta acena; Clara pergunta 'Por quem?'",
+    "Clara: a lã do cervo à venda em Wishiru por metade do preço (R3); 'Isso honra a sua casa'; o preço dela: saber por Dante, no mesmo dia, o que Hugo achar",
+    "Jantar a três: Hugo, 'é gente, com mago'; Edric, 'quer a estrada vazia antes do contrato'; pergunta a Dante se vai com o irmão; Aden: a lição pegou na mana de Hugo"
   ],
-  "last_image": "Clara diante de Dante, a trança em coroa, esperando a resposta",
+  "last_image": "A mão de Hugo fechando-se sobre a mesa",
   "pending_menu": {
     "options": [
-      "Dizer o que sabe e nada mais: — Não sei por quem, senhorita. Só que não foi a chuva.",
-      "Prometer a ela a resposta: — Ainda não sei. Quando eu souber, a senhorita sabe primeiro.",
-      "Devolver à casa dela: — Pergunte ao seu pai quem quer a estrada de Vila Alva vazia.",
-      "Mandar a pergunta ao comandante: — A estrada é de Hugo. Depois de amanhã ele vai saber.",
-      "Perguntar a Aden, em pensamento: — Pai, o que ela quer de verdade com isso?"
+      "Ir de novo como professor: — Vou, meu pai. Atrás dele, como hoje.",
+      "Ficar e deixar a estrada com Hugo: — Fico. A estrada é dele; a casa precisa de alguém aqui.",
+      "Ir, mas com outro papel: — Vou. Mas desta vez, se a terra se mexer, eu respondo.",
+      "Contar a linha da carta de Clara: — A lã dos Goldhart está à venda em Wishiru, meu pai.",
+      "Perguntar a Aden, em pensamento: — Pai, e o que o senhor vê no meu pai?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000079"
+    "served_turn": "T000081"
   },
   "pending_question": null,
-  "updated_turn": "T000079"
+  "updated_turn": "T000081"
 }

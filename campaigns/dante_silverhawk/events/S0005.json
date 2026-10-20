@@ -1495,6 +1495,78 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, Dante diz a Clara que não sabe quem foi, só que não foi chuva, e que, se quiser ajudar, pergunte ao pai quem quer a estrada de Vila Alva vazia. Clara recita uma linha da carta do pai que chegou com o mensageiro do dia 3: o fardo de lã com o cervo dourado da carroça perdida apareceu à venda num mercado de Wishiru, por metade do preço; o pai achou que era ladrão qualquer. Dante elogia: ela desceu sozinha para perguntar pelos seus, e isso honra a casa dela. Clara aceita a honra e cobra o preço da linha: o que Hugo achar no bosque depois de amanhã, ela sabe no mesmo dia, por Dante. Ivo vê da galeria",
+      "witnesses": [
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000125",
+      "turn": "T000080",
+      "day": 162005,
+      "minute": 1085,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Jantar na sala pequena ao lado do gabinete: Edric, Hugo e Dante; Greta não vem. Hugo conclui em voz alta: garra de ferro e lama mandada, não é bicho, é gente com mago. Edric diz que é gente que quer a estrada vazia antes de ele ler o contrato em Wishiru, confirma Hugo no bosque depois de amanhã e pergunta a Dante se vai de novo com o irmão como professor ou fica onde a noiva e o mago o podem ver",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "fulfills": "SCH0013",
+      "id": "E000126",
+      "turn": "T000081",
+      "day": 162005,
+      "minute": 1185,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, de pé junto à lareira apagada do jantar, diz a Dante sem pedido: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação passageira (Olhos do Pai): o que a lição fez na mana de Hugo hoje; vale para esta cena, não vira item nem bônus"
+      },
+      "id": "E000127",
+      "turn": "T000081",
+      "day": 162005,
+      "minute": 1185,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

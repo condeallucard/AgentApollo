@@ -51,16 +51,15 @@
   "intentions": [
     "Limpar a estrada do Bosque Cinzento antes de Wishiru",
     "Guardar o segredo da cura e da luz azul",
-    "Falar com os Goldhart da ponte",
-    "Jantar com os dois filhos hoje"
+    "Falar com os Goldhart da ponte"
   ],
-  "mood": "frio por fora, satisfeito por dentro",
+  "mood": "frio, calculando",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000079",
-    "decision": "Guarda o segredo do terceiro: não pergunta como ele sabe diante do pátio; aceita a palavra; reconhece Hugo diante da casa e marca a volta ao bosque com homens para depois de amanhã, depois de falar com os Goldhart da ponte; chama os dois filhos ao jantar",
+    "turn": "T000081",
+    "decision": "Pelos objetivos (limpar a estrada antes de Wishiru; guardar o segredo; o plano de só mostrar terra diante de olhos de Wishiru, F0051): liga as carroças ao contrato e pergunta ao terceiro, à mesa, se vai com o irmão ou fica à vista da noiva e do mago",
     "uses_knowledge": [
       "K0647"
     ]
@@ -94,5 +93,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000079"
+  "last_appearance_turn": "T000081"
 }

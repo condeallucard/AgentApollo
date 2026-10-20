@@ -1,0 +1,223 @@
+{
+  "turn": "T000081",
+  "session": "S0005",
+  "base_revision": 78,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1085
+  },
+  "player_input": "(segue: o jantar com Edric e Hugo, SCH0013)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Jantar de Edric com Hugo e Dante (SCH0013): Hugo conclui que é gente com mago; Edric liga à estrada vazia antes do contrato e pergunta a Dante se vai de novo com o irmão",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "universes/mushoku_tensei/rules/origins.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "SCH0013 cumprido (--fulfills). Aden aparece com o mínimo vencido (gap 9 > limiar 8, presença 'presente'): bênção pequena passageira sem pedido (informação; dura a cena), origins.json#patron.unasked_offer. Dante não fala no jantar até a pergunta (nenhuma fala dada; não decidi por ele contar a linha de Clara: fica como opção). Hugo e Edric deduzem pelo que têm no disco. Sem teste. Para na pergunta de Edric",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Mínimo do graca_livre vencido (9 turnos desde T000071): oferece sem pedido, na personalidade de rei que dá, o que vê na mana de Hugo",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "agent_state": {
+        "mood": "sereno, de pai que observa"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Comandante da estrada: tira a conclusão em voz alta diante do pai; quer o irmão no bosque, sem pedir (a mão fecha, o olhar da trilha)",
+      "uses_knowledge": [
+        "K0646"
+      ],
+      "agent_state": {
+        "mood": "firme, querendo o irmão junto",
+        "intentions": [
+          "Voltar ao Bosque Cinzento depois de amanhã com os homens",
+          "Ter o irmão na coluna, sem pedir",
+          "Cumprir o acordo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pelos objetivos (limpar a estrada antes de Wishiru; guardar o segredo; o plano de só mostrar terra diante de olhos de Wishiru, F0051): liga as carroças ao contrato e pergunta ao terceiro, à mesa, se vai com o irmão ou fica à vista da noiva e do mago",
+      "uses_knowledge": [
+        "K0647"
+      ],
+      "agent_state": {
+        "mood": "frio, calculando",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Falar com os Goldhart da ponte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Garra de ferro e lama mandada: quem leva as carroças é gente, com mago",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Quem leva as carroças do Bosque Cinzento quer a estrada de Vila Alva vazia antes de eu ler o contrato em Wishiru",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Jantar na sala pequena ao lado do gabinete: Edric, Hugo e Dante; Greta não vem. Hugo conclui em voz alta: garra de ferro e lama mandada, não é bicho, é gente com mago. Edric diz que é gente que quer a estrada vazia antes de ele ler o contrato em Wishiru, confirma Hugo no bosque depois de amanhã e pergunta a Dante se vai de novo com o irmão como professor ou fica onde a noiva e o mago o podem ver",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "fulfills": "SCH0013"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, de pé junto à lareira apagada do jantar, diz a Dante sem pedido: a mana de Hugo é pouca, mas na mão da espada corre hoje mais do que ontem; a lição pegou",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação passageira (Olhos do Pai): o que a lição fez na mana de Hugo hoje; vale para esta cena, não vira item nem bônus"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Jantar a três: Hugo, 'é gente, com mago'; Edric, 'quer a estrada vazia antes do contrato'; pergunta a Dante se vai com o irmão; Aden: a lição pegou na mana de Hugo",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 100
+  },
+  "scene": {
+    "time_label": "noite do dia 6, sala pequena ao lado do gabinete no Solar Silverhawk",
+    "situation": "Jantar a três com Edric e Hugo. Edric perguntou a Dante se vai de novo ao bosque com o irmão, como professor, ou fica onde a noiva e o mago podem vê-lo. Hugo olha o irmão sem pedir. Aden junto à lareira apagada. Dante deve a Clara saber no mesmo dia o que Hugo achar",
+    "last_image": "A mão de Hugo fechando-se sobre a mesa",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir de novo como professor: — Vou, meu pai. Atrás dele, como hoje.",
+      "Ficar e deixar a estrada com Hugo: — Fico. A estrada é dele; a casa precisa de alguém aqui.",
+      "Ir, mas com outro papel: — Vou. Mas desta vez, se a terra se mexer, eu respondo.",
+      "Contar a linha da carta de Clara: — A lã dos Goldhart está à venda em Wishiru, meu pai.",
+      "Perguntar a Aden, em pensamento: — Pai, e o que o senhor vê no meu pai?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_hugo",
+    "npc_aden",
+    "npc_greta",
+    "npc_clara",
+    "npc_ivo",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · do entardecer ao jantar*\n\nDante não desvia os olhos dela.\n\n— Senhorita Clara, não sei quem foi, só sei que não foi chuva.\n\nClara aperta os lábios. Não era a resposta que veio buscar, e ela não finge que era.\n\nDante continua:\n\n— Mas, se quiser ajudar, pergunte ao seu pai quem quer a estrada de Vila Alva vazia.\n\nPor um instante ela fica muito quieta, as mãos fechadas na saia. Depois solta o ar pelo nariz, quase um riso seco.\n\n— Não preciso perguntar tudo a ele — diz. — A carta do meu pai chegou com o mensageiro do dia três. Entre o preço da lã e a saúde da minha tia, tem uma linha que eu li como fofoca de feira. — Ela olha para o chão de pedra do pátio, recita. — \"O fardo de lã com o cervo dourado que a carroça levava apareceu à venda num mercado de Wishiru, por metade do preço.\" Meu pai achou que era um ladrão de estrada qualquer.\n\nNa galeria, Mestre Ivo deixou de olhar o pátio e olha para ela.\n\nDante inclina a cabeça para a noiva.\n\n— A senhorita desceu sozinha para perguntar pelos seus. Isso honra a sua casa.\n\nClara pisca. O rubor sobe pelas sardas antes que ela consiga impedir, e a voz, quando vem, sai um tom mais baixa do que a de quem ensaiou.\n\n— Honra, eu aceito. — Ela se recompõe, ergue o queixo. — Mas a linha da carta tem preço, senhor Dante. O que o seu irmão achar no bosque depois de amanhã, eu sei no mesmo dia. Por você, não pelo seu pai.\n\nNão espera resposta. Dá as costas, recolhe a saia acima da poeira e sobe de volta à galeria, onde Ivo a recebe com uma frase curta que ninguém ouve. Ela não responde a ele também.\n\n---\n\nO jantar do visconde é na sala pequena, ao lado do gabinete, não no salão: uma mesa para quatro onde só três se sentam, pão, carne fria, vinho aguado. Greta não vem. Edric come pouco e não tosse; Hugo come muito e fala pouco. Por um tempo só se ouve a faca no prato.\n\nAden está de pé junto à lareira apagada, o manto branco quase tocando as cinzas, a cabeça voltada para Hugo. Um estalo curto, de lenha que não está queimando, e a voz chega baixa, em três batidas:\n\n*A mana do teu irmão é pouca. Na mão da espada, hoje, ela corre mais do que ontem. A tua lição pegou.*\n\nHugo é quem quebra o silêncio, com a boca ainda cheia.\n\n— Garra de ferro e lama mandada — diz. — Não é bicho. É gente. Gente com mago.\n\nEdric põe o copo na mesa, devagar.\n\n— Isso é gente que quer a estrada vazia antes de eu ler um contrato em Wishiru. — Ele olha para Hugo. — Depois de amanhã você vai ao bosque. — Depois olha para o terceiro, e a voz fica mais baixa. — E você? Vai com seu irmão de novo, como professor? Ou fica aqui, onde a noiva e o mago podem te ver?\n\nHugo não diz nada. Mas a mão dele, em cima da mesa, se fecha um pouco, e ele olha para o irmão como olhou na trilha do pomar.\n\n1. Ir de novo como professor: — Vou, meu pai. Atrás dele, como hoje.\n2. Ficar e deixar a estrada com Hugo: — Fico. A estrada é dele; a casa precisa de alguém aqui.\n3. Ir, mas com outro papel: — Vou. Mas desta vez, se a terra se mexer, eu respondo.\n4. Contar a linha da carta de Clara: — A lã dos Goldhart está à venda em Wishiru, meu pai.\n5. Perguntar a Aden, em pensamento: — Pai, e o que o senhor vê no meu pai?\n6. Outra ação (descreva)",
+  "revision_after": 79,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1185,
+    "label": "K450 Primavera 6, 19:45"
+  },
+  "assigned": {
+    "events": [
+      "E000126",
+      "E000127"
+    ],
+    "knowledge": [
+      "K0656",
+      "K0657",
+      "K0658",
+      "K0659",
+      "K0660",
+      "K0661",
+      "K0662",
+      "K0663"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T02:41:53+00:00",
+  "seal": "21e151a0927a6bc4e0a70cd446126119026bff030dfeb74139ad18b63a41ac4a"
+}

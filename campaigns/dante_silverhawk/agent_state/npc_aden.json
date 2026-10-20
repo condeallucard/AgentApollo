@@ -17,8 +17,8 @@
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000071",
-    "decision": "Oferece sem pedido, na personalidade de rei que dá, o que vê na mana de Isolde (sem ler a mente dela): passageira, para esta conversa",
+    "turn": "T000081",
+    "decision": "Mínimo do graca_livre vencido (9 turnos desde T000071): oferece sem pedido, na personalidade de rei que dá, o que vê na mana de Hugo",
     "uses_knowledge": [
       "K0016"
     ]
@@ -41,6 +41,6 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000079",
-  "last_blessing_turn": "T000071"
+  "last_appearance_turn": "T000081",
+  "last_blessing_turn": "T000081"
 }
