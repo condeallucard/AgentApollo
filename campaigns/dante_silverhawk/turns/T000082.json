@@ -1,0 +1,216 @@
+{
+  "turn": "T000082",
+  "session": "S0005",
+  "base_revision": 79,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1185
+  },
+  "player_input": "Opção 4 + falas de Daniel: a lã em Wishiru; não recomendo ir só",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Dante conta a Edric que a lã dos Goldhart está à venda em Wishiru e recomenda não mandar Hugo só: quem leva as carroças viu Hugo, eles não o viram. Edric decide a volta do dia 8",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-turn/SKILL.md",
+    "campaigns/dante_silverhawk/world/facts.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: decisão de NPC pela ficha e pelo que sabem (rpg-npc-act). Edric decide SCH0012: Hugo comanda, Dante ao lado, dobro de homens, ninguém de Wishiru (F0051). Dante disse a lã mas não a fonte; Edric pergunta quem contou. Preço de Clara (saber de Dante, no mesmo dia, o que Hugo achar) não é quebrado por contar a linha ao pai, mas fica de gancho: se ela souber que a carta foi parar no visconde, pesa. Para na pergunta de Edric",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Orgulhoso e inseguro: o 'não recomendo ir só' fere, gira o vinho para provocar e se cala pelo acordo (sem brincadeiras com o irmão); defende-se uma vez ('fui com os homens') e depois pede ao pai, como quem afirma, o irmão do lado — é o que queria sem pedir",
+      "uses_knowledge": [
+        "K0662",
+        "K0668",
+        "K0669"
+      ],
+      "agent_state": {
+        "mood": "ferido no orgulho, aliviado por baixo",
+        "intentions": [
+          "Voltar ao Bosque Cinzento depois de amanhã no comando",
+          "Ter o irmão do lado",
+          "Cumprir o acordo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pragmático e frio por hábito: liga a lã em Wishiru à estrada vazia antes do contrato; aceita o conselho porque é bom (quem não se deixa ver tem medo de ser visto); decreta a volta do dia 8 com os dois filhos, Hugo no comando diante dos homens, o terceiro ao lado, o dobro de homens e ninguém de Wishiru junto (guarda o segredo, F0051); e quer saber a fonte antes de mexer nela",
+      "uses_knowledge": [
+        "K0663",
+        "K0667"
+      ],
+      "agent_state": {
+        "mood": "frio, atento à fonte",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Saber quem contou ao terceiro da lã em Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Falar com os Goldhart da ponte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0012].description",
+      "value": "Hugo volta ao Bosque Cinzento no comando, com o dobro de homens e Dante ao lado, por ordem do visconde; ninguém de Wishiru junto",
+      "reason": "decreto de Edric no jantar (T000082)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0012].event.actors",
+      "value": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "reason": "decreto de Edric no jantar (T000082): o terceiro vai ao lado"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "A lã dos Goldhart da carroça perdida está à venda em Wishiru (disse o terceiro, sem dizer quem lhe contou)",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "A lã dos Goldhart da carroça perdida está à venda em Wishiru (disse o irmão ao pai)",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Quem leva as carroças me viu no bosque; eu não o vi",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar, Dante diz ao pai: 'A lã dos Goldhart está à venda em Wishiru, meu pai.' Depois: 'Posso ir como o senhor quiser, a estrada é de Hugo. Mas acho que na próxima vez que Hugo for possa ficar complicado, não recomendo ir só. Afinal, seja quem for, acabou vendo o Hugo, mas a gente não conseguiu ver ele.' Hugo responde que não foi só, foi com os homens, e depois diz ao pai: 'Ele vem do meu lado, então.' Edric decreta: depois de amanhã de manhã vão os dois; Hugo comanda a estrada; Dante vai ao lado, não atrás; o dobro de homens; ninguém de Wishiru junto (nem o mago, nem a noiva, nem criado deles). Edric pergunta a Dante quem lhe contou de Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Jantar: Dante conta a lã em Wishiru e diz que não é bom Hugo ir só, porque foram vistos sem ver; Hugo, 'ele vem do meu lado'; Edric decreta a volta do dia 8 com os dois e o dobro de homens; pergunta quem contou",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "noite do dia 6, ainda à mesa na sala pequena ao lado do gabinete",
+    "situation": "Edric decretou a volta do dia 8 (Hugo no comando, Dante ao lado, dobro de homens, ninguém de Wishiru) e perguntou a Dante quem lhe contou que a lã está à venda em Wishiru. Clara espera saber por Dante o que Hugo achar. Aden junto à lareira apagada",
+    "last_image": "Edric com a faca na mão, sem cortar, olhando o terceiro",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dizer que foi Clara: — Foi a senhorita Clara, meu pai. Uma linha na carta do pai dela.",
+      "Guardar a fonte: — Ouvi de quem não quer o nome no meio, meu pai. Basta que é verdade.",
+      "Dizer, mas pedir discrição: — A senhorita Clara. E peço que fique entre nós; ela contou a mim.",
+      "Responder a Hugo antes do pai: — Do teu lado, então. Mas quem dá ordem na estrada é você.",
+      "Perguntar a Aden, em pensamento: — Pai, quem compra lã roubada em Wishiru?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_hugo",
+    "npc_aden",
+    "npc_clara",
+    "npc_ivo",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · noite*\n\nDante não responde à pergunta do pai. Responde a outra coisa.\n\n— A lã dos Goldhart está à venda em Wishiru, meu pai.\n\nA faca de Edric para no meio da carne fria. Ele não pergunta nada; só fica olhando para o terceiro filho, como se a sala tivesse encolhido até caber nos dois. Hugo para de mastigar.\n\n— Em Wishiru — repete o visconde, baixo. Não é pergunta. É o nome de uma cidade posto em cima da mesa, ao lado do pão.\n\nDante continua:\n\n— Posso ir como o senhor quiser, a estrada é de Hugo.\n\nHugo pega a taça. Gira o vinho, uma vez, no mesmo sentido de sempre, e a boca já se abre para a frase que viria em seguida, aquela que a mesa ouviria. Não vem. Ele bebe.\n\n— Mas acho que na próxima vez que Hugo for possa ficar complicado, não recomendo ir só.\n\n— Eu não fui só — diz Hugo, rápido demais. — Fui com os homens.\n\nDante continua:\n\n— Afinal, seja quem for, acabou vendo o Hugo, mas a gente não conseguiu ver ele.\n\nO silêncio que fica é diferente do de antes. Hugo põe a taça na mesa sem barulho. Abre a mão, fecha a mão. Olha para o irmão, depois para o pai, e quando fala, fala para o pai, sem o tom de quem provoca.\n\n— Ele vem do meu lado, então.\n\nJunto à lareira apagada, Aden não se move. Só a cabeça, de olhos fechados, vira um pouco na direção de Edric, como quem espera para ouvir o que um rei decide.\n\nEdric limpa a boca com o lenço do falcão e o dobra antes de largar sobre a mesa.\n\n— Quem não se deixa ver tem medo de ser visto. Bom. — Os decretos vêm curtos, um atrás do outro. — Depois de amanhã, de manhã, vocês dois. Hugo comanda a estrada; ninguém discute ordem dele na frente dos homens. Meu terceiro vai ao lado, não atrás. Leva o dobro de homens do que levou hoje. — Ele olha para Hugo. — E ninguém de Wishiru vai junto. Nem o mago, nem a noiva, nem criado deles.\n\nHugo assente uma vez. A mão em cima da mesa já não está fechada.\n\nEdric volta a pegar a faca, mas não corta nada. O olhar azul-acinzentado pousa de novo em Dante, frio e atento, o olhar de quem pesa uma peça boa antes de mexê-la no tabuleiro.\n\n— E a lã, meu terceiro. Quem te contou de Wishiru?\n\n1. Dizer que foi Clara: — Foi a senhorita Clara, meu pai. Uma linha na carta do pai dela.\n2. Guardar a fonte: — Ouvi de quem não quer o nome no meio, meu pai. Basta que é verdade.\n3. Dizer, mas pedir discrição: — A senhorita Clara. E peço que fique entre nós; ela contou a mim.\n4. Responder a Hugo antes do pai: — Do teu lado, então. Mas quem dá ordem na estrada é você.\n5. Perguntar a Aden, em pensamento: — Pai, quem compra lã roubada em Wishiru?\n6. Outra ação (descreva)",
+  "revision_after": 80,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1205,
+    "label": "K450 Primavera 6, 20:05"
+  },
+  "assigned": {
+    "events": [
+      "E000128"
+    ],
+    "knowledge": [
+      "K0664",
+      "K0665",
+      "K0666",
+      "K0667",
+      "K0668",
+      "K0669"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T03:23:17+00:00",
+  "seal": "3f7fbec6a19f2fb83d15cce91d53f33fe9ae0d04ccd63ed2bd9cbb9520344317"
+}

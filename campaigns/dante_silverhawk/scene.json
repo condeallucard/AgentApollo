@@ -1,32 +1,32 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "noite do dia 6, sala pequena ao lado do gabinete no Solar Silverhawk",
+  "time_label": "noite do dia 6, ainda à mesa na sala pequena ao lado do gabinete",
   "present": [
     "pc_dante",
     "npc_edric",
     "npc_hugo",
     "npc_aden"
   ],
-  "situation": "Jantar a três com Edric e Hugo. Edric perguntou a Dante se vai de novo ao bosque com o irmão, como professor, ou fica onde a noiva e o mago podem vê-lo. Hugo olha o irmão sem pedir. Aden junto à lareira apagada. Dante deve a Clara saber no mesmo dia o que Hugo achar",
+  "situation": "Edric decretou a volta do dia 8 (Hugo no comando, Dante ao lado, dobro de homens, ninguém de Wishiru) e perguntou a Dante quem lhe contou que a lã está à venda em Wishiru. Clara espera saber por Dante o que Hugo achar. Aden junto à lareira apagada",
   "recent": [
-    "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde",
     "Hugo segue os sulcos uma hora, perde o rastro nas folhas e volta; Dante sente a terra alisada a oeste; no pátio, Hugo relata ao pai; Edric pergunta ao professor",
     "Pátio: 'a Vila vem primeiro'; desculpas a Hugo; 'a lama foi mandada'; 'Pergunte a Hugo o que ele aprendeu hoje'; Hugo responde ao pai; Edric marca a volta ao bosque e o jantar; Greta acena; Clara pergunta 'Por quem?'",
     "Clara: a lã do cervo à venda em Wishiru por metade do preço (R3); 'Isso honra a sua casa'; o preço dela: saber por Dante, no mesmo dia, o que Hugo achar",
-    "Jantar a três: Hugo, 'é gente, com mago'; Edric, 'quer a estrada vazia antes do contrato'; pergunta a Dante se vai com o irmão; Aden: a lição pegou na mana de Hugo"
+    "Jantar a três: Hugo, 'é gente, com mago'; Edric, 'quer a estrada vazia antes do contrato'; pergunta a Dante se vai com o irmão; Aden: a lição pegou na mana de Hugo",
+    "Jantar: Dante conta a lã em Wishiru e diz que não é bom Hugo ir só, porque foram vistos sem ver; Hugo, 'ele vem do meu lado'; Edric decreta a volta do dia 8 com os dois e o dobro de homens; pergunta quem contou"
   ],
-  "last_image": "A mão de Hugo fechando-se sobre a mesa",
+  "last_image": "Edric com a faca na mão, sem cortar, olhando o terceiro",
   "pending_menu": {
     "options": [
-      "Ir de novo como professor: — Vou, meu pai. Atrás dele, como hoje.",
-      "Ficar e deixar a estrada com Hugo: — Fico. A estrada é dele; a casa precisa de alguém aqui.",
-      "Ir, mas com outro papel: — Vou. Mas desta vez, se a terra se mexer, eu respondo.",
-      "Contar a linha da carta de Clara: — A lã dos Goldhart está à venda em Wishiru, meu pai.",
-      "Perguntar a Aden, em pensamento: — Pai, e o que o senhor vê no meu pai?"
+      "Dizer que foi Clara: — Foi a senhorita Clara, meu pai. Uma linha na carta do pai dela.",
+      "Guardar a fonte: — Ouvi de quem não quer o nome no meio, meu pai. Basta que é verdade.",
+      "Dizer, mas pedir discrição: — A senhorita Clara. E peço que fique entre nós; ela contou a mim.",
+      "Responder a Hugo antes do pai: — Do teu lado, então. Mas quem dá ordem na estrada é você.",
+      "Perguntar a Aden, em pensamento: — Pai, quem compra lã roubada em Wishiru?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000081"
+    "served_turn": "T000082"
   },
   "pending_question": null,
-  "updated_turn": "T000081"
+  "updated_turn": "T000082"
 }

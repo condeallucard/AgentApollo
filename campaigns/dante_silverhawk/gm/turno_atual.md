@@ -1,52 +1,46 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · do entardecer ao jantar*
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · noite*
 
-Dante não desvia os olhos dela.
+Dante não responde à pergunta do pai. Responde a outra coisa.
 
-— Senhorita Clara, não sei quem foi, só sei que não foi chuva.
+— A lã dos Goldhart está à venda em Wishiru, meu pai.
 
-Clara aperta os lábios. Não era a resposta que veio buscar, e ela não finge que era.
+A faca de Edric para no meio da carne fria. Ele não pergunta nada; só fica olhando para o terceiro filho, como se a sala tivesse encolhido até caber nos dois. Hugo para de mastigar.
+
+— Em Wishiru — repete o visconde, baixo. Não é pergunta. É o nome de uma cidade posto em cima da mesa, ao lado do pão.
 
 Dante continua:
 
-— Mas, se quiser ajudar, pergunte ao seu pai quem quer a estrada de Vila Alva vazia.
+— Posso ir como o senhor quiser, a estrada é de Hugo.
 
-Por um instante ela fica muito quieta, as mãos fechadas na saia. Depois solta o ar pelo nariz, quase um riso seco.
+Hugo pega a taça. Gira o vinho, uma vez, no mesmo sentido de sempre, e a boca já se abre para a frase que viria em seguida, aquela que a mesa ouviria. Não vem. Ele bebe.
 
-— Não preciso perguntar tudo a ele — diz. — A carta do meu pai chegou com o mensageiro do dia três. Entre o preço da lã e a saúde da minha tia, tem uma linha que eu li como fofoca de feira. — Ela olha para o chão de pedra do pátio, recita. — "O fardo de lã com o cervo dourado que a carroça levava apareceu à venda num mercado de Wishiru, por metade do preço." Meu pai achou que era um ladrão de estrada qualquer.
+— Mas acho que na próxima vez que Hugo for possa ficar complicado, não recomendo ir só.
 
-Na galeria, Mestre Ivo deixou de olhar o pátio e olha para ela.
+— Eu não fui só — diz Hugo, rápido demais. — Fui com os homens.
 
-Dante inclina a cabeça para a noiva.
+Dante continua:
 
-— A senhorita desceu sozinha para perguntar pelos seus. Isso honra a sua casa.
+— Afinal, seja quem for, acabou vendo o Hugo, mas a gente não conseguiu ver ele.
 
-Clara pisca. O rubor sobe pelas sardas antes que ela consiga impedir, e a voz, quando vem, sai um tom mais baixa do que a de quem ensaiou.
+O silêncio que fica é diferente do de antes. Hugo põe a taça na mesa sem barulho. Abre a mão, fecha a mão. Olha para o irmão, depois para o pai, e quando fala, fala para o pai, sem o tom de quem provoca.
 
-— Honra, eu aceito. — Ela se recompõe, ergue o queixo. — Mas a linha da carta tem preço, senhor Dante. O que o seu irmão achar no bosque depois de amanhã, eu sei no mesmo dia. Por você, não pelo seu pai.
+— Ele vem do meu lado, então.
 
-Não espera resposta. Dá as costas, recolhe a saia acima da poeira e sobe de volta à galeria, onde Ivo a recebe com uma frase curta que ninguém ouve. Ela não responde a ele também.
+Junto à lareira apagada, Aden não se move. Só a cabeça, de olhos fechados, vira um pouco na direção de Edric, como quem espera para ouvir o que um rei decide.
 
----
+Edric limpa a boca com o lenço do falcão e o dobra antes de largar sobre a mesa.
 
-O jantar do visconde é na sala pequena, ao lado do gabinete, não no salão: uma mesa para quatro onde só três se sentam, pão, carne fria, vinho aguado. Greta não vem. Edric come pouco e não tosse; Hugo come muito e fala pouco. Por um tempo só se ouve a faca no prato.
+— Quem não se deixa ver tem medo de ser visto. Bom. — Os decretos vêm curtos, um atrás do outro. — Depois de amanhã, de manhã, vocês dois. Hugo comanda a estrada; ninguém discute ordem dele na frente dos homens. Meu terceiro vai ao lado, não atrás. Leva o dobro de homens do que levou hoje. — Ele olha para Hugo. — E ninguém de Wishiru vai junto. Nem o mago, nem a noiva, nem criado deles.
 
-Aden está de pé junto à lareira apagada, o manto branco quase tocando as cinzas, a cabeça voltada para Hugo. Um estalo curto, de lenha que não está queimando, e a voz chega baixa, em três batidas:
+Hugo assente uma vez. A mão em cima da mesa já não está fechada.
 
-*A mana do teu irmão é pouca. Na mão da espada, hoje, ela corre mais do que ontem. A tua lição pegou.*
+Edric volta a pegar a faca, mas não corta nada. O olhar azul-acinzentado pousa de novo em Dante, frio e atento, o olhar de quem pesa uma peça boa antes de mexê-la no tabuleiro.
 
-Hugo é quem quebra o silêncio, com a boca ainda cheia.
+— E a lã, meu terceiro. Quem te contou de Wishiru?
 
-— Garra de ferro e lama mandada — diz. — Não é bicho. É gente. Gente com mago.
-
-Edric põe o copo na mesa, devagar.
-
-— Isso é gente que quer a estrada vazia antes de eu ler um contrato em Wishiru. — Ele olha para Hugo. — Depois de amanhã você vai ao bosque. — Depois olha para o terceiro, e a voz fica mais baixa. — E você? Vai com seu irmão de novo, como professor? Ou fica aqui, onde a noiva e o mago podem te ver?
-
-Hugo não diz nada. Mas a mão dele, em cima da mesa, se fecha um pouco, e ele olha para o irmão como olhou na trilha do pomar.
-
-1. Ir de novo como professor: — Vou, meu pai. Atrás dele, como hoje.
-2. Ficar e deixar a estrada com Hugo: — Fico. A estrada é dele; a casa precisa de alguém aqui.
-3. Ir, mas com outro papel: — Vou. Mas desta vez, se a terra se mexer, eu respondo.
-4. Contar a linha da carta de Clara: — A lã dos Goldhart está à venda em Wishiru, meu pai.
-5. Perguntar a Aden, em pensamento: — Pai, e o que o senhor vê no meu pai?
+1. Dizer que foi Clara: — Foi a senhorita Clara, meu pai. Uma linha na carta do pai dela.
+2. Guardar a fonte: — Ouvi de quem não quer o nome no meio, meu pai. Basta que é verdade.
+3. Dizer, mas pedir discrição: — A senhorita Clara. E peço que fique entre nós; ela contou a mim.
+4. Responder a Hugo antes do pai: — Do teu lado, então. Mas quem dá ordem na estrada é você.
+5. Perguntar a Aden, em pensamento: — Pai, quem compra lã roubada em Wishiru?
 6. Outra ação (descreva)

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 6, noite, jantar a três: Edric pergunta se Dante vai de novo ao bosque com Hugo (decisão do jogador). Dante deve a Clara, no mesmo dia, o que Hugo achar (dia 8). Hugo volta ao bosque dia 8 de manhã (SCH0012)
-- **Escrito em:** 2026-10-20 02:42 UTC
+- **Próximo passo:** Dia 6, noite, ainda à mesa: Edric perguntou a Dante quem lhe contou que a lã dos Goldhart está à venda em Wishiru (decisão do jogador; fonte = Clara, F0057). Volta ao bosque decretada: dia 8 de manhã, Hugo no comando, Dante ao lado, dobro de homens, ninguém de Wishiru (SCH0012). Dante deve a Clara, no mesmo dia, o que Hugo achar
+- **Escrito em:** 2026-10-20 03:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

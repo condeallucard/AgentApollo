@@ -3,7 +3,7 @@
     "day": 162005,
     "minute": 345
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 3,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -189,13 +189,14 @@
     {
       "id": "SCH0012",
       "day": 162007,
-      "description": "Hugo volta ao Bosque Cinzento com os homens da estrada, de dia, por ordem do visconde",
+      "description": "Hugo volta ao Bosque Cinzento no comando, com o dobro de homens e Dante ao lado, por ordem do visconde; ninguém de Wishiru junto",
       "status": "pending",
       "event": {
         "type": "quest",
         "location": "loc_bosque_cinzento",
         "actors": [
-          "npc_hugo"
+          "npc_hugo",
+          "pc_dante"
         ],
         "importance": 5
       },

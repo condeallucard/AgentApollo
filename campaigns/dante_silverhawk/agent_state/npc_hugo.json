@@ -10,19 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Voltar ao Bosque Cinzento depois de amanhã com os homens",
-    "Ter o irmão na coluna, sem pedir",
+    "Voltar ao Bosque Cinzento depois de amanhã no comando",
+    "Ter o irmão do lado",
     "Cumprir o acordo"
   ],
-  "mood": "firme, querendo o irmão junto",
+  "mood": "ferido no orgulho, aliviado por baixo",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000081",
-    "decision": "Comandante da estrada: tira a conclusão em voz alta diante do pai; quer o irmão no bosque, sem pedir (a mão fecha, o olhar da trilha)",
+    "turn": "T000082",
+    "decision": "Orgulhoso e inseguro: o 'não recomendo ir só' fere, gira o vinho para provocar e se cala pelo acordo (sem brincadeiras com o irmão); defende-se uma vez ('fui com os homens') e depois pede ao pai, como quem afirma, o irmão do lado — é o que queria sem pedir",
     "uses_knowledge": [
-      "K0646"
+      "K0662",
+      "K0668",
+      "K0669"
     ]
   },
   "reflections": [
@@ -44,6 +46,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000081",
+  "last_appearance_turn": "T000082",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

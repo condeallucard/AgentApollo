@@ -2907,6 +2907,27 @@
         "day": 162005,
         "turn": "T000081"
       }
+    },
+    {
+      "belief": "No jantar, Dante diz ao pai: 'A lã dos Goldhart está à venda em Wishiru, meu pai.' Depois: 'Posso ir como o senhor quiser, a estrada é de Hugo. Mas acho que na próxima vez que Hugo for possa ficar complicado, não recomendo ir só. Afinal, seja quem for, acabou vendo o Hugo, mas a gente não conseguiu ver ele.' Hugo responde que não foi só, foi com os homens, e depois diz ao pai: 'Ele vem do meu lado, então.' Edric decreta: depois de amanhã de manhã vão os dois; Hugo comanda a estrada; Dante vai ao lado, não atrás; o dobro de homens; ninguém de Wishiru junto (nem o mago, nem a noiva, nem criado deles). Edric pergunta a Dante quem lhe contou de Wishiru",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000128",
+      "confidence": "high",
+      "id": "K0664",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000082"
+      }
     }
   ]
 }
