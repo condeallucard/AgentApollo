@@ -22,7 +22,15 @@ def holder_kind(holder: str) -> str:
         return "region"
     if holder.startswith("_faction_"):
         return "faction"
+    if holder.startswith("_group_"):
+        return "group"
     return "entity"
+
+
+def group_ok(c: Campaign, group) -> bool:
+    """Grupo de extras sem ficha (decisão do autor, 2026-10-20; achado do Grok Bot, dante_silverhawk T000092): quem, quantos, onde."""
+    return isinstance(group, dict) and bool(group.get("who")) and isinstance(group.get("size"), int) and group["size"] >= 1 \
+        and (not group.get("where") or c.location(group["where"]) is not None)
 
 
 def holder_valid(c: Campaign, holder: str) -> bool:
@@ -31,6 +39,8 @@ def holder_valid(c: Campaign, holder: str) -> bool:
         return c.location(holder[len("_region_") :]) is not None
     if kind == "faction":
         return c.faction(holder[len("_faction_") :]) is not None
+    if kind == "group":
+        return group_ok(c, c.load(holder_path(holder), {}).get("group"))
     return c.character(holder) is not None
 
 

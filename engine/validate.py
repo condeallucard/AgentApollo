@@ -627,9 +627,13 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
                 any(o.get("thread") == tid or tid in (o.get("fishing") or []) for o in turn.get("oracle") or []):
             dead += 1
     if dead >= int(rule.get("dead_scenes", 2)):
+        # com todas achadas, não há 'próxima revelação' (achado do Grok Bot, dante_silverhawk T000086)
+        owed = ("a próxima revelação por outro caminho" if pending else
+                "avanço numa pergunta aberta do quadro ou um passo concreto rumo à verdade" +
+                (f" (ou uma revelação nova ligada a uma pergunta aberta: o quadro tem {len(revs)} de {hi})" if len(revs) < hi else ""))
         rep.warn("THREAD_STALE", f"fio {tid}: {dead} cenas do fio seguidas sem mudança no quadro; a próxima cena do fio entrega "
-                                 "a próxima revelação por outro caminho, com custo (o mundo age), nunca a verdade inteira "
-                                 "(checks.json#mystery.dead_scenes)", "threads.json")
+                                 f"{owed}, com custo (o mundo age), nunca a verdade inteira (checks.json#mystery.dead_scenes)",
+                 "threads.json")
 
 
 def _validate_events(c: Campaign, rep: Report) -> None:

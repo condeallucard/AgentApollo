@@ -61,8 +61,8 @@
       "protocol": [
         "pesquisar o cânone da obra-fonte (habilidades, custos, limites, estágios, filosofia)",
         "traduzir cada grande poder em UMA disciplina deste sistema",
-        "mapear por EFEITO, não por nome",
-        "documentar na ficha: nome → efeito → custo → rank atual → estágio destravado"
+        "mapear por EFEITO, não por nome, ao traduzir a obra na criação; no lance, o elemento ou a escola que o jogador declara, também em outra língua ('Feuer' = fogo), vence o casamento por efeito com um poder herdado, e nome que não bate com a ficha ou cabe em duas disciplinas vira pergunta numa linha antes de aplicar (decisão do autor, 2026-10-20; achado do Grok Bot, dante_silverhawk T000089)",
+        "documentar na ficha: nome → efeito canônico (o da obra, com a fonte; a narração segue essa descrição) → custo → rank atual → estágio destravado"
       ],
       "starts_sealed": "a alma lembra o teto; o corpo começa perto do chão — reaprender o próprio auge",
       "names_are_pc_vocabulary": "técnicas mantêm nome e estética da obra, vocabulário EXCLUSIVO do PC; o mundo apelida com palavras próprias",
@@ -70,7 +70,7 @@
         "rule": "o som do poder herdado (coro, sino, trilha da obra) é ouvido por quem está na área do efeito, com o volume pela escala; quem está fora da área não ouve. Quem ouviu é testemunha (evento, conhecimento)", "variety": "o som segue o tipo e a escala de cada poder (um estalo, um zumbido, uma nota, um coro): o mesmo som em todo uso vira bordão; o maior e o mais sagrado ficam para o poder grande. A paleta concreta da obra é da mesa (memory/narration_dna.md; achado do Grok Bot, dante_silverhawk T000030–T000031)"},
       "release_stages": {
         "contida": {
-          "effect": "uso cotidiano, custo normal, discreto",
+          "effect": "uso cotidiano, custo normal, discreto: tem a aparência da disciplina que o hospeda (o que um mago comum faria) e quem vê não vê anomalia; efeito que só a obra-fonte tem declara a natureza e é inicial, com a fama (decisão do autor, 2026-10-20; achado do Grok Bot, dante_silverhawk T000089)",
           "cost_multiplier": 1
         },
         "inicial": {
@@ -98,7 +98,7 @@
         "source": "rpg_adaptation",
         "note": "SM XI-5 manda o custo de mana valer normalmente, mas a obra-fonte pode trazer um traço cujo efeito É eficiência (ex.: os Seis Olhos de Jujutsu Kaisen). O valor é do traço, negociado na criação, não da regra.",
         "field": "abilities.traits[].mechanics.heritage_cost_multiplier",
-        "rule": "0 < m ≤ 1; multiplica o custo (já com sobrecarga e liberação) de feitiços na disciplina de um poder herdado, com ou sem liberação; arredonda para cima, mínimo 1; vários traços: vale o menor. Fora do intervalo: BAD_COST_MULTIPLIER"
+        "rule": "0 < m ≤ 1; multiplica o custo (já com sobrecarga e liberação) de todo feitiço na disciplina que hospeda um poder herdado, com ou sem liberação (a disciplina inteira, não só o poder: 'feitiços da Herança' num traço se lê assim; decisão do autor, 2026-10-20); arredonda para cima, mínimo 1; vários traços: vale o menor. Fora do intervalo: BAD_COST_MULTIPLIER"
       },
       "body_and_barrier": {
         "source": "rpg_adaptation",

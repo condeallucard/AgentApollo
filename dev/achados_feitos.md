@@ -4,6 +4,23 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-20 · Grok Bot, `dante_silverhawk` T000086–T000096 (`origin/mestre-grokbot`, `abbee11`, `53bfb83`, `52042e2`) · **10 resolvidos**
+  com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t86_t93.md`.
+  - **Sobrecarga × escala (T000090):** a escala é da ficha; o rank efetivo sobe um degrau só no choque de potência pura,
+    até vantagem (`scale --potencia`; `ranks.json#scale_resolution.potency`); ⚙️ do `cast` diz isso.
+  - **Poder nomeado lido como Herança (T000089):** no lance, o elemento declarado vence o "mapear por efeito"; nome
+    ambíguo vira pergunta; efeito canônico na entrada (protocolo); ✨ do `cast` diz o poder herdado; redutor de custo
+    na disciplina inteira, escrito.
+  - **Contida vista (T000089):** passa por magia comum; efeito só da obra-fonte é inicial, com fama.
+  - **⚖️ na auditoria (T000088):** linha de mecânica, vai na narração.
+  - **`THREAD_STALE` com quadro cheio (T000086):** pede pergunta aberta ou passo rumo à verdade.
+  - **`mundo:` sem oponente (T000092):** só o piso narrativo, sem vantagem nem desvantagem de 1 rank.
+  - **Extras sem ficha (T000092):** portador `_group_<nome>` com `group: {who, size, where?}`.
+  - **Manter efeito (T000092–T000093):** grátis; segundo efeito CON 10; dano CON 10 + dano; sempre ligado fora
+    (`magic.json#sustain`).
+  - **Ficha × categoria social (T000093/T000096):** o ofício também sobe a faixa da tarefa (6 feitos casuais da dante mudariam; klein nenhum).
+  - **Ficha criada no turno (T000094):** o `check --turn` já a lê; a recusa sem `--turn` diz isso.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000069/T000074 (`origin/mestre-grokbot`, `797d114`) · **Horas do tutor ao
   ensinar (decisão do autor):** a aula soma na arte de quem ensina, taxa 1 com a própria forma ao lado ou lutando com
   o aluno, 0,5 só corrigindo; reason `ensino:<aluno>` (`progression.json#tutor.teaching_hours`, ponteiro na

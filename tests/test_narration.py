@@ -56,6 +56,9 @@ class NarrationAuditTest(SandboxCase):
         self.assertTrue(self.audit(narrative=mech, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
         self.assertFalse(self.audit(narrative=GOOD + "\n\nBruno mostra `npc_bruno` no mapa.", player_input="sigo o rastro",
                                     mentions=[PC, "npc_bruno"])["NO_IDS"])
+        # a linha ⚖️ do engine scale também é procedência (achado do Grok Bot, dante_silverhawk T000088)
+        scale = GOOD + "\n\n⚖️ escala: npc_bruno (espada avancado, rank da ficha) vs oponente (iniciante) → narrativo (rules/ranks.json)"
+        self.assertTrue(self.audit(narrative=scale, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
 
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])

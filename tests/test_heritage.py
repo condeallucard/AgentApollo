@@ -87,6 +87,20 @@ class HeritageTest(SandboxCase):
         self.assertIsNone(self.char()["abilities"]["traits"][-1]["locked_until"])
         self.assert_refused("SCHEMA", intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, path, "medio")])
 
+    def test_reading_the_player_and_the_contained_stage(self):
+        """Decisões do autor de 2026-10-20 (achados do Grok Bot, dante_silverhawk T000089–T000093), só regra: o 'mapear por
+        efeito' é da criação, e no lance o elemento declarado vence ('Feuer Bogen' virou Qual Kreis de terra); a contida passa
+        por magia comum; o redutor vale na disciplina inteira; manter efeito contínuo tem teste, e o sempre ligado fica de fora."""
+        her = self.u.rules("origins")["origins"]["heritage"]
+        self.assertIn("no lance, o elemento", " ".join(her["protocol"]))
+        self.assertIn("efeito canônico", " ".join(her["protocol"]))
+        self.assertIn("quem vê não vê anomalia", her["release_stages"]["contida"]["effect"])
+        self.assertNotIn("witnesses_fame", her["release_stages"]["contida"])
+        self.assertIn("disciplina inteira", her["cost_reduction"]["rule"])
+        sustain = self.u.rules("magic")["sustain"]
+        self.assertEqual(sustain["second_effect_dc"], 10)
+        self.assertIn("sempre ligado", sustain["rule"])
+
     def test_release_costs_and_ceiling(self):
         c = self.reopen()
         with self.assertRaises(EngineError) as ctx:
@@ -98,8 +112,13 @@ class HeritageTest(SandboxCase):
         c = self.reopen()
         first = magic.plan_cast(c, PC, "agua", "intermediario", release="inicial")["cast"]
         self.assertEqual((first["cost"], first["potency_multiplier"], first["effective_rank"]), (30, 2.0, "intermediario"))
-        total = magic.plan_cast(c, PC, "agua", "intermediario", release="total")["cast"]
+        res = magic.plan_cast(c, PC, "agua", "intermediario", release="total")
+        total = res["cast"]
         self.assertEqual((total["cost"], total["effective_rank"]), (75, "avancado"))
+        # achados do Grok Bot (dante_silverhawk T000089–T000090): o ✨ diz qual poder herdado a disciplina hospeda, e o ⚙️
+        # diz que a escala é da ficha, com o rank efetivo só no choque de potência (decisão do autor, 2026-10-20)
+        self.assertIn(f"liberação total de {total['heritage_power']}", res["line"])
+        self.assertIn("scale --potencia avancado", res["provenance"])
         with self.assertRaises(EngineError) as ctx:
             magic.plan_cast(c, PC, "agua", "iniciante", release="total", overcharge=20)
         self.assertEqual(ctx.exception.code, "BAD_OVERCHARGE")

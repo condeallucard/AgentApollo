@@ -430,7 +430,9 @@ adultos no nascimento (`CHILD_PARENTS`).
 }
 ```
 
-`holder` = id de entidade, `_region_<loc>` ou `_faction_<fac>`. O que um
+`holder` = id de entidade, `_region_<loc>`, `_faction_<fac>` ou `_group_<nome>` (extras sem ficha que viram ou
+ouviram: o primeiro saber leva `"group": {"who", "size", "where"?}`, gravado no arquivo; `know … --group --size
+--where`). O que um
 NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
 facções de `faction_ids`. `source: told` exige `via`: o id de quem contou, ou
 `"fora:<quem>"` para quem não tem ficha (ex.: `fora:barão Goldhart`), que não
