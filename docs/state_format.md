@@ -653,7 +653,9 @@ no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
 e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
 `ACT_CUT_TWICE`).
 `mentions` também registra a aparição de cada NPC com agent state
-(`last_appearance_turn`, rotação de elenco). O engine
+(`last_appearance_turn`, rotação de elenco; do patrono, `last_blessing_turn`).
+`blessing_deferred` (motivo) adia uma vez a bênção devida do patrono de graça
+(`rules/origins.json#patron.unasked_offer`; gravado no agent state dele). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,
 `clock_after`, `assigned` (ids gerados), `world_tick` (relatório do
 tick, se o dia mudou) e `seal` (sha256 do registro sem o selo; turno

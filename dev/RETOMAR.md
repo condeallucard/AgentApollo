@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 28 primeiro. Chegou leva nova do Grok (aa3faf0, dante T000051–T000062), 5 abertos ainda não trabalhados: git diff b644847 aa3faf0 -- dev/achados_grokbot.md. São: convocação em cena sem registro (ordem relativa 'depois do desjejum'); AGENCY falso dentro de fala de NPC; 'Pai' ambíguo no menu (pai x patrono); errata de menu de turno selado; e a bênção devida do graca_livre, que o Grok reescreveu com a intenção atribuída ao autor (livre quando quiser, com mínimo garantido depois do PATRON_STINGY e máximo contra o excesso) e que contradiz a decisão do pop-up de 2026-10-19 (oferta na cena em que ele age, 00d222e): mostrar os dois lados e perguntar ao autor de novo. Feito e no main: replay da poda (00d222e) e Grok T48–T52 (7eaaf79). Regras agnósticas; orçamento 178 948 de 179 000. Perguntar se colou o OOC e o recado das levas da noite de 2026-10-19. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-19 23:39 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 28 primeiro. Leva 28 feita e no main: os 5 do Grok do T000051–T000067 (aa3faf0, feaa2ab) com as decisões do autor; bênção do patrono graca_livre livre quando quiser, com mínimo (o apply recusa a cena em que ele aparece passado o limiar) e uma válvula (set blessing_deferred), sem teto; AGENCY só na prosa do narrador; 'Pai' no menu vai pelo nome; convocação = schedule +0|+1 --at; errata de menu sem comando. Registro em docs/research/grokbot_dante_t51_t67.md. Regras 178 987 de 179 000. Perguntar se colou o OOC (recusa nova no topo: a klein está além do limiar desde T194) e o recado ao Grok desta leva. Dar git fetch: Grok lido até feaa2ab. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-20 00:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

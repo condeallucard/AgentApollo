@@ -179,15 +179,15 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    turno que emenda no seguinte vai sem (`menu: null`). As
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
-   ou de corte, incluir leitura de facções.
+   ou de corte, incluir leitura de facções. Título que serve a dois na
+   cena ("Pai": o de sangue e o patrono) vai pelo nome.
    **Opção é ação ou fala do PC sobre o que já está gravado, nunca
    resultado.** Nem a opção nem a pergunta ao jogador carregam fato do
    mundo que ainda não existe: "conta a outra pista", "tenho novidade",
    "o que ele achou". Antes de escrever, pergunte "isso está no estado?";
    se não está, a opção vira a ação de buscar ("ir perguntar",
-   "procurar no arquivo"). Se o jogador já escolheu uma opção assim, não
-   se pesca o fato com oráculo: o que não existe sai por `/retcon` da fala,
-   ou o PC diz o que de fato sabe.
+   "procurar no arquivo"). Se foi escolhida, o fato sai por `/retcon` da
+   fala ou o PC diz o que sabe.
    **Opção não tira do PC o que a ficha lhe dá** (SM §39 erro 32): nada de
    abrir ou desligar poder sempre ligado como preço ou condição para agir,
    nem de opção que contrarie o estilo de luta da régua 📏

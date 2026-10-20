@@ -62,6 +62,19 @@ class NarrationAuditTest(SandboxCase):
         for code in ("MENU", "AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):
             self.assertFalse(checks[code], code)
 
+    def test_agency_reads_only_the_narrator(self):
+        """Achado do Grok Bot (dante_silverhawk T000057, T000067): «— Você pensa como um senhor» é o NPC falando, e a opção
+        do menu com a fala do PC («— O que você acha…») é escolha do jogador; sentir ou decidir pelo PC (SM §38-A) é a
+        prosa do narrador, também no trecho entre falas da mesma linha."""
+        said = {"player_input": "sigo o rastro até a cerca", "mentions": [PC, "npc_bruno"]}
+        for line in ("— Você pensa como um senhor, meu terceiro — diz Bruno.", "— Fica.\n— Você sabe que não, menina.",
+                     "Bruno ri. “Você acha que eu não vi?”"):
+            self.assertTrue(self.audit(narrative=line + "\n\n" + GOOD, **said)["AGENCY"], line)
+        menu = GOOD.replace("3. Falar com Bruno", "3. — O que você acha que eu segurei?")
+        self.assertTrue(self.audit(narrative=menu, **said)["AGENCY"])
+        for line in ("Você pensa no irmão e volta.", "Bruno ri. — Não. — E você sente o frio subir pela nuca."):
+            self.assertFalse(self.audit(narrative=line + "\n\n" + GOOD, **said)["AGENCY"], line)
+
     def test_declared_speech_is_not_recap_and_dialogue_has_no_ceiling(self):
         # policies/narration.md §1 (fala declarada em discurso direto) × §2 (não recapitular; sem teto rígido)
         said = "Pode cortar o dinheiro, tio. Eu me viro sozinho."

@@ -309,20 +309,30 @@ class CreationStateTest(SandboxCase):
                                                                                "mood": None, "next_initiative": None, "last_decision": None,
                                                                                "reflections": []})],
                   mentions=[PC, "npc_patrono"])
-        for _ in range(9):
-            self.play(mentions=["npc_patrono"])  # aparece e só comenta
+        for _ in range(9):  # aparece e só comenta, sem recusa até o aviso do limiar de 'presente'
+            if "PATRON_STINGY" in [w["code"] for w in validate_campaign(self.reopen()).warnings]:
+                break
+            self.play(mentions=["npc_patrono"])
         codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
         self.assertIn("PATRON_STINGY", codes)
         stingy = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PATRON_STINGY")
         self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador (achado do Grok Bot, dante T000020)
-        # gatilho observável, não a importância que o próprio GM dá (decisão do autor de 2026-10-19, replay da poda T000207)
-        self.assertIn("na próxima cena em que ele age", stingy)
         self.assertNotIn("scene_importance_min", self.u.rules("origins")["patron"]["unasked_offer"])
         self.assertNotIn("PATRON_SILENT", codes)
+        # decisão do autor de 2026-10-19 (achado do Grok Bot, dante T000060), que troca a obrigação em toda cena em que ele
+        # age: livre quando quiser; passado o limiar, a cena em que ele aparece, mesmo sem agir, traz uma ou o apply recusa
+        self.play()  # ausente: a contagem segue, nada é devido
+        self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"])
+        res = self.play(mentions=["npc_patrono"], blessing_deferred="ele só passa ao fundo do velório")  # a válvula: uma vez
+        self.assertEqual(self.c.load("agent_state/npc_patrono.json")["blessing_deferred"]["turn"], res["turn"])
+        self.assertIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])  # não zera
+        self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"], blessing_deferred="de novo")  # sem válvula
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
         self.play(events=[gift], mentions=["npc_patrono"])
         self.assertNotIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assertNotIn("blessing_deferred", self.c.load("agent_state/npc_patrono.json"))
+        self.assertIn("passageira", self.u.rules("origins")["patron"]["unasked_offer"]["rule"])
 
 
 class WorldStructuresTest(SandboxCase):

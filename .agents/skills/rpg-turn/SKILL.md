@@ -47,7 +47,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    `memory.*`, `time.*`, `mentions`, `narrative --from <arquivo>`). Feito público do PC, importância ≥ 6:
    `--extra '{"feat": true, "feat_rank": "B"}'`; eco do mundo: `"echo_of"` + `"echo_kind"`
    (`rules/social.json#victory_echo`); recompensa que muda a ficha: `"reward_of"` + `"reward"`
-   (`rules/rewards.json`; 🎁 no `turn new` = devida). Dormiu num turno composto? `set time.rest full_sleep`
+   (`rules/rewards.json`; 🎁 no `turn new` = devida). Compromisso marcado em cena ("depois do
+   desjejum") é `schedule +0|+1 … --at <período> --actors <id> --agenda`. Dormiu num turno composto? `set time.rest full_sleep`
    e a recuperação de PV/mana no mesmo turno. A `narrative` é o texto inteiro que o jogador vê, com 🎲/⚙️
    e o menu 5 + 1.
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada gravado;

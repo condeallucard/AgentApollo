@@ -80,7 +80,10 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
     leaks = sorted(set(m.group(0) for m in IDS.finditer(prose_lines)))
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
-    agency = [m.group(0) for p in rules["agency_patterns"]["patterns"] for m in re.finditer(p, text, re.I)]
+    # fala e opção do menu não são o narrador (achado do Grok Bot, dante_silverhawk T000057, T000067); linha a linha porque
+    # duas falas no mesmo bloco inverteriam os trechos pares do _narration_only
+    narrator = "\n".join(_narration_only(ln) for ln in text.splitlines() if not re.match(r"\s*\d\.\s", ln))
+    agency = [m.group(0) for p in rules["agency_patterns"]["patterns"] for m in re.finditer(p, narrator, re.I)]
     add("AGENCY", not agency, f"decide/sente pelo PC: {', '.join(agency[:3])}" if agency else "")
     paras = _prose(text)
     if turn.get("relevant", True) and text:

@@ -35,11 +35,10 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   reação à primeira liberação total, orgulho e medo. A presença dele conta
   na rotação de elenco. Patrono `ativo`/`presente` mudo por arcos é
   violação (M4; o engine avisa `PATRON_SILENT`).
-- **De graça, ele oferece** (`rules/origins.json#patron.unasked_offer`):
-  com contrapartida `graca_livre`, toda cena em que ele age (nos `actors`,
-  não só testemunha) traz uma **bênção pequena oferecida sem pedido**, na
-  personalidade dele. Grave como evento com `"blessing": {"size": "pequena", "what": "…"}` e o patrono em
-  `actors` (sem oferta, o engine avisa `PATRON_STINGY`). No **marco de arco** e em **sonho** ele também oferece
+- **De graça (`graca_livre`), ele oferece** sem pedido, quando quiser, uma
+  **bênção pequena passageira** (dura a cena ou o dia; não vira item, carga
+  nem bônus guardado); o mínimo, a válvula e o registro estão em
+  `rules/origins.json#patron.unasked_offer` (`PATRON_STINGY`). No **marco de arco** e em **sonho** ele também oferece
   melhora de poder (técnica, atributo raro e coerente, artefato) no rank do
   feito (`asked_blessings.large_paths`, `rules/rewards.json`).
 - **O que ele sabe** (`#patron.knows`): vê **tudo o que tem mana** dentro da
