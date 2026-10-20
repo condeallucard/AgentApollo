@@ -1,0 +1,78 @@
+{
+  "turn": "T000072",
+  "session": "S0005",
+  "base_revision": 69,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 535
+  },
+  "player_input": "Confirmado pelo jogador: a nomeação do herdeiro é no castelo do castelão dos Eurus em Wishiru, diante do castelão",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "meta.config: confirmação do jogador (Daniel) sobre o lugar da nomeação do herdeiro (pergunta de lore respondida fora de cena); sem entidade de lugar nova (loc_wishiru é do cânone; o castelo fica sem nome)",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Confirmado pelo jogador (Daniel), 2026-10-19: a nomeação de Dante como herdeiro diante do castelão dos Eurus (F0021, fio thread_sucessao) acontece no castelo do castelão em Wishiru, a sede dele, diante dele; o castelo não tem nome registrado",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "fac_casa_eurus",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "politica",
+        "sucessao",
+        "agenda"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 70,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 535,
+    "label": "K450 Primavera 5, 08:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0054"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T01:26:09+00:00",
+  "seal": "b12673c2a11ffe04402a9c0b99cd0268f884ffcb88366d18c2cb8fb6aef5afde"
+}

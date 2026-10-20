@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber se o que há na pele do filho o machuca",
-    "Ficar entre Greta e o filho"
+    "Ficar entre Greta e o filho",
+    "Esperar o filho abrir o resto quando quiser"
   ],
-  "mood": "mãe que pergunta pouco para ouvir muito",
+  "mood": "aliviada, orgulhosa",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000071",
-    "decision": "Iniciativa do agendado: abre a conversa pelo que deduziu à mesa (a lição a Hugo) e troca o segredo inteiro por uma pergunta só, a que importa a ela: se a pele o machuca; deixa o filho responder o que quiser",
+    "turn": "T000073",
+    "decision": "Pela trajetória (troca o segredo inteiro por saber se ele está bem): a resposta basta; não pergunta mais, deixa a porta aberta e dá o conselho de quem sobreviveu à corte da casa: Greta estará na janela",
     "uses_knowledge": [
-      "K0561"
+      "K0571"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "trajectory": "mãe que confia; troca o segredo inteiro por saber se o filho está bem; entra no segredo se ele abrir a porta",
-  "last_appearance_turn": "T000071"
+  "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
+  "last_appearance_turn": "T000073"
 }

@@ -1,0 +1,76 @@
+{
+  "turn": "T000075",
+  "session": "S0005",
+  "base_revision": 72,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 495
+  },
+  "player_input": "checkpoint /fechar sem encerrar S0005: ganchos dos fios",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Checkpoint /fechar sem encerrar a sessão (a montagem cruzou o dia 5 para o 6; a cena do pátio continua): ganchos atualizados pela revisão (session review)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].hook",
+      "value": "Quarta carroça da estação: ao amanhecer do dia 6, o cavalo de um mercador do Sul voltou sozinho a Vila Alva, tirantes arrebentados, lama até o peito; Hugo, que comanda os homens da estrada, mandou selar e espera o irmão",
+      "reason": "checkpoint S0005: a carroça do dia 6"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Dante ensina a espada a Hugo sob acordo formal (F0053), agora no pátio à vista da casa; Greta e a galeria viram; a nomeação será no castelo do castelão dos Eurus em Wishiru (F0054), depois do conselho do dia 11",
+      "reason": "checkpoint S0005"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 73,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 495,
+    "label": "K450 Primavera 6, 08:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T01:28:06+00:00",
+  "seal": "51b441c74cb1d16bffc41f5214b291375f7205b8648e7a7de46b150c7ec1ef63"
+}

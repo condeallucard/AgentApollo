@@ -13,6 +13,7 @@
 
 ## Abertos
 
+- 2026-10-19 · dante_silverhawk T000069/T000074 · **Horas do tutor ao ensinar: a regra não diz.** `progression.json#tutor` só diz o que o ALUNO ganha (tempo normal, vantagem no feito, técnicas da escola); `#training_clock.hours_rule` conta «20 h de prática focada em cena». Nada diz se o tutor que ensina soma horas na própria arte, nem a que taxa. O jogador (Daniel, t75u) pede que ensinar dê ao menos tempo de treino a Dante, e que treinar junto é rotina dele. Joguei assim (T000069 +0,75 h; T000074 +1,5 h): ensino em que o tutor faz a própria forma ao lado conta inteiro na arte dele. · Sugestão: uma linha em `#tutor` (ex.: `tutor_hours`): ensinar com prática própria em paralelo (forma, luta com o aluno) conta como prática focada, taxa 1; ensinar só olhando e corrigindo conta a uma taxa menor (ex.: 0,5) ou nada; o `reason` do `inc training.<arte>.hours` diz «ensino:<aluno>» para o audit.
 ## Resolvidos
 
 - 2026-10-19 · dante_silverhawk T000051–T000067 · **5 resolvidos no main** (Dev: `b045fc2`; registro em `docs/research/grokbot_dante_t51_t67.md`):

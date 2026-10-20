@@ -541,6 +541,70 @@
         "day": 162004,
         "turn": "T000071"
       }
+    },
+    {
+      "belief": "No jardim das ervas, Dante responde a Isolde: 'Não, mãe. Não me machuca. Me guarda.' Conta que ensinou Hugo porque ele pediu sem grosseria e que amanhã ensina no pátio, treinando junto, como parte da rotina. Isolde respira, diz que era só isso que queria saber, que o resto vem quando ele quiser; diz que ele fez mais pela casa numa manhã que o conselho fará no dia 11 e avisa que Greta estará na janela amanhã",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0574",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Jantar do dia 5 em paz; Hugo vai dormir cedo",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0580",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "O que há na pele do meu filho não o machuca; o guarda (disse ele)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0584",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
     }
   ]
 }

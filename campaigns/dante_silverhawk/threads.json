@@ -5,7 +5,7 @@
       "title": "Dois herdeiros e um terceiro filho",
       "nature": "politico",
       "status": "active",
-      "hook": "Dia 5: Hugo pediu ao irmão, sozinho no campo, que lhe ensine a espada antes de Wishiru, para não ser o irmão que cai; Edric prepara a viagem (cavalos, contas) para depois do conselho do dia 11; só terra à vista em Wishiru",
+      "hook": "Dante ensina a espada a Hugo sob acordo formal (F0053), agora no pátio à vista da casa; Greta e a galeria viram; a nomeação será no castelo do castelão dos Eurus em Wishiru (F0054), depois do conselho do dia 11",
       "clock": {
         "segments": 6,
         "filled": 2,
@@ -64,12 +64,12 @@
       "title": "As carroças do Bosque Cinzento",
       "nature": "aventura",
       "status": "active",
-      "hook": "A carroça dos Goldhart sumiu com cocheiro e tudo na estrada do Bosque Cinzento, a terceira na estação",
+      "hook": "Quarta carroça da estação: ao amanhecer do dia 6, o cavalo de um mercador do Sul voltou sozinho a Vila Alva, tirantes arrebentados, lama até o peito; Hugo, que comanda os homens da estrada, mandou selar e espera o irmão",
       "clock": {
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 7,
-        "next_tick_day": 162005
+        "next_tick_day": 162012
       },
       "on_complete": "Os mercadores do Sul desviam da estrada de Vila Alva, e o pedágio da ponte seca",
       "related": [

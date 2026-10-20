@@ -953,6 +953,28 @@
         "day": 162004,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0054",
+      "statement": "Confirmado pelo jogador (Daniel), 2026-10-19: a nomeação de Dante como herdeiro diante do castelão dos Eurus (F0021, fio thread_sucessao) acontece no castelo do castelão em Wishiru, a sede dele, diante dele; o castelo não tem nome registrado",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "fac_casa_eurus",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "politica",
+        "sucessao",
+        "agenda"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000072",
+        "day": 162004,
+        "by": "gm"
+      }
     }
   ]
 }

@@ -2445,6 +2445,130 @@
         "day": 162004,
         "turn": "T000071"
       }
+    },
+    {
+      "belief": "No jardim das ervas, Dante responde a Isolde: 'Não, mãe. Não me machuca. Me guarda.' Conta que ensinou Hugo porque ele pediu sem grosseria e que amanhã ensina no pátio, treinando junto, como parte da rotina. Isolde respira, diz que era só isso que queria saber, que o resto vem quando ele quiser; diz que ele fez mais pela casa numa manhã que o conselho fará no dia 11 e avisa que Greta estará na janela amanhã",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0573",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Tarde do dia 5: Dante treina no campo atrás do pomar, terra sem canto (~2 h) e a forma do rei com espada de madeira (~1 h)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0575",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Jantar do dia 5 em paz; Hugo vai dormir cedo",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0576",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Dante ensina a espada a Hugo no pátio, à vista da casa, e treina a forma dele ao lado; Hugo obedece sem uma palavra",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000113",
+      "confidence": "high",
+      "id": "K0589",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "No pátio, Leon conta a Hugo, alto, a notícia do ferrador: cavalo de tiro voltou sozinho a Vila Alva ao amanhecer, sem carroça, tirantes arrebentados, lama até o peito, de um mercador do Sul que saiu ontem pela estrada do Bosque Cinzento. Hugo diz 'A estrada é minha', manda selar os cavalos, mas não se mexe e diz ao irmão: 'O treino acaba quando você disser.'",
+      "about": [
+        "npc_leon",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000114",
+      "confidence": "high",
+      "id": "K0592",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Quarta carroça da estação: o cavalo de tiro de um mercador do Sul voltou sozinho a Vila Alva ao amanhecer do dia 6, tirantes arrebentados, lama até o peito",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_leon",
+      "id": "K0600",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
     }
   ]
 }

@@ -1043,6 +1043,32 @@
         "day": 162004,
         "turn": "T000070"
       }
+    },
+    {
+      "belief": "Jantar do dia 5 em paz; Hugo vai dormir cedo",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0579",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
     }
   ]
 }

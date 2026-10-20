@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
+    "Ir à estrada do Bosque Cinzento com os homens",
     "Cumprir o acordo com o irmão",
-    "Saber pelo que e por quem luta",
-    "Levar água e gente ao pátio amanhã"
+    "Não parecer fraco"
   ],
-  "mood": "pensativo, compromisso",
+  "mood": "urgente, contido pelo acordo",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000070",
-    "decision": "Pelo acordo (sem piada) e pela trajetória: aceita o pátio público como o 'que vejam eu levantar' dele; a frase de por quem luta o acerta (comanda os homens da estrada, F0037) e ele admite em voz alta que achava que sabia",
+    "turn": "T000074",
+    "decision": "Pela responsabilidade (comanda os homens da estrada, F0037) quer ir já; pelo acordo, deixa ao irmão encerrar a lição",
     "uses_knowledge": [
-      "K0552"
+      "K0557"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000071",
+  "last_appearance_turn": "T000074",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

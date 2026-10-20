@@ -1,0 +1,210 @@
+{
+  "turn": "T000073",
+  "session": "S0005",
+  "base_revision": 70,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 535
+  },
+  "player_input": "“— Não, mãe. Não me machuca. Me guarda.” (e explica, sem fala dada: ensinou Hugo porque ele pediu sem ser grosseiro; amanhã treina no pátio, treinando junto, parte da rotina)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_isolde"
+    ],
+    "summary": "A Isolde: 'Não, mãe. Não me machuca. Me guarda.' Explica (relatado) que ensinou Hugo porque ele pediu sem grosseria e que amanhã treina no pátio, treinando junto, parte da rotina. Depois, o resto do dia 5",
+    "thread": "thread_segredo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala de Dante sem correção; explicação relatada (sem fala inventada). Isolde por rpg-npc-act; sem teste. A cena do jardim fecha sem pendência: segue ao próximo fato relevante (manhã do dia 6, SCH0011 e SCH0002). Treino de rotina: +2 h terra, +1 h espada. Sono pleno",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Pela trajetória (troca o segredo inteiro por saber se ele está bem): a resposta basta; não pergunta mais, deixa a porta aberta e dá o conselho de quem sobreviveu à corte da casa: Greta estará na janela",
+      "uses_knowledge": [
+        "K0571"
+      ],
+      "agent_state": {
+        "mood": "aliviada, orgulhosa",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Esperar o filho abrir o resto quando quiser"
+        ],
+        "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar"
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 2,
+      "reason": "treino em cena: tarde do dia 5, terra sem canto (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 1,
+      "reason": "treino em cena: tarde do dia 5, forma do rei (progression.json#training_clock.hours_rule)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "O que há na pele do meu filho não o machuca; o guarda (disse ele)",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jardim das ervas, Dante responde a Isolde: 'Não, mãe. Não me machuca. Me guarda.' Conta que ensinou Hugo porque ele pediu sem grosseria e que amanhã ensina no pátio, treinando junto, como parte da rotina. Isolde respira, diz que era só isso que queria saber, que o resto vem quando ele quiser; diz que ele fez mais pela casa numa manhã que o conselho fará no dia 11 e avisa que Greta estará na janela amanhã",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    },
+    {
+      "type": "training",
+      "summary": "Tarde do dia 5: Dante treina no campo atrás do pomar, terra sem canto (~2 h) e a forma do rei com espada de madeira (~1 h)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Jantar do dia 5 em paz; Hugo come muito e cedo pede licença para dormir; Dante cortês com todos",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "public_summary": "Jantar do dia 5 em paz; Hugo vai dormir cedo"
+    }
+  ],
+  "memory": {
+    "episodic": "Jardim: 'Não me machuca. Me guarda.'; Isolde não pergunta mais e avisa que Greta estará na janela amanhã. Tarde de treino; jantar em paz",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1250,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "amanhecer do dia 6, Solar Silverhawk",
+    "situation": "Montagem: amanhece o dia 6; lição de Hugo no pátio pela manhã (SCH0011)",
+    "last_image": "Isolde de volta aos canteiros, salvando a sálvia",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_isolde",
+    "npc_hugo",
+    "npc_greta",
+    "npc_edric",
+    "npc_leon",
+    "npc_clara",
+    "npc_ivo",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162004,
+    "to_day": 162005,
+    "report": [
+      "🧵 fio 'As carroças do Bosque Cinzento' 3/6",
+      "📅 agendado: Outra carroça some no Bosque Cinzento"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_greta age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": [
+      "E000112"
+    ]
+  },
+  "revision_after": 71,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 345,
+    "label": "K450 Primavera 6, 05:45"
+  },
+  "assigned": {
+    "events": [
+      "E000109",
+      "E000110",
+      "E000111",
+      "E000112"
+    ],
+    "knowledge": [
+      "K0573",
+      "K0574",
+      "K0575",
+      "K0576",
+      "K0577",
+      "K0578",
+      "K0579",
+      "K0580",
+      "K0581",
+      "K0582",
+      "K0583",
+      "K0584"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T01:26:32+00:00",
+  "seal": "cd2ca2e7a8b3d8d827bdab9e2d3b327eb566e2fb3d1643bf09bc10e5e416fbd7"
+}

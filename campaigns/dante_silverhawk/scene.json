@@ -1,31 +1,36 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "manhã do dia 5, jardim das ervas atrás da capela do Solar Silverhawk",
+  "time_label": "manhã do dia 6, pátio de treino do Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_isolde",
+    "npc_hugo",
+    "npc_leon",
+    "npc_otto",
+    "npc_mila",
+    "npc_clara",
+    "npc_ivo",
     "npc_aden"
   ],
-  "situation": "A sós com Isolde no jardim das ervas; ela perguntou se o que há na pele de Dante o machuca. Aden sentado no muro do jardim. Amanhã de manhã: lição de Hugo no pátio; no mesmo dia, a carroça do Bosque Cinzento (SCH0002)",
+  "situation": "No pátio, fim da lição interrompida: Leon trouxe a notícia da quarta carroça do Bosque Cinzento; Hugo mandou selar os cavalos e espera o irmão encerrar o treino. Assistem Mila, Otto, dois guardas, Clara e Ivo; Greta saiu da janela. Aden no degrau da arcada",
   "recent": [
-    "Dia 4: treino espada e terra; Mila vigia; Dante cortês com Clara, Ivo, criados e família",
-    "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru",
     "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum",
     "Na trilha: lição de amanhã no pátio; corpo, mente e alma; 'perdeu antes de erguer a espada'; Hugo: 'ou achava que lutava'. Desjejum em paz",
-    "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere"
+    "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere",
+    "Jardim: 'Não me machuca. Me guarda.'; Isolde não pergunta mais e avisa que Greta estará na janela amanhã. Tarde de treino; jantar em paz",
+    "Pátio: segunda lição à vista da casa, Dante treinando ao lado; notícia da quarta carroça (cavalo com lama até o peito); Hugo: 'O treino acaba quando você disser.'"
   ],
-  "last_image": "Isolde de mãos sujas de terra, os olhos no antebraço do filho",
+  "last_image": "Hugo de espada de madeira na mão, o peito subindo, esperando a palavra do irmão",
   "pending_menu": {
     "options": [
-      "Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.",
-      "Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.",
-      "Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.",
-      "Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.",
-      "Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?"
+      "Encerrar a lição e ir com Hugo à estrada: — Acabou por hoje. Vamos ver essa lama.",
+      "Encerrar a lição e deixar Hugo ir sozinho: — Vá. A estrada é sua. Me conte o que vir.",
+      "Mandar Leon ao ferrador antes de qualquer cavalo: — Leon, traga o cavalo e o menino aqui.",
+      "Pedir que todos esperem o visconde: — Ninguém sai antes do meu pai saber.",
+      "Perguntar a Aden, em pensamento: — Pai, o senhor vem comigo ao Bosque?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000071"
+    "served_turn": "T000074"
   },
   "pending_question": null,
-  "updated_turn": "T000071"
+  "updated_turn": "T000075"
 }

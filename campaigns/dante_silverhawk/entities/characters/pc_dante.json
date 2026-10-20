@@ -494,12 +494,12 @@
   },
   "training": {
     "espada": {
-      "hours": 7.75,
+      "hours": 10.25,
       "target_rank": "imperial",
       "tutor": null
     },
     "terra": {
-      "hours": 5.75,
+      "hours": 7.75,
       "target_rank": "imperial",
       "tutor": null
     }

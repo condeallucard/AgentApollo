@@ -1112,6 +1112,150 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jardim das ervas, Dante responde a Isolde: 'Não, mãe. Não me machuca. Me guarda.' Conta que ensinou Hugo porque ele pediu sem grosseria e que amanhã ensina no pátio, treinando junto, como parte da rotina. Isolde respira, diz que era só isso que queria saber, que o resto vem quando ele quiser; diz que ele fez mais pela casa numa manhã que o conselho fará no dia 11 e avisa que Greta estará na janela amanhã",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000109",
+      "turn": "T000073",
+      "day": 162005,
+      "minute": 345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Tarde do dia 5: Dante treina no campo atrás do pomar, terra sem canto (~2 h) e a forma do rei com espada de madeira (~1 h)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000110",
+      "turn": "T000073",
+      "day": 162005,
+      "minute": 345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Jantar do dia 5 em paz; Hugo come muito e cedo pede licença para dormir; Dante cortês com todos",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "public_summary": "Jantar do dia 5 em paz; Hugo vai dormir cedo",
+      "id": "E000111",
+      "turn": "T000073",
+      "day": 162005,
+      "minute": 345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Uma carroça de mercadores do Sul some no Bosque Cinzento; o cavalo volta sozinho a Vila Alva",
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "offscreen": true,
+      "day": 162005,
+      "id": "E000112",
+      "turn": "T000073",
+      "minute": 345,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Segunda lição de espada a Hugo no pátio de treino, à vista: dois guardas da estrada com boneco de palha e tina, Otto com água; Dante corrige pé, ombro e respiração e faz ao lado a forma do rei inteira com espada de madeira (~1h30), só espada, sem pedra nem luz. Assistem criados, Mila, Clara e Ivo da galeria, Greta da janela",
+      "witnesses": [
+        "npc_mila",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "public_summary": "Dante ensina a espada a Hugo no pátio, à vista da casa, e treina a forma dele ao lado; Hugo obedece sem uma palavra",
+      "fulfills": "SCH0011",
+      "id": "E000113",
+      "turn": "T000074",
+      "day": 162005,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, Leon conta a Hugo, alto, a notícia do ferrador: cavalo de tiro voltou sozinho a Vila Alva ao amanhecer, sem carroça, tirantes arrebentados, lama até o peito, de um mercador do Sul que saiu ontem pela estrada do Bosque Cinzento. Hugo diz 'A estrada é minha', manda selar os cavalos, mas não se mexe e diz ao irmão: 'O treino acaba quando você disser.'",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_ivo",
+        "npc_greta"
+      ],
+      "actors": [
+        "npc_leon",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000114",
+      "turn": "T000074",
+      "day": 162005,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

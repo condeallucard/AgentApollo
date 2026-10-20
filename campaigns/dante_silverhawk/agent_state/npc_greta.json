@@ -11,18 +11,18 @@
   "plan": null,
   "intentions": [
     "Proteger Hugo de si mesmo",
-    "Fazer o conselho curto, pela casa",
-    "Medir o que o terceiro quer com Hugo"
+    "Medir o que o terceiro quer com Hugo",
+    "Que Edric segure Hugo longe do bosque"
   ],
   "mood": "fria, atenta ao filho",
   "next_initiative": {
-    "day": 162005
+    "day": 162007
   },
   "last_decision": {
-    "turn": "T000070",
-    "decision": "Repara no pulso vermelho de Hugo e no silêncio dele; não pergunta à mesa",
+    "turn": "T000074",
+    "decision": "Iniciativa vencida, 'medir o que o terceiro quer com Hugo': assiste da janela, como Isolde previu; com a notícia, sai do vidro (vai ao marido)",
     "uses_knowledge": [
-      "K0537"
+      "K0559"
     ]
   },
   "reflections": [
@@ -35,6 +35,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000071",
+  "last_appearance_turn": "T000074",
   "trajectory": "madrasta que mede o terceiro; pode virar aliada se ele proteger Hugo, inimiga se o rebaixar"
 }

@@ -1149,6 +1149,91 @@
         "day": 162004,
         "turn": "T000070"
       }
+    },
+    {
+      "belief": "Jantar do dia 5 em paz; Hugo vai dormir cedo",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0577",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Dante ensina a espada a Hugo no pátio, à vista da casa, e treina a forma dele ao lado; Hugo obedece sem uma palavra",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000113",
+      "confidence": "high",
+      "id": "K0590",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "No pátio, Leon conta a Hugo, alto, a notícia do ferrador: cavalo de tiro voltou sozinho a Vila Alva ao amanhecer, sem carroça, tirantes arrebentados, lama até o peito, de um mercador do Sul que saiu ontem pela estrada do Bosque Cinzento. Hugo diz 'A estrada é minha', manda selar os cavalos, mas não se mexe e diz ao irmão: 'O treino acaba quando você disser.'",
+      "about": [
+        "npc_leon",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000114",
+      "confidence": "high",
+      "id": "K0599",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Quarta carroça da estação perdida na estrada que meus homens guardam: o cavalo voltou sozinho com lama até o peito",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_leon",
+      "id": "K0601",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000074"
+      }
     }
   ]
 }

@@ -1,52 +1,46 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · manhã*
+*Solar Silverhawk, Vila Alva · primavera de K450, dias 5 e 6 · do jardim das ervas à manhã seguinte*
 
-A trilha do pomar volta ao Solar entre as macieiras, e os dois irmãos a fazem lado a lado, cada um com uma espada de madeira no ombro. Aden vem atrás, alguns passos, o manto branco arrastando no capim molhado sem molhar a barra.
+— Não, mãe. Não me machuca. Me guarda.
 
-— Amanhã, no Pátio. Leve água e gente para te ajudar.
+Isolde fica um instante parada, as mãos sujas de terra no avental. Depois solta o ar devagar, como quem pousa uma coisa pesada que carregou por dois dias.
 
-Hugo ergue uma sobrancelha. "Gente", repete, e a piada que viria depois disso fica presa atrás dos dentes. Ele só assente: o pátio é onde caiu, e é onde quer ser visto de pé.
+— Então era só isso que eu queria saber. — O sorriso pequeno volta. — O resto vem quando você quiser, Dan.
 
-Dante continua, sem mudar o passo:
+Dante conta a ela, sem pressa, que ensinou Hugo porque o irmão pediu, e pediu sem grosseria; que amanhã a lição é no pátio, e que lhe serve, porque ele treina junto, é parte da rotina dele.
 
-— Fortaleça seu corpo, mente e alma. Se não sabe o que é isso, procure você mesmo saber.
+— Hugo pediu. — Isolde repete, e a ironia leve aparece na voz. — Você fez mais pela casa numa manhã do que o conselho vai fazer no dia onze. — Ela se ajoelha de novo no canteiro e volta às ervas daninhas, sem olhar para cima. — Amanhã, Greta vai estar na janela. Ensine o filho dela como se ela estivesse do lado.
 
-— Corpo eu sei — resmunga Hugo. Não diz nada das outras duas. Fica com elas, mastigando, por uns vinte passos.
+No muro do jardim, Aden ouve com a cabeça baixa, os olhos fechados, e não diz nada.
 
-Dante continua:
+A tarde é de treino, no campo atrás do pomar: duas horas de terra sem canto, uma de espada. O jantar passa em paz. Hugo come muito, cala muito e pede licença cedo para dormir.
 
-— Se você levanta uma espada sem saber pelo que luta ou por quem luta, principalmente na hora de defender sua família ou o que é seu, você perdeu antes de erguer a espada.
+---
 
-Hugo para no meio da trilha. A espada desce do ombro e fica pendurada na mão.
+O dia seis amanhece com sol fraco sobre o pátio de treino, e o pátio tem gente.
 
-— Eu luto pela casa. — Diz depressa, como quem responde a uma prova. Os homens da estrada, o soldo, o nome. Depois a voz baixa. — Ou achava que lutava.
+Hugo chegou antes do irmão. Trouxe dois homens da guarda da estrada, de couraça velha e cara de quem não entendeu a ordem, que carregam um boneco de palha e uma tina de água; Otto apareceu sozinho com um balde e uma concha, porque o senhor dele ia estar ali. Os criados que deveriam varrer o pátio varrem devagar. Mila está encostada na coluna da arcada, a mão no punho da espada curta. Na galeria de cima, Clara e Mestre Ivo assistem lado a lado; numa janela do segundo andar, atrás de um vidro, Greta. Aden está sentado no degrau da arcada, a dois passos de Mila, que não o vê, o manto branco dobrado sobre as pedras e as mangas vazias no colo.
 
-Ele olha para o irmão um instante, sem raiva, e retoma o passo.
+Dante faz a lição como no campo: o erro primeiro, depois o acerto. Hugo corta o boneco de palha, Dante corrige o pé, o ombro, a respiração. E enquanto o irmão repete os cortes, Dante faz os dele ao lado, a forma do rei inteira, devagar, cada passo terminando onde o próximo começa, a espada de madeira assobiando sempre a mesma nota. Só espada. Nenhuma pedra sobe, nenhuma luz acende. Os dois guardas param de olhar para o boneco e começam a olhar para o terceiro filho. Hugo não se vangloria, não brinca, não diz nada. Bebe a água que Otto oferece e volta ao boneco.
 
-Dante diz, já perto do portão do pomar:
+Uma hora e meia depois, a palha do boneco já está no chão em fiapos, quando o portão do pátio bate.
 
-— Vamos, minha mãe me espera depois.
+Leon atravessa as pedras quase correndo, o caderno das contas debaixo do braço, coisa que ninguém da casa lembra de ter visto. Vai direto a Hugo, mas fala alto o bastante para o pátio ouvir:
 
-— Vai. — Hugo abre o portão com o ombro. — A sua não gosta de esperar. A minha também não.
+— O ferrador da vila mandou o filho. Um cavalo de tiro voltou sozinho a Vila Alva ao amanhecer, sem carroça, com os tirantes arrebentados e lama até o peito. Era de um mercador do Sul que saiu ontem pela estrada do Bosque Cinzento.
 
-O desjejum passa em paz. Hugo chega suado, calado, e come sem uma farpa; não diz a ninguém onde esteve, e quando Leon olha a camisa dele, olha de volta até Leon baixar os olhos para o pão. Greta repara no pulso vermelho do filho, segura a xícara um instante a mais e não pergunta. Dante trata a mesa com a cortesia dos últimos dias. Isolde é a primeira a se levantar, com um aceno pequeno para o filho que diz "lá fora".
+Os dois guardas largam o boneco. Na galeria, Clara se inclina sobre o parapeito. Na janela, Greta desaparece do vidro.
 
-O jardim de ervas fica atrás da capela, protegido do vento por um muro baixo de pedra: canteiros de sálvia, alecrim, tomilho, arruda, cada um com uma plaquinha de madeira escrita na letra miúda de Isolde. O cheiro sobe com o sol. Ela está ajoelhada num canteiro, as mangas do vestido azul-claro arregaçadas, tirando ervas daninhas com a mão sem luva.
+Hugo fica imóvel um instante, a espada de madeira ainda na mão. É a quarta da estação. Os homens que guardam aquela estrada são dele.
 
-Aden para no portão do jardim e não entra. Senta-se no muro baixo, as mangas vazias caídas para fora, a cabeça voltada para Isolde, os olhos fechados. Um zumbido curto, de abelha que passa e some, e a voz dele chega baixa, em três batidas:
+— A estrada é minha — diz, para ninguém, e depois para os guardas: — Selem os cavalos.
 
-*Ela não veio buscar o teu segredo. Veio ver se ele te fere. A alma dela treme pelo filho, não pela casa.*
+Mas não se mexe. Vira-se para o irmão, o peito ainda subindo da lição, e espera. O acordo é dele também.
 
-Isolde sacode a terra das mãos e se levanta, sem pressa.
+— O treino acaba quando você disser.
 
-— Dan. — O sorriso pequeno, o que só aparece quando estão a sós. — Você ensinou seu irmão hoje de manhã. Não precisa negar: o pulso dele contou à mesa inteira, e ele segurava a colher como quem segurou uma espada por uma hora.
-
-Ela limpa as mãos no avental e chega perto, até o filho ficar à sombra dela, apesar de ser mais alto.
-
-— Eu disse que um dia você me contava. Não vim cobrar o dia. — Os olhos azuis, iguais aos dele, procuram o antebraço onde a safira do mago encostou. — Vim perguntar uma coisa só, e você me responde o que quiser. Isso que tem na sua pele… te machuca?
-
-1. Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.
-2. Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.
-3. Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.
-4. Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.
-5. Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?
+1. Encerrar a lição e ir com Hugo à estrada: — Acabou por hoje. Vamos ver essa lama.
+2. Encerrar a lição e deixar Hugo ir sozinho: — Vá. A estrada é sua. Me conte o que vir.
+3. Mandar Leon ao ferrador antes de qualquer cavalo: — Leon, traga o cavalo e o menino aqui.
+4. Pedir que todos esperem o visconde: — Ninguém sai antes do meu pai saber.
+5. Perguntar a Aden, em pensamento: — Pai, o senhor vem comigo ao Bosque?
 6. Outra ação (descreva)
