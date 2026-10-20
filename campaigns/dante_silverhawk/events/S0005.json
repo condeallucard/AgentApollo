@@ -1938,6 +1938,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante, na borda da pedreira: 'Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.' Hugo para e fica; os guardas se abaixam; Mila guarda o vigia atrás de uma pedra. Os cinco e a carroça somem a oeste pela estrada velha; ninguém os segue",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "id": "E000145",
+      "turn": "T000089",
+      "day": 162007,
+      "minute": 760,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "O sexto (homem de meia-idade, magro, manto de lã cor de barro, descalço, sem espada) chega ao alto da rampa, põe as palmas no chão e amolece a borda sob os guardas. Dante ergue o indicador e canta: 'Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz. Feuer Bogen.' Uma flecha de luz azul sobe e cai atrás do homem, no meio da rampa; com um estalo de corda e um zumbido baixo, muros de luz azul em arco, mais altos que três homens, fecham a borda, a rampa e o fundo da pedreira num anel, inclusive o chão; a lama para no muro e a borda volta a ser pedra. O homem não consegue mais chamar a terra; levanta-se, olha o anel e diz alto: 'Estrela azul. Me disseram que era história de cocheiro.' Um guarda reza a Milis de joelhos; o outro encara Dante; o vigia chora; Hugo, branco, diz baixo: 'Era verdade.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "public_summary": "Na pedreira do Bosque Cinzento o terceiro filho do visconde cantou palavras que não são de terra e disparou do dedo uma flecha de luz azul; muros de luz em anel prenderam o homem que fazia a lama",
+      "id": "E000146",
+      "turn": "T000089",
+      "day": 162007,
+      "minute": 760,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

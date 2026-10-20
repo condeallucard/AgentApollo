@@ -10,22 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar Dante no bosque",
-    "Vigiar o vigia preso",
-    "Vigiar o mago"
+    "Guardar Dante",
+    "Vigiar o vigia preso e o homem da lama"
   ],
-  "mood": "fria, satisfeita",
+  "mood": "fria, alerta",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Leal até o osso e de relatório curto: obedece sem discutir, contorna, pega o vigia sem deixá-lo gritar e o traz vivo como pedido",
+    "turn": "T000089",
+    "decision": "Já viu esta luz na Noite das Flechas Azuis: não olha para ela; olha para o homem da lama e guarda o vigia",
     "uses_knowledge": [
-      "K0707"
+      "K0726"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000088"
+  "last_appearance_turn": "T000089"
 }

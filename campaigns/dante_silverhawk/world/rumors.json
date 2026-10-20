@@ -96,6 +96,36 @@
       "delivered": [
         "loc_vila_alva"
       ]
+    },
+    {
+      "id": "R0004",
+      "about_event": "E000146",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Na pedreira velha do Bosque Cinzento o terceiro filho do visconde cantou e disparou do dedo uma flecha de luz azul que ergueu muros de luz e prendeu o homem que fazia a lama; um guarda rezou a Milis",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 162007,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 162008
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162037
+        },
+        {
+          "to": "loc_asura",
+          "day": 162097
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162372
+        }
+      ],
+      "delivered": []
     }
   ]
 }

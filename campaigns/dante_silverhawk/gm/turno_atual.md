@@ -1,52 +1,60 @@
 *Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*
 
-Mila viu para onde os olhos de Dante foram. A mão dela já está no punho da espada curta, e o corpo inteiro pergunta sem palavra nenhuma.
+Hugo já deu o primeiro passo para a rampa quando a voz do irmão o pega pelas costas.
 
-— Deixa ele — diz Dante, baixo. — Quero ver para onde o assobio manda os outros.
+— Ninguém corre.
 
-Mila não discute. Ele se inclina um palmo para ela e dá a ordem em poucas palavras, no mesmo tom: que espere o apito; que dê a volta pela esquerda enquanto todos olham para o som; que traga o homem de volta, vivo, se der.
+Hugo para. Vira a cabeça, a boca aberta para a ordem que é dele dar.
 
-Ela some no mato sem mexer uma folha.
+— Quem fez a lama está vindo — Dante continua, sem levantar a voz —, e eu quero ele aqui, na pedra.
 
-🎲 AGI 1d20+3 = [20]+3 = 23 vs CD 13 → SUCESSO CRÍTICO (margem +10) · com sobra
-⚙️ Furtividade → AGI (rules/checks.json#skills) · AGI 16 → mod +3 (ficha npc_mila) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)
+Por um instante parece que Hugo vai discutir. Não discute. Olha para onde o irmão olha, para o alto da rampa, e fica. Os dois guardas, que já tinham levantado meio corpo, voltam a se abaixar na borda. Mila puxa o vigia amordaçado para trás de uma pedra e se põe entre ele e o resto do mundo.
 
-Hugo não viu nada disso. Está olhando a carroça do cervo lá embaixo, com o maxilar duro.
+Lá longe, na estrada velha, os cinco e a carroça vão se afastando para oeste, cada vez mais leves no fluxo de mana, até virarem um fio. Ninguém vai atrás deles. É o preço de ficar.
 
-Do outro lado da pedreira, o apito de osso sobe ao lábio do vigia. O som que sai é fino, comprido, feio: atravessa a pedreira, bate nas paredes de pedra e corre para oeste por cima das árvores.
+O sexto não tem pressa.
 
-Hugo se joga de joelhos na borda e puxa os dois guardas pelo gibão.
+Aparece no alto da rampa como quem chega em casa: um homem de meia-idade, magro, manto de lã cor de barro, os pés descalços. Não traz espada. Para no topo, olha para baixo, para as carcaças das carroças, e depois para a borda do outro lado, onde Hugo e os guardas estão. Sorri pouco. Agacha-se devagar e põe as duas palmas no chão.
 
-— Abaixa!
+A borda começa a amolecer sob as botas dos guardas. A pedra vira barro, o barro vira água grossa, e o mesmo som de sucção que engoliu as carroças sobe da terra.
 
-Dante não se abaixa. Escuta.
+Dante ergue a mão direita, o indicador estendido para o céu cinzento.
 
-🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)
-⚙️ Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)
+— Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz.
 
-A resposta vem do oeste, pela rampa e além dela, de onde as marcas de roda somem entre as árvores: dois apitos curtos, a uns quatrocentos passos, na estrada velha de Wishiru. Não é chamado. É aviso recebido.
+O canto toma o fôlego inteiro dele, e o ar da pedreira para para ouvir. Não é palavra de terra. Os guardas sentem isso no estômago antes de entender com a cabeça.
 
-E Dante sente o resto pelo fluxo de mana, como sente quantas pessoas há atrás de uma porta fechada. Ali, na estrada velha, seis. Cinco são pouca coisa, mana de gente comum, e se juntam depressa em volta de um peso parado que só pode ser uma carroça carregada; um estalo de rédea, e o peso começa a andar, para oeste, para longe. O sexto não. O sexto tem mana como um poço tem água: muito mais funda que a dos outros cinco juntos, e quieta, e grudada no chão como raiz. Os cinco fogem com a carroça. O sexto se separa deles, sem pressa, e vem andando de volta pela estrada velha, na direção da pedreira.
+— Feuer Bogen.
 
-Do outro lado, o vigia já largou o apito e escorrega de costas da saliência para fugir pela encosta de trás.
+✨ Feuer Bogen (nome do PC): uma flecha de luz do indicador sobe e cai atrás do sexto; do ponto onde cai, arcos e muros de luz azul se erguem em anel e fecham a pedreira, a rampa e a borda por todos os lados, inclusive o chão · terra rei · liberação contida · canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano → custo 125 mana (4000→3875) · rank efetivo rei · dano 12d8
+⚙️ terra=rei (ficha pc_dante) · liberação contida de Qual Kreis: custo ×1, efeito ×1, +0 rank (rules/origins.json#heritage.release_stages.contida) · custo 250 (rules/ranks.json#mana_cost[rei]) × sobrecarga 1 = 250 · coleta_mana_pura: custo herdado 250 × 0.5 → 125 (rules/origins.json#heritage.cost_reduction) · efeito: sobrecarga efetiva ×3 → rank efetivo rei, potência ×2.5 (rules/magic.json) · dano 12d8 (rules/ranks.json#spell_damage[rei]) × 2.5
 
-Não chega ao pé da encosta. Mila está lá antes dele, saída de trás do pinheiro torto como se tivesse crescido ali. Ele vê a lâmina quando ela já está na garganta dele. A faca do homem cai na pedra antes de ele entender que a puxou; o joelho de Mila dobra o dele; o braço dele vai parar torcido nas costas. Ele abre a boca para gritar e a mão livre dela a fecha.
+A flecha sai do dedo dele sem arco nenhum: um risco de luz azul que sobe reto, faz a curva no alto da pedreira e cai atrás do homem do manto, no meio da rampa, como um prego batido na terra. Há um estalo seco, de corda de arco solta, e depois um zumbido baixo que todos dentro da pedreira sentem nos dentes.
 
-⚖️ escala: npc_mila (espada avancado) vs oponente (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado (rules/ranks.json#scale_resolution; sem dado)
+Do prego de luz nascem muros.
 
-Um minuto depois ela o traz pela borda da pedreira, curvado, a boca amordaçada com o próprio cordão do apito, vivo e inteiro, a não ser pelo orgulho. É magro, barba de semanas, as botas cheias da mesma lama seca da estrada. Mila o põe de joelhos aos pés de Dante e fala curto, como relatório:
+Sobem do chão em arco, um atrás do outro, azuis e lisos como gelo iluminado por dentro, mais altos que três homens: correm pela borda, descem pela rampa, fecham o alto e o fundo da pedreira num anel inteiro, e em cada junta um desenho de arco gravado em luz, como emblema de prata em escudo. Onde o muro encontra a lama, a lama para. Não recua, não avança: para, como água que bate em vidro. Sob as botas dos guardas, o barro endurece de novo em pedra.
 
-— Um. Faca e apito. Nada mais.
+⚖️ escala: Dante (terra rei) vs o mago da lama (avançado) → 2+ ranks acima: narrativo, sem combate estruturado nem dado
+⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)
 
-Hugo olha para o homem, depois para Mila, depois para o irmão. Entende que aquilo foi combinado sem ele, e por um instante a cara dele escurece. Mas o ouvido de Hugo também pegou os dois apitos do oeste.
+O homem do manto sente a terra fugir das mãos dele. Aperta as palmas contra o chão, mais fundo, e o chão não responde: debaixo dele também há luz, e a pedra que ele chamava de sua fica surda. Ele se levanta devagar. Olha o muro azul às costas, à frente, à esquerda, à direita. Depois olha para Dante, do outro lado da pedreira, e alguma coisa no rosto dele se acomoda, como quem confere uma conta.
 
-— Eles responderam — diz. — Lá da estrada velha. — Já está de pé, a mão na espada. — Se a gente correr, pega a carroça antes que suma.
+— Estrela azul — diz, alto o bastante para atravessar o buraco. Quase ri. — Me disseram que era história de cocheiro.
 
-Entre as árvores, do lado da rampa, Aden virou a cabeça para o oeste. Os olhos fechados estão voltados para a mesma coisa que Dante sente vindo: devagar, sozinha, funda como um poço.
+Na borda, um dos guardas está de joelhos, a mão aberta no peito, rezando baixo o nome de Milis. O outro não reza: olha para o terceiro filho do visconde como se nunca o tivesse visto. Atrás da pedra, o vigia amordaçado chora sem barulho.
 
-1. Contar a Hugo o que vem: — Hugo, cinco fogem com a carroça. Um volta para cá, sozinho. Acho que é esse que faz a lama.
-2. Deixar a estrada com Hugo: — A estrada é tua. Cinco com a carroça a oeste, um vindo. Manda.
-3. Segurar todos na borda: — Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.
-4. Perguntar ao vigia: — Quem é o que volta?
-5. Perguntar a Aden, em pensamento: — Pai, o que vem é o que mandou a lama?
+Mila não olha para a luz. Já viu esta luz uma vez, numa noite de flechas, e não precisa ver de novo. Olha para o homem do manto e não tira a mão da espada.
+
+Hugo está branco. A espada dele continua na bainha. Ele olha para o muro, para o dedo do irmão, ainda erguido, e para o rosto do irmão, e diz, tão baixo que só Dante ouve:
+
+— Era verdade.
+
+Dentro do anel, junto ao muro da rampa, Aden está de pé, e a luz azul atravessa o manto branco dele sem fazer sombra. A cabeça de olhos fechados está voltada para o homem do manto de barro, e não se move.
+
+1. Mandar o mago descer: — Desce. Devagar, com as mãos longe do chão.
+2. Dar a presa a Hugo: — Hugo, a estrada é tua. Ele é teu. Prende.
+3. Perguntar ao mago: — Quem te disse que era história de cocheiro?
+4. Falar com os guardas primeiro: — Olhem para mim. O que viram hoje, contam ao meu pai e a mais ninguém.
+5. Perguntar a Aden, em pensamento: — Pai, ele ainda guarda alguma coisa na mão?
 6. Outra ação (descreva)

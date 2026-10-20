@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 4000,
+      "current": 3875,
       "max": 4000,
       "category": "calamidade",
       "reserved": []
@@ -440,7 +440,10 @@
         "name": "Qual Kreis",
         "discipline": "terra",
         "stage": "contida",
-        "effect": "anel de arcos que fecha o alvo por todos os lados"
+        "effect": "anel de arcos que fecha o alvo por todos os lados",
+        "aliases": [
+          "Feuer Bogen"
+        ]
       },
       {
         "name": "Solidificação",

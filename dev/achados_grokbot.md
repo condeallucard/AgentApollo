@@ -13,6 +13,11 @@
 
 ## Abertos
 
+### dante_silverhawk T000089 — Herança em liberação contida, vista por testemunhas, não tem regra de fama
+- **O que houve:** Daniel pediu "Feuer Bogen" (nome dele, fora do cânone) para erguer uma barricada. Mapeei por efeito (origins.json#heritage.protocol) no Qual Kreis da ficha (terra, destravado em contida) e lancei em liberação contida com canto pleno: muros de luz azul em anel, de escala rei, vistos por Hugo, Mila, dois guardas, o vigia e o mago do bando. O engine não pede nada de fama: `witnesses_fame` só existe em inicial e total (HERITAGE_FAME), e a contida diz "uso cotidiano, custo normal, discreto".
+- **Regra afetada:** origins.json#heritage.release_stages.contida (e o HERITAGE_FAME do validate).
+- **Recomendação:** dizer o que "discreto" quer dizer quando o efeito da contida é grande e visível (um anel de luz de escala rei não é discreto): ou (a) contida acima de certo rank de obra ou em área vista por testemunha também pede fama/boato no mesmo turno, ou (b) a contida só vale para efeitos que passam por magia comum, e o efeito que "declara a natureza" exige inicial. Gravei um boato verdadeiro (R0004) e +1 no relógio do thread_segredo, sem mexer em world/fame.json.
+
 ### dante_silverhawk T000088 — a auditoria de narração reprova a linha ⚖️ do `engine scale`
 - **O que houve:** a captura do vigia saiu por escala (Mila espada Avançado vs iniciante, 2+ ranks, sem dado; ranks.json#scale_resolution). Mostrei na narração a linha do engine como as de dado: `⚖️ escala: npc_mila (espada avancado) vs oponente (iniciante) → … (rules/ranks.json#scale_resolution; sem dado)`. O `engine narration` deu 90%: NO_IDS "expõe: .json, npc_mila".
 - **Regra afetada:** engine/narration.py l.80 só tira 🎲 e ⚙️ da prosa antes do NO_IDS (a l.26 também não lista ⚖️); a linha ⚖️ que o próprio engine imprime para a escala fica como prosa.

@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Pegar a carroça na estrada velha",
+    "Entender o que é o irmão",
     "Achar quem leva as carroças",
     "Voltar inteiro"
   ],
-  "mood": "ferido no orgulho, com pressa",
+  "mood": "abalado, branco, sem palavras",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000088",
-    "decision": "No comando e orgulhoso: escurece por saber que o irmão combinou a captura sem ele, mas ouve a resposta do oeste e quer correr atrás da carroça antes que suma",
+    "turn": "T000089",
+    "decision": "Orgulhoso, mas no fim obedece ao irmão diante dos homens; vê a luz azul que os criados contavam e em que nunca acreditou de todo; fica branco, não puxa a espada, e diz só para o irmão: 'Era verdade'",
     "uses_knowledge": [
-      "K0698",
-      "K0717"
+      "K0725"
     ]
   },
   "reflections": [
@@ -45,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000088",
+  "last_appearance_turn": "T000089",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

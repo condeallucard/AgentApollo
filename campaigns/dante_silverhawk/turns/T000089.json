@@ -1,0 +1,307 @@
+{
+  "turn": "T000089",
+  "session": "S0005",
+  "base_revision": 86,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 755
+  },
+  "player_input": "— Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra. (+ se preciso: '— Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz. Feuer Bogen.' e o disparo que ergue a barricada)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_mila"
+    ],
+    "summary": "Dante segura todos na pedra; o sexto chega e amolece a borda; Dante canta e dispara Feuer Bogen (Qual Kreis, terra, liberação contida, canto pleno): muros de luz em anel fecham a pedreira, inclusive o chão; o mago fica preso; Hugo, dois guardas, Mila, o vigia e o mago veem a luz azul",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    ".agents/skills/rpg-combat/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Poder: Feuer Bogen é nome do PC (vocabulário dele, origins.json#heritage.names_are_pc_vocabulary), não feitiço de terra nem técnica do cânone; mapeado por EFEITO (#heritage.protocol) — disparo que fecha o alvo por todos os lados — no poder herdado Qual Kreis da ficha (disciplina terra, estágio destravado contida). Lançado em liberação contida (custo ×1, sem fama por testemunha: witnesses_fame só em inicial/total; RELEASE_LOCKED não se aplica), canto pleno (canto herdado vale pelo tipo; magic.json#amplification_chant) sem dano sofrido no canto, sem teste de interrupção; obra de escala rei (trecho de muralha). Custo 125 mana (Coleta de Mana Pura ×0,5). Contra o mago (Avançado, F0007): terra rei 2+ ranks acima, narrativo, sem dado (ranks.json#scale_resolution) — a terra dele fica surda dentro do anel. Sem dano: o anel prende, não fere. Custo da cena: os cinco e a carroça fogem a oeste. Segredo: visto por Hugo, Mila, dois guardas, o vigia e o mago; boato novo com origem na vila (os guardas voltam hoje); relógio do thread_segredo +1. Aden presente sem agir, gap 7 desde T000081 (devida a partir do T000090). Clara cobra hoje. Para na decisão diante do mago preso",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Orgulhoso, mas no fim obedece ao irmão diante dos homens; vê a luz azul que os criados contavam e em que nunca acreditou de todo; fica branco, não puxa a espada, e diz só para o irmão: 'Era verdade'",
+      "uses_knowledge": [
+        "K0725"
+      ],
+      "agent_state": {
+        "mood": "abalado, branco, sem palavras",
+        "intentions": [
+          "Entender o que é o irmão",
+          "Achar quem leva as carroças",
+          "Voltar inteiro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Já viu esta luz na Noite das Flechas Azuis: não olha para ela; olha para o homem da lama e guarda o vigia",
+      "uses_knowledge": [
+        "K0726"
+      ],
+      "agent_state": {
+        "mood": "fria, alerta",
+        "intentions": [
+          "Guardar Dante",
+          "Vigiar o vigia preso e o homem da lama"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -125,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].clock.filled",
+      "value": 1,
+      "reason": "o segredo saiu da casa: a luz azul (Herança, não terra) foi vista por Hugo, dois guardas da estrada, o vigia e o mago do bando que diz ter ouvido o boato de alguém"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Na pedreira do Bosque Cinzento (dia 8), Dante cantou e disparou Feuer Bogen: luz azul à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando, que já tinha ouvido o boato ('história de cocheiro'). Até ali só terra à vista (F0051); Ivo ainda não sabe; Leon sabe que a magia é do irmão",
+      "reason": "Feuer Bogen visto na pedreira"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Qual Kreis].aliases",
+      "value": [
+        "Feuer Bogen"
+      ],
+      "reason": "nome do PC para o Qual Kreis lançado com canto (T000089; origins.json#heritage.names_are_pc_vocabulary, mapeado por efeito)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open",
+      "value": {
+        "q": "Quem contou ao homem da lama o boato da estrela azul?",
+        "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
+      },
+      "reason": "pista lateral do mago ('me disseram que era história de cocheiro') vira pergunta do quadro (checks.json#mystery.rule; open_max 3)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O irmão cantou palavras que não são de magia de terra e disparou do indicador uma flecha de luz azul que ergueu muros de luz em anel em volta da pedreira e calou a terra do homem da lama: a história da luz azul era verdade",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante usou de novo a luz azul, à vista de Hugo, de dois guardas, do vigia e do homem da lama",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O homem da lama sabia do boato da estrela azul: 'me disseram que era história de cocheiro' — alguém lhe contou",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Viram a luz azul na pedreira: Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; os cinco da carroça já estavam longe",
+        "about": [
+          "thread_segredo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Na pedreira velha do Bosque Cinzento o terceiro filho do visconde cantou e disparou do dedo uma flecha de luz azul que ergueu muros de luz e prendeu o homem que fazia a lama; um guarda rezou a Milis",
+      "origin": "loc_vila_alva",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante, na borda da pedreira: 'Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.' Hugo para e fica; os guardas se abaixam; Mila guarda o vigia atrás de uma pedra. Os cinco e a carroça somem a oeste pela estrada velha; ninguém os segue",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4
+    },
+    {
+      "type": "combat",
+      "summary": "O sexto (homem de meia-idade, magro, manto de lã cor de barro, descalço, sem espada) chega ao alto da rampa, põe as palmas no chão e amolece a borda sob os guardas. Dante ergue o indicador e canta: 'Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz. Feuer Bogen.' Uma flecha de luz azul sobe e cai atrás do homem, no meio da rampa; com um estalo de corda e um zumbido baixo, muros de luz azul em arco, mais altos que três homens, fecham a borda, a rampa e o fundo da pedreira num anel, inclusive o chão; a lama para no muro e a borda volta a ser pedra. O homem não consegue mais chamar a terra; levanta-se, olha o anel e diz alto: 'Estrela azul. Me disseram que era história de cocheiro.' Um guarda reza a Milis de joelhos; o outro encara Dante; o vigia chora; Hugo, branco, diz baixo: 'Era verdade.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "public_summary": "Na pedreira do Bosque Cinzento o terceiro filho do visconde cantou palavras que não são de terra e disparou do dedo uma flecha de luz azul; muros de luz em anel prenderam o homem que fazia a lama"
+    }
+  ],
+  "memory": {
+    "episodic": "Feuer Bogen na pedreira: muros de luz azul em anel prendem o homem da lama; ele diz 'estrela azul, me disseram que era história de cocheiro'; Hugo: 'Era verdade'; os cinco fogem com a carroça",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "meio-dia do dia 8, pedreira velha cercada pelo anel de luz",
+    "situation": "Anel de luz azul fecha a pedreira, a rampa e a borda; o mago da lama, de pé no alto da rampa, sem terra que o obedeça, encara Dante. Hugo branco; um guarda reza, o outro encara; Mila guarda o vigia. Os cinco fugiram com a carroça. Aden junto ao muro, voltado para o mago",
+    "last_image": "O homem do manto de barro conferindo uma conta no rosto",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Mandar o mago descer: — Desce. Devagar, com as mãos longe do chão.",
+      "Dar a presa a Hugo: — Hugo, a estrada é tua. Ele é teu. Prende.",
+      "Perguntar ao mago: — Quem te disse que era história de cocheiro?",
+      "Falar com os guardas primeiro: — Olhem para mim. O que viram hoje, contam ao meu pai e a mais ninguém.",
+      "Perguntar a Aden, em pensamento: — Pai, ele ainda guarda alguma coisa na mão?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_edric",
+    "npc_clara",
+    "npc_ivo",
+    "loc_bosque_cinzento",
+    "loc_vila_alva",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*\n\nHugo já deu o primeiro passo para a rampa quando a voz do irmão o pega pelas costas.\n\n— Ninguém corre.\n\nHugo para. Vira a cabeça, a boca aberta para a ordem que é dele dar.\n\n— Quem fez a lama está vindo — Dante continua, sem levantar a voz —, e eu quero ele aqui, na pedra.\n\nPor um instante parece que Hugo vai discutir. Não discute. Olha para onde o irmão olha, para o alto da rampa, e fica. Os dois guardas, que já tinham levantado meio corpo, voltam a se abaixar na borda. Mila puxa o vigia amordaçado para trás de uma pedra e se põe entre ele e o resto do mundo.\n\nLá longe, na estrada velha, os cinco e a carroça vão se afastando para oeste, cada vez mais leves no fluxo de mana, até virarem um fio. Ninguém vai atrás deles. É o preço de ficar.\n\nO sexto não tem pressa.\n\nAparece no alto da rampa como quem chega em casa: um homem de meia-idade, magro, manto de lã cor de barro, os pés descalços. Não traz espada. Para no topo, olha para baixo, para as carcaças das carroças, e depois para a borda do outro lado, onde Hugo e os guardas estão. Sorri pouco. Agacha-se devagar e põe as duas palmas no chão.\n\nA borda começa a amolecer sob as botas dos guardas. A pedra vira barro, o barro vira água grossa, e o mesmo som de sucção que engoliu as carroças sobe da terra.\n\nDante ergue a mão direita, o indicador estendido para o céu cinzento.\n\n— Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz.\n\nO canto toma o fôlego inteiro dele, e o ar da pedreira para para ouvir. Não é palavra de terra. Os guardas sentem isso no estômago antes de entender com a cabeça.\n\n— Feuer Bogen.\n\n✨ Feuer Bogen (nome do PC): uma flecha de luz do indicador sobe e cai atrás do sexto; do ponto onde cai, arcos e muros de luz azul se erguem em anel e fecham a pedreira, a rampa e a borda por todos os lados, inclusive o chão · terra rei · liberação contida · canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano → custo 125 mana (4000→3875) · rank efetivo rei · dano 12d8\n⚙️ terra=rei (ficha pc_dante) · liberação contida de Qual Kreis: custo ×1, efeito ×1, +0 rank (rules/origins.json#heritage.release_stages.contida) · custo 250 (rules/ranks.json#mana_cost[rei]) × sobrecarga 1 = 250 · coleta_mana_pura: custo herdado 250 × 0.5 → 125 (rules/origins.json#heritage.cost_reduction) · efeito: sobrecarga efetiva ×3 → rank efetivo rei, potência ×2.5 (rules/magic.json) · dano 12d8 (rules/ranks.json#spell_damage[rei]) × 2.5\n\nA flecha sai do dedo dele sem arco nenhum: um risco de luz azul que sobe reto, faz a curva no alto da pedreira e cai atrás do homem do manto, no meio da rampa, como um prego batido na terra. Há um estalo seco, de corda de arco solta, e depois um zumbido baixo que todos dentro da pedreira sentem nos dentes.\n\nDo prego de luz nascem muros.\n\nSobem do chão em arco, um atrás do outro, azuis e lisos como gelo iluminado por dentro, mais altos que três homens: correm pela borda, descem pela rampa, fecham o alto e o fundo da pedreira num anel inteiro, e em cada junta um desenho de arco gravado em luz, como emblema de prata em escudo. Onde o muro encontra a lama, a lama para. Não recua, não avança: para, como água que bate em vidro. Sob as botas dos guardas, o barro endurece de novo em pedra.\n\n⚖️ escala: Dante (terra rei) vs o mago da lama (avançado) → 2+ ranks acima: narrativo, sem combate estruturado nem dado\n⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)\n\nO homem do manto sente a terra fugir das mãos dele. Aperta as palmas contra o chão, mais fundo, e o chão não responde: debaixo dele também há luz, e a pedra que ele chamava de sua fica surda. Ele se levanta devagar. Olha o muro azul às costas, à frente, à esquerda, à direita. Depois olha para Dante, do outro lado da pedreira, e alguma coisa no rosto dele se acomoda, como quem confere uma conta.\n\n— Estrela azul — diz, alto o bastante para atravessar o buraco. Quase ri. — Me disseram que era história de cocheiro.\n\nNa borda, um dos guardas está de joelhos, a mão aberta no peito, rezando baixo o nome de Milis. O outro não reza: olha para o terceiro filho do visconde como se nunca o tivesse visto. Atrás da pedra, o vigia amordaçado chora sem barulho.\n\nMila não olha para a luz. Já viu esta luz uma vez, numa noite de flechas, e não precisa ver de novo. Olha para o homem do manto e não tira a mão da espada.\n\nHugo está branco. A espada dele continua na bainha. Ele olha para o muro, para o dedo do irmão, ainda erguido, e para o rosto do irmão, e diz, tão baixo que só Dante ouve:\n\n— Era verdade.\n\nDentro do anel, junto ao muro da rampa, Aden está de pé, e a luz azul atravessa o manto branco dele sem fazer sombra. A cabeça de olhos fechados está voltada para o homem do manto de barro, e não se move.\n\n1. Mandar o mago descer: — Desce. Devagar, com as mãos longe do chão.\n2. Dar a presa a Hugo: — Hugo, a estrada é tua. Ele é teu. Prende.\n3. Perguntar ao mago: — Quem te disse que era história de cocheiro?\n4. Falar com os guardas primeiro: — Olhem para mim. O que viram hoje, contam ao meu pai e a mais ninguém.\n5. Perguntar a Aden, em pensamento: — Pai, ele ainda guarda alguma coisa na mão?\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 125,
+      "mana_before": 4000,
+      "mana_after": 3875,
+      "effective_rank": "rei",
+      "potency_multiplier": 2.5,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Feuer Bogen (nome do PC): uma flecha de luz do indicador sobe e cai atrás do sexto; do ponto onde cai, arcos e muros de luz azul se erguem em anel e fecham a pedreira, a rampa e a borda por todos os lados, inclusive o chão",
+      "velocidade": "um fôlego depois do canto",
+      "release": "contida",
+      "heritage_power": "Qual Kreis",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 87,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 760,
+    "label": "K450 Primavera 8, 12:40"
+  },
+  "assigned": {
+    "events": [
+      "E000145",
+      "E000146"
+    ],
+    "knowledge": [
+      "K0719",
+      "K0720",
+      "K0721",
+      "K0722",
+      "K0723",
+      "K0724",
+      "K0725",
+      "K0726",
+      "K0727",
+      "K0728"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0004"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T13:10:09+00:00",
+  "seal": "5d23cab7f1e996b1c64e6b5ff1a9989392f041b153a87aae80845f09e919f51e"
+}

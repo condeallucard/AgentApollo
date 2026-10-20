@@ -45,10 +45,10 @@
       "title": "A estrela azul na estrada",
       "nature": "aventura",
       "status": "active",
-      "hook": "Ivo não atravessou a pele de Dante e o perguntou do elemento; Dante respondeu que sua moeda é o silêncio e que Ivo saberá quando virar família; Leon sabe que a magia é do irmão e não pergunta mais; Dante treina só terra à vista",
+      "hook": "Na pedreira do Bosque Cinzento (dia 8), Dante cantou e disparou Feuer Bogen: luz azul à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando, que já tinha ouvido o boato ('história de cocheiro'). Até ali só terra à vista (F0051); Ivo ainda não sabe; Leon sabe que a magia é do irmão",
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 10,
         "next_tick_day": 162010
       },
@@ -125,6 +125,10 @@
           {
             "q": "Quem compra a carga roubada?",
             "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
+          },
+          {
+            "q": "Quem contou ao homem da lama o boato da estrela azul?",
+            "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
           }
         ]
       }

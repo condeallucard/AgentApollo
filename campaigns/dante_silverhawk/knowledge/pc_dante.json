@@ -3223,6 +3223,82 @@
         "day": 162007,
         "turn": "T000088"
       }
+    },
+    {
+      "belief": "Dante, na borda da pedreira: 'Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.' Hugo para e fica; os guardas se abaixam; Mila guarda o vigia atrás de uma pedra. Os cinco e a carroça somem a oeste pela estrada velha; ninguém os segue",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0719",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o terceiro filho do visconde cantou palavras que não são de terra e disparou do dedo uma flecha de luz azul; muros de luz em anel prenderam o homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0724",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "O homem da lama sabia do boato da estrela azul: 'me disseram que era história de cocheiro' — alguém lhe contou",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0727",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Viram a luz azul na pedreira: Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; os cinco da carroça já estavam longe",
+      "about": [
+        "thread_segredo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0728",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
     }
   ]
 }

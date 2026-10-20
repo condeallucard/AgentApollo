@@ -1011,6 +1011,64 @@
         "day": 162007,
         "turn": "T000088"
       }
+    },
+    {
+      "belief": "Dante, na borda da pedreira: 'Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.' Hugo para e fica; os guardas se abaixam; Mila guarda o vigia atrás de uma pedra. Os cinco e a carroça somem a oeste pela estrada velha; ninguém os segue",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0721",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o terceiro filho do visconde cantou palavras que não são de terra e disparou do dedo uma flecha de luz azul; muros de luz em anel prenderam o homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0723",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Dante usou de novo a luz azul, à vista de Hugo, de dois guardas, do vigia e do homem da lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0726",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
     }
   ]
 }
