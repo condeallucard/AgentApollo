@@ -23,7 +23,7 @@ def _prose(narrative: str) -> list[str]:
     paras = []
     for block in re.split(r"\n\s*\n", narrative or ""):
         lines = [ln for ln in block.strip().splitlines()
-                 if ln.strip() and not re.match(r"^\s*`?(🎲|🔮|⚙️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
+                 if ln.strip() and not re.match(r"^\s*`?(🎲|🔮|⚙️|⚖️|✨|💥|🗡️|🌋|⚔️|\d\.\s|\*.*\*\s*$|[#>-])", ln.strip())]
         if lines:
             paras.append(" ".join(lines))
     return paras
@@ -77,7 +77,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]
         add("DC_SOURCE", not loose, f"CD sem fonte (à mão ou escolhida na faixa): {', '.join(loose)}" if loose else "")
-    prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
+    prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️|⚖️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
     leaks = sorted(set(m.group(0) for m in IDS.finditer(prose_lines)))
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
     # fala e opção do menu não são o narrador (achado do Grok Bot, dante_silverhawk T000057, T000067); linha a linha porque

@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T74) resolvidos; bênção do patrono livre com mínimo e válvula, AGENCY só no narrador, horas de quem ensina; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T93) resolvidos; bênção do patrono com mínimo e válvula, escala da ficha com potência, portador de grupo, manter efeito; j3 pausado no T07 de 30 (2026-10-19)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 29**, depois o 28. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 30**, depois o 29 e o 28. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -222,6 +222,18 @@
    lutando com o aluno, 0,5 só corrigindo, reason `ensino:<aluno>` (`progression.json#tutor.teaching_hours`; registro
    em `docs/research/grokbot_dante_t69_t74.md`). Sem checagem (o engine não sabe se ele praticou). Grok lido até
    `797d114`. Recado ao Grok e nota no OOC do SESSÃO entregues junto com os da leva 28.
+30. **Leva de 2026-10-20 (feita, no `main`): os 10 do Grok do T000086–T000096** (`abbee11`, `53bfb83`, `52042e2`), os 8 primeiros pela
+   recomendação no pop-up; registro em `docs/research/grokbot_dante_t86_t93.md`. Escala é da ficha, o rank efetivo da
+   sobrecarga sobe um degrau só no choque de potência pura, até vantagem (`scale --potencia`); `mundo:` sem oponente só
+   dá o piso narrativo (sem vantagem de 1 rank: 3 checks nas duas mesas, sem compensação); no lance o elemento declarado
+   vence o "mapear por efeito", nome ambíguo vira pergunta, efeito canônico na entrada, ✨ do `cast` diz o poder
+   herdado; contida passa por magia comum; redutor na disciplina inteira (Klein sem mudança); ⚖️ é linha de mecânica;
+   `THREAD_STALE` com quadro cheio pede pergunta aberta; portador `_group_<nome>` para extras sem ficha; manter efeito
+   contínuo (`magic.json#sustain`: segundo efeito CON 10, dano CON 10 + dano, sempre ligado fora); sem decisão nova, o
+   ofício sobe a faixa social da ficha como na categoria (6 feitos casuais da dante mudariam) e a recusa do `check` sem
+   `--turn` diz que a ficha do turno vale com ele. Regras: 178 985 de
+   179 000. O autor pediu só o recado ao Grok nesta leva (sem OOC do SESSÃO); o próximo OOC deve juntar as levas 28–30.
+   Grok lido até `52042e2`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -235,7 +247,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 531 testes OK (2026-10-19, noite 3). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 537 testes OK (2026-10-20). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).

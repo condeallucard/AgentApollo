@@ -22,7 +22,7 @@ from .errors import EngineError, Report
 from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
-from .knowledge import SOURCES, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
+from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
@@ -1240,8 +1240,10 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         where = f"knowledge_changes[{i}]"
         holder = kc.get("holder")
         item = dict(kc.get("item") or {})
-        if not holder or not holder_valid(c, holder):
-            rep.error("REF", f"{where}: holder inexistente {holder}")
+        new_group = bool(holder) and holder_kind(holder) == "group" and not holder_valid(c, holder)
+        if not holder or not holder_valid(c, holder) and not (new_group and group_ok(c, kc.get("group"))):
+            rep.error("REF", f"{where}: holder inexistente {holder}" + ("; grupo novo leva 'group': {who, size ≥ 1, where?} "
+                                                                       "(know … --group \"<quem>\" --size N --where <loc>)" if new_group else ""))
             continue
         if kc.get("retract"):
             _retract_knowledge(c, rep, where, holder, kc, turn)
@@ -1279,6 +1281,8 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         item["learned"] = {"day": end_abs, "turn": turn["turn"]}
         rel = holder_path(holder)
         data = c.load_copy(rel, {"holder": holder, "kind": holder_kind(holder), "items": []})
+        if new_group:
+            data["group"] = kc["group"]
         data["items"].append(item)
         c.stage(rel, data)
         ids.append(kid)

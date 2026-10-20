@@ -202,6 +202,19 @@ class CheckProvenanceTest(SandboxCase):
             checks.run_scale(self.c, PC, "agua")
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
+    def test_overcharge_potency_climbs_one_step_up_to_advantage(self):
+        """Achado do Grok Bot (dante_silverhawk T000090): o cast dizia 'rank efetivo rei' e o scale usava a ficha (santo).
+        Decisão do autor (2026-10-20): a escala é da ficha; no choque de potência pura, o rank efetivo acima dela sobe um
+        degrau, no máximo até vantagem, nunca a narrado (ranks.json#scale_resolution.potency; o Canhão de Pedra fura o Touki,
+        e quem o lança não vira rei)."""
+        scale = lambda vs_rank, potency=None: checks.run_scale(self.c, PC, "agua", vs_rank=vs_rank, potency=potency)["scale"]  # noqa: E731
+        self.assertEqual(scale("intermediario"), "normal")
+        self.assertEqual(scale("intermediario", "avancado"), "advantage")
+        self.assertEqual(scale("avancado", "santo"), "normal")
+        self.assertEqual(scale("iniciante", "rei"), "advantage")  # nunca o salto para narrado
+        self.assertEqual(scale("intermediario", "intermediario"), "normal")  # não acima da ficha: nada muda
+        self.assertIn("rank da ficha", checks.run_scale(self.c, PC, "agua", vs_rank="avancado", potency="santo")["line"])
+
     def test_scale_without_a_target_sheet(self):
         """Rodada do oráculo (2026-10-05): Klein (Rei) lendo um rastro de rank D rolou dado — '--vs-rank' sem '--vs' era
         ignorado em silêncio, e a CD de ameaça não dizia o rank da tarefa. Faixa inferior é narrativa (SM §34)."""
@@ -214,7 +227,11 @@ class CheckProvenanceTest(SandboxCase):
                          "auto_success")  # rastro sem ficha: --vs-rank sozinho
         self.assertEqual(checks.run_check(c, "npc_mestra", "CON", "threat:F", rank_of="agua")["roll"]["degree"],
                          "auto_success")  # a CD de ameaça já diz o rank da tarefa
-        self.assertEqual(checks.run_check(c, PC, "CON", "threat:F", rank_of="agua", rng=scripted(4, 15))["roll"]["mode"], "adv")
+        # 1 rank acima, sem oponente: nem vantagem nem desvantagem, a CD já mede a tarefa (decisão do autor de 2026-10-20,
+        # achado do Grok Bot, dante_silverhawk T000092; antes, a letra dava vantagem e decidia o dado duas vezes)
+        self.assertEqual(checks.run_check(c, PC, "CON", "threat:F", rank_of="agua", rng=scripted(4, 15))["roll"]["mode"], "normal")
+        self.assertEqual(checks.run_check(c, PC, "CON", "mundo:F", rank_of="agua", vs_rank="F", rng=scripted(4, 15))["roll"]["mode"],
+                         "adv")  # rank do alvo dito à parte: é oponente, a escala de sempre
         plain = checks.run_check(c, "npc_mestra", "CON", "threat:F", rng=scripted(9))  # sem rank da ficha: só atributo, rola
         self.assertEqual(plain["roll"]["kept"], 9)
 
@@ -526,6 +543,32 @@ class WhoResistsTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.social_category", "comerciante")])
         self.assertEqual(self.code(PC, None, "vs:npc_carla", skill="persuasao", vs="npc_carla"), "SOCIAL_CATEGORY")
         self.assertIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})  # klein_caelwyn: npc_matthias
+
+    def test_sheet_and_category_give_the_same_band(self):
+        """Achado do Grok Bot (dante_silverhawk T000093/T000096): a mesma CD social, e a faixa da tarefa saía do CAR cru da
+        ficha (gente comum) em vez do ofício (profissional): ganhar ficha deixava o NPC mais fácil de quebrar. O ofício
+        também sobe a faixa (rules/checks.json#forms.social_vs_sheet; attributes.json#task_bands.social)."""
+        from support import character, create
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_lenda.json", character("npc_lenda", attrs={"CAR": 22}))])
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
+        c = self.reopen()
+        sheet = checks.run_check(c, "npc_lenda", None, "vs:npc_bruno", skill="intimidacao", vs="npc_bruno", rng=scripted(10))
+        cat = checks.run_check(c, "npc_lenda", None, "vs:elite_mortal", skill="intimidacao", rng=scripted(10))
+        self.assertEqual((sheet["roll"]["kept"], cat["roll"]["kept"]), (10, 10))  # 1 faixa acima nos dois: o dado decide
+
+    def test_sheet_created_in_the_turn_resists_in_the_same_turn(self):
+        """Achado do Grok Bot (dante_silverhawk T000094/T000095): o mago ganhou ficha no turno proposto e o check sem --turn
+        não a achou; o GM queimou um número de turno. Com --turn, o check lê a ficha criada no turno; sem, a recusa diz isso."""
+        from support import character, create
+
+        tid = self.propose(state_changes=[create("rules", "entities/characters/npc_mago.json", character("npc_mago"))])
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_mago", skill="intimidacao", vs="npc_mago", turn=tid, rng=scripted(10))
+        self.assertIn("npc_mago", res["provenance"])
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_check(self.reopen(), PC, None, "vs:npc_mago", skill="intimidacao", rng=scripted(10))
+        self.assertIn("--turn", ctx.exception.message)
 
     def test_who_acts_adds_the_trade_too(self):
         """Decisão do autor (2026-10-19, a partir do T000025 do Grok Bot, dante_silverhawk): o ofício soma dos dois lados,

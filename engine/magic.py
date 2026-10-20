@@ -269,7 +269,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             f"mista {parts[0]}={ranks[0]} + {parts[1]}={ranks[1]} → feitiço até {disc_rank}; {mixed['check']['attribute']} CD "
             f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}",
-            f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)"]
+            f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
+            (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
+             "(rules/ranks.json#scale_resolution.potency)" if effective_rank and effective_rank != disc_rank else "")]
     if release is not None:
         prov.insert(1, f"liberação {release} de {rec['heritage_power']}: custo ×{stage.get('cost_multiplier', 1)}, "
                        f"efeito ×{stage.get('effect_multiplier', 1)}, +{stage.get('rank_bonus', 0)} rank "
@@ -291,7 +293,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}])")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +
-            (f" · liberação {release}" if release else "") + (f" · {mode}") + (" · FALHOU: não sai" if failed else "") +
+            (f" · liberação {release} de {rec['heritage_power']}" if release else "") + (f" · {mode}") +
+            (" · FALHOU: não sai" if failed else "") +
             f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
             (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else "") +
             (f" · cura: {cure}" if cure else ""))

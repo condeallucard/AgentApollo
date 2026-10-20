@@ -40,6 +40,7 @@
     "x3": {"cost_multiplier": 3, "effect": "+150%; categoria acima na prática"},
     "x5": {"cost_multiplier": 5, "effect": "tratado como 1 rank acima"},
     "x10": {"cost_multiplier": 10, "effect": "evento narrativo, no mínimo 1 rank acima (nunca abaixo do ×5); só tanques Descomunal+; a fama viaja"},
+    "effective_rank_scope": "o rank efetivo (sobrecarga, canto, liberação, método) vale em custo, dano e potência; a escala de combate é do rank da ficha, e o efetivo só sobe um degrau no choque de potência pura (ranks.json#scale_resolution.potency; decisão do autor, 2026-10-20)",
     "beyond_x5": {"rule": "cada ×10 a mais sobre o ×5 = +1 rank (×50 = +2, ×500 = +3)", "source": "SM §35 ('cada rank é ~uma ordem de grandeza') + SM §18 ('sem limite além do próprio tanque')", "check": "dev/playtest/bench_escala.py P7: Bola de Fogo iniciante com tanque de Calamidade fica entre santo e rei ('quarteirões', SM §16)"}
   },
   "incantation": {
@@ -48,6 +49,12 @@
     "interrupt_check": {"attribute": "CON", "dc": "10 + dano sofrido"},
     "on_interrupt_fail": "perde o feitiço e metade da mana gasta",
     "announces": true
+  },
+  "sustain": {
+    "source": "rpg_adaptation, decisão do autor (2026-10-20, achado do Grok Bot, dante_silverhawk T000092/T000093): o SM não diz como se mantém um efeito contínuo; a régua é a interrupção do canto (#incantation) e a concentração do 5e. O 'continuous' de ranks.json#work_scale é o tempo de erguer a obra, não a manutenção",
+    "rule": "manter um efeito contínuo (muro, barreira, chama, voo) é grátis enquanto ele dura. Lançar um segundo efeito com o primeiro de pé: CON contra second_effect_dc (falha: o primeiro cai). Dano em quem mantém: damage_check, como o canto (falha: o efeito cai, sem devolver mana). Poder passivo da ficha, sempre ligado (traço ou profile.combat_style), não é efeito mantido e fica de fora",
+    "second_effect_dc": 10,
+    "damage_check": {"attribute": "CON", "dc": "10 + dano sofrido"}
   },
   "silent_casting": {
     "source": "SM §17",

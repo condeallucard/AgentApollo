@@ -176,7 +176,8 @@ def knowledge_by_holder(c: Campaign, ids: list[str]) -> str:
 
 
 def cmd_scale(args) -> int:
-    res = checks.run_scale(Campaign.open(args.campaign), args.actor, args.rank_of, vs=args.vs, vs_rank=args.vs_rank)
+    res = checks.run_scale(Campaign.open(args.campaign), args.actor, args.rank_of, vs=args.vs, vs_rank=args.vs_rank,
+                           potency=args.potencia)
     return _out(args, True, res, res["line"])
 
 
@@ -487,6 +488,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--rank-of", required=True, help="arte que age: espada ou a disciplina")
     sp.add_argument("--vs", help="oponente com ficha")
     sp.add_argument("--vs-rank", help="rank do oponente sem ficha (avancado) ou letra da guilda (B)")
+    sp.add_argument("--potencia", help="rank efetivo do cast, só no choque de potência pura (barreira, aura, muro, armadura)")
 
     sp = add("check", cmd_check, "teste com números da ficha e CD da tabela")
     sp.add_argument("campaign")

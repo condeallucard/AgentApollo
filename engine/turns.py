@@ -130,6 +130,9 @@ def piece_parser() -> argparse.ArgumentParser:
     k.add_argument("--confidence", default="high")
     k.add_argument("--secret", action="store_true")
     k.add_argument("--false", action="store_true", dest="inaccurate")
+    for flag in ("--group", "--where"):  # grupo de extras sem ficha, no primeiro saber dele (holder _group_<nome>)
+        k.add_argument(flag)
+    k.add_argument("--size", type=int)
     f = sub.add_parser("fact", add_help=False)
     f.add_argument("statement")
     for flag in ("--about", "--tags", "--by", "--domain"):
@@ -290,7 +293,10 @@ def _know(c: Campaign, turn: dict, a) -> tuple:
     for key, value in (("via", a.via), ("fact", a.fact), ("secret", a.secret or None), ("accurate", False if a.inaccurate else None)):
         if value is not None:
             item[key] = value
-    turn.setdefault("knowledge_changes", []).append({"holder": a.holder, "item": item})
+    kc = {"holder": a.holder, "item": item}
+    if a.group:
+        kc["group"] = {k: v for k, v in (("who", a.group), ("size", a.size), ("where", a.where)) if v is not None}
+    turn.setdefault("knowledge_changes", []).append(kc)
     return "knowledge_changes", len(turn["knowledge_changes"]) - 1, None
 
 

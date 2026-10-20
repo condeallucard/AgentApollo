@@ -147,6 +147,17 @@ class MysteryTest(SandboxCase):
                                                             f"threads[id={TID}].mystery.revelations[id=R1].found", "F0001")])
         self.assertNotIn("THREAD_STALE", self.codes())
 
+    def test_dead_scenes_with_every_revelation_found_ask_for_the_open_question(self):
+        """Achado do Grok Bot (dante_silverhawk T000086): quadro com as 3 revelações achadas, duas cenas mortas, e o aviso
+        pedia 'a próxima revelação', que não existe. Sem revelação por achar, pede avanço numa pergunta aberta ou um passo
+        rumo à verdade (o mundo age); quadro abaixo do máximo pode ganhar revelação nova ligada a uma pergunta."""
+        self.board(revelations=[{**r, "found": f"F000{i}"} for i, r in enumerate(MYSTERY["revelations"], 1)])
+        self.play(intent={"thread": TID})
+        self.play(intent={"thread": TID})
+        stale = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "THREAD_STALE")
+        self.assertNotIn("próxima revelação", stale)
+        self.assertIn("pergunta aberta", stale)
+
     def test_recap_shows_the_board(self):
         """P3: o recap mostra a pergunta, as perguntas abertas com a ligação, o que falta achar e a verdade marcada só GM."""
         text = recap_text(recap(self.reopen()))

@@ -195,6 +195,23 @@ class KnowledgeTest(SandboxCase):
         self.assert_refused("REF", knowledge_changes=[
             {"holder": PC, "item": {"belief": "fofoca sem fonte", "source": "told"}}])
 
+    def test_witnesses_without_sheet_know_as_a_group(self):
+        """Achado do Grok Bot (dante_silverhawk T000092): os cinco da carroça viram o fogo e o saber ficou num fato do mundo,
+        porque o portador pedia ficha, região ou facção. Decisão do autor (2026-10-20): portador de grupo `_group_<nome>`,
+        sem ficha; o primeiro saber do grupo diz quem são, quantos e onde (grupo sem isso não existe)."""
+        seen = {"belief": "Um rapaz ergueu fogo azul na estrada", "source": "witnessed", "about": [PC], "secret": True}
+        self.assert_refused("REF", knowledge_changes=[{"holder": "_group_carroca", "item": seen}])
+        group = {"who": "os cinco da carroça de sal", "size": 5, "where": "loc_vila"}
+        self.play(knowledge_changes=[{"holder": "_group_carroca", "group": group, "item": seen}])
+        self.play(knowledge_changes=[{"holder": "_group_carroca", "item": {"belief": "O rapaz é filho do castelão",
+                                                                          "source": "deduced", "confidence": "low"}}])
+        data = self.reopen().load("knowledge/_group_carroca.json")
+        self.assertEqual((data["kind"], data["group"]["size"], len(data["items"])), ("group", 5, 2))
+        self.assert_refused("REF", knowledge_changes=[{"holder": "_group_x", "group": {"who": "gente", "size": 0}, "item": seen}])
+        piece = turns_mod.piece_parser().parse_args(["know", "_group_y", "viu", "--source", "witnessed", "--group", "dois guardas",
+                                                     "--size", "2", "--where", "loc_vila"])
+        self.assertEqual(piece.group, "dois guardas")
+
     def test_false_beliefs_are_kept_as_beliefs(self):
         self.play(knowledge_changes=[{"holder": "npc_bruno", "item": {"belief": "Ana é espiã dos Boreas", "source": "deduced",
                                                                         "accurate": False, "confidence": "low"}}])

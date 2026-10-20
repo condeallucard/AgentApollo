@@ -78,9 +78,11 @@ SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado 
             "auto_failure": "3+ ranks abaixo: o golpe não chega, narrado e sem dado; vencer só por plano, terreno, sacrifício ou milagre"}
 
 
-def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None) -> dict:
+def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None,
+              potency: str | None = None) -> dict:
     """Escala sem dado (SM §34; ranks.json#scale_resolution): só compara os ranks, não rola nem grava.
-    Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou um check de atletismo contra mundo:B."""
+    Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou um check de atletismo contra mundo:B.
+    ``potency``: rank efetivo do cast no choque de potência pura (decisão do autor, 2026-10-20; #scale_resolution.potency)."""
     if not vs and not vs_rank:
         raise EngineError("BAD_ARGS", "diga contra quem: --vs <id> ou --vs-rank <rank|letra da guilda>")
     ch, target = _who(c, actor), _who(c, vs) if vs else {}
@@ -90,8 +92,14 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     rank = R.guild_rank_as_rank(c.universe, guild) if guild else actor_rank(ch, rank_of, c.universe)
     trank = target_rank(c, target, rank_of, vs_rank)
     scale = R.attack_scale(c.universe, rank, trank)
-    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}) vs {vs or 'oponente'} ({trank or '—'}) → {SCALE_PT[scale]} "
-            "(rules/ranks.json#scale_resolution; sem dado)")
+    if potency is not None and potency not in c.universe.ranks:
+        raise EngineError("BAD_ARGS", f"--potencia: um rank ({', '.join(c.universe.ranks)}), o rank efetivo da linha do cast")
+    climb = ""
+    if potency and rank and c.universe.rank_index(potency) > c.universe.rank_index(rank) and scale not in ("advantage", "auto_success"):
+        steps = ["auto_failure", "disadvantage", "normal", "advantage"]
+        scale, climb = steps[steps.index(scale) + 1], f"; potência {potency} sobe um degrau, no máximo até vantagem"
+    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}) → "
+            f"{SCALE_PT[scale]} (rules/ranks.json#scale_resolution; sem dado)")
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank}
 
 
@@ -182,7 +190,8 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
             continue
         ch = _who(c, who, turn)
         if ch is None:
-            raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})")
+            raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})" +
+                              ("" if turn else "; ficha criada no turno proposto vale com --turn T…"))
         ab = ch.get("abilities") or {}
         arts = dict(ab.get("disciplines") or {})
         if (ab.get("sword") or {}).get("rank"):
@@ -193,14 +202,17 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
             if cat not in cats:
                 raise EngineError("SOCIAL_CATEGORY", f"{who}: profile.social_category '{cat}' não é categoria ({', '.join(sorted(cats))})")
             rk, rb, kind = cat, int(table[cat].get("training", 0)), "treino"
+            floor = bands.get(cat)  # o ofício também sobe a faixa: ficha e categoria, mesma margem (achado do Grok Bot, dante T000096)
         else:
+            floor = None
             ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
             rk = max(ranks, key=u.rank_index) if ranks else None
             rb = R.attack_bonus(u, rk) if rk else 0
             rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
         v = 10 + R.modifier(u, val) + rb
+        band = R.band_index(u, val)
         found.append((v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d})" if rb else ")"),
-                      R.band_index(u, val)))
+                      max(band, floor) if band is not None and floor is not None else band))
     if not found:
         raise EngineError("BAD_DC", "vs: sem ninguém: vs:<id> ou vs:<categoria>, grupo separado por vírgula")
     dc = max(f[0] for f in found)
@@ -302,7 +314,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     prov.append(dc_note)
 
     scale = "normal"
-    if not vs and not vs_rank and rank and spec[0] in ("threat", "mundo") and len(spec) > 1:
+    world = not vs and not vs_rank and rank and spec[0] in ("threat", "mundo") and len(spec) > 1
+    if world:
         vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
     if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
         target = _who(c, vs, turn) if vs else {}
@@ -310,7 +323,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             raise EngineError("REF", f"alvo inexistente: {vs}")
         trank = target_rank(c, target, rank_of, vs_rank)
         scale = R.scale_resolution(u, rank, trank)
-        prov.append(f"escala: {rank or '—'} vs {trank or '—'} → {scale} (rules/ranks.json#scale_resolution)")
+        if world and scale != "auto_success":  # sem oponente a CD já mede a tarefa (decisão do autor, 2026-10-20)
+            scale = "normal"
+        prov.append(f"escala: {rank or '—'} vs {trank or '—'} → {scale} (rules/ranks.json#scale_resolution" +
+                    ("; mundo sem oponente: só o piso narrativo)" if world else ")"))
 
     gap, why = 0, ""
     if scale == "auto_success":
