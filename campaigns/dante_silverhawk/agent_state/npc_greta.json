@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Proteger Hugo de si mesmo",
-    "Medir o que o terceiro quer com Hugo",
-    "Que Hugo volte do bosque"
+    "Que Hugo volte do bosque",
+    "Medir o que o terceiro quer com Hugo"
   ],
-  "mood": "fria, com medo por baixo",
+  "mood": "fria, com medo",
   "next_initiative": {
-    "day": 162007
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Edric não segurou Hugo longe do bosque; então cobra do terceiro, sem ser grosseira, que o traga de volta, e não espera resposta",
+    "turn": "T000087",
+    "decision": "Proteger Hugo de si mesmo, sem poder segurá-lo: vigia a estrada da torre o dia inteiro e não come; aceita a consorte ao lado sem dizer mais que 'naturalmente'",
     "uses_knowledge": [
-      "K0691"
+      "K0685"
     ]
   },
   "reflections": [
@@ -35,6 +34,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000086",
+  "last_appearance_turn": "T000087",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

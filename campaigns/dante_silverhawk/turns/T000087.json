@@ -1,0 +1,402 @@
+{
+  "turn": "T000087",
+  "session": "S0005",
+  "base_revision": 84,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 445
+  },
+  "player_input": "— Do teu lado. Vai na frente, eu olho o que você não olha.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "Hugo lidera a trilha a pé pelos sulcos até a pedreira velha; Dante vigia o resto e sente o vigia do bando antes do apito",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/attributes.json"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_hugo",
+      "purpose": "Hugo segue os sulcos secos a oeste pela lama de feitiço (rastro sem autor: ameaça do rank do mago Avançado, C, como no T000077)",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "margin": 0,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000014",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_hugo) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante olha o que Hugo não olha: o vigia do bando escondido no alto (passiva de furtividade de salteador veterano)",
+      "attribute": "CON",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 7,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Trilha: Hugo, Investigação (INT) contra a ameaça C do rastro do mago Avançado, como no T000077 (rastro sem autor vai pela ameaça; checks.json#skills.investigacao, #threat_dc): 15 vs 15, raspando — acha, mas custa tempo (passa do meio-dia) e posição (chega pela borda aberta, à vista). Dante, Percepção (CON) vs vigia, passiva profissional 13 (salteador veterano; checks.json#forms): 2 faixas acima, feito casual sem dado, com sobra = sem ser visto. THREAD_STALE: R4 nova (quadro tinha 3, máx 5), ligada à Q1 e à verdade F0007 sem entregá-la (nem o bando, nem o mago, nem o comprador), achada pelo caminho do rastro; custo: o mundo age (o vigia viu Hugo e vai apitar). Iniciativas do dia 8: Hugo em cena; Edric (bilhete ao portageiro, resposta agendada SCH para o dia 9), Greta e Isolde na torre, fora de cena. Aden presente sem agir; última bênção T000081, gap 5. Clara cobra hoje. Para na decisão diante do apito",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Comandante da estrada e iniciativa vencida: decide sozinho deixar os cavalos com dois guardas e Otto e seguir a pé e calado; sem olho de caçador, segue por teimosia; diante da carroça dos Goldhart fica quieto e diz por onde a rampa sai",
+      "uses_knowledge": [
+        "K0669",
+        "K0662",
+        "K0706"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "tenso, com raiva contida",
+        "intentions": [
+          "Achar quem leva as carroças",
+          "Ter o irmão do lado",
+          "Voltar inteiro"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pela intenção do jantar: pergunta aos Goldhart da ponte por lã barata como quem pergunta pelo tempo, por bilhete, sem citar Clara; a resposta vem depois",
+      "uses_knowledge": [
+        "K0673"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "frio, à espera",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Ler a resposta do portageiro da ponte",
+          "Guardar o segredo da cura e da luz azul"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Proteger Hugo de si mesmo, sem poder segurá-lo: vigia a estrada da torre o dia inteiro e não come; aceita a consorte ao lado sem dizer mais que 'naturalmente'",
+      "uses_knowledge": [
+        "K0685"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "fria, com medo",
+        "intentions": [
+          "Que Hugo volte do bosque",
+          "Medir o que o terceiro quer com Hugo"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Ficar entre Greta e o filho: em vez de esperar sozinha, sobe à torre com pão e espera ao lado da mulher que a despreza, calada",
+      "uses_knowledge": [
+        "K0688"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calma por fora, com medo",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Ver o filho voltar do bosque"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.revelations",
+      "value": {
+        "id": "R4",
+        "text": "As carroças são levadas a uma pedreira velha a oeste do bosque, e a carga sai dela pela estrada velha de Wishiru",
+        "paths": [
+          "o rastro dos sulcos a oeste",
+          "lenhador ou caçador que conhece a pedreira velha",
+          "Leon e os registros de pedreiras da casa"
+        ],
+        "found": "F0058"
+      },
+      "reason": "THREAD_STALE: quadro cheio (R1–R3 achadas), revelação nova abaixo do máximo de 5 (checks.json#mystery.revelations), ligada à Q1 e a F0007, sem a verdade inteira; achada pelo caminho do rastro"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0014",
+        "day": 162009,
+        "description": "Volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte sobre a lã do cervo",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_edric"
+          ],
+          "importance": 3
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "As carroças vão para uma pedreira velha a oeste do Bosque Cinzento; a carga sai por uma rampa para a estrada velha de Wishiru",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "As carroças vão para uma pedreira velha a oeste do Bosque Cinzento; a carga sai por uma rampa para a estrada velha de Wishiru",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "As carroças vão para uma pedreira velha a oeste do Bosque Cinzento; há uma rampa de saída para oeste",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Há um vigia do bando, só, de mana comum, numa saliência acima da rampa da pedreira, com um apito de osso; ele olha Hugo e os guardas e não me viu",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Os sulcos do Bosque Cinzento levam a uma pedreira velha a oeste, onde ficam as carcaças das carroças (uma com o cervo dos Goldhart); dela sai, por uma rampa, uma trilha de rodas carregadas para a estrada velha de Wishiru",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R4"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Hugo, a pé com Dante, Mila e dois guardas (dois guardas e Otto ficam com os cavalos no ponto da lama), segue os sulcos a oeste por galhos quebrados, casca ralada e pedras viradas; perde a trilha duas vezes; passado o meio-dia chegam à borda de uma pedreira velha: três carcaças de carroça sem rodas nem carga, varais serrados, uma com o cervo amarelo dos Goldhart; do lado oposto uma rampa com marcas frescas de roda carregada sobe para oeste; Hugo diz que por ali se sai na estrada velha de Wishiru, sem uso desde a ponte. Hugo e os guardas estão à vista na borda",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5
+    },
+    {
+      "type": "encounter",
+      "summary": "Na saliência acima da rampa, do outro lado da pedreira, um vigia do bando deitado atrás de um espinheiro, à direita de um pinheiro torto, olha Hugo e os guardas na borda e fecha a mão num apito de osso; Dante o sente pelo fluxo de mana antes de vê-lo, e o vigia não o viu",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dia 8, de manhã: Edric manda um cavaleiro à casa de pedágio dos Goldhart na ponte com um bilhete cortês ao portageiro, perguntando, como quem pergunta pelo tempo, se passou lã do cervo para Wishiru nesta estação e por quanto; sem o nome de Clara",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dia 8: Greta sobe à torre do portão e fica o dia vigiando a estrada do Sul, sem descer para o almoço; Isolde sobe com pão e senta-se ao lado dela, calada; Greta diz 'naturalmente' e não a manda embora",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Pedreira velha a oeste do Bosque Cinzento: carcaças de carroça, uma com o cervo dos Goldhart; rampa com rodas frescas para a estrada velha de Wishiru; um vigia com apito de osso olha Hugo",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 300
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "meio-dia do dia 8, borda da pedreira velha no Bosque Cinzento",
+    "situation": "Hugo e dois guardas de pé na borda da pedreira, à vista; Mila atrás de Dante; cavalos, Otto e dois guardas no ponto da lama. Do outro lado, um vigia atrás do espinheiro fecha a mão no apito de osso. Só Dante o sentiu; o vigia não viu Dante",
+    "last_image": "A mão do vigia fechando no apito de osso",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Avisar Hugo baixo: — Hugo. Outro lado, acima da rampa, à direita do pinheiro torto. Um. Ele olha os teus homens, não a mim.",
+      "Prender o vigia com a terra, à vista dos homens: — Fica. Ele não vai assobiar.",
+      "Mandar Mila contornar: — Mila, pela esquerda. Quero ele vivo.",
+      "Deixar que ele assobie: — Deixa ele. Quero ver para onde o assobio manda os outros.",
+      "Perguntar a Aden, em pensamento: — Pai, ele está sozinho lá em cima?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "npc_clara",
+    "loc_bosque_cinzento",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Bosque Cinzento, a oeste da estrada do Sul · primavera de K450, dia 8 · da manhã ao meio-dia*\n\nDante para ao lado do irmão, os olhos no rastro seco.\n\n— Do teu lado. Vai na frente, eu olho o que você não olha.\n\nHugo não sorri, mas os ombros dele descem um dedo. Vira-se para os guardas e decide antes que alguém pergunte: dois ficam com os cavalos e a mula no ponto da lama, com Otto; os outros dois vêm a pé, em dupla, dez passos atrás. Cavalo em mato fechado faz barulho, e o barulho, aqui, alguém já ouviu uma vez.\n\n— A pé — diz. — E calados.\n\nOs sulcos secos saem da estrada para oeste e se perdem logo nas placas de lama rachada. Hugo se agacha, levanta, anda, agacha de novo. Não tem olho de caçador, e sabe disso; tem teimosia. Procura o que a lama não apagou: a casca ralada de um tronco na altura de um eixo, um galho baixo quebrado para o mesmo lado, duas pedras viradas com a face úmida para cima.\n\n🎲 INT 1d20+0 = [15]+0 = 15 vs CD 15 → SUCESSO (margem +0) · raspando\n⚙️ Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_hugo) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)\n\nAcha. Mas acha devagar. Duas vezes perde a trilha e volta até a última marca certa, e na segunda volta xinga baixo, para si, e recomeça sem pedir ajuda. A manhã vai embora entre um galho e outro. O sol, que não se vê, passa do meio do céu sem que ninguém perceba; percebem quando a fome chega.\n\nDante anda ao lado, sem olhar o chão. Olha o resto: as copas, as pedras grandes, o vão entre os troncos, o que respira. Mila vem meio corpo atrás dele, sem barulho. Aden vai um pouco à frente dos dois, entre as árvores, o manto branco sem tocar folha nenhuma.\n\n🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)\n⚙️ Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\nO chão começa a subir e a ficar de pedra. As árvores rareiam. Hugo afasta um último arbusto e para com o braço estendido, a mão aberta, e os guardas param atrás dele.\n\nÀ frente, o bosque acaba num corte. É uma pedreira velha: um buraco largo aberto na encosta, paredes de pedra cinzenta em degraus, mato crescendo nas fendas, e lá embaixo um chão plano onde a luz finalmente chega. No chão, três carcaças de carroça. Sem rodas, sem toldo, sem carga, os varais serrados. Na tábua lateral da mais nova, meio raspado mas inteiro, um cervo pintado de amarelo.\n\nHugo fica muito quieto.\n\nDo lado oposto, uma rampa de terra sobe da pedreira e some entre as árvores, para oeste. Nela, marcas de roda. Frescas, fundas, de carroça carregada.\n\n— Por ali se sai na estrada velha de Wishiru — diz Hugo, quase sem voz. — A que ninguém usa desde que fizeram a ponte.\n\nEle e os dois guardas estão de pé na borda, à vista de quem estiver do outro lado. Foi o preço da trilha lenta: chegaram de dia claro, pelo lado aberto, com os cavalos longe.\n\nE há alguém do outro lado.\n\nDante o sente antes de vê-lo, como sente quem vai derrubar o copo antes do cotovelo se mexer: um só, deitado numa saliência acima da rampa, atrás de uma moita de espinheiro, à direita de um pinheiro torto. A mana dele é pouca, comum, presa num corpo que espera há horas. Os olhos dele estão em Hugo e nos guardas. Não em Dante.\n\nA mão do homem se fecha devagar num cordão que lhe pende do pescoço. Na ponta do cordão, um apito de osso.\n\n1. Avisar Hugo baixo: — Hugo. Outro lado, acima da rampa, à direita do pinheiro torto. Um. Ele olha os teus homens, não a mim.\n2. Prender o vigia com a terra, à vista dos homens: — Fica. Ele não vai assobiar.\n3. Mandar Mila contornar: — Mila, pela esquerda. Quero ele vivo.\n4. Deixar que ele assobie: — Deixa ele. Quero ver para onde o assobio manda os outros.\n5. Perguntar a Aden, em pensamento: — Pai, ele está sozinho lá em cima?\n6. Outra ação (descreva)",
+  "revision_after": 85,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 745,
+    "label": "K450 Primavera 8, 12:25"
+  },
+  "assigned": {
+    "events": [
+      "E000138",
+      "E000139",
+      "E000140",
+      "E000141"
+    ],
+    "knowledge": [
+      "K0698",
+      "K0699",
+      "K0700",
+      "K0701",
+      "K0702",
+      "K0703",
+      "K0704",
+      "K0705",
+      "K0706",
+      "K0707",
+      "K0708"
+    ],
+    "facts": [
+      "F0058"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T12:27:32+00:00",
+  "seal": "044ff5a90bbf0b125aacce1c6f347c3ef95a750e64aa6be293838fce5866b95c"
+}

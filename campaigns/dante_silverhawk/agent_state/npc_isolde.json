@@ -11,19 +11,17 @@
   "plan": null,
   "intentions": [
     "Ficar entre Greta e o filho",
-    "Esperar o filho abrir o resto quando quiser",
     "Ver o filho voltar do bosque"
   ],
   "mood": "calma por fora, com medo",
   "next_initiative": {
-    "day": 162007
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Ficar entre Greta e o filho e esperar ele abrir o resto: chama-o para o quarto, não pergunta o que ele não diz, pede que volte e que traga o irmão, com ironia leve sobre Greta",
+    "turn": "T000087",
+    "decision": "Ficar entre Greta e o filho: em vez de esperar sozinha, sobe à torre com pão e espera ao lado da mulher que a despreza, calada",
     "uses_knowledge": [
-      "K0584",
-      "K0692"
+      "K0688"
     ]
   },
   "reflections": [
@@ -37,5 +35,5 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000086"
+  "last_appearance_turn": "T000087"
 }

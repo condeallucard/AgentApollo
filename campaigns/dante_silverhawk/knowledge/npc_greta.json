@@ -904,6 +904,26 @@
         "day": 162006,
         "turn": "T000085"
       }
+    },
+    {
+      "belief": "Dia 8: Greta sobe à torre do portão e fica o dia vigiando a estrada do Sul, sem descer para o almoço; Isolde sobe com pão e senta-se ao lado dela, calada; Greta diz 'naturalmente' e não a manda embora",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0703",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
     }
   ]
 }

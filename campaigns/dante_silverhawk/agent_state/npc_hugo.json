@@ -12,18 +12,19 @@
   "intentions": [
     "Achar quem leva as carroças",
     "Ter o irmão do lado",
-    "Voltar inteiro (por Greta)"
+    "Voltar inteiro"
   ],
-  "mood": "tenso, no comando",
+  "mood": "tenso, com raiva contida",
   "next_initiative": {
-    "day": 162007
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "No comando, como o pai decretou: leva a coluna em dupla até o ponto da lama, mostra ao irmão por onde o mercador vinha, para e espera o irmão do lado antes de entrar no rastro",
+    "turn": "T000087",
+    "decision": "Comandante da estrada e iniciativa vencida: decide sozinho deixar os cavalos com dois guardas e Otto e seguir a pé e calado; sem olho de caçador, segue por teimosia; diante da carroça dos Goldhart fica quieto e diz por onde a rampa sai",
     "uses_knowledge": [
       "K0669",
-      "K0662"
+      "K0662",
+      "K0706"
     ]
   },
   "reflections": [
@@ -45,6 +46,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000086",
+  "last_appearance_turn": "T000087",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

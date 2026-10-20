@@ -1789,6 +1789,89 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Hugo, a pé com Dante, Mila e dois guardas (dois guardas e Otto ficam com os cavalos no ponto da lama), segue os sulcos a oeste por galhos quebrados, casca ralada e pedras viradas; perde a trilha duas vezes; passado o meio-dia chegam à borda de uma pedreira velha: três carcaças de carroça sem rodas nem carga, varais serrados, uma com o cervo amarelo dos Goldhart; do lado oposto uma rampa com marcas frescas de roda carregada sobe para oeste; Hugo diz que por ali se sai na estrada velha de Wishiru, sem uso desde a ponte. Hugo e os guardas estão à vista na borda",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "id": "E000138",
+      "turn": "T000087",
+      "day": 162007,
+      "minute": 745,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Na saliência acima da rampa, do outro lado da pedreira, um vigia do bando deitado atrás de um espinheiro, à direita de um pinheiro torto, olha Hugo e os guardas na borda e fecha a mão num apito de osso; Dante o sente pelo fluxo de mana antes de vê-lo, e o vigia não o viu",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "id": "E000139",
+      "turn": "T000087",
+      "day": 162007,
+      "minute": 745,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dia 8, de manhã: Edric manda um cavaleiro à casa de pedágio dos Goldhart na ponte com um bilhete cortês ao portageiro, perguntando, como quem pergunta pelo tempo, se passou lã do cervo para Wishiru nesta estação e por quanto; sem o nome de Clara",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000140",
+      "turn": "T000087",
+      "day": 162007,
+      "minute": 745,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dia 8: Greta sobe à torre do portão e fica o dia vigiando a estrada do Sul, sem descer para o almoço; Isolde sobe com pão e senta-se ao lado dela, calada; Greta diz 'naturalmente' e não a manda embora",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000141",
+      "turn": "T000087",
+      "day": 162007,
+      "minute": 745,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -1033,6 +1033,26 @@
         "day": 162005,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0058",
+      "statement": "Os sulcos do Bosque Cinzento levam a uma pedreira velha a oeste, onde ficam as carcaças das carroças (uma com o cervo dos Goldhart); dela sai, por uma rampa, uma trilha de rodas carregadas para a estrada velha de Wishiru",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R4"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000087",
+        "day": 162007,
+        "by": "gm"
+      }
     }
   ]
 }

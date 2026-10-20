@@ -1,76 +1,46 @@
-*Solar Silverhawk e estrada do Sul · primavera de K450, dias 6 a 8 · da noite do jantar à manhã do bosque*
+*Bosque Cinzento, a oeste da estrada do Sul · primavera de K450, dia 8 · da manhã ao meio-dia*
 
-Dante segura o olhar do pai.
+Dante para ao lado do irmão, os olhos no rastro seco.
 
-— A senhorita Clara, mas peço por favor que fique entre nós.
+— Do teu lado. Vai na frente, eu olho o que você não olha.
 
-Hugo, do outro lado da mesa, levanta os olhos do prato. Edric não se mexe.
+Hugo não sorri, mas os ombros dele descem um dedo. Vira-se para os guardas e decide antes que alguém pergunte: dois ficam com os cavalos e a mula no ponto da lama, com Otto; os outros dois vêm a pé, em dupla, dez passos atrás. Cavalo em mato fechado faz barulho, e o barulho, aqui, alguém já ouviu uma vez.
 
-Dante continua:
+— A pé — diz. — E calados.
 
-— Ela contou a mim.
+Os sulcos secos saem da estrada para oeste e se perdem logo nas placas de lama rachada. Hugo se agacha, levanta, anda, agacha de novo. Não tem olho de caçador, e sabe disso; tem teimosia. Procura o que a lama não apagou: a casca ralada de um tronco na altura de um eixo, um galho baixo quebrado para o mesmo lado, duas pedras viradas com a face úmida para cima.
 
-O visconde fica um tempo calado, a faca parada na mão. Depois a pousa, de lado, no prato.
+🎲 INT 1d20+0 = [15]+0 = 15 vs CD 15 → SUCESSO (margem +0) · raspando
+⚙️ Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_hugo) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)
 
-— Entre nós — diz. Olha para Hugo, e Hugo assente sem que ninguém peça. — Uma noiva que lê a carta do pai e conta ao noivo, e não ao sogro. — Quase sorri, o canto da boca só. — Isso vale mais que a lã, meu terceiro. Não gaste. Quando eu falar com os Goldhart da ponte, pergunto por lã barata em Wishiru como quem pergunta pelo tempo. O nome dela não sai desta sala.
+Acha. Mas acha devagar. Duas vezes perde a trilha e volta até a última marca certa, e na segunda volta xinga baixo, para si, e recomeça sem pedir ajuda. A manhã vai embora entre um galho e outro. O sol, que não se vê, passa do meio do céu sem que ninguém perceba; percebem quando a fome chega.
 
-Ele se levanta, e o jantar acaba ali, como acabam as coisas que ele decide. Na porta, sem se virar:
+Dante anda ao lado, sem olhar o chão. Olha o resto: as copas, as pedras grandes, o vão entre os troncos, o que respira. Mila vem meio corpo atrás dele, sem barulho. Aden vai um pouco à frente dos dois, entre as árvores, o manto branco sem tocar folha nenhuma.
 
-— Dormam. Depois de amanhã é cedo.
+🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)
+⚙️ Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)
 
-Aden já não está junto à lareira.
+O chão começa a subir e a ficar de pedra. As árvores rareiam. Hugo afasta um último arbusto e para com o braço estendido, a mão aberta, e os guardas param atrás dele.
 
----
+À frente, o bosque acaba num corte. É uma pedreira velha: um buraco largo aberto na encosta, paredes de pedra cinzenta em degraus, mato crescendo nas fendas, e lá embaixo um chão plano onde a luz finalmente chega. No chão, três carcaças de carroça. Sem rodas, sem toldo, sem carga, os varais serrados. Na tábua lateral da mais nova, meio raspado mas inteiro, um cervo pintado de amarelo.
 
-O dia seis termina sem mais nada. Otto deixa a vela acesa e a água na bacia antes de Dante pedir; Mila fica no banco do corredor, perto da porta, até tarde.
+Hugo fica muito quieto.
 
-O dia sete começa no pátio de treino, antes do sino.
+Do lado oposto, uma rampa de terra sobe da pedreira e some entre as árvores, para oeste. Nela, marcas de roda. Frescas, fundas, de carroça carregada.
 
-Hugo já está lá quando Dante desce, a espada de madeira na mão e a boca fechada. Ninguém o chamou. Pelo acordo, ninguém precisa. Dante faz a forma do rei inteira duas vezes, sozinho, enquanto o céu clareia; depois para ao lado do irmão e a lição recomeça de onde parou: o pé que sai antes da lâmina, o ombro que avisa, a respiração. Desta vez Dante não só corrige: faz cada corte ao lado, e Hugo o segue meio tempo atrás, depois um quarto de tempo, depois junto. Quando o sino toca, Hugo está suado até o colarinho e não disse uma piada. Diz só, ao largar a espada no suporte:
+— Por ali se sai na estrada velha de Wishiru — diz Hugo, quase sem voz. — A que ninguém usa desde que fizeram a ponte.
 
-— Amanhã eu não erro o pé.
+Ele e os dois guardas estão de pé na borda, à vista de quem estiver do outro lado. Foi o preço da trilha lenta: chegaram de dia claro, pelo lado aberto, com os cavalos longe.
 
-Na galeria, Clara assiste com uma xícara entre as mãos e não desce. Quando Dante passa por baixo, ele a cumprimenta com a cortesia de sempre, e ela responde com a cabeça, e é só.
+E há alguém do outro lado.
 
-No desjejum, Dante come com os homens da estrada, não na mesa alta. Pergunta o nome dos dois guardas novos que Hugo escolheu para dobrar a coluna, pergunta pela mulher de um deles, que vai parir no verão, e agradece à cozinheira o pão, que estava bom. São coisas pequenas. Na cozinha, depois, a cozinheira as conta de novo para quem não estava.
+Dante o sente antes de vê-lo, como sente quem vai derrubar o copo antes do cotovelo se mexer: um só, deitado numa saliência acima da rampa, atrás de uma moita de espinheiro, à direita de um pinheiro torto. A mana dele é pouca, comum, presa num corpo que espera há horas. Os olhos dele estão em Hugo e nos guardas. Não em Dante.
 
-A tarde é da terra. No canto do pomar onde a casa o vê, Dante ergue e desfaz pedra até o sol mudar de lado: um degrau, um muro baixo, um degrau de novo, sempre mais devagar, sempre mais certo. Mestre Ivo aparece na beira das árvores no meio da segunda hora e fica olhando com as mãos atrás das costas.
+A mão do homem se fecha devagar num cordão que lhe pende do pescoço. Na ponta do cordão, um apito de osso.
 
-— A pedra obedece ao senhor como se tivesse vergonha de desobedecer — diz, macio e preciso. — Na Academia, chamariam isso de afinidade. Eu chamaria de disciplina.
-
-Dante agradece com cortesia, sem acrescentar nada, e volta ao degrau. Ivo não pergunta mais. Fica mais um tempo, anota alguma coisa num caderno pequeno e volta para dentro, para perto de Clara.
-
-No fim da tarde, no corredor das salas de cima, Greta cruza com ele. Para, coisa que nunca faz.
-
-— O seu pai me disse que vocês dois vão amanhã. Você do lado dele. — A voz não sobe nem desce. — Naturalmente, você volta do lado dele.
-
-Não espera resposta. Segue pelo corredor com a saia escura fazendo o único barulho.
-
-À noite, Isolde o espera no quarto dela, com a janela aberta para o cheiro do pomar. Pergunta pelo bosque sem perguntar, pela estrada, pelo irmão. Dante conta o que pode, em poucas palavras, e diz que vai com quatro guardas, com Mila e com Hugo no comando. Ela ouve tudo com as mãos no colo.
-
-— Dan — diz, quando ele se levanta para sair. — Volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.
-
-A ironia é leve. Os olhos dela, não.
-
----
-
-O dia oito nasce cinza e sem vento. Antes do portão, Mila conta a coluna em voz baixa, como quem dá relatório a si mesma: quatro guardas, cordas, água para o dia. Depois toma sozinha o lugar dela. A coluna sai pelo portão antes do sol aparecer de todo: Hugo à frente, no baio, com o falcão de prata no peito; Dante ao lado dele, não atrás; Mila meio corpo atrás de Dante, a mão no punho da espada; quatro guardas da estrada em dupla; Otto por último, com a mula, as cordas e a água. Da galeria, uma figura de manto claro olha a coluna sair e não acena. Pode ser Clara. Pode ser só a manhã.
-
-A estrada do Sul passa entre os campos de Vila Alva, depois entre as sebes, depois entre as primeiras árvores. Hugo não fala muito. Uma vez, no meio do caminho, aponta com o queixo uma bifurcação e diz, para o irmão e não para os homens:
-
-— Por aqui o mercador vinha. Por aqui ele não voltou.
-
-O Bosque Cinzento fecha o céu de uma vez. A luz fica da cor do nome. No ponto em que a lama secou em placas, onde dois dias atrás o rastro sumia a oeste, Hugo levanta a mão e a coluna para.
-
-Os guardas se espalham em dupla, sem ordem, como ele ensinou. Ninguém assobia.
-
-Entre dois troncos, a dez passos da estrada, Aden está de pé, o manto branco intocado pela lama, as mangas vazias quietas, o rosto de olhos fechados voltado para o fundo do bosque.
-
-Hugo desce do cavalo. Olha para o rastro seco, para os homens, e depois para Dante, e espera, com a mão no punho da espada.
-
-1. Seguir o rastro com Hugo: — Do teu lado. Vai na frente, eu olho o que você não olha.
-2. Pôr olhos no alto: — Hugo, dois homens no alto, de costas para nós. Quem vigia aqui vigia de cima.
-3. Ver a lama de novo antes de entrar: — Espera. Quero ver a lama de perto, antes do rastro.
-4. Mandar Mila à frente: — Mila, vinte passos à frente. Se ouvir assobio, para.
-5. Perguntar a Aden, em pensamento: — Pai, tem alguém olhando a gente agora?
+1. Avisar Hugo baixo: — Hugo. Outro lado, acima da rampa, à direita do pinheiro torto. Um. Ele olha os teus homens, não a mim.
+2. Prender o vigia com a terra, à vista dos homens: — Fica. Ele não vai assobiar.
+3. Mandar Mila contornar: — Mila, pela esquerda. Quero ele vivo.
+4. Deixar que ele assobie: — Deixa ele. Quero ver para onde o assobio manda os outros.
+5. Perguntar a Aden, em pensamento: — Pai, ele está sozinho lá em cima?
 6. Outra ação (descreva)

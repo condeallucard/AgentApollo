@@ -109,6 +109,16 @@
             "text": "A carga dos Goldhart reaparece à venda no mercado de Wishiru",
             "anywhere": true,
             "found": "F0057"
+          },
+          {
+            "id": "R4",
+            "text": "As carroças são levadas a uma pedreira velha a oeste do bosque, e a carga sai dela pela estrada velha de Wishiru",
+            "paths": [
+              "o rastro dos sulcos a oeste",
+              "lenhador ou caçador que conhece a pedreira velha",
+              "Leon e os registros de pedreiras da casa"
+            ],
+            "found": "F0058"
           }
         ],
         "open": [

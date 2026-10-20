@@ -3070,6 +3070,82 @@
         "day": 162007,
         "turn": "T000086"
       }
+    },
+    {
+      "belief": "Hugo, a pé com Dante, Mila e dois guardas (dois guardas e Otto ficam com os cavalos no ponto da lama), segue os sulcos a oeste por galhos quebrados, casca ralada e pedras viradas; perde a trilha duas vezes; passado o meio-dia chegam à borda de uma pedreira velha: três carcaças de carroça sem rodas nem carga, varais serrados, uma com o cervo amarelo dos Goldhart; do lado oposto uma rampa com marcas frescas de roda carregada sobe para oeste; Hugo diz que por ali se sai na estrada velha de Wishiru, sem uso desde a ponte. Hugo e os guardas estão à vista na borda",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000138",
+      "confidence": "high",
+      "id": "K0699",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Na saliência acima da rampa, do outro lado da pedreira, um vigia do bando deitado atrás de um espinheiro, à direita de um pinheiro torto, olha Hugo e os guardas na borda e fecha a mão num apito de osso; Dante o sente pelo fluxo de mana antes de vê-lo, e o vigia não o viu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000139",
+      "confidence": "high",
+      "id": "K0701",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "As carroças vão para uma pedreira velha a oeste do Bosque Cinzento; a carga sai por uma rampa para a estrada velha de Wishiru",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0705",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Há um vigia do bando, só, de mana comum, numa saliência acima da rampa da pedreira, com um apito de osso; ele olha Hugo e os guardas e não me viu",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0708",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
     }
   ]
 }

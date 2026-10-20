@@ -223,6 +223,21 @@
       "agenda": true,
       "reminder": true,
       "fulfilled_by": "E000126"
+    },
+    {
+      "id": "SCH0014",
+      "day": 162009,
+      "description": "Volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte sobre a lã do cervo",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_edric"
+        ],
+        "importance": 3
+      },
+      "at": "manhã"
     }
   ]
 }

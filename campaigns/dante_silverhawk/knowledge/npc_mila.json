@@ -915,6 +915,45 @@
         "day": 162007,
         "turn": "T000086"
       }
+    },
+    {
+      "belief": "Hugo, a pé com Dante, Mila e dois guardas (dois guardas e Otto ficam com os cavalos no ponto da lama), segue os sulcos a oeste por galhos quebrados, casca ralada e pedras viradas; perde a trilha duas vezes; passado o meio-dia chegam à borda de uma pedreira velha: três carcaças de carroça sem rodas nem carga, varais serrados, uma com o cervo amarelo dos Goldhart; do lado oposto uma rampa com marcas frescas de roda carregada sobe para oeste; Hugo diz que por ali se sai na estrada velha de Wishiru, sem uso desde a ponte. Hugo e os guardas estão à vista na borda",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000138",
+      "confidence": "high",
+      "id": "K0700",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "As carroças vão para uma pedreira velha a oeste do Bosque Cinzento; há uma rampa de saída para oeste",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0707",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
     }
   ]
 }

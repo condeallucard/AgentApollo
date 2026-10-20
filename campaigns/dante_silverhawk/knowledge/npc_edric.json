@@ -1326,6 +1326,25 @@
         "day": 162006,
         "turn": "T000085"
       }
+    },
+    {
+      "belief": "Dia 8, de manhã: Edric manda um cavaleiro à casa de pedágio dos Goldhart na ponte com um bilhete cortês ao portageiro, perguntando, como quem pergunta pelo tempo, se passou lã do cervo para Wishiru nesta estação e por quanto; sem o nome de Clara",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0702",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
     }
   ]
 }
