@@ -13,6 +13,22 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000089 (retcon T000090/T000091) — poder nomeado pelo jogador virou Herança por efeito; o elemento dito no nome não contou
+- **O que houve:** Daniel lançou "Feuer Bogen" (alemão para "Arco de Fogo") com canto, para erguer uma barricada. A mesa mapeou por EFEITO (origins.json#heritage.protocol, "mapear por efeito, não por nome") no Qual Kreis da Herança (terra), e o "Feuer" foi lido como estética. Daniel queria a magia de **fogo** que a ficha tem (abilities.disciplines.fogo = santo, conjuração silenciosa). Erro da mesa, corrigido por /retcon aprovado.
+- **Causas:**
+  1. A regra de mapear por efeito é para TRADUZIR a obra-fonte na criação, e foi usada na hora do lance, para ler a intenção do jogador.
+  2. Na ficha, o arco Quincy fica na disciplina terra (Heilig Pfeil, Sankt Bogen, Qual Kreis): "arco" puxou para terra e Herança.
+  3. Não há regra dizendo que a escola ou o elemento que o jogador declara vence o casamento por efeito com um poder herdado.
+  4. A palavra estrangeira "Feuer" foi tratada como nome bonito, não como o elemento declarado.
+  5. A entrada da ficha ("anel de arcos que fecha o alvo por todos os lados") não tinha o efeito canônico, e foi lida como muro. No cânone, o Qual Kreis é ataque (Bleach TYBW, anime ep. 373: arcos de Reishi em volta do alvo disparam flechas grandes de todos os lados e soterram em entulho), não barricada. Também não leva canto no cânone (gm/criacao/sessao0_notas.md já dizia: não é Kirchenlied).
+- **Recomendação (agnóstica de campanha; para o Claude, regra do Daniel aprovar):**
+  1. **Precedência na leitura do lance:** quando o jogador nomeia o poder, o elemento ou a escola (também em língua estrangeira: "Feuer" = fogo, "Hielo" = gelo), a disciplina declarada que existe na ficha vence o casamento por efeito com um poder herdado. Mapear por efeito vale para traduzir a obra-fonte na criação, não para reinterpretar o jogador.
+  2. **Intenção ambígua:** se o nome não bate com a ficha, ou cabe em duas disciplinas, o GM pergunta numa linha OOC antes de aplicar ("Feuer Bogen: fogo da ficha, ou um poder da Herança?"). O jogador não paga pelo palpite da mesa.
+  3. **Mapeamento visível:** o `cast` de poder herdado deve mostrar no ✨/⚙️ o poder e a disciplina que o hospeda (ex.: "Qual Kreis (Herança) → disciplina terra"), para o jogador ver na hora que o arco Quincy virou terra. Hoje mostra "terra rei · liberação contida", e isso não diz que o lance saiu de fogo para Herança.
+  4. **Efeito canônico na entrada:** poder herdado inspirado em obra leva, na entrada da ficha, uma descrição canônica curta (campo `canon`, com a fonte), e a narração segue essa descrição em vez de inventar outra aparência. Variação só se o jogador pedir.
+- **Observação menor:** a Coleta de Mana Pura diz "os feitiços da Herança custam metade", mas o engine dividiu também o fogo comum, porque a disciplina fogo hospeda as Chamas Azuis (rule cost_reduction: "feitiços na disciplina de um poder herdado"; e sessao0_notas.md: "o estágio é por disciplina, não por poder"). Vale dizer na regra se a redução é do PODER herdado ou da DISCIPLINA inteira.
+- **Correções feitas (mesa):** ver T000090 e T000091 e a errata em gm/turno_atual.md.
+
 ### dante_silverhawk T000089 — Herança em liberação contida, vista por testemunhas, não tem regra de fama
 - **O que houve:** Daniel pediu "Feuer Bogen" (nome dele, fora do cânone) para erguer uma barricada. Mapeei por efeito (origins.json#heritage.protocol) no Qual Kreis da ficha (terra, destravado em contida) e lancei em liberação contida com canto pleno: muros de luz azul em anel, de escala rei, vistos por Hugo, Mila, dois guardas, o vigia e o mago do bando. O engine não pede nada de fama: `witnesses_fame` só existe em inicial e total (HERITAGE_FAME), e a contida diz "uso cotidiano, custo normal, discreto".
 - **Regra afetada:** origins.json#heritage.release_stages.contida (e o HERITAGE_FAME do validate).

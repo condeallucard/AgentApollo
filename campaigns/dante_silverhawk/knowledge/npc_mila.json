@@ -1050,6 +1050,10 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Feuer Bogen era fogo, não luz azul"
       }
     },
     {
@@ -1068,6 +1072,47 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Dante não usou a luz azul na pedreira"
+      }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta do homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0730",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Dante usou fogo na pedreira, um anel de muros de chama, à vista de Hugo, de dois guardas, do vigia e do homem da lama; a luz azul não apareceu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0733",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
       }
     }
   ]

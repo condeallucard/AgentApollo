@@ -45,10 +45,10 @@
       "title": "A estrela azul na estrada",
       "nature": "aventura",
       "status": "active",
-      "hook": "Na pedreira do Bosque Cinzento (dia 8), Dante cantou e disparou Feuer Bogen: luz azul à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando, que já tinha ouvido o boato ('história de cocheiro'). Até ali só terra à vista (F0051); Ivo ainda não sabe; Leon sabe que a magia é do irmão",
+      "hook": "Na pedreira do Bosque Cinzento (dia 8) Dante ergueu um anel de fogo com canto, à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando: a capa de 'só terra' (F0051) rachou fora da casa, mas a luz azul não saiu; o mago já sabia que o terceiro 'só mexia com pedra' e do boato; Ivo ainda não sabe; Leon sabe que a magia é do irmão",
       "clock": {
         "segments": 6,
-        "filled": 2,
+        "filled": 1,
         "cadence_days": 10,
         "next_tick_day": 162010
       },
@@ -127,7 +127,7 @@
             "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
           },
           {
-            "q": "Quem contou ao homem da lama o boato da estrela azul?",
+            "q": "Quem contou ao homem da lama que o terceiro filho só mexia com pedra e que o resto era história de cocheiro?",
             "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
           }
         ]

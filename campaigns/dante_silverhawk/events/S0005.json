@@ -1984,6 +1984,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Errata do T000089 (retcon aprovado por Daniel: 'usei magia de Fogo que meu personagem tem'): na pedreira, o canto 'Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz. Feuer Bogen.' disparou do indicador uma flecha de FOGO que ergueu um anel de muros de chama, mais altos que três homens, em volta da borda, da rampa e do fundo da pedreira; não houve luz azul nem muro de luz, e o chão não foi fechado. O homem da lama não atravessou o fogo, olhou o chão sob os pés e disse: 'Fogo. Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro.' Hugo, iluminado de laranja: 'Fogo também.' Um guarda xingou e recuou do calor, o outro encarou Dante; o vigia chorou. Se o mago fica preso ou escapa por baixo da terra, e o que a lama faz contra o fogo, não estava decidido: fogo santo contra Avançado é 1 rank, combate com vantagem, não narrativo",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "Na pedreira do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta do homem que fazia a lama",
+      "id": "E000147",
+      "turn": "T000090",
+      "day": 162007,
+      "minute": 760,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

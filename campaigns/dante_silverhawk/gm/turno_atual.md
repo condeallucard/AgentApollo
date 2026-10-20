@@ -58,3 +58,33 @@ Dentro do anel, junto ao muro da rampa, Aden está de pé, e a luz azul atravess
 4. Falar com os guardas primeiro: — Olhem para mim. O que viram hoje, contam ao meu pai e a mais ninguém.
 5. Perguntar a Aden, em pensamento: — Pai, ele ainda guarda alguma coisa na mão?
 6. Outra ação (descreva)
+
+---
+
+> **Errata do T000089 (retcon aprovado por Daniel, 20/10/2026; turnos T000090 e T000091).** *Feuer Bogen* é "Arco de Fogo": o nome declara o elemento, e foi magia de **fogo** da ficha (fogo santo), não o Qual Kreis da Herança. Não houve luz azul nem muro de luz, e o fogo não fecha o chão. A narração selada do T000089 fica no registro; vale a versão abaixo, do canto em diante. O menu do T000089 continua o mesmo.
+
+— Feuer Bogen.
+
+✨ Feuer Bogen (nome do PC, retcon do T000089): flecha de fogo do indicador cai atrás do mago no meio da rampa e corre em anel, erguendo muros de chama mais altos que três homens em volta da borda, da rampa e do fundo da pedreira; não fecha o chão · fogo santo ×2 · canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano → custo 100 mana (3875→3775) · rank efetivo rei · dano 12d8
+⚙️ fogo=santo (ficha pc_dante) · custo 100 (rules/ranks.json#mana_cost[santo]) × sobrecarga 2 = 200 · coleta_mana_pura: custo herdado 200 × 0.5 → 100 (rules/origins.json#heritage.cost_reduction) · efeito: sobrecarga efetiva ×6 → rank efetivo rei, potência ×1.0 (rules/magic.json) · dano 12d8 (rules/ranks.json#spell_damage[rei])
+
+Da ponta do indicador nasce uma brasa do tamanho de uma noz, e da brasa uma flecha de fogo, laranja por fora e branca no miolo, que sobe reto, faz a curva no alto da pedreira e cai atrás do homem do manto, no meio da rampa. Onde ela bate, o fogo não se espalha como fogo de mato: corre. Corre pela rampa, pela borda, pelo fundo, num anel inteiro, e se ergue em muros de chama mais altos que três homens, com um rugido de forja aberta e um calor que obriga todo mundo a virar o rosto. Na borda, um trecho do muro passa a um palmo das botas dos guardas, entre eles e a lama que vinha subindo.
+
+⚖️ escala: Dante (fogo santo) vs o mago da lama (avançado) → 1 rank acima: combate estruturado, com vantagem
+⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)
+
+O homem do manto olha o fogo às costas, à frente, dos lados. Não tenta atravessá-lo. A lama, do outro lado das chamas, para de subir, como quem espera ordem. Ele olha o chão debaixo dos pés descalços, onde o fogo não chega, e depois olha para Dante, e alguma coisa no rosto dele se acomoda, como quem confere uma conta.
+
+— Fogo — diz, alto o bastante para atravessar o rugido. Quase ri. — Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro.
+
+Na borda, um dos guardas solta um palavrão e recua do calor, o braço na frente do rosto. O outro não recua: olha para o terceiro filho do visconde, o mago de pedra que todos conheciam, como se nunca o tivesse visto. Atrás da pedra, o vigia amordaçado chora sem barulho, com o fogo a dez passos.
+
+Mila não olha para as chamas. Olha para o homem do manto e não tira a mão da espada.
+
+Hugo está com o rosto laranja de fogo. A espada dele continua na bainha. Ele olha para o muro de chama, para o dedo do irmão, ainda erguido, e diz, tão baixo que só Dante ouve:
+
+— Fogo também.
+
+Dentro do anel, junto ao fogo da rampa, Aden está de pé, e a luz das chamas passa pelo manto branco dele sem fazer sombra. A cabeça de olhos fechados está voltada para o homem do manto de barro, e não se move.
+
+> **Pendente (sem forçar):** fogo santo contra Avançado é 1 rank acima, combate com vantagem, não narrativo. Se o mago foge por baixo da terra (o fogo não fecha o chão) e o que a lama faz contra o fogo saem no próximo turno, com dado.

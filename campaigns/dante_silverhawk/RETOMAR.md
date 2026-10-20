@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 8, meio-dia, pedreira velha cercada pelo anel de luz azul (Feuer Bogen = Qual Kreis, contida): o mago da lama (Avançado, sem ficha ainda) preso no alto da rampa, sem terra que o obedeça, disse 'estrela azul, me disseram que era história de cocheiro' (Q2 nova). Decisão do jogador. Hugo viu a luz ('Era verdade'); dois guardas viram (boato R0004 chega à vila no dia 9, a Wishiru no dia 38); o vigia preso viu. Os cinco fugiram com a carroça a oeste. Bênção de Aden DEVIDA a partir do T000090 se ele aparecer (pequena passageira ou set blessing_deferred). Clara cobra hoje. SCH0014 dia 10. Dar ficha ao mago e ao vigia se houver teste com eles
-- **Escrito em:** 2026-10-20 13:10 UTC
+- **Próximo passo:** Dia 8, meio-dia, pedreira velha cercada por anel de muros de FOGO (retcon T000090: Feuer Bogen = Arco de Fogo, fogo santo; errata em gm/turno_atual.md). O mago da lama (Avançado, sem ficha) no alto da rampa disse: 'Fogo. Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro' (Q2). Pendente com dado: se ele foge por baixo da terra e o que a lama faz contra o fogo (fogo santo vs Avançado = combate com vantagem). Menu do T000089 em aberto. Hugo: 'Fogo também'; boato R0005 (fogo) no lugar do R0004. Bênção de Aden DEVIDA na próxima cena em que ele aparece (PATRON_STINGY: pequena passageira ou set blessing_deferred). Clara cobra hoje. SCH0014 dia 10
+- **Escrito em:** 2026-10-20 13:29 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

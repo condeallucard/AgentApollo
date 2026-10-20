@@ -1731,6 +1731,10 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Feuer Bogen era fogo, não luz azul"
       }
     },
     {
@@ -1749,6 +1753,47 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Hugo viu fogo, não a luz azul da história dos criados"
+      }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta do homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0729",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "O irmão, que eu achava ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta da pedreira; fogo e terra no mesmo homem",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0732",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
       }
     }
   ]

@@ -3262,6 +3262,10 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Feuer Bogen era fogo, não luz azul (Daniel, 2026-10-20)"
       }
     },
     {
@@ -3280,6 +3284,10 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:o mago não falou de estrela azul; falou de fogo e de pedra"
       }
     },
     {
@@ -3298,6 +3306,65 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:viram fogo, não luz azul"
+      }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta do homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0731",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "O homem da lama disse: 'Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro' — alguém de fora sabe o que eu mostro e o boato que corre",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0734",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Viram o meu fogo na pedreira: Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; a luz azul não saiu; os cinco da carroça já estavam longe",
+      "about": [
+        "thread_segredo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0735",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
       }
     }
   ]

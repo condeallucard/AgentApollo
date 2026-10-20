@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3875,
+      "current": 3900,
       "max": 4000,
       "category": "calamidade",
       "reserved": []
@@ -440,10 +440,9 @@
         "name": "Qual Kreis",
         "discipline": "terra",
         "stage": "contida",
-        "effect": "anel de arcos que fecha o alvo por todos os lados",
-        "aliases": [
-          "Feuer Bogen"
-        ]
+        "effect": "ofensivo: constructos de mana pura estalam como relâmpago em volta do alvo, viram grandes arcos e disparam flechas grandes de todos os lados; flecha aparada ou que erra passa a força a pedra e entulho, que soterram o alvo. Não é muro nem barricada; sem canto no cânone (não é Kirchenlied)",
+        "aliases": [],
+        "canon": "Bleach TYBW anime ep. 373 (Qual Kreis, 'Círculo do Tormento', Yhwach): pilares de Reishi crepitando como relâmpago em volta do alvo viram Heilig Bogen grandes que disparam Heilig Pfeil grandes de todos os lados; as flechas podem ser interceptadas, ou batem em objetos e soterram o alvo em entulho"
       },
       {
         "name": "Solidificação",

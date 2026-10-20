@@ -1,0 +1,260 @@
+{
+  "turn": "T000090",
+  "session": "S0005",
+  "base_revision": 87,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 760
+  },
+  "player_input": "/retcon aprovado por Daniel: Feuer Bogen era magia de fogo, não Qual Kreis",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado do T000089: Feuer Bogen era magia de FOGO (fogo santo da ficha), não o Qual Kreis da Herança"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/save_and_resume.md",
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/ranks.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado (Daniel, 2026-10-20: 'usei magia de Fogo que meu personagem tem… se for regra da mesa, você resolve'). Erro de classificação da mesa no T000089: o nome 'Feuer' declarava o elemento, e a ficha tem fogo santo (abilities.disciplines.fogo, conjuração silenciosa); mapear por efeito no Qual Kreis (terra) ignorou o elemento dito. Correções: retirados K0722, K0723, K0724, K0725, K0726, K0727, K0728 e o boato R0004, com conhecimento e boato novos de fogo; alias do Qual Kreis removido; mana: +125 de estorno e o feitiço de fogo lançado de novo pelo engine neste turno (escala rei de obra, igual ao anel narrado; fogo santo ×2 + canto pleno = sobrecarga efetiva ×6, rank efetivo rei, custo 100); relógio do thread_segredo −1; Q2 reescrita. Eventos E000145/E000146 ficam no ledger (não se apagam): este evento de retcon os corrige. NÃO forçado: com fogo santo contra o mago Avançado o engine dá 1 rank acima = combate estruturado com vantagem, não narrativo; o fogo não fecha o chão. Se o mago fica preso (ou foge por baixo) e o que a lama faz contra o fogo sai no próximo turno, com dado. Menu do T000089 continua em aberto",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -100,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Qual Kreis].aliases",
+      "value": [],
+      "reason": "retcon:Feuer Bogen não é Qual Kreis; é nome do PC para um feitiço de fogo (Daniel, 2026-10-20)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 125,
+      "reason": "retcon:estorno do custo do Qual Kreis (cast:c1 do T000089); o feitiço certo é o de fogo, lançado de novo neste turno pelo engine"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].clock.filled",
+      "value": -1,
+      "reason": "retcon:a luz azul (Herança) não foi vista; o +1 do T000089 sai"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Na pedreira do Bosque Cinzento (dia 8) Dante ergueu um anel de fogo com canto, à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando: a capa de 'só terra' (F0051) rachou fora da casa, mas a luz azul não saiu; o mago já sabia que o terceiro 'só mexia com pedra' e do boato; Ivo ainda não sabe; Leon sabe que a magia é do irmão",
+      "reason": "retcon:fogo, não luz azul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open[1].q",
+      "value": "Quem contou ao homem da lama que o terceiro filho só mexia com pedra e que o resto era história de cocheiro?",
+      "reason": "retcon:a fala do mago muda com o fogo; a pergunta do quadro segue a mesma pista"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "retract": "K0724",
+      "reason": "retcon:Feuer Bogen era fogo, não luz azul (Daniel, 2026-10-20)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0727",
+      "reason": "retcon:o mago não falou de estrela azul; falou de fogo e de pedra"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0728",
+      "reason": "retcon:viram fogo, não luz azul"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0722",
+      "reason": "retcon:Feuer Bogen era fogo, não luz azul"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0725",
+      "reason": "retcon:Hugo viu fogo, não a luz azul da história dos criados"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0723",
+      "reason": "retcon:Feuer Bogen era fogo, não luz azul"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0726",
+      "reason": "retcon:Dante não usou a luz azul na pedreira"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O irmão, que eu achava ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta da pedreira; fogo e terra no mesmo homem",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante usou fogo na pedreira, um anel de muros de chama, à vista de Hugo, de dois guardas, do vigia e do homem da lama; a luz azul não apareceu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O homem da lama disse: 'Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro' — alguém de fora sabe o que eu mostro e o boato que corre",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Viram o meu fogo na pedreira: Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; a luz azul não saiu; os cinco da carroça já estavam longe",
+        "about": [
+          "thread_segredo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "retract": "R0004",
+      "reason": "retcon:Feuer Bogen era fogo, não luz azul (Daniel, 2026-10-20)"
+    },
+    {
+      "statement": "Na pedreira velha do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu um anel de muros de fogo em volta do homem que fazia a lama",
+      "origin": "loc_vila_alva",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Errata do T000089 (retcon aprovado por Daniel: 'usei magia de Fogo que meu personagem tem'): na pedreira, o canto 'Ergam-se! Emblemas de prata, prados de cinzas, caminho circular mergulhado em luz. Feuer Bogen.' disparou do indicador uma flecha de FOGO que ergueu um anel de muros de chama, mais altos que três homens, em volta da borda, da rampa e do fundo da pedreira; não houve luz azul nem muro de luz, e o chão não foi fechado. O homem da lama não atravessou o fogo, olhou o chão sob os pés e disse: 'Fogo. Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro.' Hugo, iluminado de laranja: 'Fogo também.' Um guarda xingou e recuou do calor, o outro encarou Dante; o vigia chorou. Se o mago fica preso ou escapa por baixo da terra, e o que a lama faz contra o fogo, não estava decidido: fogo santo contra Avançado é 1 rank, combate com vantagem, não narrativo",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "Na pedreira do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu do dedo um anel de muros de fogo em volta do homem que fazia a lama"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Anel de muros de fogo em volta da borda, da rampa e do fundo da pedreira; o mago da lama, no alto da rampa, não atravessou o fogo e olha o chão sob os pés (a terra dele não foi fechada). Hugo viu o fogo ('Fogo também'); um guarda recuou do calor, o outro encara Dante; Mila guarda o vigia. Os cinco fugiram com a carroça. Pendente, com dado: se o mago foge por baixo e o que a lama faz contra o fogo (fogo santo vs Avançado: vantagem)",
+    "last_image": "O homem do manto de barro olhando o chão sob os pés descalços, dentro do anel de fogo"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "fogo",
+      "spell_rank": "santo",
+      "caster_rank": "santo",
+      "overcharge": 2,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 100,
+      "mana_before": 3875,
+      "mana_after": 3775,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Feuer Bogen (nome do PC, retcon do T000089): flecha de fogo do indicador cai atrás do mago no meio da rampa e corre em anel, erguendo muros de chama mais altos que três homens em volta da borda, da rampa e do fundo da pedreira; não fecha o chão",
+      "velocidade": "um fôlego depois do canto",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 88,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 760,
+    "label": "K450 Primavera 8, 12:40"
+  },
+  "assigned": {
+    "events": [
+      "E000147"
+    ],
+    "knowledge": [
+      "K0729",
+      "K0730",
+      "K0731",
+      "K0732",
+      "K0733",
+      "K0734",
+      "K0735"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0005"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T13:28:18+00:00",
+  "seal": "8ce6f29e08a969f78d6e818f1ea462cba0fad6fbe527fc8ffab295b2f4980d68"
+}

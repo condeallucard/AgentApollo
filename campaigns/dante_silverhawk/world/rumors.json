@@ -125,6 +125,40 @@
           "day": 162372
         }
       ],
+      "delivered": [],
+      "retracted": {
+        "turn": "T000090",
+        "reason": "retcon:Feuer Bogen era fogo, não luz azul (Daniel, 2026-10-20)"
+      }
+    },
+    {
+      "id": "R0005",
+      "about_event": "E000147",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Na pedreira velha do Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, cantou e ergueu um anel de muros de fogo em volta do homem que fazia a lama",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 162007,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 162008
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162037
+        },
+        {
+          "to": "loc_asura",
+          "day": 162097
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162372
+        }
+      ],
       "delivered": []
     }
   ]

@@ -1,0 +1,76 @@
+{
+  "turn": "T000091",
+  "session": "S0005",
+  "base_revision": 88,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 760
+  },
+  "player_input": "/retcon aprovado por Daniel: efeito do Qual Kreis na ficha segue o cânone",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Correção da ficha (mesa): o efeito do Qual Kreis segue o cânone de Bleach"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon de ficha aprovado por Daniel (2026-10-20): o efeito do Qual Kreis na ficha virou o do cânone (ataque de flechas de todos os lados, soterrar em entulho), com o campo canon de referência. Sem mudança de rank, estágio nem custo. Menu do T000089 continua em aberto",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Qual Kreis].effect",
+      "value": "ofensivo: constructos de mana pura estalam como relâmpago em volta do alvo, viram grandes arcos e disparam flechas grandes de todos os lados; flecha aparada ou que erra passa a força a pedra e entulho, que soterram o alvo. Não é muro nem barricada; sem canto no cânone (não é Kirchenlied)",
+      "reason": "retcon:a ficha dizia 'anel de arcos que fecha o alvo por todos os lados', lido como barricada no T000089; o cânone (Bleach TYBW, anime ep. 373, Yhwach contra Ichigo; bleach.fandom.com/wiki/Qual_Kreis) é ataque de flechas de todos os lados (Daniel, 2026-10-20)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Qual Kreis].canon",
+      "value": "Bleach TYBW anime ep. 373 (Qual Kreis, 'Círculo do Tormento', Yhwach): pilares de Reishi crepitando como relâmpago em volta do alvo viram Heilig Bogen grandes que disparam Heilig Pfeil grandes de todos os lados; as flechas podem ser interceptadas, ou batem em objetos e soterram o alvo em entulho",
+      "reason": "retcon:descrição canônica curta na entrada do poder herdado, para a narração seguir o cânone (achado T000089)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 89,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 760,
+    "label": "K450 Primavera 8, 12:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T13:28:48+00:00",
+  "seal": "62fadf2b5b9b109fcdda69a3a4eafb594a5ffcc70f9690aa9d3df4eeaf78d2a6"
+}
