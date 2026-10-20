@@ -940,6 +940,19 @@
         "day": 162002,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0053",
+      "statement": "Acordo formal entre Dante e Hugo (dia 5 da primavera de K450, campo atrás do pomar): Dante ensina a espada a Hugo; Hugo não se vangloria, não faz brincadeiras com Dante, não conta a ninguém e deixa que olhem; no dia em que quebrar qualquer termo, o treino acaba",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000069",
+        "day": 162004,
+        "by": "gm"
+      }
     }
   ]
 }

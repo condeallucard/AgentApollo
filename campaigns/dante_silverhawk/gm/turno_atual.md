@@ -1,44 +1,40 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dias 3 a 5 · do meio-dia ao amanhecer*
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · amanhecer*
 
-O sino ainda não terminou as doze quando o mensageiro dos Goldhart dá a volta no pátio dos cavalos e para diante de Leon. Leon não se esconde. Pergunta, no tom de quem paga o correio da casa há três anos, se vai alguma carta com o lacre dos Silverhawk.
+Dante olha a espada de madeira no orvalho, depois o irmão.
 
-🔮 Há no alforje carta com lacre da Casa Silverhawk? (provável) → d100 = 90 → **não**
+— Ensino. Mas vira acordo formal entre nós: sem se vangloriar, sem brincadeiras comigo, e você não conta a ninguém, deixe que olhem.
 
-O mensageiro abre a aba do alforje sem desconfiança. Dentro, a correspondência dos Goldhart, amarrada em barbante, e por cima uma carta só, fechada por uma película de mana que brilha fraco à luz do meio-dia: a de Mestre Ivo. Nenhum falcão de prata em cera. Leon olha, agradece, não toca em nada. Da escada do pátio, Edric vê o cavalo sair pelo portão; ao lado dele, Ivo acompanha a carta até a curva da estrada do Sul.
+Hugo solta o ar pelo nariz, quase um riso, e o riso morre no meio. "Acordo formal", repete baixo, como quem prova uma palavra estrangeira. Não discute nenhuma das três.
 
-Leon vem ao campo atrás do pomar pela trilha das macieiras, as mãos vazias.
+Dante continua:
 
-— Nenhum lacre nosso — diz, ainda a três passos. — Só o do mago. Não abri nada.
+— No dia que você quebrar qualquer uma dessas, o treino acaba.
 
-Dante agradece ao irmão e lhe diz que fez bem. Leon fica um instante, como se fosse dizer mais alguma coisa, e não diz. Volta para os livros com o passo um pouco mais leve.
+— Feito. — Sai rápido, antes que o orgulho alcance a boca.
 
-A tarde é de treino. Duas horas de espada de madeira, a forma do rei repetida até a camisa colar outra vez; depois a terra, sem canto e sem luz, as torres de pedra subindo e descendo com o encaixe mudo que Aden lhe ensinou de manhã. No jantar, Dante chama Greta de Viscondessa sem que ninguém precise lembrá-lo, pergunta a Hugo pelo pulso do treino e ouve um "está bom" sem farpa. Agradece à cozinha pelo pão. Manda Otto comer antes de servi-lo, e Otto fica tão vermelho que quase derruba a jarra. A mesa janta sem uma alfinetada. Greta acena para o título e não volta ao nome. Isolde, do outro lado, solta os ombros pela primeira vez em dois dias.
+Dante não pega a espada ainda.
 
-O dia quatro nasce limpo e passa do mesmo jeito. Ao amanhecer, três horas de espada. Mila aparece na cerca do campo sem que ninguém a mande, a mão no punho da espada curta, e fica ali vigiando, calada, a manhã inteira. Ao meio-dia, no jardim, Dante cruza com Clara e Mestre Ivo e os cumprimenta com cortesia, sem perguntar nada, sem cobrar nada, e segue seu caminho. Clara fica olhando para as costas dele um pouco mais do que a etiqueta pede. À tarde, a terra de novo, três horas, pedra sobre pedra. No caminho de volta, ele para no estábulo e pergunta ao cavalariço pelo cavalo que mancava; o rapaz responde gaguejando e passa o resto da tarde contando a todo mundo que o terceiro sabia do cavalo. À noite, outro jantar sem farpas, e boa-noite a cada um, pelo nome certo.
+— E se eu te ensino, você está dizendo para todo mundo que eu estou te ensinando. Tem certeza?
 
-No dia cinco, antes do sol, Otto bate à porta com a água morna e um recado: a senhora Isolde pede que o filho caminhe com ela no jardim das ervas, depois do desjejum. Lá embaixo, pela janela, o visconde já está no pátio dos cavalos com o cavalariço, apontando as ferraduras dos cavalos de tiro, e Leon anota alguma coisa num caderno ao lado dele.
+Dessa vez Hugo demora. Olha por cima do ombro, para o telhado da casa que aparece entre as macieiras, para as janelas onde a mãe dele assistiu à queda. O maxilar trabalha. Na borda do campo, Aden inclina a cabeça um palmo, os olhos fechados voltados para o rapaz, como quem escuta uma nota que demora a sair.
 
-O campo atrás do pomar ainda está cinza de orvalho quando Dante começa a forma da espada. Aden está na pedra grande da borda, o manto branco sobre o capim molhado, a cabeça voltada para o portão do pomar, os olhos fechados.
+— Todo mundo já me viu cair no pátio — diz Hugo, enfim. — Que vejam eu levantar.
 
-Meia hora depois, o portão range.
+Ele se endireita, e por um instante tem o porte do herdeiro que foi criado para ser.
 
-Hugo vem pela trilha das macieiras com duas espadas de treino de madeira debaixo do braço. Não traz criado, nem a mãe, nem plateia. Para na beira da terra batida e fica um tempo olhando o irmão cortar o ar, sem dizer nada, o maxilar duro.
+— Sem vanglória. Sem brincadeira. Boca fechada. É o seu acordo, irmão. Agora é o meu também.
 
-Depois joga uma das espadas no chão, aos pés de Dante.
+A lição começa ali mesmo, sem cerimônia. Dante pega a espada do chão e mostra primeiro o que o irmão faz errado, não o que ele faz bem: o pé esquerdo que sai do chão antes da lâmina, o ombro que anuncia o corte meio segundo antes dele. Hugo corta, Dante desvia sem mover os pés, e a ponta de madeira toca o pulso de Hugo, de leve, toda vez no mesmo lugar. Na quarta vez, Hugo xinga entre os dentes. Na quinta, não xinga: planta o pé esquerdo e segura o ombro, e o corte sai feio, lento e honesto.
 
-— Você segurou. No pátio, diante do mago. Eu sei que segurou.
+Ele cai sentado uma vez, quando tenta girar como fazia no pátio. Levanta sozinho, sem uma palavra, sem uma piada. Mantém o acordo.
 
-Ele respira fundo, olha para o lado, para as macieiras, para qualquer coisa que não seja o irmão.
+Na borda do campo, Aden não diz nada. Fica olhando os dois irmãos com os olhos fechados, a manga vazia do manto pousada no joelho.
 
-— Em Wishiru vão me ver ao lado de você e da Goldhart. Não vou ser o irmão que cai.
+Três quartos de hora depois, a camisa de Hugo está escura de suor e o pé esquerdo dele já não sai do chão antes da lâmina. Da casa, o sino pequeno da cozinha chama para o desjejum. Hugo baixa a espada, o peito subindo e descendo, e olha para o irmão esperando, pela primeira vez na vida, que outro diga quando acaba.
 
-Hugo volta os olhos para Dante, e o orgulho custa a sair da boca:
-
-— Me ensina. Não o azul. A espada.
-
-1. Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.
-2. Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.
-3. Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.
-4. Perguntar o que ele viu: — O que você acha que eu segurei?
-5. Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?
+1. Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.
+2. Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.
+3. Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.
+4. Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.
+5. Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?
 6. Outra ação (descreva)

@@ -1,0 +1,188 @@
+{
+  "turn": "T000069",
+  "session": "S0005",
+  "base_revision": 66,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 420
+  },
+  "player_input": "“— Ensino. Mas vira acordo formal entre nós: sem se vangloriar, sem brincadeiras comigo, e você não conta a ninguém, deixe que olhem. No dia que você quebrar qualquer uma dessas, o treino acaba.” / “— E se eu te ensino, você está dizendo para todo mundo que eu estou te ensinando. Tem certeza?”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "Dante aceita ensinar a espada a Hugo como acordo formal (sem vanglória, sem brincadeira, não contar, deixar que olhem; quebrar acaba o treino) e pergunta se ele tem certeza, já que aprender com ele é admitir diante de todos; primeira lição até o sino do desjejum",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/knowledge.md",
+    "universes/mushoku_tensei/rules/progression.json",
+    "universes/mushoku_tensei/rules/origins.json",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Hugo pediu a lição (gm/knowledge.md: NPC pode pedir, só o PC decide ensinar); os termos de Dante e a pergunta não enganam nem forçam, e a escolha é do NPC pela trajetória e pelo que viu (rpg-npc-act). Acordo gravado como fato. Treino em cena: Dante +0,75 h espada (acumulado 7,75 h); Hugo abre training.espada com 0,75 h, tutor Dante (tutor só muda o tempo a partir de Santo). Aden presente sem agir; bênção: última no T000062, abaixo do limiar de 8 turnos (silence_warning_turns.presente) neste turno, nada devido e nenhuma oferecida. Para no sino do desjejum; depois, Isolde (SCH0010)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pela trajetória (respeito novo, medo de parecer fraco em Wishiru) e pelo que viu no pátio (K0451, caiu diante da mãe e do mago): engole o orgulho, aceita os termos sem discutir e aceita ser visto como aluno do irmão; na lição, mantém o acordo (cai e levanta sem piada)",
+      "uses_knowledge": [
+        "K0548"
+      ],
+      "agent_state": {
+        "mood": "orgulho engolido, compromisso",
+        "intentions": [
+          "Cumprir o acordo com o irmão",
+          "Não parecer fraco diante da Goldhart em Wishiru",
+          "Aprender a espada com o irmão"
+        ],
+        "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 0.75,
+      "reason": "treino em cena: lição de espada a Hugo, ~45 min (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada",
+      "value": {
+        "hours": 0.75,
+        "target_rank": "avancado",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: primeira lição com Dante (espada rei), ~45 min (progression.json#training_clock.hours_rule, #tutor)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Meu irmão mostra o erro antes do acerto: meu pé esquerdo sai do chão antes da lâmina e meu ombro anuncia o corte",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Acordo formal entre Dante e Hugo (dia 5 da primavera de K450, campo atrás do pomar): Dante ensina a espada a Hugo; Hugo não se vangloria, não faz brincadeiras com Dante, não conta a ninguém e deixa que olhem; no dia em que quebrar qualquer termo, o treino acaba",
+      "about": [],
+      "tags": [],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No campo atrás do pomar, Dante aceita ensinar a espada a Hugo como acordo formal entre os dois: sem se vangloriar, sem brincadeiras com ele, não contar a ninguém e deixar que olhem; quebrou, o treino acaba. Pergunta se Hugo tem certeza, porque aprender com ele é dizer a todos que o terceiro o ensina. Hugo aceita: 'Todo mundo já me viu cair no pátio. Que vejam eu levantar.' e repete os termos como dele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    },
+    {
+      "type": "training",
+      "summary": "Primeira lição de espada de Dante a Hugo (~45 min): pé esquerdo que sai do chão antes da lâmina, ombro que anuncia o corte; a ponta de madeira de Dante toca o pulso de Hugo a cada erro; Hugo cai uma vez e levanta sem piada; no fim o pé esquerdo já não sai antes da lâmina",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "time_label": "manhã do dia 5, campo atrás do pomar no Solar Silverhawk",
+    "situation": "Fim da primeira lição de espada a Hugo, sob acordo formal; o sino da cozinha chama para o desjejum; depois, Isolde espera o filho no jardim das ervas (SCH0010). Aden na pedra da borda do campo",
+    "last_image": "Hugo de espada baixa, suado, esperando que o irmão diga quando acaba",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.",
+      "Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.",
+      "Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.",
+      "Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_aden",
+    "npc_isolde",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · amanhecer*\n\nDante olha a espada de madeira no orvalho, depois o irmão.\n\n— Ensino. Mas vira acordo formal entre nós: sem se vangloriar, sem brincadeiras comigo, e você não conta a ninguém, deixe que olhem.\n\nHugo solta o ar pelo nariz, quase um riso, e o riso morre no meio. \"Acordo formal\", repete baixo, como quem prova uma palavra estrangeira. Não discute nenhuma das três.\n\nDante continua:\n\n— No dia que você quebrar qualquer uma dessas, o treino acaba.\n\n— Feito. — Sai rápido, antes que o orgulho alcance a boca.\n\nDante não pega a espada ainda.\n\n— E se eu te ensino, você está dizendo para todo mundo que eu estou te ensinando. Tem certeza?\n\nDessa vez Hugo demora. Olha por cima do ombro, para o telhado da casa que aparece entre as macieiras, para as janelas onde a mãe dele assistiu à queda. O maxilar trabalha. Na borda do campo, Aden inclina a cabeça um palmo, os olhos fechados voltados para o rapaz, como quem escuta uma nota que demora a sair.\n\n— Todo mundo já me viu cair no pátio — diz Hugo, enfim. — Que vejam eu levantar.\n\nEle se endireita, e por um instante tem o porte do herdeiro que foi criado para ser.\n\n— Sem vanglória. Sem brincadeira. Boca fechada. É o seu acordo, irmão. Agora é o meu também.\n\nA lição começa ali mesmo, sem cerimônia. Dante pega a espada do chão e mostra primeiro o que o irmão faz errado, não o que ele faz bem: o pé esquerdo que sai do chão antes da lâmina, o ombro que anuncia o corte meio segundo antes dele. Hugo corta, Dante desvia sem mover os pés, e a ponta de madeira toca o pulso de Hugo, de leve, toda vez no mesmo lugar. Na quarta vez, Hugo xinga entre os dentes. Na quinta, não xinga: planta o pé esquerdo e segura o ombro, e o corte sai feio, lento e honesto.\n\nEle cai sentado uma vez, quando tenta girar como fazia no pátio. Levanta sozinho, sem uma palavra, sem uma piada. Mantém o acordo.\n\nNa borda do campo, Aden não diz nada. Fica olhando os dois irmãos com os olhos fechados, a manga vazia do manto pousada no joelho.\n\nTrês quartos de hora depois, a camisa de Hugo está escura de suor e o pé esquerdo dele já não sai do chão antes da lâmina. Da casa, o sino pequeno da cozinha chama para o desjejum. Hugo baixa a espada, o peito subindo e descendo, e olha para o irmão esperando, pela primeira vez na vida, que outro diga quando acaba.\n\n1. Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.\n2. Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.\n3. Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.\n4. Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.\n5. Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?\n6. Outra ação (descreva)",
+  "revision_after": 67,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 470,
+    "label": "K450 Primavera 5, 07:50"
+  },
+  "assigned": {
+    "events": [
+      "E000103",
+      "E000104"
+    ],
+    "knowledge": [
+      "K0551",
+      "K0552",
+      "K0553",
+      "K0554",
+      "K0555"
+    ],
+    "facts": [
+      "F0053"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T00:40:25+00:00",
+  "seal": "72b28d17781de319246915f01cbaa62c2eb4a99826fc45e393e87ed12e60c622"
+}

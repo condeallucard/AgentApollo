@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Amanhecer do dia 5, campo atrás do pomar: Hugo pediu que Dante lhe ensine a espada (decisão do jogador). Depois do desjejum: Isolde no jardim das ervas (SCH0010)
-- **Escrito em:** 2026-10-19 23:39 UTC
+- **Próximo passo:** Dia 5, ~07:50, campo atrás do pomar: fim da primeira lição a Hugo (acordo formal); sino do desjejum; depois, Isolde no jardim das ervas (SCH0010). Bênção de Aden devida a partir do T000072 (última T000062)
+- **Escrito em:** 2026-10-20 00:40 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

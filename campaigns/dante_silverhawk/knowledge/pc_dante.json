@@ -2301,6 +2301,46 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "No campo atrás do pomar, Dante aceita ensinar a espada a Hugo como acordo formal entre os dois: sem se vangloriar, sem brincadeiras com ele, não contar a ninguém e deixar que olhem; quebrou, o treino acaba. Pergunta se Hugo tem certeza, porque aprender com ele é dizer a todos que o terceiro o ensina. Hugo aceita: 'Todo mundo já me viu cair no pátio. Que vejam eu levantar.' e repete os termos como dele",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000103",
+      "confidence": "high",
+      "id": "K0551",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000069"
+      }
+    },
+    {
+      "belief": "Primeira lição de espada de Dante a Hugo (~45 min): pé esquerdo que sai do chão antes da lâmina, ombro que anuncia o corte; a ponta de madeira de Dante toca o pulso de Hugo a cada erro; Hugo cai uma vez e levanta sem piada; no fim o pé esquerdo já não sai antes da lâmina",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0553",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000069"
+      }
     }
   ]
 }

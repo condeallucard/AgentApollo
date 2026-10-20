@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
+    "Cumprir o acordo com o irmão",
     "Não parecer fraco diante da Goldhart em Wishiru",
-    "Aprender a espada com o irmão",
-    "Entender quanto o terceiro esconde"
+    "Aprender a espada com o irmão"
   ],
-  "mood": "orgulho engolido, à espera",
+  "mood": "orgulho engolido, compromisso",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000067",
-    "decision": "Iniciativa vencida, pela trajetória (respeito novo, medo de parecer fraco diante da Goldhart): vai sozinho ao campo, joga uma espada de treino aos pés do irmão, diz que sabe que ele segurou e pede que lhe ensine a espada, não o azul",
+    "turn": "T000069",
+    "decision": "Pela trajetória (respeito novo, medo de parecer fraco em Wishiru) e pelo que viu no pátio (K0451, caiu diante da mãe e do mago): engole o orgulho, aceita os termos sem discutir e aceita ser visto como aluno do irmão; na lição, mantém o acordo (cai e levanta sem piada)",
     "uses_knowledge": [
-      "K0538"
+      "K0548"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000067",
-  "trajectory": "rival humilhado que começa a respeitar; pode virar irmão de armas se Dante o tratar como igual, ou ferida se o humilhar"
+  "last_appearance_turn": "T000069",
+  "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

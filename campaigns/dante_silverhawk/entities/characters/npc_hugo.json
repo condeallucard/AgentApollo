@@ -64,7 +64,13 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 0.75,
+      "target_rank": "avancado",
+      "tutor": "pc_dante"
+    }
+  },
   "inventory": {
     "carried": [
       {

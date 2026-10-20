@@ -1,31 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "amanhecer do dia 5, campo atrás do pomar no Solar Silverhawk",
+  "time_label": "manhã do dia 5, campo atrás do pomar no Solar Silverhawk",
   "present": [
     "pc_dante",
     "npc_hugo",
     "npc_aden"
   ],
-  "situation": "Hugo, sozinho, jogou uma espada de treino aos pés de Dante e pediu que ele lhe ensine a espada, não o azul. Isolde espera o filho no jardim das ervas depois do desjejum. Aden na pedra da borda do campo",
+  "situation": "Fim da primeira lição de espada a Hugo, sob acordo formal; o sino da cozinha chama para o desjejum; depois, Isolde espera o filho no jardim das ervas (SCH0010). Aden na pedra da borda do campo",
   "recent": [
-    "Leon vai olhar o lacre do alforje ao meio-dia (só abrir se preciso); Dante treina espada e terra no campo atrás do pomar até o sino; Aden ensina a soltar a forma um instante antes",
     "Alforje do meio-dia: nenhum lacre da casa, só o de Ivo; Leon não abriu nada e contou a Dante no campo; o mensageiro partiu ao Sul",
     "Tarde do dia 3: treino espada e terra; jantar em paz, Dante cortês com todos",
     "Dia 4: treino espada e terra; Mila vigia; Dante cortês com Clara, Ivo, criados e família",
-    "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru"
+    "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru",
+    "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum"
   ],
-  "last_image": "A espada de madeira de Hugo no orvalho, aos pés de Dante",
+  "last_image": "Hugo de espada baixa, suado, esperando que o irmão diga quando acaba",
   "pending_menu": {
     "options": [
-      "Pegar a espada do chão e aceitar: — Em guarda, irmão. Devagar, primeiro.",
-      "Aceitar, com condição: — Ensino. Mas aqui, sem plateia, e você não conta a ninguém.",
-      "Devolver a espada e recusar com cortesia: — Hoje não, Hugo. Mas você vai ter a sua lição.",
-      "Perguntar o que ele viu: — O que você acha que eu segurei?",
-      "Perguntar a Aden, em pensamento: — Pai, ele está sendo sincero?"
+      "Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.",
+      "Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.",
+      "Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.",
+      "Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000067"
+    "served_turn": "T000069"
   },
   "pending_question": null,
-  "updated_turn": "T000068"
+  "updated_turn": "T000069"
 }
