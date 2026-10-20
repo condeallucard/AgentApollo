@@ -1595,6 +1595,85 @@
         "day": 162009,
         "turn": "T000097"
       }
+    },
+    {
+      "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com o segundo filho, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0821",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo",
+      "about": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0832",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "Na curva da estrada velha há uma faixa queimada em linha, atravessada e subindo os dois barrancos em ferradura: fogo de mago, bem mandado, sem comer o mato fora da linha; a safira não acendeu e o resto de mana já se foi; não consegui medir o rank",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0834",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "O terceiro filho tem fogo além de terra (a casa diz que a estrada ardeu por ele, e ele me levou até ela); dois elementos não espantam; o que importa é o tamanho da mão, que não li",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K0835",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
     }
   ]
 }

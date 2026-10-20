@@ -946,6 +946,26 @@
         "day": 162009,
         "turn": "T000097"
       }
+    },
+    {
+      "belief": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo",
+      "about": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0830",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
     }
   ]
 }

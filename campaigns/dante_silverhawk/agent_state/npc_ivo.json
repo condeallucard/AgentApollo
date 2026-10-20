@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver com os próprios olhos o que o terceiro faz",
-    "Escrever ao castelão com números",
-    "Servir à casa Goldhart e a Clara"
+    "Medir a mão do terceiro com os próprios olhos",
+    "Escrever ao castelão só o que viu",
+    "Servir a Clara"
   ],
-  "mood": "cortês, curioso, atento",
+  "mood": "intrigado, honesto no que não sabe",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "Pela trajetória (o castelão lhe pediu olhos e números): ouviu na casa do fogo que não queima árvore e da saída de hoje; pede ao visconde, diante da mesa e com cortesia, para ir junto ver com os próprios olhos",
+    "turn": "T000098",
+    "decision": "Pela trajetória (olhos para o castelão, mas não escreve o que não sabe): examina a faixa com mão e safira, falha nas duas leituras, diz em voz o que vê e o que não sabe, e anota só uma linha",
     "uses_knowledge": [
+      "K0834",
       "K0813"
     ]
   },
@@ -42,5 +43,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000097"
+  "last_appearance_turn": "T000098"
 }

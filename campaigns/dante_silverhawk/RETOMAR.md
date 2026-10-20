@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000097 servido (dia 10, 08:30, desjejum): Ivo pede para ir à estrada; o mago se oferece de isca pelos cinco; SCH0015 (marco do riacho) no cair da tarde; menu de 5 em aberto; iniciativas vencidas: Aden, Clara, Edric, Greta, Hugo (cena), Isolde, Mila, Otto (fora); conselho SCH0003 dia 11
-- **Escrito em:** 2026-10-20 15:27 UTC
+- **Próximo passo:** T000098 servido (dia 10, 14:30, curva queimada): decidir a troca do mago e se Ivo vai ao marco; SCH0015 venceu e se joga na próxima cena (--fulfills SCH0015); marco de espada pendente (+1 atributo ou técnica, escolha do jogador); conselho SCH0003 no dia 11
+- **Escrito em:** 2026-10-20 15:44 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -1,90 +1,74 @@
-*Pedreira velha, Bosque Cinzento → Solar Silverhawk · primavera de K450, dias 8 a 10*
+*Solar Silverhawk → estrada velha de Wishiru · primavera de K450, dia 10 · manhã até o começo da tarde*
 
-Dante fala para o homem amarrado na pedra:
+Dante não deixa o silêncio durar. Diz ao pai, e à mesa, que Mestre Ivo pode ir.
 
-— Como ele é, o homem do lacre verde?
+Edric olha o filho mais um instante, depois o mago.
 
-O mago não precisa pensar. Viu o homem quatro vezes desde o fim do inverno, sempre no mesmo marco, sempre no cair da tarde, e é homem que guarda rostos como guarda preço.
+— Então vai, Mestre Ivo — diz. — Com o segundo filho, sob a palavra dele. A estrada é dele hoje.
 
-— Moço. Uns trinta anos. Rosto raspado, cabelo curto de cidade. Capa de carroceiro, mas as botas são de couro bom, engraxado, e carroceiro não engraxa bota para atolar no riacho. Fala como se fala em Wishiru, dentro da muralha. Não desce da boleia: a lã, os meus põem na carroça dele. A mula é baia, com um talho velho na orelha esquerda. — Pensa um instante. — Conta a prata sem olhar para ela. E tem tinta nos dedos. Sempre. Os dois primeiros da mão direita.
+Ivo inclina a cabeça, agradece ao visconde e ao terceiro filho, e volta à colher como se tivesse pedido mais pão. Greta pousa a mão no braço de Hugo ao se levantar e diz só, baixo, que o quer em casa antes da noite. Clara espera o salão esvaziar, alcança Ivo na porta e pede, em voz de pupila antiga, que ele olhe a estrada por ela também.
 
-Hugo grava cada palavra no rosto. O mago fecha a boca e não abre mais.
-
-Pela mana, Dante sente Mila na curva da estrada: a roda saiu da valeta, os cavalos se acalmaram, a carroça vira devagar para o leste.
-
-Dante diz, para Hugo e para ninguém:
-
-— Mila já tem a carroça. Posso soltar o fogo.
-
-E solta. A oeste, acima das faias, o clarão laranja apaga como vela abafada, e a coluna de fumaça se desmancha no ar parado. Na curva, a ferradura de chama some de uma vez e deixa no chão uma faixa preta, lisa, como se a estrada tivesse sido passada a ferro. O que era fogo de mana morre com a mana. O que era fogo de mato não: a samambaia da valeta ainda fumega por baixo. Mila põe os cinco presos de joelhos na valeta, e eles abafam as brasas com terra e com as próprias capas, enquanto os guardas olham. Quando a carroça chega à pedreira, da curva só sobe um fio de fumaça branca, que acaba antes de chegar às árvores.
-
-Dante se volta para o irmão:
-
-— Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.
-
-Hugo olha a carroça carregada, o cervo dourado num fardo de cima, e o homem amarrado na pedra.
-
-— Com o pai sabendo — diz. — E com ninguém de Wishiru junto. Como da outra vez.
+Atrás da cadeira vazia de Ivo, Aden continua de pé, a cabeça de olhos fechados inclinada para o lugar onde o mago esteve sentado, como quem ainda lê a carta depois que o leitor saiu.
 
 ---
 
-A coluna volta pela tarde. Sete presos a pé, amarrados um ao outro pela cintura: os cinco da carroça, o vigia do apito de osso e, por último, o homem da lama, com os pulsos às costas e as palmas para cima, entre dois guardas que não o deixam encostar a mão em nada. A carroça vem atrás, com Mila na boleia. No ponto da lama seca, Otto e os outros dois guardas esperam com os cavalos, e Otto conta os presos duas vezes antes de acreditar.
+Enquanto Hugo arreia os cavalos, Dante vai ao campo atrás do pomar e faz a forma do rei com a espada de madeira, sozinho, duas horas, até o corpo achar sem pensar o lugar onde o golpe já está. A semana fecha.
 
-Aden caminha ao lado da carroça, as mangas brancas balançando com o passo, a cabeça de olhos fechados virada para o homem da lama durante todo o caminho.
+🎲 treino de espada, 1 semana: 1d20 = [20]+15 = 35 vs CD 10 → semana cumprida
+🏋️ Dante treina espada por 1 semana(s): d20+15 vs CD 10 por semana → progresso 0, marcos 1 (+1), pendentes 1
+⚙️ AGI 25 → +7 · espada=rei → +8 · folga ×2 (crescimento_acelerado) (ficha pc_dante; rules/progression.json#training_clock)
 
-Chegam ao solar com o sol baixo. Clara está na galeria do pátio, como esteve de manhã, e desce antes que alguém a chame.
+Algo na forma assenta, como pedra que acha o leito. Ainda não tem nome.
 
-Dante lhe paga o preço da linha da carta, como prometeu: no mesmo dia, por ele. Conta o que Hugo achou no bosque: a pedreira velha a oeste, as carcaças das carroças, uma com o cervo dos Goldhart; o bando preso; a carroça de volta, com a lã dentro; e que quem compra a lã é gente de Wishiru. Do marco, do dia e do homem do lacre verde, nada.
+No estábulo, Hugo já decidiu o que lhe cabia. A carroça carregada sai coberta, com Mila na boleia; na traseira, entre os fardos, vai o homem da lama, encapuzado, acorrentado pela cintura, as mãos nas luvas de couro. Hugo encontra o olhar do irmão por cima do cavalo.
 
-Clara vai até a carroça e põe a mão no fardo do cervo dourado, como quem toca a cabeça de um cavalo que voltou sozinho.
+— Vai junto porque pode ser preciso — diz. — Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. — Aperta a cilha com mais força do que precisa. — E ontem o pai disse ninguém de Wishiru.
 
-— Meu pai achou que era ladrão qualquer — diz. — Vou levar este fardo a Wishiru, para ele ver com os próprios olhos. E até lá, o que o senhor me contou fica comigo.
-
-Da janela da ala dos hóspedes, Mestre Ivo olha os sete presos atravessarem o pátio. Tem o caderno aberto e não escreve nada.
-
-No gabinete, Hugo faz o relato ao visconde, de pé, com a voz de quem comanda a estrada: a pedreira, o apito, o mago, a carroça, os presos. E o fogo. Conta o fogo sem enfeitar, o muro na estrada e o anel na pedreira, e depois se cala. Edric ouve tudo sentado. Quando Hugo termina, olha para o terceiro filho.
-
-— Fogo também — diz Edric, baixo, e não é pergunta.
-
-Depois decide, como decide as coisas da casa, uma de cada vez. Os presos vão para o porão da casa da guarda; o mago fica separado, acorrentado pela cintura a uma argola na parede, com as mãos metidas em luvas de couro amarradas, longe do chão de terra. A carroça fica carregada, coberta, no estábulo. Os quatro guardas que foram ao bosque juram diante dele não falar do que viram. E depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e o terceiro filho ao lado.
-
-— Ninguém de Wishiru sabe — diz Edric. — Nem quem dorme nesta casa.
-
-O juramento chega tarde. Naquela noite, na cozinha, um dos guardas já tinha contado a Otto, e Otto não contou a ninguém; mas a ajudante da cozinheira estava atrás da porta.
+Não espera resposta. Monta.
 
 ---
 
-No dia 9, Dante acorda antes do sino e vai para o campo atrás do pomar, longe das janelas. Faz a forma do rei com a espada de madeira até o sol sair inteiro. Hugo chega com as duas espadas de treino, sem ser chamado, e Dante dá a quarta lição fazendo cada corte ao lado dele. Hugo não erra o pé nenhuma vez. Não diz nada sobre isso, mas também não para de sorrir.
+Saem antes do meio-dia: Hugo na frente, os quatro guardas que não viram o fogo, Otto para o caminho, Mila e a carroça, Dante, e Mestre Ivo num capão cinzento, com o caderno no alforje e a safira no dedo. Aden caminha ao lado do cavalo de Ivo, passo a passo, as mangas vazias balançando, sem pressa nenhuma.
 
-O resto da manhã é do irmão: Hugo escolhe quatro guardas, nenhum dos que viram o fogo, e passa horas com Otto, que conhece a estrada velha desde menino, desenhando com um graveto no chão do estábulo o marco de pedra, o riacho, o vau e as moitas de onde se vê sem ser visto.
+Pela estrada do Bosque Cinzento, depois pela pedreira, depois pela estrada velha. No começo da tarde chegam à curva entre os dois barrancos.
 
-À tarde, Dante volta ao campo e trabalha só terra, sem canto: degraus que sobem do chão e voltam a ele, um muro baixo que se ergue e se deita como um cão obediente, pedras que pairam e pousam sem um som. Mestre Ivo não aparece à beira do pomar desta vez. Mas uma vez, entre um muro e outro, Dante sente a mana de água dele na janela da ala dos hóspedes, parada, olhando.
+A faixa está lá. Preta, lisa, como se a estrada tivesse sido passada a ferro, atravessada no caminho e subindo pelos dois barrancos numa ferradura aberta para o leste. Fora dela, a samambaia ainda é verde. O pinheiro caído no alto do barranco virou cinza até a metade e parou ali, como se alguém tivesse cortado o fogo com uma régua.
 
-Ao fim da tarde, Leon atravessa o pomar com um livro debaixo do braço. Cumpre o que prometeu sem que ninguém pergunte: desde o dia 3, nenhuma carta da casa saiu para Wishiru, e nenhum mensageiro passou pelo portão. Depois baixa a voz. Na cozinha, diz, falam de fogo no Bosque Cinzento. A ajudante da cozinheira jura que a estrada velha ardeu sem queimar uma árvore.
+Ivo desmonta. Anda devagar pela borda da faixa, depois por dentro dela. Agacha-se. Põe a palma na terra preta, de olhos fechados. Depois tira a safira do dedo e a encosta no chão.
 
-Naquela noite, no porão da casa da guarda, o homem da lama pede para falar com o segundo filho. Hugo desce. Volta meia hora depois e procura o irmão no corredor.
+🎲 CON 1d20+3 = [16]+3 = 19 vs CD 21 → FALHA (margem -2)
+⚙️ Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)
 
-— Ele diz que o homem do lacre verde conhece a cara dele, e só a dele — diz Hugo. — Se não estiver no marco, o homem não para a mula. Ele se oferece para ficar no marco, amarrado por baixo da capa, se os cinco não subirem à forca. — Hugo cruza os braços. — Eu não decido isso sozinho. E você também não devia.
+A safira não acende. A terra, debaixo da mão dele, está fria, e o que sobrou do fogo de mana, se sobrou alguma coisa, ela já bebeu. Ivo espera mais do que um homem comum esperaria. Nada responde.
 
----
+Ele se levanta e mede a faixa a passos, de um barranco ao outro e depois ao longo, contando em voz baixa. Olha o pinheiro cortado pela régua. Olha a samambaia verde a um palmo do preto.
 
-No dia 10, Dante faz a forma do rei ao amanhecer, sozinho, até o sino.
+🎲 INT 1d20+9 = [8]+9 = 17 vs CD 21 → FALHA (margem -4)
+⚙️ Conhecimento → INT (rules/checks.json#skills) · INT 17 → mod +3 (ficha npc_ivo) · rank agua=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs santo → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)
 
-No meio do desjejum, o cavaleiro que Edric mandou à ponte dos Goldhart volta com a resposta do portageiro, e Edric a lê no salão, diante da mesa. Nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá. O portageiro não cobrou lã dos Goldhart de volta para Wishiru. A lã roubada não atravessou o rio pela ponte. Saiu por outro caminho.
+A conta não fecha. Dá para ver no rosto dele: começa uma soma, desfaz, começa outra. Por fim limpa a palma na capa e volta para perto do cavalo de Dante.
 
-Edric dobra o papel. Hugo e Dante trocam um olhar por cima da mesa, e ninguém diz "estrada velha".
+— Fogo de mago, isso qualquer cocheiro vê — diz, sem baixar a voz e sem levantá-la. — Fogo que não come o mato fora da linha é fogo mandado, e bem mandado. Terra e fogo no mesmo homem não me espantam, jovem senhor: metade dos magos que conheço em Wishiru tem dois elementos, e alguns têm três. — Olha a faixa mais uma vez. — O que eu queria era o tamanho da mão. E a terra já bebeu o resto. Daqui eu não sei dizer quanto foi.
 
-Mestre Ivo pousa a colher.
+Põe a safira de volta no dedo.
 
-— Visconde — diz, com toda a cortesia. — Ouvi dizer, na casa, que o segundo filho sai hoje de novo para a estrada. Se o senhor permitir, eu gostaria de ir junto. O castelão me pediu olhos, e ouço falar de uma estrada que ardeu sem queimar as árvores. — Sorri, sem pressa. — Eu gostaria de vê-la com os meus.
+— Não vou escrever ao castelão o que não sei — diz. — Escrevo que vi uma estrada queimada em linha, e que não soube medir.
 
-A mesa fica em silêncio. Greta olha para Hugo. Clara olha para o prato. Atrás da cadeira de Ivo, Aden está de pé, as mangas vazias paradas, a cabeça de olhos fechados inclinada sobre o ombro do mago, como quem lê uma carta por cima do ombro de alguém.
+Abre o caderno e escreve uma linha curta.
 
-Edric não responde a Ivo. Olha para o terceiro filho.
+Aden está parado no meio da faixa preta, onde a ferradura era mais alta, a cabeça de olhos fechados voltada para Ivo.
+
+— Ele mede o fogo — diz Aden. — Não mede a mão.
+
+Hugo olha o sol, depois o oeste. Otto aponta com o queixo: o marco do riacho fica a uma hora de carroça, e o cair da tarde chega em pouco mais de três. Na traseira da carroça, entre os fardos, o capuz do homem da lama se vira para o lado da voz de Ivo e fica assim.
+
+Hugo encosta o cavalo no do irmão.
+
+— Daqui em diante é o marco — diz, baixo. — O mago vai ou fica na carroça. E o Mestre volta ou vem. Diz agora, que eu ainda tenho de pôr os homens nas moitas.
 
 1. Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.
-2. Recusar Ivo diante da mesa: — Hoje não, Mestre Ivo. A estrada é do Hugo, e hoje ela está fechada.
-3. Levar Ivo junto para vê-lo de perto: — Que venha, Mestre Ivo. Hoje o senhor vê com os seus olhos.
-4. Falar com o pai a sós antes de responder: — Meu pai, uma palavra no gabinete.
-5. Perguntar a Aden, em pensamento: — Pai, o que ele carrega por baixo da cortesia?
+2. Recusar a troca e ir só com a carroça: — O mago fica na carroça, Hugo. O homem do lacre verde que pare pela lã.
+3. Mandar Ivo voltar daqui: — Mestre Ivo, a estrada que o senhor queria ver é esta. Daqui o senhor volta com dois guardas.
+4. Levar Ivo até o marco: — Venha até o fim, Mestre. Hoje o senhor vê tudo.
+5. Perguntar a Aden, em pensamento: — Pai, o que o Mestre não disse?
 6. Outra ação (descreva)

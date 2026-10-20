@@ -13,6 +13,14 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000098 — quanto rastro um feitiço deixa depois de dias não tem regra
+- **Problema:** Mestre Ivo (água santo) examinou a faixa queimada de um fogo santo dois dias depois. Nenhuma regra diz quanto resto de mana um feitiço deixa, quanto tempo dura, nem contra que CD se lê o rank de uma obra pelo tamanho. Decidi pela mesa: rastro se lê contra a ameaça do rank do feitiço que o deixou (santo → guilda A, CD 21, checks.json#threat_dc), Percepção para sentir o resto e Conhecimento (com o rank da disciplina do leitor) para ler o rank, sem desconto por dias; método coerente com o T000077 (Dante leu a lama de dias antes por escala). As duas falharam (19 e 17 vs 21).
+- **Recomendação:** uma linha em magic.json (ex.: `trace`): o resto de mana de um feitiço dura N dias por rank (iniciante horas, santo dias, rei semanas…) e se lê com Percepção contra a ameaça do rank do feitiço, +2 na CD por dia passado; ler o rank pelo tamanho da obra é Conhecimento contra a mesma CD, e quem tem a disciplina do feitiço soma o rank.
+
+### 2026-10-20 · dante_silverhawk T000098 — `engine train` não imprime linha 🎲 e o 🏋️ leva id
+- **Problema:** o `train` grava a rolagem (r1: d20 = 20) mas só imprime 🏋️/⚙️/🎯; a auditoria (ROLLS) pede uma linha 🎲 com o total, e o 🏋️ traz o id do ator (`pc_dante`) fora das linhas isentas de NO_IDS. Escrevi a linha 🎲 à mão a partir do registro e tirei o id do 🏋️.
+- **Recomendação:** o `train` imprimir uma linha 🎲 por semana no formato do `check` (`🎲 treino espada 1d20+15 = [20]+15 = 35 vs CD 10 → …`) e o 🏋️ com o nome, não o id (ou isentar 🏋️ como ⚖️).
+
 ### 2026-10-20 · dante_silverhawk T000097 — TURN_LARGE pede dividir o turno composto que a própria regra manda fazer
 - **Problema:** o jogador pediu montagem (PC muito acima das tarefas → turno composto, rpg-turn §4; 3–5 ações até decisão real) cobrindo dia 8 tarde → dia 10 manhã. O registro honesto (8 eventos, 19 `know` com testemunhas, 3 fatos, treino, iniciativas) deu 31 KB e o validate avisa TURN_LARGE (teto 16 KB) com "divida o turno composto em dois (cada decisão do jogador, um turno)". Mas não houve segunda decisão do jogador: dividir criaria um turno sem menu ou forçaria um menu artificial no meio da montagem. O peso vem dos pedaços de estado, não da narração (~9 KB).
 - **Recomendação:** o teto do TURN_LARGE contar só narrative + resolution (ou subir o teto para turno composto / com `time.advance_minutes` acima de um dia), e a mensagem sugerir enxugar resumos de evento em vez de dividir quando só há uma decisão do jogador.

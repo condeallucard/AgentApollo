@@ -3817,6 +3817,88 @@
         "day": 162009,
         "turn": "T000097"
       }
+    },
+    {
+      "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com o segundo filho, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0819",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "Manhã do dia 10: Dante faz a forma do rei sozinho no campo atrás do pomar, ~2h; fecha a semana de espada (engine train, marco pendente)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000162",
+      "confidence": "high",
+      "id": "K0824",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "No estábulo, Hugo põe a carroça carregada coberta com Mila na boleia e o mago encapuzado e acorrentado entre os fardos: 'Vai junto porque pode ser preciso. Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. E ontem o pai disse ninguém de Wishiru.'",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0827",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo",
+      "about": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0833",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
     }
   ]
 }

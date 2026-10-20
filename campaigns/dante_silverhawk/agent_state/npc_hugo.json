@@ -11,18 +11,17 @@
   "plan": null,
   "intentions": [
     "Pegar o homem do lacre verde no marco",
-    "Não ser humilhado de novo",
+    "Pôr os homens nas moitas a tempo",
     "Entender o que é o irmão"
   ],
-  "mood": "no comando, ainda desconfiado do irmão",
+  "mood": "no comando, irritado com o Ivo junto",
   "next_initiative": {
-    "day": 162009
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "No comando da estrada: quer o pai sabendo e ninguém de Wishiru; escolhe guardas que não viram o fogo e planeja o marco com Otto; leva a oferta do mago ao irmão sem decidir sozinho",
+    "turn": "T000098",
+    "decision": "Pela trajetória (comandar a estrada, não decidir sozinho o que é do irmão): leva o mago encapuzado na carroça para o caso de, devolve a decisão ao irmão, cobra a palavra do pai sobre Wishiru e, na curva, pede a decisão antes de pôr os homens",
     "uses_knowledge": [
-      "K0799",
       "K0805",
       "K0809"
     ]
@@ -46,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000097",
+  "last_appearance_turn": "T000098",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

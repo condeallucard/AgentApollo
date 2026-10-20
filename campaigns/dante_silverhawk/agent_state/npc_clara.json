@@ -17,17 +17,18 @@
   "plan": null,
   "intentions": [
     "Levar o fardo do cervo ao pai em Wishiru",
-    "Começar pela palavra família",
-    "Saber quem quer a estrada vazia"
+    "Saber quem quer a estrada vazia",
+    "Guardar o que Dante lhe contou"
   ],
-  "mood": "aliviada, grata, contida",
+  "mood": "atenta",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "Recebe o preço no mesmo dia e honra a palavra: toca o fardo do cervo, leva-o ao pai em Wishiru, e guarda o que ouviu",
+    "turn": "T000098",
+    "decision": "Pela trajetória (saber quem quer a estrada vazia, honrar a palavra): pede ao antigo tutor que olhe a estrada por ela também, sem contar o que Dante lhe disse",
     "uses_knowledge": [
+      "K0794",
       "K0802"
     ]
   },
@@ -58,5 +59,5 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000097"
+  "last_appearance_turn": "T000098"
 }

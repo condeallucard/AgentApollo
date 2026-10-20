@@ -1,0 +1,495 @@
+{
+  "turn": "T000098",
+  "session": "S0005",
+  "base_revision": 94,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 510
+  },
+  "player_input": "Mantém. Dante diz que ele pode ir. (OOC: 'Usar dois elementos nem é tão raro assim. E eu não usei nível santo. Então tá tranquilo.')",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_ivo",
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Dante diz à mesa que Mestre Ivo pode ir; Edric aceita sob a palavra de Hugo; Dante fecha a semana de espada; a coluna leva a carroça e o mago encapuzado; Ivo examina a faixa queimada da estrada velha e não consegue medir o feitiço; Hugo pede a decisão antes do marco",
+    "thread": "thread_segredo"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    "universes/mushoku_tensei/rules/progression.json",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 0,
+      "total": 20,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_dante",
+      "log_id": "D000017",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 15,
+        "from_day": 162009
+      },
+      "id": "r1"
+    },
+    {
+      "actor": "npc_ivo",
+      "purpose": "ler pelo tamanho e pela forma da obra queimada o rank do feitiço de fogo (ranks.json#work_scale; mesa: CD pela ameaça do rank do feitiço, santo → A)",
+      "attribute": "INT",
+      "dc": 21,
+      "dc_basis": "CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": "1d20+9",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 9,
+      "total": 17,
+      "margin": -4,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000018",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 17 → mod +3 (ficha npc_ivo) · rank agua=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs santo → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)",
+      "id": "r2"
+    },
+    {
+      "actor": "npc_ivo",
+      "purpose": "sentir o resto de mana na faixa queimada da estrada velha, dois dias depois (mesa: rastro de feitiço se lê pela ameaça do rank do feitiço, santo → A; precedente T000077, lama lida dias depois)",
+      "attribute": "CON",
+      "dc": 21,
+      "dc_basis": "CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 3,
+      "total": 19,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000019",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r3"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Dante deixa Ivo ir (indireto); Edric aceita sob a palavra de Hugo. Treino: espada +2 h = 20,25 h, engine train 1 semana: d20 20 +15 vs 10, marco +1, pendente 1 (o jogador escolhe +1 atributo ou técnica, reason/source treino:espada; não decidido aqui). Ivo na faixa: mesa (sem regra de rastro): rastro de feitiço se lê contra a ameaça do rank do feitiço que o deixou (fogo santo → A, CD 21), sem fade extra por dias, com o mesmo método do T000077 (R2 lida dias depois); Percepção 19 vs 21 falha (a safira não acende, o resto se foi); Conhecimento 17 vs 21 falha (não mede o rank). O passado não muda: o muro foi fogo santo (T000092); Ivo apenas não conseguiu medi-lo. Ivo sabe agora: fogo e terra no terceiro, obra grande e bem mandada, rank não lido. A troca do mago e a presença de Ivo no marco ficam com o jogador. Iniciativas: Edric, Greta, Clara, Hugo, Aden. Aden sem bênção devida (última T000093). SCH0015 no cair da tarde, a uma hora de carroça",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Diante da mesa, o terceiro decidiu: Edric não o contradiz diante do homem dos Goldhart e põe Ivo sob a palavra de Hugo, que comanda a estrada",
+      "uses_knowledge": [
+        "K0804",
+        "K0811"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "grave, deixando o terceiro decidir",
+        "intentions": [
+          "Limpar a estrada antes do contrato",
+          "Proteger o segredo do terceiro",
+          "Conselho do dia 11"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pela trajetória (proteger Hugo): diante do mago de Wishiru, só pede ao filho que volte antes da noite",
+      "uses_knowledge": [
+        "K0793"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "tensa, contida",
+        "intentions": [
+          "Que Hugo volte inteiro",
+          "Que Hugo não seja humilhado"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pela trajetória (saber quem quer a estrada vazia, honrar a palavra): pede ao antigo tutor que olhe a estrada por ela também, sem contar o que Dante lhe disse",
+      "uses_knowledge": [
+        "K0794",
+        "K0802"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Levar o fardo do cervo ao pai em Wishiru",
+          "Saber quem quer a estrada vazia",
+          "Guardar o que Dante lhe contou"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pela trajetória (comandar a estrada, não decidir sozinho o que é do irmão): leva o mago encapuzado na carroça para o caso de, devolve a decisão ao irmão, cobra a palavra do pai sobre Wishiru e, na curva, pede a decisão antes de pôr os homens",
+      "uses_knowledge": [
+        "K0805",
+        "K0809"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "no comando, irritado com o Ivo junto",
+        "intentions": [
+          "Pegar o homem do lacre verde no marco",
+          "Pôr os homens nas moitas a tempo",
+          "Entender o que é o irmão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pela trajetória (olhos para o castelão, mas não escreve o que não sabe): examina a faixa com mão e safira, falha nas duas leituras, diz em voz o que vê e o que não sabe, e anota só uma linha",
+      "uses_knowledge": [
+        "K0834",
+        "K0813"
+      ],
+      "agent_state": {
+        "mood": "intrigado, honesto no que não sabe",
+        "intentions": [
+          "Medir a mão do terceiro com os próprios olhos",
+          "Escrever ao castelão só o que viu",
+          "Servir a Clara"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pela trajetória (comentar sem ser chamado; ver o que é antigo): caminha ao lado de Ivo e, na faixa, diz a Dante que o mago mede o fogo e não a mão",
+      "uses_knowledge": [
+        "K0795"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calmo, atento a Ivo",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver o que o mago de água procura"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "treino em cena: forma do rei sozinho no campo atrás do pomar, manhã do dia 10 depois do desjejum, ~2h (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 20
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "coluna do dia 10 até a curva queimada da estrada velha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "coluna do dia 10"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "coluna do dia 10"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "coluna do dia 10"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "vai com a coluna do dia 10, sob a palavra de Hugo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_homem_lama.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "levado encapuzado na carroça, para o caso de"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Na curva da estrada velha há uma faixa queimada em linha, atravessada e subindo os dois barrancos em ferradura: fogo de mago, bem mandado, sem comer o mato fora da linha; a safira não acendeu e o resto de mana já se foi; não consegui medir o rank",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro filho tem fogo além de terra (a casa diz que a estrada ardeu por ele, e ele me levou até ela); dois elementos não espantam; o que importa é o tamanho da mão, que não li",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Mestre Ivo examinou a faixa queimada com a mão e a safira, não acendeu nada, e disse que não soube medir; vai escrever ao castelão só que viu uma estrada queimada em linha",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com o segundo filho, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também",
+      "witnesses": [
+        "npc_hugo",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    },
+    {
+      "type": "training",
+      "summary": "Manhã do dia 10: Dante faz a forma do rei sozinho no campo atrás do pomar, ~2h; fecha a semana de espada (engine train, marco pendente)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No estábulo, Hugo põe a carroça carregada coberta com Mila na boleia e o mago encapuzado e acorrentado entre os fardos: 'Vai junto porque pode ser preciso. Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. E ontem o pai disse ninguém de Wishiru.'",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    },
+    {
+      "type": "discovery",
+      "summary": "No começo da tarde, na curva da estrada velha, Mestre Ivo examina a faixa queimada (preta e lisa, atravessada na estrada e nos dois barrancos em ferradura aberta para leste; samambaia verde a um palmo; o pinheiro queimado até a metade, cortado em linha). Põe a palma e a safira na terra: nada acende, o resto de mana já se foi (Percepção falha). Mede a faixa a passos e não consegue dizer o rank (Conhecimento falha). Diz a Dante: fogo de mago e bem mandado; terra e fogo no mesmo homem não o espantam, metade dos magos de Wishiru tem dois elementos; queria o tamanho da mão e a terra bebeu o resto; não vai escrever ao castelão o que não sabe: escreverá que viu uma estrada queimada em linha e não soube medir. Aden, no meio da faixa: 'Ele mede o fogo. Não mede a mão.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante deixa Ivo ir; Edric: 'sob a palavra dele'. Semana de espada fecha (marco pendente). Hugo leva o mago encapuzado na carroça e cobra 'ninguém de Wishiru'. Ivo examina a faixa queimada: a safira não acende, não mede o rank; 'terra e fogo no mesmo homem não me espantam'; vai escrever só que não soube medir. Aden: 'Ele mede o fogo. Não mede a mão.' Hugo pede a decisão antes do marco",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 360
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "começo da tarde do dia 10, curva queimada da estrada velha, a uma hora do marco do riacho",
+    "situation": "Na curva queimada da estrada velha: Hugo, quatro guardas que não viram o fogo, Otto, Mila na boleia da carroça carregada, o mago da lama encapuzado e acorrentado entre os fardos, Mestre Ivo (examinou a faixa, não soube medir) e Dante. O marco do riacho fica a uma hora; o homem do lacre verde vem no cair da tarde (SCH0015). Hugo pede a decisão: o mago vai ao marco ou fica; Ivo volta ou vem",
+    "last_image": "O capuz do homem da lama virado para a voz de Ivo, entre os fardos",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_ivo",
+      "npc_homem_lama",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.",
+      "Recusar a troca e ir só com a carroça: — O mago fica na carroça, Hugo. O homem do lacre verde que pare pela lã.",
+      "Mandar Ivo voltar daqui: — Mestre Ivo, a estrada que o senhor queria ver é esta. Daqui o senhor volta com dois guardas.",
+      "Levar Ivo até o marco: — Venha até o fim, Mestre. Hoje o senhor vê tudo.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o Mestre não disse?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_ivo",
+    "npc_greta",
+    "npc_clara",
+    "npc_hugo",
+    "npc_mila",
+    "npc_otto",
+    "npc_homem_lama",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk → estrada velha de Wishiru · primavera de K450, dia 10 · manhã até o começo da tarde*\n\nDante não deixa o silêncio durar. Diz ao pai, e à mesa, que Mestre Ivo pode ir.\n\nEdric olha o filho mais um instante, depois o mago.\n\n— Então vai, Mestre Ivo — diz. — Com o segundo filho, sob a palavra dele. A estrada é dele hoje.\n\nIvo inclina a cabeça, agradece ao visconde e ao terceiro filho, e volta à colher como se tivesse pedido mais pão. Greta pousa a mão no braço de Hugo ao se levantar e diz só, baixo, que o quer em casa antes da noite. Clara espera o salão esvaziar, alcança Ivo na porta e pede, em voz de pupila antiga, que ele olhe a estrada por ela também.\n\nAtrás da cadeira vazia de Ivo, Aden continua de pé, a cabeça de olhos fechados inclinada para o lugar onde o mago esteve sentado, como quem ainda lê a carta depois que o leitor saiu.\n\n---\n\nEnquanto Hugo arreia os cavalos, Dante vai ao campo atrás do pomar e faz a forma do rei com a espada de madeira, sozinho, duas horas, até o corpo achar sem pensar o lugar onde o golpe já está. A semana fecha.\n\n🎲 treino de espada, 1 semana: 1d20 = [20]+15 = 35 vs CD 10 → semana cumprida\n🏋️ Dante treina espada por 1 semana(s): d20+15 vs CD 10 por semana → progresso 0, marcos 1 (+1), pendentes 1\n⚙️ AGI 25 → +7 · espada=rei → +8 · folga ×2 (crescimento_acelerado) (ficha pc_dante; rules/progression.json#training_clock)\n\nAlgo na forma assenta, como pedra que acha o leito. Ainda não tem nome.\n\nNo estábulo, Hugo já decidiu o que lhe cabia. A carroça carregada sai coberta, com Mila na boleia; na traseira, entre os fardos, vai o homem da lama, encapuzado, acorrentado pela cintura, as mãos nas luvas de couro. Hugo encontra o olhar do irmão por cima do cavalo.\n\n— Vai junto porque pode ser preciso — diz. — Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. — Aperta a cilha com mais força do que precisa. — E ontem o pai disse ninguém de Wishiru.\n\nNão espera resposta. Monta.\n\n---\n\nSaem antes do meio-dia: Hugo na frente, os quatro guardas que não viram o fogo, Otto para o caminho, Mila e a carroça, Dante, e Mestre Ivo num capão cinzento, com o caderno no alforje e a safira no dedo. Aden caminha ao lado do cavalo de Ivo, passo a passo, as mangas vazias balançando, sem pressa nenhuma.\n\nPela estrada do Bosque Cinzento, depois pela pedreira, depois pela estrada velha. No começo da tarde chegam à curva entre os dois barrancos.\n\nA faixa está lá. Preta, lisa, como se a estrada tivesse sido passada a ferro, atravessada no caminho e subindo pelos dois barrancos numa ferradura aberta para o leste. Fora dela, a samambaia ainda é verde. O pinheiro caído no alto do barranco virou cinza até a metade e parou ali, como se alguém tivesse cortado o fogo com uma régua.\n\nIvo desmonta. Anda devagar pela borda da faixa, depois por dentro dela. Agacha-se. Põe a palma na terra preta, de olhos fechados. Depois tira a safira do dedo e a encosta no chão.\n\n🎲 CON 1d20+3 = [16]+3 = 19 vs CD 21 → FALHA (margem -2)\n⚙️ Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)\n\nA safira não acende. A terra, debaixo da mão dele, está fria, e o que sobrou do fogo de mana, se sobrou alguma coisa, ela já bebeu. Ivo espera mais do que um homem comum esperaria. Nada responde.\n\nEle se levanta e mede a faixa a passos, de um barranco ao outro e depois ao longo, contando em voz baixa. Olha o pinheiro cortado pela régua. Olha a samambaia verde a um palmo do preto.\n\n🎲 INT 1d20+9 = [8]+9 = 17 vs CD 21 → FALHA (margem -4)\n⚙️ Conhecimento → INT (rules/checks.json#skills) · INT 17 → mod +3 (ficha npc_ivo) · rank agua=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs santo → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)\n\nA conta não fecha. Dá para ver no rosto dele: começa uma soma, desfaz, começa outra. Por fim limpa a palma na capa e volta para perto do cavalo de Dante.\n\n— Fogo de mago, isso qualquer cocheiro vê — diz, sem baixar a voz e sem levantá-la. — Fogo que não come o mato fora da linha é fogo mandado, e bem mandado. Terra e fogo no mesmo homem não me espantam, jovem senhor: metade dos magos que conheço em Wishiru tem dois elementos, e alguns têm três. — Olha a faixa mais uma vez. — O que eu queria era o tamanho da mão. E a terra já bebeu o resto. Daqui eu não sei dizer quanto foi.\n\nPõe a safira de volta no dedo.\n\n— Não vou escrever ao castelão o que não sei — diz. — Escrevo que vi uma estrada queimada em linha, e que não soube medir.\n\nAbre o caderno e escreve uma linha curta.\n\nAden está parado no meio da faixa preta, onde a ferradura era mais alta, a cabeça de olhos fechados voltada para Ivo.\n\n— Ele mede o fogo — diz Aden. — Não mede a mão.\n\nHugo olha o sol, depois o oeste. Otto aponta com o queixo: o marco do riacho fica a uma hora de carroça, e o cair da tarde chega em pouco mais de três. Na traseira da carroça, entre os fardos, o capuz do homem da lama se vira para o lado da voz de Ivo e fica assim.\n\nHugo encosta o cavalo no do irmão.\n\n— Daqui em diante é o marco — diz, baixo. — O mago vai ou fica na carroça. E o Mestre volta ou vem. Diz agora, que eu ainda tenho de pôr os homens nas moitas.\n\n1. Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.\n2. Recusar a troca e ir só com a carroça: — O mago fica na carroça, Hugo. O homem do lacre verde que pare pela lã.\n3. Mandar Ivo voltar daqui: — Mestre Ivo, a estrada que o senhor queria ver é esta. Daqui o senhor volta com dois guardas.\n4. Levar Ivo até o marco: — Venha até o fim, Mestre. Hoje o senhor vê tudo.\n5. Perguntar a Aden, em pensamento: — Pai, o que o Mestre não disse?\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [
+      "📅 venceu, com o PC no lugar: O homem do comprador de Wishiru chega de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, no cair da tarde, para pegar a lã do bando; se ninguém vier, sabe que a estrada caiu e não volta — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0015 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 95,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 870,
+    "label": "K450 Primavera 10, 14:30"
+  },
+  "assigned": {
+    "events": [
+      "E000161",
+      "E000162",
+      "E000163",
+      "E000164"
+    ],
+    "knowledge": [
+      "K0817",
+      "K0818",
+      "K0819",
+      "K0820",
+      "K0821",
+      "K0822",
+      "K0823",
+      "K0824",
+      "K0825",
+      "K0826",
+      "K0827",
+      "K0828",
+      "K0829",
+      "K0830",
+      "K0831",
+      "K0832",
+      "K0833",
+      "K0834",
+      "K0835",
+      "K0836"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T15:44:25+00:00",
+  "seal": "64aa8be985c645a82e05cd46a78fa06d047d0f13eabf4de1bc2c316f84e134ba"
+}

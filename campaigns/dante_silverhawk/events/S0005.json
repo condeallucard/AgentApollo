@@ -2318,6 +2318,103 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com o segundo filho, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também",
+      "witnesses": [
+        "npc_hugo",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000161",
+      "turn": "T000098",
+      "day": 162009,
+      "minute": 870,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Manhã do dia 10: Dante faz a forma do rei sozinho no campo atrás do pomar, ~2h; fecha a semana de espada (engine train, marco pendente)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000162",
+      "turn": "T000098",
+      "day": 162009,
+      "minute": 870,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No estábulo, Hugo põe a carroça carregada coberta com Mila na boleia e o mago encapuzado e acorrentado entre os fardos: 'Vai junto porque pode ser preciso. Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. E ontem o pai disse ninguém de Wishiru.'",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000163",
+      "turn": "T000098",
+      "day": 162009,
+      "minute": 870,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No começo da tarde, na curva da estrada velha, Mestre Ivo examina a faixa queimada (preta e lisa, atravessada na estrada e nos dois barrancos em ferradura aberta para leste; samambaia verde a um palmo; o pinheiro queimado até a metade, cortado em linha). Põe a palma e a safira na terra: nada acende, o resto de mana já se foi (Percepção falha). Mede a faixa a passos e não consegue dizer o rank (Conhecimento falha). Diz a Dante: fogo de mago e bem mandado; terra e fogo no mesmo homem não o espantam, metade dos magos de Wishiru tem dois elementos; queria o tamanho da mão e a terra bebeu o resto; não vai escrever ao castelão o que não sabe: escreverá que viu uma estrada queimada em linha e não soube medir. Aden, no meio da faixa: 'Ele mede o fogo. Não mede a mão.'",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo",
+      "id": "E000164",
+      "turn": "T000098",
+      "day": 162009,
+      "minute": 870,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

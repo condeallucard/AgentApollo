@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Que Hugo volte do bosque",
-    "Medir o que o terceiro quer com Hugo"
+    "Que Hugo volte inteiro",
+    "Que Hugo não seja humilhado"
   ],
-  "mood": "fria, com medo",
+  "mood": "tensa, contida",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Proteger Hugo de si mesmo, sem poder segurá-lo: vigia a estrada da torre o dia inteiro e não come; aceita a consorte ao lado sem dizer mais que 'naturalmente'",
+    "turn": "T000098",
+    "decision": "Pela trajetória (proteger Hugo): diante do mago de Wishiru, só pede ao filho que volte antes da noite",
     "uses_knowledge": [
-      "K0685"
+      "K0793"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000097",
+  "last_appearance_turn": "T000098",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

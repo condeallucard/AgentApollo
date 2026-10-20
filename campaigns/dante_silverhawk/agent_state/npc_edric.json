@@ -51,17 +51,16 @@
   "intentions": [
     "Limpar a estrada antes do contrato",
     "Proteger o segredo do terceiro",
-    "Levar o terceiro a Wishiru"
+    "Conselho do dia 11"
   ],
-  "mood": "grave, contido",
+  "mood": "grave, deixando o terceiro decidir",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "Senhor que decide uma coisa de cada vez: guarda presos e carroça, manda jurar silêncio, aprova o marco com Hugo no comando e o terceiro ao lado, e fecha a casa a Wishiru; diante do pedido de Ivo à mesa, não responde e devolve a decisão ao terceiro",
+    "turn": "T000098",
+    "decision": "Diante da mesa, o terceiro decidiu: Edric não o contradiz diante do homem dos Goldhart e põe Ivo sob a palavra de Hugo, que comanda a estrada",
     "uses_knowledge": [
-      "K0803",
       "K0804",
       "K0811"
     ]
@@ -95,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000097"
+  "last_appearance_turn": "T000098"
 }

@@ -1272,6 +1272,46 @@
         "day": 162009,
         "turn": "T000097"
       }
+    },
+    {
+      "belief": "No estábulo, Hugo põe a carroça carregada coberta com Mila na boleia e o mago encapuzado e acorrentado entre os fardos: 'Vai junto porque pode ser preciso. Se vai ao marco ou não, você decide lá. Eu não decido isso sozinho. E ontem o pai disse ninguém de Wishiru.'",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0825",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
+    },
+    {
+      "belief": "Mestre Ivo examinou a estrada queimada do Bosque Cinzento e disse que não soube medir o fogo",
+      "about": [
+        "npc_ivo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000164",
+      "confidence": "high",
+      "id": "K0829",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000098"
+      }
     }
   ]
 }
