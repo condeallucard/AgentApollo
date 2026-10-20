@@ -15,7 +15,7 @@
 
 ### dante_silverhawk T000088 — a auditoria de narração reprova a linha ⚖️ do `engine scale`
 - **O que houve:** a captura do vigia saiu por escala (Mila espada Avançado vs iniciante, 2+ ranks, sem dado; ranks.json#scale_resolution). Mostrei na narração a linha do engine como as de dado: `⚖️ escala: npc_mila (espada avancado) vs oponente (iniciante) → … (rules/ranks.json#scale_resolution; sem dado)`. O `engine narration` deu 90%: NO_IDS "expõe: .json, npc_mila".
-- **Regra afetada:** engine/narration.py l.80 só tira 🎲 e ⚙️ da prosa antes do NO_IDS (a l.26 já trata ⚖️? não: trata ⚔️, 🗡️ etc.); a linha ⚖️ que o próprio engine imprime para a escala fica como prosa.
+- **Regra afetada:** engine/narration.py l.80 só tira 🎲 e ⚙️ da prosa antes do NO_IDS (a l.26 também não lista ⚖️); a linha ⚖️ que o próprio engine imprime para a escala fica como prosa.
 - **Recomendação:** pôr ⚖️ na lista de linhas mecânicas da l.80 (e da l.26), ou fazer o `scale` imprimir a procedência numa linha ⚙️, como o `check` faz quando a escala decide (“🎲 … sem rolagem — SUCESSO AUTOMÁTICO (escala)” + ⚙️). E dizer em gm/dice_and_oracle.md se a linha da escala vai ou não na narração.
 
 ### dante_silverhawk T000086 — THREAD_STALE pede "a próxima revelação" num quadro já cheio
