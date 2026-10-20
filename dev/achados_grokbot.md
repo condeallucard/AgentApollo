@@ -13,6 +13,11 @@
 
 ## Abertos
 
+### dante_silverhawk T000086 — THREAD_STALE pede "a próxima revelação" num quadro já cheio
+- **O que houve:** thread_bosque tem as 3 revelações achadas (R1 F0055, R2 F0056, R3 F0057); só restam a verdade (F0007) e a pergunta aberta Q1 ("Quem compra a carga roubada?"). Duas cenas do fio sem mudança (T000082, T000086) e o validate avisa THREAD_STALE: "a próxima cena entrega a próxima revelação por outro caminho, com custo, nunca a verdade inteira". Não há próxima revelação, e a única coisa que falta É a verdade.
+- **Regra afetada:** checks.json#mystery.dead_scenes (engine/validate.py ~l.629).
+- **Recomendação:** com todas as revelações achadas, o THREAD_STALE deve pedir avanço numa pergunta aberta do quadro (Q<n>) ou um passo concreto rumo à verdade (o mundo age: o bando se mexe, o comprador aparece), não "a próxima revelação"; ou o GM pode acrescentar R4 ligada à Q1 se o quadro ainda está abaixo do máximo (5). Uma linha no dead_scenes_note e o texto do aviso bastam.
+
 ## Resolvidos
 
 - 2026-10-19 · dante_silverhawk T000069/T000074 · **Horas do tutor ao ensinar** → resolvido no main (`6b99ee4`; registro em `docs/research/grokbot_dante_t69_t74.md`): `progression.json#tutor.teaching_hours` — a aula soma na arte de quem ensina a taxa 1 com a própria forma ao lado ou luta com o aluno, 0,5 só corrigindo; reason `ensino:<aluno>`; o aluno conta inteiro. T000069 e T000074 ficam como estão (taxa 1).
