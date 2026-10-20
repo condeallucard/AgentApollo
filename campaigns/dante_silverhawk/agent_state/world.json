@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162007,
-    "minute": 445
+    "day": 162009,
+    "minute": 510
   },
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -228,7 +228,7 @@
       "id": "SCH0014",
       "day": 162009,
       "description": "Volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte sobre a lã do cervo",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -237,7 +237,8 @@
         ],
         "importance": 3
       },
-      "at": "manhã"
+      "at": "manhã",
+      "fulfilled_by": "E000159"
     },
     {
       "id": "SCH0015",

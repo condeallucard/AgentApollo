@@ -678,6 +678,47 @@
         "day": 162007,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde apagou o fogo da estrada velha; os presos abafaram as brasas",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0765",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "about": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0795",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

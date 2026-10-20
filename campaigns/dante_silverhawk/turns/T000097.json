@@ -1,0 +1,809 @@
+{
+  "turn": "T000097",
+  "session": "S0005",
+  "base_revision": 93,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 790
+  },
+  "player_input": "Opções 1, 2 e 3 juntas: '— Como ele é, o homem do lacre verde?' / '— Mila já tem a carroça. Posso soltar o fogo.' / '— Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.' Composto para pular. (OOC: 'É óbvio que foi o Ivo aí. Só ele reportou para Wishiru.')",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_homem_lama",
+      "npc_hugo",
+      "npc_clara",
+      "npc_edric"
+    ],
+    "summary": "Composto: Dante pergunta como é o homem do lacre verde, solta o muro da estrada, combina o marco com Hugo; volta ao solar com presos e carroça; conta a Clara o que Hugo achou; Hugo relata a Edric; dia 9 de treino e preparo; dia 10 de manhã, a resposta da ponte e o pedido de Ivo",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/progression.json",
+    "universes/mushoku_tensei/rules/checks.json",
+    "gm/time_and_world.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Composto (rotina e conversa sem oposição: sem teste). O mago, já quebrado no T000096, descreve o homem do lacre verde só pelo que viu em quatro encontros (F0063). Soltar o muro encerra o efeito mantido (magic.json#sustain); o fogo de mana some, o de mato os presos abafam. Clara recebe o preço no mesmo dia, sem o marco. Edric decide presos, carroça, silêncio e o marco; o juramento chega tarde e o fogo chega à cozinha e a Ivo (thread_segredo +1). Treino: Dante espada +5 h (3 em cena + 2 ensino:npc_hugo a rate_practice 1) = 18,25 h; terra +3 h = 12,75 h; sem fogo (Ivo na casa, F0051); Hugo espada +2 h = 5,75 h. Duas noites de sono: mana 4000. Iniciativas: o mago (isca pelos cinco), Ivo (pede para ir junto), Leon (os lacres). Q2: a suspeita de Dante sobre Ivo fica como dedução (K de confiança média); o disco não confirma: a carta de Ivo falava de mana azul e de terra de mestre; outros caminhos para Wishiru existem (o boato da estrela azul, as cartas de estação do padre Anselm). SCH0014 cumprido; SCH0015 (marco) hoje no cair da tarde. Aden presente, sem bênção devida (última no T000093). Para na decisão do desjejum",
+  "npc_decisions": [
+    {
+      "npc": "npc_homem_lama",
+      "decision": "Pela trajetória (sair vivo, não ir para Wishiru, salvar os cinco): usa o único valor que lhe resta, a própria cara, e se oferece de isca no marco em troca dos cinco",
+      "uses_knowledge": [
+        "K0761",
+        "K0762"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "frio, negociando",
+        "intentions": [
+          "Que os cinco não subam à forca",
+          "Não ir para Wishiru",
+          "Sair vivo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pela trajetória (o castelão lhe pediu olhos e números): ouviu na casa do fogo que não queima árvore e da saída de hoje; pede ao visconde, diante da mesa e com cortesia, para ir junto ver com os próprios olhos",
+      "uses_knowledge": [
+        "K0813"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "cortês, curioso, atento",
+        "intentions": [
+          "Ver com os próprios olhos o que o terceiro faz",
+          "Escrever ao castelão com números",
+          "Servir à casa Goldhart e a Clara"
+        ]
+      },
+      "perceived": [
+        "@6",
+        "@7"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Senhor que decide uma coisa de cada vez: guarda presos e carroça, manda jurar silêncio, aprova o marco com Hugo no comando e o terceiro ao lado, e fecha a casa a Wishiru; diante do pedido de Ivo à mesa, não responde e devolve a decisão ao terceiro",
+      "uses_knowledge": [
+        "K0803",
+        "K0804",
+        "K0811"
+      ],
+      "agent_state": {
+        "mood": "grave, contido",
+        "intentions": [
+          "Limpar a estrada antes do contrato",
+          "Proteger o segredo do terceiro",
+          "Levar o terceiro a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@6",
+        "@7"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Recebe o preço no mesmo dia e honra a palavra: toca o fardo do cervo, leva-o ao pai em Wishiru, e guarda o que ouviu",
+      "uses_knowledge": [
+        "K0802"
+      ],
+      "agent_state": {
+        "mood": "aliviada, grata, contida",
+        "intentions": [
+          "Levar o fardo do cervo ao pai em Wishiru",
+          "Começar pela palavra família",
+          "Saber quem quer a estrada vazia"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@6",
+        "@7"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "No comando da estrada: quer o pai sabendo e ninguém de Wishiru; escolhe guardas que não viram o fogo e planeja o marco com Otto; leva a oferta do mago ao irmão sem decidir sozinho",
+      "uses_knowledge": [
+        "K0799",
+        "K0805",
+        "K0809"
+      ],
+      "agent_state": {
+        "mood": "no comando, ainda desconfiado do irmão",
+        "intentions": [
+          "Pegar o homem do lacre verde no marco",
+          "Não ser humilhado de novo",
+          "Entender o que é o irmão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3",
+        "@4",
+        "@5",
+        "@6",
+        "@7"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Cumpre a promessa de ver os lacres sem que perguntem e traz ao irmão o que a cozinha diz",
+      "uses_knowledge": [
+        "K0807"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "leal, preocupado",
+        "intentions": [
+          "Guardar as cartas da casa até o fim da primavera",
+          "Carregar a parte do peso que dá"
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "treino em cena: forma do rei sozinho ao amanhecer do dia 9, ~1h30 (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "ensino:npc_hugo — quarta lição fazendo cada corte ao lado, ~2h × rate_practice 1 (progression.json#tutor.teaching_hours)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "treino em cena: quarta lição com Dante, ~2h"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino em cena: terra sem canto no campo atrás do pomar, tarde do dia 9, ~3h, só terra à vista (F0051)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "treino em cena: forma do rei sozinho ao amanhecer do dia 10, ~1h30"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 150,
+      "reason": "duas noites de sono pleno (magic.json#recovery.full_sleep 1.0): 3850 → 4000 (máx.)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open[1].q",
+      "value": "De quem o homem do lacre verde ouviu, em Wishiru, que o terceiro filho só mexia com pedra? (a única carta da casa que se sabe ter ido a Wishiru é a de Ivo ao castelão, e ela fala de mana azul e terra de mestre)",
+      "reason": "avanço na Q2: Leon confirma que nenhuma carta da casa saiu desde o dia 3; a suspeita de Dante (Ivo) fica como dedução, não verdade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].hook",
+      "value": "R1–R5 achadas (F0055–F0058, F0061); o homem do lacre verde descrito (F0063). Presos no porão (F0064); a carroça carregada no estábulo; a ponte não viu a lã (F0065). Dia 10, cair da tarde: a carroça ao marco do riacho, Hugo no comando, Dante ao lado (SCH0015); o mago se oferece de isca pelos cinco. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
+      "reason": "quadro atualizado"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].clock.filled",
+      "value": 1,
+      "reason": "o fogo de Dante saiu da casa da guarda para a cozinha e chegou a Mestre Ivo, que pede para ver a estrada com os próprios olhos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_segredo].hook",
+      "value": "Dia 8: Dante fechou a estrada velha com fogo e cercou a pedreira com fogo, à vista de Hugo, Mila, quatro guardas, o vigia, o mago e os cinco (todos presos ou da casa). Edric mandou jurar silêncio tarde demais: a cozinha fala da estrada que ardeu sem queimar árvore; Ivo ouviu e, no desjejum do dia 10, pede para ver com os próprios olhos. A luz azul não saiu",
+      "reason": "o segredo andou"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta do Bosque Cinzento ao solar no fim da tarde do dia 8"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta do Bosque Cinzento ao solar no fim da tarde do dia 8"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta do Bosque Cinzento ao solar no fim da tarde do dia 8"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_homem_lama.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "preso no porão da casa da guarda do solar (F0064)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O homem do lacre verde, pelo mago (que o viu quatro vezes no marco): moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro com botas de couro bom engraxado, fala de dentro da muralha de Wishiru, não desce da boleia, mula baia com talho velho na orelha esquerda, conta a prata sem olhar, tinta nos dois primeiros dedos da mão direita",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_homem_lama"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O homem do lacre verde: uns trinta anos, rosto raspado, cabelo de cidade, capa de carroceiro e botas engraxadas, fala de Wishiru, não desce da boleia, mula baia de orelha esquerda talhada, tinta nos dedos da mão direita",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_homem_lama"
+      }
+    },
+    {
+      "holder": "_group_bando_carroca",
+      "item": {
+        "belief": "Um muro de fogo nasceu do chão à frente da carroça na estrada velha, sem ninguém à vista, e correu pelos barrancos; não o atravessamos; depois apagou de uma vez. Dizem os guardas que era do terceiro filho do visconde",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "group": {
+        "who": "os cinco da carroça do bando do Bosque Cinzento, presos no porão da casa da guarda",
+        "size": 5,
+        "where": "loc_solar_silverhawk"
+      }
+    },
+    {
+      "holder": "_group_vigia_pedreira",
+      "item": {
+        "belief": "O terceiro filho do visconde cantou e ergueu do dedo um anel de muros de fogo em volta da pedreira e do mago; o mago se rendeu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "group": {
+        "who": "o vigia do apito de osso da pedreira, preso no porão da casa da guarda",
+        "size": 1,
+        "where": "loc_solar_silverhawk"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante me contou no mesmo dia o que Hugo achou: a pedreira velha a oeste, as carcaças, uma com o nosso cervo; o bando preso; a carroça de volta com a lã; quem compra é gente de Wishiru",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Hugo relatou: a pedreira, o apito, o mago de terra, a carroça e os presos; e o fogo do terceiro filho, um muro na estrada e um anel na pedreira, à vista dos guardas e dos presos",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho na estrada velha, com Hugo no comando e o terceiro ao lado; ninguém de Wishiru sabe, nem quem dorme nesta casa",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O pai mandou: presos no porão, o mago acorrentado com as mãos em luvas, carroça no estábulo, guardas juram silêncio; dia 10 no cair da tarde vamos ao marco, eu no comando, o irmão ao lado; ninguém de Wishiru sabe",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O pai decidiu: presos no porão da casa da guarda, o mago acorrentado e com as mãos em luvas; a carroça carregada no estábulo; os quatro guardas juram silêncio; dia 10 no cair da tarde, a carroça ao marco com Hugo no comando e eu ao lado; 'ninguém de Wishiru sabe, nem quem dorme nesta casa'",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Na cozinha falam de fogo no Bosque Cinzento: a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:a ajudante da cozinheira"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Leon: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha já falam do fogo na estrada velha",
+        "about": [
+          "thread_segredo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O mago se oferece para ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para por ele, se os cinco não subirem à forca",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_homem_lama"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Por Hugo: o mago se oferece para ficar no marco, amarrado por baixo da capa (o homem do lacre verde só para por ele), se os cinco não subirem à forca",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O portageiro da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem lã dos Goldhart foi cobrada de volta para Wishiru",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O portageiro da ponte respondeu: nenhum fardo com o cervo passou pela ponte nesta estação; a lã roubada saiu por outro caminho",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Na casa falam que a estrada do Bosque Cinzento ardeu sem queimar árvore, e que o segundo filho sai de novo para a estrada no dia 10; voltaram sete presos e a carroça dos Goldhart",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:a criadagem"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Suspeita minha: quem contou em Wishiru o que se sabia de mim veio de Mestre Ivo, o único que escreveu ao castelão (a carta do dia 3). Não confirmado: a carta falava de mana azul e de terra de mestre, não de 'só pedra'",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Um guarda do bosque contou: o terceiro filho fechou a estrada velha com fogo e cercou a pedreira com fogo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:um guarda da estrada"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O homem do comprador de Wishiru que vem ao marco do riacho (descrito pelo mago preso, que o viu quatro vezes desde o fim do inverno): moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro com botas de couro bom engraxado, fala de dentro da muralha de Wishiru, não desce da boleia, mula baia com talho velho na orelha esquerda, conta a prata sem olhar, tinta nos dois primeiros dedos da mão direita",
+      "about": [
+        "thread_bosque",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R5"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Os sete presos do Bosque Cinzento (o mago, o vigia e os cinco) estão no porão da casa da guarda do Solar Silverhawk; o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada com a lã dos Goldhart está coberta no estábulo",
+      "about": [
+        "thread_bosque",
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Resposta do portageiro dos Goldhart da ponte (dia 10): nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada não atravessou o rio pela ponte",
+      "about": [
+        "thread_bosque",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na pedreira, Dante pergunta ao mago: 'Como ele é, o homem do lacre verde?' O mago, que o viu quatro vezes no marco desde o fim do inverno: moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro e botas de couro bom engraxado, fala de dentro da muralha de Wishiru, não desce da boleia, mula baia com talho velho na orelha esquerda, conta a prata sem olhar, tinta nos dois primeiros dedos da mão direita. Dante: 'Mila já tem a carroça. Posso soltar o fogo.' O muro da estrada se apaga (fim do efeito mantido), deixa uma faixa preta na curva; os cinco presos abafam com terra e capas a samambaia que fumegava. Dante a Hugo: 'Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.' Hugo: 'Com o pai sabendo. E com ninguém de Wishiru junto. Como da outra vez.'",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "No Bosque Cinzento o terceiro filho do visconde apagou o fogo da estrada velha; os presos abafaram as brasas"
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 8 a coluna chega ao solar com sete presos (os cinco, o vigia e o mago) e a carroça carregada. Dante cumpre o preço de Clara: conta-lhe o que Hugo achou no bosque (a pedreira, as carcaças, uma com o cervo dos Goldhart, o bando preso, a carroça de volta com a lã, e que quem compra é gente de Wishiru), sem o marco, o dia nem o homem do lacre verde. Clara põe a mão no fardo do cervo, diz que o pai achou que era ladrão qualquer, que levará o fardo a Wishiru para ele ver e que guarda o que ouviu. Ivo olha os presos da janela da ala dos hóspedes, com o caderno aberto",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "O segundo filho do visconde voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Hugo relata a Edric a pedreira, o apito, o mago, a carroça, os presos e o fogo de Dante (o muro na estrada e o anel na pedreira). Edric ao terceiro filho: 'Fogo também.' Decide: presos no porão da casa da guarda, o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada e coberta no estábulo; os quatro guardas do bosque juram silêncio; depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e Dante ao lado. 'Ninguém de Wishiru sabe. Nem quem dorme nesta casa.' O juramento chega tarde: um guarda já contou a Otto, e a ajudante da cozinheira ouviu atrás da porta",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "training",
+      "summary": "Dia 9: ao amanhecer Dante faz a forma do rei sozinho (~1h30) e dá a quarta lição a Hugo fazendo cada corte ao lado (~2h); Hugo não erra o pé. À tarde, terra sem canto no campo atrás do pomar (~3h), degraus, muro baixo e pedras no ar, só terra; Ivo não vem ao pomar, mas olha da janela. Dia 10: a forma do rei sozinho ao amanhecer (~1h30)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "O terceiro filho treina espada com o irmão e terra no pomar"
+    },
+    {
+      "type": "social",
+      "summary": "Dia 9: Hugo escolhe quatro guardas que não viram o fogo e desenha com Otto, no chão do estábulo, o marco de pedra, o riacho, o vau e as moitas. Ao fim da tarde Leon cumpre a promessa: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha falam de fogo no Bosque Cinzento, e a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_otto",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Noite do dia 9: no porão, o mago pede o segundo filho e oferece, por Hugo, ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'",
+      "witnesses": [],
+      "actors": [
+        "npc_homem_lama",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dia 10, desjejum no salão: volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada saiu por outro caminho. Edric lê diante da mesa",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "fulfills": "SCH0014"
+    },
+    {
+      "type": "social",
+      "summary": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_clara",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Homem do lacre verde descrito (tinta nos dedos, fala de Wishiru, mula de orelha talhada). Muro solto. Volta com sete presos; Clara recebe o preço; Edric: 'Fogo também'; silêncio jurado tarde. Dia 9: treino e quarta lição a Hugo; Leon: nenhuma carta desde o dia 3; o mago se oferece de isca. Dia 10: a ponte não viu a lã; Ivo pede para ir junto ver a estrada que ardeu",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2600,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "time_label": "manhã do dia 10, salão do solar, desjejum",
+    "situation": "Desjejum no salão: Edric acabou de ler a resposta da ponte (a lã não passou por ela). Mestre Ivo pede para ir com Hugo à estrada hoje, para ver a estrada que ardeu; Edric não responde e olha para o terceiro filho. No porão, o mago se oferece de isca no marco pelos cinco. No cair da tarde, a carroça vai ao marco do riacho (SCH0015)",
+    "last_image": "Aden atrás da cadeira de Ivo, a cabeça inclinada sobre o ombro do mago, como quem lê uma carta",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_greta",
+      "npc_clara",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.",
+      "Recusar Ivo diante da mesa: — Hoje não, Mestre Ivo. A estrada é do Hugo, e hoje ela está fechada.",
+      "Levar Ivo junto para vê-lo de perto: — Que venha, Mestre Ivo. Hoje o senhor vê com os seus olhos.",
+      "Falar com o pai a sós antes de responder: — Meu pai, uma palavra no gabinete.",
+      "Perguntar a Aden, em pensamento: — Pai, o que ele carrega por baixo da cortesia?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_homem_lama",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_clara",
+    "npc_ivo",
+    "npc_edric",
+    "npc_otto",
+    "npc_leon",
+    "npc_greta",
+    "loc_bosque_cinzento",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Pedreira velha, Bosque Cinzento → Solar Silverhawk · primavera de K450, dias 8 a 10*\n\nDante fala para o homem amarrado na pedra:\n\n— Como ele é, o homem do lacre verde?\n\nO mago não precisa pensar. Viu o homem quatro vezes desde o fim do inverno, sempre no mesmo marco, sempre no cair da tarde, e é homem que guarda rostos como guarda preço.\n\n— Moço. Uns trinta anos. Rosto raspado, cabelo curto de cidade. Capa de carroceiro, mas as botas são de couro bom, engraxado, e carroceiro não engraxa bota para atolar no riacho. Fala como se fala em Wishiru, dentro da muralha. Não desce da boleia: a lã, os meus põem na carroça dele. A mula é baia, com um talho velho na orelha esquerda. — Pensa um instante. — Conta a prata sem olhar para ela. E tem tinta nos dedos. Sempre. Os dois primeiros da mão direita.\n\nHugo grava cada palavra no rosto. O mago fecha a boca e não abre mais.\n\nPela mana, Dante sente Mila na curva da estrada: a roda saiu da valeta, os cavalos se acalmaram, a carroça vira devagar para o leste.\n\nDante diz, para Hugo e para ninguém:\n\n— Mila já tem a carroça. Posso soltar o fogo.\n\nE solta. A oeste, acima das faias, o clarão laranja apaga como vela abafada, e a coluna de fumaça se desmancha no ar parado. Na curva, a ferradura de chama some de uma vez e deixa no chão uma faixa preta, lisa, como se a estrada tivesse sido passada a ferro. O que era fogo de mana morre com a mana. O que era fogo de mato não: a samambaia da valeta ainda fumega por baixo. Mila põe os cinco presos de joelhos na valeta, e eles abafam as brasas com terra e com as próprias capas, enquanto os guardas olham. Quando a carroça chega à pedreira, da curva só sobe um fio de fumaça branca, que acaba antes de chegar às árvores.\n\nDante se volta para o irmão:\n\n— Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.\n\nHugo olha a carroça carregada, o cervo dourado num fardo de cima, e o homem amarrado na pedra.\n\n— Com o pai sabendo — diz. — E com ninguém de Wishiru junto. Como da outra vez.\n\n---\n\nA coluna volta pela tarde. Sete presos a pé, amarrados um ao outro pela cintura: os cinco da carroça, o vigia do apito de osso e, por último, o homem da lama, com os pulsos às costas e as palmas para cima, entre dois guardas que não o deixam encostar a mão em nada. A carroça vem atrás, com Mila na boleia. No ponto da lama seca, Otto e os outros dois guardas esperam com os cavalos, e Otto conta os presos duas vezes antes de acreditar.\n\nAden caminha ao lado da carroça, as mangas brancas balançando com o passo, a cabeça de olhos fechados virada para o homem da lama durante todo o caminho.\n\nChegam ao solar com o sol baixo. Clara está na galeria do pátio, como esteve de manhã, e desce antes que alguém a chame.\n\nDante lhe paga o preço da linha da carta, como prometeu: no mesmo dia, por ele. Conta o que Hugo achou no bosque: a pedreira velha a oeste, as carcaças das carroças, uma com o cervo dos Goldhart; o bando preso; a carroça de volta, com a lã dentro; e que quem compra a lã é gente de Wishiru. Do marco, do dia e do homem do lacre verde, nada.\n\nClara vai até a carroça e põe a mão no fardo do cervo dourado, como quem toca a cabeça de um cavalo que voltou sozinho.\n\n— Meu pai achou que era ladrão qualquer — diz. — Vou levar este fardo a Wishiru, para ele ver com os próprios olhos. E até lá, o que o senhor me contou fica comigo.\n\nDa janela da ala dos hóspedes, Mestre Ivo olha os sete presos atravessarem o pátio. Tem o caderno aberto e não escreve nada.\n\nNo gabinete, Hugo faz o relato ao visconde, de pé, com a voz de quem comanda a estrada: a pedreira, o apito, o mago, a carroça, os presos. E o fogo. Conta o fogo sem enfeitar, o muro na estrada e o anel na pedreira, e depois se cala. Edric ouve tudo sentado. Quando Hugo termina, olha para o terceiro filho.\n\n— Fogo também — diz Edric, baixo, e não é pergunta.\n\nDepois decide, como decide as coisas da casa, uma de cada vez. Os presos vão para o porão da casa da guarda; o mago fica separado, acorrentado pela cintura a uma argola na parede, com as mãos metidas em luvas de couro amarradas, longe do chão de terra. A carroça fica carregada, coberta, no estábulo. Os quatro guardas que foram ao bosque juram diante dele não falar do que viram. E depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e o terceiro filho ao lado.\n\n— Ninguém de Wishiru sabe — diz Edric. — Nem quem dorme nesta casa.\n\nO juramento chega tarde. Naquela noite, na cozinha, um dos guardas já tinha contado a Otto, e Otto não contou a ninguém; mas a ajudante da cozinheira estava atrás da porta.\n\n---\n\nNo dia 9, Dante acorda antes do sino e vai para o campo atrás do pomar, longe das janelas. Faz a forma do rei com a espada de madeira até o sol sair inteiro. Hugo chega com as duas espadas de treino, sem ser chamado, e Dante dá a quarta lição fazendo cada corte ao lado dele. Hugo não erra o pé nenhuma vez. Não diz nada sobre isso, mas também não para de sorrir.\n\nO resto da manhã é do irmão: Hugo escolhe quatro guardas, nenhum dos que viram o fogo, e passa horas com Otto, que conhece a estrada velha desde menino, desenhando com um graveto no chão do estábulo o marco de pedra, o riacho, o vau e as moitas de onde se vê sem ser visto.\n\nÀ tarde, Dante volta ao campo e trabalha só terra, sem canto: degraus que sobem do chão e voltam a ele, um muro baixo que se ergue e se deita como um cão obediente, pedras que pairam e pousam sem um som. Mestre Ivo não aparece à beira do pomar desta vez. Mas uma vez, entre um muro e outro, Dante sente a mana de água dele na janela da ala dos hóspedes, parada, olhando.\n\nAo fim da tarde, Leon atravessa o pomar com um livro debaixo do braço. Cumpre o que prometeu sem que ninguém pergunte: desde o dia 3, nenhuma carta da casa saiu para Wishiru, e nenhum mensageiro passou pelo portão. Depois baixa a voz. Na cozinha, diz, falam de fogo no Bosque Cinzento. A ajudante da cozinheira jura que a estrada velha ardeu sem queimar uma árvore.\n\nNaquela noite, no porão da casa da guarda, o homem da lama pede para falar com o segundo filho. Hugo desce. Volta meia hora depois e procura o irmão no corredor.\n\n— Ele diz que o homem do lacre verde conhece a cara dele, e só a dele — diz Hugo. — Se não estiver no marco, o homem não para a mula. Ele se oferece para ficar no marco, amarrado por baixo da capa, se os cinco não subirem à forca. — Hugo cruza os braços. — Eu não decido isso sozinho. E você também não devia.\n\n---\n\nNo dia 10, Dante faz a forma do rei ao amanhecer, sozinho, até o sino.\n\nNo meio do desjejum, o cavaleiro que Edric mandou à ponte dos Goldhart volta com a resposta do portageiro, e Edric a lê no salão, diante da mesa. Nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá. O portageiro não cobrou lã dos Goldhart de volta para Wishiru. A lã roubada não atravessou o rio pela ponte. Saiu por outro caminho.\n\nEdric dobra o papel. Hugo e Dante trocam um olhar por cima da mesa, e ninguém diz \"estrada velha\".\n\nMestre Ivo pousa a colher.\n\n— Visconde — diz, com toda a cortesia. — Ouvi dizer, na casa, que o segundo filho sai hoje de novo para a estrada. Se o senhor permitir, eu gostaria de ir junto. O castelão me pediu olhos, e ouço falar de uma estrada que ardeu sem queimar as árvores. — Sorri, sem pressa. — Eu gostaria de vê-la com os meus.\n\nA mesa fica em silêncio. Greta olha para Hugo. Clara olha para o prato. Atrás da cadeira de Ivo, Aden está de pé, as mangas vazias paradas, a cabeça de olhos fechados inclinada sobre o ombro do mago, como quem lê uma carta por cima do ombro de alguém.\n\nEdric não responde a Ivo. Olha para o terceiro filho.\n\n1. Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.\n2. Recusar Ivo diante da mesa: — Hoje não, Mestre Ivo. A estrada é do Hugo, e hoje ela está fechada.\n3. Levar Ivo junto para vê-lo de perto: — Que venha, Mestre Ivo. Hoje o senhor vê com os seus olhos.\n4. Falar com o pai a sós antes de responder: — Meu pai, uma palavra no gabinete.\n5. Perguntar a Aden, em pensamento: — Pai, o que ele carrega por baixo da cortesia?\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162009,
+    "report": [
+      "🗣️ rumor R0006 espalhou-se em loc_vila_alva, a origem"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 94,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 510,
+    "label": "K450 Primavera 10, 08:30"
+  },
+  "assigned": {
+    "events": [
+      "E000153",
+      "E000154",
+      "E000155",
+      "E000156",
+      "E000157",
+      "E000158",
+      "E000159",
+      "E000160"
+    ],
+    "knowledge": [
+      "K0764",
+      "K0765",
+      "K0766",
+      "K0767",
+      "K0768",
+      "K0769",
+      "K0770",
+      "K0771",
+      "K0772",
+      "K0773",
+      "K0774",
+      "K0775",
+      "K0776",
+      "K0777",
+      "K0778",
+      "K0779",
+      "K0780",
+      "K0781",
+      "K0782",
+      "K0783",
+      "K0784",
+      "K0785",
+      "K0786",
+      "K0787",
+      "K0788",
+      "K0789",
+      "K0790",
+      "K0791",
+      "K0792",
+      "K0793",
+      "K0794",
+      "K0795",
+      "K0796",
+      "K0797",
+      "K0798",
+      "K0799",
+      "K0800",
+      "K0801",
+      "K0802",
+      "K0803",
+      "K0804",
+      "K0805",
+      "K0806",
+      "K0807",
+      "K0808",
+      "K0809",
+      "K0810",
+      "K0811",
+      "K0812",
+      "K0813",
+      "K0814",
+      "K0815",
+      "K0816"
+    ],
+    "facts": [
+      "F0063",
+      "F0064",
+      "F0065"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T15:27:29+00:00",
+  "seal": "c342687e8236491acc376448991a8170528f0bb89ccbe62235c8c3cf34a37d87"
+}

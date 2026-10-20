@@ -1,0 +1,29 @@
+{
+  "holder": "_group_bando_carroca",
+  "kind": "group",
+  "items": [
+    {
+      "belief": "Um muro de fogo nasceu do chão à frente da carroça na estrada velha, sem ninguém à vista, e correu pelos barrancos; não o atravessamos; depois apagou de uma vez. Dizem os guardas que era do terceiro filho do visconde",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0800",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    }
+  ],
+  "group": {
+    "who": "os cinco da carroça do bando do Bosque Cinzento, presos no porão da casa da guarda",
+    "size": 5,
+    "where": "loc_solar_silverhawk"
+  }
+}

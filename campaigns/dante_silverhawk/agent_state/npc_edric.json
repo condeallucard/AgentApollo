@@ -49,19 +49,21 @@
     "current_step": 4
   },
   "intentions": [
-    "Limpar a estrada do Bosque Cinzento antes de Wishiru",
-    "Ler a resposta do portageiro da ponte",
-    "Guardar o segredo da cura e da luz azul"
+    "Limpar a estrada antes do contrato",
+    "Proteger o segredo do terceiro",
+    "Levar o terceiro a Wishiru"
   ],
-  "mood": "frio, à espera",
+  "mood": "grave, contido",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Pela intenção do jantar: pergunta aos Goldhart da ponte por lã barata como quem pergunta pelo tempo, por bilhete, sem citar Clara; a resposta vem depois",
+    "turn": "T000097",
+    "decision": "Senhor que decide uma coisa de cada vez: guarda presos e carroça, manda jurar silêncio, aprova o marco com Hugo no comando e o terceiro ao lado, e fecha a casa a Wishiru; diante do pedido de Ivo à mesa, não responde e devolve a decisão ao terceiro",
     "uses_knowledge": [
-      "K0673"
+      "K0803",
+      "K0804",
+      "K0811"
     ]
   },
   "reflections": [
@@ -93,5 +95,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000089"
+  "last_appearance_turn": "T000097"
 }

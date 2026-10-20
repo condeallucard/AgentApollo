@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar Clara no solar",
-    "Medir a mana do terceiro onde ele se deixa ver",
-    "Ser de dentro da família"
+    "Ver com os próprios olhos o que o terceiro faz",
+    "Escrever ao castelão com números",
+    "Servir à casa Goldhart e a Clara"
   ],
-  "mood": "curioso, paciente",
+  "mood": "cortês, curioso, atento",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Trata magia como ofício: vai medir o terceiro onde ele se deixa ver, elogia em termos de academia para abrir conversa, não insiste quando recebe só cortesia, anota e volta a guardar Clara",
+    "turn": "T000097",
+    "decision": "Pela trajetória (o castelão lhe pediu olhos e números): ouviu na casa do fogo que não queima árvore e da saída de hoje; pede ao visconde, diante da mesa e com cortesia, para ir junto ver com os próprios olhos",
     "uses_knowledge": [
-      "K0655",
-      "K0690"
+      "K0813"
     ]
   },
   "reflections": [
@@ -43,5 +42,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000096"
+  "last_appearance_turn": "T000097"
 }

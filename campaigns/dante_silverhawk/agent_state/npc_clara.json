@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber pelo próprio Dante, hoje, o que Hugo achar no bosque",
-    "Saber por meu pai quem vendeu a lã em Wishiru",
-    "Saber o que foi o azul"
+    "Levar o fardo do cervo ao pai em Wishiru",
+    "Começar pela palavra família",
+    "Saber quem quer a estrada vazia"
   ],
-  "mood": "inquieta, decidida",
+  "mood": "aliviada, grata, contida",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "Saber o que leva as carroças dos Goldhart: não espera só por Dante; escreve ao pai perguntando quem vendeu a lã em Wishiru e a quem, e guarda a cobrança do noivo para hoje",
+    "turn": "T000097",
+    "decision": "Recebe o preço no mesmo dia e honra a palavra: toca o fardo do cervo, leva-o ao pai em Wishiru, e guarda o que ouviu",
     "uses_knowledge": [
-      "K0654"
+      "K0802"
     ]
   },
   "reflections": [
@@ -58,5 +58,5 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000096"
+  "last_appearance_turn": "T000097"
 }

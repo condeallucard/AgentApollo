@@ -1,32 +1,35 @@
 {
-  "location": "loc_bosque_cinzento",
-  "time_label": "começo da tarde do dia 8, pedreira velha; o muro de fogo ainda fecha a estrada velha",
+  "location": "loc_solar_silverhawk",
+  "time_label": "manhã do dia 10, salão do solar, desjejum",
   "present": [
     "pc_dante",
+    "npc_edric",
     "npc_hugo",
-    "npc_aden",
-    "npc_homem_lama"
+    "npc_ivo",
+    "npc_greta",
+    "npc_clara",
+    "npc_aden"
   ],
-  "situation": "O mago amarrado na pedra falou (R5): comprador de Wishiru sem nome, homem de carroça vazia no marco do riacho a cada dez dias, próximo no dia 10. O vigia com Hugo. Na estrada, os cinco amarrados pelos guardas e por Mila; Mila tira a roda da valeta e traz a carroça carregada. O muro de fogo de Dante segue de pé, quieto. Hugo notou que a frase sobre Ivo não bate com o pátio",
+  "situation": "Desjejum no salão: Edric acabou de ler a resposta da ponte (a lã não passou por ela). Mestre Ivo pede para ir com Hugo à estrada hoje, para ver a estrada que ardeu; Edric não responde e olha para o terceiro filho. No porão, o mago se oferece de isca no marco pelos cinco. No cair da tarde, a carroça vai ao marco do riacho (SCH0015)",
   "recent": [
-    "Correção da ficha (mesa): o efeito do Qual Kreis segue o cânone de Bleach",
     "Retcon aprovado do T000089 (sequência): no 'Ninguém corre', muro de fogo silencioso na estrada velha de Wishiru à frente da carroça; o anel cantado na pedreira fica",
     "Dante entrega o mago a Hugo: 'Ele é teu. Prende.' O mago se rende ('quem sabe sou eu'); Hugo o amarra e manda os guardas à carroça; Aden faz cair o vento e o fogo da estrada não pega no mato",
     "Registro: ficha do homem da lama (mago de terra Avançado do bando, F0007), preso na pedreira",
-    "'Seguro até um certo tempo.' Dante diz ao mago que só Mestre Ivo o viu usar magia; o mago fala: comprador sem nome de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre verde, próximo depois de amanhã; ele ouviu de Dante por esse homem ('em Wishiru já se sabia'). Os cinco se rendem; Mila traz a carroça carregada"
+    "'Seguro até um certo tempo.' Dante diz ao mago que só Mestre Ivo o viu usar magia; o mago fala: comprador sem nome de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre verde, próximo depois de amanhã; ele ouviu de Dante por esse homem ('em Wishiru já se sabia'). Os cinco se rendem; Mila traz a carroça carregada",
+    "Homem do lacre verde descrito (tinta nos dedos, fala de Wishiru, mula de orelha talhada). Muro solto. Volta com sete presos; Clara recebe o preço; Edric: 'Fogo também'; silêncio jurado tarde. Dia 9: treino e quarta lição a Hugo; Leon: nenhuma carta desde o dia 3; o mago se oferece de isca. Dia 10: a ponte não viu a lã; Ivo pede para ir junto ver a estrada que ardeu"
   ],
-  "last_image": "O mago olhando as palmas amarradas para cima: 'Faça bom uso.'",
+  "last_image": "Aden atrás da cadeira de Ivo, a cabeça inclinada sobre o ombro do mago, como quem lê uma carta",
   "pending_menu": {
     "options": [
-      "Interrogar o mago sobre o homem da carroça vazia: — Como ele é, o homem do lacre verde?",
-      "Soltar o muro da estrada quando a carroça vier: — Mila já tem a carroça. Posso soltar o fogo.",
-      "Falar com Hugo sobre o marco do riacho: — Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.",
-      "Pedir ao mago o nome dele: — Como te chamam?",
-      "Perguntar a Aden, em pensamento: — Pai, ele disse tudo o que sabe?"
+      "Aceitar a troca do mago: — Ele vai ao marco. Os cinco não sobem à forca.",
+      "Recusar Ivo diante da mesa: — Hoje não, Mestre Ivo. A estrada é do Hugo, e hoje ela está fechada.",
+      "Levar Ivo junto para vê-lo de perto: — Que venha, Mestre Ivo. Hoje o senhor vê com os seus olhos.",
+      "Falar com o pai a sós antes de responder: — Meu pai, uma palavra no gabinete.",
+      "Perguntar a Aden, em pensamento: — Pai, o que ele carrega por baixo da cortesia?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000096"
+    "served_turn": "T000097"
   },
   "pending_question": null,
-  "updated_turn": "T000096"
+  "updated_turn": "T000097"
 }

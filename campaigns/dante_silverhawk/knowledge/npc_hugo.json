@@ -1950,6 +1950,204 @@
         "day": 162007,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde apagou o fogo da estrada velha; os presos abafaram as brasas",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0768",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "No gabinete, Hugo relata a Edric a pedreira, o apito, o mago, a carroça, os presos e o fogo de Dante (o muro na estrada e o anel na pedreira). Edric ao terceiro filho: 'Fogo também.' Decide: presos no porão da casa da guarda, o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada e coberta no estábulo; os quatro guardas do bosque juram silêncio; depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e Dante ao lado. 'Ninguém de Wishiru sabe. Nem quem dorme nesta casa.' O juramento chega tarde: um guarda já contou a Otto, e a ajudante da cozinheira ouviu atrás da porta",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0774",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "O terceiro filho treina espada com o irmão e terra no pomar",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0777",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Dia 9: Hugo escolhe quatro guardas que não viram o fogo e desenha com Otto, no chão do estábulo, o marco de pedra, o riacho, o vau e as moitas. Ao fim da tarde Leon cumpre a promessa: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha falam de fogo no Bosque Cinzento, e a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "about": [
+        "npc_hugo",
+        "npc_otto",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0778",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Noite do dia 9: no porão, o mago pede o segundo filho e oferece, por Hugo, ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'",
+      "about": [
+        "npc_homem_lama",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0783",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Dia 10, desjejum no salão: volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada saiu por outro caminho. Edric lê diante da mesa",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0786",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "about": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0792",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "O homem do lacre verde: uns trinta anos, rosto raspado, cabelo de cidade, capa de carroceiro e botas engraxadas, fala de Wishiru, não desce da boleia, mula baia de orelha esquerda talhada, tinta nos dedos da mão direita",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_homem_lama",
+      "id": "K0799",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "O pai mandou: presos no porão, o mago acorrentado com as mãos em luvas, carroça no estábulo, guardas juram silêncio; dia 10 no cair da tarde vamos ao marco, eu no comando, o irmão ao lado; ninguém de Wishiru sabe",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0805",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "O mago se oferece para ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para por ele, se os cinco não subirem à forca",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_homem_lama",
+      "id": "K0809",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

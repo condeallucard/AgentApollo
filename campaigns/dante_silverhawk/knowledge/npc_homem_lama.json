@@ -58,6 +58,48 @@
         "day": 162007,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde apagou o fogo da estrada velha; os presos abafaram as brasas",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0767",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Noite do dia 9: no porão, o mago pede o segundo filho e oferece, por Hugo, ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'",
+      "about": [
+        "npc_homem_lama",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0782",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

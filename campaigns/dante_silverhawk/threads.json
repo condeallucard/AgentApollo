@@ -45,10 +45,10 @@
       "title": "A estrela azul na estrada",
       "nature": "aventura",
       "status": "active",
-      "hook": "Na pedreira do Bosque Cinzento (dia 8) Dante ergueu um anel de fogo com canto, à vista de Hugo, dois guardas, Mila, o vigia e o mago do bando: a capa de 'só terra' (F0051) rachou fora da casa, mas a luz azul não saiu; o mago já sabia que o terceiro 'só mexia com pedra' e do boato; Ivo ainda não sabe; Leon sabe que a magia é do irmão",
+      "hook": "Dia 8: Dante fechou a estrada velha com fogo e cercou a pedreira com fogo, à vista de Hugo, Mila, quatro guardas, o vigia, o mago e os cinco (todos presos ou da casa). Edric mandou jurar silêncio tarde demais: a cozinha fala da estrada que ardeu sem queimar árvore; Ivo ouviu e, no desjejum do dia 10, pede para ver com os próprios olhos. A luz azul não saiu",
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 10,
         "next_tick_day": 162010
       },
@@ -64,7 +64,7 @@
       "title": "As carroças do Bosque Cinzento",
       "nature": "aventura",
       "status": "active",
-      "hook": "R1 garra de ferro (F0055), R2 lama de terra (F0056), R3 lã à venda em Wishiru (F0057), R4 pedreira e estrada velha (F0058), R5 comprador de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre de cera verde; próximo no dia 10, no cair da tarde (F0061). Presos no dia 8: o mago (npc_homem_lama), o vigia e os cinco; a carroça carregada volta. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
+      "hook": "R1–R5 achadas (F0055–F0058, F0061); o homem do lacre verde descrito (F0063). Presos no porão (F0064); a carroça carregada no estábulo; a ponte não viu a lã (F0065). Dia 10, cair da tarde: a carroça ao marco do riacho, Hugo no comando, Dante ao lado (SCH0015); o mago se oferece de isca pelos cinco. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
       "clock": {
         "segments": 6,
         "filled": 3,
@@ -137,7 +137,7 @@
             "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
           },
           {
-            "q": "De quem o homem da carroça vazia ouviu, em Wishiru, que o terceiro filho só mexia com pedra?",
+            "q": "De quem o homem do lacre verde ouviu, em Wishiru, que o terceiro filho só mexia com pedra? (a única carta da casa que se sabe ter ido a Wishiru é a de Ivo ao castelão, e ela fala de mana azul e terra de mestre)",
             "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
           }
         ]

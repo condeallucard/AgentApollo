@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar o segredo do irmão",
-    "Ser útil ao irmão sem perguntar",
-    "Contar as carroças perdidas da estação"
+    "Guardar as cartas da casa até o fim da primavera",
+    "Carregar a parte do peso que dá"
   ],
-  "mood": "urgente",
+  "mood": "leal, preocupado",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000074",
-    "decision": "Iniciativa vencida, 'ser útil ao irmão': recebe do filho do ferrador a notícia do cavalo e a leva ao pátio, a Hugo, alto para todos ouvirem",
+    "turn": "T000097",
+    "decision": "Cumpre a promessa de ver os lacres sem que perguntem e traz ao irmão o que a cozinha diz",
     "uses_knowledge": [
-      "K0545"
+      "K0807"
     ]
   },
   "reflections": [
@@ -44,5 +43,5 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000076"
+  "last_appearance_turn": "T000097"
 }

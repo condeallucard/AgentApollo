@@ -1276,6 +1276,46 @@
         "day": 162005,
         "turn": "T000076"
       }
+    },
+    {
+      "belief": "Dia 9: Hugo escolhe quatro guardas que não viram o fogo e desenha com Otto, no chão do estábulo, o marco de pedra, o riacho, o vau e as moitas. Ao fim da tarde Leon cumpre a promessa: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha falam de fogo no Bosque Cinzento, e a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "about": [
+        "npc_hugo",
+        "npc_otto",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0780",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Na cozinha falam de fogo no Bosque Cinzento: a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:a ajudante da cozinheira",
+      "id": "K0807",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

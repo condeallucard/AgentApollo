@@ -2124,6 +2124,200 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na pedreira, Dante pergunta ao mago: 'Como ele é, o homem do lacre verde?' O mago, que o viu quatro vezes no marco desde o fim do inverno: moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro e botas de couro bom engraxado, fala de dentro da muralha de Wishiru, não desce da boleia, mula baia com talho velho na orelha esquerda, conta a prata sem olhar, tinta nos dois primeiros dedos da mão direita. Dante: 'Mila já tem a carroça. Posso soltar o fogo.' O muro da estrada se apaga (fim do efeito mantido), deixa uma faixa preta na curva; os cinco presos abafam com terra e capas a samambaia que fumegava. Dante a Hugo: 'Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.' Hugo: 'Com o pai sabendo. E com ninguém de Wishiru junto. Como da outra vez.'",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "No Bosque Cinzento o terceiro filho do visconde apagou o fogo da estrada velha; os presos abafaram as brasas",
+      "id": "E000153",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 8 a coluna chega ao solar com sete presos (os cinco, o vigia e o mago) e a carroça carregada. Dante cumpre o preço de Clara: conta-lhe o que Hugo achou no bosque (a pedreira, as carcaças, uma com o cervo dos Goldhart, o bando preso, a carroça de volta com a lã, e que quem compra é gente de Wishiru), sem o marco, o dia nem o homem do lacre verde. Clara põe a mão no fardo do cervo, diz que o pai achou que era ladrão qualquer, que levará o fardo a Wishiru para ele ver e que guarda o que ouviu. Ivo olha os presos da janela da ala dos hóspedes, com o caderno aberto",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "O segundo filho do visconde voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart",
+      "id": "E000154",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Hugo relata a Edric a pedreira, o apito, o mago, a carroça, os presos e o fogo de Dante (o muro na estrada e o anel na pedreira). Edric ao terceiro filho: 'Fogo também.' Decide: presos no porão da casa da guarda, o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada e coberta no estábulo; os quatro guardas do bosque juram silêncio; depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e Dante ao lado. 'Ninguém de Wishiru sabe. Nem quem dorme nesta casa.' O juramento chega tarde: um guarda já contou a Otto, e a ajudante da cozinheira ouviu atrás da porta",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000155",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dia 9: ao amanhecer Dante faz a forma do rei sozinho (~1h30) e dá a quarta lição a Hugo fazendo cada corte ao lado (~2h); Hugo não erra o pé. À tarde, terra sem canto no campo atrás do pomar (~3h), degraus, muro baixo e pedras no ar, só terra; Ivo não vem ao pomar, mas olha da janela. Dia 10: a forma do rei sozinho ao amanhecer (~1h30)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "O terceiro filho treina espada com o irmão e terra no pomar",
+      "id": "E000156",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dia 9: Hugo escolhe quatro guardas que não viram o fogo e desenha com Otto, no chão do estábulo, o marco de pedra, o riacho, o vau e as moitas. Ao fim da tarde Leon cumpre a promessa: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha falam de fogo no Bosque Cinzento, e a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_otto",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000157",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Noite do dia 9: no porão, o mago pede o segundo filho e oferece, por Hugo, ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'",
+      "witnesses": [],
+      "actors": [
+        "npc_homem_lama",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000158",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dia 10, desjejum no salão: volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada saiu por outro caminho. Edric lê diante da mesa",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "fulfills": "SCH0014",
+      "id": "E000159",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta",
+        "npc_clara",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000160",
+      "turn": "T000097",
+      "day": 162009,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

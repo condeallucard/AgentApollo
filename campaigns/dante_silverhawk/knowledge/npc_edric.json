@@ -1345,6 +1345,120 @@
         "day": 162007,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "No gabinete, Hugo relata a Edric a pedreira, o apito, o mago, a carroça, os presos e o fogo de Dante (o muro na estrada e o anel na pedreira). Edric ao terceiro filho: 'Fogo também.' Decide: presos no porão da casa da guarda, o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada e coberta no estábulo; os quatro guardas do bosque juram silêncio; depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho com Hugo no comando e Dante ao lado. 'Ninguém de Wishiru sabe. Nem quem dorme nesta casa.' O juramento chega tarde: um guarda já contou a Otto, e a ajudante da cozinheira ouviu atrás da porta",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0773",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Dia 10, desjejum no salão: volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada saiu por outro caminho. Edric lê diante da mesa",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0790",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "about": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0797",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Hugo relatou: a pedreira, o apito, o mago de terra, a carroça e os presos; e o fogo do terceiro filho, um muro na estrada e um anel na pedreira, à vista dos guardas e dos presos",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K0803",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Depois de amanhã, no cair da tarde, a carroça vai ao marco do riacho na estrada velha, com Hugo no comando e o terceiro ao lado; ninguém de Wishiru sabe, nem quem dorme nesta casa",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0804",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "O portageiro da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem lã dos Goldhart foi cobrada de volta para Wishiru",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0811",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

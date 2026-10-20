@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3850,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade",
       "reserved": []
@@ -496,12 +496,12 @@
   },
   "training": {
     "espada": {
-      "hours": 13.25,
+      "hours": 18.25,
       "target_rank": "imperial",
       "tutor": null
     },
     "terra": {
-      "hours": 9.75,
+      "hours": 12.75,
       "target_rank": "imperial",
       "tutor": null
     }
@@ -556,7 +556,7 @@
   "money": {
     "copper": 4000
   },
-  "location": "loc_bosque_cinzento",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

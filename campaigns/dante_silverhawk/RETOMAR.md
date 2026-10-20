@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000096 servido: o mago falou (R5: comprador de Wishiru, marco do riacho, dia 10, SCH0015); os cinco presos, Mila traz a carroça; muro da estrada ainda de pé; menu de 5 em aberto; Clara cobra os achados de Hugo hoje; SCH0014 no dia 10
-- **Escrito em:** 2026-10-20 14:15 UTC
+- **Próximo passo:** T000097 servido (dia 10, 08:30, desjejum): Ivo pede para ir à estrada; o mago se oferece de isca pelos cinco; SCH0015 (marco do riacho) no cair da tarde; menu de 5 em aberto; iniciativas vencidas: Aden, Clara, Edric, Greta, Hugo (cena), Isolde, Mila, Otto (fora); conselho SCH0003 dia 11
+- **Escrito em:** 2026-10-20 15:27 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -1128,6 +1128,62 @@
         "day": 162007,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0063",
+      "statement": "O homem do comprador de Wishiru que vem ao marco do riacho (descrito pelo mago preso, que o viu quatro vezes desde o fim do inverno): moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro com botas de couro bom engraxado, fala de dentro da muralha de Wishiru, não desce da boleia, mula baia com talho velho na orelha esquerda, conta a prata sem olhar, tinta nos dois primeiros dedos da mão direita",
+      "about": [
+        "thread_bosque",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R5"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000097",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0064",
+      "statement": "Os sete presos do Bosque Cinzento (o mago, o vigia e os cinco) estão no porão da casa da guarda do Solar Silverhawk; o mago separado, acorrentado pela cintura, mãos em luvas de couro amarradas longe do chão; a carroça carregada com a lã dos Goldhart está coberta no estábulo",
+      "about": [
+        "thread_bosque",
+        "loc_solar_silverhawk"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000097",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0065",
+      "statement": "Resposta do portageiro dos Goldhart da ponte (dia 10): nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada não atravessou o rio pela ponte",
+      "about": [
+        "thread_bosque",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000097",
+        "day": 162009,
+        "by": "gm"
+      }
     }
   ]
 }

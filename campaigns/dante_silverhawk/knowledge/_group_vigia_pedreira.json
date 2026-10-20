@@ -1,0 +1,29 @@
+{
+  "holder": "_group_vigia_pedreira",
+  "kind": "group",
+  "items": [
+    {
+      "belief": "O terceiro filho do visconde cantou e ergueu do dedo um anel de muros de fogo em volta da pedreira e do mago; o mago se rendeu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0801",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    }
+  ],
+  "group": {
+    "who": "o vigia do apito de osso da pedreira, preso no porão da casa da guarda",
+    "size": 1,
+    "where": "loc_solar_silverhawk"
+  }
+}

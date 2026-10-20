@@ -13,6 +13,10 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000097 — TURN_LARGE pede dividir o turno composto que a própria regra manda fazer
+- **Problema:** o jogador pediu montagem (PC muito acima das tarefas → turno composto, rpg-turn §4; 3–5 ações até decisão real) cobrindo dia 8 tarde → dia 10 manhã. O registro honesto (8 eventos, 19 `know` com testemunhas, 3 fatos, treino, iniciativas) deu 31 KB e o validate avisa TURN_LARGE (teto 16 KB) com "divida o turno composto em dois (cada decisão do jogador, um turno)". Mas não houve segunda decisão do jogador: dividir criaria um turno sem menu ou forçaria um menu artificial no meio da montagem. O peso vem dos pedaços de estado, não da narração (~9 KB).
+- **Recomendação:** o teto do TURN_LARGE contar só narrative + resolution (ou subir o teto para turno composto / com `time.advance_minutes` acima de um dia), e a mensagem sugerir enxugar resumos de evento em vez de dividir quando só há uma decisão do jogador.
+
 (nenhum)
 
 ## Resolvidos

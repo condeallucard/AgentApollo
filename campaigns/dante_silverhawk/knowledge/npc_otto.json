@@ -886,6 +886,66 @@
         "day": 162007,
         "turn": "T000086"
       }
+    },
+    {
+      "belief": "O segundo filho do visconde voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000154",
+      "confidence": "high",
+      "id": "K0770",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Dia 9: Hugo escolhe quatro guardas que não viram o fogo e desenha com Otto, no chão do estábulo, o marco de pedra, o riacho, o vau e as moitas. Ao fim da tarde Leon cumpre a promessa: desde o dia 3 nenhuma carta da casa saiu para Wishiru nem passou mensageiro pelo portão; na cozinha falam de fogo no Bosque Cinzento, e a ajudante da cozinheira jura que a estrada velha ardeu sem queimar árvore",
+      "about": [
+        "npc_hugo",
+        "npc_otto",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0779",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Um guarda do bosque contou: o terceiro filho fechou a estrada velha com fogo e cercou a pedreira com fogo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:um guarda da estrada",
+      "id": "K0815",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

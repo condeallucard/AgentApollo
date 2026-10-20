@@ -924,6 +924,45 @@
         "day": 162007,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Dia 10, desjejum no salão: volta o cavaleiro de Edric com a resposta do portageiro dos Goldhart da ponte: nenhum fardo com o cervo dourado passou pela ponte nesta estação, nem para lá nem para cá, nem lã dos Goldhart foi cobrada de volta para Wishiru; a lã roubada saiu por outro caminho. Edric lê diante da mesa",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0787",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com o segundo filho, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "about": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0793",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }

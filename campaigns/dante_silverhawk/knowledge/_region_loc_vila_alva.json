@@ -71,6 +71,24 @@
         "day": 162002,
         "turn": "T000035"
       }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, fechou a estrada velha com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama; a fumaça se viu de longe",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0006",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0816",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000097"
+      }
     }
   ]
 }
