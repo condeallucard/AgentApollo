@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 6, ~12:45, Bosque Cinzento: R1 e R2 achadas; sulcos arrastados a oeste; assobios entre as faias; Hugo pede a lição (decisão do jogador); voltar antes do escuro
-- **Escrito em:** 2026-10-20 01:44 UTC
+- **Próximo passo:** Dia 6, entardecer, pátio do solar: Hugo relatou ao pai; Edric pergunta a Dante se o professor viu algo mais (decisão do jogador). Bênção de Aden devida a partir do T000081
+- **Escrito em:** 2026-10-20 02:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

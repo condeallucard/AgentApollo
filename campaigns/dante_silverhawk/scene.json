@@ -1,32 +1,36 @@
 {
-  "location": "loc_bosque_cinzento",
-  "time_label": "meio da tarde do dia 6, estrada do Sul no Bosque Cinzento",
+  "location": "loc_solar_silverhawk",
+  "time_label": "entardecer do dia 6, pátio do Solar Silverhawk",
   "present": [
     "pc_dante",
     "npc_hugo",
+    "npc_edric",
+    "npc_greta",
+    "npc_clara",
+    "npc_ivo",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "No charco da quarta carroça: marcas de garra feitas à mão, lama de feitiço de terra, dois sulcos arrastados a oeste para dentro do bosque. Assobios entre as faias: alguém viu a busca. Edric mandou voltar antes do escuro (três horas de trote até o solar). Hugo pede a lição ao irmão. Mila em guarda; Aden num tronco caído",
+  "situation": "Volta do Bosque Cinzento. Hugo relatou ao pai no pátio; Edric perguntou a Dante, diante de todos, se o professor viu algo que o comandante não viu. Greta, Clara, Ivo e Mila assistem",
   "recent": [
-    "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere",
     "Jardim: 'Não me machuca. Me guarda.'; Isolde não pergunta mais e avisa que Greta estará na janela amanhã. Tarde de treino; jantar em paz",
     "Pátio: segunda lição à vista da casa, Dante treinando ao lado; notícia da quarta carroça (cavalo com lama até o peito); Hugo: 'O treino acaba quando você disser.'",
     "A Vila sempre primeiro: lição encerrada, Hugo comanda a coluna ao Bosque Cinzento; Edric: voltem antes do escuro; Clara fica por ordem de Ivo",
-    "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde"
+    "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde",
+    "Hugo segue os sulcos uma hora, perde o rastro nas folhas e volta; Dante sente a terra alisada a oeste; no pátio, Hugo relata ao pai; Edric pergunta ao professor"
   ],
-  "last_image": "Hugo de pé na lama, faca na mão, olhando os sulcos que entram no bosque e depois o irmão",
+  "last_image": "Edric na escada, a cabeça virada para o terceiro filho ao lado do cavalo",
   "pending_menu": {
     "options": [
-      "Ficar atrás e deixar Hugo decidir: — A estrada é sua. Eu só olho.",
-      "Dar a Hugo a lição do momento: — Quem assobia já viu você. Escolha: segue ou volta com o que sabe.",
-      "Dizer o que a lama contou: — Não foi chuva. Foi um mago de terra. E dos fortes.",
-      "Mandar um guarda de volta com a notícia: — Um homem volta agora à Vila com o que vimos.",
-      "Perguntar a Aden, em pensamento: — Pai, quantos são, entre as faias?"
+      "Deixar o relatório com Hugo: — O comandante disse tudo, meu pai.",
+      "Contar a lama, sem dizer como soube: — A lama não era de chuva. Alguém a mandou.",
+      "Contar tudo ao pai, mas a sós: — Depois, no gabinete.",
+      "Devolver a pergunta ao irmão: — Pergunte a Hugo o que ele aprendeu hoje.",
+      "Perguntar a Aden, em pensamento: — Pai, quem alisou a terra a oeste?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000077"
+    "served_turn": "T000078"
   },
   "pending_question": null,
-  "updated_turn": "T000077"
+  "updated_turn": "T000078"
 }

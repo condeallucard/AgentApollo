@@ -770,6 +770,68 @@
         "day": 162005,
         "turn": "T000077"
       }
+    },
+    {
+      "belief": "Hugo leva a coluna a pé pelos sulcos arrastados uns duzentos passos mata adentro, a oeste; no tapete de folhas de faia os sulcos somem; uma hora de busca sem achar de novo",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000120",
+      "confidence": "high",
+      "id": "K0626",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Volta da coluna pela estrada do Sul ao Solar Silverhawk, cerca de três horas de trote; chegam com a luz cor de cobre, antes do escuro",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0630",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Hugo relata ao visconde no pátio: as marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos somem a oeste; alguém assobiou nas faias",
+      "about": [
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0635",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
     }
   ]
 }

@@ -2690,6 +2690,105 @@
         "day": 162005,
         "turn": "T000077"
       }
+    },
+    {
+      "belief": "Hugo leva a coluna a pé pelos sulcos arrastados uns duzentos passos mata adentro, a oeste; no tapete de folhas de faia os sulcos somem; uma hora de busca sem achar de novo",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000120",
+      "confidence": "high",
+      "id": "K0625",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Os que assobiaram alisam com feitiço de terra uma faixa estreita do chão, longe a oeste, apagando o rastro (a mesma mana da lama da estrada)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000121",
+      "confidence": "high",
+      "id": "K0627",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Volta da coluna pela estrada do Sul ao Solar Silverhawk, cerca de três horas de trote; chegam com a luz cor de cobre, antes do escuro",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0629",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Hugo relata ao visconde no pátio: as marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos somem a oeste; alguém assobiou nas faias",
+      "about": [
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0631",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Longe a oeste do Bosque Cinzento, uma faixa estreita de terra foi alisada há pouco com a mesma mana da lama da estrada: estão apagando o rastro",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0638",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
     }
   ]
 }

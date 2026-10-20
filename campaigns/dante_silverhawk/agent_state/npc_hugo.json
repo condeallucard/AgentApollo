@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Achar a carroça e o mercador",
-    "Voltar antes do escuro (ordem do pai)",
-    "Cumprir o acordo com o irmão"
+    "Voltar ao Bosque Cinzento com mais homens e de dia",
+    "Cumprir o acordo com o irmão",
+    "Não parecer fraco"
   ],
-  "mood": "no comando, dividido",
+  "mood": "frustrado e firme",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000077",
-    "decision": "Acha as marcas tarde e com custo; com o assobio e a ordem do pai, não decide sozinho: olha para o irmão pedindo a lição",
+    "turn": "T000078",
+    "decision": "Orgulho e 'a estrada é minha': segue os sulcos, mas com limite que ele mesmo põe (uma hora), pela ordem do pai e pela lição; perde o rastro nas folhas e volta 'com o que sabemos'; no pátio relata como comandante, sem esconder a falha e sem citar o irmão",
     "uses_knowledge": [
-      "K0611"
+      "K0620"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000077",
+  "last_appearance_turn": "T000078",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

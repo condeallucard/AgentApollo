@@ -1,53 +1,41 @@
-*Bosque Cinzento, estrada do Sul · primavera de K450, dia 6 · da manhã à tarde*
+*Bosque Cinzento e Solar Silverhawk · primavera de K450, dia 6 · da tarde ao entardecer*
 
-A Vila sempre primeiro. É o que Dante pensa ao baixar a espada de madeira, e é o que decide antes de o irmão terminar de esperar.
+Dante não se mexe do lugar onde está.
 
-— Acabou por hoje. Vamos ver essa lama.
+— Quem assobia já viu você. Escolha: segue ou volta com o que sabe.
 
-Hugo solta o ar, e o ombro dele já vira para os estábulos antes de o resto do corpo ir junto.
+Hugo aperta a faca. Olha para as faias a oeste, onde o assobio morreu, depois para a lama pisada, metade dos sulcos apagada pelos próprios pés. O maxilar trabalha.
 
-Dante continua, baixo, só para ele:
+— Sigo — diz. — Uma hora. Até onde os sulcos forem. Depois voltamos, com carroça ou sem.
 
-— E fique tranquilo, a estrada é sua. Estou indo como professor apenas.
+Ninguém discute. Hugo vai à frente, a pé, puxando o cavalo pela rédea; os dois guardas atrás dele; Mila colada a Dante; Aden em lugar nenhum e em todo lugar, entre as faias, o manto branco sem prender em galho. Os dois sulcos de rodas arrastadas entram no mato e seguem bem por uns duzentos passos, fundos na terra mole.
 
-Hugo para meio passo. Olha para o irmão, depois para o pátio inteiro olhando para os dois, e alguma coisa no rosto dele se assenta.
+Depois o chão muda. A terra mole vira um tapete de folhas secas de faia, grosso, vermelho, e os sulcos somem nele como água em areia.
 
-— Então anda atrás de mim, professor.
+🎲 CON 1d20+0 = [3]+0 = 3 vs CD 15 → FALHA (margem -12)
+⚙️ Hugo, percepção → CON 11, mod +0 · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste
 
-O pátio se mexe. Hugo grita os nomes dos dois guardas da estrada e manda selar quatro cavalos; Mila não espera ordem de ninguém e sela o quinto, o dela. Na galeria, Clara se debruça no parapeito e pede para ir: a carroça dos Goldhart também sumiu naquela estrada. Mestre Ivo diz que não, em voz alta, diante de todos, com uma calma que não admite resposta, e Clara fica, as mãos fechadas no parapeito. Antes que os cavalos saiam, Edric desce a escada com Greta logo atrás. Ouve Hugo em três frases, olha para o terceiro filho, e decide em uma:
+Hugo perde o rastro. Acha de novo, ou acha que acha, numa marca que um dos guardas jura ser de roda e que, dez passos adiante, é só a raiz de uma faia. Volta. Tenta pela direita, depois pela esquerda. Os guardas chutam as folhas. A uma hora que deu a si mesmo acaba com os cinco no meio de um bosque igual para todos os lados, e nenhum sulco.
 
-— Hugo comanda. Você acompanha. Voltam antes do escuro.
+Dante sente o que ninguém ali sente. Longe, a oeste, mais longe do que a voz alcança, a terra foi mexida há pouco. Não muito: uma faixa estreita, alisada, como alguém que passa a mão numa toalha para tirar a dobra. A mana ainda está morna nela. A mesma mana da lama da estrada.
 
-Greta não diz nada. Leon fica no portão com o caderno no peito. Otto, com o balde ainda na mão, vê o senhor dele montar sem ele.
+Hugo para, ofegante, e olha o céu entre as copas. O sol desceu.
 
-A estrada do Sul desce entre campos, passa pela ponte dos Goldhart e, três horas de trote largo depois, entra no Bosque Cinzento. As faias fecham-se sobre a estrada como o teto de uma nave de igreja, a casca cinza e lisa, a luz caindo em fiapos verdes. No trecho mais fechado, onde a estrada faz curva entre dois barrancos, Hugo levanta a mão e a coluna para.
+— Voltamos — diz, sem olhar para ninguém. — Com o que sabemos.
 
-A estrada ali não parece estrada. É um charco de lama já meio seca, larga como o pátio do solar, com sulcos de rodas que entram e não saem. Nas bordas, na terra firme, marcas de garra: três riscos fundos, grandes como mão de homem aberta. Os dois guardas fazem o sinal contra o mal. Aden desce de lugar nenhum e senta-se num tronco caído da beira da estrada, as mangas vazias no colo, a cabeça voltada para a lama.
+Ele não pede a lição desta vez. Monta e dá a ordem.
 
-Hugo apeia e examina o chão, de cócoras, como viu os caçadores fazerem.
+A volta é calada. Três horas de trote pela estrada do Sul, a ponte dos Goldhart, os campos, e o sol baixo nas costas. Chegam ao pátio do solar com a luz já cor de cobre. Edric está na escada, como se não tivesse saído dali o dia todo; Greta, um degrau acima; na galeria, Clara e Mestre Ivo.
 
-🎲 INT 1d20+0 = [3]+0 = 3 vs CD 15 → FALHA (margem -12)
-⚙️ Hugo, investigação → INT 11, mod +0 · CD 15 = ameaça C padrão (rules/checks.json#threat_dc; bando com mago de terra Avançado)
+Hugo apeia primeiro e vai até o pai. Fala como comandante, em pé, alto o bastante para o pátio ouvir: as marcas de garra são de ferro, feitas à mão, não há fera nenhuma; os sulcos da carroça saem da estrada para o oeste e somem nas folhas; alguém assobiou entre as faias quando eles chegaram, e outro respondeu. Não esconde que perdeu o rastro. Não diz que foi o irmão quem lhe deu a escolha.
 
-Demora. Anda por cima de metade dos sulcos antes de entender que estava apagando o que veio olhar; os guardas, atrás dele, apagam a outra metade. Passa quase uma hora indo e voltando entre as marcas, com raiva de si mesmo, até que, de tanto olhar, vê: os três riscos têm todos a mesma profundidade, a mesma distância entre eles, a mesma curva. Em todas as marcas. Nenhuma garra de bicho vivo pisa sempre igual.
+Edric ouve até o fim. Depois vira a cabeça para o terceiro filho, que ainda está ao lado do cavalo.
 
-— Isso não é fera. — Hugo encosta a ponta da faca num dos riscos. — É ferro. Alguém riscou isso com a mão.
+— E o professor? — pergunta. — Viu alguma coisa que o comandante não viu?
 
-Dante não precisa se abaixar. A lama debaixo das botas dele fala uma língua que ele conhece desde antes de nascer: não foi chuva nem rio. Foi terra mandada. Secou em ondas, em anéis que se afastam de um ponto no meio da estrada, como água onde caiu uma pedra, e no centro ainda resta, fraca como cheiro de fumaça de ontem, a mana de quem a mandou. Um mago de terra, e não dos pequenos. Nem de longe do tamanho dele.
-
-Na beira da estrada, do lado oeste, há dois sulcos que saem da lama e entram no mato, entre as faias: rodas arrastadas, não puxadas. Seguem para dentro do bosque.
-
-Foi então que Mila levantou a cabeça.
-
-De algum lugar entre as faias, a oeste, um assobio curto, como de pássaro que não existe nesta mata. Mais longe, outro responde. Depois, nada. Mila já tem a espada curta meio fora da bainha e o corpo entre Dante e as árvores; os dois guardas olham para Hugo; e o sol, entre as copas, já começou a descer.
-
-Hugo fica de pé no meio da lama, a faca na mão, olhando os dois sulcos que entram no bosque e depois o céu. Voltar antes do escuro, disse o pai. A estrada é dele.
-
-Ele olha para o irmão. Não pede ordem. Pede a lição.
-
-1. Ficar atrás e deixar Hugo decidir: — A estrada é sua. Eu só olho.
-2. Dar a Hugo a lição do momento: — Quem assobia já viu você. Escolha: segue ou volta com o que sabe.
-3. Dizer o que a lama contou: — Não foi chuva. Foi um mago de terra. E dos fortes.
-4. Mandar um guarda de volta com a notícia: — Um homem volta agora à Vila com o que vimos.
-5. Perguntar a Aden, em pensamento: — Pai, quantos são, entre as faias?
+1. Deixar o relatório com Hugo: — O comandante disse tudo, meu pai.
+2. Contar a lama, sem dizer como soube: — A lama não era de chuva. Alguém a mandou.
+3. Contar tudo ao pai, mas a sós: — Depois, no gabinete.
+4. Devolver a pergunta ao irmão: — Pergunte a Hugo o que ele aprendeu hoje.
+5. Perguntar a Aden, em pensamento: — Pai, quem alisou a terra a oeste?
 6. Outra ação (descreva)

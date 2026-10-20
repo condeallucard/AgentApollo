@@ -1,0 +1,292 @@
+{
+  "turn": "T000078",
+  "session": "S0005",
+  "base_revision": 75,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 765
+  },
+  "player_input": "“— Quem assobia já viu você. Escolha: segue ou volta com o que sabe.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "Dante dá a Hugo a escolha ('Quem assobia já viu você. Escolha: segue ou volta com o que sabe.'); Hugo segue uma hora, perde o rastro e volta; relatório no pátio; Edric pergunta ao professor",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    ".agents/skills/rpg-world-tick/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_hugo",
+      "purpose": "Hugo segue os sulcos arrastados mata adentro, a oeste: o rastro existe (F0055/E000118); o dado decide tempo e custo",
+      "attribute": "CON",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "margin": -12,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000013",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 11 → mod +0 (ficha npc_hugo) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Hugo decide por rpg-npc-act (orgulho, F0037, ordem do pai, a lição, assobios): segue com limite. Rastro: percepção 3 vs CD 15 (threat:C), falha: perde os sulcos nas folhas, uma hora gasta. Os vigias (bando da verdade F0007, não registrados) agem pela agenda deles: apagam o rastro com feitiço de terra, fora de cena; Dante sente de longe (terra rei vs Avançado, narrativo). Sem hostilidade, sem combate, sem revelação nova (R3 segue por achar). Volta ~3 h, antes do escuro; Hugo relata. Aden presente sem agir (bênção só a partir do T000081). Para na pergunta de Edric",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Orgulho e 'a estrada é minha': segue os sulcos, mas com limite que ele mesmo põe (uma hora), pela ordem do pai e pela lição; perde o rastro nas folhas e volta 'com o que sabemos'; no pátio relata como comandante, sem esconder a falha e sem citar o irmão",
+      "uses_knowledge": [
+        "K0620"
+      ],
+      "agent_state": {
+        "mood": "frustrado e firme",
+        "intentions": [
+          "Voltar ao Bosque Cinzento com mais homens e de dia",
+          "Cumprir o acordo com o irmão",
+          "Não parecer fraco"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve o comandante até o fim e, sabendo do que o terceiro é capaz (o segredo da luz azul), pergunta-lhe diante do pátio se viu algo mais",
+      "uses_knowledge": [
+        "K0639"
+      ],
+      "agent_state": {
+        "mood": "frio, calculando",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Preparar a viagem a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta da coluna ao solar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta da coluna ao solar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta da coluna ao solar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Longe a oeste do Bosque Cinzento, uma faixa estreita de terra foi alisada há pouco com a mesma mana da lama da estrada: estão apagando o rastro",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "As marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos da carroça somem a oeste; alguém vigiava e assobiou (relatório de Hugo)",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Hugo leva a coluna a pé pelos sulcos arrastados uns duzentos passos mata adentro, a oeste; no tapete de folhas de faia os sulcos somem; uma hora de busca sem achar de novo",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 3
+    },
+    {
+      "type": "world",
+      "summary": "Os que assobiaram alisam com feitiço de terra uma faixa estreita do chão, longe a oeste, apagando o rastro (a mesma mana da lama da estrada)",
+      "witnesses": [],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "offscreen": true,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "travel",
+      "summary": "Volta da coluna pela estrada do Sul ao Solar Silverhawk, cerca de três horas de trote; chegam com a luz cor de cobre, antes do escuro",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, Hugo relata a Edric, alto, como comandante: garras de ferro feitas à mão, não fera; sulcos para o oeste que somem nas folhas; assobios entre as faias; perdeu o rastro. Não cita o irmão. Edric pergunta ao terceiro filho se o professor viu algo que o comandante não viu",
+      "witnesses": [
+        "pc_dante",
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "Hugo relata ao visconde no pátio: as marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos somem a oeste; alguém assobiou nas faias"
+    }
+  ],
+  "memory": {
+    "episodic": "Hugo segue os sulcos uma hora, perde o rastro nas folhas e volta; Dante sente a terra alisada a oeste; no pátio, Hugo relata ao pai; Edric pergunta ao professor",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 290
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "time_label": "entardecer do dia 6, pátio do Solar Silverhawk",
+    "situation": "Volta do Bosque Cinzento. Hugo relatou ao pai no pátio; Edric perguntou a Dante, diante de todos, se o professor viu algo que o comandante não viu. Greta, Clara, Ivo e Mila assistem",
+    "last_image": "Edric na escada, a cabeça virada para o terceiro filho ao lado do cavalo",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_edric",
+      "npc_greta",
+      "npc_clara",
+      "npc_ivo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar o relatório com Hugo: — O comandante disse tudo, meu pai.",
+      "Contar a lama, sem dizer como soube: — A lama não era de chuva. Alguém a mandou.",
+      "Contar tudo ao pai, mas a sós: — Depois, no gabinete.",
+      "Devolver a pergunta ao irmão: — Pergunte a Hugo o que ele aprendeu hoje.",
+      "Perguntar a Aden, em pensamento: — Pai, quem alisou a terra a oeste?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_edric",
+    "npc_greta",
+    "npc_clara",
+    "npc_ivo",
+    "npc_mila",
+    "npc_aden",
+    "loc_bosque_cinzento",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Bosque Cinzento e Solar Silverhawk · primavera de K450, dia 6 · da tarde ao entardecer*\n\nDante não se mexe do lugar onde está.\n\n— Quem assobia já viu você. Escolha: segue ou volta com o que sabe.\n\nHugo aperta a faca. Olha para as faias a oeste, onde o assobio morreu, depois para a lama pisada, metade dos sulcos apagada pelos próprios pés. O maxilar trabalha.\n\n— Sigo — diz. — Uma hora. Até onde os sulcos forem. Depois voltamos, com carroça ou sem.\n\nNinguém discute. Hugo vai à frente, a pé, puxando o cavalo pela rédea; os dois guardas atrás dele; Mila colada a Dante; Aden em lugar nenhum e em todo lugar, entre as faias, o manto branco sem prender em galho. Os dois sulcos de rodas arrastadas entram no mato e seguem bem por uns duzentos passos, fundos na terra mole.\n\nDepois o chão muda. A terra mole vira um tapete de folhas secas de faia, grosso, vermelho, e os sulcos somem nele como água em areia.\n\n🎲 CON 1d20+0 = [3]+0 = 3 vs CD 15 → FALHA (margem -12)\n⚙️ Hugo, percepção → CON 11, mod +0 · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste\n\nHugo perde o rastro. Acha de novo, ou acha que acha, numa marca que um dos guardas jura ser de roda e que, dez passos adiante, é só a raiz de uma faia. Volta. Tenta pela direita, depois pela esquerda. Os guardas chutam as folhas. A uma hora que deu a si mesmo acaba com os cinco no meio de um bosque igual para todos os lados, e nenhum sulco.\n\nDante sente o que ninguém ali sente. Longe, a oeste, mais longe do que a voz alcança, a terra foi mexida há pouco. Não muito: uma faixa estreita, alisada, como alguém que passa a mão numa toalha para tirar a dobra. A mana ainda está morna nela. A mesma mana da lama da estrada.\n\nHugo para, ofegante, e olha o céu entre as copas. O sol desceu.\n\n— Voltamos — diz, sem olhar para ninguém. — Com o que sabemos.\n\nEle não pede a lição desta vez. Monta e dá a ordem.\n\nA volta é calada. Três horas de trote pela estrada do Sul, a ponte dos Goldhart, os campos, e o sol baixo nas costas. Chegam ao pátio do solar com a luz já cor de cobre. Edric está na escada, como se não tivesse saído dali o dia todo; Greta, um degrau acima; na galeria, Clara e Mestre Ivo.\n\nHugo apeia primeiro e vai até o pai. Fala como comandante, em pé, alto o bastante para o pátio ouvir: as marcas de garra são de ferro, feitas à mão, não há fera nenhuma; os sulcos da carroça saem da estrada para o oeste e somem nas folhas; alguém assobiou entre as faias quando eles chegaram, e outro respondeu. Não esconde que perdeu o rastro. Não diz que foi o irmão quem lhe deu a escolha.\n\nEdric ouve até o fim. Depois vira a cabeça para o terceiro filho, que ainda está ao lado do cavalo.\n\n— E o professor? — pergunta. — Viu alguma coisa que o comandante não viu?\n\n1. Deixar o relatório com Hugo: — O comandante disse tudo, meu pai.\n2. Contar a lama, sem dizer como soube: — A lama não era de chuva. Alguém a mandou.\n3. Contar tudo ao pai, mas a sós: — Depois, no gabinete.\n4. Devolver a pergunta ao irmão: — Pergunte a Hugo o que ele aprendeu hoje.\n5. Perguntar a Aden, em pensamento: — Pai, quem alisou a terra a oeste?\n6. Outra ação (descreva)",
+  "revision_after": 76,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1055,
+    "label": "K450 Primavera 6, 17:35"
+  },
+  "assigned": {
+    "events": [
+      "E000120",
+      "E000121",
+      "E000122",
+      "E000123"
+    ],
+    "knowledge": [
+      "K0624",
+      "K0625",
+      "K0626",
+      "K0627",
+      "K0628",
+      "K0629",
+      "K0630",
+      "K0631",
+      "K0632",
+      "K0633",
+      "K0634",
+      "K0635",
+      "K0636",
+      "K0637",
+      "K0638",
+      "K0639"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T02:03:13+00:00",
+  "seal": "6ecdb873be952f52c8661f4f4e39ab976c149822ad1eafc2942e61cbb91521fb"
+}

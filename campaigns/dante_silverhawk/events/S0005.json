@@ -1375,6 +1375,98 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Hugo leva a coluna a pé pelos sulcos arrastados uns duzentos passos mata adentro, a oeste; no tapete de folhas de faia os sulcos somem; uma hora de busca sem achar de novo",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 3,
+      "id": "E000120",
+      "turn": "T000078",
+      "day": 162005,
+      "minute": 1055,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Os que assobiaram alisam com feitiço de terra uma faixa estreita do chão, longe a oeste, apagando o rastro (a mesma mana da lama da estrada)",
+      "witnesses": [],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "offscreen": true,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000121",
+      "turn": "T000078",
+      "day": 162005,
+      "minute": 1055,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Volta da coluna pela estrada do Sul ao Solar Silverhawk, cerca de três horas de trote; chegam com a luz cor de cobre, antes do escuro",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000122",
+      "turn": "T000078",
+      "day": 162005,
+      "minute": 1055,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, Hugo relata a Edric, alto, como comandante: garras de ferro feitas à mão, não fera; sulcos para o oeste que somem nas folhas; assobios entre as faias; perdeu o rastro. Não cita o irmão. Edric pergunta ao terceiro filho se o professor viu algo que o comandante não viu",
+      "witnesses": [
+        "pc_dante",
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "Hugo relata ao visconde no pátio: as marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos somem a oeste; alguém assobiou nas faias",
+      "id": "E000123",
+      "turn": "T000078",
+      "day": 162005,
+      "minute": 1055,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

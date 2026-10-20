@@ -1112,6 +1112,44 @@
         "day": 162005,
         "turn": "T000076"
       }
+    },
+    {
+      "belief": "Hugo relata ao visconde no pátio: as marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos somem a oeste; alguém assobiou nas faias",
+      "about": [
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0637",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "As marcas de garra do Bosque Cinzento são de ferro, feitas à mão; os sulcos da carroça somem a oeste; alguém vigiava e assobiou (relatório de Hugo)",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K0639",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000078"
+      }
     }
   ]
 }

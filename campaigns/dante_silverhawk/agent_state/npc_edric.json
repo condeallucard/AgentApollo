@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Preparar a viagem a Wishiru",
+    "Limpar a estrada do Bosque Cinzento antes de Wishiru",
     "Guardar o segredo da cura e da luz azul",
-    "Que os filhos voltem antes do escuro"
+    "Preparar a viagem a Wishiru"
   ],
-  "mood": "frio por fora",
+  "mood": "frio, calculando",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000076",
-    "decision": "Reação à ação pública (Greta veio buscá-lo): desce ao pátio, deixa Hugo comandar e Dante acompanhar; ordena voltar antes do escuro",
+    "turn": "T000078",
+    "decision": "Ouve o comandante até o fim e, sabendo do que o terceiro é capaz (o segredo da luz azul), pergunta-lhe diante do pátio se viu algo mais",
     "uses_knowledge": [
-      "K0614"
+      "K0639"
     ]
   },
   "reflections": [
@@ -93,5 +93,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000077"
+  "last_appearance_turn": "T000078"
 }
