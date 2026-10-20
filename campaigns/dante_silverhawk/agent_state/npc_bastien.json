@@ -3,18 +3,20 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Não dizer quem assina",
-    "Voltar vivo a Wishiru"
+    "Mandar notícia a Wishiru",
+    "Não dizer quem assina"
   ],
-  "mood": "aterrado",
-  "next_initiative": null,
+  "mood": "aterrado, calculando",
+  "next_initiative": {
+    "day": 162012
+  },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pelo medo de quem o manda: não fala sob pressão, só nega e esfrega a tinta; não nega o nome quando o leem",
+    "turn": "T000102",
+    "decision": "Pelo medo de quem o manda: pede padre para se confessar (o padre escreve a Wishiru); negado",
     "uses_knowledge": [
       "K0872"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000099"
+  "last_appearance_turn": "T000102"
 }

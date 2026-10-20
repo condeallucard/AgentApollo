@@ -16,20 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar o fardo do cervo ao pai em Wishiru",
-    "Saber quem quer a estrada vazia",
-    "Guardar o que Dante lhe contou"
+    "Saber os termos",
+    "Ouvir de Dante o que se disse"
   ],
-  "mood": "atenta",
+  "mood": "excluída, atenta",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000098",
-    "decision": "Pela trajetória (saber quem quer a estrada vazia, honrar a palavra): pede ao antigo tutor que olhe a estrada por ela também, sem contar o que Dante lhe disse",
+    "turn": "T000102",
+    "decision": "Pela trajetória (saber o que se decide sobre a casa dela; a palavra de Dante de contar no mesmo dia): espera no jardim e olha Dante ao sair",
     "uses_knowledge": [
-      "K0794",
-      "K0802"
+      "K0900",
+      "K0823"
     ]
   },
   "reflections": [
@@ -59,5 +58,5 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000102"
 }

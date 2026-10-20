@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000099 servido (dia 10, 22:30, gabinete): Edric pede a Dante o que fazer com a guia da Casa de Contas do Castelão antes do conselho (SCH0003, dia 11); promessa dos cinco a honrar; Bastien e o mago presos; Ivo no quarto com guarda; thread_lacre_verde aberto (R1); SCH0016 dia 13; recompensa da quest com Edric; Bastien com iniciativa vencida
-- **Escrito em:** 2026-10-20 16:43 UTC
+- **Próximo passo:** T000102 servido (dia 11, manhã, conselho de porta trancada): o mais velho pergunta a Dante o que a casa ganha com os cinco vivos; a guia na mesa (guardada por Edric); promessa M0008 em teste; Bastien quer mandar notícia por Milis; SCH0016 dia 13; recompensa da quest com Edric; espada 22,25 h
+- **Escrito em:** 2026-10-20 19:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

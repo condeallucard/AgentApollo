@@ -1,123 +1,89 @@
-*Estrada velha de Wishiru → marco do riacho → Solar Silverhawk · primavera de K450, dia 10 · tarde até a noite*
+*Solar Silverhawk · primavera de K450, noite do dia 10 até a manhã do dia 11*
 
-Dante olha a carroça, o capuz entre os fardos, e responde ao irmão.
+Dante não toca na folha.
 
-— Ele vai ao marco. Os cinco não sobem à forca.
+— Amanhã, pai.
 
-Hugo fica um instante calado. Depois faz que sim com a cabeça, uma vez, como quem guarda uma moeda no bolso de dentro.
+Edric espera. A vela baixa entre eles.
 
-— Então é palavra tua — diz, baixo. — Eu levo ela até o pai.
+— Diante dos anciãos — diz Dante —, e com a porta fechada para o Mestre.
 
-Do Mestre ninguém fala. Ninguém o manda voltar, e Ivo monta de novo no capão cinzento e segue com a coluna, como se a curva queimada fosse só mais um trecho da estrada. Hugo faz com ele o que um comandante faz com um hóspede: põe-no atrás de todos, com um guarda ao lado e a ordem de não passar dele.
+O visconde fica um tempo olhando o filho por cima da chama. Depois pega a guia, dobrada como estava, e a guarda no peito do roupão, do lado do coração.
 
----
+— Então amanhã — diz. — Até lá, a folha dorme comigo. — Volta-se para Hugo sem mudar a voz. — O escrivão longe do mago, cada um na sua cela, e ninguém fala com nenhum dos dois. Mila na porta da casa da guarda até o sol. O Mestre Ivo é hóspede: tira o guarda da porta dele ao amanhecer, mas o conselho é da casa, e hóspede não entra. A senhorita Goldhart também não. É dos termos dela que vamos falar, e por isso mesmo.
 
-O marco é uma pedra em pé, mais velha que a estrada, onde a estrada velha desce até um vau raso e o riacho corre sobre seixos. Chegam com o sol ainda acima das copas. Hugo trabalha depressa e sem voz alta. Os quatro guardas descem para as moitas dos dois lados do vau, dois em cada margem, com os cavalos levados para longe, rio acima. Otto fica com os cavalos. Ivo e o guarda, a uns cem passos, atrás de um tronco caído, de onde se vê o marco e não se ouve o riacho.
+Hugo faz que sim e sai. Edric apaga a vela com dois dedos e fica sentado no escuro, a mão no peito, onde está a folha.
 
-O homem da lama sobe para a boleia da carroça carregada. Hugo tira-lhe o capuz e a corrente da cintura, deixa as luvas de couro, amarra-lhe os pulsos por baixo da capa de lã cor de barro, de modo que, sentado, ele pareça um carroceiro de mãos no colo. Mila deita entre os fardos, debaixo do oleado, a um braço das costas dele, com a faca.
+Encostado na estante, Aden inclina a cabeça para o visconde.
 
-— Se a tua voz mudar — diz Hugo ao mago, sem ameaça nenhuma no tom —, a dela não muda.
-
-O mago não responde. Põe os olhos na estrada, como das outras quatro vezes.
-
-Dante fica com Hugo na moita da margem de cá, a dez passos do marco. Aden está de pé no meio do vau, a água passando pelos pés dele sem fazer volta, a cabeça de olhos fechados voltada para o oeste, de onde a estrada vem.
-
-Enquanto esperam, a forma da manhã volta ao corpo de Dante sem que ele a chame, e desta vez tem nome: o golpe único que desce do alto, do ombro esquerdo do outro ao quadril direito, dado a quem parou diante dele. O golpe de despedida.
-
-🎲 AGI 1d20+2 = [19]+2 = 21 vs CD 11 → SUCESSO (margem +10) · com sobra
-⚙️ Furtividade → AGI (rules/checks.json#skills) · AGI 14 → mod +2 (ficha npc_hugo) · CD 11 = passiva de quem resiste: npc_bastien Percepção 11 (CON 12) (rules/checks.json#forms)
-
-O sol desce para trás das copas. A luz fica cor de cobre, depois cinza. Quando os seixos do riacho já não brilham, ouve-se o rangido de uma roda sem carga, e uma mula baia aparece na curva do oeste puxando uma carroça vazia. Na boleia, um moço de capa de carroceiro, botas boas, rosto raspado. A orelha esquerda da mula tem um talho velho.
-
-Ele não olha as moitas. Os homens de Hugo não respiram mais alto que o riacho.
-
-O moço para a mula do outro lado do vau, como sempre, e não desce.
-
-— Atrasado de novo não — diz, numa voz de dentro da muralha. — Quantos fardos?
-
-🎲 CAR 1d20+3 = [15]+3 = 18 vs CD 13 → SUCESSO (margem +5) · limpo
-⚙️ Enganação → CAR (rules/checks.json#skills) · CAR 13 → mod +1 (ficha npc_homem_lama) · ofício profissional +2 (ficha npc_homem_lama; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)
-
-— Doze — diz o mago, com a voz chata de sempre. — Molhou um. Desconta se quiser.
-
-— Desconto. — O moço tira de baixo da capa um saco pequeno, pesado, de boca fechada em cera verde, e o pesa na mão sem olhar. — Passa a carroça.
-
-O mago estala a língua para os cavalos. A carroça carregada entra no vau devagar, a água subindo nas rodas, e para ao lado da carroça vazia, boleia com boleia.
-
-Então o oleado se levanta.
-
-Mila sai dos fardos e passa por cima da boleia de um salto só; quando o moço entende que a carroceira não é carroceira, ela já tem as rédeas da mula numa mão e a faca na outra, rente à capa dele, sem tocar. Das duas margens, os quatro guardas saem das moitas ao mesmo tempo, sem grito. Hugo atravessa o vau a pé, a espada na bainha.
-
-O moço não tem tempo de bater na mula. Olha a faca, olha os guardas, olha Hugo, e por fim o mago ao lado dele, com as mãos no colo.
-
-— Você — diz ao mago, quase sem voz.
-
-O mago não vira a cabeça.
+— Ele dorme com o castelo no peito — diz Aden. — Não vai dormir.
 
 ---
 
-Hugo o faz descer, revista-lhe as mangas, amarra-lhe os pulsos e o senta na pedra do marco. Encosta-se nela também, de braços cruzados, perto o bastante para não precisar levantar a voz.
+Dante dorme fundo, como sempre dorme, e acorda inteiro. Antes do sol já está no campo atrás do pomar, sozinho, com a espada de madeira: duas horas da forma do rei, até o corte que desce do ombro ao quadril sair igual na décima vez e na centésima.
 
-— De quem é a prata — pergunta. — E quem te manda aqui a cada dez dias.
+Na casa da guarda, ao amanhecer, o escrivão pede ao guarda da porta, educado e baixo, que chamem o padre: quer se confessar. O guarda leva o pedido a Hugo, Hugo o leva ao pai, e o pai responde antes do desjejum, sem levantar os olhos do pão:
 
-🎲 CAR 1d20+5 = [3]+5 = 8 vs CD 13 → FALHA (margem -5)
-⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_hugo) · ofício elite_mortal +4 (ficha npc_hugo; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)
+— Ninguém de Milis entra na casa da guarda.
 
-O moço tem medo, e o medo não é de Hugo. Esfrega o polegar nos dois dedos manchados de tinta e diz, depressa e educado:
-
-— O senhor pode me matar aqui, senhor. Lá me matam devagar. Eu sou carroceiro. Levo um saco, trago uma carga.
-
-Hugo pergunta de novo, de outro jeito, e de um terceiro. A resposta não muda. Os dedos não param de esfregar a tinta.
-
-Lá atrás, no tronco caído, Ivo vê o que qualquer um veria daquela distância: uma carroça vazia, uma mula, um moço tirado da boleia sem um golpe, sentado na pedra.
-
-🎲 CON 1d20+3 = [3]+3 = 6 vs CD 12 → FALHA (margem -6)
-⚙️ Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 12 = passiva de quem resiste: npc_hugo Furtividade 12 (AGI 14) (rules/checks.json#forms)
-
-O riacho cobre as vozes. Ivo não ouve nenhuma.
-
-Hugo desiste das perguntas e manda Mila revistar a carroça vazia, a capa e o alforje. Ela leva tempo: o escuro chega antes dela acabar, e um guarda tem de acender a lanterna. Na carroça não há nada além de oleado dobrado e corda. No alforje, pão, queijo, um pente. Por fim, Mila passa os dedos pelo forro da capa, sente uma dobra dura onde não devia haver costura, e corta.
-
-🎲 INT 1d20+0 = [15]+0 = 15 vs CD 11 → SUCESSO (margem +4) · raspando
-⚙️ Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_mila) · CD 11 = 10 + mod INT de npc_bastien (ficha)
-
-É uma folha de papel bom dobrada em quatro. Hugo a abre à luz da lanterna, de costas para o tronco onde está Ivo. Uma guia de contas, em letra de escrivão: quatro linhas, quatro datas desde o fim do inverno, cada uma com tantos fardos e tanta prata, e embaixo, no lugar do visto, uma gota de cera verde, lisa, sem desenho. A mesma cera do saco. Em cima, em letra maior, o cabeçalho da folha: *Casa de Contas do Castelão, Wishiru*. E na margem, onde se escreve quem leva: *por Bastien*.
-
-Não há assinatura. O lugar dela está em branco.
-
-Hugo olha a folha, depois o moço.
-
-— Bastien — diz.
-
-O moço fecha os olhos. Não nega.
-
-Aden saiu do vau. Está de pé ao lado da pedra do marco, a cabeça inclinada para a folha na mão de Hugo, as mangas vazias quietas.
-
-— A cera é do castelo — diz Aden a Dante. — A mão que a pingou não está aqui.
-
-🎲 1d2 = [1] = 1
+No desjejum, Edric diz aos hóspedes, com toda a cortesia, que a casa tem conselho na sala de cima e que é coisa de família. Ivo inclina a cabeça e diz que tem cartas a escrever. Clara diz que esperará no jardim, e olha Dante uma vez, ao sair, como quem espera ouvir no mesmo dia o que se disser lá dentro.
 
 ---
 
-Voltam de noite, com duas carroças, uma mula a mais e dois presos encapuzados. Ivo cavalga atrás, com o guarda, e não pergunta nada; só, na hora de remontar, olha a nuca encapuzada do moço por um tempo longo. O Solar Silverhawk aparece com as janelas acesas. No portão está Greta, com uma lanterna e o xale, e não diz nada a Hugo quando ele passa: que ele tenha voltado já é a resposta, e que tenha voltado tarde também é. Isolde está na escada da ala nova, de vela na mão, e só olha Dante até ele subir.
+A sala do conselho fica no alto da ala velha, com uma mesa comprida, cadeiras de espaldar alto e uma janela só, estreita. Os três anciãos já estão sentados quando a família entra: o mais velho, que serviu o avô de Dante; o segundo, de mãos grandes de quem foi capitão da estrada; o terceiro, magro, de olhos de quem conta. Edric à cabeceira, Greta à direita dele, Hugo e Leon de um lado, Dante do outro. A porta se fecha. Hugo põe o ferrolho.
 
-Edric os recebe no gabinete, de roupão, Hugo e Dante. Ivo foi mandado ao quarto pelo próprio Hugo, com boa noite e com guarda na porta. O visconde lê a guia de contas duas vezes à luz da vela, põe o dedo na gota de cera verde e fica muito tempo assim.
+Aden está sentado na última cadeira, a do fundo, que ninguém ocupa, as mangas vazias pousadas nos braços dela.
 
-— A casa de contas do castelão — diz, por fim. — Do homem diante de quem eu vou nomear o meu herdeiro.
+Edric não começa pelos termos do casamento. Começa pela estrada. Hugo conta, curto, como um capitão conta: a pedreira, o bando, o mago, o marco do riacho, o escrivão de Wishiru tirado da boleia sem um golpe. Depois Edric põe a guia na mesa e a abre com a palma.
 
-Hugo conta o resto: o marco, o moço, o nome, o mago que fez a troca como tinha prometido. E diz, sem mudar a voz, que o irmão deu palavra de que os cinco da carroça não sobem à forca.
+O mais velho a puxa para si, lê, e a passa adiante sem uma palavra. O capitão da estrada lê e diz um palavrão baixo. O terceiro a lê duas vezes e a estende a Leon.
 
-Edric levanta os olhos da folha para Dante.
+— O senhor estudou lá — diz. — É papel deles?
 
-— Prometeste pela casa — diz. — Amanhã o conselho vai querer os sete pendurados na ponte, para os mercadores verem. — Dobra a guia em quatro, como estava. — E o Mestre Ivo escreve ao castelão. Dorme aqui, e escreve ao castelão.
+Leon segura a folha contra a luz da janela, passa o polegar no cabeçalho, cheira a cera.
 
-Põe a folha sobre a mesa, entre ele e o filho.
+🎲 INT 1d20+4 = [12]+4 = 16 vs CD 15 → SUCESSO (margem +1) · raspando
+⚙️ Conhecimento → INT (rules/checks.json#skills) · INT 15 → mod +2 (ficha npc_leon) · rank agua=intermediario → +2 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: intermediario vs avancado → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)
 
-— Diz-me o que fazemos com isto antes do conselho.
+Demora. Demora tanto que o capitão da estrada se mexe na cadeira.
 
-1. Guardar a guia até o conselho: — Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.
-2. Mostrar a guia a Ivo: — Chame o Mestre Ivo. Quero ver o rosto dele quando ler isto.
-3. Interrogar Bastien esta noite: — Deixe-me a noite com o escrivão, pai. Amanhã ele fala.
-4. Sustentar a promessa diante do pai: — Os cinco não sobem à forca, pai. Dei a palavra da casa, e a casa a cumpre.
-5. Perguntar a Aden, em pensamento: — Pai, o que pesa nesta cera?
+— É — diz Leon por fim. — Papel da Casa de Contas do castelão. Eu via destas na mesa dos escrivães quando ia pagar a pensão do colégio. A cera verde é a do visto, a dos rascunhos, a que não leva selo. — Pousa a folha. — Uma guia de quem leva não se assina. Quem assina é a ordem, e a ordem fica no livro, lá dentro.
+
+O silêncio que vem depois é de gente que sabe o que é um suserano.
+
+— Uma folha sem assinatura — diz o mais velho, devagar — que acusa a casa do homem diante de quem esta casa vai ler um contrato. Isso não se mostra, Edric. Ou se queima ou se guarda.
+
+— Guarda-se — diz Edric. — Comigo.
+
+— Então guarda. — O velho cruza as mãos. — E a estrada se lava como sempre se lavou. Sete na forca, na cabeça da ponte, para os mercadores do Sul verem quando passarem. Em dez dias a estrada está cheia de novo.
+
+O capitão da estrada faz que sim. O terceiro não se mexe.
+
+Edric olha a mesa, depois o filho do outro lado dela.
+
+— O meu terceiro deu palavra — diz. — Pela troca do mago no marco, os cinco da carroça não sobem à forca.
+
+— Palavra de quem ainda não é herdeiro — diz o mais velho, sem rancor nenhum, como quem lê uma conta — não amarra este conselho.
+
+Hugo fala antes de o pai responder.
+
+— Eu ouvi. Foi dada diante da guarda, na estrada que é minha. E o mago cumpriu a parte dele: sem ele, o escrivão não parava a mula.
+
+Greta vira a cabeça para o filho, devagar, como se não o reconhecesse por um instante. Não diz nada.
+
+O mais velho também não discute com Hugo. Põe os olhos em Dante.
+
+— Então diga o senhor, terceiro filho. O que a casa ganha com cinco ladrões vivos, que a forca não lhe dê?
+
+Na lareira, a lenha estala, e o estalo some no meio, como se alguém tivesse posto a mão sobre ele. Por um fôlego a sala fica tão quieta que Dante ouve os três velhos respirarem: dois devagar e assentados, como quem já pagou a conta; o magro curto e alerta, como quem ainda está contando.
+
+Lá no fundo, Aden não se mexe na cadeira vazia.
+
+— Dois pesam a corda — diz Aden a Dante. — O magro pesa você.
+
+1. Oferecer os cinco como trabalho: — Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.
+2. Pôr a promessa no próprio nome: — A palavra é minha, não do conselho. Se a casa não os quer, os cinco ficam comigo, e a conta também.
+3. Entregar à forca só quem mandava: — O mago e o escrivão eram a cabeça. Os cinco eram braço e rédea. Pendurem a cabeça, se precisam pendurar alguém.
+4. Pôr a guia contra a forca: — A forca na ponte fala aos mercadores. Esta folha fala ao castelão. Escolham para quem a casa quer falar.
+5. Perguntar a Aden, em pensamento: — Pai, o que o magro quer ouvir?
 6. Outra ação (descreva)

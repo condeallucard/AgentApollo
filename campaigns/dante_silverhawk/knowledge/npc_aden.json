@@ -846,6 +846,49 @@
         "day": 162009,
         "turn": "T000099"
       }
+    },
+    {
+      "belief": "No gabinete, à noite: Dante diz 'Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.' Edric guarda a guia no peito do roupão ('a folha dorme comigo'); manda Hugo separar Bastien do mago, ninguém falar com eles, Mila na porta da casa da guarda; tirar ao amanhecer o guarda da porta de Ivo; conselho só da casa, sem Ivo nem Clara",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0875",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000102"
+      }
+    },
+    {
+      "belief": "Conselho da Casa Silverhawk no dia 11, porta trancada: Hugo conta o bosque e o marco; Edric abre a guia; Leon confirma que é papel da Casa de Contas do castelão (cera do visto, sem selo; a ordem assinada fica no livro). O mais velho: a folha não se mostra, guarda-se; e sete na forca na cabeça da ponte para os mercadores. Edric põe a palavra do terceiro; o mais velho: 'Palavra de quem ainda não é herdeiro não amarra este conselho.' Hugo: 'Eu ouvi. Foi dada diante da guarda...' Greta olha Hugo. O mais velho pergunta a Dante o que a casa ganha com cinco ladrões vivos. Aden: 'Dois pesam a corda. O magro pesa você.'",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000172",
+      "confidence": "high",
+      "id": "K0890",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000102"
+      }
     }
   ]
 }

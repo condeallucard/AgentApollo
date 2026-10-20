@@ -1,0 +1,68 @@
+{
+  "turn": "T000103",
+  "session": "S0005",
+  "base_revision": 99,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 600
+  },
+  "player_input": "(GM) bênção pequena do T000102 gravada com Aden só como testemunha: o apply não a contou",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de registro: last_blessing_turn de Aden = T000102 (bênção narrada e gravada no evento, com Aden fora de actors)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_aden.json",
+      "path": "last_blessing_turn",
+      "value": "T000102",
+      "reason": "a bênção pequena sem pedido do T000102 (E000172: o estalo da lareira some e Dante ouve o peso dos três anciãos) foi gravada com Aden em witnesses, não em actors, e o apply só conta a de actors (engine/apply.py _check_mentions_and_content)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 100,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 600,
+    "label": "K450 Primavera 11, 10:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T19:45:05+00:00",
+  "seal": "9abe2f1564197d8e68d1b680818e6a8f76b1c8f0d815b5c80d2307cbc3a9535d"
+}

@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Que Hugo volte inteiro",
-    "Que Hugo não seja humilhado"
+    "Que Hugo não seja humilhado",
+    "Entender o que Hugo quer"
   ],
-  "mood": "aliviada e ofendida",
+  "mood": "surpresa, calada",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (Hugo inteiro, Hugo sem humilhação): espera no portão com a lanterna e não diz nada ao filho que volta tarde",
+    "turn": "T000102",
+    "decision": "Pela trajetória (Hugo sem humilhação): vê o filho sustentar o irmão diante do conselho e não diz nada",
     "uses_knowledge": [
-      "K0822"
+      "K0902"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000099",
+  "last_appearance_turn": "T000102",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

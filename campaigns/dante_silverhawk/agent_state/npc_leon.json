@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar as cartas da casa até o fim da primavera",
-    "Carregar a parte do peso que dá"
+    "Que a casa não acuse o suserano sem prova",
+    "As contas da casa"
   ],
-  "mood": "leal, preocupado",
+  "mood": "cauteloso",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "Cumpre a promessa de ver os lacres sem que perguntem e traz ao irmão o que a cozinha diz",
+    "turn": "T000102",
+    "decision": "Pela trajetória (as contas da casa; o que aprendeu em Wishiru): lê a guia com cuidado, confirma o papel e diz onde fica a ordem assinada",
     "uses_knowledge": [
-      "K0807"
+      "K0901"
     ]
   },
   "reflections": [
@@ -43,5 +43,6 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000097"
+  "last_appearance_turn": "T000102",
+  "last_blessing_turn": "T000102"
 }

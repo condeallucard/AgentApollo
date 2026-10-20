@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar a guia e a promessa ao pai",
-    "Manter Ivo longe do papel",
-    "Entender o que é o irmão"
+    "Que a palavra dada diante da guarda valha",
+    "Manter a estrada"
   ],
-  "mood": "no comando, sério depois do papel",
+  "mood": "firme, do lado do irmão",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (comandar a estrada, levar a palavra do irmão ao pai): arma a emboscada, põe Ivo atrás com um guarda, interroga sem arrancar nada, lê a guia de costas para Ivo e manda o Mestre ao quarto com guarda na porta",
+    "turn": "T000102",
+    "decision": "Pela trajetória (comandar a estrada; levar a palavra do irmão ao pai): cumpre as ordens da noite e, no conselho, sustenta a promessa do irmão diante dos anciãos, como capitão da estrada",
     "uses_knowledge": [
-      "K0870",
-      "K0865"
+      "K0896",
+      "K0870"
     ]
   },
   "reflections": [
@@ -45,6 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000099",
-  "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
+  "last_appearance_turn": "T000102",
+  "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
+  "last_blessing_turn": "T000102"
 }

@@ -1,0 +1,27 @@
+{
+  "holder": "_group_anciaos",
+  "kind": "group",
+  "items": [
+    {
+      "belief": "A guia de contas do homem preso no marco é da Casa de Contas do castelão dos Eurus em Wishiru, sem assinatura; Leon diz que a ordem fica no livro; o terceiro filho deu palavra de que os cinco da carroça não sobem à forca, e Hugo a sustenta",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0904",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000102"
+      }
+    }
+  ],
+  "group": {
+    "who": "os três anciãos do conselho da Casa Silverhawk",
+    "size": 3,
+    "where": "loc_solar_silverhawk"
+  }
+}

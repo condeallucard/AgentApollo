@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Medir a mão do terceiro com os próprios olhos",
     "Escrever ao castelão só o que viu",
     "Servir a Clara"
   ],
-  "mood": "atento, calado",
+  "mood": "cortês, atento",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (ver com os próprios olhos, sem desobedecer à casa): fica atrás com o guarda, olha, não ouve, não pergunta; olha longamente a nuca do preso",
+    "turn": "T000102",
+    "decision": "Pela trajetória (hóspede cortês, olhos do castelão): aceita ficar fora e vai escrever cartas",
     "uses_knowledge": [
-      "K0873"
+      "K0899"
     ]
   },
   "reflections": [
@@ -42,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000099"
+  "last_appearance_turn": "T000102"
 }

@@ -1519,6 +1519,45 @@
         "day": 162009,
         "turn": "T000098"
       }
+    },
+    {
+      "belief": "Ao amanhecer, Bastien pede ao guarda que chamem o padre para se confessar; Hugo leva a Edric; Edric: 'Ninguém de Milis entra na casa da guarda.' No desjejum Edric diz aos hóspedes que o conselho é coisa de família; Ivo vai escrever cartas; Clara espera no jardim",
+      "about": [
+        "npc_bastien",
+        "npc_hugo",
+        "npc_edric",
+        "npc_ivo",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000171",
+      "confidence": "high",
+      "id": "K0888",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000102"
+      }
+    },
+    {
+      "belief": "O conselho do dia 11, onde se falam os termos da minha casa, é fechado aos hóspedes; espero no jardim",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K0900",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000102"
+      }
     }
   ]
 }

@@ -48,9 +48,9 @@
       "hook": "Dia 8: Dante fechou a estrada velha com fogo e cercou a pedreira com fogo, à vista de Hugo, Mila, quatro guardas, o vigia, o mago e os cinco (todos presos ou da casa). Edric mandou jurar silêncio tarde demais: a cozinha fala da estrada que ardeu sem queimar árvore; Ivo ouviu e, no desjejum do dia 10, pede para ver com os próprios olhos. A luz azul não saiu",
       "clock": {
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 10,
-        "next_tick_day": 162010
+        "next_tick_day": 162020
       },
       "on_complete": "A resposta de Ivo chega aos Eurus, e a corte de Wishiru chama o terceiro filho Silverhawk para ser visto",
       "related": [

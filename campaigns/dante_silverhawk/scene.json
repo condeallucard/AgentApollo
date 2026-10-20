@@ -1,32 +1,34 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "noite do dia 10, gabinete de Edric",
+  "time_label": "manhã do dia 11, sala do conselho na ala velha, porta trancada",
   "present": [
     "pc_dante",
     "npc_edric",
+    "npc_greta",
     "npc_hugo",
+    "npc_leon",
     "npc_aden"
   ],
-  "situation": "No gabinete, de noite: Edric de roupão, Hugo e Dante; a guia de contas da Casa de Contas do Castelão (por Bastien, cera verde, sem assinatura) dobrada na mesa entre Edric e Dante. Bastien e o mago presos na casa da guarda; Ivo no quarto com guarda na porta. Edric cobra a promessa dos cinco e pede a Dante o que fazer com a guia antes do conselho de amanhã (dia 11)",
+  "situation": "Conselho da Casa Silverhawk, porta com ferrolho: Edric à cabeceira, Greta, Hugo, Leon, Dante e os três anciãos (o mais velho, o antigo capitão da estrada, o magro que conta). A guia aberta na mesa. O mais velho quer a folha guardada e os sete na forca da cabeça da ponte; a palavra de Dante sobre os cinco não o amarra; Hugo a sustentou. O mais velho pergunta a Dante o que a casa ganha com cinco ladrões vivos. Ivo escreve cartas; Clara espera no jardim",
   "recent": [
-    "Registro: ficha do homem da lama (mago de terra Avançado do bando, F0007), preso na pedreira",
     "'Seguro até um certo tempo.' Dante diz ao mago que só Mestre Ivo o viu usar magia; o mago fala: comprador sem nome de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre verde, próximo depois de amanhã; ele ouviu de Dante por esse homem ('em Wishiru já se sabia'). Os cinco se rendem; Mila traz a carroça carregada",
     "Homem do lacre verde descrito (tinta nos dedos, fala de Wishiru, mula de orelha talhada). Muro solto. Volta com sete presos; Clara recebe o preço; Edric: 'Fogo também'; silêncio jurado tarde. Dia 9: treino e quarta lição a Hugo; Leon: nenhuma carta desde o dia 3; o mago se oferece de isca. Dia 10: a ponte não viu a lã; Ivo pede para ir junto ver a estrada que ardeu",
     "Dante deixa Ivo ir; Edric: 'sob a palavra dele'. Semana de espada fecha (marco pendente). Hugo leva o mago encapuzado na carroça e cobra 'ninguém de Wishiru'. Ivo examina a faixa queimada: a safira não acende, não mede o rank; 'terra e fogo no mesmo homem não me espantam'; vai escrever só que não soube medir. Aden: 'Ele mede o fogo. Não mede a mão.' Hugo pede a decisão antes do marco",
-    "Dante aceita a troca: 'Ele vai ao marco. Os cinco não sobem à forca.' No marco do riacho o mago faz a isca; Mila e os guardas prendem Bastien sem golpe; Hugo não arranca nada; Mila acha no forro a guia da Casa de Contas do Castelão de Wishiru, com a cera verde e sem assinatura. Aden: 'A cera é do castelo.' Ivo viu de longe e não ouviu. Volta de noite; Edric lê a guia: 'Do homem diante de quem eu vou nomear o meu herdeiro', cobra a promessa e pede a Dante o que fazer antes do conselho"
+    "Dante aceita a troca: 'Ele vai ao marco. Os cinco não sobem à forca.' No marco do riacho o mago faz a isca; Mila e os guardas prendem Bastien sem golpe; Hugo não arranca nada; Mila acha no forro a guia da Casa de Contas do Castelão de Wishiru, com a cera verde e sem assinatura. Aden: 'A cera é do castelo.' Ivo viu de longe e não ouviu. Volta de noite; Edric lê a guia: 'Do homem diante de quem eu vou nomear o meu herdeiro', cobra a promessa e pede a Dante o que fazer antes do conselho",
+    "Dante: 'Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.' Edric dorme com a guia no peito. Bastien pede padre; negado. Conselho do dia 11, porta trancada: Leon confirma o papel do castelo (a ordem fica no livro); o mais velho quer a folha guardada e os sete na forca da ponte; 'palavra de quem ainda não é herdeiro não amarra este conselho'; Hugo sustenta o irmão; Greta o olha. O mais velho pergunta a Dante o que a casa ganha com os cinco vivos. Aden: 'Dois pesam a corda. O magro pesa você.'"
   ],
-  "last_image": "A guia de contas dobrada em quatro na mesa, a gota de cera verde para cima, entre o visconde e o filho",
+  "last_image": "A guia aberta sob a palma de Edric, e os três velhos olhando o terceiro filho",
   "pending_menu": {
     "options": [
-      "Guardar a guia até o conselho: — Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.",
-      "Mostrar a guia a Ivo: — Chame o Mestre Ivo. Quero ver o rosto dele quando ler isto.",
-      "Interrogar Bastien esta noite: — Deixe-me a noite com o escrivão, pai. Amanhã ele fala.",
-      "Sustentar a promessa diante do pai: — Os cinco não sobem à forca, pai. Dei a palavra da casa, e a casa a cumpre.",
-      "Perguntar a Aden, em pensamento: — Pai, o que pesa nesta cera?"
+      "Oferecer os cinco como trabalho: — Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.",
+      "Pôr a promessa no próprio nome: — A palavra é minha, não do conselho. Se a casa não os quer, os cinco ficam comigo, e a conta também.",
+      "Entregar à forca só quem mandava: — O mago e o escrivão eram a cabeça. Os cinco eram braço e rédea. Pendurem a cabeça, se precisam pendurar alguém.",
+      "Pôr a guia contra a forca: — A forca na ponte fala aos mercadores. Esta folha fala ao castelão. Escolham para quem a casa quer falar.",
+      "Perguntar a Aden, em pensamento: — Pai, o que o magro quer ouvir?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000099"
+    "served_turn": "T000102"
   },
   "pending_question": null,
-  "updated_turn": "T000101"
+  "updated_turn": "T000103"
 }

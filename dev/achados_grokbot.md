@@ -13,6 +13,10 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000102 (corrigido no T000103) — bênção no evento com o patrono só em witnesses passa calada e não conta
+- **Problema:** gravei a bênção pequena sem pedido (`--extra '{"blessing": …}'`) num evento em que o patrono estava em `witnesses`, não em `actors`. O apply aceitou o evento, não avisou nada, e não atualizou `last_blessing_turn` (engine/apply.py `_check_mentions_and_content` só conta bênção de evento com o patrono em `actors`); o PATRON_STINGY seguiu acusando 9 turnos. Corrigi por meta.review (op em agent_state/npc_aden.json).
+- **Recomendação:** evento com `blessing` sem o patrono em `actors` ser recusado (ou o montador pôr o patrono em `actors` sozinho), e a mensagem do PATRON_STINGY dizer que o patrono tem de ser ator do evento da bênção.
+
 ### 2026-10-20 · dante_silverhawk T000099/T000100 (corrigido no T000101) — GM inventou limites fora do cânone numa técnica herdada do cânone
 - **Problema:** ao gastar o marco de espada numa técnica do Yhwach (Corte do Adeus: o corte em Yamamoto, Bleach cap. 510, TYBW ep. 6), o GM pôs travas que o cânone não tem ("um golpe por luta", "se não fecha a luta, o inimigo aprende o desenho") e uma vantagem com contra-jogo. O jogador recusou: não quer habilidade com ponto fraco inventado. Erro do GM, mas a regra também empurra: `advantage` exige `{when, counter}` (rules/swordsmanship.json#technique_mechanics.vocabulary.advantage; engine TECHNIQUE_MECHANICS), então toda técnica de vantagem nasce com contra-jogo; só os flags (`ignores_parry_below`, `ignores_school_ac`, `parries_spells`, `all_reactions`) e os números (`initiative`, `speed_band`, atributo) dispensam contra, e `limit` é opcional em tudo.
 - **Recomendação:** técnica com fonte numa obra (herança, cânone) só leva limite tirado do cânone ou da regra, e o GM diz na ficha qual é qual (ex.: `limit_source: canon|regra`); limite que não vem de nenhum dos dois não entra. Pergunta para o Daniel: técnica do cânone deve ficar isenta do `counter` obrigatório da `advantage` (ex.: `counter: "canon:nenhum"`), ou a vantagem dela sempre traz contra-jogo e o cânone usa só os flags?

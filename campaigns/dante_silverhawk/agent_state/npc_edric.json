@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Conselho do dia 11",
-    "Nomear Dante em Wishiru sem ser comprado",
-    "Proteger o segredo do terceiro"
+    "Que o conselho veja a folha e a guarde",
+    "Honrar a palavra do terceiro sem quebrar o conselho",
+    "Ir a Wishiru sabendo o que o castelão fez"
   ],
-  "mood": "grave, de roupão, a vela baixa",
+  "mood": "grave, sem dormir",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (a casa antes de tudo; Wishiru que o vê): lê a guia, entende que o castelão está do outro lado da estrada, cobra a promessa do filho e pede a ele o que fazer antes do conselho",
+    "turn": "T000102",
+    "decision": "Pela trajetória (a casa antes; nomear Dante em Wishiru sem ser comprado): aceita o plano do filho, guarda a folha consigo, separa os presos, trata Ivo como hóspede mas fecha-lhe o conselho; nega padre ao preso; no conselho põe a palavra do terceiro, sem impô-la",
     "uses_knowledge": [
-      "K0867",
+      "K0895",
       "K0868"
     ]
   },
@@ -94,5 +94,6 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000099"
+  "last_appearance_turn": "T000102",
+  "last_blessing_turn": "T000102"
 }
