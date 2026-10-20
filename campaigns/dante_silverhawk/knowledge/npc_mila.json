@@ -832,6 +832,27 @@
         "day": 162005,
         "turn": "T000078"
       }
+    },
+    {
+      "belief": "No pátio, o terceiro filho diz que a lama do Bosque Cinzento foi mandada, não era chuva, e dá a palavra a Hugo, que diz ao pai o que aprendeu; Edric manda Hugo voltar ao bosque depois de amanhã com homens",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0643",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000079"
+      }
     }
   ]
 }

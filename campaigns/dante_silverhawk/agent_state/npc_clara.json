@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que foi o azul",
     "Saber o que leva as carroças dos Goldhart",
+    "Saber o que foi o azul",
     "Ver se ele cobra o nome ou divide"
   ],
-  "mood": "contrariada, curiosa",
+  "mood": "decidida, desconfiada",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000076",
-    "decision": "A carga dos Goldhart também sumiu no bosque: pede para ir; aceita o não de Ivo diante de todos e fica olhando a coluna sair",
+    "turn": "T000079",
+    "decision": "A carroça da casa dela sumiu naquela lama: desce da galeria sem esperar Ivo e pergunta a Dante, perto, por quem a lama foi mandada",
     "uses_knowledge": [
-      "K0595"
+      "K0633"
     ]
   },
   "reflections": [
@@ -58,5 +58,5 @@
     }
   ],
   "trajectory": "interesse a contragosto; a cortesia sem cobrança no jardim pesa a favor dele na conta dela",
-  "last_appearance_turn": "T000078"
+  "last_appearance_turn": "T000079"
 }

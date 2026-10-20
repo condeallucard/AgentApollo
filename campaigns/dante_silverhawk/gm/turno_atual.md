@@ -1,41 +1,42 @@
-*Bosque Cinzento e Solar Silverhawk · primavera de K450, dia 6 · da tarde ao entardecer*
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · entardecer*
 
-Dante não se mexe do lugar onde está.
+Dante solta a rédea do cavalo e vem até o pé da escada. Diz ao pai que só fala porque é coisa da Vila, e a Vila vem primeiro. Depois se vira para o irmão e lhe pede desculpas por falar por cima do relatório do comandante.
 
-— Quem assobia já viu você. Escolha: segue ou volta com o que sabe.
+Hugo pisca. Não esperava isso diante do pátio. Assente uma vez, curto.
 
-Hugo aperta a faca. Olha para as faias a oeste, onde o assobio morreu, depois para a lama pisada, metade dos sulcos apagada pelos próprios pés. O maxilar trabalha.
+Então Dante diz o que tem a dizer, e só isso: a lama da estrada não era de chuva. Foi mandada.
 
-— Sigo — diz. — Uma hora. Até onde os sulcos forem. Depois voltamos, com carroça ou sem.
+O pátio fica quieto. Os dois guardas da estrada se entreolham. Na galeria, Clara se inclina sobre o parapeito; ao lado dela, Mestre Ivo deixa de brincar com o anel de safira. Edric não pergunta como ele sabe. Fica olhando o terceiro filho um instante a mais do que precisa, e é tudo.
 
-Ninguém discute. Hugo vai à frente, a pé, puxando o cavalo pela rédea; os dois guardas atrás dele; Mila colada a Dante; Aden em lugar nenhum e em todo lugar, entre as faias, o manto branco sem prender em galho. Os dois sulcos de rodas arrastadas entram no mato e seguem bem por uns duzentos passos, fundos na terra mole.
+— Mandada — repete o visconde, baixo, como quem guarda uma palavra no bolso.
 
-Depois o chão muda. A terra mole vira um tapete de folhas secas de faia, grosso, vermelho, e os sulcos somem nele como água em areia.
+Dante já virou o rosto para o irmão.
 
-🎲 CON 1d20+0 = [3]+0 = 3 vs CD 15 → FALHA (margem -12)
-⚙️ Hugo, percepção → CON 11, mod +0 · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste
+— Pergunte a Hugo o que ele aprendeu hoje.
 
-Hugo perde o rastro. Acha de novo, ou acha que acha, numa marca que um dos guardas jura ser de roda e que, dez passos adiante, é só a raiz de uma faia. Volta. Tenta pela direita, depois pela esquerda. Os guardas chutam as folhas. A uma hora que deu a si mesmo acaba com os cinco no meio de um bosque igual para todos os lados, e nenhum sulco.
+Todos olham para Hugo. Ele fica vermelho até a raiz do cabelo, e por um instante parece que vai responder com uma piada, como responderia uma semana atrás, para a mesa ouvir. Não responde. Endireita as costas.
 
-Dante sente o que ninguém ali sente. Longe, a oeste, mais longe do que a voz alcança, a terra foi mexida há pouco. Não muito: uma faixa estreita, alisada, como alguém que passa a mão numa toalha para tirar a dobra. A mana ainda está morna nela. A mesma mana da lama da estrada.
+— Que eu pisei no que fui olhar — diz, para o pai. — Que quem assobia já me viu. Que voltar com o que se sabe não é fugir.
 
-Hugo para, ofegante, e olha o céu entre as copas. O sol desceu.
+Ele respira.
 
-— Voltamos — diz, sem olhar para ninguém. — Com o que sabemos.
+— E que eu volto lá. De dia, com mais homens, sabendo o que procuro.
 
-Ele não pede a lição desta vez. Monta e dá a ordem.
+Edric desce um degrau. Olha o filho mais velho da casa como não olhava desde o jantar em que Hugo quebrou a taça.
 
-A volta é calada. Três horas de trote pela estrada do Sul, a ponte dos Goldhart, os campos, e o sol baixo nas costas. Chegam ao pátio do solar com a luz já cor de cobre. Edric está na escada, como se não tivesse saído dali o dia todo; Greta, um degrau acima; na galeria, Clara e Mestre Ivo.
+— Volta. Depois de amanhã, de manhã, com os homens que precisar. Antes eu falo com a ponte dos Goldhart. — Ele já se vira para entrar, e para no meio do giro. — Hoje vocês dois jantam comigo.
 
-Hugo apeia primeiro e vai até o pai. Fala como comandante, em pé, alto o bastante para o pátio ouvir: as marcas de garra são de ferro, feitas à mão, não há fera nenhuma; os sulcos da carroça saem da estrada para o oeste e somem nas folhas; alguém assobiou entre as faias quando eles chegaram, e outro respondeu. Não esconde que perdeu o rastro. Não diz que foi o irmão quem lhe deu a escolha.
+Na escada, um degrau acima, Greta olha o terceiro filho. Pela primeira vez, sem frieza nenhuma, só com atenção: o filho dela foi elogiado diante do pátio, e quem abriu a porta foi o filho da outra. Ela inclina a cabeça um dedo, para Dante, e entra atrás do marido.
 
-Edric ouve até o fim. Depois vira a cabeça para o terceiro filho, que ainda está ao lado do cavalo.
+Na galeria, Mestre Ivo fala baixo com Clara; a palavra que chega lá embaixo é "terra". Clara não responde a ele. Desce a escada da galeria sem esperar o tutor, atravessa o pátio com a trança em coroa e o vestido erguido acima da poeira, e para diante de Dante, perto o bastante para os cavalos não ouvirem.
 
-— E o professor? — pergunta. — Viu alguma coisa que o comandante não viu?
+— Mandada — diz ela, com a voz firme de quem ensaiou e decidiu não parecer ensaiada. — A carroça da minha casa sumiu naquela lama. Por quem, senhor Dante?
 
-1. Deixar o relatório com Hugo: — O comandante disse tudo, meu pai.
-2. Contar a lama, sem dizer como soube: — A lama não era de chuva. Alguém a mandou.
-3. Contar tudo ao pai, mas a sós: — Depois, no gabinete.
-4. Devolver a pergunta ao irmão: — Pergunte a Hugo o que ele aprendeu hoje.
-5. Perguntar a Aden, em pensamento: — Pai, quem alisou a terra a oeste?
+Mila, ao lado do cavalo, não tira os olhos da noiva. Aden, sentado na borda do bebedouro, inclina a cabeça para a moça, os olhos fechados.
+
+1. Dizer o que sabe e nada mais: — Não sei por quem, senhorita. Só que não foi a chuva.
+2. Prometer a ela a resposta: — Ainda não sei. Quando eu souber, a senhorita sabe primeiro.
+3. Devolver à casa dela: — Pergunte ao seu pai quem quer a estrada de Vila Alva vazia.
+4. Mandar a pergunta ao comandante: — A estrada é de Hugo. Depois de amanhã ele vai saber.
+5. Perguntar a Aden, em pensamento: — Pai, o que ela quer de verdade com isso?
 6. Outra ação (descreva)

@@ -14,15 +14,15 @@
     "Medir o que o terceiro quer com Hugo",
     "Que Edric segure Hugo longe do bosque"
   ],
-  "mood": "fria, com medo pelo filho",
+  "mood": "atenta, um grau menos fria",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000076",
-    "decision": "Foi buscar Edric para segurar Hugo; ele não segura; ela não discute diante da casa",
+    "turn": "T000079",
+    "decision": "Vê o filho reconhecido diante do pátio pela porta que o terceiro abriu; pela primeira vez o olha sem frieza e lhe inclina a cabeça",
     "uses_knowledge": [
-      "K0597"
+      "K0632"
     ]
   },
   "reflections": [
@@ -35,6 +35,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000078",
-  "trajectory": "madrasta que mede o terceiro; pode virar aliada se ele proteger Hugo, inimiga se o rebaixar"
+  "last_appearance_turn": "T000079",
+  "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

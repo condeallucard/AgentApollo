@@ -51,17 +51,18 @@
   "intentions": [
     "Limpar a estrada do Bosque Cinzento antes de Wishiru",
     "Guardar o segredo da cura e da luz azul",
-    "Preparar a viagem a Wishiru"
+    "Falar com os Goldhart da ponte",
+    "Jantar com os dois filhos hoje"
   ],
-  "mood": "frio, calculando",
+  "mood": "frio por fora, satisfeito por dentro",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000078",
-    "decision": "Ouve o comandante até o fim e, sabendo do que o terceiro é capaz (o segredo da luz azul), pergunta-lhe diante do pátio se viu algo mais",
+    "turn": "T000079",
+    "decision": "Guarda o segredo do terceiro: não pergunta como ele sabe diante do pátio; aceita a palavra; reconhece Hugo diante da casa e marca a volta ao bosque com homens para depois de amanhã, depois de falar com os Goldhart da ponte; chama os dois filhos ao jantar",
     "uses_knowledge": [
-      "K0639"
+      "K0647"
     ]
   },
   "reflections": [
@@ -93,5 +94,5 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000078"
+  "last_appearance_turn": "T000079"
 }

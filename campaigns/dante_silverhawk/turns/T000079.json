@@ -1,0 +1,285 @@
+{
+  "turn": "T000079",
+  "session": "S0005",
+  "base_revision": 76,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1055
+  },
+  "player_input": "(intenção, relatado) responde só porque é coisa da Vila, que vem primeiro; pede desculpas a Hugo; diz que a lama foi mandada, não chuva; e: “— Pergunte a Hugo o que ele aprendeu hoje.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Dante responde só porque é coisa da Vila (relatado), pede desculpas a Hugo por falar por cima do relatório (relatado), diz que a lama foi mandada, não chuva (relatado, sem dizer como sabe), e devolve: 'Pergunte a Hugo o que ele aprendeu hoje.'",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas relatadas na ordem pedida; só a última entre aspas, exata. Sem teste: verdade dita sem dizer o como; Hugo, Edric, Greta, Ivo e Clara por rpg-npc-act. Ivo (água santo, vento avançado; não é de terra) deduz só pelo que tem no disco. Edric não pergunta o como (guarda o segredo). Agendados: volta de Hugo ao bosque depois de amanhã de manhã; jantar de Edric com os dois hoje à noite. Aden presente sem agir; bênção devida só a partir do T000081. Para na pergunta de Clara",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Guarda o segredo do terceiro: não pergunta como ele sabe diante do pátio; aceita a palavra; reconhece Hugo diante da casa e marca a volta ao bosque com homens para depois de amanhã, depois de falar com os Goldhart da ponte; chama os dois filhos ao jantar",
+      "uses_knowledge": [
+        "K0647"
+      ],
+      "agent_state": {
+        "mood": "frio por fora, satisfeito por dentro",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Falar com os Goldhart da ponte",
+          "Jantar com os dois filhos hoje"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Perguntado em público: a piada antiga não sai; pelo acordo e pela lição ('pelo que luta'), responde ao pai o que aprendeu, assumindo a falha, e pede a volta de dia com mais homens",
+      "uses_knowledge": [
+        "K0636"
+      ],
+      "agent_state": {
+        "mood": "reconhecido, firme",
+        "intentions": [
+          "Voltar ao Bosque Cinzento depois de amanhã com os homens",
+          "Cumprir o acordo com o irmão",
+          "Saber pelo que e por quem luta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Vê o filho reconhecido diante do pátio pela porta que o terceiro abriu; pela primeira vez o olha sem frieza e lhe inclina a cabeça",
+      "uses_knowledge": [
+        "K0632"
+      ],
+      "agent_state": {
+        "mood": "atenta, um grau menos fria",
+        "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pelo que sabe (o arco de terra no treino, a pele fechada, o canto por cortesia): deduz em voz baixa a Clara que é leitura de terra; não pergunta nada",
+      "uses_knowledge": [
+        "K0648"
+      ],
+      "agent_state": {
+        "mood": "curioso, satisfeito"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "A carroça da casa dela sumiu naquela lama: desce da galeria sem esperar Ivo e pergunta a Dante, perto, por quem a lama foi mandada",
+      "uses_knowledge": [
+        "K0633"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "decidida, desconfiada",
+        "intentions": [
+          "Saber o que leva as carroças dos Goldhart",
+          "Saber o que foi o azul",
+          "Ver se ele cobra o nome ou divide"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0012",
+        "day": 162007,
+        "description": "Hugo volta ao Bosque Cinzento com os homens da estrada, de dia, por ordem do visconde",
+        "status": "pending",
+        "event": {
+          "type": "quest",
+          "location": "loc_bosque_cinzento",
+          "actors": [
+            "npc_hugo"
+          ],
+          "importance": 5
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0013",
+        "day": 162005,
+        "description": "Jantar de Edric com Hugo e Dante",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_edric",
+            "npc_hugo",
+            "pc_dante"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "A lama da estrada do Bosque Cinzento foi mandada, não era chuva (disse o terceiro, sem dizer como sabe)",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro filho lê a mana de terra deixada na lama de um feitiço: é mago de terra de rank alto, coerente com o que escrevi ao castelão",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio, ao entardecer, Dante diz ao pai que só fala porque é coisa da Vila, que vem primeiro; pede desculpas a Hugo por falar por cima do relatório do comandante; diz que a lama da estrada do Bosque Cinzento não era de chuva, foi mandada; e pede ao pai que pergunte a Hugo o que ele aprendeu hoje. Hugo responde ao pai: pisou no que foi olhar, quem assobia já o viu, voltar com o que se sabe não é fugir, e volta lá de dia com mais homens. Edric manda: depois de amanhã de manhã, com os homens que precisar, depois de falar com a ponte dos Goldhart; e chama os dois para jantar com ele",
+      "witnesses": [
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "No pátio, o terceiro filho diz que a lama do Bosque Cinzento foi mandada, não era chuva, e dá a palavra a Hugo, que diz ao pai o que aprendeu; Edric manda Hugo voltar ao bosque depois de amanhã com homens"
+    }
+  ],
+  "memory": {
+    "episodic": "Pátio: 'a Vila vem primeiro'; desculpas a Hugo; 'a lama foi mandada'; 'Pergunte a Hugo o que ele aprendeu hoje'; Hugo responde ao pai; Edric marca a volta ao bosque e o jantar; Greta acena; Clara pergunta 'Por quem?'",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "entardecer do dia 6, pátio do Solar Silverhawk",
+    "situation": "No pátio, ao entardecer: Edric e Greta entraram; Hugo volta ao bosque depois de amanhã; jantar com o pai hoje. Clara desceu da galeria e pergunta a Dante por quem a lama foi mandada. Ivo na galeria; Mila ao lado do cavalo; Aden na borda do bebedouro",
+    "last_image": "Clara diante de Dante, a trança em coroa, esperando a resposta",
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_ivo",
+      "npc_mila",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dizer o que sabe e nada mais: — Não sei por quem, senhorita. Só que não foi a chuva.",
+      "Prometer a ela a resposta: — Ainda não sei. Quando eu souber, a senhorita sabe primeiro.",
+      "Devolver à casa dela: — Pergunte ao seu pai quem quer a estrada de Vila Alva vazia.",
+      "Mandar a pergunta ao comandante: — A estrada é de Hugo. Depois de amanhã ele vai saber.",
+      "Perguntar a Aden, em pensamento: — Pai, o que ela quer de verdade com isso?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_hugo",
+    "npc_greta",
+    "npc_clara",
+    "npc_ivo",
+    "npc_mila",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 6 · entardecer*\n\nDante solta a rédea do cavalo e vem até o pé da escada. Diz ao pai que só fala porque é coisa da Vila, e a Vila vem primeiro. Depois se vira para o irmão e lhe pede desculpas por falar por cima do relatório do comandante.\n\nHugo pisca. Não esperava isso diante do pátio. Assente uma vez, curto.\n\nEntão Dante diz o que tem a dizer, e só isso: a lama da estrada não era de chuva. Foi mandada.\n\nO pátio fica quieto. Os dois guardas da estrada se entreolham. Na galeria, Clara se inclina sobre o parapeito; ao lado dela, Mestre Ivo deixa de brincar com o anel de safira. Edric não pergunta como ele sabe. Fica olhando o terceiro filho um instante a mais do que precisa, e é tudo.\n\n— Mandada — repete o visconde, baixo, como quem guarda uma palavra no bolso.\n\nDante já virou o rosto para o irmão.\n\n— Pergunte a Hugo o que ele aprendeu hoje.\n\nTodos olham para Hugo. Ele fica vermelho até a raiz do cabelo, e por um instante parece que vai responder com uma piada, como responderia uma semana atrás, para a mesa ouvir. Não responde. Endireita as costas.\n\n— Que eu pisei no que fui olhar — diz, para o pai. — Que quem assobia já me viu. Que voltar com o que se sabe não é fugir.\n\nEle respira.\n\n— E que eu volto lá. De dia, com mais homens, sabendo o que procuro.\n\nEdric desce um degrau. Olha o filho mais velho da casa como não olhava desde o jantar em que Hugo quebrou a taça.\n\n— Volta. Depois de amanhã, de manhã, com os homens que precisar. Antes eu falo com a ponte dos Goldhart. — Ele já se vira para entrar, e para no meio do giro. — Hoje vocês dois jantam comigo.\n\nNa escada, um degrau acima, Greta olha o terceiro filho. Pela primeira vez, sem frieza nenhuma, só com atenção: o filho dela foi elogiado diante do pátio, e quem abriu a porta foi o filho da outra. Ela inclina a cabeça um dedo, para Dante, e entra atrás do marido.\n\nNa galeria, Mestre Ivo fala baixo com Clara; a palavra que chega lá embaixo é \"terra\". Clara não responde a ele. Desce a escada da galeria sem esperar o tutor, atravessa o pátio com a trança em coroa e o vestido erguido acima da poeira, e para diante de Dante, perto o bastante para os cavalos não ouvirem.\n\n— Mandada — diz ela, com a voz firme de quem ensaiou e decidiu não parecer ensaiada. — A carroça da minha casa sumiu naquela lama. Por quem, senhor Dante?\n\nMila, ao lado do cavalo, não tira os olhos da noiva. Aden, sentado na borda do bebedouro, inclina a cabeça para a moça, os olhos fechados.\n\n1. Dizer o que sabe e nada mais: — Não sei por quem, senhorita. Só que não foi a chuva.\n2. Prometer a ela a resposta: — Ainda não sei. Quando eu souber, a senhorita sabe primeiro.\n3. Devolver à casa dela: — Pergunte ao seu pai quem quer a estrada de Vila Alva vazia.\n4. Mandar a pergunta ao comandante: — A estrada é de Hugo. Depois de amanhã ele vai saber.\n5. Perguntar a Aden, em pensamento: — Pai, o que ela quer de verdade com isso?\n6. Outra ação (descreva)",
+  "revision_after": 77,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1070,
+    "label": "K450 Primavera 6, 17:50"
+  },
+  "assigned": {
+    "events": [
+      "E000124"
+    ],
+    "knowledge": [
+      "K0640",
+      "K0641",
+      "K0642",
+      "K0643",
+      "K0644",
+      "K0645",
+      "K0646",
+      "K0647",
+      "K0648"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T02:09:41+00:00",
+  "seal": "005389736d3dc8cee48c814569f2c199f57677308390cbe53162d7ca6353d243"
+}

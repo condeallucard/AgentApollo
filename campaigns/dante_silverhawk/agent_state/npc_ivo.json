@@ -13,15 +13,15 @@
     "Guardar Clara no solar",
     "Esperar o momento oportuno; ser de dentro da família"
   ],
-  "mood": "prudente",
+  "mood": "curioso, satisfeito",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000076",
-    "decision": "Guardião da noiva: proíbe Clara de ir ao bosque, diante de todos; fica no solar",
+    "turn": "T000079",
+    "decision": "Pelo que sabe (o arco de terra no treino, a pele fechada, o canto por cortesia): deduz em voz baixa a Clara que é leitura de terra; não pergunta nada",
     "uses_knowledge": [
-      "K0596"
+      "K0648"
     ]
   },
   "reflections": [
@@ -41,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000078"
+  "last_appearance_turn": "T000079"
 }

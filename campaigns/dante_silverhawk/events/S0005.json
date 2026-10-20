@@ -1467,6 +1467,34 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, ao entardecer, Dante diz ao pai que só fala porque é coisa da Vila, que vem primeiro; pede desculpas a Hugo por falar por cima do relatório do comandante; diz que a lama da estrada do Bosque Cinzento não era de chuva, foi mandada; e pede ao pai que pergunte a Hugo o que ele aprendeu hoje. Hugo responde ao pai: pisou no que foi olhar, quem assobia já o viu, voltar com o que se sabe não é fugir, e volta lá de dia com mais homens. Edric manda: depois de amanhã de manhã, com os homens que precisar, depois de falar com a ponte dos Goldhart; e chama os dois para jantar com ele",
+      "witnesses": [
+        "npc_greta",
+        "npc_clara",
+        "npc_ivo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "No pátio, o terceiro filho diz que a lama do Bosque Cinzento foi mandada, não era chuva, e dá a palavra a Hugo, que diz ao pai o que aprendeu; Edric manda Hugo voltar ao bosque depois de amanhã com homens",
+      "id": "E000124",
+      "turn": "T000079",
+      "day": 162005,
+      "minute": 1070,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

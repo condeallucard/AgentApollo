@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Voltar ao Bosque Cinzento com mais homens e de dia",
+    "Voltar ao Bosque Cinzento depois de amanhã com os homens",
     "Cumprir o acordo com o irmão",
-    "Não parecer fraco"
+    "Saber pelo que e por quem luta"
   ],
-  "mood": "frustrado e firme",
+  "mood": "reconhecido, firme",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000078",
-    "decision": "Orgulho e 'a estrada é minha': segue os sulcos, mas com limite que ele mesmo põe (uma hora), pela ordem do pai e pela lição; perde o rastro nas folhas e volta 'com o que sabemos'; no pátio relata como comandante, sem esconder a falha e sem citar o irmão",
+    "turn": "T000079",
+    "decision": "Perguntado em público: a piada antiga não sai; pelo acordo e pela lição ('pelo que luta'), responde ao pai o que aprendeu, assumindo a falha, e pede a volta de dia com mais homens",
     "uses_knowledge": [
-      "K0620"
+      "K0636"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000078",
+  "last_appearance_turn": "T000079",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

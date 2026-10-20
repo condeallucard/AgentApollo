@@ -3,7 +3,7 @@
     "day": 162005,
     "minute": 345
   },
-  "turns_since_npc_initiative": 3,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -185,6 +185,40 @@
       "at": "manhã",
       "agenda": true,
       "fulfilled_by": "E000113"
+    },
+    {
+      "id": "SCH0012",
+      "day": 162007,
+      "description": "Hugo volta ao Bosque Cinzento com os homens da estrada, de dia, por ordem do visconde",
+      "status": "pending",
+      "event": {
+        "type": "quest",
+        "location": "loc_bosque_cinzento",
+        "actors": [
+          "npc_hugo"
+        ],
+        "importance": 5
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0013",
+      "day": 162005,
+      "description": "Jantar de Edric com Hugo e Dante",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_edric",
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "importance": 4
+      },
+      "at": "noite",
+      "agenda": true
     }
   ]
 }
