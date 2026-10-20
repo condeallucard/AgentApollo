@@ -1,0 +1,246 @@
+{
+  "turn": "T000092",
+  "session": "S0005",
+  "base_revision": 89,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 760
+  },
+  "player_input": "/retcon aprovado por Daniel: 'Sim, refaz com o muro de fogo na estrada e o anel na pedreira.' — no 'Ninguém corre', muro de fogo silencioso na estrada velha de Wishiru à frente da carroça; o anel cantado na pedreira fica",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado do T000089 (sequência): no 'Ninguém corre', muro de fogo silencioso na estrada velha de Wishiru à frente da carroça; o anel cantado na pedreira fica"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/save_and_resume.md",
+    "universes/mushoku_tensei/rules/combat.json",
+    "universes/mushoku_tensei/rules/magic.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    "universes/mushoku_tensei/rules/checks.json"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "mirar o muro de fogo à frente da carroça, sem ver, só pelo fluxo de mana dos cinco, a centenas de passos por entre as árvores (combat.json#range_by_rank: santo, quilômetros com CON para mirar)",
+      "attribute": "CON",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+13",
+      "mode": "adv",
+      "dice": [
+        9,
+        6
+      ],
+      "kept": 9,
+      "modifier": 13,
+      "total": 22,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000016",
+      "provenance": "CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · rank fogo=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs avancado → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Retcon aprovado (Daniel, 2026-10-20: 'Sim, refaz com o muro de fogo na estrada e o anel na pedreira'). Erro de sequência da mesa no T000089: a ordem pedia barrar quem fugisse, e os cinco fugiam no 'Ninguém corre'. Feitiço: fogo santo, conjuração silenciosa (abilities.silent_casting tem fogo), muro atravessado na estrada, escala de obra santo contínua (ranks.json#work_scale: 'trecho de estrada 100m+: minutos'); alcance santo 'quilômetros (com CON para mirar)' (combat.json#range_by_rank) cobre os ~500 passos. Custo 50 mana pelo engine (3900→3850). Mira: CON contra CD 15 = ameaça C padrão (checks.json#threat_dc), escolhida porque ninguém resiste à colocação do muro (é tarefa contra o mundo) e a régua de alcance só pede CON na faixa santo; mirar sem ver uma carroça em movimento por mana, a centenas de passos entre árvores, é tarefa difícil, não fácil; o engine tratou ameaça C como Avançado e deu vantagem (fogo santo 1 rank acima), sem auto-sucesso: 22 vs 15, sucesso limpo. Contra os cinco (iniciante): fogo santo 3 ranks acima, narrativo, sem dado (ranks.json#scale_resolution): não passam do fogo. Custo: o fogo pega na samambaia seca e num pinheiro caído; Dante o segura (efeito contínuo) e a fumaça sobe à vista de longe. Retirados K0719, K0720, K0721, K0735 e o boato R0005, com conhecimento, fato e boato novos. Os cinco não têm ficha: o que viram vai no fato, não em conhecimento. O anel cantado da pedreira (cast c1 do T000090) fica. Menu do T000089 continua em aberto",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "retract": "K0719",
+      "reason": "retcon:os cinco não somem a oeste; o muro de fogo os segura na estrada (Daniel, 2026-10-20)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0735",
+      "reason": "retcon:os cinco não estavam longe; viram o muro de fogo da estrada"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0720",
+      "reason": "retcon:os cinco não somem a oeste; o muro de fogo os segura na estrada"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0721",
+      "reason": "retcon:os cinco não somem a oeste; o muro de fogo os segura na estrada"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No 'Ninguém corre' fechei a estrada velha de Wishiru com um muro de fogo, sem palavra, uns quinhentos passos a oeste: a carroça carregada parou com uma roda na valeta, os cavalos em pânico, e os cinco estão presos no trecho, com só o caminho de volta para a pedreira aberto; tenho de segurar o fogo para o mato não pegar",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Viram o meu fogo: na pedreira, Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; na estrada, os cinco da carroça; a fumaça sobe acima das faias e se vê de longe; a luz azul não saiu",
+        "about": [
+          "thread_segredo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Quando o irmão disse 'Ninguém corre', subiu um clarão laranja e fumaça a oeste, na estrada velha, e os cavalos da carroça gritaram: a carroça parou; depois ele ergueu o anel de fogo na pedreira",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "No 'Ninguém corre' Dante pôs fogo na estrada velha, sem dizer palavra, onde a carroça fugia: clarão, fumaça e cavalos gritando a oeste; a carroça parou",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A carroça dos salteadores, ainda carregada (fardos de lã sob oleado), está parada na estrada velha de Wishiru, uns quinhentos passos a oeste da pedreira do Bosque Cinzento, numa curva entre dois barrancos, com uma roda na valeta; os cinco que a levavam (sem ficha) viram o muro de fogo de Dante e estão presos no trecho, com só o caminho de volta para a pedreira aberto",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "retract": "R0005",
+      "reason": "retcon:o boato passa a contar também o muro de fogo na estrada (Daniel, 2026-10-20)"
+    },
+    {
+      "statement": "No Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, fechou a estrada velha com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama; a fumaça se viu de longe",
+      "origin": "loc_vila_alva",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Errata da sequência do T000089 (retcon aprovado por Daniel: 'Sim, refaz com o muro de fogo na estrada e o anel na pedreira'): no 'Ninguém corre', quando os cinco começavam a fugir com a carroça pela estrada velha de Wishiru, Dante, sem palavra (conjuração silenciosa), mirou pelo fluxo de mana deles, sem ver, e ergueu um muro de fogo atravessado na estrada uns quinhentos passos a oeste da pedreira, onde a estrada faz curva entre dois barrancos, correndo pelos dois lados do caminho como uma ferradura aberta para a pedreira. Os cavalos empinaram e gritaram, a carroça carregada (fardos de lã sob oleado) caiu com uma roda na valeta e parou; os cinco viram o fogo e ficaram presos no trecho, com só o caminho de volta para a pedreira aberto. O fogo pegou na samambaia seca da valeta e num pinheiro caído no barranco; Dante segurou a chama e a puxou de volta, mas uma coluna de fumaça subiu acima das faias, e ele tem de manter o muro sem deixar o mato pegar. Hugo e Mila viram o clarão laranja e a fumaça a oeste e ouviram os cavalos. O sexto, o homem da lama, que já voltava sozinho, chegou mesmo assim; o resto do T000089 segue como na errata do T000090 (canto, anel de fogo na pedreira, a fala dele), agora com Dante segurando dois fogos",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "No Bosque Cinzento o terceiro filho do visconde fechou a estrada velha de Wishiru com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Anel de muros de fogo em volta da borda, da rampa e do fundo da pedreira; o mago da lama, no alto da rampa, não atravessou o fogo e olha o chão sob os pés (a terra dele não foi fechada). Uns quinhentos passos a oeste, um muro de fogo de Dante fecha a estrada velha de Wishiru: a carroça carregada parou com uma roda na valeta, cavalos em pânico, os cinco presos no trecho; fumaça acima das faias; Dante segura os dois fogos para o mato não pegar. Hugo viu o fogo ('Fogo também'); um guarda recuou do calor, o outro encara Dante; Mila guarda o vigia. Pendente, com dado: se o mago foge por baixo e o que a lama faz contra o fogo (fogo santo vs Avançado: vantagem)"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "> **Errata do T000089, sequência (retcon aprovado pelo jogador, 20/10/2026; turno T000092).** O muro de fogo na estrada entra no \"Ninguém corre\", quando os cinco começam a fugir. O anel cantado na pedreira fica como na errata do T000090. Vale a versão abaixo do \"Ninguém corre\" até a chegada do sexto; dali em diante segue a errata do T000090, agora com Dante segurando dois fogos.\n\n— Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.\n\nHugo para no meio do passo. Os guardas se abaixam atrás da borda. Mila arrasta o vigia amordaçado para trás de uma pedra.\n\nDante não diz mais nada. Não olha para oeste, onde só há faias e o barranco da estrada velha. Segue os cinco pela mana: cinco nós mornos e pequenos que se afastam aos solavancos, e atrás deles o peso morto da carroça, que puxa os cavalos para trás a cada buraco. Ele não precisa ver. Ergue o indicador na direção deles, sem palavra.\n\n✨ muro de fogo silencioso, sem palavra, atravessado na estrada velha de Wishiru à frente da carroça que foge, mirado pelo fluxo de mana dos cinco (sem linha de visão, por entre as árvores); um trecho de estrada fechado por chama, mantido por minutos · fogo santo · silenciosa → custo 50 mana (3900→3850) · rank efetivo santo · dano 8d8\n⚙️ fogo=santo (ficha pc_dante) · custo 100 (rules/ranks.json#mana_cost[santo]) × sobrecarga 1 = 100 · coleta_mana_pura: custo herdado 100 × 0.5 → 50 (rules/origins.json#heritage.cost_reduction) · efeito: sobrecarga efetiva ×1 → rank efetivo santo, potência ×1.0 (rules/magic.json) · dano 8d8 (rules/ranks.json#spell_damage[santo])\n\n🎲 CON 1d20+13 (vantagem) = [9, 6]→9+13 = 22 vs CD 15 → SUCESSO (margem +7) · limpo\n⚙️ CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · rank fogo=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs avancado → advantage (rules/ranks.json#scale_resolution)\n\nUns quinhentos passos a oeste, onde a estrada velha faz curva entre dois barrancos, o fogo nasce do chão à frente dos cavalos. Não é fogo de mato. Ergue-se de uma vez, atravessado no caminho, mais alto que uma carroça carregada, e corre pelos dois lados da estrada, pelo alto dos barrancos, numa ferradura de chama aberta só para trás, para o lado da pedreira.\n\nDa borda, ninguém vê a estrada. Veem o clarão laranja acima das faias, e um instante depois ouvem os cavalos: o grito agudo de cavalo que empina, a madeira estalando, um homem berrando para alguém segurar as rédeas.\n\n⚖️ escala: Dante (fogo santo) vs os cinco da carroça (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado\n⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)\n\nDante sente o resto pela mana. A carroça dá um tranco e para, torta, com uma roda afundada na valeta; o peso dos fardos continua em cima dela. Os cinco nós se espalham, um para cada lado, e voltam, um por um, quando encontram fogo também nos barrancos. Depois ficam juntos, apertados uns contra os outros, no meio do trecho. Nenhum atravessa. O único caminho aberto é o de volta, para a pedreira, para ele.\n\nO fogo quer mais. Na valeta há samambaia seca do outono passado, e no barranco um pinheiro caído, cinzento de velho, e a chama morde os dois de uma vez. Dante sente o muro puxar para fora, para o mato, como cavalo que quer sair da estrada, e o segura pelas rédeas da própria mana: puxa a chama de volta para o caminho, aperta a ferradura, deixa o pinheiro só em brasa. Não pode soltar. Enquanto o muro estiver de pé, uma parte dele fica lá, na curva da estrada, segurando. Acima das faias sobe uma coluna de fumaça escura, reta, que se vê de longe.\n\nHugo olha a fumaça, depois olha o irmão, o dedo ainda erguido para o nada.\n\nMila não olha para oeste. Olha para a rampa.\n\nE então o sexto chega ao alto da rampa, sozinho, com a fumaça às costas.",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "fogo",
+      "spell_rank": "santo",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 3900,
+      "mana_after": 3850,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.0,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "muro de fogo silencioso, sem palavra, atravessado na estrada velha de Wishiru à frente da carroça que foge, mirado pelo fluxo de mana dos cinco (sem linha de visão, por entre as árvores); um trecho de estrada fechado por chama, mantido por minutos",
+      "velocidade": "no mesmo fôlego do 'Ninguém corre'",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 90,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 760,
+    "label": "K450 Primavera 8, 12:40"
+  },
+  "assigned": {
+    "events": [
+      "E000148"
+    ],
+    "knowledge": [
+      "K0736",
+      "K0737",
+      "K0738",
+      "K0739",
+      "K0740",
+      "K0741",
+      "K0742"
+    ],
+    "facts": [
+      "F0059"
+    ],
+    "rumors": [
+      "R0006"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T13:48:23+00:00",
+  "seal": "290e6fdcbc78c265f2dbfaa0cb1392af2853bf88d65762009ba9023ac25d217e"
+}

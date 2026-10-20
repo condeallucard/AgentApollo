@@ -10,19 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender o que é o irmão",
+    "Levar presos e carroça para a Vila Alva",
     "Achar quem leva as carroças",
-    "Voltar inteiro"
+    "Entender o que é o irmão"
   ],
-  "mood": "abalado, branco, sem palavras",
+  "mood": "de volta ao comando, ainda abalado com o fogo",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000089",
-    "decision": "Orgulhoso, mas no fim obedece ao irmão diante dos homens; vê a luz azul que os criados contavam e em que nunca acreditou de todo; fica branco, não puxa a espada, e diz só para o irmão: 'Era verdade'",
+    "turn": "T000093",
+    "decision": "No comando e orgulhoso, mas obedece ao irmão diante dos homens: quando Dante lhe dá a estrada e o preso, retoma a voz de quem comanda a estrada, manda os dois guardas à carroça sem ninguém entrar no fogo e prende o mago ele mesmo",
     "uses_knowledge": [
-      "K0725"
+      "K0741",
+      "K0748"
     ]
   },
   "reflections": [
@@ -44,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000089",
+  "last_appearance_turn": "T000093",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

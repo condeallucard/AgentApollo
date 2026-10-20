@@ -159,6 +159,40 @@
           "day": 162372
         }
       ],
+      "delivered": [],
+      "retracted": {
+        "turn": "T000092",
+        "reason": "retcon:o boato passa a contar também o muro de fogo na estrada (Daniel, 2026-10-20)"
+      }
+    },
+    {
+      "id": "R0006",
+      "about_event": "E000148",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "No Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, fechou a estrada velha com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama; a fumaça se viu de longe",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 162007,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 162008
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162037
+        },
+        {
+          "to": "loc_asura",
+          "day": 162097
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162372
+        }
+      ],
       "delivered": []
     }
   ]

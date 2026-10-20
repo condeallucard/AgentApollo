@@ -1053,6 +1053,42 @@
         "day": 162007,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0059",
+      "statement": "A carroça dos salteadores, ainda carregada (fardos de lã sob oleado), está parada na estrada velha de Wishiru, uns quinhentos passos a oeste da pedreira do Bosque Cinzento, numa curva entre dois barrancos, com uma roda na valeta; os cinco que a levavam (sem ficha) viram o muro de fogo de Dante e estão presos no trecho, com só o caminho de volta para a pedreira aberto",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000092",
+        "day": 162007,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0060",
+      "statement": "O mago de terra do bando do Bosque Cinzento (sem ficha) se rendeu na pedreira no dia 8 e está preso por Hugo, pulsos amarrados às costas com as palmas para cima, sentado numa pedra; diz que os cinco da carroça não sabem nada e que quem sabe é ele",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000093",
+        "day": 162007,
+        "by": "event"
+      }
     }
   ]
 }

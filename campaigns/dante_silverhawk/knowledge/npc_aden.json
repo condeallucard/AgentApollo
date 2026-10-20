@@ -637,6 +637,26 @@
         "day": 162005,
         "turn": "T000081"
       }
+    },
+    {
+      "belief": "Aden, de pé junto à rampa, voltado para oeste, diz sem ser pedido: 'O vento já foi embora.' O vento do oeste, que empurrava o fogo da estrada para o mato, cai de uma vez; a fumaça sobe reta, a chama fica quieta na curva e nos barrancos e o pinheiro caído apaga sozinho",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000150",
+      "confidence": "high",
+      "id": "K0746",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000093"
+      }
     }
   ]
 }

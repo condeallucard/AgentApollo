@@ -88,3 +88,88 @@ Hugo está com o rosto laranja de fogo. A espada dele continua na bainha. Ele ol
 Dentro do anel, junto ao fogo da rampa, Aden está de pé, e a luz das chamas passa pelo manto branco dele sem fazer sombra. A cabeça de olhos fechados está voltada para o homem do manto de barro, e não se move.
 
 > **Pendente (sem forçar):** fogo santo contra Avançado é 1 rank acima, combate com vantagem, não narrativo. Se o mago foge por baixo da terra (o fogo não fecha o chão) e o que a lama faz contra o fogo saem no próximo turno, com dado.
+
+---
+
+> **Errata do T000089, sequência (retcon aprovado pelo jogador, 20/10/2026; turno T000092).** O muro de fogo na estrada entra no "Ninguém corre", quando os cinco começam a fugir. O anel cantado na pedreira fica como na errata do T000090. Vale a versão abaixo do "Ninguém corre" até a chegada do sexto; dali em diante segue a errata do T000090, agora com Dante segurando dois fogos.
+
+— Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.
+
+Hugo para no meio do passo. Os guardas se abaixam atrás da borda. Mila arrasta o vigia amordaçado para trás de uma pedra.
+
+Dante não diz mais nada. Não olha para oeste, onde só há faias e o barranco da estrada velha. Segue os cinco pela mana: cinco nós mornos e pequenos que se afastam aos solavancos, e atrás deles o peso morto da carroça, que puxa os cavalos para trás a cada buraco. Ele não precisa ver. Ergue o indicador na direção deles, sem palavra.
+
+✨ muro de fogo silencioso, sem palavra, atravessado na estrada velha de Wishiru à frente da carroça que foge, mirado pelo fluxo de mana dos cinco (sem linha de visão, por entre as árvores); um trecho de estrada fechado por chama, mantido por minutos · fogo santo · silenciosa → custo 50 mana (3900→3850) · rank efetivo santo · dano 8d8
+⚙️ fogo=santo (ficha pc_dante) · custo 100 (rules/ranks.json#mana_cost[santo]) × sobrecarga 1 = 100 · coleta_mana_pura: custo herdado 100 × 0.5 → 50 (rules/origins.json#heritage.cost_reduction) · efeito: sobrecarga efetiva ×1 → rank efetivo santo, potência ×1.0 (rules/magic.json) · dano 8d8 (rules/ranks.json#spell_damage[santo])
+
+🎲 CON 1d20+13 (vantagem) = [9, 6]→9+13 = 22 vs CD 15 → SUCESSO (margem +7) · limpo
+⚙️ CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · rank fogo=santo → +6 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: santo vs avancado → advantage (rules/ranks.json#scale_resolution)
+
+Uns quinhentos passos a oeste, onde a estrada velha faz curva entre dois barrancos, o fogo nasce do chão à frente dos cavalos. Não é fogo de mato. Ergue-se de uma vez, atravessado no caminho, mais alto que uma carroça carregada, e corre pelos dois lados da estrada, pelo alto dos barrancos, numa ferradura de chama aberta só para trás, para o lado da pedreira.
+
+Da borda, ninguém vê a estrada. Veem o clarão laranja acima das faias, e um instante depois ouvem os cavalos: o grito agudo de cavalo que empina, a madeira estalando, um homem berrando para alguém segurar as rédeas.
+
+⚖️ escala: Dante (fogo santo) vs os cinco da carroça (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado
+⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)
+
+Dante sente o resto pela mana. A carroça dá um tranco e para, torta, com uma roda afundada na valeta; o peso dos fardos continua em cima dela. Os cinco nós se espalham, um para cada lado, e voltam, um por um, quando encontram fogo também nos barrancos. Depois ficam juntos, apertados uns contra os outros, no meio do trecho. Nenhum atravessa. O único caminho aberto é o de volta, para a pedreira, para ele.
+
+O fogo quer mais. Na valeta há samambaia seca do outono passado, e no barranco um pinheiro caído, cinzento de velho, e a chama morde os dois de uma vez. Dante sente o muro puxar para fora, para o mato, como cavalo que quer sair da estrada, e o segura pelas rédeas da própria mana: puxa a chama de volta para o caminho, aperta a ferradura, deixa o pinheiro só em brasa. Não pode soltar. Enquanto o muro estiver de pé, uma parte dele fica lá, na curva da estrada, segurando. Acima das faias sobe uma coluna de fumaça escura, reta, que se vê de longe.
+
+Hugo olha a fumaça, depois olha o irmão, o dedo ainda erguido para o nada.
+
+Mila não olha para oeste. Olha para a rampa.
+
+E então o sexto chega ao alto da rampa, sozinho, com a fumaça às costas.
+
+---
+
+*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*
+
+Dante não baixa o dedo. A oeste, o muro da estrada continua de pé na mão dele, e aqui o anel ruge em volta da rampa. Ele fala por cima do fogo, sem levantar a voz, e não olha para o irmão. Olha para o homem do manto de barro.
+
+— Hugo, a estrada é tua. Ele é teu. Prende.
+
+🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)
+⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)
+
+O homem ouve. Ouve que não é ameaça: é coisa já decidida, dita como quem passa um cavalo de uma mão para outra. Durante um fôlego, as palmas dele descem, devagar, para o chão debaixo dos pés, o único chão que o fogo não fechou. Dante não se mexe. Não precisa. O homem sente a terra ali embaixo, sente o fogo em volta, sente o outro fogo, longe, a oeste, onde estão os cinco dele, e confere a conta mais uma vez.
+
+As palmas param a um dedo do chão. Sobem.
+
+Ele se ajoelha na pedra, ergue as duas mãos abertas à altura do rosto, longe da terra, e diz, para Dante e não para Hugo:
+
+— Os da estrada não sabem nada. São braço e rédea. Quem sabe sou eu.
+
+Hugo leva um instante para se mexer. Depois se mexe como dono da estrada. Grita para os dois guardas da borda, e a voz dele volta a ser a do filho do visconde que comanda a estrada do Bosque Cinzento:
+
+— Vocês dois, pela estrada velha, para o oeste, até o fogo. A carroça está lá, e cinco homens com ela. Quem largar a faca vem amarrado. Quem não largar, vocês esperam por mim. Ninguém entra no fogo.
+
+Os guardas descem a borda correndo, pelo único lado do anel que não ruge. Dante abre o muro da rampa só o bastante para um homem passar, e Hugo passa, com a corda do vigia na mão. Amarra os pulsos do mago às costas, apertado, com as palmas viradas para cima, e o põe sentado numa pedra, os pés descalços longe do barro. O homem não resiste. Só olha, por cima do ombro de Hugo, para o fogo a oeste.
+
+Mila não sai do lado de Dante. Arrasta o vigia mais para perto, para que os dois presos fiquem à vista dela de uma vez.
+
+Quando a corda aperta, Dante deixa o anel morrer. Os muros da pedreira baixam como água que volta para o leito, e o que sobra é pedra preta de fuligem e um cheiro de forja. Na pedra não há nada que queime.
+
+Na estrada, há. O muro de lá continua de pé, e continua puxando. A samambaia da valeta ainda arde por baixo, e o pinheiro caído solta faísca a cada estalo. Um vento morno vem do oeste, empurrando a chama para dentro do mato, e Dante sente a ferradura forçar as rédeas, como cavalo que quer sair da estrada.
+
+Junto à rampa, onde o anel estava, Aden está de pé, a cabeça de olhos fechados voltada para oeste, as mangas brancas paradas ao lado do corpo. Há um som baixo, como sino abafado, e o som some.
+
+— O vento já foi embora — diz Aden.
+
+E foi. O vento do oeste cai de uma vez, como se nunca tivesse soprado. A fumaça, que deitava sobre as faias, sobe reta. A chama da estrada para de puxar para o mato e fica quieta onde Dante a pôs, presa à curva e aos barrancos, e o pinheiro caído apaga sozinho, de brasa em cinza. Dante ainda segura o muro, mas agora o segura como se segura uma porta fechada, não um cavalo.
+
+Pela mana, ele sente os dois guardas chegando à curva, e os cinco nós apertados no meio do trecho, que se viram todos para o único lado aberto, o lado de onde os guardas vêm. Ainda não decidiram nada.
+
+O homem amarrado na pedra também sente. Fecha os olhos um instante.
+
+— Me diz uma coisa, terceiro filho — fala, sem abrir os olhos. — Quanto tempo você segura aquilo lá?
+
+Hugo olha para o irmão. Não pergunta nada. Mas também espera a resposta.
+
+1. Perguntar ao mago o que só ele sabe: — Então fala. Quem compra a lã?
+2. Ir buscar a carroça com Mila: — Mila, comigo. A estrada é do Hugo; a carroça eu trago.
+3. Perguntar ao mago quem contou: — Quem te disse que eu só mexia com pedra?
+4. Falar com Hugo sobre o que os homens dele viram: — Hugo, o que os teus homens viram hoje, quem conta ao visconde sou eu.
+5. Perguntar a Aden, em pensamento: — Pai, os cinco largam a faca?
+6. Outra ação (descreva)

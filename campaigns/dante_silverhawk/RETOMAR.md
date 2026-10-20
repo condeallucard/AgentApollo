@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 8, meio-dia, pedreira velha cercada por anel de muros de FOGO (retcon T000090: Feuer Bogen = Arco de Fogo, fogo santo; errata em gm/turno_atual.md). O mago da lama (Avançado, sem ficha) no alto da rampa disse: 'Fogo. Me disseram que o terceiro filho só mexia com pedra. Que o resto era história de cocheiro' (Q2). Pendente com dado: se ele foge por baixo da terra e o que a lama faz contra o fogo (fogo santo vs Avançado = combate com vantagem). Menu do T000089 em aberto. Hugo: 'Fogo também'; boato R0005 (fogo) no lugar do R0004. Bênção de Aden DEVIDA na próxima cena em que ele aparece (PATRON_STINGY: pequena passageira ou set blessing_deferred). Clara cobra hoje. SCH0014 dia 10
-- **Escrito em:** 2026-10-20 13:29 UTC
+- **Próximo passo:** T000093 servido: mago rendido e amarrado ('quem sabe sou eu'), guardas chegando à carroça presa pelo muro de fogo da estrada (Dante ainda segura), menu de 5 opções em aberto; Clara cobra os achados de Hugo hoje; SCH0014 no dia 10; bênção de Aden dada no T000093
+- **Escrito em:** 2026-10-20 13:50 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

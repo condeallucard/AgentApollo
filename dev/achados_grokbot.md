@@ -13,6 +13,15 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000092 — CD de ameaça "mundo:C" vira um oponente Avançado e dá vantagem numa tarefa sem oponente
+- **O que houve:** a mira do muro de fogo (CON, alcance santo "com CON para mirar", combat.json#range_by_rank) foi rolada com `--dc mundo:C` (CD 15; ninguém resiste à colocação do muro). O engine (checks.py l.305: "a CD de ameaça já diz o rank da tarefa") converteu a letra C em rank Avançado e aplicou a escala: fogo santo vs Avançado, 1 rank acima, VANTAGEM. A vantagem de escala é para combate contra um oponente (ranks.json#scale_resolution); aqui não há oponente, só a dificuldade da tarefa.
+- **Por que importa:** toda tarefa "contra o mundo" de um PC com rank alto passa a ganhar vantagem ou auto-sucesso pela letra da CD, e a escolha da letra decide o dado duas vezes (pela CD e pela escala).
+- **Recomendação:** em `mundo:`, a letra só deve dar a faixa inferior narrativa (2+ ranks, como hoje), sem a vantagem de 1 rank; ou ter uma régua própria para mira e alcance (ex.: CD por distância e visibilidade em combat.json#range_by_rank). A régua de alcance hoje só diz "com CON para mirar", sem CD.
+
+### 2026-10-20 · dante_silverhawk T000092/T000093 — extras sem ficha não guardam conhecimento; feitiço contínuo não tem regra de manter
+- **Extras sem ficha:** os cinco da carroça e o mago da lama viram o fogo de Dante (testemunhas que levam o segredo), mas `know` exige portador com ficha; ficou num fato do mundo. O boato e o relógio do segredo não sabem que mais seis pessoas viram. Recomendação: um portador de grupo leve (`group:<nome>`, sem ficha completa) para conhecimento e testemunho, ou criar ficha mínima de extra ao virar testemunha.
+- **Manter feitiço contínuo:** o muro da estrada (work_scale santo contínuo, "minutos") ficou de pé enquanto Dante cantou e lançou o anel, e segue de pé no fim do T000093. Não há regra de concentração (custo por minuto, teste ao lançar outro, ao sofrer dano) nem de quantos efeitos contínuos se mantêm de uma vez; narrei como atenção presa, sem mecânica. Recomendação: uma linha em magic.json (ex.: manter é grátis até o tempo da faixa, um segundo efeito ao mesmo tempo pede CON CD 10, dano no conjurador pede CON como o canto).
+
 ### 2026-10-20 · dante_silverhawk T000090 — o mesmo feitiço sobrecarregado é "rei" no custo e no dano e "santo" na escala
 - **O que houve:** no retcon do T000089, o fogo de Dante (fogo santo na ficha) com sobrecarga ×2 e canto pleno deu, no `engine cast`, "sobrecarga efetiva ×6 → rank efetivo rei" (rules/magic.json#overcharge, SM §18: ×5 = +1 rank), com custo e dano de rei. O `engine scale --rank-of fogo`, na mesma cena, comparou o rank da FICHA (santo) com o mago Avançado: "1 rank acima, combate com vantagem" (rules/ranks.json#scale_resolution, SM §34). O mesmo lance é rei para uma coisa e santo para a outra, e nenhuma das duas regras diz qual vale quando se encontram.
 - **Regras afetadas:** rules/magic.json#overcharge e #amplification_chant (rank efetivo); rules/ranks.json#scale_resolution (narrativo com 2+ ranks); engine/checks.py run_scale (só lê o rank da ficha).

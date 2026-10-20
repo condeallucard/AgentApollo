@@ -1,0 +1,244 @@
+{
+  "turn": "T000093",
+  "session": "S0005",
+  "base_revision": 90,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 760
+  },
+  "player_input": "2. — Hugo, a estrada é tua. Ele é teu. Prende. [Intimidação: render o mago da lama e os da carroça]",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_mila"
+    ],
+    "summary": "Dante entrega o mago da lama a Hugo ('Hugo, a estrada é tua. Ele é teu. Prende.') com Intimidação; o mago se rende; Hugo prende e manda os guardas à carroça; Dante segura o muro da estrada",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    "universes/mushoku_tensei/rules/origins.json",
+    ".agents/skills/rpg-combat/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "render o mago da lama: Dante, segurando dois fogos, entrega o mago a Hugo como preso já feito ('Ele é teu. Prende.')",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intimidacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Intimidação (CAR) contra o mago da lama: vs:profissional, passiva 13 (checks.json#social_dc: mago Avançado renegado e chefe de bando, ofício treinado, abaixo de mestre de guilda); a faixa CAR 24 fica 2 acima da tarefa: sucesso automático com sobra (SM §6). O extra, escolhido pela ficção: mais fundo, o mago se oferece como o único que sabe. Fuga honesta: com o chão livre (o fogo não fecha o chão), ele baixa as palmas para fugir por baixo, pesa os dois fogos e desiste; sem combate estruturado porque a rendição saiu do teste social antes da luta (fogo santo vs Avançado seria combate com vantagem). Os cinco da estrada não ouvem Dante (500 passos): sem teste de Intimidação contra eles; seguem presos pelo muro (escala narrativa, T000092) e a rendição deles fica para quando os guardas chegarem (eles, não Dante, os enfrentam). Hugo prende (decisão dele) e manda os dois guardas. O anel da pedreira se desfaz (pedra, nada queima); o muro da estrada continua de pé, segurado por Dante. Bênção pequena de Aden, sem pedido: o vento do oeste cai e o fogo da estrada para de puxar para o mato. Clara cobra os achados de Hugo hoje. Para na decisão: o mago oferece saber, os guardas chegam à carroça",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "No comando e orgulhoso, mas obedece ao irmão diante dos homens: quando Dante lhe dá a estrada e o preso, retoma a voz de quem comanda a estrada, manda os dois guardas à carroça sem ninguém entrar no fogo e prende o mago ele mesmo",
+      "uses_knowledge": [
+        "K0741",
+        "K0748"
+      ],
+      "agent_state": {
+        "mood": "de volta ao comando, ainda abalado com o fogo",
+        "intentions": [
+          "Levar presos e carroça para a Vila Alva",
+          "Achar quem leva as carroças",
+          "Entender o que é o irmão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Leal e fria: não sai do lado de Dante e põe os dois presos à vista de uma vez",
+      "uses_knowledge": [
+        "K0742",
+        "K0749"
+      ],
+      "agent_state": {
+        "mood": "fria, alerta",
+        "intentions": [
+          "Guardar Dante",
+          "Vigiar o mago e o vigia presos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O homem da lama se rendeu quando o irmão disse 'Ele é teu. Prende.'; eu o amarrei na pedreira; ele diz que os cinco da estrada não sabem nada e que quem sabe é ele",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O mago da lama se rendeu sem lutar e está amarrado na pedreira; diz que só ele sabe; Hugo mandou os dois guardas buscar a carroça e os cinco",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O homem da lama se rendeu e diz que os cinco da estrada são só braço e rédea, que quem sabe é ele; pergunta quanto tempo eu seguro o muro da estrada",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O mago de terra do bando do Bosque Cinzento (sem ficha) se rendeu na pedreira no dia 8 e está preso por Hugo, pulsos amarrados às costas com as palmas para cima, sentado numa pedra; diz que os cinco da carroça não sabem nada e que quem sabe é ele",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na pedreira, segurando os dois fogos, Dante diz por cima do anel: 'Hugo, a estrada é tua. Ele é teu. Prende.' O homem da lama baixa as palmas para o chão debaixo dos pés (o único que o fogo não fechou), sente o fogo em volta e o da estrada, desiste, ajoelha-se com as mãos erguidas longe da terra e diz a Dante: 'Os da estrada não sabem nada. São braço e rédea. Quem sabe sou eu.' Hugo, no comando da estrada, manda os dois guardas pela estrada velha até a carroça ('Quem largar a faca vem amarrado. Quem não largar, vocês esperam por mim. Ninguém entra no fogo'); Dante abre o anel para Hugo passar; Hugo amarra os pulsos do mago às costas com as palmas para cima e o senta numa pedra, pés longe do barro; Mila guarda os dois presos. Dante deixa o anel morrer (pedra preta de fuligem). O mago pergunta: 'Quanto tempo você segura aquilo lá?'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Aden, de pé junto à rampa, voltado para oeste, diz sem ser pedido: 'O vento já foi embora.' O vento do oeste, que empurrava o fogo da estrada para o mato, cai de uma vez; a fumaça sobe reta, a chama fica quieta na curva e nos barrancos e o pinheiro caído apaga sozinho",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "o vento do oeste cai: o muro de fogo da estrada para de puxar para o mato e o pinheiro caído apaga sozinho (oferecida, sem pedido)"
+      },
+      "location": "loc_bosque_cinzento"
+    }
+  ],
+  "memory": {
+    "episodic": "Dante entrega o mago a Hugo: 'Ele é teu. Prende.' O mago se rende ('quem sabe sou eu'); Hugo o amarra e manda os guardas à carroça; Aden faz cair o vento e o fogo da estrada não pega no mato",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "meio-dia do dia 8, pedreira velha, mago amarrado; o muro de fogo ainda fecha a estrada velha",
+    "situation": "O mago da lama, rendido, sentado numa pedra com os pulsos amarrados às costas e palmas para cima; o vigia amordaçado ao lado; Mila guarda os dois; Hugo no comando. O anel da pedreira se desfez em fuligem. A oeste, o muro de fogo de Dante ainda fecha a estrada velha (vento caído, sem puxar para o mato); os dois guardas chegam à curva; os cinco, apertados no trecho, ainda não decidiram. O mago diz que só ele sabe e pergunta quanto tempo Dante segura o muro",
+    "last_image": "O homem amarrado na pedra, de olhos fechados, sentindo o fogo a oeste",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Perguntar ao mago o que só ele sabe: — Então fala. Quem compra a lã?",
+      "Ir buscar a carroça com Mila: — Mila, comigo. A estrada é do Hugo; a carroça eu trago.",
+      "Perguntar ao mago quem contou: — Quem te disse que eu só mexia com pedra?",
+      "Falar com Hugo sobre o que os homens dele viram: — Hugo, o que os teus homens viram hoje, quem conta ao visconde sou eu.",
+      "Perguntar a Aden, em pensamento: — Pai, os cinco largam a faca?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*\n\nDante não baixa o dedo. A oeste, o muro da estrada continua de pé na mão dele, e aqui o anel ruge em volta da rampa. Ele fala por cima do fogo, sem levantar a voz, e não olha para o irmão. Olha para o homem do manto de barro.\n\n— Hugo, a estrada é tua. Ele é teu. Prende.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)\n⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\nO homem ouve. Ouve que não é ameaça: é coisa já decidida, dita como quem passa um cavalo de uma mão para outra. Durante um fôlego, as palmas dele descem, devagar, para o chão debaixo dos pés, o único chão que o fogo não fechou. Dante não se mexe. Não precisa. O homem sente a terra ali embaixo, sente o fogo em volta, sente o outro fogo, longe, a oeste, onde estão os cinco dele, e confere a conta mais uma vez.\n\nAs palmas param a um dedo do chão. Sobem.\n\nEle se ajoelha na pedra, ergue as duas mãos abertas à altura do rosto, longe da terra, e diz, para Dante e não para Hugo:\n\n— Os da estrada não sabem nada. São braço e rédea. Quem sabe sou eu.\n\nHugo leva um instante para se mexer. Depois se mexe como dono da estrada. Grita para os dois guardas da borda, e a voz dele volta a ser a do filho do visconde que comanda a estrada do Bosque Cinzento:\n\n— Vocês dois, pela estrada velha, para o oeste, até o fogo. A carroça está lá, e cinco homens com ela. Quem largar a faca vem amarrado. Quem não largar, vocês esperam por mim. Ninguém entra no fogo.\n\nOs guardas descem a borda correndo, pelo único lado do anel que não ruge. Dante abre o muro da rampa só o bastante para um homem passar, e Hugo passa, com a corda do vigia na mão. Amarra os pulsos do mago às costas, apertado, com as palmas viradas para cima, e o põe sentado numa pedra, os pés descalços longe do barro. O homem não resiste. Só olha, por cima do ombro de Hugo, para o fogo a oeste.\n\nMila não sai do lado de Dante. Arrasta o vigia mais para perto, para que os dois presos fiquem à vista dela de uma vez.\n\nQuando a corda aperta, Dante deixa o anel morrer. Os muros da pedreira baixam como água que volta para o leito, e o que sobra é pedra preta de fuligem e um cheiro de forja. Na pedra não há nada que queime.\n\nNa estrada, há. O muro de lá continua de pé, e continua puxando. A samambaia da valeta ainda arde por baixo, e o pinheiro caído solta faísca a cada estalo. Um vento morno vem do oeste, empurrando a chama para dentro do mato, e Dante sente a ferradura forçar as rédeas, como cavalo que quer sair da estrada.\n\nJunto à rampa, onde o anel estava, Aden está de pé, a cabeça de olhos fechados voltada para oeste, as mangas brancas paradas ao lado do corpo. Há um som baixo, como sino abafado, e o som some.\n\n— O vento já foi embora — diz Aden.\n\nE foi. O vento do oeste cai de uma vez, como se nunca tivesse soprado. A fumaça, que deitava sobre as faias, sobe reta. A chama da estrada para de puxar para o mato e fica quieta onde Dante a pôs, presa à curva e aos barrancos, e o pinheiro caído apaga sozinho, de brasa em cinza. Dante ainda segura o muro, mas agora o segura como se segura uma porta fechada, não um cavalo.\n\nPela mana, ele sente os dois guardas chegando à curva, e os cinco nós apertados no meio do trecho, que se viram todos para o único lado aberto, o lado de onde os guardas vêm. Ainda não decidiram nada.\n\nO homem amarrado na pedra também sente. Fecha os olhos um instante.\n\n— Me diz uma coisa, terceiro filho — fala, sem abrir os olhos. — Quanto tempo você segura aquilo lá?\n\nHugo olha para o irmão. Não pergunta nada. Mas também espera a resposta.\n\n1. Perguntar ao mago o que só ele sabe: — Então fala. Quem compra a lã?\n2. Ir buscar a carroça com Mila: — Mila, comigo. A estrada é do Hugo; a carroça eu trago.\n3. Perguntar ao mago quem contou: — Quem te disse que eu só mexia com pedra?\n4. Falar com Hugo sobre o que os homens dele viram: — Hugo, o que os teus homens viram hoje, quem conta ao visconde sou eu.\n5. Perguntar a Aden, em pensamento: — Pai, os cinco largam a faca?\n6. Outra ação (descreva)",
+  "revision_after": 91,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 770,
+    "label": "K450 Primavera 8, 12:50"
+  },
+  "assigned": {
+    "events": [
+      "E000149",
+      "E000150"
+    ],
+    "knowledge": [
+      "K0743",
+      "K0744",
+      "K0745",
+      "K0746",
+      "K0747",
+      "K0748",
+      "K0749",
+      "K0750"
+    ],
+    "facts": [
+      "F0060"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T13:50:30+00:00",
+  "seal": "5ef8b858d95abe77d3769adfca8ff64139fc53c598e4f893eadd581b77092df2"
+}

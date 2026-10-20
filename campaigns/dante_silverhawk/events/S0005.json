@@ -2008,6 +2008,77 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Errata da sequência do T000089 (retcon aprovado por Daniel: 'Sim, refaz com o muro de fogo na estrada e o anel na pedreira'): no 'Ninguém corre', quando os cinco começavam a fugir com a carroça pela estrada velha de Wishiru, Dante, sem palavra (conjuração silenciosa), mirou pelo fluxo de mana deles, sem ver, e ergueu um muro de fogo atravessado na estrada uns quinhentos passos a oeste da pedreira, onde a estrada faz curva entre dois barrancos, correndo pelos dois lados do caminho como uma ferradura aberta para a pedreira. Os cavalos empinaram e gritaram, a carroça carregada (fardos de lã sob oleado) caiu com uma roda na valeta e parou; os cinco viram o fogo e ficaram presos no trecho, com só o caminho de volta para a pedreira aberto. O fogo pegou na samambaia seca da valeta e num pinheiro caído no barranco; Dante segurou a chama e a puxou de volta, mas uma coluna de fumaça subiu acima das faias, e ele tem de manter o muro sem deixar o mato pegar. Hugo e Mila viram o clarão laranja e a fumaça a oeste e ouviram os cavalos. O sexto, o homem da lama, que já voltava sozinho, chegou mesmo assim; o resto do T000089 segue como na errata do T000090 (canto, anel de fogo na pedreira, a fala dele), agora com Dante segurando dois fogos",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6,
+      "public_summary": "No Bosque Cinzento o terceiro filho do visconde fechou a estrada velha de Wishiru com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama",
+      "id": "E000148",
+      "turn": "T000092",
+      "day": 162007,
+      "minute": 760,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na pedreira, segurando os dois fogos, Dante diz por cima do anel: 'Hugo, a estrada é tua. Ele é teu. Prende.' O homem da lama baixa as palmas para o chão debaixo dos pés (o único que o fogo não fechou), sente o fogo em volta e o da estrada, desiste, ajoelha-se com as mãos erguidas longe da terra e diz a Dante: 'Os da estrada não sabem nada. São braço e rédea. Quem sabe sou eu.' Hugo, no comando da estrada, manda os dois guardas pela estrada velha até a carroça ('Quem largar a faca vem amarrado. Quem não largar, vocês esperam por mim. Ninguém entra no fogo'); Dante abre o anel para Hugo passar; Hugo amarra os pulsos do mago às costas com as palmas para cima e o senta numa pedra, pés longe do barro; Mila guarda os dois presos. Dante deixa o anel morrer (pedra preta de fuligem). O mago pergunta: 'Quanto tempo você segura aquilo lá?'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "id": "E000149",
+      "turn": "T000093",
+      "day": 162007,
+      "minute": 770,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, de pé junto à rampa, voltado para oeste, diz sem ser pedido: 'O vento já foi embora.' O vento do oeste, que empurrava o fogo da estrada para o mato, cai de uma vez; a fumaça sobe reta, a chama fica quieta na curva e nos barrancos e o pinheiro caído apaga sozinho",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "o vento do oeste cai: o muro de fogo da estrada para de puxar para o mato e o pinheiro caído apaga sozinho (oferecida, sem pedido)"
+      },
+      "location": "loc_bosque_cinzento",
+      "id": "E000150",
+      "turn": "T000093",
+      "day": 162007,
+      "minute": 770,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

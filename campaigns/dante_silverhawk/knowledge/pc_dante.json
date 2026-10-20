@@ -3243,6 +3243,10 @@
       "learned": {
         "day": 162007,
         "turn": "T000089"
+      },
+      "retracted": {
+        "turn": "T000092",
+        "reason": "retcon:os cinco não somem a oeste; o muro de fogo os segura na estrada (Daniel, 2026-10-20)"
       }
     },
     {
@@ -3365,6 +3369,124 @@
       "learned": {
         "day": 162007,
         "turn": "T000090"
+      },
+      "retracted": {
+        "turn": "T000092",
+        "reason": "retcon:os cinco não estavam longe; viram o muro de fogo da estrada"
+      }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde fechou a estrada velha de Wishiru com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000148",
+      "confidence": "high",
+      "id": "K0738",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "No 'Ninguém corre' fechei a estrada velha de Wishiru com um muro de fogo, sem palavra, uns quinhentos passos a oeste: a carroça carregada parou com uma roda na valeta, os cavalos em pânico, e os cinco estão presos no trecho, com só o caminho de volta para a pedreira aberto; tenho de segurar o fogo para o mato não pegar",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0739",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Viram o meu fogo: na pedreira, Hugo, Mila, os dois guardas da borda, o vigia e o homem da lama; na estrada, os cinco da carroça; a fumaça sobe acima das faias e se vê de longe; a luz azul não saiu",
+      "about": [
+        "thread_segredo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Na pedreira, segurando os dois fogos, Dante diz por cima do anel: 'Hugo, a estrada é tua. Ele é teu. Prende.' O homem da lama baixa as palmas para o chão debaixo dos pés (o único que o fogo não fechou), sente o fogo em volta e o da estrada, desiste, ajoelha-se com as mãos erguidas longe da terra e diz a Dante: 'Os da estrada não sabem nada. São braço e rédea. Quem sabe sou eu.' Hugo, no comando da estrada, manda os dois guardas pela estrada velha até a carroça ('Quem largar a faca vem amarrado. Quem não largar, vocês esperam por mim. Ninguém entra no fogo'); Dante abre o anel para Hugo passar; Hugo amarra os pulsos do mago às costas com as palmas para cima e o senta numa pedra, pés longe do barro; Mila guarda os dois presos. Dante deixa o anel morrer (pedra preta de fuligem). O mago pergunta: 'Quanto tempo você segura aquilo lá?'",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0743",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Aden, de pé junto à rampa, voltado para oeste, diz sem ser pedido: 'O vento já foi embora.' O vento do oeste, que empurrava o fogo da estrada para o mato, cai de uma vez; a fumaça sobe reta, a chama fica quieta na curva e nos barrancos e o pinheiro caído apaga sozinho",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000150",
+      "confidence": "high",
+      "id": "K0747",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "O homem da lama se rendeu e diz que os cinco da estrada são só braço e rédea, que quem sabe é ele; pergunta quanto tempo eu seguro o muro da estrada",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0750",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000093"
       }
     }
   ]

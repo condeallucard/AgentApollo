@@ -1,32 +1,32 @@
 {
   "location": "loc_bosque_cinzento",
-  "time_label": "meio-dia do dia 8, pedreira velha cercada pelo anel de luz",
+  "time_label": "meio-dia do dia 8, pedreira velha, mago amarrado; o muro de fogo ainda fecha a estrada velha",
   "present": [
     "pc_dante",
     "npc_hugo",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Anel de muros de fogo em volta da borda, da rampa e do fundo da pedreira; o mago da lama, no alto da rampa, não atravessou o fogo e olha o chão sob os pés (a terra dele não foi fechada). Hugo viu o fogo ('Fogo também'); um guarda recuou do calor, o outro encara Dante; Mila guarda o vigia. Os cinco fugiram com a carroça. Pendente, com dado: se o mago foge por baixo e o que a lama faz contra o fogo (fogo santo vs Avançado: vantagem)",
+  "situation": "O mago da lama, rendido, sentado numa pedra com os pulsos amarrados às costas e palmas para cima; o vigia amordaçado ao lado; Mila guarda os dois; Hugo no comando. O anel da pedreira se desfez em fuligem. A oeste, o muro de fogo de Dante ainda fecha a estrada velha (vento caído, sem puxar para o mato); os dois guardas chegam à curva; os cinco, apertados no trecho, ainda não decidiram. O mago diz que só ele sabe e pergunta quanto tempo Dante segura o muro",
   "recent": [
-    "Pedreira velha a oeste do Bosque Cinzento: carcaças de carroça, uma com o cervo dos Goldhart; rampa com rodas frescas para a estrada velha de Wishiru; um vigia com apito de osso olha Hugo",
-    "Na pedreira: o vigia apita, o oeste responde; Mila o pega vivo; cinco fogem com a carroça pela estrada velha de Wishiru e um de mana funda volta, sozinho, para a pedreira",
     "Feuer Bogen na pedreira: muros de luz azul em anel prendem o homem da lama; ele diz 'estrela azul, me disseram que era história de cocheiro'; Hugo: 'Era verdade'; os cinco fogem com a carroça",
     "Retcon aprovado do T000089: Feuer Bogen era magia de FOGO (fogo santo da ficha), não o Qual Kreis da Herança",
-    "Correção da ficha (mesa): o efeito do Qual Kreis segue o cânone de Bleach"
+    "Correção da ficha (mesa): o efeito do Qual Kreis segue o cânone de Bleach",
+    "Retcon aprovado do T000089 (sequência): no 'Ninguém corre', muro de fogo silencioso na estrada velha de Wishiru à frente da carroça; o anel cantado na pedreira fica",
+    "Dante entrega o mago a Hugo: 'Ele é teu. Prende.' O mago se rende ('quem sabe sou eu'); Hugo o amarra e manda os guardas à carroça; Aden faz cair o vento e o fogo da estrada não pega no mato"
   ],
-  "last_image": "O homem do manto de barro olhando o chão sob os pés descalços, dentro do anel de fogo",
+  "last_image": "O homem amarrado na pedra, de olhos fechados, sentindo o fogo a oeste",
   "pending_menu": {
     "options": [
-      "Mandar o mago descer: — Desce. Devagar, com as mãos longe do chão.",
-      "Dar a presa a Hugo: — Hugo, a estrada é tua. Ele é teu. Prende.",
-      "Perguntar ao mago: — Quem te disse que era história de cocheiro?",
-      "Falar com os guardas primeiro: — Olhem para mim. O que viram hoje, contam ao meu pai e a mais ninguém.",
-      "Perguntar a Aden, em pensamento: — Pai, ele ainda guarda alguma coisa na mão?"
+      "Perguntar ao mago o que só ele sabe: — Então fala. Quem compra a lã?",
+      "Ir buscar a carroça com Mila: — Mila, comigo. A estrada é do Hugo; a carroça eu trago.",
+      "Perguntar ao mago quem contou: — Quem te disse que eu só mexia com pedra?",
+      "Falar com Hugo sobre o que os homens dele viram: — Hugo, o que os teus homens viram hoje, quem conta ao visconde sou eu.",
+      "Perguntar a Aden, em pensamento: — Pai, os cinco largam a faca?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000089"
+    "served_turn": "T000093"
   },
   "pending_question": null,
-  "updated_turn": "T000091"
+  "updated_turn": "T000093"
 }
