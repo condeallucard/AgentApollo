@@ -1872,6 +1872,72 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na borda da pedreira Dante diz baixo a Mila: 'Deixa ele. Quero ver para onde o assobio manda os outros.' E lhe ordena, em poucas palavras, esperar o apito, contornar pela esquerda e trazer o vigia, vivo se der",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 3,
+      "id": "E000142",
+      "turn": "T000088",
+      "day": 162007,
+      "minute": 755,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "O vigia apita; Hugo se abaixa com os guardas. A resposta vem do oeste, a uns quatrocentos passos, na estrada velha de Wishiru: dois apitos curtos. Dante sente pelo fluxo de mana seis pessoas ali: cinco de mana comum fogem para oeste com uma carroça carregada; a sexta, de mana muito mais funda, presa ao chão, separa-se e volta andando devagar para a pedreira",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "public_summary": "O vigia apitou e veio resposta do oeste, dois apitos curtos, da estrada velha de Wishiru",
+      "id": "E000143",
+      "turn": "T000088",
+      "day": 162007,
+      "minute": 755,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Mila, contornando pela esquerda sem ser vista, espera o vigia ao pé da encosta de trás; tira-lhe a faca, derruba-o, torce-lhe o braço e cala-lhe a boca, e o traz vivo e inteiro, amordaçado com o cordão do apito, aos pés de Dante: 'Um. Faca e apito. Nada mais.'",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "id": "E000144",
+      "turn": "T000088",
+      "day": 162007,
+      "minute": 755,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

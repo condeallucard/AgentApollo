@@ -954,6 +954,63 @@
         "day": 162007,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Na borda da pedreira Dante diz baixo a Mila: 'Deixa ele. Quero ver para onde o assobio manda os outros.' E lhe ordena, em poucas palavras, esperar o apito, contornar pela esquerda e trazer o vigia, vivo se der",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000142",
+      "confidence": "high",
+      "id": "K0710",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "Mila, contornando pela esquerda sem ser vista, espera o vigia ao pé da encosta de trás; tira-lhe a faca, derruba-o, torce-lhe o braço e cala-lhe a boca, e o traz vivo e inteiro, amordaçado com o cordão do apito, aos pés de Dante: 'Um. Faca e apito. Nada mais.'",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000144",
+      "confidence": "high",
+      "id": "K0715",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "Peguei o vigia da pedreira vivo: faca e apito de osso, nada mais",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0718",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
     }
   ]
 }

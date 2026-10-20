@@ -10,21 +10,20 @@
   ],
   "plan": null,
   "intentions": [
+    "Pegar a carroça na estrada velha",
     "Achar quem leva as carroças",
-    "Ter o irmão do lado",
     "Voltar inteiro"
   ],
-  "mood": "tenso, com raiva contida",
+  "mood": "ferido no orgulho, com pressa",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Comandante da estrada e iniciativa vencida: decide sozinho deixar os cavalos com dois guardas e Otto e seguir a pé e calado; sem olho de caçador, segue por teimosia; diante da carroça dos Goldhart fica quieto e diz por onde a rampa sai",
+    "turn": "T000088",
+    "decision": "No comando e orgulhoso: escurece por saber que o irmão combinou a captura sem ele, mas ouve a resposta do oeste e quer correr atrás da carroça antes que suma",
     "uses_knowledge": [
-      "K0669",
-      "K0662",
-      "K0706"
+      "K0698",
+      "K0717"
     ]
   },
   "reflections": [
@@ -46,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000087",
+  "last_appearance_turn": "T000088",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

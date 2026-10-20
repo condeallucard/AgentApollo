@@ -11,20 +11,21 @@
   "plan": null,
   "intentions": [
     "Guardar Dante no bosque",
+    "Vigiar o vigia preso",
     "Vigiar o mago"
   ],
-  "mood": "alerta",
+  "mood": "fria, satisfeita",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "Guardar Dante no bosque: antes do portão confere a coluna (quatro guardas, cordas, água) e toma sozinha o lugar meio corpo atrás dele, a mão no punho",
+    "turn": "T000088",
+    "decision": "Leal até o osso e de relatório curto: obedece sem discutir, contorna, pega o vigia sem deixá-lo gritar e o traz vivo como pedido",
     "uses_knowledge": [
-      "K0643"
+      "K0707"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000087"
+  "last_appearance_turn": "T000088"
 }

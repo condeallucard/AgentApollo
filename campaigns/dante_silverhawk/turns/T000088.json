@@ -1,0 +1,273 @@
+{
+  "turn": "T000088",
+  "session": "S0005",
+  "base_revision": 85,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 745
+  },
+  "player_input": "— Deixa ele. Quero ver para onde o assobio manda os outros. (+ ordem a Mila: depois do apito, emboscar o vigia e trazê-lo, vivo se der; Percepção no apito)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_mila",
+      "npc_hugo"
+    ],
+    "summary": "Dante deixa o vigia apitar e manda Mila contornar e trazê-lo vivo; ouve a resposta do oeste e sente seis na estrada velha: cinco fogem com a carroça, um de mana funda volta para a pedreira",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    ".agents/skills/rpg-combat/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "No apito: para onde manda os outros, quem responde e de que lado (salteadores veteranos que andam calados; passiva de furtividade profissional)",
+      "attribute": "CON",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 7,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_mila",
+      "purpose": "Mila contorna pela esquerda até a saliência sem ser vista pelo vigia (passiva de percepção de salteador veterano)",
+      "attribute": "AGI",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "furtividade",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 3,
+      "total": 23,
+      "margin": 10,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000015",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 16 → mod +3 (ficha npc_mila) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Percepção de Dante no apito: feito casual por escala (2 faixas acima da passiva profissional 13; SM §6), que vale como sucesso com sobra e sempre dá UMA coisa a mais (leitura de Daniel = SM §6): mais alvos — a conta e o lugar dos seis e qual deles não foge. Mila: Furtividade 23 vs 13, crítico com sobra (mais rápido); a captura do vigia (salteador comum, rank iniciante, sem ficha) vai por escala, Mila espada Avançado 2+ ranks acima: narrativa, sem combate estruturado nem dado (ranks.json#scale_resolution; rpg-combat passo 1); vivo e inteiro. Nada de magia à vista. O sexto (mana funda, presa ao chão) não é nomeado: a verdade F0007 fica de fora. O vigia preso ainda sem ficha (ganha ficha se for interrogado com teste). Aden presente sem agir, gap 6 desde T000081. Clara cobra hoje. Para na decisão: o sexto vem, Hugo quer correr",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Leal até o osso e de relatório curto: obedece sem discutir, contorna, pega o vigia sem deixá-lo gritar e o traz vivo como pedido",
+      "uses_knowledge": [
+        "K0707"
+      ],
+      "agent_state": {
+        "mood": "fria, satisfeita",
+        "intentions": [
+          "Guardar Dante no bosque",
+          "Vigiar o vigia preso",
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "No comando e orgulhoso: escurece por saber que o irmão combinou a captura sem ele, mas ouve a resposta do oeste e quer correr atrás da carroça antes que suma",
+      "uses_knowledge": [
+        "K0698",
+        "K0717"
+      ],
+      "agent_state": {
+        "mood": "ferido no orgulho, com pressa",
+        "intentions": [
+          "Pegar a carroça na estrada velha",
+          "Achar quem leva as carroças",
+          "Voltar inteiro"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na estrada velha de Wishiru, a oeste da pedreira, eram seis: cinco de mana comum fogem para oeste com uma carroça carregada; um de mana muito mais funda, presa ao chão, volta sozinho e devagar para a pedreira",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O vigia apitou e responderam do oeste, da estrada velha de Wishiru, com dois apitos curtos; Mila pegou o vigia vivo, combinado pelo irmão sem me dizer",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Peguei o vigia da pedreira vivo: faca e apito de osso, nada mais",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na borda da pedreira Dante diz baixo a Mila: 'Deixa ele. Quero ver para onde o assobio manda os outros.' E lhe ordena, em poucas palavras, esperar o apito, contornar pela esquerda e trazer o vigia, vivo se der",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 3
+    },
+    {
+      "type": "encounter",
+      "summary": "O vigia apita; Hugo se abaixa com os guardas. A resposta vem do oeste, a uns quatrocentos passos, na estrada velha de Wishiru: dois apitos curtos. Dante sente pelo fluxo de mana seis pessoas ali: cinco de mana comum fogem para oeste com uma carroça carregada; a sexta, de mana muito mais funda, presa ao chão, separa-se e volta andando devagar para a pedreira",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "public_summary": "O vigia apitou e veio resposta do oeste, dois apitos curtos, da estrada velha de Wishiru"
+    },
+    {
+      "type": "combat",
+      "summary": "Mila, contornando pela esquerda sem ser vista, espera o vigia ao pé da encosta de trás; tira-lhe a faca, derruba-o, torce-lhe o braço e cala-lhe a boca, e o traz vivo e inteiro, amordaçado com o cordão do apito, aos pés de Dante: 'Um. Faca e apito. Nada mais.'",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Na pedreira: o vigia apita, o oeste responde; Mila o pega vivo; cinco fogem com a carroça pela estrada velha de Wishiru e um de mana funda volta, sozinho, para a pedreira",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "meio-dia do dia 8, borda da pedreira velha",
+    "situation": "Vigia preso e amordaçado aos pés de Dante; Hugo de pé quer correr atrás da carroça; dois guardas na borda; Otto, dois guardas e os cavalos no ponto da lama. Na estrada velha a oeste, cinco fogem com a carroça e um de mana funda vem devagar para a pedreira; só Dante (e Aden) o sentem",
+    "last_image": "Aden de cabeça voltada para o oeste",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Contar a Hugo o que vem: — Hugo, cinco fogem com a carroça. Um volta para cá, sozinho. Acho que é esse que faz a lama.",
+      "Deixar a estrada com Hugo: — A estrada é tua. Cinco com a carroça a oeste, um vindo. Manda.",
+      "Segurar todos na borda: — Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.",
+      "Perguntar ao vigia: — Quem é o que volta?",
+      "Perguntar a Aden, em pensamento: — Pai, o que vem é o que mandou a lama?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_otto",
+    "npc_clara",
+    "loc_bosque_cinzento",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*\n\nMila viu para onde os olhos de Dante foram. A mão dela já está no punho da espada curta, e o corpo inteiro pergunta sem palavra nenhuma.\n\n— Deixa ele — diz Dante, baixo. — Quero ver para onde o assobio manda os outros.\n\nMila não discute. Ele se inclina um palmo para ela e dá a ordem em poucas palavras, no mesmo tom: que espere o apito; que dê a volta pela esquerda enquanto todos olham para o som; que traga o homem de volta, vivo, se der.\n\nEla some no mato sem mexer uma folha.\n\n🎲 AGI 1d20+3 = [20]+3 = 23 vs CD 13 → SUCESSO CRÍTICO (margem +10) · com sobra\n⚙️ Furtividade → AGI (rules/checks.json#skills) · AGI 16 → mod +3 (ficha npc_mila) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)\n\nHugo não viu nada disso. Está olhando a carroça do cervo lá embaixo, com o maxilar duro.\n\nDo outro lado da pedreira, o apito de osso sobe ao lábio do vigia. O som que sai é fino, comprido, feio: atravessa a pedreira, bate nas paredes de pedra e corre para oeste por cima das árvores.\n\nHugo se joga de joelhos na borda e puxa os dois guardas pelo gibão.\n\n— Abaixa!\n\nDante não se abaixa. Escuta.\n\n🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)\n⚙️ Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\nA resposta vem do oeste, pela rampa e além dela, de onde as marcas de roda somem entre as árvores: dois apitos curtos, a uns quatrocentos passos, na estrada velha de Wishiru. Não é chamado. É aviso recebido.\n\nE Dante sente o resto pelo fluxo de mana, como sente quantas pessoas há atrás de uma porta fechada. Ali, na estrada velha, seis. Cinco são pouca coisa, mana de gente comum, e se juntam depressa em volta de um peso parado que só pode ser uma carroça carregada; um estalo de rédea, e o peso começa a andar, para oeste, para longe. O sexto não. O sexto tem mana como um poço tem água: muito mais funda que a dos outros cinco juntos, e quieta, e grudada no chão como raiz. Os cinco fogem com a carroça. O sexto se separa deles, sem pressa, e vem andando de volta pela estrada velha, na direção da pedreira.\n\nDo outro lado, o vigia já largou o apito e escorrega de costas da saliência para fugir pela encosta de trás.\n\nNão chega ao pé da encosta. Mila está lá antes dele, saída de trás do pinheiro torto como se tivesse crescido ali. Ele vê a lâmina quando ela já está na garganta dele. A faca do homem cai na pedra antes de ele entender que a puxou; o joelho de Mila dobra o dele; o braço dele vai parar torcido nas costas. Ele abre a boca para gritar e a mão livre dela a fecha.\n\n⚖️ escala: npc_mila (espada avancado) vs oponente (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado (rules/ranks.json#scale_resolution; sem dado)\n\nUm minuto depois ela o traz pela borda da pedreira, curvado, a boca amordaçada com o próprio cordão do apito, vivo e inteiro, a não ser pelo orgulho. É magro, barba de semanas, as botas cheias da mesma lama seca da estrada. Mila o põe de joelhos aos pés de Dante e fala curto, como relatório:\n\n— Um. Faca e apito. Nada mais.\n\nHugo olha para o homem, depois para Mila, depois para o irmão. Entende que aquilo foi combinado sem ele, e por um instante a cara dele escurece. Mas o ouvido de Hugo também pegou os dois apitos do oeste.\n\n— Eles responderam — diz. — Lá da estrada velha. — Já está de pé, a mão na espada. — Se a gente correr, pega a carroça antes que suma.\n\nEntre as árvores, do lado da rampa, Aden virou a cabeça para o oeste. Os olhos fechados estão voltados para a mesma coisa que Dante sente vindo: devagar, sozinha, funda como um poço.\n\n1. Contar a Hugo o que vem: — Hugo, cinco fogem com a carroça. Um volta para cá, sozinho. Acho que é esse que faz a lama.\n2. Deixar a estrada com Hugo: — A estrada é tua. Cinco com a carroça a oeste, um vindo. Manda.\n3. Segurar todos na borda: — Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.\n4. Perguntar ao vigia: — Quem é o que volta?\n5. Perguntar a Aden, em pensamento: — Pai, o que vem é o que mandou a lama?\n6. Outra ação (descreva)",
+  "revision_after": 86,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 755,
+    "label": "K450 Primavera 8, 12:35"
+  },
+  "assigned": {
+    "events": [
+      "E000142",
+      "E000143",
+      "E000144"
+    ],
+    "knowledge": [
+      "K0709",
+      "K0710",
+      "K0711",
+      "K0712",
+      "K0713",
+      "K0714",
+      "K0715",
+      "K0716",
+      "K0717",
+      "K0718"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T12:37:00+00:00",
+  "seal": "e0aa996895f6c8a1148158c107bf7a3bc2b67bafb7c880ff71037869af1b19c4"
+}

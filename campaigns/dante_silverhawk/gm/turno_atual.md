@@ -1,46 +1,52 @@
-*Bosque Cinzento, a oeste da estrada do Sul · primavera de K450, dia 8 · da manhã ao meio-dia*
+*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · meio-dia*
 
-Dante para ao lado do irmão, os olhos no rastro seco.
+Mila viu para onde os olhos de Dante foram. A mão dela já está no punho da espada curta, e o corpo inteiro pergunta sem palavra nenhuma.
 
-— Do teu lado. Vai na frente, eu olho o que você não olha.
+— Deixa ele — diz Dante, baixo. — Quero ver para onde o assobio manda os outros.
 
-Hugo não sorri, mas os ombros dele descem um dedo. Vira-se para os guardas e decide antes que alguém pergunte: dois ficam com os cavalos e a mula no ponto da lama, com Otto; os outros dois vêm a pé, em dupla, dez passos atrás. Cavalo em mato fechado faz barulho, e o barulho, aqui, alguém já ouviu uma vez.
+Mila não discute. Ele se inclina um palmo para ela e dá a ordem em poucas palavras, no mesmo tom: que espere o apito; que dê a volta pela esquerda enquanto todos olham para o som; que traga o homem de volta, vivo, se der.
 
-— A pé — diz. — E calados.
+Ela some no mato sem mexer uma folha.
 
-Os sulcos secos saem da estrada para oeste e se perdem logo nas placas de lama rachada. Hugo se agacha, levanta, anda, agacha de novo. Não tem olho de caçador, e sabe disso; tem teimosia. Procura o que a lama não apagou: a casca ralada de um tronco na altura de um eixo, um galho baixo quebrado para o mesmo lado, duas pedras viradas com a face úmida para cima.
+🎲 AGI 1d20+3 = [20]+3 = 23 vs CD 13 → SUCESSO CRÍTICO (margem +10) · com sobra
+⚙️ Furtividade → AGI (rules/checks.json#skills) · AGI 16 → mod +3 (ficha npc_mila) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)
 
-🎲 INT 1d20+0 = [15]+0 = 15 vs CD 15 → SUCESSO (margem +0) · raspando
-⚙️ Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_hugo) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)
+Hugo não viu nada disso. Está olhando a carroça do cervo lá embaixo, com o maxilar duro.
 
-Acha. Mas acha devagar. Duas vezes perde a trilha e volta até a última marca certa, e na segunda volta xinga baixo, para si, e recomeça sem pedir ajuda. A manhã vai embora entre um galho e outro. O sol, que não se vê, passa do meio do céu sem que ninguém perceba; percebem quando a fome chega.
+Do outro lado da pedreira, o apito de osso sobe ao lábio do vigia. O som que sai é fino, comprido, feio: atravessa a pedreira, bate nas paredes de pedra e corre para oeste por cima das árvores.
 
-Dante anda ao lado, sem olhar o chão. Olha o resto: as copas, as pedras grandes, o vão entre os troncos, o que respira. Mila vem meio corpo atrás dele, sem barulho. Aden vai um pouco à frente dos dois, entre as árvores, o manto branco sem tocar folha nenhuma.
+Hugo se joga de joelhos na borda e puxa os dois guardas pelo gibão.
+
+— Abaixa!
+
+Dante não se abaixa. Escuta.
 
 🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · com sobra (2 faixas acima)
 ⚙️ Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)
 
-O chão começa a subir e a ficar de pedra. As árvores rareiam. Hugo afasta um último arbusto e para com o braço estendido, a mão aberta, e os guardas param atrás dele.
+A resposta vem do oeste, pela rampa e além dela, de onde as marcas de roda somem entre as árvores: dois apitos curtos, a uns quatrocentos passos, na estrada velha de Wishiru. Não é chamado. É aviso recebido.
 
-À frente, o bosque acaba num corte. É uma pedreira velha: um buraco largo aberto na encosta, paredes de pedra cinzenta em degraus, mato crescendo nas fendas, e lá embaixo um chão plano onde a luz finalmente chega. No chão, três carcaças de carroça. Sem rodas, sem toldo, sem carga, os varais serrados. Na tábua lateral da mais nova, meio raspado mas inteiro, um cervo pintado de amarelo.
+E Dante sente o resto pelo fluxo de mana, como sente quantas pessoas há atrás de uma porta fechada. Ali, na estrada velha, seis. Cinco são pouca coisa, mana de gente comum, e se juntam depressa em volta de um peso parado que só pode ser uma carroça carregada; um estalo de rédea, e o peso começa a andar, para oeste, para longe. O sexto não. O sexto tem mana como um poço tem água: muito mais funda que a dos outros cinco juntos, e quieta, e grudada no chão como raiz. Os cinco fogem com a carroça. O sexto se separa deles, sem pressa, e vem andando de volta pela estrada velha, na direção da pedreira.
 
-Hugo fica muito quieto.
+Do outro lado, o vigia já largou o apito e escorrega de costas da saliência para fugir pela encosta de trás.
 
-Do lado oposto, uma rampa de terra sobe da pedreira e some entre as árvores, para oeste. Nela, marcas de roda. Frescas, fundas, de carroça carregada.
+Não chega ao pé da encosta. Mila está lá antes dele, saída de trás do pinheiro torto como se tivesse crescido ali. Ele vê a lâmina quando ela já está na garganta dele. A faca do homem cai na pedra antes de ele entender que a puxou; o joelho de Mila dobra o dele; o braço dele vai parar torcido nas costas. Ele abre a boca para gritar e a mão livre dela a fecha.
 
-— Por ali se sai na estrada velha de Wishiru — diz Hugo, quase sem voz. — A que ninguém usa desde que fizeram a ponte.
+⚖️ escala: npc_mila (espada avancado) vs oponente (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado (rules/ranks.json#scale_resolution; sem dado)
 
-Ele e os dois guardas estão de pé na borda, à vista de quem estiver do outro lado. Foi o preço da trilha lenta: chegaram de dia claro, pelo lado aberto, com os cavalos longe.
+Um minuto depois ela o traz pela borda da pedreira, curvado, a boca amordaçada com o próprio cordão do apito, vivo e inteiro, a não ser pelo orgulho. É magro, barba de semanas, as botas cheias da mesma lama seca da estrada. Mila o põe de joelhos aos pés de Dante e fala curto, como relatório:
 
-E há alguém do outro lado.
+— Um. Faca e apito. Nada mais.
 
-Dante o sente antes de vê-lo, como sente quem vai derrubar o copo antes do cotovelo se mexer: um só, deitado numa saliência acima da rampa, atrás de uma moita de espinheiro, à direita de um pinheiro torto. A mana dele é pouca, comum, presa num corpo que espera há horas. Os olhos dele estão em Hugo e nos guardas. Não em Dante.
+Hugo olha para o homem, depois para Mila, depois para o irmão. Entende que aquilo foi combinado sem ele, e por um instante a cara dele escurece. Mas o ouvido de Hugo também pegou os dois apitos do oeste.
 
-A mão do homem se fecha devagar num cordão que lhe pende do pescoço. Na ponta do cordão, um apito de osso.
+— Eles responderam — diz. — Lá da estrada velha. — Já está de pé, a mão na espada. — Se a gente correr, pega a carroça antes que suma.
 
-1. Avisar Hugo baixo: — Hugo. Outro lado, acima da rampa, à direita do pinheiro torto. Um. Ele olha os teus homens, não a mim.
-2. Prender o vigia com a terra, à vista dos homens: — Fica. Ele não vai assobiar.
-3. Mandar Mila contornar: — Mila, pela esquerda. Quero ele vivo.
-4. Deixar que ele assobie: — Deixa ele. Quero ver para onde o assobio manda os outros.
-5. Perguntar a Aden, em pensamento: — Pai, ele está sozinho lá em cima?
+Entre as árvores, do lado da rampa, Aden virou a cabeça para o oeste. Os olhos fechados estão voltados para a mesma coisa que Dante sente vindo: devagar, sozinha, funda como um poço.
+
+1. Contar a Hugo o que vem: — Hugo, cinco fogem com a carroça. Um volta para cá, sozinho. Acho que é esse que faz a lama.
+2. Deixar a estrada com Hugo: — A estrada é tua. Cinco com a carroça a oeste, um vindo. Manda.
+3. Segurar todos na borda: — Ninguém corre. Quem fez a lama está vindo, e eu quero ele aqui, na pedra.
+4. Perguntar ao vigia: — Quem é o que volta?
+5. Perguntar a Aden, em pensamento: — Pai, o que vem é o que mandou a lama?
 6. Outra ação (descreva)

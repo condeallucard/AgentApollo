@@ -3146,6 +3146,83 @@
         "day": 162007,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Na borda da pedreira Dante diz baixo a Mila: 'Deixa ele. Quero ver para onde o assobio manda os outros.' E lhe ordena, em poucas palavras, esperar o apito, contornar pela esquerda e trazer o vigia, vivo se der",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000142",
+      "confidence": "high",
+      "id": "K0709",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "O vigia apitou e veio resposta do oeste, dois apitos curtos, da estrada velha de Wishiru",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0711",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "Mila, contornando pela esquerda sem ser vista, espera o vigia ao pé da encosta de trás; tira-lhe a faca, derruba-o, torce-lhe o braço e cala-lhe a boca, e o traz vivo e inteiro, amordaçado com o cordão do apito, aos pés de Dante: 'Um. Faca e apito. Nada mais.'",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000144",
+      "confidence": "high",
+      "id": "K0713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "Na estrada velha de Wishiru, a oeste da pedreira, eram seis: cinco de mana comum fogem para oeste com uma carroça carregada; um de mana muito mais funda, presa ao chão, volta sozinho e devagar para a pedreira",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0716",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
     }
   ]
 }
