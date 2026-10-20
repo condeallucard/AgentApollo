@@ -1,0 +1,288 @@
+{
+  "turn": "T000076",
+  "session": "S0005",
+  "base_revision": 73,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 495
+  },
+  "player_input": "A Vila sempre primeiro. / Encerrar a lição e ir com Hugo à estrada: “— Acabou por hoje. Vamos ver essa lama.” / “— E fique tranquilo, a estrada é sua. Estou indo como professor apenas.”",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "A Vila sempre primeiro: Dante encerra a lição ('Acabou por hoje. Vamos ver essa lama.') e vai com Hugo à estrada como professor ('a estrada é sua'); reações no pátio; viagem ao Bosque Cinzento",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-world-tick/SKILL.md",
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/policies/narration.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas de Dante exatas (duas batidas, 'Dante continua'); 'A Vila sempre primeiro' como postura, sem aspas. Hugo comanda (F0037), Dante como professor. Reações por rpg-npc-act: Mila segue (guarda jurada), Clara pede e Ivo proíbe, Edric decide pela ação pública (Greta o trouxe). Viagem ~3 h a cavalo (meio dia de carroça, loc_bosque_cinzento.state)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Comanda: escolhe os dois guardas, os cavalos e a ordem da coluna; aceita o irmão como professor sem discutir (o acordo, e 'a estrada é sua' o deixa à frente diante da casa)",
+      "uses_knowledge": [
+        "K0601"
+      ],
+      "agent_state": {
+        "mood": "no comando, tenso",
+        "intentions": [
+          "Achar a carroça e o mercador na estrada do Bosque Cinzento",
+          "Cumprir o acordo com o irmão",
+          "Não parecer fraco"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Guarda jurada de Dante: sela o próprio cavalo e vai atrás do senhor sem pedir licença",
+      "uses_knowledge": [
+        "K0593"
+      ],
+      "agent_state": {
+        "mood": "alerta",
+        "intentions": [
+          "Guardar Dante na estrada",
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "A carga dos Goldhart também sumiu no bosque: pede para ir; aceita o não de Ivo diante de todos e fica olhando a coluna sair",
+      "uses_knowledge": [
+        "K0595"
+      ],
+      "agent_state": {
+        "mood": "contrariada, curiosa",
+        "intentions": [
+          "Saber o que foi o azul",
+          "Saber o que leva as carroças dos Goldhart",
+          "Ver se ele cobra o nome ou divide"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Guardião da noiva: proíbe Clara de ir ao bosque, diante de todos; fica no solar",
+      "uses_knowledge": [
+        "K0596"
+      ],
+      "agent_state": {
+        "mood": "prudente",
+        "intentions": [
+          "Guardar Clara no solar",
+          "Esperar o momento oportuno; ser de dentro da família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Reação à ação pública (Greta veio buscá-lo): desce ao pátio, deixa Hugo comandar e Dante acompanhar; ordena voltar antes do escuro",
+      "uses_knowledge": [
+        "K0614"
+      ],
+      "agent_state": {
+        "mood": "frio por fora",
+        "intentions": [
+          "Preparar a viagem a Wishiru",
+          "Guardar o segredo da cura e da luz azul",
+          "Que os filhos voltem antes do escuro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Foi buscar Edric para segurar Hugo; ele não segura; ela não discute diante da casa",
+      "uses_knowledge": [
+        "K0597"
+      ],
+      "agent_state": {
+        "mood": "fria, com medo pelo filho"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "viagem com a coluna ao Bosque Cinzento"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "viagem com a coluna ao Bosque Cinzento"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "viagem com a coluna ao Bosque Cinzento"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Hugo quer ir com os homens ao Bosque Cinzento pela quarta carroça, e o terceiro vai com ele (contou Greta)",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_greta"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio, Dante encerra a lição ('Acabou por hoje. Vamos ver essa lama.') e diz a Hugo que fique tranquilo, a estrada é dele, e que vai só como professor. Hugo assume o comando: quatro cavalos, os dois guardas da estrada, o irmão e Mila, que sela o dela sem pedir licença. Clara pede para ir, a carga dos Goldhart também sumiu ali; Ivo diz que não, diante de todos, e ela fica. Edric desce com Greta antes da partida, ouve Hugo e decide: Hugo comanda, Dante acompanha, voltam antes do escuro",
+      "witnesses": [
+        "npc_leon",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "Hugo parte do solar com dois guardas da estrada, Dante e Mila para o Bosque Cinzento, por ordem do visconde: Hugo comanda, voltam antes do escuro"
+    },
+    {
+      "type": "travel",
+      "summary": "A coluna (Hugo à frente, dois guardas, Dante, Mila) desce a estrada do Sul a trote largo, passa a ponte dos Goldhart e entra no Bosque Cinzento; cerca de três horas a cavalo",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "A Vila sempre primeiro: lição encerrada, Hugo comanda a coluna ao Bosque Cinzento; Edric: voltem antes do escuro; Clara fica por ordem de Ivo",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 200
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "começo da tarde do dia 6, estrada do Sul no Bosque Cinzento",
+    "situation": "A coluna chega ao trecho fechado do Bosque Cinzento",
+    "last_image": "As faias de casca cinza fechando a estrada",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_clara",
+    "npc_ivo",
+    "npc_edric",
+    "npc_greta",
+    "npc_leon",
+    "npc_otto",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 74,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 695,
+    "label": "K450 Primavera 6, 11:35"
+  },
+  "assigned": {
+    "events": [
+      "E000115",
+      "E000116"
+    ],
+    "knowledge": [
+      "K0602",
+      "K0603",
+      "K0604",
+      "K0605",
+      "K0606",
+      "K0607",
+      "K0608",
+      "K0609",
+      "K0610",
+      "K0611",
+      "K0612",
+      "K0613",
+      "K0614"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T01:42:34+00:00",
+  "seal": "f481e93ca22a07595415b1e58f39a20597fc4f5cedf4a8c30fa8157c969047da"
+}

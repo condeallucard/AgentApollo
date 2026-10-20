@@ -975,6 +975,44 @@
         "day": 162004,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0055",
+      "statement": "As marcas de garra na estrada do Bosque Cinzento são rasas e iguais demais: feitas à mão, com ferro (achado de Hugo, dia 6)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000077",
+        "day": 162005,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0056",
+      "statement": "A lama da estrada do Bosque Cinzento é feitiço de terra, seca em ondas a partir de um ponto no meio da estrada (sentido por Dante, dia 6)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000077",
+        "day": 162005,
+        "by": "gm"
+      }
     }
   ]
 }

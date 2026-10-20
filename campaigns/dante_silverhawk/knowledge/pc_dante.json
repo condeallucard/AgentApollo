@@ -2569,6 +2569,127 @@
         "day": 162005,
         "turn": "T000074"
       }
+    },
+    {
+      "belief": "Hugo parte do solar com dois guardas da estrada, Dante e Mila para o Bosque Cinzento, por ordem do visconde: Hugo comanda, voltam antes do escuro",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000115",
+      "confidence": "high",
+      "id": "K0604",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000076"
+      }
+    },
+    {
+      "belief": "A coluna (Hugo à frente, dois guardas, Dante, Mila) desce a estrada do Sul a trote largo, passa a ponte dos Goldhart e entra no Bosque Cinzento; cerca de três horas a cavalo",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000116",
+      "confidence": "high",
+      "id": "K0612",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000076"
+      }
+    },
+    {
+      "belief": "No trecho fechado do Bosque Cinzento, Hugo examina a estrada da quarta carroça: lama larga meio seca, sulcos que entram e não saem, marcas de garra nas bordas. Leva quase uma hora e apaga com os guardas metade dos sulcos, mas vê que as marcas são rasas e iguais demais: riscadas com ferro, à mão",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000117",
+      "confidence": "high",
+      "id": "K0615",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000077"
+      }
+    },
+    {
+      "belief": "Dante sente na lama que não é chuva nem rio: feitiço de terra, seca em ondas a partir de um ponto no meio da estrada, com resto fraco da mana de um mago de terra forte, muito abaixo dele. Dois sulcos de rodas arrastadas saem da lama para o oeste, dentro do bosque",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000118",
+      "confidence": "high",
+      "id": "K0618",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000077"
+      }
+    },
+    {
+      "belief": "Entre as faias a oeste, um assobio curto de pássaro que não existe na mata; outro responde mais longe: alguém viu a busca",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000119",
+      "confidence": "high",
+      "id": "K0619",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000077"
+      }
+    },
+    {
+      "belief": "A lama do Bosque Cinzento é feitiço de terra seca em ondas, de um mago de terra forte, mas muito abaixo de mim; dois sulcos de rodas arrastadas entram no bosque a oeste",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0622",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000077"
+      }
     }
   ]
 }

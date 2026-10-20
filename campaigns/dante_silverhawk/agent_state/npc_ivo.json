@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar a carta lacrada pelo mensageiro dos Goldhart ao meio-dia",
+    "Guardar Clara no solar",
     "Esperar o momento oportuno; ser de dentro da família"
   ],
-  "mood": "surpreso, ganho",
+  "mood": "prudente",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Recusa não é resistência (sem teste): aceita o silêncio com elegância; ouve 'família' como promessa de acesso e confirma o casamento pelo lado dele (ex-tutor de Clara); sai para mandar a carta ao meio-dia",
+    "turn": "T000076",
+    "decision": "Guardião da noiva: proíbe Clara de ir ao bosque, diante de todos; fica no solar",
     "uses_knowledge": [
-      "K0490",
-      "K0496"
+      "K0596"
     ]
   },
   "reflections": [
@@ -42,5 +41,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000074"
+  "last_appearance_turn": "T000076"
 }

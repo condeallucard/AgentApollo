@@ -10,20 +10,21 @@
   ],
   "plan": null,
   "intentions": [
+    "Guardar Dante no bosque",
     "Vigiar o mago"
   ],
-  "mood": "leal, alerta ao mago",
+  "mood": "em guarda",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000048",
-    "decision": "Meio passo e mão a um dedo do punho enquanto o mago toca o braço do senhor",
+    "turn": "T000077",
+    "decision": "Ouve o assobio, meia espada fora da bainha, e põe o corpo entre Dante e as árvores",
     "uses_knowledge": [
-      "K0412"
+      "K0613"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000074"
+  "last_appearance_turn": "T000077"
 }

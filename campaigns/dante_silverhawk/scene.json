@@ -1,36 +1,32 @@
 {
-  "location": "loc_solar_silverhawk",
-  "time_label": "manhã do dia 6, pátio de treino do Solar Silverhawk",
+  "location": "loc_bosque_cinzento",
+  "time_label": "meio da tarde do dia 6, estrada do Sul no Bosque Cinzento",
   "present": [
     "pc_dante",
     "npc_hugo",
-    "npc_leon",
-    "npc_otto",
     "npc_mila",
-    "npc_clara",
-    "npc_ivo",
     "npc_aden"
   ],
-  "situation": "No pátio, fim da lição interrompida: Leon trouxe a notícia da quarta carroça do Bosque Cinzento; Hugo mandou selar os cavalos e espera o irmão encerrar o treino. Assistem Mila, Otto, dois guardas, Clara e Ivo; Greta saiu da janela. Aden no degrau da arcada",
+  "situation": "No charco da quarta carroça: marcas de garra feitas à mão, lama de feitiço de terra, dois sulcos arrastados a oeste para dentro do bosque. Assobios entre as faias: alguém viu a busca. Edric mandou voltar antes do escuro (três horas de trote até o solar). Hugo pede a lição ao irmão. Mila em guarda; Aden num tronco caído",
   "recent": [
-    "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum",
-    "Na trilha: lição de amanhã no pátio; corpo, mente e alma; 'perdeu antes de erguer a espada'; Hugo: 'ou achava que lutava'. Desjejum em paz",
     "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere",
     "Jardim: 'Não me machuca. Me guarda.'; Isolde não pergunta mais e avisa que Greta estará na janela amanhã. Tarde de treino; jantar em paz",
-    "Pátio: segunda lição à vista da casa, Dante treinando ao lado; notícia da quarta carroça (cavalo com lama até o peito); Hugo: 'O treino acaba quando você disser.'"
+    "Pátio: segunda lição à vista da casa, Dante treinando ao lado; notícia da quarta carroça (cavalo com lama até o peito); Hugo: 'O treino acaba quando você disser.'",
+    "A Vila sempre primeiro: lição encerrada, Hugo comanda a coluna ao Bosque Cinzento; Edric: voltem antes do escuro; Clara fica por ordem de Ivo",
+    "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde"
   ],
-  "last_image": "Hugo de espada de madeira na mão, o peito subindo, esperando a palavra do irmão",
+  "last_image": "Hugo de pé na lama, faca na mão, olhando os sulcos que entram no bosque e depois o irmão",
   "pending_menu": {
     "options": [
-      "Encerrar a lição e ir com Hugo à estrada: — Acabou por hoje. Vamos ver essa lama.",
-      "Encerrar a lição e deixar Hugo ir sozinho: — Vá. A estrada é sua. Me conte o que vir.",
-      "Mandar Leon ao ferrador antes de qualquer cavalo: — Leon, traga o cavalo e o menino aqui.",
-      "Pedir que todos esperem o visconde: — Ninguém sai antes do meu pai saber.",
-      "Perguntar a Aden, em pensamento: — Pai, o senhor vem comigo ao Bosque?"
+      "Ficar atrás e deixar Hugo decidir: — A estrada é sua. Eu só olho.",
+      "Dar a Hugo a lição do momento: — Quem assobia já viu você. Escolha: segue ou volta com o que sabe.",
+      "Dizer o que a lama contou: — Não foi chuva. Foi um mago de terra. E dos fortes.",
+      "Mandar um guarda de volta com a notícia: — Um homem volta agora à Vila com o que vimos.",
+      "Perguntar a Aden, em pensamento: — Pai, quantos são, entre as faias?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000074"
+    "served_turn": "T000077"
   },
   "pending_question": null,
-  "updated_turn": "T000075"
+  "updated_turn": "T000077"
 }

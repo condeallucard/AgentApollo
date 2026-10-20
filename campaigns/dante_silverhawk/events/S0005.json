@@ -1256,6 +1256,125 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio, Dante encerra a lição ('Acabou por hoje. Vamos ver essa lama.') e diz a Hugo que fique tranquilo, a estrada é dele, e que vai só como professor. Hugo assume o comando: quatro cavalos, os dois guardas da estrada, o irmão e Mila, que sela o dela sem pedir licença. Clara pede para ir, a carga dos Goldhart também sumiu ali; Ivo diz que não, diante de todos, e ela fica. Edric desce com Greta antes da partida, ouve Hugo e decide: Hugo comanda, Dante acompanha, voltam antes do escuro",
+      "witnesses": [
+        "npc_leon",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "Hugo parte do solar com dois guardas da estrada, Dante e Mila para o Bosque Cinzento, por ordem do visconde: Hugo comanda, voltam antes do escuro",
+      "id": "E000115",
+      "turn": "T000076",
+      "day": 162005,
+      "minute": 695,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "A coluna (Hugo à frente, dois guardas, Dante, Mila) desce a estrada do Sul a trote largo, passa a ponte dos Goldhart e entra no Bosque Cinzento; cerca de três horas a cavalo",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 2,
+      "id": "E000116",
+      "turn": "T000076",
+      "day": 162005,
+      "minute": 695,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No trecho fechado do Bosque Cinzento, Hugo examina a estrada da quarta carroça: lama larga meio seca, sulcos que entram e não saem, marcas de garra nas bordas. Leva quase uma hora e apaga com os guardas metade dos sulcos, mas vê que as marcas são rasas e iguais demais: riscadas com ferro, à mão",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "id": "E000117",
+      "turn": "T000077",
+      "day": 162005,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante sente na lama que não é chuva nem rio: feitiço de terra, seca em ondas a partir de um ponto no meio da estrada, com resto fraco da mana de um mago de terra forte, muito abaixo dele. Dois sulcos de rodas arrastadas saem da lama para o oeste, dentro do bosque",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "id": "E000118",
+      "turn": "T000077",
+      "day": 162005,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Entre as faias a oeste, um assobio curto de pássaro que não existe na mata; outro responde mais longe: alguém viu a busca",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000119",
+      "turn": "T000077",
+      "day": 162005,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Ir à estrada do Bosque Cinzento com os homens",
-    "Cumprir o acordo com o irmão",
-    "Não parecer fraco"
+    "Achar a carroça e o mercador",
+    "Voltar antes do escuro (ordem do pai)",
+    "Cumprir o acordo com o irmão"
   ],
-  "mood": "urgente, contido pelo acordo",
+  "mood": "no comando, dividido",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000074",
-    "decision": "Pela responsabilidade (comanda os homens da estrada, F0037) quer ir já; pelo acordo, deixa ao irmão encerrar a lição",
+    "turn": "T000077",
+    "decision": "Acha as marcas tarde e com custo; com o assobio e a ordem do pai, não decide sozinho: olha para o irmão pedindo a lição",
     "uses_knowledge": [
-      "K0557"
+      "K0611"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000074",
+  "last_appearance_turn": "T000077",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

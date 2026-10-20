@@ -780,6 +780,31 @@
         "day": 162005,
         "turn": "T000074"
       }
+    },
+    {
+      "belief": "Hugo parte do solar com dois guardas da estrada, Dante e Mila para o Bosque Cinzento, por ordem do visconde: Hugo comanda, voltam antes do escuro",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000115",
+      "confidence": "high",
+      "id": "K0610",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000076"
+      }
     }
   ]
 }

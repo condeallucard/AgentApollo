@@ -91,7 +91,8 @@
               "exame da estrada",
               "cocheiro sobrevivente",
               "caçador da vila"
-            ]
+            ],
+            "found": "F0055"
           },
           {
             "id": "R2",
@@ -100,7 +101,8 @@
               "leitura de mana",
               "Leon e os livros",
               "ferrador da vila"
-            ]
+            ],
+            "found": "F0056"
           },
           {
             "id": "R3",

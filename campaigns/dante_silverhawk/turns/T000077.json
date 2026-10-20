@@ -1,0 +1,279 @@
+{
+  "turn": "T000077",
+  "session": "S0005",
+  "base_revision": 74,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 695
+  },
+  "player_input": "(segue: no trecho onde a carroça sumiu; Hugo comanda, Dante como professor)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo"
+    ],
+    "summary": "No trecho da quarta carroça: Hugo examina a estrada (R1, exame da estrada); Dante sente a lama de feitiço (R2, leitura de mana); quem escondeu nota a busca (custo da cena morta paga)",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/dice_and_oracle.md",
+    "universes/mushoku_tensei/rules/checks.json",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/ranks.json"
+  ],
+  "rolls": [
+    {
+      "actor": "npc_hugo",
+      "purpose": "Hugo examina a estrada onde a quarta carroça sumiu (caminho 'exame da estrada' de R1: acha; o dado decide custo, tempo e extra; CD 15 = ameaça C padrão, bando com mago Avançado)",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "manual": true,
+      "form": "mao",
+      "derived": false,
+      "skill": "investigacao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "margin": -12,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000012",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_hugo) · CD 15 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "R1 pelo caminho 'exame da estrada' (Hugo acha; check investigação 3 vs CD 15, falha: custo de tempo ~1 h e metade dos sulcos apagados). R2 pelo caminho 'leitura de mana' (Dante, terra rei contra mago Avançado: 2+ ranks acima, narrativo, sem dado; ranks.json#scale_resolution). Duas cenas do fio sem mudança (THREAD_STALE): o custo da cena que paga é 'quem escondeu nota a busca' (assobios a oeste). Sem oráculo. Aden presente sem agir; última bênção T000071 (6 turnos de cena, abaixo de 8). Para na decisão: Hugo pede a lição",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve o assobio, meia espada fora da bainha, e põe o corpo entre Dante e as árvores",
+      "uses_knowledge": [
+        "K0613"
+      ],
+      "agent_state": {
+        "mood": "em guarda",
+        "intentions": [
+          "Guardar Dante no bosque",
+          "Vigiar o mago"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Acha as marcas tarde e com custo; com o assobio e a ordem do pai, não decide sozinho: olha para o irmão pedindo a lição",
+      "uses_knowledge": [
+        "K0611"
+      ],
+      "agent_state": {
+        "mood": "no comando, dividido",
+        "intentions": [
+          "Achar a carroça e o mercador",
+          "Voltar antes do escuro (ordem do pai)",
+          "Cumprir o acordo com o irmão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.revelations[id=R1].found",
+      "value": "F0055",
+      "reason": "R1 achada por Hugo no exame da estrada (T000077)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.revelations[id=R2].found",
+      "value": "F0056",
+      "reason": "R2 sentida por Dante, leitura de mana (T000077)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A lama do Bosque Cinzento é feitiço de terra seca em ondas, de um mago de terra forte, mas muito abaixo de mim; dois sulcos de rodas arrastadas entram no bosque a oeste",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "As marcas de garra do Bosque Cinzento são de ferro, feitas à mão: não é fera",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "As marcas de garra na estrada do Bosque Cinzento são rasas e iguais demais: feitas à mão, com ferro (achado de Hugo, dia 6)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "A lama da estrada do Bosque Cinzento é feitiço de terra, seca em ondas a partir de um ponto no meio da estrada (sentido por Dante, dia 6)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "misterio"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No trecho fechado do Bosque Cinzento, Hugo examina a estrada da quarta carroça: lama larga meio seca, sulcos que entram e não saem, marcas de garra nas bordas. Leva quase uma hora e apaga com os guardas metade dos sulcos, mas vê que as marcas são rasas e iguais demais: riscadas com ferro, à mão",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante sente na lama que não é chuva nem rio: feitiço de terra, seca em ondas a partir de um ponto no meio da estrada, com resto fraco da mana de um mago de terra forte, muito abaixo dele. Dois sulcos de rodas arrastadas saem da lama para o oeste, dentro do bosque",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Entre as faias a oeste, um assobio curto de pássaro que não existe na mata; outro responde mais longe: alguém viu a busca",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "Bosque Cinzento: marcas de garra feitas à mão (Hugo, R1); lama de feitiço de terra (Dante, R2); sulcos arrastados a oeste; assobios entre as faias; sol passando do meio da tarde",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 70
+  },
+  "scene": {
+    "time_label": "meio da tarde do dia 6, estrada do Sul no Bosque Cinzento",
+    "situation": "No charco da quarta carroça: marcas de garra feitas à mão, lama de feitiço de terra, dois sulcos arrastados a oeste para dentro do bosque. Assobios entre as faias: alguém viu a busca. Edric mandou voltar antes do escuro (três horas de trote até o solar). Hugo pede a lição ao irmão. Mila em guarda; Aden num tronco caído",
+    "last_image": "Hugo de pé na lama, faca na mão, olhando os sulcos que entram no bosque e depois o irmão",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ficar atrás e deixar Hugo decidir: — A estrada é sua. Eu só olho.",
+      "Dar a Hugo a lição do momento: — Quem assobia já viu você. Escolha: segue ou volta com o que sabe.",
+      "Dizer o que a lama contou: — Não foi chuva. Foi um mago de terra. E dos fortes.",
+      "Mandar um guarda de volta com a notícia: — Um homem volta agora à Vila com o que vimos.",
+      "Perguntar a Aden, em pensamento: — Pai, quantos são, entre as faias?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_edric",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "*Bosque Cinzento, estrada do Sul · primavera de K450, dia 6 · da manhã à tarde*\n\nA Vila sempre primeiro. É o que Dante pensa ao baixar a espada de madeira, e é o que decide antes de o irmão terminar de esperar.\n\n— Acabou por hoje. Vamos ver essa lama.\n\nHugo solta o ar, e o ombro dele já vira para os estábulos antes de o resto do corpo ir junto.\n\nDante continua, baixo, só para ele:\n\n— E fique tranquilo, a estrada é sua. Estou indo como professor apenas.\n\nHugo para meio passo. Olha para o irmão, depois para o pátio inteiro olhando para os dois, e alguma coisa no rosto dele se assenta.\n\n— Então anda atrás de mim, professor.\n\nO pátio se mexe. Hugo grita os nomes dos dois guardas da estrada e manda selar quatro cavalos; Mila não espera ordem de ninguém e sela o quinto, o dela. Na galeria, Clara se debruça no parapeito e pede para ir: a carroça dos Goldhart também sumiu naquela estrada. Mestre Ivo diz que não, em voz alta, diante de todos, com uma calma que não admite resposta, e Clara fica, as mãos fechadas no parapeito. Antes que os cavalos saiam, Edric desce a escada com Greta logo atrás. Ouve Hugo em três frases, olha para o terceiro filho, e decide em uma:\n\n— Hugo comanda. Você acompanha. Voltam antes do escuro.\n\nGreta não diz nada. Leon fica no portão com o caderno no peito. Otto, com o balde ainda na mão, vê o senhor dele montar sem ele.\n\nA estrada do Sul desce entre campos, passa pela ponte dos Goldhart e, três horas de trote largo depois, entra no Bosque Cinzento. As faias fecham-se sobre a estrada como o teto de uma nave de igreja, a casca cinza e lisa, a luz caindo em fiapos verdes. No trecho mais fechado, onde a estrada faz curva entre dois barrancos, Hugo levanta a mão e a coluna para.\n\nA estrada ali não parece estrada. É um charco de lama já meio seca, larga como o pátio do solar, com sulcos de rodas que entram e não saem. Nas bordas, na terra firme, marcas de garra: três riscos fundos, grandes como mão de homem aberta. Os dois guardas fazem o sinal contra o mal. Aden desce de lugar nenhum e senta-se num tronco caído da beira da estrada, as mangas vazias no colo, a cabeça voltada para a lama.\n\nHugo apeia e examina o chão, de cócoras, como viu os caçadores fazerem.\n\n🎲 Hugo, investigação: 1d20+0 = [3] → 3 vs CD 15 → **falha** (margem −12)\n\nDemora. Anda por cima de metade dos sulcos antes de entender que estava apagando o que veio olhar; os guardas, atrás dele, apagam a outra metade. Passa quase uma hora indo e voltando entre as marcas, com raiva de si mesmo, até que, de tanto olhar, vê: os três riscos têm todos a mesma profundidade, a mesma distância entre eles, a mesma curva. Em todas as marcas. Nenhuma garra de bicho vivo pisa sempre igual.\n\n— Isso não é fera. — Hugo encosta a ponta da faca num dos riscos. — É ferro. Alguém riscou isso com a mão.\n\nDante não precisa se abaixar. A lama debaixo das botas dele fala uma língua que ele conhece desde antes de nascer: não foi chuva nem rio. Foi terra mandada. Secou em ondas, em anéis que se afastam de um ponto no meio da estrada, como água onde caiu uma pedra, e no centro ainda resta, fraca como cheiro de fumaça de ontem, a mana de quem a mandou. Um mago de terra, e não dos pequenos. Nem de longe do tamanho dele.\n\nNa beira da estrada, do lado oeste, há dois sulcos que saem da lama e entram no mato, entre as faias: rodas arrastadas, não puxadas. Seguem para dentro do bosque.\n\nFoi então que Mila levantou a cabeça.\n\nDe algum lugar entre as faias, a oeste, um assobio curto, como de pássaro que não existe nesta mata. Mais longe, outro responde. Depois, nada. Mila já tem a espada curta meio fora da bainha e o corpo entre Dante e as árvores; os dois guardas olham para Hugo; e o sol, entre as copas, já começou a descer.\n\nHugo fica de pé no meio da lama, a faca na mão, olhando os dois sulcos que entram no bosque e depois o céu. Voltar antes do escuro, disse o pai. A estrada é dele.\n\nEle olha para o irmão. Não pede ordem. Pede a lição.\n\n1. Ficar atrás e deixar Hugo decidir: — A estrada é sua. Eu só olho.\n2. Dar a Hugo a lição do momento: — Quem assobia já viu você. Escolha: segue ou volta com o que sabe.\n3. Dizer o que a lama contou: — Não foi chuva. Foi um mago de terra. E dos fortes.\n4. Mandar um guarda de volta com a notícia: — Um homem volta agora à Vila com o que vimos.\n5. Perguntar a Aden, em pensamento: — Pai, quantos são, entre as faias?\n6. Outra ação (descreva)",
+  "revision_after": 75,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 765,
+    "label": "K450 Primavera 6, 12:45"
+  },
+  "assigned": {
+    "events": [
+      "E000117",
+      "E000118",
+      "E000119"
+    ],
+    "knowledge": [
+      "K0615",
+      "K0616",
+      "K0617",
+      "K0618",
+      "K0619",
+      "K0620",
+      "K0621",
+      "K0622",
+      "K0623"
+    ],
+    "facts": [
+      "F0055",
+      "F0056"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T01:43:54+00:00",
+  "seal": "28fc4b45b8c5c3c5941b4065c77c989a04735efc064434626e7589e5fff23118"
+}

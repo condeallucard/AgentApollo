@@ -17,18 +17,18 @@
   "plan": null,
   "intentions": [
     "Saber o que foi o azul",
+    "Saber o que leva as carroças dos Goldhart",
     "Ver se ele cobra o nome ou divide"
   ],
-  "mood": "recalculando, interessada a contragosto",
+  "mood": "contrariada, curiosa",
   "next_initiative": {
     "day": 162006
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Pelo papel NPC: faz a conta de cabeça (nervosa); o resultado muda o que ela pensa do terceiro filho",
+    "turn": "T000076",
+    "decision": "A carga dos Goldhart também sumiu no bosque: pede para ir; aceita o não de Ivo diante de todos e fica olhando a coluna sair",
     "uses_knowledge": [
-      "K0370",
-      "K0387"
+      "K0595"
     ]
   },
   "reflections": [
@@ -58,5 +58,5 @@
     }
   ],
   "trajectory": "interesse a contragosto; a cortesia sem cobrança no jardim pesa a favor dele na conta dela",
-  "last_appearance_turn": "T000074"
+  "last_appearance_turn": "T000076"
 }

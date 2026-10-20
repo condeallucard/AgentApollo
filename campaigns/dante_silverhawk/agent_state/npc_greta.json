@@ -14,15 +14,15 @@
     "Medir o que o terceiro quer com Hugo",
     "Que Edric segure Hugo longe do bosque"
   ],
-  "mood": "fria, atenta ao filho",
+  "mood": "fria, com medo pelo filho",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000074",
-    "decision": "Iniciativa vencida, 'medir o que o terceiro quer com Hugo': assiste da janela, como Isolde previu; com a notícia, sai do vidro (vai ao marido)",
+    "turn": "T000076",
+    "decision": "Foi buscar Edric para segurar Hugo; ele não segura; ela não discute diante da casa",
     "uses_knowledge": [
-      "K0559"
+      "K0597"
     ]
   },
   "reflections": [
@@ -35,6 +35,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000074",
+  "last_appearance_turn": "T000076",
   "trajectory": "madrasta que mede o terceiro; pode virar aliada se ele proteger Hugo, inimiga se o rebaixar"
 }
