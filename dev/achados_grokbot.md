@@ -13,6 +13,10 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000104 — teste social contra um grupo sem ficha não tem caminho: `--vs _group_…` é REF e sem `--vs` é CHECK_UNASKED
+- **Problema:** Persuasão do PC contra o conselho (três anciãos sem ficha, registrados como `_group_anciaos`). `--dc vs:elite_mortal` sozinho foi recusado (CHECK_UNASKED: "se alguém resiste, declare --vs <quem>"), e `--vs _group_anciaos` deu REF (alvo inexistente). A regra (checks.json#forms.rule) diz "grupo = a maior passiva" e permite `vs:<categoria>` para quem não tem ficha, mas o `--vs` exige uma entidade com ficha. Criei a ficha do ancião que fala pelo conselho (npc_anciao_velho, elite_mortal) só para destravar o teste.
+- **Recomendação:** o `check` aceitar `--vs _group_<nome>` (o grupo de conhecimento existente) com `--dc vs:<categoria>`, ou aceitar a categoria no `--dc vs:` como oposição real quando o turno declara quem resiste (ex.: `--vs fora:<quem>`), sem obrigar a ficha.
+
 ### 2026-10-20 · dante_silverhawk T000102 (corrigido no T000103) — bênção no evento com o patrono só em witnesses passa calada e não conta
 - **Problema:** gravei a bênção pequena sem pedido (`--extra '{"blessing": …}'`) num evento em que o patrono estava em `witnesses`, não em `actors`. O apply aceitou o evento, não avisou nada, e não atualizou `last_blessing_turn` (engine/apply.py `_check_mentions_and_content` só conta bênção de evento com o patrono em `actors`); o PATRON_STINGY seguiu acusando 9 turnos. Corrigi por meta.review (op em agent_state/npc_aden.json).
 - **Recomendação:** evento com `blessing` sem o patrono em `actors` ser recusado (ou o montador pôr o patrono em `actors` sozinho), e a mensagem do PATRON_STINGY dizer que o patrono tem de ser ator do evento da bênção.

@@ -1,89 +1,57 @@
-*Solar Silverhawk · primavera de K450, noite do dia 10 até a manhã do dia 11*
+*Solar Silverhawk, sala do conselho · primavera de K450, manhã até o meio-dia do dia 11*
 
-Dante não toca na folha.
+Dante responde ao velho sem pressa, a voz baixa, para a mesa inteira.
 
-— Amanhã, pai.
+— Vivos, eles refazem a estrada que roubaram.
 
-Edric espera. A vela baixa entre eles.
+O mais velho não pisca.
 
-— Diante dos anciãos — diz Dante —, e com a porta fechada para o Mestre.
+— Um ano de pedra — continua Dante —, e os mercadores veem homens da casa trabalhando, não enforcados.
 
-O visconde fica um tempo olhando o filho por cima da chama. Depois pega a guia, dobrada como estava, e a guarda no peito do roupão, do lado do coração.
+E não deixa a palavra dele de fora: lembra aos três que a deu na estrada, diante da guarda, em nome da casa, e que o mago já pagou a parte dele no marco.
 
-— Então amanhã — diz. — Até lá, a folha dorme comigo. — Volta-se para Hugo sem mudar a voz. — O escrivão longe do mago, cada um na sua cela, e ninguém fala com nenhum dos dois. Mila na porta da casa da guarda até o sol. O Mestre Ivo é hóspede: tira o guarda da porta dele ao amanhecer, mas o conselho é da casa, e hóspede não entra. A senhorita Goldhart também não. É dos termos dela que vamos falar, e por isso mesmo.
+O capitão da estrada bufa pelo nariz. O mais velho cruza as mãos sobre a guia e fica olhando para elas.
 
-Hugo faz que sim e sai. Edric apaga a vela com dois dedos e fica sentado no escuro, a mão no peito, onde está a folha.
+🎲 CAR 1d20+11 = [5]+11 = 16 vs CD 15 → SUCESSO (margem +1) · raspando
+⚙️ Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_anciao_velho Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)
 
-Encostado na estante, Aden inclina a cabeça para o visconde.
+Quem fala primeiro é o magro, o que conta.
 
-— Ele dorme com o castelo no peito — diz Aden. — Não vai dormir.
+— Uma corda custa uma tarde — diz. — Cinco homens na estrada custam pão e guarda um ano inteiro. — Faz a conta com dois dedos na madeira da mesa. — Mas uma estrada nova, de pedra, feita de graça, a casa não paga em dez anos. E a ponte é dos Goldhart. A estrada é nossa. Mercador que passa e vê os nossos guardas vigiando os nossos presos a quebrar a nossa pedra lembra de quem é a estrada.
+
+O capitão da estrada olha para ele como para um traidor. O mais velho não olha para ninguém. Demora tanto que Hugo se mexe na cadeira.
+
+— Cinco vivos — diz por fim. — Na estrada velha e na do bosque, um ano, corrente nos pés, com a guarda do Hugo. — Levanta os olhos para Dante. — E na conta do senhor. Se um fugir, se um roubar um pão, quem responde diante desta casa não é o Hugo nem o visconde. É a palavra do terceiro filho.
+
+Põe as mãos de novo sobre a guia.
+
+— Mas a ponte precisa ver uma corda, Edric. Os mercadores do Sul não acreditam em estrada limpa, acreditam em homem pendurado. O mago. Ele abriu a lama, ele arrastou as carroças. A palavra do seu filho foi pelos cinco, não por ele.
+
+Hugo abre a boca. Edric levanta dois dedos da mesa, e Hugo a fecha.
+
+— E o escrivão — continua o velho — não existe. Ninguém o viu, ninguém o prendeu. Fica na casa da guarda até o visconde decidir o que fazer com ele em Wishiru. A folha fica com o visconde. — Olha os outros dois. — Quem é contra?
+
+O capitão da estrada resmunga que preferia os sete, mas não levanta a mão. O magro não levanta a mão. O mais velho faz que sim para si mesmo.
 
 ---
 
-Dante dorme fundo, como sempre dorme, e acorda inteiro. Antes do sol já está no campo atrás do pomar, sozinho, com a espada de madeira: duas horas da forma do rei, até o corte que desce do ombro ao quadril sair igual na décima vez e na centésima.
+O resto do conselho anda depressa, como anda tudo o que já estava decidido antes de a porta fechar. Leon lê as contas: as dívidas dos três invernos, o telhado da capela, o soldo da estrada; a prata dos Goldhart paga tudo, e sobra pouco. Os três anciãos aceitam os termos como estão: a ponte sem pedágio para as carroças de Vila Alva, a prata pelas dívidas, o sobrenome velho para a casa da senhorita. O contrato vai a Wishiru para ser lido diante do castelão, como o visconde decretou.
 
-Na casa da guarda, ao amanhecer, o escrivão pede ao guarda da porta, educado e baixo, que chamem o padre: quer se confessar. O guarda leva o pedido a Hugo, Hugo o leva ao pai, e o pai responde antes do desjejum, sem levantar os olhos do pão:
+— Partimos quando a ponte tiver visto a corda — diz Edric. — Não antes.
 
-— Ninguém de Milis entra na casa da guarda.
+Ninguém pergunta qual filho vai ao lado dele. Greta olha a toalha da mesa. Hugo olha a janela.
 
-No desjejum, Edric diz aos hóspedes, com toda a cortesia, que a casa tem conselho na sala de cima e que é coisa de família. Ivo inclina a cabeça e diz que tem cartas a escrever. Clara diz que esperará no jardim, e olha Dante uma vez, ao sair, como quem espera ouvir no mesmo dia o que se disser lá dentro.
+Edric pega a guia, dobra-a e a guarda no peito do gibão. Depois olha para o terceiro filho do outro lado da mesa, e a sala inteira olha com ele.
 
----
+— O mago é teu preso tanto quanto meu — diz. — Fez a parte dele contigo, não comigo. A corda sobe na cabeça da ponte depois de amanhã, de manhã, se ninguém nesta sala tiver nada a dizer.
 
-A sala do conselho fica no alto da ala velha, com uma mesa comprida, cadeiras de espaldar alto e uma janela só, estreita. Os três anciãos já estão sentados quando a família entra: o mais velho, que serviu o avô de Dante; o segundo, de mãos grandes de quem foi capitão da estrada; o terceiro, magro, de olhos de quem conta. Edric à cabeceira, Greta à direita dele, Hugo e Leon de um lado, Dante do outro. A porta se fecha. Hugo põe o ferrolho.
+Na cadeira do fundo, Aden inclina a cabeça para o lado da casa da guarda, como quem escuta através de paredes.
 
-Aden está sentado na última cadeira, a do fundo, que ninguém ocupa, as mangas vazias pousadas nos braços dela.
+— Ele contava com isto desde a pedreira — diz Aden. — Pediu pelos cinco. Por ele, nunca pediu.
 
-Edric não começa pelos termos do casamento. Começa pela estrada. Hugo conta, curto, como um capitão conta: a pedreira, o bando, o mago, o marco do riacho, o escrivão de Wishiru tirado da boleia sem um golpe. Depois Edric põe a guia na mesa e a abre com a palma.
-
-O mais velho a puxa para si, lê, e a passa adiante sem uma palavra. O capitão da estrada lê e diz um palavrão baixo. O terceiro a lê duas vezes e a estende a Leon.
-
-— O senhor estudou lá — diz. — É papel deles?
-
-Leon segura a folha contra a luz da janela, passa o polegar no cabeçalho, cheira a cera.
-
-🎲 INT 1d20+4 = [12]+4 = 16 vs CD 15 → SUCESSO (margem +1) · raspando
-⚙️ Conhecimento → INT (rules/checks.json#skills) · INT 15 → mod +2 (ficha npc_leon) · rank agua=intermediario → +2 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: intermediario vs avancado → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)
-
-Demora. Demora tanto que o capitão da estrada se mexe na cadeira.
-
-— É — diz Leon por fim. — Papel da Casa de Contas do castelão. Eu via destas na mesa dos escrivães quando ia pagar a pensão do colégio. A cera verde é a do visto, a dos rascunhos, a que não leva selo. — Pousa a folha. — Uma guia de quem leva não se assina. Quem assina é a ordem, e a ordem fica no livro, lá dentro.
-
-O silêncio que vem depois é de gente que sabe o que é um suserano.
-
-— Uma folha sem assinatura — diz o mais velho, devagar — que acusa a casa do homem diante de quem esta casa vai ler um contrato. Isso não se mostra, Edric. Ou se queima ou se guarda.
-
-— Guarda-se — diz Edric. — Comigo.
-
-— Então guarda. — O velho cruza as mãos. — E a estrada se lava como sempre se lavou. Sete na forca, na cabeça da ponte, para os mercadores do Sul verem quando passarem. Em dez dias a estrada está cheia de novo.
-
-O capitão da estrada faz que sim. O terceiro não se mexe.
-
-Edric olha a mesa, depois o filho do outro lado dela.
-
-— O meu terceiro deu palavra — diz. — Pela troca do mago no marco, os cinco da carroça não sobem à forca.
-
-— Palavra de quem ainda não é herdeiro — diz o mais velho, sem rancor nenhum, como quem lê uma conta — não amarra este conselho.
-
-Hugo fala antes de o pai responder.
-
-— Eu ouvi. Foi dada diante da guarda, na estrada que é minha. E o mago cumpriu a parte dele: sem ele, o escrivão não parava a mula.
-
-Greta vira a cabeça para o filho, devagar, como se não o reconhecesse por um instante. Não diz nada.
-
-O mais velho também não discute com Hugo. Põe os olhos em Dante.
-
-— Então diga o senhor, terceiro filho. O que a casa ganha com cinco ladrões vivos, que a forca não lhe dê?
-
-Na lareira, a lenha estala, e o estalo some no meio, como se alguém tivesse posto a mão sobre ele. Por um fôlego a sala fica tão quieta que Dante ouve os três velhos respirarem: dois devagar e assentados, como quem já pagou a conta; o magro curto e alerta, como quem ainda está contando.
-
-Lá no fundo, Aden não se mexe na cadeira vazia.
-
-— Dois pesam a corda — diz Aden a Dante. — O magro pesa você.
-
-1. Oferecer os cinco como trabalho: — Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.
-2. Pôr a promessa no próprio nome: — A palavra é minha, não do conselho. Se a casa não os quer, os cinco ficam comigo, e a conta também.
-3. Entregar à forca só quem mandava: — O mago e o escrivão eram a cabeça. Os cinco eram braço e rédea. Pendurem a cabeça, se precisam pendurar alguém.
-4. Pôr a guia contra a forca: — A forca na ponte fala aos mercadores. Esta folha fala ao castelão. Escolham para quem a casa quer falar.
-5. Perguntar a Aden, em pensamento: — Pai, o que o magro quer ouvir?
+1. Deixar a corda subir: — Ele pediu pelos cinco, e os cinco vivem. A ponte que veja o resto.
+2. Pedir o mago para a casa: — Um mago de terra vivo vale mais que uma corda, pai. Que ele refaça a estrada com os cinco, sob a minha conta também.
+3. Pedir o mago como testemunha para Wishiru: — Ele viu Bastien quatro vezes. Em Wishiru, diante do castelão, um homem pendurado não fala.
+4. Ir à casa da guarda antes de decidir: — Antes da corda, quero ouvir o que ele tem a dizer. Hoje.
+5. Perguntar a Aden, em pensamento: — Pai, o que ele ainda guarda?
 6. Outra ação (descreva)

@@ -134,7 +134,7 @@
       "kind": "promise",
       "text": "Dante prometeu, pela troca do mago no marco do riacho, que os cinco da carroça do bando não sobem à forca; Edric e o conselho do dia 11 ainda têm de honrar",
       "importance": 8,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "pc_dante",
         "npc_edric",
@@ -148,7 +148,13 @@
         "E000168"
       ],
       "created_turn": "T000099",
-      "resolved_turn": null
+      "resolved_turn": "T000104",
+      "notes": [
+        {
+          "turn": "T000104",
+          "note": "Honrada pelo conselho do dia 11 (T000104): os cinco vivem e trabalham a estrada um ano, na conta da palavra de Dante; o mago, fora da promessa, foi condenado à forca"
+        }
+      ]
     }
   ]
 }

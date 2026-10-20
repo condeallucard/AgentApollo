@@ -1,0 +1,21 @@
+{
+  "npc": "npc_anciao_velho",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Que a ponte veja uma corda",
+    "Que a casa não acuse o suserano",
+    "Ver o terceiro responder pela palavra"
+  ],
+  "mood": "frio, justo",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000104",
+    "decision": "Pela natureza dele (a casa como uma conta, sem rancor): cede aos cinco pela conta do magro e pela palavra do terceiro, mas cobra a corda do mago e põe os cinco na conta de Dante",
+    "uses_knowledge": [
+      "K0926"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000104"
+}

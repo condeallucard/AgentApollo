@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Que a palavra dada diante da guarda valha",
-    "Manter a estrada"
+    "Guardar os cinco na estrada",
+    "Que a palavra do irmão valha"
   ],
-  "mood": "firme, do lado do irmão",
+  "mood": "contido, do lado do irmão",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Pela trajetória (comandar a estrada; levar a palavra do irmão ao pai): cumpre as ordens da noite e, no conselho, sustenta a promessa do irmão diante dos anciãos, como capitão da estrada",
+    "turn": "T000104",
+    "decision": "Pela trajetória (a palavra dada diante da guarda): quer falar pelo mago e o pai o cala com dois dedos",
     "uses_knowledge": [
-      "K0896",
-      "K0870"
+      "K0923",
+      "K0896"
     ]
   },
   "reflections": [
@@ -44,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000102",
+  "last_appearance_turn": "T000104",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102"
 }

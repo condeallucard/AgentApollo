@@ -1268,6 +1268,71 @@
         "day": 162009,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0070",
+      "statement": "Decisão do conselho da Casa Silverhawk no dia 11: os cinco da carroça do bando vivem e trabalham um ano, de corrente nos pés e sob a guarda de Hugo, a refazer a estrada velha e a do Bosque Cinzento; respondem na conta da palavra de Dante diante da casa (se um fugir ou roubar, responde o terceiro filho). Cumpre a promessa F0068",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "thread_bosque"
+      ],
+      "tags": [
+        "promessa",
+        "bosque",
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000104",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0071",
+      "statement": "Decisão do conselho no dia 11: o mago de terra do bando (a promessa de Dante não o cobre) sobe à forca na cabeça da ponte da estrada do Sul na manhã do dia 13, à vista dos mercadores, salvo palavra em contrário na casa; Bastien, o escrivão, 'não existe': fica escondido na casa da guarda até Edric decidir em Wishiru; a guia de contas fica com Edric",
+      "about": [
+        "npc_homem_lama",
+        "npc_bastien",
+        "npc_edric",
+        "thread_lacre_verde"
+      ],
+      "tags": [
+        "conselho",
+        "bosque",
+        "lacre_verde"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000104",
+        "day": 162010,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0072",
+      "statement": "O conselho da Casa Silverhawk aceitou no dia 11 os termos do casamento com os Goldhart como estão (ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho); Edric parte com o contrato para Wishiru depois da corda na ponte",
+      "about": [
+        "npc_edric",
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "thread_sucessao"
+      ],
+      "tags": [
+        "conselho",
+        "contrato"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000104",
+        "day": 162010,
+        "by": "gm"
+      }
     }
   ]
 }

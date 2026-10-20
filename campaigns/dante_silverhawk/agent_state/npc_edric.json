@@ -49,20 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Que o conselho veja a folha e a guarde",
-    "Honrar a palavra do terceiro sem quebrar o conselho",
-    "Ir a Wishiru sabendo o que o castelão fez"
+    "Ir a Wishiru sabendo o que o castelão fez",
+    "Nomear Dante sem ser comprado",
+    "Honrar a palavra do terceiro"
   ],
-  "mood": "grave, sem dormir",
+  "mood": "grave, aliviado em parte",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Pela trajetória (a casa antes; nomear Dante em Wishiru sem ser comprado): aceita o plano do filho, guarda a folha consigo, separa os presos, trata Ivo como hóspede mas fecha-lhe o conselho; nega padre ao preso; no conselho põe a palavra do terceiro, sem impô-la",
+    "turn": "T000104",
+    "decision": "Pela trajetória (honrar a palavra do terceiro sem quebrar o conselho): deixa o conselho decidir, guarda a folha, aceita os termos, parte depois da corda e devolve a Dante a decisão sobre o mago",
     "uses_knowledge": [
-      "K0895",
-      "K0868"
+      "K0922",
+      "K0895"
     ]
   },
   "reflections": [
@@ -94,6 +94,6 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000102",
+  "last_appearance_turn": "T000104",
   "last_blessing_turn": "T000102"
 }

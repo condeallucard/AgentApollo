@@ -2433,6 +2433,66 @@
         "day": 162010,
         "turn": "T000102"
       }
+    },
+    {
+      "belief": "No conselho, Dante: 'Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.' e lembra a palavra dada na estrada em nome da casa. O magro faz a conta a favor (estrada de pedra de graça, presos da casa à vista dos mercadores). O mais velho cede: cinco vivos, um ano, corrente nos pés, guarda de Hugo, na conta da palavra do terceiro filho; mas a ponte precisa de uma corda: o mago, que a promessa não cobre; o escrivão 'não existe' e fica na casa da guarda; a folha com o visconde. Ninguém vota contra",
+      "about": [
+        "pc_dante",
+        "npc_anciao_velho",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0906",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "O conselho aceita os termos dos Goldhart como estão (ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho); o contrato vai a Wishiru diante do castelão. Edric: 'Partimos quando a ponte tiver visto a corda.' Edric guarda a guia e diz a Dante que o mago é preso dele também: a corda sobe na cabeça da ponte depois de amanhã de manhã, se ninguém tiver nada a dizer.",
+      "about": [
+        "npc_edric",
+        "npc_leon",
+        "npc_anciao_velho"
+      ],
+      "source": "witnessed",
+      "event": "E000174",
+      "confidence": "high",
+      "id": "K0914",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "Os cinco vivem e trabalham a estrada um ano sob a minha guarda, na conta da palavra do irmão; o mago sobe à forca na ponte no dia 13; o escrivão escondido na casa da guarda",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0923",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000104"
+      }
     }
   ]
 }

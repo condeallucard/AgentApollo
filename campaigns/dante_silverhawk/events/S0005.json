@@ -2628,6 +2628,81 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, Dante: 'Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.' e lembra a palavra dada na estrada em nome da casa. O magro faz a conta a favor (estrada de pedra de graça, presos da casa à vista dos mercadores). O mais velho cede: cinco vivos, um ano, corrente nos pés, guarda de Hugo, na conta da palavra do terceiro filho; mas a ponte precisa de uma corda: o mago, que a promessa não cobre; o escrivão 'não existe' e fica na casa da guarda; a folha com o visconde. Ninguém vota contra",
+      "witnesses": [
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_anciao_velho",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000173",
+      "turn": "T000104",
+      "day": 162010,
+      "minute": 690,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "O conselho aceita os termos dos Goldhart como estão (ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho); o contrato vai a Wishiru diante do castelão. Edric: 'Partimos quando a ponte tiver visto a corda.' Edric guarda a guia e diz a Dante que o mago é preso dele também: a corda sobe na cabeça da ponte depois de amanhã de manhã, se ninguém tiver nada a dizer.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_leon",
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000174",
+      "turn": "T000104",
+      "day": 162010,
+      "minute": 690,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cadeira vazia do fundo, voltado para a casa da guarda, Aden diz a Dante: 'Ele contava com isto desde a pedreira. Pediu pelos cinco. Por ele, nunca pediu.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000175",
+      "turn": "T000104",
+      "day": 162010,
+      "minute": 690,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

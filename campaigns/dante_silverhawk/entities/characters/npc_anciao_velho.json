@@ -1,0 +1,85 @@
+{
+  "id": "npc_anciao_velho",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "O ancião mais velho",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 382,
+      "season": "inverno",
+      "day": 20
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Velho de cabelo ralo e branco, mãos cruzadas na mesa, voz baixa e sem pressa; o mais velho dos três do conselho, serviu o avô de Dante",
+    "personality": "Frio e justo à maneira antiga; pesa a casa como uma conta; sem rancor",
+    "voice": "Fala devagar, como quem lê uma conta; chama Edric pelo nome",
+    "background": "O mais velho dos três anciãos do conselho da Casa Silverhawk; serviu o avô de Dante; fala pelo conselho",
+    "earth_background": null,
+    "wants": "Que a casa sobreviva a Wishiru e que a estrada se encha de novo",
+    "wound": "Viu a casa empobrecer em três invernos",
+    "unique": "Cruza as mãos antes de decidir",
+    "topics": [
+      "a casa",
+      "a estrada",
+      "costume"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 9,
+      "VIT": 9,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 8,
+      "max": 8
+    },
+    "mana": {
+      "current": 10,
+      "max": 10,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

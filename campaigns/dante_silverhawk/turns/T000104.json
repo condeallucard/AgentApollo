@@ -1,0 +1,579 @@
+{
+  "turn": "T000104",
+  "session": "S0005",
+  "base_revision": 100,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 600
+  },
+  "player_input": "Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados. E também dizer da promessa.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_anciao_velho",
+      "npc_edric"
+    ],
+    "summary": "Dante propõe ao conselho os cinco vivos refazendo a estrada por um ano e lembra a palavra dada pela casa; Persuasão raspando contra o mais velho: cinco vivos na estrada, um ano, corrente e guarda de Hugo, na conta da palavra de Dante; o mago à forca na cabeça da ponte (a promessa não o cobre); Bastien escondido na casa da guarda; a guia com Edric; os termos dos Goldhart aceitos como estão; Edric parte a Wishiru depois da corda e pergunta a Dante sobre o mago",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante ao conselho: os cinco vivos refazem a estrada por um ano, e lembra a palavra dada pela casa; resiste o mais velho, que fala pelo conselho",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_anciao_velho Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_anciao_velho",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 11,
+      "total": 16,
+      "margin": 1,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000027",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_anciao_velho Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Dante: linha verbatim do menu + a promessa em fala indireta. Persuasão vs a ficha do mais velho (criada neste turno: o grupo dos anciãos não tem ficha e o --vs exige id; a regra de grupo é a maior passiva): 16 vs 15 raspando: sim, com custo: os cinco vivem e trabalham a estrada um ano, mas na conta da palavra de Dante; a corda vai ao mago (a promessa F0068 cobre só os cinco). Promessa F0068 cumprida pelo conselho (fato novo). Bastien escondido, a guia com Edric. Termos dos Goldhart aceitos; Edric parte a Wishiru depois da corda (dia 13). Para na pergunta de Edric sobre o mago. Sem treino (o do dia 11 já foi no T000102). Aden sem bênção devida (última T000102)",
+  "npc_decisions": [
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "Pela natureza dele (a casa como uma conta, sem rancor): cede aos cinco pela conta do magro e pela palavra do terceiro, mas cobra a corda do mago e põe os cinco na conta de Dante",
+      "uses_knowledge": [
+        "K0926"
+      ],
+      "agent_state": {
+        "mood": "frio, justo",
+        "intentions": [
+          "Que a ponte veja uma corda",
+          "Que a casa não acuse o suserano",
+          "Ver o terceiro responder pela palavra"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pela trajetória (honrar a palavra do terceiro sem quebrar o conselho): deixa o conselho decidir, guarda a folha, aceita os termos, parte depois da corda e devolve a Dante a decisão sobre o mago",
+      "uses_knowledge": [
+        "K0922",
+        "K0895"
+      ],
+      "agent_state": {
+        "mood": "grave, aliviado em parte",
+        "intentions": [
+          "Ir a Wishiru sabendo o que o castelão fez",
+          "Nomear Dante sem ser comprado",
+          "Honrar a palavra do terceiro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pela trajetória (a palavra dada diante da guarda): quer falar pelo mago e o pai o cala com dois dedos",
+      "uses_knowledge": [
+        "K0923",
+        "K0896"
+      ],
+      "agent_state": {
+        "mood": "contido, do lado do irmão",
+        "intentions": [
+          "Guardar os cinco na estrada",
+          "Que a palavra do irmão valha"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Pela trajetória (as contas da casa): lê as contas e mostra que a prata dos Goldhart paga tudo",
+      "uses_knowledge": [
+        "K0925",
+        "K0901"
+      ],
+      "agent_state": {
+        "mood": "cauteloso",
+        "intentions": [
+          "As contas da casa",
+          "Que a casa não acuse o suserano sem prova"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pela trajetória (Hugo sem humilhação): olha a toalha quando ninguém diz qual filho vai a Wishiru",
+      "uses_knowledge": [
+        "K0924",
+        "K0903"
+      ],
+      "agent_state": {
+        "mood": "tensa, calada",
+        "intentions": [
+          "Que Hugo não seja humilhado",
+          "Saber quem vai ao lado do visconde"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pela trajetória (comentar sem ser chamado): diz que o mago contava com a corda desde a pedreira",
+      "uses_knowledge": [
+        "K0890"
+      ],
+      "agent_state": {
+        "mood": "calmo",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver quem quer o filho medido"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_anciao_velho.json",
+      "value": {
+        "id": "npc_anciao_velho",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "O ancião mais velho",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 382,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Velho de cabelo ralo e branco, mãos cruzadas na mesa, voz baixa e sem pressa; o mais velho dos três do conselho, serviu o avô de Dante",
+          "personality": "Frio e justo à maneira antiga; pesa a casa como uma conta; sem rancor",
+          "voice": "Fala devagar, como quem lê uma conta; chama Edric pelo nome",
+          "background": "O mais velho dos três anciãos do conselho da Casa Silverhawk; serviu o avô de Dante; fala pelo conselho",
+          "earth_background": null,
+          "wants": "Que a casa sobreviva a Wishiru e que a estrada se encha de novo",
+          "wound": "Viu a casa empobrecer em três invernos",
+          "unique": "Cruza as mãos antes de decidir",
+          "topics": [
+            "a casa",
+            "a estrada",
+            "costume"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 9,
+            "VIT": 9,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 8,
+            "max": 8
+          },
+          "mana": {
+            "current": 10,
+            "max": 10,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o mais velho dos três anciãos, que fala pelo conselho e resiste à proposta do terceiro filho, ganha ficha para o teste social (grupo sem ficha não é alvo de --vs)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_homem_lama.json",
+      "path": "conditions",
+      "value": [
+        "acorrentado pela cintura, luvas de couro amarradas",
+        "condenado pelo conselho à forca na cabeça da ponte (dia 13, manhã)"
+      ],
+      "reason": "decisão do conselho do dia 11"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0017",
+        "day": 162012,
+        "description": "Na manhã do dia 13, o mago de terra do bando sobe à forca na cabeça da ponte da estrada do Sul, à vista dos mercadores, pela decisão do conselho do dia 11, salvo palavra em contrário na casa",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_vila_alva",
+          "importance": 6
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O conselho aceitou: os cinco vivem e trabalham a estrada um ano, corrente e guarda de Hugo, na conta da minha palavra; o mago sobe à forca na cabeça da ponte depois de amanhã de manhã, salvo palavra minha; Bastien escondido; a guia com o pai; os termos dos Goldhart aceitos; o pai parte a Wishiru depois da corda",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O conselho cedeu ao terceiro: os cinco vivem a trabalhar a estrada na conta da palavra dele; o mago à forca no dia 13; Bastien escondido; a folha comigo; termos dos Goldhart aceitos",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Os cinco vivem e trabalham a estrada um ano sob a minha guarda, na conta da palavra do irmão; o mago sobe à forca na ponte no dia 13; o escrivão escondido na casa da guarda",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "O conselho aceitou os termos dos Goldhart como estão e o visconde parte a Wishiru depois da corda; ninguém disse qual filho vai ao lado dele; os cinco ladrões vivem na conta da palavra do terceiro",
+        "about": [
+          "thread_sucessao"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "O conselho aceitou as contas e os termos dos Goldhart; o mago à forca no dia 13; os cinco a trabalhar a estrada na conta do terceiro",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_anciao_velho",
+      "item": {
+        "belief": "Cedi ao terceiro filho: os cinco vivem na estrada, na conta da palavra dele; o mago dá a corda que a ponte precisa; o escrivão não existe; a folha fica com Edric",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "_group_anciaos",
+      "item": {
+        "belief": "O conselho decidiu: os cinco vivem a trabalhar a estrada um ano na conta da palavra do terceiro filho; o mago à forca na ponte no dia 13; o escrivão escondido; termos dos Goldhart aceitos",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "group": {
+        "who": "os três anciãos do conselho da Casa Silverhawk",
+        "size": 3,
+        "where": "loc_solar_silverhawk"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Decisão do conselho da Casa Silverhawk no dia 11: os cinco da carroça do bando vivem e trabalham um ano, de corrente nos pés e sob a guarda de Hugo, a refazer a estrada velha e a do Bosque Cinzento; respondem na conta da palavra de Dante diante da casa (se um fugir ou roubar, responde o terceiro filho). Cumpre a promessa F0068",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "thread_bosque"
+      ],
+      "tags": [
+        "promessa",
+        "bosque",
+        "conselho"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Decisão do conselho no dia 11: o mago de terra do bando (a promessa de Dante não o cobre) sobe à forca na cabeça da ponte da estrada do Sul na manhã do dia 13, à vista dos mercadores, salvo palavra em contrário na casa; Bastien, o escrivão, 'não existe': fica escondido na casa da guarda até Edric decidir em Wishiru; a guia de contas fica com Edric",
+      "about": [
+        "npc_homem_lama",
+        "npc_bastien",
+        "npc_edric",
+        "thread_lacre_verde"
+      ],
+      "tags": [
+        "conselho",
+        "bosque",
+        "lacre_verde"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "O conselho da Casa Silverhawk aceitou no dia 11 os termos do casamento com os Goldhart como estão (ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho); Edric parte com o contrato para Wishiru depois da corda na ponte",
+      "about": [
+        "npc_edric",
+        "fac_casa_goldhart",
+        "fac_casa_silverhawk",
+        "thread_sucessao"
+      ],
+      "tags": [
+        "conselho",
+        "contrato"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho, Dante: 'Vivos, eles refazem a estrada que roubaram. Um ano de pedra, e os mercadores veem homens da casa trabalhando, não enforcados.' e lembra a palavra dada na estrada em nome da casa. O magro faz a conta a favor (estrada de pedra de graça, presos da casa à vista dos mercadores). O mais velho cede: cinco vivos, um ano, corrente nos pés, guarda de Hugo, na conta da palavra do terceiro filho; mas a ponte precisa de uma corda: o mago, que a promessa não cobre; o escrivão 'não existe' e fica na casa da guarda; a folha com o visconde. Ninguém vota contra",
+      "witnesses": [
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_anciao_velho",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    },
+    {
+      "type": "faction",
+      "summary": "O conselho aceita os termos dos Goldhart como estão (ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho); o contrato vai a Wishiru diante do castelão. Edric: 'Partimos quando a ponte tiver visto a corda.' Edric guarda a guia e diz a Dante que o mago é preso dele também: a corda sobe na cabeça da ponte depois de amanhã de manhã, se ninguém tiver nada a dizer.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_greta"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_leon",
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Na cadeira vazia do fundo, voltado para a casa da guarda, Aden diz a Dante: 'Ele contava com isto desde a pedreira. Pediu pelos cinco. Por ele, nunca pediu.'",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dante ao conselho: 'Vivos, eles refazem a estrada que roubaram. Um ano de pedra...' e lembra a palavra da casa. O magro faz a conta a favor; o mais velho cede: cinco vivos um ano na estrada, na conta da palavra de Dante; mas o mago à forca na ponte no dia 13; Bastien não existe; a folha com Edric. Termos dos Goldhart aceitos; 'Partimos quando a ponte tiver visto a corda.' Edric: 'O mago é teu preso tanto quanto meu.' Aden: 'Pediu pelos cinco. Por ele, nunca pediu.'",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0008"
+    ],
+    "amend": [
+      {
+        "id": "M0008",
+        "note": "Honrada pelo conselho do dia 11 (T000104): os cinco vivem e trabalham a estrada um ano, na conta da palavra de Dante; o mago, fora da promessa, foi condenado à forca"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "time_label": "perto do meio-dia do dia 11, sala do conselho",
+    "situation": "Fim do conselho: os cinco vivem a trabalhar a estrada um ano na conta da palavra de Dante; o mago condenado à forca na cabeça da ponte no dia 13 de manhã, salvo palavra em contrário; Bastien escondido na casa da guarda; a guia no gibão de Edric; termos dos Goldhart aceitos; Edric parte a Wishiru depois da corda. Edric pergunta a Dante, diante da mesa, se tem algo a dizer pelo mago",
+    "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta",
+      "npc_hugo",
+      "npc_leon",
+      "npc_anciao_velho",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar a corda subir: — Ele pediu pelos cinco, e os cinco vivem. A ponte que veja o resto.",
+      "Pedir o mago para a casa: — Um mago de terra vivo vale mais que uma corda, pai. Que ele refaça a estrada com os cinco, sob a minha conta também.",
+      "Pedir o mago como testemunha para Wishiru: — Ele viu Bastien quatro vezes. Em Wishiru, diante do castelão, um homem pendurado não fala.",
+      "Ir à casa da guarda antes de decidir: — Antes da corda, quero ouvir o que ele tem a dizer. Hoje.",
+      "Perguntar a Aden, em pensamento: — Pai, o que ele ainda guarda?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_hugo",
+    "npc_greta",
+    "npc_leon",
+    "npc_anciao_velho",
+    "npc_homem_lama",
+    "npc_bastien",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "fac_casa_goldhart",
+    "fac_casa_eurus"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, sala do conselho · primavera de K450, manhã até o meio-dia do dia 11*\n\nDante responde ao velho sem pressa, a voz baixa, para a mesa inteira.\n\n— Vivos, eles refazem a estrada que roubaram.\n\nO mais velho não pisca.\n\n— Um ano de pedra — continua Dante —, e os mercadores veem homens da casa trabalhando, não enforcados.\n\nE não deixa a palavra dele de fora: lembra aos três que a deu na estrada, diante da guarda, em nome da casa, e que o mago já pagou a parte dele no marco.\n\nO capitão da estrada bufa pelo nariz. O mais velho cruza as mãos sobre a guia e fica olhando para elas.\n\n🎲 CAR 1d20+11 = [5]+11 = 16 vs CD 15 → SUCESSO (margem +1) · raspando\n⚙️ Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_anciao_velho Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)\n\nQuem fala primeiro é o magro, o que conta.\n\n— Uma corda custa uma tarde — diz. — Cinco homens na estrada custam pão e guarda um ano inteiro. — Faz a conta com dois dedos na madeira da mesa. — Mas uma estrada nova, de pedra, feita de graça, a casa não paga em dez anos. E a ponte é dos Goldhart. A estrada é nossa. Mercador que passa e vê os nossos guardas vigiando os nossos presos a quebrar a nossa pedra lembra de quem é a estrada.\n\nO capitão da estrada olha para ele como para um traidor. O mais velho não olha para ninguém. Demora tanto que Hugo se mexe na cadeira.\n\n— Cinco vivos — diz por fim. — Na estrada velha e na do bosque, um ano, corrente nos pés, com a guarda do Hugo. — Levanta os olhos para Dante. — E na conta do senhor. Se um fugir, se um roubar um pão, quem responde diante desta casa não é o Hugo nem o visconde. É a palavra do terceiro filho.\n\nPõe as mãos de novo sobre a guia.\n\n— Mas a ponte precisa ver uma corda, Edric. Os mercadores do Sul não acreditam em estrada limpa, acreditam em homem pendurado. O mago. Ele abriu a lama, ele arrastou as carroças. A palavra do seu filho foi pelos cinco, não por ele.\n\nHugo abre a boca. Edric levanta dois dedos da mesa, e Hugo a fecha.\n\n— E o escrivão — continua o velho — não existe. Ninguém o viu, ninguém o prendeu. Fica na casa da guarda até o visconde decidir o que fazer com ele em Wishiru. A folha fica com o visconde. — Olha os outros dois. — Quem é contra?\n\nO capitão da estrada resmunga que preferia os sete, mas não levanta a mão. O magro não levanta a mão. O mais velho faz que sim para si mesmo.\n\n---\n\nO resto do conselho anda depressa, como anda tudo o que já estava decidido antes de a porta fechar. Leon lê as contas: as dívidas dos três invernos, o telhado da capela, o soldo da estrada; a prata dos Goldhart paga tudo, e sobra pouco. Os três anciãos aceitam os termos como estão: a ponte sem pedágio para as carroças de Vila Alva, a prata pelas dívidas, o sobrenome velho para a casa da senhorita. O contrato vai a Wishiru para ser lido diante do castelão, como o visconde decretou.\n\n— Partimos quando a ponte tiver visto a corda — diz Edric. — Não antes.\n\nNinguém pergunta qual filho vai ao lado dele. Greta olha a toalha da mesa. Hugo olha a janela.\n\nEdric pega a guia, dobra-a e a guarda no peito do gibão. Depois olha para o terceiro filho do outro lado da mesa, e a sala inteira olha com ele.\n\n— O mago é teu preso tanto quanto meu — diz. — Fez a parte dele contigo, não comigo. A corda sobe na cabeça da ponte depois de amanhã, de manhã, se ninguém nesta sala tiver nada a dizer.\n\nNa cadeira do fundo, Aden inclina a cabeça para o lado da casa da guarda, como quem escuta através de paredes.\n\n— Ele contava com isto desde a pedreira — diz Aden. — Pediu pelos cinco. Por ele, nunca pediu.\n\n1. Deixar a corda subir: — Ele pediu pelos cinco, e os cinco vivem. A ponte que veja o resto.\n2. Pedir o mago para a casa: — Um mago de terra vivo vale mais que uma corda, pai. Que ele refaça a estrada com os cinco, sob a minha conta também.\n3. Pedir o mago como testemunha para Wishiru: — Ele viu Bastien quatro vezes. Em Wishiru, diante do castelão, um homem pendurado não fala.\n4. Ir à casa da guarda antes de decidir: — Antes da corda, quero ouvir o que ele tem a dizer. Hoje.\n5. Perguntar a Aden, em pensamento: — Pai, o que ele ainda guarda?\n6. Outra ação (descreva)",
+  "revision_after": 101,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 690,
+    "label": "K450 Primavera 11, 11:30"
+  },
+  "assigned": {
+    "events": [
+      "E000173",
+      "E000174",
+      "E000175"
+    ],
+    "knowledge": [
+      "K0906",
+      "K0907",
+      "K0908",
+      "K0909",
+      "K0910",
+      "K0911",
+      "K0912",
+      "K0913",
+      "K0914",
+      "K0915",
+      "K0916",
+      "K0917",
+      "K0918",
+      "K0919",
+      "K0920",
+      "K0921",
+      "K0922",
+      "K0923",
+      "K0924",
+      "K0925",
+      "K0926",
+      "K0927"
+    ],
+    "facts": [
+      "F0070",
+      "F0071",
+      "F0072"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T19:56:40+00:00",
+  "seal": "18353bbcc25dffc29814127c117ab664ef5cb8e75fc3362c3aa74cebe5237c82"
+}

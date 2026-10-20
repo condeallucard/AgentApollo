@@ -17,6 +17,22 @@
         "day": 162010,
         "turn": "T000102"
       }
+    },
+    {
+      "belief": "O conselho decidiu: os cinco vivem a trabalhar a estrada um ano na conta da palavra do terceiro filho; o mago à forca na ponte no dia 13; o escrivão escondido; termos dos Goldhart aceitos",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0927",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000104"
+      }
     }
   ],
   "group": {
