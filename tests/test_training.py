@@ -131,6 +131,15 @@ class TrainingYieldTest(SandboxCase):
         self.assertEqual(due(), [])
         self.assertEqual(self.char()["training"]["agua"]["clock"]["hours_at"], 20)
 
+    def test_teacher_hours_follow_the_teaching_rate(self):
+        """Achado do Grok Bot (dante_silverhawk T000069/T000074): o SM §36 só diz o que o aluno ganha. Decisão do autor
+        (2026-10-19): quem ensina soma na própria arte, inteiro fazendo a forma ao lado, metade só corrigindo; a regra das
+        horas em cena aponta para lá, onde o GM a procura ao somar horas."""
+        prog = self.u.rules("progression")
+        rates = prog["tutor"]["teaching_hours"]
+        self.assertEqual((rates["rate_practice"], rates["rate_correcting"]), (1, 0.5))
+        self.assertIn("#tutor.teaching_hours", prog["training_clock"]["hours_rule"])
+
     def test_tenth_birthday_mid_training_ends_the_double(self):
         self.sheet(440, season="verao")  # faz 10 anos no dia 90 do ano: semanas 0–12 dobram, 13–19 não
         self.assertEqual(self.train(20, 7)["clock"]["progress"], 13 * 2 + 7)  # folga 1 por semana

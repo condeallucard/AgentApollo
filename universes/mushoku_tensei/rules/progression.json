@@ -43,7 +43,13 @@
     "without_tutor_days_factor": 1.5,
     "self_taught": "traço com mechanics.self_taught (catálogo ou ficha) anula o fator: o autodidata pesquisa, experimenta e demonstra no tempo normal",
     "tutor_bonus": ["tempo normal de treino (sem o fator)", "vantagem no teste do feito de demonstração", "técnicas nomeadas da escola (são transmitidas)"],
-    "tutor_rank": "tutor citado ('tutor:<id>') precisa ter a disciplina acima do rank alvo (engine TUTOR_RANK)"
+    "tutor_rank": "tutor citado ('tutor:<id>') precisa ter a disciplina acima do rank alvo (engine TUTOR_RANK)",
+    "teaching_hours": {
+      "source": "rpg_adaptation, decisão do autor (2026-10-19, achado do Grok Bot, dante_silverhawk T000069/T000074): o SM §36 só diz o que o aluno ganha; no Ars Magica o mestre que ensina ganha 'exposição', cerca de metade da prática, e explicar uma técnica é recuperá-la (aprender ensinando)",
+      "rule": "a aula soma nas horas da arte de quem ensina (training.<arte>.hours, que viram semana do relógio pela #training_clock.hours_rule): taxa rate_practice enquanto ele faz a própria forma ao lado ou luta com o aluno, rate_correcting enquanto só olha e corrige; reason 'ensino:<aluno>'. As horas do aluno contam inteiras, como qualquer treino em cena",
+      "rate_practice": 1,
+      "rate_correcting": 0.5
+    }
   },
   "training_clock": {
     "source": "rpg_adaptation — relógio que enche com a folga do teste (Naruto RPG do autor, PROGRESSAO §34), medido em dev/playtest/bench_escala.py P4: a CD subindo por marco cria teto artificial (SM §6 'sem teto artificial'); CD fixa com limiar crescente passa nos 4 critérios (1º marco em ≤ 1 estação; skip de 1 mês dá no máximo 1; nativo de 14 a 21 em ~18 anos; ainda sobe depois de 40)",
@@ -57,7 +63,7 @@
     "spend": "o marco pendente vira um marco menor (#milestones.menor): +1 atributo (inc com reason 'treino:<arte>') ou técnica nova com source 'treino:<arte>'; no mesmo turno, inc training.<arte>.clock.pendentes −1 (engine TRAINING_SPEND/TRAINING_CLOCK)",
     "hours_note": "training.<arte>.hours continua contando para a promoção de rank (#training_days)",
     "hours_per_week": 20,
-    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio. O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)"
+    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio (quem ensina: #tutor.teaching_hours). O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)"
   },
   "milestones": {
     "menor": [

@@ -4,6 +4,11 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000069/T000074 (`origin/mestre-grokbot`, `797d114`) · **Horas do tutor ao
+  ensinar (decisão do autor):** a aula soma na arte de quem ensina, taxa 1 com a própria forma ao lado ou lutando com
+  o aluno, 0,5 só corrigindo; reason `ensino:<aluno>` (`progression.json#tutor.teaching_hours`, ponteiro na
+  `hours_rule`). Registro em `docs/research/grokbot_dante_t69_t74.md`.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000051–T000067 (`origin/mestre-grokbot`, `aa3faf0`, `feaa2ab`) ·
   **Resolvidos** com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t51_t67.md`.
   - **Bênção devida do `graca_livre` (T000060; decisão do autor, que troca a de `00d222e`):** livre quando quiser;

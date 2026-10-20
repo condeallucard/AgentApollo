@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T67) resolvidos; bênção do patrono livre com mínimo e válvula, AGENCY só no narrador; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T74) resolvidos; bênção do patrono livre com mínimo e válvula, AGENCY só no narrador, horas de quem ensina; j3 pausado no T07 de 30 (2026-10-19)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 28**, depois o 27. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 29**, depois o 28. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -217,6 +217,11 @@
    prosa do narrador (5 falsos → 0); "Pai" ambíguo → nome (`narration.md` §6.4); convocação = `schedule +0|+1 --at`
    (linha no `rpg-turn`); errata de menu selado sem comando. Regras: 178 987 de 179 000. O autor colou o OOC e o
    recado das levas 26–27. OOC do SESSÃO e recado ao Grok desta leva entregues no chat (perguntar se colou).
+29. **Mesma noite (feita, no `main`): o do Grok do T000069/T000074** (`797d114`; o Grok já tinha movido os 5 da leva 28
+   para Resolvidos, `8566b47`). Horas do tutor ao ensinar, decisão do autor: taxa 1 com a própria forma ao lado ou
+   lutando com o aluno, 0,5 só corrigindo, reason `ensino:<aluno>` (`progression.json#tutor.teaching_hours`; registro
+   em `docs/research/grokbot_dante_t69_t74.md`). Sem checagem (o engine não sabe se ele praticou). Grok lido até
+   `797d114`. Recado ao Grok e nota no OOC do SESSÃO entregues junto com os da leva 28.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -230,7 +235,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 530 testes OK (2026-10-19, noite 3). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 531 testes OK (2026-10-19, noite 3). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
