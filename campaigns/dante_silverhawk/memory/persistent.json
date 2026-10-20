@@ -128,6 +128,27 @@
       ],
       "created_turn": "T000014",
       "resolved_turn": null
+    },
+    {
+      "id": "M0008",
+      "kind": "promise",
+      "text": "Dante prometeu, pela troca do mago no marco do riacho, que os cinco da carroça do bando não sobem à forca; Edric e o conselho do dia 11 ainda têm de honrar",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_edric",
+        "npc_homem_lama",
+        "thread_bosque"
+      ],
+      "events": [
+        "E000165",
+        "E000166",
+        "E000167",
+        "E000168"
+      ],
+      "created_turn": "T000099",
+      "resolved_turn": null
     }
   ]
 }

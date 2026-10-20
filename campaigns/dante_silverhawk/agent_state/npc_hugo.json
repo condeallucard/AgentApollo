@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Pegar o homem do lacre verde no marco",
-    "Pôr os homens nas moitas a tempo",
+    "Levar a guia e a promessa ao pai",
+    "Manter Ivo longe do papel",
     "Entender o que é o irmão"
   ],
-  "mood": "no comando, irritado com o Ivo junto",
+  "mood": "no comando, sério depois do papel",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000098",
-    "decision": "Pela trajetória (comandar a estrada, não decidir sozinho o que é do irmão): leva o mago encapuzado na carroça para o caso de, devolve a decisão ao irmão, cobra a palavra do pai sobre Wishiru e, na curva, pede a decisão antes de pôr os homens",
+    "turn": "T000099",
+    "decision": "Pela trajetória (comandar a estrada, levar a palavra do irmão ao pai): arma a emboscada, põe Ivo atrás com um guarda, interroga sem arrancar nada, lê a guia de costas para Ivo e manda o Mestre ao quarto com guarda na porta",
     "uses_knowledge": [
-      "K0805",
-      "K0809"
+      "K0870",
+      "K0865"
     ]
   },
   "reflections": [
@@ -45,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000098",
+  "last_appearance_turn": "T000099",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

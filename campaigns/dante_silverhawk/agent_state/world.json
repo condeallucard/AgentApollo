@@ -244,14 +244,26 @@
       "id": "SCH0015",
       "day": 162009,
       "description": "O homem do comprador de Wishiru chega de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, no cair da tarde, para pegar a lã do bando; se ninguém vier, sabe que a estrada caiu e não volta",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_bosque_cinzento",
         "importance": 6
       },
       "at": "tarde",
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000166"
+    },
+    {
+      "id": "SCH0016",
+      "day": 162013,
+      "description": "Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_wishiru",
+        "importance": 6
+      }
     }
   ]
 }

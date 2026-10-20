@@ -10,21 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Trazer a carroça e os cinco à pedreira",
-    "Guardar Dante"
+    "Servir Hugo e o terceiro",
+    "Guardar o que viu"
   ],
-  "mood": "fria, satisfeita",
+  "mood": "satisfeita, de lanterna na mão",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000096",
-    "decision": "Obedece sem perguntar: vai buscar a carroça, derruba o que corre sem tirar a espada, acalma os cavalos e põe os presos a trabalhar",
+    "turn": "T000099",
+    "decision": "Pela trajetória (fazer o trabalho bem e calada): deita entre os fardos, toma a mula sem tocar o homem e acha a guia no forro da capa",
     "uses_knowledge": [
-      "K0763"
+      "K0866"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000099"
 }

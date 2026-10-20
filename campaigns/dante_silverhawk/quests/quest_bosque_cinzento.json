@@ -4,18 +4,18 @@
   "type": "local",
   "rank": "C",
   "giver": "npc_edric",
-  "status": "open",
+  "status": "completed",
   "accepted_by": null,
   "objectives": [
     {
       "id": "o1",
       "text": "Descobrir o que leva as carroças",
-      "done": false
+      "done": true
     },
     {
       "id": "o2",
       "text": "Reabrir a estrada do Sul",
-      "done": false
+      "done": true
     }
   ],
   "progress": {
@@ -30,5 +30,6 @@
     ]
   },
   "on_fail": "Os mercadores desviam da estrada de Vila Alva",
-  "on_ignore": "Edric manda Hugo com a guarda em 5 dias"
+  "on_ignore": "Edric manda Hugo com a guarda em 5 dias",
+  "resolved_by": "sem_resistencia"
 }

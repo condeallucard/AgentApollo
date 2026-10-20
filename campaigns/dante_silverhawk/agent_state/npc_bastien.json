@@ -1,0 +1,20 @@
+{
+  "npc": "npc_bastien",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Não dizer quem assina",
+    "Voltar vivo a Wishiru"
+  ],
+  "mood": "aterrado",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000099",
+    "decision": "Pelo medo de quem o manda: não fala sob pressão, só nega e esfrega a tinta; não nega o nome quando o leem",
+    "uses_knowledge": [
+      "K0872"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000099"
+}

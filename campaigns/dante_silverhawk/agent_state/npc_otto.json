@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Estar onde o senhor precisar"
+    "Levar a coluna de volta inteira"
   ],
-  "mood": "orgulhoso, útil",
+  "mood": "cansado, calado",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000074",
-    "decision": "Iniciativa vencida, 'estar onde o senhor precisar': aparece no pátio com balde e concha e serve água aos dois",
+    "turn": "T000099",
+    "decision": "Pela trajetória (guiar e calar): fica com os cavalos rio acima e guia a volta de noite",
     "uses_knowledge": [
-      "K0542"
+      "K0830"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000099"
 }

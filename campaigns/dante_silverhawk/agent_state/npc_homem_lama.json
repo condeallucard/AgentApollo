@@ -3,22 +3,20 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que os cinco não subam à forca",
-    "Não ir para Wishiru",
+    "Que a palavra do terceiro valha",
     "Sair vivo"
   ],
-  "mood": "frio, negociando",
+  "mood": "frio, pago",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000097",
-    "decision": "Pela trajetória (sair vivo, não ir para Wishiru, salvar os cinco): usa o único valor que lhe resta, a própria cara, e se oferece de isca no marco em troca dos cinco",
+    "turn": "T000099",
+    "decision": "Pela conta dele (a vida dos cinco): faz a troca como das outras quatro vezes, voz chata, sem aviso, e não olha Bastien",
     "uses_knowledge": [
-      "K0761",
-      "K0762"
+      "K0871"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000099"
 }

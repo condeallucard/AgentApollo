@@ -63,8 +63,8 @@
       "id": "thread_bosque",
       "title": "As carroças do Bosque Cinzento",
       "nature": "aventura",
-      "status": "active",
-      "hook": "R1–R5 achadas (F0055–F0058, F0061); o homem do lacre verde descrito (F0063). Presos no porão (F0064); a carroça carregada no estábulo; a ponte não viu a lã (F0065). Dia 10, cair da tarde: a carroça ao marco do riacho, Hugo no comando, Dante ao lado (SCH0015); o mago se oferece de isca pelos cinco. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
+      "status": "resolved",
+      "hook": "Encerrado no dia 10: o bando e o mago presos, o comprador (Bastien, da Casa de Contas do castelão) preso no marco do riacho, a estrada de Vila Alva limpa. Promessa de Dante: os cinco não sobem à forca (o conselho do dia 11 decide os sete). Segue no thread_lacre_verde",
       "clock": {
         "segments": 6,
         "filled": 3,
@@ -131,16 +131,7 @@
             "found": "F0061"
           }
         ],
-        "open": [
-          {
-            "q": "Quem, em Wishiru, manda o homem de carroça vazia e paga com lacre de cera verde?",
-            "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
-          },
-          {
-            "q": "De quem o homem do lacre verde ouviu, em Wishiru, que o terceiro filho só mexia com pedra? (a única carta da casa que se sabe ter ido a Wishiru é a de Ivo ao castelão, e ela fala de mana azul e terra de mestre)",
-            "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
-          }
-        ]
+        "open": []
       }
     },
     {
@@ -177,6 +168,86 @@
       "related": [
         "pc_dante"
       ]
+    },
+    {
+      "id": "thread_lacre_verde",
+      "title": "O lacre verde de Wishiru",
+      "nature": "politico",
+      "status": "active",
+      "hook": "Bastien, escrivão da Casa de Contas do castelão dos Eurus em Wishiru, preso no marco do riacho no dia 10 com a guia de contas (cera verde, sem assinatura). Quem assina a ordem da prata, e o castelão sabe? Ivo escreve ao castelão; o contrato será lido diante dele",
+      "related": [
+        "fac_casa_eurus",
+        "loc_wishiru",
+        "fac_casa_silverhawk",
+        "fac_casa_goldhart"
+      ],
+      "clock": {
+        "segments": 6,
+        "filled": 0,
+        "cadence_days": 10,
+        "next_tick_day": 162019
+      },
+      "on_complete": "Em Wishiru, diante do castelão, a Casa Silverhawk lê o contrato sem ter dito o que sabe, e o castelão lhe oferece a estrada guardada pelos Eurus como favor",
+      "mystery": {
+        "question": "Quem, em Wishiru, quer a estrada de Vila Alva vazia, e por quê?",
+        "truth": {
+          "statement": "O intendente da casa do castelão dos Eurus Greyrat em Wishiru, com o castelão sabendo do fim, paga pela Casa de Contas a carga roubada do Bosque Cinzento: a estrada vazia faz os mercadores do Sul pagarem no portão dos Eurus e leva a Casa Silverhawk endividada ao contrato com os Goldhart; o castelão quer as casas menores divididas",
+          "source": "F0066"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "O homem do lacre verde é Bastien, escrivão da Casa de Contas do castelão dos Eurus; a cera verde sem desenho é a cera do visto do castelo",
+            "paths": [
+              "o próprio Bastien preso",
+              "a guia de contas no forro da capa",
+              "o mago do bando que o viu quatro vezes"
+            ],
+            "found": "F0067"
+          },
+          {
+            "id": "R2",
+            "text": "A ordem da prata para o marco é assinada pelo intendente do castelão",
+            "paths": [
+              "Bastien, sob pressão maior ou proteção oferecida",
+              "os livros da Casa de Contas em Wishiru",
+              "Mestre Ivo, que conhece a casa do castelão"
+            ]
+          },
+          {
+            "id": "R3",
+            "text": "A lã roubada é revendida pela metade em Wishiru por um mercador que compra do castelo, quebrando o preço dos Goldhart",
+            "paths": [
+              "o pai de Clara e o mercado de lã de Wishiru",
+              "Leon e as contas do pedágio",
+              "o portão dos mercadores do Sul"
+            ]
+          },
+          {
+            "id": "R4",
+            "text": "Com a estrada de Vila Alva vazia, os mercadores do Sul voltaram a pagar no portão dos Eurus, e a casa do castelão sabe disso",
+            "paths": [
+              "Leon e as contas da vila",
+              "os mercadores do Sul na ponte",
+              "o portageiro dos Goldhart"
+            ]
+          }
+        ],
+        "open": [
+          {
+            "q": "Quem, na casa do castelão, assina a ordem da prata que Bastien leva?",
+            "link": "quem assina é quem quer a estrada vazia"
+          },
+          {
+            "q": "O castelão dos Eurus sabe, ou é a mão de um oficial dele?",
+            "link": "decide se é a casa Eurus ou um homem dela"
+          },
+          {
+            "q": "De quem, em Wishiru, Bastien ouviu que o terceiro filho só mexia com pedra?",
+            "link": "quem lhe contou fala com quem assina, e mede o terceiro filho"
+          }
+        ]
+      }
     }
   ]
 }

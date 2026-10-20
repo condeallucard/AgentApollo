@@ -14,16 +14,15 @@
     "Escrever ao castelão só o que viu",
     "Servir a Clara"
   ],
-  "mood": "intrigado, honesto no que não sabe",
+  "mood": "atento, calado",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000098",
-    "decision": "Pela trajetória (olhos para o castelão, mas não escreve o que não sabe): examina a faixa com mão e safira, falha nas duas leituras, diz em voz o que vê e o que não sabe, e anota só uma linha",
+    "turn": "T000099",
+    "decision": "Pela trajetória (ver com os próprios olhos, sem desobedecer à casa): fica atrás com o guarda, olha, não ouve, não pergunta; olha longamente a nuca do preso",
     "uses_knowledge": [
-      "K0834",
-      "K0813"
+      "K0873"
     ]
   },
   "reflections": [
@@ -43,5 +42,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000098"
+  "last_appearance_turn": "T000099"
 }

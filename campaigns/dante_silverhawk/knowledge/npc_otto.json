@@ -966,6 +966,48 @@
         "day": 162009,
         "turn": "T000098"
       }
+    },
+    {
+      "belief": "Na curva queimada, Dante aceita a troca do mago: 'Ele vai ao marco. Os cinco não sobem à forca.' Hugo: 'Então é palavra tua. Eu levo ela até o pai.' Ninguém manda Ivo voltar; Hugo o põe atrás da coluna com um guarda",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0838",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "No marco do riacho da estrada velha, a guarda de Hugo Silverhawk prendeu o carroceiro de Wishiru que comprava a carga roubada do Bosque Cinzento",
+      "about": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_homem_lama",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0846",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
     }
   ]
 }

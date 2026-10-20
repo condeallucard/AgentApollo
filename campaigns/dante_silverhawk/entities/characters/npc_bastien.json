@@ -1,0 +1,87 @@
+{
+  "id": "npc_bastien",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bastien",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 420,
+      "season": "outono",
+      "day": 14
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro sobre botas de couro bom engraxado; tinta nos dois primeiros dedos da mão direita; mula baia com talho velho na orelha esquerda",
+    "personality": "Cuidadoso, de conta certa; medroso de gente armada, mas mais medroso de quem o mandou",
+    "voice": "Fala de dentro da muralha de Wishiru, polida, rápida quando tem medo; chama todo homem de armas de 'senhor'",
+    "background": "Escrivão da casa de contas do castelão dos Eurus em Wishiru; leva a prata em saco de cera verde ao marco do riacho a cada dez dias e traz a carga do bando do Bosque Cinzento",
+    "earth_background": null,
+    "wants": "Voltar vivo para Wishiru sem que saibam que falou",
+    "wound": "Filho de copista sem casa; o lugar na casa de contas é tudo o que tem",
+    "unique": "Conta a prata sem olhar; esfrega a tinta dos dedos quando mente",
+    "topics": [
+      "contas",
+      "Wishiru",
+      "prata"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [
+    "amarrado e encapuzado, preso na casa da guarda"
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

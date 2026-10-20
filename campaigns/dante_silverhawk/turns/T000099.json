@@ -1,0 +1,1115 @@
+{
+  "turn": "T000099",
+  "session": "S0005",
+  "base_revision": 95,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 870
+  },
+  "player_input": "Aceitar a troca do mago. Peço que passe essa quest logo, não precisa ser composto.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_bastien",
+      "npc_homem_lama",
+      "npc_hugo",
+      "npc_edric"
+    ],
+    "summary": "Dante aceita a troca do mago ('Ele vai ao marco. Os cinco não sobem à forca.'); Ivo segue por inércia, posto atrás por Hugo; no marco do riacho o mago faz a isca, Mila e os guardas prendem o homem do lacre verde sem golpe; Hugo falha no interrogatório; Mila acha no forro da capa a guia de contas da Casa de Contas do Castelão, por Bastien, com a cera verde; volta ao solar de noite; Edric pede a Dante o que fazer antes do conselho",
+    "thread": "thread_lacre_verde"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/swordsmanship.json",
+    "universes/mushoku_tensei/rules/progression.json",
+    "gm/dice_and_oracle.md",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "verdade do novo mistério (quem em Wishiru compra a carga e manda o homem do lacre verde), candidatos do estado: 1 = a casa do castelão dos Eurus Greyrat (fac_casa_eurus: casas menores divididas, portão dos mercadores do Sul, F0004); 2 = uma mão dentro da Casa Goldhart em Wishiru, sem o barão (fac_casa_goldhart: livré verde, clk_contrato)",
+      "log_id": "D000020",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_hugo",
+      "purpose": "Hugo e os guardas nas moitas do marco, à espera da carroça vazia no cair da tarde",
+      "attribute": "AGI",
+      "dc": 11,
+      "dc_basis": "CD 11 = passiva de quem resiste: npc_bastien Percepção 11 (CON 12) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "furtividade",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        19
+      ],
+      "kept": 19,
+      "modifier": 2,
+      "total": 21,
+      "margin": 10,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000021",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 14 → mod +2 (ficha npc_hugo) · CD 11 = passiva de quem resiste: npc_bastien Percepção 11 (CON 12) (rules/checks.json#forms)",
+      "id": "r2"
+    },
+    {
+      "actor": "npc_homem_lama",
+      "purpose": "o mago, amarrado por baixo da capa na boleia, faz a troca como nas outras quatro vezes",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_bastien Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 3,
+      "total": 18,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000022",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 13 → mod +1 (ficha npc_homem_lama) · ofício profissional +2 (ficha npc_homem_lama; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)",
+      "id": "r3"
+    },
+    {
+      "actor": "npc_hugo",
+      "purpose": "Hugo interroga o homem do lacre verde junto ao marco: de quem é a prata e quem o manda",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intimidacao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 5,
+      "total": 8,
+      "margin": -5,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000023",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_hugo) · ofício elite_mortal +4 (ficha npc_hugo; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "id": "r4"
+    },
+    {
+      "actor": "npc_ivo",
+      "purpose": "Ivo, posto por Hugo atrás com um guarda, a uns cem passos, tenta ouvir o interrogatório que Hugo faz de voz baixa junto ao marco",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_hugo Furtividade 12 (AGI 14) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 3,
+      "total": 6,
+      "margin": -6,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000024",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 12 = passiva de quem resiste: npc_hugo Furtividade 12 (AGI 14) (rules/checks.json#forms)",
+      "id": "r5"
+    },
+    {
+      "actor": "npc_mila",
+      "purpose": "Mila revista a carroça vazia, a capa e o alforje do homem do lacre verde (papel e registro: hidden_dc = passiva INT de quem guardou)",
+      "attribute": "INT",
+      "dc": 11,
+      "dc_basis": "CD 11 = 10 + mod INT de npc_bastien (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": "1d20+0",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000025",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_mila) · CD 11 = 10 + mod INT de npc_bastien (ficha)",
+      "id": "r6"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Troca aceita (verbatim do menu). Ivo sem ordem do PC: segue por inércia, Hugo o põe atrás com um guarda. Emboscada: Hugo Furtividade 21 vs 11 (com sobra: sem ser visto, Bastien não chega a bater na mula). Isca: mago Enganação 18 vs 13 limpo. Interrogatório: Hugo Intimidação 8 vs 13 falha (Bastien não fala); a pista não morre no dado (§3): outro caminho, Mila Investigação 15 vs 11 raspando (custo: o escuro e a volta de noite) acha a guia de contas: R1 do fio novo (nome, casa, cera). Ivo Percepção 6 vs 12 falha: vê a prisão, não ouve, não vê a guia. Verdade do fio novo: 1d2 = 1 sobre candidatos do estado (casa do castelão dos Eurus × mão dentro dos Goldhart). Fio do bosque encerrado (F0007 inteira), quest completed (resolved_by fogo), mistério de Wishiru em thread_lacre_verde (4 revelações, R1 achada, 3 perguntas). Promessa: os cinco não sobem à forca (fato). Marco de espada gasto: Corte do Adeus (Bleach cap. 510, TYBW ep. 6). SCH0015 cumprido; Bastien some para Wishiru no dia 13 (offscreen). Aden: sem bênção devida (última T000093)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pela trajetória (comandar a estrada, levar a palavra do irmão ao pai): arma a emboscada, põe Ivo atrás com um guarda, interroga sem arrancar nada, lê a guia de costas para Ivo e manda o Mestre ao quarto com guarda na porta",
+      "uses_knowledge": [
+        "K0870",
+        "K0865"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "no comando, sério depois do papel",
+        "intentions": [
+          "Levar a guia e a promessa ao pai",
+          "Manter Ivo longe do papel",
+          "Entender o que é o irmão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Pela trajetória (fazer o trabalho bem e calada): deita entre os fardos, toma a mula sem tocar o homem e acha a guia no forro da capa",
+      "uses_knowledge": [
+        "K0866"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "satisfeita, de lanterna na mão",
+        "intentions": [
+          "Servir Hugo e o terceiro",
+          "Guardar o que viu"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Pela trajetória (guiar e calar): fica com os cavalos rio acima e guia a volta de noite",
+      "uses_knowledge": [
+        "K0830"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "cansado, calado",
+        "intentions": [
+          "Levar a coluna de volta inteira"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_homem_lama",
+      "decision": "Pela conta dele (a vida dos cinco): faz a troca como das outras quatro vezes, voz chata, sem aviso, e não olha Bastien",
+      "uses_knowledge": [
+        "K0871"
+      ],
+      "agent_state": {
+        "mood": "frio, pago",
+        "intentions": [
+          "Que a palavra do terceiro valha",
+          "Sair vivo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Pelo medo de quem o manda: não fala sob pressão, só nega e esfrega a tinta; não nega o nome quando o leem",
+      "uses_knowledge": [
+        "K0872"
+      ],
+      "agent_state": {
+        "mood": "aterrado",
+        "intentions": [
+          "Não dizer quem assina",
+          "Voltar vivo a Wishiru"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Pela trajetória (ver com os próprios olhos, sem desobedecer à casa): fica atrás com o guarda, olha, não ouve, não pergunta; olha longamente a nuca do preso",
+      "uses_knowledge": [
+        "K0873"
+      ],
+      "agent_state": {
+        "mood": "atento, calado",
+        "intentions": [
+          "Medir a mão do terceiro com os próprios olhos",
+          "Escrever ao castelão só o que viu",
+          "Servir a Clara"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Pela trajetória (a casa antes de tudo; Wishiru que o vê): lê a guia, entende que o castelão está do outro lado da estrada, cobra a promessa do filho e pede a ele o que fazer antes do conselho",
+      "uses_knowledge": [
+        "K0867",
+        "K0868"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "grave, de roupão, a vela baixa",
+        "intentions": [
+          "Conselho do dia 11",
+          "Nomear Dante em Wishiru sem ser comprado",
+          "Proteger o segredo do terceiro"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Pela trajetória (Hugo inteiro, Hugo sem humilhação): espera no portão com a lanterna e não diz nada ao filho que volta tarde",
+      "uses_knowledge": [
+        "K0822"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "aliviada e ofendida",
+        "intentions": [
+          "Que Hugo volte inteiro",
+          "Que Hugo não seja humilhado"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Pela trajetória (velar o filho de longe): espera na escada da ala nova com a vela e só o olha subir",
+      "uses_knowledge": [
+        "K0704"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "inquieta, contida",
+        "intentions": [
+          "Que Dante volte inteiro",
+          "Não estorvar o lugar dele na casa"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Pela trajetória (comentar sem ser chamado; ver o que é antigo): de pé no vau, depois ao lado do marco, diz que a cera é do castelo e que a mão que a pingou não está ali",
+      "uses_knowledge": [
+        "K0831"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calmo",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver quem quer o filho medido"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bastien.json",
+      "value": {
+        "id": "npc_bastien",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bastien",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 420,
+            "season": "outono",
+            "day": 14
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Moço de uns trinta anos, rosto raspado, cabelo curto de cidade, capa de carroceiro sobre botas de couro bom engraxado; tinta nos dois primeiros dedos da mão direita; mula baia com talho velho na orelha esquerda",
+          "personality": "Cuidadoso, de conta certa; medroso de gente armada, mas mais medroso de quem o mandou",
+          "voice": "Fala de dentro da muralha de Wishiru, polida, rápida quando tem medo; chama todo homem de armas de 'senhor'",
+          "background": "Escrivão da casa de contas do castelão dos Eurus em Wishiru; leva a prata em saco de cera verde ao marco do riacho a cada dez dias e traz a carga do bando do Bosque Cinzento",
+          "earth_background": null,
+          "wants": "Voltar vivo para Wishiru sem que saibam que falou",
+          "wound": "Filho de copista sem casa; o lugar na casa de contas é tudo o que tem",
+          "unique": "Conta a prata sem olhar; esfrega a tinta dos dedos quando mente",
+          "topics": [
+            "contas",
+            "Wishiru",
+            "prata"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_bosque_cinzento",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o homem do lacre verde (F0063), preso no marco do riacho, ganha ficha para resistir ao interrogatório; nome dito por ele mesmo"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_lacre_verde",
+        "title": "O lacre verde de Wishiru",
+        "nature": "politico",
+        "status": "active",
+        "hook": "Bastien, escrivão da Casa de Contas do castelão dos Eurus em Wishiru, preso no marco do riacho no dia 10 com a guia de contas (cera verde, sem assinatura). Quem assina a ordem da prata, e o castelão sabe? Ivo escreve ao castelão; o contrato será lido diante dele",
+        "related": [
+          "fac_casa_eurus",
+          "loc_wishiru",
+          "fac_casa_silverhawk",
+          "fac_casa_goldhart"
+        ],
+        "clock": {
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 10,
+          "next_tick_day": 162019
+        },
+        "on_complete": "Em Wishiru, diante do castelão, a Casa Silverhawk lê o contrato sem ter dito o que sabe, e o castelão lhe oferece a estrada guardada pelos Eurus como favor"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].mystery",
+      "value": {
+        "question": "Quem, em Wishiru, quer a estrada de Vila Alva vazia, e por quê?",
+        "truth": {
+          "statement": "O intendente da casa do castelão dos Eurus Greyrat em Wishiru, com o castelão sabendo do fim, paga pela Casa de Contas a carga roubada do Bosque Cinzento: a estrada vazia faz os mercadores do Sul pagarem no portão dos Eurus e leva a Casa Silverhawk endividada ao contrato com os Goldhart; o castelão quer as casas menores divididas",
+          "source": "@f0"
+        },
+        "revelations": [
+          {
+            "id": "R1",
+            "text": "O homem do lacre verde é Bastien, escrivão da Casa de Contas do castelão dos Eurus; a cera verde sem desenho é a cera do visto do castelo",
+            "paths": [
+              "o próprio Bastien preso",
+              "a guia de contas no forro da capa",
+              "o mago do bando que o viu quatro vezes"
+            ],
+            "found": "@f1"
+          },
+          {
+            "id": "R2",
+            "text": "A ordem da prata para o marco é assinada pelo intendente do castelão",
+            "paths": [
+              "Bastien, sob pressão maior ou proteção oferecida",
+              "os livros da Casa de Contas em Wishiru",
+              "Mestre Ivo, que conhece a casa do castelão"
+            ]
+          },
+          {
+            "id": "R3",
+            "text": "A lã roubada é revendida pela metade em Wishiru por um mercador que compra do castelo, quebrando o preço dos Goldhart",
+            "paths": [
+              "o pai de Clara e o mercado de lã de Wishiru",
+              "Leon e as contas do pedágio",
+              "o portão dos mercadores do Sul"
+            ]
+          },
+          {
+            "id": "R4",
+            "text": "Com a estrada de Vila Alva vazia, os mercadores do Sul voltaram a pagar no portão dos Eurus, e a casa do castelão sabe disso",
+            "paths": [
+              "Leon e as contas da vila",
+              "os mercadores do Sul na ponte",
+              "o portageiro dos Goldhart"
+            ]
+          }
+        ],
+        "open": [
+          {
+            "q": "Quem, na casa do castelão, assina a ordem da prata que Bastien leva?",
+            "link": "quem assina é quem quer a estrada vazia"
+          },
+          {
+            "q": "O castelão dos Eurus sabe, ou é a mão de um oficial dele?",
+            "link": "decide se é a casa Eurus ou um homem dela"
+          },
+          {
+            "q": "De quem, em Wishiru, Bastien ouviu que o terceiro filho só mexia com pedra?",
+            "link": "quem lhe contou fala com quem assina, e mede o terceiro filho"
+          }
+        ]
+      },
+      "reason": "o fio do bosque se fecha (bando preso, rota cortada, comprador preso: F0007 inteira no quadro) e a pergunta de Wishiru vira mistério próprio; verdade tirada por 1d2 sobre candidatos do estado (gm/dice_and_oracle.md §3-A.1); R1 achada pela guia (Investigação raspando: custou o escuro e a hora da volta); a Q2 do bosque passa para este quadro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].status",
+      "value": "resolved",
+      "reason": "fio do bosque encerrado pela própria estrutura: o bando e o mago presos (F0060, F0062, F0064), o comprador preso no marco (Bastien), a rota da pedreira cortada; a verdade F0007 achada inteira (R1–R5); a pergunta de Wishiru segue no thread_lacre_verde"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].hook",
+      "value": "Encerrado no dia 10: o bando e o mago presos, o comprador (Bastien, da Casa de Contas do castelão) preso no marco do riacho, a estrada de Vila Alva limpa. Promessa de Dante: os cinco não sobem à forca (o conselho do dia 11 decide os sete). Segue no thread_lacre_verde",
+      "reason": "fio encerrado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open",
+      "value": [],
+      "reason": "o quadro do bosque fecha com a verdade inteira; as perguntas de Wishiru passam ao thread_lacre_verde"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_bosque_cinzento.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "o que leva as carroças: o bando do mago de terra, achado (R1–R5, F0007)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_bosque_cinzento.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "estrada do Sul reaberta: bando preso, comprador preso no marco, rota cortada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_bosque_cinzento.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "as duas metas cumpridas no dia 10; a recompensa (400 cobres, gratidão dos mercadores) é de Edric e fica para ele dar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_bosque_cinzento.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia",
+      "reason": "a parte de Dante já foi com dado (T000092 mira, T000093 Intimidação); o fecho do dia 10 é a captura de Hugo e Mila, com os dados deles, sem resistência ao PC"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.techniques",
+      "value": {
+        "name": "Corte do Adeus",
+        "rank": "rei",
+        "effect": "um golpe único de espada larga, do alto, do ombro esquerdo do outro ao quadril direito, dado a quem parou diante dele (o corte com que Yhwach parte Yamamoto em dois)",
+        "source": "treino:espada",
+        "mechanics": {
+          "advantage": {
+            "when": "golpe contra quem parou, hesitou ou baixou a guarda diante dele nesta rodada",
+            "counter": "inimigo que não para: segue atacando, recua para fora do alcance ou nunca fica diante dele"
+          },
+          "limit": "um golpe só por luta, de cima para baixo, com a Espada Larga de Reishi já na mão; se não fecha a luta, o inimigo aprende o desenho"
+        }
+      },
+      "reason": "treino:espada"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock.pendentes",
+      "value": -1,
+      "reason": "treino:espada — marco do T000098 gasto em técnica nova (escolha do jogador, delegada: técnica de espada do Yhwach)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0016",
+        "day": 162013,
+        "description": "Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_wishiru",
+          "importance": 6
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta de noite do marco do riacho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta de noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta de noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta de noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "volta de noite, no quarto com guarda na porta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_homem_lama.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "de volta ao porão da casa da guarda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "preso e encapuzado na casa da guarda, separado do bando"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "conditions",
+      "value": "amarrado e encapuzado, preso na casa da guarda",
+      "reason": "preso no marco do riacho"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O homem do lacre verde é Bastien, escrivão da Casa de Contas do castelão dos Eurus em Wishiru: a guia no forro da capa dele tem o cabeçalho do castelo, quatro entregas desde o fim do inverno, 'por Bastien' e a cera verde no visto; sem assinatura",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O homem do lacre verde é Bastien, escrivão da Casa de Contas do castelão dos Eurus em Wishiru (guia de contas no forro da capa, cera verde no visto, sem assinatura); não falou: 'lá me matam devagar'",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Achei no forro da capa do carroceiro de Wishiru uma folha de contas com cera verde; Hugo leu e disse o nome dele, Bastien",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "A guia de contas do homem preso no marco é da Casa de Contas do castelão dos Eurus em Wishiru, por Bastien, com a cera verde; quem compra a carga roubada paga pelo castelo",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante prometeu, pela troca do mago, que os cinco da carroça não sobem à forca",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Prometi diante de Hugo: os cinco da carroça não sobem à forca",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O irmão prometeu: pela troca do mago, os cinco não sobem à forca; é palavra dele, e eu a levo ao pai",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_homem_lama",
+      "item": {
+        "belief": "O terceiro filho aceitou a troca: fiz a isca no marco, e os cinco não sobem à forca pela palavra dele; Bastien me viu do lado deles",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Fui preso no marco do riacho pelos homens de Hugo Silverhawk; o mago do bando me vendeu; acharam a guia de contas no forro da minha capa",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Do tronco caído, no marco do riacho, vi a guarda de Hugo tirar da boleia sem golpe um moço de carroça vazia e mula baia, sentá-lo na pedra e revistar-lhe a carroça de lanterna; não ouvi nada; ele volta preso e encapuzado",
+        "about": [
+          "thread_lacre_verde"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "_group_guardas_marco",
+      "item": {
+        "belief": "No marco do riacho prendemos o carroceiro de Wishiru com a ajuda do mago preso; Mila achou um papel de contas com cera verde no forro da capa",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "group": {
+        "who": "os quatro guardas de Hugo no marco",
+        "size": 4,
+        "where": "loc_bosque_cinzento"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Verdade do lacre verde (dado 1d2 = 1 sobre os candidatos do estado: casa do castelão dos Eurus × mão dentro dos Goldhart): o intendente da casa do castelão dos Eurus Greyrat em Wishiru, com o castelão sabendo do fim, paga pela Casa de Contas do castelo a carga roubada do Bosque Cinzento e a revende pela metade em Wishiru; com a estrada de Vila Alva vazia, os mercadores do Sul voltam a pagar no portão dos Eurus e a Casa Silverhawk chega endividada ao contrato com os Goldhart; o castelão quer as casas menores divididas e o terceiro filho medido antes de se juntar à prata",
+      "about": [
+        "thread_lacre_verde",
+        "fac_casa_eurus",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "lacre_verde"
+      ],
+      "secret": true,
+      "by": "gm"
+    },
+    {
+      "statement": "O homem do lacre verde chama-se Bastien e é escrivão da Casa de Contas do castelão dos Eurus em Wishiru: no forro da capa dele Mila achou uma guia de contas com o cabeçalho 'Casa de Contas do Castelão, Wishiru', quatro entregas desde o fim do inverno (fardos e prata), 'por Bastien' na margem e, no lugar do visto, uma gota da mesma cera verde sem desenho dos sacos; o lugar da assinatura está em branco",
+      "about": [
+        "thread_lacre_verde",
+        "npc_bastien",
+        "fac_casa_eurus",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "lacre_verde",
+        "R1"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Promessa de Dante no dia 10, na estrada velha, diante de Hugo: pela troca do mago (isca no marco do riacho), os cinco da carroça do bando não sobem à forca; é palavra do terceiro filho, que Edric e o conselho ainda terão de honrar",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_homem_lama",
+        "thread_bosque"
+      ],
+      "tags": [
+        "promessa",
+        "bosque"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "No cair da tarde do dia 10, no marco do riacho, o mago preso fez a troca como isca; Mila e os quatro guardas de Hugo prenderam Bastien sem golpe; Bastien, a mula baia, a carroça vazia e o saco de prata de cera verde foram levados ao Solar Silverhawk; Bastien está preso e encapuzado, separado do bando",
+      "about": [
+        "thread_bosque",
+        "thread_lacre_verde",
+        "npc_bastien",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "lacre_verde"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na curva queimada, Dante aceita a troca do mago: 'Ele vai ao marco. Os cinco não sobem à forca.' Hugo: 'Então é palavra tua. Eu levo ela até o pai.' Ninguém manda Ivo voltar; Hugo o põe atrás da coluna com um guarda",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_ivo",
+        "npc_homem_lama",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 6
+    },
+    {
+      "type": "combat",
+      "summary": "Emboscada no marco do riacho: Hugo e os quatro guardas nas moitas do vau; o mago, de pulsos amarrados por baixo da capa, faz a troca como das outras vezes ('Doze. Molhou um.'); Mila sai dos fardos, toma as rédeas da mula e põe a faca rente à capa do homem; os guardas saem das moitas; Bastien é preso sem golpe e diz ao mago: 'Você.' Dante fica na moita com Hugo; Ivo assiste do tronco caído a cem passos, sem ouvir",
+      "witnesses": [
+        "pc_dante",
+        "npc_ivo",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_homem_lama",
+        "npc_bastien"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "public_summary": "No marco do riacho da estrada velha, a guarda de Hugo Silverhawk prendeu o carroceiro de Wishiru que comprava a carga roubada do Bosque Cinzento",
+      "fulfills": "SCH0015"
+    },
+    {
+      "type": "discovery",
+      "summary": "Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me matam devagar.'); Mila revista e, já de lanterna, acha no forro da capa a guia de contas da Casa de Contas do Castelão de Wishiru, por Bastien, com a cera verde e sem assinatura; Hugo lê de costas para Ivo. Aden: 'A cera é do castelo. A mão que a pingou não está aqui.'",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 8
+    },
+    {
+      "type": "social",
+      "summary": "Volta de noite ao solar com os dois presos encapuzados; Greta no portão com a lanterna, sem palavra; Isolde na escada com a vela; Hugo manda Ivo ao quarto com guarda na porta. No gabinete Edric lê a guia: 'A casa de contas do castelão. Do homem diante de quem eu vou nomear o meu herdeiro.' Hugo conta a promessa do irmão; Edric: 'Prometeste pela casa. Amanhã o conselho vai querer os sete pendurados na ponte... E o Mestre Ivo escreve ao castelão.' e pede a Dante o que fazer com a guia antes do conselho",
+      "witnesses": [
+        "npc_greta",
+        "npc_isolde",
+        "npc_ivo",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Dante aceita a troca: 'Ele vai ao marco. Os cinco não sobem à forca.' No marco do riacho o mago faz a isca; Mila e os guardas prendem Bastien sem golpe; Hugo não arranca nada; Mila acha no forro a guia da Casa de Contas do Castelão de Wishiru, com a cera verde e sem assinatura. Aden: 'A cera é do castelo.' Ivo viu de longe e não ouviu. Volta de noite; Edric lê a guia: 'Do homem diante de quem eu vou nomear o meu herdeiro', cobra a promessa e pede a Dante o que fazer antes do conselho",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Dante prometeu, pela troca do mago no marco do riacho, que os cinco da carroça do bando não sobem à forca; Edric e o conselho do dia 11 ainda têm de honrar",
+        "importance": 8,
+        "related": [
+          "pc_dante",
+          "npc_edric",
+          "npc_homem_lama",
+          "thread_bosque"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 480
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "time_label": "noite do dia 10, gabinete de Edric",
+    "situation": "No gabinete, de noite: Edric de roupão, Hugo e Dante; a guia de contas da Casa de Contas do Castelão (por Bastien, cera verde, sem assinatura) dobrada na mesa entre Edric e Dante. Bastien e o mago presos na casa da guarda; Ivo no quarto com guarda na porta. Edric cobra a promessa dos cinco e pede a Dante o que fazer com a guia antes do conselho de amanhã (dia 11)",
+    "last_image": "A guia de contas dobrada em quatro na mesa, a gota de cera verde para cima, entre o visconde e o filho",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Guardar a guia até o conselho: — Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.",
+      "Mostrar a guia a Ivo: — Chame o Mestre Ivo. Quero ver o rosto dele quando ler isto.",
+      "Interrogar Bastien esta noite: — Deixe-me a noite com o escrivão, pai. Amanhã ele fala.",
+      "Sustentar a promessa diante do pai: — Os cinco não sobem à forca, pai. Dei a palavra da casa, e a casa a cumpre.",
+      "Perguntar a Aden, em pensamento: — Pai, o que pesa nesta cera?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_otto",
+    "npc_ivo",
+    "npc_homem_lama",
+    "npc_bastien",
+    "npc_aden",
+    "npc_edric",
+    "npc_greta",
+    "npc_isolde",
+    "loc_bosque_cinzento",
+    "loc_solar_silverhawk",
+    "loc_wishiru",
+    "fac_casa_eurus"
+  ],
+  "content_flags": [],
+  "narrative": "*Estrada velha de Wishiru → marco do riacho → Solar Silverhawk · primavera de K450, dia 10 · tarde até a noite*\n\nDante olha a carroça, o capuz entre os fardos, e responde ao irmão.\n\n— Ele vai ao marco. Os cinco não sobem à forca.\n\nHugo fica um instante calado. Depois faz que sim com a cabeça, uma vez, como quem guarda uma moeda no bolso de dentro.\n\n— Então é palavra tua — diz, baixo. — Eu levo ela até o pai.\n\nDo Mestre ninguém fala. Ninguém o manda voltar, e Ivo monta de novo no capão cinzento e segue com a coluna, como se a curva queimada fosse só mais um trecho da estrada. Hugo faz com ele o que um comandante faz com um hóspede: põe-no atrás de todos, com um guarda ao lado e a ordem de não passar dele.\n\n---\n\nO marco é uma pedra em pé, mais velha que a estrada, onde a estrada velha desce até um vau raso e o riacho corre sobre seixos. Chegam com o sol ainda acima das copas. Hugo trabalha depressa e sem voz alta. Os quatro guardas descem para as moitas dos dois lados do vau, dois em cada margem, com os cavalos levados para longe, rio acima. Otto fica com os cavalos. Ivo e o guarda, a uns cem passos, atrás de um tronco caído, de onde se vê o marco e não se ouve o riacho.\n\nO homem da lama sobe para a boleia da carroça carregada. Hugo tira-lhe o capuz e a corrente da cintura, deixa as luvas de couro, amarra-lhe os pulsos por baixo da capa de lã cor de barro, de modo que, sentado, ele pareça um carroceiro de mãos no colo. Mila deita entre os fardos, debaixo do oleado, a um braço das costas dele, com a faca.\n\n— Se a tua voz mudar — diz Hugo ao mago, sem ameaça nenhuma no tom —, a dela não muda.\n\nO mago não responde. Põe os olhos na estrada, como das outras quatro vezes.\n\nDante fica com Hugo na moita da margem de cá, a dez passos do marco. Aden está de pé no meio do vau, a água passando pelos pés dele sem fazer volta, a cabeça de olhos fechados voltada para o oeste, de onde a estrada vem.\n\nEnquanto esperam, a forma da manhã volta ao corpo de Dante sem que ele a chame, e desta vez tem nome: o golpe único que desce do alto, do ombro esquerdo do outro ao quadril direito, dado a quem parou diante dele. O golpe de despedida.\n\n🎲 AGI 1d20+2 = [19]+2 = 21 vs CD 11 → SUCESSO (margem +10) · com sobra\n⚙️ Furtividade → AGI (rules/checks.json#skills) · AGI 14 → mod +2 (ficha npc_hugo) · CD 11 = passiva de quem resiste: npc_bastien Percepção 11 (CON 12) (rules/checks.json#forms)\n\nO sol desce para trás das copas. A luz fica cor de cobre, depois cinza. Quando os seixos do riacho já não brilham, ouve-se o rangido de uma roda sem carga, e uma mula baia aparece na curva do oeste puxando uma carroça vazia. Na boleia, um moço de capa de carroceiro, botas boas, rosto raspado. A orelha esquerda da mula tem um talho velho.\n\nEle não olha as moitas. Os homens de Hugo não respiram mais alto que o riacho.\n\nO moço para a mula do outro lado do vau, como sempre, e não desce.\n\n— Atrasado de novo não — diz, numa voz de dentro da muralha. — Quantos fardos?\n\n🎲 CAR 1d20+3 = [15]+3 = 18 vs CD 13 → SUCESSO (margem +5) · limpo\n⚙️ Enganação → CAR (rules/checks.json#skills) · CAR 13 → mod +1 (ficha npc_homem_lama) · ofício profissional +2 (ficha npc_homem_lama; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)\n\n— Doze — diz o mago, com a voz chata de sempre. — Molhou um. Desconta se quiser.\n\n— Desconto. — O moço tira de baixo da capa um saco pequeno, pesado, de boca fechada em cera verde, e o pesa na mão sem olhar. — Passa a carroça.\n\nO mago estala a língua para os cavalos. A carroça carregada entra no vau devagar, a água subindo nas rodas, e para ao lado da carroça vazia, boleia com boleia.\n\nEntão o oleado se levanta.\n\nMila sai dos fardos e passa por cima da boleia de um salto só; quando o moço entende que a carroceira não é carroceira, ela já tem as rédeas da mula numa mão e a faca na outra, rente à capa dele, sem tocar. Das duas margens, os quatro guardas saem das moitas ao mesmo tempo, sem grito. Hugo atravessa o vau a pé, a espada na bainha.\n\nO moço não tem tempo de bater na mula. Olha a faca, olha os guardas, olha Hugo, e por fim o mago ao lado dele, com as mãos no colo.\n\n— Você — diz ao mago, quase sem voz.\n\nO mago não vira a cabeça.\n\n---\n\nHugo o faz descer, revista-lhe as mangas, amarra-lhe os pulsos e o senta na pedra do marco. Encosta-se nela também, de braços cruzados, perto o bastante para não precisar levantar a voz.\n\n— De quem é a prata — pergunta. — E quem te manda aqui a cada dez dias.\n\n🎲 CAR 1d20+5 = [3]+5 = 8 vs CD 13 → FALHA (margem -5)\n⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_hugo) · ofício elite_mortal +4 (ficha npc_hugo; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)\n\nO moço tem medo, e o medo não é de Hugo. Esfrega o polegar nos dois dedos manchados de tinta e diz, depressa e educado:\n\n— O senhor pode me matar aqui, senhor. Lá me matam devagar. Eu sou carroceiro. Levo um saco, trago uma carga.\n\nHugo pergunta de novo, de outro jeito, e de um terceiro. A resposta não muda. Os dedos não param de esfregar a tinta.\n\nLá atrás, no tronco caído, Ivo vê o que qualquer um veria daquela distância: uma carroça vazia, uma mula, um moço tirado da boleia sem um golpe, sentado na pedra.\n\n🎲 CON 1d20+3 = [3]+3 = 6 vs CD 12 → FALHA (margem -6)\n⚙️ Percepção → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · CD 12 = passiva de quem resiste: npc_hugo Furtividade 12 (AGI 14) (rules/checks.json#forms)\n\nO riacho cobre as vozes. Ivo não ouve nenhuma.\n\nHugo desiste das perguntas e manda Mila revistar a carroça vazia, a capa e o alforje. Ela leva tempo: o escuro chega antes dela acabar, e um guarda tem de acender a lanterna. Na carroça não há nada além de oleado dobrado e corda. No alforje, pão, queijo, um pente. Por fim, Mila passa os dedos pelo forro da capa, sente uma dobra dura onde não devia haver costura, e corta.\n\n🎲 INT 1d20+0 = [15]+0 = 15 vs CD 11 → SUCESSO (margem +4) · raspando\n⚙️ Investigação → INT (rules/checks.json#skills) · INT 11 → mod +0 (ficha npc_mila) · CD 11 = 10 + mod INT de npc_bastien (ficha)\n\nÉ uma folha de papel bom dobrada em quatro. Hugo a abre à luz da lanterna, de costas para o tronco onde está Ivo. Uma guia de contas, em letra de escrivão: quatro linhas, quatro datas desde o fim do inverno, cada uma com tantos fardos e tanta prata, e embaixo, no lugar do visto, uma gota de cera verde, lisa, sem desenho. A mesma cera do saco. Em cima, em letra maior, o cabeçalho da folha: *Casa de Contas do Castelão, Wishiru*. E na margem, onde se escreve quem leva: *por Bastien*.\n\nNão há assinatura. O lugar dela está em branco.\n\nHugo olha a folha, depois o moço.\n\n— Bastien — diz.\n\nO moço fecha os olhos. Não nega.\n\nAden saiu do vau. Está de pé ao lado da pedra do marco, a cabeça inclinada para a folha na mão de Hugo, as mangas vazias quietas.\n\n— A cera é do castelo — diz Aden a Dante. — A mão que a pingou não está aqui.\n\n🎲 1d2 = [1] = 1\n\n---\n\nVoltam de noite, com duas carroças, uma mula a mais e dois presos encapuzados. Ivo cavalga atrás, com o guarda, e não pergunta nada; só, na hora de remontar, olha a nuca encapuzada do moço por um tempo longo. O Solar Silverhawk aparece com as janelas acesas. No portão está Greta, com uma lanterna e o xale, e não diz nada a Hugo quando ele passa: que ele tenha voltado já é a resposta, e que tenha voltado tarde também é. Isolde está na escada da ala nova, de vela na mão, e só olha Dante até ele subir.\n\nEdric os recebe no gabinete, de roupão, Hugo e Dante. Ivo foi mandado ao quarto pelo próprio Hugo, com boa noite e com guarda na porta. O visconde lê a guia de contas duas vezes à luz da vela, põe o dedo na gota de cera verde e fica muito tempo assim.\n\n— A casa de contas do castelão — diz, por fim. — Do homem diante de quem eu vou nomear o meu herdeiro.\n\nHugo conta o resto: o marco, o moço, o nome, o mago que fez a troca como tinha prometido. E diz, sem mudar a voz, que o irmão deu palavra de que os cinco da carroça não sobem à forca.\n\nEdric levanta os olhos da folha para Dante.\n\n— Prometeste pela casa — diz. — Amanhã o conselho vai querer os sete pendurados na ponte, para os mercadores verem. — Dobra a guia em quatro, como estava. — E o Mestre Ivo escreve ao castelão. Dorme aqui, e escreve ao castelão.\n\nPõe a folha sobre a mesa, entre ele e o filho.\n\n— Diz-me o que fazemos com isto antes do conselho.\n\n1. Guardar a guia até o conselho: — Amanhã, pai. Diante dos anciãos, e com a porta fechada para o Mestre.\n2. Mostrar a guia a Ivo: — Chame o Mestre Ivo. Quero ver o rosto dele quando ler isto.\n3. Interrogar Bastien esta noite: — Deixe-me a noite com o escrivão, pai. Amanhã ele fala.\n4. Sustentar a promessa diante do pai: — Os cinco não sobem à forca, pai. Dei a palavra da casa, e a casa a cumpre.\n5. Perguntar a Aden, em pensamento: — Pai, o que pesa nesta cera?\n6. Outra ação (descreva)",
+  "revision_after": 96,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1350,
+    "label": "K450 Primavera 10, 22:30"
+  },
+  "assigned": {
+    "events": [
+      "E000165",
+      "E000166",
+      "E000167",
+      "E000168"
+    ],
+    "knowledge": [
+      "K0837",
+      "K0838",
+      "K0839",
+      "K0840",
+      "K0841",
+      "K0842",
+      "K0843",
+      "K0844",
+      "K0845",
+      "K0846",
+      "K0847",
+      "K0848",
+      "K0849",
+      "K0850",
+      "K0851",
+      "K0852",
+      "K0853",
+      "K0854",
+      "K0855",
+      "K0856",
+      "K0857",
+      "K0858",
+      "K0859",
+      "K0860",
+      "K0861",
+      "K0862",
+      "K0863",
+      "K0864",
+      "K0865",
+      "K0866",
+      "K0867",
+      "K0868",
+      "K0869",
+      "K0870",
+      "K0871",
+      "K0872",
+      "K0873",
+      "K0874"
+    ],
+    "facts": [
+      "F0066",
+      "F0067",
+      "F0068",
+      "F0069"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0008"
+    ]
+  },
+  "applied_at": "2026-10-20T16:43:09+00:00",
+  "seal": "fa90c5212c5fc4bbbbb5186e5b760af4dc9906cee9b5a5952e862a8f508dd6ad"
+}

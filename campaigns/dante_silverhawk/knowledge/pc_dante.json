@@ -3899,6 +3899,126 @@
         "day": 162009,
         "turn": "T000098"
       }
+    },
+    {
+      "belief": "Na curva queimada, Dante aceita a troca do mago: 'Ele vai ao marco. Os cinco não sobem à forca.' Hugo: 'Então é palavra tua. Eu levo ela até o pai.' Ninguém manda Ivo voltar; Hugo o põe atrás da coluna com um guarda",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0842",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "No marco do riacho da estrada velha, a guarda de Hugo Silverhawk prendeu o carroceiro de Wishiru que comprava a carga roubada do Bosque Cinzento",
+      "about": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_homem_lama",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0844",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me matam devagar.'); Mila revista e, já de lanterna, acha no forro da capa a guia de contas da Casa de Contas do Castelão de Wishiru, por Bastien, com a cera verde e sem assinatura; Hugo lê de costas para Ivo. Aden: 'A cera é do castelo. A mão que a pingou não está aqui.'",
+      "about": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0852",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Volta de noite ao solar com os dois presos encapuzados; Greta no portão com a lanterna, sem palavra; Isolde na escada com a vela; Hugo manda Ivo ao quarto com guarda na porta. No gabinete Edric lê a guia: 'A casa de contas do castelão. Do homem diante de quem eu vou nomear o meu herdeiro.' Hugo conta a promessa do irmão; Edric: 'Prometeste pela casa. Amanhã o conselho vai querer os sete pendurados na ponte... E o Mestre Ivo escreve ao castelão.' e pede a Dante o que fazer com a guia antes do conselho",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0863",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "O homem do lacre verde é Bastien, escrivão da Casa de Contas do castelão dos Eurus em Wishiru: a guia no forro da capa dele tem o cabeçalho do castelo, quatro entregas desde o fim do inverno, 'por Bastien' e a cera verde no visto; sem assinatura",
+      "about": [
+        "thread_lacre_verde"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K0864",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Prometi diante de Hugo: os cinco da carroça não sobem à forca",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0869",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
     }
   ]
 }

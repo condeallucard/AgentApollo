@@ -13,6 +13,14 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000099 — `@f<n>` só se resolve em `truth.source`, não em `revelations[].found`
+- **Problema:** criei um mistério novo no mesmo turno do fato que o abre: `truth.source "@f0"` virou F0066 no apply, mas `revelations[id=R1].found "@f1"` ficou gravado literalmente como "@f1" (o validate não acusou). Corrigi com um meta.review (T000100) apontando para F0067.
+- **Recomendação:** o apply resolver `@f<n>`/`@<n>` em todo campo `found` do quadro (e recusar referência não resolvida em `found`), igual ao `truth.source`.
+
+### 2026-10-20 · dante_silverhawk T000099 — QUEST_SCALE não vê o dado do PC dado em turnos anteriores da mesma quest
+- **Problema:** a quest do bosque foi decidida pelo fogo santo de Dante com dado (T000092 mira, T000093 Intimidação); o fecho (captura do comprador) foi de Hugo e Mila com os dados deles. Ao marcar completed no turno da captura, o aviso pede dado do PC neste turno ou arte 2+ acima; gravei resolved_by "sem_resistencia", que não descreve bem o caso.
+- **Recomendação:** o QUEST_SCALE contar as rolagens do PC em turnos que tocaram a quest (eventos/intent da quest), ou aceitar `resolved_by: "aliados"` quando quem fecha são NPCs com dado próprio no turno.
+
 ### 2026-10-20 · dante_silverhawk T000098 — quanto rastro um feitiço deixa depois de dias não tem regra
 - **Problema:** Mestre Ivo (água santo) examinou a faixa queimada de um fogo santo dois dias depois. Nenhuma regra diz quanto resto de mana um feitiço deixa, quanto tempo dura, nem contra que CD se lê o rank de uma obra pelo tamanho. Decidi pela mesa: rastro se lê contra a ameaça do rank do feitiço que o deixou (santo → guilda A, CD 21, checks.json#threat_dc), Percepção para sentir o resto e Conhecimento (com o rank da disciplina do leitor) para ler o rank, sem desconto por dias; método coerente com o T000077 (Dante leu a lama de dias antes por escala). As duas falharam (19 e 17 vs 21).
 - **Recomendação:** uma linha em magic.json (ex.: `trace`): o resto de mana de um feitiço dura N dias por rank (iniciante horas, santo dias, rei semanas…) e se lê com Percepção contra a ameaça do rank do feitiço, +2 na CD por dia passado; ler o rank pelo tamanho da obra é Conhecimento contra a mesma CD, e quem tem a disciplina do feitiço soma o rank.

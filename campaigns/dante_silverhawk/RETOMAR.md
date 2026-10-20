@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000098 servido (dia 10, 14:30, curva queimada): decidir a troca do mago e se Ivo vai ao marco; SCH0015 venceu e se joga na próxima cena (--fulfills SCH0015); marco de espada pendente (+1 atributo ou técnica, escolha do jogador); conselho SCH0003 no dia 11
-- **Escrito em:** 2026-10-20 15:44 UTC
+- **Próximo passo:** T000099 servido (dia 10, 22:30, gabinete): Edric pede a Dante o que fazer com a guia da Casa de Contas do Castelão antes do conselho (SCH0003, dia 11); promessa dos cinco a honrar; Bastien e o mago presos; Ivo no quarto com guarda; thread_lacre_verde aberto (R1); SCH0016 dia 13; recompensa da quest com Edric; Bastien com iniciativa vencida
+- **Escrito em:** 2026-10-20 16:43 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

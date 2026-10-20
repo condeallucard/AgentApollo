@@ -1312,6 +1312,87 @@
         "day": 162009,
         "turn": "T000098"
       }
+    },
+    {
+      "belief": "Na curva queimada, Dante aceita a troca do mago: 'Ele vai ao marco. Os cinco não sobem à forca.' Hugo: 'Então é palavra tua. Eu levo ela até o pai.' Ninguém manda Ivo voltar; Hugo o põe atrás da coluna com um guarda",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0837",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "No marco do riacho da estrada velha, a guarda de Hugo Silverhawk prendeu o carroceiro de Wishiru que comprava a carga roubada do Bosque Cinzento",
+      "about": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_homem_lama",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0849",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me matam devagar.'); Mila revista e, já de lanterna, acha no forro da capa a guia de contas da Casa de Contas do Castelão de Wishiru, por Bastien, com a cera verde e sem assinatura; Hugo lê de costas para Ivo. Aden: 'A cera é do castelo. A mão que a pingou não está aqui.'",
+      "about": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0855",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Achei no forro da capa do carroceiro de Wishiru uma folha de contas com cera verde; Hugo leu e disse o nome dele, Bastien",
+      "about": [
+        "thread_lacre_verde"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0866",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
     }
   ]
 }

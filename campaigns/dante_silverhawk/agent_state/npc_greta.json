@@ -13,15 +13,15 @@
     "Que Hugo volte inteiro",
     "Que Hugo não seja humilhado"
   ],
-  "mood": "tensa, contida",
+  "mood": "aliviada e ofendida",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000098",
-    "decision": "Pela trajetória (proteger Hugo): diante do mago de Wishiru, só pede ao filho que volte antes da noite",
+    "turn": "T000099",
+    "decision": "Pela trajetória (Hugo inteiro, Hugo sem humilhação): espera no portão com a lanterna e não diz nada ao filho que volta tarde",
     "uses_knowledge": [
-      "K0793"
+      "K0822"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000098",
+  "last_appearance_turn": "T000099",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

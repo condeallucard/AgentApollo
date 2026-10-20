@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar entre Greta e o filho",
-    "Ver o filho voltar do bosque"
+    "Que Dante volte inteiro",
+    "Não estorvar o lugar dele na casa"
   ],
-  "mood": "calma por fora, com medo",
+  "mood": "inquieta, contida",
   "next_initiative": {
-    "day": 162009
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Ficar entre Greta e o filho: em vez de esperar sozinha, sobe à torre com pão e espera ao lado da mulher que a despreza, calada",
+    "turn": "T000099",
+    "decision": "Pela trajetória (velar o filho de longe): espera na escada da ala nova com a vela e só o olha subir",
     "uses_knowledge": [
-      "K0688"
+      "K0704"
     ]
   },
   "reflections": [
@@ -35,5 +35,5 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000087"
+  "last_appearance_turn": "T000099"
 }

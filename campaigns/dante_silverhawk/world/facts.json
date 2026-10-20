@@ -1184,6 +1184,90 @@
         "day": 162009,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0066",
+      "statement": "Verdade do lacre verde (dado 1d2 = 1 sobre os candidatos do estado: casa do castelão dos Eurus × mão dentro dos Goldhart): o intendente da casa do castelão dos Eurus Greyrat em Wishiru, com o castelão sabendo do fim, paga pela Casa de Contas do castelo a carga roubada do Bosque Cinzento e a revende pela metade em Wishiru; com a estrada de Vila Alva vazia, os mercadores do Sul voltam a pagar no portão dos Eurus e a Casa Silverhawk chega endividada ao contrato com os Goldhart; o castelão quer as casas menores divididas e o terceiro filho medido antes de se juntar à prata",
+      "about": [
+        "thread_lacre_verde",
+        "fac_casa_eurus",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "lacre_verde"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000099",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0067",
+      "statement": "O homem do lacre verde chama-se Bastien e é escrivão da Casa de Contas do castelão dos Eurus em Wishiru: no forro da capa dele Mila achou uma guia de contas com o cabeçalho 'Casa de Contas do Castelão, Wishiru', quatro entregas desde o fim do inverno (fardos e prata), 'por Bastien' na margem e, no lugar do visto, uma gota da mesma cera verde sem desenho dos sacos; o lugar da assinatura está em branco",
+      "about": [
+        "thread_lacre_verde",
+        "npc_bastien",
+        "fac_casa_eurus",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "lacre_verde",
+        "R1"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000099",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0068",
+      "statement": "Promessa de Dante no dia 10, na estrada velha, diante de Hugo: pela troca do mago (isca no marco do riacho), os cinco da carroça do bando não sobem à forca; é palavra do terceiro filho, que Edric e o conselho ainda terão de honrar",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_homem_lama",
+        "thread_bosque"
+      ],
+      "tags": [
+        "promessa",
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000099",
+        "day": 162009,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0069",
+      "statement": "No cair da tarde do dia 10, no marco do riacho, o mago preso fez a troca como isca; Mila e os quatro guardas de Hugo prenderam Bastien sem golpe; Bastien, a mula baia, a carroça vazia e o saco de prata de cera verde foram levados ao Solar Silverhawk; Bastien está preso e encapuzado, separado do bando",
+      "about": [
+        "thread_bosque",
+        "thread_lacre_verde",
+        "npc_bastien",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque",
+        "lacre_verde"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000099",
+        "day": 162009,
+        "by": "gm"
+      }
     }
   ]
 }

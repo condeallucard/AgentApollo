@@ -166,6 +166,19 @@
             "counter": "cobertura total, ou barreira de rank igual"
           }
         }
+      },
+      {
+        "name": "Corte do Adeus",
+        "rank": "rei",
+        "effect": "um golpe único de espada larga, do alto, do ombro esquerdo do outro ao quadril direito, dado a quem parou diante dele (o corte com que Yhwach parte Yamamoto em dois)",
+        "source": "treino:espada",
+        "mechanics": {
+          "advantage": {
+            "when": "golpe contra quem parou, hesitou ou baixou a guarda diante dele nesta rodada",
+            "counter": "inimigo que não para: segue atacando, recua para fora do alcance ou nunca fica diante dele"
+          },
+          "limit": "um golpe só por luta, de cima para baixo, com a Espada Larga de Reishi já na mão; se não fecha a luta, o inimigo aprende o desenho"
+        }
       }
     ],
     "traits": [
@@ -502,7 +515,7 @@
       "clock": {
         "progress": 0,
         "marcos": 1,
-        "pendentes": 1,
+        "pendentes": 0,
         "hours_at": 20
       }
     },
@@ -562,7 +575,7 @@
   "money": {
     "copper": 4000
   },
-  "location": "loc_bosque_cinzento",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -1,0 +1,27 @@
+{
+  "holder": "_group_guardas_marco",
+  "kind": "group",
+  "items": [
+    {
+      "belief": "No marco do riacho prendemos o carroceiro de Wishiru com a ajuda do mago preso; Mila achou um papel de contas com cera verde no forro da capa",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0874",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000099"
+      }
+    }
+  ],
+  "group": {
+    "who": "os quatro guardas de Hugo no marco",
+    "size": 4,
+    "where": "loc_bosque_cinzento"
+  }
+}
