@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber do filho o que é a cor da pele",
+    "Saber se o que há na pele do filho o machuca",
     "Ficar entre Greta e o filho"
   ],
-  "mood": "mais calma, ainda com medo",
+  "mood": "mãe que pergunta pouco para ouvir muito",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000067",
-    "decision": "Iniciativa vencida: manda pedir, por Otto, que o filho caminhe com ela no jardim das ervas depois do desjejum",
+    "turn": "T000071",
+    "decision": "Iniciativa do agendado: abre a conversa pelo que deduziu à mesa (a lição a Hugo) e troca o segredo inteiro por uma pergunta só, a que importa a ela: se a pele o machuca; deixa o filho responder o que quiser",
     "uses_knowledge": [
-      "K0540"
+      "K0561"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
       ]
     }
   ],
-  "trajectory": "mãe que confia; quer que o filho a deixe entrar no segredo; o filho cortês à mesa a acalma um pouco",
-  "last_appearance_turn": "T000069"
+  "trajectory": "mãe que confia; troca o segredo inteiro por saber se o filho está bem; entra no segredo se ele abrir a porta",
+  "last_appearance_turn": "T000071"
 }

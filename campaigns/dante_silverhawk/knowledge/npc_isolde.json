@@ -477,6 +477,70 @@
         "day": 162004,
         "turn": "T000066"
       }
+    },
+    {
+      "belief": "Desjejum do dia 5 em paz; Hugo calado e suado; Isolde sai antes para o jardim das ervas",
+      "about": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000106",
+      "confidence": "high",
+      "id": "K0561",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "No jardim das ervas atrás da capela, Isolde, a sós com Dante, diz que ele ensinou Hugo de manhã (o pulso e a colher contaram), que não veio cobrar o dia prometido e pergunta uma coisa só: se o que há na pele dele o machuca",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0567",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Dan ensinou a espada a Hugo hoje de manhã",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0571",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
     }
   ]
 }

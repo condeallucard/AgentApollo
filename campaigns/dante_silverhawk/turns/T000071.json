@@ -1,0 +1,188 @@
+{
+  "turn": "T000071",
+  "session": "S0005",
+  "base_revision": 68,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 520
+  },
+  "player_input": "(segue: o jardim das ervas, Isolde)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_isolde"
+    ],
+    "summary": "O passeio pedido por Isolde no jardim das ervas, depois do desjejum (SCH0010): ela deduz a lição a Hugo e pergunta se o que há na pele do filho o machuca",
+    "thread": "thread_segredo"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "universes/mushoku_tensei/rules/origins.json",
+    "campaigns/dante_silverhawk/memory/narration_dna.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "SCH0010 cumprido (--fulfills). Isolde por rpg-npc-act (gentil, observadora; 'um dia você me conta'; viu o pulso de Hugo à mesa): dedução gravada só como conclusão. Aden aparece: bênção pequena passageira sem pedido (informação; dura a cena), pela regra nova de origins.json#patron.unasked_offer, antes do mínimo do T000072. Sem teste. Para na pergunta de Isolde: decisão do jogador",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Iniciativa do agendado: abre a conversa pelo que deduziu à mesa (a lição a Hugo) e troca o segredo inteiro por uma pergunta só, a que importa a ela: se a pele o machuca; deixa o filho responder o que quiser",
+      "uses_knowledge": [
+        "K0561"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "mãe que pergunta pouco para ouvir muito",
+        "intentions": [
+          "Saber se o que há na pele do filho o machuca",
+          "Ficar entre Greta e o filho"
+        ],
+        "trajectory": "mãe que confia; troca o segredo inteiro por saber se o filho está bem; entra no segredo se ele abrir a porta"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Oferece sem pedido, na personalidade de rei que dá, o que vê na mana de Isolde (sem ler a mente dela): passageira, para esta conversa",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "agent_state": {
+        "mood": "sereno, de pai que observa"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dan ensinou a espada a Hugo hoje de manhã",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden: Isolde não veio buscar o segredo, veio ver se ele me fere; a alma dela treme por mim, não pela casa",
+        "about": [
+          "npc_isolde"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jardim das ervas atrás da capela, Isolde, a sós com Dante, diz que ele ensinou Hugo de manhã (o pulso e a colher contaram), que não veio cobrar o dia prometido e pergunta uma coisa só: se o que há na pele dele o machuca",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "fulfills": "SCH0010"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sentado no muro do jardim das ervas, diz a Dante sem ser pedido: Isolde não veio buscar o segredo, veio ver se ele o fere; a alma dela treme pelo filho, não pela casa",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação passageira (Olhos do Pai): o que a alma de Isolde busca nesta conversa; vale para esta cena, não vira item nem bônus"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "manhã do dia 5, jardim das ervas atrás da capela do Solar Silverhawk",
+    "situation": "A sós com Isolde no jardim das ervas; ela perguntou se o que há na pele de Dante o machuca. Aden sentado no muro do jardim. Amanhã de manhã: lição de Hugo no pátio; no mesmo dia, a carroça do Bosque Cinzento (SCH0002)",
+    "last_image": "Isolde de mãos sujas de terra, os olhos no antebraço do filho",
+    "present": [
+      "pc_dante",
+      "npc_isolde",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.",
+      "Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.",
+      "Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.",
+      "Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.",
+      "Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_isolde",
+    "npc_aden",
+    "npc_hugo",
+    "npc_greta",
+    "npc_leon",
+    "loc_solar_silverhawk"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · manhã*\n\nA trilha do pomar volta ao Solar entre as macieiras, e os dois irmãos a fazem lado a lado, cada um com uma espada de madeira no ombro. Aden vem atrás, alguns passos, o manto branco arrastando no capim molhado sem molhar a barra.\n\n— Amanhã, no Pátio. Leve água e gente para te ajudar.\n\nHugo ergue uma sobrancelha. \"Gente\", repete, e a piada que viria depois disso fica presa atrás dos dentes. Ele só assente: o pátio é onde caiu, e é onde quer ser visto de pé.\n\nDante continua, sem mudar o passo:\n\n— Fortaleça seu corpo, mente e alma. Se não sabe o que é isso, procure você mesmo saber.\n\n— Corpo eu sei — resmunga Hugo. Não diz nada das outras duas. Fica com elas, mastigando, por uns vinte passos.\n\nDante continua:\n\n— Se você levanta uma espada sem saber pelo que luta ou por quem luta, principalmente na hora de defender sua família ou o que é seu, você perdeu antes de erguer a espada.\n\nHugo para no meio da trilha. A espada desce do ombro e fica pendurada na mão.\n\n— Eu luto pela casa. — Diz depressa, como quem responde a uma prova. Os homens da estrada, o soldo, o nome. Depois a voz baixa. — Ou achava que lutava.\n\nEle olha para o irmão um instante, sem raiva, e retoma o passo.\n\nDante diz, já perto do portão do pomar:\n\n— Vamos, minha mãe me espera depois.\n\n— Vai. — Hugo abre o portão com o ombro. — A sua não gosta de esperar. A minha também não.\n\nO desjejum passa em paz. Hugo chega suado, calado, e come sem uma farpa; não diz a ninguém onde esteve, e quando Leon olha a camisa dele, olha de volta até Leon baixar os olhos para o pão. Greta repara no pulso vermelho do filho, segura a xícara um instante a mais e não pergunta. Dante trata a mesa com a cortesia dos últimos dias. Isolde é a primeira a se levantar, com um aceno pequeno para o filho que diz \"lá fora\".\n\nO jardim de ervas fica atrás da capela, protegido do vento por um muro baixo de pedra: canteiros de sálvia, alecrim, tomilho, arruda, cada um com uma plaquinha de madeira escrita na letra miúda de Isolde. O cheiro sobe com o sol. Ela está ajoelhada num canteiro, as mangas do vestido azul-claro arregaçadas, tirando ervas daninhas com a mão sem luva.\n\nAden para no portão do jardim e não entra. Senta-se no muro baixo, as mangas vazias caídas para fora, a cabeça voltada para Isolde, os olhos fechados. Um zumbido curto, de abelha que passa e some, e a voz dele chega baixa, em três batidas:\n\n*Ela não veio buscar o teu segredo. Veio ver se ele te fere. A alma dela treme pelo filho, não pela casa.*\n\nIsolde sacode a terra das mãos e se levanta, sem pressa.\n\n— Dan. — O sorriso pequeno, o que só aparece quando estão a sós. — Você ensinou seu irmão hoje de manhã. Não precisa negar: o pulso dele contou à mesa inteira, e ele segurava a colher como quem segurou uma espada por uma hora.\n\nEla limpa as mãos no avental e chega perto, até o filho ficar à sombra dela, apesar de ser mais alto.\n\n— Eu disse que um dia você me contava. Não vim cobrar o dia. — Os olhos azuis, iguais aos dele, procuram o antebraço onde a safira do mago encostou. — Vim perguntar uma coisa só, e você me responde o que quiser. Isso que tem na sua pele… te machuca?\n\n1. Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.\n2. Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.\n3. Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.\n4. Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.\n5. Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?\n6. Outra ação (descreva)",
+  "revision_after": 69,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 535,
+    "label": "K450 Primavera 5, 08:55"
+  },
+  "assigned": {
+    "events": [
+      "E000107",
+      "E000108"
+    ],
+    "knowledge": [
+      "K0567",
+      "K0568",
+      "K0569",
+      "K0570",
+      "K0571",
+      "K0572"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T00:54:44+00:00",
+  "seal": "0a0e522afb9e8b5908ae9a65373a44b24043e6535dbba009564043e412baf56a"
+}

@@ -3,7 +3,7 @@
     "day": 162004,
     "minute": 360
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -153,7 +153,7 @@
       "id": "SCH0010",
       "day": 162004,
       "description": "Isolde caminha com Dante no jardim das ervas, depois do desjejum",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -165,7 +165,25 @@
       },
       "at": "manhã",
       "agenda": true,
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000107"
+    },
+    {
+      "id": "SCH0011",
+      "day": 162005,
+      "description": "Segunda lição de espada de Dante a Hugo, no pátio de treino (público: deixar que olhem), com água e gente para ajudar",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ]
 }

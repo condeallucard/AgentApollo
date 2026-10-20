@@ -11,18 +11,18 @@
   "plan": null,
   "intentions": [
     "Cumprir o acordo com o irmão",
-    "Não parecer fraco diante da Goldhart em Wishiru",
-    "Aprender a espada com o irmão"
+    "Saber pelo que e por quem luta",
+    "Levar água e gente ao pátio amanhã"
   ],
-  "mood": "orgulho engolido, compromisso",
+  "mood": "pensativo, compromisso",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000069",
-    "decision": "Pela trajetória (respeito novo, medo de parecer fraco em Wishiru) e pelo que viu no pátio (K0451, caiu diante da mãe e do mago): engole o orgulho, aceita os termos sem discutir e aceita ser visto como aluno do irmão; na lição, mantém o acordo (cai e levanta sem piada)",
+    "turn": "T000070",
+    "decision": "Pelo acordo (sem piada) e pela trajetória: aceita o pátio público como o 'que vejam eu levantar' dele; a frase de por quem luta o acerta (comanda os homens da estrada, F0037) e ele admite em voz alta que achava que sabia",
     "uses_knowledge": [
-      "K0548"
+      "K0552"
     ]
   },
   "reflections": [
@@ -44,6 +44,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000069",
+  "last_appearance_turn": "T000071",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

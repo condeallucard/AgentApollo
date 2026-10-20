@@ -1085,6 +1085,70 @@
         "day": 162004,
         "turn": "T000069"
       }
+    },
+    {
+      "belief": "Na trilha do pomar de volta ao Solar, Dante marca a próxima lição de Hugo para amanhã no pátio (levar água e gente para ajudar), manda-o fortalecer corpo, mente e alma e descobrir sozinho o que isso é, e diz que quem ergue a espada sem saber pelo que e por quem luta, sobretudo para defender a família ou o que é seu, perdeu antes de erguê-la. Hugo para na trilha, diz que luta pela casa, depois 'ou achava que lutava', e aceita o pátio",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000105",
+      "confidence": "high",
+      "id": "K0557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "Desjejum do dia 5 em paz; Hugo calado e suado; Isolde sai antes para o jardim das ervas",
+      "about": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000106",
+      "confidence": "high",
+      "id": "K0558",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "Meu irmão diz que quem ergue a espada sem saber pelo que e por quem luta perdeu antes de erguê-la; eu achava que lutava pela casa",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
     }
   ]
 }

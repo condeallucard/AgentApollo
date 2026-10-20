@@ -1,40 +1,52 @@
-*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · amanhecer*
+*Solar Silverhawk, Vila Alva · primavera de K450, dia 5 · manhã*
 
-Dante olha a espada de madeira no orvalho, depois o irmão.
+A trilha do pomar volta ao Solar entre as macieiras, e os dois irmãos a fazem lado a lado, cada um com uma espada de madeira no ombro. Aden vem atrás, alguns passos, o manto branco arrastando no capim molhado sem molhar a barra.
 
-— Ensino. Mas vira acordo formal entre nós: sem se vangloriar, sem brincadeiras comigo, e você não conta a ninguém, deixe que olhem.
+— Amanhã, no Pátio. Leve água e gente para te ajudar.
 
-Hugo solta o ar pelo nariz, quase um riso, e o riso morre no meio. "Acordo formal", repete baixo, como quem prova uma palavra estrangeira. Não discute nenhuma das três.
+Hugo ergue uma sobrancelha. "Gente", repete, e a piada que viria depois disso fica presa atrás dos dentes. Ele só assente: o pátio é onde caiu, e é onde quer ser visto de pé.
+
+Dante continua, sem mudar o passo:
+
+— Fortaleça seu corpo, mente e alma. Se não sabe o que é isso, procure você mesmo saber.
+
+— Corpo eu sei — resmunga Hugo. Não diz nada das outras duas. Fica com elas, mastigando, por uns vinte passos.
 
 Dante continua:
 
-— No dia que você quebrar qualquer uma dessas, o treino acaba.
+— Se você levanta uma espada sem saber pelo que luta ou por quem luta, principalmente na hora de defender sua família ou o que é seu, você perdeu antes de erguer a espada.
 
-— Feito. — Sai rápido, antes que o orgulho alcance a boca.
+Hugo para no meio da trilha. A espada desce do ombro e fica pendurada na mão.
 
-Dante não pega a espada ainda.
+— Eu luto pela casa. — Diz depressa, como quem responde a uma prova. Os homens da estrada, o soldo, o nome. Depois a voz baixa. — Ou achava que lutava.
 
-— E se eu te ensino, você está dizendo para todo mundo que eu estou te ensinando. Tem certeza?
+Ele olha para o irmão um instante, sem raiva, e retoma o passo.
 
-Dessa vez Hugo demora. Olha por cima do ombro, para o telhado da casa que aparece entre as macieiras, para as janelas onde a mãe dele assistiu à queda. O maxilar trabalha. Na borda do campo, Aden inclina a cabeça um palmo, os olhos fechados voltados para o rapaz, como quem escuta uma nota que demora a sair.
+Dante diz, já perto do portão do pomar:
 
-— Todo mundo já me viu cair no pátio — diz Hugo, enfim. — Que vejam eu levantar.
+— Vamos, minha mãe me espera depois.
 
-Ele se endireita, e por um instante tem o porte do herdeiro que foi criado para ser.
+— Vai. — Hugo abre o portão com o ombro. — A sua não gosta de esperar. A minha também não.
 
-— Sem vanglória. Sem brincadeira. Boca fechada. É o seu acordo, irmão. Agora é o meu também.
+O desjejum passa em paz. Hugo chega suado, calado, e come sem uma farpa; não diz a ninguém onde esteve, e quando Leon olha a camisa dele, olha de volta até Leon baixar os olhos para o pão. Greta repara no pulso vermelho do filho, segura a xícara um instante a mais e não pergunta. Dante trata a mesa com a cortesia dos últimos dias. Isolde é a primeira a se levantar, com um aceno pequeno para o filho que diz "lá fora".
 
-A lição começa ali mesmo, sem cerimônia. Dante pega a espada do chão e mostra primeiro o que o irmão faz errado, não o que ele faz bem: o pé esquerdo que sai do chão antes da lâmina, o ombro que anuncia o corte meio segundo antes dele. Hugo corta, Dante desvia sem mover os pés, e a ponta de madeira toca o pulso de Hugo, de leve, toda vez no mesmo lugar. Na quarta vez, Hugo xinga entre os dentes. Na quinta, não xinga: planta o pé esquerdo e segura o ombro, e o corte sai feio, lento e honesto.
+O jardim de ervas fica atrás da capela, protegido do vento por um muro baixo de pedra: canteiros de sálvia, alecrim, tomilho, arruda, cada um com uma plaquinha de madeira escrita na letra miúda de Isolde. O cheiro sobe com o sol. Ela está ajoelhada num canteiro, as mangas do vestido azul-claro arregaçadas, tirando ervas daninhas com a mão sem luva.
 
-Ele cai sentado uma vez, quando tenta girar como fazia no pátio. Levanta sozinho, sem uma palavra, sem uma piada. Mantém o acordo.
+Aden para no portão do jardim e não entra. Senta-se no muro baixo, as mangas vazias caídas para fora, a cabeça voltada para Isolde, os olhos fechados. Um zumbido curto, de abelha que passa e some, e a voz dele chega baixa, em três batidas:
 
-Na borda do campo, Aden não diz nada. Fica olhando os dois irmãos com os olhos fechados, a manga vazia do manto pousada no joelho.
+*Ela não veio buscar o teu segredo. Veio ver se ele te fere. A alma dela treme pelo filho, não pela casa.*
 
-Três quartos de hora depois, a camisa de Hugo está escura de suor e o pé esquerdo dele já não sai do chão antes da lâmina. Da casa, o sino pequeno da cozinha chama para o desjejum. Hugo baixa a espada, o peito subindo e descendo, e olha para o irmão esperando, pela primeira vez na vida, que outro diga quando acaba.
+Isolde sacode a terra das mãos e se levanta, sem pressa.
 
-1. Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.
-2. Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.
-3. Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.
-4. Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.
-5. Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?
+— Dan. — O sorriso pequeno, o que só aparece quando estão a sós. — Você ensinou seu irmão hoje de manhã. Não precisa negar: o pulso dele contou à mesa inteira, e ele segurava a colher como quem segurou uma espada por uma hora.
+
+Ela limpa as mãos no avental e chega perto, até o filho ficar à sombra dela, apesar de ser mais alto.
+
+— Eu disse que um dia você me contava. Não vim cobrar o dia. — Os olhos azuis, iguais aos dele, procuram o antebraço onde a safira do mago encostou. — Vim perguntar uma coisa só, e você me responde o que quiser. Isso que tem na sua pele… te machuca?
+
+1. Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.
+2. Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.
+3. Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.
+4. Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.
+5. Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?
 6. Outra ação (descreva)

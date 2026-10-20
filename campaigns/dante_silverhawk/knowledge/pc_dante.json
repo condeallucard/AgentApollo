@@ -2341,6 +2341,110 @@
         "day": 162004,
         "turn": "T000069"
       }
+    },
+    {
+      "belief": "Na trilha do pomar de volta ao Solar, Dante marca a próxima lição de Hugo para amanhã no pátio (levar água e gente para ajudar), manda-o fortalecer corpo, mente e alma e descobrir sozinho o que isso é, e diz que quem ergue a espada sem saber pelo que e por quem luta, sobretudo para defender a família ou o que é seu, perdeu antes de erguê-la. Hugo para na trilha, diz que luta pela casa, depois 'ou achava que lutava', e aceita o pátio",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000105",
+      "confidence": "high",
+      "id": "K0556",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "Desjejum do dia 5 em paz; Hugo calado e suado; Isolde sai antes para o jardim das ervas",
+      "about": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000106",
+      "confidence": "high",
+      "id": "K0560",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "No jardim das ervas atrás da capela, Isolde, a sós com Dante, diz que ele ensinou Hugo de manhã (o pulso e a colher contaram), que não veio cobrar o dia prometido e pergunta uma coisa só: se o que há na pele dele o machuca",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0568",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Aden, sentado no muro do jardim das ervas, diz a Dante sem ser pedido: Isolde não veio buscar o segredo, veio ver se ele o fere; a alma dela treme pelo filho, não pela casa",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000108",
+      "confidence": "high",
+      "id": "K0570",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Aden: Isolde não veio buscar o segredo, veio ver se ele me fere; a alma dela treme por mim, não pela casa",
+      "about": [
+        "npc_isolde"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K0572",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
     }
   ]
 }

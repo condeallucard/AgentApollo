@@ -597,6 +597,26 @@
         "day": 162002,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Aden, sentado no muro do jardim das ervas, diz a Dante sem ser pedido: Isolde não veio buscar o segredo, veio ver se ele o fere; a alma dela treme pelo filho, não pela casa",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000108",
+      "confidence": "high",
+      "id": "K0569",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000071"
+      }
     }
   ]
 }

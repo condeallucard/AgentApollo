@@ -1179,6 +1179,32 @@
         "day": 162004,
         "turn": "T000067"
       }
+    },
+    {
+      "belief": "Desjejum do dia 5 em paz; Hugo calado e suado; Isolde sai antes para o jardim das ervas",
+      "about": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante",
+        "npc_isolde",
+        "npc_edric",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000106",
+      "confidence": "high",
+      "id": "K0563",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000070"
+      }
     }
   ]
 }

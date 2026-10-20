@@ -1,31 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "manhã do dia 5, campo atrás do pomar no Solar Silverhawk",
+  "time_label": "manhã do dia 5, jardim das ervas atrás da capela do Solar Silverhawk",
   "present": [
     "pc_dante",
-    "npc_hugo",
+    "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Fim da primeira lição de espada a Hugo, sob acordo formal; o sino da cozinha chama para o desjejum; depois, Isolde espera o filho no jardim das ervas (SCH0010). Aden na pedra da borda do campo",
+  "situation": "A sós com Isolde no jardim das ervas; ela perguntou se o que há na pele de Dante o machuca. Aden sentado no muro do jardim. Amanhã de manhã: lição de Hugo no pátio; no mesmo dia, a carroça do Bosque Cinzento (SCH0002)",
   "recent": [
-    "Alforje do meio-dia: nenhum lacre da casa, só o de Ivo; Leon não abriu nada e contou a Dante no campo; o mensageiro partiu ao Sul",
-    "Tarde do dia 3: treino espada e terra; jantar em paz, Dante cortês com todos",
     "Dia 4: treino espada e terra; Mila vigia; Dante cortês com Clara, Ivo, criados e família",
     "Dia 5, amanhecer: Hugo pede ao irmão, sozinho no campo, que lhe ensine a espada; Isolde chama o filho para o jardim das ervas depois do desjejum; Edric prepara Wishiru",
-    "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum"
+    "Acordo formal: Dante ensina a espada a Hugo (sem vanglória, sem brincadeira, boca fechada, deixar que olhem); 'Que vejam eu levantar'; primeira lição até o sino do desjejum",
+    "Na trilha: lição de amanhã no pátio; corpo, mente e alma; 'perdeu antes de erguer a espada'; Hugo: 'ou achava que lutava'. Desjejum em paz",
+    "Jardim das ervas: Isolde deduz a lição a Hugo e pergunta só se a pele machuca o filho; Aden diz que ela veio ver se o segredo o fere"
   ],
-  "last_image": "Hugo de espada baixa, suado, esperando que o irmão diga quando acaba",
+  "last_image": "Isolde de mãos sujas de terra, os olhos no antebraço do filho",
   "pending_menu": {
     "options": [
-      "Ir ao desjejum lado a lado com Hugo: — Vamos comer, irmão. Amanhã, no mesmo horário.",
-      "Mandar Hugo guardar as espadas e ir na frente: — Guarde as espadas. Amanhã, antes do sol.",
-      "Dar a Hugo a tarefa da semana: — Pé esquerdo. Mil cortes até eu ver de novo.",
-      "Ir ao desjejum pensando na caminhada com a mãe: — Vamos. Minha mãe me espera depois.",
-      "Perguntar a Aden, em pensamento: — Pai, o que o senhor viu no meu irmão?"
+      "Responder a verdade que cabe: — Não, mãe. Não me machuca. Me guarda.",
+      "Responder e pedir silêncio: — Não machuca. Mas é nosso, Dan e mãe. Ninguém mais.",
+      "Contar um pouco mais: — Não machuca. É uma herança, mãe. Um dia eu mostro inteira.",
+      "Falar de Hugo antes: — Ensinei. E amanhã ensino no pátio, diante de todos.",
+      "Perguntar a Aden, em pensamento: — Pai, quanto dela eu posso confiar?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000069"
+    "served_turn": "T000071"
   },
   "pending_question": null,
-  "updated_turn": "T000069"
+  "updated_turn": "T000071"
 }
