@@ -13,6 +13,10 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000099/T000100 (corrigido no T000101) — GM inventou limites fora do cânone numa técnica herdada do cânone
+- **Problema:** ao gastar o marco de espada numa técnica do Yhwach (Corte do Adeus: o corte em Yamamoto, Bleach cap. 510, TYBW ep. 6), o GM pôs travas que o cânone não tem ("um golpe por luta", "se não fecha a luta, o inimigo aprende o desenho") e uma vantagem com contra-jogo. O jogador recusou: não quer habilidade com ponto fraco inventado. Erro do GM, mas a regra também empurra: `advantage` exige `{when, counter}` (rules/swordsmanship.json#technique_mechanics.vocabulary.advantage; engine TECHNIQUE_MECHANICS), então toda técnica de vantagem nasce com contra-jogo; só os flags (`ignores_parry_below`, `ignores_school_ac`, `parries_spells`, `all_reactions`) e os números (`initiative`, `speed_band`, atributo) dispensam contra, e `limit` é opcional em tudo.
+- **Recomendação:** técnica com fonte numa obra (herança, cânone) só leva limite tirado do cânone ou da regra, e o GM diz na ficha qual é qual (ex.: `limit_source: canon|regra`); limite que não vem de nenhum dos dois não entra. Pergunta para o Daniel: técnica do cânone deve ficar isenta do `counter` obrigatório da `advantage` (ex.: `counter: "canon:nenhum"`), ou a vantagem dela sempre traz contra-jogo e o cânone usa só os flags?
+
 ### 2026-10-20 · dante_silverhawk T000099 — `@f<n>` só se resolve em `truth.source`, não em `revelations[].found`
 - **Problema:** criei um mistério novo no mesmo turno do fato que o abre: `truth.source "@f0"` virou F0066 no apply, mas `revelations[id=R1].found "@f1"` ficou gravado literalmente como "@f1" (o validate não acusou). Corrigi com um meta.review (T000100) apontando para F0067.
 - **Recomendação:** o apply resolver `@f<n>`/`@<n>` em todo campo `found` do quadro (e recusar referência não resolvida em `found`), igual ao `truth.source`.

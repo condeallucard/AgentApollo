@@ -1,0 +1,77 @@
+{
+  "turn": "T000101",
+  "session": "S0005",
+  "base_revision": 97,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1350
+  },
+  "player_input": "(mesa) Daniel: as travas do Corte do Adeus não são do cânone do Yhwach; quer a técnica sem ponto fraco nem contra-jogo",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de mesa do Corte do Adeus (T000099): saem a vantagem {when, counter} e o limit, que eram invenção do GM; entram ignores_parry_below e ignores_school_ac (rules/swordsmanship.json#technique_mechanics; flags sem contra-jogo, limit opcional). Nome e origem iguais: o marco de espada do T000098 continua gasto uma vez só",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.techniques[5]",
+      "value": {
+        "name": "Corte do Adeus",
+        "rank": "rei",
+        "effect": "o corte diagonal de cima para baixo com a espada larga, do ombro esquerdo do outro ao quadril, que passa pela guarda como se ela não estivesse lá (o corte com que Yhwach parte Yamamoto em dois)",
+        "source": "treino:espada",
+        "mechanics": {
+          "ignores_parry_below": true,
+          "ignores_school_ac": true
+        }
+      },
+      "reason": "correção de mesa (pedido do jogador): o T000099 pôs na técnica travas inventadas pelo GM ('um golpe por luta', 'o inimigo aprende o desenho') e uma vantagem com contra-jogo, nada disso do cânone (Bleach cap. 510, TYBW ep. 6); fica só mecânica sem contra-jogo do vocabulário (rules/swordsmanship.json#technique_mechanics: ignores_parry_below, ignores_school_ac); mesmo nome, mesmo marco (treino:espada do T000098), nada gasto de novo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 98,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1350,
+    "label": "K450 Primavera 10, 22:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T19:34:54+00:00",
+  "seal": "5ee62baf0c8bbde44b0e3298c83d6c02aab213650eeb9bf6c336f247130748c9"
+}
