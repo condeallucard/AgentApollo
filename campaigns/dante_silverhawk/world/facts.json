@@ -1089,6 +1089,45 @@
         "day": 162007,
         "by": "event"
       }
+    },
+    {
+      "id": "F0061",
+      "statement": "Quem compra a carga roubada do Bosque Cinzento é gente de Wishiru, sem nome conhecido do bando, que manda um homem de carroça vazia ao marco de pedra onde a estrada velha de Wishiru cruza o riacho, a cada dez dias, no cair da tarde; paga metade do valor em prata, em saco com lacre de cera verde sem desenho; a próxima vez é o dia 10 da primavera (contado pelo mago preso)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R5"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000096",
+        "day": 162007,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0062",
+      "statement": "Os cinco da carroça se renderam no dia 8 na estrada velha (quatro aos guardas, um a Mila) e estão amarrados; a carroça com a carga segue na estrada, Mila a traz para a pedreira",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000096",
+        "day": 162007,
+        "by": "gm"
+      }
     }
   ]
 }

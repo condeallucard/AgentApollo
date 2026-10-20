@@ -1,32 +1,32 @@
 {
   "location": "loc_bosque_cinzento",
-  "time_label": "meio-dia do dia 8, pedreira velha, mago amarrado; o muro de fogo ainda fecha a estrada velha",
+  "time_label": "começo da tarde do dia 8, pedreira velha; o muro de fogo ainda fecha a estrada velha",
   "present": [
     "pc_dante",
     "npc_hugo",
-    "npc_mila",
-    "npc_aden"
+    "npc_aden",
+    "npc_homem_lama"
   ],
-  "situation": "O mago da lama, rendido, sentado numa pedra com os pulsos amarrados às costas e palmas para cima; o vigia amordaçado ao lado; Mila guarda os dois; Hugo no comando. O anel da pedreira se desfez em fuligem. A oeste, o muro de fogo de Dante ainda fecha a estrada velha (vento caído, sem puxar para o mato); os dois guardas chegam à curva; os cinco, apertados no trecho, ainda não decidiram. O mago diz que só ele sabe e pergunta quanto tempo Dante segura o muro",
+  "situation": "O mago amarrado na pedra falou (R5): comprador de Wishiru sem nome, homem de carroça vazia no marco do riacho a cada dez dias, próximo no dia 10. O vigia com Hugo. Na estrada, os cinco amarrados pelos guardas e por Mila; Mila tira a roda da valeta e traz a carroça carregada. O muro de fogo de Dante segue de pé, quieto. Hugo notou que a frase sobre Ivo não bate com o pátio",
   "recent": [
-    "Feuer Bogen na pedreira: muros de luz azul em anel prendem o homem da lama; ele diz 'estrela azul, me disseram que era história de cocheiro'; Hugo: 'Era verdade'; os cinco fogem com a carroça",
-    "Retcon aprovado do T000089: Feuer Bogen era magia de FOGO (fogo santo da ficha), não o Qual Kreis da Herança",
     "Correção da ficha (mesa): o efeito do Qual Kreis segue o cânone de Bleach",
     "Retcon aprovado do T000089 (sequência): no 'Ninguém corre', muro de fogo silencioso na estrada velha de Wishiru à frente da carroça; o anel cantado na pedreira fica",
-    "Dante entrega o mago a Hugo: 'Ele é teu. Prende.' O mago se rende ('quem sabe sou eu'); Hugo o amarra e manda os guardas à carroça; Aden faz cair o vento e o fogo da estrada não pega no mato"
+    "Dante entrega o mago a Hugo: 'Ele é teu. Prende.' O mago se rende ('quem sabe sou eu'); Hugo o amarra e manda os guardas à carroça; Aden faz cair o vento e o fogo da estrada não pega no mato",
+    "Registro: ficha do homem da lama (mago de terra Avançado do bando, F0007), preso na pedreira",
+    "'Seguro até um certo tempo.' Dante diz ao mago que só Mestre Ivo o viu usar magia; o mago fala: comprador sem nome de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre verde, próximo depois de amanhã; ele ouviu de Dante por esse homem ('em Wishiru já se sabia'). Os cinco se rendem; Mila traz a carroça carregada"
   ],
-  "last_image": "O homem amarrado na pedra, de olhos fechados, sentindo o fogo a oeste",
+  "last_image": "O mago olhando as palmas amarradas para cima: 'Faça bom uso.'",
   "pending_menu": {
     "options": [
-      "Perguntar ao mago o que só ele sabe: — Então fala. Quem compra a lã?",
-      "Ir buscar a carroça com Mila: — Mila, comigo. A estrada é do Hugo; a carroça eu trago.",
-      "Perguntar ao mago quem contou: — Quem te disse que eu só mexia com pedra?",
-      "Falar com Hugo sobre o que os homens dele viram: — Hugo, o que os teus homens viram hoje, quem conta ao visconde sou eu.",
-      "Perguntar a Aden, em pensamento: — Pai, os cinco largam a faca?"
+      "Interrogar o mago sobre o homem da carroça vazia: — Como ele é, o homem do lacre verde?",
+      "Soltar o muro da estrada quando a carroça vier: — Mila já tem a carroça. Posso soltar o fogo.",
+      "Falar com Hugo sobre o marco do riacho: — Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.",
+      "Pedir ao mago o nome dele: — Como te chamam?",
+      "Perguntar a Aden, em pensamento: — Pai, ele disse tudo o que sabe?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000093"
+    "served_turn": "T000096"
   },
   "pending_question": null,
-  "updated_turn": "T000093"
+  "updated_turn": "T000096"
 }

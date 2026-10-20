@@ -1,0 +1,155 @@
+{
+  "turn": "T000095",
+  "session": "S0005",
+  "base_revision": 91,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 770
+  },
+  "player_input": "registro: o mago de terra do bando, preso na pedreira, ganha ficha antes de ser interrogado",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Registro: ficha do homem da lama (mago de terra Avançado do bando, F0007), preso na pedreira"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ficha mínima do mago do bando antes do interrogatório: terra Avançado (F0007), CAR 13, categoria social profissional (passiva de Intimidação 10 +1 +2 = 13, a mesma faixa usada no T000093), mana grande 140/200 (gastou com a lama e o alisamento do rastro), amarrado. Sem cena, sem tempo",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_homem_lama.json",
+      "value": {
+        "id": "npc_homem_lama",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Homem da lama",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 406,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Meia-idade, magro, manto de lã cor de barro, descalço, sem espada; mãos rachadas de quem vive com elas no chão",
+          "personality": "Calculista e frio; confere a conta antes de agir; não implora; troca o que sabe pelo que precisa",
+          "voice": "Fala pouco e baixo, frases curtas; chama Dante de 'terceiro filho'",
+          "background": "Mago de terra renegado (Avançado) que comanda o bando de salteadores do Bosque Cinzento: abre a estrada em lama, arrasta as carroças para a pedreira velha e manda a carga pela estrada velha de Wishiru (F0007); nome ainda não dito",
+          "earth_background": null,
+          "wants": "Sair vivo, e com ele os cinco que trabalham para ele",
+          "wound": "Expulso de onde aprendeu magia; vive de vender o que sabe",
+          "unique": "Anda descalço para sentir a terra; põe as palmas no chão antes de falar sério",
+          "topics": [
+            "terra",
+            "estradas",
+            "preço das coisas"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 14,
+            "CON": 15,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 140,
+            "max": 200,
+            "category": "grande"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "terra": "avancado"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_bosque_cinzento",
+        "conditions": [
+          "amarrado: pulsos às costas, palmas para cima"
+        ],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o mago de terra do bando (F0007), preso na pedreira, ganha ficha para resistir e decidir no interrogatório (improviso gravado; nome ainda não dito)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 92,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 770,
+    "label": "K450 Primavera 8, 12:50"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T14:12:38+00:00",
+  "seal": "dfb2540bd44cd15afe66e7c13a0a82a0b5f692a448296851e545fb7e6c2ecf96"
+}

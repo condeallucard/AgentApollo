@@ -10,22 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar Dante",
-    "Vigiar o mago e o vigia presos"
+    "Trazer a carroça e os cinco à pedreira",
+    "Guardar Dante"
   ],
-  "mood": "fria, alerta",
+  "mood": "fria, satisfeita",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000093",
-    "decision": "Leal e fria: não sai do lado de Dante e põe os dois presos à vista de uma vez",
+    "turn": "T000096",
+    "decision": "Obedece sem perguntar: vai buscar a carroça, derruba o que corre sem tirar a espada, acalma os cavalos e põe os presos a trabalhar",
     "uses_knowledge": [
-      "K0742",
-      "K0749"
+      "K0763"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000093"
+  "last_appearance_turn": "T000096"
 }

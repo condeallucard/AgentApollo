@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000093 servido: mago rendido e amarrado ('quem sabe sou eu'), guardas chegando à carroça presa pelo muro de fogo da estrada (Dante ainda segura), menu de 5 opções em aberto; Clara cobra os achados de Hugo hoje; SCH0014 no dia 10; bênção de Aden dada no T000093
-- **Escrito em:** 2026-10-20 13:50 UTC
+- **Próximo passo:** T000096 servido: o mago falou (R5: comprador de Wishiru, marco do riacho, dia 10, SCH0015); os cinco presos, Mila traz a carroça; muro da estrada ainda de pé; menu de 5 em aberto; Clara cobra os achados de Hugo hoje; SCH0014 no dia 10
+- **Escrito em:** 2026-10-20 14:15 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

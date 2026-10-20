@@ -1,0 +1,89 @@
+{
+  "id": "npc_homem_lama",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Homem da lama",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 406,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Meia-idade, magro, manto de lã cor de barro, descalço, sem espada; mãos rachadas de quem vive com elas no chão",
+    "personality": "Calculista e frio; confere a conta antes de agir; não implora; troca o que sabe pelo que precisa",
+    "voice": "Fala pouco e baixo, frases curtas; chama Dante de 'terceiro filho'",
+    "background": "Mago de terra renegado (Avançado) que comanda o bando de salteadores do Bosque Cinzento: abre a estrada em lama, arrasta as carroças para a pedreira velha e manda a carga pela estrada velha de Wishiru (F0007); nome ainda não dito",
+    "earth_background": null,
+    "wants": "Sair vivo, e com ele os cinco que trabalham para ele",
+    "wound": "Expulso de onde aprendeu magia; vive de vender o que sabe",
+    "unique": "Anda descalço para sentir a terra; põe as palmas no chão antes de falar sério",
+    "topics": [
+      "terra",
+      "estradas",
+      "preço das coisas"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 14,
+      "CON": 15,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 140,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "terra": "avancado"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_bosque_cinzento",
+  "conditions": [
+    "amarrado: pulsos às costas, palmas para cima"
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1875,6 +1875,81 @@
         "day": 162007,
         "turn": "T000093"
       }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0754",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "O mago preso diz que quem compra a lã é gente de Wishiru sem nome, que manda um homem de carroça vazia ao marco do riacho na estrada velha a cada dez dias no cair da tarde; paga metade em prata, lacre de cera verde sem desenho; o próximo é depois de amanhã",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0756",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "O irmão disse ao mago que só Mestre Ivo o viu usar magia e mais ninguém no mundo; eu vi o arco de terra no pátio, com a casa inteira, e hoje o fogo: ele disse isso de propósito, ou não conta a gente da casa",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0757",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "O homem da carroça vazia disse ao mago que de perigo na estrada só tinha o segundo filho e os guardas; e que em Wishiru já se sabia que o terceiro só mexia com pedra",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
     }
   ]
 }

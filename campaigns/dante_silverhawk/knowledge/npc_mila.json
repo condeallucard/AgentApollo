@@ -1194,6 +1194,43 @@
         "day": 162007,
         "turn": "T000093"
       }
+    },
+    {
+      "belief": "Na curva da estrada velha, presos pelo muro de fogo de Dante, os cinco da carroça veem os dois guardas parados a dez passos e o fogo atrás: quatro largam a faca; o mais novo corre para leste e dá com Mila, que o derruba sem tirar a espada (escala, sem dado). Os guardas amarram os quatro com as correias, Mila amarra o quinto, acalma os cavalos e põe os presos a tirar a roda da valeta; a carroça segue carregada",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0755",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "Os cinco da carroça se renderam: quatro largaram a faca para os guardas, o quinto correu e eu o derrubei; a carroça segue carregada",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0763",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
     }
   ]
 }

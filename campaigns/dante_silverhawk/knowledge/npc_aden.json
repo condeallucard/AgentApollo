@@ -657,6 +657,27 @@
         "day": 162007,
         "turn": "T000093"
       }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0751",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
     }
   ]
 }

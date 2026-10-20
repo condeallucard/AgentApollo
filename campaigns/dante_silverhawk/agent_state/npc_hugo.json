@@ -11,19 +11,19 @@
   "plan": null,
   "intentions": [
     "Levar presos e carroça para a Vila Alva",
-    "Achar quem leva as carroças",
+    "Pegar o homem do marco do riacho no dia 10",
     "Entender o que é o irmão"
   ],
-  "mood": "de volta ao comando, ainda abalado com o fogo",
+  "mood": "atento, desconfiado do que o irmão esconde",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000093",
-    "decision": "No comando e orgulhoso, mas obedece ao irmão diante dos homens: quando Dante lhe dá a estrada e o preso, retoma a voz de quem comanda a estrada, manda os dois guardas à carroça sem ninguém entrar no fogo e prende o mago ele mesmo",
+    "turn": "T000096",
+    "decision": "Orgulhoso e atento: nota que o irmão diz ao mago que só Ivo o viu, sabendo que a casa viu o arco de terra no pátio; cala diante do preso; guarda o marco e o dia",
     "uses_knowledge": [
-      "K0741",
-      "K0748"
+      "K0757",
+      "K0756"
     ]
   },
   "reflections": [
@@ -45,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000093",
+  "last_appearance_turn": "T000096",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

@@ -1,0 +1,22 @@
+{
+  "npc": "npc_homem_lama",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Sair vivo",
+    "Não ir para Wishiru",
+    "Que os cinco não sejam enforcados"
+  ],
+  "mood": "vencido, frio",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000096",
+    "decision": "Calculista, troca o que sabe pelo que precisa; mas a voz do terceiro filho (Intimidação, escala) quebra a conta: larga a barganha, fala o que sabe do comprador e de quem lhe contou, e diz que agora é homem morto em Wishiru; usa a frase de Dante ('se só um te viu, então esse um fala')",
+    "uses_knowledge": [
+      "K0761",
+      "K0762"
+    ]
+  },
+  "reflections": [],
+  "last_appearance_turn": "T000096"
+}

@@ -13,6 +13,15 @@
 
 ## Abertos
 
+### 2026-10-20 · dante_silverhawk T000093/T000096 — mesma CD social 13, margens diferentes: a faixa da tarefa sai do atributo e ignora o treino
+- **O que houve:** Intimidação de Dante contra o mesmo mago, duas vezes. No T000093, sem ficha: `vs:profissional`, CD 13, faixa 'profissional treinado', 2 faixas acima, margem "com sobra". No T000096, com ficha (CAR 13 + treino profissional 2): CD 13 de novo, mas a faixa saiu do CAR cru, 'gente comum', 3 faixas acima, margem "escala" (muda a categoria). A CD é a mesma, a margem não: ganhar ficha deixou o NPC MAIS fácil de quebrar.
+- **Regras afetadas:** engine/checks.py (task_band de vs:<id> pelo atributo efetivo); rules/checks.json#forms.social_vs_sheet; rules/attributes.json#task_bands.
+- **Recomendação:** a faixa da tarefa deve sair do valor da passiva (o mesmo número da CD, com o treino), ou o treino deve subir a faixa, para que ficha e categoria deem a mesma margem com a mesma CD.
+
+### 2026-10-20 · dante_silverhawk T000094/T000095 — ficha criada no turno não vale para teste no mesmo turno
+- **O que houve:** o mago ganhou ficha (`op create` no turno proposto) para resistir com `--dc vs:npc_homem_lama --vs npc_homem_lama`; o `check` recusou (REF: "quem resiste não tem ficha"), porque só lê o disco. Saída: descartei o turno (T000094 ficou descartado no ledger) e abri um meta.review (T000095) só para criar a ficha, depois o turno de cena (T000096).
+- **Recomendação:** o `check`/`scale` ler as fichas criadas no turno proposto (como já lê os pedaços do turno), ou um comando de registro de NPC fora de turno de cena, para não queimar número de turno.
+
 ### 2026-10-20 · dante_silverhawk T000092 — CD de ameaça "mundo:C" vira um oponente Avançado e dá vantagem numa tarefa sem oponente
 - **O que houve:** a mira do muro de fogo (CON, alcance santo "com CON para mirar", combat.json#range_by_rank) foi rolada com `--dc mundo:C` (CD 15; ninguém resiste à colocação do muro). O engine (checks.py l.305: "a CD de ameaça já diz o rank da tarefa") converteu a letra C em rank Avançado e aplicou a escala: fogo santo vs Avançado, 1 rank acima, VANTAGEM. A vantagem de escala é para combate contra um oponente (ranks.json#scale_resolution); aqui não há oponente, só a dificuldade da tarefa.
 - **Por que importa:** toda tarefa "contra o mundo" de um PC com rank alto passa a ganhar vantagem ou auto-sucesso pela letra da CD, e a escolha da letra decide o dado duas vezes (pela CD e pela escala).

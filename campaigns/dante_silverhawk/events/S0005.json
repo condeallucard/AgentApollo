@@ -2079,6 +2079,51 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na pedreira, Dante ao mago amarrado: 'Seguro até um certo tempo.' Depois: 'E você me diga quem compra a lã, e quem te falou sobre mim, porque só tem uma pessoa que me viu usar magia, que foi o Mestre Ivo. Mais ninguém no mundo viu.' Hugo olha o irmão e não diz nada. Dante manda Mila buscar a carroça. O mago larga a barganha e fala: 'Se só um te viu, terceiro filho, então esse um fala.' Não sabe o nome de quem compra: gente de Wishiru que manda um homem de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, a cada dez dias, no cair da tarde; paga metade em prata num saco com lacre de cera verde sem desenho; o próximo é depois de amanhã, e se ninguém vier ele sabe que a estrada caiu e não volta. Quem lhe falou de Dante foi esse homem, na última vez: que o terceiro filho só mexia com pedra, que o resto era história de cocheiro, que de perigo só o segundo filho e os guardas; 'em Wishiru isso já se sabia'; de quem ouviu, não disse. 'Agora eu sou um homem morto em Wishiru. Faça bom uso.' Hugo: 'Depois de amanhã. No marco do riacho.'",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "public_summary": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias",
+      "id": "E000151",
+      "turn": "T000096",
+      "day": 162007,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Na curva da estrada velha, presos pelo muro de fogo de Dante, os cinco da carroça veem os dois guardas parados a dez passos e o fogo atrás: quatro largam a faca; o mais novo corre para leste e dá com Mila, que o derruba sem tirar a espada (escala, sem dado). Os guardas amarram os quatro com as correias, Mila amarra o quinto, acalma os cavalos e põe os presos a tirar a roda da valeta; a carroça segue carregada",
+      "witnesses": [],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "id": "E000152",
+      "turn": "T000096",
+      "day": 162007,
+      "minute": 790,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

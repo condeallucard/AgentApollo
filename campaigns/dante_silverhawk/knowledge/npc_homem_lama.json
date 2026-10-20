@@ -1,0 +1,63 @@
+{
+  "holder": "npc_homem_lama",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0753",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "O terceiro filho do visconde, que me disseram só mexer com pedra, fecha estrada com fogo sem dizer palavra e canta anel de fogo; diz que só Mestre Ivo o viu usar magia",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0761",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "Contei ao terceiro filho do marco do riacho, do homem de carroça vazia e do lacre verde: em Wishiru sou homem morto",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0762",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    }
+  ]
+}

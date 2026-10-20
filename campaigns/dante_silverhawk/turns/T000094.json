@@ -1,0 +1,44 @@
+{
+  "turn": "T000094",
+  "session": "S0005",
+  "base_revision": 91,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 770
+  },
+  "player_input": "— Seguro até um certo tempo. / — E você me diga quem compra a lã, e quem te falou sobre mim, porque só tem uma pessoa que me viu usar magia, que foi o Mestre Ivo. Mais ninguém no mundo viu. / Dante pede a Mila que traga a carroça.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

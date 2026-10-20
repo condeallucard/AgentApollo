@@ -3488,6 +3488,63 @@
         "day": 162007,
         "turn": "T000093"
       }
+    },
+    {
+      "belief": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias",
+      "about": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0752",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "O mago: quem compra é gente de Wishiru sem nome; um homem de carroça vazia vem ao marco de pedra onde a estrada velha cruza o riacho a cada dez dias, no cair da tarde, paga metade em prata em saco de lacre de cera verde sem desenho; o próximo é depois de amanhã; se ninguém vier, ele sabe que a estrada caiu e não volta",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_homem_lama",
+      "id": "K0759",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "Quem falou de mim ao mago foi o homem da carroça vazia: que eu só mexia com pedra, que o resto era história de cocheiro, que o perigo era Hugo e os guardas; 'em Wishiru isso já se sabia'; o mago não sabe de quem ele ouviu",
+      "about": [
+        "thread_bosque"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_homem_lama",
+      "id": "K0760",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000096"
+      }
     }
   ]
 }

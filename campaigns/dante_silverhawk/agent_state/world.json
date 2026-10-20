@@ -3,7 +3,7 @@
     "day": 162007,
     "minute": 445
   },
-  "turns_since_npc_initiative": 3,
+  "turns_since_npc_initiative": 4,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -238,6 +238,18 @@
         "importance": 3
       },
       "at": "manhã"
+    },
+    {
+      "id": "SCH0015",
+      "day": 162009,
+      "description": "O homem do comprador de Wishiru chega de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, no cair da tarde, para pegar a lã do bando; se ninguém vier, sabe que a estrada caiu e não volta",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_bosque_cinzento",
+        "importance": 6
+      },
+      "at": "tarde"
     }
   ]
 }

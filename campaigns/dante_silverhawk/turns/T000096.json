@@ -1,0 +1,404 @@
+{
+  "turn": "T000096",
+  "session": "S0005",
+  "base_revision": 92,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 770
+  },
+  "player_input": "— Seguro até um certo tempo. / — E você me diga quem compra a lã, e quem te falou sobre mim, porque só tem uma pessoa que me viu usar magia, que foi o Mestre Ivo. Mais ninguém no mundo viu. / Dante pede a Mila que traga a carroça.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_homem_lama",
+      "npc_mila",
+      "npc_hugo"
+    ],
+    "summary": "Dante responde ao mago ('Seguro até um certo tempo') e exige quem compra a lã e quem lhe falou dele, dizendo que só Mestre Ivo o viu usar magia; manda Mila buscar a carroça; o mago fala; os cinco se rendem aos guardas e a Mila",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    "universes/mushoku_tensei/rules/checks.json",
+    "universes/mushoku_tensei/rules/ranks.json",
+    ".agents/skills/rpg-npc-act/SKILL.md"
+  ],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "arrancar do mago preso quem compra a lã e quem lhe falou do terceiro filho (ele já se ofereceu: 'quem sabe sou eu'; resiste para guardar o que vale a vida dele)",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_homem_lama Carisma 13 (CAR 13, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intimidacao",
+      "vs": "npc_homem_lama",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_homem_lama Carisma 13 (CAR 13, treino profissional +2) (rules/checks.json#forms) · escala: — vs avancado → normal (rules/ranks.json#scale_resolution) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Intimidação (CAR) contra a ficha nova do mago (passiva 13 = 10 + CAR 13 + treino profissional 2); faixa CAR 24 vs gente comum (o engine mede a faixa pelo atributo, não pelo treino): 3 faixas acima, automático, margem escala: larga a barganha e fala tudo o que sabe, que é pouco (sem nome do comprador nem a fonte do homem). R5 entra (última, máx. 5); Q1 e Q2 sobem um elo. Custos: o mago vira homem morto para Wishiru; prazo do marco no dia 10 (schedule novo): se ninguém for, o comprador some; Hugo nota que a frase sobre Ivo não bate com o pátio. Os cinco: escala narrativa (guardas e muro); quatro largam a faca, o mais novo corre e Mila o derruba (espada avançado vs iniciante, sem dado). O muro da estrada segue de pé. Clara espera os achados hoje; SCH0014 no dia 10",
+  "npc_decisions": [
+    {
+      "npc": "npc_homem_lama",
+      "decision": "Calculista, troca o que sabe pelo que precisa; mas a voz do terceiro filho (Intimidação, escala) quebra a conta: larga a barganha, fala o que sabe do comprador e de quem lhe contou, e diz que agora é homem morto em Wishiru; usa a frase de Dante ('se só um te viu, então esse um fala')",
+      "uses_knowledge": [
+        "K0761",
+        "K0762"
+      ],
+      "agent_state": {
+        "mood": "vencido, frio",
+        "intentions": [
+          "Sair vivo",
+          "Não ir para Wishiru",
+          "Que os cinco não sejam enforcados"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Orgulhoso e atento: nota que o irmão diz ao mago que só Ivo o viu, sabendo que a casa viu o arco de terra no pátio; cala diante do preso; guarda o marco e o dia",
+      "uses_knowledge": [
+        "K0757",
+        "K0756"
+      ],
+      "agent_state": {
+        "mood": "atento, desconfiado do que o irmão esconde",
+        "intentions": [
+          "Levar presos e carroça para a Vila Alva",
+          "Pegar o homem do marco do riacho no dia 10",
+          "Entender o que é o irmão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Obedece sem perguntar: vai buscar a carroça, derruba o que corre sem tirar a espada, acalma os cavalos e põe os presos a trabalhar",
+      "uses_knowledge": [
+        "K0763"
+      ],
+      "agent_state": {
+        "mood": "fria, satisfeita",
+        "intentions": [
+          "Trazer a carroça e os cinco à pedreira",
+          "Guardar Dante"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.revelations",
+      "value": {
+        "id": "R5",
+        "text": "A carga vai para gente de Wishiru sem nome, que manda um homem de carroça vazia ao marco do riacho na estrada velha a cada dez dias e paga metade em prata, com lacre de cera verde",
+        "paths": [
+          "o mago do bando preso",
+          "o mercado de lã de Wishiru (o pai de Clara)",
+          "vigiar o marco do riacho no cair da tarde"
+        ],
+        "found": "F0061"
+      },
+      "reason": "o mago fala sob Intimidação (escala): R5, a última revelação do quadro (máx. 5), ligada à Q1; não entrega quem é o comprador nem a verdade inteira; custo: o mago morre para Wishiru e o prazo do marco (dia 10) corre"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open[0].q",
+      "value": "Quem, em Wishiru, manda o homem de carroça vazia e paga com lacre de cera verde?",
+      "reason": "R5 estreita a Q1: o comprador é de Wishiru e tem um homem na estrada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].mystery.open[1].q",
+      "value": "De quem o homem da carroça vazia ouviu, em Wishiru, que o terceiro filho só mexia com pedra?",
+      "reason": "o mago diz quem lhe contou (o homem do comprador) e que 'em Wishiru isso já se sabia'; a pergunta sobe um elo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].hook",
+      "value": "R1 garra de ferro (F0055), R2 lama de terra (F0056), R3 lã à venda em Wishiru (F0057), R4 pedreira e estrada velha (F0058), R5 comprador de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre de cera verde; próximo no dia 10, no cair da tarde (F0061). Presos no dia 8: o mago (npc_homem_lama), o vigia e os cinco; a carroça carregada volta. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
+      "reason": "quadro atualizado"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0015",
+        "day": 162009,
+        "description": "O homem do comprador de Wishiru chega de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, no cair da tarde, para pegar a lã do bando; se ninguém vier, sabe que a estrada caiu e não volta",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_bosque_cinzento",
+          "importance": 6
+        },
+        "at": "tarde"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O mago preso diz que quem compra a lã é gente de Wishiru sem nome, que manda um homem de carroça vazia ao marco do riacho na estrada velha a cada dez dias no cair da tarde; paga metade em prata, lacre de cera verde sem desenho; o próximo é depois de amanhã",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O irmão disse ao mago que só Mestre Ivo o viu usar magia e mais ninguém no mundo; eu vi o arco de terra no pátio, com a casa inteira, e hoje o fogo: ele disse isso de propósito, ou não conta a gente da casa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O homem da carroça vazia disse ao mago que de perigo na estrada só tinha o segundo filho e os guardas; e que em Wishiru já se sabia que o terceiro só mexia com pedra",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O mago: quem compra é gente de Wishiru sem nome; um homem de carroça vazia vem ao marco de pedra onde a estrada velha cruza o riacho a cada dez dias, no cair da tarde, paga metade em prata em saco de lacre de cera verde sem desenho; o próximo é depois de amanhã; se ninguém vier, ele sabe que a estrada caiu e não volta",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_homem_lama"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Quem falou de mim ao mago foi o homem da carroça vazia: que eu só mexia com pedra, que o resto era história de cocheiro, que o perigo era Hugo e os guardas; 'em Wishiru isso já se sabia'; o mago não sabe de quem ele ouviu",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_homem_lama"
+      }
+    },
+    {
+      "holder": "npc_homem_lama",
+      "item": {
+        "belief": "O terceiro filho do visconde, que me disseram só mexer com pedra, fecha estrada com fogo sem dizer palavra e canta anel de fogo; diz que só Mestre Ivo o viu usar magia",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_homem_lama",
+      "item": {
+        "belief": "Contei ao terceiro filho do marco do riacho, do homem de carroça vazia e do lacre verde: em Wishiru sou homem morto",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Os cinco da carroça se renderam: quatro largaram a faca para os guardas, o quinto correu e eu o derrubei; a carroça segue carregada",
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Quem compra a carga roubada do Bosque Cinzento é gente de Wishiru, sem nome conhecido do bando, que manda um homem de carroça vazia ao marco de pedra onde a estrada velha de Wishiru cruza o riacho, a cada dez dias, no cair da tarde; paga metade do valor em prata, em saco com lacre de cera verde sem desenho; a próxima vez é o dia 10 da primavera (contado pelo mago preso)",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento",
+        "loc_wishiru"
+      ],
+      "tags": [
+        "mistério",
+        "bosque",
+        "R5"
+      ],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Os cinco da carroça se renderam no dia 8 na estrada velha (quatro aos guardas, um a Mila) e estão amarrados; a carroça com a carga segue na estrada, Mila a traz para a pedreira",
+      "about": [
+        "thread_bosque",
+        "loc_bosque_cinzento"
+      ],
+      "tags": [
+        "bosque"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na pedreira, Dante ao mago amarrado: 'Seguro até um certo tempo.' Depois: 'E você me diga quem compra a lã, e quem te falou sobre mim, porque só tem uma pessoa que me viu usar magia, que foi o Mestre Ivo. Mais ninguém no mundo viu.' Hugo olha o irmão e não diz nada. Dante manda Mila buscar a carroça. O mago larga a barganha e fala: 'Se só um te viu, terceiro filho, então esse um fala.' Não sabe o nome de quem compra: gente de Wishiru que manda um homem de carroça vazia ao marco de pedra onde a estrada velha cruza o riacho, a cada dez dias, no cair da tarde; paga metade em prata num saco com lacre de cera verde sem desenho; o próximo é depois de amanhã, e se ninguém vier ele sabe que a estrada caiu e não volta. Quem lhe falou de Dante foi esse homem, na última vez: que o terceiro filho só mexia com pedra, que o resto era história de cocheiro, que de perigo só o segundo filho e os guardas; 'em Wishiru isso já se sabia'; de quem ouviu, não disse. 'Agora eu sou um homem morto em Wishiru. Faça bom uso.' Hugo: 'Depois de amanhã. No marco do riacho.'",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_homem_lama",
+        "npc_hugo"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 7,
+      "public_summary": "Na pedreira do Bosque Cinzento o mago preso do bando contou ao terceiro filho do visconde que a lã vai para gente de Wishiru, por um homem de carroça vazia que vem ao marco do riacho na estrada velha a cada dez dias"
+    },
+    {
+      "type": "encounter",
+      "summary": "Na curva da estrada velha, presos pelo muro de fogo de Dante, os cinco da carroça veem os dois guardas parados a dez passos e o fogo atrás: quatro largam a faca; o mais novo corre para leste e dá com Mila, que o derruba sem tirar a espada (escala, sem dado). Os guardas amarram os quatro com as correias, Mila amarra o quinto, acalma os cavalos e põe os presos a tirar a roda da valeta; a carroça segue carregada",
+      "witnesses": [],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "'Seguro até um certo tempo.' Dante diz ao mago que só Mestre Ivo o viu usar magia; o mago fala: comprador sem nome de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre verde, próximo depois de amanhã; ele ouviu de Dante por esse homem ('em Wishiru já se sabia'). Os cinco se rendem; Mila traz a carroça carregada",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_bosque_cinzento",
+    "time_label": "começo da tarde do dia 8, pedreira velha; o muro de fogo ainda fecha a estrada velha",
+    "situation": "O mago amarrado na pedra falou (R5): comprador de Wishiru sem nome, homem de carroça vazia no marco do riacho a cada dez dias, próximo no dia 10. O vigia com Hugo. Na estrada, os cinco amarrados pelos guardas e por Mila; Mila tira a roda da valeta e traz a carroça carregada. O muro de fogo de Dante segue de pé, quieto. Hugo notou que a frase sobre Ivo não bate com o pátio",
+    "last_image": "O mago olhando as palmas amarradas para cima: 'Faça bom uso.'",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden",
+      "npc_homem_lama"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Interrogar o mago sobre o homem da carroça vazia: — Como ele é, o homem do lacre verde?",
+      "Soltar o muro da estrada quando a carroça vier: — Mila já tem a carroça. Posso soltar o fogo.",
+      "Falar com Hugo sobre o marco do riacho: — Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.",
+      "Pedir ao mago o nome dele: — Como te chamam?",
+      "Perguntar a Aden, em pensamento: — Pai, ele disse tudo o que sabe?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden",
+    "npc_homem_lama",
+    "npc_ivo",
+    "npc_clara",
+    "loc_bosque_cinzento",
+    "loc_wishiru",
+    "loc_vila_alva"
+  ],
+  "content_flags": [],
+  "narrative": "*Pedreira velha, Bosque Cinzento · primavera de K450, dia 8 · começo da tarde*\n\nDante não tira os olhos do homem amarrado.\n\n— Seguro até um certo tempo.\n\nO homem abre os olhos. Na pedra preta de fuligem, Aden está sentado onde o anel ardia, as mangas vazias dobradas no colo, a cabeça de olhos fechados inclinada para o preso, como quem escuta uma música baixa.\n\nDante continua:\n\n— E você me diga quem compra a lã, e quem te falou sobre mim, porque só tem uma pessoa que me viu usar magia, que foi o Mestre Ivo. Mais ninguém no mundo viu.\n\nHugo vira a cabeça para o irmão. Abre a boca e fecha. Ele estava no pátio no dia do arco de terra, e o pátio inteiro estava com ele. Não diz nada. Mas olha para Dante um instante a mais do que devia.\n\nSem tirar os olhos do mago, Dante manda Mila buscar a carroça. Ela não pergunta nada. Solta o vigia para Hugo e desce a rampa, a mão na espada, pela estrada velha para o oeste.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 13 · escala (3 faixas acima)\n⚙️ Intimidação → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_homem_lama Carisma 13 (CAR 13, treino profissional +2) (rules/checks.json#forms) · escala: — vs avancado → normal (rules/ranks.json#scale_resolution) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\nO homem tinha uma conta pronta. Dá para ver no rosto dele: o que dizer primeiro, o que guardar para trocar, o que vender caro. A conta não sobrevive à voz do terceiro filho. Ele a larga como larga uma pedra que pesou demais, e fala tudo de uma vez, sem regatear, como quem já perdeu e só quer acabar logo.\n\n— Se só um te viu, terceiro filho, então esse um fala.\n\nEle molha os lábios rachados.\n\n— Quem compra, eu não sei o nome. Ninguém do bando sabe. É gente de Wishiru, que manda um homem de carroça vazia até o marco de pedra onde a estrada velha cruza o riacho, a cada dez dias, no cair da tarde. Ele paga metade do que a lã vale, em prata, num saco com lacre de cera verde, sem desenho nenhum. Não pergunta de onde vem. Nunca perguntou.\n\nUma pausa, e a conta volta ao rosto dele, mas agora é outra conta, a do tempo.\n\n— O próximo é depois de amanhã. Se ninguém chegar com a carroça, ele vai saber que a estrada caiu. E não volta mais.\n\n— E de você — continua, mais baixo. — Quem me falou foi esse mesmo, o da carroça vazia. Na última vez. Disse que o terceiro filho do visconde só mexia com pedra, que o resto era história de cocheiro, e que de perigo na estrada só tinha o segundo filho e os guardas dele. — Olha para Hugo, depois de volta para Dante. — Disse que em Wishiru isso já se sabia. De quem ele ouviu, não me disse, e eu não perguntei.\n\nEle baixa os olhos para as próprias mãos amarradas, palmas para cima.\n\n— Agora eu sou um homem morto em Wishiru. Faça bom uso.\n\nA oeste, Dante sente pela mana o que acontece na curva da estrada. Os dois guardas chegam ao trecho com as espadas na mão e param a dez passos dos cinco, como Hugo mandou. Os cinco nós apertados olham para os guardas, olham para o fogo atrás deles, e se desfazem: quatro largam a faca no chão da estrada, um depois do outro. O quinto, o mais novo, sai correndo para o único lado aberto, o leste, de volta para a pedreira, e dá de cara com Mila descendo a estrada.\n\n⚖️ escala: Mila (espada avançado) vs o que corre (iniciante) → 2+ ranks acima: narrativo, sem combate estruturado nem dado\n⚙️ resolução por escala (rules/ranks.json#scale_resolution; SM §34)\n\nEla nem tira a espada. Passa o pé, segura o braço da faca na queda, torce até a faca cair, e ajoelha nas costas dele. Os guardas amarram os quatro com as correias dos próprios cavalos da carroça; Mila amarra o quinto com o cinto dele mesmo e o empurra para junto dos outros. Depois vai até os cavalos, que ainda tremem, segura o da frente pela cabeçada, fala baixo com ele e põe os presos para empurrar a roda para fora da valeta.\n\nO muro de fogo continua de pé atrás deles, quieto, sem vento, preso à curva e aos barrancos. A carroça ainda está carregada: os fardos de lã sob o oleado não se mexeram.\n\nO sol já passou do alto. Em Vila Alva, Clara espera hoje o que Hugo achou no bosque.\n\nHugo olha o mago, depois o irmão.\n\n— Depois de amanhã — diz Hugo. — No marco do riacho.\n\n1. Interrogar o mago sobre o homem da carroça vazia: — Como ele é, o homem do lacre verde?\n2. Soltar o muro da estrada quando a carroça vier: — Mila já tem a carroça. Posso soltar o fogo.\n3. Falar com Hugo sobre o marco do riacho: — Depois de amanhã, Hugo. A carroça vai ao marco, e nós com ela.\n4. Pedir ao mago o nome dele: — Como te chamam?\n5. Perguntar a Aden, em pensamento: — Pai, ele disse tudo o que sabe?\n6. Outra ação (descreva)",
+  "revision_after": 93,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 790,
+    "label": "K450 Primavera 8, 13:10"
+  },
+  "assigned": {
+    "events": [
+      "E000151",
+      "E000152"
+    ],
+    "knowledge": [
+      "K0751",
+      "K0752",
+      "K0753",
+      "K0754",
+      "K0755",
+      "K0756",
+      "K0757",
+      "K0758",
+      "K0759",
+      "K0760",
+      "K0761",
+      "K0762",
+      "K0763"
+    ],
+    "facts": [
+      "F0061",
+      "F0062"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T14:15:26+00:00",
+  "seal": "3bcfc3970846345c1d2c392b751bfc38584414c94b0c9c1bcacc341c52f7f0c6"
+}

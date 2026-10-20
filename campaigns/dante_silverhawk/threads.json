@@ -64,7 +64,7 @@
       "title": "As carroças do Bosque Cinzento",
       "nature": "aventura",
       "status": "active",
-      "hook": "R1 garra de ferro feita à mão (F0055), R2 lama de magia de terra (F0056), R3 a lã dos Goldhart à venda em Wishiru pela metade (F0057, carta do pai de Clara). Hugo e Edric: é gente, com mago, que quer a estrada vazia antes do contrato. Volta no dia 8 de manhã: Hugo no comando, Dante ao lado, quatro guardas, ninguém de Wishiru (SCH0012). Aberto: quem compra a carga",
+      "hook": "R1 garra de ferro (F0055), R2 lama de terra (F0056), R3 lã à venda em Wishiru (F0057), R4 pedreira e estrada velha (F0058), R5 comprador de Wishiru, homem de carroça vazia no marco do riacho a cada dez dias, lacre de cera verde; próximo no dia 10, no cair da tarde (F0061). Presos no dia 8: o mago (npc_homem_lama), o vigia e os cinco; a carroça carregada volta. Abertas: quem em Wishiru manda o homem; de quem ele ouviu sobre o terceiro filho",
       "clock": {
         "segments": 6,
         "filled": 3,
@@ -119,15 +119,25 @@
               "Leon e os registros de pedreiras da casa"
             ],
             "found": "F0058"
+          },
+          {
+            "id": "R5",
+            "text": "A carga vai para gente de Wishiru sem nome, que manda um homem de carroça vazia ao marco do riacho na estrada velha a cada dez dias e paga metade em prata, com lacre de cera verde",
+            "paths": [
+              "o mago do bando preso",
+              "o mercado de lã de Wishiru (o pai de Clara)",
+              "vigiar o marco do riacho no cair da tarde"
+            ],
+            "found": "F0061"
           }
         ],
         "open": [
           {
-            "q": "Quem compra a carga roubada?",
+            "q": "Quem, em Wishiru, manda o homem de carroça vazia e paga com lacre de cera verde?",
             "link": "o comprador diz quem quer a estrada de Vila Alva vazia"
           },
           {
-            "q": "Quem contou ao homem da lama que o terceiro filho só mexia com pedra e que o resto era história de cocheiro?",
+            "q": "De quem o homem da carroça vazia ouviu, em Wishiru, que o terceiro filho só mexia com pedra?",
             "link": "quem lhe contou sabe do terceiro filho e fala com quem compra a carga"
           }
         ]
