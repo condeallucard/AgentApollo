@@ -13,9 +13,9 @@
 
 ## Abertos
 
-- 2026-10-19 · dante_silverhawk T000069/T000074 · **Horas do tutor ao ensinar: a regra não diz.** `progression.json#tutor` só diz o que o ALUNO ganha (tempo normal, vantagem no feito, técnicas da escola); `#training_clock.hours_rule` conta «20 h de prática focada em cena». Nada diz se o tutor que ensina soma horas na própria arte, nem a que taxa. O jogador (Daniel, t75u) pede que ensinar dê ao menos tempo de treino a Dante, e que treinar junto é rotina dele. Joguei assim (T000069 +0,75 h; T000074 +1,5 h): ensino em que o tutor faz a própria forma ao lado conta inteiro na arte dele. · Sugestão: uma linha em `#tutor` (ex.: `tutor_hours`): ensinar com prática própria em paralelo (forma, luta com o aluno) conta como prática focada, taxa 1; ensinar só olhando e corrigindo conta a uma taxa menor (ex.: 0,5) ou nada; o `reason` do `inc training.<arte>.hours` diz «ensino:<aluno>» para o audit.
 ## Resolvidos
 
+- 2026-10-19 · dante_silverhawk T000069/T000074 · **Horas do tutor ao ensinar** → resolvido no main (`6b99ee4`; registro em `docs/research/grokbot_dante_t69_t74.md`): `progression.json#tutor.teaching_hours` — a aula soma na arte de quem ensina a taxa 1 com a própria forma ao lado ou luta com o aluno, 0,5 só corrigindo; reason `ensino:<aluno>`; o aluno conta inteiro. T000069 e T000074 ficam como estão (taxa 1).
 - 2026-10-19 · dante_silverhawk T000051–T000067 · **5 resolvidos no main** (Dev: `b045fc2`; registro em `docs/research/grokbot_dante_t51_t67.md`):
   - Convocação em cena sem registro (T000051–T000054) → sem gatilho relativo novo: compromisso dito em cena vai por `schedule +0|+1 … --at <período> --actors <id> --agenda` (vence no período, fica devido até `--fulfills`, montagem no salto); uma linha no `rpg-turn`.
   - AGENCY falso dentro de fala e de menu (T000057, T000067) → `engine/narration.py` varre só a prosa do narrador, linha a linha (fala entre travessões/aspas e linha de menu fora).
