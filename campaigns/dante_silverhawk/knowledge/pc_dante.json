@@ -2928,6 +2928,148 @@
         "day": 162005,
         "turn": "T000082"
       }
+    },
+    {
+      "belief": "Dante responde ao pai: 'A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim.' Edric aceita: 'Entre nós'; Hugo assente; Edric diz que uma noiva que conta ao noivo e não ao sogro vale mais que a lã, que o terceiro não gaste isso, e que perguntará aos Goldhart da ponte por lã barata em Wishiru como quem pergunta pelo tempo, sem o nome dela. Encerra o jantar: 'Dormam. Depois de amanhã é cedo.'",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000129",
+      "confidence": "high",
+      "id": "K0670",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Dante treina a espada e ensina Hugo no pátio antes do sino; Hugo obedece calado",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000130",
+      "confidence": "high",
+      "id": "K0678",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "O terceiro filho come com os homens da estrada e sabe o nome de cada um",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000131",
+      "confidence": "high",
+      "id": "K0681",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Dante treina magia de terra no pomar; o mago de Wishiru olha e anota",
+      "about": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000132",
+      "confidence": "high",
+      "id": "K0682",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Fim da tarde do dia 7, no corredor de cima: Greta para diante de Dante e diz: 'O seu pai me disse que vocês dois vão amanhã. Você do lado dele. Naturalmente, você volta do lado dele.' Segue sem esperar resposta",
+      "about": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0687",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Noite do dia 7 no quarto de Isolde: ela pergunta pelo bosque sem perguntar; Dante conta, em poucas palavras, que vai com quatro guardas, Mila e Hugo no comando; ela diz: 'Dan, volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.'",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0689",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 8 a coluna sai do solar: Hugo à frente no comando, Dante ao lado, Mila atrás de Dante, quatro guardas da estrada em dupla, Otto com a mula; ninguém de Wishiru. Na estrada Hugo mostra a bifurcação por onde o mercador vinha; no Bosque Cinzento, no ponto da lama seca onde o rastro sumia a oeste, Hugo para a coluna, os guardas se espalham em dupla, desce do cavalo e espera o irmão",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0694",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000086"
+      }
     }
   ]
 }

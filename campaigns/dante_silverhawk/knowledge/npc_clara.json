@@ -1380,6 +1380,45 @@
         "day": 162005,
         "turn": "T000080"
       }
+    },
+    {
+      "belief": "Dante treina a espada e ensina Hugo no pátio antes do sino; Hugo obedece calado",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000130",
+      "confidence": "high",
+      "id": "K0675",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 8, Clara escreve ao pai pelo próximo mensageiro: quem vendeu a lã do cervo dourado no mercado de Wishiru, e a quem. Depois vê a coluna sair da galeria, sem acenar",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000137",
+      "confidence": "high",
+      "id": "K0697",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000086"
+      }
     }
   ]
 }

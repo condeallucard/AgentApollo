@@ -13,18 +13,18 @@
     "Guardar Dante no bosque",
     "Vigiar o mago"
   ],
-  "mood": "em guarda",
+  "mood": "alerta",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000077",
-    "decision": "Ouve o assobio, meia espada fora da bainha, e põe o corpo entre Dante e as árvores",
+    "turn": "T000086",
+    "decision": "Guardar Dante no bosque: antes do portão confere a coluna (quatro guardas, cordas, água) e toma sozinha o lugar meio corpo atrás dele, a mão no punho",
     "uses_knowledge": [
-      "K0613"
+      "K0643"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000080"
+  "last_appearance_turn": "T000086"
 }

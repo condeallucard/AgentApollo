@@ -1515,6 +1515,87 @@
         "day": 162005,
         "turn": "T000082"
       }
+    },
+    {
+      "belief": "Dante responde ao pai: 'A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim.' Edric aceita: 'Entre nós'; Hugo assente; Edric diz que uma noiva que conta ao noivo e não ao sogro vale mais que a lã, que o terceiro não gaste isso, e que perguntará aos Goldhart da ponte por lã barata em Wishiru como quem pergunta pelo tempo, sem o nome dela. Encerra o jantar: 'Dormam. Depois de amanhã é cedo.'",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000129",
+      "confidence": "high",
+      "id": "K0672",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Foi Clara quem contou ao irmão da lã em Wishiru; fica entre nós (pedido dele, aceito pelo pai)",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0674",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Dante treina a espada e ensina Hugo no pátio antes do sino; Hugo obedece calado",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000130",
+      "confidence": "high",
+      "id": "K0679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 8 a coluna sai do solar: Hugo à frente no comando, Dante ao lado, Mila atrás de Dante, quatro guardas da estrada em dupla, Otto com a mula; ninguém de Wishiru. Na estrada Hugo mostra a bifurcação por onde o mercador vinha; no Bosque Cinzento, no ponto da lama seca onde o rastro sumia a oeste, Hugo para a coluna, os guardas se espalham em dupla, desce do cavalo e espera o irmão",
+      "about": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0693",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000086"
+      }
     }
   ]
 }

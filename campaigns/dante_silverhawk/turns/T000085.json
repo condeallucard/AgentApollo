@@ -1,0 +1,356 @@
+{
+  "turn": "T000085",
+  "session": "S0005",
+  "base_revision": 82,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1345
+  },
+  "player_input": "(segue, composto: dia 7)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_ivo",
+      "npc_greta",
+      "npc_isolde"
+    ],
+    "summary": "Montagem do dia 7: treino de espada com a lição a Hugo, terra à vista no pomar, Dante tratando bem a casa; Ivo, Greta e Isolde",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "universes/mushoku_tensei/rules/progression.json",
+    "campaigns/dante_silverhawk/world/facts.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem do dia 7, sem teste (rotina; nada com risco nem oposição). Treino: Dante espada +3 h (1,5 forma própria + 1,5 ensino:npc_hugo a rate_practice 1), terra +2 h (só terra à vista, F0051); Hugo espada +1,5 h. Iniciativas: Hugo, Ivo, Greta, Isolde (rpg-npc-act). Clara: só cortesia, o preço dela é do dia 8. Aden não aparece; última bênção T000081",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo acordo e pelo bosque de amanhã: desce ao pátio antes do sino sem ser chamado, treina calado e promete o pé",
+      "uses_knowledge": [
+        "K0669"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "concentrado, sem piada",
+        "intentions": [
+          "Voltar ao Bosque Cinzento amanhã no comando",
+          "Não errar o pé",
+          "Cumprir o acordo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Trata magia como ofício: vai medir o terceiro onde ele se deixa ver, elogia em termos de academia para abrir conversa, não insiste quando recebe só cortesia, anota e volta a guardar Clara",
+      "uses_knowledge": [
+        "K0655",
+        "K0690"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "curioso, paciente",
+        "intentions": [
+          "Guardar Clara no solar",
+          "Medir a mana do terceiro onde ele se deixa ver",
+          "Ser de dentro da família"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Edric não segurou Hugo longe do bosque; então cobra do terceiro, sem ser grosseira, que o traga de volta, e não espera resposta",
+      "uses_knowledge": [
+        "K0691"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "fria, com medo por baixo",
+        "intentions": [
+          "Proteger Hugo de si mesmo",
+          "Medir o que o terceiro quer com Hugo",
+          "Que Hugo volte do bosque"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Ficar entre Greta e o filho e esperar ele abrir o resto: chama-o para o quarto, não pergunta o que ele não diz, pede que volte e que traga o irmão, com ironia leve sobre Greta",
+      "uses_knowledge": [
+        "K0584",
+        "K0692"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "calma por fora, com medo",
+        "intentions": [
+          "Ficar entre Greta e o filho",
+          "Esperar o filho abrir o resto quando quiser",
+          "Ver o filho voltar do bosque"
+        ]
+      },
+      "perceived": [
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "treino em cena: forma própria sozinho, ~1h30 (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "ensino:npc_hugo — lição fazendo a própria forma ao lado, ~1h30 × rate_practice 1 (progression.json#tutor.teaching_hours)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "treino em cena: terceira lição com Dante, ~1h30"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 2,
+      "reason": "treino em cena: terra no pomar, ~2h, só terra à vista (F0051) (progression.json#training_clock.hours_rule)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "O terceiro ergue e desfaz pedra com controle fino e paciência; só terra à vista",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado, por ordem de Edric",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dan vai amanhã ao Bosque Cinzento com quatro guardas, Mila e Hugo no comando",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Dia 7, antes do sino: Dante faz a forma do rei duas vezes sozinho (~1h30) e depois dá a terceira lição a Hugo fazendo cada corte ao lado (~1h30), só espada de madeira; Hugo veio sem ser chamado e diz só 'Amanhã eu não erro o pé'. Clara assiste da galeria",
+      "witnesses": [
+        "npc_clara",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Dante treina a espada e ensina Hugo no pátio antes do sino; Hugo obedece calado"
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum do dia 7 Dante come com os homens da estrada, pergunta o nome dos dois guardas novos da coluna dobrada e pela mulher de um deles, que pare no verão, e agradece o pão à cozinheira; a cozinha repete",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "public_summary": "O terceiro filho come com os homens da estrada e sabe o nome de cada um"
+    },
+    {
+      "type": "training",
+      "summary": "Tarde do dia 7 no canto do pomar à vista da casa: Dante ergue e desfaz pedra (~2h), degrau e muro baixo, só terra. Mestre Ivo assiste da beira das árvores, elogia ('a pedra obedece como se tivesse vergonha de desobedecer… eu chamaria de disciplina'), anota num caderno e volta para perto de Clara",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Dante treina magia de terra no pomar; o mago de Wishiru olha e anota"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã do dia 7, Edric conta a Greta que Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Fim da tarde do dia 7, no corredor de cima: Greta para diante de Dante e diz: 'O seu pai me disse que vocês dois vão amanhã. Você do lado dele. Naturalmente, você volta do lado dele.' Segue sem esperar resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Noite do dia 7 no quarto de Isolde: ela pergunta pelo bosque sem perguntar; Dante conta, em poucas palavras, que vai com quatro guardas, Mila e Hugo no comando; ela diz: 'Dan, volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.'",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 7: Hugo vem treinar sem ser chamado; Dante come com os homens e sabe-lhes o nome; terra no pomar, Ivo elogia e anota; Greta: 'naturalmente, você volta do lado dele'; Isolde: 'Dan, volta inteiro'",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1380
+  },
+  "scene": {
+    "time_label": "noite do dia 7, Solar Silverhawk",
+    "situation": "Véspera da volta ao Bosque Cinzento; a coluna sai ao amanhecer",
+    "last_image": "Isolde com as mãos no colo, a janela aberta para o pomar",
+    "present": [
+      "pc_dante",
+      "npc_isolde"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_greta",
+    "npc_isolde",
+    "npc_clara",
+    "npc_mila",
+    "npc_otto",
+    "npc_edric",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162005,
+    "to_day": 162006,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 83,
+  "clock_after": {
+    "absolute_day": 162006,
+    "minute": 1285,
+    "label": "K450 Primavera 7, 21:25"
+  },
+  "assigned": {
+    "events": [
+      "E000130",
+      "E000131",
+      "E000132",
+      "E000133",
+      "E000134",
+      "E000135"
+    ],
+    "knowledge": [
+      "K0675",
+      "K0676",
+      "K0677",
+      "K0678",
+      "K0679",
+      "K0680",
+      "K0681",
+      "K0682",
+      "K0683",
+      "K0684",
+      "K0685",
+      "K0686",
+      "K0687",
+      "K0688",
+      "K0689",
+      "K0690",
+      "K0691",
+      "K0692"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T11:58:23+00:00",
+  "seal": "22a057ae978d1c21405cd3601ce939f58d4f3a4e0293a0f8250022a897fa3da0"
+}

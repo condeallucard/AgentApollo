@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber pelo próprio Dante o que Hugo achar no bosque",
-    "Saber o que leva as carroças dos Goldhart",
+    "Saber pelo próprio Dante, hoje, o que Hugo achar no bosque",
+    "Saber por meu pai quem vendeu a lã em Wishiru",
     "Saber o que foi o azul"
   ],
-  "mood": "desarmada um instante, de pé de igual",
+  "mood": "inquieta, decidida",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000080",
-    "decision": "Pelo objetivo (saber o que leva as carroças dos Goldhart) e pela trajetória (cortesia sem cobrança pesa a favor dele): dá a linha da carta que tinha lido como fofoca e, orgulhosa, põe preço: quer saber pelo próprio Dante, não pelo pai; o elogio a desarma um instante",
+    "turn": "T000086",
+    "decision": "Saber o que leva as carroças dos Goldhart: não espera só por Dante; escreve ao pai perguntando quem vendeu a lã em Wishiru e a quem, e guarda a cobrança do noivo para hoje",
     "uses_knowledge": [
-      "K0641"
+      "K0654"
     ]
   },
   "reflections": [
@@ -58,5 +58,5 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000081"
+  "last_appearance_turn": "T000086"
 }

@@ -1,0 +1,167 @@
+{
+  "turn": "T000083",
+  "session": "S0005",
+  "base_revision": 80,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1205
+  },
+  "player_input": "— A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim. (depois: composto até andar mais o momento)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_edric",
+      "npc_hugo"
+    ],
+    "summary": "Dante diz ao pai que foi Clara e pede que fique entre eles; Edric guarda o nome e encerra o jantar",
+    "thread": "thread_pretendente"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-turn/SKILL.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: decisões pela ficha (rpg-npc-act). Edric aceita a discrição e não usará o nome de Clara (intenção nova: perguntar aos Goldhart da ponte por lã barata, como quem pergunta pelo tempo). Preço de Clara intacto: ela cobrou o que Hugo achar no bosque, e o nome dela não sai da sala. Fim do jantar; noite do dia 6 segue sem cena",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Frio por hábito e justo por cálculo: uma noiva que conta ao noivo é peça boa e não se gasta; guarda o nome dela, decide perguntar aos Goldhart da ponte por lã barata em Wishiru sem citá-la, e encerra o jantar",
+      "uses_knowledge": [
+        "K0673",
+        "K0665"
+      ],
+      "agent_state": {
+        "mood": "satisfeito por baixo, frio por cima",
+        "intentions": [
+          "Limpar a estrada do Bosque Cinzento antes de Wishiru",
+          "Perguntar aos Goldhart da ponte por lã barata em Wishiru, sem o nome de Clara",
+          "Guardar o segredo da cura e da luz azul"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pelo acordo (não contar a ninguém o que é do irmão): assente sem que peçam",
+      "uses_knowledge": [
+        "K0674"
+      ],
+      "agent_state": {
+        "mood": "cansado, firme"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Foi Clara quem contou ao terceiro, pela carta do pai, que a lã dos Goldhart está à venda em Wishiru; ele pediu que ficasse entre nós",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Foi Clara quem contou ao irmão da lã em Wishiru; fica entre nós (pedido dele, aceito pelo pai)",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde ao pai: 'A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim.' Edric aceita: 'Entre nós'; Hugo assente; Edric diz que uma noiva que conta ao noivo e não ao sogro vale mais que a lã, que o terceiro não gaste isso, e que perguntará aos Goldhart da ponte por lã barata em Wishiru como quem pergunta pelo tempo, sem o nome dela. Encerra o jantar: 'Dormam. Depois de amanhã é cedo.'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dante diz ao pai que foi Clara e pede discrição; Edric: 'entre nós', vale mais que a lã; o jantar acaba",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 140
+  },
+  "scene": {
+    "time_label": "noite do dia 6, fim do jantar no Solar Silverhawk",
+    "situation": "Jantar encerrado; Edric guarda o nome de Clara; a volta ao bosque é depois de amanhã",
+    "last_image": "Edric na porta, sem se virar: 'Dormam.'",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo"
+    ]
+  },
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_edric",
+    "npc_hugo",
+    "npc_clara",
+    "npc_aden",
+    "loc_solar_silverhawk",
+    "loc_wishiru"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 81,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1345,
+    "label": "K450 Primavera 6, 22:25"
+  },
+  "assigned": {
+    "events": [
+      "E000129"
+    ],
+    "knowledge": [
+      "K0670",
+      "K0671",
+      "K0672",
+      "K0673",
+      "K0674"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T11:58:12+00:00",
+  "seal": "4b922b152f1d6daf129c67b8e72a86f9b128444ac3ebeb3f187ec6a30f042724"
+}

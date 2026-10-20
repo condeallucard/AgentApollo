@@ -1,0 +1,89 @@
+{
+  "turn": "T000084",
+  "session": "S0005",
+  "base_revision": 81,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162005,
+    "minute": 1345
+  },
+  "player_input": "checkpoint /fechar no fim do dia 6 sem encerrar S0005: ganchos dos fios",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Checkpoint /fechar no fim do dia 6 sem encerrar S0005 (Daniel: S0005 fica aberta): ganchos dos fios tocados atualizados pela revisão (session review)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_bosque].hook",
+      "value": "R1 garra de ferro feita à mão (F0055), R2 lama de magia de terra (F0056), R3 a lã dos Goldhart à venda em Wishiru pela metade (F0057, carta do pai de Clara). Hugo e Edric: é gente, com mago, que quer a estrada vazia antes do contrato. Volta no dia 8 de manhã: Hugo no comando, Dante ao lado, quatro guardas, ninguém de Wishiru (SCH0012). Aberto: quem compra a carga",
+      "reason": "checkpoint S0005: fim do dia 6"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_pretendente].hook",
+      "value": "Clara desceu sozinha a pedir por sua casa, recebeu o elogio de Dante e deu R3 pela carta do pai; o preço: saber pelo próprio Dante, no mesmo dia, o que Hugo achar no bosque. Dante contou a fonte só ao pai e a Hugo, pedindo discrição; Edric guarda o nome dela",
+      "reason": "checkpoint S0005: o pátio e o jantar do dia 6"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Dante ensina a espada a Hugo sob acordo formal (F0053), à vista da casa; no jantar do dia 6 Hugo pediu o irmão do lado e Edric decretou os dois no bosque, Hugo no comando; a nomeação será no castelo do castelão dos Eurus em Wishiru (F0054), depois do conselho do dia 11",
+      "reason": "checkpoint S0005: jantar do dia 6"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "null"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 82,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1345,
+    "label": "K450 Primavera 6, 22:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T11:58:13+00:00",
+  "seal": "cf5dcafdb80b5c31a612ea1763b9af20ed9db60cb81ee914f494a699f59bc1f8"
+}

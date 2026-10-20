@@ -66,7 +66,7 @@
   },
   "training": {
     "espada": {
-      "hours": 2.25,
+      "hours": 3.75,
       "target_rank": "avancado",
       "tutor": "pc_dante"
     }
@@ -91,7 +91,7 @@
   "money": {
     "copper": 5000
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_bosque_cinzento",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 6, noite, ainda à mesa: Edric perguntou a Dante quem lhe contou que a lã dos Goldhart está à venda em Wishiru (decisão do jogador; fonte = Clara, F0057). Volta ao bosque decretada: dia 8 de manhã, Hugo no comando, Dante ao lado, dobro de homens, ninguém de Wishiru (SCH0012). Dante deve a Clara, no mesmo dia, o que Hugo achar
-- **Escrito em:** 2026-10-20 03:23 UTC
+- **Próximo passo:** Dia 8, manhã, Bosque Cinzento, no ponto da lama seca: Hugo espera Dante antes do rastro (decisão do jogador). Coluna: Hugo, Dante, Mila, quatro guardas, Otto; Aden entre as árvores. THREAD_STALE no thread_bosque: R1–R3 achadas; a próxima cena do fio tem de andar (a pedreira/o bando, F0007, ou Q1 quem compra a carga) por outro caminho, com custo. Iniciativas vencidas do dia 8: Hugo em cena; Edric, Greta, Isolde fora de cena. Clara cobra hoje, de Dante, o que Hugo achar; escreveu ao pai perguntando quem vendeu a lã em Wishiru
+- **Escrito em:** 2026-10-20 11:59 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

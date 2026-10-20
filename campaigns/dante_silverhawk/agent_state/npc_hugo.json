@@ -10,21 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Voltar ao Bosque Cinzento depois de amanhã no comando",
+    "Achar quem leva as carroças",
     "Ter o irmão do lado",
-    "Cumprir o acordo"
+    "Voltar inteiro (por Greta)"
   ],
-  "mood": "ferido no orgulho, aliviado por baixo",
+  "mood": "tenso, no comando",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000082",
-    "decision": "Orgulhoso e inseguro: o 'não recomendo ir só' fere, gira o vinho para provocar e se cala pelo acordo (sem brincadeiras com o irmão); defende-se uma vez ('fui com os homens') e depois pede ao pai, como quem afirma, o irmão do lado — é o que queria sem pedir",
+    "turn": "T000086",
+    "decision": "No comando, como o pai decretou: leva a coluna em dupla até o ponto da lama, mostra ao irmão por onde o mercador vinha, para e espera o irmão do lado antes de entrar no rastro",
     "uses_knowledge": [
-      "K0662",
-      "K0668",
-      "K0669"
+      "K0669",
+      "K0662"
     ]
   },
   "reflections": [
@@ -46,6 +45,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000082",
+  "last_appearance_turn": "T000086",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar"
 }

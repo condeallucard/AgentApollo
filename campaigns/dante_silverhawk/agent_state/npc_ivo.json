@@ -11,17 +11,19 @@
   "plan": null,
   "intentions": [
     "Guardar Clara no solar",
-    "Esperar o momento oportuno; ser de dentro da família"
+    "Medir a mana do terceiro onde ele se deixa ver",
+    "Ser de dentro da família"
   ],
-  "mood": "atento",
+  "mood": "curioso, paciente",
   "next_initiative": {
-    "day": 162006
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000080",
-    "decision": "Guardião da noiva: vê a troca da galeria e diz a ela uma frase curta; ela não responde",
+    "turn": "T000085",
+    "decision": "Trata magia como ofício: vai medir o terceiro onde ele se deixa ver, elogia em termos de academia para abrir conversa, não insiste quando recebe só cortesia, anota e volta a guardar Clara",
     "uses_knowledge": [
-      "K0655"
+      "K0655",
+      "K0690"
     ]
   },
   "reflections": [
@@ -41,5 +43,5 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000082"
+  "last_appearance_turn": "T000086"
 }

@@ -605,6 +605,44 @@
         "day": 162005,
         "turn": "T000073"
       }
+    },
+    {
+      "belief": "Noite do dia 7 no quarto de Isolde: ela pergunta pelo bosque sem perguntar; Dante conta, em poucas palavras, que vai com quatro guardas, Mila e Hugo no comando; ela diz: 'Dan, volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.'",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0688",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Dan vai amanhã ao Bosque Cinzento com quatro guardas, Mila e Hugo no comando",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0692",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
     }
   ]
 }

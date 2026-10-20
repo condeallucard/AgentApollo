@@ -12,17 +12,17 @@
   "intentions": [
     "Proteger Hugo de si mesmo",
     "Medir o que o terceiro quer com Hugo",
-    "Que Edric segure Hugo longe do bosque"
+    "Que Hugo volte do bosque"
   ],
-  "mood": "atenta, um grau menos fria",
+  "mood": "fria, com medo por baixo",
   "next_initiative": {
     "day": 162007
   },
   "last_decision": {
-    "turn": "T000079",
-    "decision": "Vê o filho reconhecido diante do pátio pela porta que o terceiro abriu; pela primeira vez o olha sem frieza e lhe inclina a cabeça",
+    "turn": "T000085",
+    "decision": "Edric não segurou Hugo longe do bosque; então cobra do terceiro, sem ser grosseira, que o traga de volta, e não espera resposta",
     "uses_knowledge": [
-      "K0632"
+      "K0691"
     ]
   },
   "reflections": [
@@ -35,6 +35,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000081",
+  "last_appearance_turn": "T000086",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
 }

@@ -1,0 +1,272 @@
+{
+  "turn": "T000086",
+  "session": "S0005",
+  "base_revision": 83,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1285
+  },
+  "player_input": "(segue, composto: dia 8, partida ao Bosque Cinzento)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hugo",
+      "npc_mila"
+    ],
+    "summary": "Dia 8, a coluna sai ao amanhecer e chega ao ponto da lama no Bosque Cinzento; para na decisão antes do rastro",
+    "thread": "thread_bosque"
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "gm/dice_and_oracle.md"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "SCH0012 cumprido (--fulfills) na partida e chegada. Viagem sem teste (estrada conhecida de dia, coluna armada, nada no caminho). Para no ponto da lama, antes de qualquer investigação: o rastro é decisão de Dante e de Hugo. Iniciativas vencidas: Clara (carta ao pai, fora de cena), Mila, Aden (rpg-npc-act). Aden aparece entre as árvores sem falar: última bênção T000081, gap 4, abaixo do limiar 8",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "No comando, como o pai decretou: leva a coluna em dupla até o ponto da lama, mostra ao irmão por onde o mercador vinha, para e espera o irmão do lado antes de entrar no rastro",
+      "uses_knowledge": [
+        "K0669",
+        "K0662"
+      ],
+      "agent_state": {
+        "mood": "tenso, no comando",
+        "intentions": [
+          "Achar quem leva as carroças",
+          "Ter o irmão do lado",
+          "Voltar inteiro (por Greta)"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Guardar Dante no bosque: meio corpo atrás dele, mão no punho",
+      "uses_knowledge": [
+        "K0643"
+      ],
+      "agent_state": {
+        "mood": "alerta"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Saber o que leva as carroças dos Goldhart: não espera só por Dante; escreve ao pai perguntando quem vendeu a lã em Wishiru e a quem, e guarda a cobrança do noivo para hoje",
+      "uses_knowledge": [
+        "K0654"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "inquieta, decidida",
+        "intentions": [
+          "Saber pelo próprio Dante, hoje, o que Hugo achar no bosque",
+          "Saber por meu pai quem vendeu a lã em Wishiru",
+          "Saber o que foi o azul"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Guardar Dante no bosque: antes do portão confere a coluna (quatro guardas, cordas, água) e toma sozinha o lugar meio corpo atrás dele, a mão no punho",
+      "uses_knowledge": [
+        "K0643"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "alerta",
+        "intentions": [
+          "Guardar Dante no bosque",
+          "Vigiar o mago"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Rei que vigia o filho: vai antes da coluna e fica entre as árvores perto da lama, voltado para o fundo do bosque, sem falar; não é bênção nem aviso",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "atento",
+        "next_initiative": {
+          "day": 162009
+        }
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "a coluna chega ao Bosque Cinzento (SCH0012)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "a coluna chega ao Bosque Cinzento (SCH0012)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "guarda Dante no bosque"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_bosque_cinzento",
+      "reason": "vai com a mula e as cordas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Ao amanhecer do dia 8 a coluna sai do solar: Hugo à frente no comando, Dante ao lado, Mila atrás de Dante, quatro guardas da estrada em dupla, Otto com a mula; ninguém de Wishiru. Na estrada Hugo mostra a bifurcação por onde o mercador vinha; no Bosque Cinzento, no ponto da lama seca onde o rastro sumia a oeste, Hugo para a coluna, os guardas se espalham em dupla, desce do cavalo e espera o irmão",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "fulfills": "SCH0012"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na madrugada do dia 8, Clara escreve ao pai pelo próximo mensageiro: quem vendeu a lã do cervo dourado no mercado de Wishiru, e a quem. Depois vê a coluna sair da galeria, sem acenar",
+      "witnesses": [],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 8: a coluna (Hugo, Dante, Mila, quatro guardas, Otto) sai cedo e para no ponto da lama seca do Bosque Cinzento; Hugo espera o irmão",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 600
+  },
+  "scene": {
+    "time_label": "manhã do dia 8, Bosque Cinzento, no ponto da lama seca",
+    "situation": "Coluna parada no ponto onde o rastro sumia a oeste; guardas em dupla; Hugo desceu e espera Dante; Aden entre as árvores, voltado para o fundo do bosque. Clara espera saber por Dante, hoje, o que Hugo achar",
+    "last_image": "Hugo com a mão no punho da espada, olhando o irmão",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_aden"
+    ],
+    "location": "loc_bosque_cinzento"
+  },
+  "menu": {
+    "options": [
+      "Seguir o rastro com Hugo: — Do teu lado. Vai na frente, eu olho o que você não olha.",
+      "Pôr olhos no alto: — Hugo, dois homens no alto, de costas para nós. Quem vigia aqui vigia de cima.",
+      "Ver a lama de novo antes de entrar: — Espera. Quero ver a lama de perto, antes do rastro.",
+      "Mandar Mila à frente: — Mila, vinte passos à frente. Se ouvir assobio, para.",
+      "Perguntar a Aden, em pensamento: — Pai, tem alguém olhando a gente agora?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_hugo",
+    "npc_mila",
+    "npc_otto",
+    "npc_aden",
+    "npc_edric",
+    "npc_clara",
+    "npc_ivo",
+    "npc_greta",
+    "npc_isolde",
+    "loc_solar_silverhawk",
+    "loc_bosque_cinzento"
+  ],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk e estrada do Sul · primavera de K450, dias 6 a 8 · da noite do jantar à manhã do bosque*\n\nDante segura o olhar do pai.\n\n— A senhorita Clara, mas peço por favor que fique entre nós.\n\nHugo, do outro lado da mesa, levanta os olhos do prato. Edric não se mexe.\n\nDante continua:\n\n— Ela contou a mim.\n\nO visconde fica um tempo calado, a faca parada na mão. Depois a pousa, de lado, no prato.\n\n— Entre nós — diz. Olha para Hugo, e Hugo assente sem que ninguém peça. — Uma noiva que lê a carta do pai e conta ao noivo, e não ao sogro. — Quase sorri, o canto da boca só. — Isso vale mais que a lã, meu terceiro. Não gaste. Quando eu falar com os Goldhart da ponte, pergunto por lã barata em Wishiru como quem pergunta pelo tempo. O nome dela não sai desta sala.\n\nEle se levanta, e o jantar acaba ali, como acabam as coisas que ele decide. Na porta, sem se virar:\n\n— Dormam. Depois de amanhã é cedo.\n\nAden já não está junto à lareira.\n\n---\n\nO dia seis termina sem mais nada. Otto deixa a vela acesa e a água na bacia antes de Dante pedir; Mila fica no banco do corredor, perto da porta, até tarde.\n\nO dia sete começa no pátio de treino, antes do sino.\n\nHugo já está lá quando Dante desce, a espada de madeira na mão e a boca fechada. Ninguém o chamou. Pelo acordo, ninguém precisa. Dante faz a forma do rei inteira duas vezes, sozinho, enquanto o céu clareia; depois para ao lado do irmão e a lição recomeça de onde parou: o pé que sai antes da lâmina, o ombro que avisa, a respiração. Desta vez Dante não só corrige: faz cada corte ao lado, e Hugo o segue meio tempo atrás, depois um quarto de tempo, depois junto. Quando o sino toca, Hugo está suado até o colarinho e não disse uma piada. Diz só, ao largar a espada no suporte:\n\n— Amanhã eu não erro o pé.\n\nNa galeria, Clara assiste com uma xícara entre as mãos e não desce. Quando Dante passa por baixo, ele a cumprimenta com a cortesia de sempre, e ela responde com a cabeça, e é só.\n\nNo desjejum, Dante come com os homens da estrada, não na mesa alta. Pergunta o nome dos dois guardas novos que Hugo escolheu para dobrar a coluna, pergunta pela mulher de um deles, que vai parir no verão, e agradece à cozinheira o pão, que estava bom. São coisas pequenas. Na cozinha, depois, a cozinheira as conta de novo para quem não estava.\n\nA tarde é da terra. No canto do pomar onde a casa o vê, Dante ergue e desfaz pedra até o sol mudar de lado: um degrau, um muro baixo, um degrau de novo, sempre mais devagar, sempre mais certo. Mestre Ivo aparece na beira das árvores no meio da segunda hora e fica olhando com as mãos atrás das costas.\n\n— A pedra obedece ao senhor como se tivesse vergonha de desobedecer — diz, macio e preciso. — Na Academia, chamariam isso de afinidade. Eu chamaria de disciplina.\n\nDante agradece com cortesia, sem acrescentar nada, e volta ao degrau. Ivo não pergunta mais. Fica mais um tempo, anota alguma coisa num caderno pequeno e volta para dentro, para perto de Clara.\n\nNo fim da tarde, no corredor das salas de cima, Greta cruza com ele. Para, coisa que nunca faz.\n\n— O seu pai me disse que vocês dois vão amanhã. Você do lado dele. — A voz não sobe nem desce. — Naturalmente, você volta do lado dele.\n\nNão espera resposta. Segue pelo corredor com a saia escura fazendo o único barulho.\n\nÀ noite, Isolde o espera no quarto dela, com a janela aberta para o cheiro do pomar. Pergunta pelo bosque sem perguntar, pela estrada, pelo irmão. Dante conta o que pode, em poucas palavras, e diz que vai com quatro guardas, com Mila e com Hugo no comando. Ela ouve tudo com as mãos no colo.\n\n— Dan — diz, quando ele se levanta para sair. — Volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.\n\nA ironia é leve. Os olhos dela, não.\n\n---\n\nO dia oito nasce cinza e sem vento. Antes do portão, Mila conta a coluna em voz baixa, como quem dá relatório a si mesma: quatro guardas, cordas, água para o dia. Depois toma sozinha o lugar dela. A coluna sai pelo portão antes do sol aparecer de todo: Hugo à frente, no baio, com o falcão de prata no peito; Dante ao lado dele, não atrás; Mila meio corpo atrás de Dante, a mão no punho da espada; quatro guardas da estrada em dupla; Otto por último, com a mula, as cordas e a água. Da galeria, uma figura de manto claro olha a coluna sair e não acena. Pode ser Clara. Pode ser só a manhã.\n\nA estrada do Sul passa entre os campos de Vila Alva, depois entre as sebes, depois entre as primeiras árvores. Hugo não fala muito. Uma vez, no meio do caminho, aponta com o queixo uma bifurcação e diz, para o irmão e não para os homens:\n\n— Por aqui o mercador vinha. Por aqui ele não voltou.\n\nO Bosque Cinzento fecha o céu de uma vez. A luz fica da cor do nome. No ponto em que a lama secou em placas, onde dois dias atrás o rastro sumia a oeste, Hugo levanta a mão e a coluna para.\n\nOs guardas se espalham em dupla, sem ordem, como ele ensinou. Ninguém assobia.\n\nEntre dois troncos, a dez passos da estrada, Aden está de pé, o manto branco intocado pela lama, as mangas vazias quietas, o rosto de olhos fechados voltado para o fundo do bosque.\n\nHugo desce do cavalo. Olha para o rastro seco, para os homens, e depois para Dante, e espera, com a mão no punho da espada.\n\n1. Seguir o rastro com Hugo: — Do teu lado. Vai na frente, eu olho o que você não olha.\n2. Pôr olhos no alto: — Hugo, dois homens no alto, de costas para nós. Quem vigia aqui vigia de cima.\n3. Ver a lama de novo antes de entrar: — Espera. Quero ver a lama de perto, antes do rastro.\n4. Mandar Mila à frente: — Mila, vinte passos à frente. Se ouvir assobio, para.\n5. Perguntar a Aden, em pensamento: — Pai, tem alguém olhando a gente agora?\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162006,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_edric age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 84,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 445,
+    "label": "K450 Primavera 8, 07:25"
+  },
+  "assigned": {
+    "events": [
+      "E000136",
+      "E000137"
+    ],
+    "knowledge": [
+      "K0693",
+      "K0694",
+      "K0695",
+      "K0696",
+      "K0697"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-20T11:59:31+00:00",
+  "seal": "f57881af4c2c7e69148bd0d2873fb703952727e969ef077fc7238c4bf5461509"
+}

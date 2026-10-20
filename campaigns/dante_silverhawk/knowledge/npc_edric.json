@@ -1267,6 +1267,65 @@
         "day": 162005,
         "turn": "T000082"
       }
+    },
+    {
+      "belief": "Dante responde ao pai: 'A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim.' Edric aceita: 'Entre nós'; Hugo assente; Edric diz que uma noiva que conta ao noivo e não ao sogro vale mais que a lã, que o terceiro não gaste isso, e que perguntará aos Goldhart da ponte por lã barata em Wishiru como quem pergunta pelo tempo, sem o nome dela. Encerra o jantar: 'Dormam. Depois de amanhã é cedo.'",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000129",
+      "confidence": "high",
+      "id": "K0671",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Foi Clara quem contou ao terceiro, pela carta do pai, que a lã dos Goldhart está à venda em Wishiru; ele pediu que ficasse entre nós",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0673",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 7, Edric conta a Greta que Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0684",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
     }
   ]
 }

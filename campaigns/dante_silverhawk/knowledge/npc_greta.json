@@ -846,6 +846,64 @@
         "day": 162005,
         "turn": "T000079"
       }
+    },
+    {
+      "belief": "Na manhã do dia 7, Edric conta a Greta que Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado",
+      "about": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0685",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Fim da tarde do dia 7, no corredor de cima: Greta para diante de Dante e diz: 'O seu pai me disse que vocês dois vão amanhã. Você do lado dele. Naturalmente, você volta do lado dele.' Segue sem esperar resposta",
+      "about": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0686",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado, por ordem de Edric",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K0691",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000085"
+      }
     }
   ]
 }

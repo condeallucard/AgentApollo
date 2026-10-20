@@ -1589,6 +1589,206 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde ao pai: 'A senhorita Clara, mas peço por favor que fique entre nós. Ela contou a mim.' Edric aceita: 'Entre nós'; Hugo assente; Edric diz que uma noiva que conta ao noivo e não ao sogro vale mais que a lã, que o terceiro não gaste isso, e que perguntará aos Goldhart da ponte por lã barata em Wishiru como quem pergunta pelo tempo, sem o nome dela. Encerra o jantar: 'Dormam. Depois de amanhã é cedo.'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000129",
+      "turn": "T000083",
+      "day": 162005,
+      "minute": 1345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dia 7, antes do sino: Dante faz a forma do rei duas vezes sozinho (~1h30) e depois dá a terceira lição a Hugo fazendo cada corte ao lado (~1h30), só espada de madeira; Hugo veio sem ser chamado e diz só 'Amanhã eu não erro o pé'. Clara assiste da galeria",
+      "witnesses": [
+        "npc_clara",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Dante treina a espada e ensina Hugo no pátio antes do sino; Hugo obedece calado",
+      "id": "E000130",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum do dia 7 Dante come com os homens da estrada, pergunta o nome dos dois guardas novos da coluna dobrada e pela mulher de um deles, que pare no verão, e agradece o pão à cozinheira; a cozinha repete",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "public_summary": "O terceiro filho come com os homens da estrada e sabe o nome de cada um",
+      "id": "E000131",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Tarde do dia 7 no canto do pomar à vista da casa: Dante ergue e desfaz pedra (~2h), degrau e muro baixo, só terra. Mestre Ivo assiste da beira das árvores, elogia ('a pedra obedece como se tivesse vergonha de desobedecer… eu chamaria de disciplina'), anota num caderno e volta para perto de Clara",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Dante treina magia de terra no pomar; o mago de Wishiru olha e anota",
+      "id": "E000132",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã do dia 7, Edric conta a Greta que Hugo volta ao Bosque Cinzento amanhã, no comando, com o terceiro ao lado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000133",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Fim da tarde do dia 7, no corredor de cima: Greta para diante de Dante e diz: 'O seu pai me disse que vocês dois vão amanhã. Você do lado dele. Naturalmente, você volta do lado dele.' Segue sem esperar resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000134",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Noite do dia 7 no quarto de Isolde: ela pergunta pelo bosque sem perguntar; Dante conta, em poucas palavras, que vai com quatro guardas, Mila e Hugo no comando; ela diz: 'Dan, volta inteiro. E traz o seu irmão inteiro também, que a Greta não me perdoaria o contrário.'",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000135",
+      "turn": "T000085",
+      "day": 162006,
+      "minute": 1285,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Ao amanhecer do dia 8 a coluna sai do solar: Hugo à frente no comando, Dante ao lado, Mila atrás de Dante, quatro guardas da estrada em dupla, Otto com a mula; ninguém de Wishiru. Na estrada Hugo mostra a bifurcação por onde o mercador vinha; no Bosque Cinzento, no ponto da lama seca onde o rastro sumia a oeste, Hugo para a coluna, os guardas se espalham em dupla, desce do cavalo e espera o irmão",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "pc_dante",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_bosque_cinzento",
+      "importance": 5,
+      "fulfills": "SCH0012",
+      "id": "E000136",
+      "turn": "T000086",
+      "day": 162007,
+      "minute": 445,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na madrugada do dia 8, Clara escreve ao pai pelo próximo mensageiro: quem vendeu a lã do cervo dourado no mercado de Wishiru, e a quem. Depois vê a coluna sair da galeria, sem acenar",
+      "witnesses": [],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000137",
+      "turn": "T000086",
+      "day": 162007,
+      "minute": 445,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

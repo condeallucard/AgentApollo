@@ -494,12 +494,12 @@
   },
   "training": {
     "espada": {
-      "hours": 10.25,
+      "hours": 13.25,
       "target_rank": "imperial",
       "tutor": null
     },
     "terra": {
-      "hours": 7.75,
+      "hours": 9.75,
       "target_rank": "imperial",
       "tutor": null
     }
@@ -554,7 +554,7 @@
   "money": {
     "copper": 4000
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_bosque_cinzento",
   "conditions": [],
   "injuries": [],
   "titles": [],
