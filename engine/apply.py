@@ -1703,6 +1703,31 @@ def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
     return said(menu) and not said(prose)
 
 
+def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) -> None:
+    """Patrono de graça aparece sem bênção: passado o limiar (o PATRON_STINGY do validate), recusa; adiar vale uma vez e
+    não zera a contagem (decisão do autor de 2026-10-19, achado do Grok Bot, dante T000060; origins.json#patron.unasked_offer)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    rules = c.universe.rules("origins").get("patron", {})
+    if not isinstance(patron, dict) or patron.get("id") != who or \
+            patron.get("counterpart") not in (rules.get("unasked_offer") or {}).get("counterparts", []) or \
+            ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    limit = (rules.get("silence_warning_turns") or {}).get(patron.get("presence"))
+    gap = int(turn["turn"][1:]) - 1 - int(str(state.get("last_blessing_turn") or "T0")[1:] or 0)
+    if not limit or gap <= int(limit):
+        return
+    done = state.get("blessing_deferred")
+    if turn.get("blessing_deferred") and not done:
+        state["blessing_deferred"] = {"turn": turn["turn"], "reason": str(turn["blessing_deferred"])}
+        return
+    rep.error("PATRON_STINGY", f"patrono '{who}' sem bênção há {gap} turnos (limiar {limit}) e aparece nesta cena: uma "
+                               f"pequena sem pedido, passageira (event … --actors {who} --extra '{{\"blessing\": {{\"size\": "
+                               f"\"pequena\", \"what\": \"…\"}}}}')" +
+              (f"; já adiada no {done['turn']} ({done['reason']}): sem válvula agora" if done else
+               "; se nenhuma cabe sem forçar, adie UMA vez: set blessing_deferred \"<motivo>\"") +
+              " (rules/origins.json#patron.unasked_offer)")
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     for m in turn.get("mentions", []) or []:
@@ -1716,6 +1741,9 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             state["last_appearance_turn"] = turn["turn"]
             if any(e.get("blessing") and m in (e.get("actors") or []) for e in turn.get("events") or []):
                 state["last_blessing_turn"] = turn["turn"]  # bênção dada ou oferecida (origins.json#patron.unasked_offer)
+                state.pop("blessing_deferred", None)
+            else:
+                _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
     from .narration import name_vocab, unregistered_names
 

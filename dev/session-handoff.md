@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T43) resolvidos; ofício social dos dois lados, agendado até a cena, traço fixo, barreira no golpe que pousa, 3+ ranks abaixo não chega; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T67) resolvidos; bênção do patrono livre com mínimo e válvula, AGENCY só no narrador; j3 pausado no T07 de 30 (2026-10-19)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 25**, depois o 24. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 28**, depois o 27. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -208,6 +208,15 @@
    (`narration.md` §1) e `SPEAKER` na auditoria de narração. `SUMMARY_MAY_LEAK` só quando o summary narra o
    pensamento (`narration.json#summary_mind_verbs`; 13 avisos → 6, os 5 reais ficam). Regras: 178 948 de 179 000.
    Recado ao Grok e OOC do SESSÃO entregues no chat. Grok lido até `b644847`.
+28. **Leva de 2026-10-19, noite 3 (feita, no `main`): os 5 do Grok do T000051–T000067** (`aa3faf0`, `feaa2ab`), com as
+   decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t51_t67.md`. **Bênção do `graca_livre`
+   (troca a de `00d222e`, o autor viu os dois lados):** livre quando quiser; passado o limiar, a cena em que ele
+   aparece traz uma pequena ou o `apply` RECUSA (`PATRON_STINGY`); adiar uma vez com `set blessing_deferred
+   "<motivo>"`, sem zerar; "passageira" definida em `origins.json#patron.unasked_offer`; sem teto. A klein viva está
+   além do limiar (última T194): o próximo turno com Apeiron em cena recusa sem bênção (topo do OOC). `AGENCY` só na
+   prosa do narrador (5 falsos → 0); "Pai" ambíguo → nome (`narration.md` §6.4); convocação = `schedule +0|+1 --at`
+   (linha no `rpg-turn`); errata de menu selado sem comando. Regras: 178 987 de 179 000. O autor colou o OOC e o
+   recado das levas 26–27. OOC do SESSÃO e recado ao Grok desta leva entregues no chat (perguntar se colou).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -221,7 +230,7 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 527 testes OK (2026-10-19, noite). `validate` válido nas campanhas (na `klein_caelwyn`,
+- Tudo no **`main`**. Suíte: 530 testes OK (2026-10-19, noite 3). `validate` válido nas campanhas (na `klein_caelwyn`,
   `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).

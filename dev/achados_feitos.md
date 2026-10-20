@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-19 · Grok Bot, `dante_silverhawk` T000051–T000067 (`origin/mestre-grokbot`, `aa3faf0`, `feaa2ab`) ·
+  **Resolvidos** com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t51_t67.md`.
+  - **Bênção devida do `graca_livre` (T000060; decisão do autor, que troca a de `00d222e`):** livre quando quiser;
+    passado o limiar, a cena em que ele aparece (agindo ou só presente) traz uma pequena ou o `apply` recusa
+    (`PATRON_STINGY`); adiar UMA vez com `set blessing_deferred "<motivo>"`, sem zerar a contagem; "passageira"
+    definida em `origins.json#patron.unasked_offer`; sem teto.
+  - **`AGENCY` falso em fala de NPC e no menu (T000057, T000067):** só a prosa do narrador conta (5 falsos → 0).
+  - **"Pai" ambíguo no menu (T000057):** título que serve a dois na cena vai pelo nome (`narration.md` §6 item 4).
+  - **Convocação em cena (T000051; decisão do autor):** é agendado que já existe (`schedule +0|+1 --at`), linha no `rpg-turn`.
+  - **Errata de menu selado (T000059; decisão do autor):** sem comando; o disco vale.
+
 - 2026-10-19 · Grok Bot, `dante_silverhawk` T000048–T000052 (`origin/mestre-grokbot`, `c05799a`) · **Resolvidos** em
   `7eaaf79`; registro em `docs/research/grokbot_dante_t48_t52.md`.
   - **Fala do PC em batidas sem dono (T000048, T000052):** a parte que volta depois da reação leva quem fala
