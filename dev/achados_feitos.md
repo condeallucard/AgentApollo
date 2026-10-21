@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-21 · Grok Bot, `dante_silverhawk` T000097–T000104 (`origin/mestre-grokbot`, `e9d8e9e`…`3fb2ddb`) · **8 resolvidos**,
+  três com decisão do autor pelo pop-up (as recomendadas); registro em `docs/research/grokbot_dante_t97_t104.md`.
+  - **Grupo sem ficha no teste social (T000104):** `check --dc vs:<categoria> --vs _group_<nome>` (o grupo gravado ou
+    nascido no turno resiste pela categoria).
+  - **Bênção com o patrono só em witnesses (T000102):** recusada (`BLESSING_ACTOR`); o `PATRON_STINGY` traz `--actors`.
+  - **Técnica de obra (T000099–T000101):** limite e contra-jogo só da obra ou da regra; sem contra-jogo na obra,
+    `counter: "nenhum na obra (<fonte>)"` (`swordsmanship.json#technique_mechanics.from_a_work`).
+  - **`@f<n>` em `revelations[].found` (T000099):** o `apply` troca; o `validate` avisa o que sobrou (`MYSTERY_BOARD`).
+  - **`QUEST_SCALE` com dado de antes (T000099):** `resolved_by` `"dado:T…[,T…]"` e `"aliados"`, conferidos pelo engine.
+  - **Rastro de magia (T000098):** `magic.json#trace` (prazo pelo rank, Percepção pelo terço passado, rank lido por quem
+    tem rank igual ou maior, assinatura por quem já sentiu a mana).
+  - **Saída do `train` (T000098):** linha 🎲 com o total; 🏋️ com o nome.
+  - **`TURN_LARGE` no turno composto (T000097):** na cena, o registro de estado não conta; a criação segue contando tudo.
+
 - 2026-10-21 · klein_caelwyn T000211 · **Id de agendado repetido; `--fulfills` achava o errado.** SCH0007–SCH0009
   estavam duas vezes, escritos à mão no T000142/T000143 (2026-10-11), antes do id do engine (`28b2b2a`, que já não
   repete). Agora o `--fulfills` fecha o pendente ou vencido com aquele id, e o `apply` recusa id repetido novo

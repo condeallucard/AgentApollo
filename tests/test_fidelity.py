@@ -169,6 +169,30 @@ class EconomyAnchorsTest(SandboxCase):
         self.assertEqual(close("quest_d", resolved_by="agua"), [])
         self.assertEqual(close("quest_e"), [])  # toda arte da ficha fica 2+ acima: a escala dispensa o nome
 
+    def test_quest_decided_by_dice_in_other_turns_or_by_allies(self):
+        """Achado do Grok Bot (dante_silverhawk T000099): a quest do bosque foi decidida pelos dados do PC no T000092 e no
+        T000093, e o fecho foi de aliados com os dados deles; o QUEST_SCALE só olhava o turno que fecha, e o GM gravou
+        "sem_resistencia", que não descreve o caso. 'dado:T…' confere os turnos; 'aliados' confere quem rolou ao fechar."""
+        from engine import checks
+
+        def close(qid, roller=None, **extra):
+            q = {"id": qid, "title": "Ratos no paiol", "type": "guild", "rank": "E", "giver": "npc_bruno", "status": "completed",
+                 "accepted_by": PC, "objectives": [{"id": "o1", "text": "limpar o paiol", "done": True}],
+                 "progress": {"segments": 1, "filled": 1}, "deadline_day": None, "reward": {"copper": 4, "other": []},
+                 "on_fail": "x", "on_ignore": "x", **extra}
+            tid = self.propose(state_changes=[create("rules", f"quests/{qid}.json", q)])
+            if roller:
+                checks.run_check(self.c, roller, None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)
+            return [w["code"] for w in apply_turn(self.c, tid)["warnings"] if w["code"] == "QUEST_SCALE"]
+
+        tid = self.propose()
+        checks.run_check(self.c, PC, None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)
+        apply_turn(self.c, tid)
+        self.assertEqual(close("quest_a", resolved_by=f"dado:{tid}"), [])
+        self.assertEqual(close("quest_b", resolved_by="dado:T999999"), ["QUEST_SCALE"])
+        self.assertEqual(close("quest_c", roller="npc_bruno", resolved_by="aliados"), [])
+        self.assertEqual(close("quest_d", resolved_by="aliados"), ["QUEST_SCALE"])  # ninguém rolou ao fechar
+
     def test_long_escort_pays_daily_times_days(self):
         # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
         def escort(days):
@@ -329,6 +353,9 @@ class CreationStateTest(SandboxCase):
         self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"], blessing_deferred="de novo")  # sem válvula
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
+        # achado do Grok Bot (dante T000102): com o patrono só em witnesses a bênção passava calada e não contava
+        self.assertIn("--actors", stingy)
+        self.assert_refused("BLESSING_ACTOR", events=[{**gift, "actors": [PC], "witnesses": ["npc_patrono"]}], mentions=["npc_patrono"])
         self.play(events=[gift], mentions=["npc_patrono"])
         self.assertNotIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("blessing_deferred", self.c.load("agent_state/npc_patrono.json"))

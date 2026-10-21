@@ -494,8 +494,9 @@ achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o age
 
 Quest de guilda concluída num turno **sem dado do PC** grava `resolved_by`: a arte da ficha que a
 resolve por escala (2+ ranks acima do rank da quest, `rules/ranks.json#scale_resolution`; C e B são
-Avançado, então Santo fica só +1 e rola com vantagem) ou `"sem_resistencia"`. Sem isso, `QUEST_SCALE`
-(aviso); se toda arte da ficha fica 2+ acima, a escala dispensa o nome.
+Avançado, então Santo fica só +1 e rola com vantagem), `"dado:T000092,T000093"` (os turnos aplicados em
+que o PC rolou o que decidiu a quest), `"aliados"` (quem fecha rolou neste turno) ou `"sem_resistencia"`.
+Sem isso, `QUEST_SCALE` (aviso); se toda arte da ficha fica 2+ acima, a escala dispensa o nome.
 
 `reward.copper` é em **cobres**, na faixa do rank de `rules/economy.json#quest_rewards`
 (SM §24: D = 10–50 cobres, C = 1–5 pratas, A = 5–30 Ouros; fora da faixa só com

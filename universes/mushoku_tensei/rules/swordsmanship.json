@@ -73,6 +73,10 @@
       "limit": "texto: limite de uso que o GM controla (sai na linha ⚙️)"
     },
     "origins": ["tutor", "marco", "treino", "recompensa", "criada"],
-    "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso"
+    "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso",
+    "from_a_work": {
+      "source": "decisão do autor, 2026-10-21 (achado do Grok Bot, dante_silverhawk T000099–T000101: o GM pôs no Corte do Adeus do Yhwach 'um golpe por luta' e 'o inimigo aprende o desenho', que o cânone não tem; o jogador recusou)",
+      "rule": "técnica tirada de uma obra (poder herdado, cânone de outro universo) leva limite e contra-jogo só da obra ou desta regra, nunca inventados pelo GM; o effect diz o que a obra mostra, com a fonte. Se a obra não dá contra-jogo, a vantagem grava counter \"nenhum na obra (<fonte>)\" e vale sempre que o 'when' vale; segue sem acumular com outra vantagem e anulada pela desvantagem. Técnica sem obra (criada, de tutor, de treino) segue com contra-jogo real"
+    }
   }
 }

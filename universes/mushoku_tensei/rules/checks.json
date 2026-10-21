@@ -21,7 +21,7 @@
     "investigacao": {"name": "Investigação", "attribute": "INT", "verbs": "achar o detalhe, deduzir, examinar documento ou mecanismo", "arts": [], "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>"},
     "conhecimento": {"name": "Conhecimento", "attribute": "INT", "verbs": "lembrar, identificar magia, escrita, história, criatura", "arts": ["disciplina"]},
     "medicina": {"name": "Medicina", "attribute": "INT", "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno", "arts": ["cura", "desintoxicacao"]},
-    "percepcao": {"name": "Percepção", "attribute": "CON", "verbs": "notar, ouvir, sentir mana ou presença", "arts": [], "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>", "resists_with": "furtividade"},
+    "percepcao": {"name": "Percepção", "attribute": "CON", "verbs": "notar, ouvir, sentir mana ou presença (resto de feitiço: magic.json#trace)", "arts": [], "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>", "resists_with": "furtividade"},
     "intuicao": {"name": "Intuição", "attribute": "CON", "verbs": "ler a pessoa, perceber a mentira, medir a intenção", "arts": [], "against": "pessoa", "social": true, "resists_with": "enganacao"},
     "persuasao": {"name": "Persuasão", "attribute": "CAR", "verbs": "convencer, negociar, pedir, explicar para ganhar", "arts": [], "against": "pessoa", "social": true, "resists_with": "CAR"},
     "intimidacao": {"name": "Intimidação", "attribute": "CAR", "verbs": "assustar, ameaçar, impor presença", "arts": [], "against": "pessoa", "social": true, "resists_with": "CAR"},

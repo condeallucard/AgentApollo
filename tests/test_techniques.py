@@ -76,6 +76,14 @@ class TechniqueTest(SandboxCase):
                                                                      dict(STYLE, mechanics={"dano_extra": 10}))])
         self.assert_refused("TECHNIQUE_MECHANICS", state_changes=[op("rules", "append", PCF, "abilities.techniques",
                                                                      dict(STYLE, mechanics={"advantage": {"when": "sempre"}}))])
+        # técnica de obra sem contra-jogo grava que a obra não dá um, e a recusa ensina como (decisão do autor, 2026-10-21;
+        # achado do Grok Bot, dante T000099–T000101: o GM inventou travas no Corte do Adeus que o cânone não tem)
+        from engine.validate import technique_issues
+
+        bad, _ = technique_issues(self.c, dict(STYLE, mechanics={"advantage": {"when": "sempre"}}))
+        self.assertIn("nenhum na obra", " ".join(bad))
+        self.learn(dict(STYLE, name="Corte do Adeus", source="marco:o duelo do bosque",
+                        mechanics={"advantage": {"when": "corte que desce sobre a guarda", "counter": "nenhum na obra (Bleach, cap. 510)"}}))
 
     def test_old_technique_without_origin_is_flagged(self):
         """A Corte Celeste do Klein (T000109) entrou com 'taught_by', fora do formato: aviso até a ficha ganhar a origem."""

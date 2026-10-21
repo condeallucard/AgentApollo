@@ -64,6 +64,20 @@ class MysteryTest(SandboxCase):
         self.board(truth={})
         self.assertIn("MYSTERY_NO_TRUTH", self.codes())
 
+    def test_revelation_found_points_to_a_fact_of_the_same_turn(self):
+        """Achado do Grok Bot (dante_silverhawk T000099): '@f<n>' só virava id em truth.source; em revelations[].found ficou
+        gravado '@f1' literal, o validate não acusou, e o GM precisou de um meta.review para apontar o fato."""
+        path = f"threads[id={TID}].mystery.revelations[id=R1].found"
+        res = self.play(facts=[{"statement": "A raiz-de-lobo da horta do moleiro foi arrancada até a última"}],
+                        state_changes=[op("gm", "set", "threads.json", path, "@f0")])
+        rev = next(t for t in self.load("threads.json")["threads"] if t["id"] == TID)["mystery"]["revelations"][0]
+        self.assertEqual(rev["found"], res["assigned"]["facts"][0])
+        self.assert_refused("REF", facts=[{"statement": "um fato"}],
+                            state_changes=[op("gm", "set", "threads.json", path.replace("R1", "R2"), "@f4")])
+        self.assertNotIn("MYSTERY_BOARD", self.codes())
+        self.board(revelations=[dict(MYSTERY["revelations"][0], found="@f1"), *MYSTERY["revelations"][1:]])
+        self.assertIn("MYSTERY_BOARD", self.codes())  # gravado antes do conserto: o validate aponta
+
     def test_each_revelation_has_three_paths(self):
         """P2 (Three Clue Rule): um NÃO fecha um caminho, não o fio; revelação achada ou 'anywhere' não precisa."""
         self.assertNotIn("REVELATION_PATHS", self.codes())

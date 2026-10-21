@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T93) resolvidos; bênção do patrono com mínimo e válvula, escala da ficha com potência, portador de grupo, manter efeito; j3 pausado no T07 de 30 (2026-10-19)
+# Handoff do Dev — achados do Grok (dante T3–T104) resolvidos; grupo no teste social, técnica de obra, rastro de magia, teto sem o registro; j3 pausado no T07 de 30 (2026-10-21)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 30**, depois o 29 e o 28. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 32**, depois o 31. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -244,6 +244,18 @@
    regra novo. Achado do SESSÃO (klein T000211): `--fulfills` fecha o aberto no id repetido; `SCHEDULED_DUP_ID` recusa
    id repetido novo. OOC do SESSÃO (junta 28–31) e recado ao Grok (leva 30 + esta) entregues no chat. **Grok andou até
    `3fb2ddb`: 8 achados novos do T000097–T000104 esperando** (o autor pediu "resolva" antes de chegarem).
+32. **Leva de 2026-10-21, tarde (feita, no `main`): os 8 do Grok do T000097–T000104** (`e9d8e9e`…`3fb2ddb`), três com decisão
+   do autor pelo pop-up (as recomendadas); registro em `docs/research/grokbot_dante_t97_t104.md` e no topo de
+   `dev/achados_feitos.md`. **Recusa nova:** `BLESSING_ACTOR` (bênção sem o patrono em `actors`; medido: só o caso do achado em
+   21 bênçãos). Engine: `check --dc vs:<categoria> --vs _group_<nome>`; `@f<n>` em `revelations[].found`; `resolved_by`
+   `"dado:T…"` e `"aliados"`; 🎲 e nome no `train`; `TURN_LARGE` sem o registro de estado na cena (decisão: integridade antes
+   de tamanho; 0 de 308 turnos de cena passariam). Regra em JSON (sem byte de `.md`): técnica de obra
+   (`swordsmanship.json#technique_mechanics.from_a_work`, contra-jogo só da obra; `counter "nenhum na obra (<fonte>)"`) e
+   rastro de magia (`magic.json#trace`, prazo pelo rank, Percepção pelo terço, rank lido por quem tem igual ou maior).
+   Regras: 178 985 de 179 000. **Recado ao Grok:** o autor está sem crédito no Grok (2026-10-21) e não mandou o da leva 31
+   nem manda este; quando tiver, pede ao Grok para se atualizar pelo `main` (juntar o `main`, mover para Resolvidos o que
+   está em `dev/achados_feitos.md` desde a leva 30). **OOC do SESSÃO:** entregue no chat no fim desta leva, juntando 28–32
+   com passos idempotentes (o autor não confirmou se colou o de 28–31).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -257,8 +269,8 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. Suíte: 537 testes OK (2026-10-20). `validate` válido nas campanhas (na `klein_caelwyn`,
-  `SOCIAL_CATEGORY` do Matthias "comerciante", `REWARD_DUE` e `PATRON_STINGY`, de jogo; o OOC manda corrigir o primeiro).
+- Tudo no **`main`**. `validate` válido nas campanhas (na `klein_caelwyn`, só `REWARD_DUE` do E000301, de jogo; a
+  `dante_silverhawk` do Grok, numa cópia com o engine novo, só `UNUSED_TRAIT`).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 

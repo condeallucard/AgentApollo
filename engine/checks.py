@@ -121,6 +121,19 @@ def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
     return None
 
 
+def _group_known(c: Campaign, holder: str, turn: str | None) -> bool:
+    """Grupo de extras sem ficha já gravado (knowledge/_group_<nome>.json) ou nascido no turno proposto."""
+    from .apply import turn_rel
+    from .knowledge import group_ok, holder_kind, holder_valid
+
+    if holder_kind(holder) != "group":
+        return False
+    if holder_valid(c, holder):
+        return True
+    data = c.load(turn_rel(c, turn), {}) if turn else {}
+    return any(k.get("holder") == holder and group_ok(c, k.get("group")) for k in data.get("knowledge_changes") or [])
+
+
 def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, str, bool]:
     """(cd, procedência, manual?)."""
     u = c.universe
@@ -191,7 +204,8 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
         ch = _who(c, who, turn)
         if ch is None:
             raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})" +
-                              ("" if turn else "; ficha criada no turno proposto vale com --turn T…"))
+                              ("; grupo sem ficha resiste pela categoria: --dc vs:<categoria> --vs " + who if who.startswith("_group_")
+                               else "" if turn else "; ficha criada no turno proposto vale com --turn T…"))
         ab = ch.get("abilities") or {}
         arts = dict(ab.get("disciplines") or {})
         if (ab.get("sword") or {}).get("rank"):
@@ -318,9 +332,11 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if world:
         vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
     if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
-        target = _who(c, vs, turn) if vs else {}
+        # grupo de extras sem ficha resiste pela categoria do --dc vs: (achado do Grok Bot, dante_silverhawk T000104)
+        target = {} if vs and _group_known(c, vs, turn) else _who(c, vs, turn) if vs else {}
         if target is None:
-            raise EngineError("REF", f"alvo inexistente: {vs}")
+            raise EngineError("REF", f"alvo inexistente: {vs}" + ("" if not vs.startswith("_group_") else
+                                                                 " (grupo sem saber gravado: know _group_<nome> … --group)"))
         trank = target_rank(c, target, rank_of, vs_rank)
         scale = R.scale_resolution(u, rank, trank)
         if world and scale != "auto_success":  # sem oponente a CD já mede a tarefa (decisão do autor, 2026-10-20)
@@ -1111,7 +1127,10 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
                                                  "reason": f"relogio_treino:{art}"})
     c.write_now(rel, data)
     gained = new["marcos"] - int(clock.get("marcos", 0))
-    line = (f"🏋️ {actor} treina {art} por {weeks} semana(s): d20{mod:+d} vs CD {dc} por semana → progresso {new['progress']}, "
+    # a linha 🎲 leva o total do registro, como a auditoria pede; o 🏋️ é prosa e vai com o nome (achado do Grok Bot, dante T000098)
+    rolled = "\n".join(f"🎲 treino {art}: {r['formula']} = {r['total']} {r['dice']}, cada semana {mod:+d} vs CD {dc} → "
+                       + ", ".join(str(d + mod) for d in r["dice"]) for r in records)
+    line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} semana(s) → progresso {new['progress']}, "
             f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
     if new["pendentes"]:
         line += (f"\n🎯 marco pendente: +1 atributo (reason 'treino:{art}') ou técnica nova com source 'treino:{art}', "

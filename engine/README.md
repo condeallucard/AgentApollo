@@ -80,7 +80,7 @@ passa pelas mesmas checagens do `apply`. Medição e fontes: `docs/research/turn
 
 **Vazio:** turno relevante sem nenhum pedaço, resolução, narração, memória nem tempo (fora de `world.*`) → `TURN_EMPTY`: quase sempre o lote foi recusado e a saída do `turn add` (código 1) se perdeu num pipe. `--fulfills SCH…` fecha o agendado que a cena jogou (`done`, `fulfilled_by`). `set config` mescla fundo (JSON Merge Patch: `null` apaga).
 
-**Teto:** o que o DM escreve num turno (JSON compacto, sem os campos do engine) passa de `universe.json#turn_size_cap` (16 KB; 32 KB por etapa da criação) → `TURN_LARGE` (aviso, no `turn add` e no `apply`): divida o turno composto ou a criação em etapas. Medição e decisão do autor no próprio `universe.json`.
+**Teto:** o que o DM escreve num turno (JSON compacto, sem os campos do engine; na cena, também sem o registro de estado, `engine/apply.py#TURN_RECORD`) passa de `universe.json#turn_size_cap` (16 KB; 32 KB por etapa da criação, contando tudo) → `TURN_LARGE` (aviso, no `turn add` e no `apply`): enxugue a prosa ou divida a criação em etapas. Medição e decisão do autor no próprio `universe.json`.
 
 ## Integridade
 

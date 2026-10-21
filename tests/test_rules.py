@@ -32,6 +32,15 @@ def scripted(*values):
 class TablesTest(SandboxCase):
     with_campaign = False
 
+    def test_mana_trace_lasts_longer_the_stronger_the_spell(self):
+        """Achado do Grok Bot (dante_silverhawk T000098): nenhuma regra dizia quanto dura e como se lê o resto de um feitiço;
+        a mesa leu contra a ameaça do rank (o fogo santo ficava MAIS difícil de sentir). Decisão do autor (2026-10-21):
+        magic.json#trace, prazo que cresce com o rank (como a aura que fica do D&D 3.5/PF1) e CD pelo terço passado."""
+        trace = self.u.rules("magic")["trace"]
+        days = [trace["by_rank_days"][r] for r in self.u.ranks]
+        self.assertEqual(days, sorted(set(days)))  # todo rank do universo, estritamente crescente
+        self.assertEqual([R.threat_dc(self.u, s.split(":")[1], False) for s in trace["sense_dc"]], [10, 15, 21])
+
     def test_modifier_formula(self):
         for value, mod in ((10, 0), (11, 0), (8, -1), (15, 2), (3, -4), (20, 5)):
             self.assertEqual(R.modifier(self.u, value), mod, value)
@@ -603,6 +612,25 @@ class WhoResistsTest(SandboxCase):
         self.assertTrue(res["ok"], res["errors"])
         self.assertEqual((res["data"]["roll"]["dc"], res["data"]["roll"]["form"]), (10, "pessoa"))  # = --dc vs:npc_bruno
         self.assertEqual(out("--skill", "persuasao")["errors"][0]["code"], "BAD_ARGS")  # sem ninguém, segue perguntando
+
+    def test_group_without_sheet_resists_by_category(self):
+        """Achado do Grok Bot (dante_silverhawk T000104): Persuasão contra o conselho de três anciãos sem ficha. `--dc
+        vs:elite_mortal` sozinho era CHECK_UNASKED e `--vs _group_anciaos` dava REF; o GM criou ficha só para destravar.
+        O grupo gravado (ou nascido no turno) resiste pela categoria do --dc (rules/checks.json#forms: grupo = a maior)."""
+        council = {"holder": "_group_anciaos", "group": {"who": "os três anciãos do conselho", "size": 3, "where": "loc_vila"},
+                   "item": {"belief": "O rapaz pede pelos cinco presos", "source": "witnessed", "about": [PC]}}
+        tid = self.propose(player_input="Pedir ao conselho que solte os cinco", knowledge_changes=[council])
+        self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=tid), "CHECK_UNASKED")
+        self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", vs="_group_nada", turn=tid), "REF")
+        self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", vs="_group_anciaos"), "REF")  # sem o turno
+        res = checks.run_check(self.c, PC, None, "vs:elite_mortal", skill="persuasao", vs="_group_anciaos", turn=tid,
+                               rng=scripted(10))  # grupo nascido no turno proposto
+        self.assertEqual((res["roll"]["vs"], res["roll"]["form"]), ("_group_anciaos", "pessoa"))
+        apply_turn(self.c, tid)
+        later = self.propose(player_input="Insistir com o conselho")
+        checks.run_check(self.reopen(), PC, None, "vs:elite_mortal", skill="persuasao", vs="_group_anciaos", turn=later,
+                         rng=scripted(10))  # grupo já gravado
+        self.assertEqual(self.code(PC, None, "vs:_group_anciaos", skill="persuasao", turn=later), "REF")  # a CD é da categoria
 
     def test_table_contests_with_a_source_scale_by_attribute_band(self):
         """rules/checks.json#contests (decisão do autor, 2026-10-18: a lista fechada no SM recusava queda de braço e corrida):

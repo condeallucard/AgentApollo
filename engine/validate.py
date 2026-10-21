@@ -266,7 +266,8 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     for k, v in mech.items():
         if k == "advantage":
             if not (isinstance(v, dict) and str(v.get("when") or "").strip() and str(v.get("counter") or "").strip()):
-                bad.append("advantage = {when, counter}, os dois escritos")
+                bad.append("advantage = {when, counter}, os dois escritos (de obra sem contra-jogo: counter \"nenhum na obra "
+                           "(<fonte>)\", #technique_mechanics.from_a_work)")
             elif v.get("dice", 2) not in (2, 3):
                 bad.append("advantage.dice = 3 (vantagem dupla) ou ausente")
         elif k in TECHNIQUE_FLAGS:
@@ -602,6 +603,10 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
     if not lo <= len(revs) <= hi:
         rep.warn("MYSTERY_BOARD", f"fio {tid}: {len(revs)} revelações; o quadro pede de {lo} a {hi}", "threads.json")
     pending = [r for r in revs if not r.get("found")]
+    for r in revs:
+        if str(r.get("found") or "").startswith("@"):  # '@f<n>' é do turno; gravado assim, não aponta nada (Grok Bot, dante T000099)
+            rep.warn("MYSTERY_BOARD", f"fio {tid}: revelação {r.get('id')} com found '{r['found']}' sem resolver: aponte o id "
+                                      "do fato ou evento (F…/E…)", "threads.json")
     if pending and not 1 <= len(opens) <= int(rule.get("open_max", 3)):
         rep.warn("MYSTERY_BOARD", f"fio {tid}: {len(opens)} perguntas abertas; com revelação por achar, o quadro mostra de 1 a "
                                   f"{rule.get('open_max', 3)}", "threads.json")

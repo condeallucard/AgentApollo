@@ -41,6 +41,8 @@ DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "sche
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
                  "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
+# registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
+TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
 
 
 class ApplyResult(dict):
@@ -229,15 +231,17 @@ def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
         return
     creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
     limit = int(cap["creation" if creation else "default"])
-    # a fala do jogador não é texto do GM: não conta (achado do Grok Bot, dante_silverhawk T000012)
-    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and k != "player_input" and not k.startswith("_")},
+    # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012); na cena, o registro de estado também
+    # não conta: integridade antes de tamanho (decisão do autor, 2026-10-21; Grok Bot, dante T000097, montagem honesta de 31 KB)
+    skip = {"player_input", *ENGINE_FIELDS, *(() if creation else TURN_RECORD)}
+    size = len(json.dumps({k: v for k, v in turn.items() if k not in skip and not k.startswith("_")},
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > limit:
         rolled = any(turn.get(k) for k in ("rolls", "casts", "oracle"))  # dividir agora seria rolar de novo (Grok Bot, dante T000014)
         rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
             " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
-            ("): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
-             "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative")
+            (", sem o registro de estado): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
+             ", sem o registro de estado): enxugue resolution e narrative; duas decisões do jogador num turno se dividem")
             + "; fala longa do jogador mora em player_input, e o evento a resume"))
 
 
@@ -536,13 +540,29 @@ def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
         auto = [a for a, d in diff.items() if d >= gap]
         how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice_and_oracle.md, "Quando NÃO rolar")
-        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)):
+        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or _rolled_elsewhere(c, turn, pc, how):
             continue
-        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha")
+        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha "
+                                                                             "nem dado conferido")
         rep.warn("QUEST_SCALE", f"{q.get('id')} ({q['rank']} = {task}) concluída sem dado do PC ({said}): só é automática pela arte "
                                 f"{gap}+ ranks acima ({', '.join(f'{a} {arts[a]}' for a in auto) or 'nenhuma'}), gravada em "
-                                f"resolved_by; com outra arte, role check --vs-rank {task}; sem resistência real, resolved_by "
-                                f"\"sem_resistencia\" (rules/ranks.json#scale_resolution)")
+                                f"resolved_by; com outra arte, role check --vs-rank {task}; o PC rolou antes: \"dado:T…[,T…]\"; "
+                                f"aliados rolaram neste turno: \"aliados\"; sem resistência real, \"sem_resistencia\" "
+                                f"(rules/ranks.json#scale_resolution)")
+
+
+def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
+    """A quest decidida com dado fora do turno que a fecha (achado do Grok Bot, dante_silverhawk T000099): 'aliados' = quem
+    fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC rolou."""
+    by = lambda t, who: any(r.get("actor") == who for r in t.get("rolls") or []) or any(r.get("caster") == who for r in t.get("casts") or [])  # noqa: E731
+    if how == "aliados":
+        return any(r.get("actor") not in (None, pc) for r in turn.get("rolls") or []) or \
+            any(r.get("caster") not in (None, pc) for r in turn.get("casts") or [])
+    if not (isinstance(how, str) and how.startswith("dado:")):
+        return False
+    ids = [t.strip() for t in how[5:].split(",") if t.strip()]
+    olds = [c.load(f"turns/{t}.json", {}) if re.fullmatch(r"T\d{6}", t) else {} for t in ids]
+    return bool(ids) and all(o.get("status") == "applied" and by(o, pc) for o in olds)
 
 
 def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -1101,6 +1121,11 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             continue
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        patron = (c.meta.get("config") or {}).get("patron")
+        if ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
+            # testemunha não dá bênção e o PATRON_STINGY não a contaria (achado do Grok Bot, dante_silverhawk T000102)
+            rep.error("BLESSING_ACTOR", f"evento {i}: bênção sem o patrono em actors: --actors {patron.get('id')} "
+                                        f"(rules/origins.json#patron.unasked_offer)")
         if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
                                                    and ((turn.get("intent") or {}).get("type") or "").startswith("creation.")):
             rep.error("EVENT_HAPPENED", f"evento {i}: 'happened' (a data narrada, texto) é só do feito de antes da campanha, "
@@ -1391,18 +1416,22 @@ def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids
     data = c.load_copy("threads.json", None)
     changed = False
     for t in (data or {}).get("threads", []) or []:
-        truth = (t.get("mystery") or {}).get("truth") if isinstance(t.get("mystery"), dict) else None
-        src = truth.get("source") if isinstance(truth, dict) else None
-        if not (isinstance(src, str) and src.startswith("@")):
-            continue
-        m = re.fullmatch(r"@(f?)(\d+)", src)
-        n = int(m.group(2)) if m else -1
-        rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
-        if rid is None:
-            rep.error("REF", f"fio {t.get('id')}: truth.source {src} não é fato nem evento deste turno "
-                             f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
-            continue
-        truth["source"], changed = rid, True
+        mystery = t.get("mystery") if isinstance(t.get("mystery"), dict) else {}
+        # a revelação achada no turno também aponta o fato novo (achado do Grok Bot, dante_silverhawk T000099)
+        slots = [(mystery.get("truth"), "source", "truth.source")] + \
+                [(r, "found", f"revelations[id={r.get('id')}].found") for r in mystery.get("revelations") or [] if isinstance(r, dict)]
+        for doc, key, label in slots:
+            src = doc.get(key) if isinstance(doc, dict) else None
+            if not (isinstance(src, str) and src.startswith("@")):
+                continue
+            m = re.fullmatch(r"@(f?)(\d+)", src)
+            n = int(m.group(2)) if m else -1
+            rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
+            if rid is None:
+                rep.error("REF", f"fio {t.get('id')}: {label} {src} não é fato nem evento deste turno "
+                                 f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
+                continue
+            doc[key], changed = rid, True
     if changed:
         c.stage("threads.json", data)
 
