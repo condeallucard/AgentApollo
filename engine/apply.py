@@ -713,6 +713,12 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
     for rel, before in originals.items():
         after = c.load(rel)
         reasons = _reasons_for(turn, rel)
+        if rel == "agent_state/world.json":  # o repetido de antes fica; o novo não (achado klein_caelwyn T000211)
+            ids = [[s.get("id") for s in (d or {}).get("scheduled") or [] if isinstance(s, dict)] for d in (before, after)]
+            new = sorted({i for i in ids[1] if i and ids[1].count(i) > max(1, ids[0].count(i))})
+            if new:
+                rep.error("SCHEDULED_DUP_ID", f"{rel}: {', '.join(new)} já existe em scheduled; o agendado novo leva o id do "
+                                              f"engine (turn add schedule …), não um escrito à mão")
         if rel.startswith("entities/characters/") and isinstance(after, dict):
             b = before or {}
             # mana trava na maturação (SM §18, MT-CAN-02)
@@ -1153,8 +1159,9 @@ def _fulfill_scheduled(c: Campaign, turn: dict, rep: Report, event_ids: list[str
         return
     ws = c.load_copy("agent_state/world.json", {"scheduled": []})
     for where, sid, by in marks:
-        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid), None)
-        if s is None or s.get("status") not in ("pending", "due"):
+        # o id repetido de antes do id do engine: fecha o aberto (achado klein_caelwyn T000211)
+        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid and x.get("status") in ("pending", "due")), None)
+        if s is None:
             rep.error("REF", f"{where}: fulfills {sid} não é agendado pendente nem vencido (agent_state/world.json#scheduled)")
             continue
         s["status"], s["fulfilled_by"] = "done", by
@@ -1179,6 +1186,10 @@ def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> d
 
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
+    want = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
+    static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
+    moved_by_op = {o.get("file") for o in turn.get("state_changes", []) or []
+                   if o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in want}
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1228,6 +1239,14 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
             state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
+        if static_after:
+            moved = rel in moved_by_op or any(k in want for k in (d.get("agent_state") or {}))
+            n = state["static_decisions"] = 0 if moved else int(state.get("static_decisions") or 0) + 1
+            if n and n % static_after == 0:
+                rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
+                                       f"quer mudou com o que viu? Grave na decisão (--agent-state '{{\"mood\": \"…\", "
+                                       f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede "
+                                       f"(agents/npc.md; rules/social.json#npc_in_scene)")
         c.stage(rel, state)
 
 

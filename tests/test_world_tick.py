@@ -454,6 +454,21 @@ class ScheduledHourTest(SandboxCase):
                                   "initiative": True, "fulfills": "SCH0009"}])
         self.assertEqual((self.sched()["status"], self.sched()["fulfilled_by"]), ("done", "npc_bruno"))
 
+    def test_repeated_id_is_refused_and_fulfills_takes_the_open_one(self):
+        """Achado klein_caelwyn T000211: SCH0007–SCH0009 estavam duas vezes (escritos à mão no T000142/T000143, antes do id
+        do engine) e o --fulfills SCH0008 achou o primeiro, já feito: REF. Append com id já usado é recusado
+        (SCHEDULED_DUP_ID); no repetido que já existe, o fulfills fecha o pendente ou vencido."""
+        self.assert_refused("SCHEDULED_DUP_ID", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
+                                                                  {"id": "SCH0001", "day": START_DAY + 3, "status": "pending",
+                                                                   "description": "Outra feira"})])
+        ws = self.load("agent_state/world.json")
+        ws["scheduled"] = [dict(ws["scheduled"][0], status="done"), dict(ws["scheduled"][0], description="Segunda feira")]
+        self.reopen().write_now("agent_state/world.json", ws)  # o legado: o mesmo id duas vezes no arquivo
+        res = self.play(events=[{"type": "social", "summary": "A feira abre com Ana", "actors": [PC], "location": "loc_vila",
+                                 "importance": 2, "fulfills": "SCH0001"}])
+        second = self.load("agent_state/world.json")["scheduled"][1]
+        self.assertEqual((second["status"], second.get("fulfilled_by")), ("done", res["assigned"]["events"][0]))
+
     def test_due_without_the_scene_happens_without_the_pc(self):
         self.schedule(location="loc_vila")
         self.play(time={"advance_minutes": DAY})

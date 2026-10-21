@@ -37,6 +37,37 @@ def fixed_lines(c: Campaign) -> list[str]:
     return out
 
 
+def npc_lines(c: Campaign) -> list[str]:
+    """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
+    regras, o Grok lia isso a cada decisão e o DM daqui não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21)."""
+    from .knowledge import own_items
+
+    n = int((c.universe.rules("social").get("npc_in_scene") or {}).get("memories_shown") or 0)
+    present = list(dict.fromkeys(c.load("scene.json", {}).get("present", [])))
+    today = c.today()
+    out = []
+    for cid in present:
+        ch = c.character(cid) or {}
+        if ch.get("kind") != "npc":
+            continue
+        st = c.load(f"agent_state/{cid}.json", {})
+        wants = list(st.get("intentions") or [])[:2] or [g.get("text") for g in st.get("goals") or [] if g.get("status") == "active"][:1]
+        step = next((s.get("text") for s in (st.get("plan") or {}).get("steps") or [] if s.get("status") == "active"), None)
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
+                f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else ""))
+        others = set(present) - {cid}  # o de hoje o GM já tem na cena; falta a ele o que o NPC lembra de antes
+        mem = [i for i in own_items(c, cid) if others & set(i.get("about") or [])
+               and int((i.get("learned") or {}).get("day") or today) < today][-n:] if n else []
+        if mem:  # shortcut: a crença corta em 140 caracteres; o inteiro está no knows
+            line += "\n      lembra: " + " · ".join(f"{i.get('id')} {b[:140] + ('…' if len(b) > 140 else '')}"
+                                               for i in mem for b in [i.get("belief") or ""])
+        out.append(line)
+    if out:
+        out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
+                      "em --agent-state; agents/npc.md):")
+    return out
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe

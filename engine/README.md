@@ -67,7 +67,8 @@ Valor: JSON quando é JSON (`10`, `true`, `null`, `[...]`, `{...}`), senão text
 `turn add --help` imprime esta tabela. Cada `turn new` e `turn add` imprime o **🧭 cabeçalho** do turno (📍 lugar ·
 🕰️ dia e período no fim do turno · 📅 até 4 agendados com `agenda`), que abre a narração (`policies/narration.md` §6).
 Com 2+ ações numeradas na fala do jogador, o `turn new` lembra (✂️) que a rolagem fica presa ao turno: dividir é
-antes de rolar.
+antes de rolar. Depois das réguas do PC, o 🫂 dá cada NPC da cena: humor, o que quer e o que lembra de antes de hoje
+sobre quem está ali, com o K (`rules/social.json#npc_in_scene`).
 `memory.amend` (`set memory.amend --append '{"id": "M…", "note": "…"}'`) esclarece uma memória sem reescrevê-la.
 Tempo no `--since` e no `schedule`: dias (`-40`, `+3`) ou `semanas`/`estações`/`anos` pelo calendário do universo
 (`"-4 anos"`, `"+2 estações"`; semana = 7 dias); número sem sinal é o dia absoluto.

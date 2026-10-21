@@ -469,6 +469,8 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+`static_decisions` é do engine: quantas decisões seguidas sem mudar humor, intenção, plano, objetivo ou trajetória
+(`NPC_STATIC` a cada `rules/social.json#npc_in_scene.static_after`).
 A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "<período>"}` (`rules/calendar.json#day_periods`):
 no próprio dia ela só vence no começo do período, e o turno que anda horas a lista quando o relógio chega lá.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);

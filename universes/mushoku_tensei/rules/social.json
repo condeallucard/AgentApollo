@@ -163,6 +163,13 @@
     "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada, se a atual já venceu ou não existe, para o dia do ciclo dele: fase = md5(id) mod intervalo, dentro da janela [dia do turno + P - P//2, dia do turno + P + P//2] (P = default_interval_days). Quem age no seu dia volta em P exatos; o elenco se divide em P turmas em vez de vencer todo no mesmo dia. A data gravada pelo GM sempre vence",
     "spread_note": "Escolhido por simulação (dev/playtest/iniciativa_fase_sim.py; P 2/3/5/7, elenco 5–150, ticks diários e saltos de 2–10 dias): desvio fixo 0..2 ou 0..4 somado ao intervalo espaça menos e corta o ritmo do mundo vivo (NPCs agem 33–66% menos com P=3); desvio aleatório centrado mantém o ritmo mas deixa aglomerados (10 de 13 no mesmo dia); a fase mantém o ritmo (período médio = P), é justa entre NPCs e fica perto do mínimo possível, teto(N/P). Salto de P dias ou mais vence todos de uma vez (inevitável: todos tiveram tempo de agir); no ciclo seguinte já se reespalham. Elenco grande pesa N/P por dia em qualquer esquema"
   },
+  "npc_in_scene": {
+    "source": "rpg_adaptation",
+    "note": "Pedido do autor (2026-10-21), a profundidade do Grok: com as mesmas regras, nos últimos 40 turnos o Grok citava K em 100% das decisões de NPC e mudava humor ou intenção em 98 de 98; o DM daqui, 8% e 0 de 120. Régua: Apocalypse World, 'disclaim decision-making' (a decisão vai para o que o NPC quer), e Dungeon World, 'give every monster life' e 'think offscreen' (docs/research/profundidade_npc.md)",
+    "memories_shown": 2,
+    "static_after": 3,
+    "rule": "O turn new mostra cada NPC da cena (o patrono também) com humor, o que quer (intenções; sem elas, o objetivo ativo), o passo ativo do plano e as memories_shown lembranças mais recentes dele, de antes de hoje, sobre quem está ali, com o K para citar (o de hoje o GM já tem na cena). NPC que decide static_after vezes seguidas sem mudar humor, intenção, plano, objetivo ou trajetória (pela decisão ou por op no agent_state) ganha aviso NPC_STATIC, e de novo a cada static_after"
+  },
   "cast_rotation": {
     "source": "SM §38 (rotação de elenco)",
     "bond_at_least": 2,

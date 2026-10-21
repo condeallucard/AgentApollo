@@ -4,6 +4,12 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-21 · klein_caelwyn T000211 · **Id de agendado repetido; `--fulfills` achava o errado.** SCH0007–SCH0009
+  estavam duas vezes, escritos à mão no T000142/T000143 (2026-10-11), antes do id do engine (`28b2b2a`, que já não
+  repete). Agora o `--fulfills` fecha o pendente ou vencido com aquele id, e o `apply` recusa id repetido novo
+  (`SCHEDULED_DUP_ID`, só o que o turno acrescenta; o legado fica). Os três repetidos da klein já estão `done`: nada a
+  corrigir no estado. Sem aviso no `validate` (com as duas pontas fechadas, o legado não morde mais).
+
 - 2026-10-20 · Grok Bot, `dante_silverhawk` T000086–T000096 (`origin/mestre-grokbot`, `abbee11`, `53bfb83`, `52042e2`) · **10 resolvidos**
   com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t86_t93.md`.
   - **Sobrecarga × escala (T000090):** a escala é da ficha; o rank efetivo sobe um degrau só no choque de potência pura,

@@ -129,6 +129,43 @@ class KnowledgeTest(SandboxCase):
         state = self.load("agent_state/npc_carla.json")
         self.assertEqual(state["last_decision"]["uses_knowledge"], [secret])
 
+    def test_turn_new_shows_what_npcs_in_scene_want_and_remember(self):
+        """Pedido do autor (2026-10-21, a profundidade do Grok): o turn new dava o PC e nada dos NPCs; com as mesmas
+        regras, o Grok citava K em 100% das decisões e o DM daqui em 8%. Cada NPC da cena sai com humor, o que quer e as
+        lembranças mais recentes sobre quem está ali (rules/social.json#npc_in_scene; agents/npc.md)."""
+        from engine.memory import npc_lines
+
+        self.play(knowledge_changes=[
+            {"holder": "npc_bruno", "item": {"belief": "Carla treina sozinha antes do sol", "about": ["npc_carla"], "source": "witnessed"}},
+            {"holder": "npc_bruno", "item": {"belief": "Davi esconde um mapa", "about": ["npc_davi"], "source": "deduced"}}])
+        self.play(time={"advance_minutes": 1440})  # o conhecimento leva o dia do fim do turno
+        self.play(knowledge_changes=[
+            {"holder": "npc_bruno", "item": {"belief": "Carla sorri na praça", "about": ["npc_carla"], "source": "witnessed"}}])
+        lines = "\n".join(npc_lines(self.reopen()))
+        kid = self.kid("npc_bruno", "Carla treina")
+        self.assertIn("Bruno (npc_bruno) · calmo · quer: proteger a vila", lines)  # sem intenção, o objetivo ativo
+        self.assertIn(f"{kid} Carla treina sozinha", lines)
+        self.assertNotIn("Carla sorri", lines)  # o de hoje o GM já tem na cena; o bloco traz o de antes
+        self.assertNotIn("Davi esconde", lines)  # Davi não está na cena
+        self.assertNotIn("moleiro", lines)  # lembrança só dele mesmo não é sobre quem está ali
+        self.assertIn("Carla (npc_carla) · humor não gravado · quer: nada gravado", lines)
+        self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
+
+    def test_npc_static_warns_until_mood_intention_or_plan_moves(self):
+        """Pedido do autor (2026-10-21): NPC que decide 3 vezes sem mudar humor, intenção nem plano ganha aviso
+        NPC_STATIC (rules/social.json#npc_in_scene.static_after). Medido nos últimos 60 turnos: 0 no Grok, 49 aqui."""
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        warned = [("NPC_STATIC" in [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]]) for _ in range(3)]
+        self.assertEqual(warned, [False, False, True])
+        self.assertIn("--agent-state", next(w["message"] for w in self.play(npc_decisions=[dec, dec, dec])["warnings"]
+                                            if w["code"] == "NPC_STATIC"))
+        moved = dict(dec, agent_state={"mood": "desconfiado"})
+        self.assertNotIn("NPC_STATIC", [w["code"] for w in self.play(npc_decisions=[moved, dec, dec])["warnings"]])
+        res = self.play(npc_decisions=[dec], state_changes=[
+            op("world", "set", "agent_state/npc_bruno.json", "intentions", ["vigiar o poço"])])
+        self.assertNotIn("NPC_STATIC", [w["code"] for w in res["warnings"]])  # a intenção mudou por op também conta
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
+
     def test_npc_reacts_only_to_what_it_perceived(self):
         event = {"type": "social", "summary": "Ana xinga o prefeito em voz baixa", "actors": [PC], "location": "loc_vila",
                  "witnesses": ["npc_bruno"], "importance": 2}

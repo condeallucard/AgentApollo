@@ -234,6 +234,16 @@
    `--turn` diz que a ficha do turno vale com ele. Regras: 178 985 de
    179 000. O autor pediu só o recado ao Grok nesta leva (sem OOC do SESSÃO); o próximo OOC deve juntar as levas 28–30.
    Grok lido até `52042e2`.
+31. **Leva de 2026-10-21 (feita, no `main`): a profundidade do Grok.** O autor achou a narração do Grok muito mais funda
+   (NPC que lembra, mundo que não torce pelo PC, "alguém age, algo chega") e quer jogar aqui, com o tamanho e a agilidade
+   daqui. Medido (registro em `docs/research/profundidade_npc.md`): mesmas regras; o Grok cita K em 100% das decisões de
+   NPC e muda humor ou intenção em 98/98, o DM daqui 8% e 0/120; aqui o oráculo decide a trama (92 perguntas contra 7).
+   Decisões pelo pop-up: **🫂 no `turn new`** (cada NPC da cena com humor, o que quer, plano e 2 lembranças de antes de
+   hoje sobre quem está ali, com o K; `memory.py#npc_lines`) e **`NPC_STATIC`** (aviso a cada 3 decisões sem mudar humor,
+   intenção ou plano; contador `static_decisions`; o patrono entra), tudo em `social.json#npc_in_scene`, sem texto de
+   regra novo. Achado do SESSÃO (klein T000211): `--fulfills` fecha o aberto no id repetido; `SCHEDULED_DUP_ID` recusa
+   id repetido novo. OOC do SESSÃO (junta 28–31) e recado ao Grok (leva 30 + esta) entregues no chat. **Grok andou até
+   `3fb2ddb`: 8 achados novos do T000097–T000104 esperando** (o autor pediu "resolva" antes de chegarem).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
