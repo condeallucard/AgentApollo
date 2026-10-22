@@ -142,7 +142,9 @@ class TickTest(SandboxCase):
         self.assertIn("Iniciativa vencida: npc_bruno age em cena (está presente) (skill rpg-npc-act)", res["world_tick"]["pending"])
         self.play(scene={"present": [PC]})
         res = self.advance(1)
-        self.assertIn("Iniciativa vencida: npc_bruno age fora de cena (skill rpg-npc-act)", res["world_tick"]["pending"])
+        away = [p for p in res["world_tick"]["pending"] if p.startswith("Iniciativa vencida: npc_bruno age fora de cena — lance:")]
+        self.assertTrue(away, res["world_tick"]["pending"])
+        self.assertIn("(motivo: G1)", away[0])  # o lance traz o motivo do estado dele (rules/social.json#npc_initiative)
 
     def test_skip_reminds_recovery_of_who_is_hurt(self):
         """combat.json#hp_recovery / magic.json#recovery: o skip lembra quem precisa se recuperar; quem está inteiro não aparece."""
@@ -294,6 +296,56 @@ class TickTest(SandboxCase):
         self.assertFalse(alarm(self.play(events=[away])))
         self.assertEqual(self.load("agent_state/world.json")["turns_since_offstage_event"], 0)
 
+    DAVI = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,
+            "next_initiative": None, "last_decision": None, "reflections": []}
+
+    def test_offstage_initiative_draws_only_moves_the_state_supports(self):
+        """Recomendação 5 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o
+        lance da iniciativa fora de cena sai só dos que o estado do NPC sustenta, cada um com o motivo a citar. O engine nunca
+        inventa motivo (o medo do autor: vilão que nem a história explica). Só com intenção: avança ou nada; na facção, mexe
+        com quem agiu e descobre o que não viu; relação hostil, situação dramática; o gatilho fora de cena tira o 'nada'."""
+        from engine.world import initiative_move, initiative_moves
+
+        kinds = lambda away=False: [k for k, _ in initiative_moves(self.reopen(), "npc_davi", away)]  # noqa: E731
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", self.DAVI)])
+        self.assertEqual(kinds(), ["avanco", "nada"])
+        self.assertIn("(motivo: i1)", initiative_moves(self.reopen(), "npc_davi")[0][1])
+        self.assertIn("(motivo: G1)", initiative_moves(self.reopen(), "npc_bruno")[0][1])  # sem intenção, o objetivo
+        self.play(state_changes=[op("world", "append", "entities/factions/fac_guarda.json", "members", "npc_davi")],
+                  events=[{"type": "social", "summary": "Carla esconde a chave do celeiro", "actors": ["npc_carla"],
+                           "location": "loc_vila", "witnesses": [], "importance": 5}])
+        self.assertEqual(kinds(), ["avanco", "contato", "descoberta", "nada"])
+        moves = dict(initiative_moves(self.reopen(), "npc_davi"))
+        self.assertIn("Carla (npc_carla), ligado pela fac_guarda", moves["contato"])
+        self.assertIn("Carla esconde a chave", moves["descoberta"])
+        self.play(state_changes=[create("rules", "relationships/npc_davi.json", {"from": "npc_davi", "edges": [
+            {"to": "npc_bruno", "bond": 0, "attitude": "hostile", "romance": False, "wants": "", "wound": "", "last_scene": None,
+             "history": []}]})])
+        self.assertIn("dramatica", kinds())
+        self.assertNotIn("nada", kinds(away=True))
+        self.assertEqual(initiative_move(self.reopen(), "npc_davi"), initiative_move(self.reopen(), "npc_davi"))  # fixo
+
+    def test_offstage_initiative_needs_a_motive_and_warns_without_a_vector(self):
+        """Decisões do autor (2026-10-22): iniciativa fora de cena sem motivo do estado do NPC é recusada (NPC_NO_MOTIVE;
+        histórico: 50 de 61 na klein, 0 de 21 no Grok); sem caminho para a notícia chegar ao PC, aviso (NPC_NO_VECTOR; 23 de
+        61 e 5 de 21), salvo o lance 'nada'. Em cena, nada disso: o PC vê."""
+        from unittest import mock
+
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", self.DAVI)])
+        acts = {"npc": "npc_davi", "decision": "cava sob o carvalho", "uses_knowledge": [], "perceived": [], "initiative": True}
+        self.assert_refused("NPC_NO_MOTIVE", npc_decisions=[acts])
+        self.assert_refused("NPC_NO_MOTIVE", npc_decisions=[dict(acts, motive=["G9"])])  # não é dele
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        with mock.patch("engine.apply.initiative_move", return_value=("avanco", "avança")):
+            self.assertIn("NPC_NO_VECTOR", warns(self.play(npc_decisions=[dict(acts, motive=["i1"])])))
+            dig = {"type": "social", "summary": "Davi cava sob o carvalho", "actors": ["npc_davi"], "location": "loc_ars",
+                   "witnesses": ["npc_davi", "npc_carla"], "importance": 3, "offscreen": True}
+            self.assertNotIn("NPC_NO_VECTOR", warns(self.play(events=[dig], npc_decisions=[dict(acts, motive=["i1"])])))
+        with mock.patch("engine.apply.initiative_move", return_value=("nada", "nada visível")):
+            self.assertNotIn("NPC_NO_VECTOR", warns(self.play(npc_decisions=[dict(acts, motive=["i1"])])))
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "chama Ana", "uses_knowledge": [], "perceived": [],
+                                  "initiative": True}])  # em cena: sem motivo citado passa
+
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
         vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""
@@ -318,8 +370,9 @@ class TickTest(SandboxCase):
         novo (13 NPCs no dia 162007). Cada NPC tem a sua fase no ciclo (social.json#npc_initiative)."""
         self.advance(5)
         cast = ["npc_bruno", "npc_carla", "npc_davi"]
-        self.play(npc_decisions=[{"npc": n, "decision": "segue o plano", "uses_knowledge": [], "perceived": [],
-                                  "initiative": True} for n in cast])
+        treasure = self.load("knowledge/npc_davi.json")["items"][0]["id"]  # Davi age fora de cena: cita o motivo (NPC_NO_MOTIVE)
+        self.play(npc_decisions=[{"npc": n, "decision": "segue o plano", "uses_knowledge": [treasure] if n == "npc_davi" else [],
+                                  "perceived": [], "initiative": True} for n in cast])
         days = {self.load(f"agent_state/{n}.json")["next_initiative"]["day"] for n in cast}
         self.assertGreater(len(days), 1)
 

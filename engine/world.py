@@ -15,6 +15,7 @@ import hashlib
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .domain import fame_records
+from .knowledge import own_items
 from .sm_rules import _ids, rewards_paid
 
 SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
@@ -154,6 +155,95 @@ def forgotten_offstage(c: Campaign) -> str | None:
     return best[1] if best else None
 
 
+def linked_npcs(c: Campaign, npc: str) -> dict[str, str | None]:
+    """Quem o NPC tem ligado no estado: aresta de relação com outro NPC (None) ou a mesma facção (o id dela). Vivos."""
+    pc = c.meta.get("player_character")
+    out: dict[str, str | None] = {e["to"]: None for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or []
+                                  if e.get("to") and e["to"] != pc}
+    for fid, f in c.factions().items():
+        if npc in (f.get("members") or []):
+            for m in f["members"]:
+                out.setdefault(m, fid)
+    return {n: why for n, why in out.items() if n not in (npc, pc) and c.character(n) and c.character(n).get("status") != "dead"}
+
+
+def motive_refs(c: Campaign, npc: str) -> set[str]:
+    """O que vale como motivo citado (--motive) de uma iniciativa fora de cena: objetivo (G…), intenção (i1, i2…), 'plano',
+    evento do ledger (E…), facção dele, NPC ligado e o PC se há vínculo; o K vai em --uses (rules/social.json#npc_initiative)."""
+    st = c.load(f"agent_state/{npc}.json", {})
+    refs = {g.get("id") for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id")}
+    refs |= {f"i{k}" for k in range(1, len(st.get("intentions") or []) + 1)} | ({"plano"} if st.get("plan") else set())
+    linked = linked_npcs(c, npc)
+    refs |= set(linked) | {f for f in linked.values() if f}
+    pc = c.meta.get("player_character")
+    return refs | ({pc} if bond_with_pc(c, npc) is not None else set())
+
+
+NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")
+
+
+def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str]:
+    """O lance da iniciativa fora de cena, sorteado pelos pesos (rules/social.json#npc_initiative.moves) entre os que o estado
+    do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)"""
+    weights = (c.universe.rules("social").get("npc_initiative") or {}).get("moves") or {}
+    pool = [m for m in initiative_moves(c, npc, away) for _ in range(int(weights.get(m[0], 1)))]
+    seed = (c.load(f"agent_state/{npc}.json", {}).get("next_initiative") or {}).get("day") or 0
+    return pool[int(hashlib.md5(f"{npc}:{seed}".encode()).hexdigest(), 16) % len(pool)] if pool else NOTHING
+
+
+def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[str, str]]:
+    """Os lances que o estado do NPC sustenta, cada um com o motivo a citar (decisão do autor, 2026-10-22). O engine nunca
+    inventa motivo: o impulso da ameaça limita os lances (Apocalypse World), e justificativa escrita depois sai plausível e
+    falsa (Turpin 2023). ``away``: o gatilho fora de cena (nem procurar o PC nem 'nada': o mundo parou e algo tem de andar)."""
+    rules = c.universe.rules("social")
+    ni = rules.get("npc_initiative") or {}
+    st = c.load(f"agent_state/{npc}.json", {})
+    pc = c.meta.get("player_character")
+    name = lambda n: ((c.character(n) or {}).get("profile") or {}).get("name") or n  # noqa: E731
+    ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
+    eligible: list[tuple[str, str]] = []
+    _, step = npc_wants(st)
+    goal = next((g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"),
+                None)
+    ref = want = None
+    if step:
+        ref, want = (st.get("plan") or {}).get("goal") or "plano", step
+    elif st.get("intentions"):
+        ref, want = "i1", st["intentions"][0]
+    elif goal:
+        ref, want = goal["id"], goal.get("text")
+    if ref:
+        eligible.append(("avanco", f"avança o próprio plano: {want} (motivo: {ref}); desfecho incerto = check com a ficha dele, e "
+                                   f"a falha é revés"))
+    linked = linked_npcs(c, npc)
+    if linked:  # quem agiu por último no mundo: o assunto que está andando
+        last = {a: e.get("id") or "" for e in ledger for a in e.get("actors") or [] if a in linked}
+        who = max(linked, key=lambda n: (last.get(n, ""), n))
+        via = linked[who]
+        eligible.append(("contato", f"mexe com {name(who)} ({who}), ligado {'pela ' + via if via else 'por relação'}: aliança, "
+                                    f"pedido, atrito ou recrutamento, pelo que ele quer (motivo: {who})"))
+        known = {i.get("event") for i in own_items(c, npc)}
+        today = c.today()
+        fresh = [e for e in ledger if set(linked) & set(e.get("actors") or []) and e.get("id") and e["id"] not in known
+                 and npc not in (e.get("actors") or []) + (e.get("witnesses") or [])
+                 and today - int(e.get("day") or 0) <= int(ni.get("discovery_days", 30))]
+        if fresh:
+            e = max(fresh, key=lambda e: (int(e.get("importance") or 0), e["id"]))
+            said = e.get("summary") or ""
+            eligible.append(("descoberta", f"descobre o que não viu: {e['id']} «{said[:100] + ('…' if len(said) > 100 else '')}» "
+                                           f"(motivo: {e['id']}); grave como ele soube"))
+        enemies = [e["to"] for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or []
+                   if e.get("to") in linked and e.get("attitude") == "hostile"]
+        if enemies:
+            eligible.append(("dramatica", f"situação dramática com {name(enemies[0])} ({enemies[0]}): vingança, súplica, "
+                                          f"rivalidade ou revolta, pelo que um quer do outro (motivo: {enemies[0]})"))
+    if away:
+        return eligible
+    if (bond_with_pc(c, npc) or 0) >= int((rules.get("cast_rotation") or {}).get("bond_at_least", 2)):
+        eligible.append(("procura_pc", f"procura o PC pelo que quer dele (motivo: {pc})"))
+    return eligible + [NOTHING]
+
+
 def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]:
     """NPCs com iniciativa vencida até ``day`` às ``minute``: (id, presente na cena). Morto não age. Sem agenda, vence logo
     (SM §38, presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com
@@ -181,9 +271,10 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     return [(n, n in present) for n in due if c.character(n) and c.character(n).get("status") != "dead"]
 
 
-def initiative_lines(pairs: list[tuple[str, bool]]) -> list[str]:
-    return [f"Iniciativa vencida: {npc} {'age em cena (está presente)' if in_scene else 'age fora de cena'} (skill rpg-npc-act)"
-            for npc, in_scene in pairs]
+def initiative_lines(c: Campaign, pairs: list[tuple[str, bool]]) -> list[str]:
+    return [f"Iniciativa vencida: {npc} age em cena (está presente) (skill rpg-npc-act)" if in_scene else
+            f"Iniciativa vencida: {npc} age fora de cena — lance: {initiative_move(c, npc)[1]}; cite o motivo (--motive ou "
+            f"--uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)" for npc, in_scene in pairs]
 
 
 def next_initiative_day(npc: str, day: int, interval: int) -> int:
@@ -292,7 +383,7 @@ def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int
         c.stage("agent_state/world.json", ws)
     before = initiative_due(c, end_abs, start_minute)
     return {"events": events, "knowledge": [], "report": report,
-            "pending": initiative_lines([p for p in initiative_due(c, end_abs, minute) if p not in before])}
+            "pending": initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before])}
 
 
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
@@ -370,7 +461,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
-    pending += initiative_lines(initiative_due(c, end_abs, int(end_clock.get("minute", 0))))
+    pending += initiative_lines(c, initiative_due(c, end_abs, int(end_clock.get("minute", 0))))
     pending += anomaly_reaction_due(c)
     pending += monopoly_reaction_due(c)
     pending += attraction_reaction_due(c)

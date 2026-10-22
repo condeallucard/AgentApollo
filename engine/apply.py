@@ -26,8 +26,8 @@ from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, next_initiative_day, npc_wants, recovery_due,
-                    rested, rumor_reach, scheduled_tick)
+from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, initiative_move, motive_refs, next_initiative_day,
+                    recovery_due, rested, rumor_reach, scheduled_tick)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -1224,6 +1224,7 @@ def npc_moved(turn: dict, d: dict) -> bool:
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
+    present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1257,6 +1258,8 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                  f"evento deste turno; descrição vai na decisão)")
             elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
+        if d.get("initiative") and present and npc not in present:
+            _check_offstage_initiative(c, turn, rep, where, d, event_ids)
         rel = f"agent_state/{npc}.json"
         state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
                                    "next_initiative": None, "last_decision": None, "reflections": []})
@@ -1281,6 +1284,34 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                        f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede "
                                        f"(agents/npc.md; rules/social.json#npc_in_scene)")
         c.stage(rel, state)
+
+
+def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str, d: dict, event_ids: list[str]) -> None:
+    """Iniciativa fora de cena: o motivo citado vem do estado dele (recusa) e a notícia tem vetor até o PC (aviso), salvo o
+    lance 'nada' (rules/social.json#npc_initiative.moves_note; decisão do autor, 2026-10-22: o NPC do engine nunca age sem um
+    motivo que a história explique)."""
+    npc, pc = d["npc"], c.meta.get("player_character")
+    refs = [str(r) for r in d.get("motive") or []]
+    allowed = motive_refs(c, npc)
+    bad = [r for r in refs if r not in allowed and not (re.fullmatch(r"E\d+|@\d+", r) and _resolve_event(turn, r, event_ids, c))]
+    move, line = initiative_move(c, npc)
+    if bad:
+        rep.error("NPC_NO_MOTIVE", f"{where}: {', '.join(bad)} não é motivo gravado de {npc} (vale: objetivo, intenção i1…, plano, "
+                                   f"evento E…, facção dele, NPC ligado: {', '.join(sorted(allowed)[:8])})")
+    elif not refs and not d.get("uses_knowledge"):
+        rep.error("NPC_NO_MOTIVE", f"{where}: {npc} age fora de cena com 'initiative' sem motivo citado: o porquê vem do estado "
+                                   f"dele, --uses K… ou --motive <objetivo|i1|plano|E…|facção|ligado>; o lance sorteado: {line} "
+                                   f"(rules/social.json#npc_initiative)")
+    if move == "nada":
+        return
+    seen = any(set(e.get("witnesses") or []) - {npc, pc} or e.get("public_summary")
+               for e in turn.get("events") or [] if npc in (e.get("actors") or []))
+    told = any(k.get("holder") not in (npc, pc) for k in turn.get("knowledge_changes") or [])
+    scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
+                    for o in turn.get("state_changes") or [])
+    if not (seen or told or scheduled or turn.get("rumors")):
+        rep.warn("NPC_NO_VECTOR", f"{where}: o que {npc} fez fora de cena não tem caminho até o PC: testemunha além dele, alguém "
+                                  f"que fica sabendo (know), rumor ou agendado (Sylvester: só existe o que chega ao jogador)")
 
 
 # ---------------------------------------------------------------- conhecimento, fatos, rumores
@@ -1644,10 +1675,9 @@ def _offstage_line(c: Campaign, n: int, limit: int) -> str:
             "notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)")
     if not npc:
         return head + "nenhum NPC ausente tem motivo próprio: uma facção ou o próprio lugar age; " + tail
-    wants, step = npc_wants(c.load(f"agent_state/{npc}.json"))
     name = ((c.character(npc) or {}).get("profile") or {}).get("name") or npc
-    return (head + f"{name} ({npc}), o ausente que decidiu há mais tempo, dá um passo no próprio plano, longe do PC (quer: "
-            f"{'; '.join(wants) or 'nada gravado'}" + (f"; plano: {step}" if step else "") + "); " + tail)
+    return (head + f"{name} ({npc}), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: "
+            f"{initiative_move(c, npc, away=True)[1]}; " + tail)
 
 
 def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:

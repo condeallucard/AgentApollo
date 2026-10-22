@@ -640,6 +640,8 @@ sem virar o dia), `config` (mescla em `campaign.json#config` pelo JSON Merge
 Patch, RFC 7396: objeto mescla fundo, `null` apaga, lista e valor trocam; aceito só em `creation.*` ou `meta.config`),
 `npc_decisions[].uses_knowledge` (ids K…, ou `@k<n>` = o n-ésimo `knowledge_changes` do turno),
 `events[].fulfills` / `npc_decisions[].fulfills` (fecha o agendado `SCH…` que a cena jogou),
+`npc_decisions[].motive` (o porquê da iniciativa fora de cena, do estado dele: objetivo `G…`, intenção `i1`, `plano`,
+evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, `NPC_NO_MOTIVE`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e

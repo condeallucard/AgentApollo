@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due, npc_wants
+from .world import anomaly_reaction_due, initiative_due, initiative_move, npc_wants
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -151,6 +151,7 @@ def recap(c: Campaign) -> dict:
         "quests": quests,
         "npc_initiative_due": due,
         "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
+        "npc_initiative_moves": {npc: initiative_move(c, npc)[1] for npc, in_scene in due_pairs if not in_scene},
         "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
         "pending_turns": pending_turns,
@@ -223,6 +224,7 @@ def recap_text(data: dict) -> str:
     if data["npc_initiative_due"]:
         lines.append("🎬 Iniciativa vencida: " + ", ".join(
             n + (" (em cena)" if n in data["npc_initiative_in_scene"] else "") for n in data["npc_initiative_due"]))
+        lines += [f"   {n} — lance: {move}" for n, move in data.get("npc_initiative_moves", {}).items()]
     if data["turns_since_npc_initiative"] >= data["npc_initiative_every_turns"]:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:
