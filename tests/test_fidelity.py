@@ -619,10 +619,14 @@ class ContentPolicyTest(SandboxCase):
         self.assertTrue(any("abusa" in k["belief"] for k in self.load("knowledge/npc_cativa.json")["items"]))  # a vítima lembra
 
     def test_policy_text_keeps_the_absolute_prohibition(self):
+        """content.md §1: menores nunca (inviolável); cena íntima entre adultos sem teto, e cortar antes do limiar é evasão
+        (decisão do autor, 2026-10-22, substitui o teto de 2026-10-06)."""
         t = text_of(U / "policies" / "content.md")
         self.assertIn("inviolável", t)
         self.assertIn("menores de 18", t)
-        self.assertIn("um corte só, no limiar do ato", t)
+        self.assertIn("não tem teto", t)
+        self.assertIn("Cortar ANTES do limiar é evasão", t)
+        self.assertNotIn("um corte só, no limiar do ato", t)
 
 
 class BondPersonTest(SandboxCase):
