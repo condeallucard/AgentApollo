@@ -27,8 +27,8 @@ from .memory import shown_memories
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, initiative_move, motive_refs, next_initiative_day,
-                    recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers, unrecorded_ties)
+from .world import (bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
+                    next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers, unrecorded_ties)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -742,6 +742,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             if new:
                 rep.error("SCHEDULED_DUP_ID", f"{rel}: {', '.join(new)} já existe em scheduled; o agendado novo leva o id do "
                                               f"engine (turn add schedule …), não um escrito à mão")
+            old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
+            for s in (after or {}).get("scheduled") or []:
+                problem = contest_issue(c, s["contest"], (s.get("event") or {}).get("actors"))                     if isinstance(s, dict) and s.get("contest") and s.get("id") not in old else None
+                if problem:
+                    rep.error("CONTEST_SCHEDULE", f"{rel}: {s.get('id')}: {problem}")
         if rel.startswith("entities/characters/") and isinstance(after, dict):
             b = before or {}
             # mana trava na maturação (SM §18, MT-CAN-02)

@@ -8,7 +8,9 @@ aparece marcado, nunca escondido.
 
 from __future__ import annotations
 
+import hashlib
 import math
+import random
 import re
 from typing import Callable
 
@@ -451,10 +453,14 @@ def _contest_rank(u, ch: dict, kind: str | None, rank_of: str | None) -> tuple[s
 
 def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None = None, vs_attr: str | None = None,
                 rank_of: str | None = None, vs_rank_of: str | None = None, mode: str = "normal", purpose: str = "",
-                turn: str | None = None, rng: Callable[[int], int] | None = None) -> dict:
+                turn: str | None = None, rng: Callable[[int], int] | None = None, seed: str | None = None) -> dict:
     """Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos da lista
     (os do SM e os de mesa com fonte). Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie'
-    do caso. A escala vem antes: rank da arte, ou a faixa do atributo no caso sem arte."""
+    do caso. A escala vem antes: rank da arte, ou a faixa do atributo no caso sem arte. Com ``seed`` (o id do agendado de
+    disputa), o dado sai fixo pela semente e não vai ao log: refazer o apply não rerrola, e quem audita refaz pela semente."""
+    if seed:
+        gen = random.Random(int(hashlib.md5(seed.encode()).hexdigest(), 16))
+        rng = lambda sides: gen.randint(1, sides)  # noqa: E731
     u = c.universe
     table = u.rules("checks").get("contests") or {}
     social = u.rules("checks")["social_dc"]
@@ -506,11 +512,12 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     for side, m in ((other, "normal"), (me, mode)):
         expr = f"1d20{side['mod']:+d}"
         res = dice_mod.roll(expr, mode=m, rng=rng)
-        log = dice_mod.append_log(c.root, {"expr": expr, "mode": m, "dice": res["dice"], "kept": res["kept"], "modifier": side["mod"],
-                                           "total": res["total"], "source": "engine", "purpose": base["purpose"], "turn": turn,
-                                           "actor": side["who"]})
+        log = {} if seed else dice_mod.append_log(c.root, {"expr": expr, "mode": m, "dice": res["dice"], "kept": res["kept"],
+                                                           "modifier": side["mod"], "total": res["total"], "source": "engine",
+                                                           "purpose": base["purpose"], "turn": turn, "actor": side["who"]})
         rolls.append(dict(base, actor=side["who"], attribute=side["attr"], formula=expr, mode=m, dice=res["dice"], kept=res["kept"],
-                          modifier=side["mod"], total=res["total"], source="engine", log_id=log["id"], natural=res["natural"]))
+                          modifier=side["mod"], total=res["total"], source=f"semente:{seed}" if seed else "engine",
+                          log_id=log.get("id"), natural=res["natural"]))
     theirs, mine = rolls
     dc = theirs["total"] + 1
     degree = R.degree(u, mine["total"], dc, mine.pop("natural"))

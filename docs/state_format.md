@@ -490,6 +490,12 @@ recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH�
 SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
 vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19,
 achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o agendado que passou vira evento, como sempre.
+Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
+(`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como
+qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a ficha dos dois, com semente fixa pelo id
+(não vai ao `dice/log.jsonl`: refazer o `apply` não rerrola), grava o vencedor e o 🎲 em `event.contest`
+(`case`, `winner`, `line`) e deixa a pendência ao GM: o que muda, o que cada lado sabe e o vetor até o PC
+(`rules/social.json#npc_contest`).
 
 ## `quests/<id>.json` e `threads.json`
 

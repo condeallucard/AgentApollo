@@ -17,6 +17,7 @@ import re
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .domain import fame_records
+from .errors import EngineError
 from .knowledge import own_items
 from .sm_rules import _ids, rewards_paid
 
@@ -294,7 +295,9 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
                    if e.get("to") in linked and e.get("attitude") == "hostile"]
         if enemies:
             eligible.append(("dramatica", f"situação dramática com {name(enemies[0])} ({enemies[0]}): vingança, súplica, "
-                                          f"rivalidade ou revolta, pelo que um quer do outro (motivo: {enemies[0]})"))
+                                          f"rivalidade ou revolta, pelo que um quer do outro (motivo: {enemies[0]}); se os "
+                                          f"dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está "
+                                          f"em jogo>\" --contest <caso> --actors {npc},{enemies[0]})"))
     if away:
         return eligible
     if (bond_with_pc(c, npc) or 0) >= int((rules.get("cast_rotation") or {}).get("bond_at_least", 2)):
@@ -381,7 +384,49 @@ def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict |
     return out
 
 
-def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: list, report: list) -> bool:
+def contest_issue(c: Campaign, case: str, actors) -> str | None:
+    """Por que um agendado de disputa não serve: caso fora de rules/checks.json#contests ou sem dois lados com ficha."""
+    cases = [k for k, v in (c.universe.rules("checks").get("contests") or {}).items() if isinstance(v, dict)]
+    if case not in cases:
+        return f"caso fora da lista: {case} ({', '.join(cases)}; rules/checks.json#contests)"
+    who = list(actors or [])
+    if len(who) != 2 or who[0] == who[1] or not all(c.character(x) for x in who):
+        return f"--actors com os dois lados, cada um com ficha (veio: {', '.join(who) or 'nada'})"
+    return None
+
+
+def _contest(c: Campaign, s: dict, report: list, pending: list) -> None:
+    """Disputa entre NPCs com prazo que vence sem o PC (Nemesis; decisões do autor, 2026-10-22): o engine rola o caso de
+    rules/checks.json#contests com a ficha dos dois, semente fixa pelo id do agendado, põe vencedor e 🎲 no evento, e o GM
+    grava o que muda. O que está em jogo é do GM; o engine nunca o inventa."""
+    from .checks import run_contest
+
+    ev = s.setdefault("event", {})
+    a, b = (list(ev.get("actors") or []) + [None, None])[:2]
+    name = lambda x: ((c.character(x) or {}).get("profile") or {}).get("name") or x  # noqa: E731
+    dead = [name(x) for x in (a, b) if (c.character(x) or {}).get("status") == "dead"]
+    if dead:
+        report.append(f"⚔️ disputa {s.get('id')} sem dado: {', '.join(dead)} morreu antes do prazo")
+        pending.append(f"Disputa {s.get('id')} ({s.get('description')}): {', '.join(dead)} morreu antes do prazo — grave o "
+                       f"que fica com o outro lado e o caminho da notícia até o PC")
+        return
+    try:
+        res = run_contest(c, a, s["contest"], b, seed=s.get("id"), purpose=f"disputa: {s.get('description')}")
+    except EngineError as exc:
+        report.append(f"⚔️ disputa {s.get('id')} sem resolução ({exc.message}): o agendado sai como evento comum")
+        return
+    roll = res["roll"]
+    won = None if roll.get("margin") == 0 else (a, b) if roll["degree"] in ("success", "critical_success", "auto_success") else (b, a)
+    said = f"{name(won[0])} vence {name(won[1])}" if won else f"{name(a)} e {name(b)} empatam ({res.get('tie', '')})"
+    ev["summary"] = f"{said} na disputa ({s['contest']}): {s.get('description')}"
+    ev["contest"] = {"case": s["contest"], "winner": won[0] if won else None, "line": res["line"]}
+    report.append(f"⚔️ disputa sem o PC: {res['line']}")
+    pending.append(f"Disputa {s.get('id')} ({s.get('description')}): {said} — grave o que muda (posto, plano, humor de cada "
+                   f"um, a relação entre eles), o que cada lado sabe e o caminho da notícia até o PC (rumor, quem fica "
+                   f"sabendo); consequência natural, nunca punição")
+
+
+def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: list, report: list, pending: list) -> bool:
     """Agendado vencido dispara. Com ``at`` (período de ``calendar.json#day_periods``), só quando o relógio chega ao
     começo do período; sem ``at``, na virada do dia. Vencido hoje onde o PC está (ficha, ou cena com ele presente) é
     cena: vira lembrete e o evento sai do turno que a joga (achado klein_caelwyn T000125: o conselho "de manhã" fechado à meia-noite)."""
@@ -396,6 +441,8 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
         if s.get("status") == "due" and day < end_abs:  # o dia virou sem a cena: acontece sem o PC (mundo vivo)
             s["status"], s["missed"], fired = "done", True, True
             report.append(f"📅 passou sem cena (aconteceu sem o PC): {s.get('description')} ({s.get('id')})")
+            if s.get("contest"):
+                _contest(c, s, report, pending)
             _offscreen(s, day, events)
             continue
         if s.get("status") != "pending" or day > end_abs:
@@ -412,10 +459,14 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
             # vencido até a cena: o pedaço que a joga fecha (achado do Grok Bot, dante T000033–T000034; decisão do autor, 2026-10-19)
             s["status"], s["reminder"] = "due", True
             report.append(f"📅 venceu, com o PC no lugar: {s.get('description')} — é cena: jogue quando couber; o evento ou a "
-                          f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)")
+                          f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)"
+                          + (f"; a disputa: check --disputa {s['contest']} --actor {ev['actors'][0]} --vs {ev['actors'][1]}"
+                             if s.get("contest") and len(ev.get("actors") or []) == 2 else ""))
             continue
         s["status"] = "done"
         report.append(f"📅 agendado: {s.get('description')}")
+        if s.get("contest"):
+            _contest(c, s, report, pending)
         _offscreen(s, day, events)
     return fired
 
@@ -437,11 +488,12 @@ def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int
     events: list[dict] = []
     report: list[str] = []
     minute = int(end_clock.get("minute", 0))
-    if _fire_scheduled(c, ws, end_abs, minute, events, report):
+    pending: list[str] = []
+    if _fire_scheduled(c, ws, end_abs, minute, events, report, pending):
         c.stage("agent_state/world.json", ws)
     before = initiative_due(c, end_abs, start_minute)
     return {"events": events, "knowledge": [], "report": report,
-            "pending": initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before])}
+            "pending": pending + initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before])}
 
 
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
@@ -501,7 +553,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
 
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
-    _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report)
+    _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report, pending)
     ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
     c.stage("agent_state/world.json", ws)
 

@@ -55,7 +55,7 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
 | `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
 | `rumor <afirmação> --origin <loc>` · `--about` `--event @n\|E…` `--accurate` `--as <nome do PC>` `--since <dia\|-N\|"-4 anos">` | `rumors` | o alcance (`rumor_reach`); `@n` vira o evento deste turno; `--since` (rumor antigo) entrega na hora o que o tempo já cobriu |
-| `schedule <dia\|+N\|"+2 estações"> <descrição>` · `--at <período>` `--agenda` `--type` `--location` `--actors` `--importance` | op `append` em `agent_state/world.json#scheduled` | o id `SCH…`; `--agenda` = o PC sabe, vai ao 📅 do cabeçalho |
+| `schedule <dia\|+N\|"+2 estações"> <descrição>` · `--at <período>` `--agenda` `--type` `--location` `--actors` `--importance` `--contest <caso>` | op `append` em `agent_state/world.json#scheduled` | o id `SCH…`; `--agenda` = o PC sabe, vai ao 📅 do cabeçalho; `--contest` = disputa entre os dois de `--actors` (caso de `rules/checks.json#contests`) que o tick rola no prazo sem o PC |
 | `thread <id> <título> --nature <n> --hook <…>` · `--clock N` `--cadence D` `--on-complete` `--related` | op `append` em `threads.json` | `status: active`, `filled: 0`, o próximo tique |
 | `menu <1> <2> <3> <4> <5>` · `--free` | `menu` | `6. Outra ação (descreva)` |
 | `set <campo> <valor>` · `--from arq` `--append` | qualquer outro campo do registro (`intent.summary`, `resolution`, `scene.location`, `memory.episodic`, `time.advance_minutes`, `narrative`…) | lista por vírgula em `mentions`, `scene.present`, `intent.targets`, `consulted`, `content_flags` |

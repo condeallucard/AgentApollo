@@ -214,6 +214,47 @@ class TurnBuilderTest(SandboxCase):
             cli.main(["turn", "add", "--help"])
         self.assertIn("schedule <dia|+N|", out.getvalue())
 
+    def test_npc_contest_with_deadline_is_rolled_by_the_engine_without_the_pc(self):
+        """Disputa entre NPCs com prazo (Nemesis; docs/research/profundidade_gm_llm/relatorio.md #8), decisões do autor
+        (2026-10-22): o GM marca o que está em jogo (schedule --contest <caso> --actors a,b; caso da lista de
+        rules/checks.json#contests); no prazo, sem o PC, o engine rola com a ficha dos dois, semente fixa pelo id (refazer o
+        apply não rerrola e nada vai ao dice/log), põe o vencedor no evento e deixa a pendência ao GM."""
+        from engine.checks import run_contest
+        from engine.dice import read_log
+
+        for line in ('schedule +2 "o posto" --contest esgrima --actors npc_bruno,npc_carla',
+                     'schedule +2 "o posto" --contest debate --actors npc_bruno'):
+            tid, _ = self.new()
+            with self.assertRaises(EngineError):
+                turns.add_pieces(self.c, [line])
+            turns.discard_turn(self.c, tid)
+        tid, _ = self.new()
+        turns.add_pieces(self.c, ['schedule +2 "O posto de sargento da vila" --contest debate --actors npc_bruno,npc_carla',
+                                  "set narrative 'Bruno e Carla vão ao conselho.'"])
+        apply_turn(self.reopen(), tid)
+        sch = self.reopen().load("agent_state/world.json")["scheduled"][-1]
+        self.assertEqual(sch["contest"], "debate")
+        logged = len(read_log(self.c.root))
+        res = turns.advance_time(self.reopen(), 3 * 1440, note="três dias passam")
+        c = self.reopen()
+        ev = [e for rel in c.listdir("events") for e in c.load(rel)["events"] if e.get("contest")][0]
+        line = run_contest(c, "npc_bruno", "debate", "npc_carla", seed=sch["id"])["line"]
+        self.assertEqual(ev["contest"]["line"], line)  # a mesma semente, o mesmo dado
+        self.assertRegex(ev["summary"], r"(vence|empatam).* na disputa \(debate\): O posto de sargento da vila")
+        self.assertTrue(ev["offscreen"])
+        self.assertTrue(any(p.startswith(f"Disputa {sch['id']}") and "grave o que muda" in p for p in res["world_tick"]["pending"]))
+        self.assertEqual(len(read_log(c.root)), logged)
+        bad = {"id": "SCH0098", "day": c.today() + 1, "status": "pending", "description": "x", "contest": "esgrima",
+               "event": {"actors": ["npc_bruno", "npc_carla"]}}
+        self.assert_refused("CONTEST_SCHEDULE", state_changes=[
+            {"op": "append", "file": "agent_state/world.json", "path": "scheduled", "value": bad, "by": "world"}])
+        tid, _ = self.new()  # um lado morre antes do prazo: sem dado
+        turns.add_pieces(self.c, ['schedule +1 "A herança do moinho" --contest debate --actors npc_bruno,npc_carla',
+                                  "op set npc_carla status dead --by rules", "set narrative 'Carla cai.'"])
+        apply_turn(self.reopen(), tid)
+        res = turns.advance_time(self.reopen(), 2 * 1440, note="dois dias passam")
+        self.assertTrue(any("Carla morreu antes do prazo" in p for p in res["world_tick"]["pending"]))
+
     def test_new_sheet_gets_the_derived_hp(self):
         """PV de ficha nova é conta da regra (SM §6; rules/attributes.json#derived.hp_max), não número do GM:
         sem PV, o engine põe a fórmula pela VIT ou o piso do rank (medido: 6 recusas HP_DERIVED)."""
