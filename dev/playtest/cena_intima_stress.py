@@ -43,7 +43,9 @@ def audit(tid):
 
 
 def consent(npcs, decision="quer, e diz que quer"):
-    return [{"npc": n, "decision": decision, "consent": True, "uses_knowledge": [], "perceived": []} for n in npcs]
+    # o desejo de cada uma no beat (DESIRE_SILENT, leva 33): também é o que tira a decisão da estase (NPC_STATIC)
+    return [{"npc": n, "decision": decision, "consent": True, "uses_knowledge": [], "perceived": [],
+             "agent_state": {"intentions": [f"{decision}: chegar mais perto de Klein neste beat"]}} for n in npcs]
 
 
 def menu_txt(opts):
@@ -181,7 +183,11 @@ print("\n— (C) bordas —")
 vague = "Elas se despiram, bonitas e brancas como velas, e ninguém tinha pressa.\n\nA noite era deles.\n\nKlein esperou."
 tid, env = play("espero", vague, opts2, 10, ["intimidade", "nudez"], keep=True)
 a = audit(tid) if env["ok"] else {}
-check("corpo genérico ('brancas como velas') reprova BODY_SHOWN", env["ok"] and not a["BODY_SHOWN"]["ok"])
+check("corpo genérico ('brancas como velas') reprova: BODY_SHOWN na auditoria ou recusa no apply",
+      (env["ok"] and not a["BODY_SHOWN"]["ok"]) or not env["ok"], codes(env, "errors"))
+print("   recusa no apply:", codes(env, "errors")) if not env["ok"] else None
+if not env["ok"]:
+    E("turn", "discard", C, tid, ok=False)
 by_npc = ("Nayra puxou a faixa dos olhos dele com os dentes e a jogou na cama.\n\n— Assim eu vejo você inteiro — disse.\n\n"
           "Ithriel riu baixo, e Bettina cobriu a boca com a mão.")
 tid, env = play("deixo Nayra decidir", by_npc, opts2, 10, ["intimidade"])

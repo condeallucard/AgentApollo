@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 35 primeiro (laço entre NPCs NPC_TIE_UNRECORDED + linha 'entre eles' no 🫂; disputa com prazo schedule --contest rolada pelo tick com semente fixa; registro docs/research/profundidade_gm_llm/relacoes_e_disputa.md). Perguntar ao autor se colou o OOC novo (dev/ooc-pendente.md) no SESSÃO; apagar o arquivo quando ele confirmar. Espera: recomendação 6 (medir python3 -m engine narration <c> --depth --last 40 nas duas mesas depois de ~20 turnos novos na klein, que está no T000215; medir junto arestas NPC↔NPC e disputas marcadas; a dante pela cópia do origin/mestre-grokbot); hierarquia com vagas depois de ver a disputa usada. Grok sem crédito, lido até 3fb2ddb. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-22 04:53 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 36 primeiro (oráculo da taverna do T000223: certo fora do dado, ORACLE_CERTAIN, NÃO no escopo; cena íntima sem teto; simulação jogada em dev/playtest/relacoes_sim.py, transcript em dev/playtest/relacoes/transcript.md), depois o 35. Perguntar ao autor se colou o OOC (dev/ooc-pendente.md: retcon dos fatos F0210, F0211, F0213 e K1355–K1358 com as peças testadas); apagar quando ele confirmar. Achado aberto novo: NPC que entra na cena no turno ganha NPC_MEMORY_IGNORED sem o 🫂 dele. Espera: recomendação 6 (medir --depth depois de ~20 turnos na klein). Seguem esperando: j3 (T07) e os 3 achados dele, F6. Grok sem crédito, lido até 3fb2ddb. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-22 23:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

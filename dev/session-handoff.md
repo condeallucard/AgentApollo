@@ -355,6 +355,20 @@
    **OOC do SESSÃO: `dev/ooc-pendente.md`** (perguntar se colou; apagar quando confirmar). **Espera:** a recomendação 6 (medir
    `--depth` depois de ~20 turnos na klein, junto com as arestas NPC↔NPC e as disputas marcadas); a hierarquia com vagas
    (depois de ver a disputa usada). Seguem esperando: j3 (T07) e os 3 achados dele, F6. Grok sem crédito, lido até `3fb2ddb`.
+36. **2026-10-22, noite: o oráculo da taverna (klein T000223) e a cena sem teto (feito, no `main`).** O jogador pediu "taverna
+   quase bordel"; o GM rolou `certo` 90% (regra "na dúvida sobre algo comum, a faixa é `certo`", do achado T000074), saiu 96,
+   perguntou de novo no cais (NÃO) e alargou os dois NÃO para a cidade (F0213). O autor sentiu que "o Dev matou o RPG". Decisões
+   pelo pop-up: o comum que o PC procura existe; `certo` sai do dado (`ORACLE_CERTAIN`, `rules/checks.json#oracle.no_dice`,
+   também no oráculo à mão do turno); o NÃO vale no escopo, sem alargar; na campanha, retcon só dos fatos (F0210, F0211, F0213,
+   K1355–K1358). **A pedido do autor, a cena íntima ficou sem teto** (`content.md` §1.1, `narration.md` §1-A, `erros_canonicos.md`
+   #10, `AGENTS.md` §13, `narration.json#act_cut_rule`): o ato é cena em beats, cortar no limiar é escolha, antes dele segue
+   evasão; o engine não mudou (já não proibia narrar o ato). **Antes de entregar, o autor exigiu simulação jogada:**
+   `dev/playtest/relacoes_sim.py` joga a klein do T000223 numa cópia pelos comandos do SESSÃO (retcon, Lene do degrau ao depois,
+   Mirabel do pátio ao casamento e às núpcias, o ato sem corte nas duas); 16/16, transcript em `dev/playtest/relacoes/transcript.md`.
+   O `cena_intima_stress.py` antigo foi posto em dia (27/27; o GM que grava o desejo a cada beat não trava no `NPC_STATIC`).
+   Achado novo aberto: NPC que entra na cena no turno ganha `NPC_MEMORY_IGNORED` sem o GM ter visto o 🫂 dele. **OOC do
+   SESSÃO em `dev/ooc-pendente.md`** (o retcon com as peças testadas; perguntar se colou). O autor disse que pode levar o
+   projeto a outra IA: o projeto segue agnóstico.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
