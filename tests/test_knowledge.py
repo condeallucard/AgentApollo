@@ -151,6 +151,26 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("Carla (npc_carla) · humor não gravado · quer: nada gravado", lines)
         self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
 
+    def test_npc_in_scene_deciding_without_what_he_remembers_is_warned(self):
+        """Recomendação 4 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o NPC
+        em cena que decide sem citar a lembrança que o bloco 🫂 mostrou dele sobre quem está ali ganha aviso com os K
+        (klein 60 de 67 nos últimos 40 turnos, Grok 0 de 76); o bloco marca '⏳ sem prazo' no NPC que quer algo e não tem
+        agendado (só no bloco: o Grok também não agenda)."""
+        from engine.memory import npc_lines
+
+        self.play(time={"advance_minutes": 1440})  # a chegada de Ana (sessão zero) vira lembrança de antes de hoje
+        arrival = self.kid("npc_bruno", "Ana chega")
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        warn = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]  # noqa: E731
+        self.assertIn(arrival, warn(self.play(npc_decisions=[dec]))[0])
+        self.assertFalse(warn(self.play(npc_decisions=[dict(dec, uses_knowledge=[arrival])])))
+        self.assertIn("Bruno (npc_bruno) · calmo · quer: proteger a vila · ⏳ sem prazo", "\n".join(npc_lines(self.reopen())))
+        due = {"id": "SCH0099", "day": self.reopen().today() + 3, "status": "pending", "description": "Bruno cobra o moleiro",
+               "event": {"type": "social", "summary": "Bruno cobra o moleiro", "actors": ["npc_bruno"], "location": "loc_vila",
+                         "importance": 3}}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
+        self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno)")[1].split("\n")[0])
+
     def test_npc_block_weighs_memories_and_merges_the_same_fact(self):
         """Recomendação 2 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): das
         lembranças de cada NPC, uma pela importância do evento de origem e o resto pela recência (o salvamento não perde
@@ -178,6 +198,10 @@ class KnowledgeTest(SandboxCase):
         dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
         warned = [("NPC_STATIC" in [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]]) for _ in range(3)]
         self.assertEqual(warned, [False, False, True])
+        # decisão do autor (2026-10-22): depois do aviso, a parada volta, salvo o motivo de ele não mudar (klein 75 de 79; Grok 0)
+        self.assert_refused("NPC_STATIC_UNEXPLAINED", npc_decisions=[dec])
+        self.play(npc_decisions=[dict(dec, keeps="Bruno não confia em forasteiro desde o incêndio do moinho")])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
         self.assertIn("--agent-state", next(w["message"] for w in self.play(npc_decisions=[dec, dec, dec])["warnings"]
                                             if w["code"] == "NPC_STATIC"))
         moved = dict(dec, agent_state={"mood": "desconfiado"})

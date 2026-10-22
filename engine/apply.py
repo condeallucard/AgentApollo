@@ -23,6 +23,7 @@ from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
+from .memory import shown_memories
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
@@ -1225,6 +1226,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                          k_index: dict[int, str]) -> None:
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
     present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    remembered_by: dict[str, list[dict]] | None = None  # as lembranças do bloco 🫂, só se alguém em cena decidir sem citar
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1260,6 +1262,14 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
         if d.get("initiative") and present and npc not in present:
             _check_offstage_initiative(c, turn, rep, where, d, event_ids)
+        if npc in present and not uses:  # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; Grok 0 de 76)
+            if remembered_by is None:
+                remembered_by = shown_memories(c, sorted(present))
+            remembered = remembered_by.get(npc)
+            if remembered:
+                rep.warn("NPC_MEMORY_IGNORED", f"{where}: {npc} decidiu sem o que lembra de quem está ali: "
+                                               f"{', '.join(i['id'] for i in remembered)} (bloco 🫂 do turn new); decida pelo que "
+                                               f"ele lembra e cite em --uses (agents/npc.md)")
         rel = f"agent_state/{npc}.json"
         state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
                                    "next_initiative": None, "last_decision": None, "reflections": []})
@@ -1277,12 +1287,20 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
         if static_after:
-            n = state["static_decisions"] = 0 if npc_moved(turn, d) else int(state.get("static_decisions") or 0) + 1
-            if n and n % static_after == 0:
+            before = int(state.get("static_decisions") or 0)
+            still = not npc_moved(turn, d)
+            if still and not d.get("keeps") and before >= static_after:
+                # decisão do autor, 2026-10-22: depois do aviso, muda ou diz por que não (klein 75 de 79; Grok 0)
+                rep.error("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
+                                                    f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
+                                                    f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
+            n = state["static_decisions"] = before + 1 if still and not d.get("keeps") else 0
+            if n == static_after:
                 rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
                                        f"quer mudou com o que viu? Grave na decisão (--agent-state '{{\"mood\": \"…\", "
-                                       f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede "
-                                       f"(agents/npc.md; rules/social.json#npc_in_scene)")
+                                       f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede; a "
+                                       f"próxima parada volta sem --keeps \"<motivo>\" (agents/npc.md; "
+                                       f"rules/social.json#npc_in_scene)")
         c.stage(rel, state)
 
 

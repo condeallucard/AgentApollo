@@ -37,13 +37,12 @@ def fixed_lines(c: Campaign) -> list[str]:
     return out
 
 
-def npc_lines(c: Campaign) -> list[str]:
-    """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
-    regras, o Grok lia isso a cada decisão e o DM daqui não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21)."""
+def shown_memories(c: Campaign, present: list[str]) -> dict[str, list[dict]]:
+    """As lembranças de cada NPC presente, de antes de hoje, sobre os outros presentes, que o bloco 🫂 mostra
+    (rules/social.json#npc_in_scene); o apply usa as mesmas para o NPC_MEMORY_IGNORED."""
     from .knowledge import own_items
 
     n = int((c.universe.rules("social").get("npc_in_scene") or {}).get("memories_shown") or 0)
-    present = list(dict.fromkeys(c.load("scene.json", {}).get("present", [])))
     today = c.today()
     ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])] if n else []
     importance = {e.get("id"): int(e.get("importance") or 0) for e in ledger}
@@ -65,6 +64,18 @@ def npc_lines(c: Campaign) -> list[str]:
         top = mem[max(range(len(mem)), key=weight)] if mem else None
         rest = [i for i in mem if i is not top]
         shown[cid] = ([top] if top else []) + (rest[-(n - 1):] if n > 1 else [])
+    return shown
+
+
+def npc_lines(c: Campaign) -> list[str]:
+    """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
+    regras, o Grok lia isso a cada decisão e o DM daqui não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
+    '⏳ sem prazo': o NPC quer algo e nenhum agendado pendente o tem (decisão do autor, 2026-10-22: só no bloco, sem aviso,
+    porque o Grok também não agenda; o prazo de um plano é um schedule --actors <npc>)."""
+    present = list(dict.fromkeys(c.load("scene.json", {}).get("present", [])))
+    shown = shown_memories(c, present)
+    pending = json.dumps([s for s in c.load("agent_state/world.json", {}).get("scheduled") or []
+                          if s.get("status", "pending") == "pending"], ensure_ascii=False)
     witnesses: dict[str, list[str]] = {}
     for cid, mem in shown.items():
         for i in mem:
@@ -78,7 +89,8 @@ def npc_lines(c: Campaign) -> list[str]:
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
         line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
-                f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else ""))
+                f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
+                + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
         own = [i for i in mem if i.get("event") not in together]
         if own:
             line += "\n      lembra: " + " · ".join(f"{i.get('id')} {clip(i.get('belief') or '')}" for i in own)

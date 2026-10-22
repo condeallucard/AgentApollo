@@ -642,6 +642,8 @@ Patch, RFC 7396: objeto mescla fundo, `null` apaga, lista e valor trocam; aceito
 `events[].fulfills` / `npc_decisions[].fulfills` (fecha o agendado `SCH…` que a cena jogou),
 `npc_decisions[].motive` (o porquê da iniciativa fora de cena, do estado dele: objetivo `G…`, intenção `i1`, `plano`,
 evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, `NPC_NO_MOTIVE`),
+`npc_decisions[].keeps` (por que o NPC não muda depois do `NPC_STATIC`; zera `static_decisions`, senão
+`NPC_STATIC_UNEXPLAINED`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e

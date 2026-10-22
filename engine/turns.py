@@ -84,7 +84,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
-  npc <id> <decisão>               --uses K…|@k<n> --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --consent --agent-state JSON --fulfills SCH…
+  npc <id> <decisão>               --uses K…|@k<n> --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --consent --agent-state JSON --fulfills SCH…
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
@@ -117,7 +117,7 @@ def piece_parser() -> argparse.ArgumentParser:
     n = sub.add_parser("npc", add_help=False)
     n.add_argument("npc")
     n.add_argument("decision")
-    for flag in ("--uses", "--perceived", "--agent-state", "--fulfills", "--motive"):
+    for flag in ("--uses", "--perceived", "--agent-state", "--fulfills", "--motive", "--keeps"):
         n.add_argument(flag)
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
@@ -280,6 +280,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["initiative"] = True
     if a.motive:
         d["motive"] = _ids(a.motive)
+    if a.keeps:
+        d["keeps"] = a.keeps
     if a.consent:
         d["consent"] = True
     if a.fulfills:

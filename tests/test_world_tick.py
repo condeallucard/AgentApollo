@@ -280,7 +280,8 @@ class TickTest(SandboxCase):
         em 50 de 60 turnos da klein); evento sem o PC zera. Replay com N=8: 12 avisos na klein, 2 no Grok."""
         limit = int(self.u.rules("social")["npc_initiative"]["offstage_after_turns"])
         alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Mundo fora de cena")]
-        reacts = {"npc": "npc_bruno", "decision": "responde", "uses_knowledge": [], "perceived": []}
+        reacts = {"npc": "npc_bruno", "decision": "responde", "uses_knowledge": [], "perceived": [],
+                  "keeps": "Bruno só vigia a praça"}  # parado de propósito: NPC_STATIC_UNEXPLAINED não é o assunto aqui
         davi = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,
                 "next_initiative": None, "last_decision": None, "reflections": []}
         results = [self.play(npc_decisions=[reacts], state_changes=[create("world", "agent_state/npc_davi.json", davi)])]
