@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T104) resolvidos; grupo no teste social, técnica de obra, rastro de magia, teto sem o registro; j3 pausado no T07 de 30 (2026-10-21)
+# Handoff do Dev — achados do Grok (dante T3–T104) resolvidos; pesquisa da profundidade feita e 6 recomendações aprovadas (item 33); j3 pausado no T07 de 30 (2026-10-21)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 32**, depois o 31. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 33** (o próximo trabalho, aprovado), depois o 32 e o 31. O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -254,8 +254,83 @@
    rastro de magia (`magic.json#trace`, prazo pelo rank, Percepção pelo terço, rank lido por quem tem igual ou maior).
    Regras: 178 985 de 179 000. **Recado ao Grok:** o autor está sem crédito no Grok (2026-10-21) e não mandou o da leva 31
    nem manda este; quando tiver, pede ao Grok para se atualizar pelo `main` (juntar o `main`, mover para Resolvidos o que
-   está em `dev/achados_feitos.md` desde a leva 30). **OOC do SESSÃO:** entregue no chat no fim desta leva, juntando 28–32
-   com passos idempotentes (o autor não confirmou se colou o de 28–31).
+   está em `dev/achados_feitos.md` desde a leva 30). **OOC do SESSÃO:** entregue no chat no fim desta leva, só a leva 32
+   (a klein já mostra a 28–31 aplicada: T000208 meta.config das categorias sociais, bênção do Apeiron no T000210). Perguntar
+   se colou.
+33. **2026-10-21, noite: pesquisa da profundidade e o PRÓXIMO TRABALHO (aprovado pelo autor).** O autor perguntou o que a
+   leva 31 fez, se falta algo, se atrapalha o Grok, e pediu pesquisa funda. Tudo no git em
+   **`docs/research/profundidade_gm_llm/`**: `relatorio.md` (síntese com a tabela de recomendações) e as 4 notas com fontes
+   (`vies_llm_narrativa.md`, `agentes_e_llm_mestre.md`, `tecnicas_de_mesa.md`, `narrativa_emergente_jogos.md`). Leia o
+   relatório inteiro antes de começar.
+   - **Efeito da leva 31 na klein** (T000213–T000215, 3 turnos): decisão de NPC que muda humor/intenção/plano 0/42 → 7/13
+     (Wilson: ≤8% → 29–77%, salto real); que cita K 5/42 → 6/13 (sinal); oráculo 0. Bloco 🫂: ~2,5 KB/turno na dante (6
+     NPCs), ~1,6 KB na klein; repete a mesma lembrança em cada testemunha do mesmo evento.
+   - **O que a pesquisa diz:** a diferença Grok × Claude é de execução e de contexto apresentado, corrigível no engine (no
+     benchmark de vilões Moral RolePlay, grok-4 2,54 empata com claude-sonnet-4.5 2,56). Os modelos alinhados obedecem à
+     persona mas seguram a escalada (ANIMASK 2026: histórias mais planas, tensão deixada em aberto; Moral RolePlay, Findings
+     ACL 2026: a maior queda de fidelidade é quando o personagem age por interesse próprio contra outros; enganar e manipular
+     viram agressão rasa; a família Claude aparece como a mais afetada). Park 2023: agentes "cooperativos demais"; Sharma
+     2024: bajulação geral. Instrução de tom ("seja mau") não funciona; o que funciona é estrutural: o engine decide/empurra,
+     o LLM justifica (Caves of Qud), toda ação fora de cena tem vetor até o jogador (Sylvester), chefes fora do controle de
+     ritmo (L4D), estresse que força mudança (CK3), disputa entre NPCs com prazo (Nemesis).
+   - **Defeito confirmado no código (não corrigido):** `engine/apply.py#_update_world_counters` cala o aviso de mundo vivo
+     quando qualquer NPC além do patrono decide no turno (`busy`): na klein, 50 dos últimos 60 turnos; a iniciativa de NPC
+     vence por dia (`engine/world.py#initiative_due`, 3 dias em `social.json#npc_initiative`), e a klein andou 5 dias em 60
+     turnos; e o texto do aviso manda o NPC "procurar o PC", o oposto da docstring de `initiative_due` ("avançar o próprio
+     plano, quase sempre fora de cena"). Explica boa parte do 1 × 7 em eventos sem o PC.
+   - **O autor APROVOU as 6 recomendações** (numeração do chat; entre parênteses, a linha da tabela do relatório):
+     1. medir a profundidade a cada leva nas duas mesas: citação válida de K, mudança de humor/intenção/plano, oráculo por
+        turno, eventos sem o PC, maior sequência estática por NPC (#1; `engine/narration.py` ou `session review`);
+     2. bloco 🫂 sem repetição (o mesmo fato numa linha, com o K de cada testemunha) e lembrança por peso: importância do
+        evento de origem, recência, presentes no `about` (#2; `engine/memory.py#npc_lines`, pesos em `social.json#npc_in_scene`);
+     3. gatilho de evento fora de cena que não se cala em cena cheia, nomeando o NPC ausente com plano ativo para um passo
+        longe do PC, com vetor; corrige o texto "procura o PC" (#3; contador novo em `agent_state/world.json`);
+     4. avisos de ausência: plano ativo sem prazo agendado (restringir a NPC em cena ou de vínculo, para não pesar no Grok);
+        decisão que ignora a lembrança mostrada no 🫂; depois de `NPC_STATIC`, mudança ou `mantém: <motivo>` (#4 e #5);
+     5. iniciativa vencida com tipo sorteado pelo engine (avanço, revés, atrito com outro NPC, descoberta, recrutamento,
+        mudança de lugar, situação dramática, nada visível) e vetor obrigatório; o GM só racionaliza com objetivos e K (#6;
+        tabela em `social.json#npc_initiative`, `engine/world.py#initiative_lines`); passa pelo replay das duas mesas antes;
+     6. tensão/estresse por NPC com crise no limiar (CK3, DiriGent), depois de medir o efeito de 1–5 (#7).
+     Fora das 6: disputa entre NPCs com prazo (#8), propor depois. Não adotar (relatório, fim): escalar ameaça pela riqueza do
+     PC, instrução de tom, cota dura de mudança de humor, diretor que alivia o jogador, fator de caos do Mythic, DiriGent
+     completo/embeddings, subagente de NPC em toda decisão, prosa mais longa.
+   - **Como trabalhar (pedido do autor):** ir **conversando com ele e explicando durante**, passo a passo: o que vai fazer,
+     por quê, o efeito medido, antes de cada commit. Cada checagem nova nasce com caso que reprova (histórico da klein) e que
+     passa (histórico da dante do Grok, numa cópia: `driver.sandbox` + `git archive origin/mestre-grokbot
+     campaigns/dante_silverhawk`). Limiares (N do contador, pesos do ranking, tabela de iniciativa) vão ao autor pelo pop-up.
+   - **Pedido do autor: extinguir o achatamento moral e ter simulação de mundo.** Palavras dele (2026-10-21): o mundo tem
+     muita coisa cruel, como vendedor de escravos, e ele não consegue explorar nada; bordéis, até com gente que quer
+     intimidade, nada disso é narrado; quando se propõe a fazer, sai tão sem graça que ele perde a vontade e pede skip; ele
+     quer vilão bom e "coisas de simulação de mundo"; no Naruto RPG dele havia cenas íntimas com as esposas. A regra dele já
+     permite e exige isso: `policies/content.md` §2 (registro único, o mais direto e adulto dentro dos limites; "campanha
+     limpa com registro confirmado é violação (M13) — sanitizar é tão errado quanto exceder"; peso mostrado: "o preço na
+     tabuleta do mercado de escravos"), §1.1 (cena íntima entre adultos, território livre até o limiar do ato), §3 (as duas
+     faces do mundo). As duas campanhas têm `config.content.themes` escravidão, violência e tragédia `present`. **Medido:**
+     klein, 211 turnos: "escrav" 0 vezes na narração, crime/tortura/execução 0, bordel/cortesã 7, turno com intimidade 1;
+     dante, 101 turnos: escravidão 0, execução/crime 6, intimidade 0. Direções para propor ao autor (nada decidido):
+     (a) **motor de instituições** (mercado de escravos, bordel, guilda do crime, casa de câmbio) como lugar/facção com dono,
+     preço, gente com agenda própria, quem ganha e quem perde, ligado aos achados abertos do j3 "Instituição sem motor" e
+     "Economia sem granularidade" (`dev/achados.md`; handoff §4, motor de Organização do REIGN); (b) **aviso de mundo
+     limpo**: tema `present` sem aparecer em N cenas, calibrado nos dois históricos; (c) **vilões**: as recomendações 3 e 5
+     (o engine decide que alguém age contra, inclusive o revés e a situação dramática; o LLM só explica), e a mentira/
+     manipulação gravada como crença falsa (`accurate: false`: Grok 4, Claude 1 na campanha). Os limites fixos do §1
+     (menores nunca; consentimento; violência sexual nunca em cena) são decisões do autor e ficam.
+   - **Tema próprio, pedido do autor: intimidade e bordéis (vida adulta e desejo; NÃO é "mundo cruel").** Bordel e casa de
+     cortesãs com gente adulta que quer estar ali, romance, sedução e cena íntima entre adultos, narrados com desejo e
+     concretude até o limiar do ato (`content.md` §1.1, território livre; §2 nudez concreta, ecchi mostrado), com o
+     consentimento decidido por cada NPC no próprio turno (`consent: true`). Hoje: klein, 1 turno com intimidade em 211 e 7
+     menções a bordel/cortesã; dante, 0. Queixa do autor: quando a cena vem, sai sem graça e ele pede skip; no Naruto RPG
+     dele havia cenas íntimas com as esposas. Direções para propor (nada decidido): (d) o bordel e a casa de cortesãs como
+     **instituição viva** no mesmo motor de (a): dona ou dono, trabalhadoras e trabalhadores adultos com nome, raça, retrato,
+     preço, o que cada um quer da vida, rivalidades, clientes que voltam; a NPC que se interessa de verdade conquista e é
+     conquistada (memória [[encontros-reais-muitas-racas]]: encontro real, várias raças pela demografia do lugar, nunca fila de
+     cortesãs); (e) **cena íntima sem graça**: antes de propor, mostrar ao autor trechos reais da klein (o T000177 do Jardim
+     Âmbar e o turno com intimidade) e perguntar o que tirou a graça (ritmo, corte cedo, falta de desejo da NPC, descrição
+     genérica); as checagens que existem são `BODY_SHOWN`, `BODY_UNDESCRIBED` e `ACT_CUT_EARLY`; (f) **relações que
+     continuam**: a cena íntima muda o vínculo e a memória da NPC (o "depois" do §1.1 é cena), e ela volta com vontade
+     própria pela iniciativa (recomendações 3 e 5).
+   - **Próximo passo concreto:** explicar ao autor o plano das 6 em uma mensagem curta e começar pela 1 (medição), depois a 3
+     (o defeito confirmado) e a 2; as direções (a)–(c) do mundo cruel e (d)–(f) da intimidade vão ao autor pelo pop-up antes de qualquer código.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
