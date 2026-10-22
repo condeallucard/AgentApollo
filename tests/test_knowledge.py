@@ -151,6 +151,27 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("Carla (npc_carla) · humor não gravado · quer: nada gravado", lines)
         self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
 
+    def test_npc_block_weighs_memories_and_merges_the_same_fact(self):
+        """Recomendação 2 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): das
+        lembranças de cada NPC, uma pela importância do evento de origem e o resto pela recência (o salvamento não perde
+        para o pão comprado depois); o mesmo evento visto por 2+ NPCs da cena sai numa linha só, com o K de cada um (na
+        dante, 4 testemunhas repetiam "Volta de noite ao solar")."""
+        from engine.memory import npc_lines
+
+        ev = lambda s, imp, w: {"type": "social", "summary": s, "actors": [PC], "location": "loc_vila",  # noqa: E731
+                                "witnesses": w, "importance": imp}
+        self.play(events=[ev("Ana tira o filho de Bruno do poço", 8, ["npc_bruno", "npc_carla"])])
+        self.play(events=[ev("Ana compra pão na barraca de Bruno", 2, ["npc_bruno"])])
+        self.play(events=[ev("Ana cumprimenta Bruno na praça", 2, ["npc_bruno"])])
+        self.play(time={"advance_minutes": 1440})
+        lines = "\n".join(npc_lines(self.reopen()))
+        saved = {who: self.kid(who, "filho de Bruno") for who in ("npc_bruno", "npc_carla")}
+        self.assertIn(f"lembram juntos: Ana tira o filho de Bruno do poço — npc_bruno {saved['npc_bruno']} · "
+                      f"npc_carla {saved['npc_carla']}", lines)
+        self.assertEqual(lines.count("filho de Bruno"), 1)
+        self.assertIn("Ana cumprimenta Bruno", lines)  # a mais recente
+        self.assertNotIn("compra pão", lines)  # pela recência pura, ela e o cumprimento tirariam o salvamento
+
     def test_npc_static_warns_until_mood_intention_or_plan_moves(self):
         """Pedido do autor (2026-10-21): NPC que decide 3 vezes sem mudar humor, intenção nem plano ganha aviso
         NPC_STATIC (rules/social.json#npc_in_scene.static_after). Medido nos últimos 60 turnos: 0 no Grok, 49 aqui."""

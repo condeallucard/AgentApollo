@@ -45,22 +45,48 @@ def npc_lines(c: Campaign) -> list[str]:
     n = int((c.universe.rules("social").get("npc_in_scene") or {}).get("memories_shown") or 0)
     present = list(dict.fromkeys(c.load("scene.json", {}).get("present", [])))
     today = c.today()
-    out = []
+    ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])] if n else []
+    importance = {e.get("id"): int(e.get("importance") or 0) for e in ledger}
+    for e in ledger:  # lembrança sem evento (know de conversa, dedução) pesa pelo maior evento do turno em que nasceu
+        importance[e.get("turn")] = max(importance.get(e.get("turn"), 0), int(e.get("importance") or 0))
+    shown: dict[str, list[dict]] = {}
     for cid in present:
-        ch = c.character(cid) or {}
-        if ch.get("kind") != "npc":
+        if (c.character(cid) or {}).get("kind") != "npc":
             continue
+        others = set(present) - {cid}  # o de hoje o GM já tem na cena; falta a ele o que o NPC lembra de antes
+        mem = [i for i in own_items(c, cid) if others & set(i.get("about") or [])
+               and int((i.get("learned") or {}).get("day") or today) < today] if n else []
+        # uma pela importância do evento de origem (desempate: presentes no about, a mais nova) e o resto pela recência:
+        # a dívida antiga não perde para o cumprimento de ontem (decisão do autor, 2026-10-21; Park 2023)
+        def weight(k: int) -> tuple:
+            i = mem[k]
+            return (importance.get(i.get("event")) or importance.get((i.get("learned") or {}).get("turn")) or 0,
+                    len(others & set(i.get("about") or [])), k)
+        top = mem[max(range(len(mem)), key=weight)] if mem else None
+        rest = [i for i in mem if i is not top]
+        shown[cid] = ([top] if top else []) + (rest[-(n - 1):] if n > 1 else [])
+    witnesses: dict[str, list[str]] = {}
+    for cid, mem in shown.items():
+        for i in mem:
+            if i.get("event") and cid not in witnesses.get(i["event"], []):
+                witnesses.setdefault(i["event"], []).append(cid)
+    together = {ev for ev, who in witnesses.items() if len(who) > 1}  # o mesmo fato numa linha só, com o K de cada um
+    clip = lambda b: b[:140] + ("…" if len(b) > 140 else "")  # noqa: E731 — shortcut: o inteiro está no knows
+    out = []
+    for cid, mem in shown.items():
+        ch = c.character(cid) or {}
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
         line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else ""))
-        others = set(present) - {cid}  # o de hoje o GM já tem na cena; falta a ele o que o NPC lembra de antes
-        mem = [i for i in own_items(c, cid) if others & set(i.get("about") or [])
-               and int((i.get("learned") or {}).get("day") or today) < today][-n:] if n else []
-        if mem:  # shortcut: a crença corta em 140 caracteres; o inteiro está no knows
-            line += "\n      lembra: " + " · ".join(f"{i.get('id')} {b[:140] + ('…' if len(b) > 140 else '')}"
-                                               for i in mem for b in [i.get("belief") or ""])
+        own = [i for i in mem if i.get("event") not in together]
+        if own:
+            line += "\n      lembra: " + " · ".join(f"{i.get('id')} {clip(i.get('belief') or '')}" for i in own)
         out.append(line)
+    for ev in together:
+        items = [(cid, i) for cid in witnesses[ev] for i in shown[cid] if i.get("event") == ev]
+        out.append(f"   lembram juntos: {clip(items[0][1].get('belief') or '')} — "
+                   + " · ".join(f"{cid} {i.get('id')}" for cid, i in items))  # o id é o que vai no --uses de cada um
     if out:
         out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
                       "em --agent-state; agents/npc.md):")
