@@ -865,6 +865,332 @@
         "day": 162015,
         "turn": "T000202"
       }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro diz a Mirabel que pouca mana quer dizer outro jeito, um golpe que gaste menos e chegue igual; ela marca treino com ele para o primeiro sino de amanhã",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000318",
+      "confidence": "high",
+      "id": "K1260",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "O herdeiro diz que pouca mana não quer dizer nunca, quer dizer outro jeito: o golpe do pai gasta mana como quem tem de sobra, e ela precisa de um que gaste menos e chegue igual",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "via": "pc_klein",
+      "confidence": "high",
+      "id": "K1262",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro e Mirabel marcam treino para o fim da tarde do dia 17, depois da inspeção da porta leste; ela pede que ele não fale disso no jantar, ainda",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000319",
+      "confidence": "high",
+      "id": "K1265",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "O herdeiro não quer o primeiro sino; treina com ela amanhã no fim da tarde, no pátio, depois da inspeção da porta leste",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1267",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "No jantar da casa Valdric, Lorenz pergunta ao herdeiro Caelwyn o que ele viu na hora em que ficou no muro olhando Mirabel treinar",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1271",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000207"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, o herdeiro diz só que Mirabel está no caminho certo; Lorenz, de portas fechadas e mãos vazias na mesa, conta que os vigias viram Gerhardt e Walter partirem do solar e pergunta o que aconteceu na casa Caelwyn",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1276",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "Anteontem, ao amanhecer, Gerhardt Caelwyn e Walter saíram do solar na carruagem da casa e não voltaram (os vigias do pai viram)",
+      "about": [
+        "npc_gerhardt"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_lorenz",
+      "id": "K1280",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, o herdeiro diz que a casa Caelwyn julgou Gerhardt e o mandou ao feudo, e que o resto é sigiloso; Lorenz aceita, encerra a vigia na Rua dos Cordoeiros e pergunta quem fala pela casa Caelwyn agora",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1284",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "O herdeiro diz que a casa Caelwyn julgou Gerhardt, que a investigação acabou e que a sentença foi o feudo; o resto é sigiloso",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1289",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, Lorenz aceita manter os vigias mais uma semana e diz ao herdeiro que a cadeira da casa pesa menos com um aliado; Mirabel lembra o treino do fim da tarde",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000324",
+      "confidence": "high",
+      "id": "K1293",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "Mirabel treina sozinha no pátio Valdric de manhã, contando o Touki de cada corte",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000327",
+      "confidence": "high",
+      "id": "K1305",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "O herdeiro chega cedo à casa Valdric; Mirabel, que treina no pátio desde antes, conta que o Touki acaba sempre no mesmo lugar e pede o outro jeito do Corte Celeste; começa o treino combinado",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000335",
+      "confidence": "high",
+      "id": "K1338",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000217"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro luta com Mirabel e mostra no poste a forma do Touki no último palmo; ela treina por uma hora e, no último corte, solta o Touki cedo e perde a espada na areia",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000336",
+      "confidence": "high",
+      "id": "K1342",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000220"
+      }
+    },
+    {
+      "belief": "O herdeiro ensinou: o pai enche a espada inteira desde a guarda porque tem mana para gastar; ela deve levar a lâmina vazia e juntar o Touki só no último palmo, na hora que encosta",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1344",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000220"
+      }
+    },
+    {
+      "belief": "O herdeiro apara o Corte Celeste com um vazio a um dedo da mão, sem tirar os pés do lugar, e abriu um sulco limpo no poste de carvalho com a mão em cutelo, sem encostar",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1345",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000220"
+      }
+    },
+    {
+      "belief": "No pátio Valdric, o herdeiro encerra a aula dizendo que não é professor, só intrometido; Mirabel diz que ninguém tinha mostrado e deixado ela errar, e que vai achar o golpe sozinha para ele ver",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1349",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000221"
+      }
+    },
+    {
+      "belief": "O herdeiro encerrou a aula: o resto ela acha sozinha; ele diz que não é professor, só intrometido",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1351",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000221"
+      }
     }
   ]
 }

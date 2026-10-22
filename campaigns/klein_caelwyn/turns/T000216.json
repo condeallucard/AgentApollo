@@ -1,0 +1,230 @@
+{
+  "turn": "T000216",
+  "session": "S0008",
+  "base_revision": 211,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 870
+  },
+  "player_input": "\"Não gosto muito de Xadrez, só queria ver a cara de vossa majestade. Escolho o que você escolher. Sou apenas um guardião e eu guardei.\"",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ariel"
+    ],
+    "summary": "Klein devolve a escolha à rainha: só queria ver a cara dela; é só um guardião e guardou"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state npc_ariel (G1 nenhum decreto pisado; G2 prender gente extraordinária por gratidão)",
+    "K0978 (a recusa de recompensa do Guardião diante da corte)",
+    "K1328 (o caso do disco)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Ariel escolhe a gaveta: guarda o disco como trunfo e deixa o silêncio de Emil ser o recado ao templário; manda Ulrich trocar a guarda de todas as portas amanhã cedo e procurar outros presentes da capela, em silêncio; agradece ao Guardião (Asura lembra de quem guarda) e encerra para as audiências. Ulrich faz ao Guardião uma reverência que não fez da outra vez. Klein fica livre até o treino. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ariel",
+      "decision": "Escolhe a gaveta: guarda o disco como trunfo contra Milis e deixa o silêncio de Emil avisar o templário de que o olho foi arrancado, sem dizer por quem; manda Ulrich trocar a guarda das portas amanhã cedo e procurar outros presentes da capela, em silêncio; agradece ao Guardião e volta às audiências",
+      "uses_knowledge": [
+        "K1335",
+        "K0978",
+        "K1328"
+      ],
+      "agent_state": {
+        "mood": "satisfeita",
+        "intentions": [
+          "Guardar o disco de Milis na gaveta como trunfo para quando um bispo pedir algo",
+          "Saber amanhã se há outros presentes da capela na guarda",
+          "Lembrar do Guardião que guarda e não pede"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Recebe a ordem de trocar a guarda das portas e procurar presentes da capela amanhã cedo, em silêncio; no pé da escada, faz ao Guardião uma reverência curta que não tinha feito antes e leva Emil ao corpo da guarda",
+      "uses_knowledge": [
+        "K1323"
+      ],
+      "agent_state": {
+        "mood": "grave",
+        "intentions": [
+          "Trocar a guarda de todas as portas amanhã cedo e procurar outros presentes da capela, em silêncio",
+          "Manter Emil longe da capela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_emil",
+      "decision": "Volta com o conde ao corpo da guarda, no posto, sem voltar à capela",
+      "uses_knowledge": [],
+      "keeps": "já ganhou o que queria (fica na guarda, não volta à capela); nada novo para ele nesta cena",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Ri do 'eu guardei' e diz que gente de coroa adora quem não pede nada, desconfiando",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "divertido",
+        "intentions": [
+          "Ver o que Milis faz quando o termômetro não voltar",
+          "Ficar perto de Klein"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0017",
+        "day": 162017,
+        "description": "Por ordem da rainha, Ulrich troca a guarda de todas as portas do Palácio de Prata e procura, em silêncio, outros presentes da capela de Milis",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_ulrich",
+            "npc_ariel"
+          ],
+          "importance": 4
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ariel",
+      "item": {
+        "belief": "O Guardião disse que não gosta de xadrez, só queria ver a cara dela, escolhe o que ela escolher; é só um guardião e guardou",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "A rainha guardou o disco de Milis na gaveta como trunfo, deixa o silêncio de Emil ser o recado ao templário e manda Ulrich trocar a guarda das portas amanhã cedo e procurar outros presentes da capela",
+        "about": [
+          "npc_ariel",
+          "org_igreja_milis"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ariel"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o Guardião devolve a escolha à rainha: 'sou só um guardião, e eu guardei'; Ariel guarda o disco de Milis na gaveta como trunfo, manda trocar a guarda das portas e procurar outros presentes da capela, e diz que Asura lembra de quem guarda",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_emil",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ariel"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein devolve a escolha à rainha ('sou só um guardião, e eu guardei'). Ariel guarda o disco na gaveta como trunfo; o silêncio de Emil é o recado ao templário; Ulrich troca a guarda das portas amanhã cedo e procura outros presentes da capela. 'Asura lembra de quem guarda.' Ulrich faz reverência ao Guardião. Klein fica livre até o treino.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "meio da tarde do dia 17, escadaria da frente do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "A rainha guardou o disco de Milis na gaveta e mandou revistar a guarda amanhã cedo. Klein está sozinho na escadaria da frente do palácio, livre por meia tarde até o treino com Mirabel.",
+    "last_image": "O sol da tarde batendo no rio, visto da escadaria do Palácio de Prata"
+  },
+  "menu": {
+    "options": [
+      "Ir direto à casa Valdric e chegar cedo ao treino de novo: \"Se ela começar sem mim, eu perco a parte boa.\"",
+      "Passar na guilda antes do treino e dar uma olhada no quadro.",
+      "Passar no solar para trocar de roupa e pegar um doce.",
+      "Ir até a capela de Milis da cidade alta só para olhar, de longe, quem entra e quem sai.",
+      "Subir ao aposento da torre do relógio e cochilar até a hora do treino."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ariel",
+    "npc_ulrich",
+    "npc_emil",
+    "npc_apeiron",
+    "loc_palacio_de_prata",
+    "org_igreja_milis"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ars · 🕰️ Dia 17 da primavera de K450, tarde · 📅 treino com Mirabel ao fim da tarde · caravana de sal até o dia 21\n\nKlein encolhe os ombros, de mãos nos bolsos, diante da mesa da rainha.\n\n— Não gosto muito de xadrez. Só queria ver a cara de Vossa Majestade. — Ele sorri. — Escolho o que a senhora escolher. Sou só um guardião, e eu guardei.\n\nUlrich fecha os olhos meio segundo, como quem prefere não ter ouvido o \"a senhora\". Ariel não. O meio sorriso dela vira um sorriso inteiro, breve, que some tão rápido quanto veio.\n\n— Viu a cara, então. — Ela abre a gaveta de cima da mesa, põe o lenço dentro, com o disco, e fecha. — Na gaveta. Escândalo é barulho, e barulho Milis sabe fazer melhor do que eu. — Ela apoia os dedos na madeira. — Mas o templário pediu ao rapaz que voltasse para contar se esquentasse. Emil não volta. Quem planta um olho e não recebe notícia entende sozinho que o olho foi arrancado. E não sabe por quem, nem o quanto eu sei. Isso vale mais que uma sala cheia de gente gritando.\n\nEla olha para Ulrich.\n\n— Amanhã cedo, troque a guarda de todas as portas e veja se mais alguém usa presente da capela. Em silêncio.\n\n— Majestade.\n\nPor fim, ela volta os olhos azuis para a faixa de Klein e os deixa ali um instante a mais do que a etiqueta pede.\n\n— O senhor guardou, Guardião. Asura lembra de quem guarda. — Ela pega a pena outra vez. — Agora, se me dão licença, tenho uma sala cheia de gente que quer coisas.\n\nUlrich leva Klein e Emil de volta pela escada dos criados. No pé dela, o conde para, faz ao Guardião uma reverência curta e seca que não fez da outra vez, e segue com Emil para o corpo da guarda.\n\nKlein sai sozinho para a escadaria da frente. O sol da tarde bate no rio, e falta mais ou menos meia tarde para o treino.\n\nApeiron desce os degraus ao lado dele, de mãos na nuca.\n\n— \"Eu guardei.\" — Ri pelo nariz. — Ela vai repetir isso no jantar, aposto. Gente de coroa adora quem não pede nada. Desconfia, mas adora.\n\n1. Ir direto à casa Valdric e chegar cedo ao treino de novo: \"Se ela começar sem mim, eu perco a parte boa.\"\n2. Passar na guilda antes do treino e dar uma olhada no quadro.\n3. Passar no solar para trocar de roupa e pegar um doce.\n4. Ir até a capela de Milis da cidade alta só para olhar, de longe, quem entra e quem sai.\n5. Subir ao aposento da torre do relógio e cochilar até a hora do treino.\n6. Outra ação (descreva)",
+  "revision_after": 212,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 890,
+    "label": "K450 Primavera 17, 14:50"
+  },
+  "assigned": {
+    "events": [
+      "E000334"
+    ],
+    "knowledge": [
+      "K1330",
+      "K1331",
+      "K1332",
+      "K1333",
+      "K1334",
+      "K1335",
+      "K1336"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-22T03:57:18+00:00",
+  "seal": "acdeb0de1ca4db022ddb8ec106b864ae9c2b68792a12c3d74bc37ca2dc052e8e"
+}

@@ -1,0 +1,44 @@
+{
+  "turn": "T000218",
+  "session": "S0008",
+  "base_revision": 213,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 915
+  },
+  "player_input": "Pode lutar com ela, turno composto. Luta com ela e mostra a forma. Não é para se repetir, não quero virar professor agora.",
+  "intent": {
+    "type": "social.treino",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

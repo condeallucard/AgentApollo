@@ -1,0 +1,212 @@
+{
+  "turn": "T000217",
+  "session": "S0008",
+  "base_revision": 212,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 890
+  },
+  "player_input": "Ir direto à casa Valdric e chegar cedo ao treino de novo: 'Se ela começar sem mim, eu perco a parte boa.'",
+  "intent": {
+    "type": "social.treino",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel"
+    ],
+    "summary": "Klein vai direto do palácio à casa Valdric e chega cedo ao treino com Mirabel"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state npc_mirabel (plano: treinar com o herdeiro no fim da tarde do dia 17; treinou sozinha de manhã",
+    "E000327)",
+    "agent_state/world.json SCH0016 (treino ao entardecer)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Klein chega à casa Valdric no meio da tarde. Mirabel já está no pátio (o plano dela é este treino): conta que fez trinta cortes de manhã e o Touki acaba sempre no mesmo lugar, toma a guarda alta e pede o outro jeito. Começa o treino agendado. Decisão do PC sobre como ensinar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Não espera o fim da tarde: treina no pátio desde antes; ao ver o herdeiro cedo de novo, conta os trinta cortes da manhã e que o Touki acaba sempre no mesmo lugar; toma a guarda alta do pai e pede o outro jeito",
+      "uses_knowledge": [
+        "K1305"
+      ],
+      "agent_state": {
+        "mood": "impaciente e concentrada",
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Treinar com o herdeiro no fim da tarde do dia 17",
+              "status": "active"
+            },
+            {
+              "text": "Mostrar o golpe à casa só quando chegar",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Senta no muro onde Klein sentou ontem e anuncia a primeira aula",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "divertido",
+        "intentions": [
+          "Ver Klein ensinar",
+          "Ver o que Milis faz quando o termômetro não voltar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mirabel.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_lorenz",
+        "bond": 3,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o pai a veja pela espada, não pela mana",
+        "wound": "A casa a trata como moeda",
+        "history": []
+      },
+      "reason": "laço só no texto (filha de Lorenz)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lorenz.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mirabel",
+        "bond": 4,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Pôr a filha onde ela pese: na espada ou numa casa",
+        "wound": "",
+        "history": []
+      },
+      "reason": "laço só no texto (pai de Mirabel)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_casa_valdric_ars",
+      "reason": "treino com Mirabel"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Mirabel fez trinta Cortes Celestes sozinha de manhã, contando o Touki de cada um; acaba sempre no mesmo lugar",
+        "about": [
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mirabel"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O herdeiro chega cedo à casa Valdric; Mirabel, que treina no pátio desde antes, conta que o Touki acaba sempre no mesmo lugar e pede o outro jeito do Corte Celeste; começa o treino combinado",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "fulfills": "SCH0016",
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein chega cedo à casa Valdric; Mirabel já treinava: trinta cortes de manhã, o Touki acaba sempre no mesmo lugar. Ela toma a guarda alta e pede o outro jeito. Começa o treino.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "meio da tarde do dia 17, pátio da casa Valdric",
+    "present": [
+      "pc_klein",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Treino com Mirabel começou cedo: ela fez trinta Cortes Celestes de manhã e o Touki acaba sempre no mesmo lugar; está na guarda alta do pai, esperando o outro jeito.",
+    "last_image": "Mirabel na guarda alta, pés fincados na areia, olhando a faixa dele"
+  },
+  "menu": {
+    "options": [
+      "Ler primeiro: \"Faz o corte devagar, três vezes. Eu digo onde a mana escapa.\" Olhar com os Seis Olhos.",
+      "Mostrar com o próprio corpo: juntar o Touki numa linha só, como no soco, ao lado dela, e pedir que ela copie com a espada.",
+      "Lutar com ela: \"Vem pra cima de mim com o Corte. Ninguém aprende a economizar sem alguém do outro lado.\"",
+      "Começar pelo fim: \"Esquece o corte inteiro. Hoje a gente treina só o último palmo.\"",
+      "Perguntar primeiro: \"Me conta o que o seu pai sente quando faz o golpe. Não o que ele faz. O que ele sente.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_lorenz",
+    "npc_apeiron",
+    "loc_casa_valdric_ars",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 17 da primavera de K450, tarde · 📅 caravana de sal até o dia 21\n\nKlein atravessa a cidade alta a pé, de mãos nos bolsos, sem pressa nenhuma, e mesmo assim chega à casa Valdric com o sol ainda alto. O criado da libré carmesim já nem pergunta: só abre o portão do pátio.\n\nMirabel está lá. Não esperou o fim da tarde. Está de gibão aberto, camisa colada nas costas, e o poste de carvalho tem cortes novos, claros, que de manhã não estavam lá. Ela para no meio de um passo quando o vê e baixa a espada.\n\n— Cedo de novo.\n\nKlein se encosta no batente do portão.\n\n— Se você começasse sem mim, eu perdia a parte boa.\n\n— Não tem parte boa ainda. — Ela passa o antebraço na testa. — Fiz trinta de manhã. Contei quanto Touki cabe em cada um. Acaba no mesmo lugar. Sempre no mesmo lugar.\n\nEla anda até o meio do pátio, finca os pés na areia na distância de um corte e ergue a espada na guarda alta do pai. Depois espera, olhando para a faixa dele, sem pedir nada com a boca. O resto do corpo já pediu.\n\n— Então. O outro jeito.\n\nApeiron se acomoda no alto do muro, no mesmo lugar onde Klein sentou ontem, e cruza as pernas.\n\n— Primeira aula — anuncia. — Pena que ninguém trouxe bolinho.\n\n1. Ler primeiro: \"Faz o corte devagar, três vezes. Eu digo onde a mana escapa.\" Olhar com os Seis Olhos.\n2. Mostrar com o próprio corpo: juntar o Touki numa linha só, como no soco, ao lado dela, e pedir que ela copie com a espada.\n3. Lutar com ela: \"Vem pra cima de mim com o Corte. Ninguém aprende a economizar sem alguém do outro lado.\"\n4. Começar pelo fim: \"Esquece o corte inteiro. Hoje a gente treina só o último palmo.\"\n5. Perguntar primeiro: \"Me conta o que o seu pai sente quando faz o golpe. Não o que ele faz. O que ele sente.\"\n6. Outra ação (descreva)",
+  "revision_after": 213,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 915,
+    "label": "K450 Primavera 17, 15:15"
+  },
+  "assigned": {
+    "events": [
+      "E000335"
+    ],
+    "knowledge": [
+      "K1337",
+      "K1338",
+      "K1339",
+      "K1340"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-22T06:08:34+00:00",
+  "seal": "d3d83874ff54ab5a9b5150912f4b0e4c4e9533db7ab4f4d331d91f33431a3b8e"
+}

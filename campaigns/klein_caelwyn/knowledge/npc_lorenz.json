@@ -969,6 +969,198 @@
         "day": 162014,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "No jantar da casa Valdric, Lorenz pergunta ao herdeiro Caelwyn o que ele viu na hora em que ficou no muro olhando Mirabel treinar",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1270",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000207"
+      }
+    },
+    {
+      "belief": "O herdeiro Caelwyn chegou uma hora antes do jantar e passou a hora sentado no muro do pátio, olhando Mirabel treinar",
+      "about": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:criados",
+      "id": "K1273",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000207"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, o herdeiro diz só que Mirabel está no caminho certo; Lorenz, de portas fechadas e mãos vazias na mesa, conta que os vigias viram Gerhardt e Walter partirem do solar e pergunta o que aconteceu na casa Caelwyn",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1275",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "Anteontem, ao amanhecer, a carruagem da casa Caelwyn saiu do solar com Gerhardt e Walter e não voltou",
+      "about": [
+        "npc_gerhardt",
+        "npc_walter"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:vigias",
+      "id": "K1278",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "O herdeiro diz que viu uma espadachim teimosa no treino da filha, no caminho certo, e que agora é com ela",
+      "about": [
+        "npc_mirabel"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1279",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, o herdeiro diz que a casa Caelwyn julgou Gerhardt e o mandou ao feudo, e que o resto é sigiloso; Lorenz aceita, encerra a vigia na Rua dos Cordoeiros e pergunta quem fala pela casa Caelwyn agora",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1283",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "O herdeiro diz que a casa Caelwyn julgou Gerhardt, que a investigação acabou e que a sentença foi o feudo; o resto é sigiloso",
+      "about": [
+        "npc_gerhardt",
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1288",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "No jantar Valdric, Lorenz aceita manter os vigias mais uma semana e diz ao herdeiro que a cadeira da casa pesa menos com um aliado; Mirabel lembra o treino do fim da tarde",
+      "about": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000324",
+      "confidence": "high",
+      "id": "K1292",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "O herdeiro pediu que os vigias fiquem mais uma semana porque ainda há uma ponta solta, e disse que ainda não quer sentar na cadeira da casa Caelwyn",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1298",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "Lorenz passa a Sir Thomas que os vigias da Rua dos Cordoeiros ficam mais uma semana, a pedido do herdeiro",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1303",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
     }
   ]
 }

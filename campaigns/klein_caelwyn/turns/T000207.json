@@ -1,0 +1,160 @@
+{
+  "turn": "T000207",
+  "session": "S0008",
+  "base_revision": 203,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1145
+  },
+  "player_input": "Entrar com o criado e esperar na sala, de pernas cruzadas, até o sino.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_mirabel"
+    ],
+    "summary": "Klein entra com o criado e espera na sala até o sino; o jantar começa e Lorenz pergunta o que ele viu no pátio"
+  },
+  "relevant": true,
+  "consulted": [
+    "entities npc_lorenz (voice",
+    "wound",
+    "topics; unique guardado para a conversa que importa)",
+    "entities npc_mirabel (pediu silêncio sobre o treino no jantar",
+    "K1268)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Klein espera na sala até o sino da sétima hora; o criado o leva à mesa posta para três. Lorenz, que soube pelos criados da hora no muro, pergunta o que ele viu. Mirabel, que pediu silêncio sobre o treino, para a colher. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Recebe o herdeiro sentado na cabeceira; com a sopa servida, diz que os criados contaram a hora no muro e pergunta o que ele viu",
+      "uses_knowledge": [
+        "K1273"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Chega de vestido de corte, senta de frente para o herdeiro, olha uma vez e desvia; para a colher quando o pai pergunta o que ele viu",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Lê os nomes nas espadas da sala, reclama da decoração; no salão, senta no parapeito da janela para assistir",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro Caelwyn chegou uma hora antes do jantar e passou a hora sentado no muro do pátio, olhando Mirabel treinar",
+        "about": [
+          "pc_klein",
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:criados"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar da casa Valdric, Lorenz pergunta ao herdeiro Caelwyn o que ele viu na hora em que ficou no muro olhando Mirabel treinar",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein espera na sala dos Valdric até o sino; jantar na ponta da mesa longa, para três. Lorenz soube pelos criados da hora no muro e pergunta o que ele viu; Mirabel, que pediu silêncio sobre o treino, para a colher.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "anoitecer do dia 16, salão de jantar da casa Valdric",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Jantar para três na ponta da mesa; com a sopa servida, Lorenz perguntou o que Klein viu na hora em que olhou Mirabel treinar. Mirabel pediu que ele não falasse do treino, ainda.",
+    "last_image": "A colher de Mirabel parada a meio caminho da boca"
+  },
+  "menu": {
+    "options": [
+      "Cumprir o pedido de Mirabel, leve: \"Vi uma espadachim teimosa. E fome. Principalmente fome.\"",
+      "A verdade, sem o treino: \"Vi a técnica certa. O resto é com ela.\"",
+      "Devolver a pergunta com um aceno para Mirabel: \"Pergunta pra ela. O pátio é dela.\"",
+      "Puxar Lorenz para outro assunto: \"Vi pouco. Mas me conta dos vigias da Rua dos Cordoeiros, que isso eu quero ouvir.\"",
+      "Atacar o pão primeiro: \"Vi que o seu cozinheiro é bom. Posso comer antes do interrogatório?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_casa_valdric_ars"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 inspeção da porta leste amanhã à tarde · treino com Mirabel amanhã, fim da tarde · caravana de sal até o dia 21\n\nA sala dos Valdric tem cheiro de cera e de couro velho. Sobre a lareira, um urso negro bordado num estandarte que já viu batalha. Klein escolhe a poltrona mais funda, cruza as pernas e fica olhando o teto enquanto o criado se retira sem ruído.\n\nApeiron não se senta. Anda devagar ao longo da parede, de mãos para trás, lendo os nomes gravados nas lâminas penduradas como quem visita um museu.\n\n— Sete espadas e nenhum cozinheiro — comenta. — Tomara que a comida seja melhor que a decoração.\n\nO sino da sétima hora bate na torre da cidade alta. O criado volta e conduz Klein por um corredor de pedra até o salão de jantar: mesa longa, posta para três na ponta, velas de sebo bom, um cervo assado esperando sob a tampa de cobre.\n\nLorenz já está sentado na cabeceira, largo como a porta, com a espada longa encostada na cadeira e não na parede. Ele aponta o lugar à direita sem se levantar.\n\n— Senta.\n\nMirabel entra logo depois, de vestido carmesim de corte militar e com a trança ainda úmida. Ela se senta à esquerda do pai, de frente para Klein, e não diz nada. Só olha para ele, uma vez, e desvia.\n\nO criado serve a sopa. Lorenz parte o pão com aquelas mãos enormes e fala sem erguer os olhos do prato:\n\n— Os criados dizem que você chegou uma hora antes e passou essa hora no muro, olhando minha filha treinar. — Ele molha o pão na sopa. — O que você viu?\n\nDo outro lado da mesa, a colher de Mirabel para a meio caminho da boca.\n\nNo parapeito da janela, Apeiron se acomoda de pernas cruzadas e apoia o queixo na mão, como quem pegou o melhor lugar do teatro.\n\n1. Cumprir o pedido de Mirabel, leve: \"Vi uma espadachim teimosa. E fome. Principalmente fome.\"\n2. A verdade, sem o treino: \"Vi a técnica certa. O resto é com ela.\"\n3. Devolver a pergunta com um aceno para Mirabel: \"Pergunta pra ela. O pátio é dela.\"\n4. Puxar Lorenz para outro assunto: \"Vi pouco. Mas me conta dos vigias da Rua dos Cordoeiros, que isso eu quero ouvir.\"\n5. Atacar o pão primeiro: \"Vi que o seu cozinheiro é bom. Posso comer antes do interrogatório?\"\n6. Outra ação (descreva)",
+  "revision_after": 204,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1170,
+    "label": "K450 Primavera 16, 19:30"
+  },
+  "assigned": {
+    "events": [
+      "E000320"
+    ],
+    "knowledge": [
+      "K1269",
+      "K1270",
+      "K1271",
+      "K1272",
+      "K1273"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T18:08:57+00:00",
+  "seal": "a68a9ba414d3b79806bd41c1f612da6fef7597fa8a1ffdf4ab9385483f947ec2"
+}

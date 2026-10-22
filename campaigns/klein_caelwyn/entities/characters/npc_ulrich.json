@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "Um palácio seguro que custe o mínimo",
     "wound": "",
-    "unique": "Manda o que o outro vai precisar antes que peçam, na letra pequena dele, porque odeia surpresa"
+    "unique": "Manda o que o outro vai precisar antes que peçam, na letra pequena dele, porque odeia surpresa",
+    "topics": [
+      "os relatórios de remendo que ninguém conferiu",
+      "o que a coroa cobra dele pelas proteções",
+      "a ordem das audiências e quem pede hora"
+    ]
   },
   "stats": {
     "attributes": {

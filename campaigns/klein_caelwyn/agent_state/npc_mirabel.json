@@ -15,31 +15,39 @@
     }
   ],
   "plan": {
-    "goal": "G1",
+    "goal": "G2",
     "steps": [
       {
-        "text": "Convencer Klein a aceitar o duelo de honra",
+        "text": "Treinar sozinha o Touki no último palmo até chegar à ponta",
         "status": "active"
       },
       {
-        "text": "Vencer o duelo diante dos dois conselhos",
+        "text": "Mostrar ao herdeiro quando achar",
+        "status": "pending"
+      },
+      {
+        "text": "Mostrar o golpe à casa só quando chegar",
         "status": "pending"
       }
     ],
     "current_step": 0
   },
   "intentions": [
-    "Perguntar ao herdeiro o que o pai ensinou a ele",
+    "Achar sozinha o Corte Celeste com a lâmina vazia e o Touki no último palmo",
+    "Mostrar o golpe ao herdeiro quando achar, para ele ver",
     "Ser reconhecida pela espada"
   ],
-  "mood": "decidida",
+  "mood": "orgulhosa e decidida",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000202",
-    "decision": "Fica vermelha de raiva por ter sido pega, admite que copia o passo do duelo sem entender; o diagnóstico da mana bate na ferida dela; de costas, pergunta se pouca mana quer dizer nunca ou se o golpe foi feito para outra pessoa",
-    "uses_knowledge": []
+    "turn": "T000221",
+    "decision": "Recolhe a espada, diz que ele mostrou e a deixou errar, coisa que ninguém tinha feito; avisa que vai achar sozinha e que, quando achar, ele vai estar lá para ver, não para ensinar; entra sem esperar resposta",
+    "uses_knowledge": [
+      "K1351",
+      "K1344"
+    ]
   },
   "reflections": [
     {
@@ -54,8 +62,17 @@
       "day": 162015,
       "text": "Ele disse o que a casa sempre disse, a mana, mas disse que a técnica estava certa. Ninguém tinha dito a segunda parte.",
       "from_knowledge": []
+    },
+    {
+      "day": 162016,
+      "text": "Ele mostrou e me deixou errar. Vou achar sozinha, e ele vai ver.",
+      "from_knowledge": [
+        "K1344",
+        "K1349"
+      ]
     }
   ],
-  "last_appearance_turn": "T000202",
-  "trajectory": "Da moeda de troca à espadachim dona de si: quer entender e alcançar a técnica dele; o afeto não está definido"
+  "last_appearance_turn": "T000221",
+  "trajectory": "Da moeda de troca à espadachim dona de si: quer entender e alcançar a técnica dele; o afeto não está definido",
+  "static_decisions": 0
 }

@@ -1,0 +1,19 @@
+{
+  "npc": "npc_emil",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Não voltar à capela",
+    "Ficar na guarda"
+  ],
+  "mood": "aliviado e assustado",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000216",
+    "decision": "Volta com o conde ao corpo da guarda, no posto, sem voltar à capela",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000216"
+}

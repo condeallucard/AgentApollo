@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Medir a força dele",
@@ -19,8 +19,22 @@
           "turn": "T000157",
           "change": 1,
           "why": "sociedade na Rua dos Cordoeiros; ensinou o Corte Celeste pela filha; o herdeiro não escondeu que o homem era o valete de Gerhardt e mandou dizer 'ganhamos, quatro a um'"
+        },
+        {
+          "turn": "T000222",
+          "change": 1,
+          "why": "contou que a casa julgou Gerhardt, guardou o resto em sigilo e pediu os vigias por mais uma semana; disse que ainda não quer a cadeira"
         }
       ]
+    },
+    {
+      "to": "npc_mirabel",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Pôr a filha onde ela pese: na espada ou numa casa",
+      "wound": "",
+      "history": []
     }
   ]
 }

@@ -10,24 +10,36 @@
   ],
   "plan": null,
   "intentions": [
-    "Que o Guardião saiba do problema antes que ele entre"
+    "Trocar a guarda de todas as portas amanhã cedo e procurar outros presentes da capela, em silêncio",
+    "Manter Emil longe da capela"
   ],
-  "mood": "formal",
+  "mood": "grave",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000200",
-    "decision": "Manda ao Guardião um bilhete: a rainha leu o processo de Gerhardt, guardou-o no arquivo e considera o feudo pena bastante; a inspeção segue amanhã",
-    "uses_knowledge": []
+    "turn": "T000216",
+    "decision": "Recebe a ordem de trocar a guarda das portas e procurar presentes da capela amanhã cedo, em silêncio; no pé da escada, faz ao Guardião uma reverência curta que não tinha feito antes e leva Emil ao corpo da guarda",
+    "uses_knowledge": [
+      "K1323"
+    ]
   },
   "reflections": [
     {
       "day": 162011,
       "text": "Trezentas e doze, sem custo, e na audiência ele pediu os dezesseis ouros em dia. Odeio surpresa. Esta eu teria pago para ver de novo.",
       "from_knowledge": []
+    },
+    {
+      "day": 162016,
+      "text": "Eu não acredito em papel, e o papel dizia íntegra. Foi o olho do Guardião que viu.",
+      "from_knowledge": [
+        "K1296",
+        "K1315"
+      ]
     }
   ],
-  "last_appearance_turn": "T000200",
-  "trajectory": "não definida"
+  "last_appearance_turn": "T000216",
+  "trajectory": "não definida",
+  "static_decisions": 0
 }

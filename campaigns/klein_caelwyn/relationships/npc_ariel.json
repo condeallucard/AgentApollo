@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Gente extraordinária presa à coroa por gratidão, não por medo",
@@ -14,6 +14,11 @@
           "turn": "T000157",
           "change": 1,
           "why": "o Guardião reteceu o palácio e não pediu nada; ela o pôs sob o selo dela diante de Milis"
+        },
+        {
+          "turn": "T000222",
+          "change": 1,
+          "why": "trouxe o disco de Milis à coroa e devolveu a escolha a ela sem pedir nada"
         }
       ]
     }

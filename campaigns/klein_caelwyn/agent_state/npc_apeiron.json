@@ -10,19 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar o livro da estrebaria até Klein chegar e avisar se alguém mexer"
+    "Ver o que Klein faz com a noite livre",
+    "Ver o que Milis faz quando o termômetro não voltar"
   ],
-  "mood": "próximo",
+  "mood": "divertido",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000202",
-    "decision": "Puxa os pés no alto do poste para Mirabel não esbarrar",
-    "uses_knowledge": []
+    "turn": "T000221",
+    "decision": "Diz que Klein ensina bem demais para quem não quer ser professor e dá de graça o passo de vazio só por esta noite",
+    "uses_knowledge": [
+      "K1287"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000202",
+  "last_appearance_turn": "T000221",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
-  "last_blessing_turn": "T000194"
+  "last_blessing_turn": "T000221",
+  "static_decisions": 0
 }

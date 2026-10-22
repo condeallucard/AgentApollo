@@ -1,0 +1,303 @@
+{
+  "turn": "T000213",
+  "session": "S0008",
+  "base_revision": 208,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 830
+  },
+  "player_input": "(mundo vivo: iniciativas vencidas na virada do dia 17)",
+  "intent": {
+    "type": "world.iniciativa",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Mundo vivo: iniciativas vencidas na virada para o dia 17, fora de cena"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Seis NPCs com iniciativa vencida avançam o próprio plano na manhã do dia 17, fora de cena e na escala deles; nada chega ao PC agora, salvo os recados.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Passa a Sir Thomas, de boca, que os vigias da Rua dos Cordoeiros ficam mais uma semana, de manhã, a pedido do herdeiro",
+      "uses_knowledge": [
+        "K1298"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Rodízio na Rua dos Cordoeiros (manhã) por mais uma semana, a pedido do herdeiro",
+              "status": "active"
+            },
+            {
+              "text": "Passar o que achar a Sir Thomas de boca, no mesmo dia",
+              "status": "active"
+            }
+          ],
+          "current_step": 0
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Treina sozinha no pátio de manhã, sem espada de madeira, contando quanto Touki cabe em cada corte antes do treino com o herdeiro",
+      "uses_knowledge": [],
+      "initiative": true,
+      "agent_state": {
+        "intentions": [
+          "Achar com o herdeiro um Corte Celeste que gaste menos mana",
+          "Ser reconhecida pela espada"
+        ],
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Treinar com o herdeiro no fim da tarde do dia 17",
+              "status": "active"
+            },
+            {
+              "text": "Mostrar o golpe à casa só quando chegar",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_seraphine",
+      "decision": "Pede à cozinha do solar os doces de mel de que o filho gosta para a ceia, sem perguntar onde ele vai estar",
+      "uses_knowledge": [],
+      "initiative": true,
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bertram",
+      "decision": "Pede a Sir Thomas que avise o herdeiro: na próxima vez que tecer as proteções, gostaria de ver de perto",
+      "uses_knowledge": [],
+      "initiative": true,
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_ithriel",
+      "decision": "Passa a manhã de novo com o decalque do anel do disco e deixa na guilda um bilhete curto para o Wyn: quando ele vem, de dia?",
+      "uses_knowledge": [],
+      "initiative": true,
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Prega dois cartões novos no quadro e escreve a giz no da caravana de sal que faltam quatro dias para o prazo",
+      "uses_knowledge": [],
+      "initiative": true,
+      "perceived": [
+        "@4",
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Os vigias de Lorenz na Rua dos Cordoeiros ficam mais uma semana, de manhã, a pedido do herdeiro",
+        "about": [
+          "npc_lorenz",
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lorenz"
+      }
+    },
+    {
+      "holder": "npc_thomas",
+      "item": {
+        "belief": "Bertram quer ver de perto da próxima vez que o herdeiro tecer as proteções, e pediu que o avisasse",
+        "about": [
+          "npc_bertram",
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bertram"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Lorenz passa a Sir Thomas que os vigias da Rua dos Cordoeiros ficam mais uma semana, a pedido do herdeiro",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Mirabel treina sozinha no pátio Valdric de manhã, contando o Touki de cada corte",
+      "witnesses": [
+        "npc_mirabel"
+      ],
+      "actors": [
+        "npc_mirabel"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Seraphine pede à cozinha do solar os doces de mel do filho para a ceia",
+      "witnesses": [
+        "npc_seraphine"
+      ],
+      "actors": [
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "importance": 1,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Bertram pede a Sir Thomas que avise o herdeiro de que quer ver de perto quando ele tecer as proteções de novo",
+      "witnesses": [
+        "npc_bertram",
+        "npc_thomas"
+      ],
+      "actors": [
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Ithriel deixa na guilda um bilhete curto para o Wyn: quando ele vem, de dia?",
+      "witnesses": [
+        "npc_ithriel",
+        "npc_hilda"
+      ],
+      "actors": [
+        "npc_ithriel"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Hilda prega dois cartões novos e marca a giz no cartão da caravana de sal que faltam quatro dias",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 1,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "Mundo vivo (manhã do dia 17, fora de cena): Lorenz avisa Thomas dos vigias; Mirabel treina sozinha; Seraphine pede doces de mel; Bertram quer ver o herdeiro tecer; Ithriel deixa bilhete na guilda; Hilda marca quatro dias no cartão da caravana de sal.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [
+    "npc_lorenz",
+    "npc_thomas",
+    "npc_mirabel",
+    "npc_seraphine",
+    "npc_bertram",
+    "npc_ithriel",
+    "npc_hilda",
+    "pc_klein",
+    "loc_ars",
+    "loc_solar_caelwyn",
+    "loc_casa_valdric_ars",
+    "loc_guilda_ars"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_apeiron age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 209,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 830,
+    "label": "K450 Primavera 17, 13:50"
+  },
+  "assigned": {
+    "events": [
+      "E000326",
+      "E000327",
+      "E000328",
+      "E000329",
+      "E000330",
+      "E000331"
+    ],
+    "knowledge": [
+      "K1303",
+      "K1304",
+      "K1305",
+      "K1306",
+      "K1307",
+      "K1308",
+      "K1309",
+      "K1310",
+      "K1311",
+      "K1312",
+      "K1313"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-21T04:43:38+00:00",
+  "seal": "0b533e312d8725bcaa2859449cb8245e02b230740f5df2f76fb980c9934b36eb"
+}

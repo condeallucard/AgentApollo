@@ -690,6 +690,25 @@
         "day": 162015,
         "turn": "T000200"
       }
+    },
+    {
+      "belief": "Seraphine pede à cozinha do solar os doces de mel do filho para a ceia",
+      "about": [
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1306",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
     }
   ]
 }

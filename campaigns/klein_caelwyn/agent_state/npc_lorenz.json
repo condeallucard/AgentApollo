@@ -18,12 +18,12 @@
     "goal": "G2",
     "steps": [
       {
-        "text": "Rodízio na Rua dos Cordoeiros (manhã) e seguir o homem se voltar",
+        "text": "Rodízio na Rua dos Cordoeiros (manhã) por mais uma semana, a pedido do herdeiro",
         "status": "active"
       },
       {
         "text": "Passar o que achar a Sir Thomas de boca, no mesmo dia",
-        "status": "pending"
+        "status": "active"
       }
     ],
     "current_step": 0
@@ -35,12 +35,14 @@
   ],
   "mood": "atento",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Manda ao solar Caelwyn, de manhã cedo, um bilhete de mão própria ao herdeiro: brinda o conselho que pôs Aurel na cabeceira e convida Klein a jantar na casa Valdric na noite do dia 16; Mirabel quer perguntar uma coisa de espada. Motivo: aliança com a casa nova, sem Gerhardt no caminho",
-    "uses_knowledge": []
+    "turn": "T000213",
+    "decision": "Passa a Sir Thomas, de boca, que os vigias da Rua dos Cordoeiros ficam mais uma semana, de manhã, a pedido do herdeiro",
+    "uses_knowledge": [
+      "K1298"
+    ]
   },
   "reflections": [
     {
@@ -55,8 +57,17 @@
       "day": 162011,
       "text": "Quatro a um. O Caelwyn velho perdeu no próprio conselho, e o rapaz me mandou dizer antes de dizer a qualquer um. Hoje à noite, na galeria, eu quero saber o que ele vai fazer com isso.",
       "from_knowledge": []
+    },
+    {
+      "day": 162016,
+      "text": "A casa Caelwyn julgou o próprio chefe e calou. O rapaz não quer a cadeira, ainda. Quem não quer costuma ser quem senta.",
+      "from_knowledge": [
+        "K1283",
+        "K1298"
+      ]
     }
   ],
-  "last_appearance_turn": "T000202",
-  "trajectory": "De rival que mede a força do rapaz a sócio que paga o que deve ensinando: confia o que vê, não o que sente"
+  "last_appearance_turn": "T000221",
+  "trajectory": "De rival que mede a força do rapaz a sócio que paga o que deve ensinando: confia o que vê, não o que sente",
+  "static_decisions": 0
 }
