@@ -105,6 +105,26 @@ def npc_lines(c: Campaign) -> list[str]:
     return out
 
 
+def place_lines(c: Campaign, cap: int = 8) -> list[str]:
+    """Quem vive ou trabalha no lugar da cena e não está nela, com o que quer (decisão do autor, 2026-10-22: o Jardim Âmbar
+    tinha 7 fichas e 2 com vontade própria, e a casa saía como fila de cortesãs). Sem vontade gravada: 'sem vida própria'."""
+    scene = c.load("scene.json", {})
+    loc, present = scene.get("location"), set(scene.get("present") or [])
+    out = []
+    for cid, ch in sorted(c.characters().items()):
+        if ch.get("kind") != "npc" or ch.get("location") != loc or cid in present or ch.get("status") == "dead":
+            continue
+        wants, step = npc_wants(c.load(f"agent_state/{cid}.json", {}))
+        want = "; ".join(wants) or step
+        out.append(f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · "
+                   + (f"quer: {want}" if want else "sem vida própria: grave o que quer (agent_state) antes de pôr em cena"))
+    if out:
+        more = f" (+{len(out) - cap})" if len(out) > cap else ""
+        out = [f"🏠 Também aqui, fora da cena ({(c.location(loc) or {}).get('name') or loc}){more}: gente com vida própria, "
+               f"não fila; quem entra traz o que quer"] + out[:cap]
+    return out
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe

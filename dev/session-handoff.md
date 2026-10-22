@@ -1,7 +1,7 @@
-# Handoff do Dev — achados do Grok (dante T3–T104) resolvidos; pesquisa da profundidade feita e 6 recomendações aprovadas (item 33); j3 pausado no T07 de 30 (2026-10-21)
+# Handoff do Dev — profundidade: recomendações 1–5, mundo cruel e vida adulta feitos (item 34); j3 pausado no T07 de 30 (2026-10-22)
 
 > Arquivo de retomada do chat Dev depois do `/clear` (temporário: a próxima leva de Dev o reescreve).
-> Leia inteiro antes de agir; **comece pelo item 33** (o próximo trabalho, aprovado), depois o 32 e o 31. O chat SESSÃO segue em **JOGO** (o autor joga nele):
+> Leia inteiro antes de agir; **comece pelo item 34** (a última leva e o que espera), depois o 33 (a pesquisa). O chat SESSÃO segue em **JOGO** (o autor joga nele):
 > **não toque no cursor da campanha** (o `RETOMAR.md` da raiz até o próximo `/sair`, depois
 > `campaigns/klein_caelwyn/RETOMAR.md`); o do Dev é `dev/RETOMAR.md` (item 16). Fluxo de sempre: memória "Fluxo Dev ← achados
 > do jogo". Durante o episódio do piloto **nada de corrigir regra** (`programa.md` §9).
@@ -331,6 +331,20 @@
      própria pela iniciativa (recomendações 3 e 5).
    - **Próximo passo concreto:** explicar ao autor o plano das 6 em uma mensagem curta e começar pela 1 (medição), depois a 3
      (o defeito confirmado) e a 2; as direções (a)–(c) do mundo cruel e (d)–(f) da intimidade vão ao autor pelo pop-up antes de qualquer código.
+34. **Leva de 2026-10-21/22 (feita, no `main`): as recomendações 1–5 do item 33 e as direções do mundo cruel e da vida adulta**,
+   todas com decisão do autor pelo pop-up (as recomendadas); registro com dados, decisões e fontes em
+   **`docs/research/profundidade_gm_llm/leva33.md`**. Commits: `aedf2cc` (1, `engine narration --depth`), `12036eb` (3, Mundo fora
+   de cena a cada 8 turnos, o esquecido), `fccf0e1` (2, 🫂 por peso e "lembram juntos"), `2a370e0` (5, lance da iniciativa só do
+   que o estado sustenta; `NPC_NO_MOTIVE` recusa, `NPC_NO_VECTOR` avisa), `d553d33` (4, `NPC_MEMORY_IGNORED`, `--keeps` e
+   `NPC_STATIC_UNEXPLAINED`, "⏳ sem prazo" só no bloco) e o último (🌑 Mundo limpo a cada 20 cenas narradas apontando quem carrega o
+   tema; 🏠 lugar vivo; `DESIRE_SILENT`; `sexual` cobra o corpo como `nudez`). Sem byte de regra `.md` novo (só o "procura o PC"
+   trocado em `gm/time_and_world.md`). **O que o autor disse e mudou o desenho:** medo de vilão do engine sem motivo que a história
+   explique (o motivo sai do estado e é conferido); escravidão em MT é rede de gente, não instituição, e a casa nobre com a empregada
+   (Paul e Lilia); a maioria dos encontros pagos é só serviço (nada empurra a relação); o T000067 pesou por corte cedo, desejo delas
+   sem voz e corpo sem concretude; ele reclamou da trava do limiar: o limiar fica (regra dele e limite do modelo, dito no chat).
+   **OOC do SESSÃO (levas 32 e 33 juntas): `dev/ooc-pendente.md`** (o autor ainda não tinha colado o da 32; o Grok segue sem
+   crédito, recados guardados). **Espera:** recomendação 6 (medir `--depth` nas duas mesas depois de ~20 turnos na klein);
+   disputa entre NPCs (#8); relações NPC↔NPC (klein 0 arestas). Seguem esperando: j3 (T07) e os 3 achados dele, F6.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os

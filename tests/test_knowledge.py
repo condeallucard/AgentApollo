@@ -171,6 +171,23 @@ class KnowledgeTest(SandboxCase):
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
         self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno)")[1].split("\n")[0])
 
+    def test_turn_new_shows_who_lives_at_the_place(self):
+        """Direção (d) da pesquisa, decisão do autor (2026-10-22): o turn new mostra quem vive ou trabalha no lugar da cena e
+        não está nela, com o que quer; sem vontade gravada, 'sem vida própria'. O Jardim Âmbar tinha 7 fichas e 2 com vontade
+        própria, e a casa saía como fila de cortesãs (o 'forçado' do T000176)."""
+        from engine.memory import place_lines
+
+        rosa = character("npc_rosa", name="Rosa", location="loc_vila")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_rosa.json", rosa)])
+        lines = "\n".join(place_lines(self.reopen()))
+        self.assertIn("Rosa (npc_rosa) · sem vida própria", lines)
+        self.assertNotIn("(npc_bruno)", lines)  # está na cena: vai no bloco 🫂
+        self.assertNotIn("(npc_davi)", lines)  # mora em Ars
+        self.play(state_changes=[create("world", "agent_state/npc_rosa.json", {
+            "npc": "npc_rosa", "goals": [], "plan": None, "intentions": ["juntar a passagem para Milis"], "mood": None,
+            "next_initiative": None, "last_decision": None, "reflections": []})])
+        self.assertIn("Rosa (npc_rosa) · quer: juntar a passagem para Milis", "\n".join(place_lines(self.reopen())))
+
     def test_npc_block_weighs_memories_and_merges_the_same_fact(self):
         """Recomendação 2 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): das
         lembranças de cada NPC, uma pela importância do evento de origem e o resto pela recência (o salvamento não perde

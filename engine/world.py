@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
+import re
 
 from . import calendar as cal_mod
 from .campaign import Campaign
@@ -177,6 +179,37 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
     return refs | ({pc} if bond_with_pc(c, npc) is not None else set())
+
+
+def theme_carriers(c: Campaign, pattern: str, near: str | None, cap: int = 3) -> list[str]:
+    """Quem carrega um tema no estado: local (nome e estado), NPC (perfil e o que quer) e facção (agenda), os do lugar do PC e
+    do pai dele primeiro, com o trecho que casou; sem ninguém, o registro do cânone (rules/narration.json#clean_world;
+    decisão do autor, 2026-10-22: o tema entra por quem o carrega, nunca por cena solta)."""
+    rx = re.compile(pattern, re.I)
+    region = set(c.location_chain(near)[:2])
+    found: list[tuple[bool, str]] = []
+
+    def add(where: str | None, label: str, text: str) -> None:
+        m = rx.search(text or "")
+        if m:
+            found.append((not region & set(c.location_chain(where)), f"{label} «…{text[max(0, m.start() - 50):m.end() + 40]}…»"))
+
+    for rel in c.listdir("world/locations"):
+        loc = c.load(rel)
+        add(loc.get("id"), f"{loc.get('name')} ({loc.get('id')})", f"{loc.get('name')}: {loc.get('state') or ''}")
+    for cid, ch in c.characters().items():
+        if ch.get("kind") == "npc" and ch.get("status") != "dead":
+            st = c.load(f"agent_state/{cid}.json", {})
+            said = [v for v in (ch.get("profile") or {}).values() if isinstance(v, str)] + list(st.get("intentions") or []) \
+                + [g.get("text") or "" for g in st.get("goals") or [] if isinstance(g, dict)]
+            add(ch.get("location"), f"{(ch.get('profile') or {}).get('name') or cid} ({cid})", " · ".join(said))
+    for fid, f in c.factions().items():
+        add(f.get("base"), f"{f.get('name')} ({fid})", f.get("agenda") or "")
+    if found:
+        return [label for _, label in sorted(found, key=lambda x: x[0])[:cap]]
+    canon = next((r for r in c.universe.canon().values() if rx.search(json.dumps(r, ensure_ascii=False))), None)
+    return [f"ninguém no estado; cânone {canon.get('id')} «{(canon.get('summary') or canon.get('name') or '')[:220]}»"] if canon \
+        else ["ninguém no estado nem no cânone: estabeleça quem, pela região"]
 
 
 NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")

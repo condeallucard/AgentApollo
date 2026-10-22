@@ -297,6 +297,23 @@ class TickTest(SandboxCase):
         self.assertFalse(alarm(self.play(events=[away])))
         self.assertEqual(self.load("agent_state/world.json")["turns_since_offstage_event"], 0)
 
+    def test_clean_world_points_to_who_carries_the_theme(self):
+        """Direções (a) e (b) da pesquisa, decisão do autor (2026-10-22): tema 'present' que some da narração por
+        after_scenes cenas narradas faz o apply apontar quem o carrega no estado, nunca uma cena solta (o medo do autor: o
+        engine forçar o que a história não explica). Em MT a escravidão é rede de gente (canon cult_escravidao). Replay
+        com 20: violência nunca dispara; escravidão 7 na klein e 2 na dante. Narrar o tema zera o contador."""
+        limit = int(self.u.rules("narration")["clean_world"]["after_scenes"])
+        alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("🌑 Mundo limpo")]  # noqa: E731
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
+        self.play(state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
+                                    "Vila de lavradores; no moinho, dois homens servem por dívida impagável ao moleiro")])
+        quiet = [self.play(narrative="A vila acorda.") for _ in range(limit)]
+        self.assertEqual([bool(alarm(r)) for r in quiet], [False] * (limit - 1) + [True])
+        self.assertIn("Vila de Teste (loc_vila) «", alarm(quiet[-1])[0])
+        self.assertIn("dívida impagável", alarm(quiet[-1])[0])
+        self.play(narrative="No moinho, o escravo por dívida carrega os sacos.")
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
+
     DAVI = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,
             "next_initiative": None, "last_decision": None, "reflections": []}
 

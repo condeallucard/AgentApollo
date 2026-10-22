@@ -132,7 +132,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
                 if m and not any(re.search(rf"\b{re.escape(x)}\b", sent[:m.start()]) for x in npcs):
                     taken.append(n)
         add("PC_ITEM", not taken, f"o PC tira {', '.join(sorted(set(taken)))} sem o jogador dizer" if taken else "")
-    if "nudez" in set(turn.get("content_flags") or []):
+    if {"nudez", "sexual"} & set(turn.get("content_flags") or []):  # o beat 'sexual' despe (decisão do autor, 2026-10-22)
         intent = turn.get("intent") or {}
         seen_words = {w.lower() for w in WORD.findall(text)}
         share = float((rules.get("scene_altitude") or {}).get("body_shown_min_share", 0.5))

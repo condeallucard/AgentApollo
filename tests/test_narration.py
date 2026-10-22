@@ -176,7 +176,10 @@ class NarrationAuditTest(SandboxCase):
                      mentions=[PC, "npc_elsa"])
         vague = GOOD.replace("A trilha some", "Elsa se despiu, bonita e branca como uma vela. A trilha some")
         self.assertFalse(self.audit(narrative=vague, **scene)["BODY_SHOWN"])
-        real = GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
+        # o beat 'sexual' despe como 'nudez' (decisão do autor, 2026-10-22; o T000067 era 'sexual' e escapou)
+        yes = {"npc": "npc_elsa", "decision": "quer", "consent": True, "uses_knowledge": [], "perceived": []}
+        self.assertFalse(self.audit(narrative=vague, **dict(scene, content_flags=["sexual"], npc_decisions=[yes]))["BODY_SHOWN"])
+        real =GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
                                              "e a cicatriz de queimadura brilhava no antebraço. A trilha some")
         self.assertTrue(self.audit(narrative=real, **scene)["BODY_SHOWN"])
         # pedido do autor: a descrição inteira entra, não um pedaço; 3 palavras da ficha e o resto pulado reprova

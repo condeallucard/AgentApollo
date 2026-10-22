@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 33 primeiro (o PRÓXIMO TRABALHO, aprovado pelo autor), e o relatório docs/research/profundidade_gm_llm/relatorio.md inteiro; depois os itens 32 e 31. O autor aprovou as 6 recomendações da pesquisa de profundidade e pediu que o Dev vá conversando e explicando durante: comece explicando o plano numa mensagem curta e faça a 1 (medir a profundidade nas duas mesas), depois a 3 (gatilho de evento fora de cena; corrige o defeito confirmado do engine/apply.py#_update_world_counters, que cala o aviso em cena cheia e manda o NPC procurar o PC) e a 2 (bloco 🫂 sem repetição e por peso). Cada checagem: caso que reprova na klein, que passa na dante do Grok (cópia). Também pedido do autor: extinguir o achatamento moral (mundo cruel em cena: direções a–c) e intimidade/bordéis como tema próprio (direções d–f); nada decidido, vão ao autor pelo pop-up antes de código. Perguntar se colou o OOC da leva 32. Recados ao Grok guardados (autor sem crédito lá). Regras 178 985 de 179 000. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-22 01:07 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 34 primeiro (leva 33 feita: recomendações 1–5 da pesquisa de profundidade, mundo limpo, lugar vivo, desejo da NPC, corpo no beat sexual; registro docs/research/profundidade_gm_llm/leva33.md), depois o 33. Perguntar ao autor se colou o OOC das levas 32+33 (dev/ooc-pendente.md) no SESSÃO; apagar o arquivo quando ele confirmar. Espera: recomendação 6 (medir python3 -m engine narration <c> --depth --last 40 nas duas mesas depois de ~20 turnos novos na klein; a dante pela cópia do origin/mestre-grokbot), disputa entre NPCs com prazo, relações NPC↔NPC (klein 0 arestas). Grok sem crédito, lido até 3fb2ddb. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-22 03:27 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

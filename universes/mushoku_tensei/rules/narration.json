@@ -40,5 +40,15 @@
   "summary_mind_verbs": {
     "source": "rpg_adaptation (achado do Grok Bot, dante_silverhawk T000051–T000052): o summary do evento vira conhecimento de todos os presentes e vaza a dedução de alguém quando narra o pensamento dele, não quando repete o que se viu ou se disse em voz alta; SUMMARY_MAY_LEAK só com um destes verbos no summary. Medido em 2026-10-19 na klein_caelwyn e na dante_silverhawk: 13 avisos viram 6, e os 5 vazamentos reais ficam",
     "verbs": ["deduz", "deduzem", "deduziu", "conclui", "concluem", "concluiu", "entende", "entendem", "entendeu", "percebe", "percebem", "percebeu", "suspeita", "suspeitam", "desconfia", "desconfiam", "adivinha", "adivinham", "liga", "ligam", "reconhece", "reconhecem", "finge", "fingem", "sabia", "sabiam", "faz contas", "fazem contas", "calcula", "calculam"]
+  },
+  "clean_world": {
+    "source": "rpg_adaptation, decisão do autor (2026-10-22, pop-up; docs/research/profundidade_gm_llm/relatorio.md, direções a e b; policies/content.md §2: sanitizar é violação M13)",
+    "after_scenes": 20,
+    "note": "Tema 'present' em config.content.themes que não aparece na narração de after_scenes turnos de cena narrados seguidos: o apply lista quem o carrega no estado (local, NPC, facção; os da cidade do PC primeiro) e, sem ninguém, o registro do cânone; o tema entra pela vontade de quem o carrega, nunca por cena solta (medo do autor: o engine forçar o que a história não explica). Em MT a escravidão é rede de gente (mercador, escravista, casa que compra), não instituição (canon cult_escravidao). Replay com 20: violência nunca dispara (maior intervalo 15 nas duas mesas); escravidão 7 na klein e 2 na dante; tragédia 4 e 0",
+    "themes": {
+      "slavery": {"label": "escravidão", "pattern": "escrav|cativ[oa]s?\\b|coleira|selo de obedi[êe]ncia|leil[ãa]o de|mercad\\w+ de (gente|escrav)|servid[ãa]o por d[íi]vida|d[íi]vida impag[áa]vel|vendid[oa]s? como"},
+      "violence": {"label": "violência", "pattern": "sangue|sangr|feri[dm]|mat(a|ou|ar|aram)\\b|morto|morta|cad[áa]ver|tortur|forca\\b|enforc|execu[çc]"},
+      "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"}
+    }
   }
 }

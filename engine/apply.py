@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, initiative_move, motive_refs, next_initiative_day,
-                    recovery_due, rested, rumor_reach, scheduled_tick)
+                    recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -1667,10 +1667,11 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list
         ws["turns_since_offstage_event"] = 0
     elif relevant and not offstage:
         ws["turns_since_offstage_event"] = int(ws.get("turns_since_offstage_event", 0)) + 1
+    clean = _clean_world_lines(c, turn, relevant and not offstage, ws)
     c.stage("agent_state/world.json", ws)
     away, limit = ws.get("turns_since_offstage_event", 0), int(
         (c.universe.rules("social").get("npc_initiative") or {}).get("offstage_after_turns") or 0)
-    out = [_offstage_line(c, away, limit)] if limit and away and away % limit == 0 else []
+    out = ([_offstage_line(c, away, limit)] if limit and away and away % limit == 0 else []) + clean
     cfg = c.meta.get("config") or {}
     n, every = ws["turns_since_npc_initiative"], int(cfg.get("npc_initiative_every_turns", 3))
     patron = (cfg.get("patron") or {}).get("id") if isinstance(cfg.get("patron"), dict) else None
@@ -1684,6 +1685,26 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list
                   f"(skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
                   + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu "
                      f"algo, era iniciativa" if unmarked else "")]
+
+
+def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict) -> list[str]:
+    """Tema 'present' (config.content.themes) que some da narração por after_scenes turnos de cena narrados: aponta quem o
+    carrega no estado (rules/narration.json#clean_world; decisão do autor, 2026-10-22; content.md §2, sanitizar é M13)."""
+    cw = c.universe.rules("narration").get("clean_world") or {}
+    themes = ((c.meta.get("config") or {}).get("content") or {}).get("themes") or {}
+    present = [k for k, v in themes.items() if v == "present" and k in (cw.get("themes") or {})]
+    if not present or not scene or not turn.get("narrative"):
+        return []
+    limit, counts, out = int(cw.get("after_scenes") or 0), ws.setdefault("turns_since_theme", {}), []
+    for th in present:
+        spec = cw["themes"][th]
+        counts[th] = 0 if re.search(spec["pattern"], turn["narrative"], re.I) else int(counts.get(th, 0)) + 1
+        if limit and counts[th] and counts[th] % limit == 0:
+            who = theme_carriers(c, spec["pattern"], c.load("scene.json", {}).get("location"))
+            out.append(f"🌑 Mundo limpo: {spec['label']} ('present' no config) não aparece há {counts[th]} cenas narradas — quem "
+                       f"a carrega: {'; '.join(who)}. Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca "
+                       f"por cena solta (policies/content.md §2; rules/narration.json#clean_world)")
+    return out
 
 
 def _offstage_line(c: Campaign, n: int, limit: int) -> str:
@@ -1902,7 +1923,8 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if ch.get("kind") != "npc":
                 continue
             # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
-            if "nudez" in flags and who in exposed and not prof.get("body"):
+            # o beat no limiar do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
+            if flags & {"nudez", "sexual"} and who in exposed and not prof.get("body"):
                 rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
                                               f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
             if flags & {"intimidade", "sexual"} and bond_with_pc(c, who) is None:
@@ -1912,4 +1934,11 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
                 rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
                                                f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
+            # quem está na cena com desejo (os participantes; sem a lista, os alvos) grava o que quer, não só que escolheu
+            # (decisão do autor, 2026-10-22: no T000065–T000067, Nayra e Bettina só escolhiam; Monsterhearts e BG3: o desejo é do NPC)
+            if who in (turn.get("content_participants") or intent.get("targets") or []) and "intentions" not in (
+                    next((d for d in turn.get("npc_decisions") or [] if d.get("npc") == who), {}).get("agent_state") or {}):
+                rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
+                                          f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
+                                          f"narre a partir disso (policies/content.md §1.1)")
         _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

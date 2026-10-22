@@ -95,11 +95,13 @@ def cmd_turn_new(args) -> int:
     soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
-    from .memory import fixed_lines, npc_lines
+    from .memory import fixed_lines, npc_lines, place_lines
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
     text += "".join(f"\n{line}" for line in npcs)
+    place = place_lines(c)  # quem vive no lugar e não está na cena (lugar vivo)
+    text += "".join(f"\n{line}" for line in place)
     from .sm_rules import rewards_due
 
     due = rewards_due(c)
@@ -107,7 +109,7 @@ def cmd_turn_new(args) -> int:
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "npcs": npcs, "rewards_due": due}, text)
+                             "npcs": npcs, "place": place, "rewards_due": due}, text)
 
 
 def cmd_turn_add(args) -> int:

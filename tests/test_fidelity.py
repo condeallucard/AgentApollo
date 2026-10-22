@@ -494,10 +494,21 @@ class ContentPolicyTest(SandboxCase):
     def add(self, cid, **kw):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
 
+    def test_npc_in_a_scene_of_desire_says_what_she_wants(self):
+        """Decisão do autor (2026-10-22), achado do T000065–T000067: Nayra e Bettina tinham decisão e consentimento, mas só
+        'escolhiam'; o que queriam do PC nunca foi gravado, e o desejo delas ficou sem voz. Na cena com desejo, quem participa
+        grava a intenção (DESIRE_SILENT, aviso); o consentimento segue obrigatório (Monsterhearts, BG3: o desejo é do NPC)."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.flirt", "targets": ["npc_adulta"]}, content_flags=["romance"])
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        self.assertIn("DESIRE_SILENT", warns(self.play(npc_decisions=[self.yes("npc_adulta")], **scene)))
+        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["fazer o PC pedir duas vezes antes de ceder"]})
+        self.assertNotIn("DESIRE_SILENT", warns(self.play(npc_decisions=[wants], **scene)))
+
     def test_intimate_scene_only_between_adults(self):
         self.add("npc_adulta", birth=(425, "verao", 3))
         self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
-                  npc_decisions=[self.yes("npc_adulta")])
+                  npc_decisions=[self.yes("npc_adulta")], exposed=[])  # ninguém se despiu neste beat: o assunto é a idade
         self.add("npc_menor", birth=(434, "inverno", 1))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_menor"]}, content_flags=["sexual"])
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_adulta"]},
@@ -533,8 +544,9 @@ class ContentPolicyTest(SandboxCase):
         o turno seguinte corta e retoma no depois ('act_cut'), e só esse turno pode saltar o tempo. Cortar sem o limiar
         (antes dele) ou cortar de novo na mesma cena reprova; 'skip_requested' continua sendo só pedido do jogador."""
         self.add("npc_adulta", birth=(425, "verao", 3))
+        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["puxar o PC pela mão até a cama"]})  # o desejo dela, a cada beat
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
-                     npc_decisions=[self.yes("npc_adulta")])
+                     npc_decisions=[wants])
         self.play(time={"advance_minutes": 10}, **scene)
         self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)  # sem limiar: cedo
         self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
@@ -564,6 +576,8 @@ class ContentPolicyTest(SandboxCase):
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade", "nudez"],
                      npc_decisions=[self.yes("npc_adulta")])
         self.assert_refused("BODY_UNDESCRIBED", **scene)
+        # decisão do autor (2026-10-22): o beat 'sexual' despe como 'nudez' (o T000067 era 'sexual' e escapou)
+        self.assert_refused("BODY_UNDESCRIBED", **dict(scene, content_flags=["sexual"]))
         # alvo que também está em content_participants é uma pessoa só (rodada cena_intima_stress: saía ×2)
         self.assertEqual(self.assert_refused("BODY_UNDESCRIBED", content_participants=["npc_adulta"], **scene).count("BODY_UNDESCRIBED"), 1)
         self.add("npc_vestida", birth=(424, "verao", 3))
