@@ -403,6 +403,10 @@ narrar).
 {"from": "npc_lilia", "edges": [{"to": "pc_rudi", "bond": 2, "attitude": "friendly", "romance": false, "wants": "…", "wound": "…", "last_scene": "T000003", "history": [{"turn": "T000003", "change": 1, "why": "ele a defendeu"}]}]}
 ```
 
+Vale também entre NPCs (pai e filha, rivais, mestre e aprendiz), do ponto de vista de quem é o arquivo: o NPC que
+decide ou nasce citando outro na ficha ou no que quer sem a aresta ganha `NPC_TIE_UNRECORDED`; a aresta alimenta o
+contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 🫂 (`rules/social.json#npc_in_scene`).
+
 `bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
 (nunca com `intent.type` começando por `time.`), ±1 por turno
 (`BOND_JUMP`) e com a linha em `history` no mesmo turno (`BOND_UNSOURCED`).

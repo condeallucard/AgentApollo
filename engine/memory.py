@@ -99,6 +99,12 @@ def npc_lines(c: Campaign) -> list[str]:
         items = [(cid, i) for cid in witnesses[ev] for i in shown[cid] if i.get("event") == ev]
         out.append(f"   lembram juntos: {clip(items[0][1].get('belief') or '')} — "
                    + " · ".join(f"{cid} {i.get('id')}" for cid, i in items))  # o id é o que vai no --uses de cada um
+    name = lambda x: ((c.character(x) or {}).get("profile") or {}).get("name") or x  # noqa: E731
+    for a in shown:  # o laço gravado entre quem está na cena: eles se cobram e conversam, não só com o PC (decisão do autor, 2026-10-22)
+        for e in (c.load(f"relationships/{a}.json", {}) or {}).get("edges", []) or []:
+            if e.get("to") in shown and e["to"] != a:
+                out.append(f"   entre eles: {name(a)} → {name(e['to'])} ({e.get('attitude') or 'atitude não gravada'}, "
+                           f"{e.get('bond', '?')})" + (f": quer {clip(e['wants'])}" if e.get("wants") else ""))
     if out:
         out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
                       "em --agent-state; agents/npc.md):")

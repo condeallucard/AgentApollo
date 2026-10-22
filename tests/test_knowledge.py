@@ -171,6 +171,30 @@ class KnowledgeTest(SandboxCase):
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
         self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno)")[1].split("\n")[0])
 
+    def test_tie_cited_without_relationship_is_warned_and_shown_between_them(self):
+        """Decisões do autor (2026-10-22): o laço que a ficha ou o que o NPC quer cita sem relação gravada ganha aviso
+        NPC_TIE_UNRECORDED, de quem decide no turno ou nasce nele (klein 18 laços citados e 0 gravados, dante 7 e 1: o laço
+        só no texto não chega ao contato nem à situação dramática da iniciativa); o laço gravado entre quem está na cena sai
+        no bloco 🫂 numa linha 'entre eles'."""
+        from engine.memory import npc_lines
+
+        warn = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NPC_TIE_UNRECORDED"]  # noqa: E731
+        dec = {"npc": "npc_bruno", "decision": "chama a guarda", "uses_knowledge": [], "perceived": [],
+               "agent_state": {"intentions": ["convencer Carla a vigiar o moinho"]}}
+        msg = warn(self.play(npc_decisions=[dec]))
+        self.assertIn("npc_bruno cita npc_carla", msg[0])
+        self.assertIn("op append relationships/npc_bruno edges", msg[0])
+        edge = {"to": "npc_carla", "bond": 3, "attitude": "friendly", "romance": False, "wants": "que ela vigie o moinho"}
+        self.assertFalse(warn(self.play(npc_decisions=[dec], state_changes=[
+            op("rules", "append", "relationships/npc_bruno.json", "edges", edge)])))
+        self.assertIn("entre eles: Bruno → Carla (friendly, 3): quer que ela vigie o moinho", "\n".join(npc_lines(self.reopen())))
+        rosa = character("npc_rosa", name="Rosa", location="loc_vila")
+        rosa["profile"]["background"] = "Irmã mais nova de Bruno, criada no moinho"
+        msg = warn(self.play(intent={"type": "creation.npc"},
+                             state_changes=[create("rules", "entities/characters/npc_rosa.json", rosa)]))
+        self.assertIn("npc_rosa cita npc_bruno", msg[0])
+        self.assertIn("op create relationships/npc_rosa", msg[0])
+
     def test_turn_new_shows_who_lives_at_the_place(self):
         """Direção (d) da pesquisa, decisão do autor (2026-10-22): o turn new mostra quem vive ou trabalha no lugar da cena e
         não está nela, com o que quer; sem vontade gravada, 'sem vida própria'. O Jardim Âmbar tinha 7 fichas e 2 com vontade

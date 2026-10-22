@@ -169,6 +169,31 @@ def linked_npcs(c: Campaign, npc: str) -> dict[str, str | None]:
     return {n: why for n, why in out.items() if n not in (npc, pc) and c.character(n) and c.character(n).get("status") != "dead"}
 
 
+def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
+    """NPCs vivos que a ficha dele (fora o nome) ou o que ele quer (objetivos, plano, intenções) cita pelo id, pelo primeiro
+    nome sem título ou por apelido que só um personagem tem, sem relação gravada dele com eles (decisão do autor, 2026-10-22:
+    klein 18 laços citados e 0 gravados, dante 7 e 1; o laço só no texto não chega ao contato nem à situação dramática).
+    ponytail: casa por palavra; nome que é palavra comum ("Homem da lama") pode casar no começo de frase."""
+    pc = c.meta.get("player_character")
+    hon = {w.lower() for w in c.universe.rules("narration").get("honorifics", {}).get("terms", [])}
+    chars = c.characters()
+    owners: dict[str, set[str]] = {}
+    for cid, ch in chars.items():
+        p = ch.get("profile") or {}
+        given = [w for w in (p.get("name") or "").split() if w.lower() not in hon][:1]
+        for w in {w for n in given + list(p.get("aliases") or []) for w in n.split()}:
+            if w[:1].isupper() and len(w) >= 3 and w.lower() not in hon:
+                owners.setdefault(w, set()).add(cid)
+    st = c.load(f"agent_state/{npc}.json", {})
+    text = json.dumps([{k: v for k, v in ((chars.get(npc) or {}).get("profile") or {}).items() if k not in ("name", "aliases")},
+                       st.get("goals"), st.get("plan"), st.get("intentions")], ensure_ascii=False)
+    cited = {cid for w, who in owners.items() if len(who) == 1 and re.search(rf"\b{re.escape(w)}\b", text) for cid in who}
+    cited |= {cid for cid in chars if cid in text}
+    edges = {e.get("to") for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or []}
+    return sorted(b for b in cited - edges - {npc, pc}
+                  if chars[b].get("kind") == "npc" and chars[b].get("status") != "dead")
+
+
 def motive_refs(c: Campaign, npc: str) -> set[str]:
     """O que vale como motivo citado (--motive) de uma iniciativa fora de cena: objetivo (G…), intenção (i1, i2…), 'plano',
     evento do ledger (E…), facção dele, NPC ligado e o PC se há vínculo; o K vai em --uses (rules/social.json#npc_initiative)."""

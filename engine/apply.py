@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, initiative_move, motive_refs, next_initiative_day,
-                    recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers)
+                    recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers, unrecorded_ties)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -152,6 +152,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n> (achado do Grok Bot, dante T000029)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
+    _check_ties(c, turn, rep, original_docs)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
     r_ids, rumor_k, rumor_report = _apply_rumors(c, turn, rep, end_abs, event_ids)
@@ -1302,6 +1303,20 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                        f"próxima parada volta sem --keeps \"<motivo>\" (agents/npc.md; "
                                        f"rules/social.json#npc_in_scene)")
         c.stage(rel, state)
+
+
+def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Laço citado sem relação gravada, de quem decide no turno ou nasce nele: aviso (decisão do autor, 2026-10-22)."""
+    born = [rel.rsplit("/", 1)[-1][:-5] for rel, doc in originals.items() if doc is None and rel.startswith("entities/characters/npc_")]
+    for npc in dict.fromkeys([d.get("npc") for d in turn.get("npc_decisions") or []] + born):
+        ties = unrecorded_ties(c, npc) if npc and c.character(npc) else []
+        if ties:
+            edge = f'{{"to": "{ties[0]}", "bond": 0-5, "attitude": "…", "wants": "…"}}'
+            how = (f"op append relationships/{npc} edges '{edge}'" if c.exists(f"relationships/{npc}.json")
+                   else f"op create relationships/{npc} '{{\"from\": \"{npc}\", \"edges\": [{edge}]}}'")
+            rep.warn("NPC_TIE_UNRECORDED", f"{npc} cita {', '.join(ties)} na ficha ou no que quer, sem relação gravada: grave o "
+                                           f"laço do ponto de vista dele ({how}), para o contato e a situação dramática da "
+                                           f"iniciativa e o bloco 🫂 o enxergarem")
 
 
 def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str, d: dict, event_ids: list[str]) -> None:
