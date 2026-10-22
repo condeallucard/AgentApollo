@@ -599,7 +599,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("oracle", cmd_oracle, "pergunta de oráculo")
     sp.add_argument("campaign")
-    sp.add_argument("--likelihood", required=True, help="certo | provavel | incerto | improvavel | quase_impossivel")
+    sp.add_argument("--likelihood", required=True, help="provavel | incerto | improvavel | quase_impossivel (o quase garantido não vai ao dado: o GM decide)")
     sp.add_argument("--question", required=True, help="fato do mundo ('há…?', 'existe…?'); capacidade de quem age é check")
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")

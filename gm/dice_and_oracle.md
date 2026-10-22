@@ -140,9 +140,9 @@ escala contra o PC (Justiça Absoluta).
   fato. Escolha que muda a cena ou o plano dele (ir junto, deixar o posto,
   contar, ajudar) é papel NPC, pelo que ele sabe e quer, nunca dado; a do
   PC é do jogador.
-- **Banal não vai ao dado:** o que o lugar tem por natureza (óleo na
-  lamparina, água no poço) o GM decide pelo óbvio; se faltar, alguém busca.
-  Na dúvida sobre algo comum, a faixa é `certo`.
+- **Comum não vai ao dado:** o que o lugar tem por natureza (óleo, água)
+  e o lugar que o PC procura e a demografia sustenta (taverna no cais)
+  existem; o oráculo diz só qual ou como (`ORACLE_CERTAIN`).
 - O engine recusa sem gastar dado a escolha de personagem registrado
   (`ORACLE_IS_CHOICE`) e a tentativa ou decisão (`ORACLE_IS_CHECK`; o
   reflexivo de lugar, "se encontram", é fato). As listas de
@@ -212,8 +212,7 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
 ### 4. Como consultar
 
 1. Fixe a faixa **antes**, pela âncora (`rules/checks.json#oracle.anchors`):
-   `certo` 90 (o estado quase garante) · `provavel` 70 (coerente, nada
-   contra) · `incerto` 50 (último recurso: há indício para os dois lados) ·
+   `provavel` 70 (coerente, nada contra) · `incerto` 50 (último recurso: indício dos dois lados) ·
    `improvavel` 30 (contraria o padrão, o tempo passado ou quem já procurou)
    · `quase_impossivel` 10 (exigiria exceção).
 2. `python3 -m engine oracle <c> --likelihood improvavel --question "…" --why "…" --turn T…`
@@ -231,7 +230,7 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
 | > 100 − (100 − chance)/5 | NÃO (excepcional) | não, e pior do que se temia |
 
 4. A resposta vira **fato** (`by: oracle`) no `apply` e vale para sempre, no
-   escopo da pergunta. Resposta antiga sem fato (`ORACLE_FACT_MISSING`):
+   escopo da pergunta, sem alargar (NÃO numa casa não fecha a cidade). Resposta antiga sem fato (`ORACLE_FACT_MISSING`):
    `facts: [{"oracle_of": "T…"}]` num `meta.ledger`. Fato errado só sai por
    `/retcon` aprovado: `meta.retcon` com
    `facts: [{"retract": "F…", "reason": "retcon:<motivo>"}]`. Oráculo à mão

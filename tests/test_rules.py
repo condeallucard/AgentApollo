@@ -422,14 +422,27 @@ class OracleTest(SandboxCase):
                              50: "SIM, mas", 51: "NÃO, mas", 55: "NÃO, mas", 56: "NÃO", 90: "NÃO", 91: "NÃO (excepcional)"},
                  "quase_impossivel": {2: "SIM (excepcional)", 3: "SIM", 6: "SIM, mas", 11: "NÃO, mas", 16: "NÃO",
                                       82: "NÃO", 83: "NÃO (excepcional)"},
-                 "certo": {18: "SIM (excepcional)", 85: "SIM", 86: "SIM, mas", 91: "NÃO, mas", 96: "NÃO", 98: "NÃO",
-                           99: "NÃO (excepcional)"}}
+                 "provavel": {14: "SIM (excepcional)", 15: "SIM", 66: "SIM, mas", 71: "NÃO, mas", 76: "NÃO", 94: "NÃO",
+                              95: "NÃO (excepcional)"}}
         for likelihood, rolls in cases.items():
             for value, answer in rolls.items():
                 got = checks.run_oracle(self.c, likelihood, "Chove?", why=WHY, rng=scripted(value))["oracle"]["answer"]
                 self.assertEqual(got, answer, f"{likelihood} d100={value}")
         with self.assertRaises(EngineError):
             checks.run_oracle(self.c, "talvez", "Chove?", why=WHY)
+
+    def test_almost_certain_does_not_go_to_the_dice(self):
+        """Decisão do autor (2026-10-22), achado klein_caelwyn T000223: a 90%, um 96 apagou a taverna quase bordel pedida na
+        rua das casas de prazer. O quase garantido é fato e o GM o põe em cena: 'certo' é recusado antes do dado
+        (ORACLE_CERTAIN), sem gastar dado, e também no oráculo à mão do turno; 'provavel' segue indo ao dado."""
+        before = len(dice_mod.read_log(self.c.root))
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_oracle(self.c, "certo", "Há uma taverna na rua das casas de prazer?", why=WHY)
+        self.assertEqual(ctx.exception.code, "ORACLE_CERTAIN")
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "o quase garantido não gasta dado")
+        self.assert_refused("ORACLE_CERTAIN", oracle=[{"question": "Há uma taverna na rua?", "likelihood": "certo", "chance": 90,
+                                                       "why": WHY, "roll": 40, "answer": "SIM", "source": "manual"}])
+        checks.run_oracle(self.reopen(), "provavel", "Há uma taverna na rua das casas de prazer?", why=WHY, rng=scripted(40))
 
     def test_roll_without_turn_warns(self):
         """Achado do Grok Bot (dante_silverhawk T000020): oráculo rolado antes do `turn new`, sem --turn; o dado ficou só no

@@ -4,6 +4,7 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-22 · klein_caelwyn T000223 · **O oráculo matou o pedido do jogador por um lugar comum** (resolvido com as decisões do autor pelo pop-up; simulação jogada antes, `dev/playtest/relacoes/transcript.md`). O comum que o PC procura e a demografia sustenta existe: `certo` não vai ao dado (`ORACLE_CERTAIN`, `rules/checks.json#oracle.no_dice`, também no oráculo à mão do turno); o NÃO vale no escopo da pergunta, sem alargar (`gm/dice_and_oracle.md` §1 e §4). Na campanha: retcon só dos fatos (F0210, F0211, F0213 e os K1355–K1358), aprovado pelo jogador; a Casa do Sino é taverna embaixo e casa em cima. Junto, a pedido do autor: **cena íntima sem teto** (`content.md` §1.1; o corte no limiar vira escolha, antes dele segue evasão).
 - 2026-10-21 · Grok Bot, `dante_silverhawk` T000097–T000104 (`origin/mestre-grokbot`, `e9d8e9e`…`3fb2ddb`) · **8 resolvidos**,
   três com decisão do autor pelo pop-up (as recomendadas); registro em `docs/research/grokbot_dante_t97_t104.md`.
   - **Grupo sem ficha no teste social (T000104):** `check --dc vs:<categoria> --vs _group_<nome>` (o grupo gravado ou

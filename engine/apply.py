@@ -314,6 +314,10 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
         if misuse:
             rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
+        try:  # o oráculo à mão (pool) também não rola o quase garantido
+            R.oracle_chance(c.universe, o.get("likelihood") or "")
+        except EngineError as exc:
+            rep.error(exc.code, f"oracle[{i}]: {exc.message}")
     log = log if log is not None else dice_mod.read_log(c.root)
     shown ={r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
     hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
@@ -1801,7 +1805,7 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     beat_flags = set(alt.get("beat_flags", []))
     if turn.get("act_cut"):
-        # teto declarado (content.md §1.1): um corte só, no turno logo depois do beat que parou no limiar do ato
+        # o corte é escolha (content.md §1.1, sem teto): um só, no turno logo depois do beat que parou no limiar do ato
         earlier = sorted((t for t in (c.load(r) for r in c.listdir("turns")) if t.get("status") == "applied"
                           and t.get("turn", "") < turn["turn"]), key=lambda t: t["turn"], reverse=True)
         scene_turns = []

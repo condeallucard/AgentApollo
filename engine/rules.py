@@ -503,7 +503,10 @@ def oracle_rules(u: Universe) -> dict:
 
 
 def oracle_chance(u: Universe, likelihood: str) -> int:
-    table = oracle_rules(u)["likelihoods"]
+    rules = oracle_rules(u)
+    if likelihood in (rules.get("no_dice") or {}):  # quase garantido é fato: o GM decide sem dado (checks.json#oracle.no_dice)
+        raise EngineError("ORACLE_CERTAIN", f"'{likelihood}' não vai ao dado: {rules['no_dice'][likelihood]}")
+    table = rules["likelihoods"]
     if likelihood not in table:
         raise EngineError("BAD_LIKELIHOOD", f"probabilidade desconhecida: {likelihood} ({', '.join(table)})")
     return int(table[likelihood])
