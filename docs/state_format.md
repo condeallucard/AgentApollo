@@ -469,6 +469,8 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+`turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada
+`rules/social.json#npc_initiative.offstage_after_turns` o `apply` nomeia quem age fora de cena ("Mundo fora de cena").
 `static_decisions` é do engine: quantas decisões seguidas sem mudar humor, intenção, plano, objetivo ou trajetória
 (`NPC_STATIC` a cada `rules/social.json#npc_in_scene.static_after`).
 A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "<período>"}` (`rules/calendar.json#day_periods`):

@@ -26,7 +26,8 @@ from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import bond_with_pc, compute_tick, deliver_rumor, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
+from .world import (bond_with_pc, compute_tick, deliver_rumor, forgotten_offstage, next_initiative_day, npc_wants, recovery_due,
+                    rested, rumor_reach, scheduled_tick)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -37,7 +38,7 @@ def _words(text: str) -> set[str]:
     return {w.lower() for w in re.findall(r"[^\W\d_]{5,}", text)}
 
 
-DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
+DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "turns_since_offstage_event": 0, "scheduled": []}
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
                  "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
@@ -174,7 +175,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     pending = recovery_due(c, minutes, per_day, original_docs) if rested(turn, per_day) else []  # o descanso, não a data
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
-    pending += _update_world_counters(c, turn, relevant)
+    pending += _update_world_counters(c, turn, relevant, list(turn.get("events") or []) + (tick["events"] if tick else []))
     if pending or rumor_report:
         wt = turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})
         wt["pending"] += pending
@@ -1597,10 +1598,13 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     c.stage("scene.json", scene)
 
 
-def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]:
-    """Conta os turnos de cena sem iniciativa de NPC e devolve o aviso do mundo vivo quando passa do limite
-    (config.npc_initiative_every_turns; SM §38). O aviso vem no turno, não só no recap da abertura da sessão, e só no
-    turno quieto: nenhum NPC além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo)."""
+def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list[dict]) -> list[str]:
+    """Dois contadores do mundo vivo, com aviso no próprio turno.
+    - Turnos de cena sem iniciativa de NPC (config.npc_initiative_every_turns; SM §38): só no turno quieto, nenhum NPC
+      além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo).
+    - Turnos de cena sem evento longe do PC (rules/social.json#npc_initiative.offstage_after_turns): esse não cala em cena
+      cheia nem em combate. O primeiro calava em 50 de 60 turnos da klein, e lá houve 1 evento sem o PC em 40 turnos contra
+      7 do Grok (docs/research/profundidade_gm_llm/relatorio.md, recomendação 3)."""
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
     itype = (turn.get("intent") or {}).get("type", "") or ""
     offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena (achado do Grok Bot, dante T000022)
@@ -1609,20 +1613,41 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]
         ws["turns_since_npc_initiative"] = 0
     elif relevant and not offstage:
         ws["turns_since_npc_initiative"] = int(ws.get("turns_since_npc_initiative", 0)) + 1
+    pc = c.meta.get("player_character")
+    if any(pc not in (e.get("actors") or []) + (e.get("witnesses") or []) for e in events):
+        ws["turns_since_offstage_event"] = 0
+    elif relevant and not offstage:
+        ws["turns_since_offstage_event"] = int(ws.get("turns_since_offstage_event", 0)) + 1
     c.stage("agent_state/world.json", ws)
+    away, limit = ws.get("turns_since_offstage_event", 0), int(
+        (c.universe.rules("social").get("npc_initiative") or {}).get("offstage_after_turns") or 0)
+    out = [_offstage_line(c, away, limit)] if limit and away and away % limit == 0 else []
     cfg = c.meta.get("config") or {}
     n, every = ws["turns_since_npc_initiative"], int(cfg.get("npc_initiative_every_turns", 3))
     patron = (cfg.get("patron") or {}).get("id") if isinstance(cfg.get("patron"), dict) else None
     busy = any(d.get("npc") != patron for d in turn.get("npc_decisions", []) or [])
     if n < every or not relevant or offstage or busy or itype.startswith("combat."):
-        return []
+        return out
     unmarked = _last_unmarked_npc(c, turn, n, patron)
-    return [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no próximo "
-            f"turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, "
-            f"declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; "
-            f"policies/gm_conduct.md, 'NPC de vínculo')"
-            + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu algo, "
-               f"era iniciativa" if unmarked else "")]
+    return out + [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no "
+                  f"próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, "
+                  f"pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor "
+                  f"(skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+                  + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu "
+                     f"algo, era iniciativa" if unmarked else "")]
+
+
+def _offstage_line(c: Campaign, n: int, limit: int) -> str:
+    npc = forgotten_offstage(c)
+    head = f"Mundo fora de cena: {n} turnos de cena sem evento longe do PC (limite {limit}) — "
+    tail = ("grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a "
+            "notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)")
+    if not npc:
+        return head + "nenhum NPC ausente tem motivo próprio: uma facção ou o próprio lugar age; " + tail
+    wants, step = npc_wants(c.load(f"agent_state/{npc}.json"))
+    name = ((c.character(npc) or {}).get("profile") or {}).get("name") or npc
+    return (head + f"{name} ({npc}), o ausente que decidiu há mais tempo, dá um passo no próprio plano, longe do PC (quer: "
+            f"{'; '.join(wants) or 'nada gravado'}" + (f"; plano: {step}" if step else "") + "); " + tail)
 
 
 def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:

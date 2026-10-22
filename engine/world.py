@@ -126,6 +126,34 @@ def has_own_reason(state: dict) -> bool:
     return bool(state.get("intentions") or goals or state.get("plan"))
 
 
+def npc_wants(state: dict) -> tuple[list[str], str | None]:
+    """O que o NPC quer (intenções; sem elas, o objetivo ativo) e o passo ativo do plano."""
+    wants = list(state.get("intentions") or [])[:2] or [g.get("text") for g in state.get("goals") or [] if g.get("status") == "active"][:1]
+    step = next((s.get("text") for s in (state.get("plan") or {}).get("steps") or [] if s.get("status") == "active"), None)
+    return wants, step
+
+
+def forgotten_offstage(c: Campaign) -> str | None:
+    """Quem dá o passo fora de cena quando o mundo parou (rules/social.json#npc_initiative.offstage_after_turns): o NPC
+    ausente da cena, com motivo próprio, que decidiu há mais tempo (decisão do autor, 2026-10-21: o esquecido, o que pega
+    também o vilão que sumiu da tela). Patrono e morto não; sem ninguém, None."""
+    present = set(c.load("scene.json", {}).get("present", []))
+    patron = (c.meta.get("config") or {}).get("patron")
+    patron = patron.get("id") if isinstance(patron, dict) else None
+    best = None
+    for rel in c.listdir("agent_state"):
+        if rel.endswith("/world.json"):
+            continue
+        st = c.load(rel)
+        npc = st.get("npc")
+        ch = c.character(npc) if npc else None
+        if ch and ch.get("kind") == "npc" and ch.get("status") != "dead" and npc not in present and npc != patron \
+                and has_own_reason(st):
+            key = ((st.get("last_decision") or {}).get("turn") or "", npc)
+            best = min(best, key) if best else key
+    return best[1] if best else None
+
+
 def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]:
     """NPCs com iniciativa vencida até ``day`` às ``minute``: (id, presente na cena). Morto não age. Sem agenda, vence logo
     (SM §38, presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com

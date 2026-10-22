@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due
+from .world import anomaly_reaction_due, initiative_due, npc_wants
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -51,8 +51,7 @@ def npc_lines(c: Campaign) -> list[str]:
         if ch.get("kind") != "npc":
             continue
         st = c.load(f"agent_state/{cid}.json", {})
-        wants = list(st.get("intentions") or [])[:2] or [g.get("text") for g in st.get("goals") or [] if g.get("status") == "active"][:1]
-        step = next((s.get("text") for s in (st.get("plan") or {}).get("steps") or [] if s.get("status") == "active"), None)
+        wants, step = npc_wants(st)
         line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else ""))
         others = set(present) - {cid}  # o de hoje o GM já tem na cena; falta a ele o que o NPC lembra de antes

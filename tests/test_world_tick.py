@@ -271,6 +271,29 @@ class TickTest(SandboxCase):
         self.assertTrue(msg)
         self.assertIn("npc_bruno", msg[0])
 
+    def test_offstage_trigger_names_the_forgotten_absent_npc(self):
+        """Recomendação 3 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): a
+        cada offstage_after_turns turnos de cena sem evento longe do PC, o apply nomeia o NPC ausente com motivo próprio
+        que decidiu há mais tempo, para um passo longe do PC. Não cala em cena cheia nem em combate (o aviso antigo calava
+        em 50 de 60 turnos da klein); evento sem o PC zera. Replay com N=8: 12 avisos na klein, 2 no Grok."""
+        limit = int(self.u.rules("social")["npc_initiative"]["offstage_after_turns"])
+        alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Mundo fora de cena")]
+        reacts = {"npc": "npc_bruno", "decision": "responde", "uses_knowledge": [], "perceived": []}
+        davi = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,
+                "next_initiative": None, "last_decision": None, "reflections": []}
+        results = [self.play(npc_decisions=[reacts], state_changes=[create("world", "agent_state/npc_davi.json", davi)])]
+        results += [self.play(npc_decisions=[reacts]) for _ in range(limit - 2)]
+        results.append(self.play(intent={"type": "combat.attack"}, npc_decisions=[reacts]))
+        self.assertEqual([bool(alarm(r)) for r in results], [False] * (limit - 1) + [True])
+        msg = alarm(results[-1])[0]
+        self.assertIn("npc_davi", msg)  # ausente e com intenção; Bruno está na cena
+        self.assertIn("achar o tesouro do carvalho", msg)
+        self.assertNotIn("npc_bruno", msg)
+        away = {"type": "social", "summary": "Davi cava sob o carvalho à noite", "actors": ["npc_davi"], "location": "loc_ars",
+                "witnesses": [], "importance": 2}
+        self.assertFalse(alarm(self.play(events=[away])))
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_offstage_event"], 0)
+
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
         vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""
