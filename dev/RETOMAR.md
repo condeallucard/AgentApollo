@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 34 primeiro (leva 33 feita: recomendações 1–5 da pesquisa de profundidade, mundo limpo, lugar vivo, desejo da NPC, corpo no beat sexual; registro docs/research/profundidade_gm_llm/leva33.md), depois o 33. Perguntar ao autor se colou o OOC das levas 32+33 (dev/ooc-pendente.md) no SESSÃO; apagar o arquivo quando ele confirmar. Espera: recomendação 6 (medir python3 -m engine narration <c> --depth --last 40 nas duas mesas depois de ~20 turnos novos na klein; a dante pela cópia do origin/mestre-grokbot), disputa entre NPCs com prazo, relações NPC↔NPC (klein 0 arestas). Grok sem crédito, lido até 3fb2ddb. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-22 03:27 UTC
+- **Próximo passo:** Leia dev/session-handoff.md, item 35 primeiro (laço entre NPCs NPC_TIE_UNRECORDED + linha 'entre eles' no 🫂; disputa com prazo schedule --contest rolada pelo tick com semente fixa; registro docs/research/profundidade_gm_llm/relacoes_e_disputa.md). Perguntar ao autor se colou o OOC novo (dev/ooc-pendente.md) no SESSÃO; apagar o arquivo quando ele confirmar. Espera: recomendação 6 (medir python3 -m engine narration <c> --depth --last 40 nas duas mesas depois de ~20 turnos novos na klein, que está no T000215; medir junto arestas NPC↔NPC e disputas marcadas; a dante pela cópia do origin/mestre-grokbot); hierarquia com vagas depois de ver a disputa usada. Grok sem crédito, lido até 3fb2ddb. Seguem esperando: j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-22 04:53 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

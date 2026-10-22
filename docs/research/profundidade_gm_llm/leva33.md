@@ -45,6 +45,5 @@ da pesquisa (`relatorio.md`): cada checagem nasce com caso que reprova (históri
 
 - **Recomendação 6** (tensão por NPC): só se a mudança de estado estacionar abaixo da do Grok depois destas; medir com
   `--depth` nas duas mesas depois de ~20 turnos jogados na klein.
-- **Disputa entre NPCs com prazo** (#8 do relatório): propor depois.
-- Relações NPC↔NPC: a klein tem 0 arestas entre NPCs (a dante, 4); o lance "situação dramática" quase nunca é elegível por
-  isso. Vale medir no `--depth` e propor ao autor.
+- ~~Disputa entre NPCs com prazo (#8 do relatório)~~ e ~~relações NPC↔NPC~~: feitas em 2026-10-22, registro em
+  `relacoes_e_disputa.md`.

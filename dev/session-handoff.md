@@ -345,6 +345,16 @@
    **OOC do SESSÃO (levas 32 e 33 juntas): `dev/ooc-pendente.md`** (o autor ainda não tinha colado o da 32; o Grok segue sem
    crédito, recados guardados). **Espera:** recomendação 6 (medir `--depth` nas duas mesas depois de ~20 turnos na klein);
    disputa entre NPCs (#8); relações NPC↔NPC (klein 0 arestas). Seguem esperando: j3 (T07) e os 3 achados dele, F6.
+35. **Leva de 2026-10-22 (feita, no `main`): o laço entre NPCs e a disputa com prazo**, os dois que a 34 deixou esperando,
+   com decisões do autor pelo pop-up (todas as recomendadas); registro com dados em
+   **`docs/research/profundidade_gm_llm/relacoes_e_disputa.md`**. O OOC das levas 32+33 foi colado pelo autor (`86cb953`).
+   `59cc42c`: aviso `NPC_TIE_UNRECORDED` (laço citado na ficha ou no que o NPC quer sem relação gravada; klein 18 e 0,
+   dante 7 e 1) e a linha "entre eles" no 🫂. Commit seguinte: `schedule --contest <caso> --actors a,b`; o tick rola sem o PC
+   com semente fixa pelo id (sem o `dice/log`), grava o vencedor em `event.contest` e deixa a pendência; `CONTEST_SCHEDULE`
+   recusa o agendado à mão fora da lista; o lance "situação dramática" sugere a disputa. Sem byte de regra `.md`.
+   **OOC do SESSÃO: `dev/ooc-pendente.md`** (perguntar se colou; apagar quando confirmar). **Espera:** a recomendação 6 (medir
+   `--depth` depois de ~20 turnos na klein, junto com as arestas NPC↔NPC e as disputas marcadas); a hierarquia com vagas
+   (depois de ver a disputa usada). Seguem esperando: j3 (T07) e os 3 achados dele, F6. Grok sem crédito, lido até `3fb2ddb`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
