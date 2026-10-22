@@ -273,6 +273,9 @@ def cmd_narration(args) -> int:
     from . import narration
 
     c = Campaign.open(args.campaign)
+    if args.depth:
+        rep = narration.depth(c, args.last)
+        return _out(args, True, rep, narration.depth_text(rep))
     rep = narration.audit(c, [args.turn] if args.turn else None, args.last)
     return _out(args, True, rep, narration.audit_text(rep))
 
@@ -540,6 +543,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--turn", help="só este turno")
     sp.add_argument("--last", type=int, help="só os N últimos turnos aplicados")
+    sp.add_argument("--depth", action="store_true", help="profundidade dos NPCs e do mundo (citação de K, mudança do que "
+                                                          "querem, oráculo, eventos sem o PC, sequência parada)")
 
     sp = add("initiative", cmd_initiative, "iniciativa: d20 + mod AGI (com Touki) + bônus de escola, ordem decrescente")
     sp.add_argument("campaign")

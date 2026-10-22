@@ -328,6 +328,58 @@ def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = Non
     return {"turns": results, "average": round(sum(scored) / len(scored)) if scored else None, "failures": fails}
 
 
+def depth(c: Campaign, last: int | None = None) -> dict:
+    """Profundidade do mundo, a régua das duas mesas a cada leva (docs/research/profundidade_gm_llm/relatorio.md,
+    recomendação 1): decisão de NPC que cita o que ele sabe e que muda o que ele quer, oráculo por turno, eventos sem o PC
+    e a maior sequência de decisões paradas por NPC. Só turnos de cena (fora meta./creation.)."""
+    from .apply import npc_moved
+    from .knowledge import knowledge_ids
+
+    scenes = sorted((t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
+                     and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation."))),
+                    key=lambda t: t["turn"])[-(last or 0):]
+    ids, pc = {t["turn"] for t in scenes}, c.meta.get("player_character")
+    known: dict[str, set] = {}
+    decisions = cited = moved = 0
+    run: dict[str, int] = {}
+    longest: dict[str, int] = {}
+    for t in scenes:
+        for d in t.get("npc_decisions") or []:
+            npc = d.get("npc")
+            decisions += 1
+            known.setdefault(npc, knowledge_ids(c, npc))
+            cited += any(k in known[npc] for k in d.get("uses_knowledge") or [])  # citação válida: o K é dele
+            if npc_moved(t, d):
+                moved, run[npc] = moved + 1, 0
+            else:
+                run[npc] = run.get(npc, 0) + 1
+                longest[npc] = max(longest.get(npc, 0), run[npc])
+    offstage = [e["turn"] for rel in c.listdir("events") for e in c.load(rel).get("events", [])
+                if e.get("turn") in ids and pc not in (e.get("actors") or []) + (e.get("witnesses") or [])]
+    gap = widest = 0  # cadência: seis eventos num turno só não são um mundo que anda (klein T000213)
+    for t in scenes:
+        gap = 0 if t["turn"] in offstage else gap + 1
+        widest = max(widest, gap)
+    return {"turns": len(scenes), "from": scenes[0]["turn"] if scenes else None, "to": scenes[-1]["turn"] if scenes else None,
+            "decisions": decisions, "cited": cited, "moved": moved,
+            "oracle": sum(len(t.get("oracle") or []) for t in scenes), "offstage_events": len(offstage),
+            "offstage_turns": len(set(offstage)), "offstage_widest_gap": widest,
+            "static_streaks": sorted(longest.items(), key=lambda kv: -kv[1])[:3]}
+
+
+def depth_text(rep: dict) -> str:
+    pct = lambda n: f"{round(100 * n / rep['decisions'])}%" if rep["decisions"] else "—"  # noqa: E731
+    per = f"{rep['oracle'] / rep['turns']:.2f}".replace(".", ",") if rep["turns"] else "—"
+    streaks = ", ".join(f"{npc} {n}" for npc, n in rep["static_streaks"]) or "nenhuma"
+    return "\n".join([
+        f"🫂 profundidade em {rep['turns']} turno(s) de cena ({rep['from']}–{rep['to']})",
+        f"   decisões de NPC: {rep['decisions']} · citam o que sabem: {rep['cited']} ({pct(rep['cited'])})"
+        f" · mudam humor, intenção ou plano: {rep['moved']} ({pct(rep['moved'])})",
+        f"   oráculo: {rep['oracle']} ({per} por turno) · eventos sem o PC: {rep['offstage_events']} em "
+        f"{rep['offstage_turns']} turno(s); maior intervalo sem nenhum: {rep['offstage_widest_gap']} turno(s)",
+        f"   maior sequência parada (decisões seguidas sem mudar o que quer): {streaks}"])
+
+
 def audit_text(rep: dict) -> str:
     lines = []
     for r in rep["turns"]:

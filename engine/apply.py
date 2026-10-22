@@ -1209,12 +1209,20 @@ def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> d
     return None
 
 
+NPC_WANT = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
+
+
+def npc_moved(turn: dict, d: dict) -> bool:
+    """A decisão mudou o que o NPC quer: na própria decisão (--agent-state) ou por op no agent state dele."""
+    rel = f"agent_state/{d.get('npc')}.json"
+    return any(k in NPC_WANT for k in d.get("agent_state") or {}) or any(
+        o.get("file") == rel and (o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in NPC_WANT)
+        for o in turn.get("state_changes", []) or [])
+
+
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
-    want = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
-    moved_by_op = {o.get("file") for o in turn.get("state_changes", []) or []
-                   if o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in want}
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1265,8 +1273,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
         if static_after:
-            moved = rel in moved_by_op or any(k in want for k in (d.get("agent_state") or {}))
-            n = state["static_decisions"] = 0 if moved else int(state.get("static_decisions") or 0) + 1
+            n = state["static_decisions"] = 0 if npc_moved(turn, d) else int(state.get("static_decisions") or 0) + 1
             if n and n % static_after == 0:
                 rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
                                        f"quer mudou com o que viu? Grave na decisão (--agent-state '{{\"mood\": \"…\", "
