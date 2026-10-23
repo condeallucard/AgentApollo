@@ -49,20 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Ir a Wishiru sabendo o que o castelão fez",
-    "Nomear Dante sem ser comprado",
-    "Honrar a palavra do terceiro"
+    "Partir a Wishiru na madrugada do dia 14",
+    "Nomear Dante sem ser comprado"
   ],
-  "mood": "grave, aliviado em parte",
+  "mood": "grave, decidido",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Pela trajetória (honrar a palavra do terceiro sem quebrar o conselho): deixa o conselho decidir, guarda a folha, aceita os termos, parte depois da corda e devolve a Dante a decisão sobre o mago",
+    "turn": "T000107",
+    "decision": "Pela trajetória (ir a Wishiru sabendo o que o castelão fez): fecha o conselho, conta os termos a Clara, dá o sinal da corda e prepara a partida para o dia 14 perguntando a Dante o que vai na carroça",
     "uses_knowledge": [
-      "K0922",
-      "K0895"
+      "K0169"
     ]
   },
   "reflections": [
@@ -95,5 +93,6 @@
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
   "last_appearance_turn": "T000104",
-  "last_blessing_turn": "T000102"
+  "last_blessing_turn": "T000102",
+  "static_decisions": 0
 }

@@ -980,6 +980,63 @@
         "day": 162010,
         "turn": "T000105"
       }
+    },
+    {
+      "belief": "No conselho, Dante deixa a corda subir para o mago ('Ele pediu pelos cinco, e os cinco vivem. A ponte que veja o resto.'); o ancião mais velho fecha o conselho: os cinco à estrada com ferros, na conta de Dante; o mago à forca na manhã do dia 13 na cabeça da ponte",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000177",
+      "confidence": "high",
+      "id": "K0957",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000107"
+      }
+    },
+    {
+      "belief": "true",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000180",
+      "confidence": "high",
+      "id": "K0968",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000107"
+      }
+    },
+    {
+      "belief": "Leon arranca de um mercador do Sul na ponte: desde o outono o Sul vai pela estrada longa e paga no portão dos Eurus, e o portageiro diz que a casa do castelão sabe por que a estrada de Vila Alva ficou vazia; em troca Leon contou que a estrada está limpa e o bando enforcado",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000181",
+      "confidence": "high",
+      "id": "K0972",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000107"
+      }
     }
   ]
 }

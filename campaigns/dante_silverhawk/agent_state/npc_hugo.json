@@ -13,16 +13,15 @@
     "Guardar os cinco na estrada",
     "Que a palavra do irmão valha"
   ],
-  "mood": "contido, do lado do irmão",
+  "mood": "firme",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Pela trajetória (a palavra dada diante da guarda): quer falar pelo mago e o pai o cala com dois dedos",
+    "turn": "T000107",
+    "decision": "Pelo que quer (guardar os cinco na estrada): leva os cinco à estrada no mesmo dia e manda armar a trave da ponte",
     "uses_knowledge": [
-      "K0923",
-      "K0896"
+      "K0287"
     ]
   },
   "reflections": [
@@ -46,5 +45,6 @@
   ],
   "last_appearance_turn": "T000104",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
-  "last_blessing_turn": "T000102"
+  "last_blessing_turn": "T000102",
+  "static_decisions": 0
 }

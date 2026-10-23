@@ -11,18 +11,17 @@
   "plan": null,
   "intentions": [
     "As contas da casa",
-    "Que a casa não acuse o suserano sem prova"
+    "Levar a Wishiru a conta do portão"
   ],
-  "mood": "cauteloso",
+  "mood": "fechado, alerta",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Pela trajetória (as contas da casa): lê as contas e mostra que a prata dos Goldhart paga tudo",
+    "turn": "T000107",
+    "decision": "Pelas contas da casa: atravessa a ponte e arranca do mercador do Sul a conta do portão dos Eurus, pagando com a notícia da estrada aberta",
     "uses_knowledge": [
-      "K0925",
-      "K0901"
+      "K0807"
     ]
   },
   "reflections": [
@@ -45,5 +44,6 @@
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
   "last_appearance_turn": "T000104",
-  "last_blessing_turn": "T000102"
+  "last_blessing_turn": "T000102",
+  "static_decisions": 0
 }

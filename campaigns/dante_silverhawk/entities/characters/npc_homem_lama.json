@@ -2,7 +2,7 @@
   "id": "npc_homem_lama",
   "kind": "npc",
   "canon_ref": null,
-  "status": "alive",
+  "status": "dead",
   "profile": {
     "name": "Homem da lama",
     "race": "race_humano",

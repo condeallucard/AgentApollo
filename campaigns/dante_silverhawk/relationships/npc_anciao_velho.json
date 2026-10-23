@@ -1,0 +1,11 @@
+{
+  "from": "npc_anciao_velho",
+  "edges": [
+    {
+      "to": "npc_edric",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "Que Edric leve a casa inteira por Wishiru"
+    }
+  ]
+}

@@ -2,21 +2,17 @@
   "npc": "npc_homem_lama",
   "goals": [],
   "plan": null,
-  "intentions": [
-    "Que a palavra do terceiro valha",
-    "Sair vivo"
-  ],
-  "mood": "frio, pago",
+  "intentions": [],
+  "mood": "quieto",
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela conta dele (a vida dos cinco): faz a troca como das outras quatro vezes, voz chata, sem aviso, e não olha Bastien",
-    "uses_knowledge": [
-      "K0871"
-    ]
+    "turn": "T000107",
+    "decision": "Pela palavra cumprida: vê os cinco vivos na estrada, não pede nada, sobe à forca sem ajuda e diz a Dante que a conta fechou",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000104"
+  "last_appearance_turn": "T000107",
+  "static_decisions": 0
 }

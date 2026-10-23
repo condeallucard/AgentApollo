@@ -18,10 +18,10 @@
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Pela trajetória (comentar sem ser chamado): diz que o mago contava com a corda desde a pedreira",
+    "turn": "T000107",
+    "decision": "Acompanha o filho e comenta a corda e a partida",
     "uses_knowledge": [
-      "K0890"
+      "K0853"
     ]
   },
   "reflections": [
@@ -43,5 +43,6 @@
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
   "last_appearance_turn": "T000104",
-  "last_blessing_turn": "T000102"
+  "last_blessing_turn": "T000102",
+  "static_decisions": 0
 }

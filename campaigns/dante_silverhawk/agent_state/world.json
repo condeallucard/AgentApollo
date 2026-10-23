@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162010,
-    "minute": 600
+    "day": 162012,
+    "minute": 1140
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -270,13 +270,20 @@
       "id": "SCH0017",
       "day": 162012,
       "description": "Na manhã do dia 13, o mago de terra do bando sobe à forca na cabeça da ponte da estrada do Sul, à vista dos mercadores, pela decisão do conselho do dia 11, salvo palavra em contrário na casa",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_vila_alva",
         "importance": 6
       },
-      "at": "manhã"
+      "at": "manhã",
+      "fulfilled_by": "E000180"
     }
-  ]
+  ],
+  "turns_since_offstage_event": 1,
+  "turns_since_theme": {
+    "slavery": 1,
+    "violence": 0,
+    "tragedy": 1
+  }
 }

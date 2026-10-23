@@ -2724,6 +2724,129 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, Dante deixa a corda subir para o mago ('Ele pediu pelos cinco, e os cinco vivem. A ponte que veja o resto.'); o ancião mais velho fecha o conselho: os cinco à estrada com ferros, na conta de Dante; o mago à forca na manhã do dia 13 na cabeça da ponte",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "npc_leon",
+        "npc_anciao_velho",
+        "npc_aden"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000177",
+      "turn": "T000107",
+      "day": 162012,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hugo leva os cinco salteadores, com ferros e pás, à estrada de Vila Alva para refazer o trecho afundado; Edric conta os termos a Clara",
+      "witnesses": [
+        "npc_mila",
+        "npc_edric",
+        "npc_clara",
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_hugo"
+      ],
+      "importance": 3,
+      "location": "loc_solar_silverhawk",
+      "id": "E000178",
+      "turn": "T000107",
+      "day": 162012,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dante treina 2 h da forma da espada antes do sol, nos dias 12 e 13",
+      "witnesses": [],
+      "importance": 1,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000179",
+      "turn": "T000107",
+      "day": 162012,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 13, o mago de terra do bando (homem da lama) é enforcado na cabeça da ponte da estrada do Sul à vista de três carroças de mercadores; antes de subir olha a coluna dos cinco na estrada e diz a Dante 'Terceiro filho. A conta fechou.'",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_leon",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_edric"
+      ],
+      "importance": 4,
+      "public_summary": "true",
+      "fulfills": "SCH0017",
+      "location": "loc_solar_silverhawk",
+      "id": "E000180",
+      "turn": "T000107",
+      "day": 162012,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Leon arranca de um mercador do Sul na ponte: desde o outono o Sul vai pela estrada longa e paga no portão dos Eurus, e o portageiro diz que a casa do castelão sabe por que a estrada de Vila Alva ficou vazia; em troca Leon contou que a estrada está limpa e o bando enforcado",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "importance": 4,
+      "location": "loc_solar_silverhawk",
+      "id": "E000181",
+      "turn": "T000107",
+      "day": 162012,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

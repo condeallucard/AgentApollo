@@ -196,6 +196,34 @@
       "delivered": [
         "loc_vila_alva"
       ]
+    },
+    {
+      "id": "R0007",
+      "about_event": "E000180",
+      "about": [],
+      "statement": "Na ponte de Vila Alva os Silverhawk enforcaram um mago de lama do bando do Bosque Cinzento; a estrada de Vila Alva está limpa e os salteadores trabalham na pedra",
+      "accurate": true,
+      "origin": "loc_vila_alva",
+      "started_day": 162012,
+      "reach": [
+        {
+          "to": "loc_vila_alva",
+          "day": 162013
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162042
+        },
+        {
+          "to": "loc_asura",
+          "day": 162102
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162377
+        }
+      ],
+      "delivered": []
     }
   ]
 }

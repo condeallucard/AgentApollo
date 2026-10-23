@@ -18,11 +18,10 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Pela trajetória (Hugo sem humilhação): olha a toalha quando ninguém diz qual filho vai a Wishiru",
+    "turn": "T000107",
+    "decision": "Pelo que quer (que Hugo não seja humilhado): cala diante dos anciãos e toca o braço de Hugo, que sai do conselho com a guarda dos cinco",
     "uses_knowledge": [
-      "K0924",
-      "K0903"
+      "K0231"
     ]
   },
   "reflections": [
@@ -36,5 +35,6 @@
     }
   ],
   "last_appearance_turn": "T000104",
-  "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo"
+  "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
+  "static_decisions": 0
 }

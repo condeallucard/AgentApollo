@@ -33,6 +33,18 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_edric",
+      "bond": 4,
+      "attitude": "friendly",
+      "wants": "Que ele não humilhe Hugo em Wishiru"
+    },
+    {
+      "to": "npc_leon",
+      "bond": 4,
+      "attitude": "devoted",
+      "wants": "Que Leon fique ao lado do irmão mais velho"
     }
   ]
 }

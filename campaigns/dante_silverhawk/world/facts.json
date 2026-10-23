@@ -1333,6 +1333,25 @@
         "day": 162010,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0073",
+      "statement": "Com a estrada de Vila Alva vazia, os mercadores do Sul voltaram a pagar no portão dos Eurus, e a casa do castelão sabe disso (R4 do lacre verde, pelos mercadores do Sul na ponte, persuasão de Leon)",
+      "about": [
+        "thread_lacre_verde",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "lacre_verde",
+        "R4"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000107",
+        "day": 162012,
+        "by": "event"
+      }
     }
   ]
 }

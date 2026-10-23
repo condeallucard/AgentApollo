@@ -49,6 +49,12 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_greta",
+      "bond": 4,
+      "attitude": "friendly",
+      "wants": "Que ela aceite o lugar de Dante sem ferir Hugo"
     }
   ]
 }
