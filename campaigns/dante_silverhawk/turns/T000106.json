@@ -1,0 +1,44 @@
+{
+  "turn": "T000106",
+  "session": "S0005",
+  "base_revision": 102,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 690
+  },
+  "player_input": "teste de auditoria (descartar)",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

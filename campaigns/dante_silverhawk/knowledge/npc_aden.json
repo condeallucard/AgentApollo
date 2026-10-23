@@ -718,6 +718,10 @@
       "learned": {
         "day": 162009,
         "turn": "T000097"
+      },
+      "retracted": {
+        "turn": "T000105",
+        "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
       }
     },
     {
@@ -741,6 +745,10 @@
       "learned": {
         "day": 162009,
         "turn": "T000098"
+      },
+      "retracted": {
+        "turn": "T000105",
+        "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
       }
     },
     {
@@ -928,6 +936,49 @@
       "learned": {
         "day": 162010,
         "turn": "T000104"
+      }
+    },
+    {
+      "about": [
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000160",
+      "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho",
+      "id": "K0929",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000105"
+      }
+    },
+    {
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_ivo",
+        "npc_greta",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000161",
+      "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também",
+      "id": "K0930",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000105"
       }
     }
   ]

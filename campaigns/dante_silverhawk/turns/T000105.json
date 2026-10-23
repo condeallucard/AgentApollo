@@ -1,0 +1,534 @@
+{
+  "turn": "T000105",
+  "session": "S0005",
+  "base_revision": 101,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 690
+  },
+  "player_input": "/retcon pedido por Daniel (errata): Hugo é chamado pelo nome, nunca 'segundo filho' nem 'herdeiro' (Leon é o segundo filho; Dante, o terceiro, é o herdeiro pelo pacto de Edric, a proclamar em Wishiru); corrige as referências do T000096–T000098",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon pedido por Daniel: Hugo pelo nome, nunca 'segundo filho' nem 'herdeiro'; corrige conhecimento e evento do T000096–T000098"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon pedido por Daniel (errata, 2026-10-23): erro de nome da mesa no T000096–T000098, que chamou Hugo de 'segundo filho' (pela ficha, Leon é o segundo filho; Dante é o terceiro e o herdeiro pelo pacto de Edric, F0021/F0054, a proclamar em Wishiru). Correções: retirados 23 conhecimentos (K0758, K0769–K0772, K0782–K0784, K0791–K0797, K0813, K0817–K0823) e gravados de novo com Hugo pelo nome; evento compensatório com o public_summary correto do E000154. A prosa aplicada do T000096–T000098 fica como saída (AGENTS.md §4); daqui em diante, Hugo pelo nome.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "retract": "K0795",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0818",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0772",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000154",
+        "belief": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0794",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0823",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "retract": "K0797",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "retract": "K0820",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "retract": "K0793",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "retract": "K0822",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_homem_lama",
+      "retract": "K0782",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_homem_lama",
+      "item": {
+        "about": [
+          "npc_homem_lama",
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000158",
+        "belief": "Noite do dia 9: no porão, o mago pede para falar com Hugo e oferece ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0758",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "about": [
+          "thread_bosque"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "belief": "O homem da carroça vazia disse ao mago que de perigo na estrada só tinha Hugo e os guardas; e que em Wishiru já se sabia que o terceiro só mexia com pedra"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0783",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "about": [
+          "npc_homem_lama",
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000158",
+        "belief": "Noite do dia 9: no porão, o mago pede para falar com Hugo e oferece ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0792",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0817",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "retract": "K0796",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "retract": "K0813",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "via": "fora:a criadagem",
+        "confidence": "high",
+        "belief": "Na casa falam que a estrada do Bosque Cinzento ardeu sem queimar árvore, e que Hugo sai de novo para a estrada no dia 10; voltaram sete presos e a carroça dos Goldhart"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "retract": "K0821",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0769",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000154",
+        "belief": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "retract": "K0770",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000154",
+        "belief": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0771",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000154",
+        "belief": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0784",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "about": [
+          "npc_homem_lama",
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000158",
+        "belief": "Noite do dia 9: no porão, o mago pede para falar com Hugo e oferece ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0791",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "about": [
+          "npc_ivo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000160",
+        "belief": "No mesmo desjejum, Mestre Ivo pede a Edric, com cortesia, para ir junto com Hugo, que ouviu na casa que sai hoje para a estrada: o castelão lhe pediu olhos, e ele ouve falar de uma estrada que ardeu sem queimar as árvores e quer vê-la com os seus. Edric não responde e olha para o terceiro filho"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0819",
+      "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_ivo",
+          "npc_greta",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000161",
+        "belief": "No desjejum, Dante diz ao pai e à mesa que Mestre Ivo pode ir. Edric: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Greta pede baixo a Hugo que volte antes da noite; Clara, na porta, pede a Ivo que olhe a estrada por ela também"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Errata do T000096–T000098 (pedida por Daniel): quem a mesa chamou de 'segundo filho' nesses turnos é Hugo, pelo nome. O homem da carroça vazia disse ao mago que de perigo na estrada só havia Hugo e os guardas; a coluna que voltou do Bosque Cinzento no dia 8 é a de Hugo; no porão, na noite do dia 9, o mago pediu para falar com Hugo; no desjejum do dia 10, Ivo pediu para ir junto com Hugo, e Edric disse: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Leon é o segundo filho; Dante, o terceiro, é o herdeiro pelo pacto de Edric, a proclamar em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 102,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 690,
+    "label": "K450 Primavera 11, 11:30"
+  },
+  "assigned": {
+    "events": [
+      "E000176"
+    ],
+    "knowledge": [
+      "K0928",
+      "K0929",
+      "K0930",
+      "K0931",
+      "K0932",
+      "K0933",
+      "K0934",
+      "K0935",
+      "K0936",
+      "K0937",
+      "K0938",
+      "K0939",
+      "K0940",
+      "K0941",
+      "K0942",
+      "K0943",
+      "K0944",
+      "K0945",
+      "K0946",
+      "K0947",
+      "K0948",
+      "K0949",
+      "K0950",
+      "K0951"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-23T15:26:23+00:00",
+  "seal": "c54ab582348d1430184088d6e177b346d1cd328d53f3a727f048c4e2651f1025"
+}

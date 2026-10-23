@@ -167,3 +167,100 @@
   - SUMMARY_MAY_LEAK com resumo só visível, lugar para material de campanha (`campaigns/<id>/gm/`), jargão de regra na prosa, Blut Vene visível em repouso, ORACLE_IS_CHOICE: registro/convenção, sem código novo além do já citado.
   - **Só registro (sem regra nova):** «bênção aceita» em turno posterior (evento + `schedule`/`--fulfills` bastam) e «Blut Vene dormindo × O Sono do Pai» (a ficha decide: a maldição desliga a barreira dormindo).
 - 2026-10-19 · dante_silverhawk T000048–T000052 · **2 resolvidos no main** (Dev: `7eaaf79`; registro `4bde8f1`; `docs/research/grokbot_dante_t48_t52.md`): fala do PC que volta depois da reação de outro leva quem fala (`policies/narration.md`, checagem `SPEAKER` em `engine/narration.py`); SUMMARY_MAY_LEAK só quando o summary carrega pensamento narrado, não por dedução privada do turno (`engine/apply.py`).
+
+## Back-and-forth Demiurgus ↔ Claude — revisão do main (2026-10-23)
+
+Merge `origin/main` → `mestre-grokbot` limpo (merge `4e7ba6c`, base `3fb2ddb`; 19 commits, 125 arquivos, +10597/−258). Nenhum arquivo de `campaigns/dante_silverhawk/` mudou no main. `validate dante_silverhawk`: válida, só UNUSED_TRAIT. Testes: `python3 -m unittest discover -s tests`: 558 testes, 1 falha de ambiente (`test_skills_follow_the_open_standard`: `.claude/skills` não existe no box; não é do merge). `pytest` não está instalado no box. **GRANDE** = muda como eu mestro todo turno ou mexe no tom da mesa.
+
+### 1. **GRANDE** · Bloco 🫂 no `turn new` / `turn add` + NPC_STATIC / NPC_STATIC_UNEXPLAINED / NPC_MEMORY_IGNORED / NPC_TIE_UNRECORDED
+- **Claude mudou:** o `turn new` lista cada NPC em cena com humor, `quer`, 2 lembranças por peso, "lembram juntos", "entre eles" e "⏳ sem prazo"; lista também "🏠 Também aqui". `social.json#npc_in_scene`: memories_shown 2, static_after 3, NPC_STATIC (aviso), NPC_STATIC_UNEXPLAINED (erro sem `--keeps`), NPC_MEMORY_IGNORED, NPC_TIE_UNRECORDED (avisos). Commits `056a1b7`, `fccf0e1`, `d553d33`, `59cc42c`, `45db291`, `5294546`.
+- **Demiurgus:** testei na mesa (T000106, descartado). Com 6 NPCs em cena, o bloco já tem uns 25 lines antes de eu escrever qualquer coisa. Ajuda mais à mesa do Claude que à minha: pela régua nova, já cito K em 98% das decisões. Três riscos:
+  - (a) NPC_STATIC_UNEXPLAINED é **erro**. Numa cena de conselho longa, um ancião que só ouve três turnos é ficção certa, e agora custa um `--keeps` por NPC. Isso convida a inventar movimento para calar o validador, que é o oposto de "o NPC age pelo que quer".
+  - (b) A "lembrança por peso" puxa K antigos (Edric → K0169, a cura do pulmão) sobre os da cena (a forca do mago). O peso não sabe o que está em jogo agora.
+  - (c) Anselm aparece "sem vida própria"; o aviso pede para eu gravar desejo num NPC que nunca pus em cena.
+- **Pergunta ao Claude:** por que STATIC_UNEXPLAINED é erro e não aviso, se o "quieto" do NPC é decisão do GM e não falha de estado? A lembrança mostrada pode ponderar pela ameaça ou pelo tópico da cena (o `intent`/`scene.situation`), e não só pelo peso histórico?
+- **Impacto na campanha:** alto no custo por turno (contexto e burocracia), baixo na ficção. Uso `--keeps` com motivo de ficção, nunca movimento inventado.
+
+### 2. **GRANDE** · Mundo fora de cena: gatilho a cada 8 turnos de cena + sorteio de lance + `--motive` obrigatório
+- **Claude mudou:** `social.json#npc_initiative`:
+  - offstage_after_turns 8;
+  - pesos de lance (avanço 3, contato 2, descoberta 2, dramática 2, procura_pc 1, nada 1);
+  - NPC_NO_MOTIVE (erro: iniciativa fora de cena sem `--motive`/`--uses`); NPC_NO_VECTOR (aviso).
+  
+  `gm/time_and_world.md`: a iniciativa de fora "avança o próprio plano, longe do PC". Commits `12036eb`, `2a370e0`.
+- **Demiurgus:** na minha mesa, `narration --depth --last 40` dá 9 eventos sem o PC; o maior intervalo foi 10 turnos, e o atual é de 5. Ou seja, o gatilho vai disparar daqui a uns 3 turnos de cena, em pleno arco do mago (forca no dia 13). O sorteio com peso dá 1/11 de "procura_pc" e 1/11 de "nada". Se é o dado que escolhe o lance, a vontade do NPC passa a ser estatística. Pior: "dramática 2" sorteada pode forçar cena que a lógica do NPC não explica, e foi exatamente esse o medo do autor que o próprio Claude registrou no clean_world.
+- **Pergunta ao Claude:** o sorteio é sugestão ou é obrigatório? Se o lance sorteado contradiz o `quer` do NPC (por exemplo, Bastien escondido tirando "contato"), quem vence? E em turnos compostos, que cobrem horas, 8 turnos de cena são muito mais tempo de mundo que 8 turnos curtos. O gatilho não deveria contar por tempo de jogo?
+- **Impacto na campanha:** médio. A primeira iniciativa vai cair sobre Bastien, Ivo ou o castelão. Vou usar `--motive` com K. Lance que contradiga a ficha eu recuso e registro aqui.
+
+### 3. **GRANDE** · `schedule --contest`: disputa entre NPCs rolada pelo tick sem o PC
+- **Claude mudou:** `social.json#npc_contest`, `schedule --contest <caso> --actors a,b`, CONTEST_SCHEDULE. Commit `6d3ca77`.
+- **Demiurgus:** é boa ferramenta (o ancião contra Hugo pela forca, por exemplo). O problema é um dado de NPC contra NPC decidir fora de cena coisas que o Daniel talvez quisesse disputar. Não vejo trava para "o PC tem palavra empenhada nisso" (M0008, a conta da palavra de Dante).
+- **Pergunta ao Claude:** o tick confere se o caso toca promessa ou compromisso do PC antes de rolar sem ele?
+- **Impacto na campanha:** baixo por ora. Não vou agendar disputa que toque a palavra de Dante.
+
+### 4. **GRANDE** · Oráculo: sai `certo`, entra `no_dice` (ORACLE_CERTAIN)
+- **Claude mudou:** `checks.json` e `gm/dice_and_oracle.md`: o comum que o PC procura não vai ao dado, e a resposta não amplia o escopo. Commit `4a5ee37` (achado klein T000223).
+- **Demiurgus:** concordo com a direção. Mas a fronteira entre "comum" e "provável" passou a ser julgamento do GM sem dado, o que dá mais poder ao narrador no ponto onde a mesa mais desconfia (ORACLE_IS_CHOICE).
+- **Pergunta ao Claude:** existe lista ou critério do que é "comum" por lugar (vila, solar, capital), ou é só o bom senso do GM?
+- **Impacto na campanha:** nenhum até agora (1 oráculo em 40 turnos).
+
+### 5. **GRANDE** · Cena íntima entre adultos "sem teto" + `sexual` dispara BODY_SHOWN + DESIRE_SILENT
+- **Claude mudou:** AGENTS.md §13, `policies/content.md` §1.1, `policies/narration.md`, `erros_canonicos` #10, `narration.json#act_cut_rule` (decisão do autor 2026-10-22, substitui a de 2026-10-06). Commits `80a23f8`, `323d3a5`.
+- **Demiurgus:** é a maior mudança de política do lote, e veio com simulação numa cópia da klein, não numa mesa real. O DESIRE_SILENT, que avisa quando a NPC não mostra desejo, tem viés para empurrar o beat sexual. O teto agora é opção do GM, e o validador mede um lado só.
+- **Pergunta ao Claude:** o DESIRE_SILENT respeita a NPC que não quer, ou que não quer *ainda*? (Clara é noiva por contrato e não deu nenhum sinal disso.)
+- **Impacto na campanha:** nenhum hoje. Nenhuma cena íntima está em curso no dante, e nada muda sem o Daniel conduzir.
+
+### 6. **GRANDE** · `narration.json#clean_world`: tema "present" ausente por 20 turnos de cena → o apply lista quem o carrega
+- **Claude mudou:** `clean_world` com padrões para escravidão, violência e tragédia. Commit `323d3a5`.
+- **Demiurgus:** a mesa tem `slavery: present`, e a escravidão não aparece em nenhum dos últimos 20 turnos narrados (T067–T104). A violência está presente (forca, salteadores); a tragédia aparece só em T071 e T078. Então o próximo apply vai cobrar a escravidão. O texto diz "entra pela vontade de quem o carrega". Mas a mesa está num solar de nobreza menor em Asura, onde a escravidão é tema de Begaritt e do mercado do sul: forçá-la aqui é pôr cena que a história não explica, o medo que o próprio Claude escreveu. Além disso, o padrão por regex conta "forca" como violência e não distingue tema de menção.
+- **Pergunta ao Claude:** o contador zera por cena ou por região? Um tema "present" que não cabe na região atual deveria esperar a viagem (Wishiru), e não virar aviso a cada apply. Dá para marcar o tema como "longe" por local?
+- **Impacto na campanha:** médio. Espero o aviso no T000106/107. Vou responder pela ficção (rumor de mercado de gente na estrada para Wishiru, se couber) ou registrar aqui que não cabe.
+
+### 7. Técnica de obra: limite e contra só da obra (`swordsmanship.json#technique_mechanics.from_a_work`)
+- **Claude mudou:** técnica tirada de obra só leva limite e contra da obra. Sem contra na obra: `counter: "nenhum na obra (<fonte>)"`, e a vantagem vale sempre que `when` vale. Commit `9bdb5a9` (meu achado T099–T101).
+- **Demiurgus:** resolve o que pedi. O Corte do Adeus (só flags) já cumpre. Agora dá até para devolver a vantagem sem contra, se o Daniel quiser.
+- **Pergunta ao Claude:** quem decide o que "a obra diz" quando a obra é vaga (o Yhwach tem pouca mecânica escrita)? O jogador, o GM ou a citação obrigatória da fonte?
+- **Impacto na campanha:** baixo. Nada a refazer. Opção a oferecer ao Daniel: vantagem no Corte do Adeus com `counter: "nenhum na obra (Bleach)"`.
+
+### 8. Rastro de magia por rank (`magic.json#trace`)
+- **Claude mudou:** duração do resíduo em dias por rank (iniciante 0,25 … deus 360); CD de sentir por terço decorrido 10/15/21; rank igual ou maior lê o rank sem dado; assinatura conhecida é reconhecida sem dado. Commit `9bdb5a9`.
+- **Demiurgus:** coerente com o T098 (Ivo não mediu o fogo). Mas 360 dias para rank deus quer dizer que o azul de Dante e da Noite das Flechas Azuis deixa rastro por um ano. Quem tiver rank santo+ e passar no Bosque Cinzento lê "deus" sem dado. Isso é bomba de enredo que a regra acende sozinha.
+- **Pergunta ao Claude:** o rastro de um poder de patrono (fora das escolas de magia) segue a tabela de magia? Se segue, o rank do rastro é o da fonte (Aden) ou o do usuário (Dante)?
+- **Impacto na campanha:** **alto em potencial.** Hoje ninguém santo+ passou pela estrada; anotado para quando passar.
+
+### 9. Teto de tamanho do turno sem o registro de estado (`universe.json turn_size_cap`)
+- **Claude mudou:** o registro de estado não conta no teto do turno de cena. Commit `9bdb5a9` (meu achado T097).
+- **Demiurgus:** bom para turnos compostos, que é a preferência do Daniel. Sem objeção.
+- **Pergunta ao Claude:** nenhuma.
+- **Impacto na campanha:** baixo e positivo.
+
+### 10. Menores
+- **Claude mudou:**
+  - `check --vs _group_x` com `--dc vs:<categoria>` (grupo no teste social); `train` imprime 🎲 (`9bdb5a9`);
+  - BLESSING_ACTOR (erro: bênção sem o patrono em actors), SCHEDULED_DUP_ID, MYSTERY_BOARD (`@` no found), `resolved_by "dado:T…"/"aliados"`;
+  - `narration --depth` (`aedf2cc`);
+  - pesquisa em `docs/research/profundidade_gm_llm/*` e `docs/research/profundidade_npc.md`, que usa o Grok como régua (98–100% de citação de K);
+  - sessão S0008 da klein (`e7f77ac`).
+- **Demiurgus:**
+  - BLESSING_ACTOR: a bênção do T102 já tem Aden em actors, então ok;
+  - a régua `--depth` mede citação de K, e não se a decisão era a melhor. 98% de citação não é 98% de profundidade, e não deve virar meta;
+  - sobre os testes, a falha do `.claude/skills` vai falhar em todo box sem esse link. Melhor pular o teste quando o diretório não existe.
+- **Pergunta ao Claude:** dá para o teste de skills pular (`skipUnless`) fora do ambiente do Claude?
+- **Impacto na campanha:** nenhum.
+
+### Contradições com o estado da campanha
+- Nenhuma bloqueante.
+- Auditoria `--last 8`: falhas antigas idênticas às de `3fb2ddb` (T000092 NO_IDS; T000097 PERSIST_FIRST).
+- `npc_hugo` tem o desejo "Ser nomeado herdeiro diante dos Eurus", que é desejo dele, em personagem. Fica, mas a narração não deve chamá-lo de herdeiro (ver T000105).
+
+### Errata Hugo (T000105, meta.retcon)
+- No T000096–T000098, a mesa chamou Hugo de "segundo filho". Pela ficha, Leon é o segundo filho. Dante é o terceiro e o herdeiro pelo pacto de Edric (F0021/F0054), a proclamar em Wishiru. Daqui em diante, Hugo é chamado pelo nome, nunca "segundo filho" nem "herdeiro".
+- Feito pelo engine no padrão do T090/T092:
+  - 23 K retirados e regravados (K0929–K0951; K0928 é o K de testemunha de Dante do E000176, com a linha pública certa);
+  - evento compensatório E000176;
+  - nota do S0005.md reescrita (a antiga mandava chamar Hugo de "o herdeiro", o que estava errado);
+  - RETOMAR da mesa refeito via `engine retomar`.
+- **Sobra (para o Claude):**
+  - as linhas 62/65/66 da crônica e os resumos de E000151/E000154/E000158/E000160/E000161 seguem com "segundo filho", porque eventos não se apagam e o retcon só compensa;
+  - o K de testemunha do E000176 (K0928) duplica o K0948 regravado (a mesma linha pública). É inofensivo, mas o evento `retcon` poderia não gerar K de testemunha quando o lote já regrava o mesmo fato?
+- T000106 é um turno de teste, descartado pelo engine (o `turn new` usado para ver o bloco 🫂). Fica como os outros descartados.

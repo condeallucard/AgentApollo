@@ -2703,6 +2703,27 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Errata do T000096–T000098 (pedida por Daniel): quem a mesa chamou de 'segundo filho' nesses turnos é Hugo, pelo nome. O homem da carroça vazia disse ao mago que de perigo na estrada só havia Hugo e os guardas; a coluna que voltou do Bosque Cinzento no dia 8 é a de Hugo; no porão, na noite do dia 9, o mago pediu para falar com Hugo; no desjejum do dia 10, Ivo pediu para ir junto com Hugo, e Edric disse: 'Então vai, Mestre Ivo. Com Hugo, sob a palavra dele. A estrada é dele hoje.' Leon é o segundo filho; Dante, o terceiro, é o herdeiro pelo pacto de Edric, a proclamar em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart",
+      "id": "E000176",
+      "turn": "T000105",
+      "day": 162010,
+      "minute": 690,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

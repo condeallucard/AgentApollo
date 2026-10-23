@@ -905,6 +905,10 @@
       "learned": {
         "day": 162009,
         "turn": "T000097"
+      },
+      "retracted": {
+        "turn": "T000105",
+        "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
       }
     },
     {
@@ -1007,6 +1011,26 @@
       "learned": {
         "day": 162009,
         "turn": "T000099"
+      }
+    },
+    {
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000154",
+      "belief": "Hugo, filho do visconde, voltou do Bosque Cinzento com sete salteadores presos e a carroça roubada dos Goldhart",
+      "id": "K0947",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000105"
       }
     }
   ]

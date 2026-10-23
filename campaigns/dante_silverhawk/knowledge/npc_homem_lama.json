@@ -99,6 +99,10 @@
       "learned": {
         "day": 162009,
         "turn": "T000097"
+      },
+      "retracted": {
+        "turn": "T000105",
+        "reason": "retcon:Hugo chamado de 'segundo filho' (é Hugo; Leon é o segundo filho, Dante o terceiro) (Daniel, errata)"
       }
     },
     {
@@ -159,6 +163,27 @@
       "learned": {
         "day": 162009,
         "turn": "T000099"
+      }
+    },
+    {
+      "about": [
+        "npc_homem_lama",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000158",
+      "belief": "Noite do dia 9: no porão, o mago pede para falar com Hugo e oferece ficar no marco amarrado por baixo da capa, porque o homem do lacre verde só para a mula por ele, em troca de os cinco não subirem à forca. Hugo leva a oferta ao irmão: 'Eu não decido isso sozinho. E você também não devia.'",
+      "id": "K0938",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000105"
       }
     }
   ]
