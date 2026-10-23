@@ -6,6 +6,7 @@ OOC: correção de Dev sobre o T000223 (o oráculo da taverna) e uma regra nova 
    - `event retcon "Retcon do T000223: a Casa do Sino é taverna embaixo e casa em cima; o NÃO do oráculo e a regra da cidade inteira saem" --actors pc_klein --importance 1`
 2. **Oráculo.** O lugar ou a coisa comum que o PC procura, e que o estado ou a demografia sustentam, existe: você põe em cena, sem dado; o oráculo diz no máximo qual ou como. `certo` não vai mais ao dado (`ORACLE_CERTAIN`); não troque por `provavel` para rolar. O NÃO vale só no escopo da pergunta e nunca vira fato maior que ela (um NÃO numa casa não fecha a cidade).
 3. **Cena íntima sem teto** (decisão do autor, `content.md` §1.1). O ato também é cena: em beats, o jogador conduz. Cortar no limiar e retomar no depois (`at_threshold` → `act_cut`) é escolha, não obrigação; cortar antes do limiar continua sendo evasão (`ACT_CUT_EARLY`). Como sempre: corpo da ficha antes da prosa, o desejo de cada NPC gravado a cada beat (`--agent-state '{"intentions": [...]}'`) e o consentimento dela no próprio turno.
+4. **Quem entra na cena no turno** aparece na saída do `turn add` em "🫂 Entram na cena", com o que quer e lembra: decida por isso e cite o K em `--uses`. O aviso `NPC_MEMORY_IGNORED` agora só cobra quem já estava na cena do `turn new`.
 
 ---
 

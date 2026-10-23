@@ -366,7 +366,8 @@
    `dev/playtest/relacoes_sim.py` joga a klein do T000223 numa cópia pelos comandos do SESSÃO (retcon, Lene do degrau ao depois,
    Mirabel do pátio ao casamento e às núpcias, o ato sem corte nas duas); 16/16, transcript em `dev/playtest/relacoes/transcript.md`.
    O `cena_intima_stress.py` antigo foi posto em dia (27/27; o GM que grava o desejo a cada beat não trava no `NPC_STATIC`).
-   Achado novo aberto: NPC que entra na cena no turno ganha `NPC_MEMORY_IGNORED` sem o GM ter visto o 🫂 dele. **OOC do
+   Achado da simulação resolvido antes do OOC, a pedido do autor: quem entra na cena no turno não é cobrado pelo
+   `NPC_MEMORY_IGNORED` (o 🫂 do `turn new` não o mostrou) e aparece no `turn add` em "🫂 Entram na cena". **OOC do
    SESSÃO em `dev/ooc-pendente.md`** (o retcon com as peças testadas; perguntar se colou). O autor disse que pode levar o
    projeto a outra IA: o projeto segue agnóstico.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em

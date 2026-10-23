@@ -243,6 +243,16 @@ Lene não respondeu a ela. Encostou um dedo na borda da faixa preta, sem puxar.
    Lene (npc_lene) · satisfeita e desconfiada · quer: Que o Wyn volte, e não pelo preço; Saber o que ele esconde debaixo da faixa · ⏳ sem prazo
 ```
 
+**No `turn add`, quem entra na cena:**
+
+```
+🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):
+   Mirabel Valdric (npc_mirabel) · orgulhosa e decidida · quer: Achar sozinha o Corte Celeste com a lâmina vazia e o Touki no último palmo; Mostrar o golpe ao herdeiro quando achar, para ele ver · plano: Treinar sozinha o Touki no último palmo até chegar à ponta
+      lembra: K0208 Lorenz conta a Klein, em particular, a pista da flecha do jardim: um flecheiro da Rua dos Cordoeiros que sumiu uma semana depois · K1289 O herdeiro diz que a casa Caelwyn julgou Gerhardt, que a investigação acabou e que a sentença foi o feudo; o resto é sigiloso
+⚠️  [PATRON_SILENT] patrono 'presente' sem aparecer há 9 turnos: o dial de presença é vinculante (SM XI-3, M4) (agent_state/npc_apeiron.json)
+⚠️  [PATRON_STINGY] patrono 'graca_livre' sem oferecer bênção há 9 turnos: a próxima cena em que ele aparece, mesmo sem agir, traz uma pequena sem pedido, ou o apply recusa (no montador: event … --actors npc_apeiron --extra '{"blessing": {"size": "pequena", "what": "…"}}'; adiar uma vez: set blessing_deferred "<motivo>"; rules/origins.json#patron.unasked_offer) (agent_state/npc_apeiron.json)
+```
+
 **Narração:**
 
 A cidade alta dormia cedo. Os portões da casa Valdric estavam abertos só o bastante para um homem, e o guarda da noite deixou Klein passar sem perguntar nada: o herdeiro dos Caelwyn tinha esse rosto conhecido agora.
@@ -269,7 +279,6 @@ Mirabel ficou olhando a rachadura. Depois virou para ele, ofegante, os olhos âm
 **`apply`:** aplicado
 
 ```
-⚠️  [NPC_MEMORY_IGNORED] npc_decisions[0]: npc_mirabel decidiu sem o que lembra de quem está ali: K0208, K1289 (bloco 🫂 do turn new); decida pelo que ele lembra e cite em --uses (agents/npc.md)
 ⚠️  [PATRON_SILENT] patrono 'presente' sem aparecer há 9 turnos: o dial de presença é vinculante (SM XI-3, M4) (agent_state/npc_apeiron.json)
 ⚠️  [PATRON_STINGY] patrono 'graca_livre' sem oferecer bênção há 9 turnos: a próxima cena em que ele aparece, mesmo sem agir, traz uma pequena sem pedido, ou o apply recusa (no montador: event … --actors npc_apeiron --extra '{"blessing": {"size": "pequena", "what": "…"}}'; adiar uma vez: set blessing_deferred "<motivo>"; rules/origins.json#patron.unasked_offer) (agent_state/npc_apeiron.json)
 ```
@@ -407,6 +416,18 @@ Soltou a gola, enfim. Pegou a espada de madeira do chão e a pôs na mão dele, 
    Lorenz Valdric (npc_lorenz) · quer: Manter os vigias na Rua dos Cordoeiros; Saber o que Gerhardt sabe do jardim
 ```
 
+**No `turn add`, quem entra na cena:**
+
+```
+🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):
+   Lorenz Valdric (npc_lorenz) · atento · quer: Manter os vigias na Rua dos Cordoeiros; Saber o que Gerhardt sabe do jardim · plano: Rodízio na Rua dos Cordoeiros (manhã) por mais uma semana, a pedido do herdeiro · ⏳ sem prazo
+      lembra: K0196 Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o … · K1298 O herdeiro pediu que os vigias fiquem mais uma semana porque ainda há uma ponta solta, e disse que ainda não quer sentar na cadeira da casa …
+   entre eles: Mirabel Valdric → Lorenz Valdric (friendly, 3): quer Que o pai a veja pela espada, não pela mana
+   entre eles: Lorenz Valdric → Mirabel Valdric (friendly, 4): quer Pôr a filha onde ela pese: na espada ou numa casa
+⚠️  [NPC_TIE_UNRECORDED] npc_lorenz cita npc_gerhardt, npc_thomas na ficha ou no que quer, sem relação gravada: grave o laço do ponto de vista dele (op append relationships/npc_lorenz edges '{"to": "npc_gerhardt", "bond": 0-5, "attitude": "…", "wants": "…"}'), para o contato e a situação dramática da iniciativa e o bloco 🫂 o enxergarem
+⚠️  [TIME_LABEL_CLOCK] a cena diz uma hora e o relógio outra ('entardecer' pede 17h–19h, relógio às 21:15; cabe: noite): avance o relógio com 'time' no turno que consumiu as horas (persistir antes de narrar) (scene.json)
+```
+
 **Narração:**
 
 Casaram no pátio, debaixo da figueira, ao entardecer, porque Mirabel não quis capela nem salão. O poste rachado ainda estava lá; ela proibiu que o trocassem.
@@ -435,7 +456,6 @@ Já era noite quando Mirabel puxou Klein pela manga para longe das mesas e das t
 **`apply`:** aplicado
 
 ```
-⚠️  [NPC_MEMORY_IGNORED] npc_decisions[1]: npc_lorenz decidiu sem o que lembra de quem está ali: K0196, K1298 (bloco 🫂 do turn new); decida pelo que ele lembra e cite em --uses (agents/npc.md)
 ⚠️  [NPC_TIE_UNRECORDED] npc_lorenz cita npc_gerhardt, npc_thomas na ficha ou no que quer, sem relação gravada: grave o laço do ponto de vista dele (op append relationships/npc_lorenz edges '{"to": "npc_gerhardt", "bond": 0-5, "attitude": "…", "wants": "…"}'), para o contato e a situação dramática da iniciativa e o bloco 🫂 o enxergarem
 ⚠️  [TIME_LABEL_CLOCK] a cena diz uma hora e o relógio outra ('entardecer' pede 17h–19h, relógio às 21:15; cabe: noite): avance o relógio com 'time' no turno que consumiu as horas (persistir antes de narrar) (scene.json)
 ```
@@ -454,7 +474,6 @@ Já era noite quando Mirabel puxou Klein pela manga para longe das mesas e das t
    Lorenz Valdric (npc_lorenz) · satisfeito e desconcertado · quer: Que a casa Caelwyn trate Mirabel como espada, como ela exigiu · plano: Rodízio na Rua dos Cordoeiros (manhã) por mais uma semana, a pedido do herdeiro · ⏳ sem prazo
       lembra: K0196 Klein ergue o braço de Mirabel como campeã, declara que não há casamento e pede aplausos; a casa aplaude; Gerhardt acata e sai; Odília dá o … · K1298 O herdeiro pediu que os vigias fiquem mais uma semana porque ainda há uma ponta solta, e disse que ainda não quer sentar na cadeira da casa …
    entre eles: Mirabel Valdric → Lorenz Valdric (friendly, 3): quer Que o pai a veja pela espada, não pela mana
-   entre eles: Mirabel Valdric → Lorenz Valdric (cold, 3): quer Que o pai a veja pela espada e não pela casa com que ela casa
    entre eles: Lorenz Valdric → Mirabel Valdric (friendly, 4): quer Pôr a filha onde ela pese: na espada ou numa casa
 ```
 

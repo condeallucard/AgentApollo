@@ -92,8 +92,11 @@ def step(title: str, player: str, itype: str, pieces: list[str], prose: str = ""
     ok = code == 0
     print(f"{'✅' if ok else '🔴'} {tid} · {title}")
     warns = [ln.strip() for ln in applied.splitlines() if "[" in ln and re.search(r"\[[A-Z_]{4,}\]", ln)]
+    entering = added.split("🫂 Entram na cena", 1)[1].strip() if "🫂 Entram na cena" in added else ""
     LOG.append(f"## {tid} · {title}\n\n**Jogador:** {player}\n\n**O que o engine mostrou ao GM no `turn new`:**\n\n```\n"
-               f"{seen_by_gm(new) or '(nada além das réguas)'}\n```\n\n**Narração:**\n\n{narrative}\n\n**`apply`:** "
+               f"{seen_by_gm(new) or '(nada além das réguas)'}\n```\n\n"
+               + (f"**No `turn add`, quem entra na cena:**\n\n```\n🫂 Entram na cena {entering}\n```\n\n" if entering else "")
+               + f"**Narração:**\n\n{narrative}\n\n**`apply`:** "
                f"{'aplicado' if ok else 'RECUSADO'}" + ("\n\n```\n" + "\n".join(warns) + "\n```" if warns else " sem aviso") + "\n")
     if not ok:
         print(applied)
@@ -326,9 +329,6 @@ step("De volta à casa Valdric", "Vestir-se e ir: \"Até a próxima, Lene.\" Vol
          "set intent.summary 'Klein deixa a Casa do Sino e volta à casa Valdric; Mirabel treina sozinha no pátio'",
          "set intent.targets npc_mirabel",
          "op set pc_klein location loc_casa_valdric_ars --reason 'volta à casa Valdric'",
-         "op append relationships/npc_mirabel edges " + J({"to": "npc_lorenz", "bond": 3, "attitude": "cold", "romance": False,
-                                                           "wants": "Que o pai a veja pela espada e não pela casa com que ela casa",
-                                                           "wound": "A casa a tratar como moeda", "history": []}),
          "npc npc_mirabel 'Mostra ao Klein o palmo que achou sozinha no poste, e cobra que ele veja' --uses {uses:npc_mirabel} "
          "--agent-state '{\"mood\": \"orgulhosa\", \"intentions\": [\"Que ele veja o golpe que ela achou sozinha\"]}'",
          "event social 'De noite, no pátio da casa Valdric, Mirabel mostra a Klein o último palmo do Touki que achou sozinha e racha o "
