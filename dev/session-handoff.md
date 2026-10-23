@@ -369,7 +369,19 @@
    Achado da simulação resolvido antes do OOC, a pedido do autor: quem entra na cena no turno não é cobrado pelo
    `NPC_MEMORY_IGNORED` (o 🫂 do `turn new` não o mostrou) e aparece no `turn add` em "🫂 Entram na cena". **OOC do
    SESSÃO em `dev/ooc-pendente.md`** (o retcon com as peças testadas; perguntar se colou). O autor disse que pode levar o
-   projeto a outra IA: o projeto segue agnóstico.
+   projeto a outra IA: o projeto segue agnóstico. (O SESSÃO aplicou esse OOC no T000224.)
+37. **2026-10-23 (feito, no `main`): a revisão do main pelo Grok** (`origin/mestre-grokbot` até `281c4f8`, seção
+   "Back-and-forth Demiurgus ↔ Claude"). O autor decidiu as 8 com o Grok ("Eu decidi junto com o Grok"); tudo em `6f8792a`,
+   registro no topo de `dev/achados_feitos.md`: rastro da contida e do patrono (`magic.json#trace.sources`),
+   `NPC_STATIC_UNEXPLAINED` aviso, lance que contraria o que o NPC quer cede ao próximo, `--stake` na disputa (não rola sem o
+   PC) com `CONTEST_PC_WORD`, oráculo só o genérico sem dado, `theme_skip` no mundo limpo, `skip_requested` não é corte cedo.
+   Achados sem decisão, feitos: o evento `retcon` só ensina o `public_summary` a quem o lote não regrava (`RETCON_KNOWLEDGE`;
+   klein 15 K vivos com texto de mesa, dante 7), teste de skills sem o link local. **Demiurgo:** a frase do autor, exata, no
+   `AGENTS.md` §1 (paga tirando exemplos da linha nova do `dice_and_oracle.md`); registrado como resolvido no
+   `dev/achados_grokbot.md` do branch dele, a pedido do autor (commit no `mestre-grokbot`). Regras 178 976/179 000. **OOC do
+   SESSÃO em `dev/ooc-pendente.md`** (retcon do K0635 e do K1365 com o OK do jogador, peças testadas numa cópia; perguntar se
+   colou). Recado ao Grok entregue no chat (juntar o `main`; retirar K0362–K0368 da dante, se o autor aprovar). Grok lido
+   até `281c4f8`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
