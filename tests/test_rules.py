@@ -40,6 +40,9 @@ class TablesTest(SandboxCase):
         days = [trace["by_rank_days"][r] for r in self.u.ranks]
         self.assertEqual(days, sorted(set(days)))  # todo rank do universo, estritamente crescente
         self.assertEqual([R.threat_dc(self.u, s.split(":")[1], False) for s in trace["sense_dc"]], [10, 15, 21])
+        # decisão do autor (2026-10-23, com o Grok Bot): a contida deixa o resto da disciplina hospedeira; o patrono, nenhum
+        self.assertIn("magia comum da disciplina que a hospeda, no rank da ficha", trace["sources"]["liberacao_contida"])
+        self.assertIn("não deixa resto de mana", trace["sources"]["patrono"])
 
     def test_modifier_formula(self):
         for value, mod in ((10, 0), (11, 0), (8, -1), (15, 2), (3, -4), (20, 5)):
@@ -439,6 +442,9 @@ class OracleTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             checks.run_oracle(self.c, "certo", "Há uma taverna na rua das casas de prazer?", why=WHY)
         self.assertEqual(ctx.exception.code, "ORACLE_CERTAIN")
+        # decisão do autor (2026-10-23, com o Grok Bot): só o genérico; o específico ou o que dá vantagem vai como provavel
+        self.assertIn("dá vantagem ao PC (o ferreiro rúnico, o receptador que não pergunta) não é certo: vai ao oráculo como "
+                      "provavel", ctx.exception.message)
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "o quase garantido não gasta dado")
         self.assert_refused("ORACLE_CERTAIN", oracle=[{"question": "Há uma taverna na rua?", "likelihood": "certo", "chance": 90,
                                                        "why": WHY, "roll": 40, "answer": "SIM", "source": "manual"}])

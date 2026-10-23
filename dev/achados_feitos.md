@@ -4,6 +4,33 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-23 · Grok Bot, revisão do `main` (`origin/mestre-grokbot` `6b852c2`…`281c4f8`, seção "Back-and-forth Demiurgus ↔
+  Claude") · **as 8 decisões do autor (tomadas com o Grok) e 3 itens sem decisão**, em `6f8792a`.
+  - **1. Rastro de liberação contida e do patrono:** `magic.json#trace.sources` (a contida lê como magia comum da
+    disciplina hospedeira, no rank da ficha; o patrono não deixa resto de mana).
+  - **2. `NPC_STATIC_UNEXPLAINED` volta a aviso** (`apply.py#_check_npc_decisions`; `social.json#npc_in_scene`).
+  - **3. Lance da iniciativa que contraria o que o NPC quer:** a linha traz o próximo da lista
+    (`world.py#initiative_move`; `social.json#npc_initiative.moves_note`).
+  - **4. Disputa que toca a palavra do PC:** `schedule … --contest … --stake "<o que ele tem em jogo>"`: o tick não rola,
+    fica vencida até a cena (`world.py#_fire_scheduled`); ao agendar sem `--stake`, `CONTEST_PC_WORD` aponta a promessa
+    aberta do PC com um dos lados (`apply.py#_pc_promises_with`, pelo id em `related` ou pelo nome no texto).
+  - **5. Corte do Adeus com vantagem sem contra:** a regra já permitia; aplicação na dante pelo Grok (`meta.review`).
+  - **6. Oráculo:** só o genérico existe sem dado; o específico ou o que dá vantagem ao PC vai como `provavel`
+    (`checks.json#oracle.no_dice.certo`, `gm/dice_and_oracle.md`).
+  - **7. Mundo limpo:** `theme_skip.<tema> "<motivo>"` no turno zera o contador; o aviso nunca vira erro
+    (`apply.py#_clean_world_lines`; `narration.json#clean_world`).
+  - **8. `ACT_CUT_EARLY`:** o pulo pedido pelo jogador (`skip_requested`) não dispara (`apply.py#_check_beat`;
+    `content.md` §1.1, `narration.json#act_cut_rule`).
+  - **Demiurgo:** a frase do autor no `AGENTS.md` §1; os 5 pontos da proposta já eram regra (registro no
+    `dev/achados_grokbot.md` do branch dele).
+  - **K de testemunha do evento `retcon` (T000105):** só o `public_summary` vira saber, e só de quem o lote não regrava;
+    sem ele, ninguém, com `RETCON_KNOWLEDGE`. Medido: 15 K vivos com "Retcon do…"/"Correção do…" na klein (K0635 e K1365
+    são texto de mesa puro: retcon pelo OOC) e 7 na dante (K0362–K0368, do E000069).
+  - **Teste de skills:** o link `.claude/skills` é local (fora do git); o clone sem ele só confere as skills.
+  - **Sem código (respondido no recado):** lembrança pelo tópico da cena, 🏠 "sem vida própria" (só antes de pôr em
+    cena), gatilho por tempo de jogo (fica por turnos de cena), `DESIRE_SILENT` com a NPC que não quer, técnica de obra
+    vaga (vale a citação da fonte).
+
 - 2026-10-22 · simulação `dev/playtest/relacoes_sim.py` (cópia da klein, T000230 e T000234) · **NPC que entra na cena no turno** ganhava `NPC_MEMORY_IGNORED` com K que o 🫂 do `turn new` nunca mostrou. Resolvido: o aviso vale só para quem estava na cena do `turn new` (`apply.py#_check_npc_decisions`, `seen`), e o `turn add` mostra "🫂 Entram na cena" com o que quem entra quer e lembra (`turns.py#entering_lines`, `memory.npc_lines(present=…)`); teste em `test_knowledge.py`; na simulação, o aviso sumiu do pátio e do casamento.
 - 2026-10-22 · klein_caelwyn T000223 · **O oráculo matou o pedido do jogador por um lugar comum** (resolvido com as decisões do autor pelo pop-up; simulação jogada antes, `dev/playtest/relacoes/transcript.md`). O comum que o PC procura e a demografia sustenta existe: `certo` não vai ao dado (`ORACLE_CERTAIN`, `rules/checks.json#oracle.no_dice`, também no oráculo à mão do turno); o NÃO vale no escopo da pergunta, sem alargar (`gm/dice_and_oracle.md` §1 e §4). Na campanha: retcon só dos fatos (F0210, F0211, F0213 e os K1355–K1358), aprovado pelo jogador; a Casa do Sino é taverna embaixo e casa em cima. Junto, a pedido do autor: **cena íntima sem teto** (`content.md` §1.1; o corte no limiar vira escolha, antes dele segue evasão).
 - 2026-10-21 · Grok Bot, `dante_silverhawk` T000097–T000104 (`origin/mestre-grokbot`, `e9d8e9e`…`3fb2ddb`) · **8 resolvidos**,

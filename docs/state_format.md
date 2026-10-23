@@ -576,7 +576,9 @@ Testemunhas e atores aprendem o `summary` como `witnessed`. Se o turno dá a
 só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 (≥ 25% das palavras da crença), o `apply` avisa
 `SUMMARY_MAY_LEAK`: grave `"public_summary"` só com o visível (é ele que as
-testemunhas aprendem), ou `"auto_knowledge": false`.
+testemunhas aprendem), ou `"auto_knowledge": false`. No evento `retcon` o
+`summary` é da mesa: só o `public_summary` vira saber, e só de quem o lote não
+regrava com `know`; sem ele, ninguém aprende (`RETCON_KNOWLEDGE`).
 Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). O
 eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
 ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito
@@ -674,7 +676,9 @@ Turno `intimidade`/`sexual` avança no máximo
 inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; o corte
 é escolha: `at_threshold: true` no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
 e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
-`ACT_CUT_TWICE`).
+`ACT_CUT_TWICE`); com `skip_requested`, o pulo é do jogador e não é corte cedo.
+`theme_skip` (`{"<tema>": "<motivo>"}`): o tema `present` não cabe nesta cena; zera o contador do 🌑 Mundo limpo
+(`rules/narration.json#clean_world`).
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco; do patrono, `last_blessing_turn`).
 `blessing_deferred` (motivo) adia uma vez a bênção devida do patrono de graça

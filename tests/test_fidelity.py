@@ -554,6 +554,18 @@ class ContentPolicyTest(SandboxCase):
         self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
         self.assert_refused("ACT_CUT_TWICE", time={"advance_minutes": 120}, act_cut=True, **scene)
 
+    def test_player_skip_is_not_an_early_cut(self):
+        """Decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 8): o pulo pedido pelo jogador no
+        input do turno é escolha dele, não corte do GM, e não dispara ACT_CUT_EARLY; o corte do GM antes do limiar segue
+        sendo evasão (content.md §1.1: o código existe porque mestres cortavam por pudor)."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["beijar o PC devagar"]})
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
+                     npc_decisions=[wants])
+        self.play(time={"advance_minutes": 10}, **scene)
+        self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)
+        self.play(time={"advance_minutes": 120}, act_cut=True, skip_requested="pula, vai direto para a manhã", **scene)
+
     def test_intimacy_without_a_recorded_bond_warns(self):
         """Achado klein_caelwyn T000064–T000067: noite íntima com Ithriel, Nayra e Bettina sem nenhum vínculo registrado;
         para o engine elas não eram NPC de vínculo (trajetória, rotação de elenco, iniciativa). Vínculo sobe por cena

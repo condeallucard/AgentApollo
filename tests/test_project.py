@@ -146,8 +146,9 @@ class ContractFilesTest(unittest.TestCase):
         link = REPO / ".claude" / "skills"
         # no Windows sem privilégio de symlink, a junção de diretório é o link equivalente
         is_link = link.is_symlink() or (hasattr(link, "is_junction") and link.is_junction())
-        self.assertTrue(is_link, ".claude/skills deve ser link (ou junção, no Windows) para .agents/skills")
-        self.assertEqual(link.resolve(), skills_dir.resolve())
+        if is_link or link.exists():  # o link é local (fora do git): clone sem o Claude Code não o tem (achado do Grok Bot)
+            self.assertTrue(is_link, ".claude/skills deve ser link (ou junção, no Windows) para .agents/skills")
+            self.assertEqual(link.resolve(), skills_dir.resolve())
         names = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())
         self.assertGreaterEqual(len(names), 5)
         for name in names:

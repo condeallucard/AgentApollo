@@ -101,7 +101,7 @@
   "oracle": {
     "source": "rpg_adaptation (protocolo gm/dice_and_oracle.md; faixas no molde de Mythic GME e Ironsworn); revisão de 2026-10-05 depois do achado klein_caelwyn T000031/T000044",
     "likelihoods": {"provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10},
-    "no_dice": {"certo": "o estado quase garante: é fato, e o GM o põe em cena sem dado. O lugar ou a coisa comum que o PC procura, e que o estado ou a demografia do lugar sustentam (a taverna no cais, a casa de prazer na rua delas), existe; o oráculo decide no máximo qual ou como, nunca se existe. Não troque por provavel para rolar (gm/dice_and_oracle.md)"},
+    "no_dice": {"certo": "o estado quase garante: é fato, e o GM o põe em cena sem dado. O genérico que o PC procura, e que o estado ou a demografia do lugar sustentam (a taverna no cais, o ferreiro na vila, a casa de prazer na rua delas), existe; o oráculo decide no máximo qual ou como, nunca se existe. Não troque por provavel para rolar. O específico ou o que dá vantagem ao PC (o ferreiro rúnico, o receptador que não pergunta) não é certo: vai ao oráculo como provavel (decisão do autor, 2026-10-23, com o Grok Bot; gm/dice_and_oracle.md)"},
     "no_dice_note": "decisão do autor (2026-10-22, pop-up), achado klein_caelwyn T000223: a 90%, um 96 apagou a taverna quase bordel que o jogador pediu na rua das casas de prazer, e o GM alargou o NÃO para a cidade inteira; na campanha, certo foi ao dado 2 vezes em 95 consultas, no Grok nenhuma em 7",
     "anchors": {
       "provavel": "coerente com o que já se sabe, e nada aponta contra",

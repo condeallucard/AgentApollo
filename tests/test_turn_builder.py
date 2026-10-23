@@ -255,6 +255,32 @@ class TurnBuilderTest(SandboxCase):
         res = turns.advance_time(self.reopen(), 2 * 1440, note="dois dias passam")
         self.assertTrue(any("Carla morreu antes do prazo" in p for p in res["world_tick"]["pending"]))
 
+    def test_npc_contest_touching_the_pc_word_waits_for_the_pc(self):
+        """Decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 3): disputa que toca a palavra
+        empenhada do PC ou o que ele tem em jogo não se rola sem ele. O apply aponta a promessa aberta do PC com um dos lados
+        (CONTEST_PC_WORD, pelo nome no texto: na klein metade das promessas tem related vazio); com --stake, o tick não rola e
+        a disputa fica vencida até a cena que a joga (--fulfills), nem o dia virando a fecha."""
+        self.play(memory={"episodic": "Ana jura", "resolve_persistent": [], "chronicle": None, "persistent": [
+            {"kind": "promise", "text": "Ana prometeu a Bruno o posto de sargento", "importance": 7, "related": []}]})
+        tid, _ = self.new()
+        turns.add_pieces(self.c, ['schedule +2 "O posto de sargento" --contest debate --actors npc_bruno,npc_carla',
+                                  "set narrative 'Bruno e Carla vão ao conselho.'"])
+        warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "CONTEST_PC_WORD"]
+        self.assertIn("Ana prometeu a Bruno", warned[0]["message"])
+        tid, _ = self.new()
+        with self.assertRaises(EngineError):  # --stake é da disputa
+            turns.add_pieces(self.c, ['schedule +2 "x" --stake "y"'])
+        turns.add_pieces(self.c, ['schedule +3 "A mão de Carla" --contest debate --actors npc_bruno,npc_carla '
+                                  '--stake "Ana prometeu o posto a Bruno"', "set narrative 'O conselho marca a data.'"])
+        self.assertNotIn("CONTEST_PC_WORD", [w["code"] for w in apply_turn(self.reopen(), tid)["warnings"]])
+        sid = self.reopen().load("agent_state/world.json")["scheduled"][-1]["id"]
+        res = turns.advance_time(self.reopen(), 5 * 1440, note="cinco dias passam")
+        self.assertTrue(any(p.startswith(f"Disputa {sid}") and "não se rola sem o PC" in p for p in res["world_tick"]["pending"]))
+        turns.advance_time(self.reopen(), 2 * 1440, note="dois dias passam")
+        c = self.reopen()
+        self.assertEqual(next(s for s in c.load("agent_state/world.json")["scheduled"] if s["id"] == sid)["status"], "due")
+        self.assertEqual(len([e for rel in c.listdir("events") for e in c.load(rel)["events"] if e.get("contest")]), 1)
+
     def test_new_sheet_gets_the_derived_hp(self):
         """PV de ficha nova é conta da regra (SM §6; rules/attributes.json#derived.hp_max), não número do GM:
         sem PV, o engine põe a fórmula pela VIT ou o piso do rank (medido: 6 recusas HP_DERIVED)."""

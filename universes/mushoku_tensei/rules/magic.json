@@ -61,7 +61,12 @@
     "rule": "todo feitiço deixa no lugar um resto de mana pelo prazo do rank efetivo do lance (by_rank_days) e some no fim, sem dado; o efeito físico (queimado, gelo, cratera) é fato do mundo e fica. Sentir o resto: Percepção contra a CD do terço do prazo que já passou (sense_dc); quem sente sabe o elemento. O rank do lance se lê sem dado por quem tem rank de magia igual ou maior em qualquer disciplina; abaixo, só 'acima de mim'. Quem já sentiu a mana de quem lançou (conhecimento gravado) reconhece a assinatura sem dado",
     "by_rank_days": {"iniciante": 0.25, "intermediario": 1, "avancado": 3, "santo": 7, "rei": 30, "imperial": 90, "deus": 360},
     "sense_dc": ["mundo:E", "mundo:C", "mundo:A"],
-    "sense_dc_note": "primeiro, segundo e último terço do prazo: CD 10, 15 e 21 (checks.json#threat_dc); passado o prazo, não há o que sentir"
+    "sense_dc_note": "primeiro, segundo e último terço do prazo: CD 10, 15 e 21 (checks.json#threat_dc); passado o prazo, não há o que sentir",
+    "sources": {
+      "liberacao_contida": "o resto de uma liberação contida (origins.json#heritage.release_stages.contida) se lê como magia comum da disciplina que a hospeda, no rank da ficha de quem lançou: prazo, elemento e rank são os dessa disciplina, e nada denuncia a herança",
+      "patrono": "o poder do patrono (bênção, milagre; fora das escolas de magia) não deixa resto de mana; o efeito físico fica, como fato do mundo"
+    },
+    "sources_note": "decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 8: sem isso, o azul de Dante deixaria rastro 'deus' por um ano no Bosque Cinzento). Base: a decisão de 2026-10-20, a contida passa por magia comum da disciplina hospedeira (origins.json)"
   },
   "silent_casting": {
     "source": "SM §17",

@@ -91,6 +91,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
+                                   --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
@@ -149,7 +150,7 @@ def piece_parser() -> argparse.ArgumentParser:
     sc = sub.add_parser("schedule", add_help=False)
     sc.add_argument("day")
     sc.add_argument("description")
-    for flag in ("--at", "--type", "--location", "--actors", "--contest"):
+    for flag in ("--at", "--type", "--location", "--actors", "--contest", "--stake"):
         sc.add_argument(flag)
     sc.add_argument("--importance", type=int)
     sc.add_argument("--agenda", action="store_true")
@@ -353,6 +354,10 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
         if problem:
             raise EngineError("BAD_PIECE", f"schedule --contest: {problem}")
         s["contest"] = a.contest
+    if a.stake:
+        if not a.contest:
+            raise EngineError("BAD_PIECE", "schedule --stake: só com --contest (a disputa que espera o PC)")
+        s["stake"] = a.stake
     return _world_op(turn, "agent_state/world.json", "scheduled", s)
 
 
