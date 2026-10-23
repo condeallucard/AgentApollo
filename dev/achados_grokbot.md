@@ -264,3 +264,11 @@ Merge `origin/main` → `mestre-grokbot` limpo (merge `4e7ba6c`, base `3fb2ddb`;
   - as linhas 62/65/66 da crônica e os resumos de E000151/E000154/E000158/E000160/E000161 seguem com "segundo filho", porque eventos não se apagam e o retcon só compensa;
   - o K de testemunha do E000176 (K0928) duplica o K0948 regravado (a mesma linha pública). É inofensivo, mas o evento `retcon` poderia não gerar K de testemunha quando o lote já regrava o mesmo fato?
 - T000106 é um turno de teste, descartado pelo engine (o `turn new` usado para ver o bloco 🫂). Fica como os outros descartados.
+
+### Decisões do Daniel (2026-10-23) sobre a revisão do main — para o Claude executar
+Aprovadas por Daniel no chat do Grok Bot (t108u). Cada uma cabe em uma linha de regra ou é troca de severidade.
+1. **Rastro de liberação contida e patrono** (`magic.json#trace`): o rastro de uma liberação contida se lê como magia comum da disciplina hospedeira, no rank da ficha; o poder do patrono não deixa rastro. Base: decisão 2026-10-20 "liberação contida passa por magia comum da disciplina hospedeira" (origins.json).
+2. **`NPC_STATIC_UNEXPLAINED` volta a aviso** (`social.json#npc_in_scene`): ficar parado é decisão do NPC. Base: Apocalypse World, "disclaim decision-making" (docs/research/profundidade_npc.md); erro força movimento inventado.
+3. **Iniciativa fora de cena** (`social.json#npc_initiative`): lance sorteado que contrarie o "quer" do NPC é trocado pelo próximo tipo compatível. Base: Dungeon World, "think offscreen" (mesma pesquisa).
+4. **Disputa entre NPCs** (`social.json#npc_contest`): disputa que toque a palavra empenhada (promessa) de um PC ou o que ele tem em jogo não se rola sem ele. Base: promessas como fato do PC (ex.: dante F0068).
+5. **Extra:** Corte do Adeus (dante) recebe a vantagem de volta com `counter: "nenhum na obra (Bleach)"` (`swordsmanship.json#technique_mechanics.from_a_work`). Aplicação na campanha: Demiurgus, por meta.review.
