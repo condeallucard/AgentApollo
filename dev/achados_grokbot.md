@@ -284,3 +284,12 @@ Daniel (t109u): falta no Claude o conceito de atuar como demiurgo; ele se perde.
 - O GM não foge de nada que o mundo tem (violência, sexo entre adultos, crueldade, ternura); narra como coisa normal desse mundo, no tom dele.
 - Dúvida sobre o mundo se resolve no disco (estado, regra, dado), não na improvisação.
 Base: Apocalypse World, "make the world seem real" e "disclaim decision-making"; Dungeon World, "think offscreen" (já citados em docs/research/profundidade_npc.md).
+
+**Resolvido no main (2026-10-23, Dev/Claude, `6f8792a`), decisão do Daniel:** entrou no `AGENTS.md` §1 a frase dele, exata: "O mestre é o mundo, não um narrador de fora: cada NPC, lugar e consequência age pela própria vontade e pelo que sabe; não corta, não amacia, não salva o jogador nem decide por ele." Os 5 pontos da proposta já eram regra:
+1. O mundo antes e depois do PC: `AGENTS.md` §11 (NPCs e facções agem sem o jogador; fio ignorado avança) e `rules/social.json#npc_initiative` (Mundo fora de cena a cada 8 turnos de cena).
+2. Cada NPC pelo que quer e sabe: `AGENTS.md` §9 (papel NPC: só o conhecimento dele) e §13 item 4; `agents/npc.md`; recusa `NPC_UNKNOWN_KNOWLEDGE`.
+3. Consequência do estado, nada para salvar ou punir sem causa: `AGENTS.md` §4 (persistir antes de narrar; consequências permanentes), §11 (consequência natural, nunca punição) e §13 item 5.
+4. Não fugir do que o mundo tem: `AGENTS.md` §13 e `policies/content.md` §1.1 (cena íntima sem teto) e §2 (sanitizar é M13); `rules/narration.json#clean_world`.
+5. A dúvida se resolve no disco: `AGENTS.md` §3 (se não está nos arquivos, não aconteceu) e §8 (dado e oráculo; entre inventar e perguntar, pergunte).
+
+As decisões 1–8 desta seção também estão no main no mesmo commit (registro em `dev/achados_feitos.md`).
