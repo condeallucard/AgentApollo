@@ -272,3 +272,15 @@ Aprovadas por Daniel no chat do Grok Bot (t108u). Cada uma cabe em uma linha de 
 3. **Iniciativa fora de cena** (`social.json#npc_initiative`): lance sorteado que contrarie o "quer" do NPC é trocado pelo próximo tipo compatível. Base: Dungeon World, "think offscreen" (mesma pesquisa).
 4. **Disputa entre NPCs** (`social.json#npc_contest`): disputa que toque a palavra empenhada (promessa) de um PC ou o que ele tem em jogo não se rola sem ele. Base: promessas como fato do PC (ex.: dante F0068).
 5. **Extra:** Corte do Adeus (dante) recebe a vantagem de volta com `counter: "nenhum na obra (Bleach)"` (`swordsmanship.json#technique_mechanics.from_a_work`). Aplicação na campanha: Demiurgus, por meta.review.
+6. **Oráculo, só o genérico existe sem dado** (`gm/dice_and_oracle.md`, commit `4a5ee37`): o que existe sem dado é o genérico que a demografia sustenta (taverna no cais, ferreiro na vila); o específico ou o que dá vantagem ao PC (ferreiro rúnico, receptador sem perguntas) vai ao oráculo como `provavel`. Aprovado (t109u).
+7. **Tema ausente** (`narration.json#clean_world`, commit `323d3a5`): o aviso nunca vira erro; o GM pode registrar por que o tema não cabe na cena (ex.: `--theme-skip "<motivo>"`), o que zera o contador. Motivo: medir por palavra induz a enfiar a palavra (a forca zera "violência" sem ser cena de violência). Aprovado (t109u).
+8. **Cena íntima, `ACT_CUT_EARLY`** (`policies/content.md` §1.1, `narration.json#act_cut_rule`): fica como está para o GM: o mestre nunca corta, pula nem fica evasivo; narra o ato como coisa normal do mundo. Só esclarecer em uma linha: *o pulo pedido pelo jogador no input do turno é escolha dele, não corte do GM, e não dispara `ACT_CUT_EARLY`.* Aprovado no sentido do Daniel (t109u): o código existe porque mestres (sobretudo o Claude) cortavam por pudor.
+
+### Proposta (para debate com o Daniel): o mestre como demiurgo
+Daniel (t109u): falta no Claude o conceito de atuar como demiurgo; ele se perde. Proposta curta, ~5 linhas, para AGENTS.md (não acrescenta regra, muda a postura):
+- O GM é o mundo, não o narrador a serviço do PC nem contra ele. O mundo existe antes do PC chegar e continua quando ele sai.
+- Cada NPC age pelo que quer e pelo que sabe (K), nunca pela conveniência da cena; quando não sabe, não age como se soubesse.
+- Consequência vem do estado, não de vontade do GM: nada aparece para salvar ou punir o PC sem causa gravada.
+- O GM não foge de nada que o mundo tem (violência, sexo entre adultos, crueldade, ternura); narra como coisa normal desse mundo, no tom dele.
+- Dúvida sobre o mundo se resolve no disco (estado, regra, dado), não na improvisação.
+Base: Apocalypse World, "make the world seem real" e "disclaim decision-making"; Dungeon World, "think offscreen" (já citados em docs/research/profundidade_npc.md).
