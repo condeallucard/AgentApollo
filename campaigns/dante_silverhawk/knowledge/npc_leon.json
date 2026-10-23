@@ -681,6 +681,10 @@
       "learned": {
         "day": 162002,
         "turn": "T000043"
+      },
+      "retracted": {
+        "turn": "T000108",
+        "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
       }
     },
     {

@@ -1,0 +1,71 @@
+{
+  "turn": "T000109",
+  "session": "S0005",
+  "base_revision": 104,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1140
+  },
+  "player_input": "/review aprovado por Daniel (decisão 5, 2026-10-23; swordsmanship.json#technique_mechanics.from_a_work): Corte do Adeus recebe a vantagem de volta, contra nenhum na obra (Bleach)",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Corte do Adeus recebe vantagem sem contra-jogo inventado (decisão 5 do Daniel)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "abilities.techniques[5].mechanics.advantage gravada: quando = golpe de espada contra quem guarda ou apara; counter = nenhum na obra (Bleach ch.510, TYBW ep6)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.techniques[5].mechanics.advantage",
+      "value": {
+        "when": "golpe de espada contra quem guarda ou apara diante dele",
+        "counter": "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)"
+      },
+      "reason": "decisão 5 do Daniel (2026-10-23, dev/achados_grokbot.md); rules/swordsmanship.json#technique_mechanics.from_a_work: sem contra na obra, counter nenhum na obra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 105,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1140,
+    "label": "K450 Primavera 13, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-23T21:25:19+00:00",
+  "seal": "1f85bf59eb9347d08ff79f35bc58297c3f80656139cb960d8cb552f957e9a5bf"
+}

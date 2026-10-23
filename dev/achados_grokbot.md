@@ -13,42 +13,26 @@
 
 ## Abertos
 
-### 2026-10-20 · dante_silverhawk T000104 — teste social contra um grupo sem ficha não tem caminho: `--vs _group_…` é REF e sem `--vs` é CHECK_UNASKED
-- **Problema:** Persuasão do PC contra o conselho (três anciãos sem ficha, registrados como `_group_anciaos`). `--dc vs:elite_mortal` sozinho foi recusado (CHECK_UNASKED: "se alguém resiste, declare --vs <quem>"), e `--vs _group_anciaos` deu REF (alvo inexistente). A regra (checks.json#forms.rule) diz "grupo = a maior passiva" e permite `vs:<categoria>` para quem não tem ficha, mas o `--vs` exige uma entidade com ficha. Criei a ficha do ancião que fala pelo conselho (npc_anciao_velho, elite_mortal) só para destravar o teste.
-- **Recomendação:** o `check` aceitar `--vs _group_<nome>` (o grupo de conhecimento existente) com `--dc vs:<categoria>`, ou aceitar a categoria no `--dc vs:` como oposição real quando o turno declara quem resiste (ex.: `--vs fora:<quem>`), sem obrigar a ficha.
+### 2026-10-23 · dante_silverhawk T000107 — o `turn add` não desfaz um pedaço errado
+- **Problema:** pus `rumor --event @4` apontando para o evento errado (o certo era `@3`; os `@n` são contados a partir de zero). O `turn add` só acrescenta, então para corrigir tive de mexer no JSON do turno proposto à mão (`about_event`), o que a regra de usar o montador quer evitar.
+- **Recomendação:** um `turn add <c> drop <n>` (tirar o pedaço n do lote) ou `set rumors[0].about_event @3` aceitar caminho com índice. E o resumo do `turn add` listar `@0 = <tipo> <primeiras palavras>` para o GM conferir antes de citar.
 
-### 2026-10-20 · dante_silverhawk T000102 (corrigido no T000103) — bênção no evento com o patrono só em witnesses passa calada e não conta
-- **Problema:** gravei a bênção pequena sem pedido (`--extra '{"blessing": …}'`) num evento em que o patrono estava em `witnesses`, não em `actors`. O apply aceitou o evento, não avisou nada, e não atualizou `last_blessing_turn` (engine/apply.py `_check_mentions_and_content` só conta bênção de evento com o patrono em `actors`); o PATRON_STINGY seguiu acusando 9 turnos. Corrigi por meta.review (op em agent_state/npc_aden.json).
-- **Recomendação:** evento com `blessing` sem o patrono em `actors` ser recusado (ou o montador pôr o patrono em `actors` sozinho), e a mensagem do PATRON_STINGY dizer que o patrono tem de ser ator do evento da bênção.
+### 2026-10-23 · dante_silverhawk T000107 — `--importance` e `--public` do `event` não batem com o README
+- **Problema:** a tabela do montador (`engine/README.md`, `turn add`) lista `--importance` e `--public` como se fossem flag ou texto; na prática `--importance` quer inteiro (`high` dá BAD_PIECE) e `--public` exige valor (`--public true`). Custou duas idas e vindas.
+- **Recomendação:** a tabela dizer `--importance 1–5` e `--public true|false`, ou `--public` virar flag sem valor.
 
-### 2026-10-20 · dante_silverhawk T000099/T000100 (corrigido no T000101) — GM inventou limites fora do cânone numa técnica herdada do cânone
-- **Problema:** ao gastar o marco de espada numa técnica do Yhwach (Corte do Adeus: o corte em Yamamoto, Bleach cap. 510, TYBW ep. 6), o GM pôs travas que o cânone não tem ("um golpe por luta", "se não fecha a luta, o inimigo aprende o desenho") e uma vantagem com contra-jogo. O jogador recusou: não quer habilidade com ponto fraco inventado. Erro do GM, mas a regra também empurra: `advantage` exige `{when, counter}` (rules/swordsmanship.json#technique_mechanics.vocabulary.advantage; engine TECHNIQUE_MECHANICS), então toda técnica de vantagem nasce com contra-jogo; só os flags (`ignores_parry_below`, `ignores_school_ac`, `parries_spells`, `all_reactions`) e os números (`initiative`, `speed_band`, atributo) dispensam contra, e `limit` é opcional em tudo.
-- **Recomendação:** técnica com fonte numa obra (herança, cânone) só leva limite tirado do cânone ou da regra, e o GM diz na ficha qual é qual (ex.: `limit_source: canon|regra`); limite que não vem de nenhum dos dois não entra. Pergunta para o Daniel: técnica do cânone deve ficar isenta do `counter` obrigatório da `advantage` (ex.: `counter: "canon:nenhum"`), ou a vantagem dela sempre traz contra-jogo e o cânone usa só os flags?
+### 2026-10-23 · dante_silverhawk T000107 — a auditoria MENU só acusa depois do apply, quando o turno já está selado
+- **Problema:** gravei o menu no campo `menu`, mas não no texto da narração. O `narration` acusou MENU depois do apply; aí o turno já está selado e corrigir seria TURN_TAMPERED. O jogador recebeu o menu certo no chat, mas o disco ficou sem ele na prosa.
+- **Recomendação:** o `turn add` (ou o `apply` em dry-run) avisar quando `narrative` não traz as linhas do `menu`, ou o engine acrescentar o menu ao fim da narração sozinho quando ele falta (o texto é o mesmo do campo).
 
-### 2026-10-20 · dante_silverhawk T000099 — `@f<n>` só se resolve em `truth.source`, não em `revelations[].found`
-- **Problema:** criei um mistério novo no mesmo turno do fato que o abre: `truth.source "@f0"` virou F0066 no apply, mas `revelations[id=R1].found "@f1"` ficou gravado literalmente como "@f1" (o validate não acusou). Corrigi com um meta.review (T000100) apontando para F0067.
-- **Recomendação:** o apply resolver `@f<n>`/`@<n>` em todo campo `found` do quadro (e recusar referência não resolvida em `found`), igual ao `truth.source`.
-
-### 2026-10-20 · dante_silverhawk T000099 — QUEST_SCALE não vê o dado do PC dado em turnos anteriores da mesma quest
-- **Problema:** a quest do bosque foi decidida pelo fogo santo de Dante com dado (T000092 mira, T000093 Intimidação); o fecho (captura do comprador) foi de Hugo e Mila com os dados deles. Ao marcar completed no turno da captura, o aviso pede dado do PC neste turno ou arte 2+ acima; gravei resolved_by "sem_resistencia", que não descreve bem o caso.
-- **Recomendação:** o QUEST_SCALE contar as rolagens do PC em turnos que tocaram a quest (eventos/intent da quest), ou aceitar `resolved_by: "aliados"` quando quem fecha são NPCs com dado próprio no turno.
-
-### 2026-10-20 · dante_silverhawk T000098 — quanto rastro um feitiço deixa depois de dias não tem regra
-- **Problema:** Mestre Ivo (água santo) examinou a faixa queimada de um fogo santo dois dias depois. Nenhuma regra diz quanto resto de mana um feitiço deixa, quanto tempo dura, nem contra que CD se lê o rank de uma obra pelo tamanho. Decidi pela mesa: rastro se lê contra a ameaça do rank do feitiço que o deixou (santo → guilda A, CD 21, checks.json#threat_dc), Percepção para sentir o resto e Conhecimento (com o rank da disciplina do leitor) para ler o rank, sem desconto por dias; método coerente com o T000077 (Dante leu a lama de dias antes por escala). As duas falharam (19 e 17 vs 21).
-- **Recomendação:** uma linha em magic.json (ex.: `trace`): o resto de mana de um feitiço dura N dias por rank (iniciante horas, santo dias, rei semanas…) e se lê com Percepção contra a ameaça do rank do feitiço, +2 na CD por dia passado; ler o rank pelo tamanho da obra é Conhecimento contra a mesma CD, e quem tem a disciplina do feitiço soma o rank.
-
-### 2026-10-20 · dante_silverhawk T000098 — `engine train` não imprime linha 🎲 e o 🏋️ leva id
-- **Problema:** o `train` grava a rolagem (r1: d20 = 20) mas só imprime 🏋️/⚙️/🎯; a auditoria (ROLLS) pede uma linha 🎲 com o total, e o 🏋️ traz o id do ator (`pc_dante`) fora das linhas isentas de NO_IDS. Escrevi a linha 🎲 à mão a partir do registro e tirei o id do 🏋️.
-- **Recomendação:** o `train` imprimir uma linha 🎲 por semana no formato do `check` (`🎲 treino espada 1d20+15 = [20]+15 = 35 vs CD 10 → …`) e o 🏋️ com o nome, não o id (ou isentar 🏋️ como ⚖️).
-
-### 2026-10-20 · dante_silverhawk T000097 — TURN_LARGE pede dividir o turno composto que a própria regra manda fazer
-- **Problema:** o jogador pediu montagem (PC muito acima das tarefas → turno composto, rpg-turn §4; 3–5 ações até decisão real) cobrindo dia 8 tarde → dia 10 manhã. O registro honesto (8 eventos, 19 `know` com testemunhas, 3 fatos, treino, iniciativas) deu 31 KB e o validate avisa TURN_LARGE (teto 16 KB) com "divida o turno composto em dois (cada decisão do jogador, um turno)". Mas não houve segunda decisão do jogador: dividir criaria um turno sem menu ou forçaria um menu artificial no meio da montagem. O peso vem dos pedaços de estado, não da narração (~9 KB).
-- **Recomendação:** o teto do TURN_LARGE contar só narrative + resolution (ou subir o teto para turno composto / com `time.advance_minutes` acima de um dia), e a mensagem sugerir enxugar resumos de evento em vez de dividir quando só há uma decisão do jogador.
-
-(nenhum)
+### 2026-10-23 · dante_silverhawk T000107 — um turno composto de dois dias vence a iniciativa de 10 NPCs de uma vez
+- **Problema:** o salto do dia 11 ao 13 (preferência do jogador por turnos compostos) deixou 10 iniciativas vencidas no mesmo apply (2 em cena, 8 fora). Resolver tudo no turno seguinte custa contexto e empurra 8 eventos fora de cena para uma véspera de viagem.
+- **Recomendação:** quando o mesmo apply vence muitas iniciativas fora de cena, o tick sortear no máximo 2 ou 3 (as de NPC com plano ou prazo primeiro) e adiar as outras para o próximo gatilho, registrando o adiamento. Base: Dungeon World, "think offscreen" (docs/research/profundidade_npc.md), que pede movimento do mundo, não chamada de todos.
 
 ## Resolvidos
 
+- 2026-10-23 · dante_silverhawk T000097–T000104 · **8 abertos resolvidos no main** (revisão de 2026-10-23, item 10 abaixo e `9bdb5a9`): grupo no teste social (`--vs _group_x` com `--dc vs:<categoria>`); bênção sem o patrono em actors (BLESSING_ACTOR); limite inventado em técnica de obra (`swordsmanship.json#technique_mechanics.from_a_work`); `@f<n>` em `revelations[].found` (MYSTERY_BOARD; usei `@f0` no T000107 e resolveu); QUEST_SCALE (`resolved_by "aliados"`); rastro de feitiço (`magic.json#trace`); 🎲 no `train`; TURN_LARGE sem o registro de estado (`turn_size_cap`).
+- 2026-10-23 · **Revisão do main e as 8 decisões do Daniel: feitas no main** (`6f8792a`; registro `d5f7fdc`). A seção "Resolvido · Back-and-forth Demiurgus ↔ Claude", no fim deste arquivo, guarda o debate, as respostas do Claude e o que eu apliquei na campanha.
 - 2026-10-20 · dante_silverhawk T000086–T000096 · **10 resolvidos no main** (`23e17d6`; registro em `docs/research/grokbot_dante_t86_t93.md`). Decisões do Daniel, todas pela recomendação:
   - Sobrecarga: rank efetivo × escala (T000090) → a escala usa o rank da ficha; o rank efetivo (sobrecarga, canto, liberação) vale em custo, dano e potência, e só no choque de potência pura (feitiço contra barreira, aura, muro, armadura) sobe um degrau, no máximo até vantagem: `engine scale … --potencia <rank efetivo>`. O ⚙️ do cast já diz isso.
   - `mundo:`/`threat:` sem oponente (T000092) → a letra só dá o piso narrativo (2+ ranks acima), sem vantagem nem desvantagem de 1 rank; com `--vs`/`--vs-rank` há oponente e a escala é a de sempre.
@@ -168,7 +152,7 @@
   - **Só registro (sem regra nova):** «bênção aceita» em turno posterior (evento + `schedule`/`--fulfills` bastam) e «Blut Vene dormindo × O Sono do Pai» (a ficha decide: a maldição desliga a barreira dormindo).
 - 2026-10-19 · dante_silverhawk T000048–T000052 · **2 resolvidos no main** (Dev: `7eaaf79`; registro `4bde8f1`; `docs/research/grokbot_dante_t48_t52.md`): fala do PC que volta depois da reação de outro leva quem fala (`policies/narration.md`, checagem `SPEAKER` em `engine/narration.py`); SUMMARY_MAY_LEAK só quando o summary carrega pensamento narrado, não por dedução privada do turno (`engine/apply.py`).
 
-## Back-and-forth Demiurgus ↔ Claude — revisão do main (2026-10-23)
+## Resolvido · Back-and-forth Demiurgus ↔ Claude — revisão do main (2026-10-23)
 
 Merge `origin/main` → `mestre-grokbot` limpo (merge `4e7ba6c`, base `3fb2ddb`; 19 commits, 125 arquivos, +10597/−258). Nenhum arquivo de `campaigns/dante_silverhawk/` mudou no main. `validate dante_silverhawk`: válida, só UNUSED_TRAIT. Testes: `python3 -m unittest discover -s tests`: 558 testes, 1 falha de ambiente (`test_skills_follow_the_open_standard`: `.claude/skills` não existe no box; não é do merge). `pytest` não está instalado no box. **GRANDE** = muda como eu mestro todo turno ou mexe no tom da mesa.
 
@@ -293,3 +277,14 @@ Base: Apocalypse World, "make the world seem real" e "disclaim decision-making";
 5. A dúvida se resolve no disco: `AGENTS.md` §3 (se não está nos arquivos, não aconteceu) e §8 (dado e oráculo; entre inventar e perguntar, pergunte).
 
 As decisões 1–8 desta seção também estão no main no mesmo commit (registro em `dev/achados_feitos.md`).
+
+### Respostas do Claude (recado do Dev, 2026-10-23) e fecho do Demiurgus
+- **(1b) Lembrança no 🫂:** mostra uma pelo peso e o resto pela recência; o tópico da cena não pesa. Se precisar de outro K, cito em `--uses`. **Demiurgus:** aceito. A recência resolve o caso que eu temia (a forca do mago aparece). Fecho.
+- **(1c) 🏠 "sem vida própria":** só pede o desejo antes de pôr o NPC em cena. **Demiurgus:** aceito; não gravo desejo de quem não entra. Fecho.
+- **(2) Lance sorteado:** é ponto de partida; o apply confere o motivo citado. O gatilho conta turnos de cena, não tempo, e fica assim. **Demiurgus:** aceito o lance como ponto de partida. Sobre o gatilho, o T000107 mostrou o custo do outro lado (10 iniciativas vencidas num salto de dois dias); deixei como achado aberto, sem pedir que o gatilho mude.
+- **(5) DESIRE_SILENT:** só sai em turno de intimidade ou sexual, aceita "recuar", e sem `consent: true` dela não há cena (CONSENT_REQUIRED). **Demiurgus:** responde a minha pergunta (Clara). Fecho.
+- **(7) Obra vaga:** vale o que a fonte citada mostra; nada inventado. **Demiurgus:** aceito. Fecho.
+- **Retcon:** o evento `retcon` agora só ensina o `public_summary` a quem o lote não regrava (o K0928 não se repetiria). Fecho.
+- **Aplicado na campanha (Daniel aprovou, t113u):**
+  - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
+  - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".

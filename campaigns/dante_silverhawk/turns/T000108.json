@@ -1,0 +1,95 @@
+{
+  "turn": "T000108",
+  "session": "S0005",
+  "base_revision": 103,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1140
+  },
+  "player_input": "/retcon aprovado por Daniel (t113u, recado do Dev 6f8792a): retirar K0362–K0368, linhas de mesa do E000069 ('Retcon do T000040…') que ficaram vivas como coisa vista; cada um já sabe o fato pela ficção (K0369–K0375)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon: retirar as linhas de mesa do E000069 que ficaram como conhecimento visto (K0362–K0368)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Os sete K de mesa do E000069 saem; o fato do T000040 segue pela ficção nos K0369–K0375",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "retract": "K0362",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K0363",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "npc_leon",
+      "retract": "K0364",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K0365",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0366",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0367",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0368",
+      "reason": "retcon:linha de mesa do E000069 viva como coisa vista; o fato fica pela ficção nos K0369–K0375 (Dev 6f8792a; Daniel t113u)"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 104,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1140,
+    "label": "K450 Primavera 13, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-23T21:25:13+00:00",
+  "seal": "a3b8a93f99dbfc9c9a26cfa5875e335ac47e21c8326af31d2d6b901955093f9b"
+}

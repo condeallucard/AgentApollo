@@ -174,7 +174,11 @@
         "source": "treino:espada",
         "mechanics": {
           "ignores_parry_below": true,
-          "ignores_school_ac": true
+          "ignores_school_ac": true,
+          "advantage": {
+            "when": "golpe de espada contra quem guarda ou apara diante dele",
+            "counter": "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)"
+          }
         }
       }
     ],
