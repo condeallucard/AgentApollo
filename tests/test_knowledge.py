@@ -254,8 +254,9 @@ class KnowledgeTest(SandboxCase):
         dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
         warned = [("NPC_STATIC" in [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]]) for _ in range(3)]
         self.assertEqual(warned, [False, False, True])
-        # decisão do autor (2026-10-22): depois do aviso, a parada volta, salvo o motivo de ele não mudar (klein 75 de 79; Grok 0)
-        self.assert_refused("NPC_STATIC_UNEXPLAINED", npc_decisions=[dec])
+        # decisão do autor (2026-10-23, com o Grok Bot): depois do aviso, a parada sem motivo avisa de novo, sem recusar;
+        # ficar parado é decisão do NPC (achado do Grok, revisão do main, item 1a)
+        self.assertIn("NPC_STATIC_UNEXPLAINED", [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]])
         self.play(npc_decisions=[dict(dec, keeps="Bruno não confia em forasteiro desde o incêndio do moinho")])
         self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
         self.assertIn("--agent-state", next(w["message"] for w in self.play(npc_decisions=[dec, dec, dec])["warnings"]
@@ -287,6 +288,23 @@ class KnowledgeTest(SandboxCase):
         self.assertEqual(item["retracted"]["reason"], "retcon:inventado_na_criacao")
         self.assert_refused("NPC_UNKNOWN_KNOWLEDGE", npc_decisions=[
             {"npc": "npc_bruno", "decision": "cobra o moleiro", "uses_knowledge": [kid], "perceived": []}])
+
+    def test_retcon_event_gives_only_the_world_line_to_who_is_not_rewritten(self):
+        """Achado do Grok Bot (dante T000105, revisão do main): o K de testemunha do evento retcon duplicava o fato que o
+        lote regravou (K0928 e K0948); na klein, o T000224 deu ao PC "Retcon do T000223: …" como coisa vista (15 K vivos
+        com "Retcon do…"/"Correção do…"). O summary do retcon é da mesa (AGENTS.md §5): vira saber só a linha do mundo
+        (public_summary), e só de quem o lote não regrava; sem ela, ninguém, com aviso para o saber não sumir calado."""
+        ev = {"type": "retcon", "summary": "Retcon do T000002: o moleiro não deve nada", "actors": [PC], "location": "loc_vila",
+              "witnesses": ["npc_bruno"], "importance": 1}
+        res = self.play(intent={"type": "meta.retcon"}, relevant=False, events=[ev])
+        self.assertIn("RETCON_KNOWLEDGE", [w["code"] for w in res["warnings"]])
+        self.assertNotIn("Retcon do T000002", " ".join(self.beliefs(PC) + self.beliefs("npc_bruno")))
+        know = [{"holder": "npc_bruno", "item": {"belief": "O moleiro está quite com o agiota", "about": [], "source": "told",
+                                                 "via": "npc_carla", "confidence": "high"}}]
+        self.play(intent={"type": "meta.retcon"}, relevant=False, knowledge_changes=know,
+                  events=[dict(ev, public_summary="O moleiro pagou o agiota na feira")])
+        self.assertIn("O moleiro pagou o agiota na feira", self.beliefs(PC))
+        self.assertNotIn("O moleiro pagou o agiota na feira", self.beliefs("npc_bruno"))  # o lote já regravou o dele
 
     def test_retracted_rumor_stops_spreading_and_takes_what_it_spread(self):
         """Achado klein_caelwyn T000094: o retcon do T000093 precisava tirar o rumor 'Calamidade' e não havia como; o

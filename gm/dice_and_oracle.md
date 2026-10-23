@@ -142,7 +142,8 @@ escala contra o PC (Justiça Absoluta).
   PC é do jogador.
 - **Comum não vai ao dado:** o que o lugar tem por natureza (óleo, água)
   e o lugar que o PC procura e a demografia sustenta (taverna no cais)
-  existem; o oráculo diz só qual ou como (`ORACLE_CERTAIN`).
+  existem; o oráculo diz só qual ou como (`ORACLE_CERTAIN`). O específico
+  ou o que dá vantagem ao PC vai como `provavel`.
 - O engine recusa sem gastar dado a escolha de personagem registrado
   (`ORACLE_IS_CHOICE`) e a tentativa ou decisão (`ORACLE_IS_CHECK`; o
   reflexivo de lugar, "se encontram", é fato). As listas de

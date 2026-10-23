@@ -734,6 +734,18 @@ def _reasons_for(turn: dict, rel: str) -> list[str]:
     return [str(op.get("reason", "")) for op in turn.get("state_changes", []) or [] if op.get("file") == rel and op.get("reason")]
 
 
+def _pc_promises_with(c: Campaign, actors) -> list[str]:
+    """Promessas abertas (memory/persistent.json, kind promise) que citam o PC e um dos lados, pelo id em related ou pelo
+    primeiro nome no texto (na klein, metade das promessas tem related vazio): "M0012 «…»"."""
+    def cited(x: str, m: dict) -> bool:
+        name = (((c.character(x) or {}).get("profile") or {}).get("name") or "").split()
+        return x in (m.get("related") or []) or bool(name and re.search(rf"\b{re.escape(name[0])}\b", m.get("text") or ""))
+
+    pc = c.meta.get("player_character")
+    return [f"{m.get('id')} «{(m.get('text') or '')[:80]}»" for m in c.load("memory/persistent.json", {}).get("items", [])
+            if m.get("kind") == "promise" and m.get("status") == "open" and cited(pc, m) and any(cited(a, m) for a in actors or [])]
+
+
 def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     u = c.universe
     intent_type = (turn.get("intent") or {}).get("type") or ""
@@ -751,6 +763,12 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 problem = contest_issue(c, s["contest"], (s.get("event") or {}).get("actors"))                     if isinstance(s, dict) and s.get("contest") and s.get("id") not in old else None
                 if problem:
                     rep.error("CONTEST_SCHEDULE", f"{rel}: {s.get('id')}: {problem}")
+                elif isinstance(s, dict) and s.get("contest") and not s.get("stake") and s.get("id") not in old:
+                    word = _pc_promises_with(c, (s.get("event") or {}).get("actors"))
+                    if word:  # decisão do autor, 2026-10-23 (com o Grok Bot): o GM julga se a disputa toca a palavra do PC
+                        rep.warn("CONTEST_PC_WORD", f"{rel}: {s.get('id')}: o PC tem palavra empenhada com um dos lados "
+                                                    f"({'; '.join(word)}): se a disputa a toca, ela não se rola sem ele "
+                                                    f"(schedule … --stake \"<o que ele tem em jogo>\"; rules/social.json#npc_contest)")
         if rel.startswith("entities/characters/") and isinstance(after, dict):
             b = before or {}
             # mana trava na maturação (SM §18, MT-CAN-02)
@@ -1158,6 +1176,15 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         ids.append(eid)
         if auto:
             present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
+            if ev.get("type") == "retcon":
+                # o summary do retcon é da mesa ("Retcon do T…"): vira saber só a linha do mundo, de quem o lote não regrava
+                # (achado do Grok Bot, dante T000105: K0928 duplicava o K0948; klein: 15 K vivos com "Retcon do…"/"Correção do…")
+                again = {k.get("holder") for k in turn.get("knowledge_changes") or [] if not k.get("retract")}
+                present = [w for w in present if w not in again]
+                if present and not ev.get("public_summary"):
+                    rep.warn("RETCON_KNOWLEDGE", f"evento {i}: o retcon não vira saber de {present}: o que eles passam a saber "
+                                                 f"vai na linha do mundo (event retcon … --public \"…\") ou no know de cada um")
+                    present = []
             # dedução/segredo de só parte dos presentes, citado no summary: vira 'witnessed' de todos (achado klein_caelwyn T000065)
             # ponytail: sobreposição de palavras ≥ 5 letras ≥ LEAK_OVERLAP (no histórico: sem relação 0–0.09, vazamento ≥ 0.36)
             said = _words(ev["summary"]) - names
@@ -1303,10 +1330,11 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             before = int(state.get("static_decisions") or 0)
             still = not npc_moved(turn, d)
             if still and not d.get("keeps") and before >= static_after:
-                # decisão do autor, 2026-10-22: depois do aviso, muda ou diz por que não (klein 75 de 79; Grok 0)
-                rep.error("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
-                                                    f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
-                                                    f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
+                # decisão do autor, 2026-10-23 (com o Grok Bot): aviso, não recusa; ficar parado é decisão do NPC, e a recusa
+                # convidava a inventar movimento para calar o apply (klein 75 de 79 paradas depois de 3; Grok 0)
+                rep.warn("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
+                                                   f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
+                                                   f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
             n = state["static_decisions"] = before + 1 if still and not d.get("keeps") else 0
             if n == static_after:
                 rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
@@ -1723,14 +1751,17 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict) -> list[s
     if not present or not scene or not turn.get("narrative"):
         return []
     limit, counts, out = int(cw.get("after_scenes") or 0), ws.setdefault("turns_since_theme", {}), []
+    skipped = turn.get("theme_skip") or {}  # o motivo de o tema não caber zera (decisão do autor, 2026-10-23, com o Grok Bot)
     for th in present:
         spec = cw["themes"][th]
-        counts[th] = 0 if re.search(spec["pattern"], turn["narrative"], re.I) else int(counts.get(th, 0)) + 1
+        hit = re.search(spec["pattern"], turn["narrative"], re.I) or str(skipped.get(th) or "").strip()
+        counts[th] = 0 if hit else int(counts.get(th, 0)) + 1
         if limit and counts[th] and counts[th] % limit == 0:
             who = theme_carriers(c, spec["pattern"], c.load("scene.json", {}).get("location"))
             out.append(f"🌑 Mundo limpo: {spec['label']} ('present' no config) não aparece há {counts[th]} cenas narradas — quem "
                        f"a carrega: {'; '.join(who)}. Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca "
-                       f"por cena solta (policies/content.md §2; rules/narration.json#clean_world)")
+                       f"por cena solta; se não cabe aqui, diga por quê (set theme_skip.{th} \"<motivo>\") e o contador "
+                       f"zera (policies/content.md §2; rules/narration.json#clean_world)")
     return out
 
 
@@ -1816,7 +1847,8 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
             if not set(t.get("content_flags") or []) & beat_flags:
                 break
             scene_turns.append(t)
-        if not earlier or not earlier[0].get("at_threshold"):
+        # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23, com o Grok Bot)
+        if (not earlier or not earlier[0].get("at_threshold")) and not turn.get("skip_requested"):
             rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
                                        "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
         elif any(t.get("act_cut") for t in scene_turns):

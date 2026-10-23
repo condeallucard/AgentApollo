@@ -18,7 +18,8 @@
    - **O ato** é cena como o resto: em beats, o jogador conduz. Cortar no
      limiar (`at_threshold`) e retomar no **depois** (`act_cut`) é escolha,
      não obrigação; o depois também roda em beats.
-   - Cortar ANTES do limiar é evasão (M12; `ACT_CUT_EARLY`).
+   - Cortar ANTES do limiar é evasão (M12; `ACT_CUT_EARLY`). O pulo que o
+     jogador pede (`skip_requested`) é escolha dele, não corte do GM.
    - (Decisão do autor, 2026-10-22; substitui a de 2026-10-06 e o
      "fade-to-black é o teto" do SM §33.)
 2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**

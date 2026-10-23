@@ -243,11 +243,21 @@ NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agor
 
 def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str]:
     """O lance da iniciativa fora de cena, sorteado pelos pesos (rules/social.json#npc_initiative.moves) entre os que o estado
-    do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)"""
+    do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)
+    O lance que contraria o que o NPC quer cede ao próximo da lista (decisão do autor, 2026-10-23, com o Grok Bot)."""
     weights = (c.universe.rules("social").get("npc_initiative") or {}).get("moves") or {}
-    pool = [m for m in initiative_moves(c, npc, away) for _ in range(int(weights.get(m[0], 1)))]
+    moves = initiative_moves(c, npc, away)
+    pool = [m for m in moves for _ in range(int(weights.get(m[0], 1)))]
+    if not pool:
+        return NOTHING
     seed = (c.load(f"agent_state/{npc}.json", {}).get("next_initiative") or {}).get("day") or 0
-    return pool[int(hashlib.md5(f"{npc}:{seed}".encode()).hexdigest(), 16) % len(pool)] if pool else NOTHING
+    move = pool[int(hashlib.md5(f"{npc}:{seed}".encode()).hexdigest(), 16) % len(pool)]
+    k = moves.index(move)
+    rest = moves[k + 1:] + moves[:k]
+    if not rest:
+        return move
+    return move[0], (f"{move[1]} — se contraria o que ele quer, o próximo: {rest[0][1]}"
+                     + (f" (depois: {', '.join(m for m, _ in rest[1:])})" if rest[1:] else ""))
 
 
 def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[str, str]]:
@@ -438,6 +448,8 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
     fired = False
     for s in ws.get("scheduled", []):
         day = int(s.get("day", 10**9))
+        if s.get("status") == "due" and s.get("contest") and s.get("stake"):
+            continue  # espera o PC até a cena que a joga (--fulfills)
         if s.get("status") == "due" and day < end_abs:  # o dia virou sem a cena: acontece sem o PC (mundo vivo)
             s["status"], s["missed"], fired = "done", True, True
             report.append(f"📅 passou sem cena (aconteceu sem o PC): {s.get('description')} ({s.get('id')})")
@@ -462,6 +474,14 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
                           f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)"
                           + (f"; a disputa: check --disputa {s['contest']} --actor {ev['actors'][0]} --vs {ev['actors'][1]}"
                              if s.get("contest") and len(ev.get("actors") or []) == 2 else ""))
+            continue
+        if s.get("contest") and s.get("stake"):
+            # o PC tem palavra ou interesse nela: não se rola sem ele (decisão do autor, 2026-10-23, com o Grok Bot)
+            s["status"], s["reminder"] = "due", True
+            report.append(f"⚔️ disputa {s.get('id')} espera o PC (ele tem em jogo: {s['stake']}): {s.get('description')}")
+            pending.append(f"Disputa {s.get('id')} ({s.get('description')}) não se rola sem o PC, que tem em jogo: {s['stake']} — "
+                           f"é cena com ele quando puder estar (check --disputa {s['contest']}), e o que a joga leva --fulfills "
+                           f"{s.get('id')}; até lá os dois lados agem por ela, e a notícia do prazo chega a ele")
             continue
         s["status"] = "done"
         report.append(f"📅 agendado: {s.get('description')}")

@@ -313,6 +313,12 @@ class TickTest(SandboxCase):
         self.assertIn("dívida impagável", alarm(quiet[-1])[0])
         self.play(narrative="No moinho, o escravo por dívida carrega os sacos.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
+        # decisão do autor (2026-10-23, com o Grok Bot): o GM diz por que o tema não cabe e o contador zera; sem motivo, não
+        self.play(narrative="A vila dorme.")
+        self.play(narrative="A vila dorme.", theme_skip={"slavery": " "})
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 2)
+        self.play(narrative="A vila dorme.", theme_skip={"slavery": "a cena é no solar, longe do moinho e do mercado"})
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
 
     DAVI = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,
             "next_initiative": None, "last_decision": None, "reflections": []}
@@ -329,6 +335,10 @@ class TickTest(SandboxCase):
         self.assertEqual(kinds(), ["avanco", "nada"])
         self.assertIn("(motivo: i1)", initiative_moves(self.reopen(), "npc_davi")[0][1])
         self.assertIn("(motivo: G1)", initiative_moves(self.reopen(), "npc_bruno")[0][1])  # sem intenção, o objetivo
+        # decisão do autor (2026-10-23, com o Grok Bot): o lance que contraria o que ele quer cede ao próximo da lista
+        drawn, line = initiative_move(self.reopen(), "npc_davi")
+        other = next(text for kind, text in initiative_moves(self.reopen(), "npc_davi") if kind != drawn)
+        self.assertIn(f"se contraria o que ele quer, o próximo: {other}", line)
         self.play(state_changes=[op("world", "append", "entities/factions/fac_guarda.json", "members", "npc_davi")],
                   events=[{"type": "social", "summary": "Carla esconde a chave do celeiro", "actors": ["npc_carla"],
                            "location": "loc_vila", "witnesses": [], "importance": 5}])
