@@ -134,6 +134,9 @@ def cmd_turn_add(args) -> int:
     text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (f" · eventos {' '.join(res['events'])}" if res["events"] else "")]
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
+    if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
+        text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
+        text += res["npcs_entering"]
     return _out(args, True, res, "\n".join(text), warnings=res["warnings"])
 
 

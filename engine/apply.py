@@ -1236,6 +1236,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                          k_index: dict[int, str]) -> None:
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
     present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    seen = set(c.load("scene.json", {}).get("present") or [])  # a cena do turn new (o scene.json muda depois, no _apply_scene)
     remembered_by: dict[str, list[dict]] | None = None  # as lembranças do bloco 🫂, só se alguém em cena decidir sem citar
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
@@ -1272,9 +1273,11 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
         if d.get("initiative") and present and npc not in present:
             _check_offstage_initiative(c, turn, rep, where, d, event_ids)
-        if npc in present and not uses:  # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; Grok 0 de 76)
+        # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; Grok 0 de 76); só de quem o 🫂 do turn new
+        # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)
+        if npc in seen and not uses:
             if remembered_by is None:
-                remembered_by = shown_memories(c, sorted(present))
+                remembered_by = shown_memories(c, sorted(seen))
             remembered = remembered_by.get(npc)
             if remembered:
                 rep.warn("NPC_MEMORY_IGNORED", f"{where}: {npc} decidiu sem o que lembra de quem está ali: "

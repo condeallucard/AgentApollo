@@ -171,6 +171,21 @@ class KnowledgeTest(SandboxCase):
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
         self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno)")[1].split("\n")[0])
 
+    def test_npc_entering_the_scene_is_shown_by_turn_add_and_not_charged(self):
+        """Achado da simulação jogada (2026-10-22, dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
+        estava no 🫂 do turn new, e o apply cobrava a lembrança dele (NPC_MEMORY_IGNORED) com K que o GM nunca viu. Agora o
+        turn add mostra o 🫂 de quem entra, e o aviso vale só para quem o turn new mostrou (o Bruno, no teste acima)."""
+        self.play(knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],
+                                                                     "source": "told", "via": "fora:o barqueiro"}}])
+        self.play(time={"advance_minutes": 1440})
+        tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
+        res = turns_mod.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_davi",
+                                                   "npc npc_davi 'acena para Ana'", "set narrative 'Davi chega.'"])
+        self.assertTrue(any("Ana salvou o irmão de Davi" in ln for ln in res["npcs_entering"]), res["npcs_entering"])
+        self.assertFalse(any("(npc_bruno)" in ln for ln in res["npcs_entering"]))  # o Bruno o turn new já mostrou
+        warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]
+        self.assertFalse(warned, warned)
+
     def test_tie_cited_without_relationship_is_warned_and_shown_between_them(self):
         """Decisões do autor (2026-10-22): o laço que a ficha ou o que o NPC quer cita sem relação gravada ganha aviso
         NPC_TIE_UNRECORDED, de quem decide no turno ou nasce nele (klein 18 laços citados e 0 gravados, dante 7 e 1: o laço

@@ -507,7 +507,20 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     c.write_now(rel, turn)
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings,
-            "header": header_line(c, turn)}
+            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
+
+
+def entering_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 🫂 de quem entra na cena neste turno (scene.present novo): o turn new não o mostrou (achado da simulação,
+    dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
+    from .memory import npc_lines
+
+    present = (turn.get("scene") or {}).get("present")
+    new = [p for p in present or [] if p not in c.load("scene.json", {}).get("present", []) and (c.character(p) or {}).get("kind") == "npc"]
+    if not new:
+        return []
+    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in new]
+    return [ln for ln in npc_lines(c, present)[1:] if any(p in ln for p in new) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))]
 
 
 def discard_turn(c: Campaign, ref: str) -> str:
