@@ -56,6 +56,13 @@
     "second_effect_dc": 10,
     "damage_check": {"attribute": "CON", "dc": "10 + dano sofrido"}
   },
+  "trace": {
+    "source": "rpg_adaptation, decisão do autor (2026-10-21, achado do Grok Bot, dante_silverhawk T000098: Mestre Ivo leu um fogo santo dois dias depois, sem regra). Base: a aura que fica no Detect Magic do D&D 3.5/PF1 (quanto mais forte, mais dura) e o Greater Detect Magic do PF1 (o último feitiço lido na aura); SM §34, LEITURA (medir o rank exato exige rank igual ou superior); Ars Magica (o resto do feitiço identifica quem lançou). Registro: docs/research/grokbot_dante_t97_t104.md",
+    "rule": "todo feitiço deixa no lugar um resto de mana pelo prazo do rank efetivo do lance (by_rank_days) e some no fim, sem dado; o efeito físico (queimado, gelo, cratera) é fato do mundo e fica. Sentir o resto: Percepção contra a CD do terço do prazo que já passou (sense_dc); quem sente sabe o elemento. O rank do lance se lê sem dado por quem tem rank de magia igual ou maior em qualquer disciplina; abaixo, só 'acima de mim'. Quem já sentiu a mana de quem lançou (conhecimento gravado) reconhece a assinatura sem dado",
+    "by_rank_days": {"iniciante": 0.25, "intermediario": 1, "avancado": 3, "santo": 7, "rei": 30, "imperial": 90, "deus": 360},
+    "sense_dc": ["mundo:E", "mundo:C", "mundo:A"],
+    "sense_dc_note": "primeiro, segundo e último terço do prazo: CD 10, 15 e 21 (checks.json#threat_dc); passado o prazo, não há o que sentir"
+  },
   "silent_casting": {
     "source": "SM §17",
     "action_by_rank": {"iniciante": "bonus", "intermediario": "bonus", "avancado": "principal", "santo": "principal", "rei": "principal", "imperial": "principal", "deus": "principal"},

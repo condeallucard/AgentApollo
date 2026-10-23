@@ -23,10 +23,12 @@ from .domain import check_seasons, fame_records, pc_names
 from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
+from .memory import shown_memories
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import bond_with_pc, compute_tick, deliver_rumor, next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick
+from .world import (bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
+                    next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers, unrecorded_ties)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -37,10 +39,12 @@ def _words(text: str) -> set[str]:
     return {w.lower() for w in re.findall(r"[^\W\d_]{5,}", text)}
 
 
-DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []}
+DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "turns_since_offstage_event": 0, "scheduled": []}
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
                  "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
+# registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
+TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
 
 
 class ApplyResult(dict):
@@ -148,6 +152,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n> (achado do Grok Bot, dante T000029)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
+    _check_ties(c, turn, rep, original_docs)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
     r_ids, rumor_k, rumor_report = _apply_rumors(c, turn, rep, end_abs, event_ids)
@@ -172,7 +177,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     pending = recovery_due(c, minutes, per_day, original_docs) if rested(turn, per_day) else []  # o descanso, não a data
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
-    pending += _update_world_counters(c, turn, relevant)
+    pending += _update_world_counters(c, turn, relevant, list(turn.get("events") or []) + (tick["events"] if tick else []))
     if pending or rumor_report:
         wt = turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})
         wt["pending"] += pending
@@ -229,15 +234,17 @@ def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
         return
     creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
     limit = int(cap["creation" if creation else "default"])
-    # a fala do jogador não é texto do GM: não conta (achado do Grok Bot, dante_silverhawk T000012)
-    size = len(json.dumps({k: v for k, v in turn.items() if k not in ENGINE_FIELDS and k != "player_input" and not k.startswith("_")},
+    # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012); na cena, o registro de estado também
+    # não conta: integridade antes de tamanho (decisão do autor, 2026-10-21; Grok Bot, dante T000097, montagem honesta de 31 KB)
+    skip = {"player_input", *ENGINE_FIELDS, *(() if creation else TURN_RECORD)}
+    size = len(json.dumps({k: v for k, v in turn.items() if k not in skip and not k.startswith("_")},
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > limit:
         rolled = any(turn.get(k) for k in ("rolls", "casts", "oracle"))  # dividir agora seria rolar de novo (Grok Bot, dante T000014)
         rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
             " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
-            ("): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
-             "): divida o turno composto em dois (cada decisão do jogador, um turno) ou enxugue resolution e narrative")
+            (", sem o registro de estado): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
+             ", sem o registro de estado): enxugue resolution e narrative; duas decisões do jogador num turno se dividem")
             + "; fala longa do jogador mora em player_input, e o evento a resume"))
 
 
@@ -307,6 +314,10 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
         if misuse:
             rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
+        try:  # o oráculo à mão (pool) também não rola o quase garantido
+            R.oracle_chance(c.universe, o.get("likelihood") or "")
+        except EngineError as exc:
+            rep.error(exc.code, f"oracle[{i}]: {exc.message}")
     log = log if log is not None else dice_mod.read_log(c.root)
     shown ={r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
     hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
@@ -536,13 +547,29 @@ def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
         auto = [a for a, d in diff.items() if d >= gap]
         how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice_and_oracle.md, "Quando NÃO rolar")
-        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)):
+        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or _rolled_elsewhere(c, turn, pc, how):
             continue
-        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha")
+        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha "
+                                                                             "nem dado conferido")
         rep.warn("QUEST_SCALE", f"{q.get('id')} ({q['rank']} = {task}) concluída sem dado do PC ({said}): só é automática pela arte "
                                 f"{gap}+ ranks acima ({', '.join(f'{a} {arts[a]}' for a in auto) or 'nenhuma'}), gravada em "
-                                f"resolved_by; com outra arte, role check --vs-rank {task}; sem resistência real, resolved_by "
-                                f"\"sem_resistencia\" (rules/ranks.json#scale_resolution)")
+                                f"resolved_by; com outra arte, role check --vs-rank {task}; o PC rolou antes: \"dado:T…[,T…]\"; "
+                                f"aliados rolaram neste turno: \"aliados\"; sem resistência real, \"sem_resistencia\" "
+                                f"(rules/ranks.json#scale_resolution)")
+
+
+def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
+    """A quest decidida com dado fora do turno que a fecha (achado do Grok Bot, dante_silverhawk T000099): 'aliados' = quem
+    fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC rolou."""
+    by = lambda t, who: any(r.get("actor") == who for r in t.get("rolls") or []) or any(r.get("caster") == who for r in t.get("casts") or [])  # noqa: E731
+    if how == "aliados":
+        return any(r.get("actor") not in (None, pc) for r in turn.get("rolls") or []) or \
+            any(r.get("caster") not in (None, pc) for r in turn.get("casts") or [])
+    if not (isinstance(how, str) and how.startswith("dado:")):
+        return False
+    ids = [t.strip() for t in how[5:].split(",") if t.strip()]
+    olds = [c.load(f"turns/{t}.json", {}) if re.fullmatch(r"T\d{6}", t) else {} for t in ids]
+    return bool(ids) and all(o.get("status") == "applied" and by(o, pc) for o in olds)
 
 
 def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -713,6 +740,17 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
     for rel, before in originals.items():
         after = c.load(rel)
         reasons = _reasons_for(turn, rel)
+        if rel == "agent_state/world.json":  # o repetido de antes fica; o novo não (achado klein_caelwyn T000211)
+            ids = [[s.get("id") for s in (d or {}).get("scheduled") or [] if isinstance(s, dict)] for d in (before, after)]
+            new = sorted({i for i in ids[1] if i and ids[1].count(i) > max(1, ids[0].count(i))})
+            if new:
+                rep.error("SCHEDULED_DUP_ID", f"{rel}: {', '.join(new)} já existe em scheduled; o agendado novo leva o id do "
+                                              f"engine (turn add schedule …), não um escrito à mão")
+            old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
+            for s in (after or {}).get("scheduled") or []:
+                problem = contest_issue(c, s["contest"], (s.get("event") or {}).get("actors"))                     if isinstance(s, dict) and s.get("contest") and s.get("id") not in old else None
+                if problem:
+                    rep.error("CONTEST_SCHEDULE", f"{rel}: {s.get('id')}: {problem}")
         if rel.startswith("entities/characters/") and isinstance(after, dict):
             b = before or {}
             # mana trava na maturação (SM §18, MT-CAN-02)
@@ -1095,6 +1133,11 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             continue
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        patron = (c.meta.get("config") or {}).get("patron")
+        if ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
+            # testemunha não dá bênção e o PATRON_STINGY não a contaria (achado do Grok Bot, dante_silverhawk T000102)
+            rep.error("BLESSING_ACTOR", f"evento {i}: bênção sem o patrono em actors: --actors {patron.get('id')} "
+                                        f"(rules/origins.json#patron.unasked_offer)")
         if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
                                                    and ((turn.get("intent") or {}).get("type") or "").startswith("creation.")):
             rep.error("EVENT_HAPPENED", f"evento {i}: 'happened' (a data narrada, texto) é só do feito de antes da campanha, "
@@ -1153,8 +1196,9 @@ def _fulfill_scheduled(c: Campaign, turn: dict, rep: Report, event_ids: list[str
         return
     ws = c.load_copy("agent_state/world.json", {"scheduled": []})
     for where, sid, by in marks:
-        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid), None)
-        if s is None or s.get("status") not in ("pending", "due"):
+        # o id repetido de antes do id do engine: fecha o aberto (achado klein_caelwyn T000211)
+        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid and x.get("status") in ("pending", "due")), None)
+        if s is None:
             rep.error("REF", f"{where}: fulfills {sid} não é agendado pendente nem vencido (agent_state/world.json#scheduled)")
             continue
         s["status"], s["fulfilled_by"] = "done", by
@@ -1177,8 +1221,23 @@ def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> d
     return None
 
 
+NPC_WANT = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
+
+
+def npc_moved(turn: dict, d: dict) -> bool:
+    """A decisão mudou o que o NPC quer: na própria decisão (--agent-state) ou por op no agent state dele."""
+    rel = f"agent_state/{d.get('npc')}.json"
+    return any(k in NPC_WANT for k in d.get("agent_state") or {}) or any(
+        o.get("file") == rel and (o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in NPC_WANT)
+        for o in turn.get("state_changes", []) or [])
+
+
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
+    static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
+    present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    seen = set(c.load("scene.json", {}).get("present") or [])  # a cena do turn new (o scene.json muda depois, no _apply_scene)
+    remembered_by: dict[str, list[dict]] | None = None  # as lembranças do bloco 🫂, só se alguém em cena decidir sem citar
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -1212,6 +1271,18 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                  f"evento deste turno; descrição vai na decisão)")
             elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
+        if d.get("initiative") and present and npc not in present:
+            _check_offstage_initiative(c, turn, rep, where, d, event_ids)
+        # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; Grok 0 de 76); só de quem o 🫂 do turn new
+        # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)
+        if npc in seen and not uses:
+            if remembered_by is None:
+                remembered_by = shown_memories(c, sorted(seen))
+            remembered = remembered_by.get(npc)
+            if remembered:
+                rep.warn("NPC_MEMORY_IGNORED", f"{where}: {npc} decidiu sem o que lembra de quem está ali: "
+                                               f"{', '.join(i['id'] for i in remembered)} (bloco 🫂 do turn new); decida pelo que "
+                                               f"ele lembra e cite em --uses (agents/npc.md)")
         rel = f"agent_state/{npc}.json"
         state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
                                    "next_initiative": None, "last_decision": None, "reflections": []})
@@ -1228,7 +1299,64 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
             state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
+        if static_after:
+            before = int(state.get("static_decisions") or 0)
+            still = not npc_moved(turn, d)
+            if still and not d.get("keeps") and before >= static_after:
+                # decisão do autor, 2026-10-22: depois do aviso, muda ou diz por que não (klein 75 de 79; Grok 0)
+                rep.error("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
+                                                    f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
+                                                    f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
+            n = state["static_decisions"] = before + 1 if still and not d.get("keeps") else 0
+            if n == static_after:
+                rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
+                                       f"quer mudou com o que viu? Grave na decisão (--agent-state '{{\"mood\": \"…\", "
+                                       f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede; a "
+                                       f"próxima parada volta sem --keeps \"<motivo>\" (agents/npc.md; "
+                                       f"rules/social.json#npc_in_scene)")
         c.stage(rel, state)
+
+
+def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Laço citado sem relação gravada, de quem decide no turno ou nasce nele: aviso (decisão do autor, 2026-10-22)."""
+    born = [rel.rsplit("/", 1)[-1][:-5] for rel, doc in originals.items() if doc is None and rel.startswith("entities/characters/npc_")]
+    for npc in dict.fromkeys([d.get("npc") for d in turn.get("npc_decisions") or []] + born):
+        ties = unrecorded_ties(c, npc) if npc and c.character(npc) else []
+        if ties:
+            edge = f'{{"to": "{ties[0]}", "bond": 0-5, "attitude": "…", "wants": "…"}}'
+            how = (f"op append relationships/{npc} edges '{edge}'" if c.exists(f"relationships/{npc}.json")
+                   else f"op create relationships/{npc} '{{\"from\": \"{npc}\", \"edges\": [{edge}]}}'")
+            rep.warn("NPC_TIE_UNRECORDED", f"{npc} cita {', '.join(ties)} na ficha ou no que quer, sem relação gravada: grave o "
+                                           f"laço do ponto de vista dele ({how}), para o contato e a situação dramática da "
+                                           f"iniciativa e o bloco 🫂 o enxergarem")
+
+
+def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str, d: dict, event_ids: list[str]) -> None:
+    """Iniciativa fora de cena: o motivo citado vem do estado dele (recusa) e a notícia tem vetor até o PC (aviso), salvo o
+    lance 'nada' (rules/social.json#npc_initiative.moves_note; decisão do autor, 2026-10-22: o NPC do engine nunca age sem um
+    motivo que a história explique)."""
+    npc, pc = d["npc"], c.meta.get("player_character")
+    refs = [str(r) for r in d.get("motive") or []]
+    allowed = motive_refs(c, npc)
+    bad = [r for r in refs if r not in allowed and not (re.fullmatch(r"E\d+|@\d+", r) and _resolve_event(turn, r, event_ids, c))]
+    move, line = initiative_move(c, npc)
+    if bad:
+        rep.error("NPC_NO_MOTIVE", f"{where}: {', '.join(bad)} não é motivo gravado de {npc} (vale: objetivo, intenção i1…, plano, "
+                                   f"evento E…, facção dele, NPC ligado: {', '.join(sorted(allowed)[:8])})")
+    elif not refs and not d.get("uses_knowledge"):
+        rep.error("NPC_NO_MOTIVE", f"{where}: {npc} age fora de cena com 'initiative' sem motivo citado: o porquê vem do estado "
+                                   f"dele, --uses K… ou --motive <objetivo|i1|plano|E…|facção|ligado>; o lance sorteado: {line} "
+                                   f"(rules/social.json#npc_initiative)")
+    if move == "nada":
+        return
+    seen = any(set(e.get("witnesses") or []) - {npc, pc} or e.get("public_summary")
+               for e in turn.get("events") or [] if npc in (e.get("actors") or []))
+    told = any(k.get("holder") not in (npc, pc) for k in turn.get("knowledge_changes") or [])
+    scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
+                    for o in turn.get("state_changes") or [])
+    if not (seen or told or scheduled or turn.get("rumors")):
+        rep.warn("NPC_NO_VECTOR", f"{where}: o que {npc} fez fora de cena não tem caminho até o PC: testemunha além dele, alguém "
+                                  f"que fica sabendo (know), rumor ou agendado (Sylvester: só existe o que chega ao jogador)")
 
 
 # ---------------------------------------------------------------- conhecimento, fatos, rumores
@@ -1372,18 +1500,22 @@ def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids
     data = c.load_copy("threads.json", None)
     changed = False
     for t in (data or {}).get("threads", []) or []:
-        truth = (t.get("mystery") or {}).get("truth") if isinstance(t.get("mystery"), dict) else None
-        src = truth.get("source") if isinstance(truth, dict) else None
-        if not (isinstance(src, str) and src.startswith("@")):
-            continue
-        m = re.fullmatch(r"@(f?)(\d+)", src)
-        n = int(m.group(2)) if m else -1
-        rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
-        if rid is None:
-            rep.error("REF", f"fio {t.get('id')}: truth.source {src} não é fato nem evento deste turno "
-                             f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
-            continue
-        truth["source"], changed = rid, True
+        mystery = t.get("mystery") if isinstance(t.get("mystery"), dict) else {}
+        # a revelação achada no turno também aponta o fato novo (achado do Grok Bot, dante_silverhawk T000099)
+        slots = [(mystery.get("truth"), "source", "truth.source")] + \
+                [(r, "found", f"revelations[id={r.get('id')}].found") for r in mystery.get("revelations") or [] if isinstance(r, dict)]
+        for doc, key, label in slots:
+            src = doc.get(key) if isinstance(doc, dict) else None
+            if not (isinstance(src, str) and src.startswith("@")):
+                continue
+            m = re.fullmatch(r"@(f?)(\d+)", src)
+            n = int(m.group(2)) if m else -1
+            rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
+            if rid is None:
+                rep.error("REF", f"fio {t.get('id')}: {label} {src} não é fato nem evento deste turno "
+                                 f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
+                continue
+            doc[key], changed = rid, True
     if changed:
         c.stage("threads.json", data)
 
@@ -1542,10 +1674,13 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     c.stage("scene.json", scene)
 
 
-def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]:
-    """Conta os turnos de cena sem iniciativa de NPC e devolve o aviso do mundo vivo quando passa do limite
-    (config.npc_initiative_every_turns; SM §38). O aviso vem no turno, não só no recap da abertura da sessão, e só no
-    turno quieto: nenhum NPC além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo)."""
+def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list[dict]) -> list[str]:
+    """Dois contadores do mundo vivo, com aviso no próprio turno.
+    - Turnos de cena sem iniciativa de NPC (config.npc_initiative_every_turns; SM §38): só no turno quieto, nenhum NPC
+      além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo).
+    - Turnos de cena sem evento longe do PC (rules/social.json#npc_initiative.offstage_after_turns): esse não cala em cena
+      cheia nem em combate. O primeiro calava em 50 de 60 turnos da klein, e lá houve 1 evento sem o PC em 40 turnos contra
+      7 do Grok (docs/research/profundidade_gm_llm/relatorio.md, recomendação 3)."""
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
     itype = (turn.get("intent") or {}).get("type", "") or ""
     offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena (achado do Grok Bot, dante T000022)
@@ -1554,20 +1689,61 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool) -> list[str]
         ws["turns_since_npc_initiative"] = 0
     elif relevant and not offstage:
         ws["turns_since_npc_initiative"] = int(ws.get("turns_since_npc_initiative", 0)) + 1
+    pc = c.meta.get("player_character")
+    if any(pc not in (e.get("actors") or []) + (e.get("witnesses") or []) for e in events):
+        ws["turns_since_offstage_event"] = 0
+    elif relevant and not offstage:
+        ws["turns_since_offstage_event"] = int(ws.get("turns_since_offstage_event", 0)) + 1
+    clean = _clean_world_lines(c, turn, relevant and not offstage, ws)
     c.stage("agent_state/world.json", ws)
+    away, limit = ws.get("turns_since_offstage_event", 0), int(
+        (c.universe.rules("social").get("npc_initiative") or {}).get("offstage_after_turns") or 0)
+    out = ([_offstage_line(c, away, limit)] if limit and away and away % limit == 0 else []) + clean
     cfg = c.meta.get("config") or {}
     n, every = ws["turns_since_npc_initiative"], int(cfg.get("npc_initiative_every_turns", 3))
     patron = (cfg.get("patron") or {}).get("id") if isinstance(cfg.get("patron"), dict) else None
     busy = any(d.get("npc") != patron for d in turn.get("npc_decisions", []) or [])
     if n < every or not relevant or offstage or busy or itype.startswith("combat."):
-        return []
+        return out
     unmarked = _last_unmarked_npc(c, turn, n, patron)
-    return [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no próximo "
-            f"turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, "
-            f"declara-se); de fora, aparece, manda recado, procura o PC (skill rpg-npc-act, 'initiative': true; "
-            f"policies/gm_conduct.md, 'NPC de vínculo')"
-            + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu algo, "
-               f"era iniciativa" if unmarked else "")]
+    return out + [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no "
+                  f"próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, "
+                  f"pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor "
+                  f"(skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+                  + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu "
+                     f"algo, era iniciativa" if unmarked else "")]
+
+
+def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict) -> list[str]:
+    """Tema 'present' (config.content.themes) que some da narração por after_scenes turnos de cena narrados: aponta quem o
+    carrega no estado (rules/narration.json#clean_world; decisão do autor, 2026-10-22; content.md §2, sanitizar é M13)."""
+    cw = c.universe.rules("narration").get("clean_world") or {}
+    themes = ((c.meta.get("config") or {}).get("content") or {}).get("themes") or {}
+    present = [k for k, v in themes.items() if v == "present" and k in (cw.get("themes") or {})]
+    if not present or not scene or not turn.get("narrative"):
+        return []
+    limit, counts, out = int(cw.get("after_scenes") or 0), ws.setdefault("turns_since_theme", {}), []
+    for th in present:
+        spec = cw["themes"][th]
+        counts[th] = 0 if re.search(spec["pattern"], turn["narrative"], re.I) else int(counts.get(th, 0)) + 1
+        if limit and counts[th] and counts[th] % limit == 0:
+            who = theme_carriers(c, spec["pattern"], c.load("scene.json", {}).get("location"))
+            out.append(f"🌑 Mundo limpo: {spec['label']} ('present' no config) não aparece há {counts[th]} cenas narradas — quem "
+                       f"a carrega: {'; '.join(who)}. Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca "
+                       f"por cena solta (policies/content.md §2; rules/narration.json#clean_world)")
+    return out
+
+
+def _offstage_line(c: Campaign, n: int, limit: int) -> str:
+    npc = forgotten_offstage(c)
+    head = f"Mundo fora de cena: {n} turnos de cena sem evento longe do PC (limite {limit}) — "
+    tail = ("grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a "
+            "notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)")
+    if not npc:
+        return head + "nenhum NPC ausente tem motivo próprio: uma facção ou o próprio lugar age; " + tail
+    name = ((c.character(npc) or {}).get("profile") or {}).get("name") or npc
+    return (head + f"{name} ({npc}), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: "
+            f"{initiative_move(c, npc, away=True)[1]}; " + tail)
 
 
 def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:
@@ -1632,7 +1808,7 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     beat_flags = set(alt.get("beat_flags", []))
     if turn.get("act_cut"):
-        # teto declarado (content.md §1.1): um corte só, no turno logo depois do beat que parou no limiar do ato
+        # o corte é escolha (content.md §1.1, sem teto): um só, no turno logo depois do beat que parou no limiar do ato
         earlier = sorted((t for t in (c.load(r) for r in c.listdir("turns")) if t.get("status") == "applied"
                           and t.get("turn", "") < turn["turn"]), key=lambda t: t["turn"], reverse=True)
         scene_turns = []
@@ -1774,7 +1950,8 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if ch.get("kind") != "npc":
                 continue
             # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
-            if "nudez" in flags and who in exposed and not prof.get("body"):
+            # o beat no limiar do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
+            if flags & {"nudez", "sexual"} and who in exposed and not prof.get("body"):
                 rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
                                               f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
             if flags & {"intimidade", "sexual"} and bond_with_pc(c, who) is None:
@@ -1784,4 +1961,11 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
                 rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
                                                f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
+            # quem está na cena com desejo (os participantes; sem a lista, os alvos) grava o que quer, não só que escolheu
+            # (decisão do autor, 2026-10-22: no T000065–T000067, Nayra e Bettina só escolhiam; Monsterhearts e BG3: o desejo é do NPC)
+            if who in (turn.get("content_participants") or intent.get("targets") or []) and "intentions" not in (
+                    next((d for d in turn.get("npc_decisions") or [] if d.get("npc") == who), {}).get("agent_state") or {}):
+                rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
+                                          f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
+                                          f"narre a partir disso (policies/content.md §1.1)")
         _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

@@ -554,7 +554,10 @@
           "day": 162380
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ]
     }
   ]
 }

@@ -48,7 +48,7 @@ e testemunhas reais (quem estava lá).
   além do patrono decidiu nada e não é combate. Cena cheia de NPCs reagindo
   já é mundo vivo; quem toma a iniciativa pode ser alguém presente (puxa o
   assunto, convida, pede para treinar, declara-se) ou alguém de fora
-  (aparece, manda recado, procura o PC), pela `trajectory` dele.
+  (avança o próprio plano, longe do PC), pela `trajectory` dele.
 - **Quem entra no ciclo de iniciativa.** Quem tem `next_initiative` vence na
   data, qualquer que seja o vínculo. Sem data, vence no próximo tick quem tem
   vínculo ≥ `rules/social.json#cast_rotation.bond_at_least` **ou** um motivo

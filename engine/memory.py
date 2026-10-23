@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due
+from .world import anomaly_reaction_due, initiative_due, initiative_move, npc_wants
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -34,6 +34,100 @@ def fixed_lines(c: Campaign) -> list[str]:
         fixed = [prof["fixed"]] if isinstance(prof.get("fixed"), str) else prof.get("fixed") or []
         if fixed:
             out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
+    return out
+
+
+def shown_memories(c: Campaign, present: list[str]) -> dict[str, list[dict]]:
+    """As lembranças de cada NPC presente, de antes de hoje, sobre os outros presentes, que o bloco 🫂 mostra
+    (rules/social.json#npc_in_scene); o apply usa as mesmas para o NPC_MEMORY_IGNORED."""
+    from .knowledge import own_items
+
+    n = int((c.universe.rules("social").get("npc_in_scene") or {}).get("memories_shown") or 0)
+    today = c.today()
+    ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])] if n else []
+    importance = {e.get("id"): int(e.get("importance") or 0) for e in ledger}
+    for e in ledger:  # lembrança sem evento (know de conversa, dedução) pesa pelo maior evento do turno em que nasceu
+        importance[e.get("turn")] = max(importance.get(e.get("turn"), 0), int(e.get("importance") or 0))
+    shown: dict[str, list[dict]] = {}
+    for cid in present:
+        if (c.character(cid) or {}).get("kind") != "npc":
+            continue
+        others = set(present) - {cid}  # o de hoje o GM já tem na cena; falta a ele o que o NPC lembra de antes
+        mem = [i for i in own_items(c, cid) if others & set(i.get("about") or [])
+               and int((i.get("learned") or {}).get("day") or today) < today] if n else []
+        # uma pela importância do evento de origem (desempate: presentes no about, a mais nova) e o resto pela recência:
+        # a dívida antiga não perde para o cumprimento de ontem (decisão do autor, 2026-10-21; Park 2023)
+        def weight(k: int) -> tuple:
+            i = mem[k]
+            return (importance.get(i.get("event")) or importance.get((i.get("learned") or {}).get("turn")) or 0,
+                    len(others & set(i.get("about") or [])), k)
+        top = mem[max(range(len(mem)), key=weight)] if mem else None
+        rest = [i for i in mem if i is not top]
+        shown[cid] = ([top] if top else []) + (rest[-(n - 1):] if n > 1 else [])
+    return shown
+
+
+def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
+    """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
+    regras, o Grok lia isso a cada decisão e o DM daqui não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
+    '⏳ sem prazo': o NPC quer algo e nenhum agendado pendente o tem (decisão do autor, 2026-10-22: só no bloco, sem aviso,
+    porque o Grok também não agenda; o prazo de um plano é um schedule --actors <npc>)."""
+    present = list(dict.fromkeys(c.load("scene.json", {}).get("present", []) if present is None else present))
+    shown = shown_memories(c, present)
+    pending = json.dumps([s for s in c.load("agent_state/world.json", {}).get("scheduled") or []
+                          if s.get("status", "pending") == "pending"], ensure_ascii=False)
+    witnesses: dict[str, list[str]] = {}
+    for cid, mem in shown.items():
+        for i in mem:
+            if i.get("event") and cid not in witnesses.get(i["event"], []):
+                witnesses.setdefault(i["event"], []).append(cid)
+    together = {ev for ev, who in witnesses.items() if len(who) > 1}  # o mesmo fato numa linha só, com o K de cada um
+    clip = lambda b: b[:140] + ("…" if len(b) > 140 else "")  # noqa: E731 — shortcut: o inteiro está no knows
+    out = []
+    for cid, mem in shown.items():
+        ch = c.character(cid) or {}
+        st = c.load(f"agent_state/{cid}.json", {})
+        wants, step = npc_wants(st)
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
+                f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
+                + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
+        own = [i for i in mem if i.get("event") not in together]
+        if own:
+            line += "\n      lembra: " + " · ".join(f"{i.get('id')} {clip(i.get('belief') or '')}" for i in own)
+        out.append(line)
+    for ev in together:
+        items = [(cid, i) for cid in witnesses[ev] for i in shown[cid] if i.get("event") == ev]
+        out.append(f"   lembram juntos: {clip(items[0][1].get('belief') or '')} — "
+                   + " · ".join(f"{cid} {i.get('id')}" for cid, i in items))  # o id é o que vai no --uses de cada um
+    name = lambda x: ((c.character(x) or {}).get("profile") or {}).get("name") or x  # noqa: E731
+    for a in shown:  # o laço gravado entre quem está na cena: eles se cobram e conversam, não só com o PC (decisão do autor, 2026-10-22)
+        for e in (c.load(f"relationships/{a}.json", {}) or {}).get("edges", []) or []:
+            if e.get("to") in shown and e["to"] != a:
+                out.append(f"   entre eles: {name(a)} → {name(e['to'])} ({e.get('attitude') or 'atitude não gravada'}, "
+                           f"{e.get('bond', '?')})" + (f": quer {clip(e['wants'])}" if e.get("wants") else ""))
+    if out:
+        out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
+                      "em --agent-state; agents/npc.md):")
+    return out
+
+
+def place_lines(c: Campaign, cap: int = 8) -> list[str]:
+    """Quem vive ou trabalha no lugar da cena e não está nela, com o que quer (decisão do autor, 2026-10-22: o Jardim Âmbar
+    tinha 7 fichas e 2 com vontade própria, e a casa saía como fila de cortesãs). Sem vontade gravada: 'sem vida própria'."""
+    scene = c.load("scene.json", {})
+    loc, present = scene.get("location"), set(scene.get("present") or [])
+    out = []
+    for cid, ch in sorted(c.characters().items()):
+        if ch.get("kind") != "npc" or ch.get("location") != loc or cid in present or ch.get("status") == "dead":
+            continue
+        wants, step = npc_wants(c.load(f"agent_state/{cid}.json", {}))
+        want = "; ".join(wants) or step
+        out.append(f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · "
+                   + (f"quer: {want}" if want else "sem vida própria: grave o que quer (agent_state) antes de pôr em cena"))
+    if out:
+        more = f" (+{len(out) - cap})" if len(out) > cap else ""
+        out = [f"🏠 Também aqui, fora da cena ({(c.location(loc) or {}).get('name') or loc}){more}: gente com vida própria, "
+               f"não fila; quem entra traz o que quer"] + out[:cap]
     return out
 
 
@@ -95,6 +189,7 @@ def recap(c: Campaign) -> dict:
         "quests": quests,
         "npc_initiative_due": due,
         "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
+        "npc_initiative_moves": {npc: initiative_move(c, npc)[1] for npc, in_scene in due_pairs if not in_scene},
         "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
         "pending_turns": pending_turns,
@@ -167,6 +262,7 @@ def recap_text(data: dict) -> str:
     if data["npc_initiative_due"]:
         lines.append("🎬 Iniciativa vencida: " + ", ".join(
             n + (" (em cena)" if n in data["npc_initiative_in_scene"] else "") for n in data["npc_initiative_due"]))
+        lines += [f"   {n} — lance: {move}" for n, move in data.get("npc_initiative_moves", {}).items()]
     if data["turns_since_npc_initiative"] >= data["npc_initiative_every_turns"]:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:

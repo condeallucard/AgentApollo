@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que as paredes do palácio aguentem sem surpresa",
@@ -19,6 +19,11 @@
           "turn": "T000157",
           "change": 1,
           "why": "reteceu o palácio inteiro sem custo à coroa e não pediu nada na audiência: 'nunca tinha visto o contrário'"
+        },
+        {
+          "turn": "T000222",
+          "change": 1,
+          "why": "achou o disco de Milis na inspeção, deixou a escolha à coroa e disse que só guardou"
         }
       ]
     }

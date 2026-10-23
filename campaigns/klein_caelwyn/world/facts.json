@@ -3246,6 +3246,73 @@
         "day": 162015,
         "by": "event"
       }
+    },
+    {
+      "id": "F0206",
+      "statement": "Há algo com mana fora do normal na porta leste hoje (a trama, os guardas, algum objeto)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000211",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0207",
+      "statement": "O amuleto de Milis do guarda está ligado a um par longe dali, por um fio de mana, como olho ou ouvido de alguém? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000211",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0208",
+      "statement": "No dia 17 da primavera de K450, um dos dois guardas da porta leste do Palácio de Prata, jovem e de barba rala, leva por baixo da cota um disco de prata com o sol de Milis que não tinha na inspeção anterior: uma trama de detecção de rank Santo que acorda e esquenta perto de mana grande, sem ligação a ninguém distante",
+      "about": [
+        "loc_palacio_de_prata",
+        "org_igreja_milis"
+      ],
+      "tags": [
+        "milis",
+        "porta_leste",
+        "amuleto"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000211",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0209",
+      "statement": "O disco de detecção da porta leste foi dado ao guarda Emil no dia 15 da primavera de K450, na capela de Milis da cidade alta, por um templário de capa branca sem nome, que pediu que ele voltasse a contar se o disco esquentasse",
+      "about": [
+        "org_igreja_milis",
+        "npc_emil",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "milis",
+        "amuleto",
+        "porta_leste"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000214",
+        "day": 162016,
+        "by": "event"
+      }
     }
   ]
 }

@@ -9,11 +9,11 @@
   ],
   "mood": "intrigada",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Passa a manhã com o decalque do anel do disco à luz da janela, à espera de o Wyn voltar com o que dizer",
+    "turn": "T000213",
+    "decision": "Passa a manhã de novo com o decalque do anel do disco e deixa na guilda um bilhete curto para o Wyn: quando ele vem, de dia?",
     "uses_knowledge": []
   },
   "reflections": [
@@ -42,6 +42,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000175",
-  "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido"
+  "last_appearance_turn": "T000213",
+  "trajectory": "Da curiosidade à parceria de estudo: quer ler o disco com luz de dia e saber o que são os olhos; o afeto não está definido",
+  "static_decisions": 1
 }

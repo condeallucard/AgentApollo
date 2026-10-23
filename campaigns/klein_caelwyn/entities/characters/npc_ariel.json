@@ -20,7 +20,13 @@
     "background": "Rainha de Asura (camada obra, escolhida pelo jogador em 2026-10-12; neste mundo Fittoa não caiu, então a subida dela ao trono não seguiu a da obra)",
     "earth_background": null,
     "wants": "Uma coroa forte e gente extraordinária presa a ela por gratidão, não por medo",
-    "wound": ""
+    "wound": "",
+    "topics": [
+      "a coroa forte e quem a serve",
+      "a paciência de Milis e onde ela acaba",
+      "as dívidas que Asura não deixa abertas"
+    ],
+    "unique": "Conta a sala com os olhos antes que alguém fale"
   },
   "stats": {
     "attributes": {

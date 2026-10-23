@@ -1,0 +1,533 @@
+{
+  "session": "S0008",
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro diz a Mirabel que pouca mana quer dizer outro jeito, um golpe que gaste menos e chegue igual; ela marca treino com ele para o primeiro sino de amanhã",
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "importance": 4,
+      "id": "E000318",
+      "turn": "T000205",
+      "day": 162015,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro e Mirabel marcam treino para o fim da tarde do dia 17, depois da inspeção da porta leste; ela pede que ele não fale disso no jantar, ainda",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000319",
+      "turn": "T000206",
+      "day": 162015,
+      "minute": 1145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar da casa Valdric, Lorenz pergunta ao herdeiro Caelwyn o que ele viu na hora em que ficou no muro olhando Mirabel treinar",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000320",
+      "turn": "T000207",
+      "day": 162015,
+      "minute": 1170,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, o herdeiro diz só que Mirabel está no caminho certo; Lorenz, de portas fechadas e mãos vazias na mesa, conta que os vigias viram Gerhardt e Walter partirem do solar e pergunta o que aconteceu na casa Caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000321",
+      "turn": "T000209",
+      "day": 162015,
+      "minute": 1200,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, o herdeiro diz que a casa Caelwyn julgou Gerhardt e o mandou ao feudo, e que o resto é sigiloso; Lorenz aceita, encerra a vigia na Rua dos Cordoeiros e pergunta quem fala pela casa Caelwyn agora",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000322",
+      "turn": "T000210",
+      "day": 162015,
+      "minute": 1210,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, Apeiron estala os dedos, o som da sala some por um instante, e dá a Klein de graça um ouvido para mentira só por esta noite",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o ouvido da costura (vantagem no próximo teste de Klein para perceber uma mentira dita a ele, só nesta noite)"
+      },
+      "location": "loc_casa_valdric_ars",
+      "id": "E000323",
+      "turn": "T000210",
+      "day": 162015,
+      "minute": 1210,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, Lorenz aceita manter os vigias mais uma semana e diz ao herdeiro que a cadeira da casa pesa menos com um aliado; Mirabel lembra o treino do fim da tarde",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "importance": 4,
+      "id": "E000324",
+      "turn": "T000211",
+      "day": 162016,
+      "minute": 830,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Segunda inspeção semanal do Guardião na porta leste do Palácio de Prata: a trama está íntegra, mas um dos guardas leva um disco de Milis com trama de detecção que esquenta quando o Guardião se aproxima",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000325",
+      "turn": "T000211",
+      "day": 162016,
+      "minute": 830,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Lorenz passa a Sir Thomas que os vigias da Rua dos Cordoeiros ficam mais uma semana, a pedido do herdeiro",
+      "witnesses": [
+        "npc_lorenz",
+        "npc_thomas"
+      ],
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000326",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mirabel treina sozinha no pátio Valdric de manhã, contando o Touki de cada corte",
+      "witnesses": [
+        "npc_mirabel"
+      ],
+      "actors": [
+        "npc_mirabel"
+      ],
+      "location": "loc_casa_valdric_ars",
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000327",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Seraphine pede à cozinha do solar os doces de mel do filho para a ceia",
+      "witnesses": [
+        "npc_seraphine"
+      ],
+      "actors": [
+        "npc_seraphine"
+      ],
+      "location": "loc_solar_caelwyn",
+      "importance": 1,
+      "offscreen": true,
+      "id": "E000328",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Bertram pede a Sir Thomas que avise o herdeiro de que quer ver de perto quando ele tecer as proteções de novo",
+      "witnesses": [
+        "npc_bertram",
+        "npc_thomas"
+      ],
+      "actors": [
+        "npc_bertram"
+      ],
+      "location": "loc_solar_caelwyn",
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000329",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ithriel deixa na guilda um bilhete curto para o Wyn: quando ele vem, de dia?",
+      "witnesses": [
+        "npc_ithriel",
+        "npc_hilda"
+      ],
+      "actors": [
+        "npc_ithriel"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000330",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hilda prega dois cartões novos e marca a giz no cartão da caravana de sal que faltam quatro dias",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 1,
+      "offscreen": true,
+      "id": "E000331",
+      "turn": "T000213",
+      "day": 162016,
+      "minute": 830,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta leste, o Guardião denuncia o disco de Milis a Ulrich; o camareiro-mor manda o guarda Emil entregá-lo, ouve que um templário de capa branca o deu na capela da cidade alta para saber se esquentasse, e leva o disco e o guarda à rainha como prova contra o decreto",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_emil",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_emil"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata",
+      "id": "E000332",
+      "turn": "T000214",
+      "day": 162016,
+      "minute": 845,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete da rainha, Ulrich e o Guardião mostram o disco de Milis tirado da guarda da porta leste; Ariel mantém Emil na guarda e oferece ao Guardião expor o disco e chamar o templário diante da corte amanhã ou guardá-lo como trunfo contra Milis",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_ariel",
+        "npc_emil",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_ariel"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata",
+      "id": "E000333",
+      "turn": "T000215",
+      "day": 162016,
+      "minute": 870,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o Guardião devolve a escolha à rainha: 'sou só um guardião, e eu guardei'; Ariel guarda o disco de Milis na gaveta como trunfo, manda trocar a guarda das portas e procurar outros presentes da capela, e diz que Asura lembra de quem guarda",
+      "witnesses": [
+        "pc_klein",
+        "npc_ariel",
+        "npc_ulrich",
+        "npc_emil",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ariel"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata",
+      "id": "E000334",
+      "turn": "T000216",
+      "day": 162016,
+      "minute": 890,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O herdeiro chega cedo à casa Valdric; Mirabel, que treina no pátio desde antes, conta que o Touki acaba sempre no mesmo lugar e pede o outro jeito do Corte Celeste; começa o treino combinado",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "fulfills": "SCH0016",
+      "location": "loc_casa_valdric_ars",
+      "id": "E000335",
+      "turn": "T000217",
+      "day": 162016,
+      "minute": 915,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro luta com Mirabel e mostra no poste a forma do Touki no último palmo; ela treina por uma hora e, no último corte, solta o Touki cedo e perde a espada na areia",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000336",
+      "turn": "T000220",
+      "day": 162016,
+      "minute": 1010,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Apeiron estala os dedos no pátio Valdric, o som some por um instante, e dá a Klein de graça o passo de vazio só por esta noite",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o passo de vazio (vantagem no próximo teste de furtividade de Klein, só nesta noite)"
+      },
+      "location": "loc_casa_valdric_ars",
+      "id": "E000337",
+      "turn": "T000221",
+      "day": 162016,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro encerra a aula dizendo que não é professor, só intrometido; Mirabel diz que ninguém tinha mostrado e deixado ela errar, e que vai achar o golpe sozinha para ele ver",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars",
+      "id": "E000338",
+      "turn": "T000221",
+      "day": 162016,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

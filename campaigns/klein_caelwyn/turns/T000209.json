@@ -1,0 +1,194 @@
+{
+  "turn": "T000209",
+  "session": "S0008",
+  "base_revision": 205,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1170
+  },
+  "player_input": "Atacar o pão primeiro: 'Vi que o seu cozinheiro é bom. Posso comer antes do interrogatório?' / Cumprir o pedido de Mirabel, leve: 'Vi uma espadachim teimosa. E fome. Principalmente fome. Mas está no caminho certo, agora é com ela.'",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz",
+      "npc_mirabel"
+    ],
+    "summary": "Klein pede para comer antes de responder; depois diz a Lorenz que viu uma espadachim teimosa, no caminho certo, e que agora é com ela, sem falar do treino"
+  },
+  "relevant": true,
+  "consulted": [
+    "knows npc_lorenz (sabe do conselho do dia 9",
+    "K1008; não sabe da sentença do dia 13)",
+    "agent_state npc_lorenz (intenção: ver quem entra e sai pela porta de serviço do solar Caelwyn)",
+    "events E000276 (Gerhardt e Walter partem para o feudo ao amanhecer do dia 14)",
+    "entities npc_lorenz unique (mãos vazias antes da conversa que importa: gatilho agora)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Lorenz deixa Klein comer; Klein cumpre o pedido de Mirabel e diz só que ela está no caminho certo. Lorenz não insiste. Com a porta fechada, mostra as mãos vazias e diz que os vigias dele viram Gerhardt e Walter partirem anteontem e não voltarem; pergunta o que aconteceu na casa Caelwyn. Mirabel não sabia. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Deixa o herdeiro comer; ouve que a filha está no caminho certo e não insiste; com a porta fechada, mostra as mãos vazias e pergunta o que aconteceu na casa Caelwyn, dizendo que os vigias viram Gerhardt e Walter partirem e não voltarem",
+      "uses_knowledge": [
+        "K1278"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Ouve o herdeiro guardar o treino e dizer só 'caminho certo'; acena com o queixo; para de mastigar ao saber pelo pai da partida de Gerhardt, que ela não sabia",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "Anteontem, ao amanhecer, a carruagem da casa Caelwyn saiu do solar com Gerhardt e Walter e não voltou",
+        "about": [
+          "npc_gerhardt",
+          "npc_walter"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:vigias"
+      }
+    },
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro diz que viu uma espadachim teimosa no treino da filha, no caminho certo, e que agora é com ela",
+        "about": [
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "Anteontem, ao amanhecer, Gerhardt Caelwyn e Walter saíram do solar na carruagem da casa e não voltaram (os vigias do pai viram)",
+        "about": [
+          "npc_gerhardt"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lorenz"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Os vigias de Lorenz na Rua dos Cordoeiros também olham a porta de serviço do solar Caelwyn; viram Gerhardt e Walter partirem anteontem",
+        "about": [
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lorenz"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, o herdeiro diz só que Mirabel está no caminho certo; Lorenz, de portas fechadas e mãos vazias na mesa, conta que os vigias viram Gerhardt e Walter partirem do solar e pergunta o que aconteceu na casa Caelwyn",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein come antes de responder; diz a Lorenz que viu uma espadachim teimosa no caminho certo, e guarda o treino. De portas fechadas, Lorenz mostra as mãos vazias: os vigias dele viram Gerhardt e Walter partirem anteontem; pergunta o que aconteceu na casa. Mirabel não sabia.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "noite do dia 16, salão de jantar da casa Valdric",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Portas fechadas, cervo servido. Lorenz, com as mãos vazias na mesa, perguntou o que aconteceu na casa Caelwyn: os vigias dele viram Gerhardt e Walter partirem anteontem e não voltarem. Mirabel não sabia.",
+    "last_image": "As mãos enormes de Lorenz abertas sobre a mesa, palmas para cima"
+  },
+  "menu": {
+    "options": [
+      "Contar tudo, seco: \"A casa julgou. Ele mandou me matar duas vezes, no berço e aos sete anos. Foi pro feudo e não volta.\"",
+      "Contar o que é público, guardar o resto: \"Ele foi morar no campo. Ar puro faz bem pra quem tem a consciência pesada.\"",
+      "Cobrar a vigia antes de responder: \"Seus homens olham a minha porta. Isso estava no nosso acordo, ou é bônus?\"",
+      "Devolver com uma pergunta: \"Por que isso importa pro Urso, antes da sobremesa?\"",
+      "Pedir que Mirabel fique: \"Ela pode ouvir. Mas o que eu disser aqui não sai dessa mesa.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "npc_walter",
+    "loc_casa_valdric_ars",
+    "loc_solar_caelwyn"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 16 da primavera de K450, noite · 📅 inspeção da porta leste amanhã à tarde · treino com Mirabel amanhã, fim da tarde · caravana de sal até o dia 21\n\nKlein estica o braço e pega o pão antes de responder.\n\n— Vi que o seu cozinheiro é bom. Posso comer antes do interrogatório?\n\nA boca de Lorenz sorri. Os olhos, não. Ele empurra a cesta de pão para o lado de Klein com dois dedos.\n\n— Come.\n\nKlein come. A sopa é de cevada e tutano, grossa como deve ser. Ele raspa o fundo da tigela sem nenhuma cerimônia, e só então se recosta na cadeira.\n\n— Vi uma espadachim teimosa — diz. — E fome. Principalmente fome.\n\nA colher de Mirabel desce de volta ao prato, devagar.\n\nKlein gira o copo de água entre os dedos e completa, sem olhar para ela:\n\n— Mas está no caminho certo. Agora é com ela.\n\nLorenz olha para a filha. Depois olha para Klein, por um tempo longo, como quem pesa uma moeda na mão.\n\n— Teimosa ela é — é tudo o que diz.\n\nMirabel volta a comer. Antes de baixar os olhos, acena para Klein com o queixo, um gesto tão curto que quase não aconteceu.\n\nOs criados trazem o cervo, cortam, servem o vinho e saem. Lorenz faz um gesto, e o último deles fecha a porta por fora. Então o Urso afasta o prato e põe as duas mãos sobre a mesa, abertas e vazias, com as palmas para cima. Não explica por quê.\n\n— Meus homens na Rua dos Cordoeiros também olham a porta de serviço do seu solar — diz, grave. — Anteontem, ao amanhecer, saiu de lá a carruagem da sua casa com o seu avô dentro e Walter junto. Não voltou. — Ele não pisca. — O que aconteceu na sua casa, herdeiro?\n\nMirabel para de mastigar e olha para o pai. Ela não sabia.\n\nNo parapeito da janela, Apeiron assobia baixinho, um assobio que nenhum dos dois ouve.\n\n1. Contar tudo, seco: \"A casa julgou. Ele mandou me matar duas vezes, no berço e aos sete anos. Foi pro feudo e não volta.\"\n2. Contar o que é público, guardar o resto: \"Ele foi morar no campo. Ar puro faz bem pra quem tem a consciência pesada.\"\n3. Cobrar a vigia antes de responder: \"Seus homens olham a minha porta. Isso estava no nosso acordo, ou é bônus?\"\n4. Devolver com uma pergunta: \"Por que isso importa pro Urso, antes da sobremesa?\"\n5. Pedir que Mirabel fique: \"Ela pode ouvir. Mas o que eu disser aqui não sai dessa mesa.\"\n6. Outra ação (descreva)",
+  "revision_after": 206,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1200,
+    "label": "K450 Primavera 16, 20:00"
+  },
+  "assigned": {
+    "events": [
+      "E000321"
+    ],
+    "knowledge": [
+      "K1274",
+      "K1275",
+      "K1276",
+      "K1277",
+      "K1278",
+      "K1279",
+      "K1280",
+      "K1281"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-19T21:12:02+00:00",
+  "seal": "7e0df40ef22b8a609731345e976aa1bd8a94dd742a010be664b72ecbc36cef2b"
+}

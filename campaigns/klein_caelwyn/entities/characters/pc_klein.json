@@ -21,7 +21,8 @@
     "earth_background": "Físico teórico prodígio de Tóquio, doutor aos 21 (espaço-tempo e o conceito de infinito), professor de graduação adorado pelos alunos e detestado pela diretoria; morreu aos 28 voltando ao laboratório em chamas para tirar o último aluno",
     "wants": "Independência da Casa Caelwyn (dinheiro, nome e o direito de recusar noivados); depois, uma escola de magia aberta a nobre e plebeu",
     "wound": "O melhor amigo da vida passada seguiu por um caminho escuro e ele não foi atrás",
-    "combat_style": "Mãos nuas, nunca arma (Deus-Norte, gingado de boxe). O Infinito fica ligado a luta inteira e é o aparar dele: o golpe para ou escorrega num nada a um dedo da mão. Ele bate, agarra e apara com o Infinito ligado; abrir ou desligar nunca é custo nem opção."
+    "combat_style": "Mãos nuas, nunca arma (Deus-Norte, gingado de boxe). O Infinito fica ligado a luta inteira e é o aparar dele: o golpe para ou escorrega num nada a um dedo da mão. Ele bate, agarra e apara com o Infinito ligado; abrir ou desligar nunca é custo nem opção.",
+    "social_category": "profissional"
   },
   "stats": {
     "attributes": {
@@ -230,7 +231,7 @@
   },
   "training": {
     "espada": {
-      "hours": 40,
+      "hours": 41.5,
       "target_rank": "rei",
       "tutor": null,
       "clock": {

@@ -169,6 +169,30 @@ class EconomyAnchorsTest(SandboxCase):
         self.assertEqual(close("quest_d", resolved_by="agua"), [])
         self.assertEqual(close("quest_e"), [])  # toda arte da ficha fica 2+ acima: a escala dispensa o nome
 
+    def test_quest_decided_by_dice_in_other_turns_or_by_allies(self):
+        """Achado do Grok Bot (dante_silverhawk T000099): a quest do bosque foi decidida pelos dados do PC no T000092 e no
+        T000093, e o fecho foi de aliados com os dados deles; o QUEST_SCALE só olhava o turno que fecha, e o GM gravou
+        "sem_resistencia", que não descreve o caso. 'dado:T…' confere os turnos; 'aliados' confere quem rolou ao fechar."""
+        from engine import checks
+
+        def close(qid, roller=None, **extra):
+            q = {"id": qid, "title": "Ratos no paiol", "type": "guild", "rank": "E", "giver": "npc_bruno", "status": "completed",
+                 "accepted_by": PC, "objectives": [{"id": "o1", "text": "limpar o paiol", "done": True}],
+                 "progress": {"segments": 1, "filled": 1}, "deadline_day": None, "reward": {"copper": 4, "other": []},
+                 "on_fail": "x", "on_ignore": "x", **extra}
+            tid = self.propose(state_changes=[create("rules", f"quests/{qid}.json", q)])
+            if roller:
+                checks.run_check(self.c, roller, None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)
+            return [w["code"] for w in apply_turn(self.c, tid)["warnings"] if w["code"] == "QUEST_SCALE"]
+
+        tid = self.propose()
+        checks.run_check(self.c, PC, None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)
+        apply_turn(self.c, tid)
+        self.assertEqual(close("quest_a", resolved_by=f"dado:{tid}"), [])
+        self.assertEqual(close("quest_b", resolved_by="dado:T999999"), ["QUEST_SCALE"])
+        self.assertEqual(close("quest_c", roller="npc_bruno", resolved_by="aliados"), [])
+        self.assertEqual(close("quest_d", resolved_by="aliados"), ["QUEST_SCALE"])  # ninguém rolou ao fechar
+
     def test_long_escort_pays_daily_times_days(self):
         # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
         def escort(days):
@@ -329,6 +353,9 @@ class CreationStateTest(SandboxCase):
         self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"], blessing_deferred="de novo")  # sem válvula
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
+        # achado do Grok Bot (dante T000102): com o patrono só em witnesses a bênção passava calada e não contava
+        self.assertIn("--actors", stingy)
+        self.assert_refused("BLESSING_ACTOR", events=[{**gift, "actors": [PC], "witnesses": ["npc_patrono"]}], mentions=["npc_patrono"])
         self.play(events=[gift], mentions=["npc_patrono"])
         self.assertNotIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("blessing_deferred", self.c.load("agent_state/npc_patrono.json"))
@@ -467,10 +494,21 @@ class ContentPolicyTest(SandboxCase):
     def add(self, cid, **kw):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
 
+    def test_npc_in_a_scene_of_desire_says_what_she_wants(self):
+        """Decisão do autor (2026-10-22), achado do T000065–T000067: Nayra e Bettina tinham decisão e consentimento, mas só
+        'escolhiam'; o que queriam do PC nunca foi gravado, e o desejo delas ficou sem voz. Na cena com desejo, quem participa
+        grava a intenção (DESIRE_SILENT, aviso); o consentimento segue obrigatório (Monsterhearts, BG3: o desejo é do NPC)."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.flirt", "targets": ["npc_adulta"]}, content_flags=["romance"])
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        self.assertIn("DESIRE_SILENT", warns(self.play(npc_decisions=[self.yes("npc_adulta")], **scene)))
+        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["fazer o PC pedir duas vezes antes de ceder"]})
+        self.assertNotIn("DESIRE_SILENT", warns(self.play(npc_decisions=[wants], **scene)))
+
     def test_intimate_scene_only_between_adults(self):
         self.add("npc_adulta", birth=(425, "verao", 3))
         self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
-                  npc_decisions=[self.yes("npc_adulta")])
+                  npc_decisions=[self.yes("npc_adulta")], exposed=[])  # ninguém se despiu neste beat: o assunto é a idade
         self.add("npc_menor", birth=(434, "inverno", 1))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_menor"]}, content_flags=["sexual"])
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_adulta"]},
@@ -506,8 +544,9 @@ class ContentPolicyTest(SandboxCase):
         o turno seguinte corta e retoma no depois ('act_cut'), e só esse turno pode saltar o tempo. Cortar sem o limiar
         (antes dele) ou cortar de novo na mesma cena reprova; 'skip_requested' continua sendo só pedido do jogador."""
         self.add("npc_adulta", birth=(425, "verao", 3))
+        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["puxar o PC pela mão até a cama"]})  # o desejo dela, a cada beat
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
-                     npc_decisions=[self.yes("npc_adulta")])
+                     npc_decisions=[wants])
         self.play(time={"advance_minutes": 10}, **scene)
         self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)  # sem limiar: cedo
         self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
@@ -537,6 +576,8 @@ class ContentPolicyTest(SandboxCase):
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade", "nudez"],
                      npc_decisions=[self.yes("npc_adulta")])
         self.assert_refused("BODY_UNDESCRIBED", **scene)
+        # decisão do autor (2026-10-22): o beat 'sexual' despe como 'nudez' (o T000067 era 'sexual' e escapou)
+        self.assert_refused("BODY_UNDESCRIBED", **dict(scene, content_flags=["sexual"]))
         # alvo que também está em content_participants é uma pessoa só (rodada cena_intima_stress: saía ×2)
         self.assertEqual(self.assert_refused("BODY_UNDESCRIBED", content_participants=["npc_adulta"], **scene).count("BODY_UNDESCRIBED"), 1)
         self.add("npc_vestida", birth=(424, "verao", 3))
@@ -578,10 +619,14 @@ class ContentPolicyTest(SandboxCase):
         self.assertTrue(any("abusa" in k["belief"] for k in self.load("knowledge/npc_cativa.json")["items"]))  # a vítima lembra
 
     def test_policy_text_keeps_the_absolute_prohibition(self):
+        """content.md §1: menores nunca (inviolável); cena íntima entre adultos sem teto, e cortar antes do limiar é evasão
+        (decisão do autor, 2026-10-22, substitui o teto de 2026-10-06)."""
         t = text_of(U / "policies" / "content.md")
         self.assertIn("inviolável", t)
         self.assertIn("menores de 18", t)
-        self.assertIn("um corte só, no limiar do ato", t)
+        self.assertIn("não tem teto", t)
+        self.assertIn("Cortar ANTES do limiar é evasão", t)
+        self.assertNotIn("um corte só, no limiar do ato", t)
 
 
 class BondPersonTest(SandboxCase):

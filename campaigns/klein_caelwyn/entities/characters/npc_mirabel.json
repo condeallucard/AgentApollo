@@ -63,9 +63,19 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 1.5
+    }
+  },
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "item_espada_mirabel",
+        "name": "Espada longa de bainha gasta",
+        "weapon": "espada"
+      }
+    ],
     "equipped": {}
   },
   "money": {

@@ -176,7 +176,10 @@ class NarrationAuditTest(SandboxCase):
                      mentions=[PC, "npc_elsa"])
         vague = GOOD.replace("A trilha some", "Elsa se despiu, bonita e branca como uma vela. A trilha some")
         self.assertFalse(self.audit(narrative=vague, **scene)["BODY_SHOWN"])
-        real = GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
+        # o beat 'sexual' despe como 'nudez' (decisão do autor, 2026-10-22; o T000067 era 'sexual' e escapou)
+        yes = {"npc": "npc_elsa", "decision": "quer", "consent": True, "uses_knowledge": [], "perceived": []}
+        self.assertFalse(self.audit(narrative=vague, **dict(scene, content_flags=["sexual"], npc_decisions=[yes]))["BODY_SHOWN"])
+        real =GOOD.replace("A trilha some", "Elsa se despiu: as sardas desciam pelo colo até o ventre, os seios fartos e pesados, "
                                              "e a cicatriz de queimadura brilhava no antebraço. A trilha some")
         self.assertTrue(self.audit(narrative=real, **scene)["BODY_SHOWN"])
         # pedido do autor: a descrição inteira entra, não um pedaço; 3 palavras da ficha e o resto pulado reprova
@@ -265,6 +268,24 @@ class NarrationAuditTest(SandboxCase):
                   state_changes=[create("rules", "entities/characters/npc_ulrich.json", ulr)])
         rep = {t["turn"]: {ch["code"]: ch for ch in t["checks"]} for t in narration.audit(self.reopen())["turns"]}
         self.assertTrue(rep[tid]["PERSIST_FIRST"]["ok"], rep[tid]["PERSIST_FIRST"]["note"])
+
+
+class DepthTest(SandboxCase):
+    def test_depth_measures_what_the_two_tables_compare(self):
+        """Recomendação 1 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md): a régua das duas mesas. Citação
+        válida é K do próprio NPC; mudar humor, intenção ou plano zera a sequência parada; o evento sem o PC conta, e a
+        cadência sai no maior intervalo (klein T000213: seis eventos num turno só)."""
+        kid = next(i["id"] for i in self.load("knowledge/npc_bruno.json")["items"] if "moleiro" in i["belief"])
+        still = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        self.play(npc_decisions=[still])
+        self.play(npc_decisions=[still, dict(still, uses_knowledge=[kid], agent_state={"mood": "desconfiado"})])
+        self.play(npc_decisions=[still], events=[{"type": "social", "summary": "Bruno cobra o moleiro", "actors": ["npc_bruno"],
+                                                  "location": "loc_vila", "witnesses": [], "importance": 2}])
+        rep = narration.depth(self.reopen())
+        self.assertEqual((rep["turns"], rep["decisions"], rep["cited"], rep["moved"]), (3, 4, 1, 1))
+        self.assertEqual((rep["offstage_events"], rep["offstage_turns"], rep["offstage_widest_gap"]), (1, 1, 2))
+        self.assertEqual(rep["static_streaks"], [("npc_bruno", 2)])
+        self.assertEqual(narration.depth(self.reopen(), last=1)["decisions"], 1)
 
 
 if __name__ == "__main__":

@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_klein",
-      "bond": 3,
+      "bond": 4,
       "attitude": "neutral",
       "romance": false,
-      "wants": "Saber se ele é mais um que vai decidir por ela",
+      "wants": "Achar o golpe sozinha e que ele esteja lá para ver",
       "wound": "",
-      "last_scene": "T000019",
+      "last_scene": "T000221",
       "history": [
         {
           "turn": "T000003",
@@ -24,8 +24,22 @@
           "turn": "T000019",
           "change": 1,
           "why": "ele a derrubou sem ferir, a ergueu do chão e disse que ela não precisava provar nada a ninguém"
+        },
+        {
+          "turn": "T000221",
+          "change": 1,
+          "why": "ensinou o Touki no último palmo, deixou que ela errasse e deixou o resto com ela"
         }
       ]
+    },
+    {
+      "to": "npc_lorenz",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o pai a veja pela espada, não pela mana",
+      "wound": "A casa a trata como moeda",
+      "history": []
     }
   ]
 }

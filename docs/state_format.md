@@ -403,6 +403,10 @@ narrar).
 {"from": "npc_lilia", "edges": [{"to": "pc_rudi", "bond": 2, "attitude": "friendly", "romance": false, "wants": "…", "wound": "…", "last_scene": "T000003", "history": [{"turn": "T000003", "change": 1, "why": "ele a defendeu"}]}]}
 ```
 
+Vale também entre NPCs (pai e filha, rivais, mestre e aprendiz), do ponto de vista de quem é o arquivo: o NPC que
+decide ou nasce citando outro na ficha ou no que quer sem a aresta ganha `NPC_TIE_UNRECORDED`; a aresta alimenta o
+contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 🫂 (`rules/social.json#npc_in_scene`).
+
 `bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
 (nunca com `intent.type` começando por `time.`), ±1 por turno
 (`BOND_JUMP`) e com a linha em `history` no mesmo turno (`BOND_UNSOURCED`).
@@ -469,6 +473,12 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+`turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
+`rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo").
+`turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada
+`rules/social.json#npc_initiative.offstage_after_turns` o `apply` nomeia quem age fora de cena ("Mundo fora de cena").
+`static_decisions` é do engine: quantas decisões seguidas sem mudar humor, intenção, plano, objetivo ou trajetória
+(`NPC_STATIC` a cada `rules/social.json#npc_in_scene.static_after`).
 A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "<período>"}` (`rules/calendar.json#day_periods`):
 no próprio dia ela só vence no começo do período, e o turno que anda horas a lista quando o relógio chega lá.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
@@ -480,6 +490,12 @@ recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH�
 SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
 vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19,
 achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o agendado que passou vira evento, como sempre.
+Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
+(`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como
+qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a ficha dos dois, com semente fixa pelo id
+(não vai ao `dice/log.jsonl`: refazer o `apply` não rerrola), grava o vencedor e o 🎲 em `event.contest`
+(`case`, `winner`, `line`) e deixa a pendência ao GM: o que muda, o que cada lado sabe e o vetor até o PC
+(`rules/social.json#npc_contest`).
 
 ## `quests/<id>.json` e `threads.json`
 
@@ -492,8 +508,9 @@ achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o age
 
 Quest de guilda concluída num turno **sem dado do PC** grava `resolved_by`: a arte da ficha que a
 resolve por escala (2+ ranks acima do rank da quest, `rules/ranks.json#scale_resolution`; C e B são
-Avançado, então Santo fica só +1 e rola com vantagem) ou `"sem_resistencia"`. Sem isso, `QUEST_SCALE`
-(aviso); se toda arte da ficha fica 2+ acima, a escala dispensa o nome.
+Avançado, então Santo fica só +1 e rola com vantagem), `"dado:T000092,T000093"` (os turnos aplicados em
+que o PC rolou o que decidiu a quest), `"aliados"` (quem fecha rolou neste turno) ou `"sem_resistencia"`.
+Sem isso, `QUEST_SCALE` (aviso); se toda arte da ficha fica 2+ acima, a escala dispensa o nome.
 
 `reward.copper` é em **cobres**, na faixa do rank de `rules/economy.json#quest_rewards`
 (SM §24: D = 10–50 cobres, C = 1–5 pratas, A = 5–30 Ouros; fora da faixa só com
@@ -635,6 +652,10 @@ sem virar o dia), `config` (mescla em `campaign.json#config` pelo JSON Merge
 Patch, RFC 7396: objeto mescla fundo, `null` apaga, lista e valor trocam; aceito só em `creation.*` ou `meta.config`),
 `npc_decisions[].uses_knowledge` (ids K…, ou `@k<n>` = o n-ésimo `knowledge_changes` do turno),
 `events[].fulfills` / `npc_decisions[].fulfills` (fecha o agendado `SCH…` que a cena jogou),
+`npc_decisions[].motive` (o porquê da iniciativa fora de cena, do estado dele: objetivo `G…`, intenção `i1`, `plano`,
+evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, `NPC_NO_MOTIVE`),
+`npc_decisions[].keeps` (por que o NPC não muda depois do `NPC_STATIC`; zera `static_decisions`, senão
+`NPC_STATIC_UNEXPLAINED`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
 `npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
@@ -650,8 +671,8 @@ envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
 Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);
 `skip_requested` (as palavras do jogador pedindo para pular) libera a cena
-inteira num turno. Teto declarado (`policies/content.md` §1.1): `at_threshold: true`
-no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
+inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; o corte
+é escolha: `at_threshold: true` no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
 e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
 `ACT_CUT_TWICE`).
 `mentions` também registra a aparição de cada NPC com agent state

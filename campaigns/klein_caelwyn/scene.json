@@ -1,31 +1,30 @@
 {
   "location": "loc_casa_valdric_ars",
-  "time_label": "fim da tarde do dia 16, pátio da casa Valdric",
+  "time_label": "entardecer do dia 17, pátio da casa Valdric",
   "present": [
     "pc_klein",
-    "npc_mirabel",
     "npc_apeiron"
   ],
-  "situation": "Mirabel, de costas, com a mão no poste, perguntou se pouca mana quer dizer nunca ou se o Corte Celeste foi feito para outra pessoa. Falta meia hora para o jantar.",
+  "situation": "A aula acabou. Mirabel entrou dizendo que vai achar o golpe sozinha para ele ver. Klein está sozinho no pátio ao anoitecer, com o passo de vazio de Apeiron valendo só esta noite.",
   "recent": [
-    "Dia 16: Aurel dá 3 pratas pelo conselho; a rainha arquiva o processo; a guilda paga a B (2500); Matthias dá 10 pratas pelos barris; treino (relógio 17 → 28). Bolso: 12920. Para no jantar Valdric.",
-    "Klein chega cedo à casa Valdric e vê Mirabel treinar o Corte Celeste sem alcançar; os Seis Olhos mostram que a reserva de mana dela acaba antes da lâmina. Ela pergunta o que ele vê que ela não vê.",
-    "Klein diz a Mirabel que a técnica está certa e a mana acaba antes da lâmina; explica que o giro é de luta de mão. Ela admite copiar o passo e pergunta se pouca mana quer dizer nunca ou golpe feito para outra pessoa.",
-    "Fim de S0007: Konrad vínculo 3; Kira 2 e Gerda 1 (arestas novas); renome do Wyn em Ars 48.",
-    "Ajuste meta: trajetória de Kira (TRAJECTORY_MISSING)"
+    "Klein chega cedo à casa Valdric; Mirabel já treinava: trinta cortes de manhã, o Touki acaba sempre no mesmo lugar. Ela toma a guarda alta e pede o outro jeito. Começa o treino.",
+    "Ajuste meta: a espada longa de Mirabel entra no inventário dela.",
+    "Klein luta com Mirabel e mostra no poste a mão em cutelo: lâmina vazia, Touki só no último palmo. Ela treina uma hora; no último corte, falha crítica: solta cedo e a espada voa para a areia. Aula única, sem virar professor.",
+    "Klein encerra a aula: não é professor, é intrometido. Mirabel diz que ninguém a deixou errar antes; vai achar sozinha e quer que ele veja (vínculo 4). Apeiron dá o passo de vazio por esta noite. Klein livre ao anoitecer.",
+    "Fim da S0008: vínculos Lorenz 3, Ulrich 3, Ariel 2, Emil 1 (aresta nova); reflexões de Mirabel, Lorenz, Ariel e Ulrich; ganchos de Milis e do Urso atualizados."
   ],
-  "last_image": "A palma de Mirabel no poste cortado e os olhos dela por cima do ombro, secos",
+  "last_image": "O poste riscado e as janelas da casa acendendo em amarelo",
   "pending_menu": {
     "options": [
-      "\"Quer dizer outro jeito. O golpe do seu pai gasta mana como quem tem de sobra. Você precisa de um que gaste menos e chegue igual.\"",
-      "Descer do muro e pedir a espada dela: \"Me deixa ver o caminho do Touki de perto. Só olhar, sem cortar nada.\"",
-      "\"Quer dizer que você tem até amanhã pra me mostrar mais dez. Eu volto e a gente acha onde economizar.\"",
-      "Ser honesto e seco, como ela: \"Com essa mana, o golpe do seu pai, desse jeito, nunca. Um golpe seu, talvez.\"",
-      "Guardar a resposta para a mesa: \"Seu pai fez esse golpe. Vamos perguntar pra ele onde dá pra cortar caminho.\""
+      "Voltar ao solar Caelwyn para jantar com a família.",
+      "Passar na guilda antes que feche e ver se há algo no quadro.",
+      "Ir à Lanterna Velha comer alguma coisa e ver quem está por lá.",
+      "Ir até a capela de Milis da cidade alta ao anoitecer e olhar, de longe e sem ser visto, quem entra e quem sai.",
+      "Subir ao aposento da torre do relógio e passar a noite sozinho, longe de todo mundo."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000202"
+    "served_turn": "T000221"
   },
   "pending_question": null,
-  "updated_turn": "T000204"
+  "updated_turn": "T000222"
 }

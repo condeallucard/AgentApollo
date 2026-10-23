@@ -811,6 +811,6 @@ def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
                 if gap > int(limit):  # achado klein_caelwyn T000129: o patrono 'presente' e de graça só comentava
                     rep.warn("PATRON_STINGY", f"patrono '{patron.get('counterpart')}' sem oferecer bênção há {gap} turnos: a próxima cena "
                                               "em que ele aparece, mesmo sem agir, traz uma pequena sem pedido, ou o apply recusa "
-                                              f"(no montador: event … --extra '{{\"blessing\": {{\"size\": \"pequena\", "
+                                              f"(no montador: event … --actors {stem} --extra '{{\"blessing\": {{\"size\": \"pequena\", "
                                               f"\"what\": \"…\"}}}}'; adiar uma vez: set blessing_deferred \"<motivo>\"; "
                                               "rules/origins.json#patron.unasked_offer)", rel)

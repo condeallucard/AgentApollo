@@ -60,6 +60,17 @@ class TrainingClockTest(SandboxCase):
         with self.assertRaises(EngineError):
             checks.run_train(self.reopen(), PC, "culinaria", 4, turn=tid)
 
+    def test_output_lines_pass_the_narration_audit(self):
+        """Achado do Grok Bot (dante_silverhawk T000098): o train gravava o d20 e só imprimia 🏋️/⚙️, sem a linha 🎲 com o total
+        que a auditoria pede (ROLLS), e o 🏋️ levava o id do ator (NO_IDS). Copiadas para a narração, as linhas passam."""
+        from engine import narration
+
+        tid, res = self.train(2, 20, 7)
+        self.assertNotIn(PC, res["line"].split("🏋️")[1].split("\n")[0])
+        turn = {**self.reopen().load(f"turns/{tid}.json"), "narrative": res["line"]}
+        got = {ch["code"]: ch["ok"] for ch in narration.audit_turn(self.c, turn)["checks"]}
+        self.assertEqual((got["ROLLS"], got["NO_IDS"]), (True, True), res["line"])
+
     def test_clock_only_moves_by_the_dice(self):
         self.assert_refused("TRAINING_CLOCK", state_changes=[op("rules", "set", PCF, CLOCK, {"progress": 0, "marcos": 3, "pendentes": 3})])
 

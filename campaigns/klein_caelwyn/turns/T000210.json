@@ -1,0 +1,207 @@
+{
+  "turn": "T000210",
+  "session": "S0008",
+  "base_revision": 206,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1200
+  },
+  "player_input": "A casa julgou, a investigação acabou. A sentença dele foi ir pro Feudo. Mais do que isso não posso falar, ainda é sigiloso.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_lorenz"
+    ],
+    "summary": "Klein diz a Lorenz que a casa julgou, a investigação acabou e a sentença de Gerhardt foi o feudo; o resto é sigiloso"
+  },
+  "relevant": true,
+  "consulted": [
+    "entities npc_lorenz (wants: pôr um Valdric dentro da casa Caelwyn; respeita força)",
+    "agent_state npc_lorenz (plano: rodízio na Rua dos Cordoeiros pelo homem de Gerhardt)",
+    "threads: a cadeira de chefe Caelwyn está vaga (Klein sabe; Lorenz não)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Lorenz aceita o sigilo e não pergunta mais; decide tirar os vigias da Rua dos Cordoeiros amanhã, porque o homem que esperavam servia a Gerhardt; pergunta quem fala pela casa Caelwyn agora. Mirabel ouve. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Aceita o sigilo sem insistir (casa que julga o próprio chefe ainda é casa); decide tirar os vigias da Rua dos Cordoeiros amanhã, porque o homem que esperavam servia a Gerhardt; pergunta quem fala pela casa Caelwyn agora, porque casa sem chefe é porta aberta",
+      "uses_knowledge": [
+        "K1288"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mirabel",
+      "decision": "Para a mão no copo ao ouvir que a investigação dos atentados acabou; olha do pai para o herdeiro e não volta a comer",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Acha que a pergunta do Urso tem fundo e dá a Klein, de graça, ouvido para mentira só por esta noite",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "O herdeiro diz que a casa Caelwyn julgou Gerhardt, que a investigação acabou e que a sentença foi o feudo; o resto é sigiloso",
+        "about": [
+          "npc_gerhardt",
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro diz que a casa Caelwyn julgou Gerhardt, que a investigação acabou e que a sentença foi o feudo; o resto é sigiloso",
+        "about": [
+          "npc_gerhardt",
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Lorenz tira os vigias da Rua dos Cordoeiros amanhã, a menos que algo mude; perguntou quem fala pela casa Caelwyn agora",
+        "about": [
+          "npc_lorenz"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lorenz"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, o herdeiro diz que a casa Caelwyn julgou Gerhardt e o mandou ao feudo, e que o resto é sigiloso; Lorenz aceita, encerra a vigia na Rua dos Cordoeiros e pergunta quem fala pela casa Caelwyn agora",
+      "witnesses": [
+        "pc_klein",
+        "npc_lorenz",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_lorenz"
+      ],
+      "importance": 5,
+      "location": "loc_casa_valdric_ars"
+    },
+    {
+      "type": "social",
+      "summary": "No jantar Valdric, Apeiron estala os dedos, o som da sala some por um instante, e dá a Klein de graça um ouvido para mentira só por esta noite",
+      "witnesses": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "npc_apeiron",
+        "pc_klein"
+      ],
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "Sorte de Apeiron: o ouvido da costura (vantagem no próximo teste de Klein para perceber uma mentira dita a ele, só nesta noite)"
+      },
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein diz que a casa julgou, a investigação acabou e Gerhardt foi sentenciado ao feudo; o resto é sigiloso. Lorenz aceita, tira os vigias da Rua dos Cordoeiros amanhã e pergunta quem fala pela casa Caelwyn agora.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "noite do dia 16, salão de jantar da casa Valdric",
+    "present": [
+      "pc_klein",
+      "npc_lorenz",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Lorenz aceitou o sigilo sobre Gerhardt, vai tirar os vigias da Rua dos Cordoeiros amanhã e perguntou quem fala pela casa Caelwyn agora. Mirabel ouve sem comer.",
+    "last_image": "Lorenz olhando Klein por cima da borda do copo de vinho"
+  },
+  "menu": {
+    "options": [
+      "A verdade, curta: \"Ninguém senta na cadeira por enquanto. O conselho cuida, e eu dou palpite.\"",
+      "Brincar: \"Eu falo pela casa quando acordo cedo. Ou seja, quase nunca.\"",
+      "Frio: \"A casa Caelwyn fala pela casa Caelwyn. Porta aberta não quer dizer que entra quem quer.\"",
+      "Segurar os vigias: \"Deixa os seus homens mais uma semana. Ainda tem uma ponta solta.\"",
+      "Devolver: \"Por quê? O Urso está pensando em bater nessa porta?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_lorenz",
+    "npc_mirabel",
+    "npc_apeiron",
+    "npc_gerhardt",
+    "loc_casa_valdric_ars"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 16 da primavera de K450, noite · 📅 inspeção da porta leste amanhã à tarde · treino com Mirabel amanhã, fim da tarde · caravana de sal até o dia 21\n\nKlein corta um pedaço do cervo antes de falar, como se a pergunta pesasse menos que o garfo.\n\n— A casa julgou. A investigação acabou. — Ele mastiga. — A sentença dele foi ir pro feudo. Mais do que isso eu não posso falar. Ainda é sigiloso.\n\nDo outro lado da mesa, a mão de Mirabel para no copo. Ela sabe que investigação era essa: a dos atentados contra o herdeiro, que o conselho da casa Caelwyn votou na frente das duas famílias.\n\nLorenz fica um tempo sem se mexer. Depois as mãos abertas se fecham, devagar, sobre a toalha.\n\n— Sigiloso — repete. — Casa que julga o próprio chefe e guarda o segredo ainda é casa. Não pergunto mais.\n\nEle bebe um gole longo de vinho e põe o copo na mesa sem barulho.\n\n— Então meus homens saem da Rua dos Cordoeiros amanhã. O homem que eles esperavam servia ao seu avô. — Ele olha para Klein por cima da borda do copo. — Mas casa sem chefe é porta aberta, herdeiro. Quem fala pela casa Caelwyn agora?\n\nMirabel olha do pai para Klein e não diz nada. Mas também não volta a comer.\n\nNo parapeito, Apeiron para de fazer careta para o cervo e inclina a cabeça para Klein. Fala baixo, como se mais alguém pudesse ouvir:\n\n— Pergunta de urso tem fundo. — Ele estala os dedos. Por um instante, todo o som da sala some: as velas, o garfo no prato, a respiração de Mirabel. Depois volta. — Pronto. Hoje à noite, se alguém mentir na sua cara, você vai ouvir a costura. Só hoje. De graça, que eu estou de bom humor.\n\n1. A verdade, curta: \"Ninguém senta na cadeira por enquanto. O conselho cuida, e eu dou palpite.\"\n2. Brincar: \"Eu falo pela casa quando acordo cedo. Ou seja, quase nunca.\"\n3. Frio: \"A casa Caelwyn fala pela casa Caelwyn. Porta aberta não quer dizer que entra quem quer.\"\n4. Segurar os vigias: \"Deixa os seus homens mais uma semana. Ainda tem uma ponta solta.\"\n5. Devolver: \"Por quê? O Urso está pensando em bater nessa porta?\"\n6. Outra ação (descreva)",
+  "revision_after": 207,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1210,
+    "label": "K450 Primavera 16, 20:10"
+  },
+  "assigned": {
+    "events": [
+      "E000322",
+      "E000323"
+    ],
+    "knowledge": [
+      "K1282",
+      "K1283",
+      "K1284",
+      "K1285",
+      "K1286",
+      "K1287",
+      "K1288",
+      "K1289",
+      "K1290"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-21T03:29:21+00:00",
+  "seal": "894f56cd264945ef0ce99d574d8006d886232bbe70b8ae33dfc7f909e150d53c"
+}

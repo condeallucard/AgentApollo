@@ -1,0 +1,205 @@
+{
+  "turn": "T000220",
+  "session": "S0008",
+  "base_revision": 214,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 915
+  },
+  "player_input": "Pode lutar com ela, turno composto. Luta com ela e mostra a forma. Não é para se repetir, não quero virar professor agora.",
+  "intent": {
+    "type": "social.treino",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel"
+    ],
+    "summary": "Turno composto: Klein luta com Mirabel e mostra a forma do Touki no último palmo, numa aula só, sem virar professor"
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/progression.json#tutor.teaching_hours (quem ensina: taxa 1 lutando ou com a forma ao lado; aluno conta inteiro)",
+    "estilo de luta do PC (apara com o Infinito; mãos nuas; Deus-Norte)",
+    "agent_state npc_mirabel (quer um Corte Celeste que gaste menos mana)"
+  ],
+  "rolls": [
+    {
+      "formula": "1d20+7",
+      "mode": "dis",
+      "dice": [
+        1,
+        8
+      ],
+      "kept": 1,
+      "modifier": 7,
+      "total": 8,
+      "source": "engine",
+      "purpose": "ataque em pc_klein",
+      "actor": "npc_mirabel",
+      "log_id": "D000162",
+      "dc": 15,
+      "dc_basis": "CA de pc_klein (ficha)",
+      "margin": -7,
+      "degree": "critical_failure",
+      "attack": true,
+      "provenance": "FOR 15 +2 efetivo → mod +3 (ficha npc_mirabel) · espada=avancado → +4 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +3 + escola deus_espada +2 + 3d8 (avancado) (rules/combat.json) · escola deus_espada: +1d8 (0.25 dos dados do golpe; rules/swordsmanship.json#schools) · não letal com espada: desvantagem (de chapa; rules/combat.json#nonlethal) · CA 15 de pc_klein (ficha) · escala: avancado vs santo → disadvantage",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Turno composto de cerca de hora e meia. Klein apara os Cortes Celestes de Mirabel com o Infinito e mostra a forma no poste com a mão em cutelo (feito casual, sem dado: sulco limpo de um palmo). Ensina: levar a lâmina vazia e juntar o Touki só no último palmo. No corte final, ataque de Mirabel com desvantagem (não letal com espada; escala avançado contra santo) dá falha crítica: ela solta o Touki cedo, a espada voa e crava na areia; sem dano. Horas: Klein +1,5 h de espada (ensino, taxa 1); Mirabel +1,5 h de espada. O blessing do patrono fica adiado uma vez. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Vem contra o herdeiro sem perguntar; depois da forma no poste, treina a hora inteira o Touki no último palmo; no último corte quer demais, solta cedo e perde a espada; fica de mãos vazias, com o braço formigando",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "frustrada e teimosa",
+        "intentions": [
+          "Levar a lâmina vazia e juntar o Touki só no último palmo",
+          "Ser reconhecida pela espada"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Assiste do muro; no erro final faz careta solidária e fica calado",
+      "uses_knowledge": [],
+      "keeps": "só assiste à aula; o que quer (ver Klein ensinar) segue igual",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_klein.json",
+      "path": "training.espada.hours",
+      "value": 1.5,
+      "reason": "ensino:npc_mirabel"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mirabel.json",
+      "path": "training.espada",
+      "value": {
+        "hours": 1.5
+      },
+      "reason": "treino com o herdeiro no pátio (aluna conta inteiro)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro ensinou: o pai enche a espada inteira desde a guarda porque tem mana para gastar; ela deve levar a lâmina vazia e juntar o Touki só no último palmo, na hora que encosta",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro apara o Corte Celeste com um vazio a um dedo da mão, sem tirar os pés do lugar, e abriu um sulco limpo no poste de carvalho com a mão em cutelo, sem encostar",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro luta com Mirabel e mostra no poste a forma do Touki no último palmo; ela treina por uma hora e, no último corte, solta o Touki cedo e perde a espada na areia",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein luta com Mirabel e mostra no poste a mão em cutelo: lâmina vazia, Touki só no último palmo. Ela treina uma hora; no último corte, falha crítica: solta cedo e a espada voa para a areia. Aula única, sem virar professor.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 95
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "entardecer do dia 17, pátio da casa Valdric",
+    "present": [
+      "pc_klein",
+      "npc_mirabel",
+      "npc_apeiron"
+    ],
+    "situation": "Fim da aula: no último corte Mirabel soltou o Touki cedo e a espada voou, cravando-se na areia atrás de Klein. Ela está de mãos vazias, com o braço formigando.",
+    "last_image": "A espada de Mirabel cravada de ponta na areia, três passos atrás de Klein"
+  },
+  "menu": {
+    "options": [
+      "Pegar a espada na areia e devolver pelo cabo: \"Errou porque soltou cedo. Agora você sabe onde não é.\"",
+      "\"Uma vez mais. A última. Depois é com você.\"",
+      "Encerrar: \"Por hoje chega. O resto você acha sozinha. Eu não sou professor, sou só intrometido.\"",
+      "Rir, sem maldade: \"Essa foi bonita. Errada, mas bonita.\"",
+      "Sentar na areia perto dela e esperar que ela fale primeiro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_apeiron",
+    "loc_casa_valdric_ars"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 17 da primavera de K450, entardecer · 📅 caravana de sal até o dia 21\n\nKlein sai do batente e vai até o meio do pátio, de mãos nos bolsos.\n\n— Vem pra cima de mim com o Corte. Ninguém aprende a economizar sem alguém do outro lado.\n\nMirabel não pergunta se pode. Vem.\n\nO primeiro Corte Celeste desce na vertical, pesado, do jeito que o pai ensinou. Klein tira uma das mãos do bolso e a põe no caminho. A lâmina para a um dedo da palma, no nada, como se tivesse batido numa parede que ninguém vê. Ela recua, gira e vem de novo. E de novo. A cada corte a lâmina para no mesmo dedo de vazio, e a cada corte os Seis Olhos mostram a mesma coisa: o Touki dela sobe pelo braço, enche a espada inteira desde a guarda e acaba meio palmo antes da ponta.\n\nDepois do décimo, Klein ergue a mão aberta, e ela para, ofegante.\n\n— Olha aqui.\n\nEle vira de lado para o poste de carvalho e desce a mão em cutelo, devagar, quase preguiçoso. Mirabel vê o que dá para ver de fora: o braço inteiro mole até o fim, e só no último instante a borda da mão endurece. A mão nem encosta. O poste abre um sulco limpo de um palmo, sem lasca nenhuma.\n\n— Seu pai enche a espada inteira desde a guarda, porque tem pra gastar. Você não tem. — Klein sacode a mão. — Leva a lâmina vazia. Junta tudo no último palmo, na hora que encosta. O resto da espada não precisa de nada.\n\nMirabel olha o sulco por um bom tempo. Depois volta à guarda alta sem dizer uma palavra.\n\nPela hora seguinte, ela vem contra ele uma vez atrás da outra, e Klein apara tudo com o vazio a um dedo da mão, sem tirar os pés do lugar. Às vezes o Touki dela chega mais longe que antes. Às vezes some no meio do caminho. Ela sua, xinga baixo, recomeça. O sol desce atrás da casa.\n\nNo último corte, ela quer demais.\n\n🗡️ Mirabel → Klein: 1d20+7 = **8** contra CA 15 → **FALHA CRÍTICA**\n⚙️ FOR 15 +2 → +3 · espada avançado +4 · não letal com espada: desvantagem · escala avançado contra santo: desvantagem\n\nEla segura o Touki vazio até o fim, como ele mandou, mas solta tudo de uma vez, cedo demais, ainda na altura da guarda. A força escapa pelo punho num tranco. A mão dela abre sozinha, e a espada sai girando por cima do ombro de Klein e se crava de ponta na areia, três passos atrás dele.\n\nMirabel fica de mãos vazias no meio do pátio, com o braço formigando até o ombro. O silêncio dura o tempo de uma respiração.\n\nNo muro, Apeiron faz uma careta solidária e não diz nada, o que, para ele, é muito.\n\n1. Pegar a espada na areia e devolver pelo cabo: \"Errou porque soltou cedo. Agora você sabe onde não é.\"\n2. \"Uma vez mais. A última. Depois é com você.\"\n3. Encerrar: \"Por hoje chega. O resto você acha sozinha. Eu não sou professor, sou só intrometido.\"\n4. Rir, sem maldade: \"Essa foi bonita. Errada, mas bonita.\"\n5. Sentar na areia perto dela e esperar que ela fale primeiro.\n6. Outra ação (descreva)",
+  "blessing_deferred": "aula de luta que o jogador quer única; nenhuma bênção pequena cabe sem forçar a cena do treino; ele oferece na próxima aparição",
+  "revision_after": 215,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1010,
+    "label": "K450 Primavera 17, 16:50"
+  },
+  "assigned": {
+    "events": [
+      "E000336"
+    ],
+    "knowledge": [
+      "K1341",
+      "K1342",
+      "K1343",
+      "K1344",
+      "K1345"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-22T06:13:50+00:00",
+  "seal": "38d51c01b26103f543d7f7f1f762db182de92c3105aba748ec788e35cc627b92"
+}

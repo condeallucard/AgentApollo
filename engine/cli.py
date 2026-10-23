@@ -95,9 +95,13 @@ def cmd_turn_new(args) -> int:
     soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
-    from .memory import fixed_lines
+    from .memory import fixed_lines, npc_lines, place_lines
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
+    npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
+    text += "".join(f"\n{line}" for line in npcs)
+    place = place_lines(c)  # quem vive no lugar e não está na cena (lugar vivo)
+    text += "".join(f"\n{line}" for line in place)
     from .sm_rules import rewards_due
 
     due = rewards_due(c)
@@ -105,7 +109,7 @@ def cmd_turn_new(args) -> int:
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "rewards_due": due}, text)
+                             "npcs": npcs, "place": place, "rewards_due": due}, text)
 
 
 def cmd_turn_add(args) -> int:
@@ -130,6 +134,9 @@ def cmd_turn_add(args) -> int:
     text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (f" · eventos {' '.join(res['events'])}" if res["events"] else "")]
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
+    if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
+        text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
+        text += res["npcs_entering"]
     return _out(args, True, res, "\n".join(text), warnings=res["warnings"])
 
 
@@ -271,6 +278,9 @@ def cmd_narration(args) -> int:
     from . import narration
 
     c = Campaign.open(args.campaign)
+    if args.depth:
+        rep = narration.depth(c, args.last)
+        return _out(args, True, rep, narration.depth_text(rep))
     rep = narration.audit(c, [args.turn] if args.turn else None, args.last)
     return _out(args, True, rep, narration.audit_text(rep))
 
@@ -538,6 +548,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--turn", help="só este turno")
     sp.add_argument("--last", type=int, help="só os N últimos turnos aplicados")
+    sp.add_argument("--depth", action="store_true", help="profundidade dos NPCs e do mundo (citação de K, mudança do que "
+                                                          "querem, oráculo, eventos sem o PC, sequência parada)")
 
     sp = add("initiative", cmd_initiative, "iniciativa: d20 + mod AGI (com Touki) + bônus de escola, ordem decrescente")
     sp.add_argument("campaign")
@@ -590,7 +602,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("oracle", cmd_oracle, "pergunta de oráculo")
     sp.add_argument("campaign")
-    sp.add_argument("--likelihood", required=True, help="certo | provavel | incerto | improvavel | quase_impossivel")
+    sp.add_argument("--likelihood", required=True, help="provavel | incerto | improvavel | quase_impossivel (o quase garantido não vai ao dado: o GM decide)")
     sp.add_argument("--question", required=True, help="fato do mundo ('há…?', 'existe…?'); capacidade de quem age é check")
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")

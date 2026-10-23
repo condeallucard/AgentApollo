@@ -15,11 +15,11 @@
   ],
   "mood": "decidida",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Vê o lacre Valdric, diz que vai querer saber o que Mirabel perguntou, leva a carta para o moço da casa, toca a faixa do filho como quando ele era pequeno e não pergunta aonde ele vai",
+    "turn": "T000213",
+    "decision": "Pede à cozinha do solar os doces de mel de que o filho gosta para a ceia, sem perguntar onde ele vai estar",
     "uses_knowledge": []
   },
   "reflections": [
@@ -32,6 +32,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000200",
-  "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso"
+  "last_appearance_turn": "T000213",
+  "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso",
+  "static_decisions": 1
 }

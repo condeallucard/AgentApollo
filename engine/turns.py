@@ -21,6 +21,7 @@ from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, apply_op
 from .validate import hp_max, turn_seal
+from .world import contest_issue
 
 
 def next_turn_id(c: Campaign) -> str:
@@ -84,11 +85,12 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
-  npc <id> <decisão>               --uses K…|@k<n> --perceived --initiative --consent --agent-state JSON --fulfills SCH…
+  npc <id> <decisão>               --uses K…|@k<n> --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --consent --agent-state JSON --fulfills SCH…
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
+                                   --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
@@ -117,7 +119,7 @@ def piece_parser() -> argparse.ArgumentParser:
     n = sub.add_parser("npc", add_help=False)
     n.add_argument("npc")
     n.add_argument("decision")
-    for flag in ("--uses", "--perceived", "--agent-state", "--fulfills"):
+    for flag in ("--uses", "--perceived", "--agent-state", "--fulfills", "--motive", "--keeps"):
         n.add_argument(flag)
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
@@ -147,7 +149,7 @@ def piece_parser() -> argparse.ArgumentParser:
     sc = sub.add_parser("schedule", add_help=False)
     sc.add_argument("day")
     sc.add_argument("description")
-    for flag in ("--at", "--type", "--location", "--actors"):
+    for flag in ("--at", "--type", "--location", "--actors", "--contest"):
         sc.add_argument(flag)
     sc.add_argument("--importance", type=int)
     sc.add_argument("--agenda", action="store_true")
@@ -278,6 +280,10 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["perceived"] = _ids(a.perceived)
     if a.initiative:
         d["initiative"] = True
+    if a.motive:
+        d["motive"] = _ids(a.motive)
+    if a.keeps:
+        d["keeps"] = a.keeps
     if a.consent:
         d["consent"] = True
     if a.fulfills:
@@ -342,6 +348,11 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
         s["at"] = a.at
     if a.agenda:  # o PC sabe: entra no 📅 do cabeçalho (o agendado do mundo fica com o GM)
         s["agenda"] = True
+    if a.contest:
+        problem = contest_issue(c, a.contest, ev.get("actors"))
+        if problem:
+            raise EngineError("BAD_PIECE", f"schedule --contest: {problem}")
+        s["contest"] = a.contest
     return _world_op(turn, "agent_state/world.json", "scheduled", s)
 
 
@@ -496,7 +507,20 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     c.write_now(rel, turn)
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings,
-            "header": header_line(c, turn)}
+            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
+
+
+def entering_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 🫂 de quem entra na cena neste turno (scene.present novo): o turn new não o mostrou (achado da simulação,
+    dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
+    from .memory import npc_lines
+
+    present = (turn.get("scene") or {}).get("present")
+    new = [p for p in present or [] if p not in c.load("scene.json", {}).get("present", []) and (c.character(p) or {}).get("kind") == "npc"]
+    if not new:
+        return []
+    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in new]
+    return [ln for ln in npc_lines(c, present)[1:] if any(p in ln for p in new) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))]
 
 
 def discard_turn(c: Campaign, ref: str) -> str:

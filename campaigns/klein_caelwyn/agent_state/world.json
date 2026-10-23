@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162015,
-    "minute": 360
+    "day": 162016,
+    "minute": 830
   },
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 5,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -201,7 +201,7 @@
       "day": 162016,
       "at": "tarde",
       "description": "Segunda inspeção semanal do Guardião Klein no Palácio de Prata, na mesma hora da primeira",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "summary": "Dia da segunda inspeção semanal do Guardião das Proteções no Palácio de Prata",
@@ -235,6 +235,58 @@
         "location": "loc_ars",
         "importance": 4
       }
+    },
+    {
+      "id": "SCH0016",
+      "day": 162016,
+      "at": "entardecer",
+      "description": "Treino de Klein com Mirabel no pátio da casa Valdric, depois da inspeção da porta leste, para achar o outro jeito do Corte Celeste; se a inspeção atrasar, ela começa sem ele",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "summary": "Hora do treino combinado entre o herdeiro Caelwyn e Mirabel no pátio Valdric",
+        "location": "loc_casa_valdric_ars",
+        "importance": 3
+      },
+      "reminder": true,
+      "fulfilled_by": "E000335"
+    },
+    {
+      "id": "SCH0017",
+      "day": 162017,
+      "description": "Por ordem da rainha, Ulrich troca a guarda de todas as portas do Palácio de Prata e procura, em silêncio, outros presentes da capela de Milis",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_ulrich",
+          "npc_ariel"
+        ],
+        "importance": 4
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0018",
+      "day": 162021,
+      "description": "Mirabel treina sozinha no pátio Valdric o Corte Celeste com a lâmina vazia e o Touki no último palmo, para ver se chega à ponta",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_casa_valdric_ars",
+        "actors": [
+          "npc_mirabel"
+        ],
+        "importance": 3
+      },
+      "at": "manhã"
     }
-  ]
+  ],
+  "turns_since_offstage_event": 4,
+  "turns_since_theme": {
+    "slavery": 4,
+    "violence": 4,
+    "tragedy": 4
+  }
 }

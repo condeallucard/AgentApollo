@@ -1,0 +1,179 @@
+{
+  "turn": "T000206",
+  "session": "S0008",
+  "base_revision": 202,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1140
+  },
+  "player_input": "\"Primeiro sino é cedo demais pra mim. Depois da inspeção da porta leste, no fim da tarde, eu sou todo seu.\"",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_mirabel"
+    ],
+    "summary": "Klein recusa o primeiro sino e propõe treinar com Mirabel amanhã no fim da tarde, depois da inspeção da porta leste"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/world.json: SCH0008 (inspeção da porta leste",
+    "dia 17 à tarde)",
+    "entities npc_mirabel (wound: a casa a trata pela mana; G2 ser reconhecida pela espada)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: fala direta. Mirabel aceita o fim da tarde do dia 17, depois da inspeção, avisa que começa sem ele se a inspeção atrasar e pede que ele não fale do treino no jantar, ainda. Ela entra para se vestir; um criado oferece a sala até o sino. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mirabel",
+      "decision": "Aceita o fim da tarde do dia 17, depois da inspeção, como quem fecha contrato; avisa que começa sem ele se a inspeção atrasar; pede que no jantar ele não fale do treino, ainda (quer mostrar o golpe à casa só quando chegar), e entra para se vestir",
+      "uses_knowledge": [
+        "K1256"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Desce do poste, se espreguiça e comenta que ela disse 'ainda'",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0016",
+        "day": 162016,
+        "at": "entardecer",
+        "description": "Treino de Klein com Mirabel no pátio da casa Valdric, depois da inspeção da porta leste, para achar o outro jeito do Corte Celeste; se a inspeção atrasar, ela começa sem ele",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "summary": "Hora do treino combinado entre o herdeiro Caelwyn e Mirabel no pátio Valdric",
+          "location": "loc_casa_valdric_ars",
+          "importance": 3
+        },
+        "reminder": true
+      },
+      "reason": "treino combinado no T000206"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mirabel",
+      "item": {
+        "belief": "O herdeiro não quer o primeiro sino; treina com ela amanhã no fim da tarde, no pátio, depois da inspeção da porta leste",
+        "about": [
+          "pc_klein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Mirabel treina com ele amanhã no fim da tarde, no pátio Valdric, depois da inspeção; se a inspeção atrasar, ela começa sem ele; pediu que ele não fale do treino no jantar, ainda",
+        "about": [
+          "npc_mirabel"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mirabel"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio Valdric, o herdeiro e Mirabel marcam treino para o fim da tarde do dia 17, depois da inspeção da porta leste; ela pede que ele não fale disso no jantar, ainda",
+      "witnesses": [
+        "pc_klein",
+        "npc_mirabel",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_mirabel"
+      ],
+      "importance": 4,
+      "location": "loc_casa_valdric_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein recusa o primeiro sino e marca o treino com Mirabel para o fim da tarde do dia 17, depois da inspeção. Ela aceita, começa sem ele se atrasar e pede que não fale disso no jantar, ainda. Entra para se vestir; o criado oferece a sala até o sino.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_casa_valdric_ars",
+    "time_label": "anoitecer do dia 16, pátio da casa Valdric, pouco antes do sino da sétima hora",
+    "present": [
+      "pc_klein",
+      "npc_apeiron"
+    ],
+    "situation": "Treino com Mirabel marcado para o fim da tarde do dia 17; ela pediu que ele não fale disso no jantar, ainda, e entrou para se vestir. Um criado oferece a sala até o sino da sétima hora.",
+    "last_image": "Apeiron de mãos na nuca, sorrindo para a porta vazia por onde Mirabel entrou"
+  },
+  "menu": {
+    "options": [
+      "Entrar com o criado e esperar na sala, de pernas cruzadas, até o sino.",
+      "Ficar no pátio até o sino e responder ao Apeiron: \"Ouvi. 'Ainda' é a palavra mais teimosa que existe.\"",
+      "Perguntar ao criado, já entrando: \"Tem doce depois do jantar? É pergunta séria.\"",
+      "Falar para a porta por onde Mirabel sumiu: \"Fechado. No jantar eu só falo da comida.\"",
+      "Entrar e procurar Lorenz antes do sino, para chegar à mesa sem surpresa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_mirabel",
+    "npc_lorenz",
+    "npc_apeiron",
+    "loc_casa_valdric_ars",
+    "loc_palacio_de_prata"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Casa Valdric, cidade alta de Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 jantar ao sino da sétima hora · inspeção da porta leste amanhã à tarde · treino com Mirabel amanhã, fim da tarde · caravana de sal até o dia 21\n\nKlein faz a careta de quem acabou de ser convidado a acordar antes do galo.\n\n— Primeiro sino é cedo demais pra mim. — Encolhe os ombros. — Depois da inspeção da porta leste, no fim da tarde, eu sou todo seu.\n\nMirabel o mede de cima a baixo, devagar, procurando onde está a piada. Não acha.\n\n— Fim da tarde. — Ela repete como quem assina um contrato. — Se a inspeção atrasar, eu começo sem você.\n\nDa porta, a criada chama de novo, agora mais alto. Mirabel pega a toalha no banco, passa pelo poste sem olhar para cima e para no degrau da casa, de costas para ele.\n\n— No jantar, não fala disso. — Uma pausa curta. — Ainda não.\n\nE entra.\n\nApeiron desce do poste num pulo que não levanta areia, se espreguiça e cruza as mãos na nuca.\n\n— Ela disse \"ainda\". — Sorri para a porta vazia. — Repara que ela disse \"ainda\".\n\nUm criado de libré carmesim aparece no batente e se inclina: a mesa sai ao sino, e o herdeiro pode esperar na sala, se quiser, longe do sereno.\n\n1. Entrar com o criado e esperar na sala, de pernas cruzadas, até o sino.\n2. Ficar no pátio até o sino e responder ao Apeiron: \"Ouvi. 'Ainda' é a palavra mais teimosa que existe.\"\n3. Perguntar ao criado, já entrando: \"Tem doce depois do jantar? É pergunta séria.\"\n4. Falar para a porta por onde Mirabel sumiu: \"Fechado. No jantar eu só falo da comida.\"\n5. Entrar e procurar Lorenz antes do sino, para chegar à mesa sem surpresa.\n6. Outra ação (descreva)",
+  "revision_after": 203,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1145,
+    "label": "K450 Primavera 16, 19:05"
+  },
+  "assigned": {
+    "events": [
+      "E000319"
+    ],
+    "knowledge": [
+      "K1264",
+      "K1265",
+      "K1266",
+      "K1267",
+      "K1268"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-18T06:01:04+00:00",
+  "seal": "b5f736ad26d7c82847030862395abee0cd4decea9488728cefb653e33539f3e6"
+}

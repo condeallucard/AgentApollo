@@ -1794,6 +1794,82 @@
         "day": 162014,
         "turn": "T000188"
       }
+    },
+    {
+      "belief": "Lorenz passa a Sir Thomas que os vigias da Rua dos Cordoeiros ficam mais uma semana, a pedido do herdeiro",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1304",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "Bertram pede a Sir Thomas que avise o herdeiro de que quer ver de perto quando ele tecer as proteções de novo",
+      "about": [
+        "npc_bertram"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1308",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "Os vigias de Lorenz na Rua dos Cordoeiros ficam mais uma semana, de manhã, a pedido do herdeiro",
+      "about": [
+        "npc_lorenz",
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_lorenz",
+      "id": "K1312",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "Bertram quer ver de perto da próxima vez que o herdeiro tecer as proteções, e pediu que o avisasse",
+      "about": [
+        "npc_bertram",
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_bertram",
+      "id": "K1313",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
     }
   ]
 }

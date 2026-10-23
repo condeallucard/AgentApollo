@@ -598,6 +598,44 @@
         "day": 162015,
         "turn": "T000200"
       }
+    },
+    {
+      "belief": "Ithriel deixa na guilda um bilhete curto para o Wyn: quando ele vem, de dia?",
+      "about": [
+        "npc_ithriel"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1310",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "Hilda prega dois cartões novos e marca a giz no cartão da caravana de sal que faltam quatro dias",
+      "about": [
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000331",
+      "confidence": "high",
+      "id": "K1311",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000213"
+      }
     }
   ]
 }

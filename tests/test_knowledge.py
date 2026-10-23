@@ -129,6 +129,144 @@ class KnowledgeTest(SandboxCase):
         state = self.load("agent_state/npc_carla.json")
         self.assertEqual(state["last_decision"]["uses_knowledge"], [secret])
 
+    def test_turn_new_shows_what_npcs_in_scene_want_and_remember(self):
+        """Pedido do autor (2026-10-21, a profundidade do Grok): o turn new dava o PC e nada dos NPCs; com as mesmas
+        regras, o Grok citava K em 100% das decisões e o DM daqui em 8%. Cada NPC da cena sai com humor, o que quer e as
+        lembranças mais recentes sobre quem está ali (rules/social.json#npc_in_scene; agents/npc.md)."""
+        from engine.memory import npc_lines
+
+        self.play(knowledge_changes=[
+            {"holder": "npc_bruno", "item": {"belief": "Carla treina sozinha antes do sol", "about": ["npc_carla"], "source": "witnessed"}},
+            {"holder": "npc_bruno", "item": {"belief": "Davi esconde um mapa", "about": ["npc_davi"], "source": "deduced"}}])
+        self.play(time={"advance_minutes": 1440})  # o conhecimento leva o dia do fim do turno
+        self.play(knowledge_changes=[
+            {"holder": "npc_bruno", "item": {"belief": "Carla sorri na praça", "about": ["npc_carla"], "source": "witnessed"}}])
+        lines = "\n".join(npc_lines(self.reopen()))
+        kid = self.kid("npc_bruno", "Carla treina")
+        self.assertIn("Bruno (npc_bruno) · calmo · quer: proteger a vila", lines)  # sem intenção, o objetivo ativo
+        self.assertIn(f"{kid} Carla treina sozinha", lines)
+        self.assertNotIn("Carla sorri", lines)  # o de hoje o GM já tem na cena; o bloco traz o de antes
+        self.assertNotIn("Davi esconde", lines)  # Davi não está na cena
+        self.assertNotIn("moleiro", lines)  # lembrança só dele mesmo não é sobre quem está ali
+        self.assertIn("Carla (npc_carla) · humor não gravado · quer: nada gravado", lines)
+        self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
+
+    def test_npc_in_scene_deciding_without_what_he_remembers_is_warned(self):
+        """Recomendação 4 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o NPC
+        em cena que decide sem citar a lembrança que o bloco 🫂 mostrou dele sobre quem está ali ganha aviso com os K
+        (klein 60 de 67 nos últimos 40 turnos, Grok 0 de 76); o bloco marca '⏳ sem prazo' no NPC que quer algo e não tem
+        agendado (só no bloco: o Grok também não agenda)."""
+        from engine.memory import npc_lines
+
+        self.play(time={"advance_minutes": 1440})  # a chegada de Ana (sessão zero) vira lembrança de antes de hoje
+        arrival = self.kid("npc_bruno", "Ana chega")
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        warn = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]  # noqa: E731
+        self.assertIn(arrival, warn(self.play(npc_decisions=[dec]))[0])
+        self.assertFalse(warn(self.play(npc_decisions=[dict(dec, uses_knowledge=[arrival])])))
+        self.assertIn("Bruno (npc_bruno) · calmo · quer: proteger a vila · ⏳ sem prazo", "\n".join(npc_lines(self.reopen())))
+        due = {"id": "SCH0099", "day": self.reopen().today() + 3, "status": "pending", "description": "Bruno cobra o moleiro",
+               "event": {"type": "social", "summary": "Bruno cobra o moleiro", "actors": ["npc_bruno"], "location": "loc_vila",
+                         "importance": 3}}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
+        self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno)")[1].split("\n")[0])
+
+    def test_npc_entering_the_scene_is_shown_by_turn_add_and_not_charged(self):
+        """Achado da simulação jogada (2026-10-22, dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
+        estava no 🫂 do turn new, e o apply cobrava a lembrança dele (NPC_MEMORY_IGNORED) com K que o GM nunca viu. Agora o
+        turn add mostra o 🫂 de quem entra, e o aviso vale só para quem o turn new mostrou (o Bruno, no teste acima)."""
+        self.play(knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],
+                                                                     "source": "told", "via": "fora:o barqueiro"}}])
+        self.play(time={"advance_minutes": 1440})
+        tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
+        res = turns_mod.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_davi",
+                                                   "npc npc_davi 'acena para Ana'", "set narrative 'Davi chega.'"])
+        self.assertTrue(any("Ana salvou o irmão de Davi" in ln for ln in res["npcs_entering"]), res["npcs_entering"])
+        self.assertFalse(any("(npc_bruno)" in ln for ln in res["npcs_entering"]))  # o Bruno o turn new já mostrou
+        warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]
+        self.assertFalse(warned, warned)
+
+    def test_tie_cited_without_relationship_is_warned_and_shown_between_them(self):
+        """Decisões do autor (2026-10-22): o laço que a ficha ou o que o NPC quer cita sem relação gravada ganha aviso
+        NPC_TIE_UNRECORDED, de quem decide no turno ou nasce nele (klein 18 laços citados e 0 gravados, dante 7 e 1: o laço
+        só no texto não chega ao contato nem à situação dramática da iniciativa); o laço gravado entre quem está na cena sai
+        no bloco 🫂 numa linha 'entre eles'."""
+        from engine.memory import npc_lines
+
+        warn = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NPC_TIE_UNRECORDED"]  # noqa: E731
+        dec = {"npc": "npc_bruno", "decision": "chama a guarda", "uses_knowledge": [], "perceived": [],
+               "agent_state": {"intentions": ["convencer Carla a vigiar o moinho"]}}
+        msg = warn(self.play(npc_decisions=[dec]))
+        self.assertIn("npc_bruno cita npc_carla", msg[0])
+        self.assertIn("op append relationships/npc_bruno edges", msg[0])
+        edge = {"to": "npc_carla", "bond": 3, "attitude": "friendly", "romance": False, "wants": "que ela vigie o moinho"}
+        self.assertFalse(warn(self.play(npc_decisions=[dec], state_changes=[
+            op("rules", "append", "relationships/npc_bruno.json", "edges", edge)])))
+        self.assertIn("entre eles: Bruno → Carla (friendly, 3): quer que ela vigie o moinho", "\n".join(npc_lines(self.reopen())))
+        rosa = character("npc_rosa", name="Rosa", location="loc_vila")
+        rosa["profile"]["background"] = "Irmã mais nova de Bruno, criada no moinho"
+        msg = warn(self.play(intent={"type": "creation.npc"},
+                             state_changes=[create("rules", "entities/characters/npc_rosa.json", rosa)]))
+        self.assertIn("npc_rosa cita npc_bruno", msg[0])
+        self.assertIn("op create relationships/npc_rosa", msg[0])
+
+    def test_turn_new_shows_who_lives_at_the_place(self):
+        """Direção (d) da pesquisa, decisão do autor (2026-10-22): o turn new mostra quem vive ou trabalha no lugar da cena e
+        não está nela, com o que quer; sem vontade gravada, 'sem vida própria'. O Jardim Âmbar tinha 7 fichas e 2 com vontade
+        própria, e a casa saía como fila de cortesãs (o 'forçado' do T000176)."""
+        from engine.memory import place_lines
+
+        rosa = character("npc_rosa", name="Rosa", location="loc_vila")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_rosa.json", rosa)])
+        lines = "\n".join(place_lines(self.reopen()))
+        self.assertIn("Rosa (npc_rosa) · sem vida própria", lines)
+        self.assertNotIn("(npc_bruno)", lines)  # está na cena: vai no bloco 🫂
+        self.assertNotIn("(npc_davi)", lines)  # mora em Ars
+        self.play(state_changes=[create("world", "agent_state/npc_rosa.json", {
+            "npc": "npc_rosa", "goals": [], "plan": None, "intentions": ["juntar a passagem para Milis"], "mood": None,
+            "next_initiative": None, "last_decision": None, "reflections": []})])
+        self.assertIn("Rosa (npc_rosa) · quer: juntar a passagem para Milis", "\n".join(place_lines(self.reopen())))
+
+    def test_npc_block_weighs_memories_and_merges_the_same_fact(self):
+        """Recomendação 2 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): das
+        lembranças de cada NPC, uma pela importância do evento de origem e o resto pela recência (o salvamento não perde
+        para o pão comprado depois); o mesmo evento visto por 2+ NPCs da cena sai numa linha só, com o K de cada um (na
+        dante, 4 testemunhas repetiam "Volta de noite ao solar")."""
+        from engine.memory import npc_lines
+
+        ev = lambda s, imp, w: {"type": "social", "summary": s, "actors": [PC], "location": "loc_vila",  # noqa: E731
+                                "witnesses": w, "importance": imp}
+        self.play(events=[ev("Ana tira o filho de Bruno do poço", 8, ["npc_bruno", "npc_carla"])])
+        self.play(events=[ev("Ana compra pão na barraca de Bruno", 2, ["npc_bruno"])])
+        self.play(events=[ev("Ana cumprimenta Bruno na praça", 2, ["npc_bruno"])])
+        self.play(time={"advance_minutes": 1440})
+        lines = "\n".join(npc_lines(self.reopen()))
+        saved = {who: self.kid(who, "filho de Bruno") for who in ("npc_bruno", "npc_carla")}
+        self.assertIn(f"lembram juntos: Ana tira o filho de Bruno do poço — npc_bruno {saved['npc_bruno']} · "
+                      f"npc_carla {saved['npc_carla']}", lines)
+        self.assertEqual(lines.count("filho de Bruno"), 1)
+        self.assertIn("Ana cumprimenta Bruno", lines)  # a mais recente
+        self.assertNotIn("compra pão", lines)  # pela recência pura, ela e o cumprimento tirariam o salvamento
+
+    def test_npc_static_warns_until_mood_intention_or_plan_moves(self):
+        """Pedido do autor (2026-10-21): NPC que decide 3 vezes sem mudar humor, intenção nem plano ganha aviso
+        NPC_STATIC (rules/social.json#npc_in_scene.static_after). Medido nos últimos 60 turnos: 0 no Grok, 49 aqui."""
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        warned = [("NPC_STATIC" in [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]]) for _ in range(3)]
+        self.assertEqual(warned, [False, False, True])
+        # decisão do autor (2026-10-22): depois do aviso, a parada volta, salvo o motivo de ele não mudar (klein 75 de 79; Grok 0)
+        self.assert_refused("NPC_STATIC_UNEXPLAINED", npc_decisions=[dec])
+        self.play(npc_decisions=[dict(dec, keeps="Bruno não confia em forasteiro desde o incêndio do moinho")])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
+        self.assertIn("--agent-state", next(w["message"] for w in self.play(npc_decisions=[dec, dec, dec])["warnings"]
+                                            if w["code"] == "NPC_STATIC"))
+        moved = dict(dec, agent_state={"mood": "desconfiado"})
+        self.assertNotIn("NPC_STATIC", [w["code"] for w in self.play(npc_decisions=[moved, dec, dec])["warnings"]])
+        res = self.play(npc_decisions=[dec], state_changes=[
+            op("world", "set", "agent_state/npc_bruno.json", "intentions", ["vigiar o poço"])])
+        self.assertNotIn("NPC_STATIC", [w["code"] for w in res["warnings"]])  # a intenção mudou por op também conta
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
+
     def test_npc_reacts_only_to_what_it_perceived(self):
         event = {"type": "social", "summary": "Ana xinga o prefeito em voz baixa", "actors": [PC], "location": "loc_vila",
                  "witnesses": ["npc_bruno"], "importance": 2}

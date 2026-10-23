@@ -15,14 +15,15 @@
   ],
   "mood": "dividido",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Escreve uma carta curta a Gerhardt no feudo, por costume de quarenta anos, sem falar do conselho, e a manda pelo correio da casa",
+    "turn": "T000213",
+    "decision": "Pede a Sir Thomas que avise o herdeiro: na próxima vez que tecer as proteções, gostaria de ver de perto",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000173",
-  "trajectory": "não definida"
+  "last_appearance_turn": "T000213",
+  "trajectory": "não definida",
+  "static_decisions": 1
 }

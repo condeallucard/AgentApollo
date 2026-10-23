@@ -14,14 +14,15 @@
   ],
   "mood": "convencida",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Leva a segunda cobrança à câmara da cidade antes de abrir o balcão e prega no quadro dois cartões D novos",
+    "turn": "T000213",
+    "decision": "Prega dois cartões novos no quadro e escreve a giz no da caravana de sal que faltam quatro dias para o prazo",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000197",
-  "trajectory": "não definida"
+  "last_appearance_turn": "T000213",
+  "trajectory": "não definida",
+  "static_decisions": 1
 }

@@ -412,6 +412,107 @@
         "day": 162013,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Segunda inspeção semanal do Guardião na porta leste do Palácio de Prata: a trama está íntegra, mas um dos guardas leva um disco de Milis com trama de detecção que esquenta quando o Guardião se aproxima",
+      "about": [
+        "pc_klein",
+        "npc_ulrich"
+      ],
+      "source": "witnessed",
+      "event": "E000325",
+      "confidence": "high",
+      "id": "K1296",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "Na porta leste, o Guardião denuncia o disco de Milis a Ulrich; o camareiro-mor manda o guarda Emil entregá-lo, ouve que um templário de capa branca o deu na capela da cidade alta para saber se esquentasse, e leva o disco e o guarda à rainha como prova contra o decreto",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_emil"
+      ],
+      "source": "witnessed",
+      "event": "E000332",
+      "confidence": "high",
+      "id": "K1315",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000214"
+      }
+    },
+    {
+      "belief": "O Guardião diz que o disco do guarda da porta leste é da Igreja e esquenta quando ele se aproxima; pede permissão para quebrá-lo e que a rainha seja avisada de que continuam a investigá-lo",
+      "about": [
+        "pc_klein",
+        "org_igreja_milis"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1319",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000214"
+      }
+    },
+    {
+      "belief": "No gabinete da rainha, Ulrich e o Guardião mostram o disco de Milis tirado da guarda da porta leste; Ariel mantém Emil na guarda e oferece ao Guardião expor o disco e chamar o templário diante da corte amanhã ou guardá-lo como trunfo contra Milis",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_ariel"
+      ],
+      "source": "witnessed",
+      "event": "E000333",
+      "confidence": "high",
+      "id": "K1323",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000215"
+      }
+    },
+    {
+      "belief": "No gabinete, o Guardião devolve a escolha à rainha: 'sou só um guardião, e eu guardei'; Ariel guarda o disco de Milis na gaveta como trunfo, manda trocar a guarda das portas e procurar outros presentes da capela, e diz que Asura lembra de quem guarda",
+      "about": [
+        "pc_klein",
+        "npc_ariel"
+      ],
+      "source": "witnessed",
+      "event": "E000334",
+      "confidence": "high",
+      "id": "K1332",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000216"
+      }
     }
   ]
 }

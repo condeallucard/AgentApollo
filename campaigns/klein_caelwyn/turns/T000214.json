@@ -1,0 +1,334 @@
+{
+  "turn": "T000214",
+  "session": "S0008",
+  "base_revision": 209,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 830
+  },
+  "player_input": "Ulrich, peço permissão para quebrar com minhas mãos. Isso daí é um presente da Igreja, e pela Rainha, sou protegido por ela. E vocês devem avisar a ela que mesmo assim eles continuam me investigando e ainda colocaram um artefato aqui no próprio castelo real. Ou você pode levar o item se preferir. (O NPC decide e faz.)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_klein",
+    "targets": [
+      "npc_ulrich",
+      "npc_emil"
+    ],
+    "summary": "Klein pede a Ulrich permissão para quebrar o disco de Milis com as mãos, lembra o decreto da rainha e pede que a avisem; ou que Ulrich leve o disco"
+  },
+  "relevant": true,
+  "consulted": [
+    "knows npc_ulrich (K0979: decreto da rainha diante do bispo e do templário; K1296: a inspeção de hoje)",
+    "thread_olhos_de_milis (a Expulsão vigia o herdeiro)",
+    "regra: figurante que decide com consequência ganha ficha (Emil)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: pedido ao camareiro-mor. Ulrich escolhe levar o disco inteiro como prova à rainha (decreto K0979), manda o guarda Emil entregá-lo e o leva junto. Emil, ganhando ficha agora, obedece e conta o que sabe: um templário de capa branca, na capela de Milis da cidade alta, deu o disco anteontem como bênção e pediu que voltasse a contar se esquentasse; não disse o nome. Ulrich registra a porta íntegra e o objeto entregue à coroa, e oferece chamar o Guardião se a rainha quiser ouvi-lo. Decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulrich",
+      "decision": "Recusa quebrar: inteiro, o disco é prova na mesa da rainha; manda Emil entregá-lo, embrulha-o no lenço, pergunta quem deu, leva o guarda junto à rainha hoje e registra a porta íntegra e o objeto entregue à coroa; oferece chamar o Guardião se a rainha quiser ouvi-lo",
+      "uses_knowledge": [
+        "K0979",
+        "K1319"
+      ],
+      "agent_state": {
+        "mood": "grave",
+        "intentions": [
+          "Levar hoje à rainha o disco de Milis e o guarda Emil, como prova contra o decreto",
+          "Chamar o Guardião à torre do relógio se Sua Majestade quiser ouvi-lo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_emil",
+      "decision": "Obedece ao conde: entrega o disco e conta, assustado e sem mentir, que um templário de capa branca lhe deu na capela da cidade alta e pediu que voltasse a contar se esquentasse; diz que esquentou agora, quando o Guardião chegou perto",
+      "uses_knowledge": [
+        "K1318"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Olha para o lado da capela da cidade alta e diz que quer ver o que quem mandou o termômetro faz quando perceber que ele não volta",
+      "uses_knowledge": [],
+      "initiative": true,
+      "agent_state": {
+        "mood": "curioso",
+        "intentions": [
+          "Ver o que Milis faz quando o termômetro não voltar",
+          "Ficar perto de Klein"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_emil.json",
+      "value": {
+        "id": "npc_emil",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Emil",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 428,
+            "season": "outono",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Guarda do palácio de uns vinte e dois anos, barba rala, cota e alabarda da guarda real",
+          "personality": "Cumpridor, assustado com gente grande, honesto",
+          "voice": "Rápido, engole em seco antes de responder",
+          "background": "Guarda da porta leste do Palácio de Prata; vai ao culto na capela de Milis da cidade alta",
+          "earth_background": null,
+          "wants": "Não perder o posto na guarda",
+          "wound": "",
+          "unique": "Jura pela mãe quando tem medo de não ser acreditado",
+          "topics": [
+            "o posto na guarda real e o soldo",
+            "o culto na capela da cidade alta",
+            "a mãe, que mora na cidade baixa"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 9,
+            "CON": 9,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 10,
+            "max": 10,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 200
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "figurante que decide com consequência (entrega o disco e conta quem deu)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "segue na porta leste"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_emil",
+      "item": {
+        "belief": "Um irmão templário de Milis, de capa branca e sol no peito, sem dizer o nome, deu a ele o disco de prata na capela da cidade alta, no dia 15, depois do culto: bênção para quem guarda a porta do palácio; pediu que voltasse à capela para contar se um dia esquentasse",
+        "about": [
+          "org_igreja_milis"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:templário de capa branca"
+      }
+    },
+    {
+      "holder": "npc_ulrich",
+      "item": {
+        "belief": "O Guardião diz que o disco do guarda da porta leste é da Igreja e esquenta quando ele se aproxima; pede permissão para quebrá-lo e que a rainha seja avisada de que continuam a investigá-lo",
+        "about": [
+          "pc_klein",
+          "org_igreja_milis"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_klein"
+      }
+    },
+    {
+      "holder": "pc_klein",
+      "item": {
+        "belief": "Emil, o guarda, recebeu o disco no dia 15 na capela de Milis da cidade alta de um templário de capa branca sem nome, que pediu que voltasse a contar se esquentasse; Ulrich leva o disco e Emil à rainha hoje e pode mandar chamar o Guardião à torre do relógio",
+        "about": [
+          "org_igreja_milis",
+          "npc_ulrich"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_emil"
+      }
+    },
+    {
+      "holder": "_group_guarda_porta_leste",
+      "item": {
+        "belief": "O Guardião denunciou o disco de Milis que Emil levava; o conde Ulrich o levou à rainha com Emil, como prova",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "group": {
+        "who": "o outro guarda da porta leste",
+        "size": 1,
+        "where": "loc_palacio_de_prata"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O disco de detecção da porta leste foi dado ao guarda Emil no dia 15 da primavera de K450, na capela de Milis da cidade alta, por um templário de capa branca sem nome, que pediu que ele voltasse a contar se o disco esquentasse",
+      "about": [
+        "org_igreja_milis",
+        "npc_emil",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "milis",
+        "amuleto",
+        "porta_leste"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na porta leste, o Guardião denuncia o disco de Milis a Ulrich; o camareiro-mor manda o guarda Emil entregá-lo, ouve que um templário de capa branca o deu na capela da cidade alta para saber se esquentasse, e leva o disco e o guarda à rainha como prova contra o decreto",
+      "witnesses": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_emil",
+        "npc_apeiron"
+      ],
+      "actors": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_emil"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "Klein denuncia o disco de Milis a Ulrich e pede para quebrá-lo ou que o levem à rainha. Ulrich o quer inteiro como prova; Emil entrega e conta que um templário de capa branca o deu na capela da cidade alta para saber se esquentasse. Ulrich leva disco e guarda à rainha hoje; pode chamar o Guardião à torre do relógio.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "começo da tarde do dia 17, porta leste do Palácio de Prata",
+    "present": [
+      "pc_klein",
+      "npc_ulrich",
+      "npc_emil",
+      "npc_apeiron"
+    ],
+    "situation": "Ulrich embrulhou o disco de Milis no lenço e vai levá-lo à rainha hoje, com o guarda Emil, que contou do templário de capa branca da capela da cidade alta. O registro diz íntegra e espera a assinatura do Guardião. Treino com Mirabel ao fim da tarde.",
+    "last_image": "O disco de Milis embrulhado no lenço do conde, esfriando"
+  },
+  "menu": {
+    "options": [
+      "Assinar e ir junto com Ulrich: \"Eu vou junto. Quero ver a cara dela quando ouvir.\"",
+      "Assinar e deixar com Ulrich: \"Fala com ela. Eu tenho treino no fim da tarde.\"",
+      "Ir à capela de Milis da cidade alta atrás do templário de capa branca.",
+      "Antes que Emil vá, falar com ele, leve: \"Relaxa. Você não fez nada errado. Só carregou presente de gente mal-educada.\"",
+      "\"Vou dar uma volta pelo palácio. Se tiver mais termômetro por aí, eu acho.\" Varrer o palácio com os Seis Olhos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_klein",
+    "npc_ulrich",
+    "npc_emil",
+    "npc_apeiron",
+    "loc_palacio_de_prata",
+    "org_igreja_milis"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Porta leste do Palácio de Prata, Ars · 🕰️ Dia 17 da primavera de K450, tarde · 📅 treino com Mirabel ao fim da tarde · caravana de sal até o dia 21\n\nKlein não pega a pena. Aponta com o queixo para o peito do guarda da direita.\n\n— Ulrich, peço permissão pra quebrar aquilo com as mãos. — Ele tira as mãos dos bolsos. — O rapaz carrega embaixo da cota um disco da Igreja que esquenta quando eu chego perto. Semana passada não tinha.\n\nO guarda empalidece e leva a mão ao peito de novo, agora sabendo por quê.\n\nKlein continua, sem levantar a voz:\n\n— A rainha disse na frente do templário que ninguém me investiga sem o selo dela. Pelo jeito, continuam investigando. E puseram o brinquedo aqui dentro, no palácio dela. Vocês devem avisar isso a ela. — Encolhe os ombros. — Ou você leva o disco, se preferir.\n\nUlrich fica um instante parado, com a pena no ar. Então pousa a pena na mesinha, com cuidado, como quem guarda uma faca.\n\n— Quebrado, vira caco e boato — diz. — Inteiro, vira prova na mesa de Sua Majestade. — Ele se vira para o guarda. — Emil. Tire.\n\nO rapaz hesita só um batimento. Depois enfia a mão por baixo da cota, puxa o cordão e entrega o disco ao conde. Ulrich o embrulha no próprio lenço sem olhar para o sol gravado.\n\n— Quem te deu isso?\n\n— Um irmão templário, senhor. — Emil engole em seco. — Na capela de Milis da cidade alta, anteontem, depois do culto. Capa branca, o sol no peito. Não disse o nome. Disse que era bênção pra quem guarda a porta do palácio, e que eu voltasse lá pra contar se um dia esquentasse. — Ele olha para Klein e baixa os olhos. — Esquentou agora, quando o Guardião chegou perto. Eu não sabia o que era, juro pela minha mãe.\n\nKlein escuta tudo pelos Seis Olhos. Longe dele, embrulhado no lenço, o fio do disco esfria e volta a dormir.\n\nUlrich manda o outro guarda buscar quem cubra a porta e põe a mão no ombro de Emil, que não é de consolo: é de quem leva o rapaz junto. Depois molha a pena outra vez e escreve no registro, devagar, em voz alta:\n\n— \"Íntegra. Retirado da guarda da porta um objeto de Milis que reage ao Guardião. Entregue à coroa.\" — Ele vira o livro para Klein. — Sua Majestade decretou isso diante do templário, Guardião. Vai querer saber hoje, por mim. Se quiser ouvir o senhor, mando chamar à torre do relógio.\n\nNo alto do arco, Apeiron cruza as pernas e olha para o lado da cidade alta, onde fica a capela.\n\n— Agora o termômetro não volta pra casa — comenta. — Quero ver o que quem mandou faz quando perceber.\n\n1. Assinar e ir junto com Ulrich: \"Eu vou junto. Quero ver a cara dela quando ouvir.\"\n2. Assinar e deixar com Ulrich: \"Fala com ela. Eu tenho treino no fim da tarde.\"\n3. Ir à capela de Milis da cidade alta atrás do templário de capa branca.\n4. Antes que Emil vá, falar com ele, leve: \"Relaxa. Você não fez nada errado. Só carregou presente de gente mal-educada.\"\n5. \"Vou dar uma volta pelo palácio. Se tiver mais termômetro por aí, eu acho.\" Varrer o palácio com os Seis Olhos.\n6. Outra ação (descreva)",
+  "revision_after": 210,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 845,
+    "label": "K450 Primavera 17, 14:05"
+  },
+  "assigned": {
+    "events": [
+      "E000332"
+    ],
+    "knowledge": [
+      "K1314",
+      "K1315",
+      "K1316",
+      "K1317",
+      "K1318",
+      "K1319",
+      "K1320",
+      "K1321"
+    ],
+    "facts": [
+      "F0209"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-21T04:45:22+00:00",
+  "seal": "7e5d623fcb7de12a290d896cb0a242d05af946ad4466e9b4de63848dce9c55d7"
+}

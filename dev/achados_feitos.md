@@ -4,6 +4,28 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-22 · simulação `dev/playtest/relacoes_sim.py` (cópia da klein, T000230 e T000234) · **NPC que entra na cena no turno** ganhava `NPC_MEMORY_IGNORED` com K que o 🫂 do `turn new` nunca mostrou. Resolvido: o aviso vale só para quem estava na cena do `turn new` (`apply.py#_check_npc_decisions`, `seen`), e o `turn add` mostra "🫂 Entram na cena" com o que quem entra quer e lembra (`turns.py#entering_lines`, `memory.npc_lines(present=…)`); teste em `test_knowledge.py`; na simulação, o aviso sumiu do pátio e do casamento.
+- 2026-10-22 · klein_caelwyn T000223 · **O oráculo matou o pedido do jogador por um lugar comum** (resolvido com as decisões do autor pelo pop-up; simulação jogada antes, `dev/playtest/relacoes/transcript.md`). O comum que o PC procura e a demografia sustenta existe: `certo` não vai ao dado (`ORACLE_CERTAIN`, `rules/checks.json#oracle.no_dice`, também no oráculo à mão do turno); o NÃO vale no escopo da pergunta, sem alargar (`gm/dice_and_oracle.md` §1 e §4). Na campanha: retcon só dos fatos (F0210, F0211, F0213 e os K1355–K1358), aprovado pelo jogador; a Casa do Sino é taverna embaixo e casa em cima. Junto, a pedido do autor: **cena íntima sem teto** (`content.md` §1.1; o corte no limiar vira escolha, antes dele segue evasão).
+- 2026-10-21 · Grok Bot, `dante_silverhawk` T000097–T000104 (`origin/mestre-grokbot`, `e9d8e9e`…`3fb2ddb`) · **8 resolvidos**,
+  três com decisão do autor pelo pop-up (as recomendadas); registro em `docs/research/grokbot_dante_t97_t104.md`.
+  - **Grupo sem ficha no teste social (T000104):** `check --dc vs:<categoria> --vs _group_<nome>` (o grupo gravado ou
+    nascido no turno resiste pela categoria).
+  - **Bênção com o patrono só em witnesses (T000102):** recusada (`BLESSING_ACTOR`); o `PATRON_STINGY` traz `--actors`.
+  - **Técnica de obra (T000099–T000101):** limite e contra-jogo só da obra ou da regra; sem contra-jogo na obra,
+    `counter: "nenhum na obra (<fonte>)"` (`swordsmanship.json#technique_mechanics.from_a_work`).
+  - **`@f<n>` em `revelations[].found` (T000099):** o `apply` troca; o `validate` avisa o que sobrou (`MYSTERY_BOARD`).
+  - **`QUEST_SCALE` com dado de antes (T000099):** `resolved_by` `"dado:T…[,T…]"` e `"aliados"`, conferidos pelo engine.
+  - **Rastro de magia (T000098):** `magic.json#trace` (prazo pelo rank, Percepção pelo terço passado, rank lido por quem
+    tem rank igual ou maior, assinatura por quem já sentiu a mana).
+  - **Saída do `train` (T000098):** linha 🎲 com o total; 🏋️ com o nome.
+  - **`TURN_LARGE` no turno composto (T000097):** na cena, o registro de estado não conta; a criação segue contando tudo.
+
+- 2026-10-21 · klein_caelwyn T000211 · **Id de agendado repetido; `--fulfills` achava o errado.** SCH0007–SCH0009
+  estavam duas vezes, escritos à mão no T000142/T000143 (2026-10-11), antes do id do engine (`28b2b2a`, que já não
+  repete). Agora o `--fulfills` fecha o pendente ou vencido com aquele id, e o `apply` recusa id repetido novo
+  (`SCHEDULED_DUP_ID`, só o que o turno acrescenta; o legado fica). Os três repetidos da klein já estão `done`: nada a
+  corrigir no estado. Sem aviso no `validate` (com as duas pontas fechadas, o legado não morde mais).
+
 - 2026-10-20 · Grok Bot, `dante_silverhawk` T000086–T000096 (`origin/mestre-grokbot`, `abbee11`, `53bfb83`, `52042e2`) · **10 resolvidos**
   com as decisões do autor pelo pop-up; registro em `docs/research/grokbot_dante_t86_t93.md`.
   - **Sobrecarga × escala (T000090):** a escala é da ficha; o rank efetivo sobe um degrau só no choque de potência pura,

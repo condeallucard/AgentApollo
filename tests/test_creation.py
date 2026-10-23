@@ -92,10 +92,16 @@ class CreationGapsTest(SandboxCase):
             rep = Report()
             _check_turn_size(self.c, {"intent": {"type": "explore.search"}, "narrative": big, **turn}, rep)
             return rep.warnings[0]["message"]
-        self.assertIn("divida o turno composto", advice())
+        self.assertIn("duas decisões do jogador num turno se dividem", advice())
         self.assertIn("as rolagens já estão neste turno", advice(oracle=[{"question": "chove?"}]))
         self.assertFalse(warned(self.creation(narrative=big)))
         self.assertTrue(warned(self.creation(narrative=big * 2)))
+        # na cena o registro de estado não conta: a montagem honesta não se corta nem se divide (decisão do autor, 2026-10-21;
+        # Grok Bot, dante T000097: 8 eventos e 19 saberes, 31 KB, numa decisão só do jogador)
+        record = [{"type": "social", "summary": f"{n}: " + "a vila conversa sobre a chuva " * 30, "actors": [PC],
+                   "location": "loc_vila", "importance": 2} for n in range(25)]
+        self.assertFalse(warned(self.play(narrative="A chuva cai.", events=record)))
+        self.assertTrue(warned(self.creation(narrative=big, events=record)))  # a criação segue contando tudo
 
     def test_creation_turn_has_no_actor(self):
         """gm/character_creation.md §5: o turno de criação tem intent.actor null (o turn new punha o PC)."""

@@ -64,6 +64,85 @@
         "day": 162011,
         "turn": "T000156"
       }
+    },
+    {
+      "belief": "No gabinete da rainha, Ulrich e o Guardião mostram o disco de Milis tirado da guarda da porta leste; Ariel mantém Emil na guarda e oferece ao Guardião expor o disco e chamar o templário diante da corte amanhã ou guardá-lo como trunfo contra Milis",
+      "about": [
+        "pc_klein",
+        "npc_ulrich",
+        "npc_ariel"
+      ],
+      "source": "witnessed",
+      "event": "E000333",
+      "confidence": "high",
+      "id": "K1324",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000215"
+      }
+    },
+    {
+      "belief": "No dia 17, na porta leste, o Guardião viu que o guarda Emil levava um disco de Milis com trama de detecção de rank Santo que esquenta perto dele; Emil o recebeu no dia 15 na capela da cidade alta de um templário de capa branca sem nome, que pediu que voltasse a contar se esquentasse",
+      "about": [
+        "pc_klein",
+        "org_igreja_milis",
+        "npc_emil"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ulrich",
+      "id": "K1328",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000215"
+      }
+    },
+    {
+      "belief": "No gabinete, o Guardião devolve a escolha à rainha: 'sou só um guardião, e eu guardei'; Ariel guarda o disco de Milis na gaveta como trunfo, manda trocar a guarda das portas e procurar outros presentes da capela, e diz que Asura lembra de quem guarda",
+      "about": [
+        "pc_klein",
+        "npc_ariel"
+      ],
+      "source": "witnessed",
+      "event": "E000334",
+      "confidence": "high",
+      "id": "K1331",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000216"
+      }
+    },
+    {
+      "belief": "O Guardião disse que não gosta de xadrez, só queria ver a cara dela, escolhe o que ela escolher; é só um guardião e guardou",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_klein",
+      "id": "K1335",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000216"
+      }
     }
   ]
 }
