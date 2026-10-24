@@ -66,6 +66,7 @@
 
 ### Pendente
 - Turno meta que corrige a ficha (H3, T1, Fragmento, Schatten) e registra a regra de mesa.
+- **Feito (2026-10-24): turno meta.review T000110** aplicado pelo engine: H3 em `inicial` com o cânone inteiro e o canto da mesa, T1, Schrift (Vollständig = inicial), Olhar do Rei (L14), Schatten (L16), entrada nova Fragmento (L11), Prata da Quietude adormecida (L13) e a regra de mesa `TR0001` Linhagem Quincy em `world/table_rules.json` (`scope: mundo`).
 - **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
 - **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.

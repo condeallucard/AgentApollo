@@ -204,8 +204,8 @@
         "id": "distribuicao_da_alma",
         "kind": "supreme",
         "name": "Distribuição da Alma (Schrift e Auswählen)",
-        "effect": "conceitual (dar e retomar). Um adulto que aceita bebe o sangue dele e recebe uma Letra: até Avançado na contida, Santo na inicial, Rei na total; enquanto a Letra está fora, a mana do rank dela fica reservada (stats.mana.reserved, dom emprestado); quando o portador morre, o fragmento volta com o que ele aprendeu. Auswählen retoma à força: mata os fracos e exaure os fortes. CAR +4",
-        "limitation": "só age sobre quem carrega um fragmento dele; Schrift só em adulto que consente",
+        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento (cura ao entrar e faz o portador Quincy Echt; reserva 5 de mana); a taça = Letra (Schrift, que também dá a Linhagem): até Avançado na contida, Santo na inicial (o Vollständig do portador), Rei na total; enquanto a Letra está fora, a mana do rank dela fica reservada (stats.mana.reserved, dom emprestado); quando o portador morre, o fragmento volta com o que ele aprendeu. Auswählen retoma à força, primeiro dos impuros, mestiços e descendentes, depois dos demais portadores: abaixo de Avançado morre, Avançado ou acima sobrevive esgotado e sem a linhagem, jovem e Santo ou acima fica com parte, velho morre sempre; o que toma ele guarda ou repassa a quem escolhe, que se ergue mais forte; revive os seus cujo corpo está na área e o faz crescer (abilities.heritage Auswählen). CAR +4",
+        "limitation": "age sobre quem carrega um fragmento ou uma Letra dele e sobre quem herdou a Linhagem dele pelo sangue (regra de mesa TR0001); Fragmento e Schrift só em adulto que consente. Fraqueza canônica adormecida, a Prata da Quietude (Bleach cap. 682 p. 5; cap. 684 p. 11): a prata que se forma no coração de quem morre no Auswählen, se entra no sangue dele, tira todos os poderes dele por um momento; nenhum nativo sabe disso, e tirar e refinar essa prata é saber que ninguém tem neste mundo medieval: só vira ameaça por descoberta construída em cena, nunca por conveniência do mestre (decisão do Daniel, rodadas 1–2). O juramento de não tomar dos seus sem consentimento é personagem (profile.wound, F0013), não limite de regra",
         "stage": "contida",
         "mechanics": {
           "CAR": 4
@@ -231,7 +231,7 @@
         "id": "avaliacao",
         "kind": "major",
         "name": "Olhar do Rei",
-        "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta)",
+        "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la (Klub Outside #281; decisão do Daniel, L14)",
         "last_relevant_turn": null
       },
       {
@@ -385,22 +385,25 @@
         "name": "Schrift",
         "discipline": "heranca",
         "stage": "contida",
-        "effect": "dá uma Letra (fragmento de alma) a um adulto que consente; até Avançado na contida",
-        "anchor": "distribuicao_da_alma"
+        "effect": "dá uma Letra (fragmento de alma entalhado com uma inicial = um poder único) a um adulto que consente, que bebe uma taça do sangue dele; a taça é sangue direto e dá também a Linhagem Quincy (Echt). Até Avançado na contida; o estágio inicial da Letra (Santo) é o Vollständig do portador (pilar, asas e halo); Rei na total",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Bleach cap. 543 p. 16 e cap. 565 p. 11–12 (Ritual do Entalhe: a taça de sangue e a inicial); cap. 556 p. 7–9 e cap. 563 p. 13–15 (o Vollständig potencializa o Schrift). Vollständig = Letra em inicial e a taça dá a linhagem: decisões do Daniel (L15, rodada 1; pergunta 5, rodada 4)"
       },
       {
         "name": "Auswählen",
         "discipline": "heranca",
-        "stage": "contida",
-        "effect": "retoma à força o que ele deu (Letra ou fragmento de alma, com ou sem Schrift) de quem o carrega, aliado ou súdito: a luz em coluna mata os fracos (e os velhos) e exaure os fortes; é o tomar sobre os seus que a ferida da outra vida jura não repetir sem consentimento",
-        "anchor": "distribuicao_da_alma"
+        "stage": "inicial",
+        "effect": "retoma à força o que ele deu e o que corre do sangue dele: os alvos primários são os impuros, mestiços e descendentes (Gemischt e Linhagem herdada); depois pode escalar aos demais portadores (fragmento, Letra). A coluna de luz não precisa acertar (quem foge perde mesmo assim) e nenhuma barreira a detém. Régua entre os alvos: abaixo de Avançado morre (a luz arranca a carne ou a prata fica no coração); de Avançado para cima sobrevive esgotado (mana 0, esgotamento_severo) e perde a Linhagem e a Letra; jovem e Santo ou acima fica com parte (perde a Letra, mantém a Linhagem); velho morre sempre. O que toma, ele guarda ou repassa a quem escolhe (Schutzstaffel primeiro, um receptor por alvo tomado), que se ergue mais forte: a Letra do receptor sobe um estágio até o Dante começar a próxima redistribuição. Revive o portador cujo corpo ou restos estejam na área, sem prazo: o fragmento volta a ele e a reserva de mana volta ao Dante; corpo destruído ou perdido não volta. Fortalece o próprio Dante: restaura a mana e tira de si condição ou corte de poder posto por inimigo; libera as reservas dos tomados; as Letras tomadas viram dele (Grimório da Alma, no rank dele); cresce pela força de quem tomou: Avançado = marco menor, Santo = médio, Rei ou acima = maior (progression.json#milestones), vários de uma vez somam por degrau. Declara a natureza (colunas de luz, sinos): uso visto vira fama. Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto; sem canto também funciona. Canto: «Ergam o brasão de prata, o prado cinzento, o caminho circular escondido na luz, o globo ocular de ágata, a língua dourada, a taça do crânio, o caixão dos inimigos de Aden. O que se ergue é o teu coração.» O juramento de não tomar dos seus sem consentimento é do personagem (profile.wound), não limite da regra",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Bleach cap. 537 p. 7–8 (toma dos impuros e faz o poder deles ser dele); cap. 603 p. 12–17 e cap. 604 p. 1–10 (redistribui, revive e fortalece o Schutzstaffel; barreira não detém); cap. 603 p. 17 e cap. 630 p. 14 (fugir da luz não salva); cap. 565 p. 15 e cap. 607 p. 2–3 (fortalece e restaura Yhwach); KO #689 (jovens e fortes ficam com parte); cap. 604 (velhos morrem); ep. 391 (canto, colunas e sinos); ep. 412 (sem canto); ep. 413 (toma o Schrift). Alvos, régua, ganho por degrau, reviver sem prazo com o corpo na área, subida até a próxima redistribuição e troca do canto (Adnyeus → inimigos de Aden): decisões do Daniel, rodadas 1–5 (gm/research/auswahlen_linhagem_quincy.md §0)"
       },
       {
         "name": "Schatten",
         "discipline": "heranca",
         "stage": "contida",
-        "effect": "leva ou traz pela própria sombra quem carrega uma Letra dele, dentro da mesma cidade (teleporte: uso visto vira fama de anomalia)",
-        "anchor": "bolso_do_viajante"
+        "effect": "leva ou traz pela própria sombra quem carrega uma Letra dele, dentro da mesma cidade (teleporte: uso visto vira fama de anomalia); pode dar a sombra (a viagem pela sombra) a quem recebeu o sangue dele e aos soldados dele",
+        "anchor": "bolso_do_viajante",
+        "canon": "Klub Outside #937 (a sombra é poder exclusivo de Yhwach, que ele dá a outros); dar a quem recebeu o sangue e aos soldados (como o Wandenreich no anime, leitura do Daniel não confirmada pelo wiki): decisão de mesa do Daniel (L16, rodadas 4–5)"
       },
       {
         "name": "Blut Vene",
@@ -502,6 +505,14 @@
         "discipline": "cura",
         "stage": "contida",
         "effect": "restaura o próprio corpo e os sentidos"
+      },
+      {
+        "name": "Fragmento",
+        "discipline": "heranca",
+        "stage": "contida",
+        "anchor": "distribuicao_da_alma",
+        "effect": "um adulto que consente recebe um fragmento da alma dele pelo sangue (uma gota; a taça inteira é a Letra). Ao entrar, o fragmento cura uma ferida ou condição que a alma da pessoa não curava sozinha (Cura do rank-âncora, magic.json#healing_table) e faz o portador Quincy Echt (Linhagem Quincy, regra de mesa TR0001; no NPC, traço linhagem_quincy com source dom:pc_dante). Reserva 5 de mana por fragmento (custo de Iniciante, stats.mana.reserved). Na morte do portador, volta com o que ele aprendeu (Grimório da Alma) e a reserva sai. Não sobe a mana máxima de quem recebe (magic.json#maturation_rule). Separado da Letra",
+        "canon": "Bleach cap. 565 p. 2–6 (o fragmento cura o que a alma não cura sozinha e volta na morte com o que o portador sabia); forma, Echt, reserva de 5 e mana máxima: decisões do Daniel (L11; rodadas 1, 4 e 5)"
       }
     ],
     "languages": [
