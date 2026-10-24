@@ -10,19 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar ao Rei, em sentir, o homem que foi ao castelo",
+    "Vigiar quem vem do castelo",
     "Treinar o Blut Vene que agora sabe a forma",
     "Guardar o rei"
   ],
-  "mood": "desperta, com o sonho ainda nas mãos",
+  "mood": "alerta e serena",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000136",
-    "decision": "Vigia o salão até a madrugada com a mana aberta: o homem bebe pouco e conta quem entra e sai; antes do sol, deixa moeda na mesa e sai pela porta da rua, na direção do castelo. Ela não o segue, para não largar o Rei, e guarda tudo para lhe devolver em sentir ao acordar",
+    "turn": "T000137",
+    "decision": "Devolve ao Rei em sentir o homem do salão, um alerta frio apontado ao castelo; e do sonho, pertença calma. No desjejum fica à porta do salão, olhos nos que entram",
     "uses_knowledge": [
-      "K1022"
+      "K1073",
+      "K1075"
     ]
   },
   "reflections": [],

@@ -1,32 +1,34 @@
 {
   "location": "loc_estalagem_porta_sul",
-  "time_label": "noite do dia 17, Estalagem da Porta do Sul, Wishiru",
+  "time_label": "Primavera 18, manhã",
   "present": [
     "pc_dante",
-    "npc_otto",
+    "npc_edric",
+    "npc_hugo",
+    "npc_ivo",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Amanhecer do dia 18 em Wishiru, Estalagem da Porta do Sul: Dante acorda; Otto e Mila trazem do sonho o que são os Quincy e quem é o Rei; um homem da casa do castelão vigiou o salão à noite e saiu antes do sol rumo ao castelo; Bastien encapuzado na carroça sob Otto",
+  "situation": "Manhã do dia 18, salão da Estalagem da Porta do Sul: desjejum; Dante contou a Edric do homem do castelo; chegou o convite de cera verde: ceia no castelo esta noite e audiência na manhã do dia 19; Hugo come longe; Ivo recusado como precursor; Mila à porta, Otto no pátio com a carroça",
   "recent": [
-    "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric",
     "Dante conta a Edric o nome de Ansgar Rhein, a frase 'o senhor quer a estrada assim' e a palavra pessoal dada; deixa a estratégia com o pai; e desabafa contra a viscondessa, dizendo que não fica onde não é bem-vindo",
     "Dante aperta a mão com condição: pede desculpas pelo tom, esclarece que não é ameaça nem abandono, é aviso para o pai ter os olhos abertos sobre Greta, que o alfineta e manobra para Hugo levar vantagem",
     "Dante quer avisar o pai, amigável, da nova manobra de Greta que vem a caminho; o Todo-Poderoso contido só vê segundos à frente e não alcança, mas Aden dá a pequena bênção sem pedido: mostra-lhe a carta na estrada",
-    "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)"
+    "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)",
+    "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão"
   ],
-  "last_image": "Primeira luz sobre os telhados de Wishiru, e o castelo dos Eurus ainda escuro no alto",
+  "last_image": "O lacre verde partido sobre a mesa do desjejum, ao lado do pão",
   "pending_menu": {
     "options": [
-      "Ouvir pela ligação o que Mila traz da noite e o que os dois sentem do sonho.",
-      "Descer ao desjejum com o pai e contar do homem do castelo.",
-      "Treinar Otto e Mila no pátio antes do desjejum, agora que sabem a forma (sem mana à vista de estranhos).",
-      "Ver Bastien na carroça e dizer que o castelo já sabe que a coluna chegou.",
-      "Esperar a resposta do castelão sobre a audiência, sem se mostrar."
+      "Mostrar ao pai, sem palavra, o lacre verde ao lado da lembrança da guia: é a mesma cera.",
+      "Preparar a ceia com o pai: quem fala, o que se cala, onde ficam Otto e Mila.",
+      "Ir até Hugo e dizer que ele vai à ceia como filho da casa, não como guarda.",
+      "Passar a manhã treinando Otto e Mila fora da vista de estranhos.",
+      "Ir à carroça avisar Bastien de que a ceia é no castelo e que ele fica guardado."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000136"
+    "served_turn": "T000137"
   },
   "pending_question": null,
-  "updated_turn": "T000136"
+  "updated_turn": "T000137"
 }

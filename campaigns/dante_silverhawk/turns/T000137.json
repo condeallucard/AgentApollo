@@ -1,0 +1,345 @@
+{
+  "turn": "T000137",
+  "session": "S0005",
+  "base_revision": 132,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 360
+  },
+  "player_input": "Ouvir pela ligação o que Mila traz da noite e o que os dois sentem do sonho. Depois descer, depois de um belo banho e ficar extremamente bonito (personagem bonitão nunca comentado na mesa), ao desjejum com o pai e contar do homem do castelo.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Chega do castelo, nesta manhã do dia 18, a resposta do castelão com o dia da audiência?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ivo entregou a carta ao porteiro do castelo na tarde do dia 17; homem do castelo contou a coluna à noite",
+      "roll": 7,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000039"
+    }
+  ],
+  "resolution": "Oráculo provável d100=7 SIM excepcional: convite para a ceia hoje e audiência amanhã; o lacre do castelo é verde (mesma cera da guia); fora de cena: ancião separa pacto da estrada velha, Hugo sabe de E000047 por um homem da coluna, Leon sabe do interrogatório por um guarda",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Devolve ao Rei em sentir o homem do salão, um alerta frio apontado ao castelo; e do sonho, pertença calma. No desjejum fica à porta do salão, olhos nos que entram",
+      "uses_knowledge": [
+        "K1073",
+        "K1075"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "alerta e serena",
+        "intentions": [
+          "Vigiar quem vem do castelo",
+          "Treinar o Blut Vene que agora sabe a forma",
+          "Guardar o rei"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Devolve ao Rei, do sonho, uma vontade de menino de mostrar o passo; fica no pátio junto da carroça enquanto o Rei come",
+      "uses_knowledge": [
+        "K1072",
+        "K1074"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ordem de Dante: guardar a carroça do escrivão",
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Olha o filho descer como quem olha um estandarte, e não diz nada disso. Do homem do castelo: que conte; o castelão já sabe da coluna pela carta de Ivo, e quem manda contar quer ver medo, então não verá. Quando o pajem do castelo chega com o lacre, lê, e responde de pé que a Casa Silverhawk aceita a ceia e a audiência",
+      "uses_knowledge": [
+        "K1070",
+        "K1056"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "satisfeito e frio",
+        "intentions": [
+          "Ir à ceia no castelo esta noite com os filhos, sem mostrar nada",
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro, ver quem empalidece",
+          "Ler e responder ele mesmo a carta de Greta"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Entra do estábulo para comer, cheirando a cavalo, e vê o irmão: fica um instante parado com a tigela na mão, depois senta longe e come sem dizer nada",
+      "uses_knowledge": [
+        "K1035"
+      ],
+      "motive": [
+        "pc_dante"
+      ],
+      "agent_state": {
+        "mood": "amargo e calado",
+        "intentions": [
+          "Guardar os cinco",
+          "Saber o que o branco do criado quer dizer"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Ao ver o pajem do castelo, oferece-se a Edric para ir antes à ceia como mestre conhecido da casa; Edric recusa: vai com a família",
+      "uses_knowledge": [],
+      "motive": [
+        "i2"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "No Solar, passa o dia no arquivo da casa relendo os pactos antigos com os Eurus, para que a casa sobreviva a Wishiru; separa um que fala da estrada velha",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "preocupado",
+        "intentions": [
+          "Que a casa sobreviva a Wishiru",
+          "Mandar a Edric o pacto antigo da estrada velha se servir"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Na estrada, um dos homens da coluna que servia à mesa no Solar no dia 12 lhe conta de passagem que a mãe admitiu não vir a Wishiru e que Isolde não passaria da porta dela; Hugo engole",
+      "uses_knowledge": [
+        "K1035"
+      ],
+      "motive": [
+        "E000047"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "No Solar, ouve de um guarda que voltou do marco que Hugo interrogou o escrivão e não arrancou nada ('lá me matam devagar'); anota, e quer perguntar ao terceiro quando ele voltar o que o escrivão disse depois",
+      "uses_knowledge": [],
+      "motive": [
+        "E000167"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Perguntar ao terceiro o que o escrivão disse em Wishiru"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0020",
+        "day": 162018,
+        "description": "Ceia no castelo dos Eurus em Wishiru: o castelão recebe o Visconde Silverhawk e os filhos à mesa, na véspera da audiência",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_wishiru_cidade",
+          "actors": [
+            "npc_edric",
+            "pc_dante",
+            "npc_hugo"
+          ]
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0021",
+        "day": 162019,
+        "description": "Audiência no salão grande do castelo dos Eurus: a Casa Silverhawk lê o contrato com os Goldhart e Edric diz o herdeiro diante do castelão",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_wishiru_cidade",
+          "actors": [
+            "npc_edric",
+            "pc_dante",
+            "npc_hugo"
+          ]
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pela ligação, Mila devolve em sentir: o homem do salão contou quem entrava e saía, quantos de branco e de cota, e saiu antes do sol rumo ao castelo; do sonho, os dois devolvem pertença, sem medo, e Otto uma vontade inquieta de mostrar o passo",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "No desjejum o terceiro contou baixo: um homem da casa do castelão vigiou o salão à noite contando quem entrava e saía e subiu ao castelo antes do sol",
+        "about": [
+          "loc_estalagem_porta_sul"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Chega do castelo, nesta manhã do dia 18, a resposta do castelão com o dia da audiência? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A cera do castelo dos Eurus em Wishiru é verde: o convite do castelão para a ceia do dia 18 e a audiência do dia 19 veio com o mesmo lacre verde sem desenho da guia de Bastien",
+      "about": [
+        "loc_wishiru_cidade"
+      ],
+      "tags": [
+        "lacre_verde",
+        "thread_lacre_verde",
+        "wishiru"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante desce ao desjejum depois do banho, cabelo loiro solto até a cintura com a fita vermelha, casaco branco e capa bordô: a estalagem baixa meio tom, a criada erra o passo, e mercadores do Sul param a colher no ar (feito casual da ficha, CAR 24)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do castelo dos Eurus chega à estalagem com carta de cera verde: o castelão convida o Visconde Silverhawk e os filhos para cear no castelo esta noite, e recebe a casa em audiência no salão grande na manhã do dia 19 (oráculo provável d100=7, SIM excepcional)",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "Primavera 18, manhã",
+    "situation": "Manhã do dia 18, salão da Estalagem da Porta do Sul: desjejum; Dante contou a Edric do homem do castelo; chegou o convite de cera verde: ceia no castelo esta noite e audiência na manhã do dia 19; Hugo come longe; Ivo recusado como precursor; Mila à porta, Otto no pátio com a carroça",
+    "last_image": "O lacre verde partido sobre a mesa do desjejum, ao lado do pão",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_ivo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Mostrar ao pai, sem palavra, o lacre verde ao lado da lembrança da guia: é a mesma cera.",
+      "Preparar a ceia com o pai: quem fala, o que se cala, onde ficam Otto e Mila.",
+      "Ir até Hugo e dizer que ele vai à ceia como filho da casa, não como guarda.",
+      "Passar a manhã treinando Otto e Mila fora da vista de estranhos.",
+      "Ir à carroça avisar Bastien de que a ceia é no castelo e que ele fica guardado."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_mila",
+    "npc_otto",
+    "npc_edric",
+    "npc_hugo",
+    "npc_ivo",
+    "npc_anciao_velho",
+    "npc_leon"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 133,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 450,
+    "label": "K450 Primavera 18, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000194",
+      "E000195"
+    ],
+    "knowledge": [
+      "K1076",
+      "K1077",
+      "K1078",
+      "K1079"
+    ],
+    "facts": [
+      "F0088",
+      "F0089"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T17:52:38+00:00",
+  "seal": "a8c8708bb485e3726542c98df975f7135a286e7487d0511c2675440eb72c70bf"
+}

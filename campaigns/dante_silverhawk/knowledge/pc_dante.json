@@ -4948,6 +4948,43 @@
         "day": 162016,
         "turn": "T000135"
       }
+    },
+    {
+      "belief": "Dante desce ao desjejum depois do banho, cabelo loiro solto até a cintura com a fita vermelha, casaco branco e capa bordô: a estalagem baixa meio tom, a criada erra o passo, e mercadores do Sul param a colher no ar (feito casual da ficha, CAR 24)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000194",
+      "confidence": "high",
+      "id": "K1076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "Pela ligação, Mila devolve em sentir: o homem do salão contou quem entrava e saía, quantos de branco e de cota, e saiu antes do sol rumo ao castelo; do sonho, os dois devolvem pertença, sem medo, e Otto uma vontade inquieta de mostrar o passo",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "secret": true,
+      "id": "K1078",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000137"
+      }
     }
   ]
 }

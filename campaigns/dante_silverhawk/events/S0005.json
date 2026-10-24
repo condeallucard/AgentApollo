@@ -3125,6 +3125,46 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce ao desjejum depois do banho, cabelo loiro solto até a cintura com a fita vermelha, casaco branco e capa bordô: a estalagem baixa meio tom, a criada erra o passo, e mercadores do Sul param a colher no ar (feito casual da ficha, CAR 24)",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000194",
+      "turn": "T000137",
+      "day": 162017,
+      "minute": 450,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do castelo dos Eurus chega à estalagem com carta de cera verde: o castelão convida o Visconde Silverhawk e os filhos para cear no castelo esta noite, e recebe a casa em audiência no salão grande na manhã do dia 19 (oráculo provável d100=7, SIM excepcional)",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000195",
+      "turn": "T000137",
+      "day": 162017,
+      "minute": 450,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

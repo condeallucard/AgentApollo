@@ -18,8 +18,8 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000129",
-    "decision": "Ao entrar na cidade, leva ele mesmo a carta ao castelão até a porta do castelo e volta à estalagem antes da ceia; diz a Edric que a entregou ao porteiro",
+    "turn": "T000137",
+    "decision": "Ao ver o pajem do castelo, oferece-se a Edric para ir antes à ceia como mestre conhecido da casa; Edric recusa: vai com a família",
     "uses_knowledge": []
   },
   "reflections": [
@@ -39,6 +39,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000102",
-  "static_decisions": 0
+  "last_appearance_turn": "T000137",
+  "static_decisions": 1
 }

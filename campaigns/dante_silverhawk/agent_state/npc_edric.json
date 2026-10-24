@@ -49,21 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Ler e responder ele mesmo a carta de Greta quando chegar",
-    "Na audiência: Hugo de pé atrás, com os homens; ao lado do visconde, o herdeiro",
-    "Calar o nome de Ansgar até a audiência"
+    "Ir à ceia no castelo esta noite com os filhos, sem mostrar nada",
+    "Na audiência do dia 19: ler o contrato, dizer herdeiro, ver quem empalidece",
+    "Ler e responder ele mesmo a carta de Greta"
   ],
-  "mood": "cansado, firme",
+  "mood": "satisfeito e frio",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000135",
-    "decision": "Não pergunta como o filho sabe, como no gabinete (aceitou o silêncio sobre a carta antes). Ri curto, sem alegria: então ela escreveu. Decide: lê a carta quando chegar, responde ele mesmo, e na audiência Hugo fica de pé atrás dele, com os homens, como na coluna; o lugar ao lado do visconde é do herdeiro que vai nomear. Agradece o aviso, e manda o filho dormir",
+    "turn": "T000137",
+    "decision": "Olha o filho descer como quem olha um estandarte, e não diz nada disso. Do homem do castelo: que conte; o castelão já sabe da coluna pela carta de Ivo, e quem manda contar quer ver medo, então não verá. Quando o pajem do castelo chega com o lacre, lê, e responde de pé que a Casa Silverhawk aceita a ceia e a audiência",
     "uses_knowledge": [
-      "K0155",
-      "K1066",
-      "K0157"
+      "K1070",
+      "K1056"
     ]
   },
   "reflections": [
@@ -95,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000135",
+  "last_appearance_turn": "T000137",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

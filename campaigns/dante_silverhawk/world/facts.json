@@ -1570,6 +1570,38 @@
         "day": 162017,
         "by": "event"
       }
+    },
+    {
+      "id": "F0088",
+      "statement": "Chega do castelo, nesta manhã do dia 18, a resposta do castelão com o dia da audiência? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0089",
+      "statement": "A cera do castelo dos Eurus em Wishiru é verde: o convite do castelão para a ceia do dia 18 e a audiência do dia 19 veio com o mesmo lacre verde sem desenho da guia de Bastien",
+      "about": [
+        "loc_wishiru_cidade"
+      ],
+      "tags": [
+        "lacre_verde",
+        "thread_lacre_verde",
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162017,
+        "by": "event"
+      }
     }
   ]
 }

@@ -3,7 +3,7 @@
     "day": 162017,
     "minute": 360
   },
-  "turns_since_npc_initiative": 6,
+  "turns_since_npc_initiative": 7,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -309,9 +309,43 @@
         ]
       },
       "agenda": true
+    },
+    {
+      "id": "SCH0020",
+      "day": 162018,
+      "description": "Ceia no castelo dos Eurus em Wishiru: o castelão recebe o Visconde Silverhawk e os filhos à mesa, na véspera da audiência",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_wishiru_cidade",
+        "actors": [
+          "npc_edric",
+          "pc_dante",
+          "npc_hugo"
+        ]
+      },
+      "at": "noite",
+      "agenda": true
+    },
+    {
+      "id": "SCH0021",
+      "day": 162019,
+      "description": "Audiência no salão grande do castelo dos Eurus: a Casa Silverhawk lê o contrato com os Goldhart e Edric diz o herdeiro diante do castelão",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_wishiru_cidade",
+        "actors": [
+          "npc_edric",
+          "pc_dante",
+          "npc_hugo"
+        ]
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,

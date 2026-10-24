@@ -2072,6 +2072,43 @@
         "day": 162016,
         "turn": "T000135"
       }
+    },
+    {
+      "belief": "Um pajem do castelo dos Eurus chega à estalagem com carta de cera verde: o castelão convida o Visconde Silverhawk e os filhos para cear no castelo esta noite, e recebe a casa em audiência no salão grande na manhã do dia 19 (oráculo provável d100=7, SIM excepcional)",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K1077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No desjejum o terceiro contou baixo: um homem da casa do castelão vigiou o salão à noite contando quem entrava e saía e subiu ao castelo antes do sol",
+      "about": [
+        "loc_estalagem_porta_sul"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1079",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000137"
+      }
     }
   ]
 }

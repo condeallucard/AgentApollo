@@ -10,17 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar os cinco na estrada",
+    "Guardar os cinco",
     "Saber o que o branco do criado quer dizer"
   ],
-  "mood": "desconfiado",
+  "mood": "amargo e calado",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000125",
-    "decision": "Senta-se ao fogo dos criados, ao lado de Otto, e pergunta quem lhe deu o direito de vestir branco como filho de senhor; Otto responde com piada e não diz nada; Hugo não ri",
-    "uses_knowledge": []
+    "turn": "T000137",
+    "decision": "Na estrada, um dos homens da coluna que servia à mesa no Solar no dia 12 lhe conta de passagem que a mãe admitiu não vir a Wishiru e que Isolde não passaria da porta dela; Hugo engole",
+    "uses_knowledge": [
+      "K1035"
+    ]
   },
   "reflections": [
     {
@@ -44,5 +46,5 @@
   "last_appearance_turn": "T000104",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 1
 }

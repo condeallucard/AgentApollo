@@ -19,10 +19,11 @@
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000136",
-    "decision": "Dorme encostado na roda da carroça, como ordenado; acorda com o sonho do passo nas pernas e o nome do Rei na boca, e passa a madrugada pondo o peso nos pés como no sonho, sem sair do pátio",
+    "turn": "T000137",
+    "decision": "Devolve ao Rei, do sonho, uma vontade de menino de mostrar o passo; fica no pátio junto da carroça enquanto o Rei come",
     "uses_knowledge": [
-      "K1023"
+      "K1072",
+      "K1074"
     ]
   },
   "reflections": [],

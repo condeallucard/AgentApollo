@@ -4,18 +4,18 @@
   "plan": null,
   "intentions": [
     "Que a casa sobreviva a Wishiru",
-    "Que a estrada se encha de novo"
+    "Mandar a Edric o pacto antigo da estrada velha se servir"
   ],
-  "mood": "frio, satisfeito com a conta",
+  "mood": "preocupado",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000125",
-    "decision": "No Solar, conta à mesa da vila quanto a casa deve e a quem; nada que chegue a Dante na estrada",
+    "turn": "T000137",
+    "decision": "No Solar, passa o dia no arquivo da casa relendo os pactos antigos com os Eurus, para que a casa sobreviva a Wishiru; separa um que fala da estrada velha",
     "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000104",
-  "static_decisions": 1
+  "last_appearance_turn": "T000137",
+  "static_decisions": 0
 }
