@@ -1,0 +1,274 @@
+{
+  "turn": "T000118",
+  "session": "S0005",
+  "base_revision": 113,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1200
+  },
+  "player_input": "Se Aden confirmar que querem. Dizer que a hora é agora: — Então não espero Wishiru. Sentem-se. O que eu vou dar não se devolve.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Aden confirma que Otto e Mila querem; Dante decide que a hora é agora e dá a cada um uma gota do próprio sangue, o Fragmento"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aden confirma o querer; Otto e Mila recebem o Fragmento por uma gota de sangue de livre vontade (consent), viram Quincy Echt (TR0001); 10 de mana de Dante reservados; nenhuma ferida para curar na ficha deles; dormem no quarto da guarda até a entrega dos casacos",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Confirma ao filho, do canto: os dois querem; não é só gratidão, é querer",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
+      "uses_knowledge": [
+        "K0991"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "desperto por dentro, sem palavras"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
+      "uses_knowledge": [
+        "K0992"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "desperto por dentro, sem palavras"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_mila.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue (uma gota) na noite do dia 13 da primavera de K450: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000118"
+      },
+      "reason": "dom:pc_dante (Fragmento, TR0001; consentimento no T000118)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_mila",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_mila (TR0001, reserva 5, Q2)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_otto.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue (uma gota) na noite do dia 13 da primavera de K450: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000118"
+      },
+      "reason": "dom:pc_dante (Fragmento, TR0001; consentimento no T000118)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_otto",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_otto (TR0001, reserva 5, Q2)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -10,
+      "reason": "reserva dos dois Fragmentos (lent_power): atual não passa do máximo menos o emprestado"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Bebi uma gota do sangue de Dante na noite do dia 13: carrego um fragmento da alma dele. Sinto a mana dos outros, ele me vê onde eu estiver, e a minha vida é dele; ninguém pode saber",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Bebi uma gota do sangue de Dante na noite do dia 13: carrego um fragmento da alma dele. Sinto a mana dos outros, ele me vê onde eu estiver, e a minha vida é dele; ninguém pode saber",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Dei o Fragmento pelo sangue a Otto e a Mila, de livre vontade dos dois: são os primeiros Quincy Echt deste mundo; reserva de 5 de mana cada",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Dante deu o Fragmento pelo sangue a Otto e a Mila, e os dois quiseram: os primeiros da casa dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 13, no quarto de Dante, com o quarto fechado às vozes por Aden, Dante dá a Otto e a Mila uma gota do próprio sangue: os dois recebem o Fragmento e se tornam Quincy Echt",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "public_summary": "Ninguém de fora viu nem ouviu nada"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ensinar-lhes os nomes antes de dormirem: — Isto que vocês sentem tem nome. Blut. Reishi. Na minha língua, vocês são Quincy. Lá fora, ninguém ouve esta palavra.",
+      "Mandar dormir e vigiar o sono deles: — Durmam aqui. Eu fico de pé. O que vierem ver no sono é meu, e é de vocês agora.",
+      "Perguntar a Aden o que eles vão sonhar: Pai, o que um fragmento mostra na primeira noite?",
+      "Dar a primeira ordem como Quincy: — Na estrada, vocês sentem a mana de cada homem da coluna. Quem tiver mais do que deveria, me dizem.",
+      "Ir ver as costureiras sozinho: deixar os dois descansando e descer à sala de costura para ver os casacos brancos sendo feitos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 114,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1230,
+    "label": "K450 Primavera 13, 20:30"
+  },
+  "assigned": {
+    "events": [
+      "E000185"
+    ],
+    "knowledge": [
+      "K1003",
+      "K1004",
+      "K1005",
+      "K1006",
+      "K1007",
+      "K1008",
+      "K1009",
+      "K1010"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T06:05:24+00:00",
+  "seal": "c882a8af2cbd6712699b67d80202443b8ca1fa7f71f6030b66b3efb3c9cf80c6"
+}

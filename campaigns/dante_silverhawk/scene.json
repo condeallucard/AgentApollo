@@ -9,24 +9,24 @@
   ],
   "situation": "Mago enforcado na ponte na manhã do dia 13; os cinco na estrada sob Hugo, na conta de Dante; Leon sabe pelos mercadores que o portão dos Eurus lucra com a estrada vazia e o castelo sabe (R4), e um mercador leva a Wishiru a notícia da forca; partida para Wishiru na madrugada do dia 14 com Otto e a coluna; Edric pergunta a Dante o que vai na carroça (Bastien, Ivo, a guia)",
   "recent": [
-    "Retcon: tirar a crença true do E000180 (K0965–K0969) e ensinar a cada testemunha o que viu do enforcamento",
     "Dante diz ao pai que Bastien vai a Wishiru encapuzado na carroça, porque quem paga o escrivão vai querer saber onde ele está",
     "Dante leva Otto a um lugar privado para conversar, com Mila de guarda na porta, e diz a Aden que está chegando a hora do Rei Quincy começar aos poucos",
     "Dante manda Otto acordar as costureiras do Solar para fazer dois casacos brancos como o dele, com capa e capuz, antes da luz; depois fala com Otto e Mila juntos",
-    "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto"
+    "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto",
+    "Aden confirma que Otto e Mila querem; Dante decide que a hora é agora e dá a cada um uma gota do próprio sangue, o Fragmento"
   ],
   "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
   "pending_menu": {
     "options": [
-      "Dizer que a hora é agora: — Então não espero Wishiru. Sentem-se. O que eu vou dar não se devolve.",
-      "Selar com uma palavra e mandar dormir: — Lembrem o que disseram. Durmam. Amanhã, de branco, vocês andam ao meu lado.",
-      "Perguntar a Aden em pensamento: Pai, eles querem. Já é querer, ou ainda é gratidão?",
-      "Dar a Mila uma ordem para a estrada: — Mila. Na estrada, o escrivão é teu. Ninguém fala com ele, nem Hugo, sem passar por ti.",
-      "Perguntar a Otto o que ele viu: — Otto. Naquela noite, onde você estava? Não minta para mim agora."
+      "Ensinar-lhes os nomes antes de dormirem: — Isto que vocês sentem tem nome. Blut. Reishi. Na minha língua, vocês são Quincy. Lá fora, ninguém ouve esta palavra.",
+      "Mandar dormir e vigiar o sono deles: — Durmam aqui. Eu fico de pé. O que vierem ver no sono é meu, e é de vocês agora.",
+      "Perguntar a Aden o que eles vão sonhar: Pai, o que um fragmento mostra na primeira noite?",
+      "Dar a primeira ordem como Quincy: — Na estrada, vocês sentem a mana de cada homem da coluna. Quem tiver mais do que deveria, me dizem.",
+      "Ir ver as costureiras sozinho: deixar os dois descansando e descer à sala de costura para ver os casacos brancos sendo feitos."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000117"
+    "served_turn": "T000118"
   },
   "pending_question": null,
-  "updated_turn": "T000117"
+  "updated_turn": "T000118"
 }

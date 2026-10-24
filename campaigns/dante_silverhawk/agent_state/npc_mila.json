@@ -12,19 +12,19 @@
   "intentions": [
     "Cruzar a linha quando Dante oferecer"
   ],
-  "mood": "tocada e desconcertada pelo gentil, firme",
+  "mood": "desperto por dentro, sem palavras",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000117",
-    "decision": "Não pergunta o que é. Liga a coisa à Noite das Flechas Azuis e à luz azul que viu; responde curto que a vida dela já é dele desde a fera, e que gentil ninguém nunca a chamou",
+    "turn": "T000118",
+    "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
     "uses_knowledge": [
       "K0991"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000107",
+  "last_appearance_turn": "T000118",
   "static_decisions": 0
 }

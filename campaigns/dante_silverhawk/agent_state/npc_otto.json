@@ -12,19 +12,19 @@
   "intentions": [
     "Cruzar a linha quando Dante oferecer"
   ],
-  "mood": "sério por baixo do humor",
+  "mood": "desperto por dentro, sem palavras",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000117",
-    "decision": "Não pergunta o que é. Pensa na luz azul daquela noite e no que viu de baixo da carroça; diz, com o meio sorriso do 'meu senhor', que o motivo óbvio ele sabe desde os seis anos, e que a boca dele é a porta mais fechada do Solar",
+    "turn": "T000118",
+    "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
     "uses_knowledge": [
       "K0992"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000107",
+  "last_appearance_turn": "T000118",
   "static_decisions": 0
 }
