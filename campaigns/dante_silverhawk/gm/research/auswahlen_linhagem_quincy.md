@@ -54,7 +54,18 @@
 - Pergunta 5 respondida por tabela: a taça da Letra é sangue direto, então dá a linhagem (Echt) junto.
 - Pergunta 7 = L10.
 
-### Pendente do Daniel (rodada 5)
+### Rodada 5 · 2026-10-24
+- **Q2:** o fragmento reserva mana (5 por fragmento, custo de Iniciante); a mana do Dante pode passar de 4000 com o crescimento.
+- **Q4:** o fragmento não aumenta a mana máxima de quem recebe (`magic.json#maturation_rule`); a força vem da absorção do ambiente.
+- **Q8:** Ransōtengai em **Vento**.
+- **Q9:** o mundo de fora fala o que sabe; o Dante dá os nomes em alemão aos seus (exceção de mesa ao `names_are_pc_vocabulary`, para manter a temática).
+- **Q11:** a subida de estágio da Letra pela redistribuição dura até o fim do arco, isto é, até o Dante começar uma redistribuição de novo.
+- **Q12:** sim, pedir ao Claude o ajudante local (§4), só em `campaigns/dante_silverhawk/gm/tools/`; o Daniel o aciona em paralelo.
+- **L16 conferência:** a sombra dada a outros tem fonte (KO #937, §2); "soldados do Wandenreich usam a sombra" é leitura do Daniel, não confirmada pela página Silbern/Schatten Bereich do wiki (que só fala da dimensão). Aplica-se como decisão de mesa.
+- **Q10 (onde registrar), decisão do Demiurgus:** `world/table_rules.json` se o engine aceitar o escopo de mundo; senão `world/facts.json`.
+
+### Pendente
+- Turno meta que corrige a ficha (H3, T1, Fragmento, Schatten) e registra a regra de mesa.
 - **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
 - **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.
