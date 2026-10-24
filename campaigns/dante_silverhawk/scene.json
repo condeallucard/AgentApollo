@@ -3,29 +3,30 @@
   "time_label": "noite do dia 13, gabinete de Edric, véspera da partida a Wishiru",
   "present": [
     "pc_dante",
-    "npc_edric",
+    "npc_otto",
+    "npc_mila",
     "npc_aden"
   ],
   "situation": "Mago enforcado na ponte na manhã do dia 13; os cinco na estrada sob Hugo, na conta de Dante; Leon sabe pelos mercadores que o portão dos Eurus lucra com a estrada vazia e o castelo sabe (R4), e um mercador leva a Wishiru a notícia da forca; partida para Wishiru na madrugada do dia 14 com Otto e a coluna; Edric pergunta a Dante o que vai na carroça (Bastien, Ivo, a guia)",
   "recent": [
-    "Corte do Adeus recebe vantagem sem contra-jogo inventado (decisão 5 do Daniel)",
     "Ficha corrigida pelo cânone do Auswählen e regra de mesa Linhagem Quincy (decisões do Daniel, rodadas 1-5)",
     "Meta: TR0001 libera os nomes alemães a portadores do dom e da linhagem do Dante",
     "Retcon: tirar a crença true do E000180 (K0965–K0969) e ensinar a cada testemunha o que viu do enforcamento",
-    "Dante diz ao pai que Bastien vai a Wishiru encapuzado na carroça, porque quem paga o escrivão vai querer saber onde ele está"
+    "Dante diz ao pai que Bastien vai a Wishiru encapuzado na carroça, porque quem paga o escrivão vai querer saber onde ele está",
+    "Dante leva Otto a um lugar privado para conversar, com Mila de guarda na porta, e diz a Aden que está chegando a hora do Rei Quincy começar aos poucos"
   ],
   "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
   "pending_menu": {
     "options": [
-      "Ficar com Otto: — Otto. Fica. Antes da estrada, quero falar contigo a sós.",
-      "Chamar Mila da porta: — Mila. Quantos nesta casa sabem que o escrivão vai conosco?",
-      "Perguntar a Edric sobre Wishiru: — Pai, no castelo dos Eurus, quem fala primeiro: o senhor ou o castelão?",
-      "Chamar Mestre Ivo antes da partida: — Mestre Ivo, o senhor conhece a casa do castelão. Quem lá fala pela Casa de Contas?",
-      "Descer até Bastien antes do capuz: — Amanhã você vê Wishiru outra vez. Pense, até lá, em quem vai perguntar por você."
+      "Oferecer o sangue a Otto: — Otto. Quando eu tiver uma casa, quero que você seja o primeiro dela. Mas o primeiro recebe uma parte de mim, e o que é dado não volta sem custo. Você quer?",
+      "Perguntar antes o que ele viu: — Na Noite das Flechas Azuis, Otto. Onde você estava quando a fera caiu?",
+      "Encomendar os uniformes às costureiras do Solar esta noite: — Otto, acorde as costureiras. Quero dois casacos brancos como o meu, com capa e capuz, prontos antes da luz. Pago o dobro.",
+      "Deixar o uniforme para Wishiru: — Em Wishiru você vai a um alfaiate por mim, com Mila. Branco, como o meu. Dois. O resto conto quando estiverem prontos.",
+      "Chamar Mila para dentro também: — Mila. Entre e feche a porta. O que eu disser ao Otto é para os dois."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000113"
+    "served_turn": "T000114"
   },
   "pending_question": null,
-  "updated_turn": "T000113"
+  "updated_turn": "T000114"
 }

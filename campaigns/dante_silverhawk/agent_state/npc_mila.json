@@ -13,17 +13,19 @@
     "Servir Hugo e o terceiro",
     "Guardar o que viu"
   ],
-  "mood": "satisfeita, de lanterna na mão",
+  "mood": "de guarda",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Fazendo a ronda, ouve de uma criada de Greta que a senhora não iria ao conselho e que Isolde não passaria da porta dela",
-    "uses_knowledge": []
+    "turn": "T000114",
+    "decision": "Fica do lado de fora da porta, de costas para ela, mão no punho da espada, contando quem passa no corredor",
+    "uses_knowledge": [
+      "K0989"
+    ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
   "last_appearance_turn": "T000107",
-  "static_decisions": 1
+  "static_decisions": 0
 }

@@ -1,0 +1,159 @@
+{
+  "turn": "T000114",
+  "session": "S0005",
+  "base_revision": 109,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1155
+  },
+  "player_input": "Chamar Otto para conversar em lugar privado, com Mila na porta. A Aden: Aden, meu pai, está chegando a hora do Rei Quincy começar aos poucos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante leva Otto a um lugar privado para conversar, com Mila de guarda na porta, e diz a Aden que está chegando a hora do Rei Quincy começar aos poucos"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Dante e Otto a sós no quarto, Mila de guarda na porta; Aden lembra que o primeiro tem de querer receber; Otto espera o que Dante vai dizer",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Segue Dante ao quarto dele sem perguntar nada, fecha a janela, acende a vela e espera de pé, de mãos para trás",
+      "uses_knowledge": [
+        "K0987"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento, desconfiado de que é coisa grande"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica do lado de fora da porta, de costas para ela, mão no punho da espada, contando quem passa no corredor",
+      "uses_knowledge": [
+        "K0989"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "de guarda"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Responde ao filho do canto: um rei começa por um, e o primeiro tem de querer receber",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Dante disse que está chegando a hora do Rei Quincy começar aos poucos, e chamou Otto a sós",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante levou Otto ao quarto para falar a sós, na véspera da partida, e me pôs na porta",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na véspera da partida, Dante me chamou ao quarto dele, a sós, com Mila de guarda na porta",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Oferecer o sangue a Otto: — Otto. Quando eu tiver uma casa, quero que você seja o primeiro dela. Mas o primeiro recebe uma parte de mim, e o que é dado não volta sem custo. Você quer?",
+      "Perguntar antes o que ele viu: — Na Noite das Flechas Azuis, Otto. Onde você estava quando a fera caiu?",
+      "Encomendar os uniformes às costureiras do Solar esta noite: — Otto, acorde as costureiras. Quero dois casacos brancos como o meu, com capa e capuz, prontos antes da luz. Pago o dobro.",
+      "Deixar o uniforme para Wishiru: — Em Wishiru você vai a um alfaiate por mim, com Mila. Branco, como o meu. Dois. O resto conto quando estiverem prontos.",
+      "Chamar Mila para dentro também: — Mila. Entre e feche a porta. O que eu disser ao Otto é para os dois."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "blessing_deferred": "a bênção pequena foi dada no T000113 (sono raso de Bastien até Wishiru) e não ficou registrada por falta de mentions; ver dev/achados_grokbot.md",
+  "revision_after": 110,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1165,
+    "label": "K450 Primavera 13, 19:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0990",
+      "K0991",
+      "K0992"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T05:09:24+00:00",
+  "seal": "0dc3c3bf36bdeb15fbee82ad38c07cd6bb6fe2fbd275151c36d5c8ce0e306cb9"
+}
