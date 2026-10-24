@@ -13,6 +13,8 @@
 
 ## Abertos
 
+- 2026-10-23 · dante_silverhawk T000107 · **Faixa 'raspando' larga demais (0–4).** Leon passou com +4 (17 vs CD 13) e a linha 📐 leu "raspando", que obriga a narração a cobrar fôlego, posição ou tempo. O Daniel estranhou: +4 é 20% do d20 e se lê como sucesso normal. Fonte da faixa: `gm/dice_and_oracle.md` §Graus de sucesso → `rules/checks.json#margin_bands`, tirada do Naruto RPG do autor (32-6; `dev/playtest/bench_escala.py:35`). Proposta do Daniel: raspando = margem 0–1. Contraponto do Demiurgus: com 0–1, só ~10% dos sucessos custam algo e "limpo" passa a ser o padrão, o que bate com SM §6 (narrar no piso da faixa) e com o PbtA, onde o sucesso com custo é exceção marcada. Sugestão: raspando 0–1 · limpo 2–9, com o resto igual. Mexe em `rules/checks.json#margin_bands`, no texto do `gm/dice_and_oracle.md`, em `tests/test_rules.py:267` e `tests/test_combat.py:185` (que hoje usam 12 vs 10 e 10 vs CD como raspando) e no bench. **Aguarda aprovação do Daniel; executa o Claude.**
+
 ### 2026-10-23 · dante_silverhawk T000107 — o `turn add` não desfaz um pedaço errado
 - **Problema:** pus `rumor --event @4` apontando para o evento errado (o certo era `@3`; os `@n` são contados a partir de zero). O `turn add` só acrescenta, então para corrigir tive de mexer no JSON do turno proposto à mão (`about_event`), o que a regra de usar o montador quer evitar.
 - **Recomendação:** um `turn add <c> drop <n>` (tirar o pedaço n do lote) ou `set rumors[0].about_event @3` aceitar caminho com índice. E o resumo do `turn add` listar `@0 = <tipo> <primeiras palavras>` para o GM conferir antes de citar.
