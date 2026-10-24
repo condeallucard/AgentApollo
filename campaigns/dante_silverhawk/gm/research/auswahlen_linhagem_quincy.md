@@ -34,7 +34,13 @@
 - **L14 sim** (o Olhar do Rei vê que Letra dorme na alma).
 - **L15 sim** (o estágio inicial da Letra é o Vollständig).
 
-### Pendente do Daniel (rodada 2)
+### Rodada 2 · 2026-10-23
+- **Alvos:** impuros, mestiços e descendentes são os alvos *primários*; o Auswählen pode escalar depois para os demais portadores.
+- **Régua de "fraco" aprovada:** entre os alvos, quem está abaixo de Avançado morre; de Avançado para cima, sobrevive esgotado e perde a linhagem; jovem e Santo+ fica com parte (KO #689); velho morre sempre (cap. 604).
+- **Ganho do Dante aprovado:** tomado de Avançado = marco menor; de Santo = médio; de Rei+ = maior (`progression.json#milestones`); vários de uma vez somam por degrau.
+- **L13, alcance:** no cânone, a ponta de prata veio de extração cirúrgica em cadáver (Ryūken, cap. 682). Num mundo medieval sem esse saber, a prata existe nos mortos do Auswählen, mas é **praticamente inalcançável**: ninguém sabe que ela está lá nem como tirar e refinar. Fica como fraqueza canônica adormecida, que só pode virar ameaça por uma descoberta construída em cena (ex.: curandeiro de rank alto que abre um corpo e estuda o que achou), nunca por conveniência do mestre.
+
+### Pendente do Daniel (rodada 3)
 - **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
 - **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.
