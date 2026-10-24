@@ -13,15 +13,15 @@
     "Servir Hugo e o terceiro",
     "Guardar o que viu"
   ],
-  "mood": "de guarda",
+  "mood": "atenta, sem saber por que foi chamada para dentro",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000114",
-    "decision": "Fica do lado de fora da porta, de costas para ela, mão no punho da espada, contando quem passa no corredor",
+    "turn": "T000116",
+    "decision": "Entra quando Otto volta, fecha a porta atrás de si e fica de costas para ela, olhando Dante",
     "uses_knowledge": [
-      "K0989"
+      "K0991"
     ]
   },
   "reflections": [],

@@ -2874,6 +2874,54 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sem ser pedido, fecha o quarto de Dante às vozes até o amanhecer: nada do que se diz ali atravessa porta ou parede",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Ninguém viu nada; só Dante vê Aden",
+      "blessing": {
+        "size": "pequena",
+        "what": "Até o amanhecer do dia 14, nenhuma voz do quarto de Dante atravessa a porta ou as paredes; passageira, acaba com a primeira luz"
+      },
+      "id": "E000183",
+      "turn": "T000116",
+      "day": 162012,
+      "minute": 1190,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_solar_silverhawk",
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "summary": "Os dois casacos brancos com capa e capuz ficam prontos e são entregues a Otto e Mila antes da partida",
+      "offscreen": true,
+      "day": 14,
+      "id": "E000184",
+      "turn": "T000116",
+      "minute": 1190,
+      "witnesses": [],
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

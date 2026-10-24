@@ -17,14 +17,14 @@
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000114",
-    "decision": "Segue Dante ao quarto dele sem perguntar nada, fecha a janela, acende a vela e espera de pé, de mãos para trás",
+    "turn": "T000116",
+    "decision": "Desce sem ruído, acorda a costureira-chefe e volta em pouco tempo com a resposta: há um rolo de lã branca fina guardado, as três costureiras começam já",
     "uses_knowledge": [
-      "K0987"
+      "K0992"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
   "last_appearance_turn": "T000107",
-  "static_decisions": 0
+  "static_decisions": 1
 }

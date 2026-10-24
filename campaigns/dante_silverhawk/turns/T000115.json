@@ -1,0 +1,77 @@
+{
+  "turn": "T000115",
+  "session": "S0005",
+  "base_revision": 110,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1165
+  },
+  "player_input": "Encomendar os uniformes às costureiras do Solar esta noite: Otto, acorde as costureiras. Quero dois casacos brancos como o meu, com capa e capuz, prontos antes da luz. E a conversa continua com Otto e Mila juntos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há no Solar costureiras e pano branco bastantes para fazer dois casacos com capa e capuz, como o de Dante, antes da primeira luz?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "O Solar tem costureiras que fazem a libré azul da casa, mas pano branco bom em quantidade é raro numa casa endividada, e são umas sete horas de noite para duas peças grandes",
+      "roll": 1,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000029"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há no Solar costureiras e pano branco bastantes para fazer dois casacos com capa e capuz, como o de Dante, antes da primeira luz? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 111,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1165,
+    "label": "K450 Primavera 13, 19:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0074"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T05:30:08+00:00",
+  "seal": "80d0c57482b0d93969ca17c54540103fac19ca2ed094023f2a05cbc7c61bf717"
+}

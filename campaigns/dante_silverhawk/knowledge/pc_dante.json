@@ -4514,6 +4514,61 @@
         "day": 162012,
         "turn": "T000113"
       }
+    },
+    {
+      "belief": "Ninguém viu nada; só Dante vê Aden",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0993",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000116"
+      }
+    },
+    {
+      "belief": "As costureiras do Solar fazem esta noite os dois casacos brancos com capa e capuz, do rolo de lã guardado para as bandeiras dos Goldhart; ficam prontos antes da luz",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_otto",
+      "id": "K0997",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000116"
+      }
+    },
+    {
+      "belief": "Aden fechou meu quarto às vozes até o amanhecer: o que se diz aqui não atravessa porta nem parede",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0998",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000116"
+      }
     }
   ]
 }

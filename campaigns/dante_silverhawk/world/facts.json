@@ -1352,6 +1352,37 @@
         "day": 162012,
         "by": "event"
       }
+    },
+    {
+      "id": "F0074",
+      "statement": "Há no Solar costureiras e pano branco bastantes para fazer dois casacos com capa e capuz, como o de Dante, antes da primeira luz? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000115",
+        "day": 162012,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0075",
+      "statement": "As costureiras do Solar fazem nesta noite, do rolo de lã branca fina comprado para as bandeiras da recepção dos Goldhart e nunca usado, dois casacos brancos trespassados com capa longa e capuz, como o de Dante, para Otto e Mila; a costureira-chefe promete pôr no peito o desenho do broche de cinco pontas em linha de prata",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "uniforme",
+        "linhagem_quincy"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000116",
+        "day": 162012,
+        "by": "event"
+      }
     }
   ]
 }

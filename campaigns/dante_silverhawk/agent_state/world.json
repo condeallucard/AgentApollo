@@ -278,9 +278,25 @@
       },
       "at": "manhã",
       "fulfilled_by": "E000180"
+    },
+    {
+      "id": "SCH0018",
+      "day": 14,
+      "description": "Os dois casacos brancos com capa e capuz ficam prontos e são entregues a Otto e Mila antes da partida",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_otto",
+          "npc_mila"
+        ]
+      },
+      "at": "madrugada",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,

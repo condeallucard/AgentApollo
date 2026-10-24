@@ -1,0 +1,242 @@
+{
+  "turn": "T000116",
+  "session": "S0005",
+  "base_revision": 111,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1165
+  },
+  "player_input": "(continuação do T000115, cujo lote foi recusado depois do oráculo) Encomendar os uniformes às costureiras do Solar esta noite; a conversa continua com Otto e Mila juntos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Otto acordar as costureiras do Solar para fazer dois casacos brancos como o dele, com capa e capuz, antes da luz; depois fala com Otto e Mila juntos"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pelo oráculo do T000115 (incerto, d100 1, sim excepcional): há lã branca fina guardada e as três costureiras trabalham a noite; os casacos ficam prontos antes da luz, com a estrela de cinco pontas em linha de prata no peito; Otto e Mila a sós com Dante",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Desce sem ruído, acorda a costureira-chefe e volta em pouco tempo com a resposta: há um rolo de lã branca fina guardado, as três costureiras começam já",
+      "uses_knowledge": [
+        "K0992"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Entra quando Otto volta, fecha a porta atrás de si e fica de costas para ela, olhando Dante",
+      "uses_knowledge": [
+        "K0991"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atenta, sem saber por que foi chamada para dentro"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Sem pedido, fecha o quarto às vozes até o amanhecer: o que se disser ali não atravessa porta nem parede",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0018",
+        "day": 14,
+        "description": "Os dois casacos brancos com capa e capuz ficam prontos e são entregues a Otto e Mila antes da partida",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_otto",
+            "npc_mila"
+          ]
+        },
+        "at": "madrugada",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "As costureiras fazem esta noite dois casacos brancos como o de Dante, com capa e capuz, um para mim e um para Mila, do rolo de lã guardado para as bandeiras dos Goldhart",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante mandou fazer esta noite dois casacos brancos como o dele, com capa e capuz, para mim e para Otto",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "As costureiras do Solar fazem esta noite os dois casacos brancos com capa e capuz, do rolo de lã guardado para as bandeiras dos Goldhart; ficam prontos antes da luz",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden fechou meu quarto às vozes até o amanhecer: o que se diz aqui não atravessa porta nem parede",
+        "about": [
+          "npc_aden"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "As costureiras do Solar fazem nesta noite, do rolo de lã branca fina comprado para as bandeiras da recepção dos Goldhart e nunca usado, dois casacos brancos trespassados com capa longa e capuz, como o de Dante, para Otto e Mila; a costureira-chefe promete pôr no peito o desenho do broche de cinco pontas em linha de prata",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "uniforme",
+        "linhagem_quincy"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Aden, sem ser pedido, fecha o quarto de Dante às vozes até o amanhecer: nada do que se diz ali atravessa porta ou parede",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Ninguém viu nada; só Dante vê Aden",
+      "blessing": {
+        "size": "pequena",
+        "what": "Até o amanhecer do dia 14, nenhuma voz do quarto de Dante atravessa a porta ou as paredes; passageira, acaba com a primeira luz"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Oferecer o sangue aos dois: — Otto. Mila. Quando eu tiver uma casa, quero vocês dois nela, os primeiros. O primeiro recebe uma parte de mim, e o que é dado não volta sem custo. Vocês querem?",
+      "Contar a verdade antes de oferecer: — Vocês viram a Noite das Flechas Azuis. O que viram não foi magia de Milis. Sentem. Vou dizer o que eu sou.",
+      "Perguntar a cada um o que quer: — Mila, você quer ser a espada à minha direita. Otto, você quer ser o primeiro da minha casa. Digam-me por quê.",
+      "Mostrar o próprio casaco e o broche: — Isto é o que vocês vão vestir amanhã. Quem o vestir anda comigo, e o mundo vai ver. Pensem bem antes de pôr.",
+      "Deixar o sangue para depois de Wishiru: — Amanhã vocês vestem o branco. O resto, depois de Wishiru, quando eu souber quem nos espera lá."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [
+      "📅 agendado: Os dois casacos brancos com capa e capuz ficam prontos e são entregues a Otto e Mila antes da partida"
+    ],
+    "pending": [],
+    "events": [
+      "E000184"
+    ]
+  },
+  "revision_after": 112,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1190,
+    "label": "K450 Primavera 13, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000183",
+      "E000184"
+    ],
+    "knowledge": [
+      "K0993",
+      "K0994",
+      "K0995",
+      "K0996",
+      "K0997",
+      "K0998"
+    ],
+    "facts": [
+      "F0075"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T05:30:29+00:00",
+  "seal": "45f48636e0ce5df0753bd62864e9c7a3ca2726a808beadeea440981b75d05310"
+}
