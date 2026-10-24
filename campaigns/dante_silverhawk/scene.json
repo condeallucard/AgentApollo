@@ -1,34 +1,32 @@
 {
   "location": "loc_estalagem_porta_sul",
-  "time_label": "Primavera 18, manhã",
+  "time_label": "Primavera 18, fim da manhã",
   "present": [
     "pc_dante",
-    "npc_edric",
-    "npc_hugo",
-    "npc_ivo",
+    "npc_otto",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Manhã do dia 18, salão da Estalagem da Porta do Sul: desjejum; Dante contou a Edric do homem do castelo; chegou o convite de cera verde: ceia no castelo esta noite e audiência na manhã do dia 19; Hugo come longe; Ivo recusado como precursor; Mila à porta, Otto no pátio com a carroça",
+  "situation": "Fim da manhã do dia 18: Edric guardou o lacre verde com a guia; Dante treinou Otto (básico do Vento, 12h de 20) e Mila (Blut Vene e primeiro muro, 12h de 20) no quarto sob barreira; à noite, ceia no castelo dos Eurus; audiência na manhã do dia 19",
   "recent": [
-    "Dante conta a Edric o nome de Ansgar Rhein, a frase 'o senhor quer a estrada assim' e a palavra pessoal dada; deixa a estratégia com o pai; e desabafa contra a viscondessa, dizendo que não fica onde não é bem-vindo",
     "Dante aperta a mão com condição: pede desculpas pelo tom, esclarece que não é ameaça nem abandono, é aviso para o pai ter os olhos abertos sobre Greta, que o alfineta e manobra para Hugo levar vantagem",
     "Dante quer avisar o pai, amigável, da nova manobra de Greta que vem a caminho; o Todo-Poderoso contido só vê segundos à frente e não alcança, mas Aden dá a pequena bênção sem pedido: mostra-lhe a carta na estrada",
     "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)",
-    "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão"
+    "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão",
+    "Dante mostra a Edric, sem palavra, que o lacre do convite é a mesma cera verde da guia; depois passa a manhã treinando Otto e Mila no quarto dele, sob uma barreira que não deixa a mana sair"
   ],
-  "last_image": "O lacre verde partido sobre a mesa do desjejum, ao lado do pão",
+  "last_image": "A barreira se desfazendo no quarto, e o cheiro de vento e suor na janela que dá para a carroça",
   "pending_menu": {
     "options": [
-      "Mostrar ao pai, sem palavra, o lacre verde ao lado da lembrança da guia: é a mesma cera.",
       "Preparar a ceia com o pai: quem fala, o que se cala, onde ficam Otto e Mila.",
       "Ir até Hugo e dizer que ele vai à ceia como filho da casa, não como guarda.",
-      "Passar a manhã treinando Otto e Mila fora da vista de estranhos.",
-      "Ir à carroça avisar Bastien de que a ceia é no castelo e que ele fica guardado."
+      "Ir à carroça avisar Bastien de que a ceia é no castelo e que ele fica guardado.",
+      "Mandar Mila sentir o castelo de longe, de uma janela alta, antes da ceia.",
+      "Descansar e se preparar para a ceia."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000137"
+    "served_turn": "T000138"
   },
   "pending_question": null,
-  "updated_turn": "T000137"
+  "updated_turn": "T000138"
 }

@@ -1,0 +1,233 @@
+{
+  "turn": "T000138",
+  "session": "S0005",
+  "base_revision": 133,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 450
+  },
+  "player_input": "Mostrar ao pai, sem palavra, que o lacre verde é a mesma cera da guia. Passar a manhã treinando Otto e Mila longe da vista de estranhos, ensinar os básicos que cada um consegue aprender (ex.: arco e flecha de Vento pro Otto; Mila o que quiser). Faça o melhor possível.",
+  "intent": {
+    "type": "training",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante mostra a Edric, sem palavra, que o lacre do convite é a mesma cera verde da guia; depois passa a manhã treinando Otto e Mila no quarto dele, sob uma barreira que não deixa a mana sair"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Nesta manhã do dia 18, Mestre Ivo está fora da estalagem, na cidade?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "mago de Wishiru que conhece a casa do castelão; foi recusado como precursor da ceia no desjejum",
+      "roll": 63,
+      "answer": "NÃO",
+      "log_id": "D000040"
+    }
+  ],
+  "resolution": "Lacre: Edric entende e guarda. Treino de 4h (Ivo na estalagem, oráculo NÃO; barreira de isolamento de Dante): Otto vento 12/20, Mila barreira 12/20, Dante +2 em cada por ensino. O arco de reishi é técnica da Terra pelo TR0001; Otto segue o Vento (Hirenkyaku)",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Entende sem palavra; guarda o lacre partido no bolso de dentro, junto da guia que já leva, para pôr os dois lado a lado se a audiência pedir; responde só com um aceno curto",
+      "uses_knowledge": [
+        "K1083",
+        "K0891"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "satisfeito e frio",
+        "intentions": [
+          "Guardar o lacre do convite com a guia para a audiência",
+          "Ir à ceia no castelo esta noite com os filhos, sem mostrar nada",
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro, ver quem empalidece"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Pede com os olhos o arco do sonho; o Rei mostra que o arco de reishi mora na Terra e o caminho dele é o Vento; Otto aceita sem tristeza e passa a manhã no básico do Vento: juntar o ar na palma, firmar uma corrente fina e soltá-la, e pôr o reishi sob os pés como no sonho do passo, ainda sem andar sobre ele",
+      "uses_knowledge": [
+        "K1072",
+        "K1074"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "suado e feliz",
+        "intentions": [
+          "Especializar-se em magia de Vento até o Avançado",
+          "Chegar ao Iniciante do Vento",
+          "Achar no vento o passo do sonho (Hirenkyaku)"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Escolhe o que guarda o Rei: pede o Blut Vene firme e o primeiro muro; treina endurecer a pele por dentro sob o golpe de bastão de Otto e, ao fim, tenta erguer uma barreira do tamanho de um escudo, que se desfaz em segundos",
+      "uses_knowledge": [
+        "K1073",
+        "K1075"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "concentrada",
+        "intentions": [
+          "Treinar o Blut Vene até ficar firme sob golpe",
+          "Erguer o primeiro muro de Barreira",
+          "Guardar o rei",
+          "Um dia, o Anhaben"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 4,
+      "reason": "treino em cena: manhã do dia 18 no quarto de Dante sob barreira, ~4h de básico de Vento (progression.json#training_clock)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 4,
+      "reason": "treino em cena: manhã do dia 18, ~4h de Blut Vene e primeiro muro (TR0001 echt_desperto)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 2,
+      "reason": "ensino:npc_otto — só corrige, ~4h × 0,5"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 2,
+      "reason": "ensino:npc_mila — só corrige, ~4h × 0,5"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro pôs o dedo no lacre verde partido do convite e me olhou, sem palavra: é a mesma cera verde sem desenho da guia de Bastien",
+        "about": [
+          "loc_wishiru_cidade"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nesta manhã do dia 18, Mestre Ivo está fora da estalagem, na cidade? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Dante fecha o próprio quarto na estalagem numa barreira de isolamento (Barreira no rank Rei, uso casual) para a mana das lições não sair, com Ivo dentro da estalagem (oráculo incerto d100=63 NÃO: Ivo não saiu); a janela dá para o pátio e a carroça de Bastien, e Otto treina à janela sem largar a guarda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "Primavera 18, fim da manhã",
+    "situation": "Fim da manhã do dia 18: Edric guardou o lacre verde com a guia; Dante treinou Otto (básico do Vento, 12h de 20) e Mila (Blut Vene e primeiro muro, 12h de 20) no quarto sob barreira; à noite, ceia no castelo dos Eurus; audiência na manhã do dia 19",
+    "last_image": "A barreira se desfazendo no quarto, e o cheiro de vento e suor na janela que dá para a carroça",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Preparar a ceia com o pai: quem fala, o que se cala, onde ficam Otto e Mila.",
+      "Ir até Hugo e dizer que ele vai à ceia como filho da casa, não como guarda.",
+      "Ir à carroça avisar Bastien de que a ceia é no castelo e que ele fica guardado.",
+      "Mandar Mila sentir o castelo de longe, de uma janela alta, antes da ceia.",
+      "Descansar e se preparar para a ceia."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_otto",
+    "npc_mila",
+    "npc_ivo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 134,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 690,
+    "label": "K450 Primavera 18, 11:30"
+  },
+  "assigned": {
+    "events": [
+      "E000196"
+    ],
+    "knowledge": [
+      "K1080",
+      "K1081",
+      "K1082",
+      "K1083"
+    ],
+    "facts": [
+      "F0090"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T18:22:24+00:00",
+  "seal": "33426375f1f36a3298e77ac40fdb7be43167e3e22f3d0302334b9422efb935f4"
+}

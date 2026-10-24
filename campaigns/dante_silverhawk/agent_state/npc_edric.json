@@ -49,20 +49,20 @@
     "current_step": 4
   },
   "intentions": [
+    "Guardar o lacre do convite com a guia para a audiência",
     "Ir à ceia no castelo esta noite com os filhos, sem mostrar nada",
-    "Na audiência do dia 19: ler o contrato, dizer herdeiro, ver quem empalidece",
-    "Ler e responder ele mesmo a carta de Greta"
+    "Na audiência do dia 19: ler o contrato, dizer herdeiro, ver quem empalidece"
   ],
   "mood": "satisfeito e frio",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "Olha o filho descer como quem olha um estandarte, e não diz nada disso. Do homem do castelo: que conte; o castelão já sabe da coluna pela carta de Ivo, e quem manda contar quer ver medo, então não verá. Quando o pajem do castelo chega com o lacre, lê, e responde de pé que a Casa Silverhawk aceita a ceia e a audiência",
+    "turn": "T000138",
+    "decision": "Entende sem palavra; guarda o lacre partido no bolso de dentro, junto da guia que já leva, para pôr os dois lado a lado se a audiência pedir; responde só com um aceno curto",
     "uses_knowledge": [
-      "K1070",
-      "K1056"
+      "K1083",
+      "K0891"
     ]
   },
   "reflections": [
@@ -94,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000137",
+  "last_appearance_turn": "T000138",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

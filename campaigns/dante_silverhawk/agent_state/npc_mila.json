@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar quem vem do castelo",
-    "Treinar o Blut Vene que agora sabe a forma",
-    "Guardar o rei"
+    "Treinar o Blut Vene até ficar firme sob golpe",
+    "Erguer o primeiro muro de Barreira",
+    "Guardar o rei",
+    "Um dia, o Anhaben"
   ],
-  "mood": "alerta e serena",
+  "mood": "concentrada",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "Devolve ao Rei em sentir o homem do salão, um alerta frio apontado ao castelo; e do sonho, pertença calma. No desjejum fica à porta do salão, olhos nos que entram",
+    "turn": "T000138",
+    "decision": "Escolhe o que guarda o Rei: pede o Blut Vene firme e o primeiro muro; treina endurecer a pele por dentro sob o golpe de bastão de Otto e, ao fim, tenta erguer uma barreira do tamanho de um escudo, que se desfaz em segundos",
     "uses_knowledge": [
       "K1073",
       "K1075"
@@ -28,6 +29,6 @@
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000131",
+  "last_appearance_turn": "T000138",
   "static_decisions": 0
 }

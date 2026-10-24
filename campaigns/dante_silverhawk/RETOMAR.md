@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000137 servido: manhã do dia 18, desjejum na estalagem. Convite de cera verde (oráculo d100=7 SIM excepcional): ceia no castelo esta noite (SCH dia 18 noite) e audiência na manhã do dia 19. A cera do castelo é a mesma verde da guia. Fora de cena resolvidos: ancião (pacto da estrada velha), Hugo (soube E000047), Leon (soube E000167, quer perguntar ao terceiro). Carta de Greta dia 21. Mostrar 🎲/⚙️. Fazer fechar ao fim da ceia/audiência.
-- **Escrito em:** 2026-10-24 17:52 UTC
+- **Próximo passo:** T000138 servido: fim da manhã do dia 18. Edric guardou o lacre do convite com a guia. Treino 4h no quarto sob barreira de Dante: Otto vento 12/20, Mila barreira 12/20; Dante vento/barreira +2 (ensino). O arco de reishi é técnica da Terra (TR0001); Daniel pediu arco de Vento: pendente decisão de mesa se quiser. À noite ceia no castelo (SCH), audiência dia 19 de manhã. Mostrar 🎲/⚙️.
+- **Escrito em:** 2026-10-24 18:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -3165,6 +3165,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Dante fecha o próprio quarto na estalagem numa barreira de isolamento (Barreira no rank Rei, uso casual) para a mana das lições não sair, com Ivo dentro da estalagem (oráculo incerto d100=63 NÃO: Ivo não saiu); a janela dá para o pátio e a carroça de Bastien, e Otto treina à janela sem largar a guarda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000196",
+      "turn": "T000138",
+      "day": 162017,
+      "minute": 690,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

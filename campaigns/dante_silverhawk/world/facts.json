@@ -1602,6 +1602,19 @@
         "day": 162017,
         "by": "event"
       }
+    },
+    {
+      "id": "F0090",
+      "statement": "Nesta manhã do dia 18, Mestre Ivo está fora da estalagem, na cidade? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162017,
+        "by": "oracle"
+      }
     }
   ]
 }
