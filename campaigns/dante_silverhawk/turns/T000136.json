@@ -1,0 +1,223 @@
+{
+  "turn": "T000136",
+  "session": "S0005",
+  "base_revision": 131,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1340
+  },
+  "player_input": "Dormir e deixar a noite passar até de manhã. Eles podem ver através de Dante o Rei Quincy as informações que cabem a eles, Otto e Mila para se desenvolverem. E também para entenderem sobre os Quincy, sobre o Rei Quincy também, suas habilidades, informações assim.",
+  "intent": {
+    "type": "downtime",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O homem que bebia sozinho no salão é gente da casa do castelão dos Eurus?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "estalagem da porta sul, noite da chegada da coluna com o escrivão preso; Ivo entregou a carta ao porteiro do castelo à tarde",
+      "roll": 30,
+      "answer": "SIM",
+      "log_id": "D000038",
+      "thread": "thread_lacre_verde",
+      "serves": "Q3"
+    }
+  ],
+  "resolution": "Noite passada: sonhos de saber (sem rank) para Otto e Mila; oráculo incerto d100=30 SIM: o homem do salão é da casa do castelão, saiu antes do sol para o castelo",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Vigia o salão até a madrugada com a mana aberta: o homem bebe pouco e conta quem entra e sai; antes do sol, deixa moeda na mesa e sai pela porta da rua, na direção do castelo. Ela não o segue, para não largar o Rei, e guarda tudo para lhe devolver em sentir ao acordar",
+      "uses_knowledge": [
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "desperta, com o sonho ainda nas mãos",
+        "intentions": [
+          "Contar ao Rei, em sentir, o homem que foi ao castelo",
+          "Treinar o Blut Vene que agora sabe a forma",
+          "Guardar o rei"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Dorme encostado na roda da carroça, como ordenado; acorda com o sonho do passo nas pernas e o nome do Rei na boca, e passa a madrugada pondo o peso nos pés como no sonho, sem sair do pátio",
+      "uses_knowledge": [
+        "K1023"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "inquieto de vontade",
+        "intentions": [
+          "Especializar-se em magia de Vento até o Avançado",
+          "Achar no vento o passo do sonho",
+          "Guardar a carroça do escrivão"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Sonhei pelo Rei: os Quincy colhem o reishi do mundo e o moldam, não gastam só o que têm dentro; o arco de luz (Heilig Pfeil), o Blut nas veias (Vene defende, Arterie fere), o Hirenkyaku é andar sobre o reishi juntado sob os pés, e no vento ele vira passo; acima de tudo há o Vollständig, que nenhum de nós tem. Só sei a forma; o corpo ainda não sabe",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Sonhei pelo Rei: os Quincy colhem o reishi do mundo e o moldam; o Blut Vene corre nas veias e endurece a pele, e há uma forma dele que se estende a quem está junto (Anhaben); o arco de luz, o passo sobre o reishi, o Vollständig acima de tudo. Só sei a forma; o corpo ainda não sabe",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Sonhei quem é o Rei: Dante, o Rei Quincy; dá a alma pelo sangue, a gota (Fragmento) que nos fez Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que ele aprendeu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Sonhei quem é o Rei: Dante, o Rei Quincy; dá a alma pelo sangue, a gota (Fragmento) que nos fez Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que ele aprendeu",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O homem que bebia sozinho no salão é gente da casa do castelão dos Eurus? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O homem que bebia sozinho no salão da Estalagem da Porta do Sul na noite do dia 17 é gente da casa do castelão dos Eurus (oráculo incerto d100=30 SIM); contou quem entrava e saía e saiu antes do sol para o castelo",
+      "about": [
+        "loc_estalagem_porta_sul"
+      ],
+      "tags": [
+        "wishiru",
+        "lacre_verde",
+        "thread_lacre_verde"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 460
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "situation": "Amanhecer do dia 18 em Wishiru, Estalagem da Porta do Sul: Dante acorda; Otto e Mila trazem do sonho o que são os Quincy e quem é o Rei; um homem da casa do castelão vigiou o salão à noite e saiu antes do sol rumo ao castelo; Bastien encapuzado na carroça sob Otto",
+    "last_image": "Primeira luz sobre os telhados de Wishiru, e o castelo dos Eurus ainda escuro no alto",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ouvir pela ligação o que Mila traz da noite e o que os dois sentem do sonho.",
+      "Descer ao desjejum com o pai e contar do homem do castelo.",
+      "Treinar Otto e Mila no pátio antes do desjejum, agora que sabem a forma (sem mana à vista de estranhos).",
+      "Ver Bastien na carroça e dizer que o castelo já sabe que a coluna chegou.",
+      "Esperar a resposta do castelão sobre a audiência, sem se mostrar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_bastien"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162017,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena — lance: descobre o que não viu: E000047 «Greta admite que não viria e que Isolde não passaria da porta dela; recua: o conselho será curto, 'n…» (motivo: E000047); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1"
+    ],
+    "events": []
+  },
+  "revision_after": 132,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 360,
+    "label": "K450 Primavera 18, 06:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1072",
+      "K1073",
+      "K1074",
+      "K1075"
+    ],
+    "facts": [
+      "F0086",
+      "F0087"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T17:35:57+00:00",
+  "seal": "32a1891c95aded7acfaacb46d5023db20085a3b91ce4931ee186aa6c5271ca87"
+}

@@ -1372,6 +1372,42 @@
         "day": 162016,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Sonhei pelo Rei: os Quincy colhem o reishi do mundo e o moldam, não gastam só o que têm dentro; o arco de luz (Heilig Pfeil), o Blut nas veias (Vene defende, Arterie fere), o Hirenkyaku é andar sobre o reishi juntado sob os pés, e no vento ele vira passo; acima de tudo há o Vollständig, que nenhum de nós tem. Só sei a forma; o corpo ainda não sabe",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1072",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000136"
+      }
+    },
+    {
+      "belief": "Sonhei quem é o Rei: Dante, o Rei Quincy; dá a alma pelo sangue, a gota (Fragmento) que nos fez Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que ele aprendeu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1074",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000136"
+      }
     }
   ]
 }

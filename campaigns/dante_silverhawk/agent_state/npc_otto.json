@@ -11,15 +11,16 @@
   "plan": null,
   "intentions": [
     "Especializar-se em magia de Vento até o Avançado",
-    "Dormir perto da carroça do escrivão na estrada"
+    "Achar no vento o passo do sonho",
+    "Guardar a carroça do escrivão"
   ],
-  "mood": "cansado e teimoso",
+  "mood": "inquieto de vontade",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000131",
-    "decision": "Fica ao pé da carroça do escrivão quando Dante sobe, como já lhe fora ordenado, e manda pela ligação um sentir de vigília",
+    "turn": "T000136",
+    "decision": "Dorme encostado na roda da carroça, como ordenado; acorda com o sonho do passo nas pernas e o nome do Rei na boca, e passa a madrugada pondo o peso nos pés como no sonho, sem sair do pátio",
     "uses_knowledge": [
       "K1023"
     ]

@@ -1538,6 +1538,38 @@
         "day": 162016,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0086",
+      "statement": "O homem que bebia sozinho no salão é gente da casa do castelão dos Eurus? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000136",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0087",
+      "statement": "O homem que bebia sozinho no salão da Estalagem da Porta do Sul na noite do dia 17 é gente da casa do castelão dos Eurus (oráculo incerto d100=30 SIM); contou quem entrava e saía e saiu antes do sol para o castelo",
+      "about": [
+        "loc_estalagem_porta_sul"
+      ],
+      "tags": [
+        "wishiru",
+        "lacre_verde",
+        "thread_lacre_verde"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000136",
+        "day": 162017,
+        "by": "event"
+      }
     }
   ]
 }

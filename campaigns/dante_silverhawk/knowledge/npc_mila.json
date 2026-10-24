@@ -1744,6 +1744,42 @@
         "day": 162015,
         "turn": "T000128"
       }
+    },
+    {
+      "belief": "Sonhei pelo Rei: os Quincy colhem o reishi do mundo e o moldam; o Blut Vene corre nas veias e endurece a pele, e há uma forma dele que se estende a quem está junto (Anhaben); o arco de luz, o passo sobre o reishi, o Vollständig acima de tudo. Só sei a forma; o corpo ainda não sabe",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000136"
+      }
+    },
+    {
+      "belief": "Sonhei quem é o Rei: Dante, o Rei Quincy; dá a alma pelo sangue, a gota (Fragmento) que nos fez Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que ele aprendeu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000136"
+      }
     }
   ]
 }
