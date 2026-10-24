@@ -20,6 +20,25 @@
 
 ---
 
+## 0. Decisões do Daniel (back-and-forth com o Demiurgus)
+
+### Rodada 1 · 2026-10-23
+- **Linhagem, não raça; regra de mesa só desta campanha.** Se precisar de engine, o código fica em `campaigns/dante_silverhawk/` e só serve aqui (o Daniel aciona o Claude).
+- **Quem recebe o sangue direto do Dante vira Quincy Echt** (corrige §3.1 e §3.3: o portador de fragmento é Echt, não "sem classe"; filhos de Echt × Echt = Echt; Echt × não-Quincy = Gemischt).
+- **Alvos do Auswählen:** primeiro os impuros, mestiços e descendentes (Gemischt e linhagem herdada), justamente por não carregarem o sangue puro. Confirma L5 e reordena §3.6 A.
+- **"Fraco" é uma régua do Demiurgus:** os mais fracos *da linhagem*, não "2 ranks abaixo do Dante". A régua proposta está em "Pendente do Daniel" abaixo.
+- **Quanto mais forte o tomado, mais forte o Dante fica** ao retomar (refina L3 e §3.6 C: o ganho escala com o rank de quem é tomado).
+- **L9: canto canônico**, com uma troca só: "o caixão de Adnyeus" vira **"o caixão dos inimigos de Aden"**, para fazer sentido à mesa.
+- **L12 fora** (vida encurtada): nem o mangá mostra isso no fragmento que cura. Pergunta 3 = não.
+- **L13 entra** (Prata da Quietude), mas é conhecimento de outro mundo: pela regra do mundo, nenhum nativo sabe disso; usar sem descobrir em cena é metaconhecimento. Observação do Demiurgus: no cânone a prata nasce no coração de quem morre no Auswählen (cap. 682, p. 5), então o primeiro Auswählen *cria* a prata neste mundo e alguém pode achá-la num corpo. Esse é o único caminho de descoberta em ficção.
+- **L14 sim** (o Olhar do Rei vê que Letra dorme na alma).
+- **L15 sim** (o estágio inicial da Letra é o Vollständig).
+
+### Pendente do Daniel (rodada 2)
+- **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
+- **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
+- L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.
+
 ## 1. Cânone com fontes
 
 ### 1.1 Origem: a alma repartida (Soul Distribution Power)
@@ -95,7 +114,7 @@ Fonte principal: [Auswählen](https://bleach.fandom.com/wiki/Ausw%C3%A4hlen).
   de Hikifune não impede (cap. 604, p. 9–10).
 - **Pega quem nunca recebeu nada dele:** pedaços do Rei das Almas (Gerard, Mimihagi), ep. 413.
 - **Canto** (ep. 391): "Ergam o brasão de prata, o prado cinzento, o caminho circular escondido na luz, o globo ocular de
-  ágata, a língua dourada, a taça do crânio, o caixão de Adnyeus. O que se ergue é o teu coração." Pode sair sem canto
+  ágata, a língua dourada, a taça do crânio, o caixão de Adnyeus. O que se ergue é o teu coração." **Versão da mesa (Daniel):** "…a taça do crânio, o caixão dos inimigos de Aden. O que se ergue é o teu coração." Pode sair sem canto
   (ep. 412); o efeito disso nas capacidades é **desconhecido** no cânone.
 - **Ciclo 900 / 90 / 9 / 9 dias (Kaiser Gesang):** "Em 900 anos recupera o pulso; em 90, o intelecto; em 9 anos, o poder
   (absorvendo o poder de todo Quincy impuro); em 9 dias, o mundo." Cap. 546, p. 16–17 (ep. 380); a absorção dos impuros
