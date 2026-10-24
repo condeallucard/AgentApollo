@@ -1,33 +1,32 @@
 {
-  "location": "loc_vila_alva",
-  "time_label": "noite do dia 16, acampamento na estrada do Sul, terceiro dos quatro dias até Wishiru",
+  "location": "loc_estalagem_porta_sul",
+  "time_label": "noite do dia 17, Estalagem da Porta do Sul, Wishiru",
   "present": [
     "pc_dante",
     "npc_otto",
     "npc_mila",
-    "npc_aden",
-    "npc_edric"
+    "npc_aden"
   ],
-  "situation": "Último acampamento antes de Wishiru (noite do dia 16; chegada no dia 17): Edric soube em metáfora o que é o branco (os que juraram à Luz de Dante) e dirá ao castelão que é a guarda do herdeiro; Otto e Mila de branco; Hugo atrás com os cinco presos; Bastien encapuzado em sono raso; Mestre Ivo com a carta",
+  "situation": "Coluna em Wishiru, alojada na Estalagem da Porta do Sul (sem pouso próprio); Ivo entregou a carta ao porteiro do castelo; Edric dirá ao castelão que o branco é a guarda do herdeiro; Hugo guarda os cinco no pátio; Bastien acordou ao ver os muros e pediu a Otto que trouxesse Dante: só a ele fala",
   "recent": [
-    "Segundo dia de estrada a Wishiru: a coluna anda, Dante corrige Otto (Vento) e Mila (Blut Vene) nas paradas, longe de Ivo",
     "Noite do dia 15 no acampamento: Hugo aperta Otto sobre o branco; Aden vela as aulas; no Solar, o ancião e Leon seguem sem rastro",
     "Terceiro dia de estrada a Wishiru, com as aulas escondidas sob o olhar de Aden",
     "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão",
-    "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa"
+    "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa",
+    "Dante agradece ao pai; noite e último dia de estrada; a coluna entra em Wishiru sem perguntas e se aloja numa estalagem; Bastien acorda dentro dos muros e pede pelo terceiro filho"
   ],
-  "last_image": "Edric sentado ao fogo do filho, as luvas no joelho, olhando a lenha como quem lê uma conta",
+  "last_image": "Otto à porta do quarto de Dante, de branco, a voz baixa: o escrivão acordou",
   "pending_menu": {
     "options": [
-      "Agradecer ao pai e deixá-lo ir dormir: — Boa noite, pai. Amanhã, as portas.",
-      "Perguntar ao pai o que ele sabe do castelão dos Eurus antes de entrar.",
-      "Pedir ao pai que Hugo entre ao lado dele em Wishiru, não atrás.",
-      "Perguntar ao pai o que fazer com o escrivão quando a carroça passar as portas.",
-      "Ficar em silêncio com o pai junto ao fogo até ele se levantar."
+      "Descer ao pátio e ouvir o escrivão na carroça, com Mila à porta do estábulo.",
+      "Mandar Otto dizer ao escrivão que espere até de manhã.",
+      "Avisar o pai antes de ir ao escrivão.",
+      "Levar o escrivão para dentro, ao quarto, para ouvi-lo longe do pátio.",
+      "Perguntar a Aden pela mente o que mudou no escrivão ao acordar."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000128"
+    "served_turn": "T000129"
   },
   "pending_question": null,
-  "updated_turn": "T000128"
+  "updated_turn": "T000129"
 }

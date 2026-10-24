@@ -3,19 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Mandar notícia a Wishiru",
-    "Não dizer quem assina"
+    "Não morrer devagar em Wishiru",
+    "Não dizer quem assina, salvo por proteção"
   ],
-  "mood": "aterrado, calculando",
+  "mood": "aterrado, desperto",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Na carroça, sob a lona, continua de olhos abertos sem ver nada; não manda notícia",
-    "uses_knowledge": []
+    "turn": "T000129",
+    "decision": "Acorda do sono raso ao ver os muros de Wishiru, de dentro da carroça, e se encolhe sob o capuz; à noite, no pátio da estalagem, chama baixinho o criado de branco que dorme ao pé da carroça e pede que ele traga o terceiro filho, o que prometeu que os cinco viveriam; só a ele fala",
+    "uses_knowledge": [
+      "K0856",
+      "K0872"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000107",
+  "last_appearance_turn": "T000129",
   "static_decisions": 0
 }

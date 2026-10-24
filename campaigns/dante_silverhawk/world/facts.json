@@ -1463,6 +1463,32 @@
         "day": 162015,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0081",
+      "statement": "Na porta de Wishiru, alguém da guarda dos Eurus ou da Casa de Contas pergunta pelo escrivão Bastien ou revista a carroça da guia? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000129",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0082",
+      "statement": "A Casa Silverhawk tem casa própria dentro dos muros de Wishiru para se hospedar? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000129",
+        "day": 162016,
+        "by": "oracle"
+      }
     }
   ]
 }

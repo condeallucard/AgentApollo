@@ -57,13 +57,11 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000128",
-    "decision": "Senta-se. Ouve sem interromper, olhando o fogo; liga a luz do gabinete e a das flechas azuis; diz que um visconde não se ajoelha ao filho e que agradece não ter de recusar; decide sozinho a resposta ao castelão: são a guarda do herdeiro, e casa nova veste cor nova, o que não é mentira",
+    "turn": "T000129",
+    "decision": "Assente uma vez, calça as luvas e vai dormir sem mais palavra; na porta de Wishiru dá o nome da casa e entra sem revista; aloja a coluna numa estalagem junto à porta dos mercadores do Sul",
     "uses_knowledge": [
-      "K0001",
-      "K0169",
-      "K0500",
-      "K1024"
+      "K1044",
+      "K1045"
     ]
   },
   "reflections": [
@@ -95,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000128",
+  "last_appearance_turn": "T000129",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 1
 }

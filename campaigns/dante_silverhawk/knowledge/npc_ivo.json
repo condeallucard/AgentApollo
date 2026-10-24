@@ -1871,6 +1871,27 @@
         "day": 162010,
         "turn": "T000105"
       }
+    },
+    {
+      "belief": "A coluna Silverhawk entra em Wishiru pela porta dos mercadores do Sul no fim da tarde do dia 17, sem revista, e se aloja na Estalagem da Porta do Sul; Mestre Ivo leva a carta ao castelo",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K1051",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000129"
+      }
     }
   ]
 }

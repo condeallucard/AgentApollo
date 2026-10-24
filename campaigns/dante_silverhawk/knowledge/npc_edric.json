@@ -1925,6 +1925,63 @@
         "day": 162015,
         "turn": "T000128"
       }
+    },
+    {
+      "belief": "A coluna Silverhawk entra em Wishiru pela porta dos mercadores do Sul no fim da tarde do dia 17, sem revista, e se aloja na Estalagem da Porta do Sul; Mestre Ivo leva a carta ao castelo",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K1049",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Dante disse que realmente não é mentira, que não mentiria ao pai e que fica feliz por ele ter vindo falar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1052",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Mestre Ivo levou a carta ao castelão até o porteiro do castelo no dia 17",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ivo",
+      "id": "K1053",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000129"
+      }
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "id": "loc_estalagem_porta_sul",
+  "canon_ref": null,
+  "name": "Estalagem da Porta do Sul",
+  "kind": "edificio",
+  "parent": "loc_wishiru_cidade",
+  "fauna_band": null,
+  "state": "Estalagem de dois andares junto à porta dos mercadores do Sul: pátio de carroças com estábulo, salão de mesas compridas cheio de mercadores e cobradores, quartos de cima para quem paga",
+  "changes": []
+}

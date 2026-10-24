@@ -548,12 +548,12 @@
       "tutor": null
     },
     "vento": {
-      "hours": 3,
+      "hours": 4,
       "target_rank": "rei",
       "tutor": null
     },
     "barreira": {
-      "hours": 3,
+      "hours": 4,
       "target_rank": "imperial",
       "tutor": null
     }
@@ -608,7 +608,7 @@
   "money": {
     "copper": 4000
   },
-  "location": "loc_vila_alva",
+  "location": "loc_estalagem_porta_sul",
   "conditions": [],
   "injuries": [],
   "titles": [],

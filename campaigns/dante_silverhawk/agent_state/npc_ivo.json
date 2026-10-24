@@ -13,13 +13,13 @@
     "Escrever ao castelão só o que viu",
     "Servir a Clara"
   ],
-  "mood": "cortês, atento",
+  "mood": "cumprido",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000120",
-    "decision": "Escreve antes da partida, na mesa do salão, a carta ao castelão só com o que viu, e a leva consigo para entregar em Wishiru",
+    "turn": "T000129",
+    "decision": "Ao entrar na cidade, leva ele mesmo a carta ao castelão até a porta do castelo e volta à estalagem antes da ceia; diz a Edric que a entregou ao porteiro",
     "uses_knowledge": []
   },
   "reflections": [
@@ -40,5 +40,5 @@
     }
   ],
   "last_appearance_turn": "T000102",
-  "static_decisions": 1
+  "static_decisions": 0
 }

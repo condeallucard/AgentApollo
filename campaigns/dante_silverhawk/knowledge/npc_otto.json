@@ -1354,6 +1354,24 @@
         "day": 162015,
         "turn": "T000128"
       }
+    },
+    {
+      "belief": "Na noite do dia 17, no pátio da estalagem, Bastien acordou e me pediu que trouxesse o terceiro filho; só a ele fala",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_bastien",
+      "id": "K1054",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000129"
+      }
     }
   ]
 }

@@ -81,7 +81,7 @@
   },
   "training": {
     "barreira": {
-      "hours": 6,
+      "hours": 8,
       "target_rank": "iniciante",
       "tutor": "pc_dante"
     }
@@ -130,7 +130,7 @@
   "money": {
     "copper": 600
   },
-  "location": "loc_vila_alva",
+  "location": "loc_estalagem_porta_sul",
   "conditions": [],
   "injuries": [],
   "titles": [],

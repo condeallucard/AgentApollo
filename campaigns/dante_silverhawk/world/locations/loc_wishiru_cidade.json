@@ -1,0 +1,12 @@
+{
+  "id": "loc_wishiru_cidade",
+  "canon_ref": null,
+  "name": "Wishiru",
+  "kind": "cidade",
+  "parent": "loc_wishiru",
+  "fauna_band": null,
+  "size": "cidade",
+  "population": null,
+  "state": "Capital da região de Wishiru e sede do castelão dos Eurus Greyrat: muros altos de pedra clara, a porta dos mercadores do Sul sempre cheia de carroças e cobradores, mercados de lã e de prata, o castelo do castelão no alto",
+  "changes": []
+}

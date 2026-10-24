@@ -1,0 +1,388 @@
+{
+  "turn": "T000129",
+  "session": "S0005",
+  "base_revision": 124,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1210
+  },
+  "player_input": "E realmente não é mentira. E eu não mentiria para o senhor, fico feliz que veio falar comigo. Pode pular até algo que me exija.",
+  "intent": {
+    "type": "travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante agradece ao pai; noite e último dia de estrada; a coluna entra em Wishiru sem perguntas e se aloja numa estalagem; Bastien acorda dentro dos muros e pede pelo terceiro filho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Na porta de Wishiru, alguém da guarda dos Eurus ou da Casa de Contas pergunta pelo escrivão Bastien ou revista a carroça da guia?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a Casa de Contas deu pela falta de Bastien no dia 13 (SCH0016) e o portão dos Eurus lucra com a estrada vazia; mas a coluna é de um visconde com o selo da casa",
+      "roll": 86,
+      "answer": "NÃO",
+      "log_id": "D000035"
+    },
+    {
+      "question": "A Casa Silverhawk tem casa própria dentro dos muros de Wishiru para se hospedar?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "casa de feudo pequeno (4500 almas) e endividada; viscondes costumam ter pouso na capital regional, mas a prata anda curta",
+      "roll": 52,
+      "answer": "NÃO",
+      "log_id": "D000036"
+    }
+  ],
+  "resolution": "Oráculo provável d100=86: NÃO, ninguém na porta pergunta pelo escrivão; oráculo improvável d100=52: NÃO, sem pouso próprio, estalagem; treino do dia 17 (Otto vento 8 h, Mila barreira 8 h, Dante vento 4 h, barreira 4 h); Ivo entrega a carta; Bastien acorda e pede Dante pelo Otto",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Assente uma vez, calça as luvas e vai dormir sem mais palavra; na porta de Wishiru dá o nome da casa e entra sem revista; aloja a coluna numa estalagem junto à porta dos mercadores do Sul",
+      "uses_knowledge": [
+        "K1044",
+        "K1045"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Ao entrar na cidade, leva ele mesmo a carta ao castelão até a porta do castelo e volta à estalagem antes da ceia; diz a Edric que a entregou ao porteiro",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cumprido",
+        "intentions": [
+          "Escrever ao castelão só o que viu",
+          "Servir a Clara"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Acorda do sono raso ao ver os muros de Wishiru, de dentro da carroça, e se encolhe sob o capuz; à noite, no pátio da estalagem, chama baixinho o criado de branco que dorme ao pé da carroça e pede que ele traga o terceiro filho, o que prometeu que os cinco viveriam; só a ele fala",
+      "uses_knowledge": [
+        "K0856",
+        "K0872"
+      ],
+      "initiative": true,
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "aterrado, desperto",
+        "intentions": [
+          "Não morrer devagar em Wishiru",
+          "Não dizer quem assina, salvo por proteção"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Não responde ao escrivão; vai direto ao quarto de Dante e, à porta, diz em voz baixa que o escrivão acordou e chama por ele",
+      "uses_knowledge": [
+        "K1020"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_wishiru_cidade.json",
+      "value": {
+        "id": "loc_wishiru_cidade",
+        "canon_ref": null,
+        "name": "Wishiru",
+        "kind": "cidade",
+        "parent": "loc_wishiru",
+        "fauna_band": null,
+        "size": "cidade",
+        "population": null,
+        "state": "Capital da região de Wishiru e sede do castelão dos Eurus Greyrat: muros altos de pedra clara, a porta dos mercadores do Sul sempre cheia de carroças e cobradores, mercados de lã e de prata, o castelo do castelão no alto",
+        "changes": []
+      },
+      "reason": "a coluna chega à cidade sede do castelão (F0021, facts sobre o castelo em Wishiru); canon loc_wishiru é a região"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_estalagem_porta_sul.json",
+      "value": {
+        "id": "loc_estalagem_porta_sul",
+        "canon_ref": null,
+        "name": "Estalagem da Porta do Sul",
+        "kind": "edificio",
+        "parent": "loc_wishiru_cidade",
+        "fauna_band": null,
+        "state": "Estalagem de dois andares junto à porta dos mercadores do Sul: pátio de carroças com estábulo, salão de mesas compridas cheio de mercadores e cobradores, quartos de cima para quem paga",
+        "changes": []
+      },
+      "reason": "oráculo T000129: a casa não tem pouso próprio em Wishiru (improvável, d100=52, NÃO)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 2,
+      "reason": "treino em cena: quarta lição de Vento ao amanhecer do dia 17, ~2h, antes de levantar acampamento"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 2,
+      "reason": "treino em cena: quarta lição do Blut Vene ao amanhecer do dia 17, ~2h"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 1,
+      "reason": "ensino:npc_otto — só corrige, ~2h × 0,5"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 1,
+      "reason": "ensino:npc_mila — só corrige, ~2h × 0,5"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "chega a Wishiru e se aloja com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "com a coluna e os cinco presos no pátio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "na carroça da guia, no pátio da estalagem"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante disse que realmente não é mentira, que não mentiria ao pai e que fica feliz por ele ter vindo falar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Mestre Ivo levou a carta ao castelão até o porteiro do castelo no dia 17",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na noite do dia 17, no pátio da estalagem, Bastien acordou e me pediu que trouxesse o terceiro filho; só a ele fala",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bastien"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Otto: o escrivão Bastien acordou em Wishiru e chama pelo terceiro filho; só a ele quer falar",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na porta de Wishiru, alguém da guarda dos Eurus ou da Casa de Contas pergunta pelo escrivão Bastien ou revista a carroça da guia? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A Casa Silverhawk tem casa própria dentro dos muros de Wishiru para se hospedar? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "A coluna Silverhawk entra em Wishiru pela porta dos mercadores do Sul no fim da tarde do dia 17, sem revista, e se aloja na Estalagem da Porta do Sul; Mestre Ivo leva a carta ao castelo",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1490
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "noite do dia 17, Estalagem da Porta do Sul, Wishiru",
+    "situation": "Coluna em Wishiru, alojada na Estalagem da Porta do Sul (sem pouso próprio); Ivo entregou a carta ao porteiro do castelo; Edric dirá ao castelão que o branco é a guarda do herdeiro; Hugo guarda os cinco no pátio; Bastien acordou ao ver os muros e pediu a Otto que trouxesse Dante: só a ele fala",
+    "last_image": "Otto à porta do quarto de Dante, de branco, a voz baixa: o escrivão acordou",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Descer ao pátio e ouvir o escrivão na carroça, com Mila à porta do estábulo.",
+      "Mandar Otto dizer ao escrivão que espere até de manhã.",
+      "Avisar o pai antes de ir ao escrivão.",
+      "Levar o escrivão para dentro, ao quarto, para ouvi-lo longe do pátio.",
+      "Perguntar a Aden pela mente o que mudou no escrivão ao acordar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_bastien",
+    "npc_edric",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) — se contraria o que ele quer, o próximo: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena — lance: descobre o que não viu: E000047 «Greta admite que não viria e que Isolde não passaria da porta dela; recua: o conselho será curto, 'n…» (motivo: E000047); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 125,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1260,
+    "label": "K450 Primavera 17, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000192"
+    ],
+    "knowledge": [
+      "K1049",
+      "K1050",
+      "K1051",
+      "K1052",
+      "K1053",
+      "K1054",
+      "K1055"
+    ],
+    "facts": [
+      "F0081",
+      "F0082"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T08:05:59+00:00",
+  "seal": "d0f3f3a80cf7f0f3eb00a6501fc0c2646b864584fd89d2158ae60b2b45f3a025"
+}

@@ -13,6 +13,10 @@
 
 ## Abertos
 
+### 2026-10-24 · T000123–T000129 · "Pular até algo que me exija" custa um turno por dia
+- Problema: a viagem de 4 dias com treino diário pediu 5 turnos feitos à mão (horas de treino de 3 fichas por dia, movimento de 7 fichas, um tick por dia), mais um oráculo para a distância, que não estava gravada em lugar nenhum (loc_wishiru do cânone é região, sem cidade nem distância). Também precisei criar a cidade e a estalagem com `op create` no meio do salto.
+- Sugestão: um comando `engine travel <c> --to <loc> --days N --party a,b,c --train "npc_otto:vento:2/dia:tutor=pc_dante"` que mova o grupo, some as horas e pare no primeiro pendente que envolva o PC; e distâncias entre locais no mapa (`world/locations/*.json#routes`).
+
 ### 2026-10-24 · T000120 · Rolagens sumiram da narração (erro do mestre)
 - Problema: no T000120 a rolagem da Greta (CAR 13 vs 16) foi só para o OOC, sem as linhas 🎲/⚙️ que AGENTS.md:131 e gm/checklist.md:13 pedem. O Daniel notou (t142u). Nada no fluxo trava isso: `apply`/`validate` não conferem se a narração mostrou as rolagens do turno.
 - Sugestão: o `apply` imprimir no fim um bloco "linhas para a narração" com as rolagens do turno (dice/log.jsonl filtrado por turn), para o mestre colar; ou o `narration_review` (ROLLS) rodar por padrão depois do apply.
