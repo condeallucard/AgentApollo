@@ -2054,6 +2054,24 @@
         "day": 162016,
         "turn": "T000134"
       }
+    },
+    {
+      "belief": "O terceiro avisou, em tom amigo, que vem carta de Greta pela estrada pedindo lugar de honra para Hugo diante do castelão, ao lado do pai; não disse como sabe",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1070",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000135"
+      }
     }
   ]
 }

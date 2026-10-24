@@ -4912,6 +4912,42 @@
         "day": 162016,
         "turn": "T000134"
       }
+    },
+    {
+      "belief": "Aden mostrou: Greta escreveu do Solar a Edric, por mensageiro da vila; a carta chega à estalagem em poucos dias e pede lugar de honra para Hugo diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "secret": true,
+      "id": "K1069",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000135"
+      }
+    },
+    {
+      "belief": "Edric: lê e responde ele mesmo a carta de Greta; na audiência Hugo fica de pé atrás, com os homens; o lugar ao lado do visconde é do herdeiro; agradece o aviso",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1071",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000135"
+      }
     }
   ]
 }

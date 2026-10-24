@@ -3101,6 +3101,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sem pedido, mostra ao filho na mente a carta da viscondessa a caminho de Wishiru: pede a Edric lugar de honra para Hugo diante do castelão, ao lado do pai",
+      "witnesses": [],
+      "actors": [
+        "npc_aden"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "Aden mostra a Dante, na mente, a carta de Greta que vem pela estrada para Edric (SCH0019): lugar de honra para Hugo diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre"
+      },
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000193",
+      "turn": "T000135",
+      "day": 162016,
+      "minute": 1340,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -1195,6 +1195,25 @@
         "day": 162014,
         "turn": "T000125"
       }
+    },
+    {
+      "belief": "Aden, sem pedido, mostra ao filho na mente a carta da viscondessa a caminho de Wishiru: pede a Edric lugar de honra para Hugo diante do castelão, ao lado do pai",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000193",
+      "confidence": "high",
+      "id": "K1068",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000135"
+      }
     }
   ]
 }

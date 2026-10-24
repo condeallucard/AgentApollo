@@ -49,20 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Ter os olhos abertos sobre Greta e o lugar de Hugo",
-    "Calar o nome de Ansgar até a audiência e ver quem empalidece",
-    "Que a casa não pareça partida em Wishiru"
+    "Ler e responder ele mesmo a carta de Greta quando chegar",
+    "Na audiência: Hugo de pé atrás, com os homens; ao lado do visconde, o herdeiro",
+    "Calar o nome de Ansgar até a audiência"
   ],
-  "mood": "aliviado, atento",
+  "mood": "cansado, firme",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000134",
-    "decision": "Ouvido como aviso e não como ameaça, a dureza sai dos ombros. Aperta a mão do filho e segura um instante a mais. Admite o que viu: Greta veio a ele a sós pedir Hugo à frente, e ele negou; diz que vai ter os olhos abertos, e que quem mede os irmãos é ele, não a mãe de um deles. Mas pede ao terceiro que não responda às alfinetadas em público até a audiência: em Wishiru a casa não pode parecer partida",
+    "turn": "T000135",
+    "decision": "Não pergunta como o filho sabe, como no gabinete (aceitou o silêncio sobre a carta antes). Ri curto, sem alegria: então ela escreveu. Decide: lê a carta quando chegar, responde ele mesmo, e na audiência Hugo fica de pé atrás dele, com os homens, como na coluna; o lugar ao lado do visconde é do herdeiro que vai nomear. Agradece o aviso, e manda o filho dormir",
     "uses_knowledge": [
-      "K1062",
-      "K1063",
+      "K0155",
+      "K1066",
       "K0157"
     ]
   },
@@ -95,7 +95,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000134",
+  "last_appearance_turn": "T000135",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

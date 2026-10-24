@@ -3,29 +3,28 @@
   "time_label": "noite do dia 17, Estalagem da Porta do Sul, Wishiru",
   "present": [
     "pc_dante",
-    "npc_edric",
     "npc_aden"
   ],
-  "situation": "Noite do dia 17, quarto de Edric na Estalagem da Porta do Sul: pacto do gabinete reafirmado com a mão; Edric vai ter os olhos abertos sobre Greta e pede ao terceiro que não responda a alfinetadas em público até a audiência; estratégia de silêncio sobre Ansgar Rhein de pé",
+  "situation": "Fim da noite do dia 17: Dante avisou Edric da carta de Greta a caminho (vista por Aden); Edric lê e responde ele mesmo, e na audiência Hugo fica atrás; Dante se recolhe ao quarto",
   "recent": [
-    "Dante agradece ao pai; noite e último dia de estrada; a coluna entra em Wishiru sem perguntas e se aloja numa estalagem; Bastien acorda dentro dos muros e pede pelo terceiro filho",
     "Dante avisa Edric de que o escrivão acordou e chama por ele, e desce ao pátio para ouvi-lo na carroça",
     "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric",
     "Dante conta a Edric o nome de Ansgar Rhein, a frase 'o senhor quer a estrada assim' e a palavra pessoal dada; deixa a estratégia com o pai; e desabafa contra a viscondessa, dizendo que não fica onde não é bem-vindo",
-    "Dante aperta a mão com condição: pede desculpas pelo tom, esclarece que não é ameaça nem abandono, é aviso para o pai ter os olhos abertos sobre Greta, que o alfineta e manobra para Hugo levar vantagem"
+    "Dante aperta a mão com condição: pede desculpas pelo tom, esclarece que não é ameaça nem abandono, é aviso para o pai ter os olhos abertos sobre Greta, que o alfineta e manobra para Hugo levar vantagem",
+    "Dante quer avisar o pai, amigável, da nova manobra de Greta que vem a caminho; o Todo-Poderoso contido só vê segundos à frente e não alcança, mas Aden dá a pequena bênção sem pedido: mostra-lhe a carta na estrada"
   ],
-  "last_image": "As duas mãos apertadas sobre a mesa, a vela já pela metade",
+  "last_image": "A porta do quarto de Edric fechando, e a vela apagada atrás dela",
   "pending_menu": {
     "options": [
-      "Concordar e se recolher: — Até a audiência, nenhuma palavra. Boa noite, meu pai.",
-      "Perguntar ao pai o que ele sabe do castelão e do intendente antes de dormir.",
-      "Descer e dizer a Otto, pela ligação, o que mudou: o escrivão não sai do pátio, encapuzado.",
-      "Ir até o salão ver o homem acordado que Mila vigia.",
-      "Ir até Hugo no estábulo, sem alfinetada, só para ver como ele está."
+      "Dormir e deixar a noite passar até de manhã.",
+      "Antes de dormir, passar a Otto e Mila as ordens da noite: escrivão encapuzado no pátio, vigiar o homem do salão.",
+      "Descer ao salão e ver de perto o homem acordado que Mila vigia.",
+      "Ir ao estábulo ver Hugo, sem alfinetada.",
+      "Treinar Otto e Mila no quarto antes de dormir, com a porta trancada."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000134"
+    "served_turn": "T000135"
   },
   "pending_question": null,
-  "updated_turn": "T000134"
+  "updated_turn": "T000135"
 }
