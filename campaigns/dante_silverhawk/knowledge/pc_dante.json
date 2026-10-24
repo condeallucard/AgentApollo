@@ -4858,6 +4858,42 @@
         "day": 162016,
         "turn": "T000131"
       }
+    },
+    {
+      "belief": "Edric: ninguém diz o nome de Ansgar em Wishiru; o escrivão fica encapuzado na carroça sob Otto; na audiência ele lê o contrato, diz herdeiro como pactuado, e olha quem empalidece ao ver a guia",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "secret": true,
+      "id": "K1064",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000133"
+      }
+    },
+    {
+      "belief": "Edric não toma partido contra Greta: ela é mulher dele e mãe do filho dele e pede por Hugo como qualquer mãe; quem decide o lugar de Hugo é ele, e decidiu atrás; não ouvirá palavra assim dela nem do filho sobre ela; pergunta se a mão do gabinete ainda está dada",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1065",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000133"
+      }
     }
   ]
 }

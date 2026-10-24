@@ -6,26 +6,26 @@
     "npc_edric",
     "npc_aden"
   ],
-  "situation": "Noite do dia 17, Estalagem da Porta do Sul, Wishiru: Bastien deu o nome (Mestre Ansgar Rhein, intendente do castelão) sob a palavra pessoal de Dante; Otto fica à carroça, Mila vigia um homem acordado no salão; Dante sobe ao quarto de Edric, que pergunta quem o escrivão teme e o que o filho prometeu",
+  "situation": "Noite do dia 17, quarto de Edric na Estalagem da Porta do Sul: Edric aceitou a palavra pessoal ao escrivão e traçou a estratégia (calar Ansgar, Bastien encapuzado sob Otto, ler o contrato e ver quem empalidece); sobre Greta não toma partido e pergunta ao terceiro se a mão do pacto do gabinete ainda está dada",
   "recent": [
-    "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão",
     "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa",
     "Dante agradece ao pai; noite e último dia de estrada; a coluna entra em Wishiru sem perguntas e se aloja numa estalagem; Bastien acorda dentro dos muros e pede pelo terceiro filho",
     "Dante avisa Edric de que o escrivão acordou e chama por ele, e desce ao pátio para ouvi-lo na carroça",
-    "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric"
+    "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric",
+    "Dante conta a Edric o nome de Ansgar Rhein, a frase 'o senhor quer a estrada assim' e a palavra pessoal dada; deixa a estratégia com o pai; e desabafa contra a viscondessa, dizendo que não fica onde não é bem-vindo"
   ],
-  "last_image": "Edric de pé junto à vela, a conta da estalagem esquecida na mesa",
+  "last_image": "A mão de Edric, aberta sobre a mesa ao lado da vela, como no gabinete",
   "pending_menu": {
     "options": [
-      "Contar tudo ao pai: o nome, o 'o senhor quer assim' e a palavra pessoal dada.",
-      "Contar o nome e a palavra, e guardar por ora a frase sobre 'o senhor'.",
-      "Responder com uma pergunta: — Pai, o que o senhor sabe do intendente do castelão?",
-      "Pedir ao pai que o escrivão fique sob a guarda de Otto, e não na de Hugo, até a audiência.",
-      "Contar e propor um plano: ler o contrato diante do castelão sem dizer o que sabemos, e observar Ansgar."
+      "Apertar a mão: — Está dada, meu pai. Enquanto o senhor for o visconde.",
+      "Apertar a mão com condição: — Está dada. Mas que a viscondessa saiba que eu não sou o inimigo de Hugo.",
+      "Pedir desculpas pelo tom, sem retirar o que disse, e apertar a mão.",
+      "Não apertar ainda: — Ela está dada ao senhor. Não sei se está dada à casa inteira.",
+      "Mudar o foco: aceitar a estratégia e perguntar quando é a audiência."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000131"
+    "served_turn": "T000133"
   },
   "pending_question": null,
-  "updated_turn": "T000131"
+  "updated_turn": "T000133"
 }

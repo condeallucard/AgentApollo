@@ -1,0 +1,77 @@
+{
+  "turn": "T000132",
+  "session": "S0005",
+  "base_revision": 127,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1295
+  },
+  "player_input": "Contar tudo ao pai: o nome, o 'o senhor quer assim' e a palavra pessoal dada. A estratégia é com você. Também, o senhor saiba que a Viscondessa não gosta de mim. E tenta a todo momento me sabotar, e eu estou chegando no meu limite. Porque até Hugo está aceitando, mas ela fica tentando ser uma pedra no meu caminho, apenas para se mostrar. Ela querer que uma pessoa que nem Avançado é direito, é complicado para a casa. E acredite, meu pai. Eu não fico onde não sou bem-vindo. Peço desculpas, mas já ouvi muita coisa de alguém que eu não preciso aguentar, principalmente, ingratidão e humilhação.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Edric, ouvindo o filho falar assim da esposa, toma o lado do filho e promete conter a viscondessa ele mesmo?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "laço com Greta 4 amigável e quer que ela aceite Dante sem ferir Hugo; G2 nomear Dante herdeiro pela palavra dada; Dante o curou; ameaça velada de ir embora",
+      "roll": 67,
+      "answer": "NÃO",
+      "log_id": "D000037"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Edric, ouvindo o filho falar assim da esposa, toma o lado do filho e promete conter a viscondessa ele mesmo? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 128,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1295,
+    "label": "K450 Primavera 17, 21:35"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0085"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T14:58:35+00:00",
+  "seal": "4337d80eeaa28d6438d29e261a8404d8538768686865ceca7e919e2d0ce3a77b"
+}

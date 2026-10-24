@@ -1525,6 +1525,19 @@
         "day": 162016,
         "by": "event"
       }
+    },
+    {
+      "id": "F0085",
+      "statement": "Edric, ouvindo o filho falar assim da esposa, toma o lado do filho e promete conter a viscondessa ele mesmo? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000132",
+        "day": 162016,
+        "by": "oracle"
+      }
     }
   ]
 }

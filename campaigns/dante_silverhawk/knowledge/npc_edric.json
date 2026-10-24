@@ -2000,6 +2000,42 @@
         "day": 162016,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "O terceiro contou: Bastien deu o nome de quem assina a ordem da prata, Mestre Ansgar Rhein, intendente do castelão, e a frase dele 'o senhor quer a estrada assim, escrivão'; Bastien nunca viu o castelão; o terceiro deu ao escrivão a palavra pessoal, não a da casa, de que não volta à Casa de Contas nem vai ao castelo; deixou a estratégia comigo",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1062",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000133"
+      }
+    },
+    {
+      "belief": "O terceiro disse que a viscondessa não gosta dele e o sabota a todo momento só para se mostrar, que até Hugo aceita, que ela querer à frente quem nem Avançado é direito é complicado para a casa, e que ele não fica onde não é bem-vindo: já ouviu ingratidão e humilhação de quem não precisa aguentar",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1063",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000133"
+      }
     }
   ]
 }

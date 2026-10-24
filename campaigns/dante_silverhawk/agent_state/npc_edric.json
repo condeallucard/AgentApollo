@@ -49,18 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Saber quem em Wishiru pergunta pelo escrivão",
-    "Que o terceiro não prometa pela casa sem ele"
+    "Calar o nome de Ansgar até a audiência e ver quem empalidece",
+    "Manter o pacto do gabinete: dizer herdeiro diante do castelão",
+    "Não deixar a casa partir-se entre a esposa e o terceiro"
   ],
-  "mood": "tenso, à espera",
+  "mood": "duro e ferido, sem mostrar",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000131",
-    "decision": "Espera de pé no quarto, a conta da estalagem esquecida na mesa; quando o filho entra, só pergunta: quem ele teme, e o que lhe prometeste?",
+    "turn": "T000133",
+    "decision": "Primeiro a casa: a palavra pessoal do filho ele aceita, porque não prende a casa. Decide a estratégia: ninguém diz o nome de Ansgar em Wishiru; o escrivão fica na carroça, encapuzado, sob Otto, e não sai do pátio; na audiência lê o contrato e diz herdeiro como pactuado, e olha quem, à mão do castelão, empalidece ao ver a guia. Depois a esposa: não toma partido contra Greta (oráculo NÃO). Diz que Greta é mulher dele e mãe do filho dele, que pede pelo filho como qualquer mãe, e que quem decide o lugar de Hugo é ele, e decidiu: atrás. Não ouvirá dela palavra assim, nem do filho sobre ela. E, sem levantar a voz, pergunta ao terceiro se a mão que lhe apertou no gabinete ainda está dada",
     "uses_knowledge": [
-      "K1056"
+      "K1056",
+      "K0157"
     ]
   },
   "reflections": [
@@ -92,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000131",
+  "last_appearance_turn": "T000133",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

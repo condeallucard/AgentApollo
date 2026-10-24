@@ -1,0 +1,189 @@
+{
+  "turn": "T000133",
+  "session": "S0005",
+  "base_revision": 128,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1295
+  },
+  "player_input": "(continuação do T000132, que foi aplicado vazio só com o oráculo) Contar tudo ao pai: o nome, o 'o senhor quer assim' e a palavra pessoal dada. A estratégia é com você. Desabafo sobre a Viscondessa: não fico onde não sou bem-vindo.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante conta a Edric o nome de Ansgar Rhein, a frase 'o senhor quer a estrada assim' e a palavra pessoal dada; deixa a estratégia com o pai; e desabafa contra a viscondessa, dizendo que não fica onde não é bem-vindo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Segue o oráculo do T000132 (incerto d100=67 NÃO): Edric não toma partido contra Greta; aceita a palavra pessoal, decide a estratégia de silêncio sobre Ansgar e pergunta se o pacto do gabinete se mantém; ferida de Edric com o filho registrada",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Primeiro a casa: a palavra pessoal do filho ele aceita, porque não prende a casa. Decide a estratégia: ninguém diz o nome de Ansgar em Wishiru; o escrivão fica na carroça, encapuzado, sob Otto, e não sai do pátio; na audiência lê o contrato e diz herdeiro como pactuado, e olha quem, à mão do castelão, empalidece ao ver a guia. Depois a esposa: não toma partido contra Greta (oráculo NÃO). Diz que Greta é mulher dele e mãe do filho dele, que pede pelo filho como qualquer mãe, e que quem decide o lugar de Hugo é ele, e decidiu: atrás. Não ouvirá dela palavra assim, nem do filho sobre ela. E, sem levantar a voz, pergunta ao terceiro se a mão que lhe apertou no gabinete ainda está dada",
+      "uses_knowledge": [
+        "K1056",
+        "K0157"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "duro e ferido, sem mostrar",
+        "intentions": [
+          "Calar o nome de Ansgar até a audiência e ver quem empalidece",
+          "Manter o pacto do gabinete: dizer herdeiro diante do castelão",
+          "Não deixar a casa partir-se entre a esposa e o terceiro"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Na mente do filho, só uma linha: o pai não escolheu a esposa contra ti; escolheu-te contra ela no que importa, e não sabe dizer isso",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden só serve ao filho",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].wound",
+      "value": "O terceiro falou da viscondessa como pedra no caminho e disse que não fica onde não é bem-vindo",
+      "reason": "T000132, desabafo de Dante contra Greta diante de Edric"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro contou: Bastien deu o nome de quem assina a ordem da prata, Mestre Ansgar Rhein, intendente do castelão, e a frase dele 'o senhor quer a estrada assim, escrivão'; Bastien nunca viu o castelão; o terceiro deu ao escrivão a palavra pessoal, não a da casa, de que não volta à Casa de Contas nem vai ao castelo; deixou a estratégia comigo",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro disse que a viscondessa não gosta dele e o sabota a todo momento só para se mostrar, que até Hugo aceita, que ela querer à frente quem nem Avançado é direito é complicado para a casa, e que ele não fica onde não é bem-vindo: já ouviu ingratidão e humilhação de quem não precisa aguentar",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric: ninguém diz o nome de Ansgar em Wishiru; o escrivão fica encapuzado na carroça sob Otto; na audiência ele lê o contrato, diz herdeiro como pactuado, e olha quem empalidece ao ver a guia",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric não toma partido contra Greta: ela é mulher dele e mãe do filho dele e pede por Hugo como qualquer mãe; quem decide o lugar de Hugo é ele, e decidiu atrás; não ouvirá palavra assim dela nem do filho sobre ela; pergunta se a mão do gabinete ainda está dada",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "situation": "Noite do dia 17, quarto de Edric na Estalagem da Porta do Sul: Edric aceitou a palavra pessoal ao escrivão e traçou a estratégia (calar Ansgar, Bastien encapuzado sob Otto, ler o contrato e ver quem empalidece); sobre Greta não toma partido e pergunta ao terceiro se a mão do pacto do gabinete ainda está dada",
+    "last_image": "A mão de Edric, aberta sobre a mesa ao lado da vela, como no gabinete",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Apertar a mão: — Está dada, meu pai. Enquanto o senhor for o visconde.",
+      "Apertar a mão com condição: — Está dada. Mas que a viscondessa saiba que eu não sou o inimigo de Hugo.",
+      "Pedir desculpas pelo tom, sem retirar o que disse, e apertar a mão.",
+      "Não apertar ainda: — Ela está dada ao senhor. Não sei se está dada à casa inteira.",
+      "Mudar o foco: aceitar a estratégia e perguntar quando é a audiência."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_greta",
+    "npc_bastien",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — O ancião mais velho (npc_anciao_velho), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000028 «Edric reconhece a luz da Noite das Flechas Azuis, diz que não é a de Milis e manda Dante não cantar …» (motivo: E000028); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 129,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1315,
+    "label": "K450 Primavera 17, 21:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1062",
+      "K1063",
+      "K1064",
+      "K1065"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T14:59:00+00:00",
+  "seal": "f9f97dd8ae54892bdb3a13adfe7c3109708303716619c4ef32058ea8047ed710"
+}

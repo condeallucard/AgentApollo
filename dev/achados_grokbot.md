@@ -308,3 +308,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aplicado na campanha (Daniel aprovou, t113u):**
   - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
   - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".
+
+### 2026-10-24 · T000132 · `apply` aceita turno vazio após lote recusado
+- Problema: `turn add` recusou o lote (NPC_UNKNOWN_KNOWLEDGE) e, em seguida, `apply` aplicou o turno só com o oráculo (0 decisões, 0 mudanças, sem resolução), consumindo revisão e T-id. Também: `@k1` resolveu para um K que não era o 1º know do lote (apontou K1064, de pc_dante, quando o 1º know era de npc_edric).
+- Sugestão: `apply` deve recusar turno sem `resolution`/sem pedaços quando há `player_input` (ou exigir `--allow-empty`); conferir a numeração de `@k<n>` em `engine/turn_builder` (provável contagem de K reservados por outros pedaços/arquivos).

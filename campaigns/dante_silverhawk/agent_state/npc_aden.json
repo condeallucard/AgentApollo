@@ -18,8 +18,8 @@
     "day": 162014
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Diz ao filho na mente que o escrivão não mente sobre o medo; mente só sobre o tamanho do que sabe",
+    "turn": "T000133",
+    "decision": "Na mente do filho, só uma linha: o pai não escolheu a esposa contra ti; escolheu-te contra ela no que importa, e não sabe dizer isso",
     "uses_knowledge": [
       "K0990"
     ]
@@ -42,7 +42,7 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000130",
+  "last_appearance_turn": "T000133",
   "last_blessing_turn": "T000125",
   "static_decisions": 0
 }
