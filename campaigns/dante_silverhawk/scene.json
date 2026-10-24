@@ -1,32 +1,36 @@
 {
-  "location": "loc_estalagem_porta_sul",
-  "time_label": "Primavera 18, noite",
+  "location": "loc_wishiru_cidade",
+  "time_label": "Primavera 19, manhã",
   "present": [
     "pc_dante",
     "npc_edric",
+    "npc_hugo",
     "npc_mila",
+    "npc_ivo",
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
     "npc_aden"
   ],
-  "situation": "Fim da noite do dia 18: a ceia no castelo acabou bem; Dante deu o feito à casa e o castelão brindou sem apertar; Hugo cumpriu a palavra. Na rua de volta, Edric pergunta a Dante o que ele dará ao castelão amanhã, quando for dito herdeiro",
+  "situation": "Manhã do dia 19, salão grande do castelo dos Eurus: contrato com os Goldhart lido e selado com cera verde; Dante dito herdeiro; Dante prometeu que quem roubou a estrada vai responder; o castelão devolve: e se o ladrão tiver casa maior que a sua?",
   "recent": [
-    "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão",
     "Dante mostra a Edric, sem palavra, que o lacre do convite é a mesma cera verde da guia; depois passa a manhã treinando Otto e Mila no quarto dele, sob uma barreira que não deixa a mana sair",
     "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda",
     "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante",
-    "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã"
+    "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã",
+    "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)"
   ],
-  "last_image": "Edric parado na rua escura diante da estalagem, de frente para Dante, esperando",
+  "last_image": "O castelão sorrindo, anel parado; um passo atrás, Ansgar guardando o rosto de Mila",
   "pending_menu": {
     "options": [
-      "Uma palavra: — Dou a minha palavra de que a estrada de Vila Alva fica aberta. Para todos os mercadores.",
-      "Um serviço: — Ofereço a espada da casa contra o que ainda restar do bando, se o portão pedir.",
-      "Nada além da cortesia: — Dou respeito, pai. Promessa, só à casa.",
-      "Perguntar ao pai: — O que o senhor quer que eu dê? O senhor conhece o portão melhor que eu.",
-      "Uma promessa com gancho: — Prometo que quem roubou a estrada vai responder. Ele que entenda como quiser."
+      "Firme e cortês: — Então ela responde maior, senhor. Ladrão não escolhe o tamanho da conta.",
+      "Devolver ao portão: — Se tiver casa maior, senhor, conto com o portão dos Eurus para me ajudar a cobrar.",
+      "Com a beleza e o sorriso: — Casa grande cai de mais alto, senhor. Mas eu prometi justiça, não guerra.",
+      "Olhar Ansgar uma vez, só uma, e responder: — Toda casa tem quem assina por ela, senhor.",
+      "Deixar Edric fechar: inclinar a cabeça ao castelão e olhar para o pai."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000141"
+    "served_turn": "T000142"
   },
   "pending_question": null,
-  "updated_turn": "T000141"
+  "updated_turn": "T000142"
 }

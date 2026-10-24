@@ -1,0 +1,419 @@
+{
+  "turn": "T000142",
+  "session": "S0005",
+  "base_revision": 137,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1350
+  },
+  "player_input": "Prometo que quem roubou a estrada vai responder. Isso é o que eu queria dizer.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_mila",
+      "purpose": "Na audiência, quando Dante promete que quem roubou a estrada vai responder, Mila lê o corpo de Ansgar: sucesso, vê o medo dele",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_ansgar_rhein Enganação 12 (CAR 11, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 4,
+      "total": 5,
+      "margin": -7,
+      "degree": "critical_failure",
+      "source": "engine",
+      "log_id": "D000043",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 14 → mod +2 (ficha npc_mila) · ofício profissional +2 (ficha npc_mila; rules/checks.json#forms.social_vs_sheet) · CD 12 = passiva de quem resiste: npc_ansgar_rhein Enganação 12 (CAR 11, treino profissional +2) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Intuição de Mila contra Ansgar (CON 1d20+4 = 1+4 = 5 vs CD 12, falha crítica): não lê nada, manda ao Rei um sentir de calma, e Ansgar percebe o olhar dela e guarda o rosto. Sem outro dado: Edric, castelão, Hugo agem pelos quereres. O castelão devolve a pergunta ao herdeiro",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve a promessa na rua escura e fica um tempo calado. Depois: é promessa de herdeiro, não da casa; então diz sem nome nenhum e olhando para o castelão, nunca para o homem do anel. Ele que ouça o que quiser ouvir. E entra",
+      "uses_knowledge": [
+        "K1119",
+        "K1110"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro",
+          "Que a promessa de Dante saia sem nome"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Ouve o contrato sem mudar o rosto; sela com a cera verde do castelo, porque recusar diante do salão custa mais. Depois, como é dele medir quem passa pelo portão, pergunta ao novo herdeiro o que ele dá ao portão dos Eurus. Ouve a promessa e gira o anel",
+      "uses_knowledge": [
+        "K1103",
+        "K1120"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cortês, mais duro",
+        "intentions": [
+          "Medir o herdeiro Silverhawk",
+          "Manter as casas menores divididas"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Um passo atrás à esquerda, ouve a promessa sem mexer um músculo; mas sente o olhar fixo da moça de branco, devolve-o uma vez, frio, e guarda o rosto dela",
+      "uses_knowledge": [
+        "K1121"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "frio, alerta",
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "Saber quem é a moça de branco"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Atrás do Rei, fixa os olhos em Ansgar para lê-lo enquanto Dante promete; não vê nada nele e manda ao Rei um sentir de calma, de pedra; e o olhar dela demorou demais, ele percebeu",
+      "uses_knowledge": [
+        "K1123"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ordem de Edric: guarda do herdeiro, calada",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Atrás do pai, de gibão e espada, ouve o pai dizer o irmão herdeiro diante dos Eurus; a mão fica no cabo da espada e o queixo duro; não diz nada, cumpre a palavra até o fim",
+      "uses_knowledge": [
+        "K1122"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ferido, contido",
+        "intentions": [
+          "Um dia saber o que é a estrela",
+          "Não ser humilhado em público"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Depois da promessa, sorri como quem elogia e devolve ao herdeiro, diante do salão: promessa grande para herdeiro de uma manhã. E quando o senhor achar quem roubou, e se ele tiver casa maior que a sua?",
+      "uses_knowledge": [
+        "K1120"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0021].status",
+      "value": "done"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante vai dar ao castelão, na audiência, uma promessa: quem roubou a estrada vai responder",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "Na audiência, o herdeiro Silverhawk, quando eu pedi o que ele dava ao portão, prometeu diante do salão que quem roubou a estrada de Vila Alva vai responder; sem nome, olhando para mim",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "O herdeiro Silverhawk prometeu diante do salão que quem roubou a estrada de Vila Alva vai responder; e a moça de branco atrás dele me olhava fixo enquanto ele falava",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O pai disse Dante herdeiro diante do castelão dos Eurus, no salão grande; eu atrás do pai, de gibão e espada",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Enquanto o Rei prometia, o homem do anel não mostrou nada: calmo como pedra, como quem não deve",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "low"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na audiência, Edric leu o contrato com os Goldhart e me disse herdeiro diante do castelão; o castelão selou com cera verde e pediu o que eu dava ao portão; dei a promessa: quem roubou a estrada vai responder",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Testemunhei pelos Goldhart, no castelo dos Eurus, a leitura do contrato de Clara com Dante, selado pelo castelão; e Dante foi dito herdeiro",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na manhã do dia 19 da primavera de K450, no salão grande do castelo dos Eurus em Wishiru, Edric Silverhawk leu o contrato com os Goldhart (casamento de Dante com Clara Goldhart) diante do castelão Oswin Eurus Greyrat, com Mestre Ivo de testemunha, e disse Dante Silverhawk herdeiro da casa; o castelão selou o contrato com a cera verde do castelo",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "fac_casa_silverhawk",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "herdeiro",
+        "contrato",
+        "wishiru"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 19, no salão grande do castelo dos Eurus em Wishiru, Edric lê diante do castelão o contrato Silverhawk–Goldhart (casamento de Dante com Clara Goldhart, ponte sem pedágio para Vila Alva, prata pelas dívidas) com Mestre Ivo de testemunha pelos Goldhart, e diz Dante Silverhawk herdeiro da casa; o castelão sela o contrato com a cera verde",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 720
+  },
+  "scene": {
+    "location": "loc_wishiru_cidade",
+    "time_label": "Primavera 19, manhã",
+    "situation": "Manhã do dia 19, salão grande do castelo dos Eurus: contrato com os Goldhart lido e selado com cera verde; Dante dito herdeiro; Dante prometeu que quem roubou a estrada vai responder; o castelão devolve: e se o ladrão tiver casa maior que a sua?",
+    "last_image": "O castelão sorrindo, anel parado; um passo atrás, Ansgar guardando o rosto de Mila",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_mila",
+      "npc_ivo",
+      "npc_castelao_eurus",
+      "npc_ansgar_rhein",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Firme e cortês: — Então ela responde maior, senhor. Ladrão não escolhe o tamanho da conta.",
+      "Devolver ao portão: — Se tiver casa maior, senhor, conto com o portão dos Eurus para me ajudar a cobrar.",
+      "Com a beleza e o sorriso: — Casa grande cai de mais alto, senhor. Mas eu prometi justiça, não guerra.",
+      "Olhar Ansgar uma vez, só uma, e responder: — Toda casa tem quem assina por ela, senhor.",
+      "Deixar Edric fechar: inclinar a cabeça ao castelão e olhar para o pai."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
+    "npc_mila",
+    "npc_hugo",
+    "npc_ivo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Saber os termos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: mexe com Mila (npc_mila), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_mila) — se contraria o que ele quer, o próximo: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena — lance: avança o próprio plano: Que Dante volte inteiro (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Mila (npc_mila), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_mila) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 4"
+    ],
+    "events": []
+  },
+  "revision_after": 138,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 630,
+    "label": "K450 Primavera 19, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000200"
+    ],
+    "knowledge": [
+      "K1112",
+      "K1113",
+      "K1114",
+      "K1115",
+      "K1116",
+      "K1117",
+      "K1118",
+      "K1119",
+      "K1120",
+      "K1121",
+      "K1122",
+      "K1123",
+      "K1124",
+      "K1125"
+    ],
+    "facts": [
+      "F0092"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T21:22:18+00:00",
+  "seal": "fa1ac88217f705890cbde58caf9539cbc77f7c51ef354bfe98b22eb161e5537c"
+}

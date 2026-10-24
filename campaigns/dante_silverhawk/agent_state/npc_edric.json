@@ -50,18 +50,18 @@
   },
   "intentions": [
     "Na audiência do dia 19: ler o contrato, dizer herdeiro",
-    "Saber o que Dante dará ao castelão"
+    "Que a promessa de Dante saia sem nome"
   ],
-  "mood": "satisfeito, frio",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000141",
-    "decision": "Na rua de volta à estalagem, a sós com Dante à frente da coluna, diz baixo: achei o homem do anel; e ele te achou também. Amanhã, quando eu disser herdeiro diante do castelão, Oswin vai querer medir o herdeiro e pedir alguma coisa a ele: uma palavra, um serviço ou uma promessa. Pergunta a Dante, de frente: o que tu vais dar a ele?",
+    "turn": "T000142",
+    "decision": "Ouve a promessa na rua escura e fica um tempo calado. Depois: é promessa de herdeiro, não da casa; então diz sem nome nenhum e olhando para o castelão, nunca para o homem do anel. Ele que ouça o que quiser ouvir. E entra",
     "uses_knowledge": [
-      "K1110",
-      "K1090"
+      "K1119",
+      "K1110"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000141",
+  "last_appearance_turn": "T000142",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000141 servido: ceia acabou (persuasão 19 vs 16, castelão aceitou que a casa limpou a estrada). Hugo cumpriu a palavra e brindou. Na rua de volta, Edric pergunta o que Dante dará ao castelão amanhã quando for dito herdeiro: ESPERA resposta. Audiência SCH0021 manhã do dia 19. Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️. Considerar fechar após a audiência.
-- **Escrito em:** 2026-10-24 21:16 UTC
+- **Próximo passo:** T000142 servido: manhã do dia 19, audiência: contrato com Goldhart lido e selado, Dante dito herdeiro, prometeu que quem roubou a estrada vai responder. Mila falhou crítico ao ler Ansgar (ele guardou o rosto dela). Castelão devolve: e se o ladrão tiver casa maior? ESPERA resposta. Depois: fechar (sessão longa). Daniel quer 🎲 inline no texto.
+- **Escrito em:** 2026-10-24 21:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

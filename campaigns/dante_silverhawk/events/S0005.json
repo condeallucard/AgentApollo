@@ -3259,6 +3259,32 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 19, no salão grande do castelo dos Eurus em Wishiru, Edric lê diante do castelão o contrato Silverhawk–Goldhart (casamento de Dante com Clara Goldhart, ponte sem pedágio para Vila Alva, prata pelas dívidas) com Mestre Ivo de testemunha pelos Goldhart, e diz Dante Silverhawk herdeiro da casa; o castelão sela o contrato com a cera verde",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000200",
+      "turn": "T000142",
+      "day": 162018,
+      "minute": 630,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

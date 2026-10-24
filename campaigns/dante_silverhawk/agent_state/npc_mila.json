@@ -20,14 +20,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000140",
-    "decision": "De pé atrás de Dante, acha o homem de cera verde no primeiro olhar e manda ao Rei, pela ligação, um sentir só: alerta, apontado para a esquerda do castelão",
+    "turn": "T000142",
+    "decision": "Atrás do Rei, fixa os olhos em Ansgar para lê-lo enquanto Dante promete; não vê nada nele e manda ao Rei um sentir de calma, de pedra; e o olhar dela demorou demais, ele percebeu",
     "uses_knowledge": [
-      "K1101"
+      "K1123"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000141",
+  "last_appearance_turn": "T000142",
   "static_decisions": 0
 }

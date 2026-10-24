@@ -1635,6 +1635,29 @@
         "day": 162017,
         "by": "event"
       }
+    },
+    {
+      "id": "F0092",
+      "statement": "Na manhã do dia 19 da primavera de K450, no salão grande do castelo dos Eurus em Wishiru, Edric Silverhawk leu o contrato com os Goldhart (casamento de Dante com Clara Goldhart) diante do castelão Oswin Eurus Greyrat, com Mestre Ivo de testemunha, e disse Dante Silverhawk herdeiro da casa; o castelão selou o contrato com a cera verde do castelo",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "fac_casa_silverhawk",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "herdeiro",
+        "contrato",
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000142",
+        "day": 162018,
+        "by": "event"
+      }
     }
   ]
 }
