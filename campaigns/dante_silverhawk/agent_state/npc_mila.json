@@ -18,14 +18,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000128",
-    "decision": "Ao sinal de Dante, roda pela mana o anel das carroças e fica na sombra de onde vê quem se aproxima; ninguém está perto",
+    "turn": "T000130",
+    "decision": "Desce antes de Dante e se põe à porta do estábulo, entre Hugo e a carroça, lendo pela mana o pátio e o salão",
     "uses_knowledge": [
       "K1022"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000128",
-  "static_decisions": 2
+  "last_appearance_turn": "T000130",
+  "static_decisions": 3
 }

@@ -1982,6 +1982,24 @@
         "day": 162016,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Dante veio avisar: o escrivão Bastien acordou em Wishiru e chama pelo terceiro filho; só a ele quer falar",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1056",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000130"
+      }
     }
   ]
 }

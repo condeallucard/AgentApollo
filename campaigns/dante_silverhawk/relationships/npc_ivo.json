@@ -28,6 +28,16 @@
           "why": "fim da sessão S0004: fica"
         }
       ]
+    },
+    {
+      "to": "npc_clara",
+      "bond": 3,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "Servir a ela e que case bem",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

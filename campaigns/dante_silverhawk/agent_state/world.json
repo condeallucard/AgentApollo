@@ -294,9 +294,24 @@
       },
       "at": "madrugada",
       "agenda": true
+    },
+    {
+      "id": "SCH0019",
+      "day": 162021,
+      "description": "Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_estalagem_porta_sul",
+        "actors": [
+          "npc_edric",
+          "npc_greta"
+        ]
+      },
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 5,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,

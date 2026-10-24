@@ -1,0 +1,238 @@
+{
+  "turn": "T000130",
+  "session": "S0005",
+  "base_revision": 125,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1260
+  },
+  "player_input": "Avisar o pai antes de ir ao escrivão. Descer e ir falar com o escrivão.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante avisa Edric de que o escrivão acordou e chama por ele, e desce ao pátio para ouvi-lo na carroça"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Edric deixa Dante ouvir sem prometer pela casa; Bastien pede a palavra pessoal de Dante de proteção em troca de dizer quem assina; Greta escreve a Edric (chega no dia 21, SCH)",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ainda de camisa, à mesa do quarto com a conta da estalagem, ouve e diz: que vá, que ouça, que não prometa nada em nome da casa sem lhe trazer primeiro; e que lhe diga quem o escrivão teme",
+      "uses_knowledge": [
+        "K1053",
+        "K1049"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Ver quem em Wishiru pergunta pelo escrivão",
+          "Que o terceiro não prometa pela casa sem ele"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Desce antes de Dante e se põe à porta do estábulo, entre Hugo e a carroça, lendo pela mana o pátio e o salão",
+      "uses_knowledge": [
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Quando a lona se abre e vê o branco do terceiro filho, fala depressa e baixo: que em Wishiru o matam devagar se souberem que falou e também se souberem que não falou; que só diz quem assina a ordem da prata se o terceiro filho lhe prometer, pela palavra dele e não pela da casa, que não volta à Casa de Contas e não sai vivo daqui para a mão do castelo",
+      "uses_knowledge": [
+        "K0856",
+        "K0872"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "aterrado, negociando",
+        "intentions": [
+          "Não morrer devagar em Wishiru",
+          "Dizer quem assina só em troca de proteção"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "No Solar, escreve a Edric uma carta curta pelo mensageiro da vila: que em Wishiru dê a Hugo um lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+      "uses_knowledge": [
+        "K1019"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_edric"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Diz ao filho na mente que o escrivão não mente sobre o medo; mente só sobre o tamanho do que sabe",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden só serve ao filho",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0019",
+        "day": 162021,
+        "description": "Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_estalagem_porta_sul",
+          "actors": [
+            "npc_edric",
+            "npc_greta"
+          ]
+        },
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ivo.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_clara",
+        "bond": 3,
+        "attitude": "devoted",
+        "romance": false,
+        "wants": "Servir a ela e que case bem",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "Ivo serve a Clara (agenda dele: Servir a Clara); laço visto do lado dele"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante veio avisar: o escrivão Bastien acordou em Wishiru e chama pelo terceiro filho; só a ele quer falar",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric: vá, ouça, não prometa nada em nome da casa sem me trazer primeiro, e diga-me quem o escrivão teme",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Bastien: em Wishiru o matam devagar se souberem que falou e também se não falou; diz quem assina a ordem da prata só se o terceiro filho lhe prometer, pela palavra dele e não pela da casa, que não volta à Casa de Contas nem vai à mão do castelo",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bastien"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "situation": "Noite do dia 17 em Wishiru, pátio da Estalagem da Porta do Sul: Dante, com a licença de Edric (ouvir sem prometer pela casa), abre a lona da carroça; Bastien pede a palavra pessoal de Dante de que não volta à Casa de Contas nem ao castelo, em troca de dizer quem assina a ordem da prata; Mila à porta do estábulo, Hugo sentado nela com os cinco",
+    "last_image": "A lona aberta, o capuz de lã crua tirado, e os olhos vermelhos de Bastien no branco do casaco",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden",
+      "npc_bastien"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dar a palavra pessoal: — Tens a minha palavra. Não voltas à Casa de Contas, nem à mão do castelo. Fala.",
+      "Pedir antes uma prova: — Diz-me primeiro uma coisa que eu possa verificar. Depois falamos de palavra.",
+      "Recusar promessa e lembrar o que ele já perdeu: — Já não tens casa, escrivão. A minha palavra é o que tens. Merece-a.",
+      "Levar o escrivão para dentro, ao quarto, antes de responder.",
+      "Perguntar quem ele teme, como o pai pediu: — Diz-me primeiro de quem tens medo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_bastien",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 126,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1275,
+    "label": "K450 Primavera 17, 21:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1056",
+      "K1057",
+      "K1058"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T14:43:57+00:00",
+  "seal": "1a99258c3481311f0518c9866aa6ae58df2c141cce25d85f5ba9d086aa655470"
+}

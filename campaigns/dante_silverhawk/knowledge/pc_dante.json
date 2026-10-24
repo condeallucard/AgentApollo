@@ -4786,6 +4786,42 @@
         "day": 162016,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Edric: vá, ouça, não prometa nada em nome da casa sem me trazer primeiro, e diga-me quem o escrivão teme",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1057",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "Bastien: em Wishiru o matam devagar se souberem que falou e também se não falou; diz quem assina a ordem da prata só se o terceiro filho lhe prometer, pela palavra dele e não pela da casa, que não volta à Casa de Contas nem vai à mão do castelo",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_bastien",
+      "id": "K1058",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000130"
+      }
     }
   ]
 }

@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 125,
+  "revision": 126,
   "player_character": "pc_dante",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -100,12 +100,12 @@
     "open": true
   },
   "current": {
-    "turn": "T000129"
+    "turn": "T000130"
   },
   "counters": {
-    "turn": 130,
+    "turn": 131,
     "event": 193,
-    "knowledge": 1056,
+    "knowledge": 1059,
     "fact": 83,
     "rumor": 8,
     "memory": 9,

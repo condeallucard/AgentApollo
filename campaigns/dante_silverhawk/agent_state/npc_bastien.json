@@ -4,21 +4,21 @@
   "plan": null,
   "intentions": [
     "Não morrer devagar em Wishiru",
-    "Não dizer quem assina, salvo por proteção"
+    "Dizer quem assina só em troca de proteção"
   ],
-  "mood": "aterrado, desperto",
+  "mood": "aterrado, negociando",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000129",
-    "decision": "Acorda do sono raso ao ver os muros de Wishiru, de dentro da carroça, e se encolhe sob o capuz; à noite, no pátio da estalagem, chama baixinho o criado de branco que dorme ao pé da carroça e pede que ele traga o terceiro filho, o que prometeu que os cinco viveriam; só a ele fala",
+    "turn": "T000130",
+    "decision": "Quando a lona se abre e vê o branco do terceiro filho, fala depressa e baixo: que em Wishiru o matam devagar se souberem que falou e também se souberem que não falou; que só diz quem assina a ordem da prata se o terceiro filho lhe prometer, pela palavra dele e não pela da casa, que não volta à Casa de Contas e não sai vivo daqui para a mão do castelo",
     "uses_knowledge": [
       "K0856",
       "K0872"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000129",
+  "last_appearance_turn": "T000130",
   "static_decisions": 0
 }

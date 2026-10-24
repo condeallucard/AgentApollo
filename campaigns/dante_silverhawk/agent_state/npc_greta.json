@@ -14,13 +14,13 @@
   ],
   "mood": "ferida, calada",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000120",
-    "decision": "Antes do sol, pede a Edric que Hugo cavalgue à frente, ao lado dele, e não entre em Wishiru atrás do irmão mais novo; Edric recusa: Hugo vai atrás, com os cinco, porque a estrada é dele",
+    "turn": "T000130",
+    "decision": "No Solar, escreve a Edric uma carta curta pelo mensageiro da vila: que em Wishiru dê a Hugo um lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
     "uses_knowledge": [
-      "K0937"
+      "K1019"
     ]
   },
   "reflections": [
@@ -35,5 +35,5 @@
   ],
   "last_appearance_turn": "T000104",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 0
+  "static_decisions": 1
 }

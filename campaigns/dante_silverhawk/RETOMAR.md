@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000129 servido (noite do dia 17, Estalagem da Porta do Sul, Wishiru): Bastien acordou ao ver os muros e pediu ao Otto que trouxesse Dante; só a ele fala; ESPERA o jogador. Ivo entregou a carta ao porteiro do castelo; audiência com o castelão ainda sem data. Pendentes do tick a resolver no próximo turno: npc_greta (mexe com Edric, que está longe: carta?), npc_hugo (descobre E000047), Aden e Mila em cena; gravar laço npc_ivo→npc_clara. Treino: Otto vento 8 h, Mila barreira 8 h; Dante vento 4 h, barreira 4 h. Mostrar 🎲/⚙️.
-- **Escrito em:** 2026-10-24 08:06 UTC
+- **Próximo passo:** T000130 servido (noite do dia 17, pátio da Estalagem da Porta do Sul, Wishiru): Edric deixou Dante ouvir o escrivão sem prometer pela casa e quer saber quem ele teme; Bastien pede a palavra PESSOAL de Dante de que não volta à Casa de Contas nem ao castelo, em troca de dizer quem assina a ordem da prata (R2 do thread_lacre_verde). ESPERA o jogador. Carta de Greta a Edric chega no dia 21 (SCH0019). Hugo: iniciativa vencida adiada (cap). Mila: NPC_STATIC, mudar humor/intenção na próxima decisão. Mostrar 🎲/⚙️.
+- **Escrito em:** 2026-10-24 14:44 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
