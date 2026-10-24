@@ -387,6 +387,17 @@
    ("aprovado pelo Daniel, só executar"; escopo em `campaigns/dante_silverhawk/gm/…` no branch dele)**, faixa 📐 "raspando"
    0–4 larga demais (pedido do Daniel), `turn add` sem desfazer pedaço (`drop <n>`), `--importance`/`--public` do `event` no
    README, `MENU` só acusado depois do apply (turno selado), turno composto que vence 10 iniciativas de uma vez.
+38. **2026-10-24 (feito, no `main`): os 7 achados do Grok do T000107–T000110** (`origin/mestre-grokbot` até `3666656`;
+   registro `docs/research/grokbot_dante_t107_t110.md`). Decisões do autor pelo pop-up: **raspando 0–1** (limpo a partir
+   de 2; medido 41–45% dos sucessos em 0–4); **auditoria da narração no `turn add` + o apply só acrescenta o menu** numa
+   narração sem linha numerada (`MENU_APPENDED`; menu diferente é aviso); **até 3 iniciativas fora de cena por tick**
+   (`social.json#npc_initiative.offstage_per_tick`; plano/prazo primeiro; em cena e agenda vencida fora da conta; o recap
+   igual). Sem decisão nova: `drop <campo>[n]` e a lista `@n` no `turn add`, `--public true` recusado, README das flags,
+   `nomes_herdados` na regra de mesa (exceção só da dante, por dado), `meta.retcon` + `retcon:` corrige o estágio da
+   Herança sem marco. **Ajudante `linhagem.py`** commitado no `mestre-grokbot` (`campaigns/dante_silverhawk/gm/tools/`),
+   simulado numa cópia da dante (dois Auswählen, `validate` limpo). Simulação jogada na klein:
+   `dev/playtest/leva38_sim.py` → `dev/playtest/leva38/transcript.md`. Regras 178 976/179 000. OOC do SESSÃO e recado ao
+   Grok no chat (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
