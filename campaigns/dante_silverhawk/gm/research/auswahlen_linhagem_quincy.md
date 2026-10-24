@@ -45,7 +45,16 @@
 - **L2, L4, L6, L7 aprovados** como na tabela da §2.
 - **Reviver mais amplo** (Daniel): no cânone, a Schutzstaffel caiu antes, em outras lutas, e foi revivida depois, na luta de Yhwach contra Ichibē; "mesma cena" era só entre aspas. A §3.6 B perde o limite "morto na mesma cena". Pendente: o limite novo (rodada 4).
 
-### Pendente do Daniel (rodada 4)
+### Rodada 4 · 2026-10-24
+- **Reviver (limite aprovado):** revive portador cujo corpo ou restos estejam na área do Auswählen, sem prazo; o fragmento que tinha voltado ao Dante retorna com ele, e a reserva de mana volta; corpo destruído ou perdido não volta (no cânone todos os revividos tinham o corpo ali).
+- **L10 aprovado:** o Auswählen (H3) passa a `stage: inicial`.
+- **L11 aprovado:** entrada nova "Fragmento" (dar pelo sangue, cura ao entrar, faz Echt), separada da Letra.
+- **L16 aprovado:** a sombra (viagem pela sombra) é dada a quem recebeu o sangue do Dante e aos soldados dele, como o Wandenreich no anime (leitura do Daniel, "se não me engano": conferir a fonte antes de aplicar).
+- **L17:** o Dante **não** regula o Blut dos outros. O Echt nasce com Blut; quem recebe o sangue (Sternritter/Schutzstaffel) já o tem; o mestiço (Gemischt) o aprende treinando. Fica como capacidade deles, treinada.
+- Pergunta 5 respondida por tabela: a taça da Letra é sangue direto, então dá a linhagem (Echt) junto.
+- Pergunta 7 = L10.
+
+### Pendente do Daniel (rodada 5)
 - **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
 - **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.
