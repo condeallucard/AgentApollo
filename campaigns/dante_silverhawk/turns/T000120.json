@@ -1,0 +1,277 @@
+{
+  "turn": "T000120",
+  "session": "S0005",
+  "base_revision": 115,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 270
+  },
+  "player_input": "Vestir os dois antes de descer: — Ponham. A partir de hoje, quem vê branco ao meu lado sabe que é meu. Lichtreich, Império da Luz, é a quem vocês servem, é isso o que essa capa significa. E sim, esse Império sou eu.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Otto e Mila vestirem os casacos brancos e diz que servem ao Lichtreich, o Império da Luz, que é ele mesmo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_greta",
+      "purpose": "Greta convence Edric a pôr Hugo à frente da coluna, ao lado do visconde, para não entrar em Wishiru atrás do irmão mais novo",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 5,
+      "total": 13,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000030",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 13 → mod +1 (ficha npc_greta) · ofício elite_mortal +4 (ficha npc_greta; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Otto e Mila vestem o branco e ouvem o nome Lichtreich; Blut Vene desperto no Iniciante para os dois (TR0001); fora de cena: Greta pede a Edric Hugo à frente e falha (CAR 13 vs 16), Ivo escreve a carta e a leva, Bastien nada pode",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Veste o casaco branco sem perguntar, prende a capa e ajeita a espada por cima do cinto branco; repete baixo a palavra Lichtreich",
+      "uses_knowledge": [
+        "K1015"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "orgulhosa, contida",
+        "intentions": [
+          "Andar de branco à direita de Dante em Wishiru"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Veste o casaco, endireita a estrela torta no peito com o polegar e pergunta só se o Império da Luz tem cozinha, para saber quem a manda",
+      "uses_knowledge": [
+        "K1014"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "sério por dentro, piada por fora",
+        "intentions": [
+          "Ser o primeiro da casa do Lichtreich"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Assiste do canto, de olhos fechados, e diz ao filho que o nome é bom porque luz é o que se dá",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden não muda: só acompanha o que o filho faz, como sempre quis",
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Antes do sol, pede a Edric que Hugo cavalgue à frente, ao lado dele, e não entre em Wishiru atrás do irmão mais novo; Edric recusa: Hugo vai atrás, com os cinco, porque a estrada é dele",
+      "uses_knowledge": [
+        "K0937"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "ferida, calada",
+        "intentions": [
+          "Achar outro jeito de Hugo não ser humilhado em Wishiru"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Escreve antes da partida, na mesa do salão, a carta ao castelão só com o que viu, e a leva consigo para entregar em Wishiru",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Não consegue mandar notícia: encapuzado na carroça, com a alma em sono raso, não fala nem chama ninguém",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "o sono raso de Aden (T000113) segura qualquer gesto até ele ver Wishiru",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/npc_mila.json",
+      "path": "abilities.traits[id=linhagem_quincy]",
+      "value": {
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)"
+      },
+      "reason": "regra de mesa TR0001: Echt desperto mantém o Blut Vene (Daniel t139u)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/npc_otto.json",
+      "path": "abilities.traits[id=linhagem_quincy]",
+      "value": {
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)"
+      },
+      "reason": "regra de mesa TR0001: Echt desperto mantém o Blut Vene (Daniel t139u)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0001]",
+      "value": {
+        "echt_desperto": "Quem recebe o Fragmento já desperta: o Echt tem Blut Vene usável no nível Iniciante (só a técnica, sem a disciplina Barreira) e sobe com treino; o resto das técnicas o portador só conhece (nome e forma) até treinar e ter rank para usar (Daniel t139u)"
+      },
+      "reason": "decisão de mesa, Daniel t139u"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Servimos ao Lichtreich, o Império da Luz; o branco é o sinal dele, e o Império é Dante",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Servimos ao Lichtreich, o Império da Luz; o branco é o sinal dele, e o Império é Dante",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric recusou pôr Hugo à frente da coluna: Hugo vai atrás, com os cinco presos",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Lichtreich, o Império da Luz, é o nome que Dante dá ao que Otto e Mila servem: o próprio Dante; o casaco branco com a estrela de cinco pontas é o sinal dele",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "lichtreich",
+        "linhagem_quincy"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Descer ao pátio com os dois de branco atrás: — Venham. Hoje a casa vê pela primeira vez.",
+      "Mandar os dois descerem antes e descer depois, sozinho: — Desçam. Eu chego quando a coluna estiver pronta.",
+      "Dar a Otto o primeiro serviço do Lichtreich: — Otto. Na estrada, você dorme perto da carroça do escrivão. O que ele disser quando acordar, você ouve primeiro.",
+      "Perguntar a Mila como sente a casa agora: — Mila. Quantos aqui têm mana que você não sabia que tinham?",
+      "Responder ao Otto sobre a cozinha: — Tem. E quem a manda és tu, quando houver casa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 116,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 280,
+    "label": "K450 Primavera 14, 04:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1017",
+      "K1018",
+      "K1019"
+    ],
+    "facts": [
+      "F0076"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T06:29:25+00:00",
+  "seal": "951cab2e71a00a58a1754939d28adef0c28ff2b89e34954f358855e8e5fe1043"
+}

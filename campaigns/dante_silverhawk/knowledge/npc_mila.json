@@ -1590,6 +1590,24 @@
         "day": 162013,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "Servimos ao Lichtreich, o Império da Luz; o branco é o sinal dele, e o Império é Dante",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1017",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000120"
+      }
     }
   ]
 }

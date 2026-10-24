@@ -10,17 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Cruzar a linha quando Dante oferecer"
+    "Ser o primeiro da casa do Lichtreich"
   ],
-  "mood": "descansado, mudado por dentro",
+  "mood": "sério por dentro, piada por fora",
   "next_initiative": {
-    "day": 162011
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000119",
-    "decision": "Dorme sem acordar até a madrugada; no sono vê a luz azul se desdobrar em flecha, fio e passo, e acorda sabendo os nomes e a forma, não a mão",
+    "turn": "T000120",
+    "decision": "Veste o casaco, endireita a estrela torta no peito com o polegar e pergunta só se o Império da Luz tem cozinha, para saber quem a manda",
     "uses_knowledge": [
-      "K0992"
+      "K1014"
     ]
   },
   "reflections": [],

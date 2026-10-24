@@ -15,14 +15,12 @@
   ],
   "mood": "cortês, atento",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Pela trajetória (hóspede cortês, olhos do castelão): aceita ficar fora e vai escrever cartas",
-    "uses_knowledge": [
-      "K0899"
-    ]
+    "turn": "T000120",
+    "decision": "Escreve antes da partida, na mesa do salão, a carta ao castelão só com o que viu, e a leva consigo para entregar em Wishiru",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -41,5 +39,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000102"
+  "last_appearance_turn": "T000102",
+  "static_decisions": 1
 }

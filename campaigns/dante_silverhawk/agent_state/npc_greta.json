@@ -10,18 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Que Hugo não seja humilhado",
-    "Saber quem vai ao lado do visconde"
+    "Achar outro jeito de Hugo não ser humilhado em Wishiru"
   ],
-  "mood": "tensa, calada",
+  "mood": "ferida, calada",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000107",
-    "decision": "Pelo que quer (que Hugo não seja humilhado): cala diante dos anciãos e toca o braço de Hugo, que sai do conselho com a guarda dos cinco",
+    "turn": "T000120",
+    "decision": "Antes do sol, pede a Edric que Hugo cavalgue à frente, ao lado dele, e não entre em Wishiru atrás do irmão mais novo; Edric recusa: Hugo vai atrás, com os cinco, porque a estrada é dele",
     "uses_knowledge": [
-      "K0231"
+      "K0937"
     ]
   },
   "reflections": [

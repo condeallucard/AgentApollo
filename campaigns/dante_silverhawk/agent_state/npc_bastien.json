@@ -8,15 +8,14 @@
   ],
   "mood": "aterrado, calculando",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Pelo medo de quem o manda: pede padre para se confessar (o padre escreve a Wishiru); negado",
-    "uses_knowledge": [
-      "K0872"
-    ]
+    "turn": "T000120",
+    "decision": "Não consegue mandar notícia: encapuzado na carroça, com a alma em sono raso, não fala nem chama ninguém",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "last_appearance_turn": "T000107"
+  "last_appearance_turn": "T000107",
+  "static_decisions": 0
 }

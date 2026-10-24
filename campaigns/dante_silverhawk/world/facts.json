@@ -1383,6 +1383,24 @@
         "day": 162012,
         "by": "event"
       }
+    },
+    {
+      "id": "F0076",
+      "statement": "Lichtreich, o Império da Luz, é o nome que Dante dá ao que Otto e Mila servem: o próprio Dante; o casaco branco com a estrela de cinco pontas é o sinal dele",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "lichtreich",
+        "linhagem_quincy"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000120",
+        "day": 162013,
+        "by": "event"
+      }
     }
   ]
 }

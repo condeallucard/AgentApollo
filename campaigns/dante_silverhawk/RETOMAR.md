@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000119 servido (dia 14, 04:30, madrugada da partida a Wishiru), menu aberto. Na noite do dia 13 (T000118) Dante deu o Fragmento pelo sangue a Otto e Mila (Quincy Echt, TR0001, consent; reserva 5+5); dormiram, o sonho deu nomes e forma, sem rank (treino obrigatório); casacos brancos (item_uniforme_quincy) entregues (SCH0018). Bastien vai encapuzado na carroça da guia sob o sono raso de Aden até ver Wishiru (T000113). Pendentes no próximo turno: iniciativas de npc_bastien (bloqueado pelo sono: nada visível), npc_greta e npc_ivo (check com a ficha), npc_otto em cena; acertar o rótulo de tempo da cena (TIME_LABEL_CLOCK). Plano: Otto pode receber Letra depois (Balance ou Miracle), decidir com Daniel. Achados novos para o Claude em dev/achados_grokbot.md (Abertos).
-- **Escrito em:** 2026-10-24 06:15 UTC
+- **Próximo passo:** T000120 servido (dia 14, ~04:40, quarto de Dante): Otto e Mila de branco, nome Lichtreich (Império da Luz = Dante) dado; menu aberto (descer ao pátio etc.). Fragmento dado no T000118 (Echt, TR0001); Blut Vene desperto no Iniciante (TR0001 echt_desperto); sonho só deu conhecimento. Greta falhou em pôr Hugo à frente (Hugo atrás com os cinco); Ivo leva a carta ao castelão; Bastien encapuzado sob o sono raso de Aden. PRÓXIMO TURNO: atualizar scene.time_label/situation/last_image (ainda dizem noite do dia 13, TIME_LABEL_CLOCK). Otto: Letra futura (Balance ou Miracle) a decidir. Achados abertos em dev/achados_grokbot.md.
+- **Escrito em:** 2026-10-24 06:29 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

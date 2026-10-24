@@ -10,17 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Cruzar a linha quando Dante oferecer"
+    "Andar de branco à direita de Dante em Wishiru"
   ],
-  "mood": "descansada, alerta como nunca",
+  "mood": "orgulhosa, contida",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000119",
-    "decision": "Dorme no banco comprido, de espada no colo; no sono sente o sangue endurecer sob a pele como couraça e acorda com o nome Blut na boca",
+    "turn": "T000120",
+    "decision": "Veste o casaco branco sem perguntar, prende a capa e ajeita a espada por cima do cinto branco; repete baixo a palavra Lichtreich",
     "uses_knowledge": [
-      "K0991"
+      "K1015"
     ]
   },
   "reflections": [],
