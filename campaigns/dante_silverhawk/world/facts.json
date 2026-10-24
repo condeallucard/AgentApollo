@@ -1432,6 +1432,24 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0079",
+      "statement": "De Vila Alva a Wishiru, sede do castelão dos Eurus, são 4 dias de estrada no passo da carroça (1d3+1 = 4, T000123)",
+      "about": [
+        "loc_vila_alva"
+      ],
+      "tags": [
+        "viagem",
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000123",
+        "day": 162013,
+        "by": "event"
+      }
     }
   ]
 }

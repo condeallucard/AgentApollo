@@ -1,0 +1,253 @@
+{
+  "turn": "T000123",
+  "session": "S0005",
+  "base_revision": 118,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 310
+  },
+  "player_input": "Deixa a estrada rolar. As aulas nas paradas contam como treino (Dante só corrige). Se alguém precisar de Dante na viagem, parar para ele responder (ex.: Edric).",
+  "intent": {
+    "type": "travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Primeiro dia de estrada a Wishiru (de 4): a coluna anda, e nas paradas Dante ensina Otto (Vento) e Mila (Barreira, o Blut Vene) longe dos olhos de Ivo, só corrigindo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3+1",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 1,
+      "total": 4,
+      "source": "engine",
+      "purpose": "dias de estrada de carroça de Vila Alva a Wishiru, sede do castelão dos Eurus (distância nunca registrada; mesma região, portão dos mercadores do Sul): faixa 2 a 4 dias",
+      "log_id": "D000032",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Distância a Wishiru: 1d3+1 = 4 dias. Dia 14 na estrada; aulas de ~2h cada: Otto vento 2 h, Mila barreira 2 h, Dante +1 h vento e +1 h barreira (ensino corrigindo a 0,5); escondidas de Ivo (F0051: à vista, só terra)",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Na parada do meio-dia e de novo ao buscar água no riacho, longe do acampamento, tenta achar o vento na respiração como Dante manda; à noite estende a manta ao pé da carroça do escrivão",
+      "uses_knowledge": [
+        "K1020",
+        "K1023"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "cansado e teimoso",
+        "intentions": [
+          "Especializar-se em magia de Vento até o Avançado",
+          "Dormir perto da carroça do escrivão na estrada"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Treina o Blut Vene atrás das carroças com a capa por cima e vigia pela mana onde Mestre Ivo está, para que ele não veja",
+      "uses_knowledge": [
+        "K1021",
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "concentrada",
+        "intentions": [
+          "Treinar o Blut Vene",
+          "Esconder o treino de Mestre Ivo pela mana"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento",
+      "value": {
+        "hours": 2,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: primeira lição de Vento com Dante (vento santo), ~2h na parada da tarde e ao pé do riacho no acampamento, dia 14 (progression.json#training_clock.hours_rule, #tutor)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira",
+      "value": {
+        "hours": 2,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: primeira lição do Blut Vene (Barreira) com Dante (barreira rei), ~2h no acampamento, dia 14 (TR0001 echt_desperto; progression.json#tutor)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento",
+      "value": {
+        "hours": 1,
+        "target_rank": "rei",
+        "tutor": null
+      },
+      "reason": "ensino:npc_otto — só olha e corrige, ~2h × rate_correcting 0,5 (progression.json#tutor.teaching_hours)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira",
+      "value": {
+        "hours": 1,
+        "target_rank": "imperial",
+        "tutor": null
+      },
+      "reason": "ensino:npc_mila — só olha e corrige, ~2h × rate_correcting 0,5 (progression.json#tutor.teaching_hours)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na primeira lição, o vento não veio: só a respiração e o frio; Dante disse que o ar o empurra pelo lado esquerdo",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na primeira lição, o Blut Vene acendeu um instante na pele do antebraço e apagou; cansa como correr",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "De Vila Alva a Wishiru, sede do castelão dos Eurus, são 4 dias de estrada no passo da carroça (1d3+1 = 4, T000123)",
+      "about": [
+        "loc_vila_alva"
+      ],
+      "tags": [
+        "viagem",
+        "wishiru"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Primeiro dia de estrada a Wishiru: a coluna anda pela estrada do Sul e acampa no fim da tarde; Dante ensina Otto e Mila nas paradas, longe de Mestre Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 840
+  },
+  "scene": {
+    "location": "loc_vila_alva",
+    "time_label": "noite do dia 14, acampamento na estrada do Sul, primeiro dos quatro dias até Wishiru",
+    "situation": "Coluna a caminho de Wishiru (4 dias; chegada prevista no dia 18): Edric à frente, Dante com Otto e Mila de branco, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Otto treina Vento e Mila o Blut Vene com Dante, escondidos de Ivo",
+    "last_image": "Otto deitado na manta ao pé da carroça do escrivão, a mão no peito sobre a estrela, e o fogo do acampamento baixo",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden",
+      "npc_edric"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar a estrada seguir mais um dia, com as aulas: — Andamos.",
+      "Sentar ao fogo com Edric esta noite.",
+      "Ir ver o Mestre Ivo, que escreve à luz do fogo.",
+      "Perguntar a Aden pela mente o que ele vê no Bastien dormindo.",
+      "Acordar antes de todos e treinar a própria forma sozinho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden",
+    "npc_edric"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 119,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1150,
+    "label": "K450 Primavera 14, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000188"
+    ],
+    "knowledge": [
+      "K1025",
+      "K1026",
+      "K1027",
+      "K1028",
+      "K1029",
+      "K1030"
+    ],
+    "facts": [
+      "F0079"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T07:04:37+00:00",
+  "seal": "325088c47b2af7c46c1f6c484cef6181735af8bc770d33f138efeca1495482e5"
+}

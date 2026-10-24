@@ -49,17 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Ver quem em Wishiru pergunta pelo escrivão"
+    "Ver quem em Wishiru pergunta pelo escrivão",
+    "Saber o que dizer ao castelão sobre o branco"
   ],
-  "mood": "grave, decidido",
+  "mood": "grave, calculista",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000122",
-    "decision": "Olha os dois de branco atrás do filho, demora um fôlego a mais em Otto, não pergunta nada; responde que tem a permissão e manda a coluna andar",
+    "turn": "T000127",
+    "decision": "Depois da ceia, vem sozinho ao fogo de Dante, manda os guardas para longe com um gesto e pergunta: amanhã o castelão vai ver dois criados de branco atrás do herdeiro; o que significa o branco, e o que ele, Edric, responde se o castelão perguntar",
     "uses_knowledge": [
-      "K0986"
+      "K1024"
     ]
   },
   "reflections": [
@@ -91,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000104",
+  "last_appearance_turn": "T000127",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1
+  "static_decisions": 0
 }

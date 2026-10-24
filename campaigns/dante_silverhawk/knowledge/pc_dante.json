@@ -4647,6 +4647,88 @@
         "day": 162013,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "Primeiro dia de estrada a Wishiru: a coluna anda pela estrada do Sul e acampa no fim da tarde; Dante ensina Otto e Mila nas paradas, longe de Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K1025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "Segundo dia de estrada a Wishiru: a coluna sai das terras de Vila Alva e acampa no fim da tarde; aulas escondidas de Vento e de Blut Vene",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K1031",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000124"
+      }
+    },
+    {
+      "belief": "Terceiro dia de estrada a Wishiru: a coluna atravessa campos de cevada e acampa à beira de um poço de pedra; aulas escondidas sob o olhar de Aden",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K1036",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "Edric perguntou ao fogo, a sós, o que significa o branco de Otto e Mila e o que ele deve responder ao castelão",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1043",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000127"
+      }
     }
   ]
 }

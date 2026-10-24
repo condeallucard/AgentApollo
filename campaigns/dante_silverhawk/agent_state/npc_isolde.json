@@ -15,11 +15,11 @@
   ],
   "mood": "inquieta, contida",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Ouve na cozinha, dos guardas de Hugo, que Bastien não abriu a boca no marco do riacho e disse que em Wishiru o matam",
+    "turn": "T000127",
+    "decision": "Passa pelo quarto de costura a caminho da capela e ouve o fim da conversa de Greta com Clara; depois pede ao padre Anselm uma vela por quem está na estrada",
     "uses_knowledge": []
   },
   "reflections": [
@@ -34,5 +34,5 @@
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
   "last_appearance_turn": "T000102",
-  "static_decisions": 1
+  "static_decisions": 2
 }

@@ -10,22 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Ler todos da casa pela mana",
-    "Treinar sempre"
+    "Treinar o Blut Vene",
+    "Esconder o treino de Mestre Ivo pela mana"
   ],
   "mood": "concentrada",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000121",
-    "decision": "Para no patamar e lê a casa pela mana, de olhos semicerrados, contando um por um; devolve pela ligação um sim firme e a surpresa de achar o capelão e o senhor Leon acima dos outros",
+    "turn": "T000127",
+    "decision": "Sente a mana baixa e firme do visconde chegando e se afasta três passos para a sombra das carroças, sem largar a vigia",
     "uses_knowledge": [
-      "K1015"
+      "K1022"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000121",
-  "static_decisions": 0
+  "last_appearance_turn": "T000127",
+  "static_decisions": 1
 }

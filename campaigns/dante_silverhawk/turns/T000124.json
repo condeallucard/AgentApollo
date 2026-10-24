@@ -1,0 +1,210 @@
+{
+  "turn": "T000124",
+  "session": "S0005",
+  "base_revision": 119,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1150
+  },
+  "player_input": "(continuação do t144u) A estrada segue: segundo dia, com as aulas.",
+  "intent": {
+    "type": "travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Segundo dia de estrada a Wishiru: a coluna anda, Dante corrige Otto (Vento) e Mila (Blut Vene) nas paradas, longe de Ivo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Dia 15 na estrada; Otto vento 4 h no total, Mila barreira 4 h, Dante vento 2 h e barreira 2 h; a coluna movida na ficha (pc e NPCs da viagem)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem: a coluna saiu do Solar pela estrada do Sul (T000122)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem com a coluna"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem com a coluna, atrás com os cinco"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem com a coluna, leva a carta ao castelão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_vila_alva",
+      "reason": "viagem encapuzado na carroça da guia"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ivo",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que ele não veja o treino nem o que o branco esconde",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço visto do lado de Mila desde a leitura da casa (T000121) e o treino escondido (T000123)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 2,
+      "reason": "treino em cena: segunda lição de Vento, ~2h nas paradas do dia 15, longe do acampamento"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 2,
+      "reason": "treino em cena: segunda lição do Blut Vene, ~2h no dia 15"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 1,
+      "reason": "ensino:npc_otto — só corrige, ~2h × 0,5"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 1,
+      "reason": "ensino:npc_mila — só corrige, ~2h × 0,5"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Segundo dia de estrada a Wishiru: a coluna sai das terras de Vila Alva e acampa no fim da tarde; aulas escondidas de Vento e de Blut Vene",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440
+  },
+  "scene": {
+    "time_label": "noite do dia 15, acampamento na estrada do Sul, segundo dos quatro dias até Wishiru"
+  },
+  "menu": {
+    "options": [
+      "Deixar a estrada seguir mais um dia, com as aulas: — Andamos.",
+      "Sentar ao fogo com Edric esta noite.",
+      "Ir ver o Mestre Ivo, que escreve à luz do fogo.",
+      "Perguntar a Aden pela mente o que ele vê no Bastien dormindo.",
+      "Acordar antes de todos e treinar a própria forma sozinho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162014,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena — lance: mexe com Otto (npc_otto), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_otto) — se contraria o que ele quer, o próximo: descobre o que não viu: E000047 «Greta admite que não viria e que Isolde não passaria da porta dela; recua: o conselho será curto, 'n…» (motivo: E000047); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: As contas da casa (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1"
+    ],
+    "events": []
+  },
+  "revision_after": 120,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 1150,
+    "label": "K450 Primavera 15, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000189"
+    ],
+    "knowledge": [
+      "K1031",
+      "K1032",
+      "K1033"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T07:05:10+00:00",
+  "seal": "7ba134befc8cf26f7c6ecf42b87a1038a10b12bc2fd9794e6a4fb9b259688ee9"
+}

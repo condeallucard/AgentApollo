@@ -1,0 +1,168 @@
+{
+  "turn": "T000125",
+  "session": "S0005",
+  "base_revision": 120,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 1150
+  },
+  "player_input": "(continuação do t144u) Noite do dia 15 na estrada: iniciativas vencidas.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Noite do dia 15 no acampamento: Hugo aperta Otto sobre o branco; Aden vela as aulas; no Solar, o ancião e Leon seguem sem rastro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Hugo pergunta ao Otto pelo branco e não arranca nada; bênção pequena de Aden: as aulas não chegam à percepção de Ivo até Wishiru; ancião e Leon fora de cena sem rastro",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Senta-se ao fogo dos criados, ao lado de Otto, e pergunta quem lhe deu o direito de vestir branco como filho de senhor; Otto responde com piada e não diz nada; Hugo não ri",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "npc_otto"
+      ],
+      "agent_state": {
+        "mood": "desconfiado",
+        "intentions": [
+          "Guardar os cinco na estrada",
+          "Saber o que o branco do criado quer dizer"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Ao Hugo, de meio sorriso: que o branco é do senhor dele e que suja fácil, por isso só o senhor sabe onde ele pode sentar; não conta mais nada e volta para a manta ao pé da carroça",
+      "uses_knowledge": [
+        "K1005",
+        "K1018"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "lealdade a Dante e o segredo do Fragmento (K1008)",
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vela as aulas do filho e diz que Mestre Ivo dorme fundo esta noite; enquanto Aden olhar, a mana das lições não chega ao mago",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden só serve ao filho",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "No Solar, conta à mesa da vila quanto a casa deve e a quem; nada que chegue a Dante na estrada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "No Solar, refaz as contas da casa para o ano com a ponte sem pedágio; nada visível na estrada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Otto, de branco como Dante, não diz quem lhe deu o direito: só que o branco é do senhor dele",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Aden vela as aulas escondidas: a mana das lições de Otto e Mila não chega a Mestre Ivo até Wishiru",
+      "witnesses": [],
+      "actors": [
+        "npc_aden"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "Até Wishiru, enquanto Aden olha, a mana das aulas de Otto e Mila não chega à percepção de Mestre Ivo"
+      },
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Deixar a estrada seguir mais um dia, com as aulas: — Andamos.",
+      "Ir ao fogo dos criados e sentar entre Hugo e Otto.",
+      "Falar a Otto pela ligação sobre o Hugo.",
+      "Ir ver o Mestre Ivo, que dorme fundo.",
+      "Acordar antes de todos e treinar a própria forma sozinho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_aden",
+    "npc_otto",
+    "npc_hugo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 121,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 1210,
+    "label": "K450 Primavera 15, 20:10"
+  },
+  "assigned": {
+    "events": [
+      "E000190"
+    ],
+    "knowledge": [
+      "K1034",
+      "K1035"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T07:05:44+00:00",
+  "seal": "0f1da6fe96504c19cae9500a6e92bd8113fe73fa4bfbbea8cc71e69536a367f4"
+}

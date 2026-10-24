@@ -8,17 +8,14 @@
   ],
   "mood": "frio, satisfeito com a conta",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000107",
-    "decision": "Pela natureza dele (a casa como uma conta, sem rancor): fecha o conselho, manda os cinco à estrada com ferros na conta de Dante e marca a corda do mago para a manhã do dia 13 na cabeça da ponte, para os mercadores verem a corda e a pedra no mesmo dia",
-    "uses_knowledge": [
-      "K0918",
-      "K0911"
-    ]
+    "turn": "T000125",
+    "decision": "No Solar, conta à mesa da vila quanto a casa deve e a quem; nada que chegue a Dante na estrada",
+    "uses_knowledge": []
   },
   "reflections": [],
   "last_appearance_turn": "T000104",
-  "static_decisions": 0
+  "static_decisions": 1
 }

@@ -10,6 +10,16 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_ivo",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele não veja o treino nem o que o branco esconde",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

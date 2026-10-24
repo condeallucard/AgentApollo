@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000122 servido (dia 14, amanhecer): Otto escolheu magia de Vento (Hirenkyaku) para se especializar até o Avançado; Edric deu a permissão e a coluna saiu do Solar rumo a Wishiru. Menu aberto (seguir sem paradas, lição de Vento, falar com Edric, Hugo e os presos, Mila contando pela mana). Antes do salto de viagem, rodar fechar. Mostrar 🎲/⚙️ na narração.
-- **Escrito em:** 2026-10-24 06:53 UTC
+- **Próximo passo:** T000127 servido (noite do dia 16, último acampamento antes de Wishiru; chegada dia 17 à tarde, 4 dias de estrada desde o dia 14): Edric veio a sós ao fogo perguntar o que significa o branco de Otto e Mila e o que responder ao castelão; ESPERA a resposta de Dante. Treino na estrada: Otto vento 6 h, Mila barreira 6 h (tutor pc_dante), Dante vento 3 h e barreira 3 h (ensino). Bênção de Aden T000125: aulas não chegam a Ivo até Wishiru. Hugo perguntou a Otto pelo branco (nada). No Solar: Clara soube por Greta os termos, o pacto e a ferida de Hugo (nat 20); Isolde ouviu. Pendente: gravar laço npc_clara→npc_hugo/npc_ivo (NPC_TIE_UNRECORDED). Mostrar 🎲/⚙️.
+- **Escrito em:** 2026-10-24 07:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

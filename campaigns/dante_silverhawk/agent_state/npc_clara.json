@@ -17,16 +17,18 @@
   "plan": null,
   "intentions": [
     "Saber os termos",
-    "Ouvir de Dante o que se disse"
+    "Que Hugo não saia de Wishiru humilhado pelo casamento dela"
   ],
-  "mood": "excluída, atenta",
+  "mood": "séria, informada",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Nada visível: pergunta à criada de Greta o que se disse no gabinete e recebe só que se parte de madrugada",
-    "uses_knowledge": []
+    "turn": "T000127",
+    "decision": "No Solar, pede a Greta, no quarto de costura, os termos do casamento palavra por palavra; Greta conta os termos, o pacto de Wishiru e, por fim, o que dói: que Hugo vai ver o irmão mais novo nomeado diante dos Eurus",
+    "uses_knowledge": [
+      "K0933"
+    ]
   },
   "reflections": [
     {
@@ -56,5 +58,5 @@
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
   "last_appearance_turn": "T000107",
-  "static_decisions": 1
+  "static_decisions": 0
 }

@@ -1236,6 +1236,106 @@
         "day": 162013,
         "turn": "T000122"
       }
+    },
+    {
+      "belief": "Primeiro dia de estrada a Wishiru: a coluna anda pela estrada do Sul e acampa no fim da tarde; Dante ensina Otto e Mila nas paradas, longe de Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K1026",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "Na primeira lição, o vento não veio: só a respiração e o frio; Dante disse que o ar o empurra pelo lado esquerdo",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "Segundo dia de estrada a Wishiru: a coluna sai das terras de Vila Alva e acampa no fim da tarde; aulas escondidas de Vento e de Blut Vene",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K1032",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000124"
+      }
+    },
+    {
+      "belief": "Terceiro dia de estrada a Wishiru: a coluna atravessa campos de cevada e acampa à beira de um poço de pedra; aulas escondidas sob o olhar de Aden",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K1037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "Hugo sentou ao meu lado no fogo dos criados e perguntou quem me deu o direito de vestir branco; não contei nada, e ele não riu",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1039",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000126"
+      }
     }
   ]
 }

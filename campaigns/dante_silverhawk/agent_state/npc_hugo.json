@@ -11,18 +11,16 @@
   "plan": null,
   "intentions": [
     "Guardar os cinco na estrada",
-    "Que a palavra do irmão valha"
+    "Saber o que o branco do criado quer dizer"
   ],
-  "mood": "firme",
+  "mood": "desconfiado",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000107",
-    "decision": "Pelo que quer (guardar os cinco na estrada): leva os cinco à estrada no mesmo dia e manda armar a trave da ponte",
-    "uses_knowledge": [
-      "K0287"
-    ]
+    "turn": "T000125",
+    "decision": "Senta-se ao fogo dos criados, ao lado de Otto, e pergunta quem lhe deu o direito de vestir branco como filho de senhor; Otto responde com piada e não diz nada; Hugo não ri",
+    "uses_knowledge": []
   },
   "reflections": [
     {

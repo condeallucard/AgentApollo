@@ -29,9 +29,9 @@
       "hook": "Clara desceu sozinha a pedir por sua casa, recebeu o elogio de Dante e deu R3 pela carta do pai; o preço: saber pelo próprio Dante, no mesmo dia, o que Hugo achar no bosque. Dante contou a fonte só ao pai e a Hugo, pedindo discrição; Edric guarda o nome dela",
       "clock": {
         "segments": 4,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 15,
-        "next_tick_day": 162015
+        "next_tick_day": 162030
       },
       "on_complete": "Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos",
       "related": [

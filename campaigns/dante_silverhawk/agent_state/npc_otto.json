@@ -10,23 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Especializar-se em magia de Vento até o Avançado, para o passo do sonho",
+    "Especializar-se em magia de Vento até o Avançado",
     "Dormir perto da carroça do escrivão na estrada"
   ],
-  "mood": "decidido",
+  "mood": "cansado e teimoso",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000122",
-    "decision": "Escolhe a magia de Vento, a do passo que anda sem andar que viu no sonho, porque é o que faz chegar antes de ser chamado; devolve pela ligação a imagem de si mesmo à porta do senhor antes do sino",
+    "turn": "T000125",
+    "decision": "Ao Hugo, de meio sorriso: que o branco é do senhor dele e que suja fácil, por isso só o senhor sabe onde ele pode sentar; não conta mais nada e volta para a manta ao pé da carroça",
     "uses_knowledge": [
-      "K1014",
-      "K1020"
+      "K1005",
+      "K1018"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000119",
+  "last_appearance_turn": "T000126",
   "static_decisions": 0
 }

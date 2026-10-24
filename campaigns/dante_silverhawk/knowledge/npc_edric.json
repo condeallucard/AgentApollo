@@ -1867,6 +1867,28 @@
         "day": 162013,
         "turn": "T000122"
       }
+    },
+    {
+      "belief": "Primeiro dia de estrada a Wishiru: a coluna anda pela estrada do Sul e acampa no fim da tarde; Dante ensina Otto e Mila nas paradas, longe de Mestre Ivo",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K1028",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000123"
+      }
     }
   ]
 }

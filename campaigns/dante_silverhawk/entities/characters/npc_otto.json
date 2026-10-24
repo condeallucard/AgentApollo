@@ -79,7 +79,13 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "vento": {
+      "hours": 6,
+      "target_rank": "iniciante",
+      "tutor": "pc_dante"
+    }
+  },
   "inventory": {
     "carried": [
       {
@@ -100,7 +106,7 @@
   "money": {
     "copper": 300
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_vila_alva",
   "conditions": [],
   "injuries": [],
   "titles": [],

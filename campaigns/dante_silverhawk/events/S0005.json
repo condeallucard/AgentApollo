@@ -2988,6 +2988,97 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Primeiro dia de estrada a Wishiru: a coluna anda pela estrada do Sul e acampa no fim da tarde; Dante ensina Otto e Mila nas paradas, longe de Mestre Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000188",
+      "turn": "T000123",
+      "day": 162013,
+      "minute": 1150,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Segundo dia de estrada a Wishiru: a coluna sai das terras de Vila Alva e acampa no fim da tarde; aulas escondidas de Vento e de Blut Vene",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000189",
+      "turn": "T000124",
+      "day": 162014,
+      "minute": 1150,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden vela as aulas escondidas: a mana das lições de Otto e Mila não chega a Mestre Ivo até Wishiru",
+      "witnesses": [],
+      "actors": [
+        "npc_aden"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "Até Wishiru, enquanto Aden olha, a mana das aulas de Otto e Mila não chega à percepção de Mestre Ivo"
+      },
+      "location": "loc_vila_alva",
+      "id": "E000190",
+      "turn": "T000125",
+      "day": 162014,
+      "minute": 1210,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Terceiro dia de estrada a Wishiru: a coluna atravessa campos de cevada e acampa à beira de um poço de pedra; aulas escondidas sob o olhar de Aden",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000191",
+      "turn": "T000126",
+      "day": 162015,
+      "minute": 1150,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

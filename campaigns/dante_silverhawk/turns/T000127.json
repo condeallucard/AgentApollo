@@ -1,0 +1,233 @@
+{
+  "turn": "T000127",
+  "session": "S0005",
+  "base_revision": 122,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1150
+  },
+  "player_input": "(continuação do t144u) Noite do dia 16, véspera de Wishiru: iniciativas; Edric procura Dante (parar para o jogador responder).",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_clara",
+      "purpose": "No Solar, Clara pede a Greta que lhe conte os termos do casamento que vão a Wishiru, palavra por palavra",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_greta Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 7,
+      "total": 27,
+      "margin": 12,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000033",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 16 → mod +3 (ficha npc_clara) · ofício elite_mortal +4 (ficha npc_clara; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_greta Carisma 15 (CAR 13, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Clara persuade Greta: CAR 1d20+7 = [20]+7 = 27 vs 15, com sobra (mais fundo: a ferida de Hugo); Isolde ouve e acende vela; Bastien nada; Edric vem a sós perguntar pelo branco antes do castelão (espera a resposta do jogador)",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "No Solar, pede a Greta, no quarto de costura, os termos do casamento palavra por palavra; Greta conta os termos, o pacto de Wishiru e, por fim, o que dói: que Hugo vai ver o irmão mais novo nomeado diante dos Eurus",
+      "uses_knowledge": [
+        "K0933"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "séria, informada",
+        "intentions": [
+          "Saber os termos",
+          "Que Hugo não saia de Wishiru humilhado pelo casamento dela"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Passa pelo quarto de costura a caminho da capela e ouve o fim da conversa de Greta com Clara; depois pede ao padre Anselm uma vela por quem está na estrada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Na carroça, sob a lona, continua de olhos abertos sem ver nada; não manda notícia",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "o sono raso de Aden (T000113) segura qualquer gesto até ele ver Wishiru",
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Depois da ceia, vem sozinho ao fogo de Dante, manda os guardas para longe com um gesto e pergunta: amanhã o castelão vai ver dois criados de branco atrás do herdeiro; o que significa o branco, e o que ele, Edric, responde se o castelão perguntar",
+      "uses_knowledge": [
+        "K1024"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "grave, calculista",
+        "intentions": [
+          "Ver quem em Wishiru pergunta pelo escrivão",
+          "Saber o que dizer ao castelão sobre o branco"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Sente a mana baixa e firme do visconde chegando e se afasta três passos para a sombra das carroças, sem largar a vigia",
+      "uses_knowledge": [
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Diz ao filho, na mente, que o pai não pergunta por curiosidade: pergunta para saber que mentira tem de carregar",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden só serve ao filho",
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Termos do casamento: ponte sem pedágio para Vila Alva, prata pelas dívidas, sobrenome velho; em Wishiru, diante do castelão dos Eurus, Edric nomeia Dante herdeiro e Dante casa comigo; Hugo vai ver isso e sangra por dentro",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_greta"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Contei a Clara os termos do casamento, o pacto de Wishiru e a ferida de Hugo",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Greta contou a Clara os termos do casamento e o pacto de Wishiru, e falou da ferida de Hugo",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric perguntou ao fogo, a sós, o que significa o branco de Otto e Mila e o que ele deve responder ao castelão",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Responder ao pai com a verdade possível: — São meus. Juraram a mim, não à casa. O branco diz isso.",
+      "Dar ao pai uma resposta para o castelão: — Diga que é a libré do herdeiro. Uma casa nova veste cor nova.",
+      "Devolver a pergunta: — O que o senhor quer que o castelão veja?",
+      "Pedir tempo: — Amanhã, antes das portas, eu lhe digo.",
+      "Contar ao pai mais do que ele pergunta."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 123,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1180,
+    "label": "K450 Primavera 16, 19:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1040",
+      "K1041",
+      "K1042",
+      "K1043"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T07:06:38+00:00",
+  "seal": "a3599d718ba3f4038e078d1d793e487e288613bc06f5822985df08a3c8a30313"
+}

@@ -546,6 +546,16 @@
       "hours": 12.75,
       "target_rank": "imperial",
       "tutor": null
+    },
+    "vento": {
+      "hours": 3,
+      "target_rank": "rei",
+      "tutor": null
+    },
+    "barreira": {
+      "hours": 3,
+      "target_rank": "imperial",
+      "tutor": null
     }
   },
   "inventory": {
@@ -598,7 +608,7 @@
   "money": {
     "copper": 4000
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_vila_alva",
   "conditions": [],
   "injuries": [],
   "titles": [],

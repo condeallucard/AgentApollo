@@ -33,9 +33,9 @@
       "id": "clk_contrato",
       "name": "Termos do casamento Silverhawk–Goldhart",
       "segments": 4,
-      "filled": 1,
+      "filled": 2,
       "cadence_days": 15,
-      "next_tick_day": 162015,
+      "next_tick_day": 162030,
       "on_complete": "Os dois conselhos assinam o contrato e marcam a data"
     }
   ],
