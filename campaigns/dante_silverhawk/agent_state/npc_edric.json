@@ -49,19 +49,20 @@
     "current_step": 4
   },
   "intentions": [
+    "Ter os olhos abertos sobre Greta e o lugar de Hugo",
     "Calar o nome de Ansgar até a audiência e ver quem empalidece",
-    "Manter o pacto do gabinete: dizer herdeiro diante do castelão",
-    "Não deixar a casa partir-se entre a esposa e o terceiro"
+    "Que a casa não pareça partida em Wishiru"
   ],
-  "mood": "duro e ferido, sem mostrar",
+  "mood": "aliviado, atento",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000133",
-    "decision": "Primeiro a casa: a palavra pessoal do filho ele aceita, porque não prende a casa. Decide a estratégia: ninguém diz o nome de Ansgar em Wishiru; o escrivão fica na carroça, encapuzado, sob Otto, e não sai do pátio; na audiência lê o contrato e diz herdeiro como pactuado, e olha quem, à mão do castelão, empalidece ao ver a guia. Depois a esposa: não toma partido contra Greta (oráculo NÃO). Diz que Greta é mulher dele e mãe do filho dele, que pede pelo filho como qualquer mãe, e que quem decide o lugar de Hugo é ele, e decidiu: atrás. Não ouvirá dela palavra assim, nem do filho sobre ela. E, sem levantar a voz, pergunta ao terceiro se a mão que lhe apertou no gabinete ainda está dada",
+    "turn": "T000134",
+    "decision": "Ouvido como aviso e não como ameaça, a dureza sai dos ombros. Aperta a mão do filho e segura um instante a mais. Admite o que viu: Greta veio a ele a sós pedir Hugo à frente, e ele negou; diz que vai ter os olhos abertos, e que quem mede os irmãos é ele, não a mãe de um deles. Mas pede ao terceiro que não responda às alfinetadas em público até a audiência: em Wishiru a casa não pode parecer partida",
     "uses_knowledge": [
-      "K1056",
+      "K1062",
+      "K1063",
       "K0157"
     ]
   },
@@ -94,7 +95,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000133",
+  "last_appearance_turn": "T000134",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

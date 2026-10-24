@@ -7,7 +7,7 @@
       "attitude": "friendly",
       "romance": false,
       "wants": "Que ele sirva à casa sem ofuscá-la",
-      "wound": "O terceiro falou da viscondessa como pedra no caminho e disse que não fica onde não é bem-vindo",
+      "wound": "",
       "last_scene": "T000014",
       "history": [
         {
@@ -54,7 +54,8 @@
       "to": "npc_greta",
       "bond": 4,
       "attitude": "friendly",
-      "wants": "Que ela aceite o lugar de Dante sem ferir Hugo"
+      "wants": "Que ela aceite o lugar de Dante sem ferir Hugo",
+      "wound": "Pediu a sós Hugo à frente, e o terceiro diz que ela manobra para Hugo levar vantagem"
     }
   ]
 }

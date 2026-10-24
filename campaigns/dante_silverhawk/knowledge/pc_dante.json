@@ -4894,6 +4894,24 @@
         "day": 162016,
         "turn": "T000133"
       }
+    },
+    {
+      "belief": "Edric apertou a mão com a condição aceita: vai ter os olhos abertos sobre Greta, admite que ela veio a ele a sós pelo lugar de Hugo e que ele negou; quem mede os irmãos é ele; pede que Dante não responda às alfinetadas em público até a audiência, porque em Wishiru a casa não pode parecer partida",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1067",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000134"
+      }
     }
   ]
 }

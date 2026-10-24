@@ -2036,6 +2036,24 @@
         "day": 162016,
         "turn": "T000133"
       }
+    },
+    {
+      "belief": "O terceiro esclareceu: não é inimigo, não larga nada; pediu desculpas pelo tom e avisa para eu ter os olhos abertos: Greta veio a mim a sós pelo lugar de Hugo, ele leva alfinetadas dela, e ela manobra para Hugo levar vantagem, vantagem que entre os irmãos já não existe (Hugo não deu conta de dois bandidos)",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1066",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000134"
+      }
     }
   ]
 }

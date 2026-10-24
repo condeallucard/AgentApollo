@@ -1,0 +1,148 @@
+{
+  "turn": "T000134",
+  "session": "S0005",
+  "base_revision": 129,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1315
+  },
+  "player_input": "Apertar com condição: 'Acho que o senhor não entendeu. Desculpas pelo tom, estou dizendo que eu não sou inimigo, não estou largando nada, estou avisando que existe para o senhor ter os olhos abertos.' Sobre Greta: ela foi ao gabinete dele e falou a sós; que ele perceba que Dante leva alfinetadas e ela conspira para Hugo sempre levar vantagem, coisa que já não existe entre os irmãos: Hugo não consegue matar dois bandidos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aperta a mão com condição: pede desculpas pelo tom, esclarece que não é ameaça nem abandono, é aviso para o pai ter os olhos abertos sobre Greta, que o alfineta e manobra para Hugo levar vantagem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: esclarecido o aviso, Edric aperta a mão (vai ao encontro do G2 e do laço); ferida com o filho apagada, ferida com Greta registrada; pede contenção pública até a audiência",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ouvido como aviso e não como ameaça, a dureza sai dos ombros. Aperta a mão do filho e segura um instante a mais. Admite o que viu: Greta veio a ele a sós pedir Hugo à frente, e ele negou; diz que vai ter os olhos abertos, e que quem mede os irmãos é ele, não a mãe de um deles. Mas pede ao terceiro que não responda às alfinetadas em público até a audiência: em Wishiru a casa não pode parecer partida",
+      "uses_knowledge": [
+        "K1062",
+        "K1063",
+        "K0157"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "aliviado, atento",
+        "intentions": [
+          "Ter os olhos abertos sobre Greta e o lugar de Hugo",
+          "Calar o nome de Ansgar até a audiência e ver quem empalidece",
+          "Que a casa não pareça partida em Wishiru"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].wound",
+      "value": "",
+      "reason": "T000134: o terceiro esclareceu que era aviso, não ameaça de ir; Edric aperta a mão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=npc_greta].wound",
+      "value": "Pediu a sós Hugo à frente, e o terceiro diz que ela manobra para Hugo levar vantagem",
+      "reason": "T000134, aviso do terceiro; Edric promete ter os olhos abertos"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O terceiro esclareceu: não é inimigo, não larga nada; pediu desculpas pelo tom e avisa para eu ter os olhos abertos: Greta veio a mim a sós pelo lugar de Hugo, ele leva alfinetadas dela, e ela manobra para Hugo levar vantagem, vantagem que entre os irmãos já não existe (Hugo não deu conta de dois bandidos)",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric apertou a mão com a condição aceita: vai ter os olhos abertos sobre Greta, admite que ela veio a ele a sós pelo lugar de Hugo e que ele negou; quem mede os irmãos é ele; pede que Dante não responda às alfinetadas em público até a audiência, porque em Wishiru a casa não pode parecer partida",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "situation": "Noite do dia 17, quarto de Edric na Estalagem da Porta do Sul: pacto do gabinete reafirmado com a mão; Edric vai ter os olhos abertos sobre Greta e pede ao terceiro que não responda a alfinetadas em público até a audiência; estratégia de silêncio sobre Ansgar Rhein de pé",
+    "last_image": "As duas mãos apertadas sobre a mesa, a vela já pela metade",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Concordar e se recolher: — Até a audiência, nenhuma palavra. Boa noite, meu pai.",
+      "Perguntar ao pai o que ele sabe do castelão e do intendente antes de dormir.",
+      "Descer e dizer a Otto, pela ligação, o que mudou: o escrivão não sai do pátio, encapuzado.",
+      "Ir até o salão ver o homem acordado que Mila vigia.",
+      "Ir até Hugo no estábulo, sem alfinetada, só para ver como ele está."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_greta",
+    "npc_hugo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 130,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1325,
+    "label": "K450 Primavera 17, 22:05"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1066",
+      "K1067"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T16:38:09+00:00",
+  "seal": "43e4885bcbcc01f790b8adf48dd79361d942d6086b8c9dfcc741daa113fcd707"
+}
