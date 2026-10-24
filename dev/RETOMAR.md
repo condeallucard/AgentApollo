@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md, item 37 primeiro (revisão do main pelo Grok: as 8 decisões do autor com o Grok feitas em 6f8792a; retcon só ensina o public_summary, RETCON_KNOWLEDGE; frase do demiurgo no AGENTS.md §1). Perguntar ao autor se colou o OOC (dev/ooc-pendente.md: retcon do K0635 e do K1365 com o OK do jogador, peças testadas; NPC parado aviso, --stake, theme_skip, oráculo genérico) e o recado ao Grok (juntar o main; K0362–K0368 da dante); apagar o OOC quando ele confirmar. Espera: recomendação 6 (medir python3 -m engine narration <c> --depth --last 40 depois de ~20 turnos na klein). Seguem esperando: j3 (T07) e os 3 achados dele, F6. Grok lido até 281c4f8. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-23 18:36 UTC
+- **Próximo passo:** Leia dev/session-handoff.md item 37 (revisão do main pelo Grok feita em 6f8792a). PRIMEIRO: os 6 achados novos do Grok (origin/mestre-grokbot 977a298; git fetch + git diff d5f7fdc origin/mestre-grokbot -- dev/achados_grokbot.md): o pedido do ajudante local da Linhagem Quincy (aprovado pelo Daniel, só executar; escopo em campaigns/dante_silverhawk/gm/ no branch dele), faixa raspando 0–4, turn add drop <n>, flags do event no README, MENU antes do apply, iniciativas em massa no turno composto. Perguntar ao autor se colou o OOC (dev/ooc-pendente.md: retcon K0635/K1365 com OK do jogador) e o recado ao Grok (o Grok já aplicou: T000108/T000109); apagar o OOC quando ele confirmar. Espera: recomendação 6 (narration --depth depois de ~20 turnos na klein), j3 (T07) e os 3 achados dele, F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-24 03:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

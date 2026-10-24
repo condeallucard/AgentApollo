@@ -381,7 +381,12 @@
    `dev/achados_grokbot.md` do branch dele, a pedido do autor (commit no `mestre-grokbot`). Regras 178 976/179 000. **OOC do
    SESSÃO em `dev/ooc-pendente.md`** (retcon do K0635 e do K1365 com o OK do jogador, peças testadas numa cópia; perguntar se
    colou). Recado ao Grok entregue no chat (juntar o `main`; retirar K0362–K0368 da dante, se o autor aprovar). Grok lido
-   até `281c4f8`.
+   até `281c4f8`. **Chegaram no fechamento (`origin/mestre-grokbot` `977a298`, não lidos a fundo):** o Grok juntou o `main`,
+   aplicou o recado (T000108 retcon K0362–K0368, T000109 Corte do Adeus) e fechou a revisão; 6 abertos novos em
+   `git diff d5f7fdc origin/mestre-grokbot -- dev/achados_grokbot.md`: **pedido ao Claude do ajudante local da Linhagem Quincy
+   ("aprovado pelo Daniel, só executar"; escopo em `campaigns/dante_silverhawk/gm/…` no branch dele)**, faixa 📐 "raspando"
+   0–4 larga demais (pedido do Daniel), `turn add` sem desfazer pedaço (`drop <n>`), `--importance`/`--public` do `event` no
+   README, `MENU` só acusado depois do apply (turno selado), turno composto que vence 10 iniciativas de uma vez.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
