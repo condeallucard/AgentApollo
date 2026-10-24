@@ -2947,6 +2947,47 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante, Otto e Mila dormem no quarto de Dante até a madrugada do dia 14; os dois portadores sonham com o que o Fragmento traz e acordam sabendo os nomes e a forma das técnicas, sem rank novo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Os três dormiram",
+      "id": "E000186",
+      "turn": "T000119",
+      "day": 162013,
+      "minute": 270,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "location": "loc_wishiru",
+      "importance": 6,
+      "summary": "Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva",
+      "offscreen": true,
+      "day": 162013,
+      "id": "E000187",
+      "turn": "T000119",
+      "minute": 270,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

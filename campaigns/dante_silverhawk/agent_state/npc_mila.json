@@ -12,19 +12,19 @@
   "intentions": [
     "Cruzar a linha quando Dante oferecer"
   ],
-  "mood": "desperto por dentro, sem palavras",
+  "mood": "descansada, alerta como nunca",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000118",
-    "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
+    "turn": "T000119",
+    "decision": "Dorme no banco comprido, de espada no colo; no sono sente o sangue endurecer sob a pele como couraça e acorda com o nome Blut na boca",
     "uses_knowledge": [
       "K0991"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000118",
+  "last_appearance_turn": "T000119",
   "static_decisions": 0
 }

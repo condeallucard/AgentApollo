@@ -79,7 +79,20 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "item_uniforme_quincy",
+        "name": "Uniforme branco (casaco trespassado, capa longa com capuz, cinto e botas brancos; estrela de cinco pontas em linha de prata no peito)",
+        "qty": 1,
+        "weight_kg": 2.5,
+        "value_copper": 0,
+        "tags": [
+          "roupa",
+          "uniforme",
+          "linhagem_quincy"
+        ]
+      }
+    ],
     "equipped": {}
   },
   "money": {

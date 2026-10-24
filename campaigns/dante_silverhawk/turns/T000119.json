@@ -1,0 +1,230 @@
+{
+  "turn": "T000119",
+  "session": "S0005",
+  "base_revision": 114,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1230
+  },
+  "player_input": "Deixar eles dormirem (podem aprender no sonho, já que o fragmento de alma é passado). Dante põe os dois em posições confortáveis e dorme também, até a madrugada.",
+  "intent": {
+    "type": "rest",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante deixa Otto e Mila dormirem, ajeita os dois em posição confortável e dorme também até a madrugada do dia 14"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Os três dormem até a madrugada; o sonho dá a Otto e Mila os nomes e a forma das técnicas, não rank nem técnica utilizável (treino segue obrigatório); os casacos brancos chegam antes da partida",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Dorme sem acordar até a madrugada; no sono vê a luz azul se desdobrar em flecha, fio e passo, e acorda sabendo os nomes e a forma, não a mão",
+      "uses_knowledge": [
+        "K0992"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "descansado, mudado por dentro"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Dorme no banco comprido, de espada no colo; no sono sente o sangue endurecer sob a pele como couraça e acorda com o nome Blut na boca",
+      "uses_knowledge": [
+        "K0991"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "descansada, alerta como nunca"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vela no canto a noite inteira, de olhos fechados, sem dizer nada",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden não muda: o que queria (ver o filho dar de novo) aconteceu e ele só acompanha",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_otto.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_uniforme_quincy",
+        "name": "Uniforme branco (casaco trespassado, capa longa com capuz, cinto e botas brancos; estrela de cinco pontas em linha de prata no peito)",
+        "qty": 1,
+        "weight_kg": 2.5,
+        "value_copper": 0,
+        "tags": [
+          "roupa",
+          "uniforme",
+          "linhagem_quincy"
+        ]
+      },
+      "reason": "SCH0018: casaco feito pelas costureiras do Solar (T000116)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_mila.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_uniforme_quincy",
+        "name": "Uniforme branco (casaco trespassado, capa longa com capuz, cinto e botas brancos; estrela de cinco pontas em linha de prata no peito)",
+        "qty": 1,
+        "weight_kg": 2.5,
+        "value_copper": 0,
+        "tags": [
+          "roupa",
+          "uniforme",
+          "linhagem_quincy"
+        ]
+      },
+      "reason": "SCH0018: casaco feito pelas costureiras do Solar (T000116)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "No primeiro sono com o Fragmento, vi a luz azul virar flecha, fio e passo; sei os nomes e a forma, mas a mão ainda não sabe",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "No primeiro sono com o Fragmento, senti o sangue endurecer sob a pele como couraça: Blut; sei o nome e a forma, a mão ainda não",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "rest",
+      "summary": "Dante, Otto e Mila dormem no quarto de Dante até a madrugada do dia 14; os dois portadores sonham com o que o Fragmento traz e acordam sabendo os nomes e a forma das técnicas, sem rank novo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "public_summary": "Os três dormiram"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 480
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Vestir os dois antes de descer: — Ponham. A partir de hoje, quem vê branco ao meu lado sabe que é meu.",
+      "Testar o que o sonho deixou: — Mila, o que você sentiu esta noite? Mostre-me, devagar.",
+      "Descer primeiro ao pátio, para ver Bastien posto na carroça",
+      "Passar pela ala de Isolde antes da estrada: — Mãe, eu volto inteiro.",
+      "Perguntar a Aden no caminho da escada: Pai, o que eles viram no sono era meu ou deles?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162013,
+    "report": [
+      "📅 agendado: Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva",
+      "🗣️ rumor R0007 espalhou-se em loc_vila_alva, a origem"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_bastien age fora de cena — lance: avança o próprio plano: Mandar notícia a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: avança o próprio plano: Que Hugo não seja humilhado (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Otto (npc_otto), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_otto) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age fora de cena — lance: avança o próprio plano: Escrever ao castelão só o que viu (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Clara Goldhart (npc_clara), ligado pela fac_casa_goldhart: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_clara) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 2"
+    ],
+    "events": [
+      "E000187"
+    ]
+  },
+  "revision_after": 115,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 270,
+    "label": "K450 Primavera 14, 04:30"
+  },
+  "assigned": {
+    "events": [
+      "E000186",
+      "E000187"
+    ],
+    "knowledge": [
+      "K1011",
+      "K1012",
+      "K1013",
+      "K1014",
+      "K1015",
+      "K1016"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T06:14:52+00:00",
+  "seal": "78f8cf69d3a5a9a9a5e3b90dc0f1d1ae1c9a720f6904b62a210b5d3b9d96cd02"
+}

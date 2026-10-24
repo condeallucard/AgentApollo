@@ -12,19 +12,19 @@
   "intentions": [
     "Cruzar a linha quando Dante oferecer"
   ],
-  "mood": "desperto por dentro, sem palavras",
+  "mood": "descansado, mudado por dentro",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000118",
-    "decision": "Senta-se, ouve o que Dante dá e o preço, e aceita a gota de sangue de livre vontade",
+    "turn": "T000119",
+    "decision": "Dorme sem acordar até a madrugada; no sono vê a luz azul se desdobrar em flecha, fio e passo, e acorda sabendo os nomes e a forma, não a mão",
     "uses_knowledge": [
       "K0992"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000118",
+  "last_appearance_turn": "T000119",
   "static_decisions": 0
 }

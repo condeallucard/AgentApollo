@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162012,
-    "minute": 1140
+    "day": 162013,
+    "minute": 270
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 3,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -259,7 +259,7 @@
       "id": "SCH0016",
       "day": 162013,
       "description": "Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "npc_offscreen",
         "location": "loc_wishiru",
@@ -296,7 +296,7 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,

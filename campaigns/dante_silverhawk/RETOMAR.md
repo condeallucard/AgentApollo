@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000104 servido (dia 11, ~11:30, fim do conselho), menu aberto: Edric pergunta a Dante sobre o mago, condenado à forca na ponte no dia 13 de manhã; os cinco vivem na conta da palavra de Dante; Bastien escondido; termos aceitos; partida a Wishiru depois da corda; SCH0016 dia 13; thread_lacre_verde em THREAD_STALE (a próxima cena do fio entrega R2/R3/R4 por outro caminho, com custo). T000105 (meta.retcon): Hugo pelo nome, nunca 'segundo filho' nem 'herdeiro'; Leon é o segundo filho; Dante, o terceiro, é o herdeiro pelo pacto de Edric (F0021/F0054), a proclamar em Wishiru. Main mesclado (4e7ba6c): ler a seção 'Back-and-forth Demiurgus ↔ Claude' em dev/achados_grokbot.md (bloco 🫂 no turn new, NPC_STATIC/--keeps, --motive na iniciativa fora de cena, oráculo sem 'certo', rastro de magia, técnica de obra)
-- **Escrito em:** 2026-10-23 15:26 UTC
+- **Próximo passo:** T000119 servido (dia 14, 04:30, madrugada da partida a Wishiru), menu aberto. Na noite do dia 13 (T000118) Dante deu o Fragmento pelo sangue a Otto e Mila (Quincy Echt, TR0001, consent; reserva 5+5); dormiram, o sonho deu nomes e forma, sem rank (treino obrigatório); casacos brancos (item_uniforme_quincy) entregues (SCH0018). Bastien vai encapuzado na carroça da guia sob o sono raso de Aden até ver Wishiru (T000113). Pendentes no próximo turno: iniciativas de npc_bastien (bloqueado pelo sono: nada visível), npc_greta e npc_ivo (check com a ficha), npc_otto em cena; acertar o rótulo de tempo da cena (TIME_LABEL_CLOCK). Plano: Otto pode receber Letra depois (Balance ou Miracle), decidir com Daniel. Achados novos para o Claude em dev/achados_grokbot.md (Abertos).
+- **Escrito em:** 2026-10-24 06:15 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

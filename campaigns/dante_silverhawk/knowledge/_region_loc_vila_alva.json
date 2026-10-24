@@ -89,6 +89,22 @@
         "day": 162009,
         "turn": "T000097"
       }
+    },
+    {
+      "belief": "Na ponte de Vila Alva os Silverhawk enforcaram um mago de lama do bando do Bosque Cinzento; a estrada de Vila Alva está limpa e os salteadores trabalham na pedra",
+      "about": [],
+      "source": "rumor",
+      "via": "R0007",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1016",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000119"
+      }
     }
   ]
 }
