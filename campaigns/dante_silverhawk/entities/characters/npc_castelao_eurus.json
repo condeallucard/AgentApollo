@@ -1,0 +1,88 @@
+{
+  "id": "npc_castelao_eurus",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lorde Oswin Eurus Greyrat",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 398,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Homem de uns cinquenta anos, magro e alto, barba grisalha aparada rente, olhos claros de quem conta antes de falar; gibão verde-escuro sem joia, só o anel do castelo; mãos limpas que nunca seguraram pena",
+    "personality": "Paciente, cortês até o osso, pesa homens como pesa portões; nunca diz o que quer na primeira frase",
+    "voice": "Voz baixa e lenta, faz perguntas que parecem elogios; chama os visitantes pelo título inteiro",
+    "background": "Castelão dos Eurus Greyrat em Wishiru; guarda o portão dos mercadores do Sul e prefere as casas menores divididas, pequenas e devendo",
+    "earth_background": null,
+    "wants": "Que as casas menores do Sul fiquem divididas e o portão dos Eurus cobre",
+    "wound": "Ficou castelão de cidade de portão quando queria a corte; mede o mundo pelo que passa na porta dele",
+    "unique": "Gira o anel do castelo quando decide alguém",
+    "topics": [
+      "portão",
+      "casas menores",
+      "Wishiru",
+      "comércio do Sul"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 11,
+      "INT": 15,
+      "CON": 13,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_wishiru_cidade",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_eurus"
+  ]
+}

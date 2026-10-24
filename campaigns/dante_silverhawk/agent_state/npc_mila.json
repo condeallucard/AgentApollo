@@ -20,15 +20,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Escolhe o que guarda o Rei: pede o Blut Vene firme e o primeiro muro; treina endurecer a pele por dentro sob o golpe de bastão de Otto e, ao fim, tenta erguer uma barreira do tamanho de um escudo, que se desfaz em segundos",
+    "turn": "T000140",
+    "decision": "De pé atrás de Dante, acha o homem de cera verde no primeiro olhar e manda ao Rei, pela ligação, um sentir só: alerta, apontado para a esquerda do castelão",
     "uses_knowledge": [
-      "K1073",
-      "K1075"
+      "K1101"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000138",
+  "last_appearance_turn": "T000140",
   "static_decisions": 0
 }

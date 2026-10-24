@@ -3208,6 +3208,32 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao anoitecer do dia 18 a Casa Silverhawk chega ao castelo dos Eurus em Wishiru e ceia à mesa do castelão; Edric fala só de negócio, Hugo de gibão e espada, Mila de branco atrás do herdeiro, Ivo sentado longe; Otto fica guardando a carroça e Bastien",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_ivo",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000198",
+      "turn": "T000140",
+      "day": 162017,
+      "minute": 1200,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

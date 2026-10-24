@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000139 servido: tarde do dia 18, estábulo. Edric deu as regras da ceia (só ele fala de negócio; ninguém diz Ansgar; Hugo de gibão; Mila guarda do herdeiro; Otto na carroça; Ivo longe). Bastien deu os sinais de Ansgar (dedos de cera verde, anel de ferro no polegar, um passo atrás à esquerda do castelão). Hugo pergunta a Dante o que é o branco: ESPERA resposta. Depois: ceia no castelo (SCH dia 18 noite). Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️.
-- **Escrito em:** 2026-10-24 18:28 UTC
+- **Próximo passo:** T000140 servido: Hugo ouviu 'família' e prometeu que ninguém toca no branco à mesa; ceia no castelo dos Eurus (noite do dia 18). Castelão Oswin (npc_castelao_eurus) pergunta a Dante se é verdade que ele fecha estradas com fogo que não queima árvore: ESPERA resposta. Ansgar (npc_ansgar_rhein) identificado por Dante e Mila. Audiência SCH0021 manhã do dia 19; carta de Greta SCH0019 dia 21. Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️.
+- **Escrito em:** 2026-10-24 20:26 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

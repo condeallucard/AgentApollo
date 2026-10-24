@@ -1,0 +1,535 @@
+{
+  "turn": "T000140",
+  "session": "S0005",
+  "base_revision": 135,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 990
+  },
+  "player_input": "São os companheiros que juraram servir a estrela. Pra mim é família também. Agora saber de tudo pode ser um peso, segredos servem para isso, para proteger quem a gente ama e a família também. / Demiurgus se der pule até o castelo. Ou até algo me parar.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Oráculo D000041 (incerto, d100=41, SIM): o conto do fogo já corre na casa do castelão. Sem outro dado: Hugo, Edric, castelão, Ansgar e Mila agem pelos quereres. Ansgar reconhecido pelos sinais de Bastien. O castelão volta-se para Dante: pede resposta direta",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Fica calado muito tempo; a palavra família o pega onde não esperava. Responde, sem raiva, cansado: então eu sou dos que se protege, não dos que sabem. Mas, já saindo para vestir o gibão, para à porta do estábulo e diz, sem se virar: na ceia, ninguém toca na tua família de branco enquanto eu estiver à mesa; a casa é uma só lá dentro",
+      "uses_knowledge": [
+        "K1097"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "amargo, mas mais perto",
+        "intentions": [
+          "Ser nomeado herdeiro diante dos Eurus",
+          "Um dia saber o que é a estrela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "À ceia, faz só negócio: o contrato com os Goldhart para a audiência de amanhã, a lã, o portão. Quando o castelão pergunta pela estrada de Vila Alva, responde como combinou: a casa a limpou sozinha. Não olha para Ansgar uma vez sequer, e por isso Dante sabe que ele o achou",
+      "uses_knowledge": [
+        "K1083"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "frio, atento",
+        "intentions": [
+          "Na ceia, só ele fala de negócio",
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Recebe a casa com cortesia de portão; pergunta a Edric pela estrada de Vila Alva e ouve que a casa a limpou sozinha. Gira o anel. Depois, sobre a taça, volta-se para o terceiro filho e pergunta, como quem elogia, se é verdade o que contam na cozinha dele: que o senhor fecha estradas com fogo que não queima árvore, ou se é conto de aldeia",
+      "uses_knowledge": [
+        "K1098"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cortês, medindo",
+        "intentions": [
+          "Medir o terceiro filho antes que ele se junte à prata",
+          "Manter as casas menores divididas"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Fica um passo atrás, à esquerda do castelão, sem sentar; serve-lhe palavras ao ouvido; quando o castelão pergunta do fogo, olha a moça de branco e depois o terceiro filho, e esconde a mão do anel na manga",
+      "uses_knowledge": [
+        "K1099"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "atento, frio",
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "Saber o que é o terceiro filho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "De pé atrás de Dante, acha o homem de cera verde no primeiro olhar e manda ao Rei, pela ligação, um sentir só: alerta, apontado para a esquerda do castelão",
+      "uses_knowledge": [
+        "K1101"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ordem de Edric: guarda do herdeiro, calada",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_castelao_eurus.json",
+      "value": {
+        "id": "npc_castelao_eurus",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lorde Oswin Eurus Greyrat",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 398,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Homem de uns cinquenta anos, magro e alto, barba grisalha aparada rente, olhos claros de quem conta antes de falar; gibão verde-escuro sem joia, só o anel do castelo; mãos limpas que nunca seguraram pena",
+          "personality": "Paciente, cortês até o osso, pesa homens como pesa portões; nunca diz o que quer na primeira frase",
+          "voice": "Voz baixa e lenta, faz perguntas que parecem elogios; chama os visitantes pelo título inteiro",
+          "background": "Castelão dos Eurus Greyrat em Wishiru; guarda o portão dos mercadores do Sul e prefere as casas menores divididas, pequenas e devendo",
+          "earth_background": null,
+          "wants": "Que as casas menores do Sul fiquem divididas e o portão dos Eurus cobre",
+          "wound": "Ficou castelão de cidade de portão quando queria a corte; mede o mundo pelo que passa na porta dele",
+          "unique": "Gira o anel do castelo quando decide alguém",
+          "topics": [
+            "portão",
+            "casas menores",
+            "Wishiru",
+            "comércio do Sul"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 11,
+            "INT": 15,
+            "CON": 13,
+            "CAR": 15
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_wishiru_cidade",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_eurus"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ansgar_rhein.json",
+      "value": {
+        "id": "npc_ansgar_rhein",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Mestre Ansgar Rhein",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 412,
+            "season": "verao",
+            "day": 21
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Homem atarracado de uns quarenta anos, careca polida, gibão castanho de bom pano; os dedos da mão direita manchados de cera verde que sabão não tira; anel de ferro liso no polegar",
+          "personality": "Meticuloso, servil para cima e frio para baixo; nunca está à frente, nunca está longe",
+          "voice": "Fala pouco e baixo, sempre ao ouvido do castelão; quando fala à mesa, repete o senhor em cada frase",
+          "background": "Intendente da casa do castelão dos Eurus em Wishiru; assina as ordens da Casa de Contas e pinga a cera verde do visto",
+          "earth_background": null,
+          "wants": "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "wound": "Subiu de contador a intendente por saber o que o senhor quer antes de ele dizer",
+          "unique": "Anda sempre um passo atrás, à esquerda do castelão",
+          "topics": [
+            "contas",
+            "prata",
+            "casa do castelão"
+          ],
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_wishiru_cidade",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_eurus"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0020].status",
+      "value": "done"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0021].day",
+      "value": 162018
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0019].day",
+      "value": 162020
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante, como irmão, disse que o branco são os companheiros que juraram servir a estrela; para ele são família também; e que saber de tudo pode ser um peso, que segredo serve para proteger quem a gente ama, a família também",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "Na minha casa contam que o terceiro filho do visconde Silverhawk fechou a estrada velha do Bosque Cinzento com fogo que não queima árvore",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "Contam na casa do castelão que o terceiro filho Silverhawk fechou a estrada velha com fogo que não queima árvore; a estrada de Vila Alva está limpa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "À mesa do castelão, um passo atrás à esquerda dele, está um homem de dedos manchados de cera verde e anel de ferro no polegar: Ansgar Rhein, pelos sinais de Bastien",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Atrás do castelão, um passo à esquerda, está o homem de dedos de cera verde e anel de ferro no polegar: o que o Rei procura",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Já corre na casa do castelão dos Eurus em Wishiru a história de que o terceiro filho Silverhawk fechou a estrada velha com fogo que não queima árvore (oráculo incerto, D000041, d100=41 SIM)",
+      "about": [
+        "pc_dante",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "wishiru",
+        "lacre_verde",
+        "thread_lacre_verde"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao anoitecer do dia 18 a Casa Silverhawk chega ao castelo dos Eurus em Wishiru e ceia à mesa do castelão; Edric fala só de negócio, Hugo de gibão e espada, Mila de branco atrás do herdeiro, Ivo sentado longe; Otto fica guardando a carroça e Bastien",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_ivo",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 210
+  },
+  "scene": {
+    "location": "loc_wishiru_cidade",
+    "time_label": "Primavera 18, noite",
+    "situation": "Noite do dia 18, ceia no castelo dos Eurus em Wishiru: Edric falou de negócio e disse que a casa limpou a estrada sozinha; Ansgar está um passo atrás, à esquerda do castelão; o castelão pergunta a Dante se é verdade que ele fecha estradas com fogo que não queima árvore",
+    "last_image": "O castelão girando o anel sobre a taça, esperando a resposta do terceiro filho; atrás dele, Ansgar esconde a mão do anel de ferro",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_mila",
+      "npc_ivo",
+      "npc_castelao_eurus",
+      "npc_ansgar_rhein",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder modesto e verdadeiro: — Fogo que não queima árvore é fogo que obedece, senhor. Aprendi cedo a não desperdiçar.",
+      "Seguir a linha do pai: — A casa limpou a estrada sozinha, senhor. Eu segurei uma ponta, como qualquer filho.",
+      "Sorrir e encantar a mesa: — Conto de aldeia cresce no caminho, senhor. Mas ao meu anfitrião eu não minto: é verdade.",
+      "Devolver com cortesia: — Contam muita coisa da nossa estrada na cozinha do senhor. Quem conta tão bem?",
+      "Olhar para o pai e deixar que Edric responda por você."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_hugo",
+    "npc_edric",
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
+    "npc_mila",
+    "npc_otto",
+    "npc_bastien",
+    "npc_ivo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 136,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1200,
+    "label": "K450 Primavera 18, 20:00"
+  },
+  "assigned": {
+    "events": [
+      "E000198"
+    ],
+    "knowledge": [
+      "K1090",
+      "K1091",
+      "K1092",
+      "K1093",
+      "K1094",
+      "K1095",
+      "K1096",
+      "K1097",
+      "K1098",
+      "K1099",
+      "K1100",
+      "K1101"
+    ],
+    "facts": [
+      "F0091"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T20:26:11+00:00",
+  "seal": "f19032adb3d2cda6dce1187b14c49906e253bf220a19ce69b83be24fd5928144"
+}

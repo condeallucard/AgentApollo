@@ -1,0 +1,87 @@
+{
+  "id": "npc_ansgar_rhein",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mestre Ansgar Rhein",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 412,
+      "season": "verao",
+      "day": 21
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Homem atarracado de uns quarenta anos, careca polida, gibão castanho de bom pano; os dedos da mão direita manchados de cera verde que sabão não tira; anel de ferro liso no polegar",
+    "personality": "Meticuloso, servil para cima e frio para baixo; nunca está à frente, nunca está longe",
+    "voice": "Fala pouco e baixo, sempre ao ouvido do castelão; quando fala à mesa, repete o senhor em cada frase",
+    "background": "Intendente da casa do castelão dos Eurus em Wishiru; assina as ordens da Casa de Contas e pinga a cera verde do visto",
+    "earth_background": null,
+    "wants": "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+    "wound": "Subiu de contador a intendente por saber o que o senhor quer antes de ele dizer",
+    "unique": "Anda sempre um passo atrás, à esquerda do castelão",
+    "topics": [
+      "contas",
+      "prata",
+      "casa do castelão"
+    ],
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_wishiru_cidade",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_eurus"
+  ]
+}

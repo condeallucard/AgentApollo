@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que o branco quer dizer, da boca do irmão",
-    "Ser nomeado herdeiro diante dos Eurus"
+    "Ser nomeado herdeiro diante dos Eurus",
+    "Um dia saber o que é a estrela"
   ],
-  "mood": "amargo, mas perguntando",
+  "mood": "amargo, mas mais perto",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Ouve de pé, mão no cabo da espada: responde que quem decide como ele vai é o pai, e o pai já disse. Mas não sai. Depois de um silêncio, sabendo que a mãe disse que a mulher do pai não passaria da porta dela, e farto de não saber, pergunta direto ao irmão o que é o branco: o criado de branco, a moça de branco, ele de branco. Se é ordem, seita ou casa nova; quer resposta de irmão, não de herdeiro",
+    "turn": "T000140",
+    "decision": "Fica calado muito tempo; a palavra família o pega onde não esperava. Responde, sem raiva, cansado: então eu sou dos que se protege, não dos que sabem. Mas, já saindo para vestir o gibão, para à porta do estábulo e diz, sem se virar: na ceia, ninguém toca na tua família de branco enquanto eu estiver à mesa; a casa é uma só lá dentro",
     "uses_knowledge": [
-      "K1087",
-      "K1035"
+      "K1097"
     ]
   },
   "reflections": [
@@ -44,7 +43,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000139",
+  "last_appearance_turn": "T000140",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

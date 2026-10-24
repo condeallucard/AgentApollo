@@ -1,0 +1,21 @@
+{
+  "npc": "npc_castelao_eurus",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Medir o terceiro filho antes que ele se junte à prata",
+    "Manter as casas menores divididas"
+  ],
+  "mood": "cortês, medindo",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000140",
+    "decision": "Recebe a casa com cortesia de portão; pergunta a Edric pela estrada de Vila Alva e ouve que a casa a limpou sozinha. Gira o anel. Depois, sobre a taça, volta-se para o terceiro filho e pergunta, como quem elogia, se é verdade o que contam na cozinha dele: que o senhor fecha estradas com fogo que não queima árvore, ou se é conto de aldeia",
+    "uses_knowledge": [
+      "K1098"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000140"
+}

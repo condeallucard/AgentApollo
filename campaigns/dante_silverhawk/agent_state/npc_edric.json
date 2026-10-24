@@ -49,20 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Na ceia, só ele fala de negócio; ninguém diz Ansgar",
-    "Ver à mesa quem é Ansgar Rhein",
+    "Na ceia, só ele fala de negócio",
     "Na audiência do dia 19: ler o contrato, dizer herdeiro"
   ],
-  "mood": "frio, pronto",
+  "mood": "frio, atento",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Ao meio-dia, no quarto, dá as ordens da ceia: só ele fala de negócio; os filhos comem, respondem curto e não dizem Ansgar, guia nem escrivão; Hugo vai como filho, de gibão e espada, não de cota; a moça de branco vai atrás do herdeiro como guarda dele, porque casa nova veste cor nova; o rapaz de branco fica na carroça; os homens da coluna guardam os cinco; Ivo vai, sentado longe; se o castelão falar da estrada de Vila Alva, ele responde que a casa a limpou sozinha",
+    "turn": "T000140",
+    "decision": "À ceia, faz só negócio: o contrato com os Goldhart para a audiência de amanhã, a lã, o portão. Quando o castelão pergunta pela estrada de Vila Alva, responde como combinou: a casa a limpou sozinha. Não olha para Ansgar uma vez sequer, e por isso Dante sabe que ele o achou",
     "uses_knowledge": [
-      "K1083",
-      "K1079"
+      "K1083"
     ]
   },
   "reflections": [
@@ -94,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000139",
+  "last_appearance_turn": "T000140",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

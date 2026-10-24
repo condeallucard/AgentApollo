@@ -1615,6 +1615,26 @@
         "day": 162017,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0091",
+      "statement": "Já corre na casa do castelão dos Eurus em Wishiru a história de que o terceiro filho Silverhawk fechou a estrada velha com fogo que não queima árvore (oráculo incerto, D000041, d100=41 SIM)",
+      "about": [
+        "pc_dante",
+        "fac_casa_eurus"
+      ],
+      "tags": [
+        "wishiru",
+        "lacre_verde",
+        "thread_lacre_verde"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000140",
+        "day": 162017,
+        "by": "event"
+      }
     }
   ]
 }

@@ -1,31 +1,36 @@
 {
-  "location": "loc_estalagem_porta_sul",
-  "time_label": "Primavera 18, tarde",
+  "location": "loc_wishiru_cidade",
+  "time_label": "Primavera 18, noite",
   "present": [
     "pc_dante",
+    "npc_edric",
     "npc_hugo",
+    "npc_mila",
+    "npc_ivo",
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
     "npc_aden"
   ],
-  "situation": "Tarde do dia 18, estábulo da Estalagem da Porta do Sul: Edric deu as ordens da ceia; Otto avisou Bastien, que passou como reconhecer Ansgar; Dante disse a Hugo que vai como filho; Hugo pergunta ao irmão, direto, o que é o branco",
+  "situation": "Noite do dia 18, ceia no castelo dos Eurus em Wishiru: Edric falou de negócio e disse que a casa limpou a estrada sozinha; Ansgar está um passo atrás, à esquerda do castelão; o castelão pergunta a Dante se é verdade que ele fecha estradas com fogo que não queima árvore",
   "recent": [
-    "Dante quer avisar o pai, amigável, da nova manobra de Greta que vem a caminho; o Todo-Poderoso contido só vê segundos à frente e não alcança, mas Aden dá a pequena bênção sem pedido: mostra-lhe a carta na estrada",
     "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)",
     "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão",
     "Dante mostra a Edric, sem palavra, que o lacre do convite é a mesma cera verde da guia; depois passa a manhã treinando Otto e Mila no quarto dele, sob uma barreira que não deixa a mana sair",
-    "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda"
+    "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda",
+    "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante"
   ],
-  "last_image": "Hugo de pé entre os cavalos, a mão no cabo da espada, esperando a resposta",
+  "last_image": "O castelão girando o anel sobre a taça, esperando a resposta do terceiro filho; atrás dele, Ansgar esconde a mão do anel de ferro",
   "pending_menu": {
     "options": [
-      "Responder com a verdade em metáfora, como ao pai: a estrela é de quem jurou a ela.",
-      "Responder seco: — É a minha guarda. Casa nova veste cor nova, como disse o pai.",
-      "Responder como irmão: — Quando você quiser saber de verdade, eu te conto inteiro. Depois de Wishiru.",
-      "Devolver a pergunta: — E se fosse uma ordem, irmão? Você entraria?",
-      "Não responder agora: — Hoje não. Hoje você vai como filho do pai, e é isso que importa."
+      "Responder modesto e verdadeiro: — Fogo que não queima árvore é fogo que obedece, senhor. Aprendi cedo a não desperdiçar.",
+      "Seguir a linha do pai: — A casa limpou a estrada sozinha, senhor. Eu segurei uma ponta, como qualquer filho.",
+      "Sorrir e encantar a mesa: — Conto de aldeia cresce no caminho, senhor. Mas ao meu anfitrião eu não minto: é verdade.",
+      "Devolver com cortesia: — Contam muita coisa da nossa estrada na cozinha do senhor. Quem conta tão bem?",
+      "Olhar para o pai e deixar que Edric responda por você."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000139"
+    "served_turn": "T000140"
   },
   "pending_question": null,
-  "updated_turn": "T000139"
+  "updated_turn": "T000140"
 }

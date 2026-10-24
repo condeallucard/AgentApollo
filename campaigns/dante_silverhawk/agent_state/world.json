@@ -3,7 +3,7 @@
     "day": 162017,
     "minute": 360
   },
-  "turns_since_npc_initiative": 9,
+  "turns_since_npc_initiative": 10,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -297,7 +297,7 @@
     },
     {
       "id": "SCH0019",
-      "day": 162021,
+      "day": 162020,
       "description": "Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
       "status": "pending",
       "event": {
@@ -314,7 +314,7 @@
       "id": "SCH0020",
       "day": 162018,
       "description": "Ceia no castelo dos Eurus em Wishiru: o castelão recebe o Visconde Silverhawk e os filhos à mesa, na véspera da audiência",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_wishiru_cidade",
@@ -329,7 +329,7 @@
     },
     {
       "id": "SCH0021",
-      "day": 162019,
+      "day": 162018,
       "description": "Audiência no salão grande do castelo dos Eurus: a Casa Silverhawk lê o contrato com os Goldhart e Edric diz o herdeiro diante do castelão",
       "status": "pending",
       "event": {
@@ -345,7 +345,7 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 3,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,
