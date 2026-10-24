@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000140 servido: Hugo ouviu 'família' e prometeu que ninguém toca no branco à mesa; ceia no castelo dos Eurus (noite do dia 18). Castelão Oswin (npc_castelao_eurus) pergunta a Dante se é verdade que ele fecha estradas com fogo que não queima árvore: ESPERA resposta. Ansgar (npc_ansgar_rhein) identificado por Dante e Mila. Audiência SCH0021 manhã do dia 19; carta de Greta SCH0019 dia 21. Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️.
-- **Escrito em:** 2026-10-24 20:26 UTC
+- **Próximo passo:** T000141 servido: ceia acabou (persuasão 19 vs 16, castelão aceitou que a casa limpou a estrada). Hugo cumpriu a palavra e brindou. Na rua de volta, Edric pergunta o que Dante dará ao castelão amanhã quando for dito herdeiro: ESPERA resposta. Audiência SCH0021 manhã do dia 19. Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️. Considerar fechar após a audiência.
+- **Escrito em:** 2026-10-24 21:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

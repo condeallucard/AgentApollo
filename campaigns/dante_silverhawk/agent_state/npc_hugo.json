@@ -13,15 +13,16 @@
     "Ser nomeado herdeiro diante dos Eurus",
     "Um dia saber o que é a estrela"
   ],
-  "mood": "amargo, mas mais perto",
+  "mood": "contido, mais perto",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Fica calado muito tempo; a palavra família o pega onde não esperava. Responde, sem raiva, cansado: então eu sou dos que se protege, não dos que sabem. Mas, já saindo para vestir o gibão, para à porta do estábulo e diz, sem se virar: na ceia, ninguém toca na tua família de branco enquanto eu estiver à mesa; a casa é uma só lá dentro",
+    "turn": "T000141",
+    "decision": "Cumpre a palavra do estábulo: à mesa responde curto, de gibão e espada, sentado como filho; quando Dante dá o feito à casa, Hugo ergue a taça junto com o castelão, e é a primeira vez",
     "uses_knowledge": [
-      "K1097"
+      "K1111",
+      "K1092"
     ]
   },
   "reflections": [
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000141",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

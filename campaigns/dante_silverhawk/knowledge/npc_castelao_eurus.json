@@ -44,6 +44,48 @@
         "day": 162017,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Na ceia do castelo dos Eurus, Dante responde ao castelão que a casa limpou a estrada sozinha e que ele segurou uma ponta e fez seu dever; o castelão brinda à Casa Silverhawk e não aperta; a casa volta à estalagem ao fim da noite",
+      "about": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "event": "E000199",
+      "confidence": "high",
+      "id": "K1103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "O terceiro filho Silverhawk respondeu à mesa que a casa limpou a estrada sozinha, que ele segurou uma ponta como qualquer filho e fez seu dever; não negou o fogo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1108",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000141"
+      }
     }
   ]
 }

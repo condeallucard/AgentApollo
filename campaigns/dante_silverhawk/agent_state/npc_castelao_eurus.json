@@ -4,18 +4,19 @@
   "plan": null,
   "intentions": [
     "Medir o terceiro filho antes que ele se junte à prata",
-    "Manter as casas menores divididas"
+    "Na audiência: ouvir o contrato e o herdeiro"
   ],
-  "mood": "cortês, medindo",
+  "mood": "cortês, guardando",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Recebe a casa com cortesia de portão; pergunta a Edric pela estrada de Vila Alva e ouve que a casa a limpou sozinha. Gira o anel. Depois, sobre a taça, volta-se para o terceiro filho e pergunta, como quem elogia, se é verdade o que contam na cozinha dele: que o senhor fecha estradas com fogo que não queima árvore, ou se é conto de aldeia",
+    "turn": "T000141",
+    "decision": "Aceita a resposta à mesa: sorri, diz que é raro filho que divide o feito com a casa, ergue a taça à Casa Silverhawk e muda de assunto para a lã. Não aperta mais; mas gira o anel uma vez, devagar, olhando o terceiro filho, e guarda",
     "uses_knowledge": [
+      "K1108",
       "K1098"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000141"
 }

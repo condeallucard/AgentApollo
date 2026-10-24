@@ -3234,6 +3234,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ceia do castelo dos Eurus, Dante responde ao castelão que a casa limpou a estrada sozinha e que ele segurou uma ponta e fez seu dever; o castelão brinda à Casa Silverhawk e não aperta; a casa volta à estalagem ao fim da noite",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000199",
+      "turn": "T000141",
+      "day": 162017,
+      "minute": 1350,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

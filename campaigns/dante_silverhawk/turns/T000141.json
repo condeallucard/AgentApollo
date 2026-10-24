@@ -1,0 +1,306 @@
+{
+  "turn": "T000141",
+  "session": "S0005",
+  "base_revision": 136,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1200
+  },
+  "player_input": "Seguir a linha do pai: — A casa limpou a estrada sozinha, senhor. Eu segurei uma ponta, como qualquer filho, fiz meu dever.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante segue a linha do pai e diminui o próprio feito diante do castelão; sucesso: o castelão aceita a resposta à mesa e não aperta mais; falha: ele aperta",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 11,
+      "total": 19,
+      "margin": 3,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000042",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão de Dante (CAR 1d20+11 = 8+11 = 19 vs CD 16, sucesso limpo): o castelão aceita a resposta e não aperta. Sem outro dado: Ansgar, Hugo e Edric agem pelos quereres. Edric pede a Dante o que dará ao castelão amanhã",
+  "npc_decisions": [
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Aceita a resposta à mesa: sorri, diz que é raro filho que divide o feito com a casa, ergue a taça à Casa Silverhawk e muda de assunto para a lã. Não aperta mais; mas gira o anel uma vez, devagar, olhando o terceiro filho, e guarda",
+      "uses_knowledge": [
+        "K1108",
+        "K1098"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cortês, guardando",
+        "intentions": [
+          "Medir o terceiro filho antes que ele se junte à prata",
+          "Na audiência: ouvir o contrato e o herdeiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Inclina-se ao ouvido do castelão por duas frases que ninguém ouve; no fim da ceia, na escada, deixa de propósito um passo de distância maior quando a moça de branco passa por ele",
+      "uses_knowledge": [
+        "K1109"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "inquieto por baixo",
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "Saber o que é o terceiro filho e a moça de branco"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Cumpre a palavra do estábulo: à mesa responde curto, de gibão e espada, sentado como filho; quando Dante dá o feito à casa, Hugo ergue a taça junto com o castelão, e é a primeira vez",
+      "uses_knowledge": [
+        "K1111",
+        "K1092"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "contido, mais perto",
+        "intentions": [
+          "Ser nomeado herdeiro diante dos Eurus",
+          "Um dia saber o que é a estrela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Na rua de volta à estalagem, a sós com Dante à frente da coluna, diz baixo: achei o homem do anel; e ele te achou também. Amanhã, quando eu disser herdeiro diante do castelão, Oswin vai querer medir o herdeiro e pedir alguma coisa a ele: uma palavra, um serviço ou uma promessa. Pergunta a Dante, de frente: o que tu vais dar a ele?",
+      "uses_knowledge": [
+        "K1110",
+        "K1090"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "satisfeito, frio",
+        "intentions": [
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro",
+          "Saber o que Dante dará ao castelão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "O terceiro filho Silverhawk respondeu à mesa que a casa limpou a estrada sozinha, que ele segurou uma ponta como qualquer filho e fez seu dever; não negou o fogo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "O terceiro filho Silverhawk não negou o fogo à mesa: disse que a casa limpou a estrada e ele fez seu dever; a moça de branco atrás dele não tirou os olhos de mim",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante respondeu ao castelão pela linha da casa: a casa limpou a estrada sozinha; o castelão aceitou e não apertou",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante, à mesa do castelão, deu o feito da estrada à casa inteira: segurou uma ponta como qualquer filho",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na ceia do castelo dos Eurus, Dante responde ao castelão que a casa limpou a estrada sozinha e que ele segurou uma ponta e fez seu dever; o castelão brinda à Casa Silverhawk e não aperta; a casa volta à estalagem ao fim da noite",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "Primavera 18, noite",
+    "situation": "Fim da noite do dia 18: a ceia no castelo acabou bem; Dante deu o feito à casa e o castelão brindou sem apertar; Hugo cumpriu a palavra. Na rua de volta, Edric pergunta a Dante o que ele dará ao castelão amanhã, quando for dito herdeiro",
+    "last_image": "Edric parado na rua escura diante da estalagem, de frente para Dante, esperando",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Uma palavra: — Dou a minha palavra de que a estrada de Vila Alva fica aberta. Para todos os mercadores.",
+      "Um serviço: — Ofereço a espada da casa contra o que ainda restar do bando, se o portão pedir.",
+      "Nada além da cortesia: — Dou respeito, pai. Promessa, só à casa.",
+      "Perguntar ao pai: — O que o senhor quer que eu dê? O senhor conhece o portão melhor que eu.",
+      "Uma promessa com gancho: — Prometo que quem roubou a estrada vai responder. Ele que entenda como quiser."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
+    "npc_hugo",
+    "npc_edric",
+    "npc_mila"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 137,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1350,
+    "label": "K450 Primavera 18, 22:30"
+  },
+  "assigned": {
+    "events": [
+      "E000199"
+    ],
+    "knowledge": [
+      "K1102",
+      "K1103",
+      "K1104",
+      "K1105",
+      "K1106",
+      "K1107",
+      "K1108",
+      "K1109",
+      "K1110",
+      "K1111"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T21:15:59+00:00",
+  "seal": "5bef8db92ed6358e2585ee145bf47d5a6c212e34afd05ca7aa1fd55f740f1611"
+}

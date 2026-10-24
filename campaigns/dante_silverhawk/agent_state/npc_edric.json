@@ -49,18 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Na ceia, só ele fala de negócio",
-    "Na audiência do dia 19: ler o contrato, dizer herdeiro"
+    "Na audiência do dia 19: ler o contrato, dizer herdeiro",
+    "Saber o que Dante dará ao castelão"
   ],
-  "mood": "frio, atento",
+  "mood": "satisfeito, frio",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000140",
-    "decision": "À ceia, faz só negócio: o contrato com os Goldhart para a audiência de amanhã, a lã, o portão. Quando o castelão pergunta pela estrada de Vila Alva, responde como combinou: a casa a limpou sozinha. Não olha para Ansgar uma vez sequer, e por isso Dante sabe que ele o achou",
+    "turn": "T000141",
+    "decision": "Na rua de volta à estalagem, a sós com Dante à frente da coluna, diz baixo: achei o homem do anel; e ele te achou também. Amanhã, quando eu disser herdeiro diante do castelão, Oswin vai querer medir o herdeiro e pedir alguma coisa a ele: uma palavra, um serviço ou uma promessa. Pergunta a Dante, de frente: o que tu vais dar a ele?",
     "uses_knowledge": [
-      "K1083"
+      "K1110",
+      "K1090"
     ]
   },
   "reflections": [
@@ -92,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000141",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

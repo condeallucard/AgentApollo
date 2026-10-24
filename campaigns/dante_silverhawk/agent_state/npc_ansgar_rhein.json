@@ -4,18 +4,18 @@
   "plan": null,
   "intentions": [
     "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
-    "Saber o que é o terceiro filho"
+    "Saber o que é o terceiro filho e a moça de branco"
   ],
-  "mood": "atento, frio",
+  "mood": "inquieto por baixo",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Fica um passo atrás, à esquerda do castelão, sem sentar; serve-lhe palavras ao ouvido; quando o castelão pergunta do fogo, olha a moça de branco e depois o terceiro filho, e esconde a mão do anel na manga",
+    "turn": "T000141",
+    "decision": "Inclina-se ao ouvido do castelão por duas frases que ninguém ouve; no fim da ceia, na escada, deixa de propósito um passo de distância maior quando a moça de branco passa por ele",
     "uses_knowledge": [
-      "K1099"
+      "K1109"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000141"
 }

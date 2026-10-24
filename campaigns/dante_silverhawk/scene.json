@@ -1,36 +1,32 @@
 {
-  "location": "loc_wishiru_cidade",
+  "location": "loc_estalagem_porta_sul",
   "time_label": "Primavera 18, noite",
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_hugo",
     "npc_mila",
-    "npc_ivo",
-    "npc_castelao_eurus",
-    "npc_ansgar_rhein",
     "npc_aden"
   ],
-  "situation": "Noite do dia 18, ceia no castelo dos Eurus em Wishiru: Edric falou de negócio e disse que a casa limpou a estrada sozinha; Ansgar está um passo atrás, à esquerda do castelão; o castelão pergunta a Dante se é verdade que ele fecha estradas com fogo que não queima árvore",
+  "situation": "Fim da noite do dia 18: a ceia no castelo acabou bem; Dante deu o feito à casa e o castelão brindou sem apertar; Hugo cumpriu a palavra. Na rua de volta, Edric pergunta a Dante o que ele dará ao castelão amanhã, quando for dito herdeiro",
   "recent": [
-    "Dante dorme; pela ligação do Fragmento, Otto e Mila sonham através do Rei o que lhes cabe: o que são os Quincy, quem é o Rei Quincy e as habilidades dele, e as técnicas de cada um (só saber, sem rank)",
     "Dante ouve pela ligação a noite de Mila e o que os dois sentem do sonho; banha-se e desce bem-posto ao desjejum, e conta baixo ao pai do homem do castelo que vigiou o salão",
     "Dante mostra a Edric, sem palavra, que o lacre do convite é a mesma cera verde da guia; depois passa a manhã treinando Otto e Mila no quarto dele, sob uma barreira que não deixa a mana sair",
     "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda",
-    "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante"
+    "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante",
+    "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã"
   ],
-  "last_image": "O castelão girando o anel sobre a taça, esperando a resposta do terceiro filho; atrás dele, Ansgar esconde a mão do anel de ferro",
+  "last_image": "Edric parado na rua escura diante da estalagem, de frente para Dante, esperando",
   "pending_menu": {
     "options": [
-      "Responder modesto e verdadeiro: — Fogo que não queima árvore é fogo que obedece, senhor. Aprendi cedo a não desperdiçar.",
-      "Seguir a linha do pai: — A casa limpou a estrada sozinha, senhor. Eu segurei uma ponta, como qualquer filho.",
-      "Sorrir e encantar a mesa: — Conto de aldeia cresce no caminho, senhor. Mas ao meu anfitrião eu não minto: é verdade.",
-      "Devolver com cortesia: — Contam muita coisa da nossa estrada na cozinha do senhor. Quem conta tão bem?",
-      "Olhar para o pai e deixar que Edric responda por você."
+      "Uma palavra: — Dou a minha palavra de que a estrada de Vila Alva fica aberta. Para todos os mercadores.",
+      "Um serviço: — Ofereço a espada da casa contra o que ainda restar do bando, se o portão pedir.",
+      "Nada além da cortesia: — Dou respeito, pai. Promessa, só à casa.",
+      "Perguntar ao pai: — O que o senhor quer que eu dê? O senhor conhece o portão melhor que eu.",
+      "Uma promessa com gancho: — Prometo que quem roubou a estrada vai responder. Ele que entenda como quiser."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000140"
+    "served_turn": "T000141"
   },
   "pending_question": null,
-  "updated_turn": "T000140"
+  "updated_turn": "T000141"
 }
