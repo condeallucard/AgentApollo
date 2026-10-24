@@ -10,16 +10,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Servir Hugo e o terceiro",
-    "Guardar o que viu"
+    "Cruzar a linha quando Dante oferecer"
   ],
-  "mood": "atenta, sem saber por que foi chamada para dentro",
+  "mood": "tocada e desconcertada pelo gentil, firme",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000116",
-    "decision": "Entra quando Otto volta, fecha a porta atrás de si e fica de costas para ela, olhando Dante",
+    "turn": "T000117",
+    "decision": "Não pergunta o que é. Liga a coisa à Noite das Flechas Azuis e à luz azul que viu; responde curto que a vida dela já é dele desde a fera, e que gentil ninguém nunca a chamou",
     "uses_knowledge": [
       "K0991"
     ]

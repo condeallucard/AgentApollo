@@ -9,24 +9,24 @@
   ],
   "situation": "Mago enforcado na ponte na manhã do dia 13; os cinco na estrada sob Hugo, na conta de Dante; Leon sabe pelos mercadores que o portão dos Eurus lucra com a estrada vazia e o castelo sabe (R4), e um mercador leva a Wishiru a notícia da forca; partida para Wishiru na madrugada do dia 14 com Otto e a coluna; Edric pergunta a Dante o que vai na carroça (Bastien, Ivo, a guia)",
   "recent": [
-    "Meta: TR0001 libera os nomes alemães a portadores do dom e da linhagem do Dante",
     "Retcon: tirar a crença true do E000180 (K0965–K0969) e ensinar a cada testemunha o que viu do enforcamento",
     "Dante diz ao pai que Bastien vai a Wishiru encapuzado na carroça, porque quem paga o escrivão vai querer saber onde ele está",
     "Dante leva Otto a um lugar privado para conversar, com Mila de guarda na porta, e diz a Aden que está chegando a hora do Rei Quincy começar aos poucos",
-    "Dante manda Otto acordar as costureiras do Solar para fazer dois casacos brancos como o dele, com capa e capuz, antes da luz; depois fala com Otto e Mila juntos"
+    "Dante manda Otto acordar as costureiras do Solar para fazer dois casacos brancos como o dele, com capa e capuz, antes da luz; depois fala com Otto e Mila juntos",
+    "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto"
   ],
   "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
   "pending_menu": {
     "options": [
-      "Oferecer o sangue aos dois: — Otto. Mila. Quando eu tiver uma casa, quero vocês dois nela, os primeiros. O primeiro recebe uma parte de mim, e o que é dado não volta sem custo. Vocês querem?",
-      "Contar a verdade antes de oferecer: — Vocês viram a Noite das Flechas Azuis. O que viram não foi magia de Milis. Sentem. Vou dizer o que eu sou.",
-      "Perguntar a cada um o que quer: — Mila, você quer ser a espada à minha direita. Otto, você quer ser o primeiro da minha casa. Digam-me por quê.",
-      "Mostrar o próprio casaco e o broche: — Isto é o que vocês vão vestir amanhã. Quem o vestir anda comigo, e o mundo vai ver. Pensem bem antes de pôr.",
-      "Deixar o sangue para depois de Wishiru: — Amanhã vocês vestem o branco. O resto, depois de Wishiru, quando eu souber quem nos espera lá."
+      "Dizer que a hora é agora: — Então não espero Wishiru. Sentem-se. O que eu vou dar não se devolve.",
+      "Selar com uma palavra e mandar dormir: — Lembrem o que disseram. Durmam. Amanhã, de branco, vocês andam ao meu lado.",
+      "Perguntar a Aden em pensamento: Pai, eles querem. Já é querer, ou ainda é gratidão?",
+      "Dar a Mila uma ordem para a estrada: — Mila. Na estrada, o escrivão é teu. Ninguém fala com ele, nem Hugo, sem passar por ti.",
+      "Perguntar a Otto o que ele viu: — Otto. Naquela noite, onde você estava? Não minta para mim agora."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000116"
+    "served_turn": "T000117"
   },
   "pending_question": null,
-  "updated_turn": "T000116"
+  "updated_turn": "T000117"
 }

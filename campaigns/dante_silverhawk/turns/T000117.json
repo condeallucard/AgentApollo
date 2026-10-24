@@ -1,0 +1,164 @@
+{
+  "turn": "T000117",
+  "session": "S0005",
+  "base_revision": 112,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1190
+  },
+  "player_input": "Vocês dois foram escolhidos. Por mim. Mila por ser minha guarda e ser gentil. E Otto por motivos óbvios. Não posso dizer o que é, mas para cruzar essa linha é necessário saber que, se cruzarem, o pagamento é lealdade suprema, a vida sua vira minha e ninguém pode saber dos segredos. Vocês são os primeiros a quem irei oferecer. Não vou dizer ainda. Não é a hora. Não me perguntem o que é. Vocês provavelmente podem ter alguma ideia.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Os dois aceitam o preço sem perguntar o que é e ligam a coisa à luz azul; a oferta ainda não foi feita (consentimento à oferta fica para quando Dante disser)",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Não pergunta o que é. Liga a coisa à Noite das Flechas Azuis e à luz azul que viu; responde curto que a vida dela já é dele desde a fera, e que gentil ninguém nunca a chamou",
+      "uses_knowledge": [
+        "K0991"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "tocada e desconcertada pelo gentil, firme",
+        "intentions": [
+          "Cruzar a linha quando Dante oferecer"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Não pergunta o que é. Pensa na luz azul daquela noite e no que viu de baixo da carroça; diz, com o meio sorriso do 'meu senhor', que o motivo óbvio ele sabe desde os seis anos, e que a boca dele é a porta mais fechada do Solar",
+      "uses_knowledge": [
+        "K0992"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "sério por baixo do humor",
+        "intentions": [
+          "Cruzar a linha quando Dante oferecer"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante me escolheu, por ser a guarda dele e por ser gentil, para algo que ainda não diz; o preço de cruzar é lealdade suprema, a vida vira dele e segredo absoluto; deve ter a ver com a luz azul da Noite das Flechas Azuis",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante me escolheu, por motivos óbvios, e Mila, para algo que ainda não diz; o preço de cruzar é lealdade suprema, a vida vira dele e segredo absoluto; tem a ver com a luz azul da Noite das Flechas Azuis",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Dante avisou Otto e Mila do preço antes de oferecer: lealdade suprema, a vida deles vira dele, segredo absoluto; não ofereceu ainda",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Mila e Otto aceitam o preço de cruzar a linha antes de saber o que é; os dois ligam a coisa à luz azul da Noite das Flechas Azuis",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dizer que a hora é agora: — Então não espero Wishiru. Sentem-se. O que eu vou dar não se devolve.",
+      "Selar com uma palavra e mandar dormir: — Lembrem o que disseram. Durmam. Amanhã, de branco, vocês andam ao meu lado.",
+      "Perguntar a Aden em pensamento: Pai, eles querem. Já é querer, ou ainda é gratidão?",
+      "Dar a Mila uma ordem para a estrada: — Mila. Na estrada, o escrivão é teu. Ninguém fala com ele, nem Hugo, sem passar por ti.",
+      "Perguntar a Otto o que ele viu: — Otto. Naquela noite, onde você estava? Não minta para mim agora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 113,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1200,
+    "label": "K450 Primavera 13, 20:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0999",
+      "K1000",
+      "K1001",
+      "K1002"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T05:40:16+00:00",
+  "seal": "307ca97191757977537d4d9b5dadc48dc530f706f17afaafc825ae9a08139267"
+}
