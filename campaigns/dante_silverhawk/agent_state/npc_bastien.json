@@ -3,22 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Não morrer devagar em Wishiru",
-    "Dizer quem assina só em troca de proteção"
+    "Ficar sob a palavra do terceiro filho",
+    "Não ser visto por gente do castelo"
   ],
-  "mood": "aterrado, negociando",
+  "mood": "aliviado e exposto",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Quando a lona se abre e vê o branco do terceiro filho, fala depressa e baixo: que em Wishiru o matam devagar se souberem que falou e também se souberem que não falou; que só diz quem assina a ordem da prata se o terceiro filho lhe prometer, pela palavra dele e não pela da casa, que não volta à Casa de Contas e não sai vivo daqui para a mão do castelo",
+    "turn": "T000131",
+    "decision": "Com a palavra pessoal do terceiro filho, o medo vira pressa: diz o nome de quem assina a ordem da prata e, com a sobra, o que ouviu do próprio intendente quando hesitou na primeira entrega",
     "uses_knowledge": [
-      "K0856",
+      "K1059",
       "K0872"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000130",
+  "last_appearance_turn": "T000131",
   "static_decisions": 0
 }

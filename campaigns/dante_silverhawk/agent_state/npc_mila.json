@@ -10,22 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Treinar o Blut Vene",
-    "Esconder o treino de Mestre Ivo pela mana"
+    "Vigiar o homem acordado no salão da estalagem",
+    "Guardar o rei"
   ],
-  "mood": "concentrada",
+  "mood": "desconfiada do salão",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Desce antes de Dante e se põe à porta do estábulo, entre Hugo e a carroça, lendo pela mana o pátio e o salão",
+    "turn": "T000131",
+    "decision": "Leu que a mana do escrivão afrouxou como corda solta; agora vigia o salão, porque ali há um homem acordado demais para a hora",
     "uses_knowledge": [
       "K1022"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000130",
-  "static_decisions": 3
+  "last_appearance_turn": "T000131",
+  "static_decisions": 0
 }

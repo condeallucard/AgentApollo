@@ -3,31 +3,29 @@
   "time_label": "noite do dia 17, Estalagem da Porta do Sul, Wishiru",
   "present": [
     "pc_dante",
-    "npc_otto",
-    "npc_mila",
-    "npc_aden",
-    "npc_bastien"
+    "npc_edric",
+    "npc_aden"
   ],
-  "situation": "Noite do dia 17 em Wishiru, pátio da Estalagem da Porta do Sul: Dante, com a licença de Edric (ouvir sem prometer pela casa), abre a lona da carroça; Bastien pede a palavra pessoal de Dante de que não volta à Casa de Contas nem ao castelo, em troca de dizer quem assina a ordem da prata; Mila à porta do estábulo, Hugo sentado nela com os cinco",
+  "situation": "Noite do dia 17, Estalagem da Porta do Sul, Wishiru: Bastien deu o nome (Mestre Ansgar Rhein, intendente do castelão) sob a palavra pessoal de Dante; Otto fica à carroça, Mila vigia um homem acordado no salão; Dante sobe ao quarto de Edric, que pergunta quem o escrivão teme e o que o filho prometeu",
   "recent": [
-    "Terceiro dia de estrada a Wishiru, com as aulas escondidas sob o olhar de Aden",
     "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão",
     "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa",
     "Dante agradece ao pai; noite e último dia de estrada; a coluna entra em Wishiru sem perguntas e se aloja numa estalagem; Bastien acorda dentro dos muros e pede pelo terceiro filho",
-    "Dante avisa Edric de que o escrivão acordou e chama por ele, e desce ao pátio para ouvi-lo na carroça"
+    "Dante avisa Edric de que o escrivão acordou e chama por ele, e desce ao pátio para ouvi-lo na carroça",
+    "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric"
   ],
-  "last_image": "A lona aberta, o capuz de lã crua tirado, e os olhos vermelhos de Bastien no branco do casaco",
+  "last_image": "Edric de pé junto à vela, a conta da estalagem esquecida na mesa",
   "pending_menu": {
     "options": [
-      "Dar a palavra pessoal: — Tens a minha palavra. Não voltas à Casa de Contas, nem à mão do castelo. Fala.",
-      "Pedir antes uma prova: — Diz-me primeiro uma coisa que eu possa verificar. Depois falamos de palavra.",
-      "Recusar promessa e lembrar o que ele já perdeu: — Já não tens casa, escrivão. A minha palavra é o que tens. Merece-a.",
-      "Levar o escrivão para dentro, ao quarto, antes de responder.",
-      "Perguntar quem ele teme, como o pai pediu: — Diz-me primeiro de quem tens medo."
+      "Contar tudo ao pai: o nome, o 'o senhor quer assim' e a palavra pessoal dada.",
+      "Contar o nome e a palavra, e guardar por ora a frase sobre 'o senhor'.",
+      "Responder com uma pergunta: — Pai, o que o senhor sabe do intendente do castelão?",
+      "Pedir ao pai que o escrivão fique sob a guarda de Otto, e não na de Hugo, até a audiência.",
+      "Contar e propor um plano: ler o contrato diante do castelão sem dizer o que sabemos, e observar Ansgar."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000130"
+    "served_turn": "T000131"
   },
   "pending_question": null,
-  "updated_turn": "T000130"
+  "updated_turn": "T000131"
 }

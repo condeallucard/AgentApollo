@@ -1489,6 +1489,42 @@
         "day": 162016,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0083",
+      "statement": "Quem assina a ordem da prata para o marco do riacho é o intendente da casa do castelão dos Eurus em Wishiru, Mestre Ansgar Rhein; Bastien escreve a guia, Ansgar assina e pinga a cera verde do visto",
+      "about": [
+        "npc_bastien"
+      ],
+      "tags": [
+        "lacre_verde",
+        "thread_lacre_verde",
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000131",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0084",
+      "statement": "Na noite do dia 17, no salão da Estalagem da Porta do Sul, um homem bebe sozinho e acordado demais para a hora; Mila o lê sem saber ainda quem é",
+      "about": [
+        "loc_estalagem_porta_sul"
+      ],
+      "tags": [
+        "wishiru"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000131",
+        "day": 162016,
+        "by": "event"
+      }
     }
   ]
 }

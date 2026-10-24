@@ -18,14 +18,14 @@
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000129",
-    "decision": "Não responde ao escrivão; vai direto ao quarto de Dante e, à porta, diz em voz baixa que o escrivão acordou e chama por ele",
+    "turn": "T000131",
+    "decision": "Fica ao pé da carroça do escrivão quando Dante sobe, como já lhe fora ordenado, e manda pela ligação um sentir de vigília",
     "uses_knowledge": [
-      "K1020"
+      "K1023"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
   "last_appearance_turn": "T000128",
-  "static_decisions": 2
+  "static_decisions": 0
 }

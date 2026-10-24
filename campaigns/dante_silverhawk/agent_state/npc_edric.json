@@ -49,19 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Ver quem em Wishiru pergunta pelo escrivão",
+    "Saber quem em Wishiru pergunta pelo escrivão",
     "Que o terceiro não prometa pela casa sem ele"
   ],
-  "mood": "atento",
+  "mood": "tenso, à espera",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Ainda de camisa, à mesa do quarto com a conta da estalagem, ouve e diz: que vá, que ouça, que não prometa nada em nome da casa sem lhe trazer primeiro; e que lhe diga quem o escrivão teme",
+    "turn": "T000131",
+    "decision": "Espera de pé no quarto, a conta da estalagem esquecida na mesa; quando o filho entra, só pergunta: quem ele teme, e o que lhe prometeste?",
     "uses_knowledge": [
-      "K1053",
-      "K1049"
+      "K1056"
     ]
   },
   "reflections": [
@@ -93,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000130",
+  "last_appearance_turn": "T000131",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

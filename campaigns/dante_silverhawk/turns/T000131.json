@@ -1,0 +1,249 @@
+{
+  "turn": "T000131",
+  "session": "S0005",
+  "base_revision": 126,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1275
+  },
+  "player_input": "Dar a palavra pessoal: — Tens a minha palavra. Não voltas à Casa de Contas nem à mão do castelo. Fala. Usar persuasão. Depois ir falar com Edric.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dá a Bastien a sua palavra pessoal de proteção (persuasão, feito casual) e sobe para falar com Edric"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Bastien aceita a palavra pessoal de Dante e diz quem assina a ordem da prata",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_bastien Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão: feito casual (CAR 24 vs CD 13), com sobra 'mais fundo'. Bastien dá o nome do intendente Ansgar Rhein (R2) e o 'o senhor quer a estrada assim'; Edric pergunta o que o filho prometeu",
+  "npc_decisions": [
+    {
+      "npc": "npc_bastien",
+      "decision": "Com a palavra pessoal do terceiro filho, o medo vira pressa: diz o nome de quem assina a ordem da prata e, com a sobra, o que ouviu do próprio intendente quando hesitou na primeira entrega",
+      "uses_knowledge": [
+        "K1059",
+        "K0872"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "aliviado e exposto",
+        "intentions": [
+          "Ficar sob a palavra do terceiro filho",
+          "Não ser visto por gente do castelo"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Fica ao pé da carroça do escrivão quando Dante sobe, como já lhe fora ordenado, e manda pela ligação um sentir de vigília",
+      "uses_knowledge": [
+        "K1023"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ordem de Dante: dormir perto da carroça do escrivão",
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Leu que a mana do escrivão afrouxou como corda solta; agora vigia o salão, porque ali há um homem acordado demais para a hora",
+      "uses_knowledge": [
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "desconfiada do salão",
+        "intentions": [
+          "Vigiar o homem acordado no salão da estalagem",
+          "Guardar o rei"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Espera de pé no quarto, a conta da estalagem esquecida na mesa; quando o filho entra, só pergunta: quem ele teme, e o que lhe prometeste?",
+      "uses_knowledge": [
+        "K1056"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "tenso, à espera",
+        "intentions": [
+          "Saber quem em Wishiru pergunta pelo escrivão",
+          "Que o terceiro não prometa pela casa sem ele"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].mystery.revelations[id=R2].found",
+      "value": "F0083",
+      "reason": "R2 pelo caminho 'Bastien, sob proteção oferecida' (palavra pessoal de Dante, persuasão feito casual T000131)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "O terceiro filho me deu a palavra dele, não a da casa: não volto à Casa de Contas nem vou à mão do castelo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Bastien: quem assina a ordem da prata é o intendente do castelão, Mestre Ansgar Rhein; Bastien escreve a guia, Ansgar assina e pinga a cera verde",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bastien"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Bastien (sobra da persuasão): quando ele hesitou na primeira entrega, Ansgar disse 'o senhor quer a estrada assim, escrivão; não és tu quem pergunta'. Bastien entendeu 'o senhor' como o castelão, mas nunca o viu com os próprios olhos",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "medium",
+        "via": "npc_bastien"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Quem assina a ordem da prata para o marco do riacho é o intendente da casa do castelão dos Eurus em Wishiru, Mestre Ansgar Rhein; Bastien escreve a guia, Ansgar assina e pinga a cera verde do visto",
+      "about": [
+        "npc_bastien"
+      ],
+      "tags": [
+        "lacre_verde",
+        "thread_lacre_verde",
+        "wishiru"
+      ],
+      "secret": true
+    },
+    {
+      "statement": "Na noite do dia 17, no salão da Estalagem da Porta do Sul, um homem bebe sozinho e acordado demais para a hora; Mila o lê sem saber ainda quem é",
+      "about": [
+        "loc_estalagem_porta_sul"
+      ],
+      "tags": [
+        "wishiru"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "situation": "Noite do dia 17, Estalagem da Porta do Sul, Wishiru: Bastien deu o nome (Mestre Ansgar Rhein, intendente do castelão) sob a palavra pessoal de Dante; Otto fica à carroça, Mila vigia um homem acordado no salão; Dante sobe ao quarto de Edric, que pergunta quem o escrivão teme e o que o filho prometeu",
+    "last_image": "Edric de pé junto à vela, a conta da estalagem esquecida na mesa",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Contar tudo ao pai: o nome, o 'o senhor quer assim' e a palavra pessoal dada.",
+      "Contar o nome e a palavra, e guardar por ora a frase sobre 'o senhor'.",
+      "Responder com uma pergunta: — Pai, o que o senhor sabe do intendente do castelão?",
+      "Pedir ao pai que o escrivão fique sob a guarda de Otto, e não na de Hugo, até a audiência.",
+      "Contar e propor um plano: ler o contrato diante do castelão sem dizer o que sabemos, e observar Ansgar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_bastien",
+    "npc_otto",
+    "npc_mila",
+    "npc_edric"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 127,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1295,
+    "label": "K450 Primavera 17, 21:35"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1059",
+      "K1060",
+      "K1061"
+    ],
+    "facts": [
+      "F0083",
+      "F0084"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T14:52:35+00:00",
+  "seal": "a08eb3f6727c91d11a0f0d6f1d5bb9b9ffc5f3771926a7c1b54f9c0bfe2bb4cb"
+}

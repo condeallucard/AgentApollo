@@ -4822,6 +4822,42 @@
         "day": 162016,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "Bastien: quem assina a ordem da prata é o intendente do castelão, Mestre Ansgar Rhein; Bastien escreve a guia, Ansgar assina e pinga a cera verde",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_bastien",
+      "id": "K1060",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000131"
+      }
+    },
+    {
+      "belief": "Bastien (sobra da persuasão): quando ele hesitou na primeira entrega, Ansgar disse 'o senhor quer a estrada assim, escrivão; não és tu quem pergunta'. Bastien entendeu 'o senhor' como o castelão, mas nunca o viu com os próprios olhos",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "medium",
+      "via": "npc_bastien",
+      "id": "K1061",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000131"
+      }
     }
   ]
 }

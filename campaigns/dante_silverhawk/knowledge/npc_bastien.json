@@ -103,6 +103,24 @@
         "day": 162010,
         "turn": "T000102"
       }
+    },
+    {
+      "belief": "O terceiro filho me deu a palavra dele, não a da casa: não volto à Casa de Contas nem vou à mão do castelo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1059",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000131"
+      }
     }
   ]
 }
