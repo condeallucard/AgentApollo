@@ -1950,6 +1950,45 @@
         "day": 162018,
         "turn": "T000144"
       }
+    },
+    {
+      "belief": "No pátio do castelo, Dante diz a Hugo que o preço do branco é sangue e lealdade, ao lado do Rei, e que depois toda a verdade é herdada; Hugo aceita pagar e pergunta que Rei é esse",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K1145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "O senhor disse ao irmão Hugo o preço do branco, sangue e lealdade, e falou em Rei diante dele; Hugo disse que paga",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1150",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000146"
+      }
     }
   ]
 }

@@ -3331,6 +3331,73 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do castelo, Dante diz a Hugo que o preço do branco é sangue e lealdade, ao lado do Rei, e que depois toda a verdade é herdada; Hugo aceita pagar e pergunta que Rei é esse",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000203",
+      "turn": "T000146",
+      "day": 162018,
+      "minute": 680,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, que só Dante vê, mostra ao filho o pajem de Ansgar correndo pela rua do mercado para a Estalagem da Porta do Sul",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_wishiru_cidade",
+      "blessing": {
+        "size": "pequena",
+        "what": "Aden mostra a Dante, por um instante, o pajem de Ansgar correndo para a Estalagem da Porta do Sul"
+      },
+      "id": "E000204",
+      "turn": "T000146",
+      "day": 162018,
+      "minute": 680,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No solar Silverhawk, Clara Goldhart ouve da cozinha que a casa guarda um escrivão preso e escreve a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
+      "witnesses": [],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true,
+      "id": "E000205",
+      "turn": "T000146",
+      "day": 162018,
+      "minute": 680,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

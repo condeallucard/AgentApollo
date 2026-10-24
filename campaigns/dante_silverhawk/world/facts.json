@@ -1658,6 +1658,19 @@
         "day": 162018,
         "by": "event"
       }
+    },
+    {
+      "id": "F0093",
+      "statement": "O pajem de Ansgar já sabe que a Casa Silverhawk se aloja na Estalagem da Porta do Sul? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000145",
+        "day": 162018,
+        "by": "oracle"
+      }
     }
   ]
 }

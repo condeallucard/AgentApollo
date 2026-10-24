@@ -1,0 +1,87 @@
+{
+  "turn": "T000145",
+  "session": "S0005",
+  "base_revision": 140,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 675
+  },
+  "player_input": "Honesto: Custa sangue e lealdade. Você não vai se ajoelhar a mim, meu irmão. Você vai ficar ao lado do Rei. E depois de pagar, toda a verdade é herdada.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O pajem de Ansgar já sabe que a Casa Silverhawk se aloja na Estalagem da Porta do Sul?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Sobe: a casa ceou no castelo e a cidade é pequena, os criados do castelão sabem de onde vieram as carroças. Desce: ninguém da casa disse a estalagem no salão",
+      "roll": 36,
+      "answer": "SIM",
+      "log_id": "D000045"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O pajem de Ansgar já sabe que a Casa Silverhawk se aloja na Estalagem da Porta do Sul? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Clara Goldhart (npc_clara), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Saber os termos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "Mundo vivo: 15 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_mila (T000144): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 141,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 675,
+    "label": "K450 Primavera 19, 11:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0093"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T23:04:52+00:00",
+  "seal": "ed7db0626e000d89f1b45d8bd8d24f05874b6013f6bff04026d7f680dc649c6a"
+}

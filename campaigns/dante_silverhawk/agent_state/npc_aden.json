@@ -13,15 +13,15 @@
     "Acompanhar o filho",
     "Ver quem quer o filho medido"
   ],
-  "mood": "calmo",
+  "mood": "atento",
   "next_initiative": {
     "day": 162014
   },
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Ao lado do filho, invisível aos outros, diz só para ele: o castelão te mediu e não gostou da medida; o do anel olhou para o senhor dele, não para ti",
+    "turn": "T000146",
+    "decision": "Invisível aos outros, põe a mão no ombro do filho, e Dante vê por um instante com os olhos dele: o pajem de Ansgar correndo pela rua do mercado rumo à Porta do Sul. Diz: o menino sabe onde vocês dormem",
     "uses_knowledge": [
-      "K1010"
+      "K1142"
     ]
   },
   "reflections": [

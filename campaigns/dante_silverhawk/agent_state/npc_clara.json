@@ -17,17 +17,17 @@
   "plan": null,
   "intentions": [
     "Saber os termos",
-    "Que Hugo não saia de Wishiru humilhado pelo casamento dela"
+    "Saber quem a casa esconde"
   ],
-  "mood": "séria, informada",
+  "mood": "atenta, fria",
   "next_initiative": {
-    "day": 162018
+    "day": 162021
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "No Solar, pede a Greta, no quarto de costura, os termos do casamento palavra por palavra; Greta conta os termos, o pacto de Wishiru e, por fim, o que dói: que Hugo vai ver o irmão mais novo nomeado diante dos Eurus",
+    "turn": "T000146",
+    "decision": "No solar, ouve da cozinha que a casa guarda um escrivão preso que Hugo interrogou; não pergunta a Greta; escreve uma linha a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
     "uses_knowledge": [
-      "K0933"
+      "K1153"
     ]
   },
   "reflections": [

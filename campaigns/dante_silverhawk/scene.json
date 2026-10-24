@@ -7,26 +7,26 @@
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Pátio do castelo, manhã do dia 19: Dante chamou Hugo de irmão e abriu a porta do branco à família; Hugo quer saber o preço e o que é a estrela antes de dizer sim ou não",
+  "situation": "Pátio do castelo, manhã do dia 19: Hugo aceitou pagar o preço do branco e quer ouvir que Rei é esse; Aden mostrou a Dante o pajem de Ansgar indo para a Estalagem da Porta do Sul, onde Otto guarda a carroça e Bastien",
   "recent": [
-    "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante",
     "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã",
     "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)",
     "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora",
-    "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não"
+    "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não",
+    "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul"
   ],
-  "last_image": "Hugo de frente, sem a taça para girar, esperando a resposta",
+  "last_image": "A mão de Hugo estendida, esperando a resposta e o aperto",
   "pending_menu": {
     "options": [
-      "Contar o bastante: — A estrela sou eu, Hugo. O branco é carregar um pedaço dela. O resto vem quando você vier.",
-      "Preço honesto: — Custa o sangue e a lealdade. Você não ajoelha ao terceiro filho. Você fica ao lado do Rei.",
-      "Adiar com promessa: — Aqui não. Esta noite, longe do castelo, eu te mostro, e aí você decide.",
-      "Mostrar um sinal pequeno agora, só para ele ver (descreva o quê)",
-      "Devolver a pergunta: — Não precisa responder hoje. Só não feche a porta."
+      "Apertar a mão e dizer a verdade curta: — O Rei sou eu, Hugo. Rei dos que vestem branco. Hoje à noite você sangra e vê o resto.",
+      "Apertar a mão e adiar: — Você ouviu certo. Agora não: o pajem do Ansgar corre para onde o Otto guarda o Bastien. Vem comigo.",
+      "Mandar Mila na frente para a estalagem, a avisar Otto, e ficar para responder ao irmão",
+      "Pelo laço, avisar Otto em pensamento do pajem que vem, e responder Hugo com calma",
+      "Ir direto ao pai e contar do pajem, deixando Hugo para depois"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000144"
+    "served_turn": "T000146"
   },
   "pending_question": null,
-  "updated_turn": "T000144"
+  "updated_turn": "T000146"
 }

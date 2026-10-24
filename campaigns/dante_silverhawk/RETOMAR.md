@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000144 servido: Dante chamou Hugo de irmão e abriu a porta do branco à família; Hugo pergunta o preço e o que é a estrela: ESPERA. Aden deve bênção pequena sem pedido na próxima cena (PATRON_STINGY). Pendentes: pajem de Ansgar vs estalagem/Otto/Bastien, Clara, Greta (carta dia 21), Isolde. Fechar em seguida. 🎲 inline; Dante rola leituras junto.
-- **Escrito em:** 2026-10-24 22:55 UTC
+- **Próximo passo:** T000146 servido (T000145 = só o oráculo do pajem, bug registrado): Hugo aceita pagar o branco e quer ouvir que Rei é esse; Aden mostrou o pajem de Ansgar indo à Estalagem da Porta do Sul (Otto+Bastien). Clara fora de cena escreveu a Ivo (vetor). ESPERA a resposta de Dante. Fechar em seguida. 🎲 inline; Dante rola leituras junto.
+- **Escrito em:** 2026-10-24 23:05 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

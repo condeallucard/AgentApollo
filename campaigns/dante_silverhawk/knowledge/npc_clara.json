@@ -1674,6 +1674,43 @@
         "day": 162015,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "No solar Silverhawk, Clara Goldhart ouve da cozinha que a casa guarda um escrivão preso e escreve a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K1148",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Um guarda da casa que voltou da estrada contou na cozinha: no marco, Hugo interrogou um escrivão preso e não arrancou nada; a casa guarda um escrivão escondido",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "rumor",
+      "confidence": "medium",
+      "id": "K1153",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000146"
+      }
     }
   ]
 }

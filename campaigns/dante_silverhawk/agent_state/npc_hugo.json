@@ -10,21 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o preço do branco antes de dizer sim ou não",
-    "Um dia saber o que é a estrela",
-    "Não ajoelhar cego ao irmão mais novo"
+    "Pagar o preço do branco",
+    "Ouvir do irmão que Rei é esse",
+    "Não ser o último a saber"
   ],
-  "mood": "tocado, desconfiado",
+  "mood": "decidido, inquieto",
   "next_initiative": {
-    "day": 162016
+    "day": 162022
   },
   "last_decision": {
-    "turn": "T000144",
-    "decision": "Fica um tempo calado; meu irmão o desarma mais que o salão. Ri curto, sem a taça para girar. Depois aperta: o branco é jurar a ti, foi o que o grandão disse; o filho mais velho ajoelha ao terceiro? E pergunta direto: antes de eu dizer sim ou não, me diz o que custa e o que é a estrela. Não peço tudo. Peço o bastante para não entrar cego",
+    "turn": "T000146",
+    "decision": "Ouve a palavra Rei e para de respirar um instante. Herdada, repete, e ri sem graça nenhuma: o pai me tirou a casa esta manhã e o irmão me oferece a verdade de herança. Estende a mão como para fechar negócio de cavalo: pago. Sangue eu já dei na estrada. Mas antes de sangrar quero ouvir da tua boca que Rei é esse, porque eu ouvi, Dante; não finge que não disse",
     "uses_knowledge": [
-      "K1140",
-      "K1035",
-      "K1097"
+      "K1149"
     ]
   },
   "reflections": [

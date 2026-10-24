@@ -1,0 +1,248 @@
+{
+  "turn": "T000146",
+  "session": "S0005",
+  "base_revision": 141,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 675
+  },
+  "player_input": "(mesma fala, T000145 gravou só o oráculo) Custa sangue e lealdade. Você não vai se ajoelhar a mim, meu irmão. Você vai ficar ao lado do Rei. E depois de pagar, toda a verdade é herdada.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Oráculo no T000145: o pajem já sabe onde a casa se aloja (provável 70%, d100 36, SIM). Clara fora de cena: notícia por boato da cozinha, vetor ao PC: a carta a Ivo. Bênção pequena sem pedido de Aden (graca_livre): a visão do pajem. Hugo decide pelo que quer (G1, saber a estrela), sem dado",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Ouve a palavra Rei e para de respirar um instante. Herdada, repete, e ri sem graça nenhuma: o pai me tirou a casa esta manhã e o irmão me oferece a verdade de herança. Estende a mão como para fechar negócio de cavalo: pago. Sangue eu já dei na estrada. Mas antes de sangrar quero ouvir da tua boca que Rei é esse, porque eu ouvi, Dante; não finge que não disse",
+      "uses_knowledge": [
+        "K1149"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido, inquieto",
+        "intentions": [
+          "Pagar o preço do branco",
+          "Ouvir do irmão que Rei é esse",
+          "Não ser o último a saber"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Invisível aos outros, põe a mão no ombro do filho, e Dante vê por um instante com os olhos dele: o pajem de Ansgar correndo pela rua do mercado rumo à Porta do Sul. Diz: o menino sabe onde vocês dormem",
+      "uses_knowledge": [
+        "K1142"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver quem quer o filho medido"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "No solar, ouve da cozinha que a casa guarda um escrivão preso que Hugo interrogou; não pergunta a Greta; escreve uma linha a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
+      "uses_knowledge": [
+        "K1153"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "atenta, fria",
+        "intentions": [
+          "Saber os termos",
+          "Saber quem a casa esconde"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me disse o preço do branco: sangue e lealdade. Não ajoelho a ele: fico ao lado do Rei. E depois de pagar, toda a verdade é herdada",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O senhor disse ao irmão Hugo o preço do branco, sangue e lealdade, e falou em Rei diante dele; Hugo disse que paga",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden me mostrou: o pajem de Ansgar saiu do castelo pela rua do mercado, depressa, rumo à Estalagem da Porta do Sul, onde a casa se aloja e Otto guarda a carroça e Bastien",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Hugo disse ao irmão que paga o preço do branco, sangue e lealdade, e perguntou que Rei é esse",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Um guarda da casa que voltou da estrada contou na cozinha: no marco, Hugo interrogou um escrivão preso e não arrancou nada; a casa guarda um escrivão escondido",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "rumor",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do castelo, Dante diz a Hugo que o preço do branco é sangue e lealdade, ao lado do Rei, e que depois toda a verdade é herdada; Hugo aceita pagar e pergunta que Rei é esse",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, que só Dante vê, mostra ao filho o pajem de Ansgar correndo pela rua do mercado para a Estalagem da Porta do Sul",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_wishiru_cidade",
+      "blessing": {
+        "size": "pequena",
+        "what": "Aden mostra a Dante, por um instante, o pajem de Ansgar correndo para a Estalagem da Porta do Sul"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "No solar Silverhawk, Clara Goldhart ouve da cozinha que a casa guarda um escrivão preso e escreve a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
+      "witnesses": [],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Pátio do castelo, manhã do dia 19: Hugo aceitou pagar o preço do branco e quer ouvir que Rei é esse; Aden mostrou a Dante o pajem de Ansgar indo para a Estalagem da Porta do Sul, onde Otto guarda a carroça e Bastien",
+    "last_image": "A mão de Hugo estendida, esperando a resposta e o aperto"
+  },
+  "menu": {
+    "options": [
+      "Apertar a mão e dizer a verdade curta: — O Rei sou eu, Hugo. Rei dos que vestem branco. Hoje à noite você sangra e vê o resto.",
+      "Apertar a mão e adiar: — Você ouviu certo. Agora não: o pajem do Ansgar corre para onde o Otto guarda o Bastien. Vem comigo.",
+      "Mandar Mila na frente para a estalagem, a avisar Otto, e ficar para responder ao irmão",
+      "Pelo laço, avisar Otto em pensamento do pajem que vem, e responder Hugo com calma",
+      "Ir direto ao pai e contar do pajem, deixando Hugo para depois"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 142,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 680,
+    "label": "K450 Primavera 19, 11:20"
+  },
+  "assigned": {
+    "events": [
+      "E000203",
+      "E000204",
+      "E000205"
+    ],
+    "knowledge": [
+      "K1143",
+      "K1144",
+      "K1145",
+      "K1146",
+      "K1147",
+      "K1148",
+      "K1149",
+      "K1150",
+      "K1151",
+      "K1152",
+      "K1153"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T23:05:32+00:00",
+  "seal": "138cb8638d6da8458cf58ca490c0fcf011fc736e3f2533ddf58a358d2f95e3dc"
+}
