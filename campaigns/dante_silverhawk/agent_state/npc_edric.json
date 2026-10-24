@@ -56,10 +56,10 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Aceita: Bastien vai na carroça da guia, encapuzado, Otto no varal e Mila atrás; ninguém da coluna diz o nome dele na estrada; em Wishiru, quem perguntar pelo escrivão se mostra",
+    "turn": "T000122",
+    "decision": "Olha os dois de branco atrás do filho, demora um fôlego a mais em Otto, não pergunta nada; responde que tem a permissão e manda a coluna andar",
     "uses_knowledge": [
-      "K0935"
+      "K0986"
     ]
   },
   "reflections": [
@@ -93,5 +93,5 @@
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
   "last_appearance_turn": "T000104",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 1
 }

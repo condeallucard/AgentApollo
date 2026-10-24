@@ -1,32 +1,33 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "madrugada do dia 14, pátio do Solar, a coluna para Wishiru se formando",
+  "time_label": "amanhecer do dia 14, saída do Solar pela estrada do Sul rumo a Wishiru",
   "present": [
     "pc_dante",
     "npc_otto",
     "npc_mila",
-    "npc_aden"
+    "npc_aden",
+    "npc_edric"
   ],
-  "situation": "Dante desce ao pátio com Otto e Mila de branco (primeiros Echt do Lichtreich); a coluna para Wishiru se forma na névoa: Edric à frente, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Dante agora fala na mente dos dois pela ligação",
+  "situation": "A coluna parte para Wishiru: Edric à frente, Dante com Otto e Mila de branco, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Otto escolheu a magia de Vento para se especializar",
   "recent": [
-    "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto",
     "Aden confirma que Otto e Mila querem; Dante decide que a hora é agora e dá a cada um uma gota do próprio sangue, o Fragmento",
     "Dante deixa Otto e Mila dormirem, ajeita os dois em posição confortável e dorme também até a madrugada do dia 14",
     "Dante manda Otto e Mila vestirem os casacos brancos e diz que servem ao Lichtreich, o Império da Luz, que é ele mesmo",
-    "Dante desce ao pátio com Otto e Mila de branco e manda as ordens pela mente, pela ligação do Fragmento"
+    "Dante desce ao pátio com Otto e Mila de branco e manda as ordens pela mente, pela ligação do Fragmento",
+    "Dante responde pela ligação à dúvida do Otto (escolher uma arte para se especializar) e dá a Edric o sinal de partida a Wishiru"
   ],
-  "last_image": "Mila parada no patamar, de olhos semicerrados, contando a casa pela mana; Otto um meio degrau abaixo, a mão na estrela torta",
+  "last_image": "O portão do Solar abrindo para a névoa, e o branco dos três no meio do azul da casa",
   "pending_menu": {
     "options": [
-      "Dar o sinal de partida a Edric: — Pai. Estamos prontos.",
-      "Ouvir a dúvida do Otto e responder pela ligação: — Espada ou magia, tanto faz agora. Escolhe pelo que te dá vontade de acordar cedo.",
-      "Perguntar a Aden pela mente: — Pai, o capelão e o Leon. O que há neles?",
-      "Olhar o Mestre Ivo no salão e a carta no bolso dele, sem dizer nada.",
-      "Passar pela carroça da guia e ver o Bastien encapuzado antes de sair."
+      "Seguir a estrada até Wishiru sem paradas, deixando a viagem correr: — Andamos.",
+      "Na primeira parada, dar a Otto a primeira lição de Vento: — Otto. Respira e me mostra onde o ar te empurra.",
+      "Cavalgar ao lado de Edric e perguntar o que ele espera do castelão em Wishiru.",
+      "Ficar atrás um trecho, ao lado de Hugo e dos cinco presos.",
+      "Pedir a Mila que, na estrada, conte pela mana quem vem atrás ou à frente da coluna."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000121"
+    "served_turn": "T000122"
   },
   "pending_question": null,
-  "updated_turn": "T000121"
+  "updated_turn": "T000122"
 }

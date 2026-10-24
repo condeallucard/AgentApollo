@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Dormir perto da carroça do escrivão na estrada",
-    "Escolher espada ou magia e treinar até o Avançado"
+    "Especializar-se em magia de Vento até o Avançado, para o passo do sonho",
+    "Dormir perto da carroça do escrivão na estrada"
   ],
-  "mood": "assustado e feliz",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000121",
-    "decision": "Ao ouvir a voz do senhor dentro da cabeça tropeça um meio degrau; devolve pela ligação um sim inteiro e, por baixo, a dúvida de quem nunca escolheu nada para si: espada ou magia",
+    "turn": "T000122",
+    "decision": "Escolhe a magia de Vento, a do passo que anda sem andar que viu no sonho, porque é o que faz chegar antes de ser chamado; devolve pela ligação a imagem de si mesmo à porta do senhor antes do sino",
     "uses_knowledge": [
-      "K1014"
+      "K1014",
+      "K1020"
     ]
   },
   "reflections": [],

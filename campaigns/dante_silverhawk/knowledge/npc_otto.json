@@ -1218,6 +1218,24 @@
         "day": 162013,
         "turn": "T000121"
       }
+    },
+    {
+      "belief": "Dante respondeu pela ligação: espada ou magia, tanto faz agora; escolher pelo que dá vontade de acordar cedo, e se especializar numa só",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1023",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000122"
+      }
     }
   ]
 }

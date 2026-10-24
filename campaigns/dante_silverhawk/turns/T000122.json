@@ -1,0 +1,144 @@
+{
+  "turn": "T000122",
+  "session": "S0005",
+  "base_revision": 117,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 290
+  },
+  "player_input": "Ouvir a dúvida do Otto e responder pela ligação: Espada ou magia, tanto faz agora. Escolhe pelo que te dá vontade de acordar cedo. Escolha um para se especializar. Dar o sinal de partida a Edric: Pai, estamos prontos. Com sua permissão.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde pela ligação à dúvida do Otto (escolher uma arte para se especializar) e dá a Edric o sinal de partida a Wishiru"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Otto escolhe a magia de Vento para se especializar (o passo do sonho, Hirenkyaku); Edric dá a permissão sem perguntar pelo branco e a coluna sai do Solar ao amanhecer rumo a Wishiru",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Escolhe a magia de Vento, a do passo que anda sem andar que viu no sonho, porque é o que faz chegar antes de ser chamado; devolve pela ligação a imagem de si mesmo à porta do senhor antes do sino",
+      "uses_knowledge": [
+        "K1014",
+        "K1020"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Especializar-se em magia de Vento até o Avançado, para o passo do sonho",
+          "Dormir perto da carroça do escrivão na estrada"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Olha os dois de branco atrás do filho, demora um fôlego a mais em Otto, não pergunta nada; responde que tem a permissão e manda a coluna andar",
+      "uses_knowledge": [
+        "K0986"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante respondeu pela ligação: espada ou magia, tanto faz agora; escolher pelo que dá vontade de acordar cedo, e se especializar numa só",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Otto e a guarda Mila saíram com Dante vestidos de branco, com capa e estrela de prata como o casaco dele",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "amanhecer do dia 14, saída do Solar pela estrada do Sul rumo a Wishiru",
+    "situation": "A coluna parte para Wishiru: Edric à frente, Dante com Otto e Mila de branco, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Otto escolheu a magia de Vento para se especializar",
+    "last_image": "O portão do Solar abrindo para a névoa, e o branco dos três no meio do azul da casa",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden",
+      "npc_edric"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Seguir a estrada até Wishiru sem paradas, deixando a viagem correr: — Andamos.",
+      "Na primeira parada, dar a Otto a primeira lição de Vento: — Otto. Respira e me mostra onde o ar te empurra.",
+      "Cavalgar ao lado de Edric e perguntar o que ele espera do castelão em Wishiru.",
+      "Ficar atrás um trecho, ao lado de Hugo e dos cinco presos.",
+      "Pedir a Mila que, na estrada, conte pela mana quem vem atrás ou à frente da coluna."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden",
+    "npc_edric"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 118,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 310,
+    "label": "K450 Primavera 14, 05:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1023",
+      "K1024"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T06:53:02+00:00",
+  "seal": "40813dff07be6371dddb635becfe05a092ed1d0ec5e5f5c4803495eac8c2a3e6"
+}
