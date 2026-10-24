@@ -8,26 +8,26 @@
     "npc_aden",
     "npc_edric"
   ],
-  "situation": "Coluna a caminho de Wishiru (4 dias; chegada prevista no dia 18): Edric à frente, Dante com Otto e Mila de branco, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Otto treina Vento e Mila o Blut Vene com Dante, escondidos de Ivo",
+  "situation": "Último acampamento antes de Wishiru (noite do dia 16; chegada no dia 17): Edric soube em metáfora o que é o branco (os que juraram à Luz de Dante) e dirá ao castelão que é a guarda do herdeiro; Otto e Mila de branco; Hugo atrás com os cinco presos; Bastien encapuzado em sono raso; Mestre Ivo com a carta",
   "recent": [
-    "Primeiro dia de estrada a Wishiru (de 4): a coluna anda, e nas paradas Dante ensina Otto (Vento) e Mila (Barreira, o Blut Vene) longe dos olhos de Ivo, só corrigindo",
     "Segundo dia de estrada a Wishiru: a coluna anda, Dante corrige Otto (Vento) e Mila (Blut Vene) nas paradas, longe de Ivo",
     "Noite do dia 15 no acampamento: Hugo aperta Otto sobre o branco; Aden vela as aulas; no Solar, o ancião e Leon seguem sem rastro",
     "Terceiro dia de estrada a Wishiru, com as aulas escondidas sob o olhar de Aden",
-    "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão"
+    "Véspera de Wishiru (noite do dia 16): no Solar, Clara arranca de Greta os termos e o pacto; Isolde vê; na estrada, Edric vem ao fogo de Dante perguntar pelo branco antes do castelão",
+    "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa"
   ],
-  "last_image": "Otto deitado na manta ao pé da carroça do escrivão, a mão no peito sobre a estrela, e o fogo do acampamento baixo",
+  "last_image": "Edric sentado ao fogo do filho, as luvas no joelho, olhando a lenha como quem lê uma conta",
   "pending_menu": {
     "options": [
-      "Responder ao pai com a verdade possível: — São meus. Juraram a mim, não à casa. O branco diz isso.",
-      "Dar ao pai uma resposta para o castelão: — Diga que é a libré do herdeiro. Uma casa nova veste cor nova.",
-      "Devolver a pergunta: — O que o senhor quer que o castelão veja?",
-      "Pedir tempo: — Amanhã, antes das portas, eu lhe digo.",
-      "Contar ao pai mais do que ele pergunta."
+      "Agradecer ao pai e deixá-lo ir dormir: — Boa noite, pai. Amanhã, as portas.",
+      "Perguntar ao pai o que ele sabe do castelão dos Eurus antes de entrar.",
+      "Pedir ao pai que Hugo entre ao lado dele em Wishiru, não atrás.",
+      "Perguntar ao pai o que fazer com o escrivão quando a carroça passar as portas.",
+      "Ficar em silêncio com o pai junto ao fogo até ele se levantar."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000127"
+    "served_turn": "T000128"
   },
   "pending_question": null,
-  "updated_turn": "T000127"
+  "updated_turn": "T000128"
 }

@@ -4729,6 +4729,24 @@
         "day": 162015,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "Edric responderá ao castelão que o branco é a guarda do herdeiro, e que casa nova veste cor nova",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1046",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
     }
   ]
 }

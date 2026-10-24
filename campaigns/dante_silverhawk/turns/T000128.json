@@ -1,0 +1,241 @@
+{
+  "turn": "T000128",
+  "session": "S0005",
+  "base_revision": 123,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1180
+  },
+  "player_input": "Sente-se meu pai. Fazer sinal para os dois cortarem quem possa escutar. A estrela é daqueles que juraram a ela, como naquele dia em que viu o brilho na noite. Eu acredito em um Deus que pode dar, inclusive a Luz que nele abriga; esse é o poder da Luz (em metáforas; não mentir ao pai). Não ofereço a ele porque ele viraria subordinado, mas sou filho dele do mesmo jeito e não estaria aqui se não fosse para ajudar ele e a casa em todos os momentos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Ao fogo, a sós com Edric e com Otto e Mila vigiando, Dante diz ao pai em metáfora o que é o branco: a estrela é dos que juraram à Luz que ele pode dar; não a oferece ao pai para não o fazer subordinado, e segue filho dele e da casa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém além de Edric, Mila e Otto perto o bastante para ouvir a conversa ao fogo de Dante?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Edric mandou os guardas para longe e Mila já vigia pela mana; acampamento cheio de gente, mas a fogueira do herdeiro fica à parte",
+      "roll": 56,
+      "answer": "NÃO",
+      "log_id": "D000034"
+    }
+  ],
+  "resolution": "Oráculo improvável d100=56: ninguém ouvia; Mila e Otto cortam o cerco. Dante diz a verdade em metáfora (sem mentir ao pai); Edric liga à luz do gabinete e das flechas azuis, não pede para si e decide dizer ao castelão que o branco é a guarda do herdeiro",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ao sinal de Dante, roda pela mana o anel das carroças e fica na sombra de onde vê quem se aproxima; ninguém está perto",
+      "uses_knowledge": [
+        "K1022"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Ao sinal, levanta-se da manta e fica de pé entre a fogueira e a carroça do escrivão, de costas para o fogo, olhando o escuro",
+      "uses_knowledge": [
+        "K1020"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Senta-se. Ouve sem interromper, olhando o fogo; liga a luz do gabinete e a das flechas azuis; diz que um visconde não se ajoelha ao filho e que agradece não ter de recusar; decide sozinho a resposta ao castelão: são a guarda do herdeiro, e casa nova veste cor nova, o que não é mentira",
+      "uses_knowledge": [
+        "K0001",
+        "K0169",
+        "K0500",
+        "K1024"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "grave, aliviado por dentro",
+        "intentions": [
+          "Ver quem em Wishiru pergunta pelo escrivão",
+          "Dizer ao castelão que o branco é a guarda do herdeiro"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hugo",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que ele não saia de Wishiru humilhado pelo casamento dela",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço visto do lado de Clara depois do que Greta contou (T000127)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ivo",
+        "bond": 3,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que ele conte a ela o que escreve ao castelão",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "Ivo serve a Clara (agenda dele); laço visto do lado dela"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante, ao fogo, disse em metáfora: a estrela é dos que juraram a ela, como na noite do brilho azul; ele crê num Deus que pode dar, até a Luz que nele mora, e esse é o poder da Luz; Otto e Mila juraram e receberam",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante disse que não oferece a Luz ao pai porque isso o faria subordinado do filho; que segue filho dele do mesmo jeito e só está ali para ajudar o pai e a casa em todos os momentos",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Edric responderá ao castelão que o branco é a guarda do herdeiro, e que casa nova veste cor nova",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Ao fogo, Dante contou ao visconde em metáfora o que é o branco, e o visconde aceitou sem pedir para si",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Ao fogo, Dante contou ao visconde em metáfora o que é o branco, e o visconde aceitou sem pedir para si",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há alguém além de Edric, Mila e Otto perto o bastante para ouvir a conversa ao fogo de Dante? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Último acampamento antes de Wishiru (noite do dia 16; chegada no dia 17): Edric soube em metáfora o que é o branco (os que juraram à Luz de Dante) e dirá ao castelão que é a guarda do herdeiro; Otto e Mila de branco; Hugo atrás com os cinco presos; Bastien encapuzado em sono raso; Mestre Ivo com a carta",
+    "last_image": "Edric sentado ao fogo do filho, as luvas no joelho, olhando a lenha como quem lê uma conta"
+  },
+  "menu": {
+    "options": [
+      "Agradecer ao pai e deixá-lo ir dormir: — Boa noite, pai. Amanhã, as portas.",
+      "Perguntar ao pai o que ele sabe do castelão dos Eurus antes de entrar.",
+      "Pedir ao pai que Hugo entre ao lado dele em Wishiru, não atrás.",
+      "Perguntar ao pai o que fazer com o escrivão quando a carroça passar as portas.",
+      "Ficar em silêncio com o pai junto ao fogo até ele se levantar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_otto",
+    "npc_mila"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 124,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1210,
+    "label": "K450 Primavera 16, 20:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1044",
+      "K1045",
+      "K1046",
+      "K1047",
+      "K1048"
+    ],
+    "facts": [
+      "F0080"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T07:38:28+00:00",
+  "seal": "9f6789eb460dfcea3bc97a2b3c5cdbc3c523737b388a541e12fc7682b10ad663"
+}

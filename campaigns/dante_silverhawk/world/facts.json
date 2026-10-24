@@ -1450,6 +1450,19 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0080",
+      "statement": "Há alguém além de Edric, Mila e Otto perto o bastante para ouvir a conversa ao fogo de Dante? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000128",
+        "day": 162015,
+        "by": "oracle"
+      }
     }
   ]
 }

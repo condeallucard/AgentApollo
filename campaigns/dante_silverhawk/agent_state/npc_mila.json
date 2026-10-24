@@ -18,14 +18,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Sente a mana baixa e firme do visconde chegando e se afasta três passos para a sombra das carroças, sem largar a vigia",
+    "turn": "T000128",
+    "decision": "Ao sinal de Dante, roda pela mana o anel das carroças e fica na sombra de onde vê quem se aproxima; ninguém está perto",
     "uses_knowledge": [
       "K1022"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000127",
-  "static_decisions": 1
+  "last_appearance_turn": "T000128",
+  "static_decisions": 2
 }

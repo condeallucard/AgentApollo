@@ -50,16 +50,19 @@
   },
   "intentions": [
     "Ver quem em Wishiru pergunta pelo escrivão",
-    "Saber o que dizer ao castelão sobre o branco"
+    "Dizer ao castelão que o branco é a guarda do herdeiro"
   ],
-  "mood": "grave, calculista",
+  "mood": "grave, aliviado por dentro",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Depois da ceia, vem sozinho ao fogo de Dante, manda os guardas para longe com um gesto e pergunta: amanhã o castelão vai ver dois criados de branco atrás do herdeiro; o que significa o branco, e o que ele, Edric, responde se o castelão perguntar",
+    "turn": "T000128",
+    "decision": "Senta-se. Ouve sem interromper, olhando o fogo; liga a luz do gabinete e a das flechas azuis; diz que um visconde não se ajoelha ao filho e que agradece não ter de recusar; decide sozinho a resposta ao castelão: são a guarda do herdeiro, e casa nova veste cor nova, o que não é mentira",
     "uses_knowledge": [
+      "K0001",
+      "K0169",
+      "K0500",
       "K1024"
     ]
   },
@@ -92,7 +95,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000127",
+  "last_appearance_turn": "T000128",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

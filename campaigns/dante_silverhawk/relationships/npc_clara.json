@@ -38,6 +38,26 @@
           "why": "fim da sessão S0004: fica em 1 (já subiu na sala dos hóspedes; o jantar confirmou a sócia, sem nova cena íntima)"
         }
       ]
+    },
+    {
+      "to": "npc_hugo",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele não saia de Wishiru humilhado pelo casamento dela",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_ivo",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele conte a ela o que escreve ao castelão",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

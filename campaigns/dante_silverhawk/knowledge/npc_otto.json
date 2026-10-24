@@ -1336,6 +1336,24 @@
         "day": 162015,
         "turn": "T000126"
       }
+    },
+    {
+      "belief": "Ao fogo, Dante contou ao visconde em metáfora o que é o branco, e o visconde aceitou sem pedir para si",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
     }
   ]
 }

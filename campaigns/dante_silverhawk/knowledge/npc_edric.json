@@ -1889,6 +1889,42 @@
         "day": 162013,
         "turn": "T000123"
       }
+    },
+    {
+      "belief": "Dante, ao fogo, disse em metáfora: a estrela é dos que juraram a ela, como na noite do brilho azul; ele crê num Deus que pode dar, até a Luz que nele mora, e esse é o poder da Luz; Otto e Mila juraram e receberam",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1044",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Dante disse que não oferece a Luz ao pai porque isso o faria subordinado do filho; que segue filho dele do mesmo jeito e só está ali para ajudar o pai e a casa em todos os momentos",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1045",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
     }
   ]
 }
