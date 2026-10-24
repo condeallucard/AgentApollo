@@ -40,7 +40,12 @@
 - **Ganho do Dante aprovado:** tomado de Avançado = marco menor; de Santo = médio; de Rei+ = maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - **L13, alcance:** no cânone, a ponta de prata veio de extração cirúrgica em cadáver (Ryūken, cap. 682). Num mundo medieval sem esse saber, a prata existe nos mortos do Auswählen, mas é **praticamente inalcançável**: ninguém sabe que ela está lá nem como tirar e refinar. Fica como fraqueza canônica adormecida, que só pode virar ameaça por uma descoberta construída em cena (ex.: curandeiro de rank alto que abre um corpo e estuda o que achou), nunca por conveniência do mestre.
 
-### Pendente do Daniel (rodada 3)
+### Rodada 3 · 2026-10-23
+- **L1:** acontece naturalmente (redistribuir faz parte do Auswählen; sem regra extra além da §3.6 B).
+- **L2, L4, L6, L7 aprovados** como na tabela da §2.
+- **Reviver mais amplo** (Daniel): no cânone, a Schutzstaffel caiu antes, em outras lutas, e foi revivida depois, na luta de Yhwach contra Ichibē; "mesma cena" era só entre aspas. A §3.6 B perde o limite "morto na mesma cena". Pendente: o limite novo (rodada 4).
+
+### Pendente do Daniel (rodada 4)
 - **Régua de "fraco" (proposta do Demiurgus):** entre os alvos de uma vez, morre quem está no rank mais baixo presente *da linhagem*, ou abaixo de Avançado (Iniciante/Intermediário); quem está em Avançado ou acima sobrevive esgotado e sem a linhagem; jovem e forte (Santo+) fica com parte (KO #689). Velho morre sempre (cânone, cap. 604).
 - **Ganho do Dante pelo tomado (proposta):** Letra/linhagem tomada de Avançado = marco menor; de Santo = marco médio; de Rei ou acima = marco maior (`progression.json#milestones`); vários de uma vez somam por degrau.
 - L1, L2, L4, L6, L7, L10, L11, L16, L17 e as perguntas 2, 4, 5, 7–12 da §5.
