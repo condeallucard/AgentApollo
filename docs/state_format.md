@@ -151,7 +151,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
  "names": {"Lua": {"regions": {"loc_roa": {"renome": 30, "reputacao": 70, "epithets": ["a do cajado torto"]}}}}}
 
 // world/table_rules.json  (SM §29) — toda regra de mesa com escopo; "lei": {"tema", "status": crime|legal} sobrescreve rules/laws.json no escopo
-// (ex.: escravidão abolida no domínio do PC). Onde o tema é crime, o ato exige evento type crime no turno (CRIME_UNRECORDED)
+// (ex.: escravidão abolida no domínio do PC). Onde o tema é crime, o ato exige evento type crime no turno (CRIME_UNRECORDED).
+// "nomes_herdados": ["dom:<pc>", "linhagem:<pc>"] = quem carrega traço dessas fontes pode ter técnica com o nome de uma
+// Herança do PC (exceção da mesa ao names_are_pc_vocabulary; a Herança em ficha de NPC segue HERITAGE_NOT_PC)
 {"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
 
 // world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md

@@ -42,10 +42,10 @@
     "failure_meaning": "falha do PC = a intenção dele não se cumpre, ou se cumpre menos; o efeito oposto ao que ele quis só vem de falha crítica, e só se esse risco foi dito antes de rolar (achado klein_caelwyn T000093: exibição respeitosa que falhou virou medo e 'Calamidade')"
   },
   "margin_bands": {
-    "source": "rpg_adaptation — 'a folga mede a escala' (Naruto RPG do autor, TESTES 32-6); o SM já separa na margem 5 (clash, §34); o crítico é só o 20 natural (degrees). Medido em dev/playtest/bench_escala.py P1 e P2",
+    "source": "rpg_adaptation — 'a folga mede a escala' (Naruto RPG do autor, TESTES 32-6); o crítico é só o 20 natural (degrees). Medido em dev/playtest/bench_escala.py P1 e P2. Raspando só em 0–1 (decisão do autor, 2026-10-24, achado do Grok Bot dante_silverhawk T000107: +4 é sucesso normal; no d20, 5e e PF2e, bater a CD é sucesso pleno; docs/research/grokbot_dante_t107_t110.md)",
     "bands": [
       {"min": 0, "name": "raspando", "means": "o mínimo, e aparece: custou fôlego, posição ou tempo"},
-      {"min": 5, "name": "limpo", "means": "o que foi pedido, inteiro, sem sobra"},
+      {"min": 2, "name": "limpo", "means": "o que foi pedido, inteiro, sem sobra"},
       {"min": 10, "name": "com sobra", "means": "UMA coisa a mais, e a ficção escolhe: mais rápido · mais alvos · mais barato · sem ser visto · mais fundo"},
       {"min": 20, "name": "escala", "means": "muda a CATEGORIA: o que era um vira vários, o golpe vira o fim da troca, a noite de treino vira a semana"}
     ],

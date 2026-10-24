@@ -191,6 +191,12 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         raise _fail(rep)
 
     # finalizar registro e índice
+    from .narration import with_menu
+
+    full = with_menu(turn)
+    if full:
+        turn["narrative"] = full
+        rep.warn("MENU_APPENDED", "a narração não traz o menu: o apply o põe no fim, igual ao campo menu")
     new_rev = int(meta["revision"]) + 1
     turn["status"] = "applied"
     turn["applied"] = "tool"
@@ -807,8 +813,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                         label = t.get("name") if isinstance(t, dict) else t
                         rep.error("TITLE_UNGRANTED", f"{rel}: título '{label}' sem reason 'concedido:<quem concede>' ou "
                                                      f"'conquista:<domínio|local>' existente — título se recebe, não se proclama (SM §29)")
-            # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5)
-            if before is not None and not intent_type.startswith("creation."):
+            # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5); /retcon aprovado corrige sem marco
+            # (achado do Grok Bot, dante_silverhawk T000110: a reclassificação aprovada levou um marco que não houve)
+            if before is not None and not intent_type.startswith("creation.") and not by_retcon:
                 _check_release_unlock(c, rep, rel, b, after, reasons)
             # relógio de treino só anda pelo dado, e o marco gasto sai dos pendentes (rules/progression.json#training_clock)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):

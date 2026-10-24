@@ -242,6 +242,34 @@ class TickTest(SandboxCase):
         for out in ("npc_paga", "npc_meta"):
             self.assertFalse(any(out in p for p in pending), out)
 
+    def test_offstage_initiatives_are_capped_per_tick(self):
+        """Decisão do autor (2026-10-24; achado do Grok Bot, dante_silverhawk T000107: 10 vencidas num salto de dois dias;
+        klein T000187: 15): o tick lista até rules/social.json#npc_initiative.offstage_per_tick fora de cena, plano ou prazo
+        primeiro; as outras seguem vencidas para o tick seguinte. Em cena e com agenda (SCH) vencida, sempre, fora da conta."""
+        from engine import memory
+
+        changes = []
+        for i in range(6):
+            cid = f"npc_extra{i}"
+            changes += [create("rules", f"entities/characters/{cid}.json", character(cid)),
+                        create("world", f"agent_state/{cid}.json", {"npc": cid, "goals": [], "intentions": [f"cuidar da vida {i}"],
+                                                                    "plan": {"steps": [{"text": "x", "status": "active"}]} if i == 5 else None,
+                                                                    "mood": None, "next_initiative": None})]
+        self.play(state_changes=changes + [op("world", "append", "agent_state/world.json", "scheduled", {
+            "id": "SCH0099", "day": START_DAY + 1, "description": "extra0 cobra a dívida", "status": "pending",
+            "event": {"type": "world", "summary": "extra0 cobra a dívida", "actors": ["npc_extra0"]}})])
+        pending = self.advance(5)["world_tick"]["pending"]  # npc_bruno, na cena, vence no dia +4
+        away = [p.split(":")[1].split(" age")[0].strip() for p in pending if p.startswith("Iniciativa vencida") and "fora de cena" in p]
+        self.assertIn("npc_extra0", away)  # agenda vencida: fora da conta
+        self.assertIn("npc_extra5", away)  # plano: primeiro da fila
+        self.assertEqual(len([n for n in away if n != "npc_extra0"]), 3)
+        self.assertTrue(any(p.startswith("Iniciativa vencida: npc_bruno age em cena") for p in pending))  # em cena, sempre
+        waiting = [p for p in pending if p.startswith("Iniciativas fora de cena que esperam")]
+        self.assertTrue(waiting, pending)
+        self.assertGreaterEqual(int(waiting[0].rsplit(": ", 1)[1]), 2)  # extra1..extra4 menos as 2 vagas depois do extra5
+        # o recap mostra a mesma fila; a agenda do dia +1 já não é 'vencida agora', então o extra0 entra na conta
+        self.assertEqual(memory.recap(self.reopen())["npc_initiative_waiting"], int(waiting[0].rsplit(": ", 1)[1]) + 1)
+
     def test_living_world_alarm_reaches_the_turn(self):
         """Achado klein_caelwyn T000053–T000067: quinze turnos de cena sem NPC tomar iniciativa, e o aviso
         (config.npc_initiative_every_turns) só existia no recap da abertura da sessão. O apply o lista também, mas só no

@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due, initiative_move, npc_wants
+from .world import anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -145,7 +145,7 @@ def recap(c: Campaign) -> dict:
     threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
     quests = [q for q in c.quests().values() if q.get("status") in ("open", "accepted")]
     pending_turns = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
-    due_pairs = initiative_due(c, c.today(), int(c.clock.get("minute", 0)))
+    due_pairs, waiting = initiative_pick(c, initiative_due(c, c.today(), int(c.clock.get("minute", 0))))  # o mesmo teto do tick
     due = [npc for npc, _ in due_pairs]
     session = meta["session"]
     last_summary = None
@@ -189,6 +189,7 @@ def recap(c: Campaign) -> dict:
         "quests": quests,
         "npc_initiative_due": due,
         "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
+        "npc_initiative_waiting": waiting,
         "npc_initiative_moves": {npc: initiative_move(c, npc)[1] for npc, in_scene in due_pairs if not in_scene},
         "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
@@ -263,6 +264,8 @@ def recap_text(data: dict) -> str:
         lines.append("🎬 Iniciativa vencida: " + ", ".join(
             n + (" (em cena)" if n in data["npc_initiative_in_scene"] else "") for n in data["npc_initiative_due"]))
         lines += [f"   {n} — lance: {move}" for n, move in data.get("npc_initiative_moves", {}).items()]
+        if data.get("npc_initiative_waiting"):
+            lines.append(f"   +{data['npc_initiative_waiting']} fora de cena esperam o próximo tick (rules/social.json#npc_initiative.offstage_per_tick)")
     if data["turns_since_npc_initiative"] >= data["npc_initiative_every_turns"]:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:

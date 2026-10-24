@@ -95,13 +95,14 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
-                                   memory.episodic, memory.persistent, memory.amend, narrative…)
+                                   memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
+  drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
 o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
 
 
 def piece_parser() -> argparse.ArgumentParser:
     p = _PieceParser(prog="turn add <c>", add_help=False)
-    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|thread|menu|set")
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|thread|menu|set|drop")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
     o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
@@ -171,6 +172,7 @@ def piece_parser() -> argparse.ArgumentParser:
     s.add_argument("value", nargs="?")
     s.add_argument("--from", dest="src")
     s.add_argument("--append", action="store_true")
+    sub.add_parser("drop", add_help=False).add_argument("item")
     return p
 
 
@@ -261,6 +263,8 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
     if a.importance is not None:
         ev["importance"] = a.importance
     if a.public:
+        if a.public.strip().lower() in ("true", "false", "sim", "não", "nao"):  # achado do Grok Bot, dante_silverhawk T000107
+            raise EngineError("BAD_PIECE", f"--public é o resumo público em texto (o que os de fora viram), não '{a.public}'")
         ev["public_summary"] = a.public
     if a.offscreen:
         ev["offscreen"] = True
@@ -393,8 +397,45 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
     return a.field, None, None
 
 
+REF_PREFIX = {"events": "", "facts": "f", "knowledge_changes": "k"}  # @n, @f<n>, @k<n> dentro do turno
+
+
+def _drop(c: Campaign, turn: dict, a) -> tuple:
+    """Tira o pedaço n de uma lista do turno; o montador só acrescentava e o GM corrigia o JSON à mão (achado do Grok Bot,
+    dante_silverhawk T000107). Quem cita o pedaço tirado recusa; quem cita um seguinte é renumerado."""
+    m = re.fullmatch(r"(\w+)\[(\d+)\]", a.item)
+    field, i = (m.group(1), int(m.group(2))) if m else (None, 0)
+    items = turn.get(field) if field and field not in ENGINE_FIELDS else None
+    if not isinstance(items, list) or i >= len(items):
+        raise EngineError("BAD_PIECE", f"drop <campo>[n]: um pedaço que está no turno (events[2], rumors[0]…), não '{a.item}'")
+    items.pop(i)
+    pre = REF_PREFIX.get(field)
+    if pre is None:
+        return field, i, None
+    ref = re.compile(rf"@{pre}(\d+)")
+    cited = []
+
+    def shift(node):
+        if isinstance(node, dict):
+            return {k: shift(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [shift(v) for v in node]
+        hit = ref.fullmatch(node) if isinstance(node, str) else None
+        if not hit or int(hit.group(1)) < i:
+            return node
+        if int(hit.group(1)) == i:
+            cited.append(node)
+        return f"@{pre}{int(hit.group(1)) - 1}"
+    new = shift(turn)
+    if cited:
+        raise EngineError("BAD_PIECE", f"drop {a.item}: outro pedaço cita {cited[0]}; troque a citação com set antes")
+    turn.clear()
+    turn.update(new)
+    return field, i, None
+
+
 PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
-          "thread": _thread, "menu": _menu, "set": _set}
+          "thread": _thread, "menu": _menu, "set": _set, "drop": _drop}
 
 
 def header_line(c: Campaign, turn: dict) -> str:
@@ -494,6 +535,10 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             field, index, file = PIECES[a.piece](c, turn, a)
         except EngineError as exc:
             raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}; nada gravado") from None
+        if a.piece == "drop":  # o pedaço tirado sai da origem e os seguintes do mesmo campo descem um
+            origin = [dict(o, index=o["index"] - 1) if o["field"] == field and (o["index"] or 0) > index else o
+                      for o in origin if (o["field"], o["index"]) != (field, index)]
+            field, index = "drop", None
         origin.append({"line": n, "text": text, "field": field, "index": index, "file": file})
     if not origin:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
@@ -510,8 +555,15 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             rep.warnings = warnings
             raise ValidationFailed(rep)
     c.write_now(rel, turn)
+    if turn.get("narrative"):  # a auditoria da narração antes do selo, que depois do apply não se corrige (achado do Grok Bot, dante T000107)
+        from .narration import audit_turn, with_menu
+
+        probe = dict(turn, narrative=with_menu(turn) or turn["narrative"])
+        warnings = warnings + [{"code": "NARRATION", "message": f"{ch['code']}: {ch['note']} (corrija com set narrative antes do apply)",
+                                "where": rel} for ch in audit_turn(c, probe)["checks"] if not ch["ok"]]
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
-    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "pending": errors, "warnings": warnings,
+    refs = [f"@{i} {e.get('type')} «{' '.join(str(e.get('summary') or '').split()[:6])}»" for i, e in enumerate(turn.get("events") or [])]
+    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
 
 

@@ -263,8 +263,9 @@ class CheckProvenanceTest(SandboxCase):
 
     def test_margin_band_measures_the_scale(self):
         """A folga mede a escala (rules/checks.json#margin_bands; dev/playtest/bench_escala.py P1): a margem diz quanto o
-        sucesso entrega. Ana INT 14 (+2) contra CD 12 rola (mesma faixa da tarefa)."""
-        for die, band in ((12, "raspando"), (15, "limpo"), (20, "com sobra")):
+        sucesso entrega. Ana INT 14 (+2) contra CD 12 rola (mesma faixa da tarefa). Raspando é só 0–1 (decisão do autor,
+        2026-10-24, achado do Grok Bot dante_silverhawk T000107: +4 é sucesso normal)."""
+        for die, band in ((10, "raspando"), (11, "raspando"), (12, "limpo"), (20, "com sobra")):
             res = checks.run_check(self.c, PC, "INT", "threat:D", rng=scripted(die))
             self.assertEqual(res["roll"]["band"], band)
             self.assertIn(band, res["band"])

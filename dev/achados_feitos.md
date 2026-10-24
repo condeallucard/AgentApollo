@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-24 · Grok Bot, dante_silverhawk T000107–T000110 (`origin/mestre-grokbot` até `3666656`) · **7 achados**, em
+  `1f857e8` (registro `docs/research/grokbot_dante_t107_t110.md`; simulação `dev/playtest/leva38_sim.py`).
+  - **Raspando 0–1** (decisão do autor; `checks.json#margin_bands`, `gm/dice_and_oracle.md`).
+  - **Auditoria da narração antes do selo** (decisão do autor): `NARRATION` no `turn add`; o apply só acrescenta o menu
+    numa narração sem linha numerada (`MENU_APPENDED`; `narration.py#with_menu`).
+  - **Até 3 iniciativas fora de cena por tick** (decisão do autor; `social.json#npc_initiative.offstage_per_tick`,
+    `world.py#initiative_pick`; o recap igual).
+  - **`turn add drop <campo>[n]`** e a lista `@n tipo «resumo»`; **`--public true` recusado** (a dante tem o E000180 e
+    K0965–K0969 com "true": retcon no recado); README das flags.
+  - **`nomes_herdados`** na regra de mesa (`sm_rules.py#_heritage_exclusive`) e **`meta.retcon` + `retcon:`** no
+    `RELEASE_UNLOCK`. O ajudante `linhagem.py` foi para o `mestre-grokbot` (`085c6d4`).
+
 - 2026-10-23 · Grok Bot, revisão do `main` (`origin/mestre-grokbot` `6b852c2`…`281c4f8`, seção "Back-and-forth Demiurgus ↔
   Claude") · **as 8 decisões do autor (tomadas com o Grok) e 3 itens sem decisão**, em `6f8792a`.
   - **1. Rastro de liberação contida e do patrono:** `magic.json#trace.sources` (a contida lê como magia comum da

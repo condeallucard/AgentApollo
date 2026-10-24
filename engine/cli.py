@@ -131,7 +131,8 @@ def cmd_turn_add(args) -> int:
         res = turns.add_pieces(c, lines)
     except ValidationFailed as exc:
         return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
-    text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (f" · eventos {' '.join(res['events'])}" if res["events"] else "")]
+    text = [f"✅ {res['added']} pedaço(s) no {res['turn']}"]
+    text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo (achado do Grok Bot, dante T000107)
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou

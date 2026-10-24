@@ -168,6 +168,9 @@ def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None
     """Intransferível por alma (SM XI-5, 5-A): nativo nenhum carrega o poder nem a técnica pelo nome; o mundo apelida."""
     names = {str(p.get("name", "")).strip().lower() for p in (pc.get("abilities") or {}).get("heritage", []) or []
              if isinstance(p, dict) and p.get("name")}
+    # regra de mesa abre o NOME da técnica a quem carrega um traço dessas fontes, nunca a Herança em ficha de NPC
+    # (world/table_rules.json#nomes_herdados; achado do Grok Bot, dante_silverhawk T000110)
+    opened = {s for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []) or [] for s in r.get("nomes_herdados") or []}
     for cid, ch in chars.items():
         if ch.get("kind") == "pc":
             continue
@@ -175,6 +178,8 @@ def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None
         if ab.get("heritage"):
             rep.error("HERITAGE_NOT_PC", f"{cid}: abilities.heritage em ficha de NPC — a Herança é da alma do Reencarnado, intransferível (SM XI-5)",
                       c.character_path(cid))
+        if opened & {t.get("source") for t in ab.get("traits", []) or [] if isinstance(t, dict)}:
+            continue
         techs = {str(t.get("name") if isinstance(t, dict) else t).strip().lower() for t in ab.get("techniques", []) or []}
         for leak in sorted(techs & names):
             rep.error("HERITAGE_NOT_PC", f"{cid} conhece a técnica herdada '{leak}': nativo nenhum aprende, mesmo ensinado (SM XI-5)",

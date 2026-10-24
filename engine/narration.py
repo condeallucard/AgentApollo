@@ -47,6 +47,19 @@ def register_of(turn: dict, rules: dict) -> str:
     return "vida"
 
 
+def with_menu(turn: dict) -> str | None:
+    """A narração com o menu no fim, quando ela não traz nenhuma linha numerada; None = nada a acrescentar. Só acrescenta,
+    nunca reescreve: menu diferente do gravado fica no aviso MENU (decisão do autor, 2026-10-24; achado do Grok Bot,
+    dante_silverhawk T000107: o MENU só acusava depois do apply, com o turno selado)."""
+    text = turn.get("narrative") or ""
+    menu = turn.get("menu") or {}
+    if not text.strip() or not menu.get("options") or re.search(r"^\s*\d\.\s", text, re.M):
+        return None
+    free = str(menu.get("free") or "Outra ação (descreva)")
+    lines = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1)] + [free if re.match(r"\s*6\.\s", free) else f"6. {free}"]
+    return text.rstrip() + "\n\n" + "\n".join(lines)
+
+
 def audit_turn(c: Campaign, turn: dict) -> dict:
     rules = c.universe.rules("narration")
     text = turn.get("narrative") or ""
