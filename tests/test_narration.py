@@ -62,8 +62,12 @@ class NarrationAuditTest(SandboxCase):
 
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])
-        for code in ("MENU", "AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):
+        for code in ("AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):
             self.assertFalse(checks[code], code)
+        # sem nenhuma linha numerada o apply põe o menu no fim (decisão do autor, 2026-10-24); menu diferente segue reprovado
+        self.assertTrue(checks["MENU"])
+        wrong = self.audit(narrative=BAD + "\n\n1. Seguir outro rastro", player_input="pego a picada", mentions=[PC, "npc_bruno"])
+        self.assertFalse(wrong["MENU"])
 
     def test_agency_reads_only_the_narrator(self):
         """Achado do Grok Bot (dante_silverhawk T000057, T000067): «— Você pensa como um senhor» é o NPC falando, e a opção

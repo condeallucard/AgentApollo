@@ -82,8 +82,8 @@ da **falha crítica**). Margem 10+ sem o 20 é sucesso "com sobra", e −10
 sem o 1 é falha comum.
 
 **A folga mede a escala** (`rules/checks.json#margin_bands`): o sucesso
-rolado sai com a linha 📐 — 0–4 **raspando** (o mínimo, e aparece: custou
-fôlego, posição ou tempo) · 5–9 **limpo** · 10–19 **com sobra** (UMA coisa a
+rolado sai com a linha 📐 — 0–1 **raspando** (o mínimo, e aparece: custou
+fôlego, posição ou tempo) · 2–9 **limpo** · 10–19 **com sobra** (UMA coisa a
 mais, que a ficção escolhe) · 20+ **escala** (muda a categoria). Narre a
 faixa, nem mais nem menos; a folga entrega mais do que a ficha já faz, nunca
 efeito novo. Vale no `check` e no `attack` (no golpe, também no dano:

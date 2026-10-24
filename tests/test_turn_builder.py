@@ -115,6 +115,58 @@ class TurnBuilderTest(SandboxCase):
                 self.assertIn(code, [e["code"] for e in errs])
                 self.assertIn(hint, " ".join(e["message"] for e in errs))
 
+    def test_wrong_piece_is_fixed_without_hand_editing_the_json(self):
+        """Achado do Grok Bot (dante_silverhawk T000107): o `turn add` só acrescentava; o rumor com o @n errado foi
+        corrigido no JSON à mão. `set` aceita caminho com índice, `drop` tira o pedaço e renumera o @n dos seguintes, e a
+        saída lista todos os eventos do turno com o @n."""
+        tid, rel = self.new("conto à vila o que houve")
+        res = turns.add_pieces(self.c, ['event social "Ana fala com Bruno na praça" --witnesses npc_bruno',
+                                        'event world "a feira enche a praça" --offscreen --location loc_vila',
+                                        'event social "Carla escuta tudo da janela" --witnesses npc_carla',
+                                        'rumor "Ana anda atrás dos lobos" --origin loc_vila --event @0'])
+        self.assertEqual(res["refs"][2], "@2 social «Carla escuta tudo da janela»")
+        turns.add_pieces(self.c, ["set rumors[0].about_event @2"])
+        self.assertEqual(self.c.load(rel)["rumors"][0]["about_event"], "@2")
+        turns.add_pieces(self.c, ["drop events[1]", "npc npc_carla \"conta à vizinha\""])
+        turn = self.c.load(rel)
+        self.assertEqual([e["summary"] for e in turn["events"]], ["Ana fala com Bruno na praça", "Carla escuta tudo da janela"])
+        self.assertEqual(turn["rumors"][0]["about_event"], "@1")  # renumerado com o evento
+        self.assertEqual(turn["npc_decisions"][0]["perceived"], ["@1"])
+        with self.assertRaises(EngineError) as ctx:  # quem cita o pedaço tirado recusa o lote
+            turns.add_pieces(self.c, ["drop events[1]"])
+        self.assertIn("cita @1", ctx.exception.message)
+        with self.assertRaises(EngineError):
+            turns.add_pieces(self.c, ["drop events[9]"])
+        turns.add_pieces(self.c, ['event social "um erro" --witnesses npc_bruno', "drop events[2]", "set narrative 'Carla conta.'"])
+        self.assertEqual(len(self.c.load(rel)["events"]), 2)  # tirado no mesmo lote em que entrou
+        apply_turn(self.reopen(), tid)
+
+    def test_public_takes_the_summary_text_not_a_flag(self):
+        """Achado do Grok Bot (dante_silverhawk T000107): `--public true` gravava "true" como resumo público."""
+        with self.assertRaises(EngineError) as ctx:
+            self.new()
+            turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --public true'])
+        self.assertIn("resumo público", ctx.exception.message)
+
+    def test_narration_audit_comes_before_the_seal_and_the_menu_is_appended(self):
+        """Achado do Grok Bot (dante_silverhawk T000107): o MENU só acusava depois do apply, com o turno selado. Decisão do
+        autor (2026-10-24): o turn add mostra a auditoria antes; o apply só acrescenta o menu no fim de uma narração sem
+        linha numerada, e menu diferente do gravado é só aviso."""
+        menu = 'menu "Ir ao vau" "Falar com Carla" "Pedir ajuda a Bruno" "Voltar à praça" "Esperar a noite"'
+        tid, rel = self.new()
+        res = turns.add_pieces(self.c, [menu, "set narrative 'Bruno coça a barba, olha a estrada e diz que os lobos vêm do vau.'"])
+        self.assertNotIn("MENU", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NARRATION"))
+        self.assertIn("MENU_APPENDED", [w["code"] for w in res["warnings"]])
+        res = apply_turn(self.reopen(), tid)
+        text = self.reopen().load(rel)["narrative"]
+        self.assertTrue(text.startswith("Bruno coça a barba"))
+        self.assertTrue(text.endswith("4. Voltar à praça\n5. Esperar a noite\n6. Outra ação (descreva)"))
+        tid, rel = self.new("e agora?")
+        res = turns.add_pieces(self.c, [menu, "set narrative 'Bruno espera.\n\n1. Ir ao vau\n2. Falar com a Carla'"])
+        self.assertIn("MENU: faltam", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NARRATION"))
+        apply_turn(self.reopen(), tid)
+        self.assertTrue(self.reopen().load(rel)["narrative"].endswith("2. Falar com a Carla"))  # menu diferente: o texto fica
+
     def test_old_rumor_piece_takes_days_ago_or_a_day(self):
         """Achado do Grok Bot (dante_silverhawk T000010): rumor antigo pelo montador, --since -N (dias atrás) ou o dia."""
         tid, rel = self.new("o que se conta na vila")

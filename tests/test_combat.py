@@ -182,7 +182,7 @@ class AttackTest(CombatCase):
 
     def test_hit_margin_measures_the_scale(self):
         """A folga mede a escala também no golpe (rules/checks.json#margin_bands; bench_escala P1): Lilia +4 vs CA 13."""
-        for die, band in ((10, "raspando"), (15, "limpo")):
+        for die, band in ((10, "raspando"), (11, "limpo"), (15, "limpo")):  # raspando 0–1 (decisão do autor, 2026-10-24)
             res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(die))
             self.assertEqual(res["rolls"][0]["band"], band)
             self.assertIn(f"📐 {band}", res["line"])

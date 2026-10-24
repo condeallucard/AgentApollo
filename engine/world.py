@@ -342,10 +342,38 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     return [(n, n in present) for n in due if c.character(n) and c.character(n).get("status") != "dead"]
 
 
-def initiative_lines(c: Campaign, pairs: list[tuple[str, bool]]) -> list[str]:
-    return [f"Iniciativa vencida: {npc} age em cena (está presente) (skill rpg-npc-act)" if in_scene else
-            f"Iniciativa vencida: {npc} age fora de cena — lance: {initiative_move(c, npc)[1]}; cite o motivo (--motive ou "
-            f"--uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)" for npc, in_scene in pairs]
+def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> tuple[list[tuple[str, bool]], int]:
+    """Fora de cena, até rules/social.json#npc_initiative.offstage_per_tick por tick: primeiro quem tem plano ou prazo, depois
+    quem decidiu há mais tempo; as outras seguem vencidas e voltam no tick seguinte, sem gravar nada. Em cena e com agenda
+    (SCH) vencida sempre aparecem, fora da conta (decisão do autor, 2026-10-24; achado do Grok Bot, dante_silverhawk T000107:
+    10 vencidas num salto de dois dias; Dungeon World, "think offscreen": o mundo se move, nem todo mundo é chamado).
+    Agenda vencida: a que segue pendente com o dia passado e a que disparou depois de ``since`` (o começo do tick)."""
+    cap = (c.universe.rules("social").get("npc_initiative") or {}).get("offstage_per_tick")
+    today = c.today()
+    since = today - 1 if since is None else since
+    sched = c.load("agent_state/world.json", {}).get("scheduled", []) or []
+    actors = lambda s: (s.get("event") or {}).get("actors") or []  # noqa: E731
+    day = lambda s: int(s.get("day", 10**9))  # noqa: E731
+    overdue = {a for s in sched if s.get("status") == "due" or (s.get("status") == "pending" and day(s) <= today)
+               or (s.get("status") == "done" and since < day(s) <= today) for a in actors(s)}
+    deadline = {a for s in sched if s.get("status") in ("pending", "due") for a in actors(s)}
+
+    def rank(npc: str) -> tuple:
+        st = c.load(f"agent_state/{npc}.json", {})
+        return (not (npc in deadline or st.get("plan")), (st.get("last_decision") or {}).get("turn") or "", npc)
+    queue = sorted((n for n, here in pairs if not here and n not in overdue), key=rank)
+    keep = set(queue[:cap] if cap else queue)
+    return [p for p in pairs if p[1] or p[0] in overdue or p[0] in keep], len(queue) - len(keep)
+
+
+def initiative_lines(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> list[str]:
+    shown, waiting = initiative_pick(c, pairs, since)
+    lines = [f"Iniciativa vencida: {npc} age em cena (está presente) (skill rpg-npc-act)" if in_scene else
+             f"Iniciativa vencida: {npc} age fora de cena — lance: {initiative_move(c, npc)[1]}; cite o motivo (--motive ou "
+             f"--uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)" for npc, in_scene in shown]
+    if waiting:
+        lines.append(f"Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): {waiting}")
+    return lines
 
 
 def next_initiative_day(npc: str, day: int, interval: int) -> int:
@@ -513,7 +541,7 @@ def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int
         c.stage("agent_state/world.json", ws)
     before = initiative_due(c, end_abs, start_minute)
     return {"events": events, "knowledge": [], "report": report,
-            "pending": pending + initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before])}
+            "pending": pending + initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before], end_abs - 1)}
 
 
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
@@ -591,7 +619,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         c.stage("world/rumors.json", rumors)
 
     # pendências que pedem decisão do agente
-    pending += initiative_lines(c, initiative_due(c, end_abs, int(end_clock.get("minute", 0))))
+    pending += initiative_lines(c, initiative_due(c, end_abs, int(end_clock.get("minute", 0))), start_abs)
     pending += anomaly_reaction_due(c)
     pending += monopoly_reaction_due(c)
     pending += attraction_reaction_due(c)

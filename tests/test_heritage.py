@@ -72,6 +72,15 @@ class HeritageTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "total")
 
+    def test_approved_retcon_fixes_the_stage_without_a_fake_milestone(self):
+        """Achado do Grok Bot (dante_silverhawk T000110): o estágio corrigido por decisão do autor (o efeito declara a natureza,
+        release_stages.contida.effect) só passava com um 'marco:medio:…' que não houve. Como na promoção de rank, o
+        /retcon aprovado (turno meta.retcon com 'retcon:<motivo>') corrige a ficha sem marco; fora dele, segue o marco."""
+        fix = op("rules", "set", PCF, "abilities.heritage", stage("inicial"), reason="retcon:o efeito declara a natureza (decisão do autor)")
+        self.assert_refused("RELEASE_UNLOCK", intent={"type": "meta.review"}, state_changes=[fix])
+        self.play(intent={"type": "meta.retcon"}, state_changes=[fix])
+        self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "inicial")
+
     def test_locked_trait_waits_for_its_milestone(self):
         """traits[].locked_until (achado do Grok Bot, dante_silverhawk T000005: a Usurpação, travada até o marco médio, ficava
         num campo que o engine ignorava e acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,
@@ -392,6 +401,24 @@ class AnchorAbsorbLendTest(SandboxCase):
                                                                    op("rules", "set", PCF, "stats.mana.current", 70)])
         res = self.play(state_changes=[op("rules", "set", NPCF, "status", "dead")])
         self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
+
+    def test_table_rule_opens_the_heritage_names_to_who_carries_the_gift(self):
+        """Achado do Grok Bot (dante_silverhawk T000110): a regra de mesa TR0001 manda o PC dar os nomes da obra aos seus
+        portadores, e o HERITAGE_NOT_PC recusava. A exceção é dado da campanha (world/table_rules.json, 'nomes_herdados': as
+        fontes de traço cujo portador pode usar o nome da técnica herdada); o sistema não muda: sem a regra, ou sem o dom,
+        segue recusado, e a Herança em ficha de NPC nunca passa."""
+        reserve = op("rules", "set", PCF, "stats.mana.reserved", [{"to": "npc_varek", "trait": "letra_a", "amount": 30}])
+        carrier, stranger = character("npc_varek", name="Varek", traits=[GIFT]), character("npc_lis", name="Lis")
+        for ch in (carrier, stranger):
+            ch["abilities"]["techniques"] = [{"name": "Maré do Fim", "mechanics": {"initiative": 1}, "source": f"tutor:{PC}"}]
+        born = dict(intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, carrier), reserve,
+                                                                     op("rules", "set", PCF, "stats.mana.current", 70)])
+        self.assert_refused("HERITAGE_NOT_PC", **born)
+        rule = {"id": "TR0001", "scope": "mundo", "turn": "T", "text": "o PC dá os nomes da obra aos seus", "nomes_herdados": [f"dom:{PC}"]}
+        self.play(intent={"type": "meta.config"}, state_changes=[op("world", "set", "world/table_rules.json", "rules", [rule])])
+        self.play(**born)
+        self.assert_refused("HERITAGE_NOT_PC", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_lis.json", stranger)])
 
     def test_power_dial_floor_warns_below_it(self):
         res = self.play(intent={"type": "meta.config"}, config={"starting_power": "overpower"})

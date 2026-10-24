@@ -50,7 +50,7 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | Pedaço | Vai para | O engine preenche |
 |---|---|---|
 | `op <set\|inc\|append\|merge\|remove\|create> <alvo> [caminho] [valor]` · `--reason` `--by` (padrão `gm`) `--match JSON` `--from arq` | `state_changes` | arquivo: `pc_`/`npc_` → ficha, `fac_`, `quest_`, `loc_` (local da campanha), ou caminho (`agent_state/npc_x`, `threads.json`); ficha nova sem PV ganha o da regra (SM §6) |
-| `event <tipo> <resumo>` · `--actors` `--witnesses` `--location` `--importance` `--public` `--offscreen` `--extra JSON` `--fulfills SCH…` | `events` | ator = o do turno; local = o da cena do turno (fora de cena, nenhum); imprime o `@n` |
+| `event <tipo> <resumo>` · `--actors` `--witnesses` `--location` `--importance N` (inteiro 1–10; padrão 3, 7+ = épico) `--public "<o que os de fora viram>"` (texto, vira `public_summary`) `--offscreen` `--extra JSON` `--fulfills SCH…` | `events` | ator = o do turno; local = o da cena do turno (fora de cena, nenhum); a saída lista todo evento do turno como `@n tipo «começo do resumo»` |
 | `npc <id> <decisão>` · `--uses K…\|@k<n>` `--perceived` `--initiative` `--motive G…\|i1\|plano\|E…\|fac_…\|npc_…` `--keeps "<motivo>"` `--consent` `--agent-state JSON` `--fulfills SCH…` | `npc_decisions` | `perceived` = os eventos deste turno em que ele é ator ou testemunha; `@k<n>` vira o id do n-ésimo `know` do lote; iniciativa fora de cena cita o motivo do estado dele (`--uses` ou `--motive`, senão `NPC_NO_MOTIVE`) e deixa vetor até o PC (`NPC_NO_VECTOR`); depois do `NPC_STATIC`, a decisão parada volta sem `--keeps` (`NPC_STATIC_UNEXPLAINED`); em cena sem `--uses`, o aviso `NPC_MEMORY_IGNORED` lista o que o bloco 🫂 mostrou dele; quem decide (ou nasce no turno) citando outro NPC na ficha ou no que quer sem relação gravada ganha `NPC_TIE_UNRECORDED` |
 | `know <quem> <crença> --source …` · `--about` `--via` `--confidence` (padrão `high`) `--secret` `--false` `--fact` | `knowledge_changes` | — |
 | `fact <afirmação>` · `--about` `--tags` `--by` `--domain` `--secret` | `facts` | — |
@@ -59,10 +59,13 @@ Um pedaço na linha de comando, ou vários pela entrada padrão, um por linha (`
 | `thread <id> <título> --nature <n> --hook <…>` · `--clock N` `--cadence D` `--on-complete` `--related` | op `append` em `threads.json` | `status: active`, `filled: 0`, o próximo tique |
 | `menu <1> <2> <3> <4> <5>` · `--free` | `menu` | `6. Outra ação (descreva)` |
 | `set <campo> <valor>` · `--from arq` `--append` | qualquer outro campo do registro (`intent.summary`, `resolution`, `scene.location`, `memory.episodic`, `time.advance_minutes`, `narrative`…) | lista por vírgula em `mentions`, `scene.present`, `intent.targets`, `consulted`, `content_flags` |
+| `drop <campo>[n]` | tira o pedaço n do turno (`events[2]`, `rumors[0]`) | o `@n`/`@f<n>`/`@k<n>` dos seguintes desce um; quem cita o tirado recusa (troque com `set rumors[0].about_event @3`, caminho com índice) |
 
 Valor: JSON quando é JSON (`10`, `true`, `null`, `[...]`, `{...}`), senão texto; `"10"` entre aspas simples
 (`'"10"'`) força texto. Ids em lista: `a,b,c`. `rolls`, `casts` e `oracle` são do `check`/`roll`/`attack`/`cast`/
 `oracle --turn`. Ator, local e `perceived` saem no fim do lote, então a ordem das linhas não muda o turno.
+
+Com `narrative` no turno, o lote sai com a auditoria da narração (`NARRATION`: menu, 🎲, ids, agência…), que depois do apply não se corrige (o turno é selado); narração sem nenhuma linha numerada ganha o menu no fim pelo apply (`MENU_APPENDED`), e menu diferente do gravado fica só no aviso.
 
 `turn add --help` imprime esta tabela. Cada `turn new` e `turn add` imprime o **🧭 cabeçalho** do turno (📍 lugar ·
 🕰️ dia e período no fim do turno · 📅 até 4 agendados com `agenda`), que abre a narração (`policies/narration.md` §6).

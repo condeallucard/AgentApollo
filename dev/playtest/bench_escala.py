@@ -32,8 +32,8 @@ VERDICT: list[tuple[str, bool]] = []
 
 
 def band(margin: int) -> str:
-    """Naruto 32-6: 0–4 raspando · 5–9 limpo · 10–19 com sobra · 20+ escala."""
-    return BANDS[0 if margin < 5 else 1 if margin < 10 else 2 if margin < 20 else 3]
+    """A faixa da tabela (rules/checks.json#margin_bands; raspando 0–4 até 2026-10-24, 0–1 desde então)."""
+    return [b["name"] for b in rules["checks"]["margin_bands"]["bands"] if margin >= b["min"]][-1]
 
 
 def crit(name: str, ok: bool, detail: str) -> None:
