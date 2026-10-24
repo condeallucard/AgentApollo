@@ -4,18 +4,19 @@
   "plan": null,
   "intentions": [
     "Medir o herdeiro Silverhawk",
-    "Manter as casas menores divididas"
+    "Manter as casas menores divididas",
+    "Saber o que Ansgar sabe da estrada"
   ],
-  "mood": "cortês, mais duro",
+  "mood": "cortês, contrariado",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Depois da promessa, sorri como quem elogia e devolve ao herdeiro, diante do salão: promessa grande para herdeiro de uma manhã. E quando o senhor achar quem roubou, e se ele tiver casa maior que a sua?",
+    "turn": "T000143",
+    "decision": "Fica um instante sem sorrir; depois inclina a cabeça e concede diante do salão: bem dito, herdeiro; o portão dos Eurus guarda a paz do Sul e há de lembrar da promessa. Encerra a audiência. Não gira mais o anel",
     "uses_knowledge": [
-      "K1120"
+      "K1132"
     ]
   },
   "reflections": [],
-  "static_decisions": 1,
-  "last_appearance_turn": "T000142"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000143"
 }

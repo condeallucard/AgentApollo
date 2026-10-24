@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000142 servido: manhã do dia 19, audiência: contrato com Goldhart lido e selado, Dante dito herdeiro, prometeu que quem roubou a estrada vai responder. Mila falhou crítico ao ler Ansgar (ele guardou o rosto dela). Castelão devolve: e se o ladrão tiver casa maior? ESPERA resposta. Depois: fechar (sessão longa). Daniel quer 🎲 inline no texto.
-- **Escrito em:** 2026-10-24 21:22 UTC
+- **Próximo passo:** T000143 servido: castelão concedeu (persuasão 25 vs 16); Dante leu Ansgar (medo, olhou ao castelão) e viu-o mandar pajem pela porta lateral (saber de Mila/onde dorme a casa). Pátio do castelo: Hugo pergunta o que ele é agora na casa: ESPERA. Pendentes fora de cena: Clara, Greta, Isolde. Depois: fechar. 🎲 inline; deixar Daniel rolar leituras junto.
+- **Escrito em:** 2026-10-24 21:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

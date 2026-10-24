@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Um dia saber o que é a estrela",
-    "Não ser humilhado em público"
+    "Saber o lugar dele na casa do irmão",
+    "Um dia saber o que é a estrela"
   ],
-  "mood": "ferido, contido",
+  "mood": "ferido, perguntando",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Atrás do pai, de gibão e espada, ouve o pai dizer o irmão herdeiro diante dos Eurus; a mão fica no cabo da espada e o queixo duro; não diz nada, cumpre a palavra até o fim",
+    "turn": "T000143",
+    "decision": "No pátio do castelo, ao pé da escada, espera o irmão longe dos outros. Diz herdeiro, seco, sem veneno. Depois pergunta direto, de frente: e eu, o que sou agora, na tua casa?",
     "uses_knowledge": [
+      "K1135",
       "K1122"
     ]
   },
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000142",
+  "last_appearance_turn": "T000143",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

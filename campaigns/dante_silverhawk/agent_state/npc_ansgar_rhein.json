@@ -4,18 +4,19 @@
   "plan": null,
   "intentions": [
     "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
-    "Saber quem é a moça de branco"
+    "Saber quem é a moça de branco e onde a casa dorme"
   ],
-  "mood": "frio, alerta",
+  "mood": "com medo, frio",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Um passo atrás à esquerda, ouve a promessa sem mexer um músculo; mas sente o olhar fixo da moça de branco, devolve-o uma vez, frio, e guarda o rosto dela",
+    "turn": "T000143",
+    "decision": "Quando a audiência fecha, fala ao ouvido de um pajem e o manda pela porta lateral, depressa; quer saber quem é a moça de branco e onde a casa se aloja",
     "uses_knowledge": [
+      "K1133",
       "K1121"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000142"
+  "last_appearance_turn": "T000143"
 }

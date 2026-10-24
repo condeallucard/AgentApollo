@@ -2895,6 +2895,47 @@
         "day": 162018,
         "turn": "T000142"
       }
+    },
+    {
+      "belief": "No fim da audiência, Dante responde ao castelão que casa maior responde maior, pela paz e a ordem; o castelão concede e encerra; Ansgar manda um pajem pela porta lateral; no pátio, Hugo pergunta a Dante o que ele é agora na casa",
+      "about": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K1130",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Dante, herdeiro de uma manhã, fez o castelão dos Eurus recuar diante do salão",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000143"
+      }
     }
   ]
 }

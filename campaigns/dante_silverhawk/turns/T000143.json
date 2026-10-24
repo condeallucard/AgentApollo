@@ -1,0 +1,335 @@
+{
+  "turn": "T000143",
+  "session": "S0005",
+  "base_revision": 138,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 630
+  },
+  "player_input": "Ler Ansgar também. Firme e cortês: — Então a casa maior, responde maior, senhor. Quanto maior mais responsabilidade de manter a paz e a ordem. (Contexto: nobre maior, mais ligado à Coroa, pior o escândalo de uma casa grande que maltrata uma vila e os pobres.)",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante lê Ansgar no instante da promessa, por baixo da calma que enganou Mila",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_ansgar_rhein Enganação 12 (CAR 11, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 12 = passiva de quem resiste: npc_ansgar_rhein Enganação 12 (CAR 11, treino profissional +2) (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante responde que casa maior responde maior, com mais responsabilidade pela paz e ordem; subtexto: escândalo de casa grande que maltrata vila e pobres; sucesso: o castelão recua e aceita diante do salão",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 11,
+      "total": 25,
+      "margin": 9,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000044",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Intuição de Dante contra Ansgar: feito casual (CON 24 vs profissional, sem dado), com sobra: sem ser visto; lê o medo e o olhar ao castelão. Persuasão de Dante contra o castelão: CAR 1d20+11 = 14+11 = 25 vs CD 16, sucesso; o castelão concede. Sem outro dado: Ansgar, Aden, Edric e Hugo agem pelos quereres",
+  "npc_decisions": [
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Fica um instante sem sorrir; depois inclina a cabeça e concede diante do salão: bem dito, herdeiro; o portão dos Eurus guarda a paz do Sul e há de lembrar da promessa. Encerra a audiência. Não gira mais o anel",
+      "uses_knowledge": [
+        "K1132"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cortês, contrariado",
+        "intentions": [
+          "Medir o herdeiro Silverhawk",
+          "Manter as casas menores divididas",
+          "Saber o que Ansgar sabe da estrada"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Quando a audiência fecha, fala ao ouvido de um pajem e o manda pela porta lateral, depressa; quer saber quem é a moça de branco e onde a casa se aloja",
+      "uses_knowledge": [
+        "K1133",
+        "K1121"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "com medo, frio",
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "Saber quem é a moça de branco e onde a casa dorme"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Ao lado do filho, invisível aos outros, diz só para ele: o castelão te mediu e não gostou da medida; o do anel olhou para o senhor dele, não para ti",
+      "uses_knowledge": [
+        "K1010"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "calmo",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver quem quer o filho medido"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Assina com Ivo a cópia dos Goldhart, sem pressa; ao passar por Dante diz baixo: bem respondido, herdeiro; e vai à frente",
+      "uses_knowledge": [
+        "K1134"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Voltar à estalagem com o contrato selado",
+          "Responder ele mesmo à carta de Greta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "No pátio do castelo, ao pé da escada, espera o irmão longe dos outros. Diz herdeiro, seco, sem veneno. Depois pergunta direto, de frente: e eu, o que sou agora, na tua casa?",
+      "uses_knowledge": [
+        "K1135",
+        "K1122"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ferido, perguntando",
+        "intentions": [
+          "Saber o lugar dele na casa do irmão",
+          "Um dia saber o que é a estrela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Por baixo da calma que enganou Mila, Ansgar tem medo: o polegar aperta o anel de ferro até branquear; quando eu disse casa maior, ele não olhou para mim, olhou para o castelão, como quem pergunta se é com ele. Ansgar não me viu lendo",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "medium",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "O herdeiro Silverhawk respondeu diante do salão que casa maior responde maior, porque quanto maior mais responsabilidade de manter a paz e a ordem; o salão entendeu o resto: escândalo de casa grande que maltrata vila e pobres chega à Coroa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "O herdeiro Silverhawk disse diante do salão que casa maior responde maior; o castelão recuou diante dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante respondeu ao castelão que casa maior responde maior, pela paz e a ordem, e o castelão recuou diante do salão",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante, herdeiro de uma manhã, fez o castelão dos Eurus recuar diante do salão",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No fim da audiência, Ansgar falou ao ouvido de um pajem e o mandou depressa pela porta lateral",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No fim da audiência, Dante responde ao castelão que casa maior responde maior, pela paz e a ordem; o castelão concede e encerra; Ansgar manda um pajem pela porta lateral; no pátio, Hugo pergunta a Dante o que ele é agora na casa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_wishiru_cidade"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_wishiru_cidade",
+    "time_label": "Primavera 19, manhã",
+    "situation": "Fim da audiência do dia 19: o castelão concedeu diante do salão; Dante leu o medo de Ansgar e o viu mandar um pajem pela porta lateral; no pátio do castelo, Hugo pergunta a Dante o que ele é agora na casa",
+    "last_image": "Hugo ao pé da escada do castelo, de frente, esperando",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Como irmão: — O meu braço direito, se quiser. A casa precisa de quem comande homens, e você comanda.",
+      "Honesto: — Meu irmão. O resto a gente constrói, você decide quanto quer.",
+      "Dar-lhe uma missão: — O homem que comanda a estrada de Vila Alva. Os cinco e a estrada são teus.",
+      "Devolver: — O que você quer ser, Hugo? Me diz, e eu vejo o que posso dar.",
+      "Sério: — Hoje, o filho que segurou a palavra. Isso eu vi, e o pai viu."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_castelao_eurus",
+    "npc_ansgar_rhein",
+    "npc_edric",
+    "npc_hugo",
+    "npc_aden",
+    "npc_ivo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 139,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 670,
+    "label": "K450 Primavera 19, 11:10"
+  },
+  "assigned": {
+    "events": [
+      "E000201"
+    ],
+    "knowledge": [
+      "K1126",
+      "K1127",
+      "K1128",
+      "K1129",
+      "K1130",
+      "K1131",
+      "K1132",
+      "K1133",
+      "K1134",
+      "K1135",
+      "K1136"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T21:38:29+00:00",
+  "seal": "663a5cd539b91195b326ceb747696547d57350064404a3d2feef827e5200c3d1"
+}

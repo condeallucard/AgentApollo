@@ -49,19 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Na audiência do dia 19: ler o contrato, dizer herdeiro",
-    "Que a promessa de Dante saia sem nome"
+    "Voltar à estalagem com o contrato selado",
+    "Responder ele mesmo à carta de Greta"
   ],
-  "mood": "decidido",
+  "mood": "satisfeito",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Ouve a promessa na rua escura e fica um tempo calado. Depois: é promessa de herdeiro, não da casa; então diz sem nome nenhum e olhando para o castelão, nunca para o homem do anel. Ele que ouça o que quiser ouvir. E entra",
+    "turn": "T000143",
+    "decision": "Assina com Ivo a cópia dos Goldhart, sem pressa; ao passar por Dante diz baixo: bem respondido, herdeiro; e vai à frente",
     "uses_knowledge": [
-      "K1119",
-      "K1110"
+      "K1134"
     ]
   },
   "reflections": [
@@ -93,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000142",
+  "last_appearance_turn": "T000143",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

@@ -5172,6 +5172,65 @@
         "day": 162018,
         "turn": "T000142"
       }
+    },
+    {
+      "belief": "No fim da audiência, Dante responde ao castelão que casa maior responde maior, pela paz e a ordem; o castelão concede e encerra; Ansgar manda um pajem pela porta lateral; no pátio, Hugo pergunta a Dante o que ele é agora na casa",
+      "about": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K1126",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "Por baixo da calma que enganou Mila, Ansgar tem medo: o polegar aperta o anel de ferro até branquear; quando eu disse casa maior, ele não olhou para mim, olhou para o castelão, como quem pergunta se é com ele. Ansgar não me viu lendo",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "secret": true,
+      "id": "K1131",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000143"
+      }
+    },
+    {
+      "belief": "No fim da audiência, Ansgar falou ao ouvido de um pajem e o mandou depressa pela porta lateral",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1136",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000143"
+      }
     }
   ]
 }

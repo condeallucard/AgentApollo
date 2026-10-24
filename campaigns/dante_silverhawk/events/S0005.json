@@ -3285,6 +3285,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da audiência, Dante responde ao castelão que casa maior responde maior, pela paz e a ordem; o castelão concede e encerra; Ansgar manda um pajem pela porta lateral; no pátio, Hugo pergunta a Dante o que ele é agora na casa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000201",
+      "turn": "T000143",
+      "day": 162018,
+      "minute": 670,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
