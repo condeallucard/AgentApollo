@@ -10,20 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Treinar o Blut Vene até ficar firme sob golpe",
-    "Erguer o primeiro muro de Barreira",
-    "Guardar o rei",
-    "Um dia, o Anhaben"
+    "Guardar o Rei",
+    "Guardar o segredo do branco"
   ],
-  "mood": "concentrada",
+  "mood": "atenta",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Atrás do Rei, fixa os olhos em Ansgar para lê-lo enquanto Dante promete; não vê nada nele e manda ao Rei um sentir de calma, de pedra; e o olhar dela demorou demais, ele percebeu",
+    "turn": "T000144",
+    "decision": "Atrás do senhor, não diz nada; pelo laço manda um sentimento só: cautela, não contra Hugo, mas pelo que custa contar",
     "uses_knowledge": [
-      "K1123"
+      "K1141"
     ]
   },
   "reflections": [],

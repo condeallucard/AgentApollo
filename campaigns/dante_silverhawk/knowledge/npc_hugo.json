@@ -2936,6 +2936,45 @@
         "day": 162018,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "No pátio do castelo dos Eurus, Dante diz a Hugo: meu irmão, o resto a gente constrói; e abre a porta do branco a ele e à família. Hugo pergunta o que custa e o que é a estrela antes de responder",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K1138",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "No pátio do castelo, Dante me disse: meu irmão; o resto a gente constrói e eu decido quanto quero. E que se eu quiser ser do branco a porta está aberta, para qualquer um da família",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1140",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000144"
+      }
     }
   ]
 }

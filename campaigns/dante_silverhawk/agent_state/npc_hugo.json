@@ -10,19 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o lugar dele na casa do irmão",
-    "Um dia saber o que é a estrela"
+    "Saber o preço do branco antes de dizer sim ou não",
+    "Um dia saber o que é a estrela",
+    "Não ajoelhar cego ao irmão mais novo"
   ],
-  "mood": "ferido, perguntando",
+  "mood": "tocado, desconfiado",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000143",
-    "decision": "No pátio do castelo, ao pé da escada, espera o irmão longe dos outros. Diz herdeiro, seco, sem veneno. Depois pergunta direto, de frente: e eu, o que sou agora, na tua casa?",
+    "turn": "T000144",
+    "decision": "Fica um tempo calado; meu irmão o desarma mais que o salão. Ri curto, sem a taça para girar. Depois aperta: o branco é jurar a ti, foi o que o grandão disse; o filho mais velho ajoelha ao terceiro? E pergunta direto: antes de eu dizer sim ou não, me diz o que custa e o que é a estrela. Não peço tudo. Peço o bastante para não entrar cego",
     "uses_knowledge": [
-      "K1135",
-      "K1122"
+      "K1140",
+      "K1035",
+      "K1097"
     ]
   },
   "reflections": [

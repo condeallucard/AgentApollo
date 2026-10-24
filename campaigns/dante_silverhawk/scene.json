@@ -7,26 +7,26 @@
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Fim da audiência do dia 19: o castelão concedeu diante do salão; Dante leu o medo de Ansgar e o viu mandar um pajem pela porta lateral; no pátio do castelo, Hugo pergunta a Dante o que ele é agora na casa",
+  "situation": "Pátio do castelo, manhã do dia 19: Dante chamou Hugo de irmão e abriu a porta do branco à família; Hugo quer saber o preço e o que é a estrela antes de dizer sim ou não",
   "recent": [
-    "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda",
     "Dante responde a Hugo que o branco são os companheiros que juraram servir a estrela, família para ele, e que segredo protege quem se ama; a casa segue para a ceia no castelo dos Eurus, onde o castelão, que já ouviu o conto do fogo, volta-se para Dante",
     "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã",
     "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)",
-    "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora"
+    "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora",
+    "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não"
   ],
-  "last_image": "Hugo ao pé da escada do castelo, de frente, esperando",
+  "last_image": "Hugo de frente, sem a taça para girar, esperando a resposta",
   "pending_menu": {
     "options": [
-      "Como irmão: — O meu braço direito, se quiser. A casa precisa de quem comande homens, e você comanda.",
-      "Honesto: — Meu irmão. O resto a gente constrói, você decide quanto quer.",
-      "Dar-lhe uma missão: — O homem que comanda a estrada de Vila Alva. Os cinco e a estrada são teus.",
-      "Devolver: — O que você quer ser, Hugo? Me diz, e eu vejo o que posso dar.",
-      "Sério: — Hoje, o filho que segurou a palavra. Isso eu vi, e o pai viu."
+      "Contar o bastante: — A estrela sou eu, Hugo. O branco é carregar um pedaço dela. O resto vem quando você vier.",
+      "Preço honesto: — Custa o sangue e a lealdade. Você não ajoelha ao terceiro filho. Você fica ao lado do Rei.",
+      "Adiar com promessa: — Aqui não. Esta noite, longe do castelo, eu te mostro, e aí você decide.",
+      "Mostrar um sinal pequeno agora, só para ele ver (descreva o quê)",
+      "Devolver a pergunta: — Não precisa responder hoje. Só não feche a porta."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000143"
+    "served_turn": "T000144"
   },
   "pending_question": null,
-  "updated_turn": "T000143"
+  "updated_turn": "T000144"
 }

@@ -1214,6 +1214,24 @@
         "day": 162016,
         "turn": "T000135"
       }
+    },
+    {
+      "belief": "No pátio do castelo, meu filho chamou Hugo de irmão e lhe abriu a porta do branco, a ele e a qualquer um da família",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1142",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000144"
+      }
     }
   ]
 }

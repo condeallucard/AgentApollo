@@ -1,0 +1,171 @@
+{
+  "turn": "T000144",
+  "session": "S0005",
+  "base_revision": 139,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 670
+  },
+  "player_input": "Honesto: — Meu irmão. O resto a gente constrói, e você decide quanto quer. Se quiser virar do Branco a porta também está aberta. Para qualquer um da família.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Hugo reage pelo que sabe (K1035, K1097) e quer (G1 ferido, saber a estrela); oráculo recusado pelo engine (ORACLE_IS_CHOICE), decidido no papel do NPC",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Fica um tempo calado; meu irmão o desarma mais que o salão. Ri curto, sem a taça para girar. Depois aperta: o branco é jurar a ti, foi o que o grandão disse; o filho mais velho ajoelha ao terceiro? E pergunta direto: antes de eu dizer sim ou não, me diz o que custa e o que é a estrela. Não peço tudo. Peço o bastante para não entrar cego",
+      "uses_knowledge": [
+        "K1140",
+        "K1035",
+        "K1097"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "tocado, desconfiado",
+        "intentions": [
+          "Saber o preço do branco antes de dizer sim ou não",
+          "Um dia saber o que é a estrela",
+          "Não ajoelhar cego ao irmão mais novo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Atrás do senhor, não diz nada; pelo laço manda um sentimento só: cautela, não contra Hugo, mas pelo que custa contar",
+      "uses_knowledge": [
+        "K1141"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Guardar o Rei",
+          "Guardar o segredo do branco"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "No pátio do castelo, Dante me disse: meu irmão; o resto a gente constrói e eu decido quanto quero. E que se eu quiser ser do branco a porta está aberta, para qualquer um da família",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "No pátio do castelo, o senhor abriu a porta do branco ao irmão Hugo e a qualquer um da família",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "No pátio do castelo, meu filho chamou Hugo de irmão e lhe abriu a porta do branco, a ele e a qualquer um da família",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do castelo dos Eurus, Dante diz a Hugo: meu irmão, o resto a gente constrói; e abre a porta do branco a ele e à família. Hugo pergunta o que custa e o que é a estrela antes de responder",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Pátio do castelo, manhã do dia 19: Dante chamou Hugo de irmão e abriu a porta do branco à família; Hugo quer saber o preço e o que é a estrela antes de dizer sim ou não",
+    "last_image": "Hugo de frente, sem a taça para girar, esperando a resposta"
+  },
+  "menu": {
+    "options": [
+      "Contar o bastante: — A estrela sou eu, Hugo. O branco é carregar um pedaço dela. O resto vem quando você vier.",
+      "Preço honesto: — Custa o sangue e a lealdade. Você não ajoelha ao terceiro filho. Você fica ao lado do Rei.",
+      "Adiar com promessa: — Aqui não. Esta noite, longe do castelo, eu te mostro, e aí você decide.",
+      "Mostrar um sinal pequeno agora, só para ele ver (descreva o quê)",
+      "Devolver a pergunta: — Não precisa responder hoje. Só não feche a porta."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 140,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 675,
+    "label": "K450 Primavera 19, 11:15"
+  },
+  "assigned": {
+    "events": [
+      "E000202"
+    ],
+    "knowledge": [
+      "K1137",
+      "K1138",
+      "K1139",
+      "K1140",
+      "K1141",
+      "K1142"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T22:55:27+00:00",
+  "seal": "668833807809c2f68d54a2a41a0f4d41af497f3f7d409e2ad7d3458e6e0c713e"
+}
