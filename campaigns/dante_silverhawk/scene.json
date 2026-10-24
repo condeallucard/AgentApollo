@@ -1,32 +1,32 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "noite do dia 13, gabinete de Edric, véspera da partida a Wishiru",
+  "time_label": "madrugada do dia 14, pátio do Solar, a coluna para Wishiru se formando",
   "present": [
     "pc_dante",
     "npc_otto",
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Mago enforcado na ponte na manhã do dia 13; os cinco na estrada sob Hugo, na conta de Dante; Leon sabe pelos mercadores que o portão dos Eurus lucra com a estrada vazia e o castelo sabe (R4), e um mercador leva a Wishiru a notícia da forca; partida para Wishiru na madrugada do dia 14 com Otto e a coluna; Edric pergunta a Dante o que vai na carroça (Bastien, Ivo, a guia)",
+  "situation": "Dante desce ao pátio com Otto e Mila de branco (primeiros Echt do Lichtreich); a coluna para Wishiru se forma na névoa: Edric à frente, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Dante agora fala na mente dos dois pela ligação",
   "recent": [
-    "Dante manda Otto acordar as costureiras do Solar para fazer dois casacos brancos como o dele, com capa e capuz, antes da luz; depois fala com Otto e Mila juntos",
     "Dante diz a Otto e Mila que foram escolhidos por ele para algo que ainda não revela; o preço de cruzar a linha é lealdade suprema, a vida deles vira dele e o segredo é absoluto",
     "Aden confirma que Otto e Mila querem; Dante decide que a hora é agora e dá a cada um uma gota do próprio sangue, o Fragmento",
     "Dante deixa Otto e Mila dormirem, ajeita os dois em posição confortável e dorme também até a madrugada do dia 14",
-    "Dante manda Otto e Mila vestirem os casacos brancos e diz que servem ao Lichtreich, o Império da Luz, que é ele mesmo"
+    "Dante manda Otto e Mila vestirem os casacos brancos e diz que servem ao Lichtreich, o Império da Luz, que é ele mesmo",
+    "Dante desce ao pátio com Otto e Mila de branco e manda as ordens pela mente, pela ligação do Fragmento"
   ],
-  "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
+  "last_image": "Mila parada no patamar, de olhos semicerrados, contando a casa pela mana; Otto um meio degrau abaixo, a mão na estrela torta",
   "pending_menu": {
     "options": [
-      "Descer ao pátio com os dois de branco atrás: — Venham. Hoje a casa vê pela primeira vez.",
-      "Mandar os dois descerem antes e descer depois, sozinho: — Desçam. Eu chego quando a coluna estiver pronta.",
-      "Dar a Otto o primeiro serviço do Lichtreich: — Otto. Na estrada, você dorme perto da carroça do escrivão. O que ele disser quando acordar, você ouve primeiro.",
-      "Perguntar a Mila como sente a casa agora: — Mila. Quantos aqui têm mana que você não sabia que tinham?",
-      "Responder ao Otto sobre a cozinha: — Tem. E quem a manda és tu, quando houver casa."
+      "Dar o sinal de partida a Edric: — Pai. Estamos prontos.",
+      "Ouvir a dúvida do Otto e responder pela ligação: — Espada ou magia, tanto faz agora. Escolhe pelo que te dá vontade de acordar cedo.",
+      "Perguntar a Aden pela mente: — Pai, o capelão e o Leon. O que há neles?",
+      "Olhar o Mestre Ivo no salão e a carta no bolso dele, sem dizer nada.",
+      "Passar pela carroça da guia e ver o Bastien encapuzado antes de sair."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000120"
+    "served_turn": "T000121"
   },
   "pending_question": null,
-  "updated_turn": "T000120"
+  "updated_turn": "T000121"
 }

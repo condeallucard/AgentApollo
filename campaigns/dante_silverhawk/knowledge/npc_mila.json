@@ -1608,6 +1608,42 @@
         "day": 162013,
         "turn": "T000120"
       }
+    },
+    {
+      "belief": "Dante falou na minha cabeça sem voz: ler todos da casa pela mana e treinar sempre",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1021",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "Pela mana, quase toda a casa é chama baixa de gente comum; acima disso só o capelão Anselm, um pouco, e o senhor Leon, um pouco mais; Mestre Ivo é muito maior que todos, e Dante é sem fundo",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1022",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000121"
+      }
     }
   ]
 }

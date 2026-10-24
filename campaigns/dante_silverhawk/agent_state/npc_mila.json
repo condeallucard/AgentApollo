@@ -10,21 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Andar de branco à direita de Dante em Wishiru"
+    "Ler todos da casa pela mana",
+    "Treinar sempre"
   ],
-  "mood": "orgulhosa, contida",
+  "mood": "concentrada",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000120",
-    "decision": "Veste o casaco branco sem perguntar, prende a capa e ajeita a espada por cima do cinto branco; repete baixo a palavra Lichtreich",
+    "turn": "T000121",
+    "decision": "Para no patamar e lê a casa pela mana, de olhos semicerrados, contando um por um; devolve pela ligação um sim firme e a surpresa de achar o capelão e o senhor Leon acima dos outros",
     "uses_knowledge": [
       "K1015"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000119",
+  "last_appearance_turn": "T000121",
   "static_decisions": 0
 }

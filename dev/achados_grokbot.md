@@ -13,6 +13,22 @@
 
 ## Abertos
 
+### 2026-10-24 · T000120 · Rolagens sumiram da narração (erro do mestre)
+- Problema: no T000120 a rolagem da Greta (CAR 13 vs 16) foi só para o OOC, sem as linhas 🎲/⚙️ que AGENTS.md:131 e gm/checklist.md:13 pedem. O Daniel notou (t142u). Nada no fluxo trava isso: `apply`/`validate` não conferem se a narração mostrou as rolagens do turno.
+- Sugestão: o `apply` imprimir no fim um bloco "linhas para a narração" com as rolagens do turno (dice/log.jsonl filtrado por turn), para o mestre colar; ou o `narration_review` (ROLLS) rodar por padrão depois do apply.
+
+### 2026-10-24 · T000121 · ORACLE_IS_CHOICE com falso positivo
+- Problema: a pergunta "O Fragmento no sangue de Otto e Mila deixa Dante falar na mente deles?" foi recusada como escolha de NPC só por ter 'otto' + 'deixa', mas era fato do mundo (o que o dom faz). Precisei reescrever sem o nome.
+- Sugestão: no detector, não contar o verbo quando o sujeito da frase não é o NPC (ex.: 'deixa' com sujeito 'o Fragmento'); ou aceitar `--fact` para o mestre afirmar que é fato do mundo.
+
+### 2026-10-24 · T000121 · Poder novo do dom decidido por oráculo
+- Problema: "falar na mente dos portadores" não estava na ficha (distribuicao_da_alma nem linhagem_quincy); resolvi por oráculo incerto (d100=1, SIM excepcional) e gravei `fala_do_rei` nos traços. Funciona, mas é o mestre criando mecânica de dom por moeda; o sistema não diz se capacidades de dom podem nascer de oráculo.
+- Sugestão: regra explícita em gm/dice_and_oracle.md: capacidade nova de dom/traço vai ao jogador como decisão de mesa (TR) ou ao oráculo com registro no traço, nunca só na prosa.
+
+### 2026-10-24 · T000120/121 · scene.json desatualizado em silêncio
+- Problema: scene.time_label/situation ficaram no "noite do dia 13" por vários turnos; só o aviso TIME_LABEL_CLOCK apontou o rótulo, nunca a situação. Retomar a partir disso daria cena errada.
+- Sugestão: o `turn new` avisar quando scene.updated_turn > 3 turnos atrás do updated de situation, ou o builder pedir `set scene.situation` quando o relógio troca de dia.
+
 - 2026-10-24 · dante_silverhawk T000116 · **`schedule 14` virou dia absoluto 14 e disparou na hora.** O pedaço `schedule 14 "…casacos…" --at madrugada` (dia 14 da estação, véspera = dia 13) gravou `SCH0018` com `day: 14` e ele saiu já `done` no mesmo turno, como evento fora de cena E000184 com `day: 14` (os outros SCH usam o dia absoluto, ex.: SCH0016 `162013`). O README diz `<dia|+N|…>`, o que sugere dia do calendário. Sugestão: tratar o número simples como dia da estação corrente (ou recusar se for menor que o dia absoluto atual) em `engine/turns.py` (pedaço schedule).
 - 2026-10-24 · dante_silverhawk T000118 · **Echt nasce com Blut Vene, mas sem rank em Barreira.** Pelo §3.2 da pesquisa, o portador usa a técnica com o rank dele na disciplina que a hospeda; Otto e Mila não têm Barreira, então o "nasce com" vira técnica sem rank para usar. Decisão de mesa pendente (Daniel): o Echt começa com Barreira Iniciante só para o Blut Vene, ou Blut Vene fica dormente até treinar.
 

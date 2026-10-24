@@ -1,0 +1,224 @@
+{
+  "turn": "T000121",
+  "session": "S0005",
+  "base_revision": 116,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 280
+  },
+  "player_input": "Descer com os dois de branco atrás. Dizer a Otto para dormir perto da carroça do escrivão e Mila para tentar ler todos da casa. Também dizer que os dois devem treinar e Otto deve escolher uma magia ou espada para chegar no mínimo ao nível avançado. Tentar enviar isso como mana, pela ligação, sem falar. (t141u: falar mentalmente, como faz com Aden)",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante desce ao pátio com Otto e Mila de branco e manda as ordens pela mente, pela ligação do Fragmento"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A gota de sangue do Rei leva palavras de pensamento, de alma a alma, até os dois Echt?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a ficha diz que Dante os vê pelo Olhar do Rei e que eles sentem uso de mana, mas nada diz que a ligação carrega palavras; a fala de mente com Aden é do patrono, não do dom; é a primeira tentativa",
+      "roll": 1,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000031"
+    }
+  ],
+  "resolution": "Oráculo incerto d100=1: SIM excepcional, a ligação do Fragmento leva a fala de Dante à mente dos Echt, claras e com intenção; eles respondem só com o que sentem. Otto recebe as ordens (carroça do escrivão, treino, escolher espada ou magia até o Avançado); Mila lê a casa: Anselm e Leon acima do comum, Ivo muito acima",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Ao ouvir a voz do senhor dentro da cabeça tropeça um meio degrau; devolve pela ligação um sim inteiro e, por baixo, a dúvida de quem nunca escolheu nada para si: espada ou magia",
+      "uses_knowledge": [
+        "K1014"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "assustado e feliz",
+        "intentions": [
+          "Dormir perto da carroça do escrivão na estrada",
+          "Escolher espada ou magia e treinar até o Avançado"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Para no patamar e lê a casa pela mana, de olhos semicerrados, contando um por um; devolve pela ligação um sim firme e a surpresa de achar o capelão e o senhor Leon acima dos outros",
+      "uses_knowledge": [
+        "K1015"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "concentrada",
+        "intentions": [
+          "Ler todos da casa pela mana",
+          "Treinar sempre"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Desce atrás, visível só ao filho, e diz que a voz passou limpa, que da outra vez o filho levou anos para isso",
+      "uses_knowledge": [
+        "K0990"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Aden só acompanha o filho, como sempre",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/npc_mila.json",
+      "path": "abilities.traits[id=linhagem_quincy]",
+      "value": {
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "oráculo T000121: a gota leva palavras de pensamento até os Echt (SIM excepcional)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/npc_otto.json",
+      "path": "abilities.traits[id=linhagem_quincy]",
+      "value": {
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "oráculo T000121: a gota leva palavras de pensamento até os Echt (SIM excepcional)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante falou na minha cabeça sem voz: dormir na estrada perto da carroça do escrivão, treinar sempre e escolher uma magia ou a espada para chegar ao menos ao Avançado",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante falou na minha cabeça sem voz: ler todos da casa pela mana e treinar sempre",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Pela mana, quase toda a casa é chama baixa de gente comum; acima disso só o capelão Anselm, um pouco, e o senhor Leon, um pouco mais; Mestre Ivo é muito maior que todos, e Dante é sem fundo",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A gota de sangue do Rei leva palavras de pensamento, de alma a alma, até os dois Echt? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Pela ligação do Fragmento, Dante fala na mente de quem tem o sangue dele, sem voz; o portador ouve claro e só devolve o que sente, não palavras",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "linhagem_quincy",
+        "lichtreich"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "madrugada do dia 14, pátio do Solar, a coluna para Wishiru se formando",
+    "situation": "Dante desce ao pátio com Otto e Mila de branco (primeiros Echt do Lichtreich); a coluna para Wishiru se forma na névoa: Edric à frente, Hugo atrás com os cinco presos, a carroça da guia com Bastien encapuzado em sono raso, Mestre Ivo com a carta ao castelão; Dante agora fala na mente dos dois pela ligação",
+    "last_image": "Mila parada no patamar, de olhos semicerrados, contando a casa pela mana; Otto um meio degrau abaixo, a mão na estrela torta",
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dar o sinal de partida a Edric: — Pai. Estamos prontos.",
+      "Ouvir a dúvida do Otto e responder pela ligação: — Espada ou magia, tanto faz agora. Escolhe pelo que te dá vontade de acordar cedo.",
+      "Perguntar a Aden pela mente: — Pai, o capelão e o Leon. O que há neles?",
+      "Olhar o Mestre Ivo no salão e a carta no bolso dele, sem dizer nada.",
+      "Passar pela carroça da guia e ver o Bastien encapuzado antes de sair."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_otto",
+    "npc_mila",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 117,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 290,
+    "label": "K450 Primavera 14, 04:50"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1020",
+      "K1021",
+      "K1022"
+    ],
+    "facts": [
+      "F0077",
+      "F0078"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T06:43:33+00:00",
+  "seal": "092e62e4faf254df384dcfd10f6a79f3b8725bc653fc841854dba5830ebe5b68"
+}

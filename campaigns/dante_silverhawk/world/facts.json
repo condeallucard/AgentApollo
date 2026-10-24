@@ -1401,6 +1401,37 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0077",
+      "statement": "A gota de sangue do Rei leva palavras de pensamento, de alma a alma, até os dois Echt? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000121",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0078",
+      "statement": "Pela ligação do Fragmento, Dante fala na mente de quem tem o sangue dele, sem voz; o portador ouve claro e só devolve o que sente, não palavras",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "linhagem_quincy",
+        "lichtreich"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000121",
+        "day": 162013,
+        "by": "event"
+      }
     }
   ]
 }

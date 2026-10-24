@@ -1200,6 +1200,24 @@
         "day": 162013,
         "turn": "T000120"
       }
+    },
+    {
+      "belief": "Dante falou na minha cabeça sem voz: dormir na estrada perto da carroça do escrivão, treinar sempre e escolher uma magia ou a espada para chegar ao menos ao Avançado",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1020",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000121"
+      }
     }
   ]
 }

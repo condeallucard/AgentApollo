@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000120 servido (dia 14, ~04:40, quarto de Dante): Otto e Mila de branco, nome Lichtreich (Império da Luz = Dante) dado; menu aberto (descer ao pátio etc.). Fragmento dado no T000118 (Echt, TR0001); Blut Vene desperto no Iniciante (TR0001 echt_desperto); sonho só deu conhecimento. Greta falhou em pôr Hugo à frente (Hugo atrás com os cinco); Ivo leva a carta ao castelão; Bastien encapuzado sob o sono raso de Aden. PRÓXIMO TURNO: atualizar scene.time_label/situation/last_image (ainda dizem noite do dia 13, TIME_LABEL_CLOCK). Otto: Letra futura (Balance ou Miracle) a decidir. Achados abertos em dev/achados_grokbot.md.
-- **Escrito em:** 2026-10-24 06:29 UTC
+- **Próximo passo:** T000121 servido (dia 14, ~04:50, pátio do Solar): Dante fala na mente de Otto e Mila pela ligação (fala_do_rei, oráculo d100=1); Otto vai dormir perto da carroça do escrivão e deve escolher espada ou magia até o Avançado; Mila leu a casa (Anselm e Leon acima do comum, Ivo muito acima). Coluna pronta para Wishiru; menu aberto (sinal de partida etc.). Mostrar 🎲/⚙️ na narração (Daniel t142u). Pendências do Daniel após 20h: achados em dev/achados_grokbot.md, Letra do Otto, marco do Fragmento.
+- **Escrito em:** 2026-10-24 06:43 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

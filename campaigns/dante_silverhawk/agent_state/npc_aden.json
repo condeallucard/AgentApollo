@@ -18,8 +18,8 @@
     "day": 162014
   },
   "last_decision": {
-    "turn": "T000120",
-    "decision": "Assiste do canto, de olhos fechados, e diz ao filho que o nome é bom porque luz é o que se dá",
+    "turn": "T000121",
+    "decision": "Desce atrás, visível só ao filho, e diz que a voz passou limpa, que da outra vez o filho levou anos para isso",
     "uses_knowledge": [
       "K0990"
     ]
@@ -42,7 +42,7 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000120",
+  "last_appearance_turn": "T000121",
   "last_blessing_turn": "T000116",
   "static_decisions": 0
 }
