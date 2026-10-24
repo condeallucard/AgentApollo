@@ -707,6 +707,24 @@
         "day": 162010,
         "turn": "T000102"
       }
+    },
+    {
+      "belief": "Hugo interrogou Bastien no marco do riacho e não arrancou nada; Bastien disse que em Wishiru o matam",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:guardas de Hugo na cozinha",
+      "id": "K0988",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000113"
+      }
     }
   ]
 }

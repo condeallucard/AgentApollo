@@ -15,16 +15,15 @@
   ],
   "mood": "satisfeita, de lanterna na mão",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (fazer o trabalho bem e calada): deita entre os fardos, toma a mula sem tocar o homem e acha a guia no forro da capa",
-    "uses_knowledge": [
-      "K0866"
-    ]
+    "turn": "T000113",
+    "decision": "Fazendo a ronda, ouve de uma criada de Greta que a senhora não iria ao conselho e que Isolde não passaria da porta dela",
+    "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000107"
+  "last_appearance_turn": "T000107",
+  "static_decisions": 1
 }

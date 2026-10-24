@@ -1,0 +1,230 @@
+{
+  "turn": "T000113",
+  "session": "S0005",
+  "base_revision": 108,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1140
+  },
+  "player_input": "Opção 1: — Bastien vai conosco, encapuzado na carroça. Em Wishiru, quem paga o escrivão vai querer saber onde ele está.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz ao pai que Bastien vai a Wishiru encapuzado na carroça, porque quem paga o escrivão vai querer saber onde ele está"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Edric aceita levar Bastien encapuzado; Otto traz capuz e corda; Aden, sem pedido, põe a alma do escrivão para dormir raso até Wishiru; Isolde e Mila sabem de coisas por terceiros; Clara nada",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Aceita: Bastien vai na carroça da guia, encapuzado, Otto no varal e Mila atrás; ninguém da coluna diz o nome dele na estrada; em Wishiru, quem perguntar pelo escrivão se mostra",
+      "uses_knowledge": [
+        "K0935"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "grave, decidido",
+        "intentions": [
+          "Ver quem em Wishiru pergunta pelo escrivão"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Entra sem som com o capuz de lã crua e a corda curta já na mão, antes de ser chamado",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento, calado"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Oferece sem pedido: põe a alma de Bastien para dormir raso até a ponte de Wishiru",
+      "uses_knowledge": [
+        "K0930"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Nada visível: pergunta à criada de Greta o que se disse no gabinete e recebe só que se parte de madrugada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Ouve na cozinha, dos guardas de Hugo, que Bastien não abriu a boca no marco do riacho e disse que em Wishiru o matam",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "E000167"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fazendo a ronda, ouve de uma criada de Greta que a senhora não iria ao conselho e que Isolde não passaria da porta dela",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "E000047"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden pôs a alma de Bastien para dormir raso até avistar Wishiru: na estrada ele não grita nem chama ninguém",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Bastien vai a Wishiru encapuzado na carroça da guia, Otto no varal e Mila atrás; em Wishiru, quem perguntar por ele se mostra",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Bastien vai a Wishiru encapuzado na carroça da guia; eu no varal, Mila atrás; ninguém diz o nome dele na estrada",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Hugo interrogou Bastien no marco do riacho e não arrancou nada; Bastien disse que em Wishiru o matam",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:guardas de Hugo na cozinha"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Greta disse que não iria ao conselho e que Isolde não passaria da porta dela",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:uma criada de Greta"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Aden, sem ser pedido, põe a alma de Bastien para dormir raso até avistar Wishiru: ele respira, come e obedece, mas não grita nem chama ninguém na estrada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "public_summary": "Ninguém viu nada; só Dante vê Aden",
+      "blessing": {
+        "size": "pequena",
+        "what": "A alma de Bastien dorme raso até ele avistar as muralhas de Wishiru: não grita nem chama ninguém na estrada; passageira, acaba à vista da cidade"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Ficar com Otto: — Otto. Fica. Antes da estrada, quero falar contigo a sós.",
+      "Chamar Mila da porta: — Mila. Quantos nesta casa sabem que o escrivão vai conosco?",
+      "Perguntar a Edric sobre Wishiru: — Pai, no castelo dos Eurus, quem fala primeiro: o senhor ou o castelão?",
+      "Chamar Mestre Ivo antes da partida: — Mestre Ivo, o senhor conhece a casa do castelão. Quem lá fala pela Casa de Contas?",
+      "Descer até Bastien antes do capuz: — Amanhã você vê Wishiru outra vez. Pense, até lá, em quem vai perguntar por você."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 109,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1155,
+    "label": "K450 Primavera 13, 19:15"
+  },
+  "assigned": {
+    "events": [
+      "E000182"
+    ],
+    "knowledge": [
+      "K0983",
+      "K0984",
+      "K0985",
+      "K0986",
+      "K0987",
+      "K0988",
+      "K0989"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T04:52:03+00:00",
+  "seal": "f72353efea5a9f00b0c27f4d43b5b3d8eaf61130f05c8de2c1d394d8d5fbdab2"
+}

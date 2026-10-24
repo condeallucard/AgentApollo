@@ -49,18 +49,17 @@
     "current_step": 4
   },
   "intentions": [
-    "Partir a Wishiru na madrugada do dia 14",
-    "Nomear Dante sem ser comprado"
+    "Ver quem em Wishiru pergunta pelo escrivão"
   ],
   "mood": "grave, decidido",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000107",
-    "decision": "Pela trajetória (ir a Wishiru sabendo o que o castelão fez): fecha o conselho, conta os termos a Clara, dá o sinal da corda e prepara a partida para o dia 14 perguntando a Dante o que vai na carroça",
+    "turn": "T000113",
+    "decision": "Aceita: Bastien vai na carroça da guia, encapuzado, Otto no varal e Mila atrás; ninguém da coluna diz o nome dele na estrada; em Wishiru, quem perguntar pelo escrivão se mostra",
     "uses_knowledge": [
-      "K0169"
+      "K0935"
     ]
   },
   "reflections": [

@@ -12,18 +12,17 @@
   "intentions": [
     "Levar a coluna de volta inteira"
   ],
-  "mood": "cansado, calado",
+  "mood": "atento, calado",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (guiar e calar): fica com os cavalos rio acima e guia a volta de noite",
-    "uses_knowledge": [
-      "K0830"
-    ]
+    "turn": "T000113",
+    "decision": "Entra sem som com o capuz de lã crua e a corda curta já na mão, antes de ser chamado",
+    "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000107"
+  "last_appearance_turn": "T000107",
+  "static_decisions": 0
 }

@@ -15,14 +15,12 @@
   ],
   "mood": "inquieta, contida",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Pela trajetória (velar o filho de longe): espera na escada da ala nova com a vela e só o olha subir",
-    "uses_knowledge": [
-      "K0704"
-    ]
+    "turn": "T000113",
+    "decision": "Ouve na cozinha, dos guardas de Hugo, que Bastien não abriu a boca no marco do riacho e disse que em Wishiru o matam",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -35,5 +33,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000102"
+  "last_appearance_turn": "T000102",
+  "static_decisions": 1
 }

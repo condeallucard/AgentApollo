@@ -21,15 +21,12 @@
   ],
   "mood": "excluída, atenta",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Pela trajetória (saber o que se decide sobre a casa dela; a palavra de Dante de contar no mesmo dia): espera no jardim e olha Dante ao sair",
-    "uses_knowledge": [
-      "K0900",
-      "K0823"
-    ]
+    "turn": "T000113",
+    "decision": "Nada visível: pergunta à criada de Greta o que se disse no gabinete e recebe só que se parte de madrugada",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -58,5 +55,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000107"
+  "last_appearance_turn": "T000107",
+  "static_decisions": 1
 }

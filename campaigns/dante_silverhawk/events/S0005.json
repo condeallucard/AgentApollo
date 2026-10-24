@@ -2847,6 +2847,33 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sem ser pedido, põe a alma de Bastien para dormir raso até avistar Wishiru: ele respira, come e obedece, mas não grita nem chama ninguém na estrada",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "public_summary": "Ninguém viu nada; só Dante vê Aden",
+      "blessing": {
+        "size": "pequena",
+        "what": "A alma de Bastien dorme raso até ele avistar as muralhas de Wishiru: não grita nem chama ninguém na estrada; passageira, acaba à vista da cidade"
+      },
+      "id": "E000182",
+      "turn": "T000113",
+      "day": 162012,
+      "minute": 1155,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
