@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000138 servido: fim da manhã do dia 18. Edric guardou o lacre do convite com a guia. Treino 4h no quarto sob barreira de Dante: Otto vento 12/20, Mila barreira 12/20; Dante vento/barreira +2 (ensino). O arco de reishi é técnica da Terra (TR0001); Daniel pediu arco de Vento: pendente decisão de mesa se quiser. À noite ceia no castelo (SCH), audiência dia 19 de manhã. Mostrar 🎲/⚙️.
-- **Escrito em:** 2026-10-24 18:22 UTC
+- **Próximo passo:** T000139 servido: tarde do dia 18, estábulo. Edric deu as regras da ceia (só ele fala de negócio; ninguém diz Ansgar; Hugo de gibão; Mila guarda do herdeiro; Otto na carroça; Ivo longe). Bastien deu os sinais de Ansgar (dedos de cera verde, anel de ferro no polegar, um passo atrás à esquerda do castelão). Hugo pergunta a Dante o que é o branco: ESPERA resposta. Depois: ceia no castelo (SCH dia 18 noite). Daniel: seguir até algo exigir Dante. Mostrar 🎲/⚙️.
+- **Escrito em:** 2026-10-24 18:28 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

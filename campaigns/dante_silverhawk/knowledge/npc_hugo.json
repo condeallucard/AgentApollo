@@ -2729,6 +2729,44 @@
         "day": 162014,
         "turn": "T000125"
       }
+    },
+    {
+      "belief": "À tarde, no estábulo da estalagem, Dante diz a Hugo que na ceia ele vai como filho da casa, não como guarda",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000197",
+      "confidence": "high",
+      "id": "K1085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "O pai mandou: na ceia do castelo vou como filho, de gibão e espada, não de cota; só ele fala de negócio; ninguém diz guia nem escrivão; a moça de branco vai atrás do terceiro como guarda dele",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1087",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000139"
+      }
     }
   ]
 }

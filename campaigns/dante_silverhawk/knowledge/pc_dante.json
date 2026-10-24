@@ -5006,6 +5006,62 @@
         "day": 162017,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "À tarde, no estábulo da estalagem, Dante diz a Hugo que na ceia ele vai como filho da casa, não como guarda",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000197",
+      "confidence": "high",
+      "id": "K1084",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Ordens de Edric para a ceia: só ele fala de negócio; os filhos respondem curto e não dizem Ansgar, guia nem escrivão; Hugo vai como filho, de gibão e espada; Mila atrás do herdeiro como guarda; Otto fica na carroça; Ivo vai, sentado longe; se falarem da estrada, a casa a limpou sozinha",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1086",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Pela ligação, Otto passa o que Bastien pediu que o Rei soubesse: Ansgar tem os dedos manchados de cera verde, anel de ferro no polegar e anda sempre um passo atrás, à esquerda do castelão",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_otto",
+      "secret": true,
+      "id": "K1089",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000139"
+      }
     }
   ]
 }

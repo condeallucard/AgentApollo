@@ -1,0 +1,226 @@
+{
+  "turn": "T000139",
+  "session": "S0005",
+  "base_revision": 134,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 690
+  },
+  "player_input": "Seguir até algo me parar: Dante fala com Hugo (vai à ceia como filho da casa, não como guarda); Edric diz como quer a ceia no castelo; Otto avisa Bastien de que a ceia é no castelo e que ele fica guardado.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Seguir até a ceia: Edric dá as ordens da casa para o castelo; Otto avisa Bastien; Dante diz a Hugo que vai à ceia como filho da casa, não como guarda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: decisões dos NPCs pelos seus quereres. Edric fixa as regras da ceia; Bastien dá os sinais de Ansgar (dedos de cera verde, anel de ferro no polegar, um passo atrás à esquerda do castelão); Hugo pergunta o que é o branco",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ao meio-dia, no quarto, dá as ordens da ceia: só ele fala de negócio; os filhos comem, respondem curto e não dizem Ansgar, guia nem escrivão; Hugo vai como filho, de gibão e espada, não de cota; a moça de branco vai atrás do herdeiro como guarda dele, porque casa nova veste cor nova; o rapaz de branco fica na carroça; os homens da coluna guardam os cinco; Ivo vai, sentado longe; se o castelão falar da estrada de Vila Alva, ele responde que a casa a limpou sozinha",
+      "uses_knowledge": [
+        "K1083",
+        "K1079"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "frio, pronto",
+        "intentions": [
+          "Na ceia, só ele fala de negócio; ninguém diz Ansgar",
+          "Ver à mesa quem é Ansgar Rhein",
+          "Na audiência do dia 19: ler o contrato, dizer herdeiro"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Ouve que a casa vai cear no castelo e treme; depois agarra a manga de Otto e pede que diga ao terceiro filho como reconhecer Ansgar: dedos manchados de cera verde, anel de ferro no polegar, e anda sempre um passo atrás à esquerda do castelão",
+      "uses_knowledge": [
+        "K1088",
+        "K1059"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "agent_state": {
+        "mood": "aterrado, útil",
+        "intentions": [
+          "Ficar sob a palavra do terceiro filho",
+          "Que o terceiro reconheça Ansgar à mesa"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Diz a Bastien, curto, que a casa vai ao castelo e que ele fica guardado; ouve o que o escrivão pede e manda ao Rei em sentir e em imagem, como sabe",
+      "uses_knowledge": [
+        "K1072"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ordem de Dante e de Edric: guardar a carroça do escrivão",
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Ouve de pé, mão no cabo da espada: responde que quem decide como ele vai é o pai, e o pai já disse. Mas não sai. Depois de um silêncio, sabendo que a mãe disse que a mulher do pai não passaria da porta dela, e farto de não saber, pergunta direto ao irmão o que é o branco: o criado de branco, a moça de branco, ele de branco. Se é ordem, seita ou casa nova; quer resposta de irmão, não de herdeiro",
+      "uses_knowledge": [
+        "K1087",
+        "K1035"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "amargo, mas perguntando",
+        "intentions": [
+          "Saber o que o branco quer dizer, da boca do irmão",
+          "Ser nomeado herdeiro diante dos Eurus"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Ordens de Edric para a ceia: só ele fala de negócio; os filhos respondem curto e não dizem Ansgar, guia nem escrivão; Hugo vai como filho, de gibão e espada; Mila atrás do herdeiro como guarda; Otto fica na carroça; Ivo vai, sentado longe; se falarem da estrada, a casa a limpou sozinha",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O pai mandou: na ceia do castelo vou como filho, de gibão e espada, não de cota; só ele fala de negócio; ninguém diz guia nem escrivão; a moça de branco vai atrás do terceiro como guarda dele",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Otto, o de branco, disse que a casa vai cear no castelo esta noite e que eu fico na carroça, guardado por ele, encapuzado, e ninguém do castelo me vê",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pela ligação, Otto passa o que Bastien pediu que o Rei soubesse: Ansgar tem os dedos manchados de cera verde, anel de ferro no polegar e anda sempre um passo atrás, à esquerda do castelão",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À tarde, no estábulo da estalagem, Dante diz a Hugo que na ceia ele vai como filho da casa, não como guarda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 300
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "Primavera 18, tarde",
+    "situation": "Tarde do dia 18, estábulo da Estalagem da Porta do Sul: Edric deu as ordens da ceia; Otto avisou Bastien, que passou como reconhecer Ansgar; Dante disse a Hugo que vai como filho; Hugo pergunta ao irmão, direto, o que é o branco",
+    "last_image": "Hugo de pé entre os cavalos, a mão no cabo da espada, esperando a resposta",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Responder com a verdade em metáfora, como ao pai: a estrela é de quem jurou a ela.",
+      "Responder seco: — É a minha guarda. Casa nova veste cor nova, como disse o pai.",
+      "Responder como irmão: — Quando você quiser saber de verdade, eu te conto inteiro. Depois de Wishiru.",
+      "Devolver a pergunta: — E se fosse uma ordem, irmão? Você entraria?",
+      "Não responder agora: — Hoje não. Hoje você vai como filho do pai, e é isso que importa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_edric",
+    "npc_otto",
+    "npc_bastien",
+    "npc_hugo"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 135,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 990,
+    "label": "K450 Primavera 18, 16:30"
+  },
+  "assigned": {
+    "events": [
+      "E000197"
+    ],
+    "knowledge": [
+      "K1084",
+      "K1085",
+      "K1086",
+      "K1087",
+      "K1088",
+      "K1089"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T18:28:36+00:00",
+  "seal": "0235a38f7cc41679e9f44f93c0b42f17d9a02538e8066c7be195ba1f12fb947c"
+}

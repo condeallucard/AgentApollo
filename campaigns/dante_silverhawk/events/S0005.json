@@ -3187,6 +3187,27 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À tarde, no estábulo da estalagem, Dante diz a Hugo que na ceia ele vai como filho da casa, não como guarda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000197",
+      "turn": "T000139",
+      "day": 162017,
+      "minute": 990,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

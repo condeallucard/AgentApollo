@@ -4,21 +4,21 @@
   "plan": null,
   "intentions": [
     "Ficar sob a palavra do terceiro filho",
-    "Não ser visto por gente do castelo"
+    "Que o terceiro reconheça Ansgar à mesa"
   ],
-  "mood": "aliviado e exposto",
+  "mood": "aterrado, útil",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000131",
-    "decision": "Com a palavra pessoal do terceiro filho, o medo vira pressa: diz o nome de quem assina a ordem da prata e, com a sobra, o que ouviu do próprio intendente quando hesitou na primeira entrega",
+    "turn": "T000139",
+    "decision": "Ouve que a casa vai cear no castelo e treme; depois agarra a manga de Otto e pede que diga ao terceiro filho como reconhecer Ansgar: dedos manchados de cera verde, anel de ferro no polegar, e anda sempre um passo atrás à esquerda do castelão",
     "uses_knowledge": [
-      "K1059",
-      "K0872"
+      "K1088",
+      "K1059"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000133",
+  "last_appearance_turn": "T000139",
   "static_decisions": 0
 }

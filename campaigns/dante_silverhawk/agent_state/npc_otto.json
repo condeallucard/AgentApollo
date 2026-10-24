@@ -19,15 +19,14 @@
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Pede com os olhos o arco do sonho; o Rei mostra que o arco de reishi mora na Terra e o caminho dele é o Vento; Otto aceita sem tristeza e passa a manhã no básico do Vento: juntar o ar na palma, firmar uma corrente fina e soltá-la, e pôr o reishi sob os pés como no sonho do passo, ainda sem andar sobre ele",
+    "turn": "T000139",
+    "decision": "Diz a Bastien, curto, que a casa vai ao castelo e que ele fica guardado; ouve o que o escrivão pede e manda ao Rei em sentir e em imagem, como sabe",
     "uses_knowledge": [
-      "K1072",
-      "K1074"
+      "K1072"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000138",
+  "last_appearance_turn": "T000139",
   "static_decisions": 0
 }
