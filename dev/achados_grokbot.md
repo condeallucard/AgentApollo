@@ -13,6 +13,9 @@
 
 ## Abertos
 
+- 2026-10-24 · dante_silverhawk T000112 · **Evento selado sem correção pelo montador.** O retcon tirou os K0965–K0969 e ensinou o que cada um viu (K0978–K0982), mas o `public_summary: "true"` continua no E000180: `op set events/S0005 …` dá PERMISSION ("events/S0005.json é gerenciado pelo engine; use o campo dedicado do turno"), e o campo `events` do turno só cria evento novo. Sugestão ao Claude: um caminho de retcon para corrigir campo de evento já aplicado (ex.: `set event_amend E000180 public_summary "<texto>"` só em meta.retcon), ou validar `--public` no `turn add` para recusar "true"/"false" como resumo (`engine/turns.py:268`).
+- 2026-10-24 · dante_silverhawk T000111–T000112 · **PATRON_STINGY conta turnos meta.** O aviso diz "9 turnos sem bênção", mas T000108–T000112 são meta (retcon/review), sem cena e sem o patrono. Sugestão: o contador de `rules/origins.json#patron.unasked_offer` só soma turnos de jogo, não `meta.*`.
+
 (nenhum)
 
 ## Resolvidos

@@ -8,11 +8,11 @@
   ],
   "situation": "Mago enforcado na ponte na manhã do dia 13; os cinco na estrada sob Hugo, na conta de Dante; Leon sabe pelos mercadores que o portão dos Eurus lucra com a estrada vazia e o castelo sabe (R4), e um mercador leva a Wishiru a notícia da forca; partida para Wishiru na madrugada do dia 14 com Otto e a coluna; Edric pergunta a Dante o que vai na carroça (Bastien, Ivo, a guia)",
   "recent": [
-    "Retcon pedido por Daniel: Hugo pelo nome, nunca 'segundo filho' nem 'herdeiro'; corrige conhecimento e evento do T000096–T000098",
-    "Dante deixa a corda subir para o mago e mantém os cinco vivos; salto de 11 a 13: os cinco à estrada, o enforcamento na ponte, Leon arranca R4 dos mercadores, véspera da partida a Wishiru",
     "Retcon: retirar as linhas de mesa do E000069 que ficaram como conhecimento visto (K0362–K0368)",
     "Corte do Adeus recebe vantagem sem contra-jogo inventado (decisão 5 do Daniel)",
-    "Ficha corrigida pelo cânone do Auswählen e regra de mesa Linhagem Quincy (decisões do Daniel, rodadas 1-5)"
+    "Ficha corrigida pelo cânone do Auswählen e regra de mesa Linhagem Quincy (decisões do Daniel, rodadas 1-5)",
+    "Meta: TR0001 libera os nomes alemães a portadores do dom e da linhagem do Dante",
+    "Retcon: tirar a crença true do E000180 (K0965–K0969) e ensinar a cada testemunha o que viu do enforcamento"
   ],
   "last_image": "A sala inteira olhando o terceiro filho, e Aden voltado para as paredes do lado da casa da guarda",
   "pending_menu": {
@@ -27,5 +27,5 @@
     "served_turn": "T000107"
   },
   "pending_question": null,
-  "updated_turn": "T000110"
+  "updated_turn": "T000112"
 }

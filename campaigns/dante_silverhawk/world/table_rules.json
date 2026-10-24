@@ -6,7 +6,11 @@
       "scope": "mundo",
       "turn": "T000110",
       "text": "Linhagem, não raça (fora de rules/races.json). COMO SE VIRA QUINCY: (1) fragmento da alma do Dante pelo sangue, adulto que consente = Echt; a taça da Letra também dá a linhagem; (2) nascendo: pai e mãe Quincy = Echt, um só = Gemischt (o Dante conta como Quincy; filho dele é o eco de origins.heritage.descendants); filho de portador nasce com linhagem_quincy (source linhagem:pc_dante, sem reserva): exceção ao lent_power.not só aqui; herda a linhagem, nunca a Letra; linhagem herdada não volta ao Dante na morte, só o Auswählen a toma; (3) não se aprende. O QUE DÁ (traço linhagem_quincy): mana_absorb do ambiente, sem o multiplicador 0,5 (só do Dante); técnicas Quincy de base hospedadas nas disciplinas da ficha do Dante: Heilig Pfeil/Bogen e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento, pelo rank do portador na disciplina, subindo por treino (técnica nova = marco menor), teto Avançado sem Letra; o Echt nasce com Blut Vene (quem recebe o sangue já o tem), o Gemischt o aprende treinando; Vene e Arterie não ligam juntas; sem always_on_barrier; o Dante não regula o Blut deles. Percepção espiritual só narrativa. Não dá Touki, tanque de mana nem atributos. Bênçãos que falam de portador de Letra seguem só para a Letra. NOMES: o Dante dá os nomes alemães aos seus (exceção de mesa ao names_are_pc_vocabulary); o mundo de fora chama pelo que conhece. SCHUTZSTAFFEL: até 5 portadores de Letra marcados pelo Dante, fora dos alvos do Auswählen por padrão e primeiros a receber na redistribuição; não os protege se ele decidir tomar deles. AUSWÄHLEN sobre a linhagem: ver abilities.heritage Auswählen na ficha do Dante.",
-      "source": "decisões do Daniel, rodadas 1–5 (2026-10-23/24), gm/research/auswahlen_linhagem_quincy.md §0 e §3; cânone: Bleach cap. 531 p. 8–9 e cap. 514 (Echt × Gemischt, o sangue passa), cap. 537 p. 4 e cap. 499 p. 8–9 (Blut), cap. 49 p. 3 (absorção), cap. 599 p. 5–10 (Schutzstaffel), cap. 124 p. 4–5 (Ransōtengai)"
+      "source": "decisões do Daniel, rodadas 1–5 (2026-10-23/24), gm/research/auswahlen_linhagem_quincy.md §0 e §3; cânone: Bleach cap. 531 p. 8–9 e cap. 514 (Echt × Gemischt, o sangue passa), cap. 537 p. 4 e cap. 499 p. 8–9 (Blut), cap. 49 p. 3 (absorção), cap. 599 p. 5–10 (Schutzstaffel), cap. 124 p. 4–5 (Ransōtengai)",
+      "nomes_herdados": [
+        "dom:pc_dante",
+        "linhagem:pc_dante"
+      ]
     }
   ]
 }

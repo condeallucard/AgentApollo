@@ -1,0 +1,146 @@
+{
+  "turn": "T000112",
+  "session": "S0005",
+  "base_revision": 107,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1140
+  },
+  "player_input": "/retcon aprovado por Daniel (t125u, recado do Dev leva 38): o --public true do T000107 gravou public_summary 'true' no E000180 e a crença 'true' em K0965–K0969; retirar e ensinar o que cada um viu do enforcamento na ponte",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon: tirar a crença true do E000180 (K0965–K0969) e ensinar a cada testemunha o que viu do enforcamento"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "E000180 ganha public_summary de verdade; K0965–K0969 saem; Dante, Hugo, Leon, Aden e Edric sabem o enforcamento pela ficção",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "retract": "K0965",
+      "reason": "retcon:o --public true do T000107 gravou a crença true; cada um passa a saber o que viu do enforcamento (Dev leva 38; Daniel t125u)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K0966",
+      "reason": "retcon:o --public true do T000107 gravou a crença true; cada um passa a saber o que viu do enforcamento (Dev leva 38; Daniel t125u)"
+    },
+    {
+      "holder": "npc_leon",
+      "retract": "K0967",
+      "reason": "retcon:o --public true do T000107 gravou a crença true; cada um passa a saber o que viu do enforcamento (Dev leva 38; Daniel t125u)"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0968",
+      "reason": "retcon:o --public true do T000107 gravou a crença true; cada um passa a saber o que viu do enforcamento (Dev leva 38; Daniel t125u)"
+    },
+    {
+      "holder": "npc_edric",
+      "retract": "K0969",
+      "reason": "retcon:o --public true do T000107 gravou a crença true; cada um passa a saber o que viu do enforcamento (Dev leva 38; Daniel t125u)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na manhã do dia 13, na cabeça da ponte da estrada do Sul, o mago de terra do bando foi enforcado à vista de três carroças de mercadores; antes de subir olhou a coluna dos cinco na estrada e me disse: Terceiro filho. A conta fechou.",
+        "about": [
+          "npc_homem_lama"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na manhã do dia 13, o mago de terra do bando foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores; antes de subir olhou a coluna dos cinco que eu guardo e disse ao meu irmão: Terceiro filho. A conta fechou.",
+        "about": [
+          "npc_homem_lama"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Na manhã do dia 13, o mago de terra do bando foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores; antes de subir olhou a coluna dos cinco e disse a Dante: Terceiro filho. A conta fechou.",
+        "about": [
+          "npc_homem_lama"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Na manhã do dia 13, o mago de terra foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores; antes de subir olhou a coluna dos cinco e disse ao meu filho: Terceiro filho. A conta fechou.",
+        "about": [
+          "npc_homem_lama"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Na manhã do dia 13, por minha ordem, o mago de terra do bando foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores; antes de subir olhou a coluna dos cinco e disse a Dante: Terceiro filho. A conta fechou.",
+        "about": [
+          "npc_homem_lama"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 108,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1140,
+    "label": "K450 Primavera 13, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0978",
+      "K0979",
+      "K0980",
+      "K0981",
+      "K0982"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-24T04:18:56+00:00",
+  "seal": "b7e902704b442231a286c195035b03acf69a2a04a1d5638f69938c7ed836162c"
+}
