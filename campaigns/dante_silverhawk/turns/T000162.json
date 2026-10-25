@@ -1,0 +1,268 @@
+{
+  "turn": "T000162",
+  "session": "S0005",
+  "base_revision": 157,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1219
+  },
+  "player_input": "Mandar Otto levar Bastien escondido pela porta dos fundos antes que alguém pergunte quem é. Pelo sangue, dizer a Hugo: Calma. Pode agir normalmente. E peça às criadas seu branco também para usar.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Otto levar Bastien escondido pela porta dos fundos; pelo sangue diz a Hugo que tenha calma, aja normalmente e peça às criadas o seu branco. Hugo cumprimenta a mãe e pede a Marta tecido branco para um casaco como o do irmão. Otto falha em esconder Bastien de Greta, que pergunta a Dante quem é o homem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_otto",
+      "purpose": "",
+      "attribute": "AGI",
+      "dc": 12,
+      "dc_basis": "CD 12 = passiva de quem resiste: npc_greta Percepção 12 (CON 14) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "furtividade",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 2,
+      "total": 8,
+      "margin": -4,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000051",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 14 → mod +2 (ficha npc_otto) · CD 12 = passiva de quem resiste: npc_greta Percepção 12 (CON 14) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Otto Furtividade 8 vs CD 12 (Percepção passiva de Greta): falha por 4, Greta vê Bastien; sem laço alterado",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Tira Bastien da carroça pelo lado da sombra, põe nele uma capa da casa e um saco de aveia nos braços e leva-o rente ao muro para a porta da cozinha como se fossem moços de estrebaria",
+      "uses_knowledge": [
+        "K1243"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Esconder Bastien no Solar",
+          "Guardar o portão",
+          "Receber Hugo entre os brancos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Acalma-se pelo sangue; age normal: beija a mão da mãe; na soleira pede a Marta, a criada mais velha, tecido branco para um casaco como o do irmão",
+      "uses_knowledge": [
+        "K1244",
+        "K1232"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "contido, leal",
+        "intentions": [
+          "Agir normalmente diante da mãe",
+          "Vestir o branco",
+          "Ficar ao lado do Rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Toca o rosto de Hugo e nota algo nele; segue o olhar de Dante até o muro e vê Otto levando um estranho de botas de cidade; pergunta direto a Dante quem é, sem levantar a voz, e corta Edric: naturalmente, eu perguntei a ele",
+      "uses_knowledge": [
+        "K1245",
+        "K1246",
+        "K0222"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "desconfiada, fria",
+        "intentions": [
+          "Saber quem a casa esconde",
+          "Saber o que mudou em Hugo",
+          "Achar outro jeito de Hugo não ser humilhado"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_bastien",
+        "bond": 0,
+        "attitude": "neutral",
+        "wants": "Que fique quieto e escondido até o Rei decidir",
+        "history": [
+          {
+            "turn": "T000162",
+            "change": "novo (0)",
+            "why": "Otto escondeu Bastien no Solar por ordem do Rei; não o conhece além do marco"
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "O Rei mandou levar Bastien pelos fundos, toda a carga, antes que alguém pergunte",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O Rei me disse pelo sangue: calma, age normalmente, e pede às criadas o teu branco também, para usar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Otto, criado de Dante, levava pelos fundos do Solar um homem de rosto raspado, com a capa da casa e botas de cidade, encolhido como quem conhece corda; Dante olhou para ele uma vez",
+        "about": [
+          "npc_bastien",
+          "pc_dante",
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo voltou de Wishiru diferente; mandou a Marta fazer um casaco branco como o do irmão",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Chegada ao Solar: Otto tenta levar Bastien escondido pelos fundos e Greta o vê; Hugo cumprimenta a mãe e pede a Marta um casaco branco como o do irmão; Greta pergunta a Dante, diante de Edric, quem é o homem levado pelos fundos",
+      "witnesses": [
+        "npc_mila",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Pátio do Solar Silverhawk, noite do dia 23, na chegada: Greta, do alto dos degraus, viu Otto levar Bastien pelos fundos e pergunta a Dante quem é; cortou Edric; Hugo já entrou e pediu a Marta um casaco branco",
+    "last_image": "Greta no alto dos degraus, mãos cruzadas sobre o veludo, esperando a resposta de Dante; Otto e Bastien parados junto à porta da cozinha"
+  },
+  "menu": {
+    "options": [
+      "— Um escrivão de Wishiru, senhora. Assunto da casa, e do meu pai.",
+      "— Um hóspede meu. Está sob a minha palavra e não sai daqui sem ela.",
+      "Olhar para Edric e deixar que o pai responda, já que a guia é dele.",
+      "— Ninguém que a senhora precise conhecer esta noite. Amanhã, se meu pai quiser, ele conta.",
+      "Subir os degraus até ela e responder baixo, só para ela ouvir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante desmontou sem pressa e, enquanto ajeitava a fita vermelha do cabelo, falou com Otto sem virar o rosto, num tom que no pátio só parecia ordem de cavalariça.\n\n— Leva a carga pelos fundos. Toda. Antes que alguém pergunte.\n\nOtto entendeu na hora. Deu a volta na carroça, puxou a lona como quem confere a aveia e, com dois toques no saco de baixo, fez Bastien deslizar para o chão do lado da sombra. Pôs no escrivão uma capa da casa por cima dos ombros, enfiou-lhe um saco de aveia nos braços e saiu andando com ele rente ao muro, rumo à porta da cozinha, como dois moços de estrebaria carregando a carga.\n\nE, ao mesmo tempo, pelo sangue, a voz do Rei entrou na cabeça de Hugo, calma como água parada:\n\n*Calma. Pode agir normalmente. E peça às criadas o seu branco também, para usar.*\n\nHugo soltou o ar devagar. O susto que vinha dele pelo sangue baixou de onda para marola. Ele desceu do cavalo, entregou as rédeas a um cavalariço, subiu três degraus e beijou a mão da mãe como sempre tinha feito.\n\n— Mãe.\n\n— Hugo. — Greta tocou o rosto do filho com dois dedos, depressa, como quem confere a temperatura de uma testa. Algo nela parou ali um instante a mais. Não disse o quê.\n\nHugo passou por ela e, já na soleira, chamou baixo a criada mais velha, a que lhe tinha costurado as roupas de menino.\n\n— Marta. Amanhã cedo, quero tecido branco. Um casaco como o do meu irmão.\n\nA velha piscou duas vezes e fez que sim sem perguntar nada.\n\n🎲 Otto tenta levar Bastien escondido, e quem pode notar é Greta, que vigia o pátio do alto dos degraus: Furtividade, AGI 1d20+2 = [6]+2 = 8 contra CD 12, a Percepção passiva dela. Falha, com margem de 4.\n\n⚙️ A CD vem da Percepção passiva de Greta (12). Ninguém levantou a voz, então não há combate nem alarme, só o que ela viu.\n\nMas Greta não estava olhando para a carga. Estava olhando para Dante, e por isso viu quando o olhar dele foi, uma vez só, até o canto do muro. Seguiu aquele olhar e encontrou Otto, de libré azul bem passada, guiando pelo braço um homem de rosto raspado e botas boas demais para estrebaria, que andava encolhido como quem conhece o peso de uma corda.\n\nEla não levantou a voz. Nunca levantava.\n\n— Edric. — O visconde, que ainda descia do cavalo, parou com um pé no estribo. Greta não olhou para ele. Olhava para o terceiro filho do marido. — Esse moço que o seu criado leva pelos fundos, Dante, com a nossa capa nos ombros e botas de cidade. Quem é?\n\nEdric abriu a boca. Greta cortou antes de sair a primeira palavra.\n\n— Naturalmente, eu perguntei a ele.\n\nE ficou esperando, com as mãos cruzadas sobre o veludo, no alto dos degraus.\n\n1. — Um escrivão de Wishiru, senhora. Assunto da casa, e do meu pai.\n2. — Um hóspede meu. Está sob a minha palavra e não sai daqui sem ela.\n3. Olhar para Edric e deixar que o pai responda, já que a guia é dele.\n4. — Ninguém que a senhora precise conhecer esta noite. Amanhã, se meu pai quiser, ele conta.\n5. Subir os degraus até ela e responder baixo, só para ela ouvir.\n6. Outra ação (descreva)",
+  "revision_after": 158,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1229,
+    "label": "K450 Primavera 23, 20:29"
+  },
+  "assigned": {
+    "events": [
+      "E000221"
+    ],
+    "knowledge": [
+      "K1236",
+      "K1237",
+      "K1238",
+      "K1239",
+      "K1240",
+      "K1241",
+      "K1242",
+      "K1243",
+      "K1244",
+      "K1245",
+      "K1246"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:30:51+00:00",
+  "seal": "07d5d6b4b2a21479471604791b9c16baf15d47035deaec1d992f5394454d6b29"
+}

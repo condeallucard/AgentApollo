@@ -3542,6 +3542,48 @@
         "day": 162022,
         "turn": "T000161"
       }
+    },
+    {
+      "belief": "Chegada ao Solar: Otto tenta levar Bastien escondido pelos fundos e Greta o vê; Hugo cumprimenta a mãe e pede a Marta um casaco branco como o do irmão; Greta pergunta a Dante, diante de Edric, quem é o homem levado pelos fundos",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K1241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "O Rei me disse pelo sangue: calma, age normalmente, e pede às criadas o teu branco também, para usar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1244",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000162"
+      }
     }
   ]
 }

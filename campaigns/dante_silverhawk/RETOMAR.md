@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000161: chegada ao Solar, noite do dia 23; Greta nos degraus; aguardando Dante. Fazer fechar (session close) ao fim desta cena.
-- **Escrito em:** 2026-10-25 13:19 UTC
+- **Próximo passo:** T000162: no pátio do Solar, Greta viu Bastien e pergunta a Dante quem é; aguardando Dante. Fechar ao fim da cena.
+- **Escrito em:** 2026-10-25 13:30 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

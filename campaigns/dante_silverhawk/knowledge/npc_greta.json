@@ -1254,6 +1254,69 @@
         "day": 162015,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "Chegada ao Solar: Otto tenta levar Bastien escondido pelos fundos e Greta o vê; Hugo cumprimenta a mãe e pede a Marta um casaco branco como o do irmão; Greta pergunta a Dante, diante de Edric, quem é o homem levado pelos fundos",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K1242",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Otto, criado de Dante, levava pelos fundos do Solar um homem de rosto raspado, com a capa da casa e botas de cidade, encolhido como quem conhece corda; Dante olhou para ele uma vez",
+      "about": [
+        "npc_bastien",
+        "pc_dante",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1245",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "Hugo voltou de Wishiru diferente; mandou a Marta fazer um casaco branco como o do irmão",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1246",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000162"
+      }
     }
   ]
 }

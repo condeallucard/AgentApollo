@@ -3752,6 +3752,34 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Chegada ao Solar: Otto tenta levar Bastien escondido pelos fundos e Greta o vê; Hugo cumprimenta a mãe e pede a Marta um casaco branco como o do irmão; Greta pergunta a Dante, diante de Edric, quem é o homem levado pelos fundos",
+      "witnesses": [
+        "npc_mila",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_hugo",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000221",
+      "turn": "T000162",
+      "day": 162022,
+      "minute": 1229,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

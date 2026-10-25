@@ -44,6 +44,19 @@
           "why": "laço não gravado: anos servindo a casa com Hugo; guardou a espada dele na noite do sangue (T000152)"
         }
       ]
+    },
+    {
+      "to": "npc_bastien",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Que fique quieto e escondido até o Rei decidir",
+      "history": [
+        {
+          "turn": "T000162",
+          "change": "novo (0)",
+          "why": "Otto escondeu Bastien no Solar por ordem do Rei; não o conhece além do marco"
+        }
+      ]
     }
   ]
 }

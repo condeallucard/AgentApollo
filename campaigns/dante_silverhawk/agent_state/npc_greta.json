@@ -10,17 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Achar outro jeito de Hugo não ser humilhado em Wishiru"
+    "Saber quem a casa esconde",
+    "Saber o que mudou em Hugo",
+    "Achar outro jeito de Hugo não ser humilhado"
   ],
-  "mood": "ferida, calada",
+  "mood": "desconfiada, fria",
   "next_initiative": {
-    "day": 162018
+    "day": 162024
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "No Solar, escreve a Edric uma carta curta pelo mensageiro da vila: que em Wishiru dê a Hugo um lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+    "turn": "T000162",
+    "decision": "Toca o rosto de Hugo e nota algo nele; segue o olhar de Dante até o muro e vê Otto levando um estranho de botas de cidade; pergunta direto a Dante quem é, sem levantar a voz, e corta Edric: naturalmente, eu perguntei a ele",
     "uses_knowledge": [
-      "K1019"
+      "K1245",
+      "K1246",
+      "K0222"
     ]
   },
   "reflections": [
@@ -33,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000135",
+  "last_appearance_turn": "T000162",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 1
+  "static_decisions": 0
 }

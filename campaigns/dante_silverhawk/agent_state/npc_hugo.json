@@ -10,21 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar ao lado do Rei",
-    "Aprender o Blut Vene de verdade",
-    "Guardar o segredo do Rei diante da mãe"
+    "Agir normalmente diante da mãe",
+    "Vestir o branco",
+    "Ficar ao lado do Rei"
   ],
-  "mood": "em paz, leal",
+  "mood": "contido, leal",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000161",
-    "decision": "Ouve a resposta; ri curto e úmido, abaixa a cabeça; diz que vai lembrar disso quando a mãe o olhar; pelo sangue manda alívio inteiro, sem pergunta; dorme na cadeira do quarto do irmão",
+    "turn": "T000162",
+    "decision": "Acalma-se pelo sangue; age normal: beija a mão da mãe; na soleira pede a Marta, a criada mais velha, tecido branco para um casaco como o do irmão",
     "uses_knowledge": [
-      "K1235",
-      "K0854",
-      "K1111"
+      "K1244",
+      "K1232"
     ]
   },
   "reflections": [
@@ -46,7 +45,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000161",
+  "last_appearance_turn": "T000162",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

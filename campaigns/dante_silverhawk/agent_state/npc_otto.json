@@ -10,22 +10,23 @@
   ],
   "plan": null,
   "intentions": [
+    "Esconder Bastien no Solar",
     "Guardar o portão",
     "Receber Hugo entre os brancos"
   ],
-  "mood": "contente",
+  "mood": "atento",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Manda ao Rei só calor pela ligação",
+    "turn": "T000162",
+    "decision": "Tira Bastien da carroça pelo lado da sombra, põe nele uma capa da casa e um saco de aveia nos braços e leva-o rente ao muro para a porta da cozinha como se fossem moços de estrebaria",
     "uses_knowledge": [
-      "K1216"
+      "K1243"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000152",
+  "last_appearance_turn": "T000162",
   "static_decisions": 0
 }
