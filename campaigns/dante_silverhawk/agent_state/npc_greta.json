@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Pensar no que Hugo lhe contou",
-    "Que Hugo herde sem disputa"
+    "Saber o que é Dante",
+    "Que Hugo não se perca por um juramento que ela não entende"
   ],
-  "mood": "abalada",
+  "mood": "com medo, sozinha",
   "next_initiative": {
-    "day": 162024
+    "day": 30
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Sai do gabinete antes do meio-dia e vai direto a Hugo perguntar o que ele vê de Dante",
+    "turn": "T000185",
+    "decision": "Na noite do dia 24, depois da ceia, vai ao quarto de Isolde pela primeira vez e pergunta o que é Dante; não aceita o chá",
     "uses_knowledge": [
-      "K1341",
-      "K1269"
+      "K1262"
     ]
   },
   "reflections": [
@@ -35,7 +34,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000172",
+  "last_appearance_turn": "T000185",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

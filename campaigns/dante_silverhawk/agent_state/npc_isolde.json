@@ -11,17 +11,18 @@
   "plan": null,
   "intentions": [
     "Que Dante confie nela o segredo que ela já adivinha",
-    "Não estorvar o lugar dele na casa"
+    "Não estorvar o lugar dele na casa",
+    "Que a Greta não faça besteira por medo"
   ],
-  "mood": "decidida, cuidadosa",
+  "mood": "corajosa, com medo",
   "next_initiative": {
     "day": 32
   },
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Espera Dante sozinha na arcada antes do desjejum; vê de relance que Mila desceu da ala dele e não fala disso; pede para caminhar com ele até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+    "turn": "T000185",
+    "decision": "Leva Dante ao jardim das ervas; conta que Greta foi ao quarto dela perguntar o que ele é e que Greta está com medo e sozinha; depois pergunta se ele ainda fala com quem ela o ouvia falar quando era pequeno",
     "uses_knowledge": [
-      "K1416"
+      "K1422"
     ]
   },
   "reflections": [
@@ -35,6 +36,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000184",
+  "last_appearance_turn": "T000185",
   "static_decisions": 0
 }

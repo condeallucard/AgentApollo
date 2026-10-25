@@ -1,0 +1,253 @@
+{
+  "turn": "T000185",
+  "session": "S0005",
+  "base_revision": 180,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 609
+  },
+  "player_input": "Caminho, mãe. E pode perguntar. Se eu não puder responder, digo que não posso; não minto para a senhora. [OOC: a semente de romance com Mila deve aflorar; já fiz duas vezes]",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Escolhas de NPC: Isolde segue a vontade dela (a confiança do filho) e a ferida (o ter ouvido falar com o vazio). Greta (com medo, laço com Hugo) toma iniciativa fora de cena na véspera. Mila: romance aceso por escolha dela, vínculo 4, como pede rules/social.json#romance (conquistado em cena)",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Na noite do dia 24, depois da ceia, vai ao quarto de Isolde pela primeira vez e pergunta o que é Dante; não aceita o chá",
+      "uses_knowledge": [
+        "K1262"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "com medo, sozinha",
+        "intentions": [
+          "Saber o que é Dante",
+          "Que Hugo não se perca por um juramento que ela não entende"
+        ],
+        "next_initiative": {
+          "day": 30
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Leva Dante ao jardim das ervas; conta que Greta foi ao quarto dela perguntar o que ele é e que Greta está com medo e sozinha; depois pergunta se ele ainda fala com quem ela o ouvia falar quando era pequeno",
+      "uses_knowledge": [
+        "K1422"
+      ],
+      "motive": [
+        "Que Dante confie nela o segredo que ela já adivinha"
+      ],
+      "agent_state": {
+        "mood": "corajosa, com medo",
+        "intentions": [
+          "Que Dante confie nela o segredo que ela já adivinha",
+          "Não estorvar o lugar dele na casa",
+          "Que a Greta não faça besteira por medo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Senta no banco do jardim, virado para Isolde, e espera o filho responder",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento, terno",
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[0].romance",
+      "value": true,
+      "reason": "Mila escolhe: olhou-o no banho (T000177), não negou (T000178), dormiu com ele fazendo carinho (T000184); interesse conquistado em cena, não automático (rules/social.json#romance); pedido do jogador na mesa (t207)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[0].bond",
+      "value": 1,
+      "reason": "noite em que ficou com o Rei só para cuidar dele e dormiu também (T000184)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[0].history",
+      "value": {
+        "turn": "T000184",
+        "change": 1,
+        "why": "ele pediu que ela ficasse, fizesse carinho e dormisse com ele, só isso; ela ficou e dormiu também; ela o escolheu"
+      },
+      "reason": "registro do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ansgar_rhein",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "Ver tudo o que ele faz enquanto o filho dorme"
+      },
+      "reason": "laço que faltava: Aden vigia Ansgar a pedido do filho"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "No jardim das ervas, Dante disse que eu podia perguntar; se não pudesse responder diria que não pode, sem mentir para mim",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Na noite do dia 24, depois da ceia, Greta bateu no meu quarto pela primeira vez em dezoito anos e perguntou o que é o meu filho: Hugo voltou de Wishiru jurando algo grande a ele, e o pátio teve névoa e as pedras ficaram inteiras; ela está com medo e sozinha",
+        "about": [
+          "pc_dante",
+          "npc_greta",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_greta",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na noite do dia 24 fui ao quarto de Isolde, pela primeira vez em dezoito anos, e perguntei o que é o filho dela; ela respondeu só que é o filho dela",
+        "about": [
+          "pc_dante",
+          "npc_isolde"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 25, no jardim das ervas, Isolde conta a Dante que Greta foi ao quarto dela perguntar o que ele é, e pergunta se ele ainda fala com quem ela o ouvia falar quando criança",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na noite do dia 24, depois da ceia, Greta vai pela primeira vez ao quarto de Isolde e pergunta o que é Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_isolde",
+      "npc_aden"
+    ],
+    "situation": "Jardim das ervas atrás da capela, manhã do dia 25, antes do desjejum: Isolde contou que Greta, com medo, foi ao quarto dela perguntar o que Dante é; agora pergunta se ele ainda fala com quem ela o ouvia falar quando criança; Aden sentado no banco, visível só a Dante, espera",
+    "last_image": "Isolde de mãos juntas entre o alecrim e a hortelã: tu ainda falas com ele?"
+  },
+  "menu": {
+    "options": [
+      "— Falo, mãe. Desde antes de nascer. Ele é bom para mim. Não posso dizer quem ele é, ainda.",
+      "— Falo. Ele está aqui agora, sentado no seu banco. — E deixar o silêncio dizer o resto.",
+      "— Isso eu não posso responder. Ainda. Mas a senhora nunca precisou ter medo dele.",
+      "— A senhora quer saber se o seu filho é louco, ou se o seu filho tem alguém que o guarda. É a segunda.",
+      "Sobre Greta primeiro: — Obrigado por me contar. Vou falar com a viscondessa antes que ela escolha. — E então responder à pergunta da mãe."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Caminho, mãe. — Dante lhe ofereceu o braço. — E pode perguntar. Se eu não puder responder, digo que não posso. Não minto para a senhora.\n\nIsolde pôs a mão no braço dele, leve, do jeito de quem não pesa em nada nesta casa, e os dois desceram os degraus da arcada para o sol fraco da manhã. Ela não falou no caminho. Levou-o pelo lado de trás da capela, por onde ninguém passava antes do desjejum, até o jardim das ervas que era só dela: alecrim, sálvia, um canteiro de hortelã que fugia das pedras, e o banco de madeira gasta onde, dias atrás, ela tinha perguntado se o que havia na pele dele o machucava.\n\nNão se sentou.\n\n— Primeiro a coisa que não se diz na frente da viscondessa. — Falou baixo, olhando a hortelã. — Ontem à noite, depois da ceia, a Greta bateu no meu quarto. Em dezoito anos ela nunca bateu no meu quarto, Dan. Sentou na minha cadeira, não aceitou o chá e perguntou uma coisa só: \"O que é o seu filho?\"\n\nFez uma pausa, e o canto da boca subiu, sem alegria.\n\n— Eu disse que é meu filho. Ela disse que não era isso que ela perguntava. Disse que o Hugo voltou de Wishiru jurando uma coisa grande ao irmão, sem marca no pulso e sem mentir para ela, e que isso ela não entende. Disse que o pátio ficou com névoa ao pôr do sol e que, quando a névoa foi embora, as pedras estavam inteiras. — Isolde olhou para ele. — Ela não está com raiva. É pior. Está com medo, e está sozinha nisso. Mulher com medo e sozinha numa casa grande faz besteira, ou faz aliança. Eu achei que tu devias saber antes de ela escolher qual.\n\nO vento mexeu o alecrim. Lá da frente da casa veio o barulho distante dos bancos sendo arrastados para o desjejum.\n\nIsolde tirou a mão do braço dele. Ficou um instante parada, de mãos juntas, como na arcada. Depois tocou o pulso do filho com dois dedos, o mesmo gesto de quando ele era pequeno e ela queria dizer calma, e Dante entendeu que a calma era para ela.\n\n— Agora a pergunta. — A voz não tremeu, mas ficou mais baixa. — Quando tu eras pequeno, Dan, eu te ouvia falar sozinho no quarto. Não como as crianças falam. Tu falavas com alguém, esperavas a resposta, e respondias de volta. Às vezes ria. Uma vez pediste desculpa. Eu ficava do lado de fora da porta e fingia que não ouvia, porque tinha medo do que seria se eu ouvisse.\n\nOlhou para ele com os olhos azuis que eram os dele.\n\n— Tu ainda falas com ele?\n\nDante sentiu, no banco atrás de si, um peso que não estava ali antes. Aden tinha se sentado no banco de madeira gasta, de olhos fechados, as mangas vazias caídas sobre os joelhos, virado para Isolde como quem olha uma pessoa que conhece há muito tempo.\n\nNão disse nada. Esperou o filho.\n\n1. — Falo, mãe. Desde antes de nascer. Ele é bom para mim. Não posso dizer quem ele é, ainda.\n2. — Falo. Ele está aqui agora, sentado no seu banco. — E deixar o silêncio dizer o resto.\n3. — Isso eu não posso responder. Ainda. Mas a senhora nunca precisou ter medo dele.\n4. — A senhora quer saber se o seu filho é louco, ou se o seu filho tem alguém que o guarda. É a segunda.\n5. Sobre Greta primeiro: — Obrigado por me contar. Vou falar com a viscondessa antes que ela escolha. — E então responder à pergunta da mãe.\n6. Outra ação (descreva)",
+  "revision_after": 181,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 624,
+    "label": "K450 Primavera 25, 10:24"
+  },
+  "assigned": {
+    "events": [
+      "E000258",
+      "E000259"
+    ],
+    "knowledge": [
+      "K1417",
+      "K1418",
+      "K1419",
+      "K1420",
+      "K1421",
+      "K1422",
+      "K1423"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T21:05:20+00:00",
+  "seal": "7becb30c52d79d33531ef4924f90ddb34c4b25d0d10ff6f4bad3dabbe551b9fe"
+}

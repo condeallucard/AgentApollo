@@ -4579,6 +4579,48 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 25, no jardim das ervas, Isolde conta a Dante que Greta foi ao quarto dela perguntar o que ele é, e pergunta se ele ainda fala com quem ela o ouvia falar quando criança",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000258",
+      "turn": "T000185",
+      "day": 162024,
+      "minute": 624,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na noite do dia 24, depois da ceia, Greta vai pela primeira vez ao quarto de Isolde e pergunta o que é Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000259",
+      "turn": "T000185",
+      "day": 162024,
+      "minute": 624,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

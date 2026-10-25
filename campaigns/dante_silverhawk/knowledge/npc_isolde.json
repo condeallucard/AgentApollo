@@ -843,6 +843,84 @@
         "day": 162024,
         "turn": "T000184"
       }
+    },
+    {
+      "belief": "Na manhã do dia 25, no jardim das ervas, Isolde conta a Dante que Greta foi ao quarto dela perguntar o que ele é, e pergunta se ele ainda fala com quem ela o ouvia falar quando criança",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000258",
+      "confidence": "high",
+      "id": "K1417",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Na noite do dia 24, depois da ceia, Greta vai pela primeira vez ao quarto de Isolde e pergunta o que é Dante",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000259",
+      "confidence": "high",
+      "id": "K1420",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "No jardim das ervas, Dante disse que eu podia perguntar; se não pudesse responder diria que não pode, sem mentir para mim",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1421",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Na noite do dia 24, depois da ceia, Greta bateu no meu quarto pela primeira vez em dezoito anos e perguntou o que é o meu filho: Hugo voltou de Wishiru jurando algo grande a ele, e o pátio teve névoa e as pedras ficaram inteiras; ela está com medo e sozinha",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_greta",
+      "secret": true,
+      "id": "K1422",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
     }
   ]
 }

@@ -6413,6 +6413,26 @@
         "day": 162024,
         "turn": "T000184"
       }
+    },
+    {
+      "belief": "Na manhã do dia 25, no jardim das ervas, Isolde conta a Dante que Greta foi ao quarto dela perguntar o que ele é, e pergunta se ele ainda fala com quem ela o ouvia falar quando criança",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000258",
+      "confidence": "high",
+      "id": "K1418",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
     }
   ]
 }

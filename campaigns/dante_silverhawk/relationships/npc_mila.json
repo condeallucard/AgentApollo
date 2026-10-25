@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 3,
+      "bond": 4,
       "attitude": "devoted",
-      "romance": false,
+      "romance": true,
       "wants": "Ficar à direita dele",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000184",
+          "change": 1,
+          "why": "ele pediu que ela ficasse, fizesse carinho e dormisse com ele, só isso; ela ficou e dormiu também; ela o escolheu"
+        }
+      ]
     },
     {
       "to": "npc_ivo",

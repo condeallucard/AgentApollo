@@ -1725,6 +1725,45 @@
         "day": 162023,
         "turn": "T000174"
       }
+    },
+    {
+      "belief": "Na noite do dia 24, depois da ceia, Greta vai pela primeira vez ao quarto de Isolde e pergunta o que é Dante",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000259",
+      "confidence": "high",
+      "id": "K1419",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Na noite do dia 24 fui ao quarto de Isolde, pela primeira vez em dezoito anos, e perguntei o que é o filho dela; ela respondeu só que é o filho dela",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1423",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000185"
+      }
     }
   ]
 }

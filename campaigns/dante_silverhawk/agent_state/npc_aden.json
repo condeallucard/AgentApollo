@@ -13,16 +13,14 @@
     "Acompanhar o filho",
     "Dizer ao filho quando o criado de Ansgar estiver perto"
   ],
-  "mood": "satisfeito",
+  "mood": "atento, terno",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000181",
-    "decision": "Confirma que o criado desce a estrada de Vila Alva perguntando por Bastien; diz que Ansgar teme, não sabe; responde que o sangue não leva palavras e aponta Mila à porta; some",
-    "uses_knowledge": [
-      "K1396"
-    ]
+    "turn": "T000185",
+    "decision": "Senta no banco do jardim, virado para Isolde, e espera o filho responder",
+    "uses_knowledge": []
   },
   "reflections": [
     {

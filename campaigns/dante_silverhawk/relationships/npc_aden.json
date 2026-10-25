@@ -28,6 +28,12 @@
           "why": "fim da sessão S0004: fica"
         }
       ]
+    },
+    {
+      "to": "npc_ansgar_rhein",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "Ver tudo o que ele faz enquanto o filho dorme"
     }
   ]
 }
