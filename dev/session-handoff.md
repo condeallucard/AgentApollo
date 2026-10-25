@@ -411,6 +411,17 @@
    (`echt_desperto`). Simulação jogada `dev/playtest/leva39_sim.py` (achou o `NARRATIVE_MISSING` recusando o primeiro lote e
    a chegada na mesma hora da saída; os dois corrigidos). Regras 178 972/179 000. OOC do SESSÃO e recado ao Grok no chat
    (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta duplicada de `dev/achados.md`.
+40. **2026-10-25 (feito, no `main`): os achados do Grok do T000153–T000159** (`origin/mestre-grokbot` até `430bb27`; código em `44ad335`;
+   registro `docs/research/grokbot_dante_t153_t159.md`; o autor colou o OOC da 39, e o Grok aplicou o recado dela no
+   T000151). Três casos: narração selada com o herdeiro errado (T000153) e o prazo errado (T000157), e o lote reenviado que
+   somou ao primeiro (T000159: 2 eventos, 2 decisões do Hugo, uma com fato inventado). Decisões do autor pelo pop-up:
+   **errata no `meta.retcon`** (`event_amend` com `{"turn", "field": "narrative|npc_decisions[n].decision|events[n].summary",
+   "old", "new", "reason"}`; o antigo em `amended`, selo novo, o evento leva o do ledger, menu fora: `AMEND_OLD`,
+   `AMEND_MENU`); **`turn reset`** (o turno proposto volta ao começo, rolagens/feitiços/oráculo ficam; a saída do `turn add`
+   diz "somados"); **📌 guarda a posição** (herdeiro, título, cargo, casamento no `profile.fixed`; só `docs/state_format.md`).
+   Fora: detector de título (1 em 148), `turn preview`, recusa de duplicata (dante 4+6, klein 1+4 legítimas). Simulação
+   `dev/playtest/leva40_sim.py` (achou o `«»` da retirada no `turn add`; corrigido). Recado ao Grok e OOC do SESSÃO no chat
+   (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta duplicada de `dev/achados.md`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
