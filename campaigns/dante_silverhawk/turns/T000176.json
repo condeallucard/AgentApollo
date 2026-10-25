@@ -1,0 +1,203 @@
+{
+  "turn": "T000176",
+  "session": "S0005",
+  "base_revision": 171,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1134
+  },
+  "player_input": "Sentar com eles no chão dentro da cúpula e contar um pouco do que é o Rei dos Quincy. Dizer que estão aprendendo para passar aos futuros Quincy, que estão abertos a convencer pessoas com habilidades únicas, de preferência Avançado+, a virarem Quincy, e que se alguém perguntar era só o treino. Se ficar melhor, tirar a barreira e ensinar via Sangue.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dentro da cúpula muda, Dante senta-se no chão com Otto, Mila e Hugo e conta-lhes um pouco do que é o Rei dos Quincy; diz que eles aprendem para ensinar os futuros Quincy, que a casa está aberta a convencer gente com habilidade única, de preferência Avançado ou mais, com o nome trazido a ele e a decisão dele; e que, se alguém perguntar pela névoa, foi só o treino"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena social sem teste: o que Dante conta é cânone já gravado (o Fragmento, a Letra, o Todo-Poderoso e o retorno ao Rei); a missão de ensinar e de recrutar fica no saber dos três",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Senta-se direita; observa que não há muita gente forte por perto; jura em silêncio com a mão na espada de pau",
+      "uses_knowledge": [
+        "K1361"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "solene",
+        "intentions": [
+          "Guardar o Rei",
+          "Fechar o muro sem pensar",
+          "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Pergunta pela névoa e pelas janelas; deita-se e diz que sempre quis ser o primeiro em alguma coisa",
+      "uses_knowledge": [
+        "K1362"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "leve",
+        "intentions": [
+          "Soltar o vento sem medo",
+          "Dizer que foi treino se perguntarem"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Senta-se ao lado do irmão; repete que foi treino e avisa que a mãe vai perguntar",
+      "uses_knowledge": [
+        "K1360"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "assente",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Dizer à mãe que foi treino",
+          "Aprender o Blut Vene de verdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante disse-nos que somos os primeiros Quincy deste mundo e aprendemos para ensinar os que vierem depois; que trazemos a ele o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira, e ele decide; e que se alguém perguntar pela névoa no pátio, era o treino, sem enfeitar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante disse-nos que somos os primeiros Quincy deste mundo e aprendemos para ensinar os que vierem depois; que trazemos a ele o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira, e ele decide; e que se alguém perguntar pela névoa no pátio, era o treino, sem enfeitar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante disse-nos que somos os primeiros Quincy deste mundo e aprendemos para ensinar os que vierem depois; que trazemos a ele o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira, e ele decide; e que se alguém perguntar pela névoa no pátio, era o treino, sem enfeitar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dentro da cúpula muda sobre o pátio, ao pôr do sol do dia 24, Dante senta-se com Otto, Mila e Hugo, explica o Rei, o Fragmento e a Letra; diz que eles aprendem para ensinar os Quincy futuros, que a casa recebe gente com habilidade única, de preferência Avançado ou mais, e que a névoa foi o treino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto"
+    ],
+    "situation": "Dentro da cúpula muda sobre o pátio de treino, logo após o pôr do sol do dia 24: os quatro sentados no meio do entulho; a regra é que a névoa foi o treino; lá fora a névoa continua pousada no pátio; Aden parte esta noite para Wishiru",
+    "last_image": "Otto deitado de costas no chão de pedra, a olhar o leite da cúpula, e Hugo sentado ao lado do irmão"
+  },
+  "menu": {
+    "options": [
+      "Desfazer a cúpula, refazer as pedras do pátio com Terra para não deixar marca e ir com os três à ceia.",
+      "Antes de desfazer, uma última volta de treino: Mila ergue o muro e Dante lança uma flecha pequena contra ele.",
+      "Desfazer a cúpula e deixar o entulho: se perguntarem, foi o treino, e o treino estraga pedra.",
+      "Ir para o quarto e esperar a noite, pelo relato de Aden sobre Ansgar.",
+      "Ir à ceia com Clara e ver o que ela pergunta da névoa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desfez a cúpula. Lá dentro o mundo continuava mudo, e era disso que precisava.\n\nSentou-se no chão de pedra mesmo, entre o entulho que ainda fumegava, com o casaco branco aberto sobre os joelhos, e indicou o chão à frente com a mão. Otto, que já estava sentado, só arrastou o traseiro para mais perto. Mila hesitou o tempo de uma respiração, porque guarda não se senta diante do senhor, e depois sentou-se, de pernas cruzadas e costas direitas. Hugo foi o último. Sentou-se ao lado do irmão, não à frente.\n\n— Vocês sonharam quem é o Rei — começou Dante. — Hugo recebeu acordado. Então já sabem o nome das coisas. Vou dizer-vos o que elas são.\n\nFalou devagar, sem pressa nenhuma, como se tivessem a noite inteira.\n\nDisse-lhes que o Rei não é um título que se ganha numa corte. É de onde o poder sai: uma alma grande demais, que se dá aos pedaços. A gota que eles carregam é um desses pedaços. Por isso ele os sente e eles o sentem, por isso a voz dele lhes chega por dentro, e por isso o que aprendem não se perde. Quando um portador morre, o pedaço volta ao Rei com tudo o que o portador aprendeu, e nada do que eles suaram fica no chão. Depois falou da taça. A taça inteira é a Letra, um poder com nome, só de quem a carregar, e é para depois, não para já. Os olhos dele veem o que vem antes de vir. E o que eles tinham visto ali dentro, os arcos e as flechas grandes, era o mesmo arco que Mila já puxa e o mesmo fio que Otto já sente, só que sem fundo.\n\n— Agora a parte que é para vocês — disse ele, e olhou um de cada vez. — Vocês não estão a aprender só para vocês. Estão a aprender para ensinar. Os primeiros Quincy deste mundo são vocês três, e os que vierem depois vão aprender convosco, não comigo. Cada hora que vocês põem no muro, no passo e no arco é uma hora que um dia vão dar a outro.\n\nMila endireitou-se ainda mais, se isso era possível.\n\n— E estamos abertos — continuou Dante. — Se encontrarem alguém que valha a pena, digam-me. Gente com alguma coisa que só ela tem. De preferência que já seja Avançado ou mais. Não se dá o sangue a quem não quer, nem a quem não se conhece. Vocês trazem o nome, e eu decido.\n\n— Gente forte que queira um senhor — disse Mila, como quem anota num relatório. — Não há muita por aqui.\n\n— Por aqui, não — disse Dante. — A estrada é que é grande.\n\nOtto coçou a nuca, de olhos postos no anel de entulho.\n\n— E a névoa, meu senhor? — perguntou, com aquele \"meu senhor\" que soava meio a piada. — A casa inteira tem janelas.\n\n— Se alguém perguntar, era o treino — disse Dante. — Só isso. Treino. Não expliquem, não enfeitem. Quem enfeita mente pior.\n\n— Treino — repetiu Hugo. Depois, mais baixo: — A mãe vai perguntar.\n\n— Então diz-lhe que era treino — disse Dante. — E é verdade.\n\nHugo quase sorriu. Pelo sangue chegou a Dante uma coisa quente e assente, como uma porta que se fecha por dentro. Mila não disse nada; só pousou a mão na espada de pau como quem jura sem palavras. Otto deitou-se de costas no chão de pedra e ficou a olhar o leite da cúpula, onde lá fora a tarde devia estar a acabar.\n\n— Primeiros — disse Otto ao teto. — Sempre quis ser o primeiro em alguma coisa.\n\nFicaram ali mais um bocado, os quatro sentados no meio do entulho, sem pressa. Do lado de fora, sem que ninguém ali dentro o visse, o sol pôs-se sobre o Solar e a névoa branca continuou pousada no pátio.\n\n1. Desfazer a cúpula, refazer as pedras do pátio com Terra para não deixar marca e ir com os três à ceia.\n2. Antes de desfazer, uma última volta de treino: Mila ergue o muro e Dante lança uma flecha pequena contra ele.\n3. Desfazer a cúpula e deixar o entulho: se perguntarem, foi o treino, e o treino estraga pedra.\n4. Ir para o quarto e esperar a noite, pelo relato de Aden sobre Ansgar.\n5. Ir à ceia com Clara e ver o que ela pergunta da névoa.\n6. Outra ação (descreva)",
+  "revision_after": 172,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1164,
+    "label": "K450 Primavera 24, 19:24"
+  },
+  "assigned": {
+    "events": [
+      "E000240"
+    ],
+    "knowledge": [
+      "K1356",
+      "K1357",
+      "K1358",
+      "K1359",
+      "K1360",
+      "K1361",
+      "K1362"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T17:20:58+00:00",
+  "seal": "df59d67cd5c36cc0963eee32c7ebe5cebf3c9b77050670bf5a673200731a7318"
+}

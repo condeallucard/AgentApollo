@@ -1745,6 +1745,46 @@
         "day": 162023,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Dentro da cúpula muda sobre o pátio, ao pôr do sol do dia 24, Dante senta-se com Otto, Mila e Hugo, explica o Rei, o Fragmento e a Letra; diz que eles aprendem para ensinar os Quincy futuros, que a casa recebe gente com habilidade única, de preferência Avançado ou mais, e que a névoa foi o treino",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000240",
+      "confidence": "high",
+      "id": "K1359",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Dante disse-nos que somos os primeiros Quincy deste mundo e aprendemos para ensinar os que vierem depois; que trazemos a ele o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira, e ele decide; e que se alguém perguntar pela névoa no pátio, era o treino, sem enfeitar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1362",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000176"
+      }
     }
   ]
 }

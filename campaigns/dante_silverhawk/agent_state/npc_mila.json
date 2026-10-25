@@ -11,21 +11,22 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Fechar o muro sem pensar"
+    "Fechar o muro sem pensar",
+    "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
   ],
-  "mood": "ofegante, satisfeita",
+  "mood": "solene",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Combina o plano com Hugo e Otto e ataca pelo flanco esquerdo coberta pelo pó",
+    "turn": "T000176",
+    "decision": "Senta-se direita; observa que não há muita gente forte por perto; jura em silêncio com a mão na espada de pau",
     "uses_knowledge": [
-      "K1342"
+      "K1361"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000176",
   "static_decisions": 0
 }

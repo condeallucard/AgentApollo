@@ -4190,6 +4190,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dentro da cúpula muda sobre o pátio, ao pôr do sol do dia 24, Dante senta-se com Otto, Mila e Hugo, explica o Rei, o Fragmento e a Letra; diz que eles aprendem para ensinar os Quincy futuros, que a casa recebe gente com habilidade única, de preferência Avançado ou mais, e que a névoa foi o treino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000240",
+      "turn": "T000176",
+      "day": 162023,
+      "minute": 1164,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
