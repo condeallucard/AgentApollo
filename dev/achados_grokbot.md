@@ -280,3 +280,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aplicado na campanha (Daniel aprovou, t113u):**
   - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
   - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".
+
+## 2026-10-25 · T000167 · Treino de viagem/corte não chega ao relógio
+- **Problema:** `training_clock.hours_rule` só conta horas de prática *em cena*; viagem (`travel --days`) e dias sem cena de treino não somam nada. Otto/Mila ficaram parados em 12 h de 18 a 24 da primavera e o jogador cobrou ("não é justo com eles"). O GM teve de inventar ~3 h/dia à mão com `op inc training.<arte>.hours`.
+- **Sugestão:** `travel`/`time.advance` com `--training "npc_otto:vento,npc_mila:barreira" [--hours-per-day 3]` (ou rotina de treino fixa na ficha, `training.<arte>.routine_h_per_day`) que some as horas e as de ensino do tutor (×0,5) e já dispare `TRAINING_WEEK_DUE`. Arquivos: `engine/rules.py#training_weeks_due`, `universes/mushoku_tensei/rules/progression.json#training_clock`.

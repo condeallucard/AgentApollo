@@ -1579,6 +1579,65 @@
         "day": 162023,
         "turn": "T000166"
       }
+    },
+    {
+      "belief": "No gabinete à primeira hora, Dante leva Leon; Edric deixa-o ficar e lhe dá a guia; Leon liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia; Edric pergunta a Dante o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_leon",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000229",
+      "confidence": "high",
+      "id": "K1278",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Dante me disse no corredor que o escrivão não disse nada que preste e que ainda não sabem quem assina; me chamou para perguntar e ouvir do pai junto",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1281",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "No gabinete, Edric me deu a guia de cera verde para ler: prata e carga da estrada do Sul pagas pela Casa de Contas do castelão dos Eurus; é a mesma conta do portão dos Eurus e da estrada de Vila Alva vazia",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K1282",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
     }
   ]
 }

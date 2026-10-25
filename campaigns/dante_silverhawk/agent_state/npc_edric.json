@@ -49,20 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Gabinete à primeira hora com Dante, Hugo e a guia",
-    "Sustentar diante de Greta a meia-verdade",
-    "Cobrar a palavra família"
+    "Responder aos anciãos à tarde sobre os presos",
+    "Ouvir Greta de porta fechada",
+    "Decidir com Dante o que fazer com a guia"
   ],
-  "mood": "aliviado, cansado",
+  "mood": "grave",
   "next_initiative": {
-    "day": 162021
+    "day": 162027
   },
   "last_decision": {
-    "turn": "T000164",
-    "decision": "Confirma a Greta que é assunto dele e de Hugo na ponte; diz que o contrato foi lido e selado e adia o resto para o gabinete; diz a Dante 'bem jogado' e marca o gabinete à primeira hora com Dante, Hugo e a guia; manda esconder bem o escrivão",
+    "turn": "T000167",
+    "decision": "Vê Leon entrar; não o manda sair; dá-lhe a guia para ler os números e os portões; depois pergunta a Dante o que fazer, com os anciãos à tarde e Greta pedindo a manhã",
     "uses_knowledge": [
-      "K1255",
-      "K1226"
+      "K1112",
+      "K1285"
     ]
   },
   "reflections": [
@@ -94,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000164",
+  "last_appearance_turn": "T000167",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

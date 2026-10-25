@@ -3891,6 +3891,73 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Treino em segundo plano dos dias 19 a 23: Otto treina Vento e Mila treina Barreira; Hugo entra na aula de Barreira (Blut Vene) a partir do dia 20; Dante corrige",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "offscreen": true,
+      "id": "E000227",
+      "turn": "T000167",
+      "day": 162023,
+      "minute": 404,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 24, no pátio do Solar, Clara pergunta a Hugo se ele sai de Wishiru humilhado; Hugo diz que não e conta depois a Dante e Leon na escada",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true,
+      "id": "E000228",
+      "turn": "T000167",
+      "day": 162023,
+      "minute": 404,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete à primeira hora, Dante leva Leon; Edric deixa-o ficar e lhe dá a guia; Leon liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia; Edric pergunta a Dante o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_leon",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000229",
+      "turn": "T000167",
+      "day": 162023,
+      "minute": 404,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

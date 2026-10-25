@@ -1,0 +1,389 @@
+{
+  "turn": "T000167",
+  "session": "S0005",
+  "base_revision": 162,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 359
+  },
+  "player_input": "Peço que o treino você atualize como se tivesse acontecido em background. Dizer a Leon: O escrivão não disse nada que preste. Quem assina, ainda não sabemos. Se quiser venha pergunte e escute de pai e ouvimos juntos.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 0,
+      "total": 4,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "npc_otto",
+      "log_id": "D000053",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 1,
+        "from_day": 162023
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        19
+      ],
+      "kept": 19,
+      "modifier": 0,
+      "total": 19,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_mila",
+      "log_id": "D000054",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162023
+      },
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Treino em segundo plano: Otto 5 vs CD 10, sem progresso; Mila 19 vs CD 10, progresso 9/50. Sem dado na cena: Leon aceita e lê a guia",
+  "npc_decisions": [
+    {
+      "npc": "npc_leon",
+      "decision": "Aceita o convite de Dante; no gabinete lê a guia em voz alta e liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia",
+      "uses_knowledge": [
+        "K1281",
+        "K1282",
+        "K0973",
+        "K0974"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "esquece o medo no assunto",
+        "intentions": [
+          "Ficar do lado do irmão mais novo, desta vez em voz alta",
+          "Provar pelas contas quem ganha com a estrada vazia"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Para Hugo no pátio ao amanhecer e pergunta se ele sai de Wishiru humilhado pelo casamento dela",
+      "uses_knowledge": [
+        "K1040",
+        "K1284"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Saber os termos",
+          "Saber quem a casa esconde",
+          "Ver se Hugo guarda rancor"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Vê Leon entrar; não o manda sair; dá-lhe a guia para ler os números e os portões; depois pergunta a Dante o que fazer, com os anciãos à tarde e Greta pedindo a manhã",
+      "uses_knowledge": [
+        "K1112",
+        "K1285"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_leon"
+      ],
+      "agent_state": {
+        "mood": "grave",
+        "intentions": [
+          "Responder aos anciãos à tarde sobre os presos",
+          "Ouvir Greta de porta fechada",
+          "Decidir com Dante o que fazer com a guia"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 15,
+      "reason": "treino em segundo plano (pedido do jogador, t190u): dias 19 a 23, ~3 h/dia de básico de Vento com Dante no pátio da estalagem de Wishiru e nas paradas da estrada (progression.json#training_clock.hours_rule)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 15,
+      "reason": "treino em segundo plano (pedido do jogador, t190u): dias 19 a 23, ~3 h/dia de Blut Vene e muro com Dante, em Wishiru e nas paradas da estrada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira",
+      "value": {
+        "hours": 12,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em segundo plano (pedido do jogador, t190u): Hugo, Echt desde T000156, treina Blut Vene (hospedado em Barreira) nas paradas da estrada, dias 20 a 23, ~3 h/dia junto com Mila"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 7.5,
+      "reason": "ensino:npc_otto — só corrige, 15 h × 0,5 (segundo plano, dias 19 a 23)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 7.5,
+      "reason": "ensino:npc_mila,npc_hugo — só corrige, 15 h × 0,5 (segundo plano, dias 19 a 23; Hugo na mesma aula de Mila)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 20
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 9,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 20
+      },
+      "reason": "relogio_treino:barreira"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante me disse no corredor que o escrivão não disse nada que preste e que ainda não sabem quem assina; me chamou para perguntar e ouvir do pai junto",
+        "about": [
+          "pc_dante",
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "No gabinete, Edric me deu a guia de cera verde para ler: prata e carga da estrada do Sul pagas pela Casa de Contas do castelão dos Eurus; é a mesma conta do portão dos Eurus e da estrada de Vila Alva vazia",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Clara Goldhart me parou no pátio ao amanhecer do dia 24 e perguntou se eu saio de Wishiru humilhado; eu disse que não",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Hugo, de casaco branco apertado às pressas, me disse no pátio ao amanhecer que não sai de Wishiru humilhado",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante trouxe Leon ao gabinete; Leon leu a guia e ligou a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia",
+        "about": [
+          "npc_leon",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Leon ligou a guia de cera verde ao portão dos Eurus: o Sul deixou a estrada de Vila Alva e paga no portão dos Eurus; quem compra a carga roubada ganha com a estrada vazia",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_leon"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Treino em segundo plano dos dias 19 a 23: Otto treina Vento e Mila treina Barreira; Hugo entra na aula de Barreira (Blut Vene) a partir do dia 20; Dante corrige",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 24, no pátio do Solar, Clara pergunta a Hugo se ele sai de Wishiru humilhado; Hugo diz que não e conta depois a Dante e Leon na escada",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete à primeira hora, Dante leva Leon; Edric deixa-o ficar e lhe dá a guia; Leon liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia; Edric pergunta a Dante o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_leon",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_leon"
+    ],
+    "time_label": "Primavera 24, primeira hora",
+    "situation": "Gabinete de Edric, primeira hora do dia 24: Edric, Dante, Hugo e Leon; a guia de cera verde aberta; Leon ligou a Casa de Contas do castelão ao portão dos Eurus; resposta aos anciãos sobre os presos à tarde; Greta pediu a manhã de porta fechada; Edric pergunta a Dante o que fazer",
+    "last_image": "Edric com as duas mãos na mesa sobre a guia de cera verde, olhando Dante"
+  },
+  "menu": {
+    "options": [
+      "— Não acusamos o castelão. Guardamos a guia e o escrivão vivos, e a ponte e a estrada de Vila Alva voltam a encher. Quem perde dinheiro se mexe primeiro.",
+      "— Aos anciãos, os salteadores. O resto não sai deste gabinete. Leon, as contas do portão dos Eurus são suas: quero números.",
+      "— Antes de decidir, quero ouvir o Bastien de novo, agora com o Leon fazendo as perguntas de contas.",
+      "— E a madrasta? O que o senhor vai dizer a ela de manhã?",
+      "— Pai, quem mais na casa sabe ler uma guia dessas?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Antes do corredor, um registro do que a viagem não mostrou. Nos cinco dias desde Wishiru, nas manhãs do pátio da estalagem e nas paradas da estrada, enquanto os cavalos bebiam, Dante tinha posto os três para trabalhar. Otto treinou o Vento. Mila treinou o muro e o Blut Vene. A partir do segundo dia de estrada, Hugo entrou na mesma aula de Mila. Ele ainda errava a respiração do sangue e ficava vermelho de raiva quando a barreira lhe escorria das mãos como água.\n\n⚙️ Treino em segundo plano, dos dias 19 a 23, com cerca de 3 h por dia. Otto chega a 27 h de Vento e Mila a 27 h de Barreira, o bastante para uma semana do relógio. Hugo abre a Barreira com 12 h, que ainda não fecham uma semana. Dante, só corrigindo, soma 7,5 h em Vento e 7,5 h em Barreira.\n\n🎲 Otto treina Vento: 1d20 = 4, +1 de INT, total 5 contra CD 10. Foi uma semana ruim. O vento não obedeceu e o progresso continua em 0.\n\n🎲 Mila treina Barreira: 1d20 = 19, +0, total 19 contra CD 10. O muro dela fecha sem fresta pela primeira vez, e o progresso sobe para 9 de 50.\n\nAgora o corredor, cinzento de amanhecer.\n\nDante olhou o irmão do meio do alto dos seus quase dois metros, o cabelo loiro claro ainda solto sobre o casaco branco.\n\n— O escrivão não disse nada que preste — disse. — Quem assina, ainda não sabemos. — E, sem baixar a voz: — Se quiser, venha. Pergunte e escute do pai. Ouvimos juntos.\n\nLeon piscou atrás dos óculos de aro de prata, como quem esperava uma porta fechada e encontrou uma aberta. Engoliu em seco e balançou a cabeça uma vez. Foi atrás, meio passo a cada passo largo do irmão.\n\nNa escada encontraram Hugo, que subia do pátio. Vestia um casaco branco curto demais nos punhos, claramente costurado para outro corpo e apertado às pressas. Ele viu Leon, viu Dante, e não perguntou nada.\n\n— A Goldhart me parou no pátio — disse, só para os dois, a caminho da porta. — Perguntou se eu saio de Wishiru humilhado. — Encolheu os ombros dentro do branco. — Eu disse que não.\n\nO gabinete de Edric cheirava a cera e a lenha da véspera. O pai estava de pé junto à mesa, já vestido, com a guia de cera verde aberta diante dele sob um peso de bronze. Levantou os olhos para os dois filhos que esperava, e depois para o terceiro, que não esperava.\n\nO silêncio durou o tempo de uma respiração.\n\n— Fecha a porta, Leon — disse Edric por fim. Não mandou que saísse. — Tu que cuidas das contas da vila. Lê isto. — Empurrou a guia pela mesa. — Lê em voz alta só os números e os portões.\n\nLeon leu. Os dedos manchados de tinta correram as colunas: prata em lotes, carga da estrada do Sul, pagamento pela Casa de Contas do castelão. Na terceira linha ele parou. Leu de novo, mais devagar, e ergueu a cabeça já falando depressa, do jeito de quem gosta do assunto e esqueceu que está com medo.\n\n— O portão dos Eurus. Pai, o mercador do Sul me disse na ponte, no outono. O Sul deixou a nossa estrada e foi pela longa, e paga no portão dos Eurus, e o portageiro jura que a casa do castelão sabe por quê. — Bateu com o dedo na guia. — É a mesma conta. Quem compra a carga roubada na nossa estrada é quem ganha com a estrada vazia.\n\nEdric não respondeu ao filho do meio. Ficou olhando para Dante.\n\n— Então — disse o pai. — Agora somos quatro a saber. O castelão diante de quem eu te nomeei herdeiro tem a mão nesta folha. Hoje à tarde tenho de dar uma resposta aos anciãos sobre os presos, e a tua madrasta pediu-me a manhã com a porta fechada. — Pousou as duas mãos na mesa. — Que fazemos com isto, Dante?\n\n1. — Não acusamos o castelão. Guardamos a guia e o escrivão vivos, e a ponte e a estrada de Vila Alva voltam a encher. Quem perde dinheiro se mexe primeiro.\n2. — Aos anciãos, os salteadores. O resto não sai deste gabinete. Leon, as contas do portão dos Eurus são suas: quero números.\n3. — Antes de decidir, quero ouvir o Bastien de novo, agora com o Leon fazendo as perguntas de contas.\n4. — E a madrasta? O que o senhor vai dizer a ela de manhã?\n5. — Pai, quem mais na casa sabe ler uma guia dessas?\n6. Outra ação (descreva)",
+  "revision_after": 163,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 404,
+    "label": "K450 Primavera 24, 06:44"
+  },
+  "assigned": {
+    "events": [
+      "E000227",
+      "E000228",
+      "E000229"
+    ],
+    "knowledge": [
+      "K1271",
+      "K1272",
+      "K1273",
+      "K1274",
+      "K1275",
+      "K1276",
+      "K1277",
+      "K1278",
+      "K1279",
+      "K1280",
+      "K1281",
+      "K1282",
+      "K1283",
+      "K1284",
+      "K1285",
+      "K1286"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T14:47:28+00:00",
+  "seal": "25efe4cb2151a59c0296c47bd858d9f30c650b6bf9a8f4d44eb1facc6043fc92"
+}

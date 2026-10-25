@@ -3643,6 +3643,88 @@
         "day": 162023,
         "turn": "T000166"
       }
+    },
+    {
+      "belief": "Treino em segundo plano dos dias 19 a 23: Otto treina Vento e Mila treina Barreira; Hugo entra na aula de Barreira (Blut Vene) a partir do dia 20; Dante corrige",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000227",
+      "confidence": "high",
+      "id": "K1274",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 24, no pátio do Solar, Clara pergunta a Hugo se ele sai de Wishiru humilhado; Hugo diz que não e conta depois a Dante e Leon na escada",
+      "about": [
+        "npc_clara",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000228",
+      "confidence": "high",
+      "id": "K1276",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "No gabinete à primeira hora, Dante leva Leon; Edric deixa-o ficar e lhe dá a guia; Leon liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia; Edric pergunta a Dante o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_leon",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000229",
+      "confidence": "high",
+      "id": "K1280",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Clara Goldhart me parou no pátio ao amanhecer do dia 24 e perguntou se eu saio de Wishiru humilhado; eu disse que não",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1283",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
     }
   ]
 }

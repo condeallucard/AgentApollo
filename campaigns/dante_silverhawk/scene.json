@@ -1,11 +1,13 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "Primavera 24, amanhecer",
+  "time_label": "Primavera 24, primeira hora",
   "present": [
     "pc_dante",
+    "npc_edric",
+    "npc_hugo",
     "npc_leon"
   ],
-  "situation": "Corredor diante do quarto de Dante no Solar, amanhecer do dia 24, antes do gabinete com Edric e Hugo: Leon pergunta o que o escrivão disse e quem assina a ordem da prata; Greta decidiu perguntar a Dante o que Hugo jurou",
+  "situation": "Gabinete de Edric, primeira hora do dia 24: Edric, Dante, Hugo e Leon; a guia de cera verde aberta; Leon ligou a Casa de Contas do castelão ao portão dos Eurus; resposta aos anciãos sobre os presos à tarde; Greta pediu a manhã de porta fechada; Edric pergunta a Dante o que fazer",
   "recent": [
     "Dante manda Otto levar Bastien escondido pela porta dos fundos; pelo sangue diz a Hugo que tenha calma, aja normalmente e peça às criadas o seu branco. Hugo cumprimenta a mãe e pede a Marta tecido branco para um casaco como o do irmão. Otto falha em esconder Bastien de Greta, que pergunta a Dante quem é o homem",
     "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)",
@@ -13,18 +15,18 @@
     "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo",
     "Pelo sangue, Dante diz a Hugo que fale com o coração e não engane a mãe, que só não conte os segredos dele, e que o segredo não é grande demais para Hugo. Hugo diz a Greta que jurou lealdade ao irmão por escolha, que não conta o que é de Dante, e que escolheu o lado dele, que é o lado da casa. Greta decide perguntar a Dante e manda Hugo dormir. Na manhã do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata"
   ],
-  "last_image": "Leon no corredor cinzento, óculos de prata, olhando os dois lados antes de perguntar",
+  "last_image": "Edric com as duas mãos na mesa sobre a guia de cera verde, olhando Dante",
   "pending_menu": {
     "options": [
-      "— O escrivão não disse nada que preste. Quem assina, ainda não sabemos. Vem comigo ao gabinete e ouve junto.",
-      "— A guia é do castelo e ninguém assinou. Isso é do pai; pergunta a ele comigo.",
-      "— Por que antes do pai, Leon? O que você sabe que ele não sabe?",
-      "Contar a Leon o que ele pode saber e pedir em troca o que ele ouviu do mercador do Sul na ponte.",
-      "— Agora não. Depois do gabinete eu te procuro."
+      "— Não acusamos o castelão. Guardamos a guia e o escrivão vivos, e a ponte e a estrada de Vila Alva voltam a encher. Quem perde dinheiro se mexe primeiro.",
+      "— Aos anciãos, os salteadores. O resto não sai deste gabinete. Leon, as contas do portão dos Eurus são suas: quero números.",
+      "— Antes de decidir, quero ouvir o Bastien de novo, agora com o Leon fazendo as perguntas de contas.",
+      "— E a madrasta? O que o senhor vai dizer a ela de manhã?",
+      "— Pai, quem mais na casa sabe ler uma guia dessas?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000166"
+    "served_turn": "T000167"
   },
   "pending_question": null,
-  "updated_turn": "T000166"
+  "updated_turn": "T000167"
 }

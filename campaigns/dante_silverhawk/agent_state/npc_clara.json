@@ -17,17 +17,19 @@
   "plan": null,
   "intentions": [
     "Saber os termos",
-    "Saber quem a casa esconde"
+    "Saber quem a casa esconde",
+    "Ver se Hugo guarda rancor"
   ],
-  "mood": "atenta, fria",
+  "mood": "atenta",
   "next_initiative": {
-    "day": 162021
+    "day": 162027
   },
   "last_decision": {
-    "turn": "T000146",
-    "decision": "No solar, ouve da cozinha que a casa guarda um escrivão preso que Hugo interrogou; não pergunta a Greta; escreve uma linha a Mestre Ivo pedindo que olhe quem a casa leva na carroça",
+    "turn": "T000167",
+    "decision": "Para Hugo no pátio ao amanhecer e pergunta se ele sai de Wishiru humilhado pelo casamento dela",
     "uses_knowledge": [
-      "K1153"
+      "K1040",
+      "K1284"
     ]
   },
   "reflections": [

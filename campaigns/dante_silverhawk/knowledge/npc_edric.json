@@ -2722,6 +2722,47 @@
         "day": 162022,
         "turn": "T000164"
       }
+    },
+    {
+      "belief": "No gabinete à primeira hora, Dante leva Leon; Edric deixa-o ficar e lhe dá a guia; Leon liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia; Edric pergunta a Dante o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_leon",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000229",
+      "confidence": "high",
+      "id": "K1279",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Dante trouxe Leon ao gabinete; Leon leu a guia e ligou a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia",
+      "about": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1285",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000167"
+      }
     }
   ]
 }

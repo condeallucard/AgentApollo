@@ -85,6 +85,11 @@
       "hours": 5.75,
       "target_rank": "avancado",
       "tutor": "pc_dante"
+    },
+    "barreira": {
+      "hours": 12,
+      "target_rank": "iniciante",
+      "tutor": "pc_dante"
     }
   },
   "inventory": {

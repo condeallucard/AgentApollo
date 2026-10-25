@@ -81,9 +81,15 @@
   },
   "training": {
     "barreira": {
-      "hours": 12,
+      "hours": 27,
       "target_rank": "iniciante",
-      "tutor": "pc_dante"
+      "tutor": "pc_dante",
+      "clock": {
+        "progress": 9,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 20
+      }
     }
   },
   "inventory": {

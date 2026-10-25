@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Amanhecer do dia 24: responder a Leon no corredor; depois gabinete da primeira hora (Edric, Dante, Hugo, guia). Greta vai perguntar a Dante o que Hugo jurou. Pendentes: iniciativas de Clara (Hugo) e Edric (Leon); patrono Aden silencioso/sem bênção; treino semanal Otto/Mila/Hugo.
-- **Escrito em:** 2026-10-25 14:38 UTC
+- **Próximo passo:** Gabinete de Edric, primeira hora do dia 24: Dante responde o que fazer com a guia (Leon ligou o castelão ao portão dos Eurus). Depois: Greta quer a manhã com Edric e quer perguntar a Dante o que Hugo jurou; anciãos à tarde sobre os presos. Patrono Aden silencioso.
+- **Escrito em:** 2026-10-25 14:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
