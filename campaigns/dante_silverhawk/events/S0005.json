@@ -3566,6 +3566,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante responde ao pai que a lealdade ao Rei é escolha simples como jurar à casa e que a casa está dentro do Reino por ser a família dele; Edric aceita com ressalva (a casa é dele enquanto respirar; vai cobrar a palavra família) e manda cortar, ficando para ver",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000213",
+      "turn": "T000155",
+      "day": 162018,
+      "minute": 1179,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

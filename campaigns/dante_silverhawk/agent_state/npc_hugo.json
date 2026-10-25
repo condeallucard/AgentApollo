@@ -10,19 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Sangrar esta noite",
-    "Ouvir o que o irmão responde ao pai"
+    "Sangrar esta noite"
   ],
-  "mood": "decidido",
+  "mood": "decidido, calado",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000153",
-    "decision": "Entende que Mila falou com Dante através de paredes; ouve o preço, desabotoa o punho e estende o braço por cima da mesa, palma para cima: linhagem, então é coisa que fica; está bem, corta. Não recolhe o braço quando o pai pergunta",
+    "turn": "T000155",
+    "decision": "Não olha para o pai; olha para o irmão, braço estendido e mão firme, esperando o corte",
     "uses_knowledge": [
-      "K1200",
-      "K1202"
+      "K1208"
     ]
   },
   "reflections": [
@@ -44,7 +42,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000153",
+  "last_appearance_turn": "T000155",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

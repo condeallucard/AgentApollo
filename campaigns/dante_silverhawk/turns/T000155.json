@@ -1,0 +1,159 @@
+{
+  "turn": "T000155",
+  "session": "S0005",
+  "base_revision": 150,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1176
+  },
+  "player_input": "Sim, é o meu poder e o meu segredo. Se eu dou poder e conhecimento eu cobro lealdade. É uma escolha simples. Assim como quem jura lealdade à casa. Isso não tem nada a ver com a casa. Mas a casa está dentro do Reino, porque é minha casa e minha família. Isso não muda.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Edric decide pelo que quer (G2) e pelo que ouviu",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Cala um tempo; descruza os braços. Responde que a casa ainda é dele enquanto respirar; lembra que Hugo é o filho mais velho e que foi Dante quem disse família diante dele, e que vai cobrar essa palavra. Volta à janela, agora de costas para a rua, virado para a mesa: corta, então; eu fico",
+      "uses_knowledge": [
+        "K1207"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não sangra; não impede o ritual; guarda a palavra família como dívida",
+      "agent_state": {
+        "mood": "cansado, vigilante, sem recusar",
+        "intentions": [
+          "Assistir ao sangue de Hugo",
+          "Cobrar de Dante a palavra família",
+          "Partir ao primeiro sino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Não olha para o pai; olha para o irmão, braço estendido e mão firme, esperando o corte",
+      "uses_knowledge": [
+        "K1208"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido, calado",
+        "intentions": [
+          "Sangrar esta noite"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante disse diante de mim que a lealdade ao Rei é escolha simples, como jurar à casa; que não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele, e isso não muda",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante disse ao pai que a lealdade ao Rei é escolha simples como jurar à casa, e que a casa está dentro do Reino porque é a família dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante responde ao pai que a lealdade ao Rei é escolha simples como jurar à casa e que a casa está dentro do Reino por ser a família dele; Edric aceita com ressalva (a casa é dele enquanto respirar; vai cobrar a palavra família) e manda cortar, ficando para ver",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Edric aceitou com ressalva e mandou cortar, de pé à janela virado para a mesa; Hugo de braço estendido espera o corte",
+    "last_image": "O pulso de Hugo aberto à luz da candeia; Edric na janela, virado para a mesa"
+  },
+  "menu": {
+    "options": [
+      "Cortar o pulso de Hugo e o próprio, e deixar o sangue do Rei correr para dentro dele em silêncio.",
+      "Antes do corte, dizer a Hugo as palavras do pacto: o que ele jura e o que o Rei jura de volta.",
+      "Responder ao pai primeiro: — Pode cobrar, pai. É a mesma palavra que eu cobro.",
+      "Chamar Mila e Otto pelo sangue para subirem e estarem no quarto como testemunhas dos brancos.",
+      "Pedir ao pai que segure a candeia perto, para que ele veja o branco nascer de perto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desviou os olhos do pai.\n\n— Sim. É o meu poder e o meu segredo. Se eu dou poder e conhecimento, eu cobro lealdade. É uma escolha simples. Assim como quem jura lealdade à casa. — Fez uma pausa curta, sem pressa. — Isso não tem nada a ver com a casa. Mas a casa está dentro do Reino, porque é a minha casa e a minha família. Isso não muda.\n\nA candeia estalou. Edric ficou um tempo calado, e no silêncio dava para ouvir a respiração de Hugo, curta e firme, o braço ainda estendido sobre a mesa.\n\nO visconde descruzou os braços. Não chegou mais perto, mas também não ficou rígido como antes. Havia nele o cansaço de quem passou a vida negociando com gente que dizia \"a casa\" querendo dizer \"eu\", e que agora ouvia o filho mais novo dizer \"minha família\" querendo dizer exatamente isso. Não sabia se isso o tranquilizava ou o assustava mais.\n\n— Tua casa — repetiu, devagar. — Ainda é minha, enquanto eu respirar. Guarda isso também. — Olhou para o primogênito, para o pulso aberto à luz. — Ele é o meu filho mais velho, Dante. Seja o que for que tu sejas, foste tu que disseste \"família\" diante de mim. Eu vou cobrar essa palavra.\n\nVoltou à janela e cruzou de novo os braços, mas agora de costas para a rua, inteiro virado para a mesa.\n\n— Corta, então. Eu fico.\n\nHugo não olhou para o pai. Olhou para o irmão, e a mão dele, aberta, não tremia.\n\n1. Cortar o pulso de Hugo e o próprio, e deixar o sangue do Rei correr para dentro dele em silêncio.\n2. Antes do corte, dizer a Hugo as palavras do pacto: o que ele jura e o que o Rei jura de volta.\n3. Responder ao pai primeiro: — Pode cobrar, pai. É a mesma palavra que eu cobro.\n4. Chamar Mila e Otto pelo sangue para subirem e estarem no quarto como testemunhas dos brancos.\n5. Pedir ao pai que segure a candeia perto, para que ele veja o branco nascer de perto.\n6. Outra ação (descreva)",
+  "revision_after": 151,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1179,
+    "label": "K450 Primavera 19, 19:39"
+  },
+  "assigned": {
+    "events": [
+      "E000213"
+    ],
+    "knowledge": [
+      "K1204",
+      "K1205",
+      "K1206",
+      "K1207",
+      "K1208"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T04:21:34+00:00",
+  "seal": "eced60a2ad8c8fec4c5358745e8653f3832fbdb1e7b7b45c178d068bc998ea7e"
+}

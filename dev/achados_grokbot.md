@@ -278,3 +278,8 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aplicado na campanha (Daniel aprovou, t113u):**
   - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
   - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".
+
+## 2026-10-25 · T000153 · erro do GM: "meu herdeiro" para Hugo
+- **Problema:** na narração do T000153, Edric chama Hugo de "meu herdeiro", mas Dante foi nomeado herdeiro diante do castelão no dia 19 (F0021, T000135). O GM escreveu de memória de prosa, sem consultar o fato. O engine não vê isso porque a narração é texto livre.
+- **Correção na mesa:** no T000155, Edric chama Hugo de "meu filho mais velho". A narração selada do T000153 continua com o erro, porque `event_amend` só aceita `summary` e `public_summary`.
+- **Sugestão:** (a) o `turn add`/`apply` poderia avisar quando a narração usa um título ("herdeiro", "visconde", "castelão") ligado a um NPC que o canon não sustenta, cruzando com os fatos de sucessão; (b) permitir `narrative` em `set event_amend`/`meta.retcon` para corrigir um erro de prosa no próprio turno.

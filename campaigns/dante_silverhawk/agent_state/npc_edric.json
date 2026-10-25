@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Saber se a lealdade ao Rei passa por cima da casa",
+    "Assistir ao sangue de Hugo",
+    "Cobrar de Dante a palavra família",
     "Partir ao primeiro sino"
   ],
-  "mood": "frio, alarmado por dentro",
+  "mood": "cansado, vigilante, sem recusar",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000153",
-    "decision": "Ouve a notícia do pajem e pensa alto: o castelão vai receber o encapuzado da manhã e a palha da tarde, uma desmente ou explica a outra; primeiro sino, nem um minuto depois. Ao ouvir lealdade absoluta, não se mexe da janela e pergunta seco ao filho mais novo: a ti, acima da casa, acima do teu pai? Quer ouvir com a boca dele antes do corte",
+    "turn": "T000155",
+    "decision": "Cala um tempo; descruza os braços. Responde que a casa ainda é dele enquanto respirar; lembra que Hugo é o filho mais velho e que foi Dante quem disse família diante dele, e que vai cobrar essa palavra. Volta à janela, agora de costas para a rua, virado para a mesa: corta, então; eu fico",
     "uses_knowledge": [
-      "K1201",
-      "K1203"
+      "K1207"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000153",
+  "last_appearance_turn": "T000155",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

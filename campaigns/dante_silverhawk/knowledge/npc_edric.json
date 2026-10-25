@@ -2479,6 +2479,45 @@
         "day": 162018,
         "turn": "T000153"
       }
+    },
+    {
+      "belief": "No quarto de Dante, Dante responde ao pai que a lealdade ao Rei é escolha simples como jurar à casa e que a casa está dentro do Reino por ser a família dele; Edric aceita com ressalva (a casa é dele enquanto respirar; vai cobrar a palavra família) e manda cortar, ficando para ver",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K1205",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "Dante disse diante de mim que a lealdade ao Rei é escolha simples, como jurar à casa; que não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele, e isso não muda",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1207",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000155"
+      }
     }
   ]
 }

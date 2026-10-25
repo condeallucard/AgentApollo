@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo de braço estendido sobre a mesa pronto para o corte; Edric, da janela, exige saber se a lealdade absoluta ao Rei está acima da casa e do pai; partida ao primeiro sino",
+  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Edric aceitou com ressalva e mandou cortar, de pé à janela virado para a mesa; Hugo de braço estendido espera o corte",
   "recent": [
-    "Dante conta ao pai que o pajem está sozinho atrás dos couros da rua dos curtidores vigiando o portão e pergunta o que ele prefere; se o pai quiser, pega o menino agora. Edric prefere não tocar no menino: deixá-lo ver uma carroça vazia, Bastien num quarto, partir amanhã ao primeiro sino",
     "Retcon de mesa: corrige o public_summary 'true' do E000180 e grava a fala_do_rei como regra de mesa (decisão do Daniel, leva 39)",
     "Dante abre também ao pai a porta do branco (hoje à noite Hugo vai saber; se o pai quiser, a porta é a mesma), aceita Hugo de guarda no quarto dos fundos e sobe para o quarto; a tarde passa até a noite, quando Hugo e Edric vêm ao quarto",
     "Dante conta antes a Hugo e Edric o que Mila mandou pelo sangue (o pajem viu a carroça vazia e subiu ao castelo) e explica a Hugo: herda o fragmento e a vontade; o poder do Rei é distribuir poder; o preço é lealdade absoluta; em troca, poder, conhecimento e uma linhagem de sangue. Hugo estende o braço; Edric pergunta se é lealdade acima da casa e do pai",
-    "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo"
+    "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo",
+    "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica"
   ],
-  "last_image": "O braço de Hugo aberto sobre a mesa à luz da candeia; Edric na janela esperando a resposta do filho mais novo",
+  "last_image": "O pulso de Hugo aberto à luz da candeia; Edric na janela, virado para a mesa",
   "pending_menu": {
     "options": [
-      "Responder ao pai com franqueza: — Sim. Acima da casa. Mas a casa também está dentro do Reino.",
-      "Responder ao pai sem negar nem afirmar: — Ninguém deixa de ser Silverhawk por sangrar. O senhor vai ver isso em Hugo amanhã.",
-      "Devolver a pergunta ao pai: — E o senhor, pai, pediria menos de quem jura à casa?",
-      "Ignorar a pergunta por ora e cortar o braço de Hugo, deixando que o pai veja a resposta acontecer.",
-      "Pedir a Hugo que responda ao pai por si mesmo, já que é ele quem vai pagar."
+      "Cortar o pulso de Hugo e o próprio, e deixar o sangue do Rei correr para dentro dele em silêncio.",
+      "Antes do corte, dizer a Hugo as palavras do pacto: o que ele jura e o que o Rei jura de volta.",
+      "Responder ao pai primeiro: — Pode cobrar, pai. É a mesma palavra que eu cobro.",
+      "Chamar Mila e Otto pelo sangue para subirem e estarem no quarto como testemunhas dos brancos.",
+      "Pedir ao pai que segure a candeia perto, para que ele veja o branco nascer de perto."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000153"
+    "served_turn": "T000155"
   },
   "pending_question": null,
-  "updated_turn": "T000154"
+  "updated_turn": "T000155"
 }
