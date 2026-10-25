@@ -287,3 +287,8 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 ## 2026-10-25 · T000157 · narração selada com erro de prazo
 - **Problema:** a narração gravada do T000157 diz que Greta verá Hugo "em casa, daqui a uma estação". A rota Solar–Wishiru leva 4 dias e a partida é no dia 20, então são poucos dias. O erro foi visto depois do `apply`. O jogador recebeu o texto corrigido ("daqui a poucos dias"), mas o disco ficou com o errado.
 - **Sugestão:** é o mesmo caso do T000153. Permitir `narrative` no `event_amend` de um `meta.retcon` (guardando o original em `amended`) para que o disco volte a bater com o que o jogador leu. Outra opção é um `turn preview` que mostre a narração antes de selar, sem custo extra.
+
+## 2026-10-25 · T000159 · `turn add` acumula lotes
+- **Problema:** um `turn add` que só dá avisos já grava o lote. Quando o GM corrige e reenvia o lote inteiro, o engine soma um segundo lote em vez de substituir. O T000159 ficou com 2 eventos (E000217/E000218) e 2 decisões de npc_hugo, uma delas com fato inventado (infância e maus-tratos fora do cânone).
+- **Correção feita:** o T000160 (meta.retcon) fez `event_amend` no E000217. A decisão duplicada não tem caminho de errata.
+- **Sugestão:** `turn reset TNNN` (ou `turn add --replace`) antes do apply, e permitir `npc_decisions[].action` no `event_amend`.
