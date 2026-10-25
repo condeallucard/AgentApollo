@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: Dante achou o pajem de Ansgar sozinho, a quarenta passos, atrás das pilhas de couro da rua dos curtidores; Edric espera a resposta; Bastien quer sair hoje; Hugo pensa",
+  "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: Edric decidiu não tocar no pajem, mostrar a carroça vazia, esconder Bastien no quarto dos fundos e partir amanhã ao primeiro sino; Hugo guarda o quarto; Edric pergunta ao herdeiro como sabe onde o menino está",
   "recent": [
-    "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não",
     "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul",
     "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver",
     "Dante diz a Hugo: na estalagem, hoje à noite, a faca é dele; que pense, porque aceitar é virar subordinado e aceitá-lo como Rei, e isso é inevitável; e leva o irmão à estalagem. Lá, Otto conta o pajem; Bastien, apavorado, pede para sair de Wishiru",
-    "Antes de responder ao pai, Dante abre o Vislumbre do Todo-Poderoso e varre as ruas em volta da estalagem: acha o pajem sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, vigiando o portão"
+    "Antes de responder ao pai, Dante abre o Vislumbre do Todo-Poderoso e varre as ruas em volta da estalagem: acha o pajem sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, vigiando o portão",
+    "Dante conta ao pai que o pajem está sozinho atrás dos couros da rua dos curtidores vigiando o portão e pergunta o que ele prefere; se o pai quiser, pega o menino agora. Edric prefere não tocar no menino: deixá-lo ver uma carroça vazia, Bastien num quarto, partir amanhã ao primeiro sino"
   ],
-  "last_image": "O menino de libré verde espiando o portão entre dois fardos de couro",
+  "last_image": "Edric olhando o filho mais novo, esperando como ele vê através das paredes",
   "pending_menu": {
     "options": [
-      "Pegá-lo: o Passo Hirenkyaku até as costas do menino e a mão no ombro, sem ferir",
-      "Deixá-lo ver o que convém: dizer ao pai que partem amanhã cedo, e mostrar ao menino uma carroça vazia",
-      "Mandar Hugo, de gibão da casa, conversar com o menino como filho do visconde: perguntar quem o mandou",
-      "Deixar o menino ir e mandar Otto segui-lo de longe até o castelo",
-      "Ao pai, primeiro: contar o que vê e perguntar a ele o que prefere"
+      "Verdade curta ao pai: — Eu vejo um pouco à frente, pai. Sempre vi. É parte da estrela.",
+      "Desviar com respeito: — Do mesmo jeito que vi a fera na estrada há quatro anos. Um dia te conto inteiro.",
+      "Abrir ao pai também: — Hoje à noite Hugo vai saber. Se o senhor quiser, a porta é a mesma.",
+      "Obedecer e mudar de assunto: — Como o senhor mandar. Partimos ao primeiro sino. Otto, a lona.",
+      "Responder ao Hugo primeiro, aceitando-o na porta do quarto"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000149"
+    "served_turn": "T000150"
   },
   "pending_question": null,
-  "updated_turn": "T000149"
+  "updated_turn": "T000150"
 }

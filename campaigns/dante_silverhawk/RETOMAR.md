@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000149 servido: Dante achou o pajem sozinho atrás dos couros da rua dos curtidores, vigiando o portão; decide pegar, enganar ou seguir; Edric espera a resposta (partir amanhã?), Bastien quer sair hoje, Hugo pensa; ritual de Hugo à noite. ESPERA. 🎲 inline.
-- **Escrito em:** 2026-10-25 01:34 UTC
+- **Próximo passo:** T000150 servido: Edric: não tocar no pajem, carroça vazia à vista, Bastien no quarto dos fundos (Hugo guarda), partida amanhã ao primeiro sino; Edric pergunta como o herdeiro sabe onde o menino está: ESPERA. Ritual de Hugo à noite. Fechar após a noite. 🎲 inline.
+- **Escrito em:** 2026-10-25 01:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

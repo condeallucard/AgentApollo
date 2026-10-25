@@ -50,17 +50,18 @@
   },
   "intentions": [
     "Proteger o contrato selado",
-    "Ouvir o herdeiro antes de decidir"
+    "Partir amanhã ao primeiro sino",
+    "Saber como o herdeiro vê através das paredes"
   ],
-  "mood": "tenso, firme",
+  "mood": "firme, desconfiado do filho",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Fecha a porta do pátio da estalagem e pergunta ao herdeiro, baixo, diante dos filhos: a carroça é tua palavra; o castelo sabe que levamos alguém; o que fazemos antes da noite?",
+    "turn": "T000150",
+    "decision": "Pesa um instante. Não toca no menino: pajem do castelão agarrado por nós vira queixa à mesa dos Eurus antes da ceia, e o contrato ainda cheira a cera. Que o menino veja o que convém: Bastien sai da carroça pela porta da cozinha para o quarto dos fundos; a lona fica aberta, a carroça vazia. Sair hoje é fuga e fuga é confissão; partimos amanhã ao primeiro sino. Depois pergunta ao herdeiro, baixo: e como sabes onde ele está daqui?",
     "uses_knowledge": [
-      "K1172"
+      "K1183"
     ]
   },
   "reflections": [

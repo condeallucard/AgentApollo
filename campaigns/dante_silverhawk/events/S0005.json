@@ -3486,6 +3486,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio da estalagem, Dante conta ao pai onde está o pajem e oferece pegá-lo; Edric prefere não tocar no menino: carroça vazia à vista, Bastien no quarto dos fundos, partida amanhã ao primeiro sino; pergunta ao herdeiro como sabe onde o menino está; Hugo se oferece para guardar o quarto",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000210",
+      "turn": "T000150",
+      "day": 162018,
+      "minute": 716,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

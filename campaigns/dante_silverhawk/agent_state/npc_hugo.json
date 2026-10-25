@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Pensar até a noite se aceita o Rei",
-    "Estar na estalagem à noite"
+    "Guardar o quarto dos fundos à tarde",
+    "Pensar até a noite se aceita o Rei"
   ],
-  "mood": "sério, pensando",
+  "mood": "sério",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Anda calado meia rua. Depois diz, sem olhar: há dez minutos era irmão ao lado do Rei; agora é subordinado. Ao lado de rei é sempre abaixo, isso eu aprendi à mesa do castelão. Penso até a noite. Mas vou estar lá",
+    "turn": "T000150",
+    "decision": "Desencosta do batente: se é para o menino ver carroça vazia, eu fico de gibão na porta do quarto dos fundos esta tarde, que filho de visconde vigiando quarto não é coisa que pajem estranhe. Olha o irmão de lado, sem perguntar nada",
     "uses_knowledge": [
-      "K1170"
+      "K1184"
     ]
   },
   "reflections": [

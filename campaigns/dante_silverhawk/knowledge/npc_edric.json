@@ -2338,6 +2338,48 @@
         "day": 162018,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "No pátio da estalagem, Dante conta ao pai onde está o pajem e oferece pegá-lo; Edric prefere não tocar no menino: carroça vazia à vista, Bastien no quarto dos fundos, partida amanhã ao primeiro sino; pergunta ao herdeiro como sabe onde o menino está; Hugo se oferece para guardar o quarto",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000210",
+      "confidence": "high",
+      "id": "K1178",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "O herdeiro me disse que o pajem dos Eurus está sozinho, agachado atrás dos couros na esquina da rua dos curtidores, vigiando o portão, e que o pega agora se eu quiser",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1183",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000150"
+      }
     }
   ]
 }

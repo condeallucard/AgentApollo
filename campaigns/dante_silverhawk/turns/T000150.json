@@ -1,0 +1,201 @@
+{
+  "turn": "T000150",
+  "session": "S0005",
+  "base_revision": 145,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 711
+  },
+  "player_input": "Antes de agir, contar ao pai o que vê e perguntar o que ele prefere. Se quiser eu pego o menino agora.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante conta ao pai que o pajem está sozinho atrás dos couros da rua dos curtidores vigiando o portão e pergunta o que ele prefere; se o pai quiser, pega o menino agora. Edric prefere não tocar no menino: deixá-lo ver uma carroça vazia, Bastien num quarto, partir amanhã ao primeiro sino"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Edric decide pelo que quer (G2: contrato e casa) e pelo que sabe; Hugo e Bastien pelos quereres",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Pesa um instante. Não toca no menino: pajem do castelão agarrado por nós vira queixa à mesa dos Eurus antes da ceia, e o contrato ainda cheira a cera. Que o menino veja o que convém: Bastien sai da carroça pela porta da cozinha para o quarto dos fundos; a lona fica aberta, a carroça vazia. Sair hoje é fuga e fuga é confissão; partimos amanhã ao primeiro sino. Depois pergunta ao herdeiro, baixo: e como sabes onde ele está daqui?",
+      "uses_knowledge": [
+        "K1183"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não arrisca o contrato selado nem dá ao castelão motivo de queixa",
+      "agent_state": {
+        "mood": "firme, desconfiado do filho",
+        "intentions": [
+          "Proteger o contrato selado",
+          "Partir amanhã ao primeiro sino",
+          "Saber como o herdeiro vê através das paredes"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Desencosta do batente: se é para o menino ver carroça vazia, eu fico de gibão na porta do quarto dos fundos esta tarde, que filho de visconde vigiando quarto não é coisa que pajem estranhe. Olha o irmão de lado, sem perguntar nada",
+      "uses_knowledge": [
+        "K1184"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "sério",
+        "intentions": [
+          "Guardar o quarto dos fundos à tarde",
+          "Pensar até a noite se aceita o Rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Não discute com o visconde; pede só, rouco, que a porta do quarto tenha tranca por dentro",
+      "uses_knowledge": [
+        "K1185"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "apavorado, obediente",
+        "intentions": [
+          "Sair de Wishiru vivo",
+          "Uma tranca por dentro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O herdeiro me disse que o pajem dos Eurus está sozinho, agachado atrás dos couros na esquina da rua dos curtidores, vigiando o portão, e que o pega agora se eu quiser",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante disse ao pai onde está o pajem, sem sair do pátio, como se o visse através das paredes; e que o pega agora se o pai quiser",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "O visconde mandou: não saio hoje; fico num quarto da estalagem, a carroça fica vazia para o menino ver, e a casa parte amanhã ao primeiro sino",
+        "about": [
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio da estalagem, Dante conta ao pai onde está o pajem e oferece pegá-lo; Edric prefere não tocar no menino: carroça vazia à vista, Bastien no quarto dos fundos, partida amanhã ao primeiro sino; pergunta ao herdeiro como sabe onde o menino está; Hugo se oferece para guardar o quarto",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: Edric decidiu não tocar no pajem, mostrar a carroça vazia, esconder Bastien no quarto dos fundos e partir amanhã ao primeiro sino; Hugo guarda o quarto; Edric pergunta ao herdeiro como sabe onde o menino está",
+    "last_image": "Edric olhando o filho mais novo, esperando como ele vê através das paredes"
+  },
+  "menu": {
+    "options": [
+      "Verdade curta ao pai: — Eu vejo um pouco à frente, pai. Sempre vi. É parte da estrela.",
+      "Desviar com respeito: — Do mesmo jeito que vi a fera na estrada há quatro anos. Um dia te conto inteiro.",
+      "Abrir ao pai também: — Hoje à noite Hugo vai saber. Se o senhor quiser, a porta é a mesma.",
+      "Obedecer e mudar de assunto: — Como o senhor mandar. Partimos ao primeiro sino. Otto, a lona.",
+      "Responder ao Hugo primeiro, aceitando-o na porta do quarto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 146,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 716,
+    "label": "K450 Primavera 19, 11:56"
+  },
+  "assigned": {
+    "events": [
+      "E000210"
+    ],
+    "knowledge": [
+      "K1177",
+      "K1178",
+      "K1179",
+      "K1180",
+      "K1181",
+      "K1182",
+      "K1183",
+      "K1184",
+      "K1185"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T01:38:01+00:00",
+  "seal": "600868a16ba27737fe71c4210a07087e152ef42c39504b5c7ccb8ae2e69808a0"
+}

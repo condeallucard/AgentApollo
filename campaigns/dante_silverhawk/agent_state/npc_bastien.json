@@ -3,18 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Sair de Wishiru vivo hoje",
-    "Que ninguém saiba que falou"
+    "Sair de Wishiru vivo",
+    "Uma tranca por dentro"
   ],
-  "mood": "apavorado",
+  "mood": "apavorado, obediente",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Da carroça, ainda encapuzado, voz quebrada: o menino é dos Eurus; se o castelo sabe que levam um homem amarrado, o homem do anel sabe que estou vivo. Pede ao terceiro filho que o tire de Wishiru hoje, antes da noite, por qualquer porta",
+    "turn": "T000150",
+    "decision": "Não discute com o visconde; pede só, rouco, que a porta do quarto tenha tranca por dentro",
     "uses_knowledge": [
-      "K1174"
+      "K1185"
     ]
   },
   "reflections": [],
