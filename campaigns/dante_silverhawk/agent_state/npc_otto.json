@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar o portão",
-    "Guardar a espada de Hugo esta noite"
+    "Guardar o portão",
+    "Receber Hugo entre os brancos"
   ],
-  "mood": "atento",
+  "mood": "contente",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000152",
-    "decision": "Escova os cavalos no pátio e vigia o portão; vê o pajem olhar a carroça vazia e subir para o castelo; não faz nada, só conta a Mila",
+    "turn": "T000156",
+    "decision": "Manda ao Rei só calor pela ligação",
     "uses_knowledge": [
-      "K1194"
+      "K1216"
     ]
   },
   "reflections": [],

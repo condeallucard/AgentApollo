@@ -11,17 +11,17 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Estar perto no ritual de Hugo"
+    "Medir o novo do sangue"
   ],
-  "mood": "vigilante, calma",
+  "mood": "alerta",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000152",
-    "decision": "Fica de vigília calma no pátio; manda ao Rei pelo sangue, sem palavras, que o menino viu e foi",
+    "turn": "T000156",
+    "decision": "Manda ao Rei pela ligação surpresa e logo uma aceitação seca, de soldado que vê nome novo na lista da guarda",
     "uses_knowledge": [
-      "K1195"
+      "K1215"
     ]
   },
   "reflections": [],

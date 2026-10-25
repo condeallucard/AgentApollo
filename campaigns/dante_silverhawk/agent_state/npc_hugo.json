@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Sangrar esta noite"
+    "Entender o que sente",
+    "Ficar ao lado do Rei"
   ],
-  "mood": "decidido, calado",
+  "mood": "desperto, maravilhado, firme",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000155",
-    "decision": "Não olha para o pai; olha para o irmão, braço estendido e mão firme, esperando o corte",
+    "turn": "T000156",
+    "decision": "Endurece, prende o ar, sente o fio do irmão atrás das costelas; solta o pulso devagar, abre e fecha a mão; acordado e sem medo, diz rouco que sente o irmão e os de baixo, como se a casa toda tivesse sangue",
     "uses_knowledge": [
-      "K1208"
+      "K1214"
     ]
   },
   "reflections": [
@@ -42,7 +43,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000155",
+  "last_appearance_turn": "T000156",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

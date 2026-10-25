@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000155 servido: noite do dia 19; Edric aceitou com ressalva (vai cobrar a palavra família) e mandou cortar; Hugo de braço estendido: ESPERA Dante. Dante é o herdeiro (F0021); Hugo é o primogênito. Laços: gravar na hora. Fechar após ritual.
-- **Escrito em:** 2026-10-25 04:21 UTC
+- **Próximo passo:** T000156 servido: noite do dia 19; Hugo virou Quincy Echt acordado (reserva 5); Edric pergunta o que o filho mais velho é agora: ESPERA Dante. Sonho de saber de Hugo quando ele dormir. Partida ao primeiro sino (travel). Fechar após a noite.
+- **Escrito em:** 2026-10-25 04:30 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

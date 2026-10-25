@@ -2138,6 +2138,24 @@
         "day": 162018,
         "turn": "T000152"
       }
+    },
+    {
+      "belief": "Pela ligação senti um novo do sangue nascer no quarto do Rei: Hugo",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1215",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000156"
+      }
     }
   ]
 }

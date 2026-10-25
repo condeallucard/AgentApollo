@@ -1,0 +1,305 @@
+{
+  "turn": "T000156",
+  "session": "S0005",
+  "base_revision": 151,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1179
+  },
+  "player_input": "E ela é sua. Não quero problemas com minha família, acredite. Pode me cobrar. A Hugo, seja bem vindo, ao Império da Luz. Depois disso, a Lealdade não pode ser revogada. Me prepare para um renascimento. Cortar o pulso de Hugo e o próprio, e deixar o sangue do Rei correr para dentro dele em silêncio. (Sem fazer dormir.)",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: consentimento dado (T000147/T000153); Fragmento por TR0001, como no T000118; reserva 5 de mana; Hugo acordado a pedido do jogador; laço Hugo→Dante +1 por cena",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Inclina a cabeça um dedo ao receber a palavra; dá meio passo esperando clarão e não vem nada; depois vai à mesa, põe a mão no ombro de Hugo e pede ao filho mais novo, em palavras que ele entenda, o que o filho mais velho é agora",
+      "uses_knowledge": [
+        "K1212",
+        "K1213"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não toca a faca nem o sangue",
+      "agent_state": {
+        "mood": "abalado por dentro, contido",
+        "intentions": [
+          "Entender o que Hugo virou",
+          "Cobrar a palavra família",
+          "Partir ao primeiro sino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Endurece, prende o ar, sente o fio do irmão atrás das costelas; solta o pulso devagar, abre e fecha a mão; acordado e sem medo, diz rouco que sente o irmão e os de baixo, como se a casa toda tivesse sangue",
+      "uses_knowledge": [
+        "K1214"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "desperto, maravilhado, firme",
+        "intentions": [
+          "Entender o que sente",
+          "Ficar ao lado do Rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Manda ao Rei pela ligação surpresa e logo uma aceitação seca, de soldado que vê nome novo na lista da guarda",
+      "uses_knowledge": [
+        "K1215"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "alerta",
+        "intentions": [
+          "Guardar o Rei",
+          "Medir o novo do sangue"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Manda ao Rei só calor pela ligação",
+      "uses_knowledge": [
+        "K1216"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "contente",
+        "intentions": [
+          "Guardar o portão",
+          "Receber Hugo entre os brancos"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue (uma gota) na noite do dia 19 da primavera de K450, na Estalagem da Porta do Sul em Wishiru, com Edric de testemunha: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene (Iniciante); percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei e fala na mente dele (TR0002, devolve só sentimento); usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000156"
+      },
+      "reason": "dom:pc_dante (Fragmento, TR0001; consentimento de Hugo no T000147/T000153)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_hugo",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_hugo (TR0001, reserva 5, Q2)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -5,
+      "reason": "reserva do Fragmento de Hugo (lent_power)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000156"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000156",
+        "change": 1,
+        "why": "aceitou o Rei, pagou com sangue e sentiu o irmão por dentro pela ligação do Fragmento (social.json#bond_rules)"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante me deu a palavra: a casa é minha, não quer problema com a família, posso cobrar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Vi Dante cortar o pulso de Hugo e o próprio e juntar os dois; não houve luz; Hugo endureceu, sentiu o irmão e os brancos lá embaixo, e uma luz azulada correu nas veias do braço dele por um batimento",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Recebi o sangue do Rei: sinto o ar cheio de partículas que me respondem, sinto Mila e Otto lá embaixo e o irmão como um sol frio dentro de mim; a lealdade não se revoga; sou do Império da Luz",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Pela ligação senti um novo do sangue nascer no quarto do Rei: Hugo",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Pela ligação senti um novo do sangue nascer no quarto do Rei: Hugo",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, à noite do dia 19, Dante dá ao pai a palavra sobre a casa e dá a Hugo o Fragmento por uma gota de sangue, em silêncio, diante de Edric; Hugo vira Quincy Echt acordado, sente o irmão e os brancos; Edric pergunta o que o filho mais velho é agora",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo acaba de virar Quincy Echt, acordado, sentindo o irmão e os brancos; Edric com a mão no ombro dele pede a Dante, em palavras que entenda, o que o filho mais velho é agora",
+    "last_image": "Edric com a mão no ombro de Hugo, olhando o filho mais novo; o pulso de Hugo fechando à luz da candeia"
+  },
+  "menu": {
+    "options": [
+      "Dizer ao pai, simples: — O mesmo filho, pai. Com o meu sangue. Ele agora sente o que eu sinto e vai aprender o que eu sei.",
+      "Explicar em detalhe: Quincy, Echt, o Blut Vene, o treino que ainda precisa e o que nunca mais se desfaz.",
+      "Falar primeiro com Hugo pela voz do Rei, só na mente dele, antes de responder ao pai.",
+      "Pedir que Hugo mesmo responda ao pai, já que agora sente o que é.",
+      "Mostrar ao pai: pedir a Hugo que tente o Blut Vene de novo, ali, diante dele."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— E ela é sua — disse Dante ao pai, sem tirar os olhos dele. — Não quero problemas com minha família, acredite. Pode me cobrar.\n\nEdric não respondeu. Só inclinou a cabeça um dedo, o jeito dele de assinar sem pena.\n\nDante virou-se para o irmão. Tirou a faca da cintura. A lâmina pegou a luz da candeia e, por um instante, o rosto dele ficou inteiro dourado e sério, bonito de um jeito que não pedia licença, como as estátuas dos templos que ninguém lembra quem esculpiu.\n\n— Hugo. Seja bem-vindo ao Império da Luz. — A voz baixa encheu o quarto mesmo assim. — Depois disso, a lealdade não pode ser revogada. Prepare-se para um renascimento.\n\nHugo apertou os lábios e fez que sim.\n\nO corte foi rápido e limpo: primeiro o pulso do irmão, depois o próprio. Dante encostou um no outro e não disse mais nada. O sangue do Rei correu, uma gota só, e mais nada precisava.\n\nNão houve luz. Edric, na janela, chegou a dar meio passo à frente, esperando um clarão, um grito, qualquer coisa, e não veio nada. Só Hugo endureceu inteiro, como quem mergulha em água gelada, e prendeu o ar.\n\nPor dentro, porém, alguma coisa abriu.\n\nHugo sentiu primeiro o quarto: não com os olhos, mas por baixo da pele, como se o ar tivesse ficado espesso de pequenas partículas que respondiam a ele. Depois sentiu, um andar abaixo, duas presenças que não conhecia daquele jeito: Mila, quieta e alerta como um arco tenso, e Otto, firme como uma porta de carvalho. E, no meio de tudo, a coisa mais pesada do mundo, tão perto que dava para tocar: o irmão. Não o rapaz da mesa, mas um sol pequeno e frio dentro dele, de onde agora saía um fio que passava pelo pulso de Hugo e ia se enrolar em algum lugar atrás das costelas.\n\nDebaixo da pele do antebraço, por um batimento, um desenho fino de luz azulada correu nas veias e sumiu. Hugo viu. Edric viu também.\n\n⚙️ Fragmento do Rei dado a Hugo por uma gota de sangue, de livre vontade: Hugo agora é Quincy Echt (TR0001). Ele nasce com o Blut Vene no nível Iniciante. As outras técnicas Quincy ele só conhece de nome e forma, e precisam de treino. 5 de mana do Dante ficam reservados para o Fragmento dele (3990 → 3985).\n⚙️ Laço de Hugo com Dante: 1 → 2. Ele aceitou o Rei, pagou com sangue e sentiu o irmão por dentro.\n\nO ar voltou aos pulmões de Hugo num tranco. Ele soltou o pulso do irmão devagar, olhou a própria mão, abriu e fechou os dedos. Ficou acordado, de olhos muito abertos, mas não estava assustado. Estava ouvindo.\n\n— Estou te sentindo — disse, rouco. — E eles, lá embaixo. Como se a casa toda tivesse… sangue.\n\nLá embaixo, pela ligação, Mila mandou ao Rei uma coisa que não era palavra: surpresa, e logo depois uma aceitação seca, de soldado que vê um novo nome na lista da guarda. Otto mandou só calor.\n\nEdric saiu da janela. Andou até a mesa, olhou o pulso do filho mais velho, já fechando, e depois olhou para o mais novo, longamente.\n\n— Não vi nada — disse. — E vi tudo. — A mão dele, grande e áspera de rédeas, ficou no ombro de Hugo. — Diz em palavras que eu entenda, Dante. O que é o meu filho agora?\n\n1. Dizer ao pai, simples: — O mesmo filho, pai. Com o meu sangue. Ele agora sente o que eu sinto e vai aprender o que eu sei.\n2. Explicar em detalhe: Quincy, Echt, o Blut Vene, o treino que ainda precisa e o que nunca mais se desfaz.\n3. Falar primeiro com Hugo pela voz do Rei, só na mente dele, antes de responder ao pai.\n4. Pedir que Hugo mesmo responda ao pai, já que agora sente o que é.\n5. Mostrar ao pai: pedir a Hugo que tente o Blut Vene de novo, ali, diante dele.\n6. Outra ação (descreva)",
+  "revision_after": 152,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1189,
+    "label": "K450 Primavera 19, 19:49"
+  },
+  "assigned": {
+    "events": [
+      "E000214"
+    ],
+    "knowledge": [
+      "K1209",
+      "K1210",
+      "K1211",
+      "K1212",
+      "K1213",
+      "K1214",
+      "K1215",
+      "K1216"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T04:30:23+00:00",
+  "seal": "1e6f3646ffdec2081cb9f55a2cf28e6381591db52b812d90cb2c31b92619ab53"
+}

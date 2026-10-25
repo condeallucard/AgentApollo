@@ -41,7 +41,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3990,
+      "current": 3985,
       "max": 4000,
       "category": "calamidade",
       "reserved": [
@@ -52,6 +52,11 @@
         },
         {
           "to": "npc_otto",
+          "trait": "linhagem_quincy",
+          "amount": 5
+        },
+        {
+          "to": "npc_hugo",
           "trait": "linhagem_quincy",
           "amount": 5
         }

@@ -3311,6 +3311,45 @@
         "day": 162018,
         "turn": "T000155"
       }
+    },
+    {
+      "belief": "No quarto de Dante, à noite do dia 19, Dante dá ao pai a palavra sobre a casa e dá a Hugo o Fragmento por uma gota de sangue, em silêncio, diante de Edric; Hugo vira Quincy Echt acordado, sente o irmão e os brancos; Edric pergunta o que o filho mais velho é agora",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000214",
+      "confidence": "high",
+      "id": "K1211",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "Recebi o sangue do Rei: sinto o ar cheio de partículas que me respondem, sinto Mila e Otto lá embaixo e o irmão como um sol frio dentro de mim; a lealdade não se revoga; sou do Império da Luz",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1214",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000156"
+      }
     }
   ]
 }

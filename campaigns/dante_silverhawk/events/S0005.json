@@ -3588,6 +3588,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, à noite do dia 19, Dante dá ao pai a palavra sobre a casa e dá a Hugo o Fragmento por uma gota de sangue, em silêncio, diante de Edric; Hugo vira Quincy Echt acordado, sente o irmão e os brancos; Edric pergunta o que o filho mais velho é agora",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000214",
+      "turn": "T000156",
+      "day": 162018,
+      "minute": 1189,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -49,19 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Assistir ao sangue de Hugo",
-    "Cobrar de Dante a palavra família",
+    "Entender o que Hugo virou",
+    "Cobrar a palavra família",
     "Partir ao primeiro sino"
   ],
-  "mood": "cansado, vigilante, sem recusar",
+  "mood": "abalado por dentro, contido",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000155",
-    "decision": "Cala um tempo; descruza os braços. Responde que a casa ainda é dele enquanto respirar; lembra que Hugo é o filho mais velho e que foi Dante quem disse família diante dele, e que vai cobrar essa palavra. Volta à janela, agora de costas para a rua, virado para a mesa: corta, então; eu fico",
+    "turn": "T000156",
+    "decision": "Inclina a cabeça um dedo ao receber a palavra; dá meio passo esperando clarão e não vem nada; depois vai à mesa, põe a mão no ombro de Hugo e pede ao filho mais novo, em palavras que ele entenda, o que o filho mais velho é agora",
     "uses_knowledge": [
-      "K1207"
+      "K1212",
+      "K1213"
     ]
   },
   "reflections": [
@@ -93,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000155",
+  "last_appearance_turn": "T000156",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

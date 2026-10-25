@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Estar ao lado do irmão como Rei, sem perder a casa",
       "wound": "O pai olha para ele",
-      "last_scene": "T000153",
+      "last_scene": "T000156",
       "history": [
         [
           {
@@ -27,6 +27,11 @@
           "change": 1,
           "attitude": "hostile → friendly",
           "why": "cenas T000144–T000153: o irmão abriu a porta a ele e à família, contou o preço inteiro, e Hugo aceitou o Rei e estendeu o braço para o corte (social.json#bond_rules)"
+        },
+        {
+          "turn": "T000156",
+          "change": 1,
+          "why": "aceitou o Rei, pagou com sangue e sentiu o irmão por dentro pela ligação do Fragmento (social.json#bond_rules)"
         }
       ]
     }
