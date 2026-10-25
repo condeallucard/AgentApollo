@@ -27,7 +27,10 @@
       "o torneio de espada de Wishiru no verão",
       "o que um herdeiro 'deve' à casa"
     ],
-    "social_category": "elite_mortal"
+    "social_category": "elite_mortal",
+    "fixed": [
+      "filho mais velho de Edric e Greta; não é o herdeiro: o herdeiro é Dante desde o dia 19 da primavera de K450 (F0092)"
+    ]
   },
   "stats": {
     "attributes": {

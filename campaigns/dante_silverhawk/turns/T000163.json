@@ -1,0 +1,117 @@
+{
+  "turn": "T000163",
+  "session": "S0005",
+  "base_revision": 158,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1229
+  },
+  "player_input": "OOC: retcon completo aprovado (errata T000153, T000157, T000159 e profile.fixed de herdeiro)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon de mesa sem dado, aprovado por Daniel",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.fixed",
+      "value": [
+        "herdeiro da Casa Silverhawk: Dante, nomeado por Edric diante do castelão dos Eurus no dia 19 da primavera de K450 (F0092)"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "profile.fixed",
+      "value": [
+        "filho mais velho de Edric e Greta; não é o herdeiro: o herdeiro é Dante desde o dia 19 da primavera de K450 (F0092)"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "profile.fixed",
+      "value": [
+        "Visconde Silverhawk; nomeou Dante herdeiro diante do castelão dos Eurus no dia 19 da primavera de K450 (F0092); Hugo é o filho mais velho"
+      ]
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000153",
+      "field": "narrative",
+      "old": "antes de abrir a pele do meu herdeiro, Dante",
+      "new": "antes de abrir a pele do meu filho mais velho, Dante",
+      "reason": "Dante é o herdeiro desde o dia 19 diante do castelão (F0092); Hugo é o filho mais velho"
+    },
+    {
+      "turn": "T000157",
+      "field": "narrative",
+      "old": "em casa, daqui a uma estação,",
+      "new": "em casa, daqui a poucos dias,",
+      "reason": "São 4 dias de estrada de Wishiru ao Solar; o jogador leu poucos dias"
+    },
+    {
+      "turn": "T000159",
+      "field": "npc_decisions[0].decision",
+      "old": "desde a infância no Solar, quando a mãe o mandava comer na cozinha e Hugo fazia o que fazia",
+      "new": "no Solar, quando Hugo ria dele à mesa e queria vê-lo no chão no treino (duplicata da decisão 1, lote reenviado)",
+      "reason": "Infância e cozinha inventadas fora do cânone; o cânone é Hugo hostil que queria humilhar Dante (S0001, S0004)"
+    },
+    {
+      "turn": "T000159",
+      "field": "events[0].summary",
+      "old": "desde a infância, quando ele o maltratava",
+      "new": "no Solar, quando Hugo o provocava e queria humilhá-lo (duplicata do E000218)",
+      "reason": "Mesmo fato fora do cânone da decisão duplicada"
+    }
+  ],
+  "revision_after": 159,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1229,
+    "label": "K450 Primavera 23, 20:29"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:32:13+00:00",
+  "seal": "c3acb1904c09c814eaeb66c6342e5fbbe635eacdb6b15acaeb933eaa97cdead3"
+}

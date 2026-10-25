@@ -23,7 +23,7 @@
   "npc_decisions": [
     {
       "npc": "npc_hugo",
-      "decision": "Hesita; pergunta como irmão e não como Echt: se Dante sempre foi isso desde a infância no Solar, quando a mãe o mandava comer na cozinha e Hugo fazia o que fazia; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue; quer saber por quê. Pelo sangue manda vergonha, medo da resposta e esperança",
+      "decision": "Hesita; pergunta como irmão e não como Echt: se Dante sempre foi isso no Solar, quando Hugo ria dele à mesa e queria vê-lo no chão no treino (duplicata da decisão 1, lote reenviado); se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue; quer saber por quê. Pelo sangue manda vergonha, medo da resposta e esperança",
       "uses_knowledge": [
         "K1231",
         "K0854",
@@ -103,7 +103,7 @@
   "events": [
     {
       "type": "social",
-      "summary": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso desde a infância, quando ele o maltratava, e por que nunca o quebrou e agora lhe deu o sangue",
+      "summary": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso no Solar, quando Hugo o provocava e queria humilhá-lo (duplicata do E000218), e por que nunca o quebrou e agora lhe deu o sangue",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -174,5 +174,23 @@
     "memory": []
   },
   "applied_at": "2026-10-25T13:05:46+00:00",
-  "seal": "907d8cf5664dff68236afdb1eb4fba779fa44daf03394ae7d861fe29dbbecee0"
+  "seal": "fb39a407810d88ca48a68a8192c4f63270baa3c2ed807b79234e1ed390f5011c",
+  "amended": [
+    {
+      "turn": "T000163",
+      "field": "npc_decisions[0].decision",
+      "old": "desde a infância no Solar, quando a mãe o mandava comer na cozinha e Hugo fazia o que fazia",
+      "new": "no Solar, quando Hugo ria dele à mesa e queria vê-lo no chão no treino (duplicata da decisão 1, lote reenviado)",
+      "reason": "Infância e cozinha inventadas fora do cânone; o cânone é Hugo hostil que queria humilhar Dante (S0001, S0004)",
+      "seal_was": "907d8cf5664dff68236afdb1eb4fba779fa44daf03394ae7d861fe29dbbecee0"
+    },
+    {
+      "turn": "T000163",
+      "field": "events[0].summary",
+      "old": "desde a infância, quando ele o maltratava",
+      "new": "no Solar, quando Hugo o provocava e queria humilhá-lo (duplicata do E000218)",
+      "reason": "Mesmo fato fora do cânone da decisão duplicada",
+      "seal_was": "b67f8e15387ffa5af17b8aa322798f6beb7eaf602e669cd62dc17eead7222468"
+    }
+  ]
 }
