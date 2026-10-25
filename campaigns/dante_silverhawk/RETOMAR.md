@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Gabinete, manhã do dia 24: Greta pede a Dante que conte o que puder e diga se aquilo pode matar Hugo. Pendente: errata T000171 'desde que voltou da academia' (canon inexistente) se Daniel aprovar. Aden vigia Ansgar esta noite.
-- **Escrito em:** 2026-10-25 15:17 UTC
+- **Próximo passo:** Desjejum, manhã do dia 24: Clara espera Dante com um lugar ao lado dela. Greta e Edric no gabinete; Greta vai verificar com Hugo o que ele vê de Dante. Anciãos à tarde. Aden vigia Ansgar esta noite. Pendente: errata 'academia' no T000171 se Daniel aprovar.
+- **Escrito em:** 2026-10-25 15:40 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

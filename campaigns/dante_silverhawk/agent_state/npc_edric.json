@@ -49,8 +49,7 @@
     "current_step": 4
   },
   "intentions": [
-    "Que Greta aceite o lugar de Dante sem ferir Hugo",
-    "Guardar os poderes de Dante longe de Greta",
+    "A manhã com Greta: que ela aceite o lugar de Dante sem ferir Hugo",
     "Responder aos anciãos à tarde"
   ],
   "mood": "grave",
@@ -58,11 +57,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000171",
-    "decision": "Conta a Greta só o que viu de Hugo em Wishiru (o castelo, o nome do herdeiro, a escolha na estalagem, o sono em paz), sem falar dos poderes; o resto diz que não viu ou não é dele",
+    "turn": "T000172",
+    "decision": "Sente o peso do que Dante diz; responde a Greta que sabe o que viu, o bastante para pôr o nome dele no contrato",
     "uses_knowledge": [
-      "K1312",
-      "K1226"
+      "K1322"
     ]
   },
   "reflections": [
@@ -94,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000171",
+  "last_appearance_turn": "T000172",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

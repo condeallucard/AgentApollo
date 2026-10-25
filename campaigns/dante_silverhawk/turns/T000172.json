@@ -1,0 +1,244 @@
+{
+  "turn": "T000172",
+  "session": "S0005",
+  "base_revision": 167,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 439
+  },
+  "player_input": "Não vai matá-lo, se acontecer algo é porque ele não treinou suficiente e algo da vida aconteceu. O que eu dei a ele foi poder e escudo. Assim ele pode aguentar um bandido sem morrer e voltar inteiro. Uma coisa eu vou dizer de graça, ninguém dessa casa sabe o meu tamanho real de poder, mas quem me vê, vê uma estrela Solar sem fundo. Hugo entendeu que naquele dia no pátio, e sempre eu estive segurando. Como ainda vivo me segurando. E isso você pode verificar com ele, ele consegue ver um pouco de mim. Não tudo mas consegue ver um pouco.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Greta que aquilo não vai matar Hugo: se algo acontecer será porque ele não treinou e a vida aconteceu; o que deu foi poder e escudo para aguentar um bandido e voltar inteiro. De graça: ninguém da casa sabe o tamanho real do poder dele; quem o vê, vê uma estrela, um sol sem fundo; Hugo entendeu no pátio; ele sempre segurou e ainda segura; ela pode verificar com Hugo, que vê um pouco dele. Greta lembra o pátio, pergunta a Edric se sabia, pede a Dante que saia; Dante sai. No desjejum, Clara o espera com um lugar ao lado dela"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Dante diz a verdade sem dizer o quê nem como; os poderes continuam dele",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Lembra o pátio do dia 3, visto da janela; pergunta a Edric se sabia; pede a Dante que saia para ter a manhã com Edric",
+      "uses_knowledge": [
+        "K1320",
+        "K1321",
+        "K1269"
+      ],
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "abalada, contida",
+        "intentions": [
+          "Verificar com Hugo o que ele vê de Dante",
+          "A manhã com Edric de porta fechada",
+          "Que Hugo herde sem disputa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Sente o peso do que Dante diz; responde a Greta que sabe o que viu, o bastante para pôr o nome dele no contrato",
+      "uses_knowledge": [
+        "K1322"
+      ],
+      "motive": [
+        "npc_greta"
+      ],
+      "agent_state": {
+        "mood": "grave",
+        "intentions": [
+          "A manhã com Greta: que ela aceite o lugar de Dante sem ferir Hugo",
+          "Responder aos anciãos à tarde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Espera Dante no desjejum com um lugar guardado ao lado dela; cumprimenta-o como noivo e nota que hoje ele não treinou",
+      "uses_knowledge": [
+        "K1323",
+        "K1153"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "atenta, cortês",
+        "intentions": [
+          "Saber quem é o terceiro filho por trás do rosto bonito",
+          "Saber quem a casa esconde",
+          "Um casamento que seja sociedade e não compra"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante me disse que o que deu a Hugo não o mata: é poder e escudo, para aguentar um bandido sem morrer e voltar inteiro; se algo acontecer será por falta de treino e pela vida. Disse de graça que ninguém da casa sabe o tamanho real do poder dele, que quem o vê vê uma estrela, um sol sem fundo, que Hugo entendeu isso no pátio, que ele sempre segurou e ainda segura, e que posso verificar com Hugo, que vê um pouco dele",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric me disse que sabe o que viu, e que viu o suficiente para pôr o nome de Dante no contrato; mandei Dante sair para ter a manhã com Edric",
+        "about": [
+          "npc_edric",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante disse a Greta que o que deu a Hugo é poder e escudo e não o mata; que ninguém da casa sabe o tamanho do poder dele, que quem o vê vê um sol sem fundo, que sempre segurou e que ela pode verificar com Hugo; não falou do sangue nem do Rei",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Na manhã do dia 24, Dante não treinou ao amanhecer; esperei-o no desjejum com um lugar guardado ao meu lado, com Hugo e Leon à mesa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Clara Goldhart me espera no desjejum com um lugar ao lado dela e nota que hoje não treinei ao amanhecer, como minha mãe lhe contou",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_clara"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante diz a Greta que o que deu a Hugo é poder e escudo e não o mata, e de graça que ninguém da casa sabe o tamanho do poder dele, um sol sem fundo que ele sempre segurou, e que ela pode verificar com Hugo; Greta pergunta a Edric se sabia e pede a Dante que saia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum da manhã do dia 24, Clara espera Dante com um lugar ao lado dela, com Hugo e Leon à mesa, e nota que ele não treinou ao amanhecer",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "pc_dante",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_hugo",
+      "npc_leon"
+    ],
+    "situation": "Sala do desjejum do Solar, manhã do dia 24: Clara à cabeceira, com um lugar guardado para Dante; Hugo e Leon à mesa; Greta e Edric de porta fechada no gabinete; anciãos à tarde",
+    "last_image": "Clara de verde-musgo, com a palma aberta para a cadeira vazia ao lado dela"
+  },
+  "menu": {
+    "options": [
+      "Sentar ao lado dela: '— Bom dia, senhora. Hoje o treino foi de palavras, no gabinete do meu pai.'",
+      "— Treino à tarde, depois dos anciãos. Se quiser ver, a galeria é sua.",
+      "Sentar e perguntar a Clara como passou estes dias no Solar, e o que precisa.",
+      "— A senhora repara em tudo. É bom saber isso de quem vai dividir a casa comigo.",
+      "Sentar, e pelo sangue avisar Hugo de que a mãe vai perguntar a ele o que vê de mim."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Não vai matá-lo — disse Dante. — Se um dia acontecer alguma coisa, vai ser porque ele não treinou o suficiente e a vida aconteceu, como acontece a qualquer homem com uma espada. — A voz não tinha pressa nenhuma. — O que eu dei a ele foi poder e escudo. Assim ele aguenta um bandido sem morrer e volta inteiro para a senhora.\n\nGreta não se mexeu. Os olhos dela iam de um olho dele ao outro, à procura da costura.\n\n— Uma coisa eu vou dizer de graça — continuou Dante, e pela primeira vez naquela manhã alguma coisa nele pareceu ficar mais alta sem que ele se mexesse. — Ninguém desta casa sabe o tamanho real do meu poder. Mas quem me vê, vê uma estrela, um sol sem fundo. O Hugo entendeu isso naquele dia no pátio. E eu sempre estive segurando. — Fez uma pausa. — Ainda vivo segurando.\n\nNa janela, a luz cinzenta da manhã não mudou. Nada no gabinete brilhou. Mas Edric, encostado à mesa, apertou devagar os dedos na madeira, como quem sente o chão de uma ponte dar um tremor pequeno debaixo de uma carroça pesada.\n\n— E isso a senhora pode verificar com ele — terminou Dante. — Ele consegue ver um pouco de mim. Não tudo, mas um pouco.\n\n⚙️ Dante não mente: é tudo verdade e não há dado contra a Intuição de Greta. Ele também não diz o quê nem como. Não fala do sangue, do fragmento nem do Rei, e o segredo dos poderes continua dele.\n\nO silêncio que ficou foi de outro tipo.\n\nGreta lembrava-se do pátio. Tinha visto da janela da ala leste, desde o primeiro golpe, o dia em que Hugo desceu de espada de aço para humilhar o irmão. Lembrava-se do filho ao fim, de pé no meio do pó, a olhar para o terceiro filho do marido como se olhasse para outra coisa. Na altura ela tinha chamado àquilo vergonha. Agora, pela cara que fazia, começava a chamar-lhe outra coisa.\n\nVirou-se para Edric.\n\n— Tu sabias.\n\n— Sei o que vi — disse Edric. — E vi o suficiente para pôr o nome dele no contrato.\n\nGreta ficou um longo momento a olhar o marido. Depois endireitou o colar de safiras, que não estava torto, e falou sem se voltar para Dante.\n\n— Deixa-nos, Dante. Agora a manhã é minha e do teu pai.\n\nEla tinha pedido, e Dante saiu.\n\nO corredor estava frio e cheirava a pão. Lá em baixo, na sala do desjejum, ouviam-se as vozes baixas de Hugo e Leon e o tilintar de uma colher contra a louça. Quando Dante chegou ao último degrau, viu que não eram só os irmãos.\n\nClara Goldhart estava sentada à cabeceira da mesa longa, de vestido verde-musgo de gola alta, com o cabelo castanho-dourado trançado em coroa e uma chávena intocada diante dela. Hugo comia de olhos no prato e Leon fingia ler um caderno de contas. Os olhos verdes de Clara já estavam na porta antes de Dante passar por ela.\n\n— Bom dia, senhor meu noivo — disse, com cortesia exata. — Guardei-lhe um lugar. — Indicou a cadeira ao lado dela, com a palma aberta. — A sua mãe disse-me que o senhor treina ao amanhecer. Hoje não treinou.\n\n1. Sentar ao lado dela: '— Bom dia, senhora. Hoje o treino foi de palavras, no gabinete do meu pai.'\n2. — Treino à tarde, depois dos anciãos. Se quiser ver, a galeria é sua.\n3. Sentar e perguntar a Clara como passou estes dias no Solar, e o que precisa.\n4. — A senhora repara em tudo. É bom saber isso de quem vai dividir a casa comigo.\n5. Sentar, e pelo sangue avisar Hugo de que a mãe vai perguntar a ele o que vê de mim.\n6. Outra ação (descreva)",
+  "revision_after": 168,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 454,
+    "label": "K450 Primavera 24, 07:34"
+  },
+  "assigned": {
+    "events": [
+      "E000234",
+      "E000235"
+    ],
+    "knowledge": [
+      "K1313",
+      "K1314",
+      "K1315",
+      "K1316",
+      "K1317",
+      "K1318",
+      "K1319",
+      "K1320",
+      "K1321",
+      "K1322",
+      "K1323",
+      "K1324"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T15:40:36+00:00",
+  "seal": "1da07e919bb6ae2e3de12016eaeb2a18a494c5c574a04f6b92ab58cdbea7d830"
+}

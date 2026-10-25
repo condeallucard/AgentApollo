@@ -2882,6 +2882,46 @@
         "day": 162023,
         "turn": "T000171"
       }
+    },
+    {
+      "belief": "No gabinete, Dante diz a Greta que o que deu a Hugo é poder e escudo e não o mata, e de graça que ninguém da casa sabe o tamanho do poder dele, um sol sem fundo que ele sempre segurou, e que ela pode verificar com Hugo; Greta pergunta a Edric se sabia e pede a Dante que saia",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K1315",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Dante disse a Greta que o que deu a Hugo é poder e escudo e não o mata; que ninguém da casa sabe o tamanho do poder dele, que quem o vê vê um sol sem fundo, que sempre segurou e que ela pode verificar com Hugo; não falou do sangue nem do Rei",
+      "about": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1322",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
     }
   ]
 }

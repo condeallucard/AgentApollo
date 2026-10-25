@@ -5949,6 +5949,65 @@
         "day": 162023,
         "turn": "T000171"
       }
+    },
+    {
+      "belief": "No gabinete, Dante diz a Greta que o que deu a Hugo é poder e escudo e não o mata, e de graça que ninguém da casa sabe o tamanho do poder dele, um sol sem fundo que ele sempre segurou, e que ela pode verificar com Hugo; Greta pergunta a Edric se sabia e pede a Dante que saia",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K1313",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "No desjejum da manhã do dia 24, Clara espera Dante com um lugar ao lado dela, com Hugo e Leon à mesa, e nota que ele não treinou ao amanhecer",
+      "about": [
+        "npc_clara",
+        "pc_dante",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000235",
+      "confidence": "high",
+      "id": "K1317",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Clara Goldhart me espera no desjejum com um lugar ao lado dela e nota que hoje não treinei ao amanhecer, como minha mãe lhe contou",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_clara",
+      "id": "K1324",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
     }
   ]
 }

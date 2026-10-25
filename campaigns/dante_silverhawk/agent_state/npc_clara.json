@@ -16,20 +16,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber os termos",
+    "Saber quem é o terceiro filho por trás do rosto bonito",
     "Saber quem a casa esconde",
-    "Ver se Hugo guarda rancor"
+    "Um casamento que seja sociedade e não compra"
   ],
-  "mood": "atenta",
+  "mood": "atenta, cortês",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000167",
-    "decision": "Para Hugo no pátio ao amanhecer e pergunta se ele sai de Wishiru humilhado pelo casamento dela",
+    "turn": "T000172",
+    "decision": "Espera Dante no desjejum com um lugar guardado ao lado dela; cumprimenta-o como noivo e nota que hoje ele não treinou",
     "uses_knowledge": [
-      "K1040",
-      "K1284"
+      "K1323",
+      "K1153"
     ]
   },
   "reflections": [
@@ -59,6 +59,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000107",
+  "last_appearance_turn": "T000172",
   "static_decisions": 0
 }

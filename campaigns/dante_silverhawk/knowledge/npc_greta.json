@@ -1603,6 +1603,65 @@
         "day": 162023,
         "turn": "T000171"
       }
+    },
+    {
+      "belief": "No gabinete, Dante diz a Greta que o que deu a Hugo é poder e escudo e não o mata, e de graça que ninguém da casa sabe o tamanho do poder dele, um sol sem fundo que ele sempre segurou, e que ela pode verificar com Hugo; Greta pergunta a Edric se sabia e pede a Dante que saia",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K1314",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Dante me disse que o que deu a Hugo não o mata: é poder e escudo, para aguentar um bandido sem morrer e voltar inteiro; se algo acontecer será por falta de treino e pela vida. Disse de graça que ninguém da casa sabe o tamanho real do poder dele, que quem o vê vê uma estrela, um sol sem fundo, que Hugo entendeu isso no pátio, que ele sempre segurou e ainda segura, e que posso verificar com Hugo, que vê um pouco dele",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1320",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Edric me disse que sabe o que viu, e que viu o suficiente para pôr o nome de Dante no contrato; mandei Dante sair para ter a manhã com Edric",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1321",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000172"
+      }
     }
   ]
 }
