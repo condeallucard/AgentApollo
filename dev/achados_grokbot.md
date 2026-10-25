@@ -322,6 +322,6 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Relógio da cena**: o desjejum caiu às 11:29 porque as cenas da manhã somaram minutos; o TIME_LABEL_CLOCK apontou "pôr do sol" que não está na narração deste turno (falso positivo de novo, provavelmente vindo de scene.json antigo).
 
 ## 2026-10-25 · T000188
-- **`@kN` frágil**: conta todos os `know` do lote em ordem; errei o índice (o 7º know é @k6? não, eram 6) e o lote inteiro caiu. Sugestão: permitir rótulo no know (`know --as otto1 …`, `--uses @otto1`).
+- **`@kN` frágil**: conta todos os `know` do lote em ordem; apontei @k6 num lote com 6 know (@k0 a @k5) e o lote inteiro caiu. Sugestão: permitir rótulo no know (`know --as otto1 …`, `--uses @otto1`).
 - **economy.json sem preço de roupa** (vestido sob encomenda, tecido fino): o mestre teria de inventar; deixei "pago na entrega". Sugestão: faixa de vestuário (simples, bom, nobre) em `universes/mushoku_tensei/rules/economy.json`.
 - **Dinheiro sem lugar**: `money` não diz se está no bolso ou na arca; o jogador disse "pega com o Otto". Sugestão: `money.stash` com guardião, ou aceitar a ficção sem campo.
