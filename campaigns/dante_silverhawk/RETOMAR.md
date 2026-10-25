@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000147 servido: Hugo disse hoje e pergunta onde e quem segura a faca; Mila chegou tarde à estalagem, o pajem de Ansgar espiou sob a lona da carroça (Bastien) e fugiu pela rua dos curtidores; Edric avisado, indo à estalagem. ESPERA Dante. Fechar em seguida. 🎲 inline; Dante rola leituras junto.
-- **Escrito em:** 2026-10-25 00:51 UTC
+- **Próximo passo:** T000148 servido: na estalagem, Otto contou o pajem (viu homem encapuzado, não a cara); Bastien pede sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer antes da noite; Hugo pensa até a noite se aceita o Rei (ritual à noite na estalagem, faca de Dante). ESPERA Dante. 🎲 inline; Dante rola leituras junto.
+- **Escrito em:** 2026-10-25 01:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

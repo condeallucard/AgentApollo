@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Sangrar hoje e ver o resto",
-    "Ir com o irmão à estalagem"
+    "Pensar até a noite se aceita o Rei",
+    "Estar na estalagem à noite"
   ],
-  "mood": "decidido",
+  "mood": "sério, pensando",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Ouve rei dos brancos sem rir desta vez. Aperta a mão do irmão com força de espadachim. Hoje, diz. Vê a moça de branco sair correndo e entende sozinho que é a estrada de novo. E pergunta, já andando: onde, e quem segura a faca?",
+    "turn": "T000148",
+    "decision": "Anda calado meia rua. Depois diz, sem olhar: há dez minutos era irmão ao lado do Rei; agora é subordinado. Ao lado de rei é sempre abaixo, isso eu aprendi à mesa do castelão. Penso até a noite. Mas vou estar lá",
     "uses_knowledge": [
-      "K1162"
+      "K1170"
     ]
   },
   "reflections": [

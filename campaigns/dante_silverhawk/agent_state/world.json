@@ -345,7 +345,7 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
     "slavery": 1,
     "violence": 0,

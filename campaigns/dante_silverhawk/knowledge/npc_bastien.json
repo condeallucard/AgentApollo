@@ -139,6 +139,48 @@
         "day": 162017,
         "turn": "T000139"
       }
+    },
+    {
+      "belief": "A caminho da estalagem, Dante diz a Hugo que a faca é dele, hoje à noite, e que aceitar é virar subordinado e aceitá-lo como Rei; Hugo diz que pensa até a noite e que estará lá. Na estalagem, Otto conta o pajem; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K1168",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Um menino de libré verde dos Eurus levantou a lona e me viu encapuzado; eu não o conhecia; fugiu antes que o de branco o pegasse",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1174",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000148"
+      }
     }
   ]
 }

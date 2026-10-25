@@ -49,18 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Voltar à estalagem com o contrato selado",
-    "Saber o que o pajem viu"
+    "Proteger o contrato selado",
+    "Ouvir o herdeiro antes de decidir"
   ],
-  "mood": "tenso",
+  "mood": "tenso, firme",
   "next_initiative": {
-    "day": 162018
+    "day": 162021
   },
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Ouve Mila sem parar o passo, aperta a cópia do contrato sob o braço e apressa-se para a estalagem; não volta ao castelo",
+    "turn": "T000148",
+    "decision": "Fecha a porta do pátio da estalagem e pergunta ao herdeiro, baixo, diante dos filhos: a carroça é tua palavra; o castelo sabe que levamos alguém; o que fazemos antes da noite?",
     "uses_knowledge": [
-      "K1160"
+      "K1172"
     ]
   },
   "reflections": [

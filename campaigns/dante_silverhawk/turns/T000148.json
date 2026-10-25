@@ -1,0 +1,302 @@
+{
+  "turn": "T000148",
+  "session": "S0005",
+  "base_revision": 143,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 690
+  },
+  "player_input": "Responder e ir: Na estalagem, hoje à noite. A faca é minha. Você pode pensar, porque aceitar isso é virar meu subordinado e me aceitar como Rei. Isso é inevitável. Agora anda comigo, irmão, alguém mexeu na carroça.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Hugo: na estalagem, hoje à noite, a faca é dele; que pense, porque aceitar é virar subordinado e aceitá-lo como Rei, e isso é inevitável; e leva o irmão à estalagem. Lá, Otto conta o pajem; Bastien, apavorado, pede para sair de Wishiru"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O pajem que espiou a carroça é um menino que Bastien já conhecia de vista, do tempo da Casa de Contas de Wishiru?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Sobe: Bastien foi escrivão em Wishiru e os pajens do castelo levam recados à Casa de Contas. Desce: pajens são muitos e mudam, e Bastien estava encapuzado sob a lona",
+      "roll": 82,
+      "answer": "NÃO",
+      "log_id": "D000048"
+    }
+  ],
+  "resolution": "Oráculo: Bastien conhecia o pajem de vista? (incerto 50%, d100 82, NÃO). Sem outro dado: Hugo, Otto, Bastien e Edric decidem pelo que sabem e querem",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Anda calado meia rua. Depois diz, sem olhar: há dez minutos era irmão ao lado do Rei; agora é subordinado. Ao lado de rei é sempre abaixo, isso eu aprendi à mesa do castelão. Penso até a noite. Mas vou estar lá",
+      "uses_knowledge": [
+        "K1170"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não promete sim antes de pensar; orgulho",
+      "agent_state": {
+        "mood": "sério, pensando",
+        "intentions": [
+          "Pensar até a noite se aceita o Rei",
+          "Estar na estalagem à noite"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Diante do Rei, cabeça baixa, conta sem desculpa: virou-se para um carroceiro, o menino já baixava a lona, viu o homem encapuzado e não a cara, fugiu pela rua dos curtidores; não largou a carroça para correr atrás. Pede para ser punido se o Rei achar justo",
+      "uses_knowledge": [
+        "K1157"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "envergonhado",
+        "intentions": [
+          "Reparar a falha",
+          "Guardar a carroça e Bastien"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Da carroça, ainda encapuzado, voz quebrada: o menino é dos Eurus; se o castelo sabe que levam um homem amarrado, o homem do anel sabe que estou vivo. Pede ao terceiro filho que o tire de Wishiru hoje, antes da noite, por qualquer porta",
+      "uses_knowledge": [
+        "K1174"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "apavorado",
+        "intentions": [
+          "Sair de Wishiru vivo hoje",
+          "Que ninguém saiba que falou"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Fecha a porta do pátio da estalagem e pergunta ao herdeiro, baixo, diante dos filhos: a carroça é tua palavra; o castelo sabe que levamos alguém; o que fazemos antes da noite?",
+      "uses_knowledge": [
+        "K1172"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "tenso, firme",
+        "intentions": [
+          "Proteger o contrato selado",
+          "Ouvir o herdeiro antes de decidir"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me disse: na estalagem, hoje à noite, a faca é dele; que eu pense, porque aceitar é virar subordinado dele e aceitá-lo como Rei, e isso é inevitável",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Otto conta: o pajem de libré verde baixava a lona quando ele o viu; viu um homem encapuzado e amarrado, não a cara; fugiu pela rua dos curtidores. Bastien não conhecia o menino",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Na estalagem, Otto conta diante de mim e do herdeiro que um pajem dos Eurus espiou sob a lona e viu um homem encapuzado e amarrado na nossa carroça",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na estalagem, Otto conta que um pajem dos Eurus espiou sob a lona e viu um homem encapuzado na carroça",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Um menino de libré verde dos Eurus levantou a lona e me viu encapuzado; eu não o conhecia; fugiu antes que o de branco o pegasse",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O pajem que espiou a carroça é um menino que Bastien já conhecia de vista, do tempo da Casa de Contas de Wishiru? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A caminho da estalagem, Dante diz a Hugo que a faca é dele, hoje à noite, e que aceitar é virar subordinado e aceitá-lo como Rei; Hugo diz que pensa até a noite e que estará lá. Na estalagem, Otto conta o pajem; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "time_label": "Primavera 19, meio-dia",
+    "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: o pajem de Ansgar viu um homem encapuzado e amarrado na carroça; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer antes da noite; Hugo pensa até a noite se aceita o Rei",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_edric",
+      "npc_otto",
+      "npc_mila",
+      "npc_bastien"
+    ],
+    "last_image": "Edric de costas para a porta fechada do pátio, esperando o herdeiro"
+  },
+  "menu": {
+    "options": [
+      "Tirar Bastien hoje: Otto e Mila o levam pela Porta do Sul a pé, encapuzado, para esperar a casa fora da cidade",
+      "Ficar e trocar a carga: esconder Bastien num quarto da estalagem e deixar a carroça vazia para quem vier olhar",
+      "Ao pai: — Partimos amanhã cedo como planejado; esta noite eu guardo a carroça eu mesmo.",
+      "Ir na frente: Dante procura o pajem pela rua dos curtidores antes que ele chegue ao castelo",
+      "Responder a Otto antes de tudo (perdoar, punir ou dar-lhe a guarda da noite)"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_ansgar_rhein",
+    "npc_castelao_eurus"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 144,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 710,
+    "label": "K450 Primavera 19, 11:50"
+  },
+  "assigned": {
+    "events": [
+      "E000208"
+    ],
+    "knowledge": [
+      "K1164",
+      "K1165",
+      "K1166",
+      "K1167",
+      "K1168",
+      "K1169",
+      "K1170",
+      "K1171",
+      "K1172",
+      "K1173",
+      "K1174"
+    ],
+    "facts": [
+      "F0094"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T01:09:56+00:00",
+  "seal": "f13f5e7d6447383becf867446ee4484b29b1becf74011bf65295b404918bb3d2"
+}

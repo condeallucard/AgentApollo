@@ -3441,6 +3441,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A caminho da estalagem, Dante diz a Hugo que a faca é dele, hoje à noite, e que aceitar é virar subordinado e aceitá-lo como Rei; Hugo diz que pensa até a noite e que estará lá. Na estalagem, Otto conta o pajem; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000208",
+      "turn": "T000148",
+      "day": 162018,
+      "minute": 710,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

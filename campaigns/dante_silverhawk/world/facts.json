@@ -1671,6 +1671,19 @@
         "day": 162018,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0094",
+      "statement": "O pajem que espiou a carroça é um menino que Bastien já conhecia de vista, do tempo da Casa de Contas de Wishiru? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000148",
+        "day": 162018,
+        "by": "oracle"
+      }
     }
   ]
 }

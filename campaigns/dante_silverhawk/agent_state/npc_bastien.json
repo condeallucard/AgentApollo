@@ -3,19 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ficar sob a palavra do terceiro filho",
-    "Que o terceiro reconheça Ansgar à mesa"
+    "Sair de Wishiru vivo hoje",
+    "Que ninguém saiba que falou"
   ],
-  "mood": "aterrado, útil",
+  "mood": "apavorado",
   "next_initiative": {
-    "day": 162018
+    "day": 162021
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Ouve que a casa vai cear no castelo e treme; depois agarra a manga de Otto e pede que diga ao terceiro filho como reconhecer Ansgar: dedos manchados de cera verde, anel de ferro no polegar, e anda sempre um passo atrás à esquerda do castelão",
+    "turn": "T000148",
+    "decision": "Da carroça, ainda encapuzado, voz quebrada: o menino é dos Eurus; se o castelo sabe que levam um homem amarrado, o homem do anel sabe que estou vivo. Pede ao terceiro filho que o tire de Wishiru hoje, antes da noite, por qualquer porta",
     "uses_knowledge": [
-      "K1088",
-      "K1059"
+      "K1174"
     ]
   },
   "reflections": [],

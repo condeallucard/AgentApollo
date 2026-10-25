@@ -1,31 +1,34 @@
 {
-  "location": "loc_wishiru_cidade",
-  "time_label": "Primavera 19, manhã",
+  "location": "loc_estalagem_porta_sul",
+  "time_label": "Primavera 19, meio-dia",
   "present": [
     "pc_dante",
     "npc_hugo",
-    "npc_aden"
+    "npc_edric",
+    "npc_otto",
+    "npc_mila",
+    "npc_bastien"
   ],
-  "situation": "Pátio do castelo, perto do meio-dia do dia 19: Hugo aceitou sangrar hoje e pergunta onde e quem segura a faca; Mila correu à estalagem e chegou tarde: pelo laço, Dante sente o sobressalto de Otto e a raiva fria dela; o pajem de Ansgar espiou a carroça",
+  "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: o pajem de Ansgar viu um homem encapuzado e amarrado na carroça; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer antes da noite; Hugo pensa até a noite se aceita o Rei",
   "recent": [
-    "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)",
     "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora",
     "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não",
     "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul",
-    "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver"
+    "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver",
+    "Dante diz a Hugo: na estalagem, hoje à noite, a faca é dele; que pense, porque aceitar é virar subordinado e aceitá-lo como Rei, e isso é inevitável; e leva o irmão à estalagem. Lá, Otto conta o pajem; Bastien, apavorado, pede para sair de Wishiru"
   ],
-  "last_image": "A mão de Hugo apertando a de Dante, e a rua por onde Mila sumiu",
+  "last_image": "Edric de costas para a porta fechada do pátio, esperando o herdeiro",
   "pending_menu": {
     "options": [
-      "Responder e ir: — Na estalagem, hoje à noite. A faca é minha. Agora anda comigo, irmão.",
-      "Correr à estalagem agora com Hugo, a pé, rápido",
-      "Mandar Hugo atrás do pajem pela rua dos curtidores, enquanto Dante vai à carroça",
-      "Pelo laço, dizer a Otto: não sai da carroça, eu chego já; e responder a Hugo no caminho",
-      "Voltar ao castelo e pedir a Ansgar, cortês, o pajem que ele perdeu"
+      "Tirar Bastien hoje: Otto e Mila o levam pela Porta do Sul a pé, encapuzado, para esperar a casa fora da cidade",
+      "Ficar e trocar a carga: esconder Bastien num quarto da estalagem e deixar a carroça vazia para quem vier olhar",
+      "Ao pai: — Partimos amanhã cedo como planejado; esta noite eu guardo a carroça eu mesmo.",
+      "Ir na frente: Dante procura o pajem pela rua dos curtidores antes que ele chegue ao castelo",
+      "Responder a Otto antes de tudo (perdoar, punir ou dar-lhe a guarda da noite)"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000147"
+    "served_turn": "T000148"
   },
   "pending_question": null,
-  "updated_turn": "T000147"
+  "updated_turn": "T000148"
 }

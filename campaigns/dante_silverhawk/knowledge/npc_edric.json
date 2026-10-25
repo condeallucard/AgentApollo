@@ -2296,6 +2296,48 @@
         "day": 162018,
         "turn": "T000147"
       }
+    },
+    {
+      "belief": "A caminho da estalagem, Dante diz a Hugo que a faca é dele, hoje à noite, e que aceitar é virar subordinado e aceitá-lo como Rei; Hugo diz que pensa até a noite e que estará lá. Na estalagem, Otto conta o pajem; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K1169",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Na estalagem, Otto conta diante de mim e do herdeiro que um pajem dos Eurus espiou sob a lona e viu um homem encapuzado e amarrado na nossa carroça",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_otto",
+      "secret": true,
+      "id": "K1172",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000148"
+      }
     }
   ]
 }
