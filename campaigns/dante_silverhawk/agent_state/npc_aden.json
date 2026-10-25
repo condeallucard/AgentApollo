@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar Ansgar em Wishiru quando o filho dormir",
+    "Ouvir o palpite do filho sobre Ansgar",
     "Acompanhar o filho"
   ],
-  "mood": "atento",
+  "mood": "atento, paciente",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000178",
-    "decision": "Aceita voltar a vigiar Ansgar: vai quando o filho dormir e volta antes de ele acordar; pede que o filho diga primeiro o que acha se Ansgar fizer outra coisa",
+    "turn": "T000180",
+    "decision": "Vigia Ansgar de noite e volta antes do amanhecer; não conta o que Ansgar fez e pede que o filho adivinhe primeiro, como combinado; dá sem pedido um fio na alma do criado mandado",
     "uses_knowledge": [
-      "K1375"
+      "K1389"
     ]
   },
   "reflections": [
@@ -42,7 +42,7 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000168",
-  "last_blessing_turn": "T000168",
+  "last_appearance_turn": "T000180",
+  "last_blessing_turn": "T000180",
   "static_decisions": 0
 }

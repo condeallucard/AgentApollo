@@ -6216,6 +6216,83 @@
         "day": 162023,
         "turn": "T000179"
       }
+    },
+    {
+      "belief": "Fim da ceia da noite do dia 24: Dante diz a Clara que quem estiver do lado dele e atravessar o processo verá dentro da névoa e manda-a perguntar a Hugo; Clara decide perguntar a Hugo longe de Greta",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K1382",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "Dante dorme no Solar na noite do dia 24 para 25 enquanto Aden vigia Ansgar em Wishiru",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K1384",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, Aden volta ao quarto de Dante, diz que Ansgar fez outra coisa além de queimar papel e pede que Dante adivinhe primeiro",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000249",
+      "confidence": "high",
+      "id": "K1387",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "Aden voltou antes do amanhecer: Ansgar não queimou mais nada, mas fez outra coisa antes da primeira hora; Aden pediu que eu adivinhe primeiro, e me deu, sem eu pedir, um fio na alma de quem Ansgar mandou: vou reconhecê-lo de vista em qualquer estrada",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "secret": true,
+      "id": "K1390",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
     }
   ]
 }

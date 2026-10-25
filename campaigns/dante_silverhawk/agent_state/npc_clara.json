@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que é o processo por que os homens de Dante passam",
+    "Perguntar a Hugo, longe de Greta, se ele se arrepende do processo",
     "Saber quem é o terceiro filho por trás do rosto bonito"
   ],
-  "mood": "intrigada, divertida",
+  "mood": "intrigada, decidida",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000179",
-    "decision": "Repara que é a primeira resposta verdadeira que recebe na casa; pergunta baixo proteção de quem, que processo é esse, quantos já passaram e a que maioria se refere; lembra-lhe que é a noiva e que vai viver do lado de dentro da névoa",
+    "turn": "T000180",
+    "decision": "Entende que Hugo passou pelo processo; decide não perguntar a ele hoje porque Greta está do lado, mas vai perguntar; diz que não compra o que não viu, mas também não sai da loja; na escada olha para Hugo",
     "uses_knowledge": [
-      "K1381"
+      "K1388"
     ]
   },
   "reflections": [
@@ -57,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000179",
+  "last_appearance_turn": "T000180",
   "static_decisions": 0
 }

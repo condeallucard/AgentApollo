@@ -4317,6 +4317,92 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Fim da ceia da noite do dia 24: Dante diz a Clara que quem estiver do lado dele e atravessar o processo verá dentro da névoa e manda-a perguntar a Hugo; Clara decide perguntar a Hugo longe de Greta",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000246",
+      "turn": "T000180",
+      "day": 162024,
+      "minute": 324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante dorme no Solar na noite do dia 24 para 25 enquanto Aden vigia Ansgar em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000247",
+      "turn": "T000180",
+      "day": 162024,
+      "minute": 324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Em Wishiru, antes da primeira hora do dia 25, Ansgar, sem mais papel para queimar, manda o próprio criado sair de casa às escuras",
+      "witnesses": [],
+      "actors": [
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000248",
+      "turn": "T000180",
+      "day": 162024,
+      "minute": 324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Aden volta ao quarto de Dante, diz que Ansgar fez outra coisa além de queimar papel e pede que Dante adivinhe primeiro",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "Um fio na alma do criado que Ansgar mandou: Dante o reconhece de vista em qualquer estrada"
+      },
+      "id": "E000249",
+      "turn": "T000180",
+      "day": 162024,
+      "minute": 324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

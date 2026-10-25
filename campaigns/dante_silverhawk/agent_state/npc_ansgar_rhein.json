@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
-    "Saber onde está Bastien"
+    "Saber onde está Bastien",
+    "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
   ],
   "mood": "com medo",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000177",
-    "decision": "Fecha-se sozinho no quarto por cima da Casa de Contas e queima uma a uma as folhas com a cera dele, sem guardar nenhuma e sem chamar o castelão",
+    "turn": "T000180",
+    "decision": "Sem mais papel para queimar e sem saber de Bastien, manda antes da primeira hora o próprio criado sair de casa às escuras",
     "uses_knowledge": [
       "K1369"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000148"
+  "last_appearance_turn": "T000180"
 }

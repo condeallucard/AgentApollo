@@ -1,0 +1,244 @@
+{
+  "turn": "T000180",
+  "session": "S0005",
+  "base_revision": 175,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1334
+  },
+  "player_input": "Quando qualquer pessoa quiser passar a linha e quiser atravessar o processo e eu souber que é do meu lado, poderá ver dentro da névoa. E você quer passar pelo processo? Pergunte a Hugo se ele se arrepende.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Clara que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; pergunta se ela quer passar pelo processo e manda-a perguntar a Hugo se ele se arrepende"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Escolhas de NPC pelo que cada um sabe e quer: Clara (G2, laço 1) entende que Hugo passou e adia a pergunta por causa de Greta. Ansgar (com medo, quer saber de Bastien) manda o criado sair, decisão fora de cena. Aden cumpre o combinado (o filho adivinha primeiro) e dá a bênção pequena sem pedido que a régua do patrono exige",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Entende que Hugo passou pelo processo; decide não perguntar a ele hoje porque Greta está do lado, mas vai perguntar; diz que não compra o que não viu, mas também não sai da loja; na escada olha para Hugo",
+      "uses_knowledge": [
+        "K1388"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "intrigada, decidida",
+        "intentions": [
+          "Perguntar a Hugo, longe de Greta, se ele se arrepende do processo",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Sem mais papel para queimar e sem saber de Bastien, manda antes da primeira hora o próprio criado sair de casa às escuras",
+      "uses_knowledge": [
+        "K1369"
+      ],
+      "motive": [
+        "Saber onde está Bastien"
+      ],
+      "agent_state": {
+        "mood": "com medo",
+        "intentions": [
+          "Saber onde está Bastien",
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vigia Ansgar de noite e volta antes do amanhecer; não conta o que Ansgar fez e pede que o filho adivinhe primeiro, como combinado; dá sem pedido um fio na alma do criado mandado",
+      "uses_knowledge": [
+        "K1389"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento, paciente",
+        "intentions": [
+          "Ouvir o palpite do filho sobre Ansgar",
+          "Acompanhar o filho"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante disse-me que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; perguntou se eu quero e mandou-me perguntar a Hugo se ele se arrepende. Hugo passou pelo processo",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Na madrugada do dia 25, em Wishiru, Ansgar já não tinha papel para queimar; antes da primeira hora do sino do castelo mandou o próprio criado para fora da casa",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden voltou antes do amanhecer: Ansgar não queimou mais nada, mas fez outra coisa antes da primeira hora; Aden pediu que eu adivinhe primeiro, e me deu, sem eu pedir, um fio na alma de quem Ansgar mandou: vou reconhecê-lo de vista em qualquer estrada",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Fim da ceia da noite do dia 24: Dante diz a Clara que quem estiver do lado dele e atravessar o processo verá dentro da névoa e manda-a perguntar a Hugo; Clara decide perguntar a Hugo longe de Greta",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante dorme no Solar na noite do dia 24 para 25 enquanto Aden vigia Ansgar em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Em Wishiru, antes da primeira hora do dia 25, Ansgar, sem mais papel para queimar, manda o próprio criado sair de casa às escuras",
+      "witnesses": [],
+      "actors": [
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Aden volta ao quarto de Dante, diz que Ansgar fez outra coisa além de queimar papel e pede que Dante adivinhe primeiro",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "Um fio na alma do criado que Ansgar mandou: Dante o reconhece de vista em qualquer estrada"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 430
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden voltou de Wishiru e pede que Dante adivinhe primeiro o que Ansgar fez além de queimar papel (mandou o próprio criado sair de casa às escuras); Dante tem um fio na alma desse criado",
+    "last_image": "Aden de pé junto à janela, olhos fechados para o Norte: agora diga"
+  },
+  "menu": {
+    "options": [
+      "— Mandou alguém perguntar por Bastien: nas cocheiras, no portão, a quem viu sair carroça no dia em que ele sumiu.",
+      "— Mandou recado ao castelão. Medo de ser o último a falar.",
+      "— Mandou alguém atrás de quem compra a prata. Se o escrivão foi comprado, o comprador sabe.",
+      "— Mandou o criado embora com o que sobrou, dinheiro ou selo, para longe de Wishiru antes que alguém viesse buscar.",
+      "Não adivinhar: — Diga o senhor, pai. Eu acho que ele mandou procurar o escrivão, mas quero ouvir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não se inclinou para ela. Deixou que ela continuasse meio palmo mais perto e respondeu no mesmo tom baixo, sem pressa.\n\n— Quando qualquer pessoa quiser passar a linha, quiser atravessar o processo, e eu souber que está do meu lado, vai poder ver o que há dentro da névoa. — Pousou o copo. — E a senhora? Quer passar pelo processo?\n\nEla abriu a boca para responder e ele não deixou.\n\n— Pergunte ao Hugo se ele se arrepende.\n\nClara ficou parada. Depois virou a cabeça, devagar, para a ponta da mesa, onde Hugo Silverhawk, o primogênito que não era herdeiro, limpava o prato com um pedaço de pão como um homem que tinha lutado a tarde inteira e não estava nem um pouco triste por isso. Ela olhou para ele um tempo, como se o visse pela primeira vez desde que chegara de Wishiru. Olhou para Greta ao lado, que não comia. E voltou para Dante.\n\n— Então ele passou — disse ela, quase sem som. Não era pergunta. — E o senhor quer que eu pergunte a ele, e não ao senhor, porque o que o senhor me dissesse eu poderia achar bonito demais para ser verdade.\n\nO canto da boca dela subiu.\n\n— Não vou perguntar hoje. A mãe dele está do lado. — Pegou de novo o pão, partiu um pedaço e não o comeu. — Mas vou perguntar. E sobre querer… — Os olhos verdes desceram para as mãos dele em cima da mesa, sem um arranhão, depois subiram. — Eu não compro o que não vi, senhor. Nem um vestido. Mas também não saio da loja.\n\nLeon riu de novo de alguma coisa sobre carroças. Greta se levantou primeiro, pediu licença sem olhar para ninguém, e a ceia acabou como acabam as ceias de casa grande: aos poucos, cadeira por cadeira. Clara subiu com a criada dela, e na escada olhou uma vez para trás, não para Dante, mas para Hugo.\n\n✶\n\nO quarto estava escuro e o Solar dormia. Aden estava na beira da cama, como antes, com as mangas vazias caídas no colo.\n\n— Vou — disse. — Dorme.\n\nTrês sinos, cada vez mais longe.\n\nDante dormiu.\n\n✶\n\nAinda não havia cor no céu quando os sinos voltaram, agora vindo de perto. Aden estava de pé ao lado da janela, de olhos fechados virados para o Norte, para onde ficava Wishiru, depois de dias de estrada.\n\n— Voltei antes de você acordar. — A voz grave não se apressou. — Ele não queimou mais nada. Não tinha mais o que queimar.\n\nVirou o rosto para o filho.\n\n— Mas fez outra coisa, antes de o sino do castelo dar a primeira hora. Você me pediu: se ele fizesse outra coisa, você diria primeiro o que acha. Então diga. O que faz um homem que já queimou o papel e ainda não sabe onde está o escrivão?\n\nEsperou. E, enquanto esperava, inclinou a cabeça um nada, e Dante sentiu um fio fino e frio se acender em algum lugar atrás dos olhos: uma alma pequena e assustada, muito longe, que não era a de Ansgar.\n\n— Isso é seu — disse Aden. — Não pediu, eu dei. Quem ele mandou, você vai reconhecer de vista em qualquer estrada, mesmo entre cem. Agora diga.\n\n1. — Mandou alguém perguntar por Bastien: nas cocheiras, no portão, a quem viu sair carroça no dia em que ele sumiu.\n2. — Mandou recado ao castelão. Medo de ser o último a falar.\n3. — Mandou alguém atrás de quem compra a prata. Se o escrivão foi comprado, o comprador sabe.\n4. — Mandou o criado embora com o que sobrou, dinheiro ou selo, para longe de Wishiru antes que alguém viesse buscar.\n5. Não adivinhar: — Diga o senhor, pai. Eu acho que ele mandou procurar o escrivão, mas quero ouvir.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162023,
+    "to_day": 162024,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age fora de cena — lance: descobre o que não viu: E000036 «Testemunhas no pátio: um cavalariço, uma moça da cozinha e o guarda do muro param e ouvem o coro; o …» (motivo: E000036); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 6"
+    ],
+    "events": []
+  },
+  "revision_after": 176,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 324,
+    "label": "K450 Primavera 25, 05:24"
+  },
+  "assigned": {
+    "events": [
+      "E000246",
+      "E000247",
+      "E000248",
+      "E000249"
+    ],
+    "knowledge": [
+      "K1382",
+      "K1383",
+      "K1384",
+      "K1385",
+      "K1386",
+      "K1387",
+      "K1388",
+      "K1389",
+      "K1390"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T20:35:29+00:00",
+  "seal": "633069fb8a0d77350354a06094e0e55603cf1e8e69761a48a227e50518ea0bad"
+}

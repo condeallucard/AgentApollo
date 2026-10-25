@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Ceia da noite do dia 24: Clara acaba de perguntar pela névoa no pátio
-- **Escrito em:** 2026-10-25 17:48 UTC
+- **Próximo passo:** Antes do amanhecer do dia 25: Dante deve adivinhar o que Ansgar fez (mandou o próprio criado sair às escuras); Aden confirma ou corrige; Clara vai perguntar a Hugo, longe de Greta, se ele se arrepende do processo. Narrar em pt-BR.
+- **Escrito em:** 2026-10-25 20:35 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

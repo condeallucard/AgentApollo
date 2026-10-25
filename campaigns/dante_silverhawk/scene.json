@@ -3,31 +3,28 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_clara",
-    "npc_hugo",
-    "npc_greta",
-    "npc_leon"
+    "npc_aden"
   ],
-  "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante admitiu baixo a Clara que a névoa foi ele, por proteção, e falou de um processo; Clara, inclinada para ele, pergunta que processo, quantos já passaram e que maioria; ninguém mais ouviu; Aden vai vigiar Ansgar quando Dante dormir",
+  "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden voltou de Wishiru e pede que Dante adivinhe primeiro o que Ansgar fez além de queimar papel (mandou o próprio criado sair de casa às escuras); Dante tem um fio na alma desse criado",
   "recent": [
-    "Dante responde a Clara que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; pede-lhe que entre e manda Leon acompanhá-la. Ergue uma cúpula de barreira de Rei, fosca, que não deixa sair luz, som nem vista, e mostra a Otto, Mila e Hugo o Qual Kreis: flechas grandes de reishi de todos os lados contra as paredes da cúpula, que não racha",
     "Dentro da cúpula muda, Dante senta-se no chão com Otto, Mila e Hugo e conta-lhes um pouco do que é o Rei dos Quincy; diz que eles aprendem para ensinar os futuros Quincy, que a casa está aberta a convencer gente com habilidade única, de preferência Avançado ou mais, com o nome trazido a ele e a decisão dele; e que, se alguém perguntar pela névoa, foi só o treino",
     "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar",
     "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara",
-    "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo"
+    "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo",
+    "Dante diz a Clara que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; pergunta se ela quer passar pelo processo e manda-a perguntar a Hugo se ele se arrepende"
   ],
-  "last_image": "Clara inclinada meio palmo: sou a vossa noiva, mais cedo ou mais tarde vou viver do lado de dentro dessa névoa",
+  "last_image": "Aden de pé junto à janela, olhos fechados para o Norte: agora diga",
   "pending_menu": {
     "options": [
-      "— Os meus homens. E por ora, só eles. — E deixar a pergunta da noiva por responder, com um sorriso.",
-      "— Um processo que não se conta à mesa. Pergunte-me outra vez quando estivermos em Wishiru, e se ainda quiser saber, respondo.",
-      "Devolver-lhe: — E a senhora? Se lhe dissessem que há um processo que muda quem o atravessa, quereria passar por ele?",
-      "— Proteção deles e sua. O que não se vê não se cobiça. — E levantar-se para a acompanhar até à escada.",
-      "Dizer-lhe a verdade sobre o limite: — Quando for minha mulher e eu souber que é do meu lado, verá a névoa por dentro. Antes disso, não."
+      "— Mandou alguém perguntar por Bastien: nas cocheiras, no portão, a quem viu sair carroça no dia em que ele sumiu.",
+      "— Mandou recado ao castelão. Medo de ser o último a falar.",
+      "— Mandou alguém atrás de quem compra a prata. Se o escrivão foi comprado, o comprador sabe.",
+      "— Mandou o criado embora com o que sobrou, dinheiro ou selo, para longe de Wishiru antes que alguém viesse buscar.",
+      "Não adivinhar: — Diga o senhor, pai. Eu acho que ele mandou procurar o escrivão, mas quero ouvir."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000179"
+    "served_turn": "T000180"
   },
   "pending_question": null,
-  "updated_turn": "T000179"
+  "updated_turn": "T000180"
 }

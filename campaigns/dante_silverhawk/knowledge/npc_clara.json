@@ -1989,6 +1989,45 @@
         "day": 162023,
         "turn": "T000179"
       }
+    },
+    {
+      "belief": "Fim da ceia da noite do dia 24: Dante diz a Clara que quem estiver do lado dele e atravessar o processo verá dentro da névoa e manda-a perguntar a Hugo; Clara decide perguntar a Hugo longe de Greta",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K1383",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "Dante disse-me que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; perguntou se eu quero e mandou-me perguntar a Hugo se ele se arrepende. Hugo passou pelo processo",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1388",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000180"
+      }
     }
   ]
 }
