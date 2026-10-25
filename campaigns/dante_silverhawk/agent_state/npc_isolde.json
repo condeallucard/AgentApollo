@@ -10,18 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver Dante inteiro",
+    "Que Dante confie nela o segredo que ela já adivinha",
     "Não estorvar o lugar dele na casa"
   ],
-  "mood": "contida, aliviada",
+  "mood": "aliviada, atenta",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000164",
-    "decision": "Espera Dante na sombra da arcada lateral, sem vir aos degraus, para não estorvar o lugar dele; deixa que o filho a veja primeiro",
+    "turn": "T000165",
+    "decision": "Abraça o filho na sombra; diz que agora está bem e antes mal dormiu; conta em voz baixa o que Greta disse a Clara, o que Clara anda perguntando e que Leon quer falar com ele; diz que viu Hugo descer do cavalo diferente e não pergunta; beija os dedos dele e vai sem olhar para trás",
     "uses_knowledge": [
-      "K1042"
+      "K1260",
+      "K1042",
+      "K0858"
     ]
   },
   "reflections": [
@@ -35,6 +37,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000164",
+  "last_appearance_turn": "T000165",
   "static_decisions": 0
 }

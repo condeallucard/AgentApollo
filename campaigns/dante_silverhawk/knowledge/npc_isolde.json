@@ -765,6 +765,45 @@
         "day": 162022,
         "turn": "T000164"
       }
+    },
+    {
+      "belief": "Na arcada do Solar, Dante abraça Isolde; ela conta de Greta, Clara e Leon e diz que viu Hugo diferente sem perguntar",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000223",
+      "confidence": "high",
+      "id": "K1257",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Dante voltou de Wishiru inteiro e me abraçou na arcada, longe dos degraus; Hugo desceu do cavalo diferente, e não perguntei nada",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1260",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000165"
+      }
     }
   ]
 }

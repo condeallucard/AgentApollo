@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que mudou em Hugo esta noite",
+    "Saber o que Hugo jurou a Dante",
     "Saber quem a casa esconde, no gabinete amanhã",
-    "Ver se o filho da segunda põe mesmo Hugo à frente"
+    "Proteger Hugo de Dante"
   ],
-  "mood": "desconfiada, intrigada",
+  "mood": "ferida, decidida",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000164",
-    "decision": "Esperava desaforo e ouve o nome de Hugo posto à frente; repete 'o Hugo' testando; aceita o adiamento de Edric com um 'naturalmente' e vai direto ao quarto de Hugo",
+    "turn": "T000165",
+    "decision": "No quarto de Hugo, faz perguntas pequenas e olha mãos e pulso; lê que ele jurou algo grande a Dante e esconde; não arranca o quê",
     "uses_knowledge": [
-      "K1253",
-      "K1254",
+      "K1262",
       "K0222"
     ]
   },

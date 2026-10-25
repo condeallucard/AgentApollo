@@ -2,31 +2,28 @@
   "location": "loc_solar_silverhawk",
   "time_label": "Primavera 23, noite",
   "present": [
-    "pc_dante",
-    "npc_mila",
-    "npc_otto",
-    "npc_isolde"
+    "pc_dante"
   ],
-  "situation": "Pátio do Solar, noite do dia 23: Greta entrou rumo ao quarto de Hugo depois de Dante pô-lo à frente como chefe da operação; Edric marcou gabinete à primeira hora com Dante, Hugo e a guia; Bastien está na cozinha com Otto; Isolde espera Dante na sombra da arcada lateral",
+  "situation": "Quarto de Dante no Solar, noite do dia 23: Isolde já foi; na ala de Hugo, Greta interroga o filho e leu que ele jurou algo grande a Dante; Dante sente pelo sangue a angústia de Hugo; gabinete com Edric à primeira hora",
   "recent": [
-    "Retcon de mesa: o E000217 é cópia do E000218 gravada por reenvio do lote do T000159 (o turn add acumulou em vez de substituir) e falava em infância e maus-tratos fora do cânone; passa a apontar para o E000218",
     "Dante responde a Hugo: sempre fui e sempre soube; não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Hugo recebe a resposta; a noite passa; ao primeiro sino a comitiva parte de Wishiru e viaja quatro dias até o Solar Silverhawk",
     "Dante manda Otto levar Bastien escondido pela porta dos fundos; pelo sangue diz a Hugo que tenha calma, aja normalmente e peça às criadas o seu branco. Hugo cumprimenta a mãe e pede a Marta tecido branco para um casaco como o do irmão. Otto falha em esconder Bastien de Greta, que pergunta a Dante quem é o homem",
     "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)",
-    "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada"
+    "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada",
+    "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo"
   ],
-  "last_image": "Isolde de vestido azul-claro e rede de pérolas na sombra da arcada, mãos juntas, esperando o filho vê-la primeiro",
+  "last_image": "Dante deitado no escuro, a onda de angústia de Hugo chegando pelo sangue; a luz ainda acesa debaixo da porta do irmão",
   "pending_menu": {
     "options": [
-      "Ir até a arcada e abraçar a mãe ali, na sombra, longe dos degraus.",
-      "— Mãe. — Cumprimentá-la com a mão no peito e pedir que suba com ele para o quarto.",
-      "Pelo sangue, mandar Mila vigiar a ala de Hugo enquanto Greta estiver lá.",
-      "Ir primeiro à cozinha ver Bastien instalado e só depois falar com a mãe.",
-      "Perguntar baixo à mãe o que aconteceu no Solar nesses dias em que esteve fora."
+      "Pelo sangue, dizer a Hugo: Calma. Pode dizer a ela que jurou lealdade ao irmão. Só isso.",
+      "Levantar, ir até a ala de Hugo e bater na porta enquanto Greta ainda está lá.",
+      "Pelo sangue, mandar Mila passar no corredor de Hugo, como quem faz a ronda, para Greta sair.",
+      "Não fazer nada esta noite: deixar Hugo aguentar sozinho, como prova de que aguenta.",
+      "Pelo sangue, dizer a Hugo: Se ela insistir, manda que me pergunte de manhã. Eu respondo."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000164"
+    "served_turn": "T000165"
   },
   "pending_question": null,
-  "updated_turn": "T000164"
+  "updated_turn": "T000165"
 }

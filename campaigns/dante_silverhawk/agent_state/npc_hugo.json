@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Agir normalmente diante da mãe",
-    "Vestir o branco",
-    "Ficar ao lado do Rei"
+    "Guardar o segredo do Rei diante da mãe",
+    "Ficar ao lado do Rei",
+    "Vestir o branco"
   ],
-  "mood": "contido, leal",
+  "mood": "angustiado, leal",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000162",
-    "decision": "Acalma-se pelo sangue; age normal: beija a mão da mãe; na soleira pede a Marta, a criada mais velha, tecido branco para um casaco como o do irmão",
+    "turn": "T000165",
+    "decision": "Responde à mãe sobre a estrada, o castelão e o casaco; não diz nada do sangue, do nome nem do Rei; falha em esconder que jurou algo e sente o aperto de mentir a quem o ama",
     "uses_knowledge": [
-      "K1244",
-      "K1232"
+      "K1232",
+      "K1225"
     ]
   },
   "reflections": [

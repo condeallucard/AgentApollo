@@ -39,6 +39,32 @@
           "why": "Dante disse que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando esqueciam disso; Hugo recebeu o perdão sem cobrança"
         }
       ]
+    },
+    {
+      "to": "npc_greta",
+      "bond": 4,
+      "attitude": "devoted",
+      "wants": "Que a mãe não saiba o que não é meu contar, e não sofra por isso",
+      "history": [
+        {
+          "turn": "T000165",
+          "change": "novo (4)",
+          "why": "Laço de filho que faltava; Greta é devota a Hugo (5) e ele mente a ela pela primeira vez para guardar o Rei"
+        }
+      ]
+    },
+    {
+      "to": "npc_edric",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "Que o pai veja que o lado do irmão é o lado da casa",
+      "history": [
+        {
+          "turn": "T000165",
+          "change": "novo (3)",
+          "why": "Laço de filho que faltava; Edric viu Hugo receber o sangue e o sustenta diante de Greta"
+        }
+      ]
     }
   ]
 }

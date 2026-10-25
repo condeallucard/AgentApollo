@@ -1,0 +1,282 @@
+{
+  "turn": "T000165",
+  "session": "S0005",
+  "base_revision": 160,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1239
+  },
+  "player_input": "Ir até a arcada e abraçar a mãe ali, na sombra, longe dos degraus. Mãe como está? Demiurgus pode avançar até algo que me pare.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_hugo",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_greta Intuição 16 (CON 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 5,
+      "total": 8,
+      "margin": -8,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000052",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_hugo) · ofício elite_mortal +4 (ficha npc_hugo; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_greta Intuição 16 (CON 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Hugo Enganação 8 vs CD 16 (Intuição passiva de Greta): falha por 8; Greta lê o juramento, não o conteúdo (o Fragmento guarda o que não se fala); laço Isolde→Dante já 5, sem mudança",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Abraça o filho na sombra; diz que agora está bem e antes mal dormiu; conta em voz baixa o que Greta disse a Clara, o que Clara anda perguntando e que Leon quer falar com ele; diz que viu Hugo descer do cavalo diferente e não pergunta; beija os dedos dele e vai sem olhar para trás",
+      "uses_knowledge": [
+        "K1260",
+        "K1042",
+        "K0858"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "aliviada, atenta",
+        "intentions": [
+          "Que Dante confie nela o segredo que ela já adivinha",
+          "Não estorvar o lugar dele na casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "No quarto de Hugo, faz perguntas pequenas e olha mãos e pulso; lê que ele jurou algo grande a Dante e esconde; não arranca o quê",
+      "uses_knowledge": [
+        "K1262",
+        "K0222"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "ferida, decidida",
+        "intentions": [
+          "Saber o que Hugo jurou a Dante",
+          "Saber quem a casa esconde, no gabinete amanhã",
+          "Proteger Hugo de Dante"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Responde à mãe sobre a estrada, o castelão e o casaco; não diz nada do sangue, do nome nem do Rei; falha em esconder que jurou algo e sente o aperto de mentir a quem o ama",
+      "uses_knowledge": [
+        "K1232",
+        "K1225"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "angustiado, leal",
+        "intentions": [
+          "Guardar o segredo do Rei diante da mãe",
+          "Ficar ao lado do Rei",
+          "Vestir o branco"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_greta",
+        "bond": 4,
+        "attitude": "devoted",
+        "wants": "Que a mãe não saiba o que não é meu contar, e não sofra por isso",
+        "history": [
+          {
+            "turn": "T000165",
+            "change": "novo (4)",
+            "why": "Laço de filho que faltava; Greta é devota a Hugo (5) e ele mente a ela pela primeira vez para guardar o Rei"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_edric",
+        "bond": 3,
+        "attitude": "friendly",
+        "wants": "Que o pai veja que o lado do irmão é o lado da casa",
+        "history": [
+          {
+            "turn": "T000165",
+            "change": "novo (3)",
+            "why": "Laço de filho que faltava; Edric viu Hugo receber o sangue e o sustenta diante de Greta"
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dante voltou de Wishiru inteiro e me abraçou na arcada, longe dos degraus; Hugo desceu do cavalo diferente, e não perguntei nada",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Isolde: Greta contou a Clara os termos do casamento e o pacto de Wishiru; Clara perguntou pela rotina de Dante e por Otto e Mila; Leon quer falar com Dante antes de falar com Edric; Isolde notou Hugo diferente e não pergunta",
+        "about": [
+          "npc_clara",
+          "npc_leon",
+          "npc_greta",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_isolde"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo jurou alguma coisa grande a Dante em Wishiru e está escondendo de mim; não sei o quê; o pulso dele não tem marca",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na arcada do Solar, Dante abraça Isolde; ela conta de Greta, Clara e Leon e diz que viu Hugo diferente sem perguntar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Hugo, à noite, Greta interroga o filho com perguntas pequenas; Hugo guarda o segredo do sangue, mas Greta lê que ele jurou algo grande a Dante; Dante sente pelo sangue a angústia de Hugo",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "present": [
+      "pc_dante"
+    ],
+    "situation": "Quarto de Dante no Solar, noite do dia 23: Isolde já foi; na ala de Hugo, Greta interroga o filho e leu que ele jurou algo grande a Dante; Dante sente pelo sangue a angústia de Hugo; gabinete com Edric à primeira hora",
+    "last_image": "Dante deitado no escuro, a onda de angústia de Hugo chegando pelo sangue; a luz ainda acesa debaixo da porta do irmão"
+  },
+  "menu": {
+    "options": [
+      "Pelo sangue, dizer a Hugo: Calma. Pode dizer a ela que jurou lealdade ao irmão. Só isso.",
+      "Levantar, ir até a ala de Hugo e bater na porta enquanto Greta ainda está lá.",
+      "Pelo sangue, mandar Mila passar no corredor de Hugo, como quem faz a ronda, para Greta sair.",
+      "Não fazer nada esta noite: deixar Hugo aguentar sozinho, como prova de que aguenta.",
+      "Pelo sangue, dizer a Hugo: Se ela insistir, manda que me pergunte de manhã. Eu respondo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante atravessou o pátio sem pressa, passou pelas tochas e entrou na sombra da arcada. Ali, onde os degraus não alcançavam e ninguém da escada podia ver direito, abraçou a mãe.\n\nIsolde era pequena perto dele. Batia-lhe no peito, e o rosto dela ficou encostado nos botões de prata do casaco branco. Por um instante ela não disse nada. Só segurou as costas dele com as duas mãos, como quem confere se o filho voltou inteiro, osso por osso.\n\n— Mãe, como está?\n\nEla riu baixinho contra o casaco, um riso que era meio choro.\n\n— Agora? Bem. — Afastou-se o suficiente para olhar para cima, para o rosto dele, e passou o polegar na maçã do rosto do filho como fazia quando ele tinha seis anos e já olhava para ela como um velho. — Antes, mal dormi. A casa ficou muito quieta sem vocês, e a quietude aqui nunca é boa.\n\nBaixou a voz.\n\n— A viscondessa contou à menina Goldhart os termos do casamento e o pacto de Wishiru, antes de vocês voltarem. A Clara passou esses dias perguntando a todo mundo coisas pequenas: a que horas você acorda, onde treina, quem são aqueles dois de libré azul que andam atrás de você. Perguntou até a mim. — Um sorriso pequeno. — Eu disse que você acorda cedo.\n\nFicou um instante calada, segurando a manga dele.\n\n— O Leon também. Anda de um lado para o outro desde que soube que vocês trariam alguém de Wishiru. Quer falar com você antes de falar com o pai.\n\nE então, sem mudar o tom, olhando para a porta por onde Hugo tinha entrado:\n\n— O teu irmão desceu do cavalo de um jeito diferente. — Os olhos azuis, iguais aos dele, voltaram para o filho. — Não te pergunto nada, Dante. Só vi.\n\nNão perguntou mesmo. Apertou a mão dele uma vez, beijou-lhe os dedos e foi embora pela arcada, rumo à ala de trás, onde ficavam os quartos dela. Não olhou para trás, para não o prender.\n\n⚙️ O laço de Isolde com Dante já está no máximo, 5, e não muda. Ela quer que o filho lhe confie o segredo que ela já adivinha, mas não o cobra.\n\nDante subiu ao quarto. Lá embaixo, a casa foi se apagando janela por janela. Na ala de Hugo, porém, havia luz debaixo de uma porta, e duas vozes baixas, uma de homem e outra de mulher.\n\nGreta não levantou a voz com o filho, nunca levantava. Fez perguntas pequenas: se a estrada tinha sido boa, se ele tinha comido, se o castelão o tinha tratado com honra, que casaco branco era aquele que ele mandara a criada velha costurar. E foi olhando. Olhou as mãos dele, olhou o pulso.\n\n🎲 Hugo tenta esconder da mãe o que mudou nele: Enganação, CAR 1d20+5 = [3]+5 = 8 contra CD 16, a Intuição passiva de Greta. Falha por 8.\n\n⚙️ A falha não entrega o segredo. Hugo não disse uma palavra sobre o sangue, nem sobre o nome, nem sobre o Rei, porque o Fragmento sabe o que não se fala. Mas Greta lê no filho, com toda a clareza, que ele jurou alguma coisa a Dante e que essa coisa é grande demais para ele.\n\nDo outro lado da casa, deitado no escuro, Dante sentiu chegar pelo sangue o que Hugo não conseguia esconder da mãe. Não era medo de apanhar. Era o aperto de quem está mentindo para a pessoa que mais o ama no mundo, e sabe que ela sabe. A onda veio, ficou e não baixou. Vinha da ala de Hugo, onde a luz debaixo da porta continuava acesa.\n\n1. Pelo sangue, dizer a Hugo: Calma. Pode dizer a ela que jurou lealdade ao irmão. Só isso.\n2. Levantar, ir até a ala de Hugo e bater na porta enquanto Greta ainda está lá.\n3. Pelo sangue, mandar Mila passar no corredor de Hugo, como quem faz a ronda, para Greta sair.\n4. Não fazer nada esta noite: deixar Hugo aguentar sozinho, como prova de que aguenta.\n5. Pelo sangue, dizer a Hugo: Se ela insistir, manda que me pergunte de manhã. Eu respondo.\n6. Outra ação (descreva)",
+  "revision_after": 161,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1289,
+    "label": "K450 Primavera 23, 21:29"
+  },
+  "assigned": {
+    "events": [
+      "E000223",
+      "E000224"
+    ],
+    "knowledge": [
+      "K1256",
+      "K1257",
+      "K1258",
+      "K1259",
+      "K1260",
+      "K1261",
+      "K1262"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T14:26:41+00:00",
+  "seal": "3a403d8077e86aeb8862dd6100d657bf1370b7c5877a39a081e28e51844f236d"
+}
