@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000165: noite do dia 23 no Solar; Greta leu em Hugo um juramento a Dante; Dante sente a angústia de Hugo pelo sangue; aguardando Dante. Gabinete à primeira hora do dia 24; Leon e Clara querem falar com Dante. Fechar a sessão ao fim da noite.
-- **Escrito em:** 2026-10-25 14:26 UTC
+- **Próximo passo:** Amanhecer do dia 24: responder a Leon no corredor; depois gabinete da primeira hora (Edric, Dante, Hugo, guia). Greta vai perguntar a Dante o que Hugo jurou. Pendentes: iniciativas de Clara (Hugo) e Edric (Leon); patrono Aden silencioso/sem bênção; treino semanal Otto/Mila/Hugo.
+- **Escrito em:** 2026-10-25 14:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

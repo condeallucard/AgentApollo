@@ -1,0 +1,248 @@
+{
+  "turn": "T000166",
+  "session": "S0005",
+  "base_revision": 161,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1289
+  },
+  "player_input": "Pelo sangue, dizer a Hugo: Diga com o coração, não precisa enganar sua mãe, diga o que pode dizer. Só não diga os meus segredos porque são meus, mas o resto pode dizer. E eu discordo, sua mãe acha que o segredo é muito grande, e você me convenceu que não é muito grande para você.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Pelo sangue, Dante diz a Hugo que fale com o coração e não engane a mãe, que só não conte os segredos dele, e que o segredo não é grande demais para Hugo. Hugo diz a Greta que jurou lealdade ao irmão por escolha, que não conta o que é de Dante, e que escolheu o lado dele, que é o lado da casa. Greta decide perguntar a Dante e manda Hugo dormir. Na manhã do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Hugo diz a verdade (não há engano contra a Intuição de Greta); laço Hugo→Dante +1 (3→4); noite sem mais nada",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Para de procurar a mentira; diz à mãe que jurou lealdade ao irmão em Wishiru por escolha, que não conta o que é de Dante, que viu o castelo e o nome de herdeiro e escolheu o lado do irmão, que é o lado da casa; depois dorme",
+      "uses_knowledge": [
+        "K1268",
+        "K1232"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "em paz, orgulhoso",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Vestir o branco",
+          "Aprender o Blut Vene de verdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve o filho dizer que jurou por escolha; a voz muda; toca o rosto dele sem pressa; decide perguntar a Dante o que é de Dante e manda Hugo dormir",
+      "uses_knowledge": [
+        "K1269",
+        "K0222"
+      ],
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "ferida, determinada",
+        "intentions": [
+          "Perguntar a Dante o que Hugo jurou",
+          "Saber quem a casa esconde, no gabinete",
+          "Que Hugo herde sem disputa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Espera Dante no corredor ao amanhecer, antes do gabinete; pede depressa e baixo uma coisa só: o que o escrivão de Wishiru disse e quem assina a ordem da prata",
+      "uses_knowledge": [
+        "K1270",
+        "K0973",
+        "K0974"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ansioso, decidido",
+        "intentions": [
+          "Saber de Dante quem assina a ordem da prata antes do pai",
+          "Ficar do lado do irmão mais novo, desta vez em voz alta"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 4
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000166",
+        "change": "+1 (3→4)",
+        "why": "No aperto diante da mãe, o Rei lhe disse pelo sangue que falasse com o coração e que o segredo não é grande demais para ele; Hugo foi honesto sem trair"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "O Rei me disse pelo sangue: fala com o coração, não engana a tua mãe; só não contes os meus segredos; o segredo não é grande demais para ti",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo me disse que jurou lealdade ao irmão em Wishiru, por escolha dele; que Dante tem segredos que não são dele contar; que viu Edric nomear Dante herdeiro e escolheu o lado de Dante, que é o lado da casa",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Na manhã do dia 24, esperei Dante no corredor antes do gabinete para perguntar o que o escrivão de Wishiru disse e quem assina a ordem da prata",
+        "about": [
+          "pc_dante",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Hugo, depois da palavra de Dante pelo sangue, Hugo diz a Greta que jurou lealdade ao irmão por escolha e escolheu o lado dele; não conta os segredos de Dante; Greta decide perguntar a Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata",
+      "witnesses": [],
+      "actors": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 510
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_leon"
+    ],
+    "time_label": "Primavera 24, amanhecer",
+    "situation": "Corredor diante do quarto de Dante no Solar, amanhecer do dia 24, antes do gabinete com Edric e Hugo: Leon pergunta o que o escrivão disse e quem assina a ordem da prata; Greta decidiu perguntar a Dante o que Hugo jurou",
+    "last_image": "Leon no corredor cinzento, óculos de prata, olhando os dois lados antes de perguntar"
+  },
+  "menu": {
+    "options": [
+      "— O escrivão não disse nada que preste. Quem assina, ainda não sabemos. Vem comigo ao gabinete e ouve junto.",
+      "— A guia é do castelo e ninguém assinou. Isso é do pai; pergunta a ele comigo.",
+      "— Por que antes do pai, Leon? O que você sabe que ele não sabe?",
+      "Contar a Leon o que ele pode saber e pedir em troca o que ele ouviu do mercador do Sul na ponte.",
+      "— Agora não. Depois do gabinete eu te procuro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não se levantou. Ficou de olhos abertos no escuro e mandou pelo sangue, para a ala do irmão, a voz calma do Rei:\n\n*Diga com o coração. Você não precisa enganar sua mãe. Diga o que pode dizer. Só não diga os meus segredos, porque são meus. O resto pode dizer.* Uma pausa, e então, mais leve: *E eu discordo. Sua mãe acha que o segredo é grande demais. Você me convenceu de que não é grande demais para você.*\n\nDo outro lado da casa, a onda de aperto que vinha de Hugo parou de crescer. Ficou suspensa um instante, como água na beira de um copo cheio, e depois começou a descer. O que chegou a Dante em seguida não era palavra. Era um calor parecido com o de alguém que levou um tapa nas costas na frente de todo mundo e não caiu.\n\nNo quarto de Hugo, Greta tinha acabado de perguntar pela terceira vez, sempre com a mesma calma, o que o filho estava escondendo dela. Hugo, sentado na beira da cama, olhou para as próprias mãos e parou de procurar a mentira.\n\n— Eu jurei lealdade ao meu irmão, mãe. — Disse simples, sem enfeite. — Em Wishiru. Por escolha minha. Ninguém me obrigou, nem ele, nem o pai.\n\nGreta não se mexeu.\n\n— Ele tem coisas que são dele — continuou Hugo. — E essas eu não conto, nem para a senhora, porque não são minhas. O resto eu conto. Eu vi o que ele fez no castelo, com o menino e com o castelão. Vi o pai nomear ele herdeiro e não doeu do jeito que a senhora achava que ia doer. Doeu menos do que ficar contra ele a vida inteira. — Levantou os olhos. — Escolhi o lado dele. É o mesmo lado da casa.\n\n⚙️ Hugo agora fala a verdade. Ele não tenta mais enganar a mãe, então não há dado contra a Intuição dela, e os segredos do Rei continuam guardados porque ele não os diz.\n\nGreta ficou muito tempo calada. Quando falou, a voz dela tinha mudado de lugar. Não estava mais no tom de quem confere contas, e sim um pouco mais embaixo.\n\n— Por escolha tua.\n\n— Minha.\n\nEla levantou-se, alisou o veludo e pôs a mão no rosto do filho, do mesmo jeito que tinha feito nos degraus, só que agora sem pressa nenhuma.\n\n— Então eu pergunto a ele — disse. — O que é dele, ele que me diga. — E, já na porta, sem se virar: — Dorme, Hugo. Você está com a cara de quando tinha febre.\n\nA luz debaixo da porta de Hugo se apagou pouco depois. Pelo sangue, a última coisa que chegou a Dante antes do sono do irmão foi uma espécie de orgulho envergonhado, o de quem acaba de descobrir que aguenta.\n\n⚙️ O laço de Hugo com Dante sobe de 3 para 4. Ele ouviu do Rei, na hora do aperto, que o segredo não é grande demais para ele, e conseguiu ser honesto com a mãe sem trair o irmão.\n\nA noite passou sem mais nada. O galo da cozinha cantou antes do sino, como sempre cantava, e a primeira luz entrou cinzenta pela janela do quarto de Dante.\n\nQuando ele abriu a porta para descer ao gabinete do pai, já havia alguém no corredor. Era Leon, de túnica azul simples, com o cabelo castanho preso atrás, os óculos de aro de prata e os dedos manchados de tinta, encostado na parede como quem está ali há algum tempo. Endireitou-se de uma vez.\n\n— Antes do pai — disse depressa, baixando a voz. — Por favor. Só uma coisa. — Olhou o corredor dos dois lados. — O homem que vocês trouxeram de Wishiru. O escrivão. O que ele disse? Quem assina a ordem da prata?\n\n1. — O escrivão não disse nada que preste. Quem assina, ainda não sabemos. Vem comigo ao gabinete e ouve junto.\n2. — A guia é do castelo e ninguém assinou. Isso é do pai; pergunta a ele comigo.\n3. — Por que antes do pai, Leon? O que você sabe que ele não sabe?\n4. Contar a Leon o que ele pode saber e pedir em troca o que ele ouviu do mercador do Sul na ponte.\n5. — Agora não. Depois do gabinete eu te procuro.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162022,
+    "to_day": 162023,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) — se contraria o que ele quer, o próximo: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age fora de cena — lance: mexe com Leon Silverhawk (npc_leon), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_leon) — se contraria o que ele quer, o próximo: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 8"
+    ],
+    "events": []
+  },
+  "revision_after": 162,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 359,
+    "label": "K450 Primavera 24, 05:59"
+  },
+  "assigned": {
+    "events": [
+      "E000225",
+      "E000226"
+    ],
+    "knowledge": [
+      "K1263",
+      "K1264",
+      "K1265",
+      "K1266",
+      "K1267",
+      "K1268",
+      "K1269",
+      "K1270"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T14:38:26+00:00",
+  "seal": "112b2e4cec00258e2e1807796c2cf11fc792f6511e74c3c2928bd1fe14513a4e"
+}

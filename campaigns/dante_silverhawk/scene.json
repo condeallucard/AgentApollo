@@ -1,29 +1,30 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "Primavera 23, noite",
+  "time_label": "Primavera 24, amanhecer",
   "present": [
-    "pc_dante"
+    "pc_dante",
+    "npc_leon"
   ],
-  "situation": "Quarto de Dante no Solar, noite do dia 23: Isolde já foi; na ala de Hugo, Greta interroga o filho e leu que ele jurou algo grande a Dante; Dante sente pelo sangue a angústia de Hugo; gabinete com Edric à primeira hora",
+  "situation": "Corredor diante do quarto de Dante no Solar, amanhecer do dia 24, antes do gabinete com Edric e Hugo: Leon pergunta o que o escrivão disse e quem assina a ordem da prata; Greta decidiu perguntar a Dante o que Hugo jurou",
   "recent": [
-    "Dante responde a Hugo: sempre fui e sempre soube; não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Hugo recebe a resposta; a noite passa; ao primeiro sino a comitiva parte de Wishiru e viaja quatro dias até o Solar Silverhawk",
     "Dante manda Otto levar Bastien escondido pela porta dos fundos; pelo sangue diz a Hugo que tenha calma, aja normalmente e peça às criadas o seu branco. Hugo cumprimenta a mãe e pede a Marta tecido branco para um casaco como o do irmão. Otto falha em esconder Bastien de Greta, que pergunta a Dante quem é o homem",
     "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)",
     "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada",
-    "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo"
+    "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo",
+    "Pelo sangue, Dante diz a Hugo que fale com o coração e não engane a mãe, que só não conte os segredos dele, e que o segredo não é grande demais para Hugo. Hugo diz a Greta que jurou lealdade ao irmão por escolha, que não conta o que é de Dante, e que escolheu o lado dele, que é o lado da casa. Greta decide perguntar a Dante e manda Hugo dormir. Na manhã do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata"
   ],
-  "last_image": "Dante deitado no escuro, a onda de angústia de Hugo chegando pelo sangue; a luz ainda acesa debaixo da porta do irmão",
+  "last_image": "Leon no corredor cinzento, óculos de prata, olhando os dois lados antes de perguntar",
   "pending_menu": {
     "options": [
-      "Pelo sangue, dizer a Hugo: Calma. Pode dizer a ela que jurou lealdade ao irmão. Só isso.",
-      "Levantar, ir até a ala de Hugo e bater na porta enquanto Greta ainda está lá.",
-      "Pelo sangue, mandar Mila passar no corredor de Hugo, como quem faz a ronda, para Greta sair.",
-      "Não fazer nada esta noite: deixar Hugo aguentar sozinho, como prova de que aguenta.",
-      "Pelo sangue, dizer a Hugo: Se ela insistir, manda que me pergunte de manhã. Eu respondo."
+      "— O escrivão não disse nada que preste. Quem assina, ainda não sabemos. Vem comigo ao gabinete e ouve junto.",
+      "— A guia é do castelo e ninguém assinou. Isso é do pai; pergunta a ele comigo.",
+      "— Por que antes do pai, Leon? O que você sabe que ele não sabe?",
+      "Contar a Leon o que ele pode saber e pedir em troca o que ele ouviu do mercador do Sul na ponte.",
+      "— Agora não. Depois do gabinete eu te procuro."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000165"
+    "served_turn": "T000166"
   },
   "pending_question": null,
-  "updated_turn": "T000165"
+  "updated_turn": "T000166"
 }

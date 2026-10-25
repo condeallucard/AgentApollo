@@ -3848,6 +3848,49 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Hugo, depois da palavra de Dante pelo sangue, Hugo diz a Greta que jurou lealdade ao irmão por escolha e escolheu o lado dele; não conta os segredos de Dante; Greta decide perguntar a Dante",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true,
+      "id": "E000225",
+      "turn": "T000166",
+      "day": 162023,
+      "minute": 359,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata",
+      "witnesses": [],
+      "actors": [
+        "npc_leon",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000226",
+      "turn": "T000166",
+      "day": 162023,
+      "minute": 359,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

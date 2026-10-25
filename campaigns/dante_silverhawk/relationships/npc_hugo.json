@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 3,
+      "bond": 4,
       "attitude": "friendly",
       "romance": false,
       "wants": "Estar ao lado do irmão como Rei, sem perder a casa",
@@ -37,6 +37,11 @@
           "turn": "T000161",
           "change": "+1 (2→3)",
           "why": "Dante disse que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando esqueciam disso; Hugo recebeu o perdão sem cobrança"
+        },
+        {
+          "turn": "T000166",
+          "change": "+1 (3→4)",
+          "why": "No aperto diante da mãe, o Rei lhe disse pelo sangue que falasse com o coração e que o segredo não é grande demais para ele; Hugo foi honesto sem trair"
         }
       ]
     },

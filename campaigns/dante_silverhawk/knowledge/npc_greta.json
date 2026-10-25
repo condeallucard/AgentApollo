@@ -1416,6 +1416,46 @@
         "day": 162022,
         "turn": "T000165"
       }
+    },
+    {
+      "belief": "No quarto de Hugo, depois da palavra de Dante pelo sangue, Hugo diz a Greta que jurou lealdade ao irmão por escolha e escolheu o lado dele; não conta os segredos de Dante; Greta decide perguntar a Dante",
+      "about": [
+        "npc_hugo",
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K1264",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000166"
+      }
+    },
+    {
+      "belief": "Hugo me disse que jurou lealdade ao irmão em Wishiru, por escolha dele; que Dante tem segredos que não são dele contar; que viu Edric nomear Dante herdeiro e escolheu o lado de Dante, que é o lado da casa",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K1269",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000166"
+      }
     }
   ]
 }

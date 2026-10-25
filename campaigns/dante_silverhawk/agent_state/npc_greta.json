@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que Hugo jurou a Dante",
-    "Saber quem a casa esconde, no gabinete amanhã",
-    "Proteger Hugo de Dante"
+    "Perguntar a Dante o que Hugo jurou",
+    "Saber quem a casa esconde, no gabinete",
+    "Que Hugo herde sem disputa"
   ],
-  "mood": "ferida, decidida",
+  "mood": "ferida, determinada",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000165",
-    "decision": "No quarto de Hugo, faz perguntas pequenas e olha mãos e pulso; lê que ele jurou algo grande a Dante e esconde; não arranca o quê",
+    "turn": "T000166",
+    "decision": "Ouve o filho dizer que jurou por escolha; a voz muda; toca o rosto dele sem pressa; decide perguntar a Dante o que é de Dante e manda Hugo dormir",
     "uses_knowledge": [
-      "K1262",
+      "K1269",
       "K0222"
     ]
   },

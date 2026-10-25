@@ -10,16 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Perguntar ao terceiro o que o escrivão disse em Wishiru"
+    "Saber de Dante quem assina a ordem da prata antes do pai",
+    "Ficar do lado do irmão mais novo, desta vez em voz alta"
   ],
-  "mood": "fechado, alerta",
+  "mood": "ansioso, decidido",
   "next_initiative": {
-    "day": 162017
+    "day": 162026
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "No Solar, ouve de um guarda que voltou do marco que Hugo interrogou o escrivão e não arrancou nada ('lá me matam devagar'); anota, e quer perguntar ao terceiro quando ele voltar o que o escrivão disse depois",
-    "uses_knowledge": []
+    "turn": "T000166",
+    "decision": "Espera Dante no corredor ao amanhecer, antes do gabinete; pede depressa e baixo uma coisa só: o que o escrivão de Wishiru disse e quem assina a ordem da prata",
+    "uses_knowledge": [
+      "K1270",
+      "K0973",
+      "K0974"
+    ]
   },
   "reflections": [
     {
@@ -40,7 +45,7 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000137",
+  "last_appearance_turn": "T000166",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }
