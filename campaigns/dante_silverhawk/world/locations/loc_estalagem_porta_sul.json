@@ -6,5 +6,11 @@
   "parent": "loc_wishiru_cidade",
   "fauna_band": null,
   "state": "Estalagem de dois andares junto à porta dos mercadores do Sul: pátio de carroças com estábulo, salão de mesas compridas cheio de mercadores e cobradores, quartos de cima para quem paga",
-  "changes": []
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_solar_silverhawk",
+      "days": 4
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Estar ao lado do irmão como Rei, sem perder a casa",
@@ -32,6 +32,11 @@
           "turn": "T000156",
           "change": 1,
           "why": "aceitou o Rei, pagou com sangue e sentiu o irmão por dentro pela ligação do Fragmento (social.json#bond_rules)"
+        },
+        {
+          "turn": "T000161",
+          "change": "+1 (2→3)",
+          "why": "Dante disse que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando esqueciam disso; Hugo recebeu o perdão sem cobrança"
         }
       ]
     }

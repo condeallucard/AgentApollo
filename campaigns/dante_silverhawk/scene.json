@@ -1,34 +1,35 @@
 {
-  "location": "loc_estalagem_porta_sul",
-  "time_label": "Primavera 19, noite",
+  "location": "loc_solar_silverhawk",
+  "time_label": "Primavera 23, noite",
   "present": [
     "pc_dante",
     "npc_hugo",
     "npc_edric",
     "npc_otto",
     "npc_mila",
-    "npc_bastien"
+    "npc_bastien",
+    "npc_greta"
   ],
-  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19, a sós com Hugo (Echt); Edric dorme no quarto do fundo, partida ao primeiro sino; Hugo perguntou se Dante sempre foi isso no Solar, quando o provocava, e por que nunca o quebrou e agora lhe deu o sangue",
+  "situation": "Chegada da comitiva ao Solar Silverhawk depois de quatro dias de estrada desde Wishiru: Edric, Dante, Hugo (Echt, laço 3 com Dante), Otto e Mila (Echt), Bastien escondido na carroça; Greta espera nos degraus; a carta dela chegou à estalagem em Wishiru depois da partida",
   "recent": [
-    "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica",
-    "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora",
     "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta",
     "Dante diz ao pai que Greta não saberá dos poderes: ninguém nunca soube dele, é forte de forma inimaginável, seus poderes são quase inexplicáveis para gente comum e até os Echt tentam entender; o resto cabe a Hugo. Hugo, guardando o segredo, diz que contará à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; o sangue e o nome não são dele para contar. Edric aceita, marca o primeiro sino e sai",
-    "Dante responde à pergunta sem palavras de Hugo em voz alta e o convida a perguntar. Hugo pergunta se Dante sempre foi isso, no Solar, quando Hugo o provocava à mesa e queria humilhá-lo no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue: quer saber por quê"
+    "Dante responde à pergunta sem palavras de Hugo em voz alta e o convida a perguntar. Hugo pergunta se Dante sempre foi isso, no Solar, quando Hugo o provocava à mesa e queria humilhá-lo no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue: quer saber por quê",
+    "Retcon de mesa: o E000217 é cópia do E000218 gravada por reenvio do lote do T000159 (o turn add acumulou em vez de substituir) e falava em infância e maus-tratos fora do cânone; passa a apontar para o E000218",
+    "Dante responde a Hugo: sempre fui e sempre soube; não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Hugo recebe a resposta; a noite passa; ao primeiro sino a comitiva parte de Wishiru e viaja quatro dias até o Solar Silverhawk"
   ],
-  "last_image": "Hugo sentado na cama, a mão fechada sobre o pulso já quase curado, esperando a resposta do irmão",
+  "last_image": "A carroça parada no pátio do Solar à luz das tochas; Greta no alto dos degraus, olhando por último para Dante",
   "pending_menu": {
     "options": [
-      "— Sempre fui. E sempre soube. Não te quebrei porque você era meu irmão, mesmo quando esquecia disso.",
-      "— Fui ficando. O que eu sou acordou aos poucos; quando você ria de mim, eu ainda estava aprendendo a guardar.",
-      "— Porque um Rei não se vinga de quem ainda pode ser dele. Eu esperei você escolher.",
-      "— Isso fica entre o sangue e eu. Mas hoje você escolheu, e o que veio antes acabou aí.",
-      "Não responder com palavras: estender a mão e deixar que ele sinta pelo sangue que não há rancor."
+      "Subir os degraus e cumprimentar Greta primeiro, diante de todos.",
+      "Deixar Edric e Hugo subirem à frente e ficar atrás, com Otto, Mila e a carroça.",
+      "Mandar Otto levar Bastien escondido pela porta dos fundos antes que alguém pergunte quem é.",
+      "Encarar Greta de volta, sem pressa, e esperar que ela fale primeiro.",
+      "Pelo sangue, dizer a Hugo: calma. Lembra o que combinamos para a tua mãe."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000159"
+    "served_turn": "T000161"
   },
   "pending_question": null,
-  "updated_turn": "T000159"
+  "updated_turn": "T000161"
 }

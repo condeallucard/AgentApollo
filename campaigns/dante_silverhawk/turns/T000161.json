@@ -1,0 +1,237 @@
+{
+  "turn": "T000161",
+  "session": "S0005",
+  "base_revision": 156,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1219
+  },
+  "player_input": "Sempre fui. E sempre soube. Não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Turno pode avançar, já que não tem nada de importância grande.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Hugo: sempre fui e sempre soube; não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Hugo recebe a resposta; a noite passa; ao primeiro sino a comitiva parte de Wishiru e viaja quatro dias até o Solar Silverhawk"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa a sós sem oposição; laço Hugo→Dante +1 (2→3) pela resposta; viagem pela peça travel, 4 dias no ritmo da coluna",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Ouve a resposta; ri curto e úmido, abaixa a cabeça; diz que vai lembrar disso quando a mãe o olhar; pelo sangue manda alívio inteiro, sem pergunta; dorme na cadeira do quarto do irmão",
+      "uses_knowledge": [
+        "K1235",
+        "K0854",
+        "K1111"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "em paz, leal",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Aprender o Blut Vene de verdade",
+          "Guardar o segredo do Rei diante da mãe"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000161",
+        "change": "+1 (2→3)",
+        "why": "Dante disse que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando esqueciam disso; Hugo recebeu o perdão sem cobrança"
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_estalagem_porta_sul.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_solar_silverhawk",
+          "days": 4
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante sempre foi o que é e sempre soube, desde o Solar; não me quebrou porque eu era irmão dele, mesmo quando a gente esquecia disso",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, a sós, Dante diz a Hugo que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando a gente esquecia disso; Hugo, aliviado, dorme na cadeira do quarto",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5760
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_edric",
+      "npc_otto",
+      "npc_mila",
+      "npc_bastien",
+      "npc_greta"
+    ],
+    "time_label": "Primavera 23, noite",
+    "situation": "Chegada da comitiva ao Solar Silverhawk depois de quatro dias de estrada desde Wishiru: Edric, Dante, Hugo (Echt, laço 3 com Dante), Otto e Mila (Echt), Bastien escondido na carroça; Greta espera nos degraus; a carta dela chegou à estalagem em Wishiru depois da partida",
+    "last_image": "A carroça parada no pátio do Solar à luz das tochas; Greta no alto dos degraus, olhando por último para Dante"
+  },
+  "menu": {
+    "options": [
+      "Subir os degraus e cumprimentar Greta primeiro, diante de todos.",
+      "Deixar Edric e Hugo subirem à frente e ficar atrás, com Otto, Mila e a carroça.",
+      "Mandar Otto levar Bastien escondido pela porta dos fundos antes que alguém pergunte quem é.",
+      "Encarar Greta de volta, sem pressa, e esperar que ela fale primeiro.",
+      "Pelo sangue, dizer a Hugo: calma. Lembra o que combinamos para a tua mãe."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Sempre fui. E sempre soube. — Dante não levantou a voz. — Não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso.\n\nHugo ficou parado um instante, como quem levou um golpe que não doeu onde esperava. Depois soltou um riso curto e úmido e abaixou a cabeça até os cotovelos nos joelhos.\n\n— A gente — repetiu, baixinho. — Você disse \"a gente\".\n\nNão chorou. Esfregou o rosto com as duas mãos, com força, do jeito que o pai fazia, e quando ergueu os olhos de novo a pergunta já não estava lá.\n\n— Vou lembrar disso — disse — quando a mãe me olhar.\n\nPelo sangue não veio mais pergunta nenhuma. Veio só alívio, inteiro, quente e quieto como brasa coberta. Hugo não voltou ao próprio quarto. Puxou a cadeira para perto da porta, como se ainda guardasse alguma coisa, encostou a cabeça na parede e dormiu sentado antes de a vela acabar.\n\n⚙️ O laço de Hugo com Dante sobe de 2 para 3. Ele ouviu, sem cobrança, que o irmão nunca revidou porque eram irmãos.\n\nO primeiro sino de Wishiru pegou a comitiva já na rua. Edric ia à frente a cavalo, calado, com a guia de cera verde costurada no forro do gibão. Hugo cavalgava ao lado do irmão e não fazia questão de disfarçar. Na carroça, debaixo da lona e de dois sacos de aveia, ia Bastien, de joelhos encolhidos, mais quieto que a carga. Otto conduzia os bois, e Mila ia sentada na traseira com a espada curta atravessada no colo, olhando a estrada que ficava para trás.\n\nForam quatro dias de estrada do Sul. Nos vilarejos, quem vinha à beira do caminho ver passar a bandeira do falcão prateado acabava olhando para o rapaz alto ao lado do visconde, de casaco branco e cabelo loiro solto até a cintura. Duas moças de uma ponte de pedágio pararam de rir quando ele passou e voltaram a rir mais alto depois. Uma velha num poço fez o sinal de Milis, sem saber direito por quê. Dante nunca respondeu a nenhum olhar, e era justamente isso que fazia as pessoas olharem de novo.\n\nÀ noite, nos acampamentos, Edric comia primeiro e falava pouco. Na segunda noite perguntou a Hugo, só a ele, se a mão ainda doía. Hugo mostrou o pulso: não havia marca nenhuma. O visconde ficou olhando um tempo e não perguntou mais nada pelo resto da viagem.\n\nNa terceira noite, longe do fogo, Hugo tentou sozinho acender as linhas azuis nas veias, como tinha visto. Conseguiu um brilho que durou o tempo de uma respiração, apagou e não voltou. Mila viu da carroça. Não disse nada, mas também não desviou os olhos com o desdém de antes.\n\n⚙️ Isso foi só uma tentativa de Hugo, sem treino feito. O Blut Vene dele segue no nível Iniciante.\n\nNa noite do quarto dia, com tochas já acesas no muro, a estrada fez a última curva e o Solar Silverhawk apareceu sobre o morro: a torre baixa, o pátio de pedra e as janelas amarelas da sala grande. Os portões estavam abertos. Alguém tinha avisado da bandeira na estrada.\n\nA carroça parou no pátio. No alto dos degraus, de veludo azul-escuro, com o colar de safiras no pescoço e as mãos cruzadas na frente do corpo, estava Greta. Não desceu nenhum degrau. Olhou primeiro para Edric, depois, mais demoradamente, para Hugo. Só então, por último, para Dante, e foi um olhar que mediu o rapaz de cima a baixo como quem confere uma conta que não fecha.\n\nHugo, ainda montado, sentiu o olhar da mãe como uma mão fria na nuca. Pelo sangue, Dante sentiu chegar até ele o susto do irmão.\n\n1. Subir os degraus e cumprimentar Greta primeiro, diante de todos.\n2. Deixar Edric e Hugo subirem à frente e ficar atrás, com Otto, Mila e a carroça.\n3. Mandar Otto levar Bastien escondido pela porta dos fundos antes que alguém pergunte quem é.\n4. Encarar Greta de volta, sem pressa, e esperar que ela fale primeiro.\n5. Pelo sangue, dizer a Hugo: calma. Lembra o que combinamos para a tua mãe.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162022,
+    "report": [
+      "⏰ Casa Silverhawk: 'Edric nomeia herdeiro diante do suserano' 2/6",
+      "🧵 fio 'Dois herdeiros e um terceiro filho' 3/6",
+      "🧵 fio 'A estrela azul na estrada' 4/6",
+      "🧵 fio 'O lacre verde de Wishiru' 1/6",
+      "📅 agendado: Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) — se contraria o que ele quer, o próximo: descobre o que não viu: E000167 «Hugo interroga Bastien no marco e não arranca nada ('O senhor pode me matar aqui, senhor. Lá me mata…» (motivo: E000167); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena — lance: avança o próprio plano: Que Dante volte inteiro (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5"
+    ],
+    "events": [
+      "E000220"
+    ]
+  },
+  "revision_after": 157,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1219,
+    "label": "K450 Primavera 23, 20:19"
+  },
+  "assigned": {
+    "events": [
+      "E000219",
+      "E000220"
+    ],
+    "knowledge": [
+      "K1233",
+      "K1234",
+      "K1235"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:19:22+00:00",
+  "seal": "bfbc58a6d9785338751424f8f473b4f7239b423364b8464816b267888b0a60bc"
+}

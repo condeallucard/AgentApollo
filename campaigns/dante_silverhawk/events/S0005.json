@@ -3663,7 +3663,7 @@
     },
     {
       "type": "social",
-      "summary": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso desde a infância, quando ele o maltratava, e por que nunca o quebrou e agora lhe deu o sangue",
+      "summary": "Duplicata do E000218 (lote do T000159 reenviado); vale o E000218: Hugo pergunta se Dante sempre foi isso no Solar, quando o provocava e queria humilhá-lo, e por que nunca o quebrou e agora lhe deu o sangue",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -3680,7 +3680,15 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000160",
+          "field": "summary",
+          "old": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso desde a infância, quando ele o maltratava, e por que nunca o quebrou e agora lhe deu o sangue",
+          "reason": "Lote reenviado no T000159 somou um evento duplicado com fato fora do cânone (infância/maus-tratos); o cânone é Hugo hostil que queria humilhar Dante (S0001, S0004)"
+        }
+      ]
     },
     {
       "type": "social",
@@ -3697,6 +3705,48 @@
       "minute": 1219,
       "importance": 3,
       "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, a sós, Dante diz a Hugo que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando a gente esquecia disso; Hugo, aliviado, dorme na cadeira do quarto",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000219",
+      "turn": "T000161",
+      "day": 162022,
+      "minute": 1219,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_estalagem_porta_sul",
+      "actors": [
+        "npc_edric",
+        "npc_greta"
+      ],
+      "summary": "Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
+      "offscreen": true,
+      "day": 162020,
+      "id": "E000220",
+      "turn": "T000161",
+      "minute": 1219,
+      "witnesses": [],
+      "importance": 3,
       "faction": null,
       "hostile_to": null,
       "cause": null,

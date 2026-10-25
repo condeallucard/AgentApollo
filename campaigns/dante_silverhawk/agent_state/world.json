@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162018,
-    "minute": 630
+    "day": 162022,
+    "minute": 1219
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -299,7 +299,7 @@
       "id": "SCH0019",
       "day": 162020,
       "description": "Chega a Edric, na Estalagem da Porta do Sul, a carta de Greta: que dê a Hugo lugar de honra diante do castelão, ao lado do pai, porque um filho humilhado em público é inimigo para sempre",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_estalagem_porta_sul",
@@ -345,10 +345,10 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 10,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 8,
+    "slavery": 9,
     "violence": 0,
-    "tragedy": 8
+    "tragedy": 9
   }
 }

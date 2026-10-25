@@ -5640,6 +5640,26 @@
         "day": 162018,
         "turn": "T000159"
       }
+    },
+    {
+      "belief": "No quarto de Dante, a sós, Dante diz a Hugo que sempre foi e sempre soube, e que não o quebrou porque era irmão dele, mesmo quando a gente esquecia disso; Hugo, aliviado, dorme na cadeira do quarto",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K1233",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000161"
+      }
     }
   ]
 }
