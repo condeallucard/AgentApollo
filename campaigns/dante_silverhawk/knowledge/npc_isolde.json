@@ -743,6 +743,28 @@
         "day": 162015,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "No pátio do Solar, Dante manda Greta perguntar ao pai e põe Hugo como chefe da operação e líder da ponte; Edric confirma, diz que o contrato foi lido e selado e adia o resto para o gabinete; Greta entra rumo ao quarto de Hugo; Isolde espera Dante na arcada",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K1252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000164"
+      }
     }
   ]
 }

@@ -49,18 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Partir ao primeiro sino",
+    "Gabinete à primeira hora com Dante, Hugo e a guia",
     "Sustentar diante de Greta a meia-verdade",
     "Cobrar a palavra família"
   ],
-  "mood": "assombrado, resignado",
+  "mood": "aliviado, cansado",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Endurece o maxilar com 'ninguém nunca soube de mim'; aceita a resposta de Hugo como verdade que consegue sustentar; prevê que Greta vai odiar ver o filho ao lado de Dante; dirá a ela que perguntou e ninguém respondeu; marca a partida ao primeiro sino, quatro dias até o Solar, e vai dormir no quarto do fundo",
+    "turn": "T000164",
+    "decision": "Confirma a Greta que é assunto dele e de Hugo na ponte; diz que o contrato foi lido e selado e adia o resto para o gabinete; diz a Dante 'bem jogado' e marca o gabinete à primeira hora com Dante, Hugo e a guia; manda esconder bem o escrivão",
     "uses_knowledge": [
+      "K1255",
       "K1226"
     ]
   },
@@ -93,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000162",
+  "last_appearance_turn": "T000164",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

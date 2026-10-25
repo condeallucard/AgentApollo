@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quem a casa esconde",
-    "Saber o que mudou em Hugo",
-    "Achar outro jeito de Hugo não ser humilhado"
+    "Saber o que mudou em Hugo esta noite",
+    "Saber quem a casa esconde, no gabinete amanhã",
+    "Ver se o filho da segunda põe mesmo Hugo à frente"
   ],
-  "mood": "desconfiada, fria",
+  "mood": "desconfiada, intrigada",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000162",
-    "decision": "Toca o rosto de Hugo e nota algo nele; segue o olhar de Dante até o muro e vê Otto levando um estranho de botas de cidade; pergunta direto a Dante quem é, sem levantar a voz, e corta Edric: naturalmente, eu perguntei a ele",
+    "turn": "T000164",
+    "decision": "Esperava desaforo e ouve o nome de Hugo posto à frente; repete 'o Hugo' testando; aceita o adiamento de Edric com um 'naturalmente' e vai direto ao quarto de Hugo",
     "uses_knowledge": [
-      "K1245",
-      "K1246",
+      "K1253",
+      "K1254",
       "K0222"
     ]
   },
@@ -37,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000162",
+  "last_appearance_turn": "T000164",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

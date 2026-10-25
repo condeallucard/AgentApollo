@@ -1,0 +1,213 @@
+{
+  "turn": "T000164",
+  "session": "S0005",
+  "base_revision": 159,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1229
+  },
+  "player_input": "É assunto da casa senhora, pergunte ao meu Pai. Não sou o chefe dessa operação. Em tese, o chefe é o Hugo, líder da ponte, eu só estou ajudando na operação e fui para Wishiru para meu pai oficializar o casamento e comunicar a herança da casa e ajudar os dois em suas operações, obviamente.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Dante diz a verdade e desvia a pergunta ao pai; Greta e Edric decidem pelos quereres; nenhum laço muda (Greta→Dante segue 0 frio)",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Esperava desaforo e ouve o nome de Hugo posto à frente; repete 'o Hugo' testando; aceita o adiamento de Edric com um 'naturalmente' e vai direto ao quarto de Hugo",
+      "uses_knowledge": [
+        "K1253",
+        "K1254",
+        "K0222"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "o laço com Dante segue frio: ele pôs Hugo à frente, mas ela ainda não sabe o que mudou no filho",
+      "agent_state": {
+        "mood": "desconfiada, intrigada",
+        "intentions": [
+          "Saber o que mudou em Hugo esta noite",
+          "Saber quem a casa esconde, no gabinete amanhã",
+          "Ver se o filho da segunda põe mesmo Hugo à frente"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Confirma a Greta que é assunto dele e de Hugo na ponte; diz que o contrato foi lido e selado e adia o resto para o gabinete; diz a Dante 'bem jogado' e marca o gabinete à primeira hora com Dante, Hugo e a guia; manda esconder bem o escrivão",
+      "uses_knowledge": [
+        "K1255",
+        "K1226"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "aliviado, cansado",
+        "intentions": [
+          "Gabinete à primeira hora com Dante, Hugo e a guia",
+          "Sustentar diante de Greta a meia-verdade",
+          "Cobrar a palavra família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Espera Dante na sombra da arcada lateral, sem vir aos degraus, para não estorvar o lugar dele; deixa que o filho a veja primeiro",
+      "uses_knowledge": [
+        "K1042"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "contida, aliviada",
+        "intentions": [
+          "Ver Dante inteiro",
+          "Não estorvar o lugar dele na casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante disse no pátio que não é o chefe da operação, que o chefe é Hugo, líder da ponte; que foi a Wishiru para Edric oficializar o casamento e comunicar a herança; mandou perguntar ao pai",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric disse que o homem é assunto dele e de Hugo na ponte, que o contrato foi lido e selado com a cera do castelo e que conta o resto amanhã no gabinete",
+        "about": [
+          "npc_edric",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante pôs Hugo à frente diante de Greta: chefe da operação, líder da ponte; desviou a pergunta sobre Bastien para mim",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, Dante manda Greta perguntar ao pai e põe Hugo como chefe da operação e líder da ponte; Edric confirma, diz que o contrato foi lido e selado e adia o resto para o gabinete; Greta entra rumo ao quarto de Hugo; Isolde espera Dante na arcada",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_otto",
+      "npc_isolde"
+    ],
+    "situation": "Pátio do Solar, noite do dia 23: Greta entrou rumo ao quarto de Hugo depois de Dante pô-lo à frente como chefe da operação; Edric marcou gabinete à primeira hora com Dante, Hugo e a guia; Bastien está na cozinha com Otto; Isolde espera Dante na sombra da arcada lateral",
+    "last_image": "Isolde de vestido azul-claro e rede de pérolas na sombra da arcada, mãos juntas, esperando o filho vê-la primeiro"
+  },
+  "menu": {
+    "options": [
+      "Ir até a arcada e abraçar a mãe ali, na sombra, longe dos degraus.",
+      "— Mãe. — Cumprimentá-la com a mão no peito e pedir que suba com ele para o quarto.",
+      "Pelo sangue, mandar Mila vigiar a ala de Hugo enquanto Greta estiver lá.",
+      "Ir primeiro à cozinha ver Bastien instalado e só depois falar com a mãe.",
+      "Perguntar baixo à mãe o que aconteceu no Solar nesses dias em que esteve fora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não subiu nenhum degrau. Respondeu dali mesmo, do pátio, com a voz grave e baixa que fazia os cavalariços pararem de mexer nas cilhas.\n\n— É assunto da casa, senhora. Pergunte ao meu pai. Eu não sou o chefe dessa operação. Em tese, o chefe é o Hugo, que lidera a ponte. Eu só estou ajudando. Fui a Wishiru para que meu pai oficializasse o casamento e comunicasse a herança da casa, e para ajudar os dois nas operações deles, obviamente.\n\nPor um instante, Greta não se mexeu. A frase tinha entrado por um lugar que ela não esperava. Esperava desaforo, ou silêncio, ou o sorriso que nunca vinha. Em vez disso, o terceiro filho do marido acabava de pôr o nome de Hugo à frente do próprio, em voz alta, no pátio, diante dos cavalariços. Os olhos dela foram do rapaz loiro ao pé da escada para a porta por onde o filho tinha acabado de entrar.\n\n— O Hugo — repetiu. Não era pergunta. Era alguém experimentando uma moeda com os dentes.\n\nEdric terminou de descer do cavalo e bateu a poeira das luvas na coxa.\n\n— É assunto da casa, Greta. Meu, e do Hugo na ponte. — Subiu os degraus até ela e parou um abaixo, para não ficar mais alto que a mulher na porta da própria casa. — O contrato foi lido e selado com a cera do castelo. Amanhã, no gabinete, com a porta fechada, eu te conto o resto. Hoje não.\n\nGreta olhou o marido de perto, demorada. Depois olhou uma última vez para Dante, por cima do ombro de Edric. Não havia calor naquele olhar, mas também já não havia só a conta que não fecha. Havia uma segunda conta aberta ao lado da primeira.\n\n— Naturalmente — disse ela.\n\nVirou-se e entrou. O veludo azul sumiu no corredor, e os passos dela foram direto para a ala onde ficava o quarto de Hugo.\n\nEdric soltou o ar que vinha prendendo desde Wishiru. Sem se virar, falou só para Dante:\n\n— Bem jogado. — E, mais baixo: — Gabinete, primeira hora. Tu, o Hugo e a guia. Esconde bem o teu escrivão.\n\nEntrou também.\n\nO pátio ficou com as tochas, os cavalos suados e o cheiro de estrada. Mila desceu da carroça e foi se encostar no batente, de onde via o portão e a porta da cozinha ao mesmo tempo. Junto à porta da cozinha, Otto ergueu o polegar: Bastien já estava lá dentro.\n\nE foi então que, na sombra da arcada lateral, onde a luz das tochas mal chegava, Dante viu Isolde. Estava de pé, de mãos juntas, no vestido azul-claro de consorte de segundo posto, com o cabelo loiro-mel preso na rede de pérolas e os olhos azuis, iguais aos dele, já marejados. Não tinha vindo aos degraus, e não viria. Ficou ali, onde ninguém a mandava sair, esperando que o filho a visse primeiro.\n\n1. Ir até a arcada e abraçar a mãe ali, na sombra, longe dos degraus.\n2. — Mãe. — Cumprimentá-la com a mão no peito e pedir que suba com ele para o quarto.\n3. Pelo sangue, mandar Mila vigiar a ala de Hugo enquanto Greta estiver lá.\n4. Ir primeiro à cozinha ver Bastien instalado e só depois falar com a mãe.\n5. Perguntar baixo à mãe o que aconteceu no Solar nesses dias em que esteve fora.\n6. Outra ação (descreva)",
+  "revision_after": 160,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1239,
+    "label": "K450 Primavera 23, 20:39"
+  },
+  "assigned": {
+    "events": [
+      "E000222"
+    ],
+    "knowledge": [
+      "K1247",
+      "K1248",
+      "K1249",
+      "K1250",
+      "K1251",
+      "K1252",
+      "K1253",
+      "K1254",
+      "K1255"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:37:49+00:00",
+  "seal": "019415b11cfebbc2468fdfa4d7fd52b670801206d5a7a450aded7ed6624c3f9f"
+}

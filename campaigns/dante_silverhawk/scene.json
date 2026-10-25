@@ -3,33 +3,30 @@
   "time_label": "Primavera 23, noite",
   "present": [
     "pc_dante",
-    "npc_hugo",
-    "npc_edric",
-    "npc_otto",
     "npc_mila",
-    "npc_bastien",
-    "npc_greta"
+    "npc_otto",
+    "npc_isolde"
   ],
-  "situation": "Pátio do Solar Silverhawk, noite do dia 23, na chegada: Greta, do alto dos degraus, viu Otto levar Bastien pelos fundos e pergunta a Dante quem é; cortou Edric; Hugo já entrou e pediu a Marta um casaco branco",
+  "situation": "Pátio do Solar, noite do dia 23: Greta entrou rumo ao quarto de Hugo depois de Dante pô-lo à frente como chefe da operação; Edric marcou gabinete à primeira hora com Dante, Hugo e a guia; Bastien está na cozinha com Otto; Isolde espera Dante na sombra da arcada lateral",
   "recent": [
-    "Dante responde à pergunta sem palavras de Hugo em voz alta e o convida a perguntar. Hugo pergunta se Dante sempre foi isso, no Solar, quando Hugo o provocava à mesa e queria humilhá-lo no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue: quer saber por quê",
     "Retcon de mesa: o E000217 é cópia do E000218 gravada por reenvio do lote do T000159 (o turn add acumulou em vez de substituir) e falava em infância e maus-tratos fora do cânone; passa a apontar para o E000218",
     "Dante responde a Hugo: sempre fui e sempre soube; não te quebrei porque você era meu irmão, mesmo quando a gente esquecia disso. Hugo recebe a resposta; a noite passa; ao primeiro sino a comitiva parte de Wishiru e viaja quatro dias até o Solar Silverhawk",
     "Dante manda Otto levar Bastien escondido pela porta dos fundos; pelo sangue diz a Hugo que tenha calma, aja normalmente e peça às criadas o seu branco. Hugo cumprimenta a mãe e pede a Marta tecido branco para um casaco como o do irmão. Otto falha em esconder Bastien de Greta, que pergunta a Dante quem é o homem",
-    "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)"
+    "Retcon de mesa aprovado por Daniel (leva 40): errata da narração do T000153 (Edric chama Hugo de filho mais velho, não herdeiro) e do T000157 (Greta vê Hugo em casa daqui a poucos dias, não uma estação); errata da decisão e do evento duplicados do T000159 (sem infância e cozinha inventadas); profile.fixed de Dante, Hugo e Edric com a posição de herdeiro (F0092)",
+    "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada"
   ],
-  "last_image": "Greta no alto dos degraus, mãos cruzadas sobre o veludo, esperando a resposta de Dante; Otto e Bastien parados junto à porta da cozinha",
+  "last_image": "Isolde de vestido azul-claro e rede de pérolas na sombra da arcada, mãos juntas, esperando o filho vê-la primeiro",
   "pending_menu": {
     "options": [
-      "— Um escrivão de Wishiru, senhora. Assunto da casa, e do meu pai.",
-      "— Um hóspede meu. Está sob a minha palavra e não sai daqui sem ela.",
-      "Olhar para Edric e deixar que o pai responda, já que a guia é dele.",
-      "— Ninguém que a senhora precise conhecer esta noite. Amanhã, se meu pai quiser, ele conta.",
-      "Subir os degraus até ela e responder baixo, só para ela ouvir."
+      "Ir até a arcada e abraçar a mãe ali, na sombra, longe dos degraus.",
+      "— Mãe. — Cumprimentá-la com a mão no peito e pedir que suba com ele para o quarto.",
+      "Pelo sangue, mandar Mila vigiar a ala de Hugo enquanto Greta estiver lá.",
+      "Ir primeiro à cozinha ver Bastien instalado e só depois falar com a mãe.",
+      "Perguntar baixo à mãe o que aconteceu no Solar nesses dias em que esteve fora."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000162"
+    "served_turn": "T000164"
   },
   "pending_question": null,
-  "updated_turn": "T000163"
+  "updated_turn": "T000164"
 }

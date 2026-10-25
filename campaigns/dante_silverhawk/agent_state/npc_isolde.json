@@ -10,17 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Que Dante volte inteiro",
+    "Ver Dante inteiro",
     "Não estorvar o lugar dele na casa"
   ],
-  "mood": "inquieta, contida",
+  "mood": "contida, aliviada",
   "next_initiative": {
-    "day": 162017
+    "day": 162026
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Passa pelo quarto de costura a caminho da capela e ouve o fim da conversa de Greta com Clara; depois pede ao padre Anselm uma vela por quem está na estrada",
-    "uses_knowledge": []
+    "turn": "T000164",
+    "decision": "Espera Dante na sombra da arcada lateral, sem vir aos degraus, para não estorvar o lugar dele; deixa que o filho a veja primeiro",
+    "uses_knowledge": [
+      "K1042"
+    ]
   },
   "reflections": [
     {
@@ -33,6 +35,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000102",
-  "static_decisions": 2
+  "last_appearance_turn": "T000164",
+  "static_decisions": 0
 }
