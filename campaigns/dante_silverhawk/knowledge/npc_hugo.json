@@ -3428,6 +3428,82 @@
         "day": 162018,
         "turn": "T000158"
       }
+    },
+    {
+      "belief": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso desde a infância, quando ele o maltratava, e por que nunca o quebrou e agora lhe deu o sangue",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K1228",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso no Solar, quando Hugo o provocava e queria humilhá-lo, e por que nunca o quebrou e agora lhe deu o sangue",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K1230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Dante me convidou a perguntar em voz alta o que eu queria saber, sem cobrança",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Dante me convidou a perguntar em voz alta o que eu queria saber, sem cobrança",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
     }
   ]
 }

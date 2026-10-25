@@ -10,21 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar o segredo do Rei diante da mãe",
+    "Saber por que o irmão nunca revidou e agora lhe deu o sangue",
     "Ficar ao lado do Rei",
-    "Aprender o Blut Vene de verdade"
+    "Guardar o segredo do Rei diante da mãe"
   ],
-  "mood": "aliviado, leal",
+  "mood": "envergonhado, esperançoso",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Sente pelo sangue que há segredos do Rei que não se falam; responde ao pai que dirá à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele depois do castelo, porque ela veria isso de qualquer jeito; o sangue, o nome e o que viu não são dele para contar, são de Dante. Depois manda a Dante pelo sangue alívio e uma pergunta sem palavras",
+    "turn": "T000159",
+    "decision": "Hesita; pergunta como irmão e não como Echt: se Dante sempre foi isso no Solar, quando Hugo ria dele à mesa e queria vê-lo no chão no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue; quer saber por quê. Pelo sangue manda vergonha, medo da resposta e esperança",
     "uses_knowledge": [
-      "K1225",
+      "K1231",
       "K0854",
-      "K1111"
+      "K1111",
+      "K1225"
     ]
   },
   "reflections": [
@@ -46,7 +47,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000158",
+  "last_appearance_turn": "T000159",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

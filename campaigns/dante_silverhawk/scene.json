@@ -1,6 +1,6 @@
 {
   "location": "loc_estalagem_porta_sul",
-  "time_label": "Primavera 19, meio-dia",
+  "time_label": "Primavera 19, noite",
   "present": [
     "pc_dante",
     "npc_hugo",
@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Edric foi dormir no quarto do fundo, partida ao primeiro sino, quatro dias até o Solar; Hugo, Echt, ficou a sós com Dante e manda pelo sangue alívio e uma pergunta sem palavras; para Greta, Hugo dirá só que fez as pazes com o irmão",
+  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19, a sós com Hugo (Echt); Edric dorme no quarto do fundo, partida ao primeiro sino; Hugo perguntou se Dante sempre foi isso no Solar, quando o provocava, e por que nunca o quebrou e agora lhe deu o sangue",
   "recent": [
-    "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo",
     "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica",
     "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora",
     "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta",
-    "Dante diz ao pai que Greta não saberá dos poderes: ninguém nunca soube dele, é forte de forma inimaginável, seus poderes são quase inexplicáveis para gente comum e até os Echt tentam entender; o resto cabe a Hugo. Hugo, guardando o segredo, diz que contará à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; o sangue e o nome não são dele para contar. Edric aceita, marca o primeiro sino e sai"
+    "Dante diz ao pai que Greta não saberá dos poderes: ninguém nunca soube dele, é forte de forma inimaginável, seus poderes são quase inexplicáveis para gente comum e até os Echt tentam entender; o resto cabe a Hugo. Hugo, guardando o segredo, diz que contará à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; o sangue e o nome não são dele para contar. Edric aceita, marca o primeiro sino e sai",
+    "Dante responde à pergunta sem palavras de Hugo em voz alta e o convida a perguntar. Hugo pergunta se Dante sempre foi isso, no Solar, quando Hugo o provocava à mesa e queria humilhá-lo no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue: quer saber por quê"
   ],
-  "last_image": "Os dois irmãos a sós sob a vela baixa; a linha vermelha no pulso de Hugo fechando rápido demais",
+  "last_image": "Hugo sentado na cama, a mão fechada sobre o pulso já quase curado, esperando a resposta do irmão",
   "pending_menu": {
     "options": [
-      "Responder à pergunta sem palavras de Hugo: perguntar em voz alta o que ele quer saber.",
-      "Falar com Hugo pela mente, como fala com Otto e Mila, e deixar que ele responda em sentimento.",
-      "Começar ali mesmo o primeiro treino de Blut Vene de Hugo, antes de dormir.",
-      "Mandar Hugo dormir e ficar acordado vigiando a estalagem até o primeiro sino.",
-      "Descer e contar a Otto e Mila, pelo sangue ou em pessoa, que Hugo agora é dos nossos."
+      "— Sempre fui. E sempre soube. Não te quebrei porque você era meu irmão, mesmo quando esquecia disso.",
+      "— Fui ficando. O que eu sou acordou aos poucos; quando você ria de mim, eu ainda estava aprendendo a guardar.",
+      "— Porque um Rei não se vinga de quem ainda pode ser dele. Eu esperei você escolher.",
+      "— Isso fica entre o sangue e eu. Mas hoje você escolheu, e o que veio antes acabou aí.",
+      "Não responder com palavras: estender a mão e deixar que ele sinta pelo sangue que não há rancor."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000158"
+    "served_turn": "T000159"
   },
   "pending_question": null,
-  "updated_turn": "T000158"
+  "updated_turn": "T000159"
 }

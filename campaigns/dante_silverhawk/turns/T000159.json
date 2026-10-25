@@ -1,0 +1,178 @@
+{
+  "turn": "T000159",
+  "session": "S0005",
+  "base_revision": 154,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1214
+  },
+  "player_input": "Responder à pergunta sem palavras de Hugo: perguntar em voz alta o que ele quer saber.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde à pergunta sem palavras de Hugo em voz alta e o convida a perguntar. Hugo pergunta se Dante sempre foi isso, no Solar, quando Hugo o provocava à mesa e queria humilhá-lo no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue: quer saber por quê"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa a sós sem oposição; Hugo pergunta pelos quereres; nenhum laço muda até a resposta de Dante",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Hesita; pergunta como irmão e não como Echt: se Dante sempre foi isso desde a infância no Solar, quando a mãe o mandava comer na cozinha e Hugo fazia o que fazia; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue; quer saber por quê. Pelo sangue manda vergonha, medo da resposta e esperança",
+      "uses_knowledge": [
+        "K1231",
+        "K0854",
+        "K1111",
+        "K1225"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "envergonhado, esperançoso",
+        "intentions": [
+          "Saber por que o irmão nunca revidou e agora lhe deu o sangue",
+          "Ficar ao lado do Rei",
+          "Guardar o segredo do Rei diante da mãe"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Hesita; pergunta como irmão e não como Echt: se Dante sempre foi isso no Solar, quando Hugo ria dele à mesa e queria vê-lo no chão no treino; se já era, podia tê-lo quebrado e não quebrou, e hoje lhe deu o sangue; quer saber por quê. Pelo sangue manda vergonha, medo da resposta e esperança",
+      "uses_knowledge": [
+        "K1231",
+        "K0854",
+        "K1111",
+        "K1225"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "envergonhado, esperançoso",
+        "intentions": [
+          "Saber por que o irmão nunca revidou e agora lhe deu o sangue",
+          "Ficar ao lado do Rei",
+          "Guardar o segredo do Rei diante da mãe"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me convidou a perguntar em voz alta o que eu queria saber, sem cobrança",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me convidou a perguntar em voz alta o que eu queria saber, sem cobrança",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso desde a infância, quando ele o maltratava, e por que nunca o quebrou e agora lhe deu o sangue",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, a sós, Dante convida Hugo a perguntar em voz alta; Hugo pergunta se Dante sempre foi isso no Solar, quando Hugo o provocava e queria humilhá-lo, e por que nunca o quebrou e agora lhe deu o sangue",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "time_label": "Primavera 19, noite",
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19, a sós com Hugo (Echt); Edric dorme no quarto do fundo, partida ao primeiro sino; Hugo perguntou se Dante sempre foi isso no Solar, quando o provocava, e por que nunca o quebrou e agora lhe deu o sangue",
+    "last_image": "Hugo sentado na cama, a mão fechada sobre o pulso já quase curado, esperando a resposta do irmão"
+  },
+  "menu": {
+    "options": [
+      "— Sempre fui. E sempre soube. Não te quebrei porque você era meu irmão, mesmo quando esquecia disso.",
+      "— Fui ficando. O que eu sou acordou aos poucos; quando você ria de mim, eu ainda estava aprendendo a guardar.",
+      "— Porque um Rei não se vinga de quem ainda pode ser dele. Eu esperei você escolher.",
+      "— Isso fica entre o sangue e eu. Mas hoje você escolheu, e o que veio antes acabou aí.",
+      "Não responder com palavras: estender a mão e deixar que ele sinta pelo sangue que não há rancor."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não respondeu pelo sangue. Puxou a cadeira para perto da cama onde Hugo estava sentado e falou em voz alta, baixo, para não chegar ao quarto do fundo.\n\n— Eu senti. Você tem uma pergunta e ainda não achou a palavra. Pode perguntar, Hugo. Em voz alta. Aqui dentro ninguém te cobra.\n\nHugo ficou olhando o pulso. A linha vermelha já era só um risco rosado, e ele passou o polegar por cima como quem confere se aquilo é dele mesmo. A vela estalou. Lá fora, na rua da Porta do Sul, um carroceiro atrasado xingou um boi.\n\nEle demorou. Quando finalmente falou, não era a pergunta de quem tem o sangue novo para o Rei. Era a de um irmão mais velho para o irmão mais novo, e saiu torta, do jeito que as perguntas verdadeiras saem.\n\n— Você sempre foi isso? — Levantou os olhos. — No Solar. No pátio. Quando eu ria de você na frente da mesa inteira e queria te ver no chão no treino… — Engoliu. Não terminou a frase; não precisava. — Quando eu fazia o que fazia. Você já era… isso? Já sabia?\n\nPelo sangue, por baixo das palavras, veio o resto, sem forma: vergonha, medo da resposta e uma esperança teimosa de que a resposta não importasse.\n\n— Porque se já era — continuou, mais baixo —, você podia ter me quebrado ao meio a qualquer hora. E não quebrou. E hoje me deu isso. — Fechou a mão sobre o pulso. — Eu quero saber por quê.\n\nFicou esperando, sem desviar os olhos, como esperava o pai na sala do castelão.\n\n1. — Sempre fui. E sempre soube. Não te quebrei porque você era meu irmão, mesmo quando esquecia disso.\n2. — Fui ficando. O que eu sou acordou aos poucos; quando você ria de mim, eu ainda estava aprendendo a guardar.\n3. — Porque um Rei não se vinga de quem ainda pode ser dele. Eu esperei você escolher.\n4. — Isso fica entre o sangue e eu. Mas hoje você escolheu, e o que veio antes acabou aí.\n5. Não responder com palavras: estender a mão e deixar que ele sinta pelo sangue que não há rancor.\n6. Outra ação (descreva)",
+  "revision_after": 155,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1219,
+    "label": "K450 Primavera 19, 20:19"
+  },
+  "assigned": {
+    "events": [
+      "E000217",
+      "E000218"
+    ],
+    "knowledge": [
+      "K1227",
+      "K1228",
+      "K1229",
+      "K1230",
+      "K1231",
+      "K1232"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:05:46+00:00",
+  "seal": "907d8cf5664dff68236afdb1eb4fba779fa44daf03394ae7d861fe29dbbecee0"
+}

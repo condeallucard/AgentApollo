@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000158: Edric foi dormir (primeiro sino, travel 4 dias ao Solar); Hugo a sós com Dante, mandou alívio e pergunta sem palavras pelo sangue; aguardando Dante. Fechar após a noite.
-- **Escrito em:** 2026-10-25 13:01 UTC
+- **Próximo passo:** T000159: Hugo, a sós, pergunta se Dante sempre foi isso no Solar e por que nunca o quebrou e agora lhe deu o sangue; aguardando resposta de Dante. Primeiro sino: travel 4 dias ao Solar. Fechar após a noite.
+- **Escrito em:** 2026-10-25 13:05 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
